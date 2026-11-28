@@ -26,8 +26,13 @@ const CATALOG: Record<string, { product_id: string; billing_interval: string }> 
 };
 const monthly = { id: "price_sm", currency: "usd", recurring: { interval: "month", interval_count: 1 } };
 const sub = { id: "sub_1", customer: "cus_1", status: "active", metadata: { user_id: "user_1", product_id: "bank_igcse", billing_interval: "monthly", price_id: "price_sm" }, schedule: null, pending_update: null, pause_collection: null, cancel_at_period_end: false, cancel_at: null, items: { data: [{ id: "si_1", quantity: 1, price: monthly, current_period_end: 1_900_000_000 }] } };
-const line = (amount: number) => ({ amount, currency: "usd", parent: { subscription_item_details: { proration: true, subscription_item: "si_1" } } });
+const NOW = Date.parse("2026-11-28T12:00:00Z") / 1000;
+const YEAR = 365 * 86_400;
+// Credit lines cover the rest of the month; the charge line a full year from now (anchor reset).
+const line = (amount: number, days = amount > 0 ? 365 : 20) => ({ amount, currency: "usd", period: { start: NOW, end: NOW + days * 86_400 }, parent: { subscription_item_details: { proration: true, subscription_item: "si_1" } } });
 const goodPreview = { currency: "usd", amount_due: 3000, total: 3000, subtotal: 3000, total_taxes: [], lines: { data: [line(-600), line(3600)], has_more: false } };
+
+const switchInvoice = (overrides: Record<string, unknown> = {}) => ({ id: "in_switch", customer: "cus_1", parent: { subscription_details: { subscription: "sub_1" } }, billing_reason: "subscription_update", currency: "usd", created: NOW, status: "paid", amount_due: 3000, amount_paid: 3000, total: 3000, hosted_invoice_url: "https://invoice.stripe.com/i/acct_1/test_1", ...overrides });
 
 function request(body: unknown, origin = "https://pastpaperprep.com") {
   return new Request("https://pastpaperprep.com/api/billing/subscription/annual-switch", { method: "POST", headers: { origin, "content-type": "application/json" }, body: JSON.stringify(body) });
@@ -65,7 +70,8 @@ describe("annual sale switch", () => {
     mocks.prices.mockResolvedValue({ id: "price_sa", active: true, billing_scheme: "per_unit", unit_amount: 4800, currency: "usd", recurring: { interval: "year", interval_count: 1 } });
     mocks.coupons.mockImplementation(async (id: string) => ({ id, valid: true, percent_off: Number(id.split("-")[1]), amount_off: null, duration: "once" }));
     mocks.update.mockResolvedValue({});
-    mocks.retrieve.mockResolvedValue({ ...sub, metadata: { ...sub.metadata, billing_interval: "annual", price_id: "price_sa", annual_sale: "black-friday-2026" }, items: { data: [{ id: "si_1", quantity: 1, price: { id: "price_sa" } }] } });
+    mocks.retrieve.mockResolvedValue({ ...sub, latest_invoice: "in_switch", metadata: { ...sub.metadata, billing_interval: "annual", price_id: "price_sa", annual_sale: "black-friday-2026" }, items: { data: [{ id: "si_1", quantity: 1, price: { id: "price_sa" }, current_period_start: NOW, current_period_end: NOW + YEAR }] } });
+    mocks.invoice.mockResolvedValue(switchInvoice());
   });
   afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); });
 
@@ -75,8 +81,14 @@ describe("annual sale switch", () => {
     expect(response.headers.get("cache-control")).toContain("no-store");
     const data = await response.json();
     expect(data.estimate).toMatchObject({ amountDueTodayCents: 3000, creditCents: 600, firstYearCents: 3600, renewsAtCents: 4800, percentOff: 25 });
-    expect(mocks.preview).toHaveBeenCalledWith(expect.objectContaining({ discounts: [{ coupon: "bf-25" }], subscription_details: expect.objectContaining({ items: [{ id: "si_1", price: "price_sa", quantity: 1 }], proration_behavior: "always_invoice" }) }));
+    // Flexible billing keeps the old monthly anchor unless it is reset: a full year needs "now".
+    expect(mocks.preview).toHaveBeenCalledWith(expect.objectContaining({ discounts: [{ coupon: "bf-25" }], subscription_details: { items: [{ id: "si_1", price: "price_sa", quantity: 1 }], billing_cycle_anchor: "now", proration_behavior: "always_invoice" } }));
     expect(mocks.update).not.toHaveBeenCalled();
+  });
+
+  it("refuses an annual line that only runs to the old monthly anchor (~11 months)", async () => {
+    mocks.preview.mockResolvedValue({ ...goodPreview, amount_due: 3101, lines: { data: [line(-400), line(3501, 355)], has_more: false } });
+    expect((await POST(request({ intent: "preview" }))).status).toBe(409);
   });
 
   it("uses the 2–3 bank tier for a three-bank monthly plan", async () => {
@@ -93,13 +105,14 @@ describe("annual sale switch", () => {
     const snapshot = await previewSnapshot();
     const response = await POST(request({ intent: "confirm", snapshot }));
     expect(response.status).toBe(200);
-    await expect(response.json()).resolves.toEqual({ status: "processing" });
+    await expect(response.json()).resolves.toEqual({ status: "processing", chargedCents: 3000 });
+    expect(mocks.update.mock.calls[0][1]).not.toHaveProperty("proration_date");
     expect(mocks.update).toHaveBeenCalledWith("sub_1", expect.objectContaining({
+      billing_cycle_anchor: "now",
       items: [{ id: "si_1", price: "price_sa", quantity: 1 }],
       discounts: [{ coupon: "bf-25" }],
       payment_behavior: "pending_if_incomplete",
       proration_behavior: "always_invoice",
-      proration_date: snapshot.prorationDate,
       metadata: expect.objectContaining({ billing_interval: "annual", price_id: "price_sa", annual_sale: "black-friday-2026", product_id: "bank_igcse" }),
     }), expect.objectContaining({ idempotencyKey: expect.stringMatching(/^pastpaperprep-annual-switch-user_1-/) }));
     expect(mocks.rpc).toHaveBeenCalledWith("release_billing_checkout", expect.objectContaining({ p_user_id: "user_1" }));
@@ -109,17 +122,79 @@ describe("annual sale switch", () => {
 
   it("reports a declined or 3DS payment as pending with Stripe's invoice page, monthly plan unchanged", async () => {
     const snapshot = await previewSnapshot();
-    mocks.retrieve.mockResolvedValue({ ...sub, latest_invoice: "in_pending", pending_update: pendingUpdate });
-    mocks.invoice.mockResolvedValue({ id: "in_pending", customer: "cus_1", hosted_invoice_url: "https://invoice.stripe.com/i/acct_1/test_1" });
+    mocks.retrieve.mockResolvedValue({ ...sub, latest_invoice: "in_switch", pending_update: pendingUpdate });
+    mocks.invoice.mockResolvedValue(switchInvoice({ status: "open", amount_paid: 0 }));
     const response = await POST(request({ intent: "confirm", snapshot }));
     await expect(response.json()).resolves.toEqual({ status: "pending", payUrl: "https://invoice.stripe.com/i/acct_1/test_1" });
+  });
+
+  it.each([
+    ["is above the amount shown", { amount_due: 3600 }],
+    ["belongs to another subscription", { parent: { subscription_details: { subscription: "sub_other" } } }],
+    ["is a regular renewal invoice", { billing_reason: "subscription_cycle" }],
+    ["predates this confirm", { created: NOW - 3600 }],
+  ])("offers no pay link when the pending invoice %s", async (_label, overrides) => {
+    const snapshot = await previewSnapshot();
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    mocks.retrieve.mockResolvedValue({ ...sub, latest_invoice: "in_switch", pending_update: pendingUpdate });
+    mocks.invoice.mockResolvedValue(switchInvoice({ status: "open", amount_paid: 0, ...overrides }));
+    await expect((await POST(request({ intent: "confirm", snapshot }))).json()).resolves.toEqual({ status: "pending" });
+  });
+
+  it("reports no amount when the switch invoice cannot be verified, rather than the estimate", async () => {
+    const snapshot = await previewSnapshot();
+    mocks.invoice.mockResolvedValue(switchInvoice({ customer: "cus_other" }));
+    await expect((await POST(request({ intent: "confirm", snapshot }))).json()).resolves.toEqual({ status: "processing" });
+  });
+
+  it("confirms when the fresh charge is lower than shown, and refuses one cent higher", async () => {
+    const snapshot = await previewSnapshot();
+    mocks.preview.mockResolvedValue({ ...goodPreview, amount_due: 2999, lines: { data: [line(-601), line(3600)], has_more: false } });
+    expect((await POST(request({ intent: "confirm", snapshot }))).status).toBe(200);
+    vi.clearAllMocks();
+    mocks.preview.mockResolvedValue({ ...goodPreview, amount_due: 3001, lines: { data: [line(-599), line(3600)], has_more: false } });
+    expect((await POST(request({ intent: "confirm", snapshot }))).status).toBe(409);
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+
+  it("refuses a quote whose bank changed (same price) before confirm", async () => {
+    const snapshot = await previewSnapshot();
+    expect(snapshot.productId).toBe("bank_igcse");
+    mocks.list.mockResolvedValue({ data: [{ ...sub, metadata: { ...sub.metadata, product_id: "bank_ib_hl" } }], has_more: false });
+    mocks.rpc.mockImplementation(async (name: string, args: { p_price_id?: string }) => {
+      if (name === "get_stripe_customer_id") return { data: "cus_1", error: null };
+      if (name === "get_checkout_price_catalog") return { data: [{ price_id: args.p_price_id, product_id: "bank_ib_hl", billing_interval: args.p_price_id === "price_sm" ? "monthly" : "annual", active: true, grandfathered: false }], error: null };
+      return { data: true, error: null };
+    });
+    expect((await POST(request({ intent: "confirm", snapshot }))).status).toBe(409);
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+
+  it("refuses a quote from an earlier monthly period", async () => {
+    const snapshot = await previewSnapshot();
+    mocks.list.mockResolvedValue({ data: [{ ...sub, items: { data: [{ ...sub.items.data[0], current_period_end: 1_902_600_000 }] } }], has_more: false });
+    expect((await POST(request({ intent: "confirm", snapshot }))).status).toBe(409);
+    expect(mocks.update).not.toHaveBeenCalled();
   });
 
   it("rejects a pending update that lost the coupon or the annual metadata", async () => {
     const snapshot = await previewSnapshot();
     vi.spyOn(console, "error").mockImplementation(() => undefined);
-    mocks.retrieve.mockResolvedValue({ ...sub, latest_invoice: "in_pending", pending_update: { ...pendingUpdate, discounts: [] } });
+    mocks.retrieve.mockResolvedValue({ ...sub, latest_invoice: "in_switch", pending_update: { ...pendingUpdate, discounts: [] } });
     expect((await POST(request({ intent: "confirm", snapshot }))).status).toBe(503);
+  });
+
+  it("accepts the flexible-mode shape: a full-year non-proration line at $48 with a $12 discount", async () => {
+    // Payload shape from a flexible billing-mode test clock, 10 days into a $6 month (credit $4).
+    const fullYear = { amount: 4800, currency: "usd", discount_amounts: [{ amount: 1200 }], period: { start: NOW, end: NOW + YEAR }, parent: { subscription_item_details: { proration: false, subscription_item: "si_1" } } };
+    mocks.preview.mockResolvedValue({ currency: "usd", amount_due: 3200, total: 3200, subtotal: 4400, total_taxes: [], lines: { data: [{ ...line(-400), discount_amounts: [{ amount: 0 }] }, fullYear], has_more: false } });
+    const data = await (await POST(request({ intent: "preview" }))).json();
+    expect(data.estimate).toMatchObject({ amountDueTodayCents: 3200, creditCents: 400, firstYearCents: 3600 });
+  });
+
+  it("refuses a credit line that is not a proration", async () => {
+    mocks.preview.mockResolvedValue({ ...goodPreview, lines: { data: [{ ...line(-600), parent: { subscription_item_details: { proration: false } } }, line(3600)], has_more: false } });
+    expect((await POST(request({ intent: "preview" }))).status).toBe(409);
   });
 
   it("accepts Stripe's gross line with discount_amounts as the same sale price", async () => {
@@ -132,6 +207,7 @@ describe("annual sale switch", () => {
     const snapshot = await previewSnapshot();
     mocks.preview.mockResolvedValue({ ...goodPreview, amount_due: 3100, lines: { data: [line(-500), line(3600)], has_more: false } });
     const response = await POST(request({ intent: "confirm", snapshot }));
+    // A higher charge than shown is never confirmed.
     expect(response.status).toBe(409);
     expect(mocks.update).not.toHaveBeenCalled();
     expect(mocks.rpc).toHaveBeenCalledWith("release_billing_checkout", expect.objectContaining({ p_user_id: "user_1" }));

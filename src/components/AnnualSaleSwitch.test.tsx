@@ -29,7 +29,7 @@ describe("AnnualSaleSwitch", () => {
 
   it("shows the real charge after a preview, then switches on confirm", async () => {
     const onUpdated = vi.fn();
-    fetchMock.mockImplementationOnce(() => reply({ estimate, snapshot })).mockImplementationOnce(() => reply({ status: "processing" }));
+    fetchMock.mockImplementationOnce(() => reply({ estimate, snapshot })).mockImplementationOnce(() => reply({ status: "processing", chargedCents: 3000 }));
     render(<AnnualSaleSwitch onUpdated={onUpdated} />);
 
     fireEvent.click(screen.getByRole("button", { name: "See my price" }));
@@ -60,6 +60,15 @@ describe("AnnualSaleSwitch", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Pay $30 and switch" }));
     expect(await screen.findByRole("status")).toHaveTextContent("Check Billing to finish paying.");
     expect(screen.queryByRole("link")).toBeNull();
+  });
+
+  it("points to Billing instead of quoting an amount when the charge is not verified", async () => {
+    const onUpdated = vi.fn();
+    fetchMock.mockImplementationOnce(() => reply({ estimate, snapshot })).mockImplementationOnce(() => reply({ status: "processing" }));
+    render(<AnnualSaleSwitch onUpdated={onUpdated} />);
+    fireEvent.click(screen.getByRole("button", { name: "See my price" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Pay $30 and switch" }));
+    await waitFor(() => expect(onUpdated).toHaveBeenCalledWith("You’re on annual now. Your receipt is in Billing. It renews at $48/yr."));
   });
 
   it("shows account credit in the breakdown", async () => {

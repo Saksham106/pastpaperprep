@@ -15,16 +15,24 @@ const headers = { "Cache-Control": "private, no-store, max-age=0", "Referrer-Pol
 const json = (body: unknown, status = 200) => NextResponse.json(body, { status, headers });
 class Conflict extends Error {}
 
-/** What the browser shows and sends back; confirm only proceeds if a fresh quote matches it exactly. */
+/**
+ * What the browser was shown and sends back. Confirm re-quotes and proceeds only if the plan it
+ * would change is the same one (subscription, item, product, banks, current period, prices, coupon)
+ * and today's charge is not above the amount shown.
+ */
 type Snapshot = {
-  prorationDate: number; amountDueTodayCents: number; creditCents: number; taxesCents: number; currency: string;
-  subscriptionId: string; itemId: string; currentPriceId: string; targetPriceId: string; quantity: number; couponId: string;
+  quotedAt: number; amountDueTodayCents: number; currency: string; firstYearCents: number;
+  subscriptionId: string; itemId: string; currentPriceId: string; currentPeriodEnd: number; productId: string; bankIds: string;
+  targetPriceId: string; quantity: number; couponId: string;
 };
+const BOUND_KEYS = ["currency", "firstYearCents", "subscriptionId", "itemId", "currentPriceId", "currentPeriodEnd", "productId", "bankIds", "targetPriceId", "quantity", "couponId"] as const;
 const snapshotOf = (quote: AnnualSwitchQuote): Snapshot => ({
-  prorationDate: quote.prorationDate, amountDueTodayCents: quote.amountDueTodayCents, creditCents: quote.creditCents, taxesCents: quote.taxesCents, currency: quote.currency,
-  subscriptionId: quote.subscription.id, itemId: quote.item.id, currentPriceId: quote.current.priceId, targetPriceId: quote.target.priceId, quantity: quote.target.quantity, couponId: quote.couponId,
+  quotedAt: quote.quotedAt, amountDueTodayCents: quote.amountDueTodayCents, currency: quote.currency, firstYearCents: quote.firstYearCents,
+  subscriptionId: quote.subscription.id, itemId: quote.item.id, currentPriceId: quote.current.priceId, currentPeriodEnd: quote.currentPeriodEnd,
+  productId: quote.current.productId, bankIds: (quote.current.selectedBankIds ?? []).join(","),
+  targetPriceId: quote.target.priceId, quantity: quote.target.quantity, couponId: quote.couponId,
 });
-const sameSnapshot = (a: Snapshot, b: Snapshot) => (Object.keys(a) as (keyof Snapshot)[]).every((key) => a[key] === b[key]);
+const stillQuoted = (fresh: Snapshot, shown: Snapshot) => BOUND_KEYS.every((key) => fresh[key] === shown[key]) && fresh.amountDueTodayCents <= shown.amountDueTodayCents;
 // readEditableCurrentPlan / resolveAccountPlanTarget refusals: the plan can't be switched here (409, not an outage).
 const EDITOR_ERRORS = [
   "Subscription is not editable", "Expected exactly one subscription item", "Subscription price is not currently editable", "Unsupported billing interval", "Bank is unavailable",
@@ -49,8 +57,9 @@ async function loadSubscription(stripe: Stripe, customerId: string, userId: stri
 function isSnapshot(value: unknown): value is Snapshot {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const v = value as Record<string, unknown>;
-  return ["prorationDate", "amountDueTodayCents", "creditCents", "taxesCents", "quantity"].every((key) => Number.isSafeInteger(v[key]))
-    && ["currency", "subscriptionId", "itemId", "currentPriceId", "targetPriceId", "couponId"].every((key) => typeof v[key] === "string" && (v[key] as string).length > 0 && (v[key] as string).length < 200);
+  return ["quotedAt", "amountDueTodayCents", "firstYearCents", "currentPeriodEnd", "quantity"].every((key) => Number.isSafeInteger(v[key]))
+    && ["currency", "subscriptionId", "itemId", "currentPriceId", "productId", "targetPriceId", "couponId"].every((key) => typeof v[key] === "string" && (v[key] as string).length > 0 && (v[key] as string).length < 200)
+    && typeof v.bankIds === "string" && v.bankIds.length < 400;
 }
 
 async function handlePOST(request: Request) {
@@ -66,7 +75,7 @@ async function handlePOST(request: Request) {
   if (body.intent === "confirm" && !isSnapshot(body.snapshot)) return json({ error: "Invalid quote snapshot" }, 400);
   const nowSeconds = Math.floor(Date.now() / 1000);
   const snap = body.intent === "confirm" ? body.snapshot as Snapshot : null;
-  if (snap && (snap.prorationDate > nowSeconds || nowSeconds - snap.prorationDate > 300)) return json({ error: "Quote has expired; preview again" }, 409);
+  if (snap && (snap.quotedAt > nowSeconds + 5 || nowSeconds - snap.quotedAt > 300)) return json({ error: "Quote has expired; preview again" }, 409);
 
   const admin = createAdminClient();
   const intentId = randomUUID();
@@ -88,14 +97,15 @@ async function handlePOST(request: Request) {
       });
     }
 
-    // Confirm: the same per-user lock as Checkout and plan changes, then a fresh quote at the quoted time.
+    // Confirm: the same per-user lock as Checkout and plan changes, then a fresh quote of the same plan.
     const { data: reserved, error: reserveError } = await admin.rpc("reserve_billing_checkout", { p_user_id: user.id, p_intent_id: intentId });
     if (reserveError) throw reserveError;
     if (reserved !== true) throw new Conflict("Another billing operation is in progress");
     held = true;
     const subscription = await loadSubscription(stripe, customerId, user.id);
-    const quote = await createAnnualSwitchQuote({ stripe, admin: admin as never, userId: user.id, customerId, subscription, config, now: Date.now(), prorationDate: snap.prorationDate });
-    if (!sameSnapshot(snapshotOf(quote), snap)) throw new Conflict("Quote changed; preview again");
+    const quote = await createAnnualSwitchQuote({ stripe, admin: admin as never, userId: user.id, customerId, subscription, config, now: Date.now() });
+    if (!stillQuoted(snapshotOf(quote), snap)) throw new Conflict("Quote changed; preview again");
+    const confirmStartedAt = Math.floor(Date.now() / 1000);
     const metadata: Record<string, string> = { ...subscription.metadata, billing_interval: "annual", price_id: quote.target.priceId, annual_sale: ANNUAL_SALE.id };
     providerAttempted = true;
     // pending_if_incomplete: the plan only becomes annual once this invoice is paid; a declined card
@@ -106,13 +116,31 @@ async function handlePOST(request: Request) {
       metadata,
       payment_behavior: "pending_if_incomplete",
       proration_behavior: "always_invoice",
-      proration_date: quote.prorationDate,
+      // A full year from today in flexible billing mode (see createAnnualSwitchQuote).
+      billing_cycle_anchor: "now",
     }, { idempotencyKey: `pastpaperprep-annual-switch-${user.id}-${intentId}`, timeout: 30000 });
     const result = await stripe.subscriptions.retrieve(subscription.id);
     const resultItem = result.items?.data?.length === 1 ? result.items.data[0] : null;
     const priceOf = (item: { price?: string | { id?: string } | null } | null | undefined) => typeof item?.price === "string" ? item.price : item?.price?.id;
     if (result.id !== subscription.id || (typeof result.customer === "string" ? result.customer : result.customer.id) !== customerId || result.metadata?.user_id !== user.id || result.status !== "active" || result.schedule || !resultItem || resultItem.id !== quote.item.id) {
       throw new Error("Subscription update readback mismatch");
+    }
+    // The invoice this update created: same customer and subscription, an off-cycle update invoice,
+    // in dollars, created now, and not above the amount the student was shown. Only a verified
+    // invoice is offered as a pay link or reported as a receipt.
+    const invoiceId = typeof result.latest_invoice === "string" ? result.latest_invoice : result.latest_invoice?.id;
+    let invoice: Stripe.Invoice | null = null;
+    if (invoiceId) {
+      try {
+        const candidate = await stripe.invoices.retrieve(invoiceId);
+        const parent = candidate.parent?.subscription_details?.subscription;
+        const invoiceSubscription = typeof parent === "string" ? parent : parent?.id;
+        if ((typeof candidate.customer === "string" ? candidate.customer : candidate.customer?.id) === customerId && invoiceSubscription === subscription.id
+          && candidate.billing_reason === "subscription_update" && candidate.currency === "usd" && candidate.created >= confirmStartedAt - 60) invoice = candidate;
+      } catch { /* Reported as unverified below. */ }
+    }
+    if (invoice && (invoice.amount_due > snap.amountDueTodayCents || invoice.total > snap.amountDueTodayCents + quote.accountCreditCents)) {
+      console.error("Annual sale switch invoice is above the quoted amount", { quoted: snap.amountDueTodayCents, due: invoice.amount_due });
     }
     let payUrl: string | null = null;
     if (result.pending_update) {
@@ -123,22 +151,22 @@ async function handlePOST(request: Request) {
         || pending.metadata?.billing_interval !== "annual" || pending.metadata?.price_id !== quote.target.priceId || pending.metadata?.annual_sale !== ANNUAL_SALE.id) {
         throw new Error("Pending subscription update mismatch");
       }
-      // Declined or waiting on 3D Secure: Stripe's own invoice page lets the student finish paying.
-      const invoiceId = typeof result.latest_invoice === "string" ? result.latest_invoice : result.latest_invoice?.id;
-      if (invoiceId) {
-        try {
-          const invoice = await stripe.invoices.retrieve(invoiceId);
-          const url = invoice.hosted_invoice_url;
-          if ((typeof invoice.customer === "string" ? invoice.customer : invoice.customer?.id) === customerId && typeof url === "string" && url.startsWith("https://invoice.stripe.com/")) payUrl = url;
-        } catch { /* The plan is unchanged either way; the student can pay from Billing. */ }
+      // Declined or waiting on 3D Secure: Stripe's own page for exactly this invoice, at most the shown amount.
+      const url = invoice?.hosted_invoice_url;
+      if (invoice && invoice.status === "open" && invoice.amount_due <= snap.amountDueTodayCents && typeof url === "string" && url.startsWith("https://invoice.stripe.com/")) payUrl = url;
+    } else {
+      const yearDays = (resultItem.current_period_end - resultItem.current_period_start) / 86_400;
+      if (priceOf(resultItem) !== quote.target.priceId || resultItem.quantity !== quote.target.quantity || result.metadata?.billing_interval !== "annual" || result.metadata?.price_id !== quote.target.priceId || result.metadata?.product_id !== quote.current.productId) {
+        throw new Error("Applied subscription update mismatch");
       }
-    } else if (priceOf(resultItem) !== quote.target.priceId || resultItem.quantity !== quote.target.quantity || result.metadata?.billing_interval !== "annual" || result.metadata?.price_id !== quote.target.priceId || result.metadata?.product_id !== quote.current.productId) {
-      throw new Error("Applied subscription update mismatch");
+      if (!(yearDays >= 364.9 && yearDays <= 366.1)) console.error("Annual sale switch period is not a full year", { days: yearDays });
     }
     const { data: released, error: releaseError } = await admin.rpc("release_billing_checkout", { p_user_id: user.id, p_intent_id: intentId });
     if (releaseError || released !== true) throw new Error("Billing reservation release failed");
     held = false;
-    return json(result.pending_update ? { status: "pending", ...(payUrl ? { payUrl } : {}) } : { status: "processing" });
+    if (result.pending_update) return json({ status: "pending", ...(payUrl ? { payUrl } : {}) });
+    // The receipt is the verified paid invoice, never the estimate.
+    return json({ status: "processing", ...(invoice && invoice.status === "paid" ? { chargedCents: invoice.amount_paid } : {}) });
   } catch (error) {
     if (held && !providerAttempted) {
       const { data: released, error: releaseError } = await admin.rpc("release_billing_checkout", { p_user_id: user.id, p_intent_id: intentId });

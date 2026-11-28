@@ -55,7 +55,11 @@ export function AnnualSaleSwitch({ disabled = false, onUpdated }: { disabled?: b
         setPending({ payUrl });
         return;
       }
-      onUpdated(`You’re on annual now: ${formatSaleCents(quote.estimate.amountDueTodayCents)} charged today. It renews at ${formatSaleCents(quote.estimate.renewsAtCents)}/yr.`);
+      // The server reports the verified paid amount; without it, point to the receipt instead of guessing.
+      const charged = typeof data.chargedCents === "number" && Number.isSafeInteger(data.chargedCents) ? data.chargedCents : null;
+      onUpdated(charged !== null
+        ? `You’re on annual now: ${formatSaleCents(charged)} charged today. It renews at ${formatSaleCents(quote.estimate.renewsAtCents)}/yr.`
+        : `You’re on annual now. Your receipt is in Billing. It renews at ${formatSaleCents(quote.estimate.renewsAtCents)}/yr.`);
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Couldn’t switch to annual. Nothing has changed."); }
     finally { setBusy(false); }
   }

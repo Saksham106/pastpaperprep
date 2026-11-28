@@ -16,7 +16,10 @@ export type AnnualSwitchQuote = {
   target: ReturnType<typeof resolveAccountPlanTarget>;
   couponId: string;
   percentOff: number;
-  prorationDate: number;
+  /** When the quote was made (seconds); confirm refuses quotes older than five minutes. */
+  quotedAt: number;
+  /** The monthly period the quote was made in; a renewal in between invalidates it. */
+  currentPeriodEnd: number;
   amountDueTodayCents: number;
   creditCents: number;
   taxesCents: number;
@@ -44,7 +47,6 @@ export async function createAnnualSwitchQuote(args: {
   subscription: Stripe.Subscription;
   config: StripeConfig;
   now: number;
-  prorationDate?: number;
   environment?: Record<string, string | undefined>;
 }): Promise<AnnualSwitchQuote> {
   const { stripe, admin, userId, customerId, subscription, config, now } = args;
@@ -91,16 +93,23 @@ export async function createAnnualSwitchQuote(args: {
   const firstYearCents = annualSaleCents(renewsAtCents, sale.percentOff);
 
   const item = subscription.items.data[0];
-  const prorationDate = args.prorationDate ?? Math.floor(now / 1000);
+  const quotedAt = Math.floor(now / 1000);
+  if (!Number.isSafeInteger(item.current_period_end)) throw new AnnualSwitchConflict("Subscription period is invalid");
   const preview = await stripe.invoices.createPreview({
     customer: customerId,
     subscription: subscription.id,
     discounts: [{ coupon: couponId }],
-    subscription_details: { items: [{ id: item.id, price: target.priceId, quantity: target.quantity }], proration_date: prorationDate, proration_behavior: "always_invoice" },
+    // Flexible billing mode keeps the old monthly anchor on an interval change unless it is reset:
+    // without this the "year" would end on the old cycle (~11 months, prorated). Stripe does not
+    // allow a fixed proration_date with an anchor reset, so confirm re-quotes and caps the amount.
+    subscription_details: { items: [{ id: item.id, price: target.priceId, quantity: target.quantity }], billing_cycle_anchor: "now", proration_behavior: "always_invoice" },
   });
   const lines = preview.lines?.data;
+  // Expected shape (verified on a flexible-mode test clock): credit lines for the unused month,
+  // marked as prorations, and one charge line for the new year (a fresh period, so not a proration).
   if (!Array.isArray(lines) || lines.length === 0 || preview.lines.has_more
-    || lines.some((line) => line.parent?.subscription_item_details?.proration !== true || line.currency !== "usd" || !Number.isSafeInteger(line.amount))) {
+    || lines.some((line) => line.currency !== "usd" || !Number.isSafeInteger(line.amount) || !line.parent?.subscription_item_details
+      || (line.amount <= 0 && line.parent.subscription_item_details.proration !== true))) {
     throw new AnnualSwitchConflict("Stripe returned an unsafe or unexpected estimate");
   }
   // Stripe has returned the discounted proration as the line amount; accept a gross amount with
@@ -112,13 +121,16 @@ export async function createAnnualSwitchQuote(args: {
   const amount = preview.amount_due;
   // The only positive line is the discounted first year; anything else means the coupon or the change
   // did not apply as advertised, so nothing is offered.
+  // ...and it covers a full year from now (365 or 366 days), not the rest of an old cycle.
+  const yearDays = charges.length === 1 && charges[0].period ? (charges[0].period.end - charges[0].period.start) / 86_400 : Number.NaN;
   if (preview.currency !== "usd" || !Number.isSafeInteger(amount) || !Number.isSafeInteger(taxesCents) || amount < 0
-    || charges.length !== 1 || net(charges[0]) !== firstYearCents || amount > firstYearCents + taxesCents) {
+    || charges.length !== 1 || net(charges[0]) !== firstYearCents || amount > firstYearCents + taxesCents
+    || !(yearDays >= 364.9 && yearDays <= 366.1)) {
     throw new AnnualSwitchConflict("Stripe estimate does not match the sale price");
   }
   const accountCreditCents = Math.max(0, firstYearCents - creditCents + taxesCents - amount);
   return {
-    subscription, item, current, target, couponId, percentOff: sale.percentOff, prorationDate,
+    subscription, item, current, target, couponId, percentOff: sale.percentOff, quotedAt, currentPeriodEnd: item.current_period_end,
     amountDueTodayCents: amount, creditCents, taxesCents, accountCreditCents, firstYearCents, renewsAtCents, currency: "usd",
   };
 }
