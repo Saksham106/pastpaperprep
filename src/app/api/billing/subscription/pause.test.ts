@@ -8,10 +8,12 @@ vi.mock("@/lib/supabase/server", () => ({ createClient: async () => ({ auth: { g
 vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ rpc: m.rpc }) }));
 vi.mock("node:crypto", async (importOriginal) => ({ ...(await importOriginal<typeof import("node:crypto")>()), randomUUID: () => "intent_1" }));
 vi.mock("@/lib/stripe-config", () => ({ isStripeBillingEnabled: () => true, getStripeConfig: () => ({ secretKey: "sk_test_fake" }) }));
-vi.mock("@/lib/stripe", () => ({ createStripeClient: () => ({ subscriptions: { list: m.listSubs, update: m.update, retrieve: m.retrieve }, checkout: { sessions: { list: m.listSessions } }, invoices: { list: (params: { status?: string }) => params.status === "paid" ? m.listPaid(params) : m.listInvoices(params), retrieve: m.retrieveInvoice } }) }));
+vi.mock("@/lib/stripe", () => ({ createStripeClient: () => ({ subscriptions: { list: m.listSubs, update: m.update, retrieve: m.retrieve }, checkout: { sessions: { list: m.listSessions } }, invoices: { list: (params: { status?: string }) => params.status === "paid" ? m.listPaid(params) : m.listInvoices(params), retrieve: m.retrieveInvoice },
+  invoicePayments: { list: async () => ({ data: [{ status: "paid", payment: { type: "payment_intent", payment_intent: "pi_r" } }] }) },
+  paymentIntents: { retrieve: async () => ({ status: "succeeded", latest_charge: { refunded: false, amount_refunded: 0, disputed: false } }) } }) }));
 // The flexible-mode charge has its own unit tests; the route's proof check (verifyCurrentPeriodPaid) stays real.
 vi.mock("@/lib/pause-resume-charge", async (importOriginal) => ({ ...(await importOriginal<typeof import("@/lib/pause-resume-charge")>()), chargeAndResumeFlexible: m.charge }));
-import { ResumePaymentDeclined, ResumeUnavailable } from "@/lib/pause-resume-charge";
+import { ResumePaymentDeclined, ResumeRefunded, ResumeUnavailable, ResumeUnresolved } from "@/lib/pause-resume-charge";
 const req = (body: unknown, origin = "https://app.test") => new Request("https://app.test/api/billing/subscription/pause", { method: "POST", headers: { origin, "content-type": "application/json" }, body: JSON.stringify(body) });
 const sub = () => ({ id: "sub_1", customer: "cus_1", status: "active", billing_mode: { type: "classic" }, collection_method: "charge_automatically", billing_cycle_anchor: Date.parse("2026-08-26T00:00:00Z") / 1000, metadata: { user_id: "user_1", product_id: "bank_igcse" } as Record<string, string>, pending_update: null, schedule: null, pause_collection: null as unknown, cancel_at: null, cancel_at_period_end: false, items: { data: [{ id: "si_1", quantity: 1, current_period_start: PERIOD_END - 30 * 86400, current_period_end: PERIOD_END, price: { id: "price_single_m", billing_scheme: "per_unit", unit_amount: 600, currency: "usd", recurring: { interval: "month", interval_count: 1 } } }] as Record<string, unknown>[] } });
 const pausedMeta = { pause_access_until: "2026-12-26T00:00:00.000Z", pause_resumes_at: "2027-01-26T00:00:00.000Z" };
@@ -101,9 +103,12 @@ describe("pause route", () => {
       const nowS = Date.parse("2027-01-05T10:00:00Z") / 1000;
       beforeEach(() => { m.subscription.billing_mode = { type: "flexible" }; m.charge.mockReset().mockResolvedValue({ invoiceId: "in_resume" }); });
       it("charges the full month on its own invoice, then grants access from that invoice's proof", async () => {
-        m.retrieve.mockImplementation(async () => ({ ...m.subscription, pause_collection: null, metadata: { ...m.subscription.metadata, pause_resume_invoice: "in_resume" },
+        // Jan 5 → Feb 5: exactly one billing month from the restart; the marker is written with the restart.
+        m.retrieve.mockImplementation(async () => ({ ...m.subscription, pause_collection: null,
+          metadata: { ...m.subscription.metadata, pause_resume_invoice: "in_resume", pause_resumes_at: new Date(nowS * 1000 - 60_000 + 86_400_000).toISOString() },
           items: { data: [{ ...m.subscription.items.data[0], current_period_start: nowS, current_period_end: nowS + 31 * 86400 }] } }));
-        m.retrieveInvoice.mockResolvedValue({ id: "in_resume", status: "paid", customer: "cus_1", amount_paid: 600, status_transitions: { paid_at: nowS - 5 }, metadata: { purpose: "pause_resume", subscription_id: "sub_1", expected_amount: "600" } });
+        m.retrieveInvoice.mockResolvedValue({ id: "in_resume", status: "paid", customer: "cus_1", currency: "usd", amount_paid: 600, status_transitions: { paid_at: nowS - 5 },
+          metadata: { purpose: "pause_resume", subscription_id: "sub_1", expected_amount: "600", currency: "usd", subscription_item: "si_1", price_id: "price_single_m", quantity: "1" } });
         const r = await POST(req({ intent: "resume_now" }));
         expect(r.status).toBe(200);
         expect(m.charge).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ id: "sub_1" }), expect.objectContaining({ amountCents: 600, currency: "usd", intentId: "intent_1" }));
@@ -126,6 +131,17 @@ describe("pause route", () => {
         (m.subscription as Record<string, unknown>).discounts = ["di_1"];
         expect((await POST(req({ intent: "resume_now" }))).status).toBe(409);
         expect(m.charge).not.toHaveBeenCalled(); expect(m.release).toHaveBeenCalled();
+      });
+      it("reports an unconfirmed payment as pending (no second charge on retry), releasing the lock", async () => {
+        m.charge.mockRejectedValue(new ResumeUnresolved("unconfirmed"));
+        const r = await POST(req({ intent: "resume_now" }));
+        expect(r.status).toBe(503); expect((await r.json()).error).toMatch(/won't be charged twice/);
+        expect(m.release).toHaveBeenCalled();
+      });
+      it("tells the student a failed resume was refunded", async () => {
+        m.charge.mockRejectedValue(new ResumeRefunded("refunded"));
+        const r = await POST(req({ intent: "resume_now" }));
+        expect(r.status).toBe(409); expect((await r.json()).error).toMatch(/refunded/);
       });
       it("sends plans without a saved card to email, releasing the lock", async () => {
         m.charge.mockRejectedValue(new ResumeUnavailable("no card"));

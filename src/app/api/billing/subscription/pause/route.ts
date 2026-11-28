@@ -6,7 +6,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { withFailureReporting } from "@/lib/route-failure-reporting";
 import { verifyCurrentPeriodPaid } from "@/lib/pause-period-payment";
-import { chargeAndResumeFlexible, ResumePaymentDeclined, ResumeUnavailable } from "@/lib/pause-resume-charge";
+import { chargeAndResumeFlexible, ResumePaymentDeclined, ResumeRefunded, ResumeUnavailable, ResumeUnresolved } from "@/lib/pause-resume-charge";
 import { recurringPriceSubtotal } from "@/lib/account-billing-view";
 import { isPauseMonths, pauseStateOf, pauseWindow, PAUSE_ACCESS_UNTIL_KEY, PAUSE_RESUME_MARGIN_MS, PAUSE_RESUMES_AT_KEY, type PauseMonths } from "@/lib/subscription-pause";
 import {
@@ -132,8 +132,19 @@ async function handlePOST(request: Request) {
       try {
         await chargeAndResumeFlexible(stripe, sub, { intentId, amountCents, currency: price.currency, nowMs: requestedAt });
       } catch (error) {
-        // A declined card voids the one-off invoice before anything else changes.
+        // A declined card voids the one-off invoice (confirmed) before anything else changes.
         if (error instanceof ResumePaymentDeclined) return declined();
+        // The subscription records the attempt, so the next request (or the webhook) settles it; no second charge.
+        if (error instanceof ResumeUnresolved) {
+          await releaseReservation(admin, user.id, intentId);
+          held = false;
+          return json({ error: "We're still confirming your payment. Check again in a minute; you won't be charged twice." }, 503);
+        }
+        if (error instanceof ResumeRefunded) {
+          await releaseReservation(admin, user.id, intentId);
+          held = false;
+          return json({ error: "We couldn't restart your plan, so your payment was refunded. Email hello@pastpaperprep.com and we'll sort it out." }, 409);
+        }
         if (error instanceof ResumeUnavailable) { providerAttempted = false; throw new Conflict("Resuming early isn't available for this plan yet. Email hello@pastpaperprep.com and we'll resume it for you."); }
         throw error;
       }
