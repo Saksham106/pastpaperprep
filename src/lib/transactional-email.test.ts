@@ -25,18 +25,20 @@ describe("sendTransactionalEmail", () => {
     expect(JSON.parse(init.body as string)).toMatchObject({ from: config.from, to: ["student@example.com"], subject: "Subject", reply_to: "hello@pastpaperprep.com" });
   });
 
-  it("retries rate limits, server errors and timeouts, never rejected sends", async () => {
+  it("calls 409, 429, 5xx and timeouts unknown (may have gone out), other 4xx a definite rejection", async () => {
     const status = (code: number) => vi.fn(async () => new Response("{}", { status: code })) as unknown as typeof fetch;
-    expect(await sendTransactionalEmail(message, config, status(429))).toEqual({ ok: false, retryable: true });
-    expect(await sendTransactionalEmail(message, config, status(502))).toEqual({ ok: false, retryable: true });
-    expect(await sendTransactionalEmail(message, config, status(422))).toEqual({ ok: false, retryable: false });
-    expect(await sendTransactionalEmail(message, config, vi.fn(async () => { throw new Error("timeout"); }) as unknown as typeof fetch)).toEqual({ ok: false, retryable: true });
+    expect(await sendTransactionalEmail(message, config, status(409))).toEqual({ ok: false, outcome: "unknown" });
+    expect(await sendTransactionalEmail(message, config, status(429))).toEqual({ ok: false, outcome: "unknown" });
+    expect(await sendTransactionalEmail(message, config, status(502))).toEqual({ ok: false, outcome: "unknown" });
+    expect(await sendTransactionalEmail(message, config, status(422))).toEqual({ ok: false, outcome: "rejected" });
+    expect(await sendTransactionalEmail(message, config, status(403))).toEqual({ ok: false, outcome: "rejected" });
+    expect(await sendTransactionalEmail(message, config, vi.fn(async () => { throw new Error("timeout"); }) as unknown as typeof fetch)).toEqual({ ok: false, outcome: "unknown" });
   });
 
   it("refuses header injection before calling the provider", async () => {
     const fetchImpl = vi.fn();
-    expect(await sendTransactionalEmail({ ...message, to: "a@b.com\r\nBcc: x@y.z" }, config, fetchImpl as unknown as typeof fetch)).toEqual({ ok: false, retryable: false });
-    expect(await sendTransactionalEmail({ ...message, subject: "Hi\nthere" }, config, fetchImpl as unknown as typeof fetch)).toEqual({ ok: false, retryable: false });
+    expect(await sendTransactionalEmail({ ...message, to: "a@b.com\r\nBcc: x@y.z" }, config, fetchImpl as unknown as typeof fetch)).toEqual({ ok: false, outcome: "rejected" });
+    expect(await sendTransactionalEmail({ ...message, subject: "Hi\nthere" }, config, fetchImpl as unknown as typeof fetch)).toEqual({ ok: false, outcome: "rejected" });
     expect(fetchImpl).not.toHaveBeenCalled();
   });
 });

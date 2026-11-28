@@ -5,6 +5,7 @@ import { withFailureReporting } from "@/lib/route-failure-reporting";
 import { findPaymentFailedNotice, hasLapsedSubscription, type SubscriptionLike } from "@/lib/payment-failed-notice";
 import { createStripeClient } from "@/lib/stripe";
 import { getStripeConfig, isStripeBillingEnabled } from "@/lib/stripe-config";
+import { hasOpenBilling } from "@/lib/subscription-lifecycle";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
@@ -76,6 +77,8 @@ async function handleGET(request: Request) {
       // Lifetime or complimentary All Access keeps the student studying: nothing is ending for them.
       const { data: entitlements, error: entitlementError } = await admin.from("entitlements").select("product_id,status,source,expires_at").eq("user_id", user.id);
       if (entitlementError || otherAccessOutlasts(entitlements ?? [], Date.parse(ending.endsAt) / 1000)) ending = null;
+      // Same guard as the undo: with an open Checkout or bill, "Keep my plan" would be refused, so don't offer it.
+      else if (await hasOpenBilling(stripe, customerId).catch(() => true)) ending = null;
     }
     return NextResponse.json({
       notice,

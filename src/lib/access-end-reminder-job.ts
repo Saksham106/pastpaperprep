@@ -2,7 +2,7 @@ import {
   buildReminderEmail, evaluateReminder, formatRenewalAmount, maskEmail, otherAccessOutlasts, otherSubscriptionOutlasts, planLabel, undoWouldWork,
   type EntitlementLike, type PlanEditable, type ReminderInterval, type ReminderSubscription,
 } from "@/lib/access-end-reminder";
-import type { EmailMessage, EmailResult } from "@/lib/transactional-email";
+import type { EmailMessage, EmailPayload, EmailResult } from "@/lib/transactional-email";
 
 /**
  * The daily "your access ends soon" run. All I/O is injected so the rules can be tested without
@@ -16,6 +16,8 @@ export type ReminderJobDeps = {
   /** Every `active` subscription with a scheduled cancellation, across all customers. */
   listCancellingSubscriptions(): Promise<ReminderSubscription[]>;
   listCustomerSubscriptions(customerId: string): Promise<ReminderSubscription[]>;
+  /** The subscription as Stripe has it right now, read just before claiming. */
+  retrieveSubscription(subscriptionId: string): Promise<ReminderSubscription>;
   /** An open Checkout session or invoice: the undo route refuses until it is resolved. */
   hasOpenBilling(customerId: string): Promise<boolean>;
   planEditable: PlanEditable;
@@ -25,14 +27,15 @@ export type ReminderJobDeps = {
   /** The renewal the student would pay if they keep their plan; null when Stripe can't say. */
   previewRenewal(customerId: string, subscriptionId: string): Promise<{ cents: number; currency: string } | null>;
   alreadyReminded(subscriptionId: string, endsAt: string): Promise<boolean>;
-  claim(subscriptionId: string, endsAt: string, userId: string): Promise<boolean>;
+  /** The payload to send now (the frozen original on a retry), or null when this run must not send. */
+  claim(subscriptionId: string, endsAt: string, userId: string, payload: EmailPayload): Promise<EmailPayload | null>;
   finish(subscriptionId: string, endsAt: string, status: "sent" | "failed"): Promise<void>;
   send(message: EmailMessage): Promise<EmailResult>;
 };
 
 export type ReminderOutcome =
-  | "would_send" | "sent" | "send_failed" | "send_retry_later"
-  | "already_reminded" | "owner_mismatch" | "other_access" | "undo_unavailable" | "no_confirmed_email" | "lookup_failed";
+  | "would_send" | "sent" | "send_failed" | "send_outcome_unknown" | "recipient_changed"
+  | "already_reminded" | "no_longer_due" | "owner_mismatch" | "other_access" | "undo_unavailable" | "no_confirmed_email" | "lookup_failed";
 
 export type ReminderRow = {
   outcome: ReminderOutcome;
@@ -63,6 +66,13 @@ function customerIdOf(value: unknown): string | null {
   return null;
 }
 
+/** The fresh record still says this plan ends at the same moment, inside its window, for this owner. */
+function stillDue(fresh: ReminderSubscription | undefined, expected: { subscriptionId: string; endsAt: number; customerId: string; userId: string }, nowSeconds: number) {
+  if (!fresh || fresh.id !== expected.subscriptionId || customerIdOf(fresh.customer) !== expected.customerId || fresh.metadata?.user_id !== expected.userId) return false;
+  const evaluation = evaluateReminder(fresh, nowSeconds);
+  return evaluation.due && evaluation.endsAt === expected.endsAt;
+}
+
 export async function runAccessEndReminders(deps: ReminderJobDeps, options: { nowSeconds: number; dryRun: boolean; siteUrl: string }): Promise<ReminderRunResult> {
   const { nowSeconds, dryRun, siteUrl } = options;
   const subscriptions = await deps.listCancellingSubscriptions();
@@ -91,6 +101,9 @@ export async function runAccessEndReminders(deps: ReminderJobDeps, options: { no
         deps.listCustomerSubscriptions(customerId), deps.entitlementsFor(userId), deps.emailFor(userId),
       ]);
       if (customerSubscriptions.some((other) => customerIdOf(other.customer) !== customerId || (other.metadata?.user_id !== undefined && other.metadata.user_id !== userId))) { row.outcome = "owner_mismatch"; continue; }
+      // The scan may be minutes old: judge everything below from this customer's fresh records.
+      const expected = { subscriptionId: subscription.id, endsAt: evaluation.endsAt, customerId, userId };
+      if (!stillDue(customerSubscriptions.find((other) => other.id === subscription.id), expected, nowSeconds)) { row.outcome = "no_longer_due"; continue; }
       if (otherSubscriptionOutlasts(customerSubscriptions, subscription.id, evaluation.endsAt) || otherAccessOutlasts(entitlements, evaluation.endsAt)) { row.outcome = "other_access"; continue; }
       // Only remind students whose "Keep my plan" works: legacy prices, extra subscriptions or an open bill would land on an error.
       if (!undoWouldWork(customerSubscriptions, subscription.id, { customerId, userId }, deps.planEditable) || await deps.hasOpenBilling(customerId)) { row.outcome = "undo_unavailable"; continue; }
@@ -103,16 +116,23 @@ export async function runAccessEndReminders(deps: ReminderJobDeps, options: { no
       row.renewal = preview ? formatRenewalAmount(preview.cents, preview.currency, evaluation.interval) : null;
       if (dryRun) { row.outcome = "would_send"; continue; }
 
-      if (!await deps.claim(subscription.id, endsAt, userId)) { row.outcome = "already_reminded"; continue; }
-      const email = buildReminderEmail({ plan: evaluation.plan, endsAt: evaluation.endsAt, renewal: row.renewal, siteUrl });
-      const result = await deps.send({ to: account.email, ...email, idempotencyKey: `access-end-reminder/${subscription.id}/${evaluation.endsAt}` });
+      // Last look at the exact subscription before claiming: renewal may have been turned back on.
+      if (!stillDue(await deps.retrieveSubscription(subscription.id), expected, nowSeconds)) { row.outcome = "no_longer_due"; continue; }
+      const rendered: EmailPayload = { to: account.email, ...buildReminderEmail({ plan: evaluation.plan, endsAt: evaluation.endsAt, renewal: row.renewal, siteUrl }) };
+      const payload = await deps.claim(subscription.id, endsAt, userId, rendered);
+      if (!payload) { row.outcome = "already_reminded"; continue; }
+      // A retry resends the frozen original byte-for-byte (same key, same body). If the address has
+      // changed since, the first attempt may already have reached the old one: leave it for a person.
+      if (payload.to !== account.email) { row.outcome = "recipient_changed"; continue; }
+      const result = await deps.send({ ...payload, idempotencyKey: `access-end-reminder/${subscription.id}/${evaluation.endsAt}` });
       if (result.ok) {
         row.outcome = "sent";
-        // Sent is sent: a failed bookkeeping write leaves the claim, and any retry reuses the idempotency key.
+        // Sent is sent: a failed bookkeeping write leaves the claim, and any retry reuses the key and payload.
         await deps.finish(subscription.id, endsAt, "sent").catch(() => undefined);
-      } else if (result.retryable) {
-        // The claim stays: the next run retries once with the same idempotency key.
-        row.outcome = "send_retry_later";
+      } else if (result.outcome === "unknown") {
+        // It may have gone out. The claim stays; a later run may resend the same payload under the same
+        // key while Resend still deduplicates, after which it waits for manual reconciliation.
+        row.outcome = "send_outcome_unknown";
       } else {
         await deps.finish(subscription.id, endsAt, "failed");
         row.outcome = "send_failed";

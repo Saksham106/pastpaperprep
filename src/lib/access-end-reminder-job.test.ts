@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import type { ReminderSubscription } from "@/lib/access-end-reminder";
 import { MAX_REMINDERS_PER_RUN, runAccessEndReminders, type ReminderJobDeps } from "@/lib/access-end-reminder-job";
+import type { EmailPayload } from "@/lib/transactional-email";
 
 const NOW = 1_800_000_000;
 const DAY = 86_400;
@@ -16,28 +17,40 @@ function sub(overrides: Partial<ReminderSubscription> & { periodEnd?: number } =
   };
 }
 
+/** A claim store like the SQL: first claim stores the payload; `stale` hands the frozen one back once. */
+function claimStore() {
+  const rows = new Map<string, { payload: EmailPayload; stale: boolean }>();
+  return {
+    rows,
+    expire(id: string, endsAt: string) { const row = rows.get(`${id}|${endsAt}`); if (row) row.stale = true; },
+    claim: vi.fn(async (id: string, endsAt: string, _user: string, payload: EmailPayload) => {
+      const key = `${id}|${endsAt}`;
+      const row = rows.get(key);
+      if (!row) { rows.set(key, { payload, stale: false }); return payload; }
+      if (row.stale) { row.stale = false; return row.payload; }
+      return null;
+    }),
+  };
+}
+
 function deps(overrides: Partial<ReminderJobDeps> = {}, subscriptions = [sub()]) {
-  const claimed = new Set<string>();
+  const store = claimStore();
   const base: ReminderJobDeps = {
     listCancellingSubscriptions: vi.fn(async () => subscriptions),
     listCustomerSubscriptions: vi.fn(async () => subscriptions),
+    retrieveSubscription: vi.fn(async (id: string) => subscriptions.find((candidate) => candidate.id === id)!),
     hasOpenBilling: vi.fn(async () => false),
     planEditable: () => true,
     customerIdFor: vi.fn(async () => "cus_1"),
     entitlementsFor: vi.fn(async () => []),
     emailFor: vi.fn(async () => ({ email: "student@example.com", confirmed: true })),
     previewRenewal: vi.fn(async () => ({ cents: 600, currency: "usd" })),
-    alreadyReminded: vi.fn(async (id: string, endsAt: string) => claimed.has(`${id}|${endsAt}`)),
-    claim: vi.fn(async (id: string, endsAt: string) => {
-      const key = `${id}|${endsAt}`;
-      if (claimed.has(key)) return false;
-      claimed.add(key);
-      return true;
-    }),
+    alreadyReminded: vi.fn(async (id: string, endsAt: string) => store.rows.has(`${id}|${endsAt}`)),
+    claim: store.claim,
     finish: vi.fn(async () => undefined),
     send: vi.fn(async () => ({ ok: true as const })),
   };
-  return { ...base, ...overrides };
+  return Object.assign({ ...base, ...overrides }, { store });
 }
 
 const run = (d: ReminderJobDeps, dryRun = false) => runAccessEndReminders(d, { nowSeconds: NOW, dryRun, siteUrl: SITE });
@@ -66,18 +79,50 @@ describe("runAccessEndReminders", () => {
     expect(d.finish).toHaveBeenCalledWith("sub_ending00001", new Date((NOW + 2 * DAY) * 1000).toISOString(), "sent");
   });
 
-  it("a real run lets the claim decide, so a timed-out send is retried by a later run", async () => {
+  it("retries an unknown outcome with the frozen payload and key, even if the price preview changed", async () => {
     let attempts = 0;
+    let cents = 600;
     const d = deps({
-      alreadyReminded: vi.fn(async () => true),
-      claim: vi.fn(async () => true), // the database hands back a stale claim
-      send: vi.fn(async () => (++attempts === 1 ? { ok: false as const, retryable: true } : { ok: true as const })),
+      previewRenewal: vi.fn(async () => ({ cents, currency: "usd" })),
+      send: vi.fn(async () => (++attempts === 1 ? { ok: false as const, outcome: "unknown" as const } : { ok: true as const })),
     });
-    expect((await run(d)).counts).toEqual({ send_retry_later: 1 });
+    expect((await run(d)).counts).toEqual({ send_outcome_unknown: 1 });
+    expect(d.finish).not.toHaveBeenCalled();
+    d.store.expire("sub_ending00001", new Date((NOW + 2 * DAY) * 1000).toISOString());
+    cents = 1200;
     expect((await run(d)).counts).toEqual({ sent: 1 });
     expect(d.alreadyReminded).not.toHaveBeenCalled();
-    const keys = (d.send as ReturnType<typeof vi.fn>).mock.calls.map(([message]) => message.idempotencyKey);
-    expect(new Set(keys).size).toBe(1);
+    const [first, second] = (d.send as ReturnType<typeof vi.fn>).mock.calls.map(([message]) => message);
+    expect(second).toEqual(first);
+    expect(second.text).toContain("$6.00/month");
+  });
+
+  it("never sends to a plan whose renewal was turned back on, whatever the scan said", async () => {
+    const renewed = sub({ cancel_at_period_end: false, cancel_at: null });
+    const fromCustomerList = deps({ listCustomerSubscriptions: vi.fn(async () => [renewed]) });
+    expect((await run(fromCustomerList)).counts).toEqual({ no_longer_due: 1 });
+    const atTheLastMoment = deps({ retrieveSubscription: vi.fn(async () => renewed) });
+    expect((await run(atTheLastMoment)).counts).toEqual({ no_longer_due: 1 });
+    const movedEnd = deps({ retrieveSubscription: vi.fn(async () => sub({ periodEnd: NOW + DAY })) });
+    expect((await run(movedEnd)).counts).toEqual({ no_longer_due: 1 });
+    for (const d of [fromCustomerList, atTheLastMoment, movedEnd]) {
+      expect(d.claim).not.toHaveBeenCalled();
+      expect(d.send).not.toHaveBeenCalled();
+    }
+  });
+
+  it("leaves a retry for a person when the address changed since the first attempt", async () => {
+    let email = "student@example.com";
+    const d = deps({
+      emailFor: vi.fn(async () => ({ email, confirmed: true })),
+      send: vi.fn(async () => ({ ok: false as const, outcome: "unknown" as const })),
+    });
+    await run(d);
+    d.store.expire("sub_ending00001", new Date((NOW + 2 * DAY) * 1000).toISOString());
+    email = "new@example.com";
+    expect((await run(d)).counts).toEqual({ recipient_changed: 1 });
+    expect(d.send).toHaveBeenCalledTimes(1);
+    expect(d.finish).not.toHaveBeenCalled();
   });
 
   it("only reminds students whose Keep my plan link works", async () => {
@@ -88,17 +133,17 @@ describe("runAccessEndReminders", () => {
   });
 
   it("a lost claim race never sends", async () => {
-    const d = deps({ alreadyReminded: vi.fn(async () => false), claim: vi.fn(async () => false) });
+    const d = deps({ alreadyReminded: vi.fn(async () => false), claim: vi.fn(async () => null) });
     expect((await run(d)).counts).toEqual({ already_reminded: 1 });
     expect(d.send).not.toHaveBeenCalled();
   });
 
-  it("keeps the claim for a retryable failure and closes it for a permanent one", async () => {
-    const retry = deps({ send: vi.fn(async () => ({ ok: false as const, retryable: true })) });
-    expect((await run(retry)).counts).toEqual({ send_retry_later: 1 });
-    expect(retry.finish).not.toHaveBeenCalled();
+  it("keeps the claim for an unknown outcome and closes it only for a definite rejection", async () => {
+    const unknown = deps({ send: vi.fn(async () => ({ ok: false as const, outcome: "unknown" as const })) });
+    expect((await run(unknown)).counts).toEqual({ send_outcome_unknown: 1 });
+    expect(unknown.finish).not.toHaveBeenCalled();
 
-    const permanent = deps({ send: vi.fn(async () => ({ ok: false as const, retryable: false })) });
+    const permanent = deps({ send: vi.fn(async () => ({ ok: false as const, outcome: "rejected" as const })) });
     expect((await run(permanent)).counts).toEqual({ send_failed: 1 });
     expect(permanent.finish).toHaveBeenCalledWith("sub_ending00001", expect.any(String), "failed");
   });

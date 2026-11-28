@@ -5,6 +5,7 @@ import { planEditableWith, reminderMode, type ReminderSubscription } from "@/lib
 import { runAccessEndReminders, type ReminderJobDeps } from "@/lib/access-end-reminder-job";
 import { createStripeClient } from "@/lib/stripe";
 import { getStripeConfig, isStripeBillingEnabled, type StripeConfig } from "@/lib/stripe-config";
+import { hasOpenBilling } from "@/lib/subscription-lifecycle";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendTransactionalEmail, transactionalEmailConfig } from "@/lib/transactional-email";
 
@@ -28,12 +29,9 @@ function authorized(request: Request) {
 function liveDeps(stripe: Stripe, admin: ReturnType<typeof createAdminClient>, emailConfig: ReturnType<typeof transactionalEmailConfig>, config: StripeConfig): ReminderJobDeps {
   return {
     planEditable: planEditableWith(config),
-    async hasOpenBilling(customerId) {
-      const [sessions, invoices] = await Promise.all([
-        stripe.checkout.sessions.list({ customer: customerId, status: "open", limit: 1 }),
-        stripe.invoices.list({ customer: customerId, status: "open", limit: 1 }),
-      ]);
-      return sessions.data.length > 0 || invoices.data.length > 0;
+    hasOpenBilling: (customerId) => hasOpenBilling(stripe, customerId),
+    async retrieveSubscription(subscriptionId) {
+      return await stripe.subscriptions.retrieve(subscriptionId) as unknown as ReminderSubscription;
     },
     async listCancellingSubscriptions() {
       const found: ReminderSubscription[] = [];
@@ -80,17 +78,20 @@ function liveDeps(stripe: Stripe, admin: ReturnType<typeof createAdminClient>, e
       if (error) throw error;
       return data !== null;
     },
-    async claim(subscriptionId, endsAt, userId) {
-      const { data, error } = await admin.rpc("claim_subscription_end_reminder", { p_subscription_id: subscriptionId, p_ends_at: endsAt, p_user_id: userId });
+    async claim(subscriptionId, endsAt, userId, payload) {
+      const { data, error } = await admin.rpc("claim_subscription_end_reminder", { p_subscription_id: subscriptionId, p_ends_at: endsAt, p_user_id: userId, p_payload: payload });
       if (error) throw error;
-      return data === true;
+      if (data === null || data === undefined) return null;
+      const stored = data as Record<string, unknown>;
+      if (typeof stored.to !== "string" || typeof stored.subject !== "string" || typeof stored.text !== "string" || typeof stored.html !== "string") throw new Error("Stored reminder payload is malformed");
+      return { to: stored.to, subject: stored.subject, text: stored.text, html: stored.html };
     },
     async finish(subscriptionId, endsAt, status) {
       const { error } = await admin.rpc("finish_subscription_end_reminder", { p_subscription_id: subscriptionId, p_ends_at: endsAt, p_status: status });
       if (error) throw error;
     },
     async send(message) {
-      if (!emailConfig) return { ok: false, retryable: false };
+      if (!emailConfig) return { ok: false, outcome: "rejected" };
       return sendTransactionalEmail(message, emailConfig);
     },
   };

@@ -1,10 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 const getUser = vi.fn(); const adminRpc = vi.fn(); const subscriptionsList = vi.fn(); const invoicesRetrieve = vi.fn(); const entitlementsEq = vi.fn();
+const sessionsList = vi.fn(); const invoicesList = vi.fn();
 let billingEnabled = true;
 vi.mock("@/lib/supabase/server", () => ({ createClient: vi.fn(async () => ({ auth: { getUser } })) }));
 vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: vi.fn(() => ({ rpc: adminRpc, from: () => ({ select: () => ({ eq: entitlementsEq }) }) })) }));
-vi.mock("@/lib/stripe", () => ({ createStripeClient: vi.fn(() => ({ subscriptions: { list: subscriptionsList }, invoices: { retrieve: invoicesRetrieve } })) }));
+vi.mock("@/lib/stripe", () => ({ createStripeClient: vi.fn(() => ({ subscriptions: { list: subscriptionsList }, invoices: { retrieve: invoicesRetrieve, list: invoicesList }, checkout: { sessions: { list: sessionsList } } })) }));
 // Current-price checks are covered by account-plan-target's own tests; here a legacy product stands in for "not editable".
 vi.mock("@/lib/account-plan-target", () => ({ readEditableCurrentPlan: (sub: { metadata?: { product_id?: string } }) => { if (sub.metadata?.product_id === "bundle_igcse") throw new Error("legacy"); return {}; } }));
 vi.mock("@/lib/stripe-config", () => ({ isStripeBillingEnabled: () => billingEnabled, getStripeConfig: () => ({ secretKey: "«redacted:sk_test_…»" }) }));
@@ -147,7 +148,20 @@ describe("GET /api/billing/payment-notice: plan ending", () => {
     vi.stubEnv("ACCESS_END_REMINDER_MODE", "send");
     vi.stubEnv("STRIPE_PLAN_EDITOR_ENABLED", "true");
     entitlementsEq.mockResolvedValue({ data: [], error: null });
+    sessionsList.mockResolvedValue({ data: [], has_more: false });
+    invoicesList.mockResolvedValue({ data: [], has_more: false });
     signedInWithCustomer();
+  });
+
+  it("doesn't offer Keep my plan while an open Checkout or bill would make the undo refuse", async () => {
+    subscriptionsList.mockResolvedValue({ data: [ending], has_more: false });
+    sessionsList.mockResolvedValueOnce({ data: [{ id: "cs_open" }], has_more: false });
+    expect((await (await GET(request())).json()).ending).toBeNull();
+    invoicesList.mockResolvedValueOnce({ data: [{ id: "in_open", customer: "cus_a", status: "open" }], has_more: false });
+    expect((await (await GET(request())).json()).ending).toBeNull();
+    sessionsList.mockRejectedValueOnce(new Error("stripe down"));
+    expect((await (await GET(request())).json()).ending).toBeNull();
+    expect((await (await GET(request())).json()).ending).not.toBeNull();
   });
 
   it("says when a cancelled plan ends, inside the reminder window", async () => {

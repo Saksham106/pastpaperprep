@@ -25,6 +25,7 @@ No discount, no pause, no guilt. Owner decision, 2026-11-27.
 - Students who keep access another way: Lifetime, complimentary All Access (`source = manual`), or another plan that renews or ends later.
 - Accounts without a confirmed email, or whose Stripe owner doesn't match the customer mapping.
 - Anyone already reminded for that (subscription, end date).
+- Plans whose renewal was turned back on, or whose end date moved, since the scan (`no_longer_due`). Every decision uses the customer's fresh subscription list, and the exact subscription is retrieved again right before claiming.
 
 Targeting uses billing state only. `/privacy` promises that study activity is never used to contact anyone.
 
@@ -41,15 +42,36 @@ This is a service message about the student's own subscription with no offer, so
   - `send`: emails, and the strip shows.
 - `?dry_run=1` always lists without writing or sending, whatever the mode.
 - Sending also needs `STRIPE_PLAN_EDITOR_ENABLED=true` (the undo lives behind it), `RESEND_API_KEY` and `ACCESS_END_REMINDER_FROM` (a `@pastpaperprep.com` sender). Without them, the run refuses.
+- The on-site strip uses the same open-billing guard as the undo (`hasOpenBilling` in `src/lib/subscription-lifecycle.ts`). With an open Checkout session or invoice, or if that check fails, it doesn't offer Keep my plan.
 - Idempotency: `subscription_end_reminders` has primary key (subscription_id, ends_at).
   - `claim_subscription_end_reminder` takes the row before sending. `finish_…` marks it sent or failed.
-  - A timed-out send, a 429 or a 5xx keeps its claim. The next run, 6 to 18 hours later, retries once with the same Resend `Idempotency-Key`, inside Resend's 24-hour dedupe. A claim is only retried after 30 minutes.
+  - The claim stores the exact provider payload (`to`, `subject`, `text`, `html`). A retry resends that frozen payload under the same `Idempotency-Key`, never a re-rendered one, so a changed price preview can't turn a delivered email into a 409.
+  - Outcomes:
+    - `sent`: Resend accepted it.
+    - `send_failed`: a definite 4xx rejection; nothing was sent.
+    - `send_outcome_unknown`: a timeout, network error, 409, 429 or 5xx; it may have gone out. The claim stays.
+  - An unknown outcome is retried once by a later run (6 to 18 hours later, since the job runs twice a day), only between 30 minutes and 20 hours after the first claim. That keeps every retry inside Resend's 24-hour dedupe window. After that the row stays `claimed` for manual reconciliation.
+  - `recipient_changed`: on a retry, the account's email no longer matches the frozen `to`. The row is left `claimed` for a person to check.
+  - Changing `ACCESS_END_REMINDER_FROM` between an attempt and its retry also changes the payload Resend sees. The retry then gets a 409 (outcome unknown) and is left for reconciliation.
 - Safety cap: more than 50 reminders due in one run aborts it.
+- Reconciliation: rows still `claimed` more than 20 hours after `first_claimed_at` had an unknown outcome. Look up the message in Resend's dashboard by recipient and time, then set `status` to `sent` or `failed` with a reviewed SQL file (`supabase db query --linked -f …`, owner approval).
 - Measuring: rows in `subscription_end_reminders` are the sends. `cancel_undone` with `source` = `reminder` / `notice` counts the saves.
 
 ## Launch (each step needs owner approval)
 
-1. Apply `supabase/migrations/20261128000000_subscription_end_reminders.sql` to production (`supabase db query --linked -f …`). Then read back the grants: service_role can only select and execute the two functions.
+1. Apply `supabase/migrations/20261128100000_subscription_end_reminders.sql` to production and record it in migration history, so it is tracked like the others. From a checkout that contains the file, linked to production:
+   ```bash
+   supabase db query --linked -f supabase/migrations/20261128100000_subscription_end_reminders.sql
+   ```
+   ```bash
+   supabase migration repair --status applied 20261128100000 --linked
+   ```
+   Then read back:
+   - `supabase_migrations.schema_migrations` has `20261128100000 subscription_end_reminders`
+   - the table exists with RLS on
+   - grants: service_role can only `select` the table and `execute` the two functions; anon and authenticated have nothing
+   
+   The version is unique: CBSE (#547) uses `20261128000000`.
 2. In Resend, create a send-only API key restricted to `pastpaperprep.com`.
 3. Add these Vercel production env vars:
    - `CRON_SECRET` (random, 32+ characters)
