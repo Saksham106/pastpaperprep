@@ -9,7 +9,7 @@ import { MarketingHome } from "@/components/MarketingHome";
 import { SiteFooter } from "@/components/SiteFooter";
 import { freeQuestionYears, questionYear } from "@/lib/access";
 import { isCbseBank, isIGCSEReleaseBank } from "@/lib/banks";
-import { BANK_CATALOG, getCatalogBank, getCatalogBanksForDisplay, getCatalogBillingBanks, getCatalogRuntimeBanks } from "@/lib/catalog";
+import { BANK_CATALOG, getCatalogBank, getCatalogBanksForDisplay, getCatalogBillingBanks, getCatalogRuntimeBanks, isCatalogBankBillable, isCatalogBankEnabled } from "@/lib/catalog";
 import { CBSE_BANKS, CBSE_SUBTOPICS, CBSE_TOPICS, cbseChapterOrder } from "@/lib/cbse";
 import { defaultRouteSelection, deriveCourseRoute, matchesCourseRoute, parseRouteSelection, resolveCourseRoute, routeConfigFor } from "@/lib/course-route";
 import { HELD_BANKS } from "@/lib/held-banks.mjs";
@@ -31,10 +31,11 @@ import { getBillingBanks } from "@/lib/banks";
 vi.mock("@/components/SmartSearch", () => ({ SmartSearch: () => null }));
 
 const ROOT = process.cwd();
-/** The dev-only held-bank preview, the only way a CBSE bank is displayed before launch. */
+/** The dev-only held-bank preview: it shows held banks only, and none is held now. */
 const PREVIEW = { NODE_ENV: "development", PASTPAPERPREP_PREVIEW_PENDING_BANKS: "true" };
-const previewEnv = () => { vi.stubEnv("NODE_ENV", "development"); vi.stubEnv("PASTPAPERPREP_PREVIEW_PENDING_BANKS", "true"); };
-const PRODUCTION = { NODE_ENV: "production", PASTPAPERPREP_ENABLE_IGCSE_RELEASE_BANKS: "true", PASTPAPERPREP_IGCSE_RELEASE_ASSETS_VERIFIED: "true", PASTPAPERPREP_PREVIEW_PENDING_BANKS: "true" };
+/** Production: the shared release gate that serves every private-storage bank, CBSE included since its launch. */
+const PRODUCTION = { NODE_ENV: "production", PASTPAPERPREP_ENABLE_IGCSE_RELEASE_BANKS: "true", PASTPAPERPREP_IGCSE_RELEASE_ASSETS_VERIFIED: "true" };
+const liveEnv = () => { vi.stubEnv("PASTPAPERPREP_ENABLE_IGCSE_RELEASE_BANKS", "true"); vi.stubEnv("PASTPAPERPREP_IGCSE_RELEASE_ASSETS_VERIFIED", "true"); };
 const PRODUCTS = CBSE_BANKS.map((slug) => `bank_${slug.replaceAll("-", "_")}`);
 
 describe("CBSE board registration", () => {
@@ -45,30 +46,29 @@ describe("CBSE board registration", () => {
     expect(qualifiedBankTitle(getCatalogBank("cbse-10-maths")!)).toBe("CBSE Class 10 Mathematics");
   });
 
-  it("registers six held banks with their own products", () => {
+  it("registers six live banks with their own products", () => {
     const cbse = BANK_CATALOG.filter((bank) => bank.qualification === "CBSE");
     expect(cbse.map((bank) => bank.slug)).toEqual([...CBSE_BANKS]);
     expect(cbse.map((bank) => bank.productId)).toEqual(PRODUCTS);
     for (const bank of cbse) {
-      expect(bank.pendingStorage).toBe(true);
+      expect("pendingStorage" in bank).toBe(false);
       expect(bank.bundleProductId).toBeUndefined();
-      expect(HELD_BANKS).toContain(bank.slug);
+      expect(HELD_BANKS).not.toContain(bank.slug);
       expect(isCbseBank(bank.slug)).toBe(true);
-      // The private release lane is joined with each bank's runtime pins, not before.
-      expect(isIGCSEReleaseBank(bank.slug)).toBe(["cbse-12-chemistry", "cbse-10-science", "cbse-12-physics", "cbse-12-biology", "cbse-10-maths", "cbse-12-maths"].includes(bank.slug));
+      expect(isIGCSEReleaseBank(bank.slug)).toBe(true);
     }
   });
 
-  it("stays hidden in production builds, even with every gate and the preview flag on", () => {
-    expect(getCatalogBanksForDisplay(PRODUCTION).some((bank) => bank.qualification === "CBSE")).toBe(false);
-    expect(getCatalogBillingBanks(PRODUCTION).some((bank) => bank.qualification === "CBSE")).toBe(false);
+  it("is served and sold under the shared release gate, in subject order, and hidden without it", () => {
+    const order = ["cbse-10-maths", "cbse-12-maths", "cbse-10-science", "cbse-12-physics", "cbse-12-chemistry", "cbse-12-biology"];
+    expect(getCatalogBanksForDisplay(PRODUCTION).filter((bank) => bank.qualification === "CBSE").map((bank) => bank.slug)).toEqual(order);
+    expect(getCatalogBillingBanks(PRODUCTION).filter((bank) => bank.qualification === "CBSE").map((bank) => bank.slug)).toEqual(order);
     expect(getCatalogBanksForDisplay({}).some((bank) => bank.qualification === "CBSE")).toBe(false);
-    expect(getCatalogBanksForDisplay(PREVIEW).filter((bank) => bank.qualification === "CBSE").map((bank) => bank.slug))
-      .toEqual(["cbse-10-maths", "cbse-12-maths", "cbse-10-science", "cbse-12-physics", "cbse-12-chemistry", "cbse-12-biology"]);
+    expect(getCatalogBanksForDisplay(PREVIEW).some((bank) => bank.qualification === "CBSE")).toBe(false);
   });
 
   it("names banks by class, the way CBSE students search", () => {
-    expect(getCatalogRuntimeBanks(PREVIEW).find((bank) => bank.slug === "cbse-12-maths")?.subject).toBe("Mathematics Class 12");
+    expect(getCatalogRuntimeBanks(PRODUCTION).find((bank) => bank.slug === "cbse-12-maths")?.subject).toBe("Mathematics Class 12");
     expect(subjectSearchName(getCatalogBank("cbse-10-maths")!)).toBe("CBSE Class 10 Maths");
     expect(subjectTerms("CBSE Class 12 Physics", "Class 12 Physics", "Physics", "042", "Class 12", "CBSE")).toEqual(expect.arrayContaining(["cbse", "12th", "xii", "pyq"]));
     expect(hubCopy(10, "cbse").h1).toBe("CBSE past papers");
@@ -199,7 +199,7 @@ describe("CBSE chapters", () => {
   });
 });
 
-describe("CBSE surfaces before launch", () => {
+describe("CBSE surfaces without the release gate", () => {
   afterEach(() => vi.unstubAllEnvs());
 
   it("adds nothing to llms.txt, the footer, the home page or the sitemap", async () => {
@@ -217,18 +217,18 @@ describe("CBSE surfaces before launch", () => {
   });
 });
 
-describe("CBSE surfaces once a bank is displayed (dev preview)", () => {
+describe("CBSE surfaces once live (release gate on)", () => {
   afterEach(() => vi.unstubAllEnvs());
 
   it("adds a CBSE tab last on the home page", () => {
-    previewEnv();
-    render(<MarketingHome environment={PREVIEW} />);
+    liveEnv();
+    render(<MarketingHome environment={PRODUCTION} />);
     expect(screen.getAllByRole("tab").map((tab) => tab.textContent).at(-1)).toBe("CBSE");
     expect(screen.getByText(/IB and CBSE past-paper questions/)).toBeInTheDocument();
   });
 
   it("adds a footer group, a hub link, an llms.txt section and the hub to the sitemap", async () => {
-    previewEnv();
+    liveEnv();
     render(<SiteFooter />);
     expect(screen.getByRole("heading", { name: "CBSE" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "CBSE Class 12 Physics" })).toHaveAttribute("href", "/banks/cbse-12-physics");
@@ -239,7 +239,7 @@ describe("CBSE surfaces once a bank is displayed (dev preview)", () => {
   });
 });
 
-describe("CBSE banks are never for sale while held", () => {
+describe("CBSE billing", () => {
   const stripeConfig = validateStripeConfig({
     NEXT_PUBLIC_SITE_URL: "https://pastpaperprep.com", STRIPE_SECRET_KEY: "sk_test_example", STRIPE_WEBHOOK_SECRET: "whsec_example",
     STRIPE_FOUNDING_MONTHLY_PRICE_ID: "price_founding_monthly", STRIPE_FOUNDING_ANNUAL_PRICE_ID: "price_founding_annual",
@@ -248,23 +248,22 @@ describe("CBSE banks are never for sale while held", () => {
     STRIPE_PAIR_MONTHLY_PRICE_ID: "price_pair_monthly", STRIPE_PAIR_ANNUAL_PRICE_ID: "price_pair_annual",
     STRIPE_ALL_MONTHLY_PRICE_ID: "price_all_monthly", STRIPE_ALL_ANNUAL_PRICE_ID: "price_all_annual",
   });
-  // The dev preview shows held banks; billing must still reject them, as production does.
-  const ENVIRONMENTS = { preview: PREVIEW, production: PRODUCTION, "preview with release gates": { ...PRODUCTION, NODE_ENV: "development" } };
-
-  it.each(Object.entries(ENVIRONMENTS))("rejects a held single bank and a custom bundle with one (%s)", (_name, environment) => {
-    expect(getCatalogBanksForDisplay(PREVIEW).some((bank) => bank.slug === "cbse-12-physics")).toBe(true);
-    expect(getBillingBanks(environment).some((bank) => isCbseBank(bank.slug))).toBe(false);
+  it("sells each bank alone and in Build Your Plan under the release gate, and nothing without it", () => {
     for (const product of PRODUCTS) for (const interval of ["monthly", "annual"] as const) {
-      expect(() => getBillingPlan(product, interval, stripeConfig, undefined, environment)).toThrow("Bank is not available for checkout");
+      expect(getBillingPlan(product, interval, stripeConfig, undefined, PRODUCTION)).toMatchObject({ priceId: `price_single_${interval}` });
+      expect(() => getBillingPlan(product, interval, stripeConfig, undefined, { NODE_ENV: "production" })).toThrow("Bank is not available for checkout");
     }
     for (const slug of CBSE_BANKS) {
-      expect(() => getCustomBundlePlan("monthly", [slug, "igcse"], stripeConfig, environment)).toThrow("Bank is not available for checkout");
-      expect(() => getBillingPlan("bundle_custom", "annual", stripeConfig, [slug, "ib-hl"], environment)).toThrow("Bank is not available for checkout");
+      expect(getCustomBundlePlan("monthly", [slug, "igcse"], stripeConfig, PRODUCTION)).toMatchObject({ productId: "bundle_custom", quantity: 2 });
+      expect(() => getCustomBundlePlan("monthly", [slug, "igcse"], stripeConfig, { NODE_ENV: "production" })).toThrow("Bank is not available for checkout");
     }
+    expect(getBillingBanks(PRODUCTION).filter((bank) => isCbseBank(bank.slug))).toHaveLength(6);
   });
 
-  it("still sells a live bank under the same preview", () => {
-    expect(getBillingPlan("bank_igcse", "monthly", stripeConfig, undefined, { ...PRODUCTION, NODE_ENV: "production" })).toMatchObject({ priceId: "price_single_monthly" });
+  it("would never sell a held bank, even where the dev preview shows it", () => {
+    const held = { ...getCatalogBank("cbse-12-physics")!, pendingStorage: true } as const;
+    for (const environment of [PREVIEW, PRODUCTION, { ...PRODUCTION, ...PREVIEW }]) expect(isCatalogBankBillable(held, environment)).toBe(false);
+    expect(isCatalogBankEnabled(held, PREVIEW)).toBe(true);
   });
 });
 

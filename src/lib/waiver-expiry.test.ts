@@ -45,13 +45,14 @@ describe("gate-waiver expiry", () => {
   it("runs as the un-hold step's script, which lists every expiry", () => {
     const before = script("--bank", "cbse-12-maths", "--date", "2026-12-14");
     expect(before.code).toBe(0);
-    expect(before.out).toContain("cbse-12-maths: cbse.pages_alternate on 3 papers, expires 2026-12-15 (held)");
+    expect(before.out).toContain("cbse-12-maths: cbse.pages_alternate on 3 papers, expires 2026-12-15");
     const after = script("--bank", "cbse-12-maths", "--bank", "cbse-10-science", "--date", "2026-12-16");
     expect(after.code).toBe(1);
     expect(after.out).toContain("cbse-12-maths: waiver cbse.segmentation_clean (6 papers) expired on 2026-12-15");
     expect(after.out).toContain("cbse-10-science: waiver cbse.segmentation_clean (13 papers) expired on 2026-12-15");
-    // Held banks are not live: the default check passes after expiry while they stay held.
-    if (CBSE_BANKS.every((bank) => HELD_BANKS.includes(bank))) expect(script("--date", "2026-12-16").code).toBe(0);
+    // The default check covers every live bank: all six are live, so it fails after the expiry too.
+    const live = script("--date", "2026-12-16");
+    expect(live.code).toBe(CBSE_BANKS.some((bank) => !HELD_BANKS.includes(bank)) ? 1 : 0);
   });
 
   it("is never part of the production build", () => {

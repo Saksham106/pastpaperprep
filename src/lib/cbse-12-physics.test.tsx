@@ -39,14 +39,15 @@ const row = (id: string) => runtime.questions.find((question) => question.id ===
 const PRODUCTION = { NODE_ENV: "production", PASTPAPERPREP_ENABLE_IGCSE_RELEASE_BANKS: "true", PASTPAPERPREP_IGCSE_RELEASE_ASSETS_VERIFIED: "true" };
 const PREVIEW = { NODE_ENV: "development", PASTPAPERPREP_PREVIEW_PENDING_BANKS: "true" };
 
-describe("CBSE Class 12 Physics: held, wired into the private release lane", () => {
-  it("stays hidden and held, with its real counts", () => {
-    expect(getCatalogBank(slug)).toMatchObject({ pendingStorage: true, questionCount: 1624, paperCount: 74, years: "2023-2026", productId: "bank_cbse_12_physics" });
-    expect(HELD_BANKS).toContain(slug);
-    expect(getCatalogBanksForDisplay(PRODUCTION).some((entry) => entry.slug === slug)).toBe(false);
-    expect(getBank(slug, PRODUCTION)).toBeUndefined();
-    expect(isPrivateBankIndexEnabled(slug, PRODUCTION)).toBe(false);
-    expect(isPendingStoragePreview(slug, PREVIEW)).toBe(true);
+describe("CBSE Class 12 Physics: live in the private release lane", () => {
+  it("is live under the shared release gate, with its real counts", () => {
+    expect(getCatalogBank(slug)).toMatchObject({ questionCount: 1624, paperCount: 74, years: "2023-2026", productId: "bank_cbse_12_physics" });
+    expect(HELD_BANKS).not.toContain(slug);
+    expect("pendingStorage" in getCatalogBank(slug)!).toBe(false);
+    expect(getCatalogBanksForDisplay(PRODUCTION).some((entry) => entry.slug === slug)).toBe(true);
+    expect(getBank(slug, PRODUCTION)).toMatchObject({ slug });
+    expect(isPrivateBankIndexEnabled(slug, PRODUCTION)).toBe(true);
+    expect(isPendingStoragePreview(slug, PREVIEW)).toBe(false);
   });
 
   it("rides the shared private-storage lane at 1.5 px/pt, with no calculator", () => {

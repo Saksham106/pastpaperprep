@@ -4,7 +4,7 @@
 // `npm run check:activation -- --bank <slug>` passes (no expired gate waiver; src/lib/waiver-expiry.mjs).
 
 /** @type {readonly string[]} */
-export const HELD_BANKS = Object.freeze(["cbse-10-maths", "cbse-10-science", "cbse-12-physics", "cbse-12-chemistry", "cbse-12-maths", "cbse-12-biology"]);
+export const HELD_BANKS = Object.freeze([]);
 
 /** The dev-only preview that shows held banks locally. Never true for a production build. */
 export function isPendingBankPreview(environment = process.env) {

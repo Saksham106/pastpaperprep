@@ -101,8 +101,8 @@ export const BANK_CATALOG = [
   // gate like the other private-storage banks (switched on 2026-11-18).
   bank({ slug: "a-level-maths-9709", qualification: "Cambridge A Level", subject: "Mathematics", title: "Mathematics 9709", shortName: "Mathematics 9709", syllabusCode: "9709", level: "AS & A Level", questionCount: 2118, paperCount: 256, years: "2020-2026", access: "paid-bank", productId: "bank_a_level_maths_9709", release: "gated", delivery: "hosted" }),
   // CBSE (Central Board of Secondary Education, India): Class 10 and Class 12 board exams, 2023-2026 main and
-  // compartment papers. Hidden (pendingStorage) until each bank's runtime is built, its crops are uploaded and read back
-  // and the owner switches it on. Question and paper counts are placeholders (0) until then (CBSE_COUNTS). Class 10 Mathematics has
+  // compartment papers. Crops uploaded and read back, runtimes finalized, free 2023 crops in the free bucket, products
+  // migration applied: served under the shared release gate (switched on 2026-11-28). Class 10 Mathematics has
   // Standard (041) and Basic (241) level tabs; the other five are one paper each, browsed by chapter.
   // Counts: questions served, and printed sets (a "paper" here is one set, such as 56/1/1).
   ...([
@@ -112,7 +112,7 @@ export const BANK_CATALOG = [
     ["cbse-12-chemistry", "Chemistry", "Class 12 Chemistry", "043", "Class 12"],
     ["cbse-12-maths", "Mathematics", "Class 12 Mathematics", "041", "Class 12"],
     ["cbse-12-biology", "Biology", "Class 12 Biology", "044", "Class 12"],
-  ] as const).map(([slug, subject, title, syllabusCode, level]) => bank({ slug, qualification: "CBSE", subject, title, shortName: title, syllabusCode, level, ...CBSE_COUNTS[slug], years: "2023-2026", access: "paid-bank", productId: `bank_${slug.replaceAll("-", "_")}`, release: "gated", delivery: "hosted", pendingStorage: true })),
+  ] as const).map(([slug, subject, title, syllabusCode, level]) => bank({ slug, qualification: "CBSE", subject, title, shortName: title, syllabusCode, level, ...CBSE_COUNTS[slug], years: "2023-2026", access: "paid-bank", productId: `bank_${slug.replaceAll("-", "_")}`, release: "gated", delivery: "hosted" })),
 ] as const satisfies readonly CatalogBank[];
 
 export function getCatalogBank(slug: string) { return BANK_CATALOG.find((entry) => entry.slug === slug); }
