@@ -293,7 +293,8 @@ export async function buildRuntime(config, { sourceRoot = sourceRootPath(config)
   if (coverage.verdict !== "PASS" || coverage.problems.length) fail("coverage receipt is not PASS");
   const totals = coverage.totals;
   if (totals.canonical_questions !== expected.canonical || totals.labelled_questions !== expected.rows || totals.served_alias_questions !== expected.servedAliases || totals.held_questions !== expected.held || totals.excluded_questions !== 0 || totals.universe_papers !== expected.sets || totals.acquired_papers !== expected.sets - (config.sourceGaps ?? []).length) fail(`coverage totals drifted: ${JSON.stringify(totals)}`);
-  // Gate waivers: exactly the recorded ones, and the receipt applied exactly those.
+  // Gate waivers: exactly the recorded ones, and the receipt applied exactly those. Their expiry is enforced when a bank
+  // is switched on and in CI (scripts/check-bank-activation.mjs, src/lib/waiver-expiry.mjs), never in the build.
   const waiverGates = gateWaivers.waivers.map((waiver) => waiver.gate);
   const sortedGates = (gates) => JSON.stringify([...gates].sort());
   if (sortedGates(waiverGates) !== sortedGates(config.waivedGates ?? []) || new Set(waiverGates).size !== waiverGates.length || sortedGates((coverage.gates?.waivers_applied ?? []).map((waiver) => waiver.gate)) !== sortedGates(waiverGates)) fail("gate waivers drifted");
