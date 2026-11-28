@@ -24,6 +24,9 @@ import { hubCopy, hubFaq, subjectSearchName } from "@/lib/past-paper-seo";
 import { socialPreview } from "@/lib/seo";
 import { subjectTerms } from "@/lib/site-search";
 import { getControlledSubtopics, getSubtopicGroups, getTopicOptions } from "@/lib/taxonomy-router";
+import { getBillingPlan, validateStripeConfig } from "@/lib/stripe-config";
+import { getCustomBundlePlan } from "@/lib/custom-bundles";
+import { getBillingBanks } from "@/lib/banks";
 
 vi.mock("@/components/SmartSearch", () => ({ SmartSearch: () => null }));
 
@@ -236,8 +239,37 @@ describe("CBSE surfaces once a bank is displayed (dev preview)", () => {
   });
 });
 
+describe("CBSE banks are never for sale while held", () => {
+  const stripeConfig = validateStripeConfig({
+    NEXT_PUBLIC_SITE_URL: "https://pastpaperprep.com", STRIPE_SECRET_KEY: "sk_test_example", STRIPE_WEBHOOK_SECRET: "whsec_example",
+    STRIPE_FOUNDING_MONTHLY_PRICE_ID: "price_founding_monthly", STRIPE_FOUNDING_ANNUAL_PRICE_ID: "price_founding_annual",
+    STRIPE_CUSTOM_MONTHLY_PRICE_ID: "price_custom_monthly", STRIPE_CUSTOM_ANNUAL_PRICE_ID: "price_custom_annual",
+    STRIPE_SINGLE_MONTHLY_PRICE_ID: "price_single_monthly", STRIPE_SINGLE_ANNUAL_PRICE_ID: "price_single_annual",
+    STRIPE_PAIR_MONTHLY_PRICE_ID: "price_pair_monthly", STRIPE_PAIR_ANNUAL_PRICE_ID: "price_pair_annual",
+    STRIPE_ALL_MONTHLY_PRICE_ID: "price_all_monthly", STRIPE_ALL_ANNUAL_PRICE_ID: "price_all_annual",
+  });
+  // The dev preview shows held banks; billing must still reject them, as production does.
+  const ENVIRONMENTS = { preview: PREVIEW, production: PRODUCTION, "preview with release gates": { ...PRODUCTION, NODE_ENV: "development" } };
+
+  it.each(Object.entries(ENVIRONMENTS))("rejects a held single bank and a custom bundle with one (%s)", (_name, environment) => {
+    expect(getCatalogBanksForDisplay(PREVIEW).some((bank) => bank.slug === "cbse-12-physics")).toBe(true);
+    expect(getBillingBanks(environment).some((bank) => isCbseBank(bank.slug))).toBe(false);
+    for (const product of PRODUCTS) for (const interval of ["monthly", "annual"] as const) {
+      expect(() => getBillingPlan(product, interval, stripeConfig, undefined, environment)).toThrow("Bank is not available for checkout");
+    }
+    for (const slug of CBSE_BANKS) {
+      expect(() => getCustomBundlePlan("monthly", [slug, "igcse"], stripeConfig, environment)).toThrow("Bank is not available for checkout");
+      expect(() => getBillingPlan("bundle_custom", "annual", stripeConfig, [slug, "ib-hl"], environment)).toThrow("Bank is not available for checkout");
+    }
+  });
+
+  it("still sells a live bank under the same preview", () => {
+    expect(getBillingPlan("bank_igcse", "monthly", stripeConfig, undefined, { ...PRODUCTION, NODE_ENV: "production" })).toMatchObject({ priceId: "price_single_monthly" });
+  });
+});
+
 describe("CBSE products migration", () => {
-  const name = "20261128000000_cbse_banks_release.sql";
+  const name = "20261128010000_cbse_banks_release.sql";
   const migrations = readdirSync(join(ROOT, "supabase/migrations")).sort();
   const migration = readFileSync(join(ROOT, "supabase/migrations", name), "utf8");
 

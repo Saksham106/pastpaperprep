@@ -117,6 +117,8 @@ export const BANK_CATALOG = [
 
 export function getCatalogBank(slug: string) { return BANK_CATALOG.find((entry) => entry.slug === slug); }
 export function isCatalogBankBillable(bank: CatalogBank, environment: Record<string, string | undefined> = process.env) {
+  // A held bank is never for sale, in any environment: the dev preview flag only shows it.
+  if ("pendingStorage" in bank && bank.pendingStorage) return false;
   const economicsProductionGate = environment.NODE_ENV === "production" && environment.PASTPAPERPREP_ENABLE_IB_ECONOMICS_PRODUCTION === "true" && environment.PASTPAPERPREP_IB_ECONOMICS_ASSETS_VERIFIED === "true";
   return bank.release !== "local-preview" && Boolean(bank.productId) && (bank.delivery !== "local-preview" || economicsProductionGate);
 }
