@@ -1,6 +1,7 @@
 import { canonicalBiology0610Topic } from "@/lib/biology-0610-topic-aliases";
-import type { QuestionFilters, UnifiedQuestion } from "@/lib/questions";
+import type { QuestionFilters, QuestionSet, UnifiedQuestion } from "@/lib/questions";
 import { isLocalEconomicsBank } from "@/lib/banks";
+import { routeConfigFor, routePapers, type CourseRouteSelection } from "@/lib/course-route";
 import { AA_BANK_SLUGS } from "@/lib/aa-item-ids";
 import { EARLIER_MATHS_TOPIC, isCleanMathsBank, isEarlierMathsQuestion, mathsSubtopicMatches } from "@/lib/maths-picker";
 import { BIOLOGY_0610_EARLIER, BIOLOGY_0610_SECTIONS, display0610Sections } from "@/lib/igcse-0610-official.mjs";
@@ -63,6 +64,33 @@ export function questionZoneValue(question: UnifiedQuestion): string {
   return "";
 }
 
+/**
+ * Every printing of a question: its own year, session and set, then (CBSE) each other set it is printed in. A question
+ * printed in Class 10 Maths' Standard 30/1/1 and Basic 430/1/1 is one row, found under either set.
+ */
+export function questionPrintings(question: UnifiedQuestion): QuestionSet[] {
+  return [{ year: question.year, session: question.session, zone: questionZoneValue(question), paper: question.paper }, ...(question.alsoIn ?? [])];
+}
+
+/**
+ * The sets (zones) a route's questions are printed in, on the route's own papers: Class 10 Maths Basic lists only its
+ * 430/… sets, though shared questions are also printed in a Standard 30/… set. Chapter tabs (Class 10 Science) and
+ * banks without routes list every printing.
+ */
+export function routeZones(bank: string | undefined, questions: UnifiedQuestion[], route: CourseRouteSelection): string[] {
+  const config = routeConfigFor(bank);
+  const papers = config?.options.some((option) => option.topics) ? undefined : routePapers(bank, route);
+  const collator = new Intl.Collator(undefined, { numeric: true });
+  return [...new Set(questions.flatMap((question) => questionPrintings(question).filter((printing) => !papers || papers.includes(printing.paper)).map((printing) => printing.zone)).filter(Boolean))].sort((a, b) => collator.compare(a, b));
+}
+
+/** Year, session and set filters hold together on one printing (2025 Main 430/1/1 is one printing, not three facts). */
+function matchesPrinting(question: UnifiedQuestion, filters: QuestionFilters): boolean {
+  if (!filters.years?.length && !filters.sessions?.length && !filters.zones?.length) return true;
+  return questionPrintings(question).some((printing) => includesAny(filters.years, [String(printing.year)])
+    && includesAny(filters.sessions, [printing.session]) && includesAny(filters.zones, [printing.zone]));
+}
+
 export function filterQuestions(questions: UnifiedQuestion[], filters: QuestionFilters): UnifiedQuestion[] {
   const search = filters.search?.trim().toLocaleLowerCase();
   // `topic` is the legacy singular spelling. Treat it as a one-value `topics`
@@ -106,11 +134,9 @@ export function filterQuestions(questions: UnifiedQuestion[], filters: QuestionF
     if (!includesAny(filters.officialCodeRefs, question.officialCodeRefs ?? [])) return false;
     if (filters.officialItems?.length && AA_BANK_SLUGS.has(question.bankSlug) && !includesAny(filters.officialItems, question.officialItems ?? [])) return false;
     if (!includesAny(filters.retrievalFacets, question.retrievalFacets ?? [])) return false;
-    if (!includesAny(filters.years, [String(question.year)])) return false;
+    if (!matchesPrinting(question, filters)) return false;
     if (!includesAny(filters.papers, [String(question.paper)])) return false;
-    if (!includesAny(filters.sessions, [question.session])) return false;
     if (!includesAny(filters.subjects, [question.subject])) return false;
-    if (!includesAny(filters.zones, [questionZoneValue(question)])) return false;
     if (!includesAny(filters.courseEras, [question.courseEra])) return false;
     if (!includesAny(filters.options, [question.option])) return false;
     if (!includesAny(filters.components, [question.component])) return false;

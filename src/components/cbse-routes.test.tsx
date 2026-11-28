@@ -1,0 +1,144 @@
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import mathsJson from "@/data/production/cbse-10-maths.json";
+import scienceJson from "@/data/production/cbse-10-science.json";
+import aliases from "@/data/question-id-aliases.json";
+import { PaperBuilder } from "@/components/PaperBuilder";
+import { QuestionExplorer } from "@/components/QuestionExplorer";
+import { cbseSetOfQuestionId } from "@/lib/cbse-sets.mjs";
+import { CBSE_10_SCIENCE_GROUPS } from "@/lib/cbse";
+import { matchesCourseRoute } from "@/lib/course-route";
+import { parseExplorerState } from "@/lib/explorer-state";
+import { filterQuestions, questionPrintings, routeZones } from "@/lib/question-filter";
+import { publicMetadataToQuestion, toPublicQuestionMetadata, type PublicBankIndex } from "@/lib/question-index";
+import { normalizeBankQuestions, type UnifiedQuestion } from "@/lib/questions";
+import type { BankSlug } from "@/lib/banks";
+
+vi.mock("@/lib/worksheet-export", () => ({ exportWorksheetPdf: vi.fn() }));
+vi.mock("next/navigation", () => ({ useSearchParams: () => null }));
+
+type Rows = { questions: Record<string, unknown>[] };
+/** Real rows as the explorer gets them: normalized, through the public index metadata, back to questions. */
+function indexed(bank: BankSlug, rows: Rows) {
+  const metadata = normalizeBankQuestions(bank, rows.questions as never).map(toPublicQuestionMetadata);
+  return { metadata, questions: metadata.map((question) => publicMetadataToQuestion(question, bank)) };
+}
+const maths = indexed("cbse-10-maths", mathsJson as unknown as Rows);
+const science = indexed("cbse-10-science", scienceJson as unknown as Rows);
+const fullAccess = { authenticated: true, bankAccess: true, canExportPdf: true };
+const SHARED = "cbse10m-2025-m-111-q29";
+
+/** Every question printed in a set, from the runtime and its alias ids: the set filter must find exactly these. */
+function printedIn(bank: BankSlug, questions: UnifiedQuestion[], zone: string) {
+  const ids = new Set(questions.filter((question) => question.zone === zone).map((question) => question.id));
+  for (const [alias, canonical] of Object.entries((aliases as { banks: Record<string, Record<string, string>> }).banks[bank])) {
+    if (cbseSetOfQuestionId(bank, alias)?.zone === zone) ids.add(canonical);
+  }
+  return ids;
+}
+
+describe("CBSE sets: a shared question is found under every set it is printed in (real rows)", () => {
+  it("lists the Basic printing of a question shared with Standard", () => {
+    const shared = maths.questions.find((question) => question.id === SHARED)!;
+    expect(shared).toMatchObject({ paper: 1, zone: "30/1/1", syllabusRoute: "both" });
+    expect(questionPrintings(shared)).toContainEqual({ year: 2025, session: "Main", zone: "430/1/1", paper: 2 });
+  });
+
+  it("finds it under the 2025 Main Basic set 430/1/1 on the Basic tab", () => {
+    const basic = maths.questions.filter((question) => matchesCourseRoute(question.syllabusRoute, "basic"));
+    const found = filterQuestions(basic, { years: ["2025"], sessions: ["Main"], zones: ["430/1/1"] });
+    expect(found.map((question) => question.id)).toContain(SHARED);
+    // Year, session and set hold on one printing: its Basic printing is 2025 Main, not 2024.
+    expect(filterQuestions(basic, { years: ["2024"], zones: ["430/1/1"] }).map((question) => question.id)).not.toContain(SHARED);
+  });
+
+  it.each([["cbse-10-maths", maths], ["cbse-10-science", science]] as const)("%s: each set shows exactly the questions printed in it", (bank, { questions }) => {
+    const zones = new Set(questions.flatMap((question) => questionPrintings(question).map((printing) => printing.zone)));
+    for (const zone of zones) {
+      const found = new Set(filterQuestions(questions, { zones: [zone] }).map((question) => question.id));
+      expect(found, zone).toEqual(printedIn(bank, questions, zone));
+    }
+  });
+
+  it("scopes the Set choices to the level: Basic lists only 430/… sets, Standard only 30/… sets", () => {
+    const route = (value: "standard" | "basic") => maths.questions.filter((question) => matchesCourseRoute(question.syllabusRoute, value));
+    const basic = routeZones("cbse-10-maths", route("basic"), "basic");
+    const standard = routeZones("cbse-10-maths", route("standard"), "standard");
+    expect(basic.length).toBeGreaterThan(0);
+    expect(basic.every((zone) => zone.startsWith("430/"))).toBe(true);
+    expect(standard.every((zone) => /^30\//.test(zone))).toBe(true);
+    expect(routeZones("cbse-10-maths", maths.questions, "all").sort()).toEqual([...basic, ...standard].sort());
+  });
+});
+
+describe("CBSE Class 10 Maths explorer: switching level resets an incompatible set", () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ expiresIn: 600, assets: [] }), { status: 200, headers: { "content-type": "application/json" } })));
+  });
+  afterEach(() => { vi.unstubAllGlobals(); window.history.replaceState({}, "", "/"); });
+
+  it("drops the Standard set on Basic, then finds the shared question under Basic 430/1/1", async () => {
+    // The 2025 Main sets 30/1/1 and 430/1/1, real rows.
+    const sets = new Set(["30/1/1", "430/1/1"]);
+    const questions = maths.questions.filter((question) => question.year === 2025 && question.session === "Main" && questionPrintings(question).some((printing) => sets.has(printing.zone)));
+    window.history.replaceState({}, "", `/banks/cbse-10-maths?route=standard&zone=${encodeURIComponent("30/1/1")}`);
+    render(<QuestionExplorer questions={questions} bankSlug="cbse-10-maths" access={fullAccess} hydrateFromLocation />);
+    const level = screen.getByRole("radiogroup", { name: "Level" });
+    await waitFor(() => expect(within(level).getByRole("radio", { name: /^standard/i })).toBeChecked());
+    const inStandardSet = filterQuestions(questions.filter((question) => matchesCourseRoute(question.syllabusRoute, "standard")), { zones: ["30/1/1"] }).length;
+    expect(screen.getByText(`${inStandardSet} questions`)).toBeInTheDocument();
+
+    fireEvent.click(within(level).getByRole("radio", { name: /^basic/i }));
+    await waitFor(() => expect(new URLSearchParams(window.location.search).get("route")).toBe("basic"));
+    await waitFor(() => expect(new URLSearchParams(window.location.search).get("zone")).toBeNull());
+    const basic = questions.filter((question) => matchesCourseRoute(question.syllabusRoute, "basic"));
+    expect(screen.getByText(`${basic.length} questions`)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("checkbox", { name: "Set: 430/1/1" }));
+    const inBasicSet = filterQuestions(basic, { zones: ["430/1/1"] });
+    expect(inBasicSet.map((question) => question.id)).toContain(SHARED);
+    await waitFor(() => expect(screen.getByText(`${inBasicSet.length} questions`)).toBeInTheDocument());
+    // Basic lists only Basic sets, though the shared question is also printed in Standard 30/1/1.
+    expect(screen.getAllByRole("checkbox", { name: /^Set: / }).every((box) => /^Set: 430\//.test(box.getAttribute("aria-label") ?? box.closest("label")!.textContent!))).toBe(true);
+    expect(screen.queryByRole("checkbox", { name: "Set: 30/1/1" })).not.toBeInTheDocument();
+  });
+});
+
+describe("CBSE Class 10 Science tabs", () => {
+  beforeEach(() => window.localStorage.clear());
+  afterEach(() => { vi.unstubAllGlobals(); window.history.replaceState({}, "", "/"); });
+
+  it("reopens on the remembered tab, as IGCSE remembers the tier; a link's filters or route still decide", () => {
+    expect(parseExplorerState({}, { bank: "cbse-10-science" }).courseRoute).toBe("all");
+    expect(parseExplorerState({}, { bank: "cbse-10-science", rememberedRoute: "physics" }).courseRoute).toBe("physics");
+    expect(parseExplorerState({ route: "all" }, { bank: "cbse-10-science", rememberedRoute: "physics" }).courseRoute).toBe("all");
+    expect(parseExplorerState({ topic: "Light - Reflection and Refraction" }, { bank: "cbse-10-science", rememberedRoute: "biology" }).courseRoute).toBe("all");
+    // Every tab is paper 1, so a paper filter names no tab.
+    expect(parseExplorerState({ paper: "1" }, { bank: "cbse-10-science" }).courseRoute).toBe("all");
+  });
+
+  it("opens the explorer on the stored tab, listing only its chapters' questions", async () => {
+    window.localStorage.setItem("ppp-route:cbse-10-science", "physics");
+    window.history.replaceState({}, "", "/banks/cbse-10-science");
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ expiresIn: 600, assets: [] }), { status: 200, headers: { "content-type": "application/json" } })));
+    const physics = CBSE_10_SCIENCE_GROUPS.find((group) => group.label === "Physics")!;
+    const questions = science.questions.filter((question) => question.year === 2023 && question.session === "Main");
+    render(<QuestionExplorer questions={questions} bankSlug="cbse-10-science" access={fullAccess} hydrateFromLocation />);
+    const tabs = screen.getByRole("radiogroup", { name: "Science" });
+    await waitFor(() => expect(within(tabs).getByRole("radio", { name: /^physics/i })).toBeChecked());
+    const expected = questions.filter((question) => matchesCourseRoute(question.syllabusRoute, "physics"));
+    expect(expected.length).toBeGreaterThan(0);
+    expect(expected.every((question) => (physics.chapters as readonly string[]).includes(question.primaryTopic))).toBe(true);
+    expect(screen.getByText(`${expected.length} questions`)).toBeInTheDocument();
+  });
+
+  it("shows no Core/Extended controls in the worksheet builder: the chapter picker chooses the science", async () => {
+    const index: PublicBankIndex = { version: 1, bank: "cbse-10-science", questions: science.metadata };
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json(index)));
+    render(<PaperBuilder banks={[{ slug: "cbse-10-science", label: "CBSE Class 10 Science", indexUrl: "/idx/cbse-10-science.json" }]} />);
+    await waitFor(() => expect(within(screen.getByRole("list", { name: "Topics" })).getAllByRole("listitem").length).toBeGreaterThan(0));
+    expect(screen.queryByRole("group", { name: "Your Cambridge route" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Core" })).not.toBeInTheDocument();
+  });
+});

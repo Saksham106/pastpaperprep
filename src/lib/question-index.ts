@@ -1,7 +1,9 @@
 import { isIGCSEReleaseBank, isLocalEconomicsBank, type BankSlug } from "@/lib/banks";
 import { PUBLIC_BANK_INDEX_FILES } from "@/lib/bank-index-manifest";
-import type { QuestionRichDetails, UnifiedQuestion } from "@/lib/questions";
+import type { QuestionRichDetails, QuestionSet, UnifiedQuestion } from "@/lib/questions";
 import { resolveCourseRoute } from "@/lib/course-route";
+import { cbseAlsoIn } from "@/lib/cbse-sets.mjs";
+import { bankAliasIds } from "@/lib/question-id-aliases";
 
 export const PUBLIC_BANK_INDEX_VERSION = 1 as const;
 
@@ -36,6 +38,8 @@ export type PublicQuestionMetadata = {
   hasExplanation?: true;
   /** Only "both", and only where the paper alone would give one route (see resolveCourseRoute). */
   syllabusRoute?: "both";
+  /** CBSE: the other sets (year, session, set) this question is printed in, so set filters find every printing. */
+  alsoIn?: QuestionSet[];
 };
 
 export type PublicBankIndex = {
@@ -43,6 +47,12 @@ export type PublicBankIndex = {
   bank: BankSlug;
   questions: PublicQuestionMetadata[];
 };
+
+/** A CBSE question's other printings, from its alias ids (src/lib/cbse-sets.mjs); none for other banks. */
+function withAlsoIn(question: UnifiedQuestion): { alsoIn?: QuestionSet[] } {
+  const alsoIn = question.alsoIn ?? cbseAlsoIn(question.bankSlug, question, bankAliasIds(question.bankSlug));
+  return alsoIn.length ? { alsoIn: alsoIn.map((set) => ({ ...set })) } : {};
+}
 
 export function toPublicQuestionMetadata(question: UnifiedQuestion): PublicQuestionMetadata {
   return {
@@ -72,6 +82,7 @@ export function toPublicQuestionMetadata(question: UnifiedQuestion): PublicQuest
     ...(question.stimulusId && question.stimulusImageCount ? { stimulusId: question.stimulusId, stimulusImageCount: question.stimulusImageCount, ...(question.stimulusKey ? { stimulusKey: question.stimulusKey } : {}) } : {}),
     ...(question.hasExplanation ? { hasExplanation: true as const } : {}),
     ...(question.syllabusRoute === "both" && resolveCourseRoute(question.bankSlug, question.paper, undefined, question.primaryTopic) !== "both" ? { syllabusRoute: "both" as const } : {}),
+    ...withAlsoIn(question),
   } satisfies PublicQuestionMetadata;
 }
 

@@ -125,12 +125,17 @@ function biologyClassification(slug: BankSlug, raw: RawQuestion): { record: Biol
   };
 }
 
+/** One printing of a question: the year, session and set (zone) it appears in. */
+export type QuestionSet = { year: number; session: string; zone: string; paper: number };
+
 export type UnifiedQuestion = {
   id: string;
   bankSlug: BankSlug;
   number: number;
   paper: number;
   syllabusRoute?: CourseRoute;
+  /** CBSE: the other sets this question is printed in (see src/lib/cbse-sets.mjs). */
+  alsoIn?: QuestionSet[];
   year: number;
   session: string;
   primaryTopic: string;

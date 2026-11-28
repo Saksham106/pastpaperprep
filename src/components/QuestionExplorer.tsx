@@ -24,7 +24,7 @@ import { hasFreeTier, isPreviewQuestion } from "@/lib/access";
 import { BANK_CATALOG } from "@/lib/catalog";
 import { bankYearFacts, feedTeaserPool, upgradeHref, UPGRADE_PRICE_LABEL, UPGRADE_PRICE_MONTH, type FeedTeaser, type UpgradePlacement } from "@/lib/upgrade-copy";
 
-import { filterQuestions, questionZoneValue } from "@/lib/question-filter";
+import { filterQuestions, routeZones } from "@/lib/question-filter";
 import { EXPLORER_PAGE_SIZE, parseExplorerState, serializeExplorerState, preserveClearedRoutePreset, stripRoutePreset, withRoutePreset, type ExplorerFilterKey, type ExplorerSearchParams, type ExplorerState } from "@/lib/explorer-state";
 import { encodeSharedSet, parseSharedSet } from "@/lib/shared-question-set";
 import { currentQuestionIds } from "@/lib/question-id-aliases";
@@ -471,14 +471,14 @@ access: ExplorerAccess;
     papers: unique(routeScopedQuestions, (q) => String(q.paper)),
     sessions: unique(catalogQuestions, (q) => q.session),
     subjects: unique(catalogQuestions, (q) => q.subject),
-    zones: unique(catalogQuestions, questionZoneValue),
+    zones: routeZones(bank, routeScopedQuestions, effectiveCourseRoute),
     courseEras: unique(catalogQuestions, (q) => q.courseEra),
     options: unique(catalogQuestions, (q) => q.option),
     components: unique(routeScopedQuestions, (q) => q.component),
     granularLabels: unique(catalogQuestions, (q) => q.granularLabels ?? []),
     officialCodeRefs: unique(catalogQuestions, (q) => q.officialCodeRefs ?? []),
     retrievalFacets: unique(catalogQuestions, (q) => q.retrievalFacets ?? []),
-  }), [catalogQuestions, routeScopedQuestions, topicSourceQuestions, bank]);
+  }), [catalogQuestions, routeScopedQuestions, topicSourceQuestions, bank, effectiveCourseRoute]);
 
   // Checkbox and search-box clicks paint straight away; the list re-filters and re-renders at
   // transition priority, which React can interrupt, instead of inside the click (INP).
@@ -1250,7 +1250,9 @@ access: ExplorerAccess;
     const nextQuestions = catalogQuestions.filter((question) => matchesCourseRoute(question.syllabusRoute, value));
     const routeTopics = new Set(nextQuestions.flatMap((question) => [question.primaryTopic, ...question.secondaryTopics]));
     const routeSubtopics = new Set(nextQuestions.flatMap((question) => question.subtopics));
-    setFilters((current) => ({ ...current, papers: [], components: [], topics: keepTopics(current.topics, (topic) => routeTopics.has(topic)), subtopics: keepTopics(current.subtopics, (subtopic) => routeSubtopics.has(subtopic)) }));
+    // A set belongs to one level: keep only sets the new route prints (a Standard 30/1/1 would empty the Basic list).
+    const nextZones = new Set(routeZones(bank, nextQuestions, value));
+    setFilters((current) => ({ ...current, papers: [], components: [], topics: keepTopics(current.topics, (topic) => routeTopics.has(topic)), subtopics: keepTopics(current.subtopics, (subtopic) => routeSubtopics.has(subtopic)), zones: (current.zones ?? []).filter((zone) => nextZones.has(zone)) }));
     restartResults();
     if (!worksheetId) { setSelectionIsExplicit(false); setSelectedIds(new Set()); }
   };

@@ -16,6 +16,7 @@ import { project0620Sections } from "../src/lib/igcse-0620-official.mjs";
 import { applyIbChemistryLabels } from "../src/lib/ib-chemistry-labels.mjs";
 import { calculatorAllowed } from "../src/lib/calculator-policy.mjs";
 import { publishedIndexBanks } from "../src/lib/held-banks.mjs";
+import { cbseAlsoIn } from "../src/lib/cbse-sets.mjs";
 
 const root = join(import.meta.dirname, "..");
 const outputDirectory = join(root, "public", "bank-index");
@@ -25,6 +26,8 @@ const aaTaxonomy = JSON.parse(await readFile(join(root, "src", "data", "aa-offic
 const aaOverlay = JSON.parse(await readFile(join(root, "src", "data", "aa-official-subtopics", "overlay.json"), "utf8"));
 const biologyOfficialTaxonomy = JSON.parse(await readFile(join(root, "src", "data", "ib-biology-official-subtopics", "taxonomy.json"), "utf8"));
 const biologyOfficialOverlay = JSON.parse(await readFile(join(root, "src", "data", "ib-biology-official-subtopics", "overlay.json"), "utf8"));
+// CBSE alias ids: a canonical question's other printings (src/lib/cbse-sets.mjs).
+const questionIdAliases = JSON.parse(await readFile(join(root, "src", "data", "question-id-aliases.json"), "utf8")).banks;
 const ibChemistryLabels = JSON.parse(await readFile(join(root, "src", "data", "reviewed-ib-chemistry-extension-labels.json"), "utf8")).banks;
 
 const explanationIds = new Map(Object.entries(JSON.parse(await readFile(join(root, "src", "data", "explanations", "available.json"), "utf8")))
@@ -362,6 +365,9 @@ export function metadataFromRaw(raw, { bank, normalizedProduction = false, local
     // A question printed in every route's papers (CBSE Class 10 Maths Standard and Basic); see resolveCourseRoute.
     ...(raw.syllabusRoute === "both" ? { syllabusRoute: "both" } : {}),
   };
+  // A CBSE question printed in other sets lists them, as src/lib/question-index.ts does for the private index.
+  const alsoIn = cbseAlsoIn(bank, metadata, questionIdAliases[bank]);
+  if (alsoIn.length) metadata.alsoIn = alsoIn;
   return metadata;
 }
 
