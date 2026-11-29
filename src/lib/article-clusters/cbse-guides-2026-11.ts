@@ -51,6 +51,7 @@ const EDUCART = { href: "https://www.educart.co/class-12", label: "Educart: Clas
 const OSWAAL_360 = { href: "https://www.oswaal360.com/pages/cbse-online-course-class-10-sample-paper-question-bank-for-latest-board-exams", label: "Oswaal 360: CBSE Class 10 online mock papers" };
 const MYCBSEGUIDE = { href: "https://mycbseguide.com/", label: "myCBSEguide" };
 const LEARNCBSE = { href: "https://www.learncbse.in/", label: "LearnCBSE" };
+const CBSE_WALLAH = { href: "https://cbsewallah.com/class-10-maths-chapter-wise-pyqs/", label: "CBSE Wallah: Class 10 Maths chapter-wise PYQs" };
 const EMBIBE_XII_MATHS = { href: "https://www.embibe.com/exams/cbse-class-12-maths-previous-year-papers/", label: "Embibe: CBSE Class 12 Maths previous year papers" };
 const PPP_PRICING = { href: "https://pastpaperprep.com/pricing", label: "PastPaperPrep pricing" };
 
@@ -711,7 +712,7 @@ const BEST_SITES: Article = {
   seoTitle: "Best Websites for CBSE Previous Year Questions",
   description: "Where to find CBSE Class 10 and 12 previous year questions, chapter-wise or year-wise, free or paid, with prices checked on 28 November 2026.",
   eyebrow: "CBSE resource comparison",
-  answer: "For whole papers, CBSE's own site (cbse.gov.in) is free and complete. For chapter-wise previous year questions online, PastPaperPrep sorts 13,562 Class 10 and 12 board questions from 2023 to 2026 by chapter, with 2023 free. If you prefer print, Educart sells chapter-wise solved-paper books; for Class 10 mock tests, Oswaal 360 sells per-subject courses.",
+  answer: "For whole papers, CBSE's own site (cbse.gov.in) is free and complete. Chapter-wise previous year questions are easy to find as free PDFs or printed books, but they're fixed sets. PastPaperPrep lets you pick exactly which board questions to do (by chapter, marks, section and year, 2023 to 2026), check each against the marking scheme, mark yourself and print only those. 2023 is free.",
   answerLink: { href: "/cbse", label: "Try chapter-wise CBSE questions" },
   publishedAt: "2026-11-28",
   updatedAt: "2026-11-28",
@@ -722,7 +723,8 @@ const BEST_SITES: Article = {
     rows: [
       { label: "CBSE (cbse.gov.in)", pastPaperPrep: "Official year-wise question papers, including compartment and the 2026 second exam", competitor: "Free; whole papers by year, not by chapter" },
       { label: "CBSE Academic", pastPaperPrep: "Official sample papers with marking schemes", competitor: "Free; sample papers, not past board papers" },
-      { label: "PastPaperPrep", pastPaperPrep: "Chapter-wise board questions for Class 10 Maths and Science and Class 12 Physics, Chemistry, Maths and Biology, 2023–2026", competitor: "2023 free; other years on a paid plan; marking scheme, self-marking and PDF worksheets" },
+      { label: "PastPaperPrep", pastPaperPrep: "Choosing exactly which 2023–2026 board questions to practise: filter by chapter, marks, section and year", competitor: "Marking scheme on every question, self-marking and PDF worksheets; 2023 free" },
+      { label: "CBSE Wallah", pastPaperPrep: "Free chapter-wise PYQ PDFs", competitor: "Fixed PDF sets per chapter" },
       { label: "Educart", pastPaperPrep: "Printed chapter-wise solved-paper books", competitor: "Class 12 Physics, Chemistry and Maths solved papers ₹974 (MRP ₹1,147)" },
       { label: "Oswaal 360", pastPaperPrep: "Class 10 online mock papers per subject", competitor: "₹599 per subject (listed ₹999); Class 10 mock papers on this page" },
       { label: "myCBSEguide", pastPaperPrep: "PYQs, sample papers, notes and tests in one subscription", competitor: "₹699 for all subjects" },
@@ -734,7 +736,7 @@ const BEST_SITES: Article = {
       heading: "Year-wise or chapter-wise?",
       paragraphs: [
         "You need both, at different times. Chapter-wise practice is for learning: you finish a chapter, then do every board question on it so you see all the ways it's examined. Year-wise papers are for the last six weeks, when you need to sit 80 or 70 marks in three hours.",
-        "CBSE's own papers are year-wise. Chapter-wise sets are scattered across sites and books, so check what a resource actually sorts by chapter, and whether it uses real board questions, before you rely on it.",
+        "Year-wise papers are easy to get: CBSE posts them itself. Chapter-wise previous year questions are easy to find too, as free PDFs on sites like CBSE Wallah or EduRev, or in printed books like Educart's. What a PDF or a book can't do is let you choose: only the five-mark Triangles questions, only 2025 and 2026, only the case studies, each checked against its marking scheme as you go. That's the part we built.",
       ],
     },
     {
@@ -784,7 +786,7 @@ const BEST_SITES: Article = {
   ],
   faqs: [
     { question: "Where can I get official CBSE previous year question papers?", answer: "On cbse.gov.in, in its Previous Years' Question Papers section. Sample papers with marking schemes are on cbseacademic.nic.in." },
-    { question: "Are CBSE previous year questions available chapter-wise for free?", answer: "Partly. CBSE's own papers are year-wise. PastPaperPrep's 2023 questions are free and sorted by chapter; other chapter-wise sets are scattered across sites and books." },
+    { question: "Are CBSE previous year questions available chapter-wise for free?", answer: "Yes. Several sites post free chapter-wise PYQ PDFs. PastPaperPrep's 2023 questions are free too, sorted by chapter, with the marking scheme on every question and filters for marks, section and year." },
     { question: "Is Educart or Oswaal better?", answer: "They do different things: Educart sells printed chapter-wise solved-paper books, and Oswaal 360's online page sells Class 10 mock papers per subject. Pick by whether you want books or online tests." },
   ],
   relatedBanks: [
@@ -792,7 +794,7 @@ const BEST_SITES: Article = {
     { href: "/banks/cbse-10-maths", label: "CBSE Class 10 Maths" },
     { href: "/banks/cbse-12-physics", label: "CBSE Class 12 Physics" },
   ],
-  sources: [CBSE_PAPERS, SQP_X, SQP_XII, EDUCART, OSWAAL_360, MYCBSEGUIDE, LEARNCBSE, PPP_PRICING],
+  sources: [CBSE_PAPERS, SQP_X, SQP_XII, EDUCART, OSWAAL_360, MYCBSEGUIDE, LEARNCBSE, CBSE_WALLAH, PPP_PRICING],
 };
 
 const SAMPLE_PAPER_GUIDE: Article = {

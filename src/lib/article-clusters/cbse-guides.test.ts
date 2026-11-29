@@ -54,7 +54,7 @@ describe("CBSE guides (2026-11-28)", () => {
   it("cite only CBSE's own sites for official facts", () => {
     for (const article of CBSE_GUIDES) {
       for (const source of article.sources ?? []) {
-        if (/^CBSE/.test(source.label)) expect(source.href, source.label).toMatch(/^https:\/\/(www\.cbse\.gov\.in|cbseacademic\.nic\.in)\//);
+        if (/^CBSE( Academic)?:|^CBSE press release/.test(source.label)) expect(source.href, source.label).toMatch(/^https:\/\/(www\.cbse\.gov\.in|cbseacademic\.nic\.in)\//);
       }
     }
   });
