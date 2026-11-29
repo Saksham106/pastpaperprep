@@ -27,6 +27,9 @@ import { getControlledSubtopics, getSubtopicGroups, getTopicOptions } from "@/li
 import { getBillingPlan, validateStripeConfig } from "@/lib/stripe-config";
 import { getCustomBundlePlan } from "@/lib/custom-bundles";
 import { getBillingBanks } from "@/lib/banks";
+import { cbsePaperPageRedirects } from "@/lib/cbse-paper-redirects.mjs";
+import { buildLandingManifest } from "@/lib/search-landing";
+import nextConfig from "../../next.config";
 
 vi.mock("@/components/SmartSearch", () => ({ SmartSearch: () => null }));
 
@@ -234,8 +237,36 @@ describe("CBSE surfaces once live (release gate on)", () => {
     expect(screen.getByRole("link", { name: "CBSE Class 12 Physics" })).toHaveAttribute("href", "/banks/cbse-12-physics");
     expect(screen.getByRole("link", { name: "CBSE hub" })).toHaveAttribute("href", "/cbse");
     expect(await (await llms()).text()).toContain("## CBSE question banks");
-    expect((await sitemap()).some((entry) => entry.url === "https://pastpaperprep.com/cbse")).toBe(true);
+    const urls = (await sitemap()).map((entry) => entry.url);
+    expect(urls).toContain("https://pastpaperprep.com/cbse");
+    expect(urls).toContain("https://pastpaperprep.com/banks/cbse-12-physics");
+    expect(urls.filter((url) => /\/banks\/cbse-[^/]+\/papers\//.test(url))).toEqual([]);
     expect(generateMetadata().alternates?.canonical).toBe("/cbse");
+  });
+});
+
+describe("CBSE has no \"Paper N\" pages", () => {
+  it("builds no paper landing pages for any CBSE bank, so the sitemap and the paper route list none", () => {
+    for (const slug of CBSE_BANKS) {
+      const questions = normalizeBankQuestions(slug, JSON.parse(readFileSync(join(ROOT, "src/data/production", `${slug}.json`), "utf8")).questions);
+      const manifest = buildLandingManifest(slug, questions);
+      expect(manifest.papers, slug).toEqual([]);
+      expect(manifest.topics.length, slug).toBeGreaterThan(0);
+    }
+    // A bank with real papers keeps them.
+    expect(buildLandingManifest("a-level-physics-9702", normalizeBankQuestions("a-level-physics-9702", JSON.parse(readFileSync(join(ROOT, "src/data/production/a-level-physics-9702.json"), "utf8")).questions)).papers.length).toBeGreaterThan(1);
+  });
+
+  it("redirects the old paper URLs permanently: the bank page, or Class 10 Maths' Standard / Basic tab", async () => {
+    expect(cbsePaperPageRedirects()).toEqual([
+      { source: "/banks/cbse-10-maths/papers/paper-1", destination: "/banks/cbse-10-maths?route=standard", permanent: true },
+      { source: "/banks/cbse-10-maths/papers/paper-2", destination: "/banks/cbse-10-maths?route=basic", permanent: true },
+      ...["cbse-10-science", "cbse-12-physics", "cbse-12-chemistry", "cbse-12-maths", "cbse-12-biology"].map((slug) => ({ source: `/banks/${slug}/papers/paper-1`, destination: `/banks/${slug}`, permanent: true })),
+    ]);
+    // withPostHogConfig wraps the config in a phase function (as in src/security-headers.test.ts).
+    const config = typeof nextConfig === "function" ? await (nextConfig as (phase: string, options: object) => Promise<{ redirects: () => Promise<unknown[]> }>)("phase-production-server", { defaultConfig: {} }) : nextConfig as unknown as { redirects: () => Promise<unknown[]> };
+    const redirects = await config.redirects();
+    for (const rule of cbsePaperPageRedirects()) expect(redirects).toContainEqual(rule);
   });
 });
 

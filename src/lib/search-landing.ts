@@ -1,6 +1,7 @@
 import { isPreviewQuestion } from "@/lib/access";
 import type { BankSlug, CatalogBank } from "@/lib/catalog";
 import { qualificationInfo } from "@/lib/qualifications";
+import { CBSE_PAPER_PAGE_REDIRECTS } from "@/lib/cbse-paper-redirects.mjs";
 import { getCatalogBanksForDisplay, getCatalogBank } from "@/lib/catalog";
 import { loadBankQuestions } from "@/lib/question-loader";
 import type { UnifiedQuestion } from "@/lib/questions";
@@ -148,7 +149,10 @@ export function buildLandingManifest(bankSlug: BankSlug, questions: UnifiedQuest
   for (const question of questions) {
     paperCounts.set(question.paper, (paperCounts.get(question.paper) ?? 0) + 1);
   }
+  // CBSE has no "Paper N" pages: one theory paper per subject (the bank page) and Class 10 Maths' two papers are its
+  // Standard and Basic levels (the bank's level tabs). Their old URLs redirect (src/lib/cbse-paper-redirects.mjs).
   const papers = [...paperCounts.entries()]
+    .filter(() => !(bankSlug in CBSE_PAPER_PAGE_REDIRECTS))
     .filter(([, count]) => count >= 20)
     .sort((a, b) => a[0] - b[0])
     .map(([paper, count]) => ({

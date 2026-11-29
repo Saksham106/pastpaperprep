@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import { withPostHogConfig } from "@posthog/nextjs-config";
 import { getPostHogBuildConfig } from "@/lib/posthog-build-config";
 import { bankUrlAliases } from "@/lib/bank-url-aliases";
+import { cbsePaperPageRedirects } from "@/lib/cbse-paper-redirects.mjs";
 
 // Set by scripts/agent-server.mjs (`npm run dev:agent` / `preview:agent`): load pages on
 // first request instead of at start (0.65 -> 0.43 GB for `next start`). Builds and the
@@ -51,6 +52,8 @@ const nextConfig: NextConfig = {
       // There is no bank index page; the home page lists every bank.
       { source: "/banks", destination: "/#question-banks", permanent: false },
       ...bankUrlAliases().map(({ alias, bank }) => ({ source: `/banks/${alias}/:path*`, destination: `/banks/${bank}/:path*`, permanent: true })),
+      // CBSE has no "Paper N" pages: the bank page (one theory paper) or Class 10 Maths' Standard / Basic level tab.
+      ...cbsePaperPageRedirects(),
     ];
   },
   async headers() {
