@@ -152,8 +152,10 @@ export function PaperBuilder({ banks, initialBank, existingTitles = [], exportMa
     setSelection(knownKeys(topicIndex.tree, pendingKeys));
     setPendingKeys(null);
   }
-  // Core/Extended only: where the route is the paper (A Level tabs), the paper targets already choose it.
-  const routed = supportsCourseRoute(bank || undefined) && !routeConfigFor(bank || undefined)?.hidesPaperFilter;
+  // Core/Extended only: where the route is the paper (A Level tabs), the paper targets already choose it; where it is
+  // the chapter (Class 10 Science), the chapter picker already does.
+  const routeConfig = routeConfigFor(bank || undefined);
+  const routed = supportsCourseRoute(bank || undefined) && !routeConfig?.hidesPaperFilter && !routeConfig?.options.some((option) => option.topics);
   // "All" (a new bank, or an older link) settles on a tier once the bank's questions are in. A link's own content
   // decides first: its paper targets and picked questions name the tier (a link mixing both keeps "All", so nothing
   // it holds is dropped); only an empty start takes the student's remembered tier, else Extended.

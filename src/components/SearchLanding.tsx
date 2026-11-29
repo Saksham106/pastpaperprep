@@ -96,6 +96,11 @@ export function QualificationHub({ qualification, title, intro, notesHref, chemi
           {physicsNotesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={physicsNotesHref}>Notes: IB Physics course notes</Link> with worked examples and checks for every topic.</p> : null}
           <p>Comparing revision platforms? Read <Link transitionTypes={PAGE_NAVIGATION} href="/articles/revisiondojo-vs-save-my-exams">RevisionDojo vs Save My Exams</Link> or our <Link transitionTypes={PAGE_NAVIGATION} href="/articles/best-revision-village-alternatives">Revision Village alternatives</Link> guide alongside the official course resources.</p>
         </section>
+      ) : qualification === "CBSE" ? (
+        <section className="landing-method" aria-labelledby="cbse-resources-heading">
+          <div><Target aria-hidden="true" /><h2 id="cbse-resources-heading">Practise chapter by chapter</h2></div>
+          <p>Each bank sorts real CBSE board questions by chapter, with the marking scheme for every question. Class 10 Maths has a tab for Standard and for Basic.</p>
+        </section>
       ) : qualification === "Cambridge A Level" ? (
         <section className="landing-method" aria-labelledby="a-level-resources-heading">
           <div><Target aria-hidden="true" /><h2 id="a-level-resources-heading">Practise the papers you will sit</h2></div>
@@ -209,12 +214,13 @@ export function SyllabusLanding({ bank, manifest, fullPapersHref, aaNotes = [] }
           <p className="landing-caveat">This is observed historical frequency: the strongest archive-backed estimate of relative topic prevalence, not an official syllabus weighting or a guarantee of what appears next. A question can carry more than one topic label, so counts can overlap.</p>
         </section>
 
-        <section className="paper-practice" aria-labelledby="paper-practice-heading">
+        {manifest.papers.length > 0 && <section className="paper-practice" aria-labelledby="paper-practice-heading">
           <header><div><p className="eyebrow">Paper practice</p><h2 id="paper-practice-heading">Move from a topic to exam conditions</h2></div><p>Each page explains the archive slice, then opens the same bank explorer with the exact paper filter applied.</p></header>
           <div className="paper-link-grid">{manifest.papers.map((paper) => <Link transitionTypes={PAGE_NAVIGATION} key={paper.slug} href={paperPath(bank.slug, paper)}><FileText aria-hidden="true" /><span><strong>{paper.label}</strong><small>{paper.count.toLocaleString()} archived questions</small></span><ArrowRight weight="bold" /></Link>)}</div>
-        </section>
+        </section>}
 
-        <section className="landing-method"><div><Target aria-hidden="true" /><h2>Use the map without overthinking it</h2></div><ol><li>Repair one narrow topic.</li><li>Remove the label and mix methods.</li><li>Finish with the correct paper under timed conditions.</li></ol></section>
+        {/* Banks without paper pages (CBSE) have no full papers on the site either: end on a timed mixed set. */}
+        <section className="landing-method"><div><Target aria-hidden="true" /><h2>Use the map without overthinking it</h2></div><ol><li>Repair one narrow topic.</li><li>Remove the label and mix methods.</li><li>{manifest.papers.length > 0 ? "Finish with the correct paper under timed conditions." : "Finish with a timed mixed set across the whole syllabus."}</li></ol></section>
         {aaNotes.length > 0 && <section className="paper-practice" aria-labelledby="syllabus-notes-heading">
           <header><div><p className="eyebrow">Revision notes</p><h2 id="syllabus-notes-heading">Learn each subtopic first</h2></div></header>
           <div className="paper-link-grid">{aaNotes.map((note) => <Link transitionTypes={PAGE_NAVIGATION} key={note.href + note.name} href={note.href}><BookOpenText aria-hidden="true" /><span><strong>{note.name}</strong><small>{note.label}</small></span><ArrowRight weight="bold" /></Link>)}</div>

@@ -38,6 +38,7 @@
     "typecheck": "node --max-old-space-size=8192 node_modules/typescript/bin/tsc --noEmit",
     "pretest": "npm run generate:bank-index && npm run generate:asset-manifest",
     "test": "vitest run",
+    "check:activation": "node scripts/check-bank-activation.mjs",
     "test:sql": "node --test supabase/tests/*.pglite.test.mjs",
     "test:watch": "vitest"
   },

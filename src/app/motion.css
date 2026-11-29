@@ -36,8 +36,9 @@
       width: calc((100% - 12px) / 3);
       background: var(--cobalt-faint); border: 1px solid color-mix(in srgb, var(--cobalt) 46%, var(--line)); border-radius: 6px;
       box-shadow: 0 1px 4px color-mix(in srgb, var(--cobalt) 16%, transparent);
-      transition: transform 260ms cubic-bezier(.3, 1.25, .5, 1);
     }
+    /* Glide only once the student has changed route (data-animate); the opening route is drawn in place. */
+    .course-route-picker:not(.is-paper-tabs) .course-route-options[data-animate]::before { transition: transform 260ms cubic-bezier(.3, 1.25, .5, 1); }
     .course-route-picker:not(.is-paper-tabs) .course-route-options:has(label:nth-child(2) input:checked)::before { transform: translateX(calc(100% + 3px)); }
     .course-route-picker:not(.is-paper-tabs) .course-route-options:has(label:nth-child(3) input:checked)::before { transform: translateX(calc(200% + 6px)); }
     /* Core | Extended (no All): two options, so the highlight is half the track. */
