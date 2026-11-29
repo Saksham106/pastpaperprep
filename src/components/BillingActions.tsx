@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { PayFailedRenewalButton } from "@/components/PaymentFailedNotice";
 import { CaretDown, Check } from "@phosphor-icons/react";
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import type { ProductId } from "@/lib/access";
 import { BANKS, type Bank, type BankSlug } from "@/lib/banks";
 import { getCatalogBank } from "@/lib/catalog";
@@ -371,6 +371,8 @@ export function CustomBundleCheckout({
   onSelectionChange,
   ctaLabel = "Continue to checkout",
   upgradeNudge = true,
+  onMoveToBuilder,
+  autoOpenPicker = false,
 }: {
   mode: "single" | "builder";
   interval: BillingInterval;
@@ -384,6 +386,10 @@ export function CustomBundleCheckout({
   ctaLabel?: string;
   /** Off when another card already carries the buyer's selection (One Bank while the builder is in use). */
   upgradeNudge?: boolean;
+  /** One Bank's nudge hands its bank to the builder card instead of navigating. */
+  onMoveToBuilder?: (bankId: BankSlug) => void;
+  /** Open the bank list (and bring the card into view) when this checkout mounts. */
+  autoOpenPicker?: boolean;
 }) {
   const selectableBanks = availableBanks.filter((bank) => mode !== "single" || Boolean(bankProductForSlug(bank.slug)));
   const [acknowledged, setAcknowledged] = useState(false);
@@ -397,6 +403,20 @@ export function CustomBundleCheckout({
   useEffect(() => {
     onSelectionChange?.(selectedBankIds);
   }, [onSelectionChange, selectedBankIds]);
+  const pickerRef = useRef<HTMLDetailsElement>(null);
+  const [pickHint, setPickHint] = useState(false);
+  // Open the list, bring it into view and put focus on the first bank still to pick.
+  const openPicker = useCallback((scrollCard: boolean) => {
+    const picker = pickerRef.current;
+    if (!picker) return;
+    picker.open = true;
+    const target = scrollCard ? picker.closest("article") ?? picker : picker;
+    target.scrollIntoView?.({ block: scrollCard ? "start" : "nearest", behavior: "smooth" });
+    picker.querySelector<HTMLInputElement>("input:not(:checked):not(:disabled)")?.focus({ preventScroll: true });
+  }, []);
+  useEffect(() => {
+    if (autoOpenPicker) openPicker(true);
+  }, [autoOpenPicker, openPicker]);
   if (hasPaidAccess && !allowPaidPurchase) return null;
   const quantity = selectedBankIds.length;
   const allAccess = !hasPaidAccess && quantity >= 6;
@@ -414,6 +434,7 @@ export function CustomBundleCheckout({
     : ctaLabel;
 
   function toggleBank(bankId: BankSlug) {
+    setPickHint(false);
     setSelectedBankIds((current) => {
       const next = mode === "single"
         ? [bankId]
@@ -432,6 +453,12 @@ export function CustomBundleCheckout({
       : mode === "builder" && quantity === 1
         ? "Pick 1 more bank"
         : null;
+  const pickHintText = mode === "single" ? "Pick a bank first." : quantity === 1 ? "Pick one more bank to continue." : "Pick at least 2 banks to continue.";
+  function promptPick() {
+    setPickHint(true);
+    openPicker(false);
+    trackProductEvent("pick_prompt_click", { mode, bankCount: quantity });
+  }
 
   return (
     <div className="plan-checkout custom-bundle-checkout">
@@ -445,10 +472,11 @@ export function CustomBundleCheckout({
         idPrefix={`bank-picker-${mode}`}
         inputName={(slug) => mode === "single" ? "one-bank" : `custom-bank-${slug}`}
         isDisabled={(slug) => mode === "builder" && hasPaidAccess && selectedBankIds.length >= 5 && !selectedBankIds.includes(slug as BankSlug)}
+        detailsRef={pickerRef}
       />
       {selectionNote ? <p className="custom-bundle-selection-note">{selectionNote}</p> : null}
-      {canCheckout && !hasPaidAccess && upgradeNudge ? <PlanUpgradeNudge interval={interval} mode={mode} selectedBankIds={bankSelection} /> : null}
-      {!canCheckout && pickPrompt ? <div className="billing-actions"><button className="button primary" type="button" disabled>{pickPrompt}</button></div> : null}
+      {canCheckout && !hasPaidAccess && upgradeNudge ? <PlanUpgradeNudge interval={interval} mode={mode} selectedBankIds={bankSelection} onMoveToBuilder={onMoveToBuilder} /> : null}
+      {!canCheckout && pickPrompt ? <div className="billing-actions"><button className="button primary plan-pick-prompt" type="button" onClick={promptPick}>{pickPrompt}</button>{pickHint ? <p className="custom-bundle-selection-note plan-pick-hint" role="status">{pickHintText}</p> : null}</div> : null}
       {canCheckout ? <>
         {previewOnly ? <div className="billing-actions"><button className="button primary" type="button" disabled>{resolvedCtaLabel}</button><p className="custom-bundle-selection-note">Preview only — checkout is disabled.</p></div> : <>
         {hasPaidAccess ? <p className="custom-bundle-selection-note">New separate subscription. Existing subscriptions and renewal dates stay unchanged; no credit for banks you already own.</p> : null}

@@ -927,6 +927,10 @@ main { min-height: 72vh; }
 .annual-switch-detail { margin: 0; color: var(--muted); font-size: .84rem; }
 .annual-switch-actions { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 8px; }
 .plan-sale-renews { opacity: .62; font-size: .92em; }
+/* "Pick a bank" before a pick: looks unfinished like a disabled button, but opens the bank list when pressed. */
+.button.plan-pick-prompt { opacity: .62; cursor: pointer; }
+.button.plan-pick-prompt:hover, .button.plan-pick-prompt:focus-visible { opacity: .8; }
+.plan-pick-hint { margin: 6px 0 0; color: var(--ink); font-weight: 600; text-align: center; }
 .plan-upgrade-nudge { position: relative; z-index: 1; width: 100%; margin: 4px 0 12px; padding: 12px 14px; display: grid; gap: 8px; color: var(--ink); background: color-mix(in srgb, #1d7a4b 7%, var(--surface)); border: 1px solid color-mix(in srgb, #1d7a4b 28%, transparent); border-radius: 12px; font: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: border-color 160ms ease, box-shadow 160ms ease; }
 .plan-upgrade-nudge:hover { border-color: #1d7a4b; box-shadow: 0 8px 20px -14px rgb(29 122 75 / .7); }
 .plan-upgrade-nudge:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; }

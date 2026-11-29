@@ -69,6 +69,8 @@ Page-speed data (Web Vitals: LCP, INP, CLS, FCP, TTFB) comes from the anonymous 
 | `pricing_view` | pricing page load | `product?`, `from?`, `interval`, `signedIn`, `hasPaidAccess`, `bankCount` |
 | `billing_interval_change` | pricing | `interval` |
 | `bank_selection_change` | pricing builder | selection size |
+| `pick_prompt_click` | pricing plan card, "Pick a bank" / "Pick 2+ banks" pressed before enough banks are picked (opens the bank list) | `mode`, `bankCount` |
+| `upgrade_nudge_click` | pricing "add a bank" nudge (One Bank hands its bank to the builder; the builder opens its list) | `interval`, `from`, `to`, `annualSale` |
 | `checkout_start` / `checkout_auth_required` / `checkout_redirect` / `checkout_error` | checkout buttons | `interval`, `productId` |
 | `checkout_cancelled` | pricing with `?checkout=cancelled` (Stripe cancel) | none |
 | `checkout_returned` | account with `?checkout=success` or `lifetime-pending` | `status` |

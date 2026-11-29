@@ -19,10 +19,10 @@ export const ANNUAL_SALE = {
     all: { percentOff: 40, env: "STRIPE_SALE_COUPON_ALL", label: "All Access" },
   },
   startsAt: Date.parse("2026-11-26T00:00:00Z"),
-  /** Exclusive: the last sale second is 2026-12-01 23:59:59 UTC. */
-  endsAt: Date.parse("2026-12-02T00:00:00Z"),
+  /** Exclusive: the last sale second is 2026-12-02 23:59:59 UTC (extended by a day on 2026-11-29). */
+  endsAt: Date.parse("2026-12-03T00:00:00Z"),
   /** Shown to buyers; the end is midnight UTC, so name the last full day. */
-  endLabel: "1 Dec",
+  endLabel: "2 Dec",
 } as const;
 
 export const ANNUAL_SALE_MAX_PERCENT = Math.max(...Object.values(ANNUAL_SALE.tiers).map((tier) => tier.percentOff));

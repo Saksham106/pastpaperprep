@@ -1163,7 +1163,7 @@ describe("POST /api/billing/checkout", () => {
 
     it.each([
       ["before the window", "2026-11-25T23:59:59Z"],
-      ["after the window", "2026-12-02T00:00:00Z"],
+      ["after the window", "2026-12-03T00:00:00Z"],
     ])("charges full annual price %s", async (_label, now) => {
       vi.setSystemTime(new Date(now));
       const response = await checkout({ interval: "annual", productId: "bundle_all" });
@@ -1221,17 +1221,17 @@ describe("POST /api/billing/checkout", () => {
     });
 
     it("expires a sale session at the sale end on the last day", async () => {
-      vi.setSystemTime(new Date("2026-12-01T20:00:00Z"));
+      vi.setSystemTime(new Date("2026-12-02T20:00:00Z"));
       await checkout({ interval: "annual", productId: "bundle_all" });
 
-      expect(createdSession().expires_at).toBe(Date.parse("2026-12-02T00:00:00Z") / 1000);
+      expect(createdSession().expires_at).toBe(Date.parse("2026-12-03T00:00:00Z") / 1000);
     });
 
     it("keeps Stripe's 30-minute minimum expiry in the sale's last minutes", async () => {
-      vi.setSystemTime(new Date("2026-12-01T23:50:00Z"));
+      vi.setSystemTime(new Date("2026-12-02T23:50:00Z"));
       await checkout({ interval: "annual", productId: "bundle_all" });
 
-      expect(createdSession().expires_at).toBe(Date.parse("2026-12-02T00:21:00Z") / 1000);
+      expect(createdSession().expires_at).toBe(Date.parse("2026-12-03T00:21:00Z") / 1000);
     });
 
     it("does not reuse a full-price annual session opened before the sale", async () => {

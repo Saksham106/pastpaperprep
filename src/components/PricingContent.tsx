@@ -158,6 +158,13 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
   const handleBuilderSelectionChange = useCallback((selectedBankIds: readonly BankSlug[]) => {
     setBuilderBankIds([...selectedBankIds]);
   }, []);
+  // One Bank's "add a second bank" nudge: the builder takes that bank (keeping any it already has) and opens its list.
+  // A new URL selection (e.g. a bank's upgrade link) replaces an earlier hand-off.
+  const [seedState, setBuilderSeed] = useState<{ bankIds: BankSlug[]; version: number; urlIntent: string } | null>(null);
+  const builderSeed = seedState?.urlIntent === urlIntent ? seedState : null;
+  const moveToBuilder = useCallback((bankId: BankSlug) => {
+    setBuilderSeed((current) => ({ bankIds: builderBankIds.includes(bankId) ? [...builderBankIds] : [...builderBankIds, bankId], version: (current?.version ?? 0) + 1, urlIntent }));
+  }, [builderBankIds, urlIntent]);
   const chooseInterval = (nextInterval: BillingInterval | "lifetime") => {
     setLifetimeSelected(nextInterval === "lifetime");
     if (nextInterval !== "lifetime") setInterval(nextInterval);
@@ -239,14 +246,16 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
         ) : (
           <CustomBundleCheckout
             // The checkout owns its selection state; remount it when the URL-derived selection changes.
-            key={(preselectedBankIds ?? []).join(",")}
+            key={`${(preselectedBankIds ?? []).join(",")}${isBuilder && builderSeed ? `|seed-${builderSeed.version}` : ""}`}
             mode={plan.mode}
             interval={interval}
             authenticated={authenticated}
             hasPaidAccess={hasPaidAccess}
             allowPaidPurchase={canAdd}
             previewOnly={previewOnly}
-            initialBankIds={preselectedBankIds}
+            initialBankIds={isBuilder && builderSeed ? builderSeed.bankIds : preselectedBankIds}
+            autoOpenPicker={isBuilder && Boolean(builderSeed)}
+            onMoveToBuilder={!isBuilder && !hasPaidAccess ? moveToBuilder : undefined}
             availableBanks={cardBanks}
             onSelectionChange={isBuilder ? handleBuilderSelectionChange : undefined}
             // Someone building a 2+ bank plan is not nudged from One Bank as well.

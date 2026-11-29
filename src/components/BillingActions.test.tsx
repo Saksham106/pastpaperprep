@@ -210,12 +210,36 @@ describe("CheckoutButtons", () => {
 });
 
 describe("CustomBundleCheckout", () => {
+  it("opens the bank list and says what to do when Pick a bank is pressed with nothing picked", () => {
+    const { container } = render(<CustomBundleCheckout mode="single" interval="annual" authenticated={true} hasPaidAccess={false} />);
+    Element.prototype.scrollIntoView = vi.fn();
+    const picker = container.querySelector("details") as HTMLDetailsElement;
+    expect(picker.open).toBe(false);
+
+    fireEvent.click(screen.getByRole("button", { name: "Pick a bank" }));
+
+    expect(picker.open).toBe(true);
+    expect(screen.getByRole("status")).toHaveTextContent("Pick a bank first.");
+    fireEvent.click(screen.getAllByRole("radio")[0]);
+    expect(screen.queryByText("Pick a bank first.")).not.toBeInTheDocument();
+  });
+
+  it("tells a builder with one bank to pick one more", () => {
+    const { container } = render(<CustomBundleCheckout mode="builder" interval="annual" authenticated={true} hasPaidAccess={false} initialBankIds={["igcse"]} />);
+    Element.prototype.scrollIntoView = vi.fn();
+
+    fireEvent.click(screen.getByRole("button", { name: "Pick 1 more bank" }));
+
+    expect((container.querySelector("details") as HTMLDetailsElement).open).toBe(true);
+    expect(screen.getByRole("status")).toHaveTextContent("Pick one more bank to continue.");
+  });
+
   it("does not preselect a single bank or offer checkout before the user chooses", () => {
     render(<CustomBundleCheckout mode="single" interval="monthly" authenticated={true} hasPaidAccess={false} />);
 
     expect(screen.queryAllByRole("radio", { checked: true })).toHaveLength(0);
     expect(screen.getByText("Choose a bank")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Pick a bank" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Pick a bank" })).toHaveClass("plan-pick-prompt");
     expect(screen.queryByText(/to continue/)).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /choose monthly/i })).not.toBeInTheDocument();
   });
@@ -233,11 +257,11 @@ describe("CustomBundleCheckout", () => {
     const checkboxes = screen.getAllByRole("checkbox");
 
     expect(screen.queryAllByRole("checkbox", { checked: true })).toHaveLength(0);
-    expect(screen.getByRole("button", { name: "Pick 2+ banks" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Pick 2+ banks" })).toHaveClass("plan-pick-prompt");
     expect(screen.queryByRole("button", { name: /continue with/i })).not.toBeInTheDocument();
 
     fireEvent.click(checkboxes[0]);
-    expect(screen.getByRole("button", { name: "Pick 1 more bank" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Pick 1 more bank" })).toHaveClass("plan-pick-prompt");
     expect(screen.queryByRole("button", { name: /continue with/i })).not.toBeInTheDocument();
 
     fireEvent.click(checkboxes[1]);

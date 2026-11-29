@@ -16,7 +16,7 @@ export function annualSaleQuote(annualCents: number, percentOff: number) {
 export function AnnualSaleHeadline({ annualCents, percentOff, live, tagPercent }: { annualCents: number; percentOff: number; live?: boolean; tagPercent?: string }) {
   const quote = annualSaleQuote(annualCents, percentOff);
   return <>
-    <p className="plan-sale-tag">−{tagPercent ?? percentOff}% first year</p>
+    <p className="plan-sale-tag">{tagPercent ?? percentOff}% off</p>
     <div className="plan-price plan-price-sale">
       <s className="plan-price-was" aria-label={`was ${quote.wasPerMonth}`}>{quote.wasPerMonth}</s>
       <strong aria-live={live ? "polite" : undefined}>{quote.perMonth}</strong><span>/ month</span>

@@ -10,7 +10,7 @@ describe("SaleCountdown", () => {
 
   it("counts down and clears the sale flag when it reaches zero", () => {
     vi.useFakeTimers();
-    const endsAt = Date.parse("2026-12-02T00:00:00Z");
+    const endsAt = Date.parse("2026-12-03T00:00:00Z");
     vi.setSystemTime(endsAt - 2_000);
     document.documentElement.setAttribute("data-annual-sale", "live");
     render(<SaleCountdown endsAt={endsAt} />);
