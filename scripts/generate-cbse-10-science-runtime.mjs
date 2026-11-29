@@ -12,7 +12,7 @@
  *     shows Biology / Chemistry / Physics tabs from the chapter. Subtopics are the 53 NCERT sections.
  *   - 144 questions held in the source (mostly scheme marks that do not reconcile, multi-letter keys, and OR parts that are
  *     not whole questions); never served, nor their aliases.
- *   - Gate waiver (coordinator, 2026-11-27, expires 2027-06-30 after the owner's renewal, 4541276): cbse.segmentation_clean on 13 papers whose 2026 subject
+ *   - Gate waiver (coordinator, 2026-11-27, expires 2027-06-30 after the owner's renewal, 4541276; f3a2b11 is that cut on toolkit main 6351249): cbse.segmentation_clean on 13 papers whose 2026 subject
  *     sections leave sums short, and 2023-m-121 Q28's scheme OR lines. Every question the waiver names is held, except
  *     2023-m-121 Q28, reviewed and served; the builder checks each decision against the release.
  *   - One settled two-letter key (2026-m-121 Q8: A or C). No self-marking exclusions.
@@ -33,7 +33,7 @@ export const CONFIG = {
   sourceRepository: "cbse-10-science-topic-practice",
   defaultSourceRoot: "/Users/sakshamgoel/Documents/ProjectsInternships/cbse-10-science-topic-practice",
   sourceRootEnv: "PASTPAPERPREP_CBSE_10_SCIENCE_SOURCE_ROOT",
-  sourceCommit: "4541276",
+  sourceCommit: "f3a2b11",
   toolkitCommit: "247f6b7",
   sha256: {
     canonicalManifest: "b4a8d9c5e0e36f339ea5efbb8b4bee0692aa7f28ab645911e0a042c021f3ab33",
@@ -42,7 +42,7 @@ export const CONFIG = {
     segmentation: "38e21b360d4dda960c9f049239b6f54a27fc0f6f7a781d76b5266bd9e9773218",
     heldQuestions: "bf381046330b0cb3e5dbc183c6b0d1eec2b80786542ec9092162ba281fd29fb0",
     taxonomy: "c6a1865f58ef545ec4b30bf5fba9929c3dd07358a021866509b0e361694a796f",
-    coverageReceipt: "65654d4e6cebc693ebde25d905034f6aa3a473db3a773027f96d8fe74671933c",
+    coverageReceipt: "b43a05e164099d6cc196cc585e1bbd7499b17d38aa38a5ca2a3d5092eb527af8",
     gateWaivers: "af740ab308fc6285946ea6c96f205fe57412c56e38bea868d66ae5a6f044bd2b",
     mcqKeySettlements: "b025eb60d8e2d8de557d5ef132495b7584123a07eaa0f021121278f2a442f251",
     sourceManifest: "326b25ac6948f2e8c3ff7bd368e5bf6b35f688e9baae00ec60840a53d37cafa1",
