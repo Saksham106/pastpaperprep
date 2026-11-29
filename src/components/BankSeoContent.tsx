@@ -79,7 +79,7 @@ export function BankSeoContent({ bank, topicLinks = [], topicHeading }: { bank: 
   const isCbse = bank.slug.startsWith("cbse-");
   const unit = isCbse ? "chapter" : "topic";
   const coverage = isCbse
-    ? `Practise ${bank.questionCount.toLocaleString()} real CBSE board questions: previous year questions (PYQ) from ${bank.paperCount} question papers (${bank.years}), each with the marking scheme. These are real board questions, not AI-generated substitutes. Start with one chapter, then switch to full papers.`
+    ? `Practise ${bank.questionCount.toLocaleString()} real CBSE board questions: previous year questions (PYQ) from ${bank.paperCount} question papers (${bank.years}), each with the marking scheme. These are real board questions, not AI-generated substitutes. Start with one chapter, then switch to a mixed set.`
     : `Practise ${bank.questionCount.toLocaleString()} authentic past-paper questions from ${bank.paperCount} archived papers (${bank.years}). These are past-paper questions, not AI-generated exam-style substitutes. Start with a topic, then switch to mixed or timed practice.`;
   const isIbMathAaHl = bank.slug === "ib-hl";
 
