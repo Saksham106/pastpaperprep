@@ -303,8 +303,13 @@ describe("CBSE products migration", () => {
   const migrations = readdirSync(join(ROOT, "supabase/migrations")).sort();
   const migration = readFileSync(join(ROOT, "supabase/migrations", name), "utf8");
 
-  it("comes after every other migration and copies the latest product definitions, with no Stripe id", () => {
-    expect(migrations.at(-1)).toBe(name);
+  it("is the latest definition of every product list and billing function it carries, and has no Stripe id", () => {
+    // Later migrations (e.g. 20261128100000_subscription_end_reminders) may exist, but none may redefine an object this
+    // one rewrites, or it would drop the CBSE ids from it.
+    const later = migrations.slice(migrations.indexOf(name) + 1);
+    const carried = /products_known_id|is_valid_custom_bank_ids|confirm_billing_checkout|confirm_addon_billing_checkout|apply_stripe_subscription_event|stripe_price_catalog_product_id_check|saved_questions_bank|attempts_bank|stripe_subscriptions_product/;
+    expect(migrations).toContain(name);
+    for (const file of later) expect(readFileSync(join(ROOT, "supabase/migrations", file), "utf8")).not.toMatch(carried);
     expect(migration.startsWith("begin;")).toBe(true);
     expect(migration.trimEnd().endsWith("commit;")).toBe(true);
     expect(migration).toContain("where source.product_id = 'bank_igcse'");
