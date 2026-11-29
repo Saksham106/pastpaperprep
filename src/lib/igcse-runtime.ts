@@ -25,6 +25,7 @@ import cbse12PhysicsTaxonomy from "@/data/cbse-12-physics-taxonomy.json";
 import cbse12BiologyTaxonomy from "@/data/cbse-12-biology-taxonomy.json";
 import cbse10MathsTaxonomy from "@/data/cbse-10-maths-taxonomy.json";
 import cbse12MathsTaxonomy from "@/data/cbse-12-maths-taxonomy.json";
+import cbse12EconomicsTaxonomy from "@/data/cbse-12-economics-taxonomy.json";
 import { isIGCSEReleaseEnabled, type IGCSEReleaseBankSlug } from "@/lib/banks";
 
 type IGCSEArtifact = {
@@ -179,6 +180,7 @@ export const IGCSE_RUNTIME_COUNTS = {
   "cbse-12-biology": [1805, 68],
   "cbse-10-maths": [3826, 146],
   "cbse-12-maths": [2087, 75],
+  "cbse-12-economics": [1438, 75],
 } as const;
 // Read from disk, not imported (see src/lib/corpus-json.ts). Keep each path a literal so file tracing finds it.
 const ARTIFACT_FILES: Record<IGCSEReleaseBankSlug, string> = {
@@ -205,6 +207,7 @@ const ARTIFACT_FILES: Record<IGCSEReleaseBankSlug, string> = {
   "cbse-12-biology": join(process.cwd(), "src/data/production/cbse-12-biology.json"),
   "cbse-10-maths": join(process.cwd(), "src/data/production/cbse-10-maths.json"),
   "cbse-12-maths": join(process.cwd(), "src/data/production/cbse-12-maths.json"),
+  "cbse-12-economics": join(process.cwd(), "src/data/production/cbse-12-economics.json"),
 };
 const artifactFor = (bank: IGCSEReleaseBankSlug) => readCorpusJson(ARTIFACT_FILES[bank]) as IGCSEArtifact;
 const RUNTIME_TAXONOMIES: Record<IGCSEReleaseBankSlug, unknown> = {
@@ -231,6 +234,7 @@ const RUNTIME_TAXONOMIES: Record<IGCSEReleaseBankSlug, unknown> = {
   "cbse-12-biology": cbse12BiologyTaxonomy,
   "cbse-10-maths": cbse10MathsTaxonomy,
   "cbse-12-maths": cbse12MathsTaxonomy,
+  "cbse-12-economics": cbse12EconomicsTaxonomy,
 };
 
 const EXPECTED_CANDIDATE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
@@ -257,6 +261,7 @@ const EXPECTED_CANDIDATE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
   "cbse-12-biology": "0ba3847d4293e900e9ecc7e6418717a54d662be5c2b4b8bac4dd0f75f2693c96",
   "cbse-10-maths": "da3dfa9d1cbdea6d7c5b97e1b18f7d079d4713a9ae81180f301c7afe16700446",
   "cbse-12-maths": "b21391bbdd68f8082798cbc81ebe878de96751c99f506558a28bfd199929e7a0",
+  "cbse-12-economics": "c507a7c5c2505bfe56eac8f2db7f7601823b2d261c66288c4250b331fbaf3935",
 };
 
 const EXPECTED_SOURCE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
@@ -283,6 +288,7 @@ const EXPECTED_SOURCE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
   "cbse-12-biology": "0ba3847d4293e900e9ecc7e6418717a54d662be5c2b4b8bac4dd0f75f2693c96",
   "cbse-10-maths": "da3dfa9d1cbdea6d7c5b97e1b18f7d079d4713a9ae81180f301c7afe16700446",
   "cbse-12-maths": "b21391bbdd68f8082798cbc81ebe878de96751c99f506558a28bfd199929e7a0",
+  "cbse-12-economics": "c507a7c5c2505bfe56eac8f2db7f7601823b2d261c66288c4250b331fbaf3935",
 };
 
 function canonicalSha256(value: unknown) {

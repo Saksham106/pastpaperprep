@@ -455,6 +455,10 @@ access: ExplorerAccess;
     [catalogQuestions, effectiveCourseRoute],
   );
   const topicSourceQuestions = routeScopesTopics ? routeScopedQuestions : catalogQuestions;
+  const routeChapters = useMemo(() => {
+    const chapters = routeConfig?.options.find((option) => option.id === effectiveCourseRoute)?.topics;
+    return chapters ? new Set<string>(chapters) : null;
+  }, [routeConfig, effectiveCourseRoute]);
   const subtopicGroups = useMemo(
     () => isCleanMathsBank(bank) ? getMathsPickerGroups(topicSourceQuestions, filters.topics ?? [], filters.subtopics ?? []) : getSubtopicGroups(topicSourceQuestions, filters.topics ?? [], filters.subtopics ?? []),
     [topicSourceQuestions, filters.topics, filters.subtopics, bank],
@@ -469,7 +473,9 @@ access: ExplorerAccess;
       : subtopicGroups.all);
   const earlierSubtopics = keepSelectedSubtopics(cleanMaths && "earlier" in subtopicGroups && Array.isArray(subtopicGroups.earlier) ? subtopicGroups.earlier : []);
   const options = useMemo(() => ({
-    topics: isCleanMathsBank(bank) ? getMathsPickerTopics(catalogQuestions) : getTopicOptions(topicSourceQuestions),
+    // A chapter tab (Class 10 Science, Class 12 Economics parts) lists only its own chapters, even where one of its
+    // questions also carries a chapter of another part as a secondary topic.
+    topics: isCleanMathsBank(bank) ? getMathsPickerTopics(catalogQuestions) : getTopicOptions(topicSourceQuestions).filter((topic) => !routeChapters || routeChapters.has(topic)),
     years: unique(catalogQuestions, (q) => String(q.year)).reverse(),
     papers: unique(routeScopedQuestions, (q) => String(q.paper)),
     sessions: unique(catalogQuestions, (q) => q.session),
@@ -481,7 +487,7 @@ access: ExplorerAccess;
     granularLabels: unique(catalogQuestions, (q) => q.granularLabels ?? []),
     officialCodeRefs: unique(catalogQuestions, (q) => q.officialCodeRefs ?? []),
     retrievalFacets: unique(catalogQuestions, (q) => q.retrievalFacets ?? []),
-  }), [catalogQuestions, routeScopedQuestions, topicSourceQuestions, bank, effectiveCourseRoute]);
+  }), [catalogQuestions, routeScopedQuestions, topicSourceQuestions, bank, effectiveCourseRoute, routeChapters]);
 
   // Checkbox and search-box clicks paint straight away; the list re-filters and re-renders at
   // transition priority, which React can interrupt, instead of inside the click (INP).

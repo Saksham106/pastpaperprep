@@ -39,7 +39,7 @@ const PRODUCT_IDS = new Set<ProductId>([
   "bank_cbse_12_physics",
   "bank_cbse_12_chemistry",
   "bank_cbse_12_maths",
-  "bank_cbse_12_biology",
+  "bank_cbse_12_biology", "bank_cbse_12_economics",
   "bundle_igcse",
   "bundle_ib_aa",
   "bundle_ib_ai",

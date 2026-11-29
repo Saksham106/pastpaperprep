@@ -3,7 +3,7 @@ import { BOARD_SUBJECT_ORDER, qualificationInfo, type QualificationLabel } from 
 
 export type Qualification = QualificationLabel;
 export type DeliveryMode = "hosted" | "local-preview";
-export type BankSlug = "igcse" | "igcse-additional" | "ib-hl" | "ib-sl" | "ib-ai-hl" | "ib-ai-sl" | "ib-chemistry-hl" | "ib-chemistry-sl" | "ib-physics-hl" | "ib-physics-sl" | "ib-biology-hl" | "ib-biology-sl" | "ib-economics-hl" | "ib-economics-sl" | "igcse-biology-0610" | "igcse-economics-0455" | "igcse-chemistry-0620" | "igcse-physics-0625" | "igcse-coordinated-sciences-0654" | "igcse-computer-science-0478" | "ib-computer-science-hl" | "ib-computer-science-sl" | "ib-business-management-hl" | "ib-business-management-sl" | "a-level-maths-9709" | "a-level-physics-9702" | "a-level-chemistry-9701" | "a-level-biology-9700" | "a-level-economics-9708" | "a-level-computer-science-9618" | "a-level-further-maths-9231" | "cbse-10-maths" | "cbse-10-science" | "cbse-12-physics" | "cbse-12-chemistry" | "cbse-12-maths" | "cbse-12-biology";
+export type BankSlug = "igcse" | "igcse-additional" | "ib-hl" | "ib-sl" | "ib-ai-hl" | "ib-ai-sl" | "ib-chemistry-hl" | "ib-chemistry-sl" | "ib-physics-hl" | "ib-physics-sl" | "ib-biology-hl" | "ib-biology-sl" | "ib-economics-hl" | "ib-economics-sl" | "igcse-biology-0610" | "igcse-economics-0455" | "igcse-chemistry-0620" | "igcse-physics-0625" | "igcse-coordinated-sciences-0654" | "igcse-computer-science-0478" | "ib-computer-science-hl" | "ib-computer-science-sl" | "ib-business-management-hl" | "ib-business-management-sl" | "a-level-maths-9709" | "a-level-physics-9702" | "a-level-chemistry-9701" | "a-level-biology-9700" | "a-level-economics-9708" | "a-level-computer-science-9618" | "a-level-further-maths-9231" | "cbse-10-maths" | "cbse-10-science" | "cbse-12-physics" | "cbse-12-chemistry" | "cbse-12-maths" | "cbse-12-biology" | "cbse-12-economics";
 
 export type CatalogBank = {
   slug: BankSlug;
@@ -34,6 +34,9 @@ const bank = (entry: Omit<CatalogBank, "route">): CatalogBank => ({
   route: `/banks/${entry.slug}`,
 });
 
+/** Wave-2 CBSE banks staged hidden (pendingStorage; src/lib/held-banks.mjs lists the same slugs). */
+const HELD_CBSE_BANKS: ReadonlySet<string> = new Set(["cbse-12-economics"]);
+
 /** CBSE question and set counts from each bank's runtime; 0 until it lands. */
 const CBSE_COUNTS: Record<string, { questionCount: number; paperCount: number }> = {
   "cbse-10-maths": { questionCount: 3826, paperCount: 146 },
@@ -42,6 +45,8 @@ const CBSE_COUNTS: Record<string, { questionCount: number; paperCount: number }>
   "cbse-12-chemistry": { questionCount: 1844, paperCount: 75 },
   "cbse-12-maths": { questionCount: 2087, paperCount: 75 },
   "cbse-12-biology": { questionCount: 1805, paperCount: 68 },
+  // Wave 2, held until its crops are uploaded and read back and the owner switches it on.
+  "cbse-12-economics": { questionCount: 1438, paperCount: 75 },
 };
 
 export const BANK_CATALOG = [
@@ -112,7 +117,8 @@ export const BANK_CATALOG = [
     ["cbse-12-chemistry", "Chemistry", "Class 12 Chemistry", "043", "Class 12"],
     ["cbse-12-maths", "Mathematics", "Class 12 Mathematics", "041", "Class 12"],
     ["cbse-12-biology", "Biology", "Class 12 Biology", "044", "Class 12"],
-  ] as const).map(([slug, subject, title, syllabusCode, level]) => bank({ slug, qualification: "CBSE", subject, title, shortName: title, syllabusCode, level, ...CBSE_COUNTS[slug], years: "2023-2026", access: "paid-bank", productId: `bank_${slug.replaceAll("-", "_")}`, release: "gated", delivery: "hosted" })),
+    ["cbse-12-economics", "Economics", "Class 12 Economics", "030", "Class 12"],
+  ] as const).map(([slug, subject, title, syllabusCode, level]) => bank({ slug, qualification: "CBSE", subject, title, shortName: title, syllabusCode, level, ...CBSE_COUNTS[slug], years: "2023-2026", access: "paid-bank", productId: `bank_${slug.replaceAll("-", "_")}`, release: "gated", delivery: "hosted", ...(HELD_CBSE_BANKS.has(slug) ? { pendingStorage: true } : {}) })),
 ] as const satisfies readonly CatalogBank[];
 
 export function getCatalogBank(slug: string) { return BANK_CATALOG.find((entry) => entry.slug === slug); }

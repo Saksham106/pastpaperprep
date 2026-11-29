@@ -51,6 +51,7 @@ const loaders: Record<BankSlug, () => Promise<RawBank>> = {
   "cbse-12-chemistry": corpus(join(process.cwd(), "src/data/production/cbse-12-chemistry.json")),
   "cbse-12-maths": corpus(join(process.cwd(), "src/data/production/cbse-12-maths.json")),
   "cbse-12-biology": corpus(join(process.cwd(), "src/data/production/cbse-12-biology.json")),
+  "cbse-12-economics": corpus(join(process.cwd(), "src/data/production/cbse-12-economics.json")),
 };
 
 const cache = new Map<string, Promise<UnifiedQuestion[]>>();

@@ -2,11 +2,12 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import mathsJson from "@/data/production/cbse-10-maths.json";
 import scienceJson from "@/data/production/cbse-10-science.json";
+import economicsJson from "@/data/production/cbse-12-economics.json";
 import aliases from "@/data/question-id-aliases.json";
 import { PaperBuilder } from "@/components/PaperBuilder";
 import { QuestionExplorer } from "@/components/QuestionExplorer";
 import { cbseSetOfQuestionId } from "@/lib/cbse-sets.mjs";
-import { CBSE_10_SCIENCE_GROUPS } from "@/lib/cbse";
+import { CBSE_10_SCIENCE_GROUPS, CBSE_12_ECONOMICS_PARTS } from "@/lib/cbse";
 import { matchesCourseRoute } from "@/lib/course-route";
 import { parseExplorerState } from "@/lib/explorer-state";
 import { filterQuestions, questionPrintings, routeZones } from "@/lib/question-filter";
@@ -25,6 +26,7 @@ function indexed(bank: BankSlug, rows: Rows) {
 }
 const maths = indexed("cbse-10-maths", mathsJson as unknown as Rows);
 const science = indexed("cbse-10-science", scienceJson as unknown as Rows);
+const economics = indexed("cbse-12-economics", economicsJson as unknown as Rows);
 const fullAccess = { authenticated: true, bankAccess: true, canExportPdf: true };
 const SHARED = "cbse10m-2025-m-111-q29";
 
@@ -149,5 +151,27 @@ describe("CBSE Class 10 Science tabs", () => {
     await waitFor(() => expect(within(screen.getByRole("list", { name: "Topics" })).getAllByRole("listitem").length).toBeGreaterThan(0));
     expect(screen.queryByRole("group", { name: "Your Cambridge route" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Core" })).not.toBeInTheDocument();
+  });
+});
+
+describe("CBSE Class 12 Economics part tabs in the explorer (real rows)", () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ expiresIn: 600, assets: [] }), { status: 200, headers: { "content-type": "application/json" } })));
+  });
+  afterEach(() => { vi.unstubAllGlobals(); window.history.replaceState({}, "", "/"); });
+
+  it("opens on All; the Macroeconomics tab lists only its five chapters, though one of its questions also tags an IED chapter", async () => {
+    window.history.replaceState({}, "", "/banks/cbse-12-economics");
+    render(<QuestionExplorer questions={economics.questions} bankSlug="cbse-12-economics" access={fullAccess} hydrateFromLocation />);
+    const parts = screen.getByRole("radiogroup", { name: "Part" });
+    expect(parts.className).toBe("course-route-picker is-segmented");
+    await waitFor(() => expect(within(parts).getByRole("radio", { name: /^all/i })).toBeChecked());
+    const topics = () => screen.getAllByRole("checkbox", { name: /^Topics: / }).map((box) => (box.getAttribute("aria-label") ?? box.closest("label")!.textContent!).replace(/^Topics: /, ""));
+    expect(topics()).toHaveLength(13);
+    fireEvent.click(within(parts).getByRole("radio", { name: /^macroeconomics/i }));
+    await waitFor(() => expect(topics()).toEqual([...CBSE_12_ECONOMICS_PARTS[0].chapters]));
+    fireEvent.click(within(parts).getByRole("radio", { name: /^indian economic development/i }));
+    await waitFor(() => expect(topics()).toEqual([...CBSE_12_ECONOMICS_PARTS[1].chapters]));
   });
 });

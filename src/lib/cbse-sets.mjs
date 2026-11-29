@@ -11,6 +11,7 @@ const SET_PREFIXES = Object.freeze({
   "cbse-12-chemistry": { 1: "56" },
   "cbse-12-biology": { 1: "57" },
   "cbse-12-maths": { 1: "65" },
+  "cbse-12-economics": { 1: "58" },
 });
 const SESSIONS = Object.freeze({ m: "Main", c: "Compartment", e: "Second exam" });
 

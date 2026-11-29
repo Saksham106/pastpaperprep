@@ -77,6 +77,7 @@ const CBSE_COURSE_OVERVIEWS: Partial<Record<BankSlug, string>> = {
   "cbse-12-chemistry": "Class 12 Chemistry covers solutions, electrochemistry and chemical kinetics, the d- and f-block elements and coordination compounds, then organic chemistry from haloalkanes to amines and biomolecules.",
   "cbse-12-maths": "Class 12 Mathematics covers relations and functions, inverse trigonometric functions, matrices and determinants, calculus, differential equations, vectors and three-dimensional geometry, linear programming and probability.",
   "cbse-12-biology": "Class 12 Biology covers reproduction, genetics and evolution, biology and human welfare, biotechnology and ecology.",
+  "cbse-12-economics": "Class 12 Economics is one paper in two compulsory parts: Macroeconomics (national income, money and banking, income determination, the government budget and the balance of payments) and Indian Economic Development.",
 };
 
 /** Pilot banks where every syllabus topic with real inventory gets its own landing page. */

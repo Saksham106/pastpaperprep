@@ -140,6 +140,16 @@ const CBSE_GUIDES: Partial<Record<BankSlug, AssessmentGuide>> = {
       { name: "Internal assessment", format: "Periodic tests and activities", marks: "20" },
     ],
   },
+  // 2026-27 curriculum and sample paper (cbseacademic.nic.in: no change to the paper design from 2025-26); the 2025 board
+  // papers print the same layout in every set.
+  "cbse-12-economics": {
+    version: "2026-27 curriculum",
+    summary: "One paper in two compulsory parts of 40 marks each: Section A is Macroeconomics (Q1–17), Section B is Indian Economic Development (Q18–34).",
+    papers: [
+      { name: "Theory paper", format: "34 questions; each section has 10 × 1 mark (objective), 2 × 3, 3 × 4 and 2 × 6", duration: "3 hours", marks: "80" },
+      { name: "Project work", format: "One project, assessed in school", marks: "20" },
+    ],
+  },
 };
 
 const GUIDES: Partial<Record<BankSlug, AssessmentGuide>> = {

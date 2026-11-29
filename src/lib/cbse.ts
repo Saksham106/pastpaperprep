@@ -8,7 +8,7 @@
  */
 export const CBSE_10_MATHS = "cbse-10-maths" as const;
 
-export const CBSE_BANKS = ["cbse-10-maths", "cbse-10-science", "cbse-12-physics", "cbse-12-chemistry", "cbse-12-maths", "cbse-12-biology"] as const;
+export const CBSE_BANKS = ["cbse-10-maths", "cbse-10-science", "cbse-12-physics", "cbse-12-chemistry", "cbse-12-maths", "cbse-12-biology", "cbse-12-economics"] as const;
 
 export type Cbse10MathsLevel = { paper: 1 | 2; route: "standard" | "basic"; label: string; code: string };
 
@@ -76,6 +76,12 @@ export const CBSE_TOPICS: Readonly<Record<(typeof CBSE_BANKS)[number], readonly 
     { unit: "Biotechnology and its Applications", chapters: ["Biotechnology - Principles and Processes", "Biotechnology and its Applications"] },
     { unit: "Ecology and Environment", chapters: ["Organisms and Populations", "Ecosystem", "Biodiversity and its Conservation"] },
   ],
+  // Economics (030): Part A Macroeconomics and Part B Indian Economic Development, both compulsory, printed as the
+  // paper's Sections A and B (cbse-12-economics-topic-practice handoff, 2026-11-28).
+  "cbse-12-economics": [
+    { unit: "Macroeconomics", chapters: ["National Income and Related Aggregates", "Money and Banking", "Determination of Income and Employment", "Government Budget and the Economy", "Balance of Payments"] },
+    { unit: "Indian Economic Development", chapters: ["Indian Economy on the Eve of Independence", "Indian Economy 1950–1990", "Liberalisation, Privatisation and Globalisation: An Appraisal", "Human Capital Formation in India", "Rural Development", "Employment: Growth, Informalisation and Other Issues", "Environment and Sustainable Development", "Comparative Development Experiences of India and its Neighbours"] },
+  ],
 };
 
 export function isCbseTopicBank(bank: string | undefined): bank is (typeof CBSE_BANKS)[number] {
@@ -96,6 +102,17 @@ export const CBSE_10_SCIENCE_GROUPS = (["Biology", "Chemistry", "Physics"] as co
   route: group.toLowerCase(),
   label: group,
   chapters: CBSE_TOPICS["cbse-10-science"].filter((unit) => unit.unit === group).flatMap((unit) => unit.chapters),
+}));
+
+/**
+ * Class 12 Economics is one paper in two compulsory parts, Macroeconomics (Section A) and Indian Economic Development
+ * (Section B). Part tabs scope the chapter list to one part, as Class 10 Science's tabs do; "All" is the whole paper.
+ */
+export const CBSE_12_ECONOMICS = "cbse-12-economics" as const;
+export const CBSE_12_ECONOMICS_PARTS = ([["macro", "Macroeconomics"], ["ied", "Indian Economic Development"]] as const).map(([route, label]) => ({
+  route,
+  label,
+  chapters: CBSE_TOPICS["cbse-12-economics"].filter((unit) => unit.unit === label).flatMap((unit) => unit.chapters),
 }));
 
 /**
@@ -138,6 +155,22 @@ export const CBSE_SUBTOPICS: Partial<Record<(typeof CBSE_BANKS)[number], Readonl
     "Three-dimensional Geometry": ["Direction cosines and direction ratios of a line", "Equations of a line", "Skew lines and shortest distance", "Angle between two lines"],
     "Linear Programming": ["Constraints, objective function and optimisation", "Graphical method and feasible regions"],
     "Probability": ["Conditional probability", "Multiplication theorem and independent events", "Total probability and Bayes' theorem", "Random variables and probability distributions (earlier syllabus)"],
+  },
+  // Curriculum clauses in taxonomy order (cbse-12-economics-topic-practice edef432; the runtime's taxonomy).
+  "cbse-12-economics": {
+    "National Income and Related Aggregates": ["Basic concepts of macroeconomics", "Circular flow of income and methods of calculating national income", "Aggregates related to national income", "Real and nominal GDP; GDP and welfare"],
+    "Money and Banking": ["Money: meaning, functions and supply", "Money creation by commercial banks", "Central bank and its functions"],
+    "Determination of Income and Employment": ["Aggregate demand and propensities to consume and save", "Equilibrium output and the investment multiplier", "Full employment and involuntary unemployment", "Excess and deficient demand"],
+    "Government Budget and the Economy": ["Government budget: meaning, objectives and components", "Classification of receipts and expenditure", "Balanced, surplus and deficit budgets"],
+    "Balance of Payments": ["Balance of payments account", "Foreign exchange rate systems", "Determination of the exchange rate in a free market"],
+    "Indian Economy on the Eve of Independence": ["Agriculture under colonial rule", "Industry and foreign trade under colonial rule", "Demographic condition, occupational structure and infrastructure"],
+    "Indian Economy 1950–1990": ["Economic system and goals of five year plans", "Agriculture: land reforms and the green revolution", "Industry: IPR 1956 and small-scale industry", "Trade policy: import substitution"],
+    "Liberalisation, Privatisation and Globalisation: An Appraisal": ["Background to the 1991 reforms", "Liberalisation, privatisation and globalisation", "Demonetisation and GST"],
+    "Human Capital Formation in India": ["Human capital: how people become a resource", "Role of human capital in economic development", "Education sector in India"],
+    "Rural Development": ["Rural development: key issues", "Rural credit, marketing and cooperatives", "Agricultural diversification", "Organic farming"],
+    "Employment: Growth, Informalisation and Other Issues": ["Workforce participation in formal and informal sectors", "Unemployment: problems and policies"],
+    "Environment and Sustainable Development": ["Environment and the effects of development", "Sustainable development"],
+    "Comparative Development Experiences of India and its Neighbours": ["Development paths of India, Pakistan and China", "Growth, population and sectoral development", "Human development indicators"],
   },
   // Curriculum clauses in taxonomy order (cbse-12-biology-topic-practice 23da57a; the runtime's taxonomy). The two
   // earlier-syllabus topics have no subtopics.
