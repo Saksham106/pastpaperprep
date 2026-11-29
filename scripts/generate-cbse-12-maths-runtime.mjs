@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
  * Build the CBSE Class 12 Mathematics (041) candidate runtime from the pinned source workspace (cbse-12-maths-topic-practice,
- * commit ec81723, built with ../ppp-ingestion-toolkit 22063fa; all 53 gates pass, two recorded waivers; coverage receipt PASS).
+ * commit 0ce4b4e, built with ../ppp-ingestion-toolkit 767dcaf; all 53 gates pass, two recorded waivers; coverage receipt PASS).
+ * 0ce4b4e (coordinator 2026-11-29) holds 2025 Set 65/7/2 Q13, whose question crop lost its integrand's numerator, and so
+ * its alias in 65/7/3: 2,087 rows. Every crop is byte-identical to ec81723's, the cut the uploaded release was made from.
  * Every input is SHA-256 pinned; any drift fails closed. The checks and the output shape live in scripts/cbse-runtime-builder.mjs
  * (shared by every CBSE bank); this file pins the source and holds the bank's decisions.
  *
@@ -31,16 +33,16 @@ export const CONFIG = {
   sourceRepository: "cbse-12-maths-topic-practice",
   defaultSourceRoot: "/Users/sakshamgoel/Documents/ProjectsInternships/cbse-12-maths-topic-practice",
   sourceRootEnv: "PASTPAPERPREP_CBSE_12_MATHS_SOURCE_ROOT",
-  sourceCommit: "ec81723",
-  toolkitCommit: "22063fa",
+  sourceCommit: "0ce4b4e",
+  toolkitCommit: "767dcaf",
   sha256: {
-    canonicalManifest: "ddbfb8dba7934a23223f946403ab1df1bdb7682b8a2ac07e2f8348bf373f288a",
-    labels: "6577a39dcde4490969e232c8b6bcf94183066219a37a615e6a6d0d6f6dc27e83",
-    secondarySubtopics: "0be7eb9c9834de83144e210825023f31c3e9b2191b5ed494ece4c15fc2a3db14",
-    segmentation: "8f4c7b3c37fe6ffb38830d8d2ebbf1b708a44504cef28b44406fbe9646b76638",
-    heldQuestions: "50764e7fa8d6d57127026b528855afa88775fe83d10e6707670c2f58b5543ec3",
+    canonicalManifest: "e5b13db259d3e71ebe968504be9b45617c68029aac054b8544b2294f48319fac",
+    labels: "b36c1665c83c37d9ae05561571a3336116305a5529818e575fb5ff9fda11c0d9",
+    secondarySubtopics: "ed600630684c1cf95b182334530f30cea973f69220b73901299046e2493bf4a2",
+    segmentation: "f1fa2691ded717d419c6ae8efb1d007e32e684520d775696ee2d10cdf0932144",
+    heldQuestions: "11e04b9e34f146f06530d9a0c6779392b673b5001b05674d944f3d7a45403afa",
     taxonomy: "df40742d8a4104fb57951f9e0ddd13b992a1109a9c5ceb1ef0beec645a6355fb",
-    coverageReceipt: "1b2eab5f14135364447c1dcae288d6d6bb1842d5870d85f8fe04fc719f398422",
+    coverageReceipt: "61df9bed330011ac8a4a94659f93c6da895265a2d90019c13556604d830d0906",
     msRowReviews: "9ffbd97299be550b8416517b87066c07f8f7a8e1b3151217a09214a72a142e78",
     mcqKeySettlements: "37a995bfabf4029c57bd8a6ae825a7aa9c50680b06a888650de633e01f216747",
     mcqKeyDisputes: "eabb96e88479246afa1707b8d217014bdbf7bd59f23cf6cba7c8cd21bcf05479",
@@ -70,8 +72,8 @@ export const CONFIG = {
     "cbse12m-2026-m-143-q24", "cbse12m-2026-m-151-q17", "cbse12m-2026-m-151-q24", "cbse12m-2026-m-151-q24-or", "cbse12m-2026-m-151-q30-or", "cbse12m-2026-m-151-q35-or",
   ],
   expected: {
-    canonical: 2289, aliasesInManifest: 1082, held: 201, rows: 2088, servedAliases: 1034, sets: 75, topics: 13, subtopics: 41, earlierSubtopics: 1,
-    freeRows: 477, multipleChoice: 967, structured: 1121, crops: 4671, years: "2023-2026",
+    canonical: 2289, aliasesInManifest: 1082, held: 202, rows: 2087, servedAliases: 1033, sets: 75, topics: 13, subtopics: 41, earlierSubtopics: 1,
+    freeRows: 477, multipleChoice: 966, structured: 1121, crops: 4669, years: "2023-2026",
   },
   freeYears: [2023],
   taxonomyNote: "Topics are the curriculum's thirteen chapters in curriculum order, grouped by its six units; subtopics are its content clauses, one of them earlier syllabus (random variables, on 2023-2025 papers only). One paper.",

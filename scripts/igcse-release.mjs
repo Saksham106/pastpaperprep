@@ -173,13 +173,15 @@ export const RELEASE_BANKS = {
     candidateSeal: 'blanked-v1',
     originalCandidateRuntimeSha256: 'da3dfa9d1cbdea6d7c5b97e1b18f7d079d4713a9ae81180f301c7afe16700446',
   },
-  // CBSE Class 12 Mathematics (041): 2,088 rows (75 sets, 2023-2026 main + compartment; 1,034 aliases served through their
-  // canonical question, 201 held), one segmentation lane, built with ../ppp-ingestion-toolkit.
+  // CBSE Class 12 Mathematics (041): 2,087 rows (75 sets, 2023-2026 main + compartment; 1,033 aliases served through their
+  // canonical question, 202 held), one segmentation lane, built with ../ppp-ingestion-toolkit. The prefix names the first
+  // candidate (6929531a, 2,088 rows), whose crops were uploaded; 0ce4b4e held one question, so this candidate serves a
+  // subset of them (finalized against the same verified receipt).
   'cbse-12-maths': {
     prefix: 'cbse-12-maths/releases/full2088-v1-6929531a08fe',
     sourceRootEnv: 'PASTPAPERPREP_CBSE_12_MATHS_SOURCE_ROOT',
     candidateSeal: 'blanked-v1',
-    originalCandidateRuntimeSha256: '6929531a08feab796a760c86559a7639d2d57796f14454840075cc95c74a13b5',
+    originalCandidateRuntimeSha256: '82ec854a20cbdb9e460f054cd39589a80db113c06323217b512b8df38a3b6e93',
   },
 };
 

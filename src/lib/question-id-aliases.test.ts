@@ -41,7 +41,7 @@ describe('retired question id aliases', () => {
     expect(Object.keys(banks['cbse-12-physics'])).toHaveLength(720);
     expect(Object.keys(banks['cbse-12-biology'])).toHaveLength(813);
     expect(Object.keys(banks['cbse-10-maths'])).toHaveLength(2503);
-    expect(Object.keys(banks['cbse-12-maths'])).toHaveLength(1034);
+    expect(Object.keys(banks['cbse-12-maths'])).toHaveLength(1033);
     // One to one, except 9618 May/June 2021 Paper 3: Cambridge printed one paper as variants 31, 32 and 33, so 32 and 33
     // both map onto 31.
     const triple = Object.entries(banks['a-level-computer-science-9618']).filter(([oldId]) => /^9618-2021-s-3[23]-/.test(oldId));
