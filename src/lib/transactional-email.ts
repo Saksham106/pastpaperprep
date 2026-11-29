@@ -16,7 +16,8 @@ export type EmailMessage = EmailPayload & { idempotencyKey: string };
 export type EmailResult = { ok: true } | { ok: false; outcome: "rejected" | "unknown" };
 
 const RESEND_URL = "https://api.resend.com/emails";
-const FROM = /^[^\r\n<>]{0,80}<[^\s@<>]+@pastpaperprep\.com>$|^[^\s@<>]+@pastpaperprep\.com$/;
+// Our own domains only: pastpaperprep.com or the updates. sending subdomain (both verified in Resend).
+const FROM = /^[^\r\n<>]{0,80}<[^\s@<>]+@(?:updates\.)?pastpaperprep\.com>$|^[^\s@<>]+@(?:updates\.)?pastpaperprep\.com$/;
 
 export function transactionalEmailConfig(env: Record<string, string | undefined> = process.env) {
   const apiKey = env.RESEND_API_KEY?.trim();
