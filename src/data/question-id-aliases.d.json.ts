@@ -83,6 +83,7 @@ declare const data: {
     "cbse-10-maths": Record<string, string>;
     "cbse-12-maths": Record<string, string>;
     "cbse-12-economics": Record<string, string>;
+    "cbse-12-accountancy": Record<string, string>;
   };
 };
 export default data;

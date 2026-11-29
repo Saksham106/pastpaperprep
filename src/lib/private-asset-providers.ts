@@ -39,6 +39,7 @@ const R2_PRIVATE_BANKS: ReadonlySet<string> = new Set<BankSlug>([
   "cbse-10-maths",
   "cbse-12-maths",
   "cbse-12-economics",
+  "cbse-12-accountancy",
   "ib-economics-hl",
   "ib-economics-sl",
 ]);

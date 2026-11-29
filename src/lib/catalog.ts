@@ -47,7 +47,7 @@ const CBSE_COUNTS: Record<string, { questionCount: number; paperCount: number }>
   "cbse-12-biology": { questionCount: 1805, paperCount: 68 },
   // Wave 2, held until its crops are uploaded and read back and the owner switches it on.
   "cbse-12-economics": { questionCount: 1438, paperCount: 75 },
-  "cbse-12-accountancy": { questionCount: 0, paperCount: 0 },
+  "cbse-12-accountancy": { questionCount: 2361, paperCount: 150 },
 };
 
 export const BANK_CATALOG = [

@@ -174,6 +174,23 @@ export const CBSE_SUBTOPICS: Partial<Record<(typeof CBSE_BANKS)[number], Readonl
     "Linear Programming": ["Constraints, objective function and optimisation", "Graphical method and feasible regions"],
     "Probability": ["Conditional probability", "Multiplication theorem and independent events", "Total probability and Bayes' theorem", "Random variables and probability distributions (earlier syllabus)"],
   },
+  // Curriculum clauses in taxonomy order (cbse-12-accountancy-topic-practice e66da89; the runtime's taxonomy).
+  "cbse-12-accountancy": {
+    "Accounting for Partnership: Basic Concepts": ["Partnership: features and partnership deed", "Fixed and fluctuating capital accounts", "Profit and Loss Appropriation Account", "Guarantee of profits", "Past adjustments"],
+    "Reconstitution of a Partnership Firm – Admission of a Partner": ["Change in profit sharing ratio among existing partners", "New profit sharing ratio and sacrificing ratio on admission", "Goodwill: nature, factors and valuation", "Treatment of goodwill on admission", "Revaluation of assets, reassessment of liabilities and reserves", "Adjustment of capital accounts and balance sheet of the new firm"],
+    "Reconstitution of a Partnership Firm – Retirement/Death of a Partner": ["New profit sharing ratio and gaining ratio", "Treatment of goodwill on retirement or death", "Revaluation of assets and liabilities, reserves and accumulated profits", "Settlement of the retiring partner's amount, loan account and capital adjustment", "Death of a partner: share of profit and executor's account"],
+    "Dissolution of Partnership Firm": ["Dissolution of partnership and of a firm", "Settlement of accounts: realisation account and related accounts"],
+    "Accounting for Share Capital": ["Companies, shares and share capital", "Issue and allotment of shares", "Shares for consideration other than cash, private placement, ESOP and sweat equity", "Forfeiture and re-issue of shares", "Disclosure of share capital in the balance sheet"],
+    "Issue and Redemption of Debentures": ["Debentures: meaning and types", "Issue of debentures at par, premium and discount", "Debentures as collateral security", "Interest on debentures", "Writing off discount or loss on issue of debentures", "Redemption of debentures"],
+    "Financial Statements of a Company": ["Meaning, nature, uses and importance of financial statements", "Balance sheet and statement of profit and loss (Schedule III)"],
+    "Analysis of Financial Statements": ["Meaning, objectives and limitations of financial statement analysis", "Tools of financial statement analysis", "Comparative statements", "Common size statements"],
+    "Accounting Ratios": ["Meaning, objectives, advantages and classification of ratios", "Liquidity ratios", "Solvency ratios", "Activity ratios", "Profitability ratios"],
+    "Cash Flow Statement": ["Meaning, objectives, cash and cash equivalents", "Classification of activities", "Preparation of the cash flow statement (indirect method)"],
+    "Overview of Computerised Accounting System": ["Computerised accounting system: application and features", "Structure of CAS and software packages", "Using a computerised accounting system"],
+    "Spreadsheet": ["Concept and features of electronic spreadsheet"],
+    "Use of Spreadsheet in Business Applications": ["Generating accounting information with a spreadsheet"],
+    "Graphs and Charts for Business Data": ["Data representation: graphs, charts and diagrams"],
+  },
   // Curriculum clauses in taxonomy order (cbse-12-economics-topic-practice edef432; the runtime's taxonomy).
   "cbse-12-economics": {
     "National Income and Related Aggregates": ["Basic concepts of macroeconomics", "Circular flow of income and methods of calculating national income", "Aggregates related to national income", "Real and nominal GDP; GDP and welfare"],

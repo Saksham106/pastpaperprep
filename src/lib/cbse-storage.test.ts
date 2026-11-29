@@ -16,7 +16,7 @@ const RETIRED_CROPS: Record<string, readonly string[]> = {
   // second piece, which held that numerator.
   "cbse-12-maths": ["markschemes/cbse12m-2025-m-172/q13-6-1.webp", "questions/cbse12m-2025-m-172/q12-9-2.webp", "questions/cbse12m-2025-m-172/q13-9-1.webp"],
 };
-const BANKS = ["cbse-12-chemistry", "cbse-10-science", "cbse-12-physics", "cbse-12-biology", "cbse-10-maths", "cbse-12-maths", "cbse-12-economics"];
+const BANKS = ["cbse-12-chemistry", "cbse-10-science", "cbse-12-physics", "cbse-12-biology", "cbse-10-maths", "cbse-12-maths", "cbse-12-economics", "cbse-12-accountancy"];
 const read = (relative: string) => readFileSync(join(ROOT, relative), "utf8");
 const sha256 = (text: string) => createHash("sha256").update(text).digest("hex");
 
