@@ -91,14 +91,19 @@ Order matters: the coupons and env vars must exist **before** the production bui
 
 ## Extension to 2 Dec (2026-11-29)
 
-The owner extended the sale by 24 hours: it now ends 2026-12-03 00:00 UTC ("ends 2 Dec"). Stripe can't change a coupon's `redeem_by` after creation (only name, metadata and currency options are editable), and the original four stop redeeming at 2026-12-02 01:00 UTC. The env vars don't need to change: delete each coupon and recreate it straight away under the **same id** with the later `redeem_by`. Deleting a coupon doesn't affect customers who already applied it (Stripe API docs), and an id can be reused after deletion (checked in test mode 2026-11-29).
+The owner extended the sale by 24 hours: it now ends 2026-12-03 00:00 UTC ("ends 2 Dec"). Stripe can't change a coupon's `redeem_by` (only name, metadata and currency options are editable), and the original four stop redeeming at 2026-12-02 01:00 UTC.
+
+**Don't delete and recreate a coupon under the same id.** The id can be reused, but in test mode (2026-11-29) a Checkout Session opened before the swap lost its discount when paid after it. Stripe showed "This discount is no longer available" and the total went back to full price, which the buyer could still pay.
+
+Instead, create four new coupons and repoint the env vars. The old coupons stay valid for any checkout already open:
 
 ```bash
-stripe coupons delete bf2026-annual-25 --live --confirm
-stripe coupons create --live --confirm -d id=bf2026-annual-25 -d percent_off=25 -d duration=once -d redeem_by=1796259600 -d "name=Black Friday: 25% off first year" -d "metadata[sale]=black-friday-2026"
+stripe coupons create --live --confirm -d id=bf2026-annual-25-ext -d percent_off=25 -d duration=once -d redeem_by=1796259600 -d "name=Black Friday: 25% off first year" -d "metadata[sale]=black-friday-2026" -d "metadata[scope]=annual-first-year-only"
 ```
 
-Repeat for `-30`, `-35` and `-40`, one at a time. `redeem_by=1796259600` is 2026-12-03 01:00 UTC. For the second or so between delete and create, a new annual sale checkout gets the 503 "sale price isn't available" and can be retried; an open checkout started just before may need restarting. Read each coupon back (`percent_off`, `duration: once`, `valid: true`, `redeem_by: 1796259600`). Then deploy the code with the new end date.
+(same for `-30-ext`, `-35-ext` and `-40-ext`). `redeem_by=1796259600` is 2026-12-03 01:00 UTC. Read each back (`percent_off`, `duration: once`, `valid: true`, `redeem_by`).
+
+Then point the four `STRIPE_SALE_COUPON_*` Production env vars at the `-ext` ids **before** the deploy that ships the new end date. Env vars only apply to new deployments, so the live site keeps using the original coupons until then.
 
 ## After the sale
 
