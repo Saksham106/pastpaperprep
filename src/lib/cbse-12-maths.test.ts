@@ -28,8 +28,9 @@ const ROOT = process.cwd();
 const slug = "cbse-12-maths";
 /** The candidate the crops were uploaded for (it names the prefix and the manifest). */
 const FIRST_CANDIDATE = "6929531a08feab796a760c86559a7639d2d57796f14454840075cc95c74a13b5";
-/** 0ce4b4e: the same cut with 2025 Set 65/7/2 Q13 held (its question crop lost the integrand's numerator). */
-const CANDIDATE = "82ec854a20cbdb9e460f054cd39589a80db113c06323217b512b8df38a3b6e93";
+/** 170e284: 0ce4b4e (the same cut with 2025 Set 65/7/2 Q13 held: its question crop lost the integrand's numerator) with
+ * both waivers renewed to 2027-06-30. */
+const CANDIDATE = "74512645e43cb8b866a228105d21d678d88f62d98bbe5ede11b3f7d96e5e3e72";
 /** The held question's two crops: uploaded with the first candidate, no longer served. */
 const RETIRED_CROPS = ["markschemes/cbse12m-2025-m-172/q13-6-1.webp", "questions/cbse12m-2025-m-172/q13-9-1.webp"];
 const PREFIX = "cbse-12-maths/releases/full2088-v1-6929531a08fe";
@@ -75,10 +76,10 @@ describe("CBSE Class 12 Maths runtime", () => {
     expect(runtime.questions.filter((question) => question.format === "multiple_choice")).toHaveLength(966);
   });
 
-  it("records the two coordinator waivers, expiring 2026-12-15", () => {
+  it("records the two coordinator waivers, renewed to 2027-06-30", () => {
     expect(runtime.gateWaivers.map((waiver) => [waiver.gate, waiver.papers.length, waiver.expires])).toEqual([
-      ["cbse.segmentation_clean", 6, "2026-12-15"],
-      ["cbse.pages_alternate", 3, "2026-12-15"],
+      ["cbse.segmentation_clean", 6, "2027-06-30"],
+      ["cbse.pages_alternate", 3, "2027-06-30"],
     ]);
   });
 
@@ -87,7 +88,7 @@ describe("CBSE Class 12 Maths runtime", () => {
     expect(runtime.runtimeArtifact.originalCandidateRuntimeSha256).toBe(CANDIDATE);
     expect(blankedCandidateSha256(candidate)).toBe(CANDIDATE);
     expect(() => assertContentSealedCandidate(slug, candidate)).not.toThrow();
-    expect(runtime.runtimeArtifact).toMatchObject({ sourceRepository: "cbse-12-maths-topic-practice", sourceCommit: "0ce4b4e" });
+    expect(runtime.runtimeArtifact).toMatchObject({ sourceRepository: "cbse-12-maths-topic-practice", sourceCommit: "170e284" });
     expect(createHash("sha256").update(readFileSync(join(ROOT, "src/data/cbse-12-maths-taxonomy.json"))).digest("hex")).toBe(runtime.taxonomy.sha256);
   });
 

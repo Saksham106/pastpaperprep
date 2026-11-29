@@ -15,7 +15,7 @@
  *     with the note, never self-marked. Four scheme-notice items served without a key. One key the scheme prints as two
  *     answers, settled (2024 Set 65/4/3 Q5: B or C).
  *   - Two recorded gate waivers (cbse.pages_alternate on 3 papers, cbse.segmentation_clean on 6; coordinator, expiring
- *     2026-12-15), enforced paper by paper. 201 questions held in the source.
+ *     2027-06-30 after the owner's renewal, 170e284), enforced paper by paper. 202 questions held in the source.
  *
  *   node scripts/generate-cbse-12-maths-runtime.mjs          write the outputs (a finalized runtime is never overwritten)
  *   node scripts/generate-cbse-12-maths-runtime.mjs --check  rebuild and compare with the committed outputs
@@ -33,7 +33,7 @@ export const CONFIG = {
   sourceRepository: "cbse-12-maths-topic-practice",
   defaultSourceRoot: "/Users/sakshamgoel/Documents/ProjectsInternships/cbse-12-maths-topic-practice",
   sourceRootEnv: "PASTPAPERPREP_CBSE_12_MATHS_SOURCE_ROOT",
-  sourceCommit: "0ce4b4e",
+  sourceCommit: "170e284",
   toolkitCommit: "767dcaf",
   sha256: {
     canonicalManifest: "e5b13db259d3e71ebe968504be9b45617c68029aac054b8544b2294f48319fac",
@@ -42,11 +42,11 @@ export const CONFIG = {
     segmentation: "f1fa2691ded717d419c6ae8efb1d007e32e684520d775696ee2d10cdf0932144",
     heldQuestions: "11e04b9e34f146f06530d9a0c6779392b673b5001b05674d944f3d7a45403afa",
     taxonomy: "df40742d8a4104fb57951f9e0ddd13b992a1109a9c5ceb1ef0beec645a6355fb",
-    coverageReceipt: "61df9bed330011ac8a4a94659f93c6da895265a2d90019c13556604d830d0906",
+    coverageReceipt: "187c25f52bd7107d739930a457ab09680c80d0394f31dae83f711c9b2ee83703",
     msRowReviews: "9ffbd97299be550b8416517b87066c07f8f7a8e1b3151217a09214a72a142e78",
     mcqKeySettlements: "37a995bfabf4029c57bd8a6ae825a7aa9c50680b06a888650de633e01f216747",
     mcqKeyDisputes: "eabb96e88479246afa1707b8d217014bdbf7bd59f23cf6cba7c8cd21bcf05479",
-    gateWaivers: "ea9190c4d873dff908caa60502cd76ca2150d0c7c28eefb2232fca5a592baf87",
+    gateWaivers: "8170d1a783f3fe50282a2105f0e5c58766ef1aaf01f8977c0b2956946f2d13a4",
     sourceManifest: "48efef439fa8a8c368b3f2a454c79d5c45bf3c0e5a1d6b26e5b7250f3d6bb716",
     /** SHA-256 over the sorted "<file> <sha256>" lines of every top-level blind-results/*.json file. */
     blindResults: "269664c429c97b5968ed9be6fa59ce11f5411824fc54d9a832715f6e203dcea5",

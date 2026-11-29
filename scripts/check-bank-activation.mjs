@@ -6,7 +6,7 @@
  *
  *   node scripts/check-bank-activation.mjs                      every live bank built under waivers (CBSE runtimes)
  *   node scripts/check-bank-activation.mjs --bank cbse-12-maths the bank(s) about to be un-held
- *   node scripts/check-bank-activation.mjs --date 2026-12-15    as of another day (default: today, UTC)
+ *   node scripts/check-bank-activation.mjs --date 2027-06-30    as of another day (default: today, UTC)
  * It also lists every waiver with its expiry, so renewals are visible ahead of time.
  */
 import { readFileSync, readdirSync } from "node:fs";

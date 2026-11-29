@@ -146,7 +146,7 @@ export const RELEASE_BANKS = {
     prefix: 'cbse-10-science/releases/full2375-v1-957e2ef49450',
     sourceRootEnv: 'PASTPAPERPREP_CBSE_10_SCIENCE_SOURCE_ROOT',
     candidateSeal: 'blanked-v1',
-    originalCandidateRuntimeSha256: '957e2ef49450e08822aeb413448ed5053e7aff93536d502b656fa751452ab75f',
+    originalCandidateRuntimeSha256: 'cff7a8cfb3aad130c6c1bb658a99d83cfd8c97240b62909873cdc367e6a9d2b1',
   },
   // CBSE Class 12 Physics (042): 1,624 rows (75 sets, 2023-2026 main + compartment; 720 aliases served through their canonical
   // question, 405 held), one segmentation lane, built with ../ppp-ingestion-toolkit.
@@ -181,7 +181,7 @@ export const RELEASE_BANKS = {
     prefix: 'cbse-12-maths/releases/full2088-v1-6929531a08fe',
     sourceRootEnv: 'PASTPAPERPREP_CBSE_12_MATHS_SOURCE_ROOT',
     candidateSeal: 'blanked-v1',
-    originalCandidateRuntimeSha256: '82ec854a20cbdb9e460f054cd39589a80db113c06323217b512b8df38a3b6e93',
+    originalCandidateRuntimeSha256: '74512645e43cb8b866a228105d21d678d88f62d98bbe5ede11b3f7d96e5e3e72',
   },
 };
 

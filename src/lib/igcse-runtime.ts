@@ -252,11 +252,11 @@ const EXPECTED_CANDIDATE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
   "a-level-computer-science-9618": "a456b8f0af531650a0d6b02fce3f1e5f1c1e13062572ab575d92e0eceba2e4b6",
   "a-level-further-maths-9231": "3e81092533b4fa5c3459f0d3a4576af53beb264fe7a84d1006f58f5763fd0171",
   "cbse-12-chemistry": "e8801103f0b540e443bd1f0a53cd7ef26aecf68f023f2d9fef6dd7794dd9d9da",
-  "cbse-10-science": "957e2ef49450e08822aeb413448ed5053e7aff93536d502b656fa751452ab75f",
+  "cbse-10-science": "cff7a8cfb3aad130c6c1bb658a99d83cfd8c97240b62909873cdc367e6a9d2b1",
   "cbse-12-physics": "d2e3683c8e1d91a9d7c540c229d251754379406d3b25c64c304a2e0eabea6225",
   "cbse-12-biology": "0ba3847d4293e900e9ecc7e6418717a54d662be5c2b4b8bac4dd0f75f2693c96",
   "cbse-10-maths": "da3dfa9d1cbdea6d7c5b97e1b18f7d079d4713a9ae81180f301c7afe16700446",
-  "cbse-12-maths": "82ec854a20cbdb9e460f054cd39589a80db113c06323217b512b8df38a3b6e93",
+  "cbse-12-maths": "74512645e43cb8b866a228105d21d678d88f62d98bbe5ede11b3f7d96e5e3e72",
 };
 
 const EXPECTED_SOURCE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
@@ -278,11 +278,11 @@ const EXPECTED_SOURCE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
   "a-level-computer-science-9618": "a456b8f0af531650a0d6b02fce3f1e5f1c1e13062572ab575d92e0eceba2e4b6",
   "a-level-further-maths-9231": "3e81092533b4fa5c3459f0d3a4576af53beb264fe7a84d1006f58f5763fd0171",
   "cbse-12-chemistry": "e8801103f0b540e443bd1f0a53cd7ef26aecf68f023f2d9fef6dd7794dd9d9da",
-  "cbse-10-science": "957e2ef49450e08822aeb413448ed5053e7aff93536d502b656fa751452ab75f",
+  "cbse-10-science": "cff7a8cfb3aad130c6c1bb658a99d83cfd8c97240b62909873cdc367e6a9d2b1",
   "cbse-12-physics": "d2e3683c8e1d91a9d7c540c229d251754379406d3b25c64c304a2e0eabea6225",
   "cbse-12-biology": "0ba3847d4293e900e9ecc7e6418717a54d662be5c2b4b8bac4dd0f75f2693c96",
   "cbse-10-maths": "da3dfa9d1cbdea6d7c5b97e1b18f7d079d4713a9ae81180f301c7afe16700446",
-  "cbse-12-maths": "82ec854a20cbdb9e460f054cd39589a80db113c06323217b512b8df38a3b6e93",
+  "cbse-12-maths": "74512645e43cb8b866a228105d21d678d88f62d98bbe5ede11b3f7d96e5e3e72",
 };
 
 function canonicalSha256(value: unknown) {
