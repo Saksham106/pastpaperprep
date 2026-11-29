@@ -1,0 +1,75 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { CBSE_BANKS } from "@/lib/cbse";
+import { CBSE_GUIDES } from "@/lib/article-clusters/cbse-guides-2026-11";
+
+// The guides follow the CBSE release gate, read when the articles module loads (at build), so load it with the gate set.
+async function articles(live: boolean) {
+  vi.resetModules();
+  if (live) {
+    vi.stubEnv("PASTPAPERPREP_ENABLE_IGCSE_RELEASE_BANKS", "true");
+    vi.stubEnv("PASTPAPERPREP_IGCSE_RELEASE_ASSETS_VERIFIED", "true");
+  }
+  return { ...(await import("@/lib/articles")), ...(await import("@/lib/article-links")) };
+}
+
+describe("CBSE guides (2026-11-28)", () => {
+  beforeEach(() => vi.unstubAllEnvs());
+  afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); });
+
+  it("stay drafts, off /articles, the sitemap and llms.txt, while the CBSE release gate is off", async () => {
+    const { ARTICLES, ALL_ARTICLES } = await articles(false);
+    for (const article of CBSE_GUIDES) {
+      expect(ARTICLES.some((entry) => entry.slug === article.slug), article.slug).toBe(false);
+      expect(ALL_ARTICLES.find((entry) => entry.slug === article.slug)?.draft, article.slug).toBe(true);
+    }
+  });
+
+  it("publish as CBSE guides, listed on the /cbse hub, once CBSE is live", async () => {
+    const { ARTICLES, getArticleIndexDetail, articlesForExam } = await articles(true);
+    const hub = new Set(articlesForExam("CBSE").map((link) => link.href));
+    for (const article of CBSE_GUIDES) {
+      expect(ARTICLES.some((entry) => entry.slug === article.slug), article.slug).toBe(true);
+      expect(getArticleIndexDetail(article.slug)?.exam, article.slug).toBe("CBSE");
+      expect(hub.has(`/articles/${article.slug}`), article.slug).toBe(true);
+    }
+  });
+
+  it("give every CBSE bank page at least one guide once live", async () => {
+    const { articlesForBank } = await articles(true);
+    for (const slug of CBSE_BANKS) expect(articlesForBank(slug).length, slug).toBeGreaterThan(0);
+  });
+
+  it("never claim worked explanations, which the CBSE banks don't have", () => {
+    expect(JSON.stringify(CBSE_GUIDES)).not.toMatch(/worked explanation|step-by-step explanation/i);
+  });
+
+  it("date every competitor price they quote", () => {
+    for (const article of CBSE_GUIDES) {
+      const text = JSON.stringify(article);
+      if (/₹\d/.test(text)) expect(text, article.slug).toContain("28 November 2026");
+    }
+    expect(CBSE_GUIDES.find((article) => article.slug === "best-websites-for-cbse-previous-year-questions")?.comparison?.caption).toContain("28 November 2026");
+  });
+
+  it("cite only CBSE's own sites for official facts", () => {
+    for (const article of CBSE_GUIDES) {
+      for (const source of article.sources ?? []) {
+        if (/^CBSE( Academic)?:|^CBSE press release/.test(source.label)) expect(source.href, source.label).toMatch(/^https:\/\/(www\.cbse\.gov\.in|cbseacademic\.nic\.in)\//);
+      }
+    }
+  });
+
+  it("render with their answer link and every section (the shared render tests skip them while gated)", async () => {
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { ArticleContent } = await import("@/components/Articles");
+    for (const article of CBSE_GUIDES) {
+      const html = renderToStaticMarkup(ArticleContent({ article }));
+      expect(html, article.slug).toContain(`href="${article.answerLink!.href}"`);
+      for (const section of article.sections) expect(html, `${article.slug}: ${section.heading}`).toContain(section.heading.replaceAll("'", "&#x27;"));
+    }
+  });
+
+  it("keep title tags within 60 characters", () => {
+    for (const article of CBSE_GUIDES) expect((article.seoTitle ?? article.title).length, article.slug).toBeLessThanOrEqual(60);
+  });
+});

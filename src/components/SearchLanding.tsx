@@ -19,7 +19,7 @@ import { subjectSlugForBank } from "@/lib/past-paper-catalog";
 import { qualificationInfo, qualifiedBankTitle } from "@/lib/qualifications";
 import { aLevelSuccessors, igcsePredecessors, IGCSE_TO_A_LEVEL_ARTICLE, takenAlongside } from "@/lib/next-step-banks";
 import { articlesForBank, articlesForExam } from "@/lib/article-links";
-import { bankLastUpdated, formatUpdateDate, lastUpdated } from "@/lib/updates";
+import { bankLastUpdated, lastUpdated } from "@/lib/updates";
 import { paperFacts, topicFacts } from "@/lib/quick-facts";
 import { hasPublishedExplanations } from "@/lib/explanations";
 import { QuickFacts } from "@/components/QuickFacts";
@@ -81,7 +81,7 @@ export function QualificationHub({ qualification, title, intro, notesHref, chemi
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: title }]} />
       <header className="landing-hero landing-hero-hub">
         <div><p className="eyebrow">Qualification hub</p><h1>{title}</h1></div>
-        <div className="landing-hero-aside"><p>{intro}</p><strong>{banks.length}</strong><span>question banks</span>{updated ? <small className="updated-note">Updated <time dateTime={updated}>{formatUpdateDate(updated)}</time></small> : null}</div>
+        <div className="landing-hero-aside"><p>{intro}</p><strong>{banks.length}</strong><span>question banks</span></div>
       </header>
       <div className="search-bank-grid">
         {banks.map((bank) => <BankLandingCard key={bank.slug} bank={bank} />)}
@@ -95,6 +95,11 @@ export function QualificationHub({ qualification, title, intro, notesHref, chemi
           {chemistryNotesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={chemistryNotesHref}>Notes: IB Chemistry course notes</Link> with worked examples and checks for every topic.</p> : null}
           {physicsNotesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={physicsNotesHref}>Notes: IB Physics course notes</Link> with worked examples and checks for every topic.</p> : null}
           <p>Comparing revision platforms? Read <Link transitionTypes={PAGE_NAVIGATION} href="/articles/revisiondojo-vs-save-my-exams">RevisionDojo vs Save My Exams</Link> or our <Link transitionTypes={PAGE_NAVIGATION} href="/articles/best-revision-village-alternatives">Revision Village alternatives</Link> guide alongside the official course resources.</p>
+        </section>
+      ) : qualification === "CBSE" ? (
+        <section className="landing-method" aria-labelledby="cbse-resources-heading">
+          <div><Target aria-hidden="true" /><h2 id="cbse-resources-heading">Practise chapter by chapter</h2></div>
+          <p>Each bank sorts real CBSE board questions by chapter, with the marking scheme for every question. Class 10 Maths has a tab for Standard and for Basic.</p>
         </section>
       ) : qualification === "Cambridge A Level" ? (
         <section className="landing-method" aria-labelledby="a-level-resources-heading">
@@ -128,14 +133,12 @@ export function BankLandingCard({ bank }: { bank: CatalogBank }) {
 }
 
 function ArchiveStats({ bank, manifest }: { bank: CatalogBank; manifest: LandingManifest }) {
-  const updated = bankLastUpdated(bank.slug);
   return <aside className="landing-hero-aside archive-stats" aria-label="Archive coverage">
     <div><strong>{manifest.questionCount.toLocaleString()}</strong><span>questions</span></div>
     <div><strong>{manifest.paperCount.toLocaleString()}</strong><span>archive papers</span></div>
     <div><strong>{manifest.years}</strong><span>coverage</span></div>
     <Link transitionTypes={PAGE_NAVIGATION} className="button primary" href={`/banks/${bank.slug}?free=0`}>Open the question bank <ArrowRight weight="bold" /></Link>
     <small><LockKey weight="bold" /> Public metadata; paid questions stay locked.</small>
-    {updated ? <small className="updated-note">Updated <time dateTime={updated}>{formatUpdateDate(updated)}</time></small> : null}
   </aside>;
 }
 
@@ -143,6 +146,7 @@ export function SyllabusLanding({ bank, manifest, fullPapersHref, aaNotes = [] }
   const notesSubject = notesSubjectForBank(bank.slug);
   const subjectSlug = subjectSlugForBank(bank.slug);
   const canonicalPath = `/syllabus/${bank.slug}`;
+  const updated = bankLastUpdated(bank.slug); // machine-readable only (dateModified); no visible stamp
   const hubPath = qualificationInfo(bank.qualification).hubPath;
   const successors = aLevelSuccessors(bank.slug);
   // Further Maths 9231 is taken with Maths 9709, not instead of it.
@@ -157,7 +161,7 @@ export function SyllabusLanding({ bank, manifest, fullPapersHref, aaNotes = [] }
   return (
     <div className={`search-landing shell public-editorial course-tone-${tone}`} data-subject-tone={tone}>
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [
-        { "@type": "CollectionPage", name: `${bank.title} syllabus and past-paper practice guide`, description: `A plain-English guide to ${bank.shortName}, its assessment structure, archive topic map, and focused past-paper practice.`, url: `${SITE_URL}${canonicalPath}`, isPartOf: { "@type": "CollectionPage", url: `${SITE_URL}${hubPath}` }, educationalLevel: bank.qualification, about: syllabusSubjectJsonLd(bank.title) },
+        { "@type": "CollectionPage", name: `${bank.title} syllabus and past-paper practice guide`, description: `A plain-English guide to ${bank.shortName}, its assessment structure, archive topic map, and focused past-paper practice.`, url: `${SITE_URL}${canonicalPath}`, ...(updated ? { dateModified: updated } : {}), isPartOf: { "@type": "CollectionPage", url: `${SITE_URL}${hubPath}` }, educationalLevel: bank.qualification, about: syllabusSubjectJsonLd(bank.title) },
         { "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "PastPaperPrep", item: `${SITE_URL}/` },
           { "@type": "ListItem", position: 2, name: bank.qualification, item: `${SITE_URL}${hubPath}` },
@@ -166,7 +170,7 @@ export function SyllabusLanding({ bank, manifest, fullPapersHref, aaNotes = [] }
       ] }} />
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: bank.qualification, href: hubPath }, { label: bank.shortName }]} />
       <header className="landing-hero">
-        <div className="landing-hero-copy"><p className="eyebrow">Syllabus and practice guide</p><h1>{bank.qualification === "Cambridge IGCSE" ? `Cambridge IGCSE ${bank.title}` : bank.qualification === "Cambridge A Level" ? `Cambridge A Level ${bank.title}` : bank.title} syllabus, topics, and past-paper practice</h1><p className="lead">A clear map of what the course covers, how it is assessed, and where real archive practice fits.</p></div>
+        <div className="landing-hero-copy"><p className="eyebrow">Syllabus and practice guide</p><h1>{bank.qualification === "CBSE" ? `CBSE ${bank.title} syllabus, chapters and previous year questions` : `${bank.qualification === "Cambridge IGCSE" ? `Cambridge IGCSE ${bank.title}` : bank.qualification === "Cambridge A Level" ? `Cambridge A Level ${bank.title}` : bank.title} syllabus, topics, and past-paper practice`}</h1><p className="lead">A clear map of what the course covers, how it is assessed, and where real archive practice fits.</p></div>
         <ArchiveStats bank={bank} manifest={manifest} />
       </header>
 
@@ -210,12 +214,13 @@ export function SyllabusLanding({ bank, manifest, fullPapersHref, aaNotes = [] }
           <p className="landing-caveat">This is observed historical frequency: the strongest archive-backed estimate of relative topic prevalence, not an official syllabus weighting or a guarantee of what appears next. A question can carry more than one topic label, so counts can overlap.</p>
         </section>
 
-        <section className="paper-practice" aria-labelledby="paper-practice-heading">
+        {manifest.papers.length > 0 && <section className="paper-practice" aria-labelledby="paper-practice-heading">
           <header><div><p className="eyebrow">Paper practice</p><h2 id="paper-practice-heading">Move from a topic to exam conditions</h2></div><p>Each page explains the archive slice, then opens the same bank explorer with the exact paper filter applied.</p></header>
           <div className="paper-link-grid">{manifest.papers.map((paper) => <Link transitionTypes={PAGE_NAVIGATION} key={paper.slug} href={paperPath(bank.slug, paper)}><FileText aria-hidden="true" /><span><strong>{paper.label}</strong><small>{paper.count.toLocaleString()} archived questions</small></span><ArrowRight weight="bold" /></Link>)}</div>
-        </section>
+        </section>}
 
-        <section className="landing-method"><div><Target aria-hidden="true" /><h2>Use the map without overthinking it</h2></div><ol><li>Repair one narrow topic.</li><li>Remove the label and mix methods.</li><li>Finish with the correct paper under timed conditions.</li></ol></section>
+        {/* Banks without paper pages (CBSE) have no full papers on the site either: end on a timed mixed set. */}
+        <section className="landing-method"><div><Target aria-hidden="true" /><h2>Use the map without overthinking it</h2></div><ol><li>Repair one narrow topic.</li><li>Remove the label and mix methods.</li><li>{manifest.papers.length > 0 ? "Finish with the correct paper under timed conditions." : "Finish with a timed mixed set across the whole syllabus."}</li></ol></section>
         {aaNotes.length > 0 && <section className="paper-practice" aria-labelledby="syllabus-notes-heading">
           <header><div><p className="eyebrow">Revision notes</p><h2 id="syllabus-notes-heading">Learn each subtopic first</h2></div></header>
           <div className="paper-link-grid">{aaNotes.map((note) => <Link transitionTypes={PAGE_NAVIGATION} key={note.href + note.name} href={note.href}><BookOpenText aria-hidden="true" /><span><strong>{note.name}</strong><small>{note.label}</small></span><ArrowRight weight="bold" /></Link>)}</div>
@@ -254,7 +259,7 @@ export function SearchDetail({ bank, eyebrow, title, kind, label, canonicalPath,
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: bank.shortName, href: `/banks/${bank.slug}` }, { label }]} />
       <header className="search-detail-header">
         <div><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p className="lead">{kind === "topic" ? topicLandingCopy(slugifyLabel(label), label) : `Every archived ${bank.shortName} ${label} question in one place. Practise them by topic, then sit a full paper under timed conditions.`}</p></div>
-        <aside className="detail-signal"><ChartBar aria-hidden="true" /><strong>{stats.total.toLocaleString()}</strong><span>past-paper questions · {bank.years}</span><small>{stats.free.toLocaleString()} free to practise now{locked > 0 ? ` · ${locked.toLocaleString()} more with a plan` : ""}</small></aside>
+        <aside className="detail-signal"><ChartBar aria-hidden="true" /><strong>{stats.total.toLocaleString()}</strong><span>{bank.qualification === "CBSE" ? "previous year questions" : "past-paper questions"} · {bank.years}</span><small>{stats.free.toLocaleString()} free to practise now{locked > 0 ? ` · ${locked.toLocaleString()} more with a plan` : ""}</small></aside>
       </header>
       {stats.breakdown.length ? <p className="detail-breakdown"><strong>{kind === "topic" ? "Appears in" : "Most-tested topics"}</strong>{stats.breakdown.map((item) => <span key={item.label}>{item.label} <small>{item.count.toLocaleString()}</small></span>)}</p> : null}
       {children}

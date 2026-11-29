@@ -11,8 +11,9 @@ import { QUALIFICATION_KEY, readRememberedBoard, rememberBoardOfBank } from "@/l
 
 afterEach(() => window.localStorage.clear());
 
-// Every sellable board, so the picker shows IGCSE · A Level · IB whatever the test env's release flags say.
-const allBanks = BANK_CATALOG.filter((bank) => isCatalogBankBillable(bank)).map(catalogBankToRuntimeBank);
+// Every sellable board, so the picker shows IGCSE · A Level · IB whatever the test env's release flags say. Held
+// (pendingStorage) banks, such as the CBSE banks before launch, never reach the picker.
+const allBanks = BANK_CATALOG.filter((bank) => isCatalogBankBillable(bank) && !("pendingStorage" in bank && bank.pendingStorage)).map(catalogBankToRuntimeBank);
 const boardOf = (slug: string) => slug.startsWith("igcse") ? "igcse" as const : slug.startsWith("a-level") ? "a-level" as const : "ib" as const;
 
 const tab = (name: string) => screen.getByRole("tab", { name: new RegExp(`^${name}(,|$)`) });
@@ -51,7 +52,7 @@ describe("bank search", () => {
   const matches = (query: string) => allBanks.map((entry) => bank(entry.slug)).filter((entry) => bankMatchesQuery(query, entry)).map((entry) => entry.slug);
 
   it("finds a subject across every board", () => {
-    expect([...matches("chem")].sort()).toEqual(["a-level-chemistry-9701", "ib-chemistry-hl", "ib-chemistry-sl", "igcse-chemistry-0620"]);
+    expect([...matches("chem")].sort()).toEqual(["a-level-chemistry-9701", "cbse-12-chemistry", "ib-chemistry-hl", "ib-chemistry-sl", "igcse-chemistry-0620"]);
   });
 
   it("matches syllabus codes, boards, levels and the words students type", () => {
@@ -108,9 +109,9 @@ describe("Choose your banks: board tabs", () => {
   const builder = (props: Partial<Parameters<typeof CustomBundleCheckout>[0]> = {}) =>
     render(<CustomBundleCheckout mode="builder" interval="monthly" authenticated hasPaidAccess={false} availableBanks={allBanks} {...props} />);
 
-  it("shows IGCSE · A Level · IB as equal tabs with no folded boards, opening on IGCSE when nothing is remembered", () => {
+  it("shows IGCSE · A Level · IB · CBSE as equal tabs with no folded boards, opening on IGCSE when nothing is remembered", () => {
     builder();
-    expect(screen.getAllByRole("tab").map((entry) => entry.textContent)).toEqual(["IGCSE", "A Level", "IB"]);
+    expect(screen.getAllByRole("tab").map((entry) => entry.textContent)).toEqual(["IGCSE", "A Level", "IB", "CBSE"]);
     expect(tab("IGCSE")).toHaveAttribute("aria-selected", "true");
     expect(panel("igcse")).toHaveAttribute("data-active", "true");
     expect(panel("a-level")).toHaveAttribute("data-active", "false");
@@ -182,8 +183,8 @@ describe("Choose your banks: board tabs", () => {
     expect(tab("A Level")).toHaveAttribute("aria-selected", "true");
     expect(tab("A Level")).toHaveFocus();
     fireEvent.keyDown(tab("A Level"), { key: "End" });
-    expect(tab("IB")).toHaveAttribute("aria-selected", "true");
-    fireEvent.keyDown(tab("IB"), { key: "ArrowRight" });
+    expect(tab("CBSE")).toHaveAttribute("aria-selected", "true");
+    fireEvent.keyDown(tab("CBSE"), { key: "ArrowRight" });
     expect(tab("IGCSE")).toHaveAttribute("aria-selected", "true");
   });
 });
@@ -195,8 +196,8 @@ describe("Choose your banks: search", () => {
 
     expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
     const results = document.querySelector(".bank-search-results")!;
-    expect([...results.querySelectorAll("h3")].map((heading) => heading.textContent)).toEqual(["Cambridge IGCSE", "Cambridge A Level", "IB Diploma"]);
-    expect([...results.querySelectorAll("[data-bank-id]")].map((row) => row.getAttribute("data-bank-id"))).toEqual(["igcse-chemistry-0620", "a-level-chemistry-9701", "ib-chemistry-hl", "ib-chemistry-sl"]);
+    expect([...results.querySelectorAll("h3")].map((heading) => heading.textContent)).toEqual(["Cambridge IGCSE", "Cambridge A Level", "IB Diploma", "CBSE"]);
+    expect([...results.querySelectorAll("[data-bank-id]")].map((row) => row.getAttribute("data-bank-id"))).toEqual(["igcse-chemistry-0620", "a-level-chemistry-9701", "ib-chemistry-hl", "ib-chemistry-sl", "cbse-12-chemistry"]);
 
     fireEvent.click(within(screen.getByRole("region", { name: "Cambridge A Level" })).getByRole("checkbox", { name: "Chemistry 9701" }));
     fireEvent.change(search(), { target: { value: "0620" } });
@@ -204,7 +205,7 @@ describe("Choose your banks: search", () => {
     fireEvent.keyDown(search(), { key: "Escape" });
 
     expect(search()).toHaveValue("");
-    expect(screen.getAllByRole("tab")).toHaveLength(3);
+    expect(screen.getAllByRole("tab")).toHaveLength(4);
     expect(within(panel("a-level")).getByRole("checkbox", { name: "Chemistry 9701" })).toBeChecked();
     expect(within(panel("igcse")).getByRole("checkbox", { name: "Chemistry 0620" })).toBeChecked();
     expect(chips()).toEqual(["A Level Chemistry 9701", "IGCSE Chemistry 0620"]);

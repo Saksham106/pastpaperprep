@@ -24,7 +24,7 @@ import { hasFreeTier, isPreviewQuestion } from "@/lib/access";
 import { BANK_CATALOG } from "@/lib/catalog";
 import { bankYearFacts, feedTeaserPool, upgradeHref, UPGRADE_PRICE_LABEL, UPGRADE_PRICE_MONTH, type FeedTeaser, type UpgradePlacement } from "@/lib/upgrade-copy";
 
-import { filterQuestions, questionZoneValue } from "@/lib/question-filter";
+import { filterQuestions, routeZones } from "@/lib/question-filter";
 import { EXPLORER_PAGE_SIZE, parseExplorerState, serializeExplorerState, preserveClearedRoutePreset, stripRoutePreset, withRoutePreset, type ExplorerFilterKey, type ExplorerSearchParams, type ExplorerState } from "@/lib/explorer-state";
 import { encodeSharedSet, parseSharedSet } from "@/lib/shared-question-set";
 import { currentQuestionIds } from "@/lib/question-id-aliases";
@@ -340,6 +340,9 @@ access: ExplorerAccess;
   const topicPage = Boolean(routePreset?.topic);
   const [partialTopics, setPartialTopics] = useState(Boolean(initialState.partialTopics));
   const [courseRoute, setCourseRoute] = useState<CourseRouteSelection>(initialState.courseRoute);
+  // The route highlight glides only after the student changes route; the route a page opens on (URL, memory) is drawn
+  // in place, so it never slides in on load (or sticks mid-slide where animations are throttled).
+  const [routeAnimated, setRouteAnimated] = useState(false);
   const [showAllSubtopics, setShowAllSubtopics] = useState(false);
   const [showMoreFilters, setShowMoreFilters] = useState(() => (
     SECONDARY_FILTER_KEYS.some((key) => Boolean(initialState.filters[key]?.length))
@@ -433,8 +436,9 @@ access: ExplorerAccess;
   const routeScopesTopics = Boolean(routeConfig?.scopesTopics);
   const hidePaperFilter = Boolean(routeConfig?.hidesPaperFilter) && effectiveCourseRoute !== "all";
   const isCambridge = bank === "igcse" || bank === "igcse-additional";
-  // Cambridge papers come in variants (values "Variant 1/2/3"); only IB has real time zones.
-  const zoneLabel = bank && qualificationIdOfSlug(bank) !== "ib" ? "Variant" : "Time zone";
+  // Cambridge papers come in variants (values "Variant 1/2/3"); only IB has real time zones; CBSE prints sets ("55/1/1").
+  const board = bank ? qualificationIdOfSlug(bank) : undefined;
+  const zoneLabel = board === "cbse" ? "Set" : board && board !== "ib" ? "Variant" : "Time zone";
   const pdfQuote = testimonialForBank(bank, PDF_TESTIMONIAL);
   const calculatorFilter = (CALCULATOR_FILTER_BANKS as readonly string[]).includes(bank);
   const plansHref = plansHrefFor(resolvedAccess.authenticated);
@@ -470,14 +474,14 @@ access: ExplorerAccess;
     papers: unique(routeScopedQuestions, (q) => String(q.paper)),
     sessions: unique(catalogQuestions, (q) => q.session),
     subjects: unique(catalogQuestions, (q) => q.subject),
-    zones: unique(catalogQuestions, questionZoneValue),
+    zones: routeZones(bank, routeScopedQuestions, effectiveCourseRoute),
     courseEras: unique(catalogQuestions, (q) => q.courseEra),
     options: unique(catalogQuestions, (q) => q.option),
     components: unique(routeScopedQuestions, (q) => q.component),
     granularLabels: unique(catalogQuestions, (q) => q.granularLabels ?? []),
     officialCodeRefs: unique(catalogQuestions, (q) => q.officialCodeRefs ?? []),
     retrievalFacets: unique(catalogQuestions, (q) => q.retrievalFacets ?? []),
-  }), [catalogQuestions, routeScopedQuestions, topicSourceQuestions, bank]);
+  }), [catalogQuestions, routeScopedQuestions, topicSourceQuestions, bank, effectiveCourseRoute]);
 
   // Checkbox and search-box clicks paint straight away; the list re-filters and re-renders at
   // transition priority, which React can interrupt, instead of inside the click (INP).
@@ -1241,6 +1245,7 @@ access: ExplorerAccess;
   // `remember: false` looks at the other tier once (the free-years fallback) without changing the student's saved tier.
   const changeCourseRoute = (value: CourseRouteSelection, { remember = true }: { remember?: boolean } = {}) => {
     setCourseRoute(value);
+    setRouteAnimated(true);
     if (remember) rememberRoute(bank, value);
     // Route is the broad course-level scope. Paper/component filters stay optional
     // refinements, so discard stale refinements rather than mirroring hidden checkbox state.
@@ -1249,7 +1254,9 @@ access: ExplorerAccess;
     const nextQuestions = catalogQuestions.filter((question) => matchesCourseRoute(question.syllabusRoute, value));
     const routeTopics = new Set(nextQuestions.flatMap((question) => [question.primaryTopic, ...question.secondaryTopics]));
     const routeSubtopics = new Set(nextQuestions.flatMap((question) => question.subtopics));
-    setFilters((current) => ({ ...current, papers: [], components: [], topics: keepTopics(current.topics, (topic) => routeTopics.has(topic)), subtopics: keepTopics(current.subtopics, (subtopic) => routeSubtopics.has(subtopic)) }));
+    // A set belongs to one level: keep only sets the new route prints (a Standard 30/1/1 would empty the Basic list).
+    const nextZones = new Set(routeZones(bank, nextQuestions, value));
+    setFilters((current) => ({ ...current, papers: [], components: [], topics: keepTopics(current.topics, (topic) => routeTopics.has(topic)), subtopics: keepTopics(current.subtopics, (subtopic) => routeSubtopics.has(subtopic)), zones: (current.zones ?? []).filter((zone) => nextZones.has(zone)) }));
     restartResults();
     if (!worksheetId) { setSelectionIsExplicit(false); setSelectedIds(new Set()); }
   };
@@ -1535,9 +1542,11 @@ access: ExplorerAccess;
           <MagnifyingGlass aria-hidden="true" />
           <input value={search} onChange={(event) => { setListInteracted(true); setSearch(event.target.value); setVisible(EXPLORER_PAGE_SIZE); }} placeholder="Search questions, topics, or methods" aria-label="Search questions" />
         </label>
-        {routeConfig && <fieldset className={`course-route-picker${routeConfig.options.length > 2 ? " is-paper-tabs" : " is-tier-picker"}${routeConfig.options.length > 3 ? " is-wrapping-tabs" : ""}`} role="radiogroup" aria-label={routeConfig.name}>
+        {/* The layout follows the buttons shown, All included: two (Core | Extended) is the tier picker, three
+            (All | Standard | Basic) the three-part segmented control, more the paper tabs. */}
+        {routeConfig && <fieldset className={`course-route-picker${routeConfig.options.length > 2 ? " is-paper-tabs" : routeConfig.options.length + (routeConfig.showAll ? 1 : 0) === 2 ? " is-tier-picker" : " is-segmented"}${routeConfig.options.length > 3 ? " is-wrapping-tabs" : ""}`} role="radiogroup" aria-label={routeConfig.name}>
           <legend className="sr-only">{routeConfig.name}</legend>
-          <div className="course-route-options">
+          <div className="course-route-options" data-animate={routeAnimated ? "" : undefined}>
             {([
               // Core/Extended has no "All": students sit one tier.
               ...(routeConfig.showAll ? [["all", routeConfig.allLabel, routeConfig.allDetail]] : []),
@@ -1575,7 +1584,8 @@ access: ExplorerAccess;
           {!filters.topics?.length && subtopicGroups.all.length > 0 && <button className="text-button subtopic-more" type="button" aria-expanded={showAllSubtopics} onClick={() => setShowAllSubtopics((show) => !show)}>{showAllSubtopics ? "Hide subtopics" : "Show all subtopics"}</button>}
           {!cleanMaths && !!filters.topics?.length && !!subtopicGroups.other.length && <button className="text-button subtopic-more" aria-expanded={showAllSubtopics} onClick={() => setShowAllSubtopics((show) => !show)}>{showAllSubtopics ? "Hide other subtopics" : "Show other subtopics"}</button>}
           <FilterGroup label="Years" filterKey="years" values={options.years} selected={filters.years ?? []} onToggle={toggle} />
-          {!hidePaperFilter && <FilterGroup label="Papers" filterKey="papers" values={options.papers} selected={filters.papers ?? []} onToggle={toggle} />}
+          {/* A one-paper CBSE subject has nothing to filter by paper. */}
+          {!hidePaperFilter && !(board === "cbse" && options.papers.length <= 1) && <FilterGroup label="Papers" filterKey="papers" values={options.papers} selected={filters.papers ?? []} onToggle={toggle} />}
           <button className="more-filters-button" type="button" aria-expanded={showMoreFilters} onClick={() => setShowMoreFilters((show) => !show)}><Funnel aria-hidden="true" /> {showMoreFilters ? "Fewer filters" : "More filters"}</button>
           <div className={`secondary-filters${showMoreFilters ? " is-open" : ""}`} aria-hidden={!showMoreFilters} inert={showMoreFilters ? undefined : true}>
             <div className="secondary-filters-inner">
@@ -1843,7 +1853,10 @@ function QuestionCard({ question, notesLink, fullPaperHref, unlocked, authentica
 
   return (
     <article className={`question-card question-paper${selected && selectable ? " is-selected" : ""}`}>
-      <header className="question-card-header"><div className="question-meta"><span>{question.year} {question.session}</span>{isNotSatSeries(question.bankSlug, question.year, question.session) && <span>Not sat</span>}<span>Paper {question.paper}</span><span>Question {question.number}</span>{question.component && <span>Component {question.component}</span>}{question.zone && <span>{question.zone}</span>}{question.marks !== null && <span>{question.marks} {question.marks === 1 ? "mark" : "marks"}</span>}</div>{unlocked && selectable && <label className="pdf-select"><input aria-label={`Add question ${question.number} to PDF`} type="checkbox" checked={selected} onChange={onSelect} /> Add to PDF</label>}</header>
+      <header className="question-card-header"><div className="question-meta"><span>{question.year} {question.session}</span>{isNotSatSeries(question.bankSlug, question.year, question.session) && <span>Not sat</span>}{qualificationIdOfSlug(question.bankSlug) === "cbse"
+        // CBSE: one theory paper per subject (Class 10 Maths' level is its tab), printed as sets: cite the set once.
+        ? <><span>Question {question.number}</span>{question.zone && <span>Set {question.zone}</span>}</>
+        : <><span>Paper {question.paper}</span><span>Question {question.number}</span>{question.component && <span>Component {question.component}</span>}{question.zone && <span>{question.zone}</span>}</>}{question.marks !== null && <span>{question.marks} {question.marks === 1 ? "mark" : "marks"}</span>}</div>{unlocked && selectable && <label className="pdf-select"><input aria-label={`Add question ${question.number} to PDF`} type="checkbox" checked={selected} onChange={onSelect} /> Add to PDF</label>}</header>
       <div className="question-topic"><strong>{formatPublicLabel(question.bankSlug === "igcse" || question.bankSlug === "igcse-additional" ? formatMathsPickerLabel(question.bankSlug, question.primaryTopic) : question.primaryTopic)}</strong>{displayedQuestionSubtopics(question).slice(0, 4).map((topic) => <span key={topic}>{formatPublicLabel(question.bankSlug === "igcse" || question.bankSlug === "igcse-additional" ? formatMathsPickerLabel(question.bankSlug, topic) : topic)}</span>)}</div>
       {unlocked ? <div className="question-images">{questionAsset ? questionAsset.urls.map((source, index) => <SourceCropImage key={source} bankSlug={question.bankSlug} questionId={question.id} src={source} priority={priority && index === 0} crop={questionAsset.displayCrops?.[index]} size={questionAsset.sizesPx?.[index] ?? question.imageSizes?.[index]} alt={`Original question ${question.number}${questionAsset.urls.length > 1 ? ` page ${index + 1}` : ""}`} onError={onQuestionAssetError} />) : <><AssetPlaceholder size={visiblePlaceholderSize(question.bankSlug, question.id, question.imageSizes?.[0])} label="Loading original question" />{Array.from({ length: Math.max(0, question.questionImageCount - 1) }, (_, index) => <AssetPlaceholder key={index} size={question.imageSizes?.[index + 1]} />)}</>}{question.accessibleText ? <p className="sr-only question-transcript">{question.accessibleText}</p> : null}</div> : <div className="question-locked"><strong>{locked?.title ?? "Paid plan required"}</strong><span>{locked?.body ?? "Unlock this bank’s full question set, answers, and PDF export."}</span><IntentPrefetchLink className={locked ? "button primary question-locked-upgrade" : "question-locked-action"} href={locked?.href ?? plansHrefFor(authenticated)} onClick={locked?.onClick}>{locked ? `Unlock from ${UPGRADE_PRICE_LABEL}` : PLANS_LABEL}</IntentPrefetchLink></div>}
       <div className="question-actions">

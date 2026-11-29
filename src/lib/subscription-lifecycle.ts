@@ -35,6 +35,20 @@ export async function assertNoOpenBilling(stripe: Stripe, customerId: string) {
   if (invoices.data.some((invoice) => invoice.customer !== customerId || invoice.status === "open")) throw new LifecycleConflict("An open invoice must be resolved first");
 }
 
+/**
+ * The same guard as assertNoOpenBilling, as a yes/no, for callers that only decide whether to
+ * offer the undo (the access-end email and strip). Lookup failures still throw.
+ */
+export async function hasOpenBilling(stripe: Stripe, customerId: string): Promise<boolean> {
+  try {
+    await assertNoOpenBilling(stripe, customerId);
+    return false;
+  } catch (error) {
+    if (error instanceof LifecycleConflict) return true;
+    throw error;
+  }
+}
+
 export function monthlyOrAnnual(sub: Stripe.Subscription): "monthly" | "annual" | null {
   const recurring = sub.items.data[0]?.price?.recurring;
   if (recurring?.interval === "month" && recurring.interval_count === 1) return "monthly";

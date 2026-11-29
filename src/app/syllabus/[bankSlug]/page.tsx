@@ -26,6 +26,13 @@ export async function generateMetadata({
   if (!bank) return {};
   // Titles use the name students search for ("IGCSE Physics 0625", "IB Biology HL"), not the internal short name.
   const name = subjectSearchName(bank);
+  // CBSE students search "cbse class 12 physics syllabus 2026-27" and talk in chapters and unit-wise marks.
+  if (bank.qualification === "CBSE") return {
+    title: { absolute: fitTitle(`${name} Syllabus 2026-27: Chapters and Marks`, `${name} Syllabus 2026-27`, `${name} Syllabus`) },
+    description: `${name} syllabus 2026-27: every chapter, unit-wise marks, the paper pattern and previous year questions (PYQ) by chapter.`,
+    alternates: { canonical: `/syllabus/${bank.slug}` },
+    openGraph: { url: `/syllabus/${bank.slug}`, type: "website", ...socialPreview(bank.qualification) },
+  };
   const { version } = assessmentGuideFor(bank);
   // "2025–2027 syllabus" reads as "syllabus 2025–2027"; "First assessment 2025" as "(first assessment 2025)".
   const edition = !/\d/.test(version) ? "" : version.endsWith(" syllabus") ? ` ${version.replace(/ syllabus$/, "")}` : ` (${version.charAt(0).toLowerCase()}${version.slice(1)})`;

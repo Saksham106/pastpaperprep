@@ -64,12 +64,12 @@ describe("Cambridge A Level, once a bank is displayed", () => {
     expect(screen.getByRole("link", { name: "Cambridge A Level hub" })).toHaveAttribute("href", "/cambridge-a-level");
   });
 
-  it("orders the home tabs IGCSE · A Level · IB with full board names for screen readers", () => {
+  it("orders the home tabs IGCSE · A Level · IB · CBSE with full board names for screen readers", () => {
     previewEnv();
     render(<MarketingHome environment={PREVIEW} />);
     const tabs = screen.getAllByRole("tab");
-    expect(tabs.map((tab) => tab.textContent)).toEqual(["IGCSE", "A Level", "IB"]);
-    expect(tabs.map((tab) => tab.getAttribute("aria-label"))).toEqual(["Cambridge IGCSE", "Cambridge A Level", "IB Diploma"]);
+    expect(tabs.map((tab) => tab.textContent)).toEqual(["IGCSE", "A Level", "IB", "CBSE"]);
+    expect(tabs.map((tab) => tab.getAttribute("aria-label"))).toEqual(["Cambridge IGCSE", "Cambridge A Level", "IB Diploma", "CBSE"]);
   });
 
   it("leaves A Level off the notes page until it has notes: no tab of Coming soon rows", () => {

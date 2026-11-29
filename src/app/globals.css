@@ -294,7 +294,6 @@ main { min-height: 72vh; }
 .landing-hero-aside p { margin: 0 0 10px; }
 .landing-hero-aside > strong, .archive-stats strong { color: var(--public-ink); font: 400 clamp(2rem, 3vw, 3.4rem)/1 var(--font-serif); letter-spacing: -.04em; }
 .landing-hero-aside > span, .archive-stats span { font: 600 .7rem/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; }
-.landing-hero-aside > .updated-note { margin-top: 6px; font: 600 .7rem/1.4 var(--font-mono); }
 .archive-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .archive-stats > div { display: grid; gap: 5px; }
 .archive-stats > div:nth-child(3), .archive-stats .button, .archive-stats small { grid-column: 1 / -1; }
@@ -352,6 +351,16 @@ main { min-height: 72vh; }
 .landing-method > div { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 14px; }
 .landing-method > div svg { margin-top: 7px; color: var(--public-burgundy); }
 .landing-method ol { margin: 0; padding: 0; list-style-position: inside; display: grid; gap: 15px; color: var(--public-muted); font-size: 1.08rem; }
+/* Board hubs: the guide list and the resources block sit outside .landing-copy, so give them the same serif headings and an even layout. */
+.search-hub .bank-seo-links { margin-top: 56px; padding-top: 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); align-items: start; gap: 12px 36px; }
+.search-hub .bank-seo-links h2, .search-hub .landing-method h2 { margin: 0; color: var(--public-ink); font: 400 clamp(1.7rem, 2.8vw, 2.4rem)/1.05 var(--font-serif); letter-spacing: -.035em; }
+.search-hub .bank-seo-links h2 { grid-column: 1 / -1; margin-bottom: 8px; }
+.search-hub .bank-seo-links a { font-size: .95rem; font-weight: 650; line-height: 1.35; text-decoration: none; }
+.search-hub .bank-seo-links a:hover { text-decoration: underline; }
+.search-hub .landing-method { margin-top: 56px; border-top: 1px solid var(--line); border-bottom: 0; align-content: start; row-gap: 14px; }
+.search-hub .landing-method > div { grid-row: 1 / span 6; }
+.search-hub .landing-method > p { grid-column: 2; margin: 0; color: var(--public-muted); font-size: 1.02rem; line-height: 1.55; }
+.search-hub .landing-method > p a { color: var(--cobalt-strong); font-weight: 700; }
 .official-source a { display: inline-flex; align-items: center; gap: 7px; color: var(--public-burgundy); font-weight: 760; }
 .search-detail-header { margin-top: 32px; padding: 44px 0 54px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(250px, .45fr); align-items: end; gap: clamp(48px, 8vw, 110px); border-bottom: 1px solid var(--line-strong); }
 .detail-signal { padding-top: 22px; display: grid; gap: 7px; border-top: 2px solid var(--course-accent, var(--public-burgundy)); }
@@ -432,6 +441,8 @@ main { min-height: 72vh; }
 }
 @media (max-width: 760px) {
   .search-hub, .search-landing, .about-page { padding-block: 38px 72px; }
+  .search-hub .landing-method > div { grid-row: auto; }
+  .search-hub .landing-method > p { grid-column: auto; }
   .public-editorial h1 { font-size: clamp(2.8rem, 13vw, 4.2rem); line-height: .95; }
   .landing-hero, .search-detail-header, .landing-summary, .assessment-section > header, .topic-visual > header, .paper-practice > header, .landing-method, .about-section-heading, .about-audience-workflow { grid-template-columns: 1fr; gap: 28px; }
   .archive-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -556,10 +567,13 @@ main { min-height: 72vh; }
 .course-route-options label:hover span { color: var(--cobalt-strong); }
 .course-route-options input:checked + span { color: var(--cobalt-strong); background: var(--cobalt-faint); border-color: color-mix(in srgb, var(--cobalt) 46%, var(--line)); box-shadow: 0 1px 4px color-mix(in srgb, var(--cobalt) 16%, transparent); }
 .course-route-options input:focus-visible + span { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+/* The level a page opens on (URL or memory) arrives after hydration: draw it in place, so the server-rendered default's
+   blue never fades out slowly (or stays) on an option that isn't active. Fades resume once the student switches. */
+.course-route-options:not([data-animate]) span { transition: none; }
 .search-field { min-height: 48px; display: flex; align-items: center; gap: 9px; padding: 0 12px; color: var(--muted); background: var(--paper); border: 1px solid var(--line-strong); border-radius: 7px; }
 .search-field input { min-width: 0; color: var(--ink); background: transparent; border: 0; outline: 0; }
 .search-field input::placeholder { color: var(--muted); }
-.search-field input { width: 100%; }
+.search-field input { width: 100%; text-overflow: ellipsis; }
 .sort-field { position: relative; min-width: 190px; font-size: .77rem; font-weight: 780; }
 .sort-select-trigger { width: 100%; min-height: 48px; padding: 0 11px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--ink); background: var(--paper); border: 1px solid var(--line-strong); border-radius: 7px; text-align: left; }
 .sort-select-trigger > span { min-width: 0; display: grid; gap: 1px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
@@ -904,6 +918,14 @@ main { min-height: 72vh; }
 .plan-price-was { align-self: center; color: var(--muted); font: 700 clamp(1.3rem, 2.2vw, 1.7rem)/1 var(--font-display); letter-spacing: -.03em; text-decoration-thickness: 2px; text-decoration-color: #d0453b; }
 .plan-sale-tag { position: relative; z-index: 1; width: fit-content; margin: 16px 0 0; padding: 5px 10px; color: #fff; background: #d0453b; border-radius: 999px; font: 800 .78rem/1 var(--font-display); letter-spacing: .01em; box-shadow: 0 6px 14px -8px rgb(208 69 59 / .8); }
 .plan-sale-note strong { color: inherit; font-weight: 800; }
+/* Annual sale: monthly → annual switch panel in the plan editor. */
+.annual-switch-offer { margin: 0 0 20px; padding: 18px 20px; display: grid; gap: 8px; color: var(--ink); background: color-mix(in srgb, #1d7a4b 7%, var(--surface)); border: 1px solid color-mix(in srgb, #1d7a4b 28%, transparent); border-radius: 14px; }
+.annual-switch-offer .plan-sale-tag { margin: 0; }
+.annual-switch-offer h3 { margin: 0; font: 800 1.15rem/1.25 var(--font-display); letter-spacing: -.01em; }
+.annual-switch-price { margin: 0; font-size: 1rem; }
+.annual-switch-price strong { font-weight: 850; }
+.annual-switch-detail { margin: 0; color: var(--muted); font-size: .84rem; }
+.annual-switch-actions { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 8px; }
 .plan-sale-renews { opacity: .62; font-size: .92em; }
 .plan-upgrade-nudge { position: relative; z-index: 1; width: 100%; margin: 4px 0 12px; padding: 12px 14px; display: grid; gap: 8px; color: var(--ink); background: color-mix(in srgb, #1d7a4b 7%, var(--surface)); border: 1px solid color-mix(in srgb, #1d7a4b 28%, transparent); border-radius: 12px; font: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: border-color 160ms ease, box-shadow 160ms ease; }
 .plan-upgrade-nudge:hover { border-color: #1d7a4b; box-shadow: 0 8px 20px -14px rgb(29 122 75 / .7); }
@@ -1478,7 +1500,8 @@ main { min-height: 72vh; }
 /* Articles */
 .articles-page { padding-block: 76px 110px; }
 .articles-hero { max-width: 780px; }
-.articles-hero h1, .article-header h1 { margin: 12px 0 18px; font: 760 clamp(3rem, 7vw, 5.5rem)/.95 var(--font-display); letter-spacing: -.065em; }
+.articles-hero h1, .article-header h1 { margin: 12px 0 18px; font: 400 clamp(2.7rem, 5.6vw, 4.6rem)/1 var(--font-serif); letter-spacing: -.035em; }
+.article-header h1 { max-width: 22ch; font-size: clamp(2.3rem, 4.4vw, 3.7rem); line-height: 1.05; }
 .articles-hero > p:last-child, .article-description { max-width: 680px; color: var(--muted); font-size: 1.08rem; line-height: 1.65; }
 .article-grid { margin-top: 52px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .article-card { min-height: 390px; padding: 28px; display: flex; align-items: flex-start; flex-direction: column; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; }
@@ -1665,7 +1688,8 @@ main { min-height: 72vh; }
   .pricing-bank-preview { grid-column: 1 / -1; text-align: left !important; }
   .bank-seo-content { margin-block: 52px 72px; padding: 22px; }
   .articles-page, .article-page { padding-block: 44px 78px; }
-  .articles-hero h1, .article-header h1 { font-size: 2.8rem; }
+  .articles-hero h1 { font-size: 2.6rem; }
+  .article-header h1 { font-size: 2.1rem; }
   .article-grid { margin-top: 32px; }
   .article-card { min-height: 340px; padding: 22px; }
   .article-card-meta { align-items: flex-start; flex-direction: column; }
@@ -1765,7 +1789,7 @@ main { min-height: 72vh; }
 .auth-companion-mark { position: absolute; top: 26px; right: 30px; color: rgb(255 255 255 / .5); font: 700 5rem/1 var(--font-display); }
 .account-heading-actions { display: flex; align-items: center; gap: 10px; }
 .article-featured-card { min-height: 360px; padding: clamp(24px, 5vw, 58px); display: flex; flex-direction: column; justify-content: space-between; color: var(--instrument-text); background: var(--instrument); border-radius: 18px; box-shadow: var(--shadow-sm); }
-.article-featured-card h2 { max-width: 15ch; margin: 14px 0; font: 850 clamp(2.4rem, 5vw, 4.8rem)/.98 var(--font-display); letter-spacing: -.06em; }
+.article-featured-card h2 { max-width: 18ch; margin: 14px 0; font: 400 clamp(2.1rem, 4vw, 3.6rem)/1.04 var(--font-serif); letter-spacing: -.03em; }
 .article-featured-card h2 a { color: inherit; text-decoration: none; }
 .article-featured-card .eyebrow { color: #e1a39e; }
 .article-featured-description { max-width: 52ch; color: rgb(255 255 255 / .75); line-height: 1.6; }
@@ -2315,6 +2339,8 @@ main { min-height: 72vh; }
 .pricing-page .pricing-option-popular .custom-bundle-selection-note { background: transparent; }
 :root[data-theme="dark"] .pricing-page .pricing-option-popular .plan-description,
 :root[data-theme="dark"] .pricing-page .pricing-option-popular .custom-bundle-selection-note { color: #294a68; }
+/* The popular card stays light in dark mode, so its bank picker, chips and notes use the light tokens too. */
+:root[data-theme="dark"] .pricing-page .pricing-option-popular { --ink: #191917; --ink-soft: #34332f; --muted: #5d5b56; --paper: #e4e9f0; --surface: #fafaf7; --surface-raised: #fdfdfa; --line: #d3d9e1; --line-strong: #b7c0cc; --cobalt: #2f5bea; --cobalt-strong: #2347bd; --cobalt-soft: #e3eaff; --cobalt-faint: #e8eefc; color-scheme: light; }
 @media (max-width: 720px) {
  .pricing-page > .pricing-recurring-intro { margin: 18px auto 12px; }
  .pricing-page > .pricing-toggle-sticky { margin-bottom: 18px; }

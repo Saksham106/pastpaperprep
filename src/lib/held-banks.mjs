@@ -1,6 +1,7 @@
 // Banks staged with `pendingStorage: true` in src/lib/catalog.ts: registered in code, hidden everywhere.
 // Plain .mjs so the build scripts (bank-index generator, postbuild check) and the app share one list;
-// held-banks.test.ts keeps it equal to the catalog. Switching a bank on removes it from both places.
+// held-banks.test.ts keeps it equal to the catalog. Switching a bank on removes it from both places, after
+// `npm run check:activation -- --bank <slug>` passes (no expired gate waiver; src/lib/waiver-expiry.mjs).
 
 /** @type {readonly string[]} */
 export const HELD_BANKS = Object.freeze([]);

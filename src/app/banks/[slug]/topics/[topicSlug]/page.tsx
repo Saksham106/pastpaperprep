@@ -35,7 +35,25 @@ export async function generateMetadata({
         (item) => item.slug === topicSlug,
       )
     : undefined;
-  return bank && topic
+  // CBSE students search "class 12 physics current electricity pyq" / "previous year questions" with the marking scheme.
+  const cbse = bank?.qualification === "CBSE";
+  const years = bank?.years.replace("-", "–") ?? "";
+  return bank && topic && cbse
+    ? {
+        title: pageTitle(fitTitle(
+          `${subjectSearchName(bank)} ${topic.label} Previous Year Questions`,
+          `${subjectSearchName(bank)} ${topic.label} PYQ`,
+          `${topic.label} PYQ | ${subjectSearchName(bank)}`,
+        )),
+        description: [
+          `${topic.count.toLocaleString()} ${subjectSearchName(bank)} ${topic.label} previous year questions (PYQ) from ${years} board papers, with the marking scheme. 2023 questions are free.`,
+          `${topic.count.toLocaleString()} ${subjectSearchName(bank)} ${topic.label} previous year questions (PYQ), ${years}, with the marking scheme.`,
+          `${topic.label} previous year questions (PYQ), ${years}, with the marking scheme.`,
+        ].find((d) => d.length <= 160) ?? `${topic.label} previous year questions with the marking scheme.`,
+        alternates: { canonical: topicPath(bank.slug, topic) },
+        openGraph: { url: topicPath(bank.slug, topic), type: "website", ...socialPreview(bank.qualification) },
+      }
+    : bank && topic
     ? {
         // Course first: students search "IGCSE Maths 0580 algebra questions", not the topic alone.
         title: pageTitle(fitTitle(
@@ -75,8 +93,8 @@ export default async function TopicPage({
   return (
     <SearchDetail
       bank={bank}
-      eyebrow={`${bankSearchName(bank)} · Topic practice`}
-      title={`${topic.label} past paper questions`}
+      eyebrow={`${bankSearchName(bank)} · ${bank.qualification === "CBSE" ? "Chapter-wise PYQ" : "Topic practice"}`}
+      title={bank.qualification === "CBSE" ? `${topic.label} previous year questions` : `${topic.label} past paper questions`}
       kind="topic"
       label={topic.label}
       canonicalPath={topicPath(bank.slug, topic)}

@@ -13,6 +13,8 @@ import { SUBJECT_GAP_GUIDES } from "@/lib/article-clusters/subject-gaps-2026-11"
 import { A_LEVEL_GUIDES } from "@/lib/article-clusters/a-level-guides-2026-11";
 import { A_LEVEL_ARTICLES } from "@/lib/article-clusters/a-level-articles-2026-11";
 import { NEW_SUBJECT_ARTICLES } from "@/lib/article-clusters/new-subjects-2026-11-24";
+import { CBSE_GUIDES } from "@/lib/article-clusters/cbse-guides-2026-11";
+import { getCatalogBanksForDisplay } from "@/lib/catalog";
 
 export type ArticleSection = {
   heading: string;
@@ -61,7 +63,7 @@ export type ArticlePracticeLink = { href: string; label: string };
 /** Structured index metadata for one article: difficulty, exam, and real practice deep links. */
 export type ArticleIndexDetail = {
   difficulty: ArticleDifficulty;
-  exam: "Cambridge IGCSE" | "Cambridge A Level" | "IB Diploma";
+  exam: "Cambridge IGCSE" | "Cambridge A Level" | "IB Diploma" | "CBSE";
   practiceLinks: readonly ArticlePracticeLink[];
 };
 
@@ -72,6 +74,45 @@ export type ArticleIndexDetail = {
  * never invents a route, an article count, or a topic.
  */
 export const ARTICLE_INDEX_DETAILS: Readonly<Record<string, ArticleIndexDetail>> = {
+  "cbse-sample-paper-2026-27-vs-previous-year-papers": { difficulty: "Foundational", exam: "CBSE", practiceLinks: [
+    { href: "/banks/cbse-10-maths", label: "CBSE Class 10 Maths" },
+    { href: "/banks/cbse-12-physics", label: "CBSE Class 12 Physics" },
+  ] },
+  "cbse-class-10-maths-previous-year-questions-chapter-wise": { difficulty: "Foundational", exam: "CBSE", practiceLinks: [
+    { href: "/banks/cbse-10-maths?topic=Triangles", label: "CBSE Class 10 Maths: Triangles" },
+    { href: "/banks/cbse-10-maths?topic=Statistics", label: "CBSE Class 10 Maths: Statistics" },
+  ] },
+  "cbse-class-10-science-previous-year-questions-chapter-wise": { difficulty: "Foundational", exam: "CBSE", practiceLinks: [
+    { href: "/banks/cbse-10-science?topic=Electricity", label: "CBSE Class 10 Science: Electricity" },
+    { href: "/banks/cbse-10-science?topic=Life%20Processes", label: "CBSE Class 10 Science: Life Processes" },
+  ] },
+  "cbse-class-12-physics-previous-year-questions-chapter-wise": { difficulty: "Intermediate", exam: "CBSE", practiceLinks: [
+    { href: "/banks/cbse-12-physics?topic=Ray%20Optics%20and%20Optical%20Instruments", label: "CBSE Class 12 Physics: Ray Optics" },
+    { href: "/banks/cbse-12-physics?topic=Current%20Electricity", label: "CBSE Class 12 Physics: Current Electricity" },
+  ] },
+  "cbse-class-12-chemistry-previous-year-questions-chapter-wise": { difficulty: "Intermediate", exam: "CBSE", practiceLinks: [
+    { href: "/banks/cbse-12-chemistry?topic=Electrochemistry", label: "CBSE Class 12 Chemistry: Electrochemistry" },
+    { href: "/banks/cbse-12-chemistry?topic=Aldehydes%2C%20Ketones%20and%20Carboxylic%20Acids", label: "CBSE Class 12 Chemistry: Aldehydes, Ketones and Carboxylic Acids" },
+  ] },
+  "cbse-class-12-maths-previous-year-questions-chapter-wise": { difficulty: "Intermediate", exam: "CBSE", practiceLinks: [
+    { href: "/banks/cbse-12-maths?topic=Integrals", label: "CBSE Class 12 Maths: Integrals" },
+    { href: "/banks/cbse-12-maths?topic=Three-dimensional%20Geometry", label: "CBSE Class 12 Maths: Three-dimensional Geometry" },
+  ] },
+  "cbse-class-12-biology-previous-year-questions-chapter-wise": { difficulty: "Intermediate", exam: "CBSE", practiceLinks: [
+    { href: "/banks/cbse-12-biology?topic=Molecular%20Basis%20of%20Inheritance", label: "CBSE Class 12 Biology: Molecular Basis of Inheritance" },
+    { href: "/banks/cbse-12-biology?topic=Human%20Reproduction", label: "CBSE Class 12 Biology: Human Reproduction" },
+  ] },
+  "cbse-maths-standard-vs-basic": { difficulty: "Foundational", exam: "CBSE", practiceLinks: [
+    { href: "/banks/cbse-10-maths", label: "CBSE Class 10 Maths (Standard and Basic)" },
+  ] },
+  "cbse-case-study-and-assertion-reason-questions": { difficulty: "Intermediate", exam: "CBSE", practiceLinks: [
+    { href: "/banks/cbse-10-maths?topic=Heights%20and%20Distances", label: "CBSE Class 10 Maths: Heights and Distances" },
+    { href: "/banks/cbse-12-maths?topic=Probability", label: "CBSE Class 12 Maths: Probability" },
+  ] },
+  "best-websites-for-cbse-previous-year-questions": { difficulty: "Foundational", exam: "CBSE", practiceLinks: [
+    { href: "/banks/cbse-10-maths", label: "CBSE Class 10 Maths" },
+    { href: "/banks/cbse-12-physics", label: "CBSE Class 12 Physics" },
+  ] },
   "a-level-computer-science-9618-paper-2-pseudocode": { difficulty: "Intermediate", exam: "Cambridge A Level", practiceLinks: [
     { href: "/banks/a-level-computer-science-9618?topic=Programming", label: "A Level Computer Science 9618: Programming" },
   ] },
@@ -373,6 +414,8 @@ export function getArticleIndexDetail(slug: string): ArticleIndexDetail | undefi
 export function isPublicArticle(article: Pick<Article, "draft">): boolean {
   return article.draft !== true;
 }
+
+const CBSE_LIVE = getCatalogBanksForDisplay().some((bank) => bank.qualification === "CBSE");
 
 export const ALL_ARTICLES: readonly Article[] = [
   {
@@ -1353,6 +1396,8 @@ export const ALL_ARTICLES: readonly Article[] = [
   ...A_LEVEL_GUIDES,
   ...A_LEVEL_ARTICLES,
   ...NEW_SUBJECT_ARTICLES,
+  // CBSE guides follow the CBSE release gate (read at build): drafts, so off every public surface, until a CBSE bank is live.
+  ...CBSE_GUIDES.map((article) => (CBSE_LIVE ? article : { ...article, draft: true })),
 ] as const;
 
 export const ARTICLES: readonly Article[] = ALL_ARTICLES

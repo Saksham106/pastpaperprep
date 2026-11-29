@@ -67,8 +67,9 @@ export function officialCodeTier(ref: string): "core" | "extended" | undefined {
  */
 function implicitRoute(bank: string | undefined, filters: ExplorerFilters, search: string, remembered: string | undefined): CourseRouteSelection {
   const config = routeConfigFor(bank);
-  if (!config || config.defaultSelection === "all") return "all";
-  const papers = (filters.papers ?? []).map(Number);
+  if (!config) return "all";
+  // A paper names its route only where routes are papers (Class 10 Science's chapter tabs all sit paper 1).
+  const papers = config.options.some((option) => option.topics) ? [] : (filters.papers ?? []).map(Number);
   const paperRoutes = new Set(papers.map((paper) => config.options.find((option) => option.papers.includes(paper))?.id));
   if (papers.length && paperRoutes.size === 1 && !paperRoutes.has(undefined)) return [...paperRoutes][0]!;
   // A link's own content decides before any remembered tier: an official Core (C…) or Extended (E…) syllabus code,

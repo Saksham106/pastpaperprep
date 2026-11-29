@@ -58,6 +58,8 @@ describe("QuestionExplorer", () => {
 
     const routePicker = screen.getByRole("radiogroup", { name: /course route/i });
     expect(routePicker.closest(".explorer-toolbar")).not.toBeNull();
+    // Two buttons: the Core | Extended tier picker (a half-track sliding highlight).
+    expect(routePicker.className).toBe("course-route-picker is-tier-picker");
     expect(within(routePicker).queryByRole("radio", { name: /^all/i })).not.toBeInTheDocument();
     await waitFor(() => expect(within(routePicker).getByRole("radio", { name: /^extended/i })).toBeChecked());
     expect(screen.getByText("2 questions")).toBeInTheDocument();

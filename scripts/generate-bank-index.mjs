@@ -16,6 +16,7 @@ import { project0620Sections } from "../src/lib/igcse-0620-official.mjs";
 import { applyIbChemistryLabels } from "../src/lib/ib-chemistry-labels.mjs";
 import { calculatorAllowed } from "../src/lib/calculator-policy.mjs";
 import { publishedIndexBanks } from "../src/lib/held-banks.mjs";
+import { cbseAlsoIn } from "../src/lib/cbse-sets.mjs";
 
 const root = join(import.meta.dirname, "..");
 const outputDirectory = join(root, "public", "bank-index");
@@ -25,6 +26,8 @@ const aaTaxonomy = JSON.parse(await readFile(join(root, "src", "data", "aa-offic
 const aaOverlay = JSON.parse(await readFile(join(root, "src", "data", "aa-official-subtopics", "overlay.json"), "utf8"));
 const biologyOfficialTaxonomy = JSON.parse(await readFile(join(root, "src", "data", "ib-biology-official-subtopics", "taxonomy.json"), "utf8"));
 const biologyOfficialOverlay = JSON.parse(await readFile(join(root, "src", "data", "ib-biology-official-subtopics", "overlay.json"), "utf8"));
+// CBSE alias ids: a canonical question's other printings (src/lib/cbse-sets.mjs).
+const questionIdAliases = JSON.parse(await readFile(join(root, "src", "data", "question-id-aliases.json"), "utf8")).banks;
 const ibChemistryLabels = JSON.parse(await readFile(join(root, "src", "data", "reviewed-ib-chemistry-extension-labels.json"), "utf8")).banks;
 
 const explanationIds = new Map(Object.entries(JSON.parse(await readFile(join(root, "src", "data", "explanations", "available.json"), "utf8")))
@@ -238,7 +241,7 @@ const biologyPrimaryTopic = (record, raw) => record.primary?.parentTopic ?? raw.
 const bankSources = [
   ...["igcse", "igcse-additional", "ib-hl", "ib-sl", "ib-ai-hl", "ib-ai-sl", "ib-chemistry-hl", "ib-chemistry-sl", "ib-physics-hl", "ib-physics-sl", "ib-biology-hl", "ib-biology-sl"]
     .map((bank) => ({ bank, directory: "raw" })),
-  ...["ib-economics-hl", "ib-economics-sl", "igcse-biology-0610", "igcse-economics-0455", "igcse-chemistry-0620", "igcse-physics-0625", "igcse-coordinated-sciences-0654", "igcse-computer-science-0478", "ib-computer-science-hl", "ib-computer-science-sl", "ib-business-management-hl", "ib-business-management-sl", "a-level-maths-9709", "a-level-physics-9702", "a-level-chemistry-9701", "a-level-biology-9700", "a-level-economics-9708", "a-level-computer-science-9618", "a-level-further-maths-9231"]
+  ...["ib-economics-hl", "ib-economics-sl", "igcse-biology-0610", "igcse-economics-0455", "igcse-chemistry-0620", "igcse-physics-0625", "igcse-coordinated-sciences-0654", "igcse-computer-science-0478", "ib-computer-science-hl", "ib-computer-science-sl", "ib-business-management-hl", "ib-business-management-sl", "a-level-maths-9709", "a-level-physics-9702", "a-level-chemistry-9701", "a-level-biology-9700", "a-level-economics-9708", "a-level-computer-science-9618", "a-level-further-maths-9231", "cbse-12-chemistry", "cbse-10-science", "cbse-12-physics", "cbse-12-biology", "cbse-10-maths", "cbse-12-maths"]
     .map((bank) => ({ bank, directory: "production" })),
 ];
 const banks = bankSources.map(({ bank }) => bank);
@@ -359,7 +362,12 @@ export function metadataFromRaw(raw, { bank, normalizedProduction = false, local
       : strings(raw.markschemeImages).length + strings(officialMarkscheme.images).length),
     ...(typeof raw.stimulusId === "string" && raw.stimulusId && integer(raw.stimulusImageCount) > 0 ? { stimulusId: raw.stimulusId, stimulusImageCount: integer(raw.stimulusImageCount), ...(typeof raw.stimulusKey === "string" && raw.stimulusKey ? { stimulusKey: raw.stimulusKey } : {}) } : {}),
     ...(explanationIds.get(bank)?.has(raw.id) ? { hasExplanation: true } : {}),
+    // A question printed in every route's papers (CBSE Class 10 Maths Standard and Basic); see resolveCourseRoute.
+    ...(raw.syllabusRoute === "both" ? { syllabusRoute: "both" } : {}),
   };
+  // A CBSE question printed in other sets lists them, as src/lib/question-index.ts does for the private index.
+  const alsoIn = cbseAlsoIn(bank, metadata, questionIdAliases[bank]);
+  if (alsoIn.length) metadata.alsoIn = alsoIn;
   return metadata;
 }
 

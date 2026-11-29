@@ -7,6 +7,7 @@ import { createStripeClient } from "@/lib/stripe";
 import { getStripeConfig } from "@/lib/stripe-config";
 import { buildSubscriptionSync, getSubscriptionEventReference } from "@/lib/stripe-subscriptions";
 import { invoiceFromPausedSubscription, subscriptionPauseRelevant, verifyCurrentPeriodPaid } from "@/lib/pause-period-payment";
+import { completeResumeTransition, RESUME_INVOICE_PURPOSE, RESUME_PENDING_KEY, ResumeRefunded } from "@/lib/pause-resume-charge";
 import { verifyScheduledRenewalPayment } from "@/lib/account-schedule-invoice";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { captureConversionOutcome } from "@/lib/server-conversion-analytics";
@@ -240,31 +241,48 @@ async function handlePOST(request: Request) {
     // Most paid invoices have nothing to do with entitlements. Two kinds reconcile them: the app editor's exact
     // scheduled renewal, and a renewal (or early-resume charge) for a period a pause touches, whose access
     // waits for this payment.
+    // A paid flexible-mode resume invoice finishes its resume here too, in case the student's request was lost
+    // after the charge. It's settled against the subscription's pending record, then synced under the lease.
+    if (invoice.status === "paid" && invoice.metadata?.purpose === RESUME_INVOICE_PURPOSE && typeof invoice.metadata.subscription_id === "string") {
+      try {
+        const resumed = await stripe.subscriptions.retrieve(invoice.metadata.subscription_id, {}, { timeout: 60_000 });
+        const resumedCustomer = typeof resumed.customer === "string" ? resumed.customer : resumed.customer?.id;
+        const invoiceCustomer = typeof invoice.customer === "string" ? invoice.customer : invoice.customer?.id;
+        if (resumedCustomer !== invoiceCustomer || resumed.metadata?.user_id !== invoice.metadata.user_id) return NextResponse.json({ received: true });
+        if (resumed.metadata?.[RESUME_PENDING_KEY] === invoice.id && resumed.pause_collection) await completeResumeTransition(stripe, resumed.id, invoice.id, Date.now());
+        invoicePaidReference = resumed.id;
+      } catch (error) {
+        if (error instanceof ResumeRefunded) return NextResponse.json({ received: true });
+        return NextResponse.json({ error: "Could not finish the resume" }, { status: 500 });
+      }
+    }
     // An off-cycle (`subscription_update`) payment matters only as an early-resume charge: the invoice's own
     // metadata snapshot shows the app's pause window, so unrelated paid invoices skip any extra Stripe read.
     const earlyResumeCharge = invoice.billing_reason === "subscription_update" && invoiceFromPausedSubscription(invoice);
-    if (invoice.status !== "paid" || (invoice.billing_reason !== "subscription_cycle" && !earlyResumeCharge) || typeof subscriptionId !== "string") {
-      return NextResponse.json({ received: true });
-    }
-    try {
-      const current = await stripe.subscriptions.retrieve(subscriptionId, {}, { timeout: 60_000 });
-      const latestInvoiceId = typeof current.latest_invoice === "string" ? current.latest_invoice : current.latest_invoice?.id;
-      const scheduleId = typeof current.schedule === "string" ? current.schedule : current.schedule?.id;
-      if (!scheduleId) {
-        // App-owned pause: re-sync, and let the sync verify the current period's payment under its lease.
-        // This paid event needn't be the latest invoice (a newer unrelated invoice must not block recovery).
-        if (!subscriptionPauseRelevant(current)) return NextResponse.json({ received: true });
-        invoicePaidReference = subscriptionId;
-      } else {
-        if (latestInvoiceId !== invoice.id) return NextResponse.json({ received: true });
-        if (invoice.billing_reason !== "subscription_cycle") return NextResponse.json({ received: true });
-        const schedule = await stripe.subscriptionSchedules.retrieve(scheduleId, {}, { timeout: 60_000 });
-        if (schedule.metadata?.owner !== "pastpaperprep") return NextResponse.json({ received: true });
-        invoicePaidReference = subscriptionId;
-        invoicePaidId = invoice.id;
+    if (!invoicePaidReference) {
+      if (invoice.status !== "paid" || (invoice.billing_reason !== "subscription_cycle" && !earlyResumeCharge) || typeof subscriptionId !== "string") {
+        return NextResponse.json({ received: true });
       }
-    } catch {
-      return NextResponse.json({ error: "Could not verify scheduled invoice" }, { status: 500 });
+      try {
+        const current = await stripe.subscriptions.retrieve(subscriptionId, {}, { timeout: 60_000 });
+        const latestInvoiceId = typeof current.latest_invoice === "string" ? current.latest_invoice : current.latest_invoice?.id;
+        const scheduleId = typeof current.schedule === "string" ? current.schedule : current.schedule?.id;
+        if (!scheduleId) {
+          // App-owned pause: re-sync, and let the sync verify the current period's payment under its lease.
+          // This paid event needn't be the latest invoice (a newer unrelated invoice must not block recovery).
+          if (!subscriptionPauseRelevant(current)) return NextResponse.json({ received: true });
+          invoicePaidReference = subscriptionId;
+        } else {
+          if (latestInvoiceId !== invoice.id) return NextResponse.json({ received: true });
+          if (invoice.billing_reason !== "subscription_cycle") return NextResponse.json({ received: true });
+          const schedule = await stripe.subscriptionSchedules.retrieve(scheduleId, {}, { timeout: 60_000 });
+          if (schedule.metadata?.owner !== "pastpaperprep") return NextResponse.json({ received: true });
+          invoicePaidReference = subscriptionId;
+          invoicePaidId = invoice.id;
+        }
+      } catch {
+        return NextResponse.json({ error: "Could not verify scheduled invoice" }, { status: 500 });
+      }
     }
   }
 
