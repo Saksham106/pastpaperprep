@@ -2,7 +2,10 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ArticleContent, ArticlesIndex } from "@/components/Articles";
 import { ALL_ARTICLES, ARTICLES, getArticle, isPublicArticle } from "@/lib/articles";
+import { CBSE_GUIDES } from "@/lib/article-clusters/cbse-guides-2026-11";
 import { BANK_CATALOG, getCatalogBanksForDisplay } from "@/lib/catalog";
+
+const CBSE_SLUGS = new Set(CBSE_GUIDES.map(({ slug }) => slug));
 
 describe("article library", () => {
   it("keeps Topic questions vs full past papers as the only featured guide", () => {
@@ -17,7 +20,7 @@ describe("article library", () => {
   it("keeps scheduled drafts out of public article collections", () => {
     expect(isPublicArticle({ draft: false })).toBe(true);
     expect(isPublicArticle({ draft: true })).toBe(false);
-    expect(ALL_ARTICLES).toHaveLength(74);
+    expect(ALL_ARTICLES).toHaveLength(83);
     expect(ARTICLES).toHaveLength(71);
     expect(getArticle("how-to-mark-maths-past-paper-mistake-log")?.draft).toBe(false);
     expect(getArticle("topic-questions-vs-full-past-papers")?.draft).toBe(false);
@@ -85,9 +88,10 @@ describe("article library", () => {
       ["best-physics-and-maths-tutor-alternatives", "2026-11-08", "2026-11-08", false],
     ] as const;
 
-    expect(ALL_ARTICLES).toHaveLength(74);
+    expect(ALL_ARTICLES).toHaveLength(83);
     expect(ARTICLES).toHaveLength(71);
-    expect(ALL_ARTICLES.filter(({ draft }) => draft)).toHaveLength(3);
+    // The nine CBSE guides are drafts here because the CBSE release gate is off in tests (see cbse-guides.test.ts).
+    expect(ALL_ARTICLES.filter(({ draft, slug }) => draft && !CBSE_SLUGS.has(slug))).toHaveLength(3);
 
     for (const [slug, publishedAt, updatedAt, draft] of releaseMatrix) {
       const article = ALL_ARTICLES.find((candidate) => candidate.slug === slug);
@@ -103,7 +107,7 @@ describe("article library", () => {
       "real-past-papers-vs-exam-style-questions",
       "best-igcse-science-question-banks",
     ];
-    const hiddenDrafts = ALL_ARTICLES.filter(({ draft }) => draft);
+    const hiddenDrafts = ALL_ARTICLES.filter(({ draft, slug }) => draft && !CBSE_SLUGS.has(slug));
 
     expect(hiddenDrafts.map(({ slug }) => slug)).toEqual(expectedHiddenSlugs);
     for (const article of hiddenDrafts) {
@@ -363,7 +367,7 @@ describe("article library", () => {
   it("keeps every internal article and bank link on a registered route", () => {
     const bankRoutes = new Set(BANK_CATALOG.map(({ slug }) => `/banks/${slug}`));
     const syllabusRoutes = new Set(BANK_CATALOG.map(({ slug }) => `/syllabus/${slug}`));
-    const searchHubRoutes = new Set(["/cambridge-igcse", "/ib", "/cambridge-a-level"]);
+    const searchHubRoutes = new Set(["/cambridge-igcse", "/ib", "/cambridge-a-level", "/cbse"]);
     const articleRoutes = new Set(ALL_ARTICLES.map(({ slug }) => `/articles/${slug}`));
 
     for (const article of ALL_ARTICLES) {
