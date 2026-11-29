@@ -6,7 +6,6 @@ import { trackProductEvent } from "@/lib/product-analytics";
 import { UPGRADE_PRICE_LABEL, type BankYearFacts, type UpgradePlacement } from "@/lib/upgrade-copy";
 import "./upgrade-nudges.css";
 
-const FEED_DISMISSED_KEY = "ppp:feed-nudge-dismissed";
 const EVENT_NAMES = { view: "upgrade_prompt_view", click: "upgrade_prompt_click", dismiss: "upgrade_prompt_dismiss" } as const;
 
 export function trackUpgrade(kind: keyof typeof EVENT_NAMES, bank: string, placement: UpgradePlacement) {
@@ -44,26 +43,18 @@ export function useUpgradeView(bank: string, placement: UpgradePlacement, sentVi
   }, [bank, placement, sentViews, key]);
 }
 
-export function readFeedNudgeDismissed(): boolean {
-  try { return window.sessionStorage.getItem(FEED_DISMISSED_KEY) === "1"; } catch { return false; }
-}
+// In-feed cards can't be dismissed: free readers keep seeing them every few questions (owner, 2026-11-29).
+type CardProps = { bank: string; href: string; slot: number; sentViews?: Set<string> };
 
-export function writeFeedNudgeDismissed() {
-  try { window.sessionStorage.setItem(FEED_DISMISSED_KEY, "1"); } catch { /* private mode: hidden until reload */ }
-}
-
-type CardProps = { bank: string; href: string; slot: number; sentViews?: Set<string>; onDismiss: () => void };
-
-function Actions({ bank, placement, href, label, onDismiss }: { bank: string; placement: UpgradePlacement; href: string; label: string; onDismiss: () => void }) {
+function Actions({ bank, placement, href, label }: { bank: string; placement: UpgradePlacement; href: string; label: string }) {
   return (
     <div className="upgrade-actions">
       <Link className="button primary" href={href} onClick={() => trackUpgrade("click", bank, placement)}>{label}</Link>
-      <button className="upgrade-dismiss" type="button" onClick={() => { trackUpgrade("dismiss", bank, placement); onDismiss(); }}>Not now</button>
     </div>
   );
 }
 
-export function FeedTimelineCard({ bank, shortName, facts, href, slot, sentViews, onDismiss }: CardProps & { shortName: string; facts: BankYearFacts }) {
+export function FeedTimelineCard({ bank, shortName, facts, href, slot, sentViews }: CardProps & { shortName: string; facts: BankYearFacts }) {
   const viewRef = useUpgradeView(bank, "feed_timeline", sentViews, String(slot));
   return (
     <aside ref={viewRef} className="upgrade-card is-timeline" aria-label="Upgrade: exam years">
@@ -73,14 +64,14 @@ export function FeedTimelineCard({ bank, shortName, facts, href, slot, sentViews
       <ol className="upgrade-years" aria-label="Exam years">
         {facts.coverage.map((year) => { const free = facts.freeYears.includes(year); return <li key={year} className={free ? "is-free" : "is-paid"}>{year}<span className="sr-only"> {free ? "free" : "on a plan"}</span></li>; })}
       </ol>
-      <Actions bank={bank} placement="feed_timeline" href={href} label={`Unlock ${shortName} · ${UPGRADE_PRICE_LABEL}`} onDismiss={onDismiss} />
+      <Actions bank={bank} placement="feed_timeline" href={href} label={`Unlock ${shortName} · ${UPGRADE_PRICE_LABEL}`} />
     </aside>
   );
 }
 
 export type TeaserQuestion = { year: number; session: string; paper: string | number; number: string | number; marks: number | null; primaryTopic: string };
 
-export function FeedTeaserCard({ bank, question, topicLabel, href, slot, sentViews, onDismiss }: CardProps & { question: TeaserQuestion; topicLabel: string }) {
+export function FeedTeaserCard({ bank, question, topicLabel, href, slot, sentViews }: CardProps & { question: TeaserQuestion; topicLabel: string }) {
   const viewRef = useUpgradeView(bank, "feed_teaser", sentViews, String(slot));
   return (
     <aside ref={viewRef} className="upgrade-card is-teaser" aria-label="Upgrade: newest paper">
@@ -94,7 +85,7 @@ export function FeedTeaserCard({ bank, question, topicLabel, href, slot, sentVie
         <div className="upgrade-overlay">
           <strong>This is from the {question.year} paper</strong>
           <p>Practise the newest questions on {topicLabel}, with mark schemes.</p>
-          <Actions bank={bank} placement="feed_teaser" href={href} label={`Unlock from ${UPGRADE_PRICE_LABEL}`} onDismiss={onDismiss} />
+          <Actions bank={bank} placement="feed_teaser" href={href} label={`Unlock from ${UPGRADE_PRICE_LABEL}`} />
         </div>
       </div>
     </aside>

@@ -48,7 +48,7 @@ import { FreeQuestionSignupGate } from "@/components/FreeQuestionSignupGate";
 import { Testimonial } from "@/components/Testimonial";
 import { PDF_TESTIMONIAL, testimonialForBank } from "@/lib/testimonials";
 import { qualificationIdOfSlug } from "@/lib/qualifications";
-import { FeedTeaserCard, FeedTimelineCard, PracticeMilestone, readFeedNudgeDismissed, trackUpgrade, useUpgradeView, writeFeedNudgeDismissed } from "@/components/UpgradeNudges";
+import { FeedTeaserCard, FeedTimelineCard, PracticeMilestone, trackUpgrade, useUpgradeView } from "@/components/UpgradeNudges";
 import { WorksheetEditCard } from "@/components/WorksheetEditCard";
 import { McqAnswerView } from "@/components/McqAnswerView";
 import { AssetPlaceholder, MarkSchemeImage, SourceCropImage } from "@/components/SourceCropImage";
@@ -616,9 +616,7 @@ access: ExplorerAccess;
   const serverTeasers = !indexLoaded && showsInitialResults && initialTeasers.length ? initialTeasers : null;
   const teaserPool = useMemo<FeedTeaser[]>(() => !nudgesActive || !effectiveFreeOnly ? [] : indexLoaded ? feedTeaserPool(matching) : serverTeasers ?? [],
     [nudgesActive, effectiveFreeOnly, indexLoaded, matching, serverTeasers]);
-  const storedFeedDismissed = useSyncExternalStore(subscribeToNothing, readFeedNudgeDismissed, () => false);
-  const [feedDismissedNow, setFeedDismissedNow] = useState(false);
-  const feedNudges = nudgesActive && effectiveFreeOnly && (indexLoaded || Boolean(serverTeasers)) && !storedFeedDismissed && !feedDismissedNow;
+  const feedNudges = nudgesActive && effectiveFreeOnly && (indexLoaded || Boolean(serverTeasers));
   const [sentUpgradeViews] = useState(() => new Set<string>()); // stable for the page; views are recorded, not rendered
   const resultsHeadingRef = useRef<HTMLDivElement>(null);
   // A filter change swaps in a new, usually shorter list. Left alone, the window keeps its old
@@ -635,7 +633,6 @@ access: ExplorerAccess;
     if (heading.getBoundingClientRect().top >= offset) return;
     heading.scrollIntoView({ block: "start", behavior: "instant" });
   });
-  const dismissFeedNudges = () => { writeFeedNudgeDismissed(); setFeedDismissedNow(true); resultsHeadingRef.current?.focus({ preventScroll: true }); };
   const renderFeedSlot = (position: number, isLast: boolean) => {
     if (!feedNudges) return null;
     const slot = position === 3 ? 0 : position > 3 && (position - 3) % 5 === 0 ? (position - 3) / 5 : -1;
@@ -643,9 +640,9 @@ access: ExplorerAccess;
     if (slot % 2 === 0) {
       // No matching paid question: skip the slot rather than repeat the timeline card.
       const teaser = teaserPool[slot / 2];
-      return teaser ? <FeedTeaserCard bank={nudgeBank} question={teaser} topicLabel={formatQuestionTopic(nudgeBank, teaser.primaryTopic)} href={upgradeLink("feed_teaser")} slot={slot} sentViews={sentUpgradeViews} onDismiss={dismissFeedNudges} /> : null;
+      return teaser ? <FeedTeaserCard bank={nudgeBank} question={teaser} topicLabel={formatQuestionTopic(nudgeBank, teaser.primaryTopic)} href={upgradeLink("feed_teaser")} slot={slot} sentViews={sentUpgradeViews} /> : null;
     }
-    return yearFacts ? <FeedTimelineCard bank={nudgeBank} shortName={bankShortName} facts={yearFacts} href={upgradeLink("feed_timeline")} slot={slot} sentViews={sentUpgradeViews} onDismiss={dismissFeedNudges} /> : null;
+    return yearFacts ? <FeedTimelineCard bank={nudgeBank} shortName={bankShortName} facts={yearFacts} href={upgradeLink("feed_timeline")} slot={slot} sentViews={sentUpgradeViews} /> : null;
   };
   const [milestoneQuestionId, setMilestoneQuestionId] = useState("");
   const recordReveal = (questionId: string) => {

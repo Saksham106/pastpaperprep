@@ -927,6 +927,23 @@ main { min-height: 72vh; }
 .annual-switch-detail { margin: 0; color: var(--muted); font-size: .84rem; }
 .annual-switch-actions { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 8px; }
 .plan-sale-renews { opacity: .62; font-size: .92em; }
+/* Monthly cards: one line that switches the page to annual. */
+.plan-annual-switch { display: block; margin: 4px 0 10px; padding: 0; color: #1d7a4b; background: none; border: 0; font: inherit; font-size: .88rem; text-align: left; cursor: pointer; }
+.plan-annual-switch strong { font-weight: 800; }
+.plan-annual-switch:hover, .plan-annual-switch:focus-visible { text-decoration: underline; }
+.plan-annual-switch-sale { color: var(--muted); font-weight: 600; }
+:root[data-theme="dark"] .plan-annual-switch { color: #6fd39b; }
+/* Phones: the picked plan and its per-month price stay reachable at the bottom of the screen. */
+.mobile-plan-bar { display: none; }
+@media (max-width: 720px) {
+  .mobile-plan-bar, .pricing-page > .mobile-plan-bar { position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: 0 12px 32px rgb(15 23 42 / .18); }
+  .mobile-plan-bar[hidden] { display: none; }
+  .mobile-plan-bar p { margin: 0; display: grid; gap: 1px; min-width: 0; }
+  .mobile-plan-bar p span { overflow: hidden; color: var(--muted); font-size: .8rem; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+  .mobile-plan-bar p strong { font-size: 1.15rem; }
+  .mobile-plan-bar p small { margin-left: 2px; color: var(--muted); font-size: .8rem; font-weight: 600; }
+  .mobile-plan-bar .button { flex: none; }
+}
 /* "Pick a bank" before a pick: looks unfinished like a disabled button, but opens the bank list when pressed. */
 .button.plan-pick-prompt { opacity: .62; cursor: pointer; }
 .button.plan-pick-prompt:hover, .button.plan-pick-prompt:focus-visible { opacity: .8; }

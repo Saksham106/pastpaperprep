@@ -109,9 +109,42 @@ describe("annual sale on the pricing page", () => {
     expect(container.querySelector(".plan-sale-note, .plan-price-was")).toBeNull();
     expect(card("All Access").querySelector(".plan-billing-note")?.textContent).toBe("Billed $216 once a year. Save 28%");
   });
+
+  it("on Monthly, tells each card how much annual saves with the sale, and switches to Annual when pressed", () => {
+    render(<PricingContent authenticated={false} hasPaidAccess={false} initialInterval="monthly" />);
+    const line = (name: string) => text(card(name), ".plan-annual-switch");
+    expect(line("One Bank")).toBe("Save 50% with annual · Black Friday");
+    expect(line("Build Your Plan")).toBe("Save up to 53% with annual · Black Friday");
+    expect(line("All Access")).toBe("Save 56% with annual · Black Friday");
+    within(card("Build Your Plan")).getAllByRole("checkbox").slice(0, 2).forEach((checkbox) => fireEvent.click(checkbox));
+    expect(line("Build Your Plan")).toBe("Save 51% with annual · Black Friday");
+
+    fireEvent.click(card("One Bank").querySelector(".plan-annual-switch") as HTMLButtonElement);
+    expect(screen.getByRole("button", { name: /^Annual/ })).toHaveAttribute("aria-pressed", "true");
+    expect(card("One Bank").querySelector(".plan-annual-switch")).toBeNull();
+  });
+
+  it("shows the picked plan's per-month price in the phone bar", () => {
+    const { container } = render(<PricingContent authenticated={false} hasPaidAccess={false} initialInterval="annual" />);
+    const bar = () => container.querySelector(".mobile-plan-bar");
+    expect(bar()).toBeNull();
+    within(card("Build Your Plan")).getAllByRole("checkbox").slice(0, 2).forEach((checkbox) => fireEvent.click(checkbox));
+    expect(bar()).toHaveTextContent("2 banks$4.90/mo");
+    fireEvent.click(within(card("One Bank")).getAllByRole("radio")[0]);
+    expect(bar()?.querySelector("span")?.textContent).not.toBe("2 banks");
+    expect(bar()).toHaveTextContent("$3/mo");
+  });
 });
 
 describe("upgrade nudge without a sale", () => {
+  it("on Monthly, tells each card how much annual saves at list prices", () => {
+    render(<PricingContent authenticated={false} hasPaidAccess={false} initialInterval="monthly" />);
+    const line = (name: string) => text(card(name), ".plan-annual-switch");
+    expect(line("One Bank")).toBe("Save 33% with annual");
+    expect(line("Build Your Plan")).toBe("Save up to 30% with annual");
+    expect(line("All Access")).toBe("Save 28% with annual");
+  });
+
   it("prices one more bank per month on monthly and annual plans, without a ladder", () => {
     const { rerender } = render(<PricingContent authenticated={false} hasPaidAccess={false} initialInterval="monthly" />);
     within(card("Build Your Plan")).getAllByRole("checkbox").slice(0, 2).forEach((checkbox) => fireEvent.click(checkbox));
