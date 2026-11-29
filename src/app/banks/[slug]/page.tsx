@@ -32,8 +32,17 @@ export function generateStaticParams() { return getAvailableBanks().map(({ slug 
 function topicalCopy(slug: BankSlug, fallbackName: string) {
   const catalog = getCatalogBank(slug);
   const name = catalog ? subjectSearchName(catalog) : fallbackName;
+  // CBSE students search "previous year questions" / "PYQ" "chapter wise" with the "marking scheme", never
+  // "topical past papers" (Bing India and Google autocomplete, 2026-11-28).
+  if (catalog?.qualification === "CBSE") return {
+    name,
+    heading: `${name}: previous year questions by chapter`,
+    title: fitTitle(`${name} Previous Year Questions Chapter-wise`, `${name} PYQ Chapter-wise`),
+    description: `${name} previous year questions (PYQ) chapter-wise: real ${catalog.years.replace("-", "–")} board questions with the marking scheme, by chapter, year and marks.`,
+  };
   return {
     name,
+    heading: `${name}: questions by topic`,
     // IB students search "question bank"; IGCSE and A Level students search "topical past papers".
     title: catalog?.qualification === "IB Diploma"
       ? fitTitle(`${name} Question Bank: Topical Past Papers`, `${name} Topical Past Papers`)
@@ -123,7 +132,7 @@ export default async function BankPage({ params }: { params: Promise<{ slug: str
         <div className="shell">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: bank.shortName }]} />
           <p className="eyebrow">{bank.qualification}</p>
-          <h1>{topical.name}: questions by topic</h1>
+          <h1>{topical.heading}</h1>
           <div className="bank-hero-meta">
             <p className="bank-hero-stats"><span><strong>{bank.questionCount.toLocaleString()}</strong> questions</span><span><strong>{bank.paperCount}</strong> papers</span><span><strong>{bank.years}</strong></span></p>
             <div className="bank-hero-actions">
@@ -138,7 +147,7 @@ export default async function BankPage({ params }: { params: Promise<{ slug: str
       </section>
       <div className="shell">
         <BankQuestionExplorer slug={slug} explorer={explorer} fullPaperHrefs={fullPapers ? fullPaperHrefs(fullPapers.papers) : undefined} notesLinks={notesLinksForBank(slug)} />
-        <BankSeoContent bank={bank} topicLinks={topicLinks} topicHeading={catalogBank ? `${subjectSearchName(catalogBank)} questions by topic` : undefined} />
+        <BankSeoContent bank={bank} topicLinks={topicLinks} topicHeading={catalogBank ? `${subjectSearchName(catalogBank)} ${catalogBank.qualification === "CBSE" ? "previous year questions by chapter" : "questions by topic"}` : undefined} />
         <QuickFacts id="bank-facts-heading" title={`${bank.shortName}: quick facts`} facts={facts} />
       </div>
     </>

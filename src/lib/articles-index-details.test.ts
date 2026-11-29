@@ -20,7 +20,7 @@ describe("articles index enrichment", () => {
       const detail = getArticleIndexDetail(article.slug);
       expect(detail, `missing index detail for ${article.slug}`).toBeDefined();
       expect(DIFFICULTIES.has(detail!.difficulty)).toBe(true);
-      expect(["Cambridge IGCSE", "Cambridge A Level", "IB Diploma"]).toContain(detail!.exam);
+      expect(["Cambridge IGCSE", "Cambridge A Level", "IB Diploma", "CBSE"]).toContain(detail!.exam);
       expect(article.readingMinutes).toBeGreaterThan(0);
       expect(detail!.practiceLinks.length).toBeGreaterThan(0);
     }
@@ -76,6 +76,12 @@ describe("articles index enrichment", () => {
             "a-level-further-maths-9231": "src/data/production/a-level-further-maths-9231.json",
             "ib-business-management-hl": "src/data/production/ib-business-management-hl.json",
             "ib-business-management-sl": "src/data/production/ib-business-management-sl.json",
+            "cbse-10-maths": "src/data/production/cbse-10-maths.json",
+            "cbse-10-science": "src/data/production/cbse-10-science.json",
+            "cbse-12-physics": "src/data/production/cbse-12-physics.json",
+            "cbse-12-chemistry": "src/data/production/cbse-12-chemistry.json",
+            "cbse-12-maths": "src/data/production/cbse-12-maths.json",
+            "cbse-12-biology": "src/data/production/cbse-12-biology.json",
           };
           const topicLabels = privateDataFiles[slug]
             ? JSON.parse(readFileSync(resolve(process.cwd(), privateDataFiles[slug]), "utf8")).questions.flatMap((question: { primaryTopic: string; secondaryTopics?: string[] }) => [question.primaryTopic, ...(question.secondaryTopics ?? [])])

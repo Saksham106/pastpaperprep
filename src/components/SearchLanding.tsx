@@ -170,7 +170,7 @@ export function SyllabusLanding({ bank, manifest, fullPapersHref, aaNotes = [] }
       ] }} />
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: bank.qualification, href: hubPath }, { label: bank.shortName }]} />
       <header className="landing-hero">
-        <div className="landing-hero-copy"><p className="eyebrow">Syllabus and practice guide</p><h1>{bank.qualification === "Cambridge IGCSE" ? `Cambridge IGCSE ${bank.title}` : bank.qualification === "Cambridge A Level" ? `Cambridge A Level ${bank.title}` : bank.title} syllabus, topics, and past-paper practice</h1><p className="lead">A clear map of what the course covers, how it is assessed, and where real archive practice fits.</p></div>
+        <div className="landing-hero-copy"><p className="eyebrow">Syllabus and practice guide</p><h1>{bank.qualification === "CBSE" ? `CBSE ${bank.title} syllabus, chapters and previous year questions` : `${bank.qualification === "Cambridge IGCSE" ? `Cambridge IGCSE ${bank.title}` : bank.qualification === "Cambridge A Level" ? `Cambridge A Level ${bank.title}` : bank.title} syllabus, topics, and past-paper practice`}</h1><p className="lead">A clear map of what the course covers, how it is assessed, and where real archive practice fits.</p></div>
         <ArchiveStats bank={bank} manifest={manifest} />
       </header>
 
@@ -259,7 +259,7 @@ export function SearchDetail({ bank, eyebrow, title, kind, label, canonicalPath,
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: bank.shortName, href: `/banks/${bank.slug}` }, { label }]} />
       <header className="search-detail-header">
         <div><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p className="lead">{kind === "topic" ? topicLandingCopy(slugifyLabel(label), label) : `Every archived ${bank.shortName} ${label} question in one place. Practise them by topic, then sit a full paper under timed conditions.`}</p></div>
-        <aside className="detail-signal"><ChartBar aria-hidden="true" /><strong>{stats.total.toLocaleString()}</strong><span>past-paper questions · {bank.years}</span><small>{stats.free.toLocaleString()} free to practise now{locked > 0 ? ` · ${locked.toLocaleString()} more with a plan` : ""}</small></aside>
+        <aside className="detail-signal"><ChartBar aria-hidden="true" /><strong>{stats.total.toLocaleString()}</strong><span>{bank.qualification === "CBSE" ? "previous year questions" : "past-paper questions"} · {bank.years}</span><small>{stats.free.toLocaleString()} free to practise now{locked > 0 ? ` · ${locked.toLocaleString()} more with a plan` : ""}</small></aside>
       </header>
       {stats.breakdown.length ? <p className="detail-breakdown"><strong>{kind === "topic" ? "Appears in" : "Most-tested topics"}</strong>{stats.breakdown.map((item) => <span key={item.label}>{item.label} <small>{item.count.toLocaleString()}</small></span>)}</p> : null}
       {children}
