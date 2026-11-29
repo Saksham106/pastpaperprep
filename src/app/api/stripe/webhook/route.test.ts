@@ -7,6 +7,7 @@ const retrieveSchedule = vi.fn();
 const releaseSchedule = vi.fn();
 const retrieveInvoice = vi.fn();
 const listInvoices = vi.fn();
+const updateSubscription = vi.fn();
 const retrieveCharge = vi.fn();
 const retrieveDispute = vi.fn();
 const retrievePaymentIntent = vi.fn().mockResolvedValue({ id: "pi_lifetime", status: "succeeded", customer: "cus_1", amount_received: 29900, currency: "usd", metadata: { user_id: "150a3d0e-4c34-45cc-9748-68252f0fb8f1", product_id: "lifetime_all_access", purchase_type: "lifetime", billing_intent_id: "intent_lifetime_1" } });
@@ -19,7 +20,7 @@ vi.mock("@/lib/referral-events", () => ({ processReferralInvoicePaid, processRef
 vi.mock("@/lib/stripe", () => ({
   createStripeClient: vi.fn(() => ({
     webhooks: { constructEvent },
-    subscriptions: { retrieve: retrieveSubscription },
+    subscriptions: { retrieve: retrieveSubscription, update: updateSubscription },
     subscriptionSchedules: { retrieve: retrieveSchedule, release: releaseSchedule },
     invoices: { retrieve: retrieveInvoice, list: listInvoices },
     charges: { retrieve: retrieveCharge },
@@ -549,6 +550,27 @@ describe("POST /api/stripe/webhook", () => {
       constructEvent.mockReturnValue({ id: "evt_early_resume", created: 1_800_000_002, type: "invoice.paid", data: { object: charge } });
       expect((await POST(request())).status).toBe(200);
       expect(applied()).toMatchObject({ p_status: "active", p_expires_at: new Date(END * 1000).toISOString() });
+    });
+    it("finishes a paid flexible-mode resume from its invoice.paid when the student's request was lost", async () => {
+      const nowS = Math.floor(Date.now() / 1000);
+      const { addBillingMonths } = await import("@/lib/subscription-pause");
+      const end = addBillingMonths(new Date(nowS * 1000), new Date(nowS * 1000), 1).getTime() / 1000;
+      const item = { id: "si_1", quantity: 1, price: { id: "price_monthly", currency: "usd", recurring: { interval: "month" } }, current_period_start: nowS - 10 * 86400, current_period_end: nowS + 20 * 86400 };
+      const meta = { user_id: userId, product_id: "bundle_all", pause_access_until: new Date((nowS - 15 * 86400) * 1000).toISOString(), pause_resumes_at: new Date((nowS + 30 * 86400) * 1000).toISOString() };
+      const paused = { ...structuredClone(subscriptionEvent.data.object), schedule: null, pause_collection: { behavior: "void" }, metadata: { ...meta, pause_resume_pending: "in_rs" }, items: { data: [item] } };
+      const resumed = () => ({ ...paused, pause_collection: null, metadata: { ...meta, pause_resumes_at: new Date(nowS * 1000 - 60_000 + 86_400_000).toISOString(), pause_resume_invoice: "in_rs" }, items: { data: [{ ...item, current_period_start: nowS, current_period_end: end }] } });
+      retrieveSubscription.mockImplementation(async () => updateSubscription.mock.calls.length ? resumed() : paused);
+      updateSubscription.mockResolvedValue({});
+      const invoice = { id: "in_rs", status: "paid", customer: "cus_1", currency: "usd", billing_reason: "manual", amount_paid: 2500, status_transitions: { paid_at: nowS - 5 },
+        metadata: { purpose: "pause_resume", subscription_id: "sub_1", user_id: userId, expected_amount: "2500", currency: "usd", subscription_item: "si_1", price_id: "price_monthly", quantity: "1" } };
+      retrieveInvoice.mockResolvedValue(invoice);
+      listInvoicePayments.mockResolvedValue({ data: [{ status: "paid", payment: { type: "payment_intent", payment_intent: "pi_rs" } }] });
+      retrievePaymentIntent.mockResolvedValueOnce({ status: "succeeded", latest_charge: { refunded: false, amount_refunded: 0, disputed: false } })
+        .mockResolvedValueOnce({ status: "succeeded", latest_charge: { refunded: false, amount_refunded: 0, disputed: false } });
+      constructEvent.mockReturnValue({ id: "evt_resume_invoice", created: 1_800_000_002, type: "invoice.paid", data: { object: invoice } });
+      expect((await POST(request())).status).toBe(200);
+      expect(updateSubscription).toHaveBeenCalledWith("sub_1", expect.objectContaining({ pause_collection: "", billing_cycle_anchor: "now", proration_behavior: "none" }), expect.anything());
+      expect(applied()).toMatchObject({ p_status: "active", p_expires_at: new Date(end * 1000).toISOString() });
     });
     it("leaves ordinary renewals without a pause or schedule alone", async () => {
       retrieveSubscription.mockResolvedValue({ ...subscriptionEvent.data.object, schedule: null, latest_invoice: "in_p" });
