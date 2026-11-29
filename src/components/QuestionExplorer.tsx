@@ -497,21 +497,27 @@ access: ExplorerAccess;
   // links for those (paid signatures spend the member's daily allowance).
   const listPending = listFilters !== filters || listSearch !== search;
   // The list for a route with the current filters, search, free-only and saved-only choices.
-  const listFor = useCallback((route: CourseRouteSelection) => {
+  const listFor = useCallback((route: CourseRouteSelection, partial: boolean = partialTopics) => {
     const normalizedSearch = listSearch.trim().toLocaleLowerCase();
     const remoteSearch = Boolean(
       bankSlug && normalizedSearch && indexLoaded && searchResult?.query === normalizedSearch,
     );
     const routeQuestions = catalogQuestions.filter((question) => matchesCourseRoute(question.syllabusRoute, route));
     const matched = remoteSearch
-      ? filterQuestions(routeQuestions, { ...listFilters, mainTopicOnly: !partialTopics, search: undefined, sort })
+      ? filterQuestions(routeQuestions, { ...listFilters, mainTopicOnly: !partial, search: undefined, sort })
         .filter((question) => searchResult!.ids.has(question.id))
-      : filterQuestions(routeQuestions, { ...listFilters, mainTopicOnly: !partialTopics, search: listSearch, sort });
+      : filterQuestions(routeQuestions, { ...listFilters, mainTopicOnly: !partial, search: listSearch, sort });
     const accessible = effectiveFreeOnly ? matched.filter((question) => isPreviewQuestion(question.bankSlug, question.id)) : matched;
     return { matched, shown: savedOnly ? accessible.filter((question) => savedIds.has(question.id)) : accessible };
   }, [bankSlug, catalogQuestions, listFilters, indexLoaded, partialTopics, listSearch, searchResult, sort, effectiveFreeOnly, savedOnly, savedIds]);
   const { matched: matching, shown: filtered } = useMemo(() => listFor(effectiveCourseRoute), [listFor, effectiveCourseRoute]);
   const savedWorksheetView = Boolean(worksheetId) && !addingQuestions;
+  // A chapter no question is mainly about (Accountancy's "Use of Spreadsheet in Business Applications" is only ever a
+  // secondary topic) lists nothing by main topic: offer the questions that partly cover it instead of a bare empty list.
+  const partialTopicFallback = useMemo(() => {
+    if (filtered.length || partialTopics || !filters.topics?.length) return 0;
+    return listFor(effectiveCourseRoute, true).shown.length;
+  }, [filtered.length, partialTopics, filters.topics, listFor, effectiveCourseRoute]);
   // Core/Extended has no "All". When the student's tier lists nothing but the other tier would with the same filters
   // (Maths 0580's free years are Extended papers; a link into the other tier's topics), offer that tier, keeping the filters.
   const otherTierFallback = useMemo(() => {
@@ -1640,7 +1646,10 @@ access: ExplorerAccess;
               ? <><strong>No {otherTierFallback.from} questions match.</strong><span>{otherTierFallback.count.toLocaleString("en-US")} {otherTierFallback.to} {otherTierFallback.count === 1 ? "question does" : "questions do"}.</span></>
               : <><strong>No free {otherTierFallback.from} questions here yet.</strong><span>The free years are {otherTierFallback.to} papers.</span></>}
               <button type="button" className="text-button" onClick={() => changeCourseRoute(otherTierFallback.id, { remember: false })}>Show {effectiveFreeOnly ? "free " : ""}{otherTierFallback.to} questions</button></div>
-            : <div className="empty-state"><strong>No questions match that combination.</strong><span>Clear a filter and try again.</span></div>)}
+            : partialTopicFallback
+              ? <div className="empty-state"><strong>No questions are mainly on {filters.topics!.length === 1 ? filters.topics![0] : "these topics"}.</strong><span>{partialTopicFallback.toLocaleString("en-US")} {partialTopicFallback === 1 ? "question partly covers" : "questions partly cover"} {filters.topics!.length === 1 ? "it" : "them"}.</span>
+                <button type="button" className="text-button" onClick={() => { setPartialTopics(true); restartResults(); }}>Show {partialTopicFallback === 1 ? "it" : "them"}</button></div>
+              : <div className="empty-state"><strong>No questions match that combination.</strong><span>Clear a filter and try again.</span></div>)}
           {!savedWorksheetView && !sharedError && !missingSharedCount && freeGate.active && bankSlug && <FreeQuestionSignupGate bankSlug={bankSlug} sentViews={sentUpgradeViews} bankFreeCount={bankFreeCount} bankName={bankShortName} remainingCount={freeGate.remainingCount} signupHref={signupHref} signinHref={signinHref} plansHref={upgradeLink("signup_gate")} plansLine={yearFacts ? `Want ${yearFacts.newerPaidLabel} too? Plans start at ${UPGRADE_PRICE_MONTH}.` : `Want every year? Plans start at ${UPGRADE_PRICE_MONTH}.`} />}
           {!savedWorksheetView && !sharedSetView && !freeGate.active && visible < filtered.length && <button className="load-more" onPointerEnter={prefetchNextPage} onFocus={prefetchNextPage} onTouchStart={prefetchNextPage} onClick={() => { setVisible((count) => count + EXPLORER_PAGE_SIZE); trackProductEvent("question_list_more", { bank: bank ?? "unknown", shown: Math.min(visible + EXPLORER_PAGE_SIZE, filtered.length) }); }}>Show 24 more questions</button>}
         </div>

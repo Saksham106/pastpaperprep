@@ -216,4 +216,23 @@ describe("CBSE Class 12 Accountancy route tabs (before its data lands)", () => {
     await waitFor(() => expect(topics()).toHaveLength(14));
     expect(window.localStorage.getItem("ppp-route:cbse-12-accountancy")).toBe("all");
   });
+
+  it("offers the questions that partly cover a chapter no question is mainly on, instead of an empty list", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ expiresIn: 600, assets: [] }), { status: 200, headers: { "content-type": "application/json" } })));
+    window.history.replaceState({}, "", "/banks/cbse-12-accountancy?route=ca");
+    // "Use of Spreadsheet in Business Applications" (topic 13) only as a secondary topic, as in the real 2023-26 papers.
+    const [, spreadsheet, applications] = optionII;
+    const tagged = normalizeBankQuestions("cbse-12-accountancy", [
+      ...rows.filter((row) => row.primaryTopic !== applications),
+      { id: "cbse12acc-2025-m-211-q31", number: 31, paper: 2, year: 2025, session: "Main", zone: "67/1/1", primaryTopic: spreadsheet, secondaryTopics: [applications] },
+    ] as never);
+    render(<QuestionExplorer questions={tagged} bankSlug="cbse-12-accountancy" access={fullAccess} hydrateFromLocation />);
+    await waitFor(() => expect(within(screen.getByRole("radiogroup", { name: "Part B option" })).getByRole("radio", { name: /^computerised accounting/i })).toBeChecked());
+    fireEvent.click(screen.getByRole("checkbox", { name: `Topics: ${applications}` }));
+    expect(await screen.findByText(`No questions are mainly on ${applications}.`)).toBeInTheDocument();
+    expect(screen.getByText("1 question partly covers it.")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Show it" }));
+    await waitFor(() => expect(screen.getByText("1 question")).toBeInTheDocument());
+    expect(screen.getByRole("checkbox", { name: "Include questions that partly cover a topic" })).toBeChecked();
+  });
 });

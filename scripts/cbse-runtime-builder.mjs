@@ -171,8 +171,9 @@ function mcqFields(config, question, entry, settlements, disputes) {
     const ownerRule = dispute?.decided_by === "owner" || (typeof disputes.rule === "string" && disputes.rule.includes('"No auto-mark, show note"') && Boolean(dispute?.reviewer) && Boolean(dispute?.date));
     if (!dispute || !disputed || !ownerRule || dispute.note !== entry.key_note || dispute.official_key !== entry.mcq_key || entry.excluded_from_self_marking !== true) fail(`${question.id} disputed key is not the owner's recorded decision`);
     if (typeof entry.key_note !== "string" || entry.key_note !== entry.key_note.trim() || !entry.key_note || entry.key_note.length > 200) fail(`${question.id} key note is empty, untrimmed or over 200 characters`);
-    // The official key read from the scheme, or (scheme key unread) settled from the scheme page, as the settlements file records.
-    const settledOfficial = entry.mcq_key_source === "settlement" && !question.mcq_keys?.length && JSON.stringify(settledLetters(settlements?.items?.[question.id])) === JSON.stringify([entry.mcq_key]);
+    // The official key read from the scheme, or (scheme key unread or misread) settled from the scheme page, exactly as the
+    // pinned settlements file records it, as for any settled key.
+    const settledOfficial = entry.mcq_key_source === "settlement" && JSON.stringify(settledLetters(settlements?.items?.[question.id])) === JSON.stringify([entry.mcq_key]);
     if (JSON.stringify(entry.mcq_keys) !== JSON.stringify([entry.mcq_key]) || (JSON.stringify(question.mcq_keys) !== JSON.stringify([entry.mcq_key]) && !settledOfficial) || !/^[A-D]$/.test(entry.mcq_key)) fail(`${question.id} disputed item's official key drifted`);
     return {
       answer: entry.mcq_key,
@@ -312,9 +313,14 @@ export async function buildRuntime(config, { sourceRoot = sourceRootPath(config)
     overlayAdditions.push(...reviewed.additions);
   }
   // Recorded label corrections (a reviewed label audit): exactly the pinned files, read back by hash.
+  // A correction is named by its own `correction` field, else its file name (label-audit-2026-11-27.json).
   const corrections = pins.reviewCorrections ?? {};
-  if (JSON.stringify(finalLabels.review_corrections ?? []) !== JSON.stringify(Object.keys(corrections).map((file) => file.replace(/\.json$/, ""))) || JSON.stringify(finalLabels.inputs?.review_corrections_sha256 ?? {}) !== JSON.stringify(corrections)) fail("label review corrections drifted");
-  for (const [file, hash] of Object.entries(corrections)) await pinnedBytes(config, sourceRoot, `data/classification/review-corrections/${file}`, hash);
+  const correctionNames = [];
+  for (const [file, hash] of Object.entries(corrections)) {
+    const reviewed = JSON.parse(await pinnedBytes(config, sourceRoot, `data/classification/review-corrections/${file}`, hash));
+    correctionNames.push(typeof reviewed.correction === "string" ? reviewed.correction : file.replace(/\.json$/, ""));
+  }
+  if (JSON.stringify(finalLabels.review_corrections ?? []) !== JSON.stringify(correctionNames) || JSON.stringify(finalLabels.inputs?.review_corrections_sha256 ?? {}) !== JSON.stringify(corrections)) fail("label review corrections drifted");
 
   if (!canonical.frozen || canonical.canonical_questions.length !== expected.canonical || Object.keys(canonical.aliases).length !== expected.aliasesInManifest) fail("canonical manifest drifted");
   const heldIds = Object.keys(held.questions).sort();
