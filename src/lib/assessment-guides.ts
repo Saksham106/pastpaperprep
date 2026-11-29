@@ -85,7 +85,65 @@ const ibEconomics = (level: "HL" | "SL"): AssessmentGuide => ({
   caveat: "The archive includes papers from before first assessment 2022. Keep legacy and current structures separate when planning timed practice.",
 });
 
+/**
+ * CBSE board papers: from CBSE's 2025-26 and 2026-27 curricula and sample papers (cbseacademic.nic.in). The 2026-27
+ * sample papers state there is no change in question paper design or assessment pattern. Without these entries the
+ * subject-name fallbacks below would give Class 12 Physics, Chemistry and Biology the IB science structure.
+ */
+const CBSE_CLASS_12_SCIENCE_PAPERS: AssessmentPaper[] = [
+  { name: "Theory paper", format: "33 questions in five sections: 16 × 1 mark (MCQ and assertion-reason), 5 × 2, 7 × 3, 2 case-based × 4, 3 × 5", duration: "3 hours", marks: "70" },
+  { name: "Practical", format: "Experiments, record, project and viva (school-assessed)", marks: "30" },
+];
+const CBSE_GUIDES: Partial<Record<BankSlug, AssessmentGuide>> = {
+  "cbse-10-maths": {
+    version: "2026-27 curriculum",
+    summary: "Standard (041) and Basic (241) share the Class 10 syllabus, unit marks and paper layout; Basic questions lean more on recall. Unit marks: Number Systems 6, Algebra 20, Coordinate Geometry 6, Geometry 15, Trigonometry 12, Mensuration 10, Statistics and Probability 11.",
+    papers: [
+      { name: "Standard (041)", route: "Standard", format: "38 questions in five sections: 20 × 1 mark (MCQ and assertion-reason), 5 × 2, 6 × 3, 4 × 5, 3 case studies × 4", duration: "3 hours", marks: "80" },
+      { name: "Basic (241)", route: "Basic", format: "Same layout as Standard, with more recall questions", duration: "3 hours", marks: "80" },
+      { name: "Internal assessment", format: "School-based tests, portfolio and activities", marks: "20" },
+    ],
+    caveat: "From 2026-27 CBSE discontinues the Basic and Standard scheme; students in Class 10 in 2026-27 can still opt for Basic. Calculators are not allowed.",
+  },
+  "cbse-10-science": {
+    version: "2026-27 curriculum",
+    summary: "One paper covering chemistry, biology and physics. Unit marks: Chemical Substances 25, World of Living 25, Natural Phenomena 12, Effects of Current 13, Natural Resources 5.",
+    papers: [
+      { name: "Theory paper", format: "39 questions in three sections: A Biology, B Chemistry, C Physics, mixing MCQ, assertion-reason, short, long and source-based questions", duration: "3 hours", marks: "80" },
+      { name: "Internal assessment", format: "Periodic tests, practicals and portfolio", marks: "20" },
+    ],
+    caveat: "Board papers from 2023 to 2025 were arranged by question type (Sections A to E) rather than by subject; the questions and marks per question are the same kind.",
+  },
+  "cbse-12-physics": {
+    version: "2026-27 curriculum",
+    summary: "Unit marks: Electrostatics and Current Electricity 16, Magnetic Effects and EMI/AC 17, EM Waves and Optics 18, Dual Nature, Atoms and Nuclei 12, Electronic Devices 7.",
+    papers: CBSE_CLASS_12_SCIENCE_PAPERS,
+    caveat: "Calculators are not allowed; the paper lists the physical constants you may use.",
+  },
+  "cbse-12-chemistry": {
+    version: "2026-27 curriculum",
+    summary: "Unit marks: Solutions 7, Electrochemistry 9, Chemical Kinetics 7, d- and f-Block 7, Coordination Compounds 7, Haloalkanes and Haloarenes 6, Alcohols, Phenols and Ethers 6, Aldehydes, Ketones and Carboxylic Acids 8, Amines 6, Biomolecules 7.",
+    papers: CBSE_CLASS_12_SCIENCE_PAPERS,
+    caveat: "Log tables and calculators are not allowed.",
+  },
+  "cbse-12-biology": {
+    version: "2026-27 curriculum",
+    summary: "Unit marks: Reproduction 16, Genetics and Evolution 20, Biology and Human Welfare 12, Biotechnology and its Applications 12, Ecology and Environment 10.",
+    papers: CBSE_CLASS_12_SCIENCE_PAPERS,
+    caveat: "Draw neat, labelled diagrams wherever needed; many long answers award marks per label.",
+  },
+  "cbse-12-maths": {
+    version: "2026-27 curriculum",
+    summary: "Mathematics (041), not Applied Mathematics. Unit marks: Relations and Functions 8, Algebra 10, Calculus 35, Vectors and 3D Geometry 14, Linear Programming 5, Probability 8.",
+    papers: [
+      { name: "Theory paper", format: "38 questions in five sections: 20 × 1 mark (MCQ and assertion-reason), 5 × 2, 6 × 3, 4 × 5, 3 case studies × 4", duration: "3 hours", marks: "80" },
+      { name: "Internal assessment", format: "Periodic tests and activities", marks: "20" },
+    ],
+  },
+};
+
 const GUIDES: Partial<Record<BankSlug, AssessmentGuide>> = {
+  ...CBSE_GUIDES,
   igcse: {
     version: "2025–2027 syllabus",
     summary: "Core and Extended candidates each take one non-calculator paper and one calculator paper. The pair is equally weighted within the chosen route.",

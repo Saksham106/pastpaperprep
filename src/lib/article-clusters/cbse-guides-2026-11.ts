@@ -24,8 +24,16 @@ import type { Article } from "@/lib/articles";
 
 const A = "https://cbseacademic.nic.in";
 const CBSE_PAPERS = { href: "https://www.cbse.gov.in/cbsenew/question-paper.html", label: "CBSE: previous years' question papers" };
-const SQP_X = { href: `${A}/sqp_classx_2025-26.html`, label: "CBSE Academic: Class X sample papers 2025-26" };
-const SQP_XII = { href: `${A}/sqp_classxii_2025-26.html`, label: "CBSE Academic: Class XII sample papers 2025-26" };
+const SQP_X = { href: `${A}/SQP_CLASSX_2026-27.html`, label: "CBSE Academic: Class X sample papers and marking schemes 2026-27" };
+const SQP_XII = { href: `${A}/SQP_CLASSXII_2026-27.html`, label: "CBSE Academic: Class XII sample papers and marking schemes 2026-27" };
+const sqp27 = (cls: "X" | "XII", file: string, label: string) => ({ href: `${A}/web_material/SQP/Class${cls}_2026_27/${file}-SQP.pdf`, label: `CBSE: ${label} sample paper 2026-27 (PDF)` });
+const SQP27_MATHS_STD = sqp27("X", "MathsStandard", "Class X Maths Standard");
+const SQP27_MATHS_BASIC = sqp27("X", "MathsBasic", "Class X Maths Basic");
+const SQP27_SCIENCE = sqp27("X", "Science", "Class X Science");
+const SQP27_PHYSICS = sqp27("XII", "Physics", "Class XII Physics");
+const SQP27_CHEMISTRY = sqp27("XII", "Chemistry", "Class XII Chemistry");
+const SQP27_BIOLOGY = sqp27("XII", "Biology", "Class XII Biology");
+const SQP27_MATHS_XII = sqp27("XII", "Maths", "Class XII Maths");
 const MATHS_X_SYLLABUS = { href: `${A}/web_material/CurriculumMain26/Sec/Maths_Sec_2025-26.pdf`, label: "CBSE: Class X Mathematics curriculum 2025-26 (PDF)" };
 const MATHS_STD_SQP = { href: `${A}/web_material/SQP/ClassX_2025_26/MathsStandard-SQP.pdf`, label: "CBSE: Maths Standard sample paper 2025-26 (PDF)" };
 const MATHS_BASIC_SQP = { href: `${A}/web_material/SQP/ClassX_2025_26/MathsBasic-SQP.pdf`, label: "CBSE: Maths Basic sample paper 2025-26 (PDF)" };
@@ -52,8 +60,8 @@ const CLASS_10_MATHS: Article = {
   draft: false,
   slug: "cbse-class-10-maths-previous-year-questions-chapter-wise",
   title: "CBSE Class 10 Maths Previous Year Questions Chapter-wise (2023–2026)",
-  seoTitle: "CBSE Class 10 Maths PYQ Chapter-wise (2023–2026)",
-  description: "Which Class 10 Maths chapters CBSE actually tests most, how Standard and Basic papers differ, and how to practise previous year questions chapter by chapter.",
+  seoTitle: "CBSE Class 10 Maths PYQ Chapter-wise with Marking Scheme",
+  description: "CBSE Class 10 Maths previous year question papers chapter-wise: the chapters with the most marks, Standard vs Basic, and PYQ practice with the marking scheme.",
   eyebrow: "CBSE Class 10 Mathematics",
   answer: "Across 3,826 distinct Class 10 Maths board questions from 2023 to 2026, Triangles carries the most marks (about 10.5%), followed by Statistics, Quadratic Equations, Heights and Distances and Coordinate Geometry. Practise chapter by chapter at your own level (Standard or Basic), then sit full 80-mark papers in three hours.",
   answerLink: { href: "/banks/cbse-10-maths", label: "Practise Class 10 Maths by chapter" },
@@ -64,7 +72,7 @@ const CLASS_10_MATHS: Article = {
     {
       heading: "What the paper looks like",
       paragraphs: [
-        "Both Class 10 Maths papers, Standard (041) and Basic (241), are 80 marks in three hours, plus 20 marks of internal assessment at school. CBSE's sample papers use the same layout for both: 38 questions in five sections. Calculators aren't allowed.",
+        "Both Class 10 Maths papers, Standard (041) and Basic (241), are 80 marks in three hours, plus 20 marks of internal assessment at school. CBSE's sample papers use the same layout for both: 38 questions in five sections. Calculators aren't allowed. CBSE's 2026-27 sample paper states there is no change in the question paper design or assessment pattern, so 2023–2026 board papers are still the right practice.",
       ],
       bullets: [
         "Section A: 20 one-mark questions. 18 are MCQs and the last two are assertion-reason.",
@@ -73,7 +81,7 @@ const CLASS_10_MATHS: Article = {
         "Section D: 4 five-mark questions.",
         "Section E: 3 case studies worth 4 marks each, usually split 1 + 1 + 2.",
       ],
-      links: [MATHS_STD_SQP, MATHS_BASIC_SQP],
+      links: [SQP27_MATHS_STD, SQP27_MATHS_BASIC],
     },
     {
       heading: "Which chapters come up most",
@@ -147,8 +155,8 @@ const CLASS_10_SCIENCE: Article = {
   draft: false,
   slug: "cbse-class-10-science-previous-year-questions-chapter-wise",
   title: "CBSE Class 10 Science Previous Year Questions Chapter-wise (2023–2026)",
-  seoTitle: "CBSE Class 10 Science PYQ Chapter-wise (2023–2026)",
-  description: "The Class 10 Science chapters CBSE tests most, the 2026 switch to Biology, Chemistry and Physics sections, and how to practise previous year questions by chapter.",
+  seoTitle: "CBSE Class 10 Science PYQ Chapter-wise with Marking Scheme",
+  description: "CBSE Class 10 Science previous year question papers chapter-wise: the top chapters, the new subject-wise sections, and how to practise PYQs by chapter.",
   eyebrow: "CBSE Class 10 Science",
   answer: "Across 2,375 distinct Class 10 Science board questions from 2023 to 2026, Electricity, How do Organisms Reproduce?, Carbon and its Compounds, Light and Life Processes each carry about 9–10% of the marks. Since 2026 the paper is split into Biology, Chemistry and Physics sections, so practise each science by chapter, then sit full papers.",
   answerLink: { href: "/banks/cbse-10-science", label: "Practise Class 10 Science by chapter" },
@@ -160,9 +168,9 @@ const CLASS_10_SCIENCE: Article = {
       heading: "The paper changed shape in 2026",
       paragraphs: [
         "Class 10 Science (086) is 80 marks in three hours, plus 20 marks of internal assessment. From 2023 to 2025, the board paper was arranged by question type: one-markers in Section A, two-markers in B, and so on up to 4-mark source-based questions in E.",
-        "The 2025-26 sample paper and the 2026 board papers switched to sections by subject: 39 questions, with Section A Biology, Section B Chemistry and Section C Physics, each mixing short and long questions. If you practise older papers, don't be thrown by the layout. The chapters and question types are the same; only the order changed.",
+        "The 2025-26 sample paper and the 2026 board papers switched to sections by subject: 39 questions, with Section A Biology, Section B Chemistry and Section C Physics, each mixing short and long questions. The 2026-27 sample paper keeps this design. If you practise older papers, don't be thrown by the layout. The chapters and question types are the same; only the order changed.",
       ],
-      links: [SCIENCE_X_SQP],
+      links: [SQP27_SCIENCE],
     },
     {
       heading: "How the marks split",
@@ -229,8 +237,8 @@ const CLASS_12_PHYSICS: Article = {
   draft: false,
   slug: "cbse-class-12-physics-previous-year-questions-chapter-wise",
   title: "CBSE Class 12 Physics Previous Year Questions Chapter-wise (2023–2026)",
-  seoTitle: "CBSE Class 12 Physics PYQ Chapter-wise (2023–2026)",
-  description: "Which Class 12 Physics chapters carry the most board marks, which ones produce the five-mark questions, and a chapter-wise plan for previous year questions.",
+  seoTitle: "CBSE Class 12 Physics PYQ Chapter-wise with Marking Scheme",
+  description: "CBSE Class 12 Physics previous year question papers chapter-wise: the top chapters, where five-markers come from, and a PYQ plan with the marking scheme.",
   eyebrow: "CBSE Class 12 Physics",
   answer: "In 2023–2026 CBSE Class 12 Physics papers, Ray Optics is the biggest chapter by far (about 15% of marks and most of the five-mark questions), followed by Moving Charges and Magnetism and Current Electricity (about 11% each). Learn the derivations and ray diagrams in those first, then work through the rest by unit.",
   answerLink: { href: "/banks/cbse-12-physics", label: "Practise Class 12 Physics by chapter" },
@@ -241,7 +249,7 @@ const CLASS_12_PHYSICS: Article = {
     {
       heading: "The paper",
       paragraphs: [
-        "Class 12 Physics (042) is a 70-mark theory paper in three hours, plus 30 marks of practicals. CBSE's 2025-26 sample paper has 33 questions:",
+        "Class 12 Physics (042) is a 70-mark theory paper in three hours, plus 30 marks of practicals. CBSE's 2026-27 sample paper states there is no change in the question paper design or assessment pattern, so 2023–2026 board papers are still the right practice. The sample paper has 33 questions:",
       ],
       bullets: [
         "Section A: 16 one-mark questions (12 MCQs and 4 assertion-reason).",
@@ -250,7 +258,7 @@ const CLASS_12_PHYSICS: Article = {
         "Section D: 2 case studies of 4 marks.",
         "Section E: 3 five-mark questions, each with an internal choice.",
       ],
-      links: [PHYSICS_XII_SQP],
+      links: [SQP27_PHYSICS],
     },
     {
       heading: "Where the marks are",
@@ -315,8 +323,8 @@ const CLASS_12_CHEMISTRY: Article = {
   draft: false,
   slug: "cbse-class-12-chemistry-previous-year-questions-chapter-wise",
   title: "CBSE Class 12 Chemistry Previous Year Questions Chapter-wise (2023–2026)",
-  seoTitle: "CBSE Class 12 Chemistry PYQ Chapter-wise (2023–2026)",
-  description: "The Class 12 Chemistry chapters that carry the most board marks, where the five-mark questions come from, and how to practise organic, physical and inorganic PYQs.",
+  seoTitle: "CBSE Class 12 Chemistry PYQ Chapter-wise with Marking Scheme",
+  description: "CBSE Class 12 Chemistry previous year question papers chapter-wise: the top chapters, where five-markers come from, and how to practise PYQs.",
   eyebrow: "CBSE Class 12 Chemistry",
   answer: "In 2023–2026 CBSE Class 12 Chemistry papers, Electrochemistry (about 13% of marks), Aldehydes, Ketones and Carboxylic Acids (12%) and the d- and f-Block Elements (11%) carry the most, and between them supply most of the five-mark questions. Practise those three first, then the organic conversions chapter by chapter.",
   answerLink: { href: "/banks/cbse-12-chemistry", label: "Practise Class 12 Chemistry by chapter" },
@@ -327,10 +335,10 @@ const CLASS_12_CHEMISTRY: Article = {
     {
       heading: "The paper",
       paragraphs: [
-        "Class 12 Chemistry (043) is 70 marks of theory in three hours plus 30 of practicals. The 2025-26 sample paper uses the same 33-question layout as Physics: 16 one-markers (with assertion-reason), 5 two-markers, 7 three-markers, 2 case studies of 4 marks and 3 five-markers, with about a third of questions offering an internal choice.",
+        "Class 12 Chemistry (043) is 70 marks of theory in three hours plus 30 of practicals. The 2026-27 sample paper keeps the same 33-question layout as Physics: 16 one-markers (with assertion-reason), 5 two-markers, 7 three-markers, 2 case studies of 4 marks and 3 five-markers, with about a third of questions offering an internal choice.",
         "CBSE's unit marks are spread fairly evenly: Electrochemistry 9, Aldehydes, Ketones and Carboxylic Acids 8, and 6–7 marks for each of the other eight chapters.",
       ],
-      links: [CHEMISTRY_XII_SYLLABUS, SQP_XII],
+      links: [CHEMISTRY_XII_SYLLABUS, SQP27_CHEMISTRY],
     },
     {
       heading: "What the papers actually test",
@@ -394,8 +402,8 @@ const CLASS_12_MATHS: Article = {
   draft: false,
   slug: "cbse-class-12-maths-previous-year-questions-chapter-wise",
   title: "CBSE Class 12 Maths Previous Year Questions Chapter-wise (2023–2026)",
-  seoTitle: "CBSE Class 12 Maths PYQ Chapter-wise (2023–2026)",
-  description: "Calculus is 35 of 80 marks in CBSE Class 12 Maths. Which chapters the board papers test most, where the case studies come from, and how to practise PYQs.",
+  seoTitle: "CBSE Class 12 Maths PYQ Chapter-wise with Marking Scheme",
+  description: "CBSE Class 12 Maths previous year question papers chapter-wise: Calculus is 35 of 80 marks. The top chapters, the case studies and a PYQ plan.",
   eyebrow: "CBSE Class 12 Mathematics",
   answer: "Calculus is 35 of the 80 marks in CBSE Class 12 Maths, and the 2023–2026 board papers bear that out: Integrals (12.5% of marks), Continuity and Differentiability (10.5%) and Applications of Derivatives (9.7%) lead, with Three-dimensional Geometry (10.8%) supplying the most five-mark questions. Probability and Applications of Derivatives dominate the case studies.",
   answerLink: { href: "/banks/cbse-12-maths", label: "Practise Class 12 Maths by chapter" },
@@ -406,10 +414,10 @@ const CLASS_12_MATHS: Article = {
     {
       heading: "The paper",
       paragraphs: [
-        "Class 12 Mathematics (041) is 80 marks in three hours, plus 20 marks of internal assessment. The 2025-26 sample paper has 38 questions: 18 MCQs and 2 assertion-reason in Section A (1 mark each), 5 two-markers in B, 6 three-markers in C, 4 five-markers in D and 3 case studies of 4 marks in E. There's no overall choice, but internal choices in some questions.",
+        "Class 12 Mathematics (041) is 80 marks in three hours, plus 20 marks of internal assessment. The 2026-27 sample paper, unchanged in design, has 38 questions: 18 MCQs and 2 assertion-reason in Section A (1 mark each), 5 two-markers in B, 6 three-markers in C, 4 five-markers in D and 3 case studies of 4 marks in E. There's no overall choice, but internal choices in some questions.",
         "CBSE's unit marks: Calculus 35, Vectors and 3D Geometry 14, Algebra (matrices and determinants) 10, Relations and Functions 8, Probability 8, Linear Programming 5.",
       ],
-      links: [MATHS_XII_SYLLABUS, SQP_XII],
+      links: [MATHS_XII_SYLLABUS, SQP27_MATHS_XII],
     },
     {
       heading: "Chapter by chapter",
@@ -464,8 +472,8 @@ const CLASS_12_BIOLOGY: Article = {
   draft: false,
   slug: "cbse-class-12-biology-previous-year-questions-chapter-wise",
   title: "CBSE Class 12 Biology Previous Year Questions Chapter-wise (2023–2026)",
-  seoTitle: "CBSE Class 12 Biology PYQ Chapter-wise (2023–2026)",
-  description: "Genetics is 20 of 70 marks in CBSE Class 12 Biology. The chapters board papers test most, the diagrams that keep coming back, and how to practise PYQs.",
+  seoTitle: "CBSE Class 12 Biology PYQ Chapter-wise with Marking Scheme",
+  description: "CBSE Class 12 Biology previous year question papers chapter-wise: Genetics is 20 of 70 marks. The top chapters, the repeat diagrams and a PYQ plan.",
   eyebrow: "CBSE Class 12 Biology",
   answer: "Genetics and Evolution is the biggest Class 12 Biology unit (20 of 70 marks), and 2023–2026 board papers lean on it: Molecular Basis of Inheritance (12.4% of marks) and Principles of Inheritance and Variation (11.0%) lead, then Biotechnology – Principles and Processes, Human Health and Diseases, Human Reproduction and Sexual Reproduction in Flowering Plants at about 10% each.",
   answerLink: { href: "/banks/cbse-12-biology", label: "Practise Class 12 Biology by chapter" },
@@ -476,9 +484,9 @@ const CLASS_12_BIOLOGY: Article = {
     {
       heading: "The paper",
       paragraphs: [
-        "Class 12 Biology (044) is 70 marks of theory in three hours, plus 30 of practicals. The sample paper follows the 33-question layout shared with Physics and Chemistry, and CBSE's unit marks are Reproduction 16, Genetics and Evolution 20, Biology and Human Welfare 12, Biotechnology 12 and Ecology 10.",
+        "Class 12 Biology (044) is 70 marks of theory in three hours, plus 30 of practicals. The 2026-27 sample paper, unchanged in design, follows the 33-question layout shared with Physics and Chemistry, and CBSE's unit marks are Reproduction 16, Genetics and Evolution 20, Biology and Human Welfare 12, Biotechnology 12 and Ecology 10.",
       ],
-      links: [BIOLOGY_XII_SYLLABUS, SQP_XII],
+      links: [BIOLOGY_XII_SYLLABUS, SQP27_BIOLOGY],
     },
     {
       heading: "The chapters that carry the marks",
@@ -537,7 +545,7 @@ const STANDARD_VS_BASIC: Article = {
   draft: false,
   slug: "cbse-maths-standard-vs-basic",
   title: "CBSE Maths Standard vs Basic: Which Should You Take?",
-  description: "What actually differs between CBSE Class 10 Maths Standard (041) and Basic (241), what each means for Class 11, and the 2026-27 change that ends the two-level scheme.",
+  description: "What differs between CBSE Class 10 Maths Standard (041) and Basic (241), what each means for Class 11, and the 2026-27 end of the two-level scheme.",
   eyebrow: "CBSE Class 10 Mathematics",
   answer: "Standard (041) and Basic (241) share the same Class 10 syllabus, marks and paper layout, but Basic questions are easier: about 75% of Basic marks test recall and understanding, against about 54% for Standard. Take Standard if you might study maths in Class 11. From 2026-27, CBSE ends the two-level scheme; that year's Class 10 students are the last who can choose Basic.",
   answerLink: { href: "/banks/cbse-10-maths", label: "Practise Standard and Basic questions" },
@@ -787,6 +795,83 @@ const BEST_SITES: Article = {
   sources: [CBSE_PAPERS, SQP_X, SQP_XII, EDUCART, OSWAAL_360, MYCBSEGUIDE, LEARNCBSE, PPP_PRICING],
 };
 
+const SAMPLE_PAPER_GUIDE: Article = {
+  draft: false,
+  slug: "cbse-sample-paper-2026-27-vs-previous-year-papers",
+  title: "CBSE Sample Paper 2026-27 vs Previous Year Papers: How to Use Both",
+  seoTitle: "CBSE Sample Paper 2026-27 vs Previous Year Papers",
+  description: "CBSE's 2026-27 sample papers and marking schemes are out. What they're for, how they differ from previous year question papers, and a plan using both.",
+  eyebrow: "CBSE Class 10 and Class 12",
+  answer: "CBSE's 2026-27 sample papers and marking schemes are out for Class 10 and Class 12, and they state there is no change in the question paper design. Use the sample paper to learn the layout and how answers are marked, and previous year papers (2023–2026) for volume: hundreds of real board questions per chapter. Then finish with the sample paper again under timed conditions.",
+  answerLink: { href: "/cbse", label: "Practise previous year questions by chapter" },
+  publishedAt: "2026-11-28",
+  updatedAt: "2026-11-28",
+  readingMinutes: 6,
+  sections: [
+    {
+      heading: "What the sample paper is",
+      paragraphs: [
+        "Every year CBSE publishes one sample question paper (SQP) per subject on cbseacademic.nic.in, with a marking scheme. For 2026-27 there are papers for Class 10 Maths Standard and Basic and Science, and for Class 12 Physics, Chemistry, Biology and Maths, among many other subjects.",
+        "Each 2026-27 paper opens with the same note: there is no change in the question paper design and assessment pattern for the session. In other words, the 2027 board papers should look like the 2025 and 2026 ones.",
+      ],
+      links: [SQP_X, SQP_XII],
+    },
+    {
+      heading: "Sample paper vs previous year papers",
+      paragraphs: [
+        "They do different jobs. The sample paper is one paper per subject: it shows the exact layout, the mix of question types and, through its marking scheme, how CBSE wants answers written. It's the best guide to the format, but it's a single paper.",
+        "Previous year papers are the real board exams, with main, compartment and (for Class 10 in 2026) second-exam papers, across several regional sets each year. From 2023 to 2026 that's thousands of distinct questions per subject, so they show how each chapter is actually examined and which ideas keep coming back.",
+        "A student who only does the sample paper sees each chapter once or twice. A student who only does previous year papers may miss a format change. Use both.",
+      ],
+    },
+    {
+      heading: "A plan that uses both",
+      bullets: [
+        "Now: read the 2026-27 sample paper and its marking scheme for each subject, without timing yourself. Notice where the marks go in long answers.",
+        "During the year: after each chapter, practise its previous year questions, every one-mark, three-mark and five-mark question from 2023 to 2026, and check them against the marking scheme.",
+        "Six weeks out: sit full previous year papers in three hours, mixing main and compartment sets.",
+        "Final week: sit the 2026-27 sample paper again, timed, as a dress rehearsal.",
+      ],
+      paragraphs: [
+        "Mark yourself honestly against the scheme each time. The marking scheme rewards steps and keywords, so the gap between what you knew and what you wrote is usually where the marks went.",
+      ],
+    },
+    {
+      heading: "The 2026-27 sample papers for our subjects",
+      paragraphs: [
+        "Each link is CBSE's own PDF; the marking scheme sits next to it on the CBSE Academic page.",
+      ],
+      links: [SQP27_MATHS_STD, SQP27_MATHS_BASIC, SQP27_SCIENCE, SQP27_PHYSICS, SQP27_CHEMISTRY, SQP27_BIOLOGY, SQP27_MATHS_XII],
+    },
+    {
+      heading: "Previous year questions by chapter",
+      paragraphs: [
+        "PastPaperPrep (our site) has every 2023–2026 CBSE board question for these six subjects, sorted by chapter, section and marks, each with CBSE's marking scheme. All 2023 questions are free. Our subject guides go through which chapters carry the most marks.",
+      ],
+      links: [
+        { href: "/articles/cbse-class-10-maths-previous-year-questions-chapter-wise", label: "Class 10 Maths PYQ chapter-wise" },
+        { href: "/articles/cbse-class-10-science-previous-year-questions-chapter-wise", label: "Class 10 Science PYQ chapter-wise" },
+        { href: "/articles/cbse-class-12-physics-previous-year-questions-chapter-wise", label: "Class 12 Physics PYQ chapter-wise" },
+        { href: "/articles/cbse-class-12-chemistry-previous-year-questions-chapter-wise", label: "Class 12 Chemistry PYQ chapter-wise" },
+        { href: "/articles/cbse-class-12-maths-previous-year-questions-chapter-wise", label: "Class 12 Maths PYQ chapter-wise" },
+        { href: "/articles/cbse-class-12-biology-previous-year-questions-chapter-wise", label: "Class 12 Biology PYQ chapter-wise" },
+      ],
+    },
+  ],
+  faqs: [
+    { question: "Is the CBSE sample paper 2026-27 out?", answer: "Yes. CBSE Academic has published the 2026-27 sample papers and marking schemes for Class 10 and Class 12." },
+    { question: "Has the CBSE paper pattern changed for 2026-27?", answer: "No. The 2026-27 sample papers state there is no change in the question paper design and assessment pattern." },
+    { question: "Should I practise sample papers or previous year papers?", answer: "Both: the sample paper for the layout and marking style, previous year papers for volume and to see how each chapter is examined." },
+    { question: "Are 2023 to 2026 previous year papers still useful for 2027?", answer: "Yes. The design hasn't changed, and the Class 10 and 12 unit marks in the 2026-27 curriculum match 2025-26." },
+  ],
+  relatedBanks: [
+    { href: "/cbse", label: "CBSE previous year questions by chapter" },
+    { href: "/banks/cbse-10-maths", label: "CBSE Class 10 Maths" },
+    { href: "/banks/cbse-12-physics", label: "CBSE Class 12 Physics" },
+  ],
+  sources: [SQP_X, SQP_XII, SQP27_MATHS_STD, SQP27_PHYSICS, CBSE_PAPERS],
+};
+
 export const CBSE_GUIDES: readonly Article[] = [
   CLASS_10_MATHS,
   CLASS_10_SCIENCE,
@@ -797,4 +882,5 @@ export const CBSE_GUIDES: readonly Article[] = [
   STANDARD_VS_BASIC,
   CASE_STUDY_ASSERTION,
   BEST_SITES,
+  SAMPLE_PAPER_GUIDE,
 ];

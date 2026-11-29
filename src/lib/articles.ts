@@ -74,6 +74,10 @@ export type ArticleIndexDetail = {
  * never invents a route, an article count, or a topic.
  */
 export const ARTICLE_INDEX_DETAILS: Readonly<Record<string, ArticleIndexDetail>> = {
+  "cbse-sample-paper-2026-27-vs-previous-year-papers": { difficulty: "Foundational", exam: "CBSE", practiceLinks: [
+    { href: "/banks/cbse-10-maths", label: "CBSE Class 10 Maths" },
+    { href: "/banks/cbse-12-physics", label: "CBSE Class 12 Physics" },
+  ] },
   "cbse-class-10-maths-previous-year-questions-chapter-wise": { difficulty: "Foundational", exam: "CBSE", practiceLinks: [
     { href: "/banks/cbse-10-maths?topic=Triangles", label: "CBSE Class 10 Maths: Triangles" },
     { href: "/banks/cbse-10-maths?topic=Statistics", label: "CBSE Class 10 Maths: Statistics" },

@@ -4,7 +4,18 @@ import type { Bank } from "@/lib/banks";
 import { BankWorkedExample } from "@/components/BankWorkedExample";
 import { hasFreeTier } from "@/lib/access";
 
+/** Each CBSE bank's own chapter-wise guide (src/lib/article-clusters/cbse-guides-2026-11.ts). */
+const CBSE_GUIDE: Record<string, { href: string; label: string }> = {
+  "cbse-10-maths": { href: "/articles/cbse-class-10-maths-previous-year-questions-chapter-wise", label: "Class 10 Maths PYQ chapter-wise guide" },
+  "cbse-10-science": { href: "/articles/cbse-class-10-science-previous-year-questions-chapter-wise", label: "Class 10 Science PYQ chapter-wise guide" },
+  "cbse-12-physics": { href: "/articles/cbse-class-12-physics-previous-year-questions-chapter-wise", label: "Class 12 Physics PYQ chapter-wise guide" },
+  "cbse-12-chemistry": { href: "/articles/cbse-class-12-chemistry-previous-year-questions-chapter-wise", label: "Class 12 Chemistry PYQ chapter-wise guide" },
+  "cbse-12-maths": { href: "/articles/cbse-class-12-maths-previous-year-questions-chapter-wise", label: "Class 12 Maths PYQ chapter-wise guide" },
+  "cbse-12-biology": { href: "/articles/cbse-class-12-biology-previous-year-questions-chapter-wise", label: "Class 12 Biology PYQ chapter-wise guide" },
+};
+
 function guideFor(bank: Bank) {
+  if (CBSE_GUIDE[bank.slug]) return CBSE_GUIDE[bank.slug];
   if (bank.slug === "igcse") {
     return {
       href: "/articles/igcse-maths-0580-past-papers-by-topic",
@@ -64,7 +75,12 @@ export function BankSeoContent({ bank, topicLinks = [], topicHeading }: { bank: 
   const guide = guideFor(bank);
   const examStyleLink = examStyleLinkFor(bank);
   const isScience = bank.slug === "ib-chemistry-hl" || bank.slug === "ib-chemistry-sl" || bank.slug === "ib-physics-hl" || bank.slug === "ib-physics-sl" || bank.slug === "ib-biology-hl" || bank.slug === "ib-biology-sl" || bank.slug === "ib-computer-science-hl" || bank.slug === "ib-computer-science-sl";
-  const coverage = `Practise ${bank.questionCount.toLocaleString()} authentic past-paper questions from ${bank.paperCount} archived papers (${bank.years}). These are past-paper questions, not AI-generated exam-style substitutes. Start with a topic, then switch to mixed or timed practice.`;
+  // CBSE students say "previous year questions" and "chapter", not "past papers" and "topic".
+  const isCbse = bank.slug.startsWith("cbse-");
+  const unit = isCbse ? "chapter" : "topic";
+  const coverage = isCbse
+    ? `Practise ${bank.questionCount.toLocaleString()} real CBSE board questions: previous year questions (PYQ) from ${bank.paperCount} question papers (${bank.years}), each with the marking scheme. These are real board questions, not AI-generated substitutes. Start with one chapter, then switch to full papers.`
+    : `Practise ${bank.questionCount.toLocaleString()} authentic past-paper questions from ${bank.paperCount} archived papers (${bank.years}). These are past-paper questions, not AI-generated exam-style substitutes. Start with a topic, then switch to mixed or timed practice.`;
   const isIbMathAaHl = bank.slug === "ib-hl";
 
   return (
@@ -84,15 +100,15 @@ export function BankSeoContent({ bank, topicLinks = [], topicHeading }: { bank: 
         </ol>
       ) : (
         <ol>
-          <li><strong>Choose a topic.</strong> Focus your practice on a real past-paper topic rather than a generated exam-style substitute.</li>
-          <li><strong>Work through the available questions and answers.</strong> Use the matching mark scheme to check your reasoning and identify a precise gap.</li>
+          <li><strong>Choose a {unit}.</strong> {isCbse ? "Work through every board question on one chapter, the way you'd revise it for the exam." : "Focus your practice on a real past-paper topic rather than a generated exam-style substitute."}</li>
+          <li><strong>Work through the available questions and answers.</strong> Use the matching {isCbse ? "marking scheme" : "mark scheme"} to check your reasoning and identify a precise gap.</li>
           <li><strong>Export when eligible.</strong> {hasFreeTier(bank.slug)
             ? "Guests can view up to 20 matching free questions; a free account can access the remaining free selection. PDF export is subject to eligible bank access and the account’s download allowance."
             : "Questions, mark schemes and PDF export are part of this bank’s plan. PDF export follows the account’s download allowance."}</li>
         </ol>
       )}
       {topicLinks.length ? (
-        <nav className="bank-seo-links bank-topic-index" aria-label={`${bank.shortName} topics`}>
+        <nav className="bank-seo-links bank-topic-index" aria-label={`${bank.shortName} ${unit}s`}>
           {topicHeading ? <h2>{topicHeading}</h2> : null}
           {topicLinks.map((topic) => <span key={topic.href}><Link href={topic.href}>{topic.label} questions</Link>{topic.count ? <small>{topic.count.toLocaleString("en-US")}</small> : null}</span>)}
         </nav>
@@ -100,7 +116,7 @@ export function BankSeoContent({ bank, topicLinks = [], topicHeading }: { bank: 
       <div className="bank-seo-links">
         <Link href={guide.href}>{guide.label}</Link>
         {examStyleLink ? <Link href={examStyleLink.href}>{examStyleLink.label}</Link> : null}
-        {!isScience ? (
+        {!isScience && !isCbse ? (
           <Link href="/articles/how-to-use-maths-past-papers-effectively">How to use past papers effectively</Link>
         ) : null}
         {articlesForBank(bank.slug).filter((article) => article.href !== guide.href && article.href !== "/articles/how-to-use-maths-past-papers-effectively").map((article) => <Link key={article.href} href={article.href}>{article.title}</Link>)}
