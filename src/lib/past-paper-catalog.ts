@@ -50,6 +50,7 @@ export const SUBJECT_SLUGS: Record<BankSlug, string> = {
   'cbse-12-maths': 'cbse-class-12-maths',
   'cbse-12-biology': 'cbse-class-12-biology',
   'cbse-12-economics': 'cbse-class-12-economics',
+  'cbse-12-accountancy': 'cbse-class-12-accountancy',
 };
 const BANK_BY_SUBJECT = new Map(Object.entries(SUBJECT_SLUGS).map(([bank, subject]) => [subject, bank as BankSlug]));
 export const subjectSlugForBank = (bank: BankSlug) => SUBJECT_SLUGS[bank];

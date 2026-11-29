@@ -346,7 +346,8 @@ export async function buildRuntime(config, { sourceRoot = sourceRootPath(config)
       if (paper.questions.length || paper.issues.some((issue) => !issue.startsWith("source gap"))) fail(`${paper.paper_id} is a source gap with questions or other issues`);
       continue;
     }
-    if (config.levels && paper.level !== (paper.paper_id.split("-")[3][0] === "1" ? "standard" : "basic")) fail(`${paper.paper_id} level ${paper.level}`);
+    // The paper id's first set digit is the level's paper (Class 10 Maths: 1 Standard, 2 Basic; Accountancy: 1 AFS, 2 CA).
+    if (config.levels && paper.level !== Object.keys(config.levels).find((level) => String(config.levels[level]) === paper.paper_id.split("-")[3][0])) fail(`${paper.paper_id} level ${paper.level}`);
     if (paper.max_marks !== config.paperFacts[paperOfLevel(config, paper.level)]?.totalMarks) fail(`${paper.paper_id} maximum ${paper.max_marks}`);
     checkPaperIssues(config, paper, servedIds, heldSet, waivers);
   }

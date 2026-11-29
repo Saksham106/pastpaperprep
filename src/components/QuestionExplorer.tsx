@@ -1554,9 +1554,10 @@ access: ExplorerAccess;
           <legend className="sr-only">{routeConfig.name}</legend>
           <div className="course-route-options" data-animate={routeAnimated ? "" : undefined}>
             {([
-              // Core/Extended has no "All": students sit one tier.
-              ...(routeConfig.showAll ? [["all", routeConfig.allLabel, routeConfig.allDetail]] : []),
+              // Core/Extended has no "All": students sit one tier. Accountancy lists its two routes first (allLast).
+              ...(routeConfig.showAll && !routeConfig.allLast ? [["all", routeConfig.allLabel, routeConfig.allDetail]] : []),
               ...routeConfig.options.map((option) => [option.id, option.label, option.detail]),
+              ...(routeConfig.showAll && routeConfig.allLast ? [["all", routeConfig.allLabel, routeConfig.allDetail]] : []),
             ] as Array<[CourseRouteSelection, string, string]>).map(([value, label, detail]) => <label key={value}>
               <input type="radio" name="course-route" value={value} checked={courseRoute === value} onChange={() => changeCourseRoute(value)} />
               <span title={detail}><strong>{label}</strong><small>{detail}</small></span>

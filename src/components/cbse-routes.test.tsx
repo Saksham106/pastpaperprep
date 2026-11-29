@@ -7,8 +7,8 @@ import aliases from "@/data/question-id-aliases.json";
 import { PaperBuilder } from "@/components/PaperBuilder";
 import { QuestionExplorer } from "@/components/QuestionExplorer";
 import { cbseSetOfQuestionId } from "@/lib/cbse-sets.mjs";
-import { CBSE_10_SCIENCE_GROUPS, CBSE_12_ECONOMICS_PARTS } from "@/lib/cbse";
-import { matchesCourseRoute } from "@/lib/course-route";
+import { CBSE_10_SCIENCE_GROUPS, CBSE_12_ECONOMICS_PARTS, CBSE_TOPICS } from "@/lib/cbse";
+import { defaultRouteSelection, matchesCourseRoute, resolveCourseRoute, routeConfigFor } from "@/lib/course-route";
 import { parseExplorerState } from "@/lib/explorer-state";
 import { filterQuestions, questionPrintings, routeZones } from "@/lib/question-filter";
 import { publicMetadataToQuestion, toPublicQuestionMetadata, type PublicBankIndex } from "@/lib/question-index";
@@ -173,5 +173,47 @@ describe("CBSE Class 12 Economics part tabs in the explorer (real rows)", () => 
     await waitFor(() => expect(topics()).toEqual([...CBSE_12_ECONOMICS_PARTS[0].chapters]));
     fireEvent.click(within(parts).getByRole("radio", { name: /^indian economic development/i }));
     await waitFor(() => expect(topics()).toEqual([...CBSE_12_ECONOMICS_PARTS[1].chapters]));
+  });
+});
+
+describe("CBSE Class 12 Accountancy route tabs (before its data lands)", () => {
+  const units = CBSE_TOPICS["cbse-12-accountancy"];
+  const [partA, optionI, optionII] = units.map((unit) => unit.chapters);
+  // One question per chapter: Part A on paper 1 printed in both route papers, Option I on paper 1, Option II on paper 2.
+  const rows = [
+    ...partA.map((topic, index) => ({ id: `cbse12acc-2024-m-111-q${index + 1}`, number: index + 1, paper: 1, year: 2024, session: "Main", zone: "67/1/1", primaryTopic: topic, syllabusRoute: "both" })),
+    ...optionI.map((topic, index) => ({ id: `cbse12acc-2024-m-111-q${27 + index}`, number: 27 + index, paper: 1, year: 2024, session: "Main", zone: "67/1/1", primaryTopic: topic })),
+    ...optionII.map((topic, index) => ({ id: `cbse12acc-2024-m-211-q${27 + index}`, number: 27 + index, paper: 2, year: 2024, session: "Main", zone: "67/1/1", primaryTopic: topic })),
+  ];
+  const questions = normalizeBankQuestions("cbse-12-accountancy", rows as never);
+  afterEach(() => { vi.unstubAllGlobals(); window.history.replaceState({}, "", "/"); window.localStorage.clear(); });
+
+  it("routes Part A to both options and each option's chapters to its own paper, opening on Financial Statements", () => {
+    const config = routeConfigFor("cbse-12-accountancy")!;
+    expect(config.options.map((option) => [option.id, option.label, option.papers])).toEqual([["afs", "Financial Statements", [1]], ["ca", "Computerised Accounting", [2]]]);
+    expect(config).toMatchObject({ allLast: true, showAll: true, scopesTopics: true, hidesPaperFilter: true });
+    expect(defaultRouteSelection("cbse-12-accountancy")).toBe("afs");
+    expect(resolveCourseRoute("cbse-12-accountancy", 1)).toBe("afs");
+    expect(resolveCourseRoute("cbse-12-accountancy", 2)).toBe("ca");
+    expect(resolveCourseRoute("cbse-12-accountancy", 1, "both")).toBe("both");
+    expect(questions.filter((question) => matchesCourseRoute(question.syllabusRoute, "afs")).map((question) => question.primaryTopic)).toEqual([...partA, ...optionI]);
+    expect(questions.filter((question) => matchesCourseRoute(question.syllabusRoute, "ca")).map((question) => question.primaryTopic)).toEqual([...partA, ...optionII]);
+  });
+
+  it("shows Financial Statements · Computerised Accounting · All in one row, with each route's chapters only", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ expiresIn: 600, assets: [] }), { status: 200, headers: { "content-type": "application/json" } })));
+    window.history.replaceState({}, "", "/banks/cbse-12-accountancy");
+    render(<QuestionExplorer questions={questions} bankSlug="cbse-12-accountancy" access={fullAccess} hydrateFromLocation />);
+    const routes = screen.getByRole("radiogroup", { name: "Part B option" });
+    expect(routes.className).toBe("course-route-picker is-segmented");
+    expect(within(routes).getAllByRole("radio").map((radio) => (radio as HTMLInputElement).value)).toEqual(["afs", "ca", "all"]);
+    await waitFor(() => expect(within(routes).getByRole("radio", { name: /^financial statements/i })).toBeChecked());
+    const topics = () => screen.getAllByRole("checkbox", { name: /^Topics: / }).map((box) => (box.getAttribute("aria-label") ?? box.closest("label")!.textContent!).replace(/^Topics: /, ""));
+    expect(topics()).toEqual([...partA, ...optionI]);
+    fireEvent.click(within(routes).getByRole("radio", { name: /^computerised accounting/i }));
+    await waitFor(() => expect(topics()).toEqual([...partA, ...optionII]));
+    fireEvent.click(within(routes).getByRole("radio", { name: /^all/i }));
+    await waitFor(() => expect(topics()).toHaveLength(14));
+    expect(window.localStorage.getItem("ppp-route:cbse-12-accountancy")).toBe("all");
   });
 });

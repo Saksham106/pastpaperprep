@@ -1,12 +1,12 @@
 begin;
 
--- Register CBSE Class 12 Economics (wave 2) on the same terms as the six CBSE banks: sold as a single bank, included in
--- custom bundles (Build Your Plan), All Access (bundle_all) and Lifetime; no pair bundle product.
---   product: bank_cbse_12_economics    slug: cbse-12-economics
--- No Stripe object is created and no Stripe price id is embedded: its catalog rows are copied from the already-approved
+-- Register CBSE Class 12 Economics and Accountancy (wave 2) on the same terms as the six CBSE banks: each sold as a
+-- single bank, included in custom bundles (Build Your Plan), All Access (bundle_all) and Lifetime; no pair bundle product.
+--   products: bank_cbse_12_economics, bank_cbse_12_accountancy    slugs: cbse-12-economics, cbse-12-accountancy
+-- No Stripe object is created and no Stripe price id is embedded: their catalog rows are copied from the already-approved
 -- generic bank_igcse rows. Every object below is copied from its LATEST definition,
 -- 20261128010000_cbse_banks_release.sql (no later migration redefines any; 20261128100000 adds only the reminders
--- table and its functions), with the new product and slug added after CBSE Class 12 Biology in every list. Every
+-- table and its functions), with the new products and slugs added after CBSE Class 12 Biology in every list. Every
 -- earlier product and slug is carried forward.
 --
 -- NOT APPLIED. Applying this to the production project needs fresh owner approval. Apply it after
@@ -18,13 +18,14 @@ alter table public.products add constraint products_known_id check (id in (
   'bank_ib_chemistry_hl', 'bank_ib_chemistry_sl', 'bank_ib_physics_hl', 'bank_ib_physics_sl',
   'bank_ib_biology_hl', 'bank_ib_biology_sl', 'bank_ib_economics_hl', 'bank_ib_economics_sl',
   'bank_igcse_biology_0610', 'bank_igcse_economics_0455', 'bank_igcse_chemistry_0620',
-  'bank_igcse_physics_0625', 'bank_igcse_coordinated_sciences_0654', 'bank_igcse_computer_science_0478', 'bank_ib_computer_science_hl', 'bank_ib_computer_science_sl', 'bank_a_level_maths_9709', 'bank_a_level_physics_9702','bank_a_level_chemistry_9701','bank_a_level_biology_9700','bank_a_level_economics_9708','bank_a_level_computer_science_9618','bank_a_level_further_maths_9231','bank_ib_business_management_hl','bank_ib_business_management_sl','bank_cbse_10_maths','bank_cbse_10_science','bank_cbse_12_physics','bank_cbse_12_chemistry','bank_cbse_12_maths','bank_cbse_12_biology', 'bank_cbse_12_economics',
+  'bank_igcse_physics_0625', 'bank_igcse_coordinated_sciences_0654', 'bank_igcse_computer_science_0478', 'bank_ib_computer_science_hl', 'bank_ib_computer_science_sl', 'bank_a_level_maths_9709', 'bank_a_level_physics_9702','bank_a_level_chemistry_9701','bank_a_level_biology_9700','bank_a_level_economics_9708','bank_a_level_computer_science_9618','bank_a_level_further_maths_9231','bank_ib_business_management_hl','bank_ib_business_management_sl','bank_cbse_10_maths','bank_cbse_10_science','bank_cbse_12_physics','bank_cbse_12_chemistry','bank_cbse_12_maths','bank_cbse_12_biology', 'bank_cbse_12_economics', 'bank_cbse_12_accountancy',
   'bundle_igcse', 'bundle_ib_aa', 'bundle_ib_ai', 'bundle_ib_chemistry', 'bundle_ib_physics',
   'bundle_ib_biology', 'bundle_ib_economics', 'bundle_all', 'bundle_custom', 'lifetime_all_access'
 ));
 
 insert into public.products (id, name, active) values
-  ('bank_cbse_12_economics', 'CBSE Class 12 Economics', true)
+  ('bank_cbse_12_economics', 'CBSE Class 12 Economics', true),
+  ('bank_cbse_12_accountancy', 'CBSE Class 12 Accountancy', true)
 on conflict (id) do update set name = excluded.name, active = excluded.active;
 
 create or replace function public.is_valid_custom_bank_ids(p_selected_bank_ids text[])
@@ -36,20 +37,20 @@ returns boolean language sql immutable set search_path = '' as $$
       'igcse','igcse-additional','ib-hl','ib-sl','ib-ai-hl','ib-ai-sl',
       'ib-chemistry-hl','ib-chemistry-sl','ib-physics-hl','ib-physics-sl',
       'ib-biology-hl','ib-biology-sl','ib-economics-hl','ib-economics-sl',
-      'igcse-biology-0610','igcse-economics-0455','igcse-chemistry-0620','igcse-physics-0625','igcse-coordinated-sciences-0654','igcse-computer-science-0478','ib-computer-science-hl','ib-computer-science-sl','a-level-maths-9709','a-level-physics-9702','a-level-chemistry-9701','a-level-biology-9700','a-level-economics-9708','a-level-computer-science-9618','a-level-further-maths-9231','ib-business-management-hl','ib-business-management-sl','cbse-10-maths','cbse-10-science','cbse-12-physics','cbse-12-chemistry','cbse-12-maths','cbse-12-biology', 'cbse-12-economics'));
+      'igcse-biology-0610','igcse-economics-0455','igcse-chemistry-0620','igcse-physics-0625','igcse-coordinated-sciences-0654','igcse-computer-science-0478','ib-computer-science-hl','ib-computer-science-sl','a-level-maths-9709','a-level-physics-9702','a-level-chemistry-9701','a-level-biology-9700','a-level-economics-9708','a-level-computer-science-9618','a-level-further-maths-9231','ib-business-management-hl','ib-business-management-sl','cbse-10-maths','cbse-10-science','cbse-12-physics','cbse-12-chemistry','cbse-12-maths','cbse-12-biology', 'cbse-12-economics', 'cbse-12-accountancy'));
 $$;
 alter table public.saved_questions drop constraint if exists saved_questions_bank;
 alter table public.saved_questions add constraint saved_questions_bank check (bank_slug in (
   'igcse','igcse-additional','ib-hl','ib-sl','ib-ai-hl','ib-ai-sl','ib-chemistry-hl','ib-chemistry-sl',
   'ib-physics-hl','ib-physics-sl','ib-biology-hl','ib-biology-sl','ib-economics-hl','ib-economics-sl',
-  'igcse-biology-0610','igcse-economics-0455','igcse-chemistry-0620','igcse-physics-0625','igcse-coordinated-sciences-0654','igcse-computer-science-0478','ib-computer-science-hl','ib-computer-science-sl','a-level-maths-9709','a-level-physics-9702','a-level-chemistry-9701','a-level-biology-9700','a-level-economics-9708','a-level-computer-science-9618','a-level-further-maths-9231','ib-business-management-hl','ib-business-management-sl','cbse-10-maths','cbse-10-science','cbse-12-physics','cbse-12-chemistry','cbse-12-maths','cbse-12-biology', 'cbse-12-economics'
+  'igcse-biology-0610','igcse-economics-0455','igcse-chemistry-0620','igcse-physics-0625','igcse-coordinated-sciences-0654','igcse-computer-science-0478','ib-computer-science-hl','ib-computer-science-sl','a-level-maths-9709','a-level-physics-9702','a-level-chemistry-9701','a-level-biology-9700','a-level-economics-9708','a-level-computer-science-9618','a-level-further-maths-9231','ib-business-management-hl','ib-business-management-sl','cbse-10-maths','cbse-10-science','cbse-12-physics','cbse-12-chemistry','cbse-12-maths','cbse-12-biology', 'cbse-12-economics', 'cbse-12-accountancy'
 ));
 
 alter table public.attempts drop constraint if exists attempts_bank;
 alter table public.attempts add constraint attempts_bank check (bank_slug in (
   'igcse','igcse-additional','ib-hl','ib-sl','ib-ai-hl','ib-ai-sl','ib-chemistry-hl','ib-chemistry-sl',
   'ib-physics-hl','ib-physics-sl','ib-biology-hl','ib-biology-sl','ib-economics-hl','ib-economics-sl',
-  'igcse-biology-0610','igcse-economics-0455','igcse-chemistry-0620','igcse-physics-0625','igcse-coordinated-sciences-0654','igcse-computer-science-0478','ib-computer-science-hl','ib-computer-science-sl','a-level-maths-9709','a-level-physics-9702','a-level-chemistry-9701','a-level-biology-9700','a-level-economics-9708','a-level-computer-science-9618','a-level-further-maths-9231','ib-business-management-hl','ib-business-management-sl','cbse-10-maths','cbse-10-science','cbse-12-physics','cbse-12-chemistry','cbse-12-maths','cbse-12-biology', 'cbse-12-economics'
+  'igcse-biology-0610','igcse-economics-0455','igcse-chemistry-0620','igcse-physics-0625','igcse-coordinated-sciences-0654','igcse-computer-science-0478','ib-computer-science-hl','ib-computer-science-sl','a-level-maths-9709','a-level-physics-9702','a-level-chemistry-9701','a-level-biology-9700','a-level-economics-9708','a-level-computer-science-9618','a-level-further-maths-9231','ib-business-management-hl','ib-business-management-sl','cbse-10-maths','cbse-10-science','cbse-12-physics','cbse-12-chemistry','cbse-12-maths','cbse-12-biology', 'cbse-12-economics', 'cbse-12-accountancy'
 ));
 
 alter table public.stripe_subscriptions drop constraint if exists stripe_subscriptions_product;
@@ -57,7 +58,7 @@ alter table public.stripe_subscriptions add constraint stripe_subscriptions_prod
   'bank_igcse','bank_igcse_additional','bank_ib_hl','bank_ib_sl','bank_ib_ai_hl','bank_ib_ai_sl',
   'bank_ib_chemistry_hl','bank_ib_chemistry_sl','bank_ib_physics_hl','bank_ib_physics_sl',
   'bank_ib_biology_hl','bank_ib_biology_sl','bank_ib_economics_hl','bank_ib_economics_sl',
-  'bank_igcse_biology_0610','bank_igcse_economics_0455','bank_igcse_chemistry_0620','bank_igcse_physics_0625', 'bank_igcse_coordinated_sciences_0654', 'bank_igcse_computer_science_0478', 'bank_ib_computer_science_hl', 'bank_ib_computer_science_sl', 'bank_a_level_maths_9709', 'bank_a_level_physics_9702','bank_a_level_chemistry_9701','bank_a_level_biology_9700','bank_a_level_economics_9708','bank_a_level_computer_science_9618','bank_a_level_further_maths_9231','bank_ib_business_management_hl','bank_ib_business_management_sl','bank_cbse_10_maths','bank_cbse_10_science','bank_cbse_12_physics','bank_cbse_12_chemistry','bank_cbse_12_maths','bank_cbse_12_biology', 'bank_cbse_12_economics','bundle_igcse','bundle_ib_aa','bundle_ib_ai',
+  'bank_igcse_biology_0610','bank_igcse_economics_0455','bank_igcse_chemistry_0620','bank_igcse_physics_0625', 'bank_igcse_coordinated_sciences_0654', 'bank_igcse_computer_science_0478', 'bank_ib_computer_science_hl', 'bank_ib_computer_science_sl', 'bank_a_level_maths_9709', 'bank_a_level_physics_9702','bank_a_level_chemistry_9701','bank_a_level_biology_9700','bank_a_level_economics_9708','bank_a_level_computer_science_9618','bank_a_level_further_maths_9231','bank_ib_business_management_hl','bank_ib_business_management_sl','bank_cbse_10_maths','bank_cbse_10_science','bank_cbse_12_physics','bank_cbse_12_chemistry','bank_cbse_12_maths','bank_cbse_12_biology', 'bank_cbse_12_economics', 'bank_cbse_12_accountancy','bundle_igcse','bundle_ib_aa','bundle_ib_ai',
   'bundle_ib_chemistry','bundle_ib_physics','bundle_ib_biology','bundle_ib_economics','bundle_all','bundle_custom'
 ));
 
@@ -66,14 +67,14 @@ alter table public.stripe_price_catalog add constraint stripe_price_catalog_prod
   'bank_igcse','bank_igcse_additional','bank_ib_hl','bank_ib_sl','bank_ib_ai_hl','bank_ib_ai_sl',
   'bank_ib_chemistry_hl','bank_ib_chemistry_sl','bank_ib_physics_hl','bank_ib_physics_sl',
   'bank_ib_biology_hl','bank_ib_biology_sl','bank_ib_economics_hl','bank_ib_economics_sl',
-  'bank_igcse_biology_0610','bank_igcse_economics_0455','bank_igcse_chemistry_0620','bank_igcse_physics_0625', 'bank_igcse_coordinated_sciences_0654', 'bank_igcse_computer_science_0478', 'bank_ib_computer_science_hl', 'bank_ib_computer_science_sl', 'bank_a_level_maths_9709', 'bank_a_level_physics_9702','bank_a_level_chemistry_9701','bank_a_level_biology_9700','bank_a_level_economics_9708','bank_a_level_computer_science_9618','bank_a_level_further_maths_9231','bank_ib_business_management_hl','bank_ib_business_management_sl','bank_cbse_10_maths','bank_cbse_10_science','bank_cbse_12_physics','bank_cbse_12_chemistry','bank_cbse_12_maths','bank_cbse_12_biology', 'bank_cbse_12_economics','bundle_igcse','bundle_ib_aa','bundle_ib_ai',
+  'bank_igcse_biology_0610','bank_igcse_economics_0455','bank_igcse_chemistry_0620','bank_igcse_physics_0625', 'bank_igcse_coordinated_sciences_0654', 'bank_igcse_computer_science_0478', 'bank_ib_computer_science_hl', 'bank_ib_computer_science_sl', 'bank_a_level_maths_9709', 'bank_a_level_physics_9702','bank_a_level_chemistry_9701','bank_a_level_biology_9700','bank_a_level_economics_9708','bank_a_level_computer_science_9618','bank_a_level_further_maths_9231','bank_ib_business_management_hl','bank_ib_business_management_sl','bank_cbse_10_maths','bank_cbse_10_science','bank_cbse_12_physics','bank_cbse_12_chemistry','bank_cbse_12_maths','bank_cbse_12_biology', 'bank_cbse_12_economics', 'bank_cbse_12_accountancy','bundle_igcse','bundle_ib_aa','bundle_ib_ai',
   'bundle_ib_chemistry','bundle_ib_physics','bundle_ib_biology','bundle_ib_economics','bundle_all','bundle_custom'
 ));
 
 insert into public.stripe_price_catalog (price_id, product_id, billing_interval, grandfathered, active)
 select source.price_id, target.product_id, source.billing_interval, source.grandfathered, source.active
 from public.stripe_price_catalog source
-cross join (values ('bank_cbse_12_economics')) as target(product_id)
+cross join (values ('bank_cbse_12_economics'), ('bank_cbse_12_accountancy')) as target(product_id)
 where source.product_id = 'bank_igcse'
 on conflict (price_id, product_id, billing_interval) do update set
   grandfathered = excluded.grandfathered,
@@ -99,7 +100,7 @@ begin
   if p_user_id is null or p_intent_id is null or p_product_id is null or p_product_id not in (
     'bank_igcse', 'bank_igcse_additional', 'bank_igcse_biology_0610',
     'bank_igcse_economics_0455', 'bank_igcse_chemistry_0620',
-    'bank_igcse_physics_0625', 'bank_igcse_coordinated_sciences_0654', 'bank_igcse_computer_science_0478', 'bank_ib_computer_science_hl', 'bank_ib_computer_science_sl', 'bank_a_level_maths_9709', 'bank_a_level_physics_9702','bank_a_level_chemistry_9701','bank_a_level_biology_9700','bank_a_level_economics_9708','bank_a_level_computer_science_9618','bank_a_level_further_maths_9231','bank_ib_business_management_hl','bank_ib_business_management_sl','bank_cbse_10_maths','bank_cbse_10_science','bank_cbse_12_physics','bank_cbse_12_chemistry','bank_cbse_12_maths','bank_cbse_12_biology', 'bank_cbse_12_economics',
+    'bank_igcse_physics_0625', 'bank_igcse_coordinated_sciences_0654', 'bank_igcse_computer_science_0478', 'bank_ib_computer_science_hl', 'bank_ib_computer_science_sl', 'bank_a_level_maths_9709', 'bank_a_level_physics_9702','bank_a_level_chemistry_9701','bank_a_level_biology_9700','bank_a_level_economics_9708','bank_a_level_computer_science_9618','bank_a_level_further_maths_9231','bank_ib_business_management_hl','bank_ib_business_management_sl','bank_cbse_10_maths','bank_cbse_10_science','bank_cbse_12_physics','bank_cbse_12_chemistry','bank_cbse_12_maths','bank_cbse_12_biology', 'bank_cbse_12_economics', 'bank_cbse_12_accountancy',
     'bank_ib_hl', 'bank_ib_sl', 'bank_ib_ai_hl', 'bank_ib_ai_sl',
     'bank_ib_chemistry_hl', 'bank_ib_chemistry_sl',
     'bank_ib_physics_hl', 'bank_ib_physics_sl',
@@ -155,7 +156,7 @@ begin
     and e.product_id in ('bank_igcse', 'bank_igcse_additional', 'bank_ib_hl', 'bank_ib_sl', 'bank_ib_ai_hl', 'bank_ib_ai_sl',
       'bank_ib_chemistry_hl', 'bank_ib_chemistry_sl', 'bank_ib_physics_hl', 'bank_ib_physics_sl', 'bank_ib_biology_hl', 'bank_ib_biology_sl',
       'bank_ib_economics_hl', 'bank_ib_economics_sl', 'bank_igcse_biology_0610', 'bank_igcse_economics_0455', 'bank_igcse_chemistry_0620',
-      'bank_igcse_physics_0625', 'bank_igcse_coordinated_sciences_0654', 'bank_igcse_computer_science_0478', 'bank_ib_computer_science_hl', 'bank_ib_computer_science_sl', 'bank_a_level_maths_9709', 'bank_a_level_physics_9702','bank_a_level_chemistry_9701','bank_a_level_biology_9700','bank_a_level_economics_9708','bank_a_level_computer_science_9618','bank_a_level_further_maths_9231','bank_ib_business_management_hl','bank_ib_business_management_sl','bank_cbse_10_maths','bank_cbse_10_science','bank_cbse_12_physics','bank_cbse_12_chemistry','bank_cbse_12_maths','bank_cbse_12_biology', 'bank_cbse_12_economics', 'bundle_igcse', 'bundle_ib_aa', 'bundle_ib_ai',
+      'bank_igcse_physics_0625', 'bank_igcse_coordinated_sciences_0654', 'bank_igcse_computer_science_0478', 'bank_ib_computer_science_hl', 'bank_ib_computer_science_sl', 'bank_a_level_maths_9709', 'bank_a_level_physics_9702','bank_a_level_chemistry_9701','bank_a_level_biology_9700','bank_a_level_economics_9708','bank_a_level_computer_science_9618','bank_a_level_further_maths_9231','bank_ib_business_management_hl','bank_ib_business_management_sl','bank_cbse_10_maths','bank_cbse_10_science','bank_cbse_12_physics','bank_cbse_12_chemistry','bank_cbse_12_maths','bank_cbse_12_biology', 'bank_cbse_12_economics', 'bank_cbse_12_accountancy', 'bundle_igcse', 'bundle_ib_aa', 'bundle_ib_ai',
       'bundle_ib_chemistry', 'bundle_ib_physics', 'bundle_ib_biology', 'bundle_ib_economics', 'bundle_all', 'bundle_custom', 'lifetime_all_access')
     and e.status in ('active', 'trialing') and e.starts_at <= now() and (e.expires_at is null or e.expires_at > now())) into has_current_access;
   if has_current_access then return false; end if;
@@ -202,7 +203,7 @@ begin
       'bank_igcse', 'bank_igcse_additional', 'bank_ib_hl', 'bank_ib_sl', 'bank_ib_ai_hl', 'bank_ib_ai_sl',
       'bank_ib_chemistry_hl', 'bank_ib_chemistry_sl', 'bank_ib_physics_hl', 'bank_ib_physics_sl',
       'bank_ib_biology_hl', 'bank_ib_biology_sl', 'bank_ib_economics_hl', 'bank_ib_economics_sl',
-      'bank_igcse_biology_0610', 'bank_igcse_economics_0455', 'bank_igcse_chemistry_0620', 'bank_igcse_physics_0625', 'bank_igcse_coordinated_sciences_0654', 'bank_igcse_computer_science_0478', 'bank_ib_computer_science_hl', 'bank_ib_computer_science_sl', 'bank_a_level_maths_9709', 'bank_a_level_physics_9702','bank_a_level_chemistry_9701','bank_a_level_biology_9700','bank_a_level_economics_9708','bank_a_level_computer_science_9618','bank_a_level_further_maths_9231','bank_ib_business_management_hl','bank_ib_business_management_sl','bank_cbse_10_maths','bank_cbse_10_science','bank_cbse_12_physics','bank_cbse_12_chemistry','bank_cbse_12_maths','bank_cbse_12_biology', 'bank_cbse_12_economics', 'bundle_igcse', 'bundle_ib_aa', 'bundle_ib_ai',
+      'bank_igcse_biology_0610', 'bank_igcse_economics_0455', 'bank_igcse_chemistry_0620', 'bank_igcse_physics_0625', 'bank_igcse_coordinated_sciences_0654', 'bank_igcse_computer_science_0478', 'bank_ib_computer_science_hl', 'bank_ib_computer_science_sl', 'bank_a_level_maths_9709', 'bank_a_level_physics_9702','bank_a_level_chemistry_9701','bank_a_level_biology_9700','bank_a_level_economics_9708','bank_a_level_computer_science_9618','bank_a_level_further_maths_9231','bank_ib_business_management_hl','bank_ib_business_management_sl','bank_cbse_10_maths','bank_cbse_10_science','bank_cbse_12_physics','bank_cbse_12_chemistry','bank_cbse_12_maths','bank_cbse_12_biology', 'bank_cbse_12_economics', 'bank_cbse_12_accountancy', 'bundle_igcse', 'bundle_ib_aa', 'bundle_ib_ai',
       'bundle_ib_chemistry', 'bundle_ib_physics', 'bundle_ib_biology', 'bundle_ib_economics', 'bundle_all', 'bundle_custom'
     )
     or p_status not in ('active', 'trialing', 'revoked')

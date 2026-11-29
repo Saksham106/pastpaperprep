@@ -3,9 +3,9 @@ import { BANK_CATALOG, getCatalogBank, getCatalogBanksForDisplay, isCatalogBankB
 
 describe("canonical bank catalog", () => {
   it("contains every known bank once with stable identity and routes", () => {
-    // 38 with CBSE Class 12 Economics (wave 2, held).
-    expect(BANK_CATALOG).toHaveLength(38);
-    expect(new Set(BANK_CATALOG.map((bank) => bank.slug)).size).toBe(38);
+    // 39 with CBSE Class 12 Economics and Accountancy (wave 2, held).
+    expect(BANK_CATALOG).toHaveLength(39);
+    expect(new Set(BANK_CATALOG.map((bank) => bank.slug)).size).toBe(39);
     for (const bank of BANK_CATALOG) {
       expect(bank.subject).toBeTruthy();
       expect(bank.title).not.toMatch(/^Cambridge IGCSE |^International Baccalaureate /);

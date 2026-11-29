@@ -8,7 +8,7 @@
  */
 export const CBSE_10_MATHS = "cbse-10-maths" as const;
 
-export const CBSE_BANKS = ["cbse-10-maths", "cbse-10-science", "cbse-12-physics", "cbse-12-chemistry", "cbse-12-maths", "cbse-12-biology", "cbse-12-economics"] as const;
+export const CBSE_BANKS = ["cbse-10-maths", "cbse-10-science", "cbse-12-physics", "cbse-12-chemistry", "cbse-12-maths", "cbse-12-biology", "cbse-12-economics", "cbse-12-accountancy"] as const;
 
 export type Cbse10MathsLevel = { paper: 1 | 2; route: "standard" | "basic"; label: string; code: string };
 
@@ -76,6 +76,13 @@ export const CBSE_TOPICS: Readonly<Record<(typeof CBSE_BANKS)[number], readonly 
     { unit: "Biotechnology and its Applications", chapters: ["Biotechnology - Principles and Processes", "Biotechnology and its Applications"] },
     { unit: "Ecology and Environment", chapters: ["Organisms and Populations", "Ecosystem", "Biodiversity and its Conservation"] },
   ],
+  // Accountancy (055): Part A for everyone, then one Part B option, each its own route paper (cbse-12-accountancy-topic-practice
+  // handoff, 2026-11-29).
+  "cbse-12-accountancy": [
+    { unit: "Part A: Partnership and Company Accounts", chapters: ["Accounting for Partnership: Basic Concepts", "Reconstitution of a Partnership Firm – Admission of a Partner", "Reconstitution of a Partnership Firm – Retirement/Death of a Partner", "Dissolution of Partnership Firm", "Accounting for Share Capital", "Issue and Redemption of Debentures"] },
+    { unit: "Part B Option I: Analysis of Financial Statements", chapters: ["Financial Statements of a Company", "Analysis of Financial Statements", "Accounting Ratios", "Cash Flow Statement"] },
+    { unit: "Part B Option II: Computerised Accounting", chapters: ["Overview of Computerised Accounting System", "Spreadsheet", "Use of Spreadsheet in Business Applications", "Graphs and Charts for Business Data"] },
+  ],
   // Economics (030): Part A Macroeconomics and Part B Indian Economic Development, both compulsory, printed as the
   // paper's Sections A and B (cbse-12-economics-topic-practice handoff, 2026-11-28).
   "cbse-12-economics": [
@@ -103,6 +110,17 @@ export const CBSE_10_SCIENCE_GROUPS = (["Biology", "Chemistry", "Physics"] as co
   label: group,
   chapters: CBSE_TOPICS["cbse-10-science"].filter((unit) => unit.unit === group).flatMap((unit) => unit.chapters),
 }));
+
+/**
+ * Class 12 Accountancy: every set is printed as two route papers, Part A plus Part B Option I (Analysis of Financial
+ * Statements) or Option II (Computerised Accounting); a student sits one. `paper` names the route (1 / 2); a Part A
+ * question, printed in both, is one canonical row on paper 1 marked `syllabusRoute: "both"`.
+ */
+export const CBSE_12_ACCOUNTANCY = "cbse-12-accountancy" as const;
+export const CBSE_12_ACCOUNTANCY_ROUTES = [
+  { paper: 1, route: "afs", label: "Financial Statements", detail: "Part A + Option I" },
+  { paper: 2, route: "ca", label: "Computerised Accounting", detail: "Part A + Option II" },
+] as const;
 
 /**
  * Class 12 Economics is one paper in two compulsory parts, Macroeconomics (Section A) and Indian Economic Development

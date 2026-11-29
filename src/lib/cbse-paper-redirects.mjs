@@ -12,6 +12,7 @@ export const CBSE_PAPER_PAGE_REDIRECTS = Object.freeze({
   "cbse-12-maths": { "paper-1": "/banks/cbse-12-maths" },
   "cbse-12-biology": { "paper-1": "/banks/cbse-12-biology" },
   "cbse-12-economics": { "paper-1": "/banks/cbse-12-economics" },
+  "cbse-12-accountancy": { "paper-1": "/banks/cbse-12-accountancy?route=afs", "paper-2": "/banks/cbse-12-accountancy?route=ca" },
 });
 
 /** Redirect rules for next.config.ts: permanent, one per CBSE paper page. */
