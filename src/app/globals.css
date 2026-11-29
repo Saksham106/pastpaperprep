@@ -556,6 +556,9 @@ main { min-height: 72vh; }
 .course-route-options label:hover span { color: var(--cobalt-strong); }
 .course-route-options input:checked + span { color: var(--cobalt-strong); background: var(--cobalt-faint); border-color: color-mix(in srgb, var(--cobalt) 46%, var(--line)); box-shadow: 0 1px 4px color-mix(in srgb, var(--cobalt) 16%, transparent); }
 .course-route-options input:focus-visible + span { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+/* The level a page opens on (URL or memory) arrives after hydration: draw it in place, so the server-rendered default's
+   blue never fades out slowly (or stays) on an option that isn't active. Fades resume once the student switches. */
+.course-route-options:not([data-animate]) span { transition: none; }
 .search-field { min-height: 48px; display: flex; align-items: center; gap: 9px; padding: 0 12px; color: var(--muted); background: var(--paper); border: 1px solid var(--line-strong); border-radius: 7px; }
 .search-field input { min-width: 0; color: var(--ink); background: transparent; border: 0; outline: 0; }
 .search-field input::placeholder { color: var(--muted); }
