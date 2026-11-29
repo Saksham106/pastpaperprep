@@ -24,10 +24,11 @@ import { QualificationTabs } from "@/components/QualificationTabs";
 import { PricingBankFocus, secondSubjectOptions } from "@/components/PricingBankFocus";
 import { TestimonialGrid } from "@/components/Testimonial";
 import { PRICING_TESTIMONIALS } from "@/lib/testimonials";
-import { ANNUAL_SALE, ANNUAL_SALE_MAX_PERCENT, annualSaleLiveInBrowser, annualSaleTierForBankCount } from "@/lib/annual-sale";
+import { ANNUAL_SALE, ANNUAL_SALE_MAX_PERCENT, annualSaleLiveInBrowser, annualSaleTierForBankCount, formatSaleCents } from "@/lib/annual-sale";
 import { AnnualSaleHeadline, AnnualSalePrice } from "@/components/AnnualSalePrice";
 import { MobilePlanBar } from "@/components/MobilePlanBar";
-import { cardAnnualSaving } from "@/lib/annual-vs-monthly";
+import { cardAnnualPerMonth } from "@/lib/annual-vs-monthly";
+import { PriceFigure } from "@/components/PriceFigure";
 import { useAnnualSaleLive } from "@/components/useAnnualSaleLive";
 
 function bankSlugForProduct(productId: string): BankSlug | undefined {
@@ -239,14 +240,15 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
         </div>
         {saleAnnualCents !== null
           ? <AnnualSaleHeadline annualCents={saleAnnualCents} percentOff={salePercent} live={isBuilder} tagPercent={builderSaleFrom ? builderSalePercentRange : undefined} />
-          : <div className="plan-price"><strong aria-live={isBuilder ? "polite" : undefined}>{headlinePrice}</strong><span>/ month</span></div>}
+          : <div className="plan-price"><strong aria-live={isBuilder ? "polite" : undefined}><PriceFigure value={headlinePrice} /></strong><span>/ month</span></div>}
         {!hasPaidAccess && interval === "annual" ? saleShown
           ? <AnnualSalePrice annualCents={saleAnnualCents} percentOff={salePercent} from={builderSaleFrom} />
           : <p className="plan-billing-note">{billingNote}</p> : null}
         {!hasPaidAccess && interval === "monthly" && !lifetimeSelected ? (() => {
-          const saving = cardAnnualSaving(plan.mode, annualSaleLive, isBuilder && builderQuantity >= 2 ? builderQuantity : undefined);
-          return <button type="button" className="plan-annual-switch" onClick={() => { trackProductEvent("annual_switch_line_click", { plan: plan.mode, percent: saving.percent, annualSale: annualSaleLive }); chooseInterval("annual"); }}>
-            Save {saving.upTo ? "up to " : ""}<strong>{saving.percent}%</strong> with annual{annualSaleLive ? <span className="plan-annual-switch-sale"> · {ANNUAL_SALE.name}</span> : null}
+          // What this buyer would pay per month on annual: their own bank count once it's buyable.
+          const annual = cardAnnualPerMonth(plan.mode, annualSaleLive, isBuilder ? builderQuantity : undefined);
+          return <button type="button" className="plan-annual-switch" onClick={() => { trackProductEvent("annual_switch_line_click", { plan: plan.mode, perMonthCents: annual.cents, annualSale: annualSaleLive }); chooseInterval("annual"); }}>
+            Or {annual.from ? "from " : ""}<strong>{formatSaleCents(annual.cents)}/mo</strong> with annual{annualSaleLive ? <span className="plan-annual-switch-sale"> · {ANNUAL_SALE.name}</span> : null}
           </button>;
         })() : null}
         {hasPaidAccess && !canAdd && plan.mode === "all" ? null : plan.mode === "all" ? (

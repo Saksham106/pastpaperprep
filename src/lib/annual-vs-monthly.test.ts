@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { annualSavingPercentFor, cardAnnualSaving, firstYearAnnualCents, perMonthCents } from "@/lib/annual-vs-monthly";
+import { cardAnnualPerMonth, firstYearAnnualCents, perMonthCents } from "@/lib/annual-vs-monthly";
 
 describe("annual vs monthly", () => {
   it("prices the first annual year at list, or at the sale tier while the sale is live", () => {
@@ -17,19 +17,15 @@ describe("annual vs monthly", () => {
     expect(perMonthCents("annual", 6, true)).toBe(1080);
   });
 
-  it("rounds the saving down", () => {
-    expect(annualSavingPercentFor(1, false)).toBe(33);
-    expect(annualSavingPercentFor(1, true)).toBe(50);
-    expect(annualSavingPercentFor(6, false)).toBe(28);
-    expect(annualSavingPercentFor(6, true)).toBe(56);
-  });
-
-  it("shows each card's best saving, or the exact one once the bank count is known", () => {
-    expect(cardAnnualSaving("single", false)).toEqual({ percent: 33, upTo: false });
-    expect(cardAnnualSaving("builder", false)).toEqual({ percent: 30, upTo: true });
-    expect(cardAnnualSaving("builder", true)).toEqual({ percent: 53, upTo: true });
-    expect(cardAnnualSaving("builder", true, 2)).toEqual({ percent: 51, upTo: false });
-    expect(cardAnnualSaving("builder", true, 1)).toEqual({ percent: 53, upTo: true });
-    expect(cardAnnualSaving("all", true)).toEqual({ percent: 56, upTo: false });
+  it("offers each Monthly card its own annual per-month price", () => {
+    expect(cardAnnualPerMonth("single", true)).toEqual({ cents: 300, from: false });
+    expect(cardAnnualPerMonth("single", false)).toEqual({ cents: 400, from: false });
+    expect(cardAnnualPerMonth("builder", true)).toEqual({ cents: 490, from: true });
+    expect(cardAnnualPerMonth("builder", true, 1)).toEqual({ cents: 490, from: true });
+    expect(cardAnnualPerMonth("builder", true, 3)).toEqual({ cents: 700, from: false });
+    expect(cardAnnualPerMonth("builder", true, 4)).toEqual({ cents: 845, from: false });
+    expect(cardAnnualPerMonth("builder", true, 7)).toEqual({ cents: 1080, from: false });
+    expect(cardAnnualPerMonth("all", true)).toEqual({ cents: 1080, from: false });
+    expect(cardAnnualPerMonth("all", false)).toEqual({ cents: 1800, from: false });
   });
 });

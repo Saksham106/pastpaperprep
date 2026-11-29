@@ -5,6 +5,7 @@ import { formatSaleCents } from "@/lib/annual-sale";
 import { perMonthCents } from "@/lib/annual-vs-monthly";
 import type { BillingInterval } from "@/lib/pricing-model";
 import { trackProductEvent } from "@/lib/product-analytics";
+import { PriceFigure } from "@/components/PriceFigure";
 
 export type MobilePlanBarPlan = { mode: "single" | "builder"; bankCount: number; bankName?: string };
 
@@ -42,7 +43,7 @@ export function MobilePlanBar({ plan, interval, saleLive }: { plan: MobilePlanBa
 
   return (
     <div className="mobile-plan-bar" hidden={cardCtaVisible} aria-label="Your plan">
-      <p><span>{label}</span><strong>{price}<small>/mo</small></strong></p>
+      <p><span>{label}</span><strong><PriceFigure value={price} /><small>/mo</small></strong></p>
       <button type="button" className="button primary" onClick={continueToCheckout}>Continue</button>
     </div>
   );

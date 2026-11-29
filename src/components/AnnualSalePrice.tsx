@@ -1,5 +1,6 @@
 import { annualSaleCents, formatSaleCents } from "@/lib/annual-sale";
 import { formatPrice } from "@/lib/pricing-model";
+import { PriceFigure } from "@/components/PriceFigure";
 
 /** First-year sale price for an annual charge: per-month headline, yearly charge and renewal. */
 export function annualSaleQuote(annualCents: number, percentOff: number) {
@@ -19,7 +20,7 @@ export function AnnualSaleHeadline({ annualCents, percentOff, live, tagPercent }
     <p className="plan-sale-tag">{tagPercent ?? percentOff}% off</p>
     <div className="plan-price plan-price-sale">
       <s className="plan-price-was" aria-label={`was ${quote.wasPerMonth}`}>{quote.wasPerMonth}</s>
-      <strong aria-live={live ? "polite" : undefined}>{quote.perMonth}</strong><span>/ month</span>
+      <strong aria-live={live ? "polite" : undefined}><PriceFigure value={quote.perMonth} /></strong><span>/ month</span>
     </div>
   </>;
 }

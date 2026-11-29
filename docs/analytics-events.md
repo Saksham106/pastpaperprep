@@ -70,7 +70,7 @@ Page-speed data (Web Vitals: LCP, INP, CLS, FCP, TTFB) comes from the anonymous 
 | `billing_interval_change` | pricing | `interval` |
 | `bank_selection_change` | pricing builder | selection size |
 | `pick_prompt_click` | pricing plan card, "Pick a bank" / "Pick 2+ banks" pressed before enough banks are picked (opens the bank list) | `mode`, `bankCount` |
-| `annual_switch_line_click` | pricing, Monthly selected: "Save N% with annual" pressed (switches the page to Annual) | `plan`, `percent`, `annualSale` |
+| `annual_switch_line_click` | pricing, Monthly selected: "Or $X/mo with annual" pressed (switches the page to Annual) | `plan`, `perMonthCents`, `annualSale` |
 | `mobile_plan_bar_click` | pricing on phones: the bottom bar's Continue (presses that card's checkout button) | `plan`, `bankCount`, `interval` |
 | `upgrade_nudge_click` | pricing "add a bank" nudge (One Bank hands its bank to the builder; the builder opens its list) | `interval`, `from`, `to`, `annualSale` |
 | `checkout_start` / `checkout_auth_required` / `checkout_redirect` / `checkout_error` | checkout buttons | `interval`, `productId` |

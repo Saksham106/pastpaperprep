@@ -110,14 +110,16 @@ describe("annual sale on the pricing page", () => {
     expect(card("All Access").querySelector(".plan-billing-note")?.textContent).toBe("Billed $216 once a year. Save 28%");
   });
 
-  it("on Monthly, tells each card how much annual saves with the sale, and switches to Annual when pressed", () => {
+  it("on Monthly, offers each card its own annual per-month price with the sale, and switches to Annual when pressed", () => {
     render(<PricingContent authenticated={false} hasPaidAccess={false} initialInterval="monthly" />);
     const line = (name: string) => text(card(name), ".plan-annual-switch");
-    expect(line("One Bank")).toBe("Save 50% with annual · Black Friday");
-    expect(line("Build Your Plan")).toBe("Save up to 53% with annual · Black Friday");
-    expect(line("All Access")).toBe("Save 56% with annual · Black Friday");
+    expect(line("One Bank")).toBe("Or $3/mo with annual · Black Friday");
+    expect(line("Build Your Plan")).toBe("Or from $4.90/mo with annual · Black Friday");
+    expect(line("All Access")).toBe("Or $10.80/mo with annual · Black Friday");
     within(card("Build Your Plan")).getAllByRole("checkbox").slice(0, 2).forEach((checkbox) => fireEvent.click(checkbox));
-    expect(line("Build Your Plan")).toBe("Save 51% with annual · Black Friday");
+    expect(line("Build Your Plan")).toBe("Or $4.90/mo with annual · Black Friday");
+    within(card("Build Your Plan")).getAllByRole("checkbox").slice(2, 4).forEach((checkbox) => fireEvent.click(checkbox));
+    expect(line("Build Your Plan")).toBe("Or $8.45/mo with annual · Black Friday");
 
     fireEvent.click(card("One Bank").querySelector(".plan-annual-switch") as HTMLButtonElement);
     expect(screen.getByRole("button", { name: /^Annual/ })).toHaveAttribute("aria-pressed", "true");
@@ -137,12 +139,12 @@ describe("annual sale on the pricing page", () => {
 });
 
 describe("upgrade nudge without a sale", () => {
-  it("on Monthly, tells each card how much annual saves at list prices", () => {
+  it("on Monthly, offers each card its annual per-month price at list prices", () => {
     render(<PricingContent authenticated={false} hasPaidAccess={false} initialInterval="monthly" />);
     const line = (name: string) => text(card(name), ".plan-annual-switch");
-    expect(line("One Bank")).toBe("Save 33% with annual");
-    expect(line("Build Your Plan")).toBe("Save up to 30% with annual");
-    expect(line("All Access")).toBe("Save 28% with annual");
+    expect(line("One Bank")).toBe("Or $4/mo with annual");
+    expect(line("Build Your Plan")).toBe("Or from $7/mo with annual");
+    expect(line("All Access")).toBe("Or $18/mo with annual");
   });
 
   it("prices one more bank per month on monthly and annual plans, without a ladder", () => {
