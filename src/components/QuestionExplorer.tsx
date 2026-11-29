@@ -340,6 +340,9 @@ access: ExplorerAccess;
   const topicPage = Boolean(routePreset?.topic);
   const [partialTopics, setPartialTopics] = useState(Boolean(initialState.partialTopics));
   const [courseRoute, setCourseRoute] = useState<CourseRouteSelection>(initialState.courseRoute);
+  // The route highlight glides only after the student changes route; the route a page opens on (URL, memory) is drawn
+  // in place, so it never slides in on load (or sticks mid-slide where animations are throttled).
+  const [routeAnimated, setRouteAnimated] = useState(false);
   const [showAllSubtopics, setShowAllSubtopics] = useState(false);
   const [showMoreFilters, setShowMoreFilters] = useState(() => (
     SECONDARY_FILTER_KEYS.some((key) => Boolean(initialState.filters[key]?.length))
@@ -1242,6 +1245,7 @@ access: ExplorerAccess;
   // `remember: false` looks at the other tier once (the free-years fallback) without changing the student's saved tier.
   const changeCourseRoute = (value: CourseRouteSelection, { remember = true }: { remember?: boolean } = {}) => {
     setCourseRoute(value);
+    setRouteAnimated(true);
     if (remember) rememberRoute(bank, value);
     // Route is the broad course-level scope. Paper/component filters stay optional
     // refinements, so discard stale refinements rather than mirroring hidden checkbox state.
@@ -1538,9 +1542,11 @@ access: ExplorerAccess;
           <MagnifyingGlass aria-hidden="true" />
           <input value={search} onChange={(event) => { setListInteracted(true); setSearch(event.target.value); setVisible(EXPLORER_PAGE_SIZE); }} placeholder="Search questions, topics, or methods" aria-label="Search questions" />
         </label>
-        {routeConfig && <fieldset className={`course-route-picker${routeConfig.options.length > 2 ? " is-paper-tabs" : " is-tier-picker"}${routeConfig.options.length > 3 ? " is-wrapping-tabs" : ""}`} role="radiogroup" aria-label={routeConfig.name}>
+        {/* The layout follows the buttons shown, All included: two (Core | Extended) is the tier picker, three
+            (All | Standard | Basic) the three-part segmented control, more the paper tabs. */}
+        {routeConfig && <fieldset className={`course-route-picker${routeConfig.options.length > 2 ? " is-paper-tabs" : routeConfig.options.length + (routeConfig.showAll ? 1 : 0) === 2 ? " is-tier-picker" : " is-segmented"}${routeConfig.options.length > 3 ? " is-wrapping-tabs" : ""}`} role="radiogroup" aria-label={routeConfig.name}>
           <legend className="sr-only">{routeConfig.name}</legend>
-          <div className="course-route-options">
+          <div className="course-route-options" data-animate={routeAnimated ? "" : undefined}>
             {([
               // Core/Extended has no "All": students sit one tier.
               ...(routeConfig.showAll ? [["all", routeConfig.allLabel, routeConfig.allDetail]] : []),

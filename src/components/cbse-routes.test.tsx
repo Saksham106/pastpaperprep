@@ -85,11 +85,19 @@ describe("CBSE Class 10 Maths explorer: switching level resets an incompatible s
     window.history.replaceState({}, "", `/banks/cbse-10-maths?route=standard&zone=${encodeURIComponent("30/1/1")}`);
     render(<QuestionExplorer questions={questions} bankSlug="cbse-10-maths" access={fullAccess} hydrateFromLocation />);
     const level = screen.getByRole("radiogroup", { name: "Level" });
+    // All | Standard | Basic: one three-part row (the layout and its sliding highlight follow the three buttons), not
+    // the two-button Core | Extended picker, which wrapped them into a 2x2 grid with the highlight on the wrong cell.
+    expect(level.className).toBe("course-route-picker is-segmented");
+    expect(within(level).getAllByRole("radio").map((radio) => (radio as HTMLInputElement).value)).toEqual(["all", "standard", "basic"]);
     await waitFor(() => expect(within(level).getByRole("radio", { name: /^standard/i })).toBeChecked());
     const inStandardSet = filterQuestions(questions.filter((question) => matchesCourseRoute(question.syllabusRoute, "standard")), { zones: ["30/1/1"] }).length;
     expect(screen.getByText(`${inStandardSet} questions`)).toBeInTheDocument();
 
+    // The opening level is drawn in place; the highlight glides only once the student switches.
+    const options = level.querySelector(".course-route-options")!;
+    expect(options.hasAttribute("data-animate")).toBe(false);
     fireEvent.click(within(level).getByRole("radio", { name: /^basic/i }));
+    expect(options.hasAttribute("data-animate")).toBe(true);
     await waitFor(() => expect(new URLSearchParams(window.location.search).get("route")).toBe("basic"));
     await waitFor(() => expect(new URLSearchParams(window.location.search).get("zone")).toBeNull());
     const basic = questions.filter((question) => matchesCourseRoute(question.syllabusRoute, "basic"));
@@ -126,6 +134,7 @@ describe("CBSE Class 10 Science tabs", () => {
     const questions = science.questions.filter((question) => question.year === 2023 && question.session === "Main");
     render(<QuestionExplorer questions={questions} bankSlug="cbse-10-science" access={fullAccess} hydrateFromLocation />);
     const tabs = screen.getByRole("radiogroup", { name: "Science" });
+    expect(tabs.className).toBe("course-route-picker is-paper-tabs");
     await waitFor(() => expect(within(tabs).getByRole("radio", { name: /^physics/i })).toBeChecked());
     const expected = questions.filter((question) => matchesCourseRoute(question.syllabusRoute, "physics"));
     expect(expected.length).toBeGreaterThan(0);
