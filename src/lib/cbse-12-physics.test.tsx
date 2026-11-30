@@ -28,9 +28,12 @@ import { getSubtopicGroups, getTopicOptions } from "@/lib/taxonomy-router";
 
 const ROOT = process.cwd();
 const slug = "cbse-12-physics";
-const CANDIDATE = "d2e3683c8e1d91a9d7c540c229d251754379406d3b25c64c304a2e0eabea6225";
+/** The candidate the crops were first uploaded for (it names the prefix). */
+const FIRST_CANDIDATE = "d2e3683c8e1d91a9d7c540c229d251754379406d3b25c64c304a2e0eabea6225";
+/** 94393dd (v2, toolkit main 9114194 with O22 scanned-scheme marks): 149 newly served 2026 questions, 362 crops added. */
+const CANDIDATE = "1c7d4f67cc692b2fb6daca2abcbafaa20d2d3d292b9f5986d3787a17484f2937";
 const PREFIX = "cbse-12-physics/releases/full1624-v1-d2e3683c8e1d";
-const DISPUTED = ["cbse12p-2023-c-1c3-q17", "cbse12p-2023-m-121-q5", "cbse12p-2023-m-122-q13", "cbse12p-2023-m-123-q15", "cbse12p-2024-c-1s1-q10", "cbse12p-2025-c-1s1-q11"];
+const DISPUTED = ["cbse12p-2023-c-1c3-q17", "cbse12p-2023-m-121-q5", "cbse12p-2023-m-122-q13", "cbse12p-2023-m-123-q15", "cbse12p-2024-c-1s1-q10", "cbse12p-2025-c-1s1-q11", "cbse12p-2026-m-152-q11"];
 type Row = Record<string, unknown> & { id: string; year: number; format: string; zone: string; answer?: string; keyNote?: string; excludedFromSelfMarking?: boolean; accessibleText: string; primaryTopic: string; secondaryTopics: string[]; questionImages: string[]; markschemeImages: string[] };
 const runtime = runtimeJson as unknown as { questionCount: number; paperCount: number; years: string; heldQuestionIds: string[]; excludedFromSelfMarkingIds: string[]; assetVerification: string; runtimeArtifact: { originalCandidateRuntimeSha256: string; sourceCommit: string; sourceRepository: string }; taxonomy: { sha256: string }; questions: Row[] };
 const manifest = manifestJson as unknown as { objectPrefix: string; originalCandidateRuntimeSha256: string; assets: { objectKey: string; size: number; contentType: string }[] };
@@ -41,7 +44,7 @@ const PREVIEW = { NODE_ENV: "development", PASTPAPERPREP_PREVIEW_PENDING_BANKS: 
 
 describe("CBSE Class 12 Physics: live in the private release lane", () => {
   it("is live under the shared release gate, with its real counts", () => {
-    expect(getCatalogBank(slug)).toMatchObject({ questionCount: 1624, paperCount: 74, years: "2023-2026", productId: "bank_cbse_12_physics" });
+    expect(getCatalogBank(slug)).toMatchObject({ questionCount: 1773, paperCount: 74, years: "2023-2026", productId: "bank_cbse_12_physics" });
     expect(HELD_BANKS).not.toContain(slug);
     expect("pendingStorage" in getCatalogBank(slug)!).toBe(false);
     expect(getCatalogBanksForDisplay(PRODUCTION).some((entry) => entry.slug === slug)).toBe(true);
@@ -60,15 +63,15 @@ describe("CBSE Class 12 Physics: live in the private release lane", () => {
 });
 
 describe("CBSE Class 12 Physics runtime", () => {
-  it("ships 1,624 questions with questions in 74 of the 75 sets, holding 405", () => {
-    expect(runtime.questionCount).toBe(1624);
+  it("ships 1,773 questions with questions in 74 of the 75 sets, holding 254", () => {
+    expect(runtime.questionCount).toBe(1773);
     expect(runtime.paperCount).toBe(74);
     expect(runtime.years).toBe("2023-2026");
-    expect(runtime.heldQuestionIds).toHaveLength(405);
+    expect(runtime.heldQuestionIds).toHaveLength(254);
     const served = new Set(runtime.questions.map((question) => question.id));
     expect(runtime.heldQuestionIds.some((id) => served.has(id))).toBe(false);
     expect(runtime.questions.every((question) => /^55\/[0-9A-Z]+\/\d$/.test(question.zone))).toBe(true);
-    expect(runtime.questions.filter((question) => question.format === "multiple_choice")).toHaveLength(707);
+    expect(runtime.questions.filter((question) => question.format === "multiple_choice")).toHaveLength(759);
   });
 
   it("is sealed to its pinned, content-derived candidate", () => {
@@ -76,7 +79,7 @@ describe("CBSE Class 12 Physics runtime", () => {
     expect(runtime.runtimeArtifact.originalCandidateRuntimeSha256).toBe(CANDIDATE);
     expect(blankedCandidateSha256(candidate)).toBe(CANDIDATE);
     expect(() => assertContentSealedCandidate(slug, candidate)).not.toThrow();
-    expect(runtime.runtimeArtifact).toMatchObject({ sourceRepository: "cbse-12-physics-topic-practice", sourceCommit: "b2537af" });
+    expect(runtime.runtimeArtifact).toMatchObject({ sourceRepository: "cbse-12-physics-topic-practice", sourceCommit: "94393dd" });
     expect(createHash("sha256").update(readFileSync(join(ROOT, "src/data/cbse-12-physics-taxonomy.json"))).digest("hex")).toBe(runtime.taxonomy.sha256);
   });
 
@@ -93,7 +96,7 @@ describe("CBSE Class 12 Physics runtime", () => {
 
   it("maps every alias set's question to its canonical question", () => {
     const block = (aliases as { banks: Record<string, Record<string, string>> }).banks[slug];
-    expect(Object.keys(block)).toHaveLength(720);
+    expect(Object.keys(block)).toHaveLength(807);
     const ids = new Set(runtime.questions.map((question) => question.id));
     for (const [alias, canonical] of Object.entries(block)) {
       expect(ids.has(canonical), alias).toBe(true);
@@ -110,7 +113,7 @@ describe("CBSE Class 12 Physics runtime", () => {
 describe("CBSE Class 12 Physics answers", () => {
   const answers = buildMcqAnswerMap(slug, runtime.questions);
 
-  it("serves the six disputed keys with CBSE's letter and the owner-approved note, never self-marked", () => {
+  it("serves the seven disputed keys with CBSE's letter and the owner-approved note, never self-marked", () => {
     for (const id of DISPUTED) {
       const question = row(id);
       expect(question.excludedFromSelfMarking).toBe(true);
@@ -125,16 +128,17 @@ describe("CBSE Class 12 Physics answers", () => {
     expect(screen.getByText(/The physics suggests \(C\): a proton and an alpha particle/)).toBeInTheDocument();
   });
 
-  it("serves the thirteen 'no option correct / full marks' items without a key, and the rest with CBSE's key", () => {
+  it("serves the fourteen 'no option correct / full marks' items without a key, and the rest with CBSE's key", () => {
     const notices = runtime.excludedFromSelfMarkingIds.filter((id) => !DISPUTED.includes(id));
-    expect(notices).toHaveLength(13);
+    expect(notices).toHaveLength(14);
+    expect(notices).toContain("cbse12p-2026-m-131-q2");
     for (const id of notices) {
       expect(row(id)).toMatchObject({ excludedFromSelfMarking: true });
       expect(row(id).answer).toBeUndefined();
       expect(answers.has(id)).toBe(false);
     }
-    expect(runtime.questions.filter((question) => isMcqRow(slug, question))).toHaveLength(707);
-    expect(answers.size).toBe(707 - 13);
+    expect(runtime.questions.filter((question) => isMcqRow(slug, question))).toHaveLength(759);
+    expect(answers.size).toBe(759 - 14);
   });
 
   it("takes either letter where the scheme prints two, and the settled key where OCR misread one", () => {
@@ -163,17 +167,18 @@ describe("CBSE Class 12 Physics topic picker on the real rows", () => {
 });
 
 describe("CBSE Class 12 Physics storage plan", () => {
-  it("plans a create-only upload of exactly the runtime's 3,909 crops under a new prefix", () => {
+  it("serves exactly its manifest's 4,271 crops under the first candidate's prefix", () => {
     const refs = new Set(runtime.questions.flatMap((question) => [...question.questionImages, ...question.markschemeImages]));
-    expect(refs.size).toBe(3909);
+    expect(refs.size).toBe(4271);
     expect(manifest.originalCandidateRuntimeSha256).toBe(CANDIDATE);
     expect(manifest.objectPrefix).toBe(`${PREFIX}/`);
     expect(manifest.assets.map((asset) => asset.objectKey.slice(manifest.objectPrefix.length)).sort()).toEqual([...refs].sort());
-    expect(dryRun).toMatchObject({ r2Writes: 0, objects: 3909, uniqueKeys: 3909, mismatches: 0, localSha256ReHashed: 3909, sha256MatchesSegmentationRecord: 3909, bytes: manifest.assets.reduce((sum, asset) => sum + asset.size, 0) });
+    // The first upload's dry run (3,909 crops under the new prefix, for the first candidate); v2 added 362, none re-cut.
+    expect(dryRun).toMatchObject({ r2Writes: 0, objects: 3909, uniqueKeys: 3909, mismatches: 0, localSha256ReHashed: 3909, sha256MatchesSegmentationRecord: 3909, originalCandidateRuntimeSha256: FIRST_CANDIDATE });
   });
 
   it("exposes a metadata-only private index", () => {
-    expect(privateIndex.questions).toHaveLength(1624);
+    expect(privateIndex.questions).toHaveLength(1773);
     const serialized = JSON.stringify(privateIndex);
     for (const field of ["accessibleText", "answer", "keyNote", "questionImages", "sourceQuestionUrl"]) expect(serialized).not.toContain(`"${field}"`);
   });
