@@ -106,6 +106,38 @@ describe("log rows and receipt", () => {
     expect(() => indexLogRows([{ ...original, key: "bank/q1.v2.webp" }], keys, new Set())).toThrow("does not match manifest"); // a v2 row must match its own hash
   });
 
+  it("resuming accepts a verified retired key (named per bank, no replacement) and lists it on the receipt", () => {
+    const kept = { objectKey: "bank/q2.webp", sha256: "a".repeat(64), size: 3 };
+    const keys = new Map([[kept.objectKey, kept]]);
+    const retiredRow = verifiedLogRow({ bank: "bank", asset: { objectKey: "bank/q1.webp", sha256: "9".repeat(64), size: 4 }, existedBefore: false });
+    const keptRow = verifiedLogRow({ bank: "bank", asset: kept, existedBefore: false });
+    const retirement = { retired: new Set(["bank/q1.webp"]), retiredSeen: new Set<string>() };
+    expect([...indexLogRows([retiredRow, keptRow], keys, new Set(), retirement).keys()]).toEqual(["bank/q2.webp"]);
+    expect([...retirement.retiredSeen]).toEqual(["bank/q1.webp"]);
+    // Unnamed, or not verified: still fails closed.
+    expect(() => indexLogRows([retiredRow], keys, new Set())).toThrow("does not match manifest");
+    expect(() => indexLogRows([{ ...retiredRow, status: "failed" }], keys, new Set(), { retired: new Set(["bank/q1.webp"]), retiredSeen: new Set() })).toThrow("does not match manifest");
+    const receipt = composeUploadReceipt({ bank: "bank", manifest: { assets: [kept] }, rows: [retiredRow, keptRow], method: "m", logPath: "l", logSha256: "d", manifestSha256: () => "e", retiredKeys: ["bank/q1.webp"] });
+    expect(receipt.completed).toEqual(["bank/q2.webp"]);
+    expect(receipt.readbackProvenance).toMatchObject({ supersededKeys: [], retiredKeys: ["bank/q1.webp"] });
+  });
+
+  it("resumes the CBSE Class 10 Science v2 manifest on its real log: 12 crop revisions, Q29's two crops retired, 76 to upload", async () => {
+    const root = path.resolve(import.meta.dirname, "../..");
+    const real = JSON.parse(readFileSync(path.join(root, "data/storage/cbse-10-science.manifest.json"), "utf8"));
+    const rows = readFileSync(path.join(root, "docs/cbse-10-science-r2-upload-log.jsonl"), "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line));
+    const { RELEASE_BANKS } = await import("../igcse-release.mjs");
+    const keys = new Map<string, { objectKey: string; sha256: string; size: number }>(real.assets.map((a: { objectKey: string; sha256: string; size: number }) => [a.objectKey, a]));
+    const superseded = new Set<string>();
+    const retirement = { retired: new Set<string>((RELEASE_BANKS["cbse-10-science"].retiredCrops ?? []).map((key: string) => `${real.objectPrefix}${key}`)), retiredSeen: new Set<string>() };
+    const done = indexLogRows(rows, keys, superseded, retirement);
+    // Before the v2 upload the log holds the first release; after it, every manifest key.
+    const uploaded = done.size === real.assets.length;
+    expect(done.size).toBe(uploaded ? 5379 : 5303);
+    expect(superseded.size).toBe(12);
+    expect(retirement.retiredSeen.size).toBe(2);
+  });
+
   it("resumes on the real 9709 log: every current row validates and each crop-revision original is superseded", () => {
     const root = path.resolve(import.meta.dirname, "../..");
     const real = JSON.parse(readFileSync(path.join(root, "data/storage/a-level-maths-9709.manifest.json"), "utf8"));

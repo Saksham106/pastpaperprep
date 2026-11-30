@@ -33,21 +33,21 @@ export const CONFIG = {
   sourceRepository: "cbse-10-science-topic-practice",
   defaultSourceRoot: "/Users/sakshamgoel/Documents/ProjectsInternships/cbse-10-science-topic-practice",
   sourceRootEnv: "PASTPAPERPREP_CBSE_10_SCIENCE_SOURCE_ROOT",
-  sourceCommit: "f3a2b11",
-  toolkitCommit: "247f6b7",
+  sourceCommit: "ea15ffe",
+  toolkitCommit: "6351249",
   sha256: {
-    canonicalManifest: "b4a8d9c5e0e36f339ea5efbb8b4bee0692aa7f28ab645911e0a042c021f3ab33",
-    labels: "5f3c97024f4ecc9ef4ed00334c51b1a665ae8c62ddec8a21da49fa58ceacc0c5",
-    secondarySubtopics: "8b7cbb75a069f65dfb5e2d3f029a45b00e9f5340e16ea0126771333554cadb52",
-    segmentation: "38e21b360d4dda960c9f049239b6f54a27fc0f6f7a781d76b5266bd9e9773218",
-    heldQuestions: "bf381046330b0cb3e5dbc183c6b0d1eec2b80786542ec9092162ba281fd29fb0",
+    canonicalManifest: "1baa08d43f78a89d2291216852b548334609ffa403f813b7f2efc15094f0ca80",
+    labels: "d095f711918198215a6ed9a69120d58c59a017c84b22602b13fd3722df75227e",
+    secondarySubtopics: "55760e1fb5c287928f92319207716feb2ea5357eaf3f58981376b9ee68b49b89",
+    segmentation: "ffae30ebdcabe567806ac63472ff2422ea37bf3caab80534641230ae658be913",
+    heldQuestions: "a58ba2c5ad069a54d7357320f4cf1ab22b97bbd0a171a812d0a49270fd0faa37",
     taxonomy: "c6a1865f58ef545ec4b30bf5fba9929c3dd07358a021866509b0e361694a796f",
-    coverageReceipt: "b43a05e164099d6cc196cc585e1bbd7499b17d38aa38a5ca2a3d5092eb527af8",
+    coverageReceipt: "a408214ef91e377da03a02b17e1fb772a7004d9dfd695d79c45202f1ce886a60",
     gateWaivers: "af740ab308fc6285946ea6c96f205fe57412c56e38bea868d66ae5a6f044bd2b",
     mcqKeySettlements: "b025eb60d8e2d8de557d5ef132495b7584123a07eaa0f021121278f2a442f251",
     sourceManifest: "326b25ac6948f2e8c3ff7bd368e5bf6b35f688e9baae00ec60840a53d37cafa1",
     /** SHA-256 over the sorted "<file> <sha256>" lines of every top-level blind-results/*.json file. */
-    blindResults: "a4e0fc3f9eee2025a06afd2b61776d7ce3235d95ce7a2f340c9e47c722b8a3d1",
+    blindResults: "b62c1fdc56b7e2ca23c04d2e6e4a45154aab5b118fd4813cad2004bf583e6f11",
   },
   /** The CBSE Science (086) paper: 80 marks, 3 hours (curriculum 2025-26 assessment scheme; every set's maximum). */
   paperFacts: { 1: { name: "Science", durationMinutes: 180, totalMarks: 80 } },
@@ -56,10 +56,28 @@ export const CONFIG = {
   /** Settled two-letter official keys (mcq-key-settlements.json): either letter scores. */
   twoLetterKeys: { "cbse10s-2026-m-121-q8": ["A", "C"] },
   waivedGates: ["cbse.segmentation_clean"],
+  /**
+   * ea15ffe's R28 boundary re-cut 12 served private crops after the upload (each visually reviewed in the source). The
+   * upload is create-only, so each is served under its .v2.webp key beside the original.
+   */
+  cropRevisions: {
+    "questions/cbse10s-2024-m-111/q35-19-1.webp": "6df58889810946b32e4ad1e7f65053c5bf289bb802e2ec2e3f5462bc2b710c56",
+    "questions/cbse10s-2024-m-121/q14-11-1.webp": "74d8a5ed961fb4aee8c2f20f83f00b5e584a737a32aa6af783d681fcbc394ab8",
+    "questions/cbse10s-2025-m-121/q11-9-1.webp": "5d2502483f3c8c67ea6ffcfd97af7c2c68df9f5b760a31432092b4d941c9b3d1",
+    "questions/cbse10s-2025-m-122/q11-7-1.webp": "fc8c7e584b480dc5c05b9ce547d0926a2393eab70e52e496d4398cc0b0a6ee0c",
+    "questions/cbse10s-2025-m-123/q13-11-1.webp": "cd242c0db7f430f20162fa14282a1b4ffebf69a82948280c0d1eaa362dc8cd45",
+    "questions/cbse10s-2025-m-142/q28-15-1.webp": "5ab10fac7e6453b96db35748ee2e6eb48cd8c2a75176cec1bb2ac2b006850671",
+    "questions/cbse10s-2025-m-143/q35-19-1.webp": "536e1e732262352658d13c3a09259452ab3e6aa4e873f7999251ff86a1693d1a",
+    "questions/cbse10s-2025-m-151/q9-9-1.webp": "766d63eea9323924ef986773537767a7b0d2e8ce8fdd4b5a67b66eb185a6dcad",
+    "questions/cbse10s-2025-m-152/q8-7-1.webp": "adcb462fdb4308e804c3522d75fcaa7ecf97f548bf01c127c44ab7d894f522a9",
+    "questions/cbse10s-2025-m-153/q11-9-1.webp": "c7dd5fa0d2d36ba2b9eb23942b307d83a32a4ceb7582a08fa442e158c587d806",
+    "questions/cbse10s-2026-e-183/q17-15-1.webp": "80763389b3a0f3d57f1195e44602a1aa7e1311a6a1408320334b7d12654439fd",
+    "questions/cbse10s-2026-m-141/q39-31-1.webp": "cb5bcef9841ef3d309dc76f51f8cd5b0c4ce5c7d92b74f6c6ba27fa6a4429839",
+  },
   groupChapters: ["chemistry", "biology", "physics"],
   expected: {
-    canonical: 2519, aliasesInManifest: 1052, held: 144, rows: 2375, servedAliases: 966, sets: 78, topics: 13, subtopics: 53,
-    freeRows: 510, multipleChoice: 998, structured: 1377, crops: 5317, years: "2023-2026",
+    canonical: 2519, aliasesInManifest: 1052, held: 116, rows: 2403, servedAliases: 991, sets: 78, topics: 13, subtopics: 53,
+    freeRows: 539, multipleChoice: 1010, structured: 1393, crops: 5379, years: "2023-2026",
   },
   freeYears: [2023],
   taxonomyNote: "Topics are the thirteen NCERT chapters in book order, each in its science (chemistry, biology or physics); subtopics are the NCERT sections. One combined paper; no earlier-syllabus topics.",

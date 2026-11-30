@@ -71,15 +71,17 @@ async function upload() {
   const worker = readWorkerConfig(workFile());
   if (worker.bank !== p.bank) throw new Error("deployed Worker is for another bank");
   const manifest = JSON.parse(readFileSync(p.manifest, "utf8"));
-  const { manifestSha256 } = await import(pathToFileURL(path.join(p.repo, "scripts/igcse-release.mjs")).href);
+  const { manifestSha256, RELEASE_BANKS } = await import(pathToFileURL(path.join(p.repo, "scripts/igcse-release.mjs")).href);
   assertManifestKeys(manifest);
   const byKey = new Map(manifest.assets.map((asset) => [asset.objectKey, asset]));
   const logRows = () => readFileSync(p.log, "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line));
   // A crop revision's superseded originals (`<stem>.webp` replaced by `<stem>.v2.webp`) may stay in the log.
   const superseded = new Set();
-  const done = existsSync(p.log) ? indexLogRows(logRows(), byKey, superseded) : new Map();
+  // Crops a later release stopped serving with no replacement (a question held after its upload) may stay in the log too.
+  const retirement = { retired: new Set((RELEASE_BANKS[p.bank]?.retiredCrops ?? []).map((key) => `${manifest.objectPrefix}${key}`)), retiredSeen: new Set() };
+  const done = existsSync(p.log) ? indexLogRows(logRows(), byKey, superseded, retirement) : new Map();
   const pending = manifest.assets.filter((asset) => !done.has(asset.objectKey));
-  console.log(JSON.stringify({ total: manifest.assets.length, alreadyVerified: done.size, superseded: superseded.size, pending: pending.length }));
+  console.log(JSON.stringify({ total: manifest.assets.length, alreadyVerified: done.size, superseded: superseded.size, retired: retirement.retiredSeen.size, pending: pending.length }));
   await waitForWorkerAuth(worker.url, "/selftest");
   console.log(JSON.stringify({ selftest: await runSelftest(worker) }));
 
@@ -106,7 +108,7 @@ async function upload() {
   const receipt = composeUploadReceipt({
     bank: p.bank, manifest, rows: logRows(), manifestSha256,
     method: `worker-binding create-only put (R2 sha256-checked) + get re-hash (${WORKER_NAME})`,
-    logPath: path.relative(p.repo, p.log), logSha256: sha256(readFileSync(p.log)), supersededKeys: [...superseded],
+    logPath: path.relative(p.repo, p.log), logSha256: sha256(readFileSync(p.log)), supersededKeys: [...superseded], retiredKeys: [...retirement.retiredSeen],
   });
   writeFileSync(p.receipt, `${JSON.stringify(receipt, null, 2)}\n`);
   console.log(JSON.stringify({ verified: receipt.completed.length, existedBefore: existed, seconds: Math.round((Date.now() - started) / 1000), receipt: path.relative(p.repo, p.receipt) }));

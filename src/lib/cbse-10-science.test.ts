@@ -28,7 +28,7 @@ const slug = "cbse-10-science";
 /** The candidate the crops were uploaded for (it names the prefix and the manifest). */
 const FIRST_CANDIDATE = "957e2ef49450e08822aeb413448ed5053e7aff93536d502b656fa751452ab75f";
 /** f3a2b11: the same content with the segmentation_clean waiver renewed to 2027-06-30, on toolkit main 6351249. */
-const CANDIDATE = "31c5bcd4b7ac08eab25ef5da69116b02b8f22ec638e7551840f29a5a59c27f95";
+const CANDIDATE = "77a1d9bdd06f32571d417d17cc9742b02e47aa4c243246b5f18b233c8f3aa1a3";
 const PREFIX = "cbse-10-science/releases/full2375-v1-957e2ef49450";
 type Row = Record<string, unknown> & { id: string; year: number; paperId: string; format: string; session: string; primaryTopic: string; questionImages: string[]; markschemeImages: string[] };
 const runtime = runtimeJson as unknown as { questionCount: number; paperCount: number; years: string; heldQuestionIds: string[]; excludedFromSelfMarkingIds: string[]; gateWaivers: { gate: string; expires: string; papers: string[] }[]; paperFacts: Record<string, unknown>; publicationStatus: string; assetVerification: string; runtimeArtifact: { originalCandidateRuntimeSha256: string; sourceCommit: string; sourceRepository: string }; taxonomy: { sha256: string }; questions: Row[] };

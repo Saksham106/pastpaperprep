@@ -39,7 +39,7 @@ const bank = (entry: Omit<CatalogBank, "route">): CatalogBank => ({
 /** CBSE question and set counts from each bank's runtime; 0 until it lands. */
 const CBSE_COUNTS: Record<string, { questionCount: number; paperCount: number }> = {
   "cbse-10-maths": { questionCount: 3826, paperCount: 146 },
-  "cbse-10-science": { questionCount: 2375, paperCount: 78 },
+  "cbse-10-science": { questionCount: 2403, paperCount: 78 },
   "cbse-12-physics": { questionCount: 1624, paperCount: 74 },
   "cbse-12-chemistry": { questionCount: 1844, paperCount: 75 },
   "cbse-12-maths": { questionCount: 2087, paperCount: 75 },

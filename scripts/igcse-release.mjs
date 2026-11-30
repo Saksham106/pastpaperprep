@@ -142,11 +142,15 @@ export const RELEASE_BANKS = {
   },
   // CBSE Class 10 Science (086): 2,375 rows (78 sets, 2023-2026 main, compartment and the 2026 second exam; 966 aliases served
   // through their canonical question, 144 held), one segmentation lane, built with ../ppp-ingestion-toolkit.
+  // v2 (ea15ffe, 2,403 rows, 116 held): the prefix still names the first candidate. 64 newly served crops are added and 12
+  // crops re-cut after the upload are served as .v2.webp revisions beside their originals; 2025-m-142 Q29, held in v2,
+  // retires its two uploaded crops.
   'cbse-10-science': {
     prefix: 'cbse-10-science/releases/full2375-v1-957e2ef49450',
     sourceRootEnv: 'PASTPAPERPREP_CBSE_10_SCIENCE_SOURCE_ROOT',
     candidateSeal: 'blanked-v1',
-    originalCandidateRuntimeSha256: '31c5bcd4b7ac08eab25ef5da69116b02b8f22ec638e7551840f29a5a59c27f95',
+    originalCandidateRuntimeSha256: '77a1d9bdd06f32571d417d17cc9742b02e47aa4c243246b5f18b233c8f3aa1a3',
+    retiredCrops: ['markschemes/cbse10s-2025-m-142/q29-6-1.webp', 'questions/cbse10s-2025-m-142/q29-15-1.webp'],
   },
   // CBSE Class 12 Physics (042): 1,624 rows (75 sets, 2023-2026 main + compartment; 720 aliases served through their canonical
   // question, 405 held), one segmentation lane, built with ../ppp-ingestion-toolkit.
@@ -318,6 +322,8 @@ function sourceRelativePath(bank, reference, coordinatedLane) {
   const parts = reference.split('/');
   if (parts.length !== 3) throw new Error(`Unsupported referenced asset layout: ${reference}`);
   const [kind, paper, file] = parts;
+  // A CBSE crop revision (`<stem>.v2.webp`, cbse-runtime-builder.mjs cropRevisions) is the source's re-cut `<stem>.webp`.
+  if (bank.startsWith('cbse-')) return `data/segmentation/full/assets/${paper}/${kind}/${file.replace(/\.v2\.webp$/, '.webp')}`;
   if (bank === 'igcse-biology-0610' && reference === 'markschemes/0610-2025-w-23/q2-row1-1.webp') {
     return 'data/classification/full-coverage-batch-repairs/batch94-ms/assets/0610-2025-w-23/markscheme/q2-row1-1.v2.webp';
   }
