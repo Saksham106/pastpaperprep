@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
-import { ANNUAL_SALE } from "@/lib/annual-sale";
+import { ANNUAL_SALE, isAnnualSaleWindow } from "@/lib/annual-sale";
 import { AnnualSaleUnavailableError } from "@/lib/annual-sale-checkout";
 import { AnnualSwitchConflict, createAnnualSwitchQuote, type AnnualSwitchQuote } from "@/lib/annual-sale-switch";
 import { createStripeClient } from "@/lib/stripe";
@@ -105,6 +105,8 @@ async function handlePOST(request: Request) {
     const subscription = await loadSubscription(stripe, customerId, user.id);
     const quote = await createAnnualSwitchQuote({ stripe, admin: admin as never, userId: user.id, customerId, subscription, config, now: Date.now() });
     if (!stillQuoted(snapshotOf(quote), snap)) throw new Conflict("Quote changed; preview again");
+    // The quote's Stripe calls take seconds; the sale can end during them. Check again right before charging.
+    if (!isAnnualSaleWindow(Date.now())) throw new AnnualSwitchConflict("The annual sale has ended");
     const confirmStartedAt = Math.floor(Date.now() / 1000);
     const metadata: Record<string, string> = { ...subscription.metadata, billing_interval: "annual", price_id: quote.target.priceId, annual_sale: ANNUAL_SALE.id };
     providerAttempted = true;

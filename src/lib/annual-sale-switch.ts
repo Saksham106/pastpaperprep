@@ -6,6 +6,27 @@ import { readEditableCurrentPlan, resolveAccountPlanTarget } from "@/lib/account
 import { recurringPriceSubtotal } from "@/lib/account-billing-view";
 import type { StripeConfig } from "@/lib/stripe-config";
 
+/**
+ * The charge lines Stripe bills for a graduated price at this quantity: one per tier used, with that
+ * tier's units and gross amount. `undefined` when the price isn't graduated (one line is expected);
+ * `null` when it is graduated but has a shape we don't bill (flat fees, bad bounds), so nothing matches.
+ */
+export function graduatedTierLines(price: Pick<Stripe.Price, "billing_scheme" | "tiers_mode" | "tiers">, quantity: number): { quantity: number; grossCents: number }[] | null | undefined {
+  if (price.billing_scheme !== "tiered" || price.tiers_mode !== "graduated") return undefined;
+  if (!Array.isArray(price.tiers) || !price.tiers.length || !Number.isSafeInteger(quantity) || quantity < 1) return null;
+  const lines: { quantity: number; grossCents: number }[] = [];
+  let lower = 0;
+  for (const tier of price.tiers) {
+    const upper = tier.up_to === null ? Infinity : tier.up_to;
+    if ((upper !== Infinity && !Number.isSafeInteger(upper)) || upper <= lower || !Number.isSafeInteger(tier.unit_amount) || (tier.unit_amount as number) < 0 || (tier.flat_amount ?? 0) !== 0) return null;
+    const units = Math.min(quantity, upper) - lower;
+    if (units > 0) lines.push({ quantity: units, grossCents: units * (tier.unit_amount as number) });
+    if (quantity <= upper) return lines;
+    lower = upper;
+  }
+  return null;
+}
+
 /** A switch this account cannot make right now (shown to the user as a 409 with the message). */
 export class AnnualSwitchConflict extends Error {}
 
@@ -119,16 +140,33 @@ export async function createAnnualSwitchQuote(args: {
   const creditCents = lines.reduce((sum, line) => sum + (line.amount < 0 ? -line.amount : 0), 0);
   const taxesCents = preview.total_taxes?.reduce((sum, tax) => sum + tax.amount, 0) ?? 0;
   const amount = preview.amount_due;
-  // The positive lines are the discounted first year: one line, or one per tier on a graduated
-  // multi-bank price (live: $48 tier 1 + $36 × n tier 2). Together they must be exactly the sale price;
-  // anything else means the coupon or the change did not apply as advertised, so nothing is offered.
-  // ...and they all cover the same full year from now (365 or 366 days), not the rest of an old cycle.
+  // The positive lines are the discounted first year. A fixed price gives exactly one line. A graduated
+  // multi-bank price gives one line per tier used (live 2026-11-30, 3 banks: 1 × $48 tier 1 + 2 × $36
+  // tier 2, each with its share of the coupon), and each of those must be that tier, on this item and
+  // the annual price, for the same fresh year. Anything else means the coupon or the change did not
+  // apply as advertised, so nothing is offered. Old-month credits stay the proration lines checked above.
+  const expectedTiers = graduatedTierLines(annualPrice, target.quantity);
+  const tierLinesMatch = Array.isArray(expectedTiers) && expectedTiers.length > 0 && charges.length === expectedTiers.length
+    && charges.every((line, index) => {
+      const details = line.parent?.subscription_item_details;
+      const price = line.pricing?.price_details?.price;
+      const tier = expectedTiers[index];
+      const discount = line.amount - net(line);
+      return details?.proration === false && details.subscription_item === item.id && details.subscription === subscription.id
+        && (typeof price === "string" ? price : price?.id) === target.priceId
+        && line.quantity === tier.quantity && line.amount === tier.grossCents
+        // The coupon's share on this tier, to the cent Stripe may round either way.
+        && Math.abs(discount - tier.grossCents * sale.percentOff / 100) <= 1;
+    });
   const period = charges[0]?.period;
   const samePeriod = !!period && charges.every((line) => line.period?.start === period.start && line.period?.end === period.end);
-  const yearDays = samePeriod ? (period.end - period.start) / 86_400 : Number.NaN;
+  // ...and the year starts now (anchor reset), not at the old monthly anchor, and runs 365 or 366 days.
+  const startsNow = samePeriod && Math.abs(period.start - quotedAt) <= 600;
+  const yearDays = startsNow ? (period.end - period.start) / 86_400 : Number.NaN;
   const chargedCents = charges.reduce((sum, line) => sum + net(line), 0);
   if (preview.currency !== "usd" || !Number.isSafeInteger(amount) || !Number.isSafeInteger(taxesCents) || amount < 0
-    || charges.length === 0 || chargedCents !== firstYearCents || amount > firstYearCents + taxesCents
+    || (expectedTiers === undefined ? charges.length !== 1 : !tierLinesMatch)
+    || chargedCents !== firstYearCents || amount > firstYearCents + taxesCents
     || !(yearDays >= 364.9 && yearDays <= 366.1)) {
     throw new AnnualSwitchConflict("Stripe estimate does not match the sale price");
   }
