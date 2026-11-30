@@ -150,7 +150,11 @@ export const RELEASE_BANKS = {
     sourceRootEnv: 'PASTPAPERPREP_CBSE_10_SCIENCE_SOURCE_ROOT',
     candidateSeal: 'blanked-v1',
     originalCandidateRuntimeSha256: '77a1d9bdd06f32571d417d17cc9742b02e47aa4c243246b5f18b233c8f3aa1a3',
-    retiredCrops: ['markschemes/cbse10s-2025-m-142/q29-6-1.webp', 'questions/cbse10s-2025-m-142/q29-15-1.webp'],
+    // Each retired crop as its first upload recorded it (the 4e952dc0 manifest and the upload log): key, SHA-256 and size.
+    retiredCrops: [
+      { key: 'markschemes/cbse10s-2025-m-142/q29-6-1.webp', sha256: 'b403540fa09af83beb18f7fc199ac3a54f8b8fca870cd58409ef23615b579977', size: 7298 },
+      { key: 'questions/cbse10s-2025-m-142/q29-15-1.webp', sha256: '037f4e3fbdbb01ea9acba42e09fa0c259f651fcbd54713f69de36e77351fa1e1', size: 13650 },
+    ],
   },
   // CBSE Class 12 Physics (042): 1,624 rows (75 sets, 2023-2026 main + compartment; 720 aliases served through their canonical
   // question, 405 held), one segmentation lane, built with ../ppp-ingestion-toolkit.
@@ -190,7 +194,9 @@ export const RELEASE_BANKS = {
     originalCandidateRuntimeSha256: '6bb6d5ea3e8545ad13038ebaa918be2d23c9580e7e095e752f22c643f40bbac1',
     // v2 (6b78d22, 2,089 rows, 201 held): Q13 and its twin 2025-m-173 Q11 released; Q13's re-cut question crop is a .v2.webp
     // revision and the twin's two crops are new. aada7bb dropped Q12's stray second piece, which stays retired.
-    retiredCrops: ['questions/cbse12m-2025-m-172/q12-9-2.webp'],
+    retiredCrops: [
+      { key: 'questions/cbse12m-2025-m-172/q12-9-2.webp', sha256: 'd0b0b433b4087793211993bb98a4b3dd8c01aa5bf249268735c8681063d8d885', size: 1038 },
+    ],
   },
   // CBSE Class 12 Economics (030): 1,438 rows (75 sets, 2023-2026 main + compartment; 1,647 aliases served through their
   // canonical question, 6 held), one segmentation lane, built with ../ppp-ingestion-toolkit.

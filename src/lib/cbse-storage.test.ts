@@ -45,7 +45,10 @@ describe.each(BANKS.filter((bank) => existsSync(join(ROOT, "data/storage", `${ba
     const superseded = receipt.readbackProvenance.supersededKeys ?? [];
     const retired = receipt.readbackProvenance.retiredKeys ?? [];
     expect(superseded.every((key) => byKey.has(`${key.slice(0, -5)}.v2.webp`))).toBe(true);
-    expect(retired).toEqual(((RELEASE_BANKS as Record<string, { retiredCrops?: string[] }>)[bank].retiredCrops ?? []).map((key) => `${manifest.objectPrefix}${key}`).sort());
+    const pinnedRetired = (RELEASE_BANKS as Record<string, { retiredCrops?: { key: string; sha256: string; size: number }[] }>)[bank].retiredCrops ?? [];
+    expect(retired).toEqual(pinnedRetired.map((crop) => `${manifest.objectPrefix}${crop.key}`).sort());
+    // Each retired row is the upload the pin records: same hash and size.
+    for (const crop of pinnedRetired) expect(log.find((row) => row.key === `${manifest.objectPrefix}${crop.key}`), crop.key).toMatchObject({ status: "verified", sha256: crop.sha256, bytes: crop.size });
     const earlier = new Set([...superseded, ...retired]);
     expect(log).toHaveLength(manifest.assets.length + earlier.size);
     expect(new Set(log.map((row) => row.key)).size).toBe(log.length);

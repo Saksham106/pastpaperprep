@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { composeUploadReceipt, indexLogRows, verifiedLogRow } from "../lib/upload-receipt.mjs";
+import { composeUploadReceipt, indexLogRows, retiredObjects, verifiedLogRow } from "../lib/upload-receipt.mjs";
 import { assertManifestKeys, bankPaths, buildAllowlist, classifyPutResult, putWithRetry, runSelftest } from "./lib.mjs";
 
 const asset = { objectKey: "bank/a.webp", sha256: "a".repeat(64), size: 10, contentType: "image/webp", sourcePath: "/tmp/a.webp" };
@@ -106,17 +106,26 @@ describe("log rows and receipt", () => {
     expect(() => indexLogRows([{ ...original, key: "bank/q1.v2.webp" }], keys, new Set())).toThrow("does not match manifest"); // a v2 row must match its own hash
   });
 
-  it("resuming accepts a verified retired key (named per bank, no replacement) and lists it on the receipt", () => {
+  it("resuming accepts a retired key only with the hash and size its upload recorded, and lists it on the receipt", () => {
     const kept = { objectKey: "bank/q2.webp", sha256: "a".repeat(64), size: 3 };
     const keys = new Map([[kept.objectKey, kept]]);
     const retiredRow = verifiedLogRow({ bank: "bank", asset: { objectKey: "bank/q1.webp", sha256: "9".repeat(64), size: 4 }, existedBefore: false });
     const keptRow = verifiedLogRow({ bank: "bank", asset: kept, existedBefore: false });
-    const retirement = { retired: new Set(["bank/q1.webp"]), retiredSeen: new Set<string>() };
+    const pinned = () => ({ retired: retiredObjects({ objectPrefix: "bank/" }, [{ key: "q1.webp", sha256: "9".repeat(64), size: 4 }]), retiredSeen: new Set<string>() });
+    const retirement = pinned();
     expect([...indexLogRows([retiredRow, keptRow], keys, new Set(), retirement).keys()]).toEqual(["bank/q2.webp"]);
     expect([...retirement.retiredSeen]).toEqual(["bank/q1.webp"]);
-    // Unnamed, or not verified: still fails closed.
+    // Unnamed, not verified, or a different hash or size than the pinned upload: fails closed.
     expect(() => indexLogRows([retiredRow], keys, new Set())).toThrow("does not match manifest");
-    expect(() => indexLogRows([{ ...retiredRow, status: "failed" }], keys, new Set(), { retired: new Set(["bank/q1.webp"]), retiredSeen: new Set() })).toThrow("does not match manifest");
+    expect(() => indexLogRows([{ ...retiredRow, status: "failed" }], keys, new Set(), pinned())).toThrow("does not match the retired crop");
+    expect(() => indexLogRows([{ ...retiredRow, sha256: null as unknown as string }], keys, new Set(), pinned())).toThrow("does not match the retired crop");
+    expect(() => indexLogRows([{ ...retiredRow, bytes: -1 }], keys, new Set(), pinned())).toThrow("does not match the retired crop");
+    // A key logged twice fails closed, retired or active.
+    expect(() => indexLogRows([retiredRow, retiredRow, keptRow], keys, new Set(), pinned())).toThrow("repeats a key");
+    expect(() => indexLogRows([keptRow, keptRow], keys, new Set(), pinned())).toThrow("repeats a key");
+    // The pinned list itself: well formed, each key once.
+    expect(() => retiredObjects({ objectPrefix: "bank/" }, [{ key: "q1.webp", sha256: "9".repeat(64), size: 4 }, { key: "q1.webp", sha256: "9".repeat(64), size: 4 }])).toThrow("listed twice");
+    expect(() => retiredObjects({ objectPrefix: "bank/" }, [{ key: "q1.webp", sha256: "short", size: 4 }])).toThrow("malformed retired crop");
     const receipt = composeUploadReceipt({ bank: "bank", manifest: { assets: [kept] }, rows: [retiredRow, keptRow], method: "m", logPath: "l", logSha256: "d", manifestSha256: () => "e", retiredKeys: ["bank/q1.webp"] });
     expect(receipt.completed).toEqual(["bank/q2.webp"]);
     expect(receipt.readbackProvenance).toMatchObject({ supersededKeys: [], retiredKeys: ["bank/q1.webp"] });
@@ -129,7 +138,7 @@ describe("log rows and receipt", () => {
     const { RELEASE_BANKS } = await import("../igcse-release.mjs");
     const keys = new Map<string, { objectKey: string; sha256: string; size: number }>(real.assets.map((a: { objectKey: string; sha256: string; size: number }) => [a.objectKey, a]));
     const superseded = new Set<string>();
-    const retirement = { retired: new Set<string>((RELEASE_BANKS["cbse-10-science"].retiredCrops ?? []).map((key: string) => `${real.objectPrefix}${key}`)), retiredSeen: new Set<string>() };
+    const retirement = { retired: retiredObjects(real, RELEASE_BANKS["cbse-10-science"].retiredCrops), retiredSeen: new Set<string>() };
     const done = indexLogRows(rows, keys, superseded, retirement);
     // Before the v2 upload the log holds the first release; after it, every manifest key.
     const uploaded = done.size === real.assets.length;

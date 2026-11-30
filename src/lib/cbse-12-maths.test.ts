@@ -173,7 +173,7 @@ describe("CBSE Class 12 Maths storage plan", () => {
     expect(manifest.assets.map((asset) => asset.objectKey.slice(manifest.objectPrefix.length)).sort()).toEqual([...refs].sort());
     expect([...refs].filter((key) => key.endsWith(".v2.webp"))).toEqual(["questions/cbse12m-2025-m-172/q13-9-1.v2.webp"]);
     // Q12's stray piece stays in the bucket, retired.
-    expect((RELEASE_BANKS as Record<string, { retiredCrops?: string[] }>)[slug].retiredCrops).toEqual(["questions/cbse12m-2025-m-172/q12-9-2.webp"]);
+    expect((RELEASE_BANKS as Record<string, { retiredCrops?: { key: string }[] }>)[slug].retiredCrops?.map((crop) => crop.key)).toEqual(["questions/cbse12m-2025-m-172/q12-9-2.webp"]);
     // The first upload's dry run (4,671 crops under the new prefix, for the first candidate).
     expect(dryRun).toMatchObject({ r2Writes: 0, objects: 4671, uniqueKeys: 4671, mismatches: 0, localSha256ReHashed: 4671, sha256MatchesSegmentationRecord: 4671, originalCandidateRuntimeSha256: FIRST_CANDIDATE });
   });

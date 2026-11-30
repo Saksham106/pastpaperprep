@@ -19,7 +19,7 @@ import { randomBytes } from "node:crypto";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { composeUploadReceipt, indexLogRows, verifiedLogRow } from "../lib/upload-receipt.mjs";
+import { composeUploadReceipt, indexLogRows, retiredObjects, verifiedLogRow } from "../lib/upload-receipt.mjs";
 import { runWrangler } from "../lib/wrangler-cli.mjs";
 import { argValue, assertOutsideRepo, ensurePrivateDir, readWorkerConfig, waitForWorkerAuth, waitForWorkerGone, writePrivateJson } from "../lib/worker-tools.mjs";
 import { BUCKET, WORKER_NAME, assertManifestKeys, bankPaths, buildAllowlist, classifyPutResult, describeFailure, putWithRetry, runSelftest, sha256 } from "./lib.mjs";
@@ -78,7 +78,7 @@ async function upload() {
   // A crop revision's superseded originals (`<stem>.webp` replaced by `<stem>.v2.webp`) may stay in the log.
   const superseded = new Set();
   // Crops a later release stopped serving with no replacement (a question held after its upload) may stay in the log too.
-  const retirement = { retired: new Set((RELEASE_BANKS[p.bank]?.retiredCrops ?? []).map((key) => `${manifest.objectPrefix}${key}`)), retiredSeen: new Set() };
+  const retirement = { retired: retiredObjects(manifest, RELEASE_BANKS[p.bank]?.retiredCrops), retiredSeen: new Set() };
   const done = existsSync(p.log) ? indexLogRows(logRows(), byKey, superseded, retirement) : new Map();
   const pending = manifest.assets.filter((asset) => !done.has(asset.objectKey));
   console.log(JSON.stringify({ total: manifest.assets.length, alreadyVerified: done.size, superseded: superseded.size, retired: retirement.retiredSeen.size, pending: pending.length }));
