@@ -187,7 +187,10 @@ export const RELEASE_BANKS = {
     prefix: 'cbse-12-maths/releases/full2088-v1-6929531a08fe',
     sourceRootEnv: 'PASTPAPERPREP_CBSE_12_MATHS_SOURCE_ROOT',
     candidateSeal: 'blanked-v1',
-    originalCandidateRuntimeSha256: 'b21391bbdd68f8082798cbc81ebe878de96751c99f506558a28bfd199929e7a0',
+    originalCandidateRuntimeSha256: '6bb6d5ea3e8545ad13038ebaa918be2d23c9580e7e095e752f22c643f40bbac1',
+    // v2 (6b78d22, 2,089 rows, 201 held): Q13 and its twin 2025-m-173 Q11 released; Q13's re-cut question crop is a .v2.webp
+    // revision and the twin's two crops are new. aada7bb dropped Q12's stray second piece, which stays retired.
+    retiredCrops: ['questions/cbse12m-2025-m-172/q12-9-2.webp'],
   },
   // CBSE Class 12 Economics (030): 1,438 rows (75 sets, 2023-2026 main + compartment; 1,647 aliases served through their
   // canonical question, 6 held), one segmentation lane, built with ../ppp-ingestion-toolkit.

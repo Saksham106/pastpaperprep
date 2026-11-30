@@ -180,7 +180,7 @@ export const IGCSE_RUNTIME_COUNTS = {
   "cbse-12-physics": [1773, 74],
   "cbse-12-biology": [1805, 68],
   "cbse-10-maths": [3826, 146],
-  "cbse-12-maths": [2087, 75],
+  "cbse-12-maths": [2089, 75],
   "cbse-12-economics": [1438, 75],
   "cbse-12-accountancy": [2361, 150],
 } as const;
@@ -264,7 +264,7 @@ const EXPECTED_CANDIDATE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
   "cbse-12-physics": "1c7d4f67cc692b2fb6daca2abcbafaa20d2d3d292b9f5986d3787a17484f2937",
   "cbse-12-biology": "e957d5e1a4c95421b04593556dca1fa7c5974a584f4e7e0d7473c268b8eb40f9",
   "cbse-10-maths": "da3dfa9d1cbdea6d7c5b97e1b18f7d079d4713a9ae81180f301c7afe16700446",
-  "cbse-12-maths": "b21391bbdd68f8082798cbc81ebe878de96751c99f506558a28bfd199929e7a0",
+  "cbse-12-maths": "6bb6d5ea3e8545ad13038ebaa918be2d23c9580e7e095e752f22c643f40bbac1",
   "cbse-12-economics": "c507a7c5c2505bfe56eac8f2db7f7601823b2d261c66288c4250b331fbaf3935",
   "cbse-12-accountancy": "c1256c5ae6e4d41242e1aab035ea808e5acea4f5f126079b54b35dfcb16bfd2c",
 };
@@ -292,7 +292,7 @@ const EXPECTED_SOURCE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
   "cbse-12-physics": "1c7d4f67cc692b2fb6daca2abcbafaa20d2d3d292b9f5986d3787a17484f2937",
   "cbse-12-biology": "e957d5e1a4c95421b04593556dca1fa7c5974a584f4e7e0d7473c268b8eb40f9",
   "cbse-10-maths": "da3dfa9d1cbdea6d7c5b97e1b18f7d079d4713a9ae81180f301c7afe16700446",
-  "cbse-12-maths": "b21391bbdd68f8082798cbc81ebe878de96751c99f506558a28bfd199929e7a0",
+  "cbse-12-maths": "6bb6d5ea3e8545ad13038ebaa918be2d23c9580e7e095e752f22c643f40bbac1",
   "cbse-12-economics": "c507a7c5c2505bfe56eac8f2db7f7601823b2d261c66288c4250b331fbaf3935",
   "cbse-12-accountancy": "c1256c5ae6e4d41242e1aab035ea808e5acea4f5f126079b54b35dfcb16bfd2c",
 };

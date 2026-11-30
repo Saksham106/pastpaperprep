@@ -42,7 +42,7 @@ const CBSE_COUNTS: Record<string, { questionCount: number; paperCount: number }>
   "cbse-10-science": { questionCount: 2403, paperCount: 78 },
   "cbse-12-physics": { questionCount: 1773, paperCount: 74 },
   "cbse-12-chemistry": { questionCount: 1844, paperCount: 75 },
-  "cbse-12-maths": { questionCount: 2087, paperCount: 75 },
+  "cbse-12-maths": { questionCount: 2089, paperCount: 75 },
   "cbse-12-biology": { questionCount: 1805, paperCount: 68 },
   // Wave 2 (Class 12 commerce), switched on 2026-11-29.
   "cbse-12-economics": { questionCount: 1438, paperCount: 75 },
