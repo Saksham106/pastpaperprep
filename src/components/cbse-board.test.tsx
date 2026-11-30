@@ -26,7 +26,9 @@ import { subjectTerms } from "@/lib/site-search";
 import { getControlledSubtopics, getSubtopicGroups, getTopicOptions } from "@/lib/taxonomy-router";
 import { getBillingPlan, validateStripeConfig } from "@/lib/stripe-config";
 import { getCustomBundlePlan } from "@/lib/custom-bundles";
-import { getBillingBanks } from "@/lib/banks";
+import { getAvailableBanks, getBillingBanks } from "@/lib/banks";
+import { courseToneForBank } from "@/components/CourseIcon";
+import { subjectGroups } from "@/components/CourseCards";
 import { cbsePaperPageRedirects } from "@/lib/cbse-paper-redirects.mjs";
 import { buildLandingManifest } from "@/lib/search-landing";
 import nextConfig from "../../next.config";
@@ -49,15 +51,14 @@ describe("CBSE board registration", () => {
     expect(qualifiedBankTitle(getCatalogBank("cbse-10-maths")!)).toBe("CBSE Class 10 Mathematics");
   });
 
-  it("registers six live banks and wave 2's held Class 12 Economics and Accountancy, each with its own product", () => {
+  it("registers eight live banks (wave 2's Class 12 Economics and Accountancy since 2026-11-29), each with its own product", () => {
     const cbse = BANK_CATALOG.filter((bank) => bank.qualification === "CBSE");
     expect(cbse.map((bank) => bank.slug)).toEqual([...CBSE_BANKS]);
     expect(cbse.map((bank) => bank.productId)).toEqual(PRODUCTS);
-    const economics = getCatalogBank("cbse-12-economics")!;
-    expect(economics).toMatchObject({ pendingStorage: true, subject: "Economics", syllabusCode: "030", level: "Class 12" });
-    expect(getCatalogBank("cbse-12-accountancy")).toMatchObject({ pendingStorage: true, subject: "Accountancy", syllabusCode: "055", level: "Class 12" });
-    expect(HELD_BANKS).toEqual(["cbse-12-economics", "cbse-12-accountancy"]);
-    for (const bank of cbse.filter((entry) => !WAVE_2.includes(entry.slug))) {
+    expect(getCatalogBank("cbse-12-economics")).toMatchObject({ subject: "Economics", syllabusCode: "030", level: "Class 12" });
+    expect(getCatalogBank("cbse-12-accountancy")).toMatchObject({ subject: "Accountancy", syllabusCode: "055", level: "Class 12" });
+    expect(HELD_BANKS).toEqual([]);
+    for (const bank of cbse) {
       expect("pendingStorage" in bank).toBe(false);
       expect(bank.bundleProductId).toBeUndefined();
       expect(HELD_BANKS).not.toContain(bank.slug);
@@ -67,13 +68,12 @@ describe("CBSE board registration", () => {
   });
 
   it("is served and sold under the shared release gate, in subject order, and hidden without it", () => {
-    const order = ["cbse-10-maths", "cbse-12-maths", "cbse-10-science", "cbse-12-physics", "cbse-12-chemistry", "cbse-12-biology"];
+    const order = ["cbse-10-maths", "cbse-12-maths", "cbse-10-science", "cbse-12-physics", "cbse-12-chemistry", "cbse-12-biology", "cbse-12-accountancy", "cbse-12-economics"];
     expect(getCatalogBanksForDisplay(PRODUCTION).filter((bank) => bank.qualification === "CBSE").map((bank) => bank.slug)).toEqual(order);
     expect(getCatalogBillingBanks(PRODUCTION).filter((bank) => bank.qualification === "CBSE").map((bank) => bank.slug)).toEqual(order);
     expect(getCatalogBanksForDisplay({}).some((bank) => bank.qualification === "CBSE")).toBe(false);
-    // The dev preview shows only the held wave-2 banks (Accountancy before Economics), and never sells them.
-    expect(getCatalogBanksForDisplay(PREVIEW).filter((bank) => bank.qualification === "CBSE").map((bank) => bank.slug)).toEqual(["cbse-12-accountancy", "cbse-12-economics"]);
-    expect(getCatalogBillingBanks(PREVIEW).some((bank) => bank.qualification === "CBSE")).toBe(false);
+    // No bank is held, so the dev preview has no CBSE bank of its own to show.
+    expect(getCatalogBanksForDisplay(PREVIEW).some((bank) => bank.qualification === "CBSE")).toBe(false);
   });
 
   it("names banks by class, the way CBSE students search", () => {
@@ -82,6 +82,17 @@ describe("CBSE board registration", () => {
     expect(subjectTerms("CBSE Class 12 Physics", "Class 12 Physics", "Physics", "042", "Class 12", "CBSE")).toEqual(expect.arrayContaining(["cbse", "12th", "xii", "pyq"]));
     expect(hubCopy(10, "cbse").h1).toBe("CBSE past papers");
     expect(hubFaq("cbse").length).toBeGreaterThan(0);
+  });
+
+  it("puts every live CBSE bank on a subject card, Accountancy on its own in the business tone", () => {
+    const live = getAvailableBanks(PRODUCTION);
+    const carded = subjectGroups(live).flatMap((group) => group.banks.map((bank) => bank.slug));
+    expect(carded).toHaveLength(live.length);
+    for (const slug of CBSE_BANKS) expect(carded, slug).toContain(slug);
+    const accountancy = subjectGroups(live).find((group) => group.name === "Accountancy")!;
+    expect(accountancy).toMatchObject({ tone: "economics" });
+    expect(accountancy.banks.map((bank) => bank.slug)).toEqual(["cbse-12-accountancy"]);
+    expect(courseToneForBank(getCatalogBank("cbse-12-accountancy")!)).toBe("economics");
   });
 
   it("gives CBSE pages their own A1 link preview, without another board's video", () => {
@@ -275,13 +286,12 @@ describe("CBSE has no \"Paper N\" pages", () => {
     ]);
     // withPostHogConfig wraps the config in a phase function (as in src/security-headers.test.ts).
     const config = typeof nextConfig === "function" ? await (nextConfig as (phase: string, options: object) => Promise<{ redirects: () => Promise<unknown[]> }>)("phase-production-server", { defaultConfig: {} }) : nextConfig as unknown as { redirects: () => Promise<unknown[]> };
-    // Under the release gate: every live CBSE bank's paper URLs redirect; the held wave-2 banks' never do.
+    // Under the release gate: every live CBSE bank's paper URLs redirect (a held bank's never would: see the predicate below).
     vi.stubEnv("PASTPAPERPREP_ENABLE_IGCSE_RELEASE_BANKS", "true");
     vi.stubEnv("PASTPAPERPREP_IGCSE_RELEASE_ASSETS_VERIFIED", "true");
     try {
       const redirects = await config.redirects() as { source: string }[];
-      for (const rule of cbsePaperPageRedirects((slug) => !HELD_BANKS.includes(slug))) expect(redirects).toContainEqual(rule);
-      expect(redirects.filter((rule) => /^\/banks\/cbse-12-(economics|accountancy)\//.test(rule.source))).toEqual([]);
+      for (const rule of cbsePaperPageRedirects()) expect(redirects).toContainEqual(rule);
     } finally { vi.unstubAllEnvs(); }
     // Without it no CBSE bank page is built, so none redirects.
     vi.stubEnv("PASTPAPERPREP_ENABLE_IGCSE_RELEASE_BANKS", "");
@@ -303,16 +313,15 @@ describe("CBSE billing", () => {
     STRIPE_ALL_MONTHLY_PRICE_ID: "price_all_monthly", STRIPE_ALL_ANNUAL_PRICE_ID: "price_all_annual",
   });
   it("sells each bank alone and in Build Your Plan under the release gate, and nothing without it", () => {
-    expect(() => getBillingPlan("bank_cbse_12_economics", "monthly", stripeConfig, undefined, PRODUCTION)).toThrow("Bank is not available for checkout");
-    for (const product of WAVE_1_PRODUCTS) for (const interval of ["monthly", "annual"] as const) {
+    for (const product of PRODUCTS) for (const interval of ["monthly", "annual"] as const) {
       expect(getBillingPlan(product, interval, stripeConfig, undefined, PRODUCTION)).toMatchObject({ priceId: `price_single_${interval}` });
       expect(() => getBillingPlan(product, interval, stripeConfig, undefined, { NODE_ENV: "production" })).toThrow("Bank is not available for checkout");
     }
-    for (const slug of WAVE_1) {
+    for (const slug of CBSE_BANKS) {
       expect(getCustomBundlePlan("monthly", [slug, "igcse"], stripeConfig, PRODUCTION)).toMatchObject({ productId: "bundle_custom", quantity: 2 });
       expect(() => getCustomBundlePlan("monthly", [slug, "igcse"], stripeConfig, { NODE_ENV: "production" })).toThrow("Bank is not available for checkout");
     }
-    expect(getBillingBanks(PRODUCTION).filter((bank) => isCbseBank(bank.slug))).toHaveLength(6);
+    expect(getBillingBanks(PRODUCTION).filter((bank) => isCbseBank(bank.slug))).toHaveLength(8);
   });
 
   it("would never sell a held bank, even where the dev preview shows it", () => {

@@ -43,15 +43,18 @@ const PRODUCTION = { NODE_ENV: "production", PASTPAPERPREP_ENABLE_IGCSE_RELEASE_
 const PREVIEW = { NODE_ENV: "development", PASTPAPERPREP_PREVIEW_PENDING_BANKS: "true" };
 const [partA, optionI, optionII] = CBSE_TOPICS[slug].map((unit) => unit.chapters);
 
-describe("CBSE Class 12 Accountancy: held, wired into the private release lane", () => {
-  it("stays hidden, held and unsold, with its real counts", () => {
-    expect(getCatalogBank(slug)).toMatchObject({ pendingStorage: true, questionCount: 2361, paperCount: 150, years: "2023-2026", productId: "bank_cbse_12_accountancy", subject: "Accountancy" });
-    expect(HELD_BANKS).toContain(slug);
-    expect(getCatalogBanksForDisplay(PRODUCTION).some((entry) => entry.slug === slug)).toBe(false);
-    expect(getBank(slug, PRODUCTION)).toBeUndefined();
-    expect(isPrivateBankIndexEnabled(slug, PRODUCTION)).toBe(false);
-    expect(isPendingStoragePreview(slug, PREVIEW)).toBe(true);
-    for (const environment of [PRODUCTION, PREVIEW]) expect(getBillingBanks(environment).some((bank) => bank.slug === slug)).toBe(false);
+describe("CBSE Class 12 Accountancy: live in the private release lane", () => {
+  it("is live and sold under the shared release gate (switched on 2026-11-29), with its real counts", () => {
+    expect(getCatalogBank(slug)).toMatchObject({ questionCount: 2361, paperCount: 150, years: "2023-2026", productId: "bank_cbse_12_accountancy", subject: "Accountancy" });
+    expect(HELD_BANKS).not.toContain(slug);
+    expect("pendingStorage" in getCatalogBank(slug)!).toBe(false);
+    expect(getCatalogBanksForDisplay(PRODUCTION).some((entry) => entry.slug === slug)).toBe(true);
+    expect(getBank(slug, PRODUCTION)).toMatchObject({ slug });
+    expect(isPrivateBankIndexEnabled(slug, PRODUCTION)).toBe(true);
+    expect(isPendingStoragePreview(slug, PREVIEW)).toBe(false);
+    expect(getBillingBanks(PRODUCTION).some((bank) => bank.slug === slug)).toBe(true);
+    // Never without the gate.
+    expect(getBillingBanks({ NODE_ENV: "production" }).some((bank) => bank.slug === slug)).toBe(false);
   });
 
   it("rides the shared private-storage lane at 1.5 px/pt", () => {

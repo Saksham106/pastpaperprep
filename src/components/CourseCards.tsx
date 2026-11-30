@@ -32,6 +32,8 @@ const SUBJECTS: readonly { name: string; tone: CourseTone; matches: (bank: Bank)
   { name: "Economics", tone: "economics", matches: (bank) => bank.subject.includes("Economics") },
   // Business Management shares Economics' pastel tone and icon (the same business and economics family).
   { name: "Business Management", tone: "economics", matches: (bank) => bank.subject.includes("Business Management") },
+  // CBSE Class 12 Accountancy, in the same business family.
+  { name: "Accountancy", tone: "economics", matches: (bank) => bank.subject.includes("Accountancy") },
   { name: "Co-ordinated Sciences", tone: "coordinated", matches: (bank) => bank.subject.includes("Co-ordinated") },
   // CBSE Class 10 Science (combined physics, chemistry and biology).
   { name: "Science", tone: "coordinated", matches: (bank) => /^Science\b/.test(bank.subject) },
