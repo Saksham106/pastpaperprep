@@ -7,7 +7,16 @@ import { manifestSha256, runtimeSha256 } from "../../scripts/igcse-release.mjs";
 // Every finalized CBSE bank: the runtime is sealed to a complete, verified create-only read-back of exactly its upload
 // manifest. A bank not finalized yet (no receipt) is skipped.
 const ROOT = process.cwd();
-const BANKS = ["cbse-12-chemistry", "cbse-10-science", "cbse-12-physics", "cbse-12-biology", "cbse-10-maths", "cbse-12-maths"];
+/**
+ * Crops uploaded with a bank's release but no longer served, because a question was held after the upload (a re-finalize
+ * against the same receipt). Each is named; anything else unreferenced fails.
+ */
+const RETIRED_CROPS: Record<string, readonly string[]> = {
+  // 0ce4b4e held 2025 Set 65/7/2 Q13 (its question crop lost the integrand's numerator); aada7bb dropped Q12's stray
+  // second piece, which held that numerator.
+  "cbse-12-maths": ["markschemes/cbse12m-2025-m-172/q13-6-1.webp", "questions/cbse12m-2025-m-172/q12-9-2.webp", "questions/cbse12m-2025-m-172/q13-9-1.webp"],
+};
+const BANKS = ["cbse-12-chemistry", "cbse-10-science", "cbse-12-physics", "cbse-12-biology", "cbse-10-maths", "cbse-12-maths", "cbse-12-economics", "cbse-12-accountancy"];
 const read = (relative: string) => readFileSync(join(ROOT, relative), "utf8");
 const sha256 = (text: string) => createHash("sha256").update(text).digest("hex");
 
@@ -22,7 +31,9 @@ describe.each(BANKS.filter((bank) => existsSync(join(ROOT, "data/storage", `${ba
     expect(receipt).toMatchObject({ bank, storageState: "verified_readback", failed: [], assetManifestSha256: manifestSha256(manifest) });
     expect([...receipt.completed].sort()).toEqual(manifest.assets.map((asset) => asset.objectKey).sort());
     const refs = new Set(runtime.questions.flatMap((question) => [...question.questionImages, ...question.markschemeImages]));
-    expect(manifest.assets.map((asset) => asset.objectKey.slice(manifest.objectPrefix.length)).sort()).toEqual([...refs].sort());
+    const uploaded = manifest.assets.map((asset) => asset.objectKey.slice(manifest.objectPrefix.length));
+    expect([...refs].filter((key) => !uploaded.includes(key))).toEqual([]);
+    expect(uploaded.filter((key) => !refs.has(key)).sort()).toEqual([...(RETIRED_CROPS[bank] ?? [])].sort());
     expect(runtime.runtimeArtifact).toMatchObject({ assetVerification: "verified_readback", assetManifestSha256: manifestSha256(manifest), storageReceiptSha256: sha256(receiptText) });
     expect(runtimeSha256(runtime)).toBe(runtime.runtimeArtifact.runtimeSha256);
   });

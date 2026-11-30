@@ -27,6 +27,8 @@ export const PRIVATE_RUNTIME_OBJECT_PREFIXES: Partial<Record<BankSlug, string>> 
   "cbse-12-biology": "cbse-12-biology/releases/full1805-v1-0ba3847d4293/",
   "cbse-10-maths": "cbse-10-maths/releases/full3826-v1-da3dfa9d1cbd/",
   "cbse-12-maths": "cbse-12-maths/releases/full2088-v1-6929531a08fe/",
+  "cbse-12-economics": "cbse-12-economics/releases/full1438-v1-c507a7c5c250/",
+  "cbse-12-accountancy": "cbse-12-accountancy/releases/full2361-v1-c1256c5ae6e4/",
 };
 
 export function getPrivateBankObjectPrefix(bank: BankSlug): string {

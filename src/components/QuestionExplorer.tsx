@@ -456,6 +456,10 @@ access: ExplorerAccess;
     [catalogQuestions, effectiveCourseRoute],
   );
   const topicSourceQuestions = routeScopesTopics ? routeScopedQuestions : catalogQuestions;
+  const routeChapters = useMemo(() => {
+    const chapters = routeConfig?.options.find((option) => option.id === effectiveCourseRoute)?.topics;
+    return chapters ? new Set<string>(chapters) : null;
+  }, [routeConfig, effectiveCourseRoute]);
   const subtopicGroups = useMemo(
     () => isCleanMathsBank(bank) ? getMathsPickerGroups(topicSourceQuestions, filters.topics ?? [], filters.subtopics ?? []) : getSubtopicGroups(topicSourceQuestions, filters.topics ?? [], filters.subtopics ?? []),
     [topicSourceQuestions, filters.topics, filters.subtopics, bank],
@@ -473,7 +477,9 @@ access: ExplorerAccess;
   const searchSubtopics = useMemo(() => cleanMaths ? subtopicGroups.all.filter((value) => !isMathsEarlierToken(value)) : subtopicGroups.all, [cleanMaths, subtopicGroups.all]);
   const searchEarlierSubtopics = useMemo(() => cleanMaths ? subtopicGroups.all.filter(isMathsEarlierToken) : [], [cleanMaths, subtopicGroups.all]);
   const options = useMemo(() => ({
-    topics: isCleanMathsBank(bank) ? getMathsPickerTopics(catalogQuestions) : getTopicOptions(topicSourceQuestions),
+    // A chapter tab (Class 10 Science, Class 12 Economics parts) lists only its own chapters, even where one of its
+    // questions also carries a chapter of another part as a secondary topic.
+    topics: isCleanMathsBank(bank) ? getMathsPickerTopics(catalogQuestions) : getTopicOptions(topicSourceQuestions).filter((topic) => !routeChapters || routeChapters.has(topic)),
     years: unique(catalogQuestions, (q) => String(q.year)).reverse(),
     papers: unique(routeScopedQuestions, (q) => String(q.paper)),
     sessions: unique(catalogQuestions, (q) => q.session),
@@ -485,7 +491,7 @@ access: ExplorerAccess;
     granularLabels: unique(catalogQuestions, (q) => q.granularLabels ?? []),
     officialCodeRefs: unique(catalogQuestions, (q) => q.officialCodeRefs ?? []),
     retrievalFacets: unique(catalogQuestions, (q) => q.retrievalFacets ?? []),
-  }), [catalogQuestions, routeScopedQuestions, topicSourceQuestions, bank, effectiveCourseRoute]);
+  }), [catalogQuestions, routeScopedQuestions, topicSourceQuestions, bank, effectiveCourseRoute, routeChapters]);
 
   const searchSelected = useMemo(() => ({ topics: filters.topics ?? [], subtopics: filters.subtopics ?? [], years: filters.years ?? [] }), [filters.topics, filters.subtopics, filters.years]);
 
@@ -497,21 +503,27 @@ access: ExplorerAccess;
   // links for those (paid signatures spend the member's daily allowance).
   const listPending = listFilters !== filters || listSearch !== search;
   // The list for a route with the current filters, search, free-only and saved-only choices.
-  const listFor = useCallback((route: CourseRouteSelection) => {
+  const listFor = useCallback((route: CourseRouteSelection, partial: boolean = partialTopics) => {
     const normalizedSearch = listSearch.trim().toLocaleLowerCase();
     const remoteSearch = Boolean(
       bankSlug && normalizedSearch && indexLoaded && searchResult?.query === normalizedSearch,
     );
     const routeQuestions = catalogQuestions.filter((question) => matchesCourseRoute(question.syllabusRoute, route));
     const matched = remoteSearch
-      ? filterQuestions(routeQuestions, { ...listFilters, mainTopicOnly: !partialTopics, search: undefined, sort })
+      ? filterQuestions(routeQuestions, { ...listFilters, mainTopicOnly: !partial, search: undefined, sort })
         .filter((question) => searchResult!.ids.has(question.id))
-      : filterQuestions(routeQuestions, { ...listFilters, mainTopicOnly: !partialTopics, search: listSearch, sort });
+      : filterQuestions(routeQuestions, { ...listFilters, mainTopicOnly: !partial, search: listSearch, sort });
     const accessible = effectiveFreeOnly ? matched.filter((question) => isPreviewQuestion(question.bankSlug, question.id)) : matched;
     return { matched, shown: savedOnly ? accessible.filter((question) => savedIds.has(question.id)) : accessible };
   }, [bankSlug, catalogQuestions, listFilters, indexLoaded, partialTopics, listSearch, searchResult, sort, effectiveFreeOnly, savedOnly, savedIds]);
   const { matched: matching, shown: filtered } = useMemo(() => listFor(effectiveCourseRoute), [listFor, effectiveCourseRoute]);
   const savedWorksheetView = Boolean(worksheetId) && !addingQuestions;
+  // A chapter no question is mainly about (Accountancy's "Use of Spreadsheet in Business Applications" is only ever a
+  // secondary topic) lists nothing by main topic: offer the questions that partly cover it instead of a bare empty list.
+  const partialTopicFallback = useMemo(() => {
+    if (filtered.length || partialTopics || !filters.topics?.length) return 0;
+    return listFor(effectiveCourseRoute, true).shown.length;
+  }, [filtered.length, partialTopics, filters.topics, listFor, effectiveCourseRoute]);
   // Core/Extended has no "All". When the student's tier lists nothing but the other tier would with the same filters
   // (Maths 0580's free years are Extended papers; a link into the other tier's topics), offer that tier, keeping the filters.
   const otherTierFallback = useMemo(() => {
@@ -1554,9 +1566,10 @@ access: ExplorerAccess;
           <legend className="sr-only">{routeConfig.name}</legend>
           <div className="course-route-options" data-animate={routeAnimated ? "" : undefined}>
             {([
-              // Core/Extended has no "All": students sit one tier.
-              ...(routeConfig.showAll ? [["all", routeConfig.allLabel, routeConfig.allDetail]] : []),
+              // Core/Extended has no "All": students sit one tier. Accountancy lists its two routes first (allLast).
+              ...(routeConfig.showAll && !routeConfig.allLast ? [["all", routeConfig.allLabel, routeConfig.allDetail]] : []),
               ...routeConfig.options.map((option) => [option.id, option.label, option.detail]),
+              ...(routeConfig.showAll && routeConfig.allLast ? [["all", routeConfig.allLabel, routeConfig.allDetail]] : []),
             ] as Array<[CourseRouteSelection, string, string]>).map(([value, label, detail]) => <label key={value}>
               <input type="radio" name="course-route" value={value} checked={courseRoute === value} onChange={() => changeCourseRoute(value)} />
               <span title={detail}><strong>{label}</strong><small>{detail}</small></span>
@@ -1641,7 +1654,10 @@ access: ExplorerAccess;
               ? <><strong>No {otherTierFallback.from} questions match.</strong><span>{otherTierFallback.count.toLocaleString("en-US")} {otherTierFallback.to} {otherTierFallback.count === 1 ? "question does" : "questions do"}.</span></>
               : <><strong>No free {otherTierFallback.from} questions here yet.</strong><span>The free years are {otherTierFallback.to} papers.</span></>}
               <button type="button" className="text-button" onClick={() => changeCourseRoute(otherTierFallback.id, { remember: false })}>Show {effectiveFreeOnly ? "free " : ""}{otherTierFallback.to} questions</button></div>
-            : <div className="empty-state"><strong>No questions match that combination.</strong><span>Clear a filter and try again.</span></div>)}
+            : partialTopicFallback
+              ? <div className="empty-state"><strong>No questions are mainly on {filters.topics!.length === 1 ? filters.topics![0] : "these topics"}.</strong><span>{partialTopicFallback.toLocaleString("en-US")} {partialTopicFallback === 1 ? "question partly covers" : "questions partly cover"} {filters.topics!.length === 1 ? "it" : "them"}.</span>
+                <button type="button" className="text-button" onClick={() => { setPartialTopics(true); restartResults(); }}>Show {partialTopicFallback === 1 ? "it" : "them"}</button></div>
+              : <div className="empty-state"><strong>No questions match that combination.</strong><span>Clear a filter and try again.</span></div>)}
           {!savedWorksheetView && !sharedError && !missingSharedCount && freeGate.active && bankSlug && <FreeQuestionSignupGate bankSlug={bankSlug} sentViews={sentUpgradeViews} bankFreeCount={bankFreeCount} bankName={bankShortName} remainingCount={freeGate.remainingCount} signupHref={signupHref} signinHref={signinHref} plansHref={upgradeLink("signup_gate")} plansLine={yearFacts ? `Want ${yearFacts.newerPaidLabel} too? Plans start at ${UPGRADE_PRICE_MONTH}.` : `Want every year? Plans start at ${UPGRADE_PRICE_MONTH}.`} />}
           {!savedWorksheetView && !sharedSetView && !freeGate.active && visible < filtered.length && <button className="load-more" onPointerEnter={prefetchNextPage} onFocus={prefetchNextPage} onTouchStart={prefetchNextPage} onClick={() => { setVisible((count) => count + EXPLORER_PAGE_SIZE); trackProductEvent("question_list_more", { bank: bank ?? "unknown", shown: Math.min(visible + EXPLORER_PAGE_SIZE, filtered.length) }); }}>Show 24 more questions</button>}
         </div>

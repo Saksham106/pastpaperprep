@@ -11,10 +11,16 @@ export const CBSE_PAPER_PAGE_REDIRECTS = Object.freeze({
   "cbse-12-chemistry": { "paper-1": "/banks/cbse-12-chemistry" },
   "cbse-12-maths": { "paper-1": "/banks/cbse-12-maths" },
   "cbse-12-biology": { "paper-1": "/banks/cbse-12-biology" },
+  "cbse-12-economics": { "paper-1": "/banks/cbse-12-economics" },
+  "cbse-12-accountancy": { "paper-1": "/banks/cbse-12-accountancy?route=afs", "paper-2": "/banks/cbse-12-accountancy?route=ca" },
 });
 
-/** Redirect rules for next.config.ts: permanent, one per CBSE paper page. */
-export function cbsePaperPageRedirects() {
-  return Object.entries(CBSE_PAPER_PAGE_REDIRECTS).flatMap(([bank, papers]) =>
+/**
+ * Redirect rules for next.config.ts: permanent, one per CBSE paper page, only for banks whose page is built
+ * (`isAvailable`: the catalog's display predicate), so a held bank never gets a permanent redirect to a 404.
+ * @param {(bank: string) => boolean} [isAvailable]
+ */
+export function cbsePaperPageRedirects(isAvailable = () => true) {
+  return Object.entries(CBSE_PAPER_PAGE_REDIRECTS).filter(([bank]) => isAvailable(bank)).flatMap(([bank, papers]) =>
     Object.entries(papers).map(([paper, destination]) => ({ source: `/banks/${bank}/papers/${paper}`, destination, permanent: true })));
 }

@@ -11,6 +11,9 @@ const SET_PREFIXES = Object.freeze({
   "cbse-12-chemistry": { 1: "56" },
   "cbse-12-biology": { 1: "57" },
   "cbse-12-maths": { 1: "65" },
+  "cbse-12-economics": { 1: "58" },
+  // Accountancy prints each set once per route paper (1 Financial Statements, 2 Computerised Accounting): same set code.
+  "cbse-12-accountancy": { 1: "67", 2: "67" },
 });
 const SESSIONS = Object.freeze({ m: "Main", c: "Compartment", e: "Second exam" });
 

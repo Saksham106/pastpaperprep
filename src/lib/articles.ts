@@ -74,6 +74,14 @@ export type ArticleIndexDetail = {
  * never invents a route, an article count, or a topic.
  */
 export const ARTICLE_INDEX_DETAILS: Readonly<Record<string, ArticleIndexDetail>> = {
+  "cbse-class-12-economics-previous-year-questions-chapter-wise": { difficulty: "Intermediate", exam: "CBSE", practiceLinks: [
+    { href: "/banks/cbse-12-economics?topic=National%20Income%20and%20Related%20Aggregates", label: "CBSE Class 12 Economics: National Income and Related Aggregates" },
+    { href: "/banks/cbse-12-economics?topic=Determination%20of%20Income%20and%20Employment", label: "CBSE Class 12 Economics: Determination of Income and Employment" },
+  ] },
+  "cbse-class-12-accountancy-previous-year-questions-chapter-wise": { difficulty: "Intermediate", exam: "CBSE", practiceLinks: [
+    { href: "/banks/cbse-12-accountancy?topic=Accounting%20for%20Share%20Capital", label: "CBSE Class 12 Accountancy: Accounting for Share Capital" },
+    { href: "/banks/cbse-12-accountancy?topic=Issue%20and%20Redemption%20of%20Debentures", label: "CBSE Class 12 Accountancy: Issue and Redemption of Debentures" },
+  ] },
   "cbse-sample-paper-2026-27-vs-previous-year-papers": { difficulty: "Foundational", exam: "CBSE", practiceLinks: [
     { href: "/banks/cbse-10-maths", label: "CBSE Class 10 Maths" },
     { href: "/banks/cbse-12-physics", label: "CBSE Class 12 Physics" },
@@ -415,7 +423,13 @@ export function isPublicArticle(article: Pick<Article, "draft">): boolean {
   return article.draft !== true;
 }
 
-const CBSE_LIVE = getCatalogBanksForDisplay().some((bank) => bank.qualification === "CBSE");
+const SHOWN_CBSE_BANKS = new Set<string>(getCatalogBanksForDisplay().filter((bank) => bank.qualification === "CBSE").map((bank) => bank.slug));
+/** A CBSE guide goes public only when every CBSE bank it links to is shown: a held bank's page is a 404. */
+function cbseGuideLive(article: Article): boolean {
+  const links = [article.answerLink, ...article.relatedBanks, ...article.sections.flatMap((section) => section.links ?? [])];
+  const banks = links.flatMap((link) => /^\/banks\/(cbse-[a-z0-9-]+)/.exec(link?.href ?? "")?.[1] ?? []);
+  return SHOWN_CBSE_BANKS.size > 0 && banks.every((slug) => SHOWN_CBSE_BANKS.has(slug));
+}
 
 export const ALL_ARTICLES: readonly Article[] = [
   {
@@ -1397,7 +1411,7 @@ export const ALL_ARTICLES: readonly Article[] = [
   ...A_LEVEL_ARTICLES,
   ...NEW_SUBJECT_ARTICLES,
   // CBSE guides follow the CBSE release gate (read at build): drafts, so off every public surface, until a CBSE bank is live.
-  ...CBSE_GUIDES.map((article) => (CBSE_LIVE ? article : { ...article, draft: true })),
+  ...CBSE_GUIDES.map((article) => (cbseGuideLive(article) ? article : { ...article, draft: true })),
 ] as const;
 
 export const ARTICLES: readonly Article[] = ALL_ARTICLES

@@ -10,7 +10,10 @@ const hasCbse = () => getCatalogBanksForDisplay().some((bank) => bank.qualificat
 // No CBSE title or canonical while the hub is a 404.
 export const generateMetadata = (): Metadata => !hasCbse() ? {} : ({
   title: "CBSE Previous Year Questions Chapter-wise: Class 10 & 12",
-  description: "CBSE Class 10 and 12 previous year questions (PYQ) chapter-wise: real 2023–2026 board questions with the marking scheme, in Maths and the sciences.",
+  // Names Accountancy and Economics only once those (wave 2) banks are shown.
+  description: getCatalogBanksForDisplay().some((bank) => bank.slug === "cbse-12-accountancy")
+    ? "CBSE Class 10 and 12 previous year questions (PYQ) chapter-wise, 2023–2026, with the marking scheme: Maths, sciences, Accounts and Economics."
+    : "CBSE Class 10 and 12 previous year questions (PYQ) chapter-wise: real 2023–2026 board questions with the marking scheme, in Maths and the sciences.",
   alternates: { canonical: "/cbse" },
   openGraph: {
     title: "CBSE Previous Year Questions Chapter-wise | PastPaperPrep",

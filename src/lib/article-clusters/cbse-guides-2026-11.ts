@@ -1,4 +1,5 @@
 import type { Article } from "@/lib/articles";
+import { BANK_CATALOG, getCatalogBanksForDisplay } from "@/lib/catalog";
 
 /**
  * CBSE guides (2026-11-28), written for the CBSE board launch (six banks, 2023–2026 board papers).
@@ -34,6 +35,23 @@ const SQP27_PHYSICS = sqp27("XII", "Physics", "Class XII Physics");
 const SQP27_CHEMISTRY = sqp27("XII", "Chemistry", "Class XII Chemistry");
 const SQP27_BIOLOGY = sqp27("XII", "Biology", "Class XII Biology");
 const SQP27_MATHS_XII = sqp27("XII", "Maths", "Class XII Maths");
+const SQP27_ECONOMICS = sqp27("XII", "Economics", "Class XII Economics");
+const SQP27_ACCOUNTANCY = sqp27("XII", "Accountancy", "Class XII Accountancy");
+const ECONOMICS_XII_SYLLABUS = { href: `${A}/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf`, label: "CBSE: Economics curriculum 2026-27, Classes XI–XII (PDF)" };
+const ACCOUNTANCY_XII_SYLLABUS = { href: `${A}/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf`, label: "CBSE: Accountancy curriculum 2026-27, Classes XI–XII (PDF)" };
+
+/**
+ * Wave 2 (Class 12 Economics and Accountancy) is held until the owner switches it on. Guides about those banks stay drafts
+ * until then (see articles.ts), and the shared guides only name them, and count their questions, once both are shown.
+ */
+const SHOWN_CBSE = new Set<string>(getCatalogBanksForDisplay().filter((bank) => bank.qualification === "CBSE").map((bank) => bank.slug));
+const COMMERCE_LIVE = SHOWN_CBSE.has("cbse-12-economics") && SHOWN_CBSE.has("cbse-12-accountancy");
+const WAVE_1 = ["cbse-10-maths", "cbse-10-science", "cbse-12-physics", "cbse-12-chemistry", "cbse-12-maths", "cbse-12-biology"];
+const CBSE_QUESTIONS = BANK_CATALOG.filter((bank) => WAVE_1.includes(bank.slug) || (COMMERCE_LIVE && (bank.slug === "cbse-12-economics" || bank.slug === "cbse-12-accountancy")))
+  .reduce((sum, bank) => sum + bank.questionCount, 0);
+const CBSE_SUBJECTS = COMMERCE_LIVE
+  ? "Class 10 Maths (Standard and Basic) and Science and for Class 12 Physics, Chemistry, Maths, Biology, Economics and Accountancy"
+  : "Class 10 Maths (Standard and Basic) and Science and for Class 12 Physics, Chemistry, Maths and Biology";
 const MATHS_X_SYLLABUS = { href: `${A}/web_material/CurriculumMain26/Sec/Maths_Sec_2025-26.pdf`, label: "CBSE: Class X Mathematics curriculum 2025-26 (PDF)" };
 const MATHS_STD_SQP = { href: `${A}/web_material/SQP/ClassX_2025_26/MathsStandard-SQP.pdf`, label: "CBSE: Maths Standard sample paper 2025-26 (PDF)" };
 const MATHS_BASIC_SQP = { href: `${A}/web_material/SQP/ClassX_2025_26/MathsBasic-SQP.pdf`, label: "CBSE: Maths Basic sample paper 2025-26 (PDF)" };
@@ -750,7 +768,7 @@ const BEST_SITES: Article = {
     {
       heading: "PastPaperPrep (our site)",
       paragraphs: [
-        "Full disclosure: this is us. We took every 2023–2026 CBSE board paper for Class 10 Maths (Standard and Basic) and Science and for Class 12 Physics, Chemistry, Maths and Biology, split them into 13,562 distinct questions, and sorted each by chapter, section and marks with CBSE's marking scheme. A question printed in several regional sets appears once.",
+        `Full disclosure: this is us. We took every 2023–2026 CBSE board paper for ${CBSE_SUBJECTS}, split them into ${CBSE_QUESTIONS.toLocaleString("en-US")} distinct questions, and sorted each by chapter, section and marks with CBSE's marking scheme. A question printed in several regional sets appears once.`,
         "You can filter to one chapter's five-markers, mark yourself, and print any selection as a PDF worksheet. All 2023 questions are free; other years need a paid plan. We don't cover Social Science, English or Class 12 Applied Maths yet.",
       ],
       links: [
@@ -843,12 +861,12 @@ const SAMPLE_PAPER_GUIDE: Article = {
       paragraphs: [
         "Each link is CBSE's own PDF; the marking scheme sits next to it on the CBSE Academic page.",
       ],
-      links: [SQP27_MATHS_STD, SQP27_MATHS_BASIC, SQP27_SCIENCE, SQP27_PHYSICS, SQP27_CHEMISTRY, SQP27_BIOLOGY, SQP27_MATHS_XII],
+      links: [SQP27_MATHS_STD, SQP27_MATHS_BASIC, SQP27_SCIENCE, SQP27_PHYSICS, SQP27_CHEMISTRY, SQP27_BIOLOGY, SQP27_MATHS_XII, ...(COMMERCE_LIVE ? [SQP27_ECONOMICS, SQP27_ACCOUNTANCY] : [])],
     },
     {
       heading: "Previous year questions by chapter",
       paragraphs: [
-        "PastPaperPrep (our site) has every 2023–2026 CBSE board question for these six subjects, sorted by chapter, section and marks, each with CBSE's marking scheme. All 2023 questions are free. Our subject guides go through which chapters carry the most marks.",
+        `PastPaperPrep (our site) has every 2023–2026 CBSE board question for these ${COMMERCE_LIVE ? "eight" : "six"} subjects, sorted by chapter, section and marks, each with CBSE's marking scheme. All 2023 questions are free. Our subject guides go through which chapters carry the most marks.`,
       ],
       links: [
         { href: "/articles/cbse-class-10-maths-previous-year-questions-chapter-wise", label: "Class 10 Maths PYQ chapter-wise" },
@@ -857,6 +875,10 @@ const SAMPLE_PAPER_GUIDE: Article = {
         { href: "/articles/cbse-class-12-chemistry-previous-year-questions-chapter-wise", label: "Class 12 Chemistry PYQ chapter-wise" },
         { href: "/articles/cbse-class-12-maths-previous-year-questions-chapter-wise", label: "Class 12 Maths PYQ chapter-wise" },
         { href: "/articles/cbse-class-12-biology-previous-year-questions-chapter-wise", label: "Class 12 Biology PYQ chapter-wise" },
+        ...(COMMERCE_LIVE ? [
+          { href: "/articles/cbse-class-12-economics-previous-year-questions-chapter-wise", label: "Class 12 Economics PYQ chapter-wise" },
+          { href: "/articles/cbse-class-12-accountancy-previous-year-questions-chapter-wise", label: "Class 12 Accountancy PYQ chapter-wise" },
+        ] : []),
       ],
     },
   ],
@@ -874,6 +896,173 @@ const SAMPLE_PAPER_GUIDE: Article = {
   sources: [SQP_X, SQP_XII, SQP27_MATHS_STD, SQP27_PHYSICS, CBSE_PAPERS],
 };
 
+const CLASS_12_ECONOMICS: Article = {
+  draft: false,
+  slug: "cbse-class-12-economics-previous-year-questions-chapter-wise",
+  title: "CBSE Class 12 Economics Previous Year Questions Chapter-wise (2023–2026)",
+  seoTitle: "CBSE Class 12 Economics PYQ Chapter-wise with Marking Scheme",
+  description: "CBSE Class 12 Economics previous year question papers chapter-wise: Macroeconomics and Indian Economic Development, the top chapters, and how to practise PYQs.",
+  eyebrow: "CBSE Class 12 Economics",
+  answer: "CBSE Class 12 Economics is one 80-mark paper in two halves: Macroeconomics and Indian Economic Development, 40 marks each. In 2023–2026 board papers, National Income and Related Aggregates carried the most marks (about 17%) and the most 6-markers, then Determination of Income and Employment (13%). In Indian Economic Development, the comparison with Pakistan and China comes up most, and LPG reforms supply many of the long answers.",
+  answerLink: { href: "/banks/cbse-12-economics", label: "Practise Class 12 Economics by chapter" },
+  publishedAt: "2026-11-29",
+  updatedAt: "2026-11-29",
+  readingMinutes: 7,
+  sections: [
+    {
+      heading: "The paper",
+      paragraphs: [
+        "Economics (030) is one theory paper of 80 marks in three hours, plus a 20-mark project done at school. Section A is Macroeconomics and Section B is Indian Economic Development, and both are compulsory. CBSE's 2026-27 sample paper says the design hasn't changed, so 2023–2026 board papers are still the right practice.",
+        "Across the paper there are 34 questions: 20 one-mark MCQs (including assertion-reason and statement questions), 4 three-mark answers in 60–80 words, 6 four-mark answers in 80–100 words, and 4 six-mark answers in 100–150 words. Each section carries 40 marks.",
+      ],
+      links: [SQP27_ECONOMICS],
+    },
+    {
+      heading: "How the marks split",
+      paragraphs: [
+        "CBSE's 2026-27 curriculum gives Macroeconomics 40 marks: National Income and Related Aggregates 10, Money and Banking 6, Determination of Income and Employment 12, Government Budget and the Economy 6, and Balance of Payments 6. Indian Economic Development gets 40: the development experience from 1947 to 1990 plus the reforms since 1991 (12), current challenges facing the Indian economy (20), and the comparison with India's neighbours (8).",
+        "In our 1,438 distinct board questions from 2023 to 2026, the chapters that carry the marks are:",
+      ],
+      bullets: [
+        "National Income and Related Aggregates: 17.2% of marks and the most 6-mark questions (63). Expect a calculation by the income, expenditure or value-added method, and a question on real vs nominal GDP or GDP and welfare.",
+        "Determination of Income and Employment: 13.2%, and the top 4-mark chapter (85 questions). Aggregate demand, the propensities to consume and save, and the investment multiplier.",
+        "Government Budget and the Economy: 8.0%, with the second-most 6-markers (45): revenue vs capital expenditure, and the deficits.",
+        "Comparative Development Experiences of India and its Neighbours: 7.6% and 147 questions, the most in Indian Economic Development. Usually India, Pakistan and China on growth, sectors and human development indicators.",
+        "Indian Economy 1950–1990 (7.4%) and Liberalisation, Privatisation and Globalisation (6.7%, with 33 six-markers) round out the big IED chapters.",
+      ],
+      links: [ECONOMICS_XII_SYLLABUS],
+    },
+    {
+      heading: "Two halves, two kinds of answer",
+      paragraphs: [
+        "Macroeconomics is closer to maths. The most common ideas in our data are the circular flow of income and the methods of calculating national income (112 questions) and equilibrium output with the investment multiplier (107). Write the formula, show each step, and give the unit; the marking scheme gives marks for the steps, not just the answer.",
+        "Indian Economic Development is about argument and evidence. Answers are marked against points in the scheme, and the word limits are real: a 4-marker wants two or three developed points in 80–100 words, not a page. Learn a few facts per chapter you can drop in (plan targets, reform years, India–China–Pakistan comparisons), because they're what turn a general answer into a full-mark one.",
+      ],
+      links: [
+        { href: bank("cbse-12-economics", "National Income and Related Aggregates"), label: "National Income questions" },
+        { href: bank("cbse-12-economics", "Determination of Income and Employment"), label: "Determination of Income and Employment questions" },
+        { href: bank("cbse-12-economics", "Comparative Development Experiences of India and its Neighbours"), label: "India and its neighbours questions" },
+      ],
+    },
+    {
+      heading: "A chapter-wise routine",
+      paragraphs: [
+        "Start with the two Macroeconomics chapters that carry a quarter of the paper between them: National Income, then Determination of Income and Employment. Do every one-mark question first to fix the definitions, then every numerical, then the 6-markers.",
+        "For Indian Economic Development, work a chapter at a time and write the long answers against the clock. Compare each one with the marking scheme's points and note which point you missed.",
+        "Keep an eye on assertion-reason and statement-based MCQs: 72 in our bank, most often from Determination of Income and Employment, the Balance of Payments and the neighbours chapter. Our case-study and assertion-reason guide has a method for them.",
+      ],
+      links: [
+        { href: "/articles/cbse-case-study-and-assertion-reason-questions", label: "How to answer assertion-reason questions" },
+      ],
+    },
+    {
+      heading: "Where to practise",
+      paragraphs: [
+        "PastPaperPrep is our site. The Class 12 Economics bank sorts 1,438 distinct board questions from the 2023–2026 main and compartment papers by chapter, with Macroeconomics and Indian Economic Development tabs. MCQs mark themselves, and every long answer shows CBSE's official marking scheme. All 391 questions from 2023 are free, and you can print any set as a worksheet.",
+        "For full timed papers, CBSE posts each year's question papers on cbse.gov.in, and the 2026-27 sample paper with its marking scheme on cbseacademic.nic.in.",
+      ],
+      links: [CBSE_PAPERS, SQP_XII],
+    },
+  ],
+  faqs: [
+    { question: "How many chapters are there in Class 12 Economics?", answer: "Our bank follows CBSE's curriculum in 13 chapters: 5 in Macroeconomics and 8 in Indian Economic Development. Both parts are compulsory and worth 40 marks each." },
+    { question: "Which chapter has the most marks in CBSE Class 12 Economics?", answer: "National Income and Related Aggregates: about 17% of marks in 2023–2026 board papers, and 10 of 80 in CBSE's unit table. Determination of Income and Employment has the highest unit weight in Macroeconomics, at 12 marks." },
+    { question: "What are the word limits in Class 12 Economics answers?", answer: "CBSE's 2026-27 sample paper asks for 60–80 words for 3-mark answers, 80–100 for 4-mark answers and 100–150 for 6-mark answers." },
+    { question: "Is Macroeconomics or Indian Economic Development harder?", answer: "They test different things: Macroeconomics has calculations and diagrams, Indian Economic Development has explained points. Practise both, since each is 40 marks." },
+  ],
+  relatedBanks: [
+    { href: "/banks/cbse-12-economics", label: "CBSE Class 12 Economics by chapter" },
+    { href: "/articles/cbse-class-12-accountancy-previous-year-questions-chapter-wise", label: "CBSE Class 12 Accountancy chapter-wise" },
+    { href: "/articles/cbse-sample-paper-2026-27-vs-previous-year-papers", label: "CBSE sample paper 2026-27 vs previous year papers" },
+  ],
+  sources: [ECONOMICS_XII_SYLLABUS, SQP27_ECONOMICS, CBSE_PAPERS],
+};
+
+const CLASS_12_ACCOUNTANCY: Article = {
+  draft: false,
+  slug: "cbse-class-12-accountancy-previous-year-questions-chapter-wise",
+  title: "CBSE Class 12 Accountancy Previous Year Questions Chapter-wise (2023–2026)",
+  seoTitle: "CBSE Class 12 Accounts PYQ Chapter-wise with Marking Scheme",
+  description: "CBSE Class 12 Accountancy (Accounts) previous year question papers chapter-wise: Part A, Financial Statements vs Computerised Accounting, and the top chapters.",
+  eyebrow: "CBSE Class 12 Accountancy",
+  answer: "CBSE Class 12 Accountancy is one 80-mark paper: Part A (Partnership and Company Accounts, 60 marks) for everyone, then Part B (20 marks), either Analysis of Financial Statements or Computerised Accounting. In 2023–2026 board papers, Accounting for Share Capital carried the most marks (about 15%) and the most 6-markers, then Admission and Retirement/Death of a partner and Debentures at about 11% each.",
+  answerLink: { href: "/banks/cbse-12-accountancy", label: "Practise Class 12 Accountancy by chapter" },
+  publishedAt: "2026-11-29",
+  updatedAt: "2026-11-29",
+  readingMinutes: 7,
+  sections: [
+    {
+      heading: "The paper",
+      paragraphs: [
+        "Accountancy (055) is an 80-mark theory paper in three hours, plus 20 marks of project or practical work at school. CBSE's 2026-27 sample paper has 34 questions and says the design hasn't changed, so 2023–2026 board papers are still the right practice.",
+      ],
+      bullets: [
+        "Part A, questions 1–26, is compulsory: Accounting for Partnership Firms (36 marks) and Accounting for Companies (24 marks).",
+        "Part B, questions 27–34, is worth 20 marks, and you answer one option: Option I, Analysis of Financial Statements (12 marks plus Cash Flow Statement 8), or Option II, Computerised Accounting (20 marks).",
+        "Questions 1–16 and 27–30 are one mark each; 17–20, 31 and 32 are three marks; 21, 22 and 33 are four marks; 23–26 and 34 are six marks.",
+      ],
+      links: [SQP27_ACCOUNTANCY, ACCOUNTANCY_XII_SYLLABUS],
+    },
+    {
+      heading: "Financial Statements or Computerised Accounting?",
+      paragraphs: [
+        "Both Part B options are worth the same 20 marks, and you sit one of them, so check which your school teaches. Option I covers the Financial Statements of a Company, their analysis, Accounting Ratios and the Cash Flow Statement; its school component is a project. Option II covers computerised accounting systems, spreadsheets, their business use, and graphs and charts; its school component is practical work.",
+        "Part A is the same in both, so practise it whichever option you take. Our bank has a tab for each route: Financial Statements and Computerised Accounting each show Part A plus that option's questions, and All shows everything. In 2023–2026 papers there were 467 Option I questions and 457 Option II questions, alongside 1,437 Part A questions printed for both routes.",
+      ],
+      links: [
+        { href: bank("cbse-12-accountancy", "Accounting Ratios"), label: "Accounting Ratios questions (Option I)" },
+        { href: bank("cbse-12-accountancy", "Spreadsheet"), label: "Spreadsheet questions (Option II)" },
+      ],
+    },
+    {
+      heading: "Which chapters carry the marks",
+      paragraphs: [
+        "Across 2,361 distinct board questions from 2023 to 2026:",
+      ],
+      bullets: [
+        "Accounting for Share Capital: 15.1% of marks and the most 6-markers by far (107). Forfeiture and re-issue of shares alone has 131 questions; issue and allotment has 91.",
+        "Reconstitution – Admission of a Partner: 11.7%, and the chapter with the most questions (306). Goodwill, revaluation and new profit-sharing ratios.",
+        "Reconstitution – Retirement/Death of a Partner: 11.1%, including the deceased partner's share of profit and the executor's account.",
+        "Issue and Redemption of Debentures: 11.0%. Issue of debentures at par, premium and discount is the single most common topic in the bank (204 questions).",
+        "Spreadsheet: 9.6%, the heaviest Option II chapter. Accounting Ratios is the top 4-mark chapter (56 questions) in Option I.",
+      ],
+    },
+    {
+      heading: "How to practise Accountancy PYQs",
+      paragraphs: [
+        "Accountancy is marked line by line. In a 6-mark Share Capital question, each journal entry and each working note carries its own marks, so do the question in full, then check every line against CBSE's marking scheme, not just the final balance.",
+        "Start with Part A in the order the marks are: Share Capital, then Admission, Retirement and Death, then Debentures. These four chapters are almost half the paper's marks. Partnership Basic Concepts has the most assertion-reason questions (23), and the Profit and Loss Appropriation Account turns up in 155 questions, so make that format automatic.",
+        "Textbooks like TS Grewal and DK Goel give you plenty of practice problems. Previous year questions show how CBSE actually asks and marks them, so use both: the book to learn a chapter, then that chapter's board questions to check you can do them the way the examiner wants.",
+      ],
+      links: [
+        { href: bank("cbse-12-accountancy", "Accounting for Share Capital"), label: "Share Capital questions" },
+        { href: bank("cbse-12-accountancy", "Reconstitution of a Partnership Firm – Admission of a Partner"), label: "Admission of a Partner questions" },
+        { href: bank("cbse-12-accountancy", "Issue and Redemption of Debentures"), label: "Debentures questions" },
+      ],
+    },
+    {
+      heading: "Where to practise",
+      paragraphs: [
+        "PastPaperPrep is our site. The Class 12 Accountancy bank sorts 2,361 distinct board questions from the 2023–2026 main and compartment papers by chapter, with Financial Statements and Computerised Accounting tabs. MCQs mark themselves, and every long answer shows CBSE's official marking scheme. All 616 questions from 2023 are free, and any selection prints as a worksheet.",
+        "For full timed papers, CBSE posts each year's papers on cbse.gov.in, and the 2026-27 sample paper with its marking scheme on cbseacademic.nic.in.",
+      ],
+      links: [CBSE_PAPERS, SQP_XII],
+    },
+  ],
+  faqs: [
+    { question: "How many chapters are there in Class 12 Accountancy?", answer: "Our bank follows CBSE's curriculum: 6 chapters in Part A (Partnership and Company Accounts), then 4 in Option I (Analysis of Financial Statements) or 4 in Option II (Computerised Accounting)." },
+    { question: "Which chapter has the most marks in CBSE Class 12 Accountancy?", answer: "Accounting for Share Capital: about 15% of marks in 2023–2026 board papers, and the most 6-mark questions." },
+    { question: "Do I answer both Financial Statements and Computerised Accounting?", answer: "No. Part B has two options worth 20 marks each, and you attempt only one. Part A (60 marks) is for everyone." },
+    { question: "Is TS Grewal enough for Class 12 Accountancy?", answer: "It's a good source of practice problems. Add previous year questions with CBSE's marking scheme to see exactly how board questions are worded and marked." },
+  ],
+  relatedBanks: [
+    { href: "/banks/cbse-12-accountancy", label: "CBSE Class 12 Accountancy by chapter" },
+    { href: "/articles/cbse-class-12-economics-previous-year-questions-chapter-wise", label: "CBSE Class 12 Economics chapter-wise" },
+    { href: "/articles/cbse-sample-paper-2026-27-vs-previous-year-papers", label: "CBSE sample paper 2026-27 vs previous year papers" },
+  ],
+  sources: [ACCOUNTANCY_XII_SYLLABUS, SQP27_ACCOUNTANCY, CBSE_PAPERS],
+};
+
 export const CBSE_GUIDES: readonly Article[] = [
   CLASS_10_MATHS,
   CLASS_10_SCIENCE,
@@ -885,4 +1074,6 @@ export const CBSE_GUIDES: readonly Article[] = [
   CASE_STUDY_ASSERTION,
   BEST_SITES,
   SAMPLE_PAPER_GUIDE,
+  CLASS_12_ECONOMICS,
+  CLASS_12_ACCOUNTANCY,
 ];

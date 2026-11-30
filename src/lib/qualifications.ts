@@ -38,7 +38,7 @@ export type QualificationInfo = {
 export const BOARD_SUBJECT_ORDER: Partial<Record<QualificationId, readonly string[]>> = {
   "a-level": ["Mathematics", "Further Mathematics", "Chemistry", "Physics", "Biology", "Economics", "Computer Science"],
   // Class 10 banks before Class 12 within each list; the subject cards group Mathematics and the sciences.
-  cbse: ["Mathematics", "Science", "Physics", "Chemistry", "Biology"],
+  cbse: ["Mathematics", "Science", "Physics", "Chemistry", "Biology", "Accountancy", "Economics"],
 };
 
 export const QUALIFICATIONS: Record<QualificationId, QualificationInfo> = {

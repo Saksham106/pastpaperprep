@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CBSE_BANKS } from "@/lib/cbse";
+import { HELD_BANKS } from "@/lib/held-banks.mjs";
 import { getCatalogBank } from "@/lib/catalog";
 import { assessmentGuideFor } from "@/lib/assessment-guides";
 
@@ -25,7 +26,8 @@ describe("CBSE search metadata", () => {
     const topicPage = await import("@/app/banks/[slug]/topics/[topicSlug]/page");
     const syllabusPage = await import("@/app/syllabus/[bankSlug]/page");
     const { getLandingManifest } = await import("@/lib/search-landing");
-    for (const slug of CBSE_BANKS) {
+    // Held banks have no pages yet (a held bank's metadata is empty until it is switched on).
+    for (const slug of CBSE_BANKS.filter((bank) => !HELD_BANKS.includes(bank))) {
       const bank = await bankPage.generateMetadata({ params: Promise.resolve({ slug }) });
       expect(text(bank), slug).toMatch(/Previous Year Questions|PYQ/);
       expect(String(bank.description), slug).toContain("marking scheme");

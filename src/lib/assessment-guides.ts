@@ -140,6 +140,25 @@ const CBSE_GUIDES: Partial<Record<BankSlug, AssessmentGuide>> = {
       { name: "Internal assessment", format: "Periodic tests and activities", marks: "20" },
     ],
   },
+  // 2026-27 sample paper (cbseacademic.nic.in: no change to the paper design from 2025-26).
+  "cbse-12-accountancy": {
+    version: "2026-27 curriculum",
+    summary: "One 80-mark paper: Part A Accounting for Partnership Firms and Companies (Q1–26, 60 marks) for everyone, then Part B (Q27–34, 20 marks) in one option: Analysis of Financial Statements or Computerised Accounting.",
+    papers: [
+      { name: "Theory paper", format: "34 questions: 20 × 1 mark, 6 × 3, 3 × 4 and 5 × 6; internal choice in two 3-mark, two 4-mark and two 6-mark questions", duration: "3 hours", marks: "80" },
+      { name: "Project or practical work", format: "Option I: project file 12 and viva voce 8; Option II: practical file 12 and viva voce 8", marks: "20" },
+    ],
+  },
+  // 2026-27 curriculum and sample paper (cbseacademic.nic.in: no change to the paper design from 2025-26); the 2025 board
+  // papers print the same layout in every set.
+  "cbse-12-economics": {
+    version: "2026-27 curriculum",
+    summary: "One paper in two compulsory curriculum parts of 40 marks each: Macroeconomics and Indian Economic Development.",
+    papers: [
+      { name: "Theory paper", format: "34 questions; each section has 10 × 1 mark (objective), 2 × 3, 3 × 4 and 2 × 6", duration: "3 hours", marks: "80" },
+      { name: "Project work", format: "One project, assessed in school", marks: "20" },
+    ],
+  },
 };
 
 const GUIDES: Partial<Record<BankSlug, AssessmentGuide>> = {

@@ -146,7 +146,7 @@ export const RELEASE_BANKS = {
     prefix: 'cbse-10-science/releases/full2375-v1-957e2ef49450',
     sourceRootEnv: 'PASTPAPERPREP_CBSE_10_SCIENCE_SOURCE_ROOT',
     candidateSeal: 'blanked-v1',
-    originalCandidateRuntimeSha256: '957e2ef49450e08822aeb413448ed5053e7aff93536d502b656fa751452ab75f',
+    originalCandidateRuntimeSha256: '31c5bcd4b7ac08eab25ef5da69116b02b8f22ec638e7551840f29a5a59c27f95',
   },
   // CBSE Class 12 Physics (042): 1,624 rows (75 sets, 2023-2026 main + compartment; 720 aliases served through their canonical
   // question, 405 held), one segmentation lane, built with ../ppp-ingestion-toolkit.
@@ -173,13 +173,31 @@ export const RELEASE_BANKS = {
     candidateSeal: 'blanked-v1',
     originalCandidateRuntimeSha256: 'da3dfa9d1cbdea6d7c5b97e1b18f7d079d4713a9ae81180f301c7afe16700446',
   },
-  // CBSE Class 12 Mathematics (041): 2,088 rows (75 sets, 2023-2026 main + compartment; 1,034 aliases served through their
-  // canonical question, 201 held), one segmentation lane, built with ../ppp-ingestion-toolkit.
+  // CBSE Class 12 Mathematics (041): 2,087 rows (75 sets, 2023-2026 main + compartment; 1,033 aliases served through their
+  // canonical question, 202 held), one segmentation lane, built with ../ppp-ingestion-toolkit. The prefix names the first
+  // candidate (6929531a, 2,088 rows), whose crops were uploaded; 0ce4b4e held one question, so this candidate serves a
+  // subset of them (finalized against the same verified receipt).
   'cbse-12-maths': {
     prefix: 'cbse-12-maths/releases/full2088-v1-6929531a08fe',
     sourceRootEnv: 'PASTPAPERPREP_CBSE_12_MATHS_SOURCE_ROOT',
     candidateSeal: 'blanked-v1',
-    originalCandidateRuntimeSha256: '6929531a08feab796a760c86559a7639d2d57796f14454840075cc95c74a13b5',
+    originalCandidateRuntimeSha256: 'b21391bbdd68f8082798cbc81ebe878de96751c99f506558a28bfd199929e7a0',
+  },
+  // CBSE Class 12 Economics (030): 1,438 rows (75 sets, 2023-2026 main + compartment; 1,647 aliases served through their
+  // canonical question, 6 held), one segmentation lane, built with ../ppp-ingestion-toolkit.
+  'cbse-12-economics': {
+    prefix: 'cbse-12-economics/releases/full1438-v1-c507a7c5c250',
+    sourceRootEnv: 'PASTPAPERPREP_CBSE_12_ECONOMICS_SOURCE_ROOT',
+    candidateSeal: 'blanked-v1',
+    originalCandidateRuntimeSha256: 'c507a7c5c2505bfe56eac8f2db7f7601823b2d261c66288c4250b331fbaf3935',
+  },
+  // CBSE Class 12 Accountancy (055): 2,361 rows (75 sets printed as 150 route papers, 2023-2026 main + compartment;
+  // 4,450 aliases served through their canonical question, 27 held), one segmentation lane, built with ../ppp-ingestion-toolkit.
+  'cbse-12-accountancy': {
+    prefix: 'cbse-12-accountancy/releases/full2361-v1-c1256c5ae6e4',
+    sourceRootEnv: 'PASTPAPERPREP_CBSE_12_ACCOUNTANCY_SOURCE_ROOT',
+    candidateSeal: 'blanked-v1',
+    originalCandidateRuntimeSha256: 'c1256c5ae6e4d41242e1aab035ea808e5acea4f5f126079b54b35dfcb16bfd2c',
   },
 };
 
@@ -318,7 +336,7 @@ function sourceRelativePath(bank, reference, coordinatedLane) {
   }
   // The IB Computer Science source keeps assets/<pair>/questions|markschemes/<file> in one segmentation lane.
   // So do the A Level Maths 9709, Physics 9702, Chemistry 9701, Biology 9700, Economics 9708, Computer Science 9618 and Further Mathematics 9231 sources, and the CBSE sources (assets/<paper>/questions|markschemes/<file>).
-  if (bank === 'ib-computer-science-hl' || bank === 'ib-computer-science-sl' || bank === 'a-level-maths-9709' || bank === 'a-level-physics-9702' || bank === 'a-level-chemistry-9701' || bank === 'a-level-biology-9700' || bank === 'a-level-economics-9708' || bank === 'a-level-computer-science-9618' || bank === 'a-level-further-maths-9231' || bank === 'cbse-12-chemistry' || bank === 'cbse-10-science' || bank === 'cbse-12-physics' || bank === 'cbse-12-biology' || bank === 'cbse-10-maths' || bank === 'cbse-12-maths') return `data/segmentation/full/assets/${paper}/${kind}/${file}`;
+  if (bank === 'ib-computer-science-hl' || bank === 'ib-computer-science-sl' || bank === 'a-level-maths-9709' || bank === 'a-level-physics-9702' || bank === 'a-level-chemistry-9701' || bank === 'a-level-biology-9700' || bank === 'a-level-economics-9708' || bank === 'a-level-computer-science-9618' || bank === 'a-level-further-maths-9231' || bank === 'cbse-12-chemistry' || bank === 'cbse-10-science' || bank === 'cbse-12-physics' || bank === 'cbse-12-biology' || bank === 'cbse-10-maths' || bank === 'cbse-12-maths' || bank === 'cbse-12-economics' || bank === 'cbse-12-accountancy') return `data/segmentation/full/assets/${paper}/${kind}/${file}`;
   if (bank === 'igcse-coordinated-sciences-0654') {
     if (!coordinatedLane) throw new Error(`Missing authoritative Co-ordinated Sciences source lane: ${paper}`);
     return `data/segmentation/repair-ms-closure-v1/build-a/${coordinatedLane}/assets/${paper}/${kind === 'questions' ? 'question' : 'markscheme'}/${file}`;
