@@ -166,7 +166,7 @@ export const RELEASE_BANKS = {
     prefix: 'cbse-12-biology/releases/full1805-v1-0ba3847d4293',
     sourceRootEnv: 'PASTPAPERPREP_CBSE_12_BIOLOGY_SOURCE_ROOT',
     candidateSeal: 'blanked-v1',
-    originalCandidateRuntimeSha256: '0ba3847d4293e900e9ecc7e6418717a54d662be5c2b4b8bac4dd0f75f2693c96',
+    originalCandidateRuntimeSha256: 'e957d5e1a4c95421b04593556dca1fa7c5974a584f4e7e0d7473c268b8eb40f9',
   },
   // CBSE Class 10 Mathematics, Standard (041, paper 1) and Basic (241, paper 2): 3,826 rows (146 sets with questions of 156;
   // 2023-2026 main, compartment and the 2026 second exam; 2,503 aliases served through their canonical question, 58 held),

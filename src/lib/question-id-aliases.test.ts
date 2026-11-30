@@ -37,7 +37,7 @@ describe('retired question id aliases', () => {
     expect(Object.keys(banks['a-level-maths-9709'])).toHaveLength(149);
     // CBSE: a question printed in up to three sets of a region maps the other sets' copies onto one canonical question.
     expect(Object.keys(banks['cbse-12-chemistry'])).toHaveLength(997);
-    expect(Object.keys(banks['cbse-10-science'])).toHaveLength(966);
+    expect(Object.keys(banks['cbse-10-science'])).toHaveLength(991);
     expect(Object.keys(banks['cbse-12-physics'])).toHaveLength(720);
     expect(Object.keys(banks['cbse-12-biology'])).toHaveLength(813);
     expect(Object.keys(banks['cbse-10-maths'])).toHaveLength(2503);

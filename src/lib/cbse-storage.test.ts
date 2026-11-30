@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { manifestSha256, runtimeSha256 } from "../../scripts/igcse-release.mjs";
+import { manifestSha256, RELEASE_BANKS, runtimeSha256 } from "../../scripts/igcse-release.mjs";
 
 // Every finalized CBSE bank: the runtime is sealed to a complete, verified create-only read-back of exactly its upload
 // manifest. A bank not finalized yet (no receipt) is skipped.
@@ -24,7 +24,7 @@ describe.each(BANKS.filter((bank) => existsSync(join(ROOT, "data/storage", `${ba
   const runtime = JSON.parse(read(`src/data/production/${bank}.json`)) as { assetVerification: string; questions: { questionImages: string[]; markschemeImages: string[] }[]; runtimeArtifact: Record<string, string> };
   const manifest = JSON.parse(read(`data/storage/${bank}.manifest.json`)) as { objectPrefix: string; assets: { objectKey: string; sha256: string; size: number }[] };
   const receiptText = read(`data/storage/${bank}.receipt.json`);
-  const receipt = JSON.parse(receiptText) as { bank: string; storageState: string; failed: unknown[]; completed: string[]; assetManifestSha256: string; readbackProvenance: { log: string; logSha256: string; existedBefore: number } };
+  const receipt = JSON.parse(receiptText) as { bank: string; storageState: string; failed: unknown[]; completed: string[]; assetManifestSha256: string; readbackProvenance: { log: string; logSha256: string; existedBefore: number; supersededKeys?: string[]; retiredKeys?: string[] } };
 
   it("is finalized against a complete verified read-back of exactly the manifest's crops", () => {
     expect(runtime.assetVerification).toBe("verified_readback");
@@ -38,14 +38,21 @@ describe.each(BANKS.filter((bank) => existsSync(join(ROOT, "data/storage", `${ba
     expect(runtimeSha256(runtime)).toBe(runtime.runtimeArtifact.runtimeSha256);
   });
 
-  it("has a sealed upload log: every object verified, none pre-existing, matching the manifest", () => {
+  it("has a sealed upload log: every object verified, none pre-existing, matching the manifest or named on the receipt", () => {
     const logText = read(receipt.readbackProvenance.log);
     expect(sha256(logText)).toBe(receipt.readbackProvenance.logSha256);
     expect(receipt.readbackProvenance.existedBefore).toBe(0);
     const log = logText.split("\n").filter(Boolean).map((line) => JSON.parse(line) as { key: string; sha256: string; bytes: number; status: string; existedBefore: boolean });
     const byKey = new Map(manifest.assets.map((asset) => [asset.objectKey, asset]));
-    expect(log).toHaveLength(manifest.assets.length);
-    expect(new Set(log.map((row) => row.key)).size).toBe(manifest.assets.length);
-    for (const row of log) expect(row.status === "verified" && !row.existedBefore && byKey.get(row.key)?.sha256 === row.sha256 && byKey.get(row.key)?.size === row.bytes, row.key).toBe(true);
+    // A later release's upload keeps the earlier rows: crop-revision originals (superseded by their .v2.webp key) and
+    // retired crops, each named on the receipt and in RELEASE_BANKS. Every other row is a manifest object.
+    const superseded = receipt.readbackProvenance.supersededKeys ?? [];
+    const retired = receipt.readbackProvenance.retiredKeys ?? [];
+    expect(superseded.every((key) => byKey.has(`${key.slice(0, -5)}.v2.webp`))).toBe(true);
+    expect(retired).toEqual(((RELEASE_BANKS as Record<string, { retiredCrops?: string[] }>)[bank].retiredCrops ?? []).map((key) => `${manifest.objectPrefix}${key}`).sort());
+    const earlier = new Set([...superseded, ...retired]);
+    expect(log).toHaveLength(manifest.assets.length + earlier.size);
+    expect(new Set(log.map((row) => row.key)).size).toBe(log.length);
+    for (const row of log) expect(row.status === "verified" && !row.existedBefore && (earlier.has(row.key) || (byKey.get(row.key)?.sha256 === row.sha256 && byKey.get(row.key)?.size === row.bytes)), row.key).toBe(true);
   });
 });
