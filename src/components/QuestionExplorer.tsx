@@ -39,6 +39,7 @@ import { forgetAsset, readCachedAccess, readCachedAssets, rememberAssets, sessio
 import { mergeQuestionRichDetails, publicMetadataToQuestion, type PublicBankIndex } from "@/lib/question-index";
 import { defaultRouteSelection, matchesCourseRoute, readRememberedRoute, rememberRoute, routeConfigFor, supportsCourseRoute, type CourseRouteSelection } from "@/lib/course-route";
 import { getSubtopicGroups, getTopicOptions } from "@/lib/taxonomy-router";
+import { FilterSearch } from "@/components/FilterSearch";
 import { getMathsPickerGroups, getMathsPickerTopics, isCleanMathsBank, isMathsEarlierToken } from "@/lib/maths-picker";
 import { displayedQuestionSubtopics, formatMathsPickerLabel, formatPublicLabel, formatQuestionTopic } from "@/lib/presentation";
 import { assetHost } from "@/lib/asset-host";
@@ -48,7 +49,7 @@ import { FreeQuestionSignupGate } from "@/components/FreeQuestionSignupGate";
 import { Testimonial } from "@/components/Testimonial";
 import { PDF_TESTIMONIAL, testimonialForBank } from "@/lib/testimonials";
 import { qualificationIdOfSlug } from "@/lib/qualifications";
-import { FeedTeaserCard, FeedTimelineCard, PracticeMilestone, readFeedNudgeDismissed, trackUpgrade, useUpgradeView, writeFeedNudgeDismissed } from "@/components/UpgradeNudges";
+import { FeedTeaserCard, FeedTimelineCard, PracticeMilestone, trackUpgrade, useUpgradeView } from "@/components/UpgradeNudges";
 import { WorksheetEditCard } from "@/components/WorksheetEditCard";
 import { McqAnswerView } from "@/components/McqAnswerView";
 import { AssetPlaceholder, MarkSchemeImage, SourceCropImage } from "@/components/SourceCropImage";
@@ -455,6 +456,10 @@ access: ExplorerAccess;
     [catalogQuestions, effectiveCourseRoute],
   );
   const topicSourceQuestions = routeScopesTopics ? routeScopedQuestions : catalogQuestions;
+  const routeChapters = useMemo(() => {
+    const chapters = routeConfig?.options.find((option) => option.id === effectiveCourseRoute)?.topics;
+    return chapters ? new Set<string>(chapters) : null;
+  }, [routeConfig, effectiveCourseRoute]);
   const subtopicGroups = useMemo(
     () => isCleanMathsBank(bank) ? getMathsPickerGroups(topicSourceQuestions, filters.topics ?? [], filters.subtopics ?? []) : getSubtopicGroups(topicSourceQuestions, filters.topics ?? [], filters.subtopics ?? []),
     [topicSourceQuestions, filters.topics, filters.subtopics, bank],
@@ -468,8 +473,13 @@ access: ExplorerAccess;
       ? showAllSubtopics ? subtopicGroups.all : [...subtopicGroups.relevant, ...subtopicGroups.selectedOutsideContext]
       : subtopicGroups.all);
   const earlierSubtopics = keepSelectedSubtopics(cleanMaths && "earlier" in subtopicGroups && Array.isArray(subtopicGroups.earlier) ? subtopicGroups.earlier : []);
+  // Filter search looks through every subtopic, however the list is collapsed.
+  const searchSubtopics = useMemo(() => cleanMaths ? subtopicGroups.all.filter((value) => !isMathsEarlierToken(value)) : subtopicGroups.all, [cleanMaths, subtopicGroups.all]);
+  const searchEarlierSubtopics = useMemo(() => cleanMaths ? subtopicGroups.all.filter(isMathsEarlierToken) : [], [cleanMaths, subtopicGroups.all]);
   const options = useMemo(() => ({
-    topics: isCleanMathsBank(bank) ? getMathsPickerTopics(catalogQuestions) : getTopicOptions(topicSourceQuestions),
+    // A chapter tab (Class 10 Science, Class 12 Economics parts) lists only its own chapters, even where one of its
+    // questions also carries a chapter of another part as a secondary topic.
+    topics: isCleanMathsBank(bank) ? getMathsPickerTopics(catalogQuestions) : getTopicOptions(topicSourceQuestions).filter((topic) => !routeChapters || routeChapters.has(topic)),
     years: unique(catalogQuestions, (q) => String(q.year)).reverse(),
     papers: unique(routeScopedQuestions, (q) => String(q.paper)),
     sessions: unique(catalogQuestions, (q) => q.session),
@@ -481,7 +491,9 @@ access: ExplorerAccess;
     granularLabels: unique(catalogQuestions, (q) => q.granularLabels ?? []),
     officialCodeRefs: unique(catalogQuestions, (q) => q.officialCodeRefs ?? []),
     retrievalFacets: unique(catalogQuestions, (q) => q.retrievalFacets ?? []),
-  }), [catalogQuestions, routeScopedQuestions, topicSourceQuestions, bank, effectiveCourseRoute]);
+  }), [catalogQuestions, routeScopedQuestions, topicSourceQuestions, bank, effectiveCourseRoute, routeChapters]);
+
+  const searchSelected = useMemo(() => ({ topics: filters.topics ?? [], subtopics: filters.subtopics ?? [], years: filters.years ?? [] }), [filters.topics, filters.subtopics, filters.years]);
 
   // Checkbox and search-box clicks paint straight away; the list re-filters and re-renders at
   // transition priority, which React can interrupt, instead of inside the click (INP).
@@ -491,21 +503,27 @@ access: ExplorerAccess;
   // links for those (paid signatures spend the member's daily allowance).
   const listPending = listFilters !== filters || listSearch !== search;
   // The list for a route with the current filters, search, free-only and saved-only choices.
-  const listFor = useCallback((route: CourseRouteSelection) => {
+  const listFor = useCallback((route: CourseRouteSelection, partial: boolean = partialTopics) => {
     const normalizedSearch = listSearch.trim().toLocaleLowerCase();
     const remoteSearch = Boolean(
       bankSlug && normalizedSearch && indexLoaded && searchResult?.query === normalizedSearch,
     );
     const routeQuestions = catalogQuestions.filter((question) => matchesCourseRoute(question.syllabusRoute, route));
     const matched = remoteSearch
-      ? filterQuestions(routeQuestions, { ...listFilters, mainTopicOnly: !partialTopics, search: undefined, sort })
+      ? filterQuestions(routeQuestions, { ...listFilters, mainTopicOnly: !partial, search: undefined, sort })
         .filter((question) => searchResult!.ids.has(question.id))
-      : filterQuestions(routeQuestions, { ...listFilters, mainTopicOnly: !partialTopics, search: listSearch, sort });
+      : filterQuestions(routeQuestions, { ...listFilters, mainTopicOnly: !partial, search: listSearch, sort });
     const accessible = effectiveFreeOnly ? matched.filter((question) => isPreviewQuestion(question.bankSlug, question.id)) : matched;
     return { matched, shown: savedOnly ? accessible.filter((question) => savedIds.has(question.id)) : accessible };
   }, [bankSlug, catalogQuestions, listFilters, indexLoaded, partialTopics, listSearch, searchResult, sort, effectiveFreeOnly, savedOnly, savedIds]);
   const { matched: matching, shown: filtered } = useMemo(() => listFor(effectiveCourseRoute), [listFor, effectiveCourseRoute]);
   const savedWorksheetView = Boolean(worksheetId) && !addingQuestions;
+  // A chapter no question is mainly about (Accountancy's "Use of Spreadsheet in Business Applications" is only ever a
+  // secondary topic) lists nothing by main topic: offer the questions that partly cover it instead of a bare empty list.
+  const partialTopicFallback = useMemo(() => {
+    if (filtered.length || partialTopics || !filters.topics?.length) return 0;
+    return listFor(effectiveCourseRoute, true).shown.length;
+  }, [filtered.length, partialTopics, filters.topics, listFor, effectiveCourseRoute]);
   // Core/Extended has no "All". When the student's tier lists nothing but the other tier would with the same filters
   // (Maths 0580's free years are Extended papers; a link into the other tier's topics), offer that tier, keeping the filters.
   const otherTierFallback = useMemo(() => {
@@ -616,9 +634,7 @@ access: ExplorerAccess;
   const serverTeasers = !indexLoaded && showsInitialResults && initialTeasers.length ? initialTeasers : null;
   const teaserPool = useMemo<FeedTeaser[]>(() => !nudgesActive || !effectiveFreeOnly ? [] : indexLoaded ? feedTeaserPool(matching) : serverTeasers ?? [],
     [nudgesActive, effectiveFreeOnly, indexLoaded, matching, serverTeasers]);
-  const storedFeedDismissed = useSyncExternalStore(subscribeToNothing, readFeedNudgeDismissed, () => false);
-  const [feedDismissedNow, setFeedDismissedNow] = useState(false);
-  const feedNudges = nudgesActive && effectiveFreeOnly && (indexLoaded || Boolean(serverTeasers)) && !storedFeedDismissed && !feedDismissedNow;
+  const feedNudges = nudgesActive && effectiveFreeOnly && (indexLoaded || Boolean(serverTeasers));
   const [sentUpgradeViews] = useState(() => new Set<string>()); // stable for the page; views are recorded, not rendered
   const resultsHeadingRef = useRef<HTMLDivElement>(null);
   // A filter change swaps in a new, usually shorter list. Left alone, the window keeps its old
@@ -635,7 +651,6 @@ access: ExplorerAccess;
     if (heading.getBoundingClientRect().top >= offset) return;
     heading.scrollIntoView({ block: "start", behavior: "instant" });
   });
-  const dismissFeedNudges = () => { writeFeedNudgeDismissed(); setFeedDismissedNow(true); resultsHeadingRef.current?.focus({ preventScroll: true }); };
   const renderFeedSlot = (position: number, isLast: boolean) => {
     if (!feedNudges) return null;
     const slot = position === 3 ? 0 : position > 3 && (position - 3) % 5 === 0 ? (position - 3) / 5 : -1;
@@ -643,9 +658,9 @@ access: ExplorerAccess;
     if (slot % 2 === 0) {
       // No matching paid question: skip the slot rather than repeat the timeline card.
       const teaser = teaserPool[slot / 2];
-      return teaser ? <FeedTeaserCard bank={nudgeBank} question={teaser} topicLabel={formatQuestionTopic(nudgeBank, teaser.primaryTopic)} href={upgradeLink("feed_teaser")} slot={slot} sentViews={sentUpgradeViews} onDismiss={dismissFeedNudges} /> : null;
+      return teaser ? <FeedTeaserCard bank={nudgeBank} question={teaser} topicLabel={formatQuestionTopic(nudgeBank, teaser.primaryTopic)} href={upgradeLink("feed_teaser")} slot={slot} sentViews={sentUpgradeViews} /> : null;
     }
-    return yearFacts ? <FeedTimelineCard bank={nudgeBank} shortName={bankShortName} facts={yearFacts} href={upgradeLink("feed_timeline")} slot={slot} sentViews={sentUpgradeViews} onDismiss={dismissFeedNudges} /> : null;
+    return yearFacts ? <FeedTimelineCard bank={nudgeBank} shortName={bankShortName} facts={yearFacts} href={upgradeLink("feed_timeline")} slot={slot} sentViews={sentUpgradeViews} /> : null;
   };
   const [milestoneQuestionId, setMilestoneQuestionId] = useState("");
   const recordReveal = (questionId: string) => {
@@ -874,6 +889,16 @@ access: ExplorerAccess;
     };
   }, [bank, bankSlug, search]);
 
+  // Declared before the focus trap on purpose: effect cleanups run in declaration order, so the page
+  // (including the Filters trigger) is un-inerted before the trap's cleanup returns focus to the trigger.
+  useEffect(() => {
+    const root = explorerRootRef.current;
+    if (!root) return;
+    const underlying = [...root.querySelectorAll<HTMLElement>(".explorer-toolbar, .access-notice, .free-value-strip, .explorer-results")];
+    underlying.forEach((element) => { element.inert = filtersOpen; });
+    return () => underlying.forEach((element) => { element.inert = false; });
+  }, [filtersOpen]);
+
   useEffect(() => {
     if (!filtersOpen) return;
     const dialog = filterDialogRef.current;
@@ -914,13 +939,6 @@ access: ExplorerAccess;
     return () => { document.body.style.overflow = previousOverflow; };
   }, [filtersOpen]);
 
-  useEffect(() => {
-    const root = explorerRootRef.current;
-    if (!root) return;
-    const underlying = [...root.querySelectorAll<HTMLElement>(".explorer-toolbar, .access-notice, .free-value-strip, .explorer-results")];
-    underlying.forEach((element) => { element.inert = filtersOpen; });
-    return () => underlying.forEach((element) => { element.inert = false; });
-  }, [filtersOpen]);
 
   useEffect(() => {
     if (!pdfOpen) return;
@@ -1548,9 +1566,10 @@ access: ExplorerAccess;
           <legend className="sr-only">{routeConfig.name}</legend>
           <div className="course-route-options" data-animate={routeAnimated ? "" : undefined}>
             {([
-              // Core/Extended has no "All": students sit one tier.
-              ...(routeConfig.showAll ? [["all", routeConfig.allLabel, routeConfig.allDetail]] : []),
+              // Core/Extended has no "All": students sit one tier. Accountancy lists its two routes first (allLast).
+              ...(routeConfig.showAll && !routeConfig.allLast ? [["all", routeConfig.allLabel, routeConfig.allDetail]] : []),
               ...routeConfig.options.map((option) => [option.id, option.label, option.detail]),
+              ...(routeConfig.showAll && routeConfig.allLast ? [["all", routeConfig.allLabel, routeConfig.allDetail]] : []),
             ] as Array<[CourseRouteSelection, string, string]>).map(([value, label, detail]) => <label key={value}>
               <input type="radio" name="course-route" value={value} checked={courseRoute === value} onChange={() => changeCourseRoute(value)} />
               <span title={detail}><strong>{label}</strong><small>{detail}</small></span>
@@ -1575,6 +1594,7 @@ access: ExplorerAccess;
         {filtersOpen && <button className="filter-backdrop" type="button" tabIndex={-1} aria-hidden="true" onClick={() => setFiltersOpen(false)} />}
         <aside ref={filterDialogRef} className={`filter-sidebar ${filtersOpen ? "is-open" : ""}`} role={filtersOpen ? "dialog" : undefined} aria-modal={filtersOpen ? true : undefined} aria-labelledby={filtersOpen ? "filter-sidebar-title" : undefined} aria-label={filtersOpen ? undefined : "Question filters"}>
           <div className="filter-sidebar-heading"><strong id="filter-sidebar-title">Filters</strong><button className="filter-close" type="button" aria-label="Close filters" onClick={() => setFiltersOpen(false)}><X /></button></div>
+          <FilterSearch bank={bank} topics={options.topics} subtopics={searchSubtopics} earlier={searchEarlierSubtopics} years={options.years} selected={searchSelected} onToggle={toggle} questions={topicSourceQuestions}>
           {!resolvedAccess.bankAccess && bankHasFreeTier && <div className="filter-group" role="group" aria-labelledby="filter-access"><h3 id="filter-access">Access</h3><div className="filter-options"><label><input aria-label="Free questions only" type="checkbox" checked={effectiveFreeOnly} onChange={() => { setFreeOnly((current) => !current); restartResults(); }} /><span>Free questions only</span></label></div></div>}
           {(resolvedAccess.authenticated || !bootstrapPending) && <div className="filter-group" role="group" aria-labelledby="filter-study"><h3 id="filter-study">Study</h3><div className="filter-options"><label><input aria-label="Saved questions only" type="checkbox" checked={savedOnly} onChange={() => { if (!resolvedAccess.authenticated) { openSigninPrompt({ reason: "saved-filter" }); return; } setSavedOnly((current) => !current); restartResults(); }} /><span>Saved questions only</span></label></div></div>}
           <FilterGroup label="Topics" filterKey="topics" values={options.topics} selected={filters.topics ?? []} onToggle={toggle} />
@@ -1603,6 +1623,7 @@ access: ExplorerAccess;
               {!isCambridge && <FilterGroup label={zoneLabel} filterKey="zones" values={options.zones} selected={filters.zones ?? []} onToggle={toggle} />}
             </div>
           </div>
+          </FilterSearch>
         </aside>
 
         <div className={`explorer-results${setViewPending ? " is-set-pending" : ""}`} inert={filtersOpen || undefined}>
@@ -1633,7 +1654,10 @@ access: ExplorerAccess;
               ? <><strong>No {otherTierFallback.from} questions match.</strong><span>{otherTierFallback.count.toLocaleString("en-US")} {otherTierFallback.to} {otherTierFallback.count === 1 ? "question does" : "questions do"}.</span></>
               : <><strong>No free {otherTierFallback.from} questions here yet.</strong><span>The free years are {otherTierFallback.to} papers.</span></>}
               <button type="button" className="text-button" onClick={() => changeCourseRoute(otherTierFallback.id, { remember: false })}>Show {effectiveFreeOnly ? "free " : ""}{otherTierFallback.to} questions</button></div>
-            : <div className="empty-state"><strong>No questions match that combination.</strong><span>Clear a filter and try again.</span></div>)}
+            : partialTopicFallback
+              ? <div className="empty-state"><strong>No questions are mainly on {filters.topics!.length === 1 ? filters.topics![0] : "these topics"}.</strong><span>{partialTopicFallback.toLocaleString("en-US")} {partialTopicFallback === 1 ? "question partly covers" : "questions partly cover"} {filters.topics!.length === 1 ? "it" : "them"}.</span>
+                <button type="button" className="text-button" onClick={() => { setPartialTopics(true); restartResults(); }}>Show {partialTopicFallback === 1 ? "it" : "them"}</button></div>
+              : <div className="empty-state"><strong>No questions match that combination.</strong><span>Clear a filter and try again.</span></div>)}
           {!savedWorksheetView && !sharedError && !missingSharedCount && freeGate.active && bankSlug && <FreeQuestionSignupGate bankSlug={bankSlug} sentViews={sentUpgradeViews} bankFreeCount={bankFreeCount} bankName={bankShortName} remainingCount={freeGate.remainingCount} signupHref={signupHref} signinHref={signinHref} plansHref={upgradeLink("signup_gate")} plansLine={yearFacts ? `Want ${yearFacts.newerPaidLabel} too? Plans start at ${UPGRADE_PRICE_MONTH}.` : `Want every year? Plans start at ${UPGRADE_PRICE_MONTH}.`} />}
           {!savedWorksheetView && !sharedSetView && !freeGate.active && visible < filtered.length && <button className="load-more" onPointerEnter={prefetchNextPage} onFocus={prefetchNextPage} onTouchStart={prefetchNextPage} onClick={() => { setVisible((count) => count + EXPLORER_PAGE_SIZE); trackProductEvent("question_list_more", { bank: bank ?? "unknown", shown: Math.min(visible + EXPLORER_PAGE_SIZE, filtered.length) }); }}>Show 24 more questions</button>}
         </div>

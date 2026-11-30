@@ -41,7 +41,7 @@ This is a service message about the student's own subscription with no offer, so
   - `dry_run`: lists who would be emailed and writes nothing.
   - `send`: emails, and the strip shows.
 - `?dry_run=1` always lists without writing or sending, whatever the mode.
-- Sending also needs `STRIPE_PLAN_EDITOR_ENABLED=true` (the undo lives behind it), `RESEND_API_KEY` and `ACCESS_END_REMINDER_FROM` (a `@pastpaperprep.com` sender). Without them, the run refuses.
+- Sending also needs `STRIPE_PLAN_EDITOR_ENABLED=true` (the undo lives behind it), `RESEND_API_KEY` and `ACCESS_END_REMINDER_FROM` (a `@updates.pastpaperprep.com` or `@pastpaperprep.com` sender; replies go to hello@pastpaperprep.com). Without them, the run refuses.
 - The on-site strip uses the same open-billing guard as the undo (`hasOpenBilling` in `src/lib/subscription-lifecycle.ts`). With an open Checkout session or invoice, or if that check fails, it doesn't offer Keep my plan.
 - Idempotency: `subscription_end_reminders` has primary key (subscription_id, ends_at).
   - `claim_subscription_end_reminder` takes the row before sending. `finish_…` marks it sent or failed.
@@ -72,11 +72,11 @@ This is a service message about the student's own subscription with no offer, so
    - grants: service_role can only `select` the table and `execute` the two functions; anon and authenticated have nothing
    
    The version is unique: CBSE (#547) uses `20261128000000`.
-2. In Resend, create a send-only API key restricted to `pastpaperprep.com`.
+2. In Resend, create a send-only API key restricted to `updates.pastpaperprep.com` (verified in Resend). Mail is sent from the subdomain, so the main domain's reputation stays separate.
 3. Add these Vercel production env vars:
    - `CRON_SECRET` (random, 32+ characters)
    - `RESEND_API_KEY`
-   - `ACCESS_END_REMINDER_FROM="PastPaperPrep <hello@pastpaperprep.com>"`
+   - `ACCESS_END_REMINDER_FROM="PastPaperPrep <hello@updates.pastpaperprep.com>"`
    - `ACCESS_END_REMINDER_MODE=dry_run`
 4. Merge and deploy. Check **Schedules** in the Vercel project.
 5. Dry run:

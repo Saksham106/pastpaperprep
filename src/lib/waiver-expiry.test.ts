@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import scienceJson from "@/data/production/cbse-10-science.json";
 import mathsJson from "@/data/production/cbse-12-maths.json";
 import { CBSE_BANKS } from "@/lib/cbse";
@@ -28,30 +28,30 @@ describe("gate-waiver expiry", () => {
   });
 
   it("records the expiry of every waiver the banks were built under", () => {
-    expect(scienceJson.gateWaivers.map((waiver) => [waiver.gate, waiver.expires])).toEqual([["cbse.segmentation_clean", "2026-12-15"]]);
-    expect(mathsJson.gateWaivers.map((waiver) => [waiver.gate, waiver.expires])).toEqual([["cbse.segmentation_clean", "2026-12-15"], ["cbse.pages_alternate", "2026-12-15"]]);
+    expect(scienceJson.gateWaivers.map((waiver) => [waiver.gate, waiver.expires])).toEqual([["cbse.segmentation_clean", "2027-06-30"]]);
+    expect(mathsJson.gateWaivers.map((waiver) => [waiver.gate, waiver.expires])).toEqual([["cbse.segmentation_clean", "2027-06-30"], ["cbse.pages_alternate", "2027-06-30"]]);
     for (const bank of CBSE_BANKS) for (const waiver of read(bank).gateWaivers ?? []) expect(waiver.expires, bank).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
   it("blocks un-holding a bank on and after its waiver's expiry date, naming the bank, gate and date", () => {
-    expect(() => assertActivatable(["cbse-10-science", "cbse-12-maths"], read, "2026-12-14")).not.toThrow();
-    expect(expiredWaivers("cbse-12-maths", read("cbse-12-maths"), "2026-12-15").map((entry) => entry.gate)).toEqual(["cbse.segmentation_clean", "cbse.pages_alternate"]);
-    expect(() => assertActivatable(["cbse-10-science"], read, "2026-12-15")).toThrow("cbse-10-science: waiver cbse.segmentation_clean (13 papers) expired on 2026-12-15");
-    expect(() => assertActivatable(["cbse-12-maths"], read, "2027-01-02")).toThrow(/cbse-12-maths: waiver cbse\.pages_alternate \(3 papers\) expired on 2026-12-15/);
+    expect(() => assertActivatable(["cbse-10-science", "cbse-12-maths"], read, "2027-06-29")).not.toThrow();
+    expect(expiredWaivers("cbse-12-maths", read("cbse-12-maths"), "2027-06-30").map((entry) => entry.gate)).toEqual(["cbse.segmentation_clean", "cbse.pages_alternate"]);
+    expect(() => assertActivatable(["cbse-10-science"], read, "2027-06-30")).toThrow("cbse-10-science: waiver cbse.segmentation_clean (13 papers) expired on 2027-06-30");
+    expect(() => assertActivatable(["cbse-12-maths"], read, "2027-07-02")).toThrow(/cbse-12-maths: waiver cbse\.pages_alternate \(3 papers\) expired on 2027-06-30/);
     // Banks built without a waiver never expire.
     expect(() => assertActivatable(["cbse-10-maths", "cbse-12-physics", "cbse-12-chemistry", "cbse-12-biology"], read, "2030-01-01")).not.toThrow();
   });
 
   it("runs as the un-hold step's script, which lists every expiry", () => {
-    const before = script("--bank", "cbse-12-maths", "--date", "2026-12-14");
+    const before = script("--bank", "cbse-12-maths", "--date", "2027-06-29");
     expect(before.code).toBe(0);
-    expect(before.out).toContain("cbse-12-maths: cbse.pages_alternate on 3 papers, expires 2026-12-15");
-    const after = script("--bank", "cbse-12-maths", "--bank", "cbse-10-science", "--date", "2026-12-16");
+    expect(before.out).toContain("cbse-12-maths: cbse.pages_alternate on 3 papers, expires 2027-06-30");
+    const after = script("--bank", "cbse-12-maths", "--bank", "cbse-10-science", "--date", "2027-07-01");
     expect(after.code).toBe(1);
-    expect(after.out).toContain("cbse-12-maths: waiver cbse.segmentation_clean (6 papers) expired on 2026-12-15");
-    expect(after.out).toContain("cbse-10-science: waiver cbse.segmentation_clean (13 papers) expired on 2026-12-15");
+    expect(after.out).toContain("cbse-12-maths: waiver cbse.segmentation_clean (6 papers) expired on 2027-06-30");
+    expect(after.out).toContain("cbse-10-science: waiver cbse.segmentation_clean (13 papers) expired on 2027-06-30");
     // The default check covers every live bank: all six are live, so it fails after the expiry too.
-    const live = script("--date", "2026-12-16");
+    const live = script("--date", "2027-07-01");
     expect(live.code).toBe(CBSE_BANKS.some((bank) => !HELD_BANKS.includes(bank)) ? 1 : 0);
   });
 
@@ -60,4 +60,23 @@ describe("gate-waiver expiry", () => {
     for (const name of ["prebuild", "build", "postbuild"]) expect(scripts[name] ?? "", name).not.toMatch(/activation|waiver/);
     expect(readFileSync(join(ROOT, "scripts/next-build.mjs"), "utf8")).not.toMatch(/activation|waiver/);
   });
+
+  it("refuses to switch on a bank that no published guide links to, naming it", async () => {
+    vi.stubEnv("PASTPAPERPREP_ENABLE_IGCSE_RELEASE_BANKS", "true");
+    vi.stubEnv("PASTPAPERPREP_IGCSE_RELEASE_ASSETS_VERIFIED", "true");
+    // Same view as check-bank-guides.mts: the dev held-bank preview, since a held bank's guide is a draft until its bank shows.
+    vi.stubEnv("NODE_ENV", "development");
+    vi.stubEnv("PASTPAPERPREP_PREVIEW_PENDING_BANKS", "true");
+    vi.resetModules();
+    const { articlesForBank } = await import("@/lib/article-links");
+    for (const bank of HELD_BANKS) {
+      const run = script("--bank", bank, "--date", "2027-06-29");
+      const guided = articlesForBank(bank as Parameters<typeof articlesForBank>[0]).length > 0;
+      expect(run.code, bank).toBe(guided ? 0 : 1);
+      if (!guided) expect(run.out).toContain(`${bank}: no published guide links to this bank`);
+    }
+    // Every live bank has one, so the routine check passes.
+    expect(script("--date", "2027-06-29").out).toContain("Guides OK: cbse-10-maths");
+    vi.unstubAllEnvs();
+  }, 60000);
 });

@@ -36,6 +36,9 @@ export const PARTIAL_EXPLANATION_BANKS: Readonly<Record<string, string>> = {
   "cbse-12-chemistry": "CBSE Class 12 Chemistry launches without explanations (2026-11-28).",
   "cbse-12-maths": "CBSE Class 12 Maths launches without explanations (2026-11-28).",
   "cbse-12-biology": "CBSE Class 12 Biology launches without explanations (2026-11-28).",
+  // Wave 2 (2026-11-29), the same launch-first rule.
+  "cbse-12-economics": "CBSE Class 12 Economics launches without explanations (2026-11-29).",
+  "cbse-12-accountancy": "CBSE Class 12 Accountancy launches without explanations (2026-11-29).",
 };
 
 describe("article claim: every IGCSE and IB question has a worked explanation", () => {

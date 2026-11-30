@@ -1,9 +1,11 @@
 import type { Bank } from "@/lib/banks";
-import { BOARD_SUBJECT_ORDER, qualificationInfo, type QualificationLabel } from "@/lib/qualifications";
+// Relative, not "@/": next.config.ts loads this module (redirects follow the catalog display predicate), and its
+// transpiler resolves relative imports only.
+import { BOARD_SUBJECT_ORDER, qualificationInfo, type QualificationLabel } from "./qualifications";
 
 export type Qualification = QualificationLabel;
 export type DeliveryMode = "hosted" | "local-preview";
-export type BankSlug = "igcse" | "igcse-additional" | "ib-hl" | "ib-sl" | "ib-ai-hl" | "ib-ai-sl" | "ib-chemistry-hl" | "ib-chemistry-sl" | "ib-physics-hl" | "ib-physics-sl" | "ib-biology-hl" | "ib-biology-sl" | "ib-economics-hl" | "ib-economics-sl" | "igcse-biology-0610" | "igcse-economics-0455" | "igcse-chemistry-0620" | "igcse-physics-0625" | "igcse-coordinated-sciences-0654" | "igcse-computer-science-0478" | "ib-computer-science-hl" | "ib-computer-science-sl" | "ib-business-management-hl" | "ib-business-management-sl" | "a-level-maths-9709" | "a-level-physics-9702" | "a-level-chemistry-9701" | "a-level-biology-9700" | "a-level-economics-9708" | "a-level-computer-science-9618" | "a-level-further-maths-9231" | "cbse-10-maths" | "cbse-10-science" | "cbse-12-physics" | "cbse-12-chemistry" | "cbse-12-maths" | "cbse-12-biology";
+export type BankSlug = "igcse" | "igcse-additional" | "ib-hl" | "ib-sl" | "ib-ai-hl" | "ib-ai-sl" | "ib-chemistry-hl" | "ib-chemistry-sl" | "ib-physics-hl" | "ib-physics-sl" | "ib-biology-hl" | "ib-biology-sl" | "ib-economics-hl" | "ib-economics-sl" | "igcse-biology-0610" | "igcse-economics-0455" | "igcse-chemistry-0620" | "igcse-physics-0625" | "igcse-coordinated-sciences-0654" | "igcse-computer-science-0478" | "ib-computer-science-hl" | "ib-computer-science-sl" | "ib-business-management-hl" | "ib-business-management-sl" | "a-level-maths-9709" | "a-level-physics-9702" | "a-level-chemistry-9701" | "a-level-biology-9700" | "a-level-economics-9708" | "a-level-computer-science-9618" | "a-level-further-maths-9231" | "cbse-10-maths" | "cbse-10-science" | "cbse-12-physics" | "cbse-12-chemistry" | "cbse-12-maths" | "cbse-12-biology" | "cbse-12-economics" | "cbse-12-accountancy";
 
 export type CatalogBank = {
   slug: BankSlug;
@@ -40,8 +42,11 @@ const CBSE_COUNTS: Record<string, { questionCount: number; paperCount: number }>
   "cbse-10-science": { questionCount: 2375, paperCount: 78 },
   "cbse-12-physics": { questionCount: 1624, paperCount: 74 },
   "cbse-12-chemistry": { questionCount: 1844, paperCount: 75 },
-  "cbse-12-maths": { questionCount: 2088, paperCount: 75 },
+  "cbse-12-maths": { questionCount: 2087, paperCount: 75 },
   "cbse-12-biology": { questionCount: 1805, paperCount: 68 },
+  // Wave 2 (Class 12 commerce), switched on 2026-11-29.
+  "cbse-12-economics": { questionCount: 1438, paperCount: 75 },
+  "cbse-12-accountancy": { questionCount: 2361, paperCount: 150 },
 };
 
 export const BANK_CATALOG = [
@@ -102,8 +107,9 @@ export const BANK_CATALOG = [
   bank({ slug: "a-level-maths-9709", qualification: "Cambridge A Level", subject: "Mathematics", title: "Mathematics 9709", shortName: "Mathematics 9709", syllabusCode: "9709", level: "AS & A Level", questionCount: 2118, paperCount: 256, years: "2020-2026", access: "paid-bank", productId: "bank_a_level_maths_9709", release: "gated", delivery: "hosted" }),
   // CBSE (Central Board of Secondary Education, India): Class 10 and Class 12 board exams, 2023-2026 main and
   // compartment papers. Crops uploaded and read back, runtimes finalized, free 2023 crops in the free bucket, products
-  // migration applied: served under the shared release gate (switched on 2026-11-28). Class 10 Mathematics has
-  // Standard (041) and Basic (241) level tabs; the other five are one paper each, browsed by chapter.
+  // migration applied: served under the shared release gate (six switched on 2026-11-28; Class 12 Economics and Accountancy
+  // on 2026-11-29). Class 10 Mathematics has Standard (041) and Basic (241) level tabs, Class 12 Economics part tabs and
+  // Class 12 Accountancy route tabs; the rest are one paper each, browsed by chapter.
   // Counts: questions served, and printed sets (a "paper" here is one set, such as 56/1/1).
   ...([
     ["cbse-10-maths", "Mathematics", "Class 10 Mathematics", "041/241", "Class 10"],
@@ -112,6 +118,8 @@ export const BANK_CATALOG = [
     ["cbse-12-chemistry", "Chemistry", "Class 12 Chemistry", "043", "Class 12"],
     ["cbse-12-maths", "Mathematics", "Class 12 Mathematics", "041", "Class 12"],
     ["cbse-12-biology", "Biology", "Class 12 Biology", "044", "Class 12"],
+    ["cbse-12-economics", "Economics", "Class 12 Economics", "030", "Class 12"],
+    ["cbse-12-accountancy", "Accountancy", "Class 12 Accountancy", "055", "Class 12"],
   ] as const).map(([slug, subject, title, syllabusCode, level]) => bank({ slug, qualification: "CBSE", subject, title, shortName: title, syllabusCode, level, ...CBSE_COUNTS[slug], years: "2023-2026", access: "paid-bank", productId: `bank_${slug.replaceAll("-", "_")}`, release: "gated", delivery: "hosted" })),
 ] as const satisfies readonly CatalogBank[];
 

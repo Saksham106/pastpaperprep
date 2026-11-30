@@ -21,21 +21,22 @@ function current(pathname: string, destination: "papers" | "banks" | "articles" 
   return pathname === "/dashboard";
 }
 
-export function HeaderNavigation({ authenticated, workspaceIcon, menuOpen = false, onNavigate, trailing, pastPapers = false, notes = false }: { authenticated: boolean; workspaceIcon: ReactNode; menuOpen?: boolean; onNavigate?: () => void; trailing?: ReactNode; pastPapers?: boolean; notes?: boolean }) {
+export function HeaderNavigation({ authenticated, workspaceIcon, menuOpen = false, onNavigate, trailing, pastPapers = false, paperBoards = [], notes = false }: { authenticated: boolean; workspaceIcon: ReactNode; menuOpen?: boolean; onNavigate?: () => void; trailing?: ReactNode; pastPapers?: boolean; paperBoards?: readonly string[]; notes?: boolean }) {
   const pathname = usePathname();
-  // "Full past papers" opens the student's remembered board (set by the home tabs, pricing, banks and paper pages);
-  // /past-papers itself stays the all-board index. Re-read on each navigation, after hydration.
+  // "Full past papers" opens the student's remembered board (set by the home tabs, pricing, banks and paper pages) when
+  // that board has a past-papers hub (`paperBoards`, from pastPaperHubBoards); otherwise, and for a board without whole
+  // papers yet (CBSE), the all-board index /past-papers. Re-read on each navigation, after hydration.
   const [papersHref, setPapersHref] = useState("/past-papers");
   useEffect(() => {
     const sync = () => {
       const board = readRememberedBoard();
-      setPapersHref(board ? `/past-papers/${board}` : "/past-papers");
+      setPapersHref(board && paperBoards.includes(board) ? `/past-papers/${board}` : "/past-papers");
     };
     sync();
     // The page below may remember a new board after this effect runs (a board hub, a bank); follow it.
     window.addEventListener(BOARD_CHANGE_EVENT, sync);
     return () => window.removeEventListener(BOARD_CHANGE_EVENT, sync);
-  }, [pathname]);
+  }, [pathname, paperBoards]);
   return (
     <nav id="site-menu" className="site-menu" data-open={menuOpen ? "true" : "false"} aria-label="Main navigation" onClick={(event) => { if ((event.target as Element).closest("a")) onNavigate?.(); }}>
       {/* Desktop: page links sit in the bar's center column, account actions on the right. The phone menu lists both. */}

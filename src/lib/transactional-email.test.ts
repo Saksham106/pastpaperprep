@@ -8,6 +8,9 @@ describe("transactionalEmailConfig", () => {
   it("needs a Resend key and a pastpaperprep.com sender", () => {
     expect(transactionalEmailConfig({ RESEND_API_KEY: "re_x", ACCESS_END_REMINDER_FROM: "PastPaperPrep <hello@pastpaperprep.com>" })).toEqual({ apiKey: "re_x", from: "PastPaperPrep <hello@pastpaperprep.com>" });
     expect(transactionalEmailConfig({ RESEND_API_KEY: "re_x", ACCESS_END_REMINDER_FROM: "hello@pastpaperprep.com" })).not.toBeNull();
+    expect(transactionalEmailConfig({ RESEND_API_KEY: "re_x", ACCESS_END_REMINDER_FROM: "PastPaperPrep <hello@updates.pastpaperprep.com>" })).not.toBeNull();
+    expect(transactionalEmailConfig({ RESEND_API_KEY: "re_x", ACCESS_END_REMINDER_FROM: "hello@news.pastpaperprep.com" })).toBeNull();
+    expect(transactionalEmailConfig({ RESEND_API_KEY: "re_x", ACCESS_END_REMINDER_FROM: "hello@updates.pastpaperprep.com.evil.example" })).toBeNull();
     expect(transactionalEmailConfig({ RESEND_API_KEY: "sk_x", ACCESS_END_REMINDER_FROM: "hello@pastpaperprep.com" })).toBeNull();
     expect(transactionalEmailConfig({ RESEND_API_KEY: "re_x", ACCESS_END_REMINDER_FROM: "x@evil.example" })).toBeNull();
     expect(transactionalEmailConfig({ RESEND_API_KEY: "re_x", ACCESS_END_REMINDER_FROM: "x@pastpaperprep.com.evil.example" })).toBeNull();

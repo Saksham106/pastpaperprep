@@ -25,7 +25,10 @@ import { getSubtopicGroups, getTopicOptions } from "@/lib/taxonomy-router";
 
 const ROOT = process.cwd();
 const slug = "cbse-10-science";
-const CANDIDATE = "957e2ef49450e08822aeb413448ed5053e7aff93536d502b656fa751452ab75f";
+/** The candidate the crops were uploaded for (it names the prefix and the manifest). */
+const FIRST_CANDIDATE = "957e2ef49450e08822aeb413448ed5053e7aff93536d502b656fa751452ab75f";
+/** f3a2b11: the same content with the segmentation_clean waiver renewed to 2027-06-30, on toolkit main 6351249. */
+const CANDIDATE = "31c5bcd4b7ac08eab25ef5da69116b02b8f22ec638e7551840f29a5a59c27f95";
 const PREFIX = "cbse-10-science/releases/full2375-v1-957e2ef49450";
 type Row = Record<string, unknown> & { id: string; year: number; paperId: string; format: string; session: string; primaryTopic: string; questionImages: string[]; markschemeImages: string[] };
 const runtime = runtimeJson as unknown as { questionCount: number; paperCount: number; years: string; heldQuestionIds: string[]; excludedFromSelfMarkingIds: string[]; gateWaivers: { gate: string; expires: string; papers: string[] }[]; paperFacts: Record<string, unknown>; publicationStatus: string; assetVerification: string; runtimeArtifact: { originalCandidateRuntimeSha256: string; sourceCommit: string; sourceRepository: string }; taxonomy: { sha256: string }; questions: Row[] };
@@ -70,7 +73,7 @@ describe("CBSE Class 10 Science runtime", () => {
 
   it("records the coordinator's segmentation waiver with its expiry", () => {
     expect(runtime.gateWaivers).toHaveLength(1);
-    expect(runtime.gateWaivers[0]).toMatchObject({ gate: "cbse.segmentation_clean", expires: "2026-12-15" });
+    expect(runtime.gateWaivers[0]).toMatchObject({ gate: "cbse.segmentation_clean", expires: "2027-06-30" });
     expect(runtime.gateWaivers[0].papers).toHaveLength(13);
   });
 
@@ -79,7 +82,7 @@ describe("CBSE Class 10 Science runtime", () => {
     expect(runtime.runtimeArtifact.originalCandidateRuntimeSha256).toBe(CANDIDATE);
     expect(blankedCandidateSha256(candidate)).toBe(CANDIDATE);
     expect(() => assertContentSealedCandidate(slug, candidate)).not.toThrow();
-    expect(runtime.runtimeArtifact).toMatchObject({ sourceRepository: "cbse-10-science-topic-practice", sourceCommit: "cd87616" });
+    expect(runtime.runtimeArtifact).toMatchObject({ sourceRepository: "cbse-10-science-topic-practice", sourceCommit: "f3a2b11" });
     expect(createHash("sha256").update(readFileSync(join(ROOT, "src/data/cbse-10-science-taxonomy.json"))).digest("hex")).toBe(runtime.taxonomy.sha256);
   });
 
@@ -145,7 +148,7 @@ describe("CBSE Class 10 Science storage plan", () => {
   it("plans a create-only upload of exactly the runtime's 5,317 crops under a new prefix", () => {
     const refs = new Set(runtime.questions.flatMap((question) => [...question.questionImages, ...question.markschemeImages]));
     expect(refs.size).toBe(5317);
-    expect(manifest.originalCandidateRuntimeSha256).toBe(CANDIDATE);
+    expect(manifest.originalCandidateRuntimeSha256).toBe(FIRST_CANDIDATE);
     expect(manifest.objectPrefix).toBe(`${PREFIX}/`);
     expect(manifest.assets.map((asset) => asset.objectKey.slice(manifest.objectPrefix.length)).sort()).toEqual([...refs].sort());
     expect(manifest.assets.every((asset) => asset.contentType === "image/webp")).toBe(true);

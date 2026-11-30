@@ -58,6 +58,8 @@ describe("GET /api/cron/access-end-reminders", () => {
     vi.stubEnv("RESEND_API_KEY", "re_test_key");
     vi.stubEnv("ACCESS_END_REMINDER_FROM", "Someone <someone@gmail.com>");
     expect((await GET(request())).status).toBe(503);
+    vi.stubEnv("ACCESS_END_REMINDER_FROM", "Someone <hello@updates.pastpaperprep.com.evil.example>");
+    expect((await GET(request())).status).toBe(503);
     vi.stubEnv("ACCESS_END_REMINDER_FROM", "hello@pastpaperprep.com");
     vi.stubEnv("STRIPE_PLAN_EDITOR_ENABLED", "false");
     expect((await GET(request())).status).toBe(409);

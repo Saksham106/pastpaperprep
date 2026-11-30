@@ -3,6 +3,10 @@ import { withPostHogConfig } from "@posthog/nextjs-config";
 import { getPostHogBuildConfig } from "@/lib/posthog-build-config";
 import { bankUrlAliases } from "@/lib/bank-url-aliases";
 import { cbsePaperPageRedirects } from "@/lib/cbse-paper-redirects.mjs";
+import { getCatalogBanksForDisplay } from "@/lib/catalog";
+
+/** Whether /banks/<slug> is built: the catalog display predicate the bank route uses. */
+const bankPageBuilt = (slug: string) => getCatalogBanksForDisplay().some((bank) => bank.slug === slug);
 
 // Set by scripts/agent-server.mjs (`npm run dev:agent` / `preview:agent`): load pages on
 // first request instead of at start (0.65 -> 0.43 GB for `next start`). Builds and the
@@ -51,9 +55,10 @@ const nextConfig: NextConfig = {
       TRAILING_SLASH_REDIRECT,
       // There is no bank index page; the home page lists every bank.
       { source: "/banks", destination: "/#question-banks", permanent: false },
-      ...bankUrlAliases().map(({ alias, bank }) => ({ source: `/banks/${alias}/:path*`, destination: `/banks/${bank}/:path*`, permanent: true })),
-      // CBSE has no "Paper N" pages: the bank page (one theory paper) or Class 10 Maths' Standard / Basic level tab.
-      ...cbsePaperPageRedirects(),
+      // Aliases and CBSE paper pages redirect only to banks whose page is built, by the bank route's own predicate:
+      // a held bank gets no permanent redirect to a 404.
+      ...bankUrlAliases().filter(({ bank }) => bankPageBuilt(bank)).map(({ alias, bank }) => ({ source: `/banks/${alias}/:path*`, destination: `/banks/${bank}/:path*`, permanent: true })),
+      ...cbsePaperPageRedirects(bankPageBuilt),
     ];
   },
   async headers() {

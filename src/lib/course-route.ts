@@ -6,7 +6,7 @@ import { A_LEVEL_BIOLOGY_9700, BIOLOGY_9700_PAPERS } from "@/lib/a-level-9700";
 import { A_LEVEL_ECONOMICS_9708, ECONOMICS_9708_PAPERS } from "@/lib/a-level-9708";
 import { A_LEVEL_COMPUTER_SCIENCE_9618, COMPUTER_SCIENCE_9618_PAPERS } from "@/lib/a-level-9618";
 import { A_LEVEL_FURTHER_MATHS_9231, FURTHER_MATHS_9231_PAPERS } from "@/lib/a-level-9231";
-import { CBSE_10_MATHS, CBSE_10_MATHS_LEVELS, CBSE_10_SCIENCE, CBSE_10_SCIENCE_GROUPS } from "@/lib/cbse";
+import { CBSE_10_MATHS, CBSE_10_MATHS_LEVELS, CBSE_10_SCIENCE, CBSE_10_SCIENCE_GROUPS, CBSE_12_ACCOUNTANCY, CBSE_12_ACCOUNTANCY_ROUTES, CBSE_12_ECONOMICS, CBSE_12_ECONOMICS_PARTS } from "@/lib/cbse";
 
 /**
  * Per-bank route options: the top-level scope a student picks before topics and filters.
@@ -43,6 +43,8 @@ export type BankRouteConfig = {
   remember: boolean;
   /** Offer the "All" choice. Core/Extended students sit one tier, so they only see Core and Extended. */
   showAll: boolean;
+  /** Show "All" after the routes instead of first (Accountancy: the routes are what students pick). */
+  allLast?: boolean;
   /** Also remember the choice under this key for every bank that shares it (one tier across a student's IGCSE banks). */
   sharedMemory?: string;
   /** A route limits the topic list as well as the questions. */
@@ -203,6 +205,40 @@ const CBSE_10_SCIENCE_TABS: BankRouteConfig = {
   hidesPaperFilter: false,
 };
 
+/**
+ * CBSE Class 12 Economics: one paper in two compulsory parts, Macroeconomics and Indian Economic Development. Part tabs
+ * list only their own chapters; it opens on All, the whole paper students sit.
+ */
+const CBSE_12_ECONOMICS_TABS: BankRouteConfig = {
+  name: "Part",
+  allLabel: "All",
+  allDetail: "Whole paper",
+  options: CBSE_12_ECONOMICS_PARTS.map((part) => ({ id: part.route, label: part.label, detail: `${part.chapters.length} chapters`, papers: [1], topics: part.chapters })),
+  defaultSelection: "all",
+  remember: true,
+  showAll: true,
+  scopesTopics: true,
+  hidesPaperFilter: false,
+};
+
+/**
+ * CBSE Class 12 Accountancy: students sit Part A plus one Part B option, each set printed as two route papers. The bank
+ * opens on the route last picked, else Financial Statements, which most candidates take; "All" comes last. A route
+ * fixes the paper and lists Part A's chapters plus its own option's.
+ */
+const CBSE_12_ACCOUNTANCY_ROUTE_TABS: BankRouteConfig = {
+  name: "Part B option",
+  allLabel: "All",
+  allDetail: "Both options",
+  options: CBSE_12_ACCOUNTANCY_ROUTES.map((route) => ({ id: route.route, label: route.label, detail: route.detail, papers: [route.paper] })),
+  defaultSelection: "afs",
+  remember: true,
+  showAll: true,
+  allLast: true,
+  scopesTopics: true,
+  hidesPaperFilter: true,
+};
+
 const ROUTE_CONFIGS: Partial<Record<BankSlug, BankRouteConfig>> = {
   igcse: CORE_EXTENDED,
   "igcse-biology-0610": CORE_EXTENDED,
@@ -218,6 +254,8 @@ const ROUTE_CONFIGS: Partial<Record<BankSlug, BankRouteConfig>> = {
   [A_LEVEL_FURTHER_MATHS_9231]: FURTHER_MATHS_9231_TABS,
   [CBSE_10_MATHS]: CBSE_10_MATHS_LEVEL_TABS,
   [CBSE_10_SCIENCE]: CBSE_10_SCIENCE_TABS,
+  [CBSE_12_ECONOMICS]: CBSE_12_ECONOMICS_TABS,
+  [CBSE_12_ACCOUNTANCY]: CBSE_12_ACCOUNTANCY_ROUTE_TABS,
 };
 
 export function routeConfigFor(bank: string | undefined): BankRouteConfig | undefined {

@@ -82,6 +82,8 @@ describe("articles index enrichment", () => {
             "cbse-12-chemistry": "src/data/production/cbse-12-chemistry.json",
             "cbse-12-maths": "src/data/production/cbse-12-maths.json",
             "cbse-12-biology": "src/data/production/cbse-12-biology.json",
+            "cbse-12-economics": "src/data/production/cbse-12-economics.json",
+            "cbse-12-accountancy": "src/data/production/cbse-12-accountancy.json",
           };
           const topicLabels = privateDataFiles[slug]
             ? JSON.parse(readFileSync(resolve(process.cwd(), privateDataFiles[slug]), "utf8")).questions.flatMap((question: { primaryTopic: string; secondaryTopics?: string[] }) => [question.primaryTopic, ...(question.secondaryTopics ?? [])])

@@ -8,7 +8,7 @@
  */
 export const CBSE_10_MATHS = "cbse-10-maths" as const;
 
-export const CBSE_BANKS = ["cbse-10-maths", "cbse-10-science", "cbse-12-physics", "cbse-12-chemistry", "cbse-12-maths", "cbse-12-biology"] as const;
+export const CBSE_BANKS = ["cbse-10-maths", "cbse-10-science", "cbse-12-physics", "cbse-12-chemistry", "cbse-12-maths", "cbse-12-biology", "cbse-12-economics", "cbse-12-accountancy"] as const;
 
 export type Cbse10MathsLevel = { paper: 1 | 2; route: "standard" | "basic"; label: string; code: string };
 
@@ -76,6 +76,19 @@ export const CBSE_TOPICS: Readonly<Record<(typeof CBSE_BANKS)[number], readonly 
     { unit: "Biotechnology and its Applications", chapters: ["Biotechnology - Principles and Processes", "Biotechnology and its Applications"] },
     { unit: "Ecology and Environment", chapters: ["Organisms and Populations", "Ecosystem", "Biodiversity and its Conservation"] },
   ],
+  // Accountancy (055): Part A for everyone, then one Part B option, each its own route paper (cbse-12-accountancy-topic-practice
+  // handoff, 2026-11-29).
+  "cbse-12-accountancy": [
+    { unit: "Part A: Partnership and Company Accounts", chapters: ["Accounting for Partnership: Basic Concepts", "Reconstitution of a Partnership Firm – Admission of a Partner", "Reconstitution of a Partnership Firm – Retirement/Death of a Partner", "Dissolution of Partnership Firm", "Accounting for Share Capital", "Issue and Redemption of Debentures"] },
+    { unit: "Part B Option I: Analysis of Financial Statements", chapters: ["Financial Statements of a Company", "Analysis of Financial Statements", "Accounting Ratios", "Cash Flow Statement"] },
+    { unit: "Part B Option II: Computerised Accounting", chapters: ["Overview of Computerised Accounting System", "Spreadsheet", "Use of Spreadsheet in Business Applications", "Graphs and Charts for Business Data"] },
+  ],
+  // Economics (030): the curriculum's two compulsory parts, Macroeconomics and Indian Economic Development
+  // (cbse-12-economics-topic-practice handoff, 2026-11-28).
+  "cbse-12-economics": [
+    { unit: "Macroeconomics", chapters: ["National Income and Related Aggregates", "Money and Banking", "Determination of Income and Employment", "Government Budget and the Economy", "Balance of Payments"] },
+    { unit: "Indian Economic Development", chapters: ["Indian Economy on the Eve of Independence", "Indian Economy 1950–1990", "Liberalisation, Privatisation and Globalisation: An Appraisal", "Human Capital Formation in India", "Rural Development", "Employment: Growth, Informalisation and Other Issues", "Environment and Sustainable Development", "Comparative Development Experiences of India and its Neighbours"] },
+  ],
 };
 
 export function isCbseTopicBank(bank: string | undefined): bank is (typeof CBSE_BANKS)[number] {
@@ -96,6 +109,30 @@ export const CBSE_10_SCIENCE_GROUPS = (["Biology", "Chemistry", "Physics"] as co
   route: group.toLowerCase(),
   label: group,
   chapters: CBSE_TOPICS["cbse-10-science"].filter((unit) => unit.unit === group).flatMap((unit) => unit.chapters),
+}));
+
+/**
+ * Class 12 Accountancy: every set is printed as two route papers, Part A plus Part B Option I (Analysis of Financial
+ * Statements) or Option II (Computerised Accounting); a student sits one. `paper` names the route (1 / 2); a Part A
+ * question, printed in both, is one canonical row on paper 1 marked `syllabusRoute: "both"`.
+ */
+export const CBSE_12_ACCOUNTANCY = "cbse-12-accountancy" as const;
+export const CBSE_12_ACCOUNTANCY_ROUTES = [
+  { paper: 1, route: "afs", label: "Financial Statements", detail: "Part A + Option I" },
+  { paper: 2, route: "ca", label: "Computerised Accounting", detail: "Part A + Option II" },
+] as const;
+
+/**
+ * Class 12 Economics is one paper in two compulsory curriculum parts, Macroeconomics and Indian Economic Development. Part
+ * tabs scope the chapter list to one part by each question's chapter, as Class 10 Science's tabs do; "All" is the whole
+ * paper. They are curriculum parts, not the paper's printed sections: CBSE occasionally prints a question of one part in
+ * the other's section (2025 Set 58/7/1 Q17, an IED question in Section A), and it lists under its own part.
+ */
+export const CBSE_12_ECONOMICS = "cbse-12-economics" as const;
+export const CBSE_12_ECONOMICS_PARTS = ([["macro", "Macroeconomics"], ["ied", "Indian Economic Development"]] as const).map(([route, label]) => ({
+  route,
+  label,
+  chapters: CBSE_TOPICS["cbse-12-economics"].filter((unit) => unit.unit === label).flatMap((unit) => unit.chapters),
 }));
 
 /**
@@ -138,6 +175,39 @@ export const CBSE_SUBTOPICS: Partial<Record<(typeof CBSE_BANKS)[number], Readonl
     "Three-dimensional Geometry": ["Direction cosines and direction ratios of a line", "Equations of a line", "Skew lines and shortest distance", "Angle between two lines"],
     "Linear Programming": ["Constraints, objective function and optimisation", "Graphical method and feasible regions"],
     "Probability": ["Conditional probability", "Multiplication theorem and independent events", "Total probability and Bayes' theorem", "Random variables and probability distributions (earlier syllabus)"],
+  },
+  // Curriculum clauses in taxonomy order (cbse-12-accountancy-topic-practice e66da89; the runtime's taxonomy).
+  "cbse-12-accountancy": {
+    "Accounting for Partnership: Basic Concepts": ["Partnership: features and partnership deed", "Fixed and fluctuating capital accounts", "Profit and Loss Appropriation Account", "Guarantee of profits", "Past adjustments"],
+    "Reconstitution of a Partnership Firm – Admission of a Partner": ["Change in profit sharing ratio among existing partners", "New profit sharing ratio and sacrificing ratio on admission", "Goodwill: nature, factors and valuation", "Treatment of goodwill on admission", "Revaluation of assets, reassessment of liabilities and reserves", "Adjustment of capital accounts and balance sheet of the new firm"],
+    "Reconstitution of a Partnership Firm – Retirement/Death of a Partner": ["New profit sharing ratio and gaining ratio", "Treatment of goodwill on retirement or death", "Revaluation of assets and liabilities, reserves and accumulated profits", "Settlement of the retiring partner's amount, loan account and capital adjustment", "Death of a partner: share of profit and executor's account"],
+    "Dissolution of Partnership Firm": ["Dissolution of partnership and of a firm", "Settlement of accounts: realisation account and related accounts"],
+    "Accounting for Share Capital": ["Companies, shares and share capital", "Issue and allotment of shares", "Shares for consideration other than cash, private placement, ESOP and sweat equity", "Forfeiture and re-issue of shares", "Disclosure of share capital in the balance sheet"],
+    "Issue and Redemption of Debentures": ["Debentures: meaning and types", "Issue of debentures at par, premium and discount", "Debentures as collateral security", "Interest on debentures", "Writing off discount or loss on issue of debentures", "Redemption of debentures"],
+    "Financial Statements of a Company": ["Meaning, nature, uses and importance of financial statements", "Balance sheet and statement of profit and loss (Schedule III)"],
+    "Analysis of Financial Statements": ["Meaning, objectives and limitations of financial statement analysis", "Tools of financial statement analysis", "Comparative statements", "Common size statements"],
+    "Accounting Ratios": ["Meaning, objectives, advantages and classification of ratios", "Liquidity ratios", "Solvency ratios", "Activity ratios", "Profitability ratios"],
+    "Cash Flow Statement": ["Meaning, objectives, cash and cash equivalents", "Classification of activities", "Preparation of the cash flow statement (indirect method)"],
+    "Overview of Computerised Accounting System": ["Computerised accounting system: application and features", "Structure of CAS and software packages", "Using a computerised accounting system"],
+    "Spreadsheet": ["Concept and features of electronic spreadsheet"],
+    "Use of Spreadsheet in Business Applications": ["Generating accounting information with a spreadsheet"],
+    "Graphs and Charts for Business Data": ["Data representation: graphs, charts and diagrams"],
+  },
+  // Curriculum clauses in taxonomy order (cbse-12-economics-topic-practice edef432; the runtime's taxonomy).
+  "cbse-12-economics": {
+    "National Income and Related Aggregates": ["Basic concepts of macroeconomics", "Circular flow of income and methods of calculating national income", "Aggregates related to national income", "Real and nominal GDP; GDP and welfare"],
+    "Money and Banking": ["Money: meaning, functions and supply", "Money creation by commercial banks", "Central bank and its functions"],
+    "Determination of Income and Employment": ["Aggregate demand and propensities to consume and save", "Equilibrium output and the investment multiplier", "Full employment and involuntary unemployment", "Excess and deficient demand"],
+    "Government Budget and the Economy": ["Government budget: meaning, objectives and components", "Classification of receipts and expenditure", "Balanced, surplus and deficit budgets"],
+    "Balance of Payments": ["Balance of payments account", "Foreign exchange rate systems", "Determination of the exchange rate in a free market"],
+    "Indian Economy on the Eve of Independence": ["Agriculture under colonial rule", "Industry and foreign trade under colonial rule", "Demographic condition, occupational structure and infrastructure"],
+    "Indian Economy 1950–1990": ["Economic system and goals of five year plans", "Agriculture: land reforms and the green revolution", "Industry: IPR 1956 and small-scale industry", "Trade policy: import substitution"],
+    "Liberalisation, Privatisation and Globalisation: An Appraisal": ["Background to the 1991 reforms", "Liberalisation, privatisation and globalisation", "Demonetisation and GST"],
+    "Human Capital Formation in India": ["Human capital: how people become a resource", "Role of human capital in economic development", "Education sector in India"],
+    "Rural Development": ["Rural development: key issues", "Rural credit, marketing and cooperatives", "Agricultural diversification", "Organic farming"],
+    "Employment: Growth, Informalisation and Other Issues": ["Workforce participation in formal and informal sectors", "Unemployment: problems and policies"],
+    "Environment and Sustainable Development": ["Environment and the effects of development", "Sustainable development"],
+    "Comparative Development Experiences of India and its Neighbours": ["Development paths of India, Pakistan and China", "Growth, population and sectoral development", "Human development indicators"],
   },
   // Curriculum clauses in taxonomy order (cbse-12-biology-topic-practice 23da57a; the runtime's taxonomy). The two
   // earlier-syllabus topics have no subtopics.

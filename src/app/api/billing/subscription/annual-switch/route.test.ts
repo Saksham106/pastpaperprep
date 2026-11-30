@@ -233,7 +233,7 @@ describe("annual sale switch", () => {
     ["a draft renewal invoice", () => mocks.invoices.mockImplementation(async ({ status }: { status: string }) => ({ data: status === "draft" ? [{ id: "in_draft" }] : [], has_more: false }))],
     ["an existing discount on the plan", () => mocks.list.mockResolvedValue({ data: [{ ...sub, discounts: ["di_retention"] }], has_more: false })],
     ["an open Checkout", () => mocks.sessions.mockResolvedValue({ data: [{ id: "cs_open" }], has_more: false })],
-    ["the sale being over", () => vi.setSystemTime(new Date("2026-12-02T00:00:00Z"))],
+    ["the sale being over", () => vi.setSystemTime(new Date("2026-12-03T00:00:00Z"))],
     ["sale coupons not configured", () => vi.stubEnv("STRIPE_SALE_COUPON_ALL", "")],
   ])("refuses %s without a quote", async (_label, setup) => {
     setup();

@@ -8,6 +8,7 @@ import { ANNUAL_SALE_HINT_SCRIPT, annualSaleConfigured } from "@/lib/annual-sale
 import { SiteHelper } from "@/components/helper/SiteHelper";
 import { notesNavVisible } from "@/lib/course-notes/visibility";
 import { pastPaperLinksEnabled } from "@/lib/past-paper-nav";
+import { PAST_PAPER_HUB_BOARDS } from "@/lib/past-paper-hub-boards";
 import { SiteTelemetry } from "@/components/SiteTelemetry";
 import { BankNavigationFeedback } from "@/components/BankNavigationFeedback";
 import { PageTransition } from "@/components/PageTransition";
@@ -66,6 +67,11 @@ export const metadata: Metadata = {
 const annualSale = annualSaleConfigured(process.env, Date.now());
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  // Boards whose /past-papers/<board> hub exists (generated from the archive manifests, so the shared layout never reads
+  // the archive): the header links a remembered board there only if it has one, so a board without whole papers yet
+  // (CBSE) opens /past-papers instead of a 404.
+  const pastPapers = pastPaperLinksEnabled();
+  const paperBoards = pastPapers ? PAST_PAPER_HUB_BOARDS : [];
   return (
     // globals.css makes in-page scrolling smooth. Next 16 only switches that off for route changes
     // when this attribute is set; without it, opening a page from deep in a list animated part-way
@@ -75,7 +81,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body data-build-revision={process.env.NEXT_PUBLIC_BUILD_REVISION ?? "local"}>
         <ThemeProvider attribute="data-theme" defaultTheme="light" enableColorScheme storageKey="pastpaperprep-theme" disableTransitionOnChange>
           {annualSale ? <AnnualSaleBanner /> : null}
-          <SessionAwareSiteHeader pastPapers={pastPaperLinksEnabled()} notes={notesNavVisible()} />
+          <SessionAwareSiteHeader pastPapers={pastPapers} paperBoards={paperBoards} notes={notesNavVisible()} />
           <BankNavigationFeedback />
           <main><PageTransition>{children}</PageTransition></main>
           <SiteFooter />

@@ -1,5 +1,5 @@
 import 'server-only';
-import { BANK_CATALOG, getCatalogBank, getCatalogBanksForDisplay, type BankSlug, type CatalogBank } from './catalog';
+import { getCatalogBank, getCatalogBanksForDisplay, type BankSlug, type CatalogBank } from './catalog';
 import { courseToneForBank, type CourseTone } from '@/components/CourseIcon';
 import { bankForSubjectSlug, closestPaperEntry, paperNumberSlug, paperSlug, qualificationOfBank, subjectSlugForBank, type PastPaperQualification } from './past-paper-catalog';
 import { subjectSearchName, yearRange } from './past-paper-seo';
@@ -12,6 +12,7 @@ import { archiveQuestions, archivePaperKey, questionPaperKey, type PaperQuestion
 import type { Explanation } from './explanation-format';
 import { freeExplanations } from './free-explanations';
 import { paperIndexing, type PaperIndexing } from './past-paper-indexing';
+import { archiveBanks } from './past-paper-boards';
 import { demandPage, previewExplanations } from './paper-previews';
 import { completeInventory } from './past-paper-insights';
 import reprintAliases from '@/data/reprint-question-aliases.json';
@@ -35,7 +36,7 @@ export type ListView = SubjectView | YearView | PaperNumberView;
 
 async function availableBanks(): Promise<{ bank: CatalogBank; papers: WholePaperSummary[] }[]> {
   if (!await wholePaperArchiveEnabled()) return [];
-  return BANK_CATALOG.map(bank => ({ bank, papers: getWholePaperSummaries(bank.slug) })).filter(entry => entry.papers.length > 0);
+  return archiveBanks();
 }
 
 export async function hubBanks(qualification?: PastPaperQualification): Promise<HubBank[]> {

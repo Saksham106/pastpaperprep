@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { createClient } from "@/lib/supabase/browser";
 import { setSessionHint } from "@/lib/supabase/auth-cookie";
 
-export function SessionAwareSiteHeader({ pastPapers = false, notes = false }: { pastPapers?: boolean; notes?: boolean }) {
+export function SessionAwareSiteHeader({ pastPapers = false, paperBoards = [], notes = false }: { pastPapers?: boolean; paperBoards?: readonly string[]; notes?: boolean }) {
   const [authenticated, setAuthenticated] = useState(false);
 
   useEffect(() => {
@@ -26,5 +26,5 @@ export function SessionAwareSiteHeader({ pastPapers = false, notes = false }: { 
     };
   }, []);
 
-  return <SiteHeader authenticated={authenticated} pastPapers={pastPapers} notes={notes} />;
+  return <SiteHeader authenticated={authenticated} pastPapers={pastPapers} paperBoards={paperBoards} notes={notes} />;
 }

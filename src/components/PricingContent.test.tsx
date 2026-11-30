@@ -216,8 +216,8 @@ describe("approved custom-bank pricing", () => {
     expect(within(cards[0] as HTMLElement).queryByRole("link", { name: "Choose One Bank" })).not.toBeInTheDocument();
     expect(within(cards[1] as HTMLElement).queryByRole("link", { name: /Continue with/ })).not.toBeInTheDocument();
     expect(within(cards[2] as HTMLElement).getByRole("link", { name: "Unlock all banks" })).toBeInTheDocument();
-    expect(within(cards[0] as HTMLElement).getByRole("button", { name: "Pick a bank" })).toBeDisabled();
-    expect(within(cards[1] as HTMLElement).getByRole("button", { name: "Pick 2+ banks" })).toBeDisabled();
+    expect(within(cards[0] as HTMLElement).getByRole("button", { name: "Pick a bank" })).toHaveClass("plan-pick-prompt");
+    expect(within(cards[1] as HTMLElement).getByRole("button", { name: "Pick 2+ banks" })).toHaveClass("plan-pick-prompt");
     expect(screen.queryByText(/Billed monthly|to continue\./)).not.toBeInTheDocument();
     expect(screen.getByText("Most popular")).toBeInTheDocument();
     expect(screen.queryAllByRole("radio", { checked: true })).toHaveLength(0);
@@ -238,7 +238,7 @@ describe("approved custom-bank pricing", () => {
     fireEvent.click(checkboxes[0]);
 
     expect(within(builder!).getByText("1 selected")).toBeInTheDocument();
-    expect(within(builder!).getByRole("button", { name: "Pick 1 more bank" })).toBeDisabled();
+    expect(within(builder!).getByRole("button", { name: "Pick 1 more bank" })).toHaveClass("plan-pick-prompt");
     expect(within(builder!).queryByRole("button", { name: /Continue with/ })).not.toBeInTheDocument();
 
     fireEvent.click(checkboxes[1]);
@@ -351,12 +351,12 @@ describe("approved custom-bank pricing", () => {
     const builder = screen.getByRole("heading", { name: "Build Your Plan" }).closest("article") as HTMLElement;
     const checkbox = within(builder).getAllByRole("checkbox")[0];
 
-    expect(within(builder).getByRole("button", { name: "Pick 2+ banks" })).toBeDisabled();
+    expect(within(builder).getByRole("button", { name: "Pick 2+ banks" })).toHaveClass("plan-pick-prompt");
     expect(within(builder).queryByRole("button", { name: /continue with/i })).not.toBeInTheDocument();
 
     fireEvent.click(checkbox);
 
-    expect(within(builder).getByRole("button", { name: "Pick 1 more bank" })).toBeDisabled();
+    expect(within(builder).getByRole("button", { name: "Pick 1 more bank" })).toHaveClass("plan-pick-prompt");
     expect(within(builder).queryByRole("button", { name: /continue with/i })).not.toBeInTheDocument();
   });
 

@@ -12,6 +12,8 @@ const CBSE_GUIDE: Record<string, { href: string; label: string }> = {
   "cbse-12-chemistry": { href: "/articles/cbse-class-12-chemistry-previous-year-questions-chapter-wise", label: "Class 12 Chemistry PYQ chapter-wise guide" },
   "cbse-12-maths": { href: "/articles/cbse-class-12-maths-previous-year-questions-chapter-wise", label: "Class 12 Maths PYQ chapter-wise guide" },
   "cbse-12-biology": { href: "/articles/cbse-class-12-biology-previous-year-questions-chapter-wise", label: "Class 12 Biology PYQ chapter-wise guide" },
+  "cbse-12-economics": { href: "/articles/cbse-class-12-economics-previous-year-questions-chapter-wise", label: "Class 12 Economics PYQ chapter-wise guide" },
+  "cbse-12-accountancy": { href: "/articles/cbse-class-12-accountancy-previous-year-questions-chapter-wise", label: "Class 12 Accountancy PYQ chapter-wise guide" },
 };
 
 function guideFor(bank: Bank) {
