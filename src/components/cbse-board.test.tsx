@@ -275,8 +275,21 @@ describe("CBSE has no \"Paper N\" pages", () => {
     ]);
     // withPostHogConfig wraps the config in a phase function (as in src/security-headers.test.ts).
     const config = typeof nextConfig === "function" ? await (nextConfig as (phase: string, options: object) => Promise<{ redirects: () => Promise<unknown[]> }>)("phase-production-server", { defaultConfig: {} }) : nextConfig as unknown as { redirects: () => Promise<unknown[]> };
-    const redirects = await config.redirects();
-    for (const rule of cbsePaperPageRedirects()) expect(redirects).toContainEqual(rule);
+    // Under the release gate: every live CBSE bank's paper URLs redirect; the held wave-2 banks' never do.
+    vi.stubEnv("PASTPAPERPREP_ENABLE_IGCSE_RELEASE_BANKS", "true");
+    vi.stubEnv("PASTPAPERPREP_IGCSE_RELEASE_ASSETS_VERIFIED", "true");
+    try {
+      const redirects = await config.redirects() as { source: string }[];
+      for (const rule of cbsePaperPageRedirects((slug) => !HELD_BANKS.includes(slug))) expect(redirects).toContainEqual(rule);
+      expect(redirects.filter((rule) => /^\/banks\/cbse-12-(economics|accountancy)\//.test(rule.source))).toEqual([]);
+    } finally { vi.unstubAllEnvs(); }
+    // Without it no CBSE bank page is built, so none redirects.
+    vi.stubEnv("PASTPAPERPREP_ENABLE_IGCSE_RELEASE_BANKS", "");
+    vi.stubEnv("PASTPAPERPREP_IGCSE_RELEASE_ASSETS_VERIFIED", "");
+    try {
+      expect((await config.redirects() as { source: string }[]).filter((rule) => rule.source.startsWith("/banks/cbse-"))).toEqual([]);
+    } finally { vi.unstubAllEnvs(); }
+    expect(cbsePaperPageRedirects((slug) => slug === "cbse-12-physics")).toEqual([{ source: "/banks/cbse-12-physics/papers/paper-1", destination: "/banks/cbse-12-physics", permanent: true }]);
   });
 });
 

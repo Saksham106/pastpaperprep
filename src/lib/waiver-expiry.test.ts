@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import scienceJson from "@/data/production/cbse-10-science.json";
 import mathsJson from "@/data/production/cbse-12-maths.json";
 import { CBSE_BANKS } from "@/lib/cbse";
@@ -60,4 +60,20 @@ describe("gate-waiver expiry", () => {
     for (const name of ["prebuild", "build", "postbuild"]) expect(scripts[name] ?? "", name).not.toMatch(/activation|waiver/);
     expect(readFileSync(join(ROOT, "scripts/next-build.mjs"), "utf8")).not.toMatch(/activation|waiver/);
   });
+
+  it("refuses to switch on a bank that no published guide links to, naming it", async () => {
+    vi.stubEnv("PASTPAPERPREP_ENABLE_IGCSE_RELEASE_BANKS", "true");
+    vi.stubEnv("PASTPAPERPREP_IGCSE_RELEASE_ASSETS_VERIFIED", "true");
+    vi.resetModules();
+    const { articlesForBank } = await import("@/lib/article-links");
+    for (const bank of HELD_BANKS) {
+      const run = script("--bank", bank, "--date", "2027-06-29");
+      const guided = articlesForBank(bank as Parameters<typeof articlesForBank>[0]).length > 0;
+      expect(run.code, bank).toBe(guided ? 0 : 1);
+      if (!guided) expect(run.out).toContain(`${bank}: no published guide links to this bank`);
+    }
+    // Every live bank has one, so the routine check passes.
+    expect(script("--date", "2027-06-29").out).toContain("Guides OK: cbse-10-maths");
+    vi.unstubAllEnvs();
+  }, 60000);
 });

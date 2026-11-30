@@ -23,6 +23,7 @@ import { publicMetadataToQuestion, toPublicQuestionMetadata } from "@/lib/questi
 import { currentQuestionId } from "@/lib/question-id-aliases";
 import { normalizeBankQuestions } from "@/lib/questions";
 import { getSubtopicGroups, getTopicOptions } from "@/lib/taxonomy-router";
+import { assessmentGuideFor } from "@/lib/assessment-guides";
 
 const ROOT = process.cwd();
 const slug = "cbse-12-economics";
@@ -131,6 +132,20 @@ describe("CBSE Class 12 Economics part tabs on the real rows", () => {
     // The part survives the public bank index the explorer loads.
     const hydrated = questions.map((question) => publicMetadataToQuestion(toPublicQuestionMetadata(question), slug));
     expect(hydrated.filter((question) => matchesCourseRoute(question.syllabusRoute, "ied"))).toHaveLength(696);
+  });
+
+  it("routes by chapter, not printed section: an IED question printed in Section A lists under Indian Economic Development", () => {
+    // 2025 Set 58/7/1 Q17 (MSMEs): every mark is for IED content (confirmed by the Economics session, 2026-11-29).
+    const q17 = questions.find((question) => question.id === "cbse12e-2025-m-171-q17")!;
+    expect(q17.primaryTopic).toBe("Indian Economy 1950–1990");
+    expect(matchesCourseRoute(q17.syllabusRoute, "ied")).toBe(true);
+    expect(matchesCourseRoute(q17.syllabusRoute, "macro")).toBe(false);
+  });
+
+  it("presents the tabs and the paper guide as curriculum parts, never as Section A / Section B", () => {
+    const config = routeConfigFor(slug)!;
+    expect(JSON.stringify([config.name, config.allLabel, config.allDetail, config.options])).not.toMatch(/section/i);
+    expect(JSON.stringify(assessmentGuideFor(getCatalogBank(slug)!))).not.toMatch(/section [ab]\b/i);
   });
 
   it("lists the thirteen chapters in curriculum order and narrows subtopics to the chosen chapter", () => {

@@ -7,8 +7,9 @@
  * decisions.
  *
  * Class 12 Economics specifics:
- *   - One 80-mark, 3-hour paper in two compulsory parts: Section A Macroeconomics (Q1-17, chapters 1-5) and Section B
- *     Indian Economic Development (Q18-34, chapters 6-13); the app's part tabs follow the chapter.
+ *   - One 80-mark, 3-hour paper in two compulsory curriculum parts: Macroeconomics (chapters 1-5) and Indian Economic
+ *     Development (chapters 6-13); the app's part tabs follow each question's chapter, not its printed section (2025 Set
+ *     58/7/1 Q17 is an IED question printed in Section A, confirmed by the Economics session 2026-11-29).
  *   - 2023-2026 main and compartment, 75 sets (all official). Visually-impaired replacement questions are excluded in the
  *     source and never served. 6 questions held in the source.
  *   - Settled keys where the scheme read was missing or wrong; three multi-letter keys; one scheme-notice item.

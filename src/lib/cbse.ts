@@ -83,8 +83,8 @@ export const CBSE_TOPICS: Readonly<Record<(typeof CBSE_BANKS)[number], readonly 
     { unit: "Part B Option I: Analysis of Financial Statements", chapters: ["Financial Statements of a Company", "Analysis of Financial Statements", "Accounting Ratios", "Cash Flow Statement"] },
     { unit: "Part B Option II: Computerised Accounting", chapters: ["Overview of Computerised Accounting System", "Spreadsheet", "Use of Spreadsheet in Business Applications", "Graphs and Charts for Business Data"] },
   ],
-  // Economics (030): Part A Macroeconomics and Part B Indian Economic Development, both compulsory, printed as the
-  // paper's Sections A and B (cbse-12-economics-topic-practice handoff, 2026-11-28).
+  // Economics (030): the curriculum's two compulsory parts, Macroeconomics and Indian Economic Development
+  // (cbse-12-economics-topic-practice handoff, 2026-11-28).
   "cbse-12-economics": [
     { unit: "Macroeconomics", chapters: ["National Income and Related Aggregates", "Money and Banking", "Determination of Income and Employment", "Government Budget and the Economy", "Balance of Payments"] },
     { unit: "Indian Economic Development", chapters: ["Indian Economy on the Eve of Independence", "Indian Economy 1950–1990", "Liberalisation, Privatisation and Globalisation: An Appraisal", "Human Capital Formation in India", "Rural Development", "Employment: Growth, Informalisation and Other Issues", "Environment and Sustainable Development", "Comparative Development Experiences of India and its Neighbours"] },
@@ -123,8 +123,10 @@ export const CBSE_12_ACCOUNTANCY_ROUTES = [
 ] as const;
 
 /**
- * Class 12 Economics is one paper in two compulsory parts, Macroeconomics (Section A) and Indian Economic Development
- * (Section B). Part tabs scope the chapter list to one part, as Class 10 Science's tabs do; "All" is the whole paper.
+ * Class 12 Economics is one paper in two compulsory curriculum parts, Macroeconomics and Indian Economic Development. Part
+ * tabs scope the chapter list to one part by each question's chapter, as Class 10 Science's tabs do; "All" is the whole
+ * paper. They are curriculum parts, not the paper's printed sections: CBSE occasionally prints a question of one part in
+ * the other's section (2025 Set 58/7/1 Q17, an IED question in Section A), and it lists under its own part.
  */
 export const CBSE_12_ECONOMICS = "cbse-12-economics" as const;
 export const CBSE_12_ECONOMICS_PARTS = ([["macro", "Macroeconomics"], ["ied", "Indian Economic Development"]] as const).map(([route, label]) => ({

@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CBSE_BANKS } from "@/lib/cbse";
+import { HELD_BANKS } from "@/lib/held-banks.mjs";
 import { CBSE_GUIDES } from "@/lib/article-clusters/cbse-guides-2026-11";
 
 // The guides follow the CBSE release gate, read when the articles module loads (at build), so load it with the gate set.
@@ -34,9 +35,13 @@ describe("CBSE guides (2026-11-28)", () => {
     }
   });
 
-  it("give every CBSE bank page at least one guide once live", async () => {
+  it("give every released CBSE bank page at least one guide once live", async () => {
+    // Held banks (wave 2) need theirs before they are switched on: scripts/check-bank-activation.mjs refuses a bank
+    // without a guide (tested in src/lib/waiver-expiry.test.ts).
     const { articlesForBank } = await articles(true);
-    for (const slug of CBSE_BANKS) expect(articlesForBank(slug).length, slug).toBeGreaterThan(0);
+    const released = CBSE_BANKS.filter((slug) => !HELD_BANKS.includes(slug));
+    expect(released.length).toBeGreaterThanOrEqual(6);
+    for (const slug of released) expect(articlesForBank(slug).length, slug).toBeGreaterThan(0);
   });
 
   it("never claim worked explanations, which the CBSE banks don't have", () => {

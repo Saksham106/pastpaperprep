@@ -7,8 +7,10 @@
  *   node scripts/check-bank-activation.mjs                      every live bank built under waivers (CBSE runtimes)
  *   node scripts/check-bank-activation.mjs --bank cbse-12-maths the bank(s) about to be un-held
  *   node scripts/check-bank-activation.mjs --date 2027-06-30    as of another day (default: today, UTC)
- * It also lists every waiver with its expiry, so renewals are visible ahead of time.
+ * It also lists every waiver with its expiry, so renewals are visible ahead of time, and requires a published guide for each
+ * bank it checks (scripts/check-bank-guides.mts; --skip-guides only checks waivers).
  */
+import { spawnSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { HELD_BANKS } from "../src/lib/held-banks.mjs";
@@ -35,4 +37,11 @@ if (expired.length) {
   process.exitCode = 1;
 } else {
   console.log(`OK as of ${today}: ${checked.length ? checked.join(", ") : "no live bank built under a waiver"}.`);
+}
+// Each bank also needs a published guide linking to it (scripts/check-bank-guides.mts, which reads the TypeScript guides).
+if (checked.length && !args.includes("--skip-guides")) {
+  const guides = spawnSync(path.join(root, "node_modules/.bin/tsx"), [path.join(root, "scripts/check-bank-guides.mts"), ...checked], { cwd: root, encoding: "utf8" });
+  process.stdout.write(guides.stdout ?? "");
+  process.stderr.write(guides.stderr ?? "");
+  if (guides.status !== 0) process.exitCode = 1;
 }
