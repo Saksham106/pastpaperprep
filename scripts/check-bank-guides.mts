@@ -6,8 +6,12 @@
  *
  *   npx tsx scripts/check-bank-guides.mts cbse-12-economics cbse-12-accountancy
  */
+// The release gate production has, plus the dev held-bank preview: a held bank is shown, so a guide that waits for its bank
+// (a CBSE guide stays a draft until every bank it links to is displayed) counts, as it will once the bank is switched on.
 process.env.PASTPAPERPREP_ENABLE_IGCSE_RELEASE_BANKS = "true";
 process.env.PASTPAPERPREP_IGCSE_RELEASE_ASSETS_VERIFIED = "true";
+(process.env as Record<string, string>).NODE_ENV = "development";
+process.env.PASTPAPERPREP_PREVIEW_PENDING_BANKS = "true";
 
 export async function banksWithoutGuide(banks: readonly string[]): Promise<string[]> {
   const { articlesForBank } = await import("../src/lib/article-links");

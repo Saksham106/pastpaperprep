@@ -1,5 +1,7 @@
 import type { Bank } from "@/lib/banks";
-import { BOARD_SUBJECT_ORDER, qualificationInfo, type QualificationLabel } from "@/lib/qualifications";
+// Relative, not "@/": next.config.ts loads this module (redirects follow the catalog display predicate), and its
+// transpiler resolves relative imports only.
+import { BOARD_SUBJECT_ORDER, qualificationInfo, type QualificationLabel } from "./qualifications";
 
 export type Qualification = QualificationLabel;
 export type DeliveryMode = "hosted" | "local-preview";
