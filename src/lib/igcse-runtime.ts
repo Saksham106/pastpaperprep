@@ -256,7 +256,7 @@ const EXPECTED_CANDIDATE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
   "cbse-12-physics": "d2e3683c8e1d91a9d7c540c229d251754379406d3b25c64c304a2e0eabea6225",
   "cbse-12-biology": "0ba3847d4293e900e9ecc7e6418717a54d662be5c2b4b8bac4dd0f75f2693c96",
   "cbse-10-maths": "da3dfa9d1cbdea6d7c5b97e1b18f7d079d4713a9ae81180f301c7afe16700446",
-  "cbse-12-maths": "74512645e43cb8b866a228105d21d678d88f62d98bbe5ede11b3f7d96e5e3e72",
+  "cbse-12-maths": "b21391bbdd68f8082798cbc81ebe878de96751c99f506558a28bfd199929e7a0",
 };
 
 const EXPECTED_SOURCE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
@@ -282,7 +282,7 @@ const EXPECTED_SOURCE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
   "cbse-12-physics": "d2e3683c8e1d91a9d7c540c229d251754379406d3b25c64c304a2e0eabea6225",
   "cbse-12-biology": "0ba3847d4293e900e9ecc7e6418717a54d662be5c2b4b8bac4dd0f75f2693c96",
   "cbse-10-maths": "da3dfa9d1cbdea6d7c5b97e1b18f7d079d4713a9ae81180f301c7afe16700446",
-  "cbse-12-maths": "74512645e43cb8b866a228105d21d678d88f62d98bbe5ede11b3f7d96e5e3e72",
+  "cbse-12-maths": "b21391bbdd68f8082798cbc81ebe878de96751c99f506558a28bfd199929e7a0",
 };
 
 function canonicalSha256(value: unknown) {

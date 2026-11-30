@@ -181,7 +181,7 @@ export const RELEASE_BANKS = {
     prefix: 'cbse-12-maths/releases/full2088-v1-6929531a08fe',
     sourceRootEnv: 'PASTPAPERPREP_CBSE_12_MATHS_SOURCE_ROOT',
     candidateSeal: 'blanked-v1',
-    originalCandidateRuntimeSha256: '74512645e43cb8b866a228105d21d678d88f62d98bbe5ede11b3f7d96e5e3e72',
+    originalCandidateRuntimeSha256: 'b21391bbdd68f8082798cbc81ebe878de96751c99f506558a28bfd199929e7a0',
   },
 };
 

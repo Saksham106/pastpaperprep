@@ -12,8 +12,9 @@ const ROOT = process.cwd();
  * against the same receipt). Each is named; anything else unreferenced fails.
  */
 const RETIRED_CROPS: Record<string, readonly string[]> = {
-  // 0ce4b4e held 2025 Set 65/7/2 Q13 (its question crop lost the integrand's numerator).
-  "cbse-12-maths": ["markschemes/cbse12m-2025-m-172/q13-6-1.webp", "questions/cbse12m-2025-m-172/q13-9-1.webp"],
+  // 0ce4b4e held 2025 Set 65/7/2 Q13 (its question crop lost the integrand's numerator); aada7bb dropped Q12's stray
+  // second piece, which held that numerator.
+  "cbse-12-maths": ["markschemes/cbse12m-2025-m-172/q13-6-1.webp", "questions/cbse12m-2025-m-172/q12-9-2.webp", "questions/cbse12m-2025-m-172/q13-9-1.webp"],
 };
 const BANKS = ["cbse-12-chemistry", "cbse-10-science", "cbse-12-physics", "cbse-12-biology", "cbse-10-maths", "cbse-12-maths"];
 const read = (relative: string) => readFileSync(join(ROOT, relative), "utf8");
