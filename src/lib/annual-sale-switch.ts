@@ -119,12 +119,16 @@ export async function createAnnualSwitchQuote(args: {
   const creditCents = lines.reduce((sum, line) => sum + (line.amount < 0 ? -line.amount : 0), 0);
   const taxesCents = preview.total_taxes?.reduce((sum, tax) => sum + tax.amount, 0) ?? 0;
   const amount = preview.amount_due;
-  // The only positive line is the discounted first year; anything else means the coupon or the change
-  // did not apply as advertised, so nothing is offered.
-  // ...and it covers a full year from now (365 or 366 days), not the rest of an old cycle.
-  const yearDays = charges.length === 1 && charges[0].period ? (charges[0].period.end - charges[0].period.start) / 86_400 : Number.NaN;
+  // The positive lines are the discounted first year: one line, or one per tier on a graduated
+  // multi-bank price (live: $48 tier 1 + $36 × n tier 2). Together they must be exactly the sale price;
+  // anything else means the coupon or the change did not apply as advertised, so nothing is offered.
+  // ...and they all cover the same full year from now (365 or 366 days), not the rest of an old cycle.
+  const period = charges[0]?.period;
+  const samePeriod = !!period && charges.every((line) => line.period?.start === period.start && line.period?.end === period.end);
+  const yearDays = samePeriod ? (period.end - period.start) / 86_400 : Number.NaN;
+  const chargedCents = charges.reduce((sum, line) => sum + net(line), 0);
   if (preview.currency !== "usd" || !Number.isSafeInteger(amount) || !Number.isSafeInteger(taxesCents) || amount < 0
-    || charges.length !== 1 || net(charges[0]) !== firstYearCents || amount > firstYearCents + taxesCents
+    || charges.length === 0 || chargedCents !== firstYearCents || amount > firstYearCents + taxesCents
     || !(yearDays >= 364.9 && yearDays <= 366.1)) {
     throw new AnnualSwitchConflict("Stripe estimate does not match the sale price");
   }

@@ -192,6 +192,24 @@ describe("annual sale switch", () => {
     expect(data.estimate).toMatchObject({ amountDueTodayCents: 3200, creditCents: 400, firstYearCents: 3600 });
   });
 
+  it("accepts the live graduated-tier shape for a multi-bank plan: one charge line per tier", async () => {
+    // Live 2026-11-30 preview of a 3-bank monthly → annual switch: $48 tier 1 + 2 × $36 tier 2, 30% off, $7.87 credit.
+    const custom = { ...sub, metadata: { user_id: "user_1", product_id: "bundle_custom", billing_interval: "monthly", price_id: "price_cm", selected_bank_ids: JSON.stringify(["ib-hl", "ib-sl", "igcse"]) }, items: { data: [{ id: "si_1", quantity: 3, price: { ...monthly, id: "price_cm" }, current_period_end: 1_900_000_000 }] } };
+    mocks.list.mockResolvedValue({ data: [custom], has_more: false });
+    mocks.prices.mockResolvedValue({ id: "price_ca", active: true, billing_scheme: "tiered", tiers_mode: "graduated", tiers: [{ up_to: 1, unit_amount: 4800, flat_amount: null }, { up_to: null, unit_amount: 3600, flat_amount: null }], currency: "usd", recurring: { interval: "year", interval_count: 1 } });
+    const tierLine = (amount: number, discount: number) => ({ amount, currency: "usd", discount_amounts: [{ amount: discount }], period: { start: NOW, end: NOW + YEAR }, parent: { subscription_item_details: { proration: false, subscription_item: "si_1" } } });
+    mocks.preview.mockResolvedValue({ currency: "usd", amount_due: 7613, total: 7613, subtotal: 11213, total_taxes: [], lines: { data: [{ ...line(-787), discount_amounts: [{ amount: 0 }] }, tierLine(4800, 1440), tierLine(7200, 2160)], has_more: false } });
+    const data = await (await POST(request({ intent: "preview" }))).json();
+    expect(data.estimate).toMatchObject({ amountDueTodayCents: 7613, creditCents: 787, firstYearCents: 8400, renewsAtCents: 12000, percentOff: 30 });
+
+    // Tier lines that don't add up to the sale price, or don't cover the same full year, are still refused.
+    mocks.preview.mockResolvedValue({ currency: "usd", amount_due: 7973, total: 7973, subtotal: 11213, total_taxes: [], lines: { data: [line(-787), tierLine(4800, 1080), tierLine(7200, 2160)], has_more: false } });
+    expect((await POST(request({ intent: "preview" }))).status).toBe(409);
+    const shortTier = { ...tierLine(7200, 2160), period: { start: NOW, end: NOW + 200 * 86_400 } };
+    mocks.preview.mockResolvedValue({ currency: "usd", amount_due: 7613, total: 7613, subtotal: 11213, total_taxes: [], lines: { data: [line(-787), tierLine(4800, 1440), shortTier], has_more: false } });
+    expect((await POST(request({ intent: "preview" }))).status).toBe(409);
+  });
+
   it("refuses a credit line that is not a proration", async () => {
     mocks.preview.mockResolvedValue({ ...goodPreview, lines: { data: [{ ...line(-600), parent: { subscription_item_details: { proration: false } } }, line(3600)], has_more: false } });
     expect((await POST(request({ intent: "preview" }))).status).toBe(409);
