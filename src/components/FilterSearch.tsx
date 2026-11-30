@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { MagnifyingGlass, X } from "@phosphor-icons/react";
 import { filterCodes, groupByParent, searchFilterOptions, subtopicParents } from "@/lib/filter-search";
 import { getControlledSubtopics } from "@/lib/taxonomy-router";
@@ -32,6 +32,7 @@ export function FilterSearch({ bank, topics, subtopics, earlier, years, selected
 }) {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
   const id = useId();
   const searching = query.trim().length > 0;
 
@@ -59,6 +60,25 @@ export function FilterSearch({ bank, topics, subtopics, earlier, years, selected
     inputRef.current?.focus();
   };
 
+  // One Escape policy for the panel: while the box holds a query, Escape anywhere inside the panel
+  // (the box or a result) clears it; only an empty box lets Escape through to close the mobile sheet.
+  // It listens on the document in the capture phase, ahead of the sheet's own document listener and of
+  // React's (the app's React root is the document, so stopping a React event can't hold the sheet's).
+  const hasQuery = query.length > 0;
+  useEffect(() => {
+    if (!hasQuery) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      const panel = boxRef.current?.parentElement;
+      if (event.key !== "Escape" || !panel || !(event.target instanceof Node) || !panel.contains(event.target)) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      setQuery("");
+      inputRef.current?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown, true);
+    return () => document.removeEventListener("keydown", onKeyDown, true);
+  }, [hasQuery]);
+
   const row = (groupLabel: string, key: SearchKey, value: string, label: string) => (
     <label key={value}>
       <input aria-label={`${groupLabel}: ${label}`} type="checkbox" checked={selected[key].includes(value)} onChange={() => onToggle(key, value)} />
@@ -74,21 +94,13 @@ export function FilterSearch({ bank, topics, subtopics, earlier, years, selected
   );
 
   return <>
-    <div className="filter-search">
+    <div ref={boxRef} className="filter-search">
       <MagnifyingGlass aria-hidden="true" />
       <input
         ref={inputRef}
         type="search"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
-        onKeyDown={(event) => {
-          // Escape clears a query first; with an empty box it falls through (closing the mobile sheet).
-          if (event.key === "Escape" && query) {
-            event.preventDefault();
-            event.stopPropagation();
-            setQuery("");
-          }
-        }}
         placeholder="Search filters"
         aria-label="Search filters"
         autoComplete="off"

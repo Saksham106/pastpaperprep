@@ -880,6 +880,16 @@ access: ExplorerAccess;
     };
   }, [bank, bankSlug, search]);
 
+  // Declared before the focus trap on purpose: effect cleanups run in declaration order, so the page
+  // (including the Filters trigger) is un-inerted before the trap's cleanup returns focus to the trigger.
+  useEffect(() => {
+    const root = explorerRootRef.current;
+    if (!root) return;
+    const underlying = [...root.querySelectorAll<HTMLElement>(".explorer-toolbar, .access-notice, .free-value-strip, .explorer-results")];
+    underlying.forEach((element) => { element.inert = filtersOpen; });
+    return () => underlying.forEach((element) => { element.inert = false; });
+  }, [filtersOpen]);
+
   useEffect(() => {
     if (!filtersOpen) return;
     const dialog = filterDialogRef.current;
@@ -920,13 +930,6 @@ access: ExplorerAccess;
     return () => { document.body.style.overflow = previousOverflow; };
   }, [filtersOpen]);
 
-  useEffect(() => {
-    const root = explorerRootRef.current;
-    if (!root) return;
-    const underlying = [...root.querySelectorAll<HTMLElement>(".explorer-toolbar, .access-notice, .free-value-strip, .explorer-results")];
-    underlying.forEach((element) => { element.inert = filtersOpen; });
-    return () => underlying.forEach((element) => { element.inert = false; });
-  }, [filtersOpen]);
 
   useEffect(() => {
     if (!pdfOpen) return;
