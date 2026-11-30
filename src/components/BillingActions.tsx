@@ -481,11 +481,12 @@ export function CustomBundleCheckout({
         {previewOnly ? <div className="billing-actions"><button className="button primary" type="button" disabled>{resolvedCtaLabel}</button><p className="custom-bundle-selection-note">Preview only — checkout is disabled.</p></div> : <>
         {hasPaidAccess ? <p className="custom-bundle-selection-note">New separate subscription. Existing subscriptions and renewal dates stay unchanged; no credit for banks you already own.</p> : null}
         {hasPaidAccess && mode === "builder" ? <label className="custom-bundle-selection-note"><input type="checkbox" checked={acknowledged} onChange={(event) => setAcknowledged(event.target.checked)} /> I understand my existing subscriptions keep renewing alongside this new bank bundle.</label> : null}
-        {hasPaidAccess && mode === "builder" && !acknowledged ? null : authenticated
+        {/* data-plan-cta marks the card's real checkout action for the phone bar (not its styling, which varies by interval). */}
+        {hasPaidAccess && mode === "builder" && !acknowledged ? null : <div className="plan-cta-slot" data-plan-cta="">{authenticated
           ? mode === "single"
             ? singleProductId ? <CheckoutButton interval={interval} productId={singleProductId} label={resolvedCtaLabel} /> : null
             : <CheckoutButton interval={interval} productId="bundle_custom" selectedBankIds={bankSelection} label={resolvedCtaLabel} acknowledgeSeparateSubscription={hasPaidAccess && acknowledged} />
-          : <Link prefetch={false} className="button primary" href={`/login?next=${encodeURIComponent(pricingReturn)}`} onClick={() => trackProductEvent("checkout_auth_required", { interval, productId: mode === "single" ? singleProductId ?? "single_bank" : "bundle_custom", bankCount: bankSelection.length })}>{resolvedCtaLabel}</Link>}
+          : <Link prefetch={false} className="button primary" href={`/login?next=${encodeURIComponent(pricingReturn)}`} onClick={() => trackProductEvent("checkout_auth_required", { interval, productId: mode === "single" ? singleProductId ?? "single_bank" : "bundle_custom", bankCount: bankSelection.length })}>{resolvedCtaLabel}</Link>}</div>}
         </>}
       </> : null}
     </div>

@@ -18,7 +18,7 @@ Window: 2026-11-26 00:00 to 2026-12-01 23:59:59 UTC. Config: `src/lib/annual-sal
 - Annual Checkout reads the tier's coupon back from Stripe. It must be `valid`, have `percent_off` equal to the tier's percent and `duration=once`, and have no `amount_off`. If it passes, the session gets `discounts: [{ coupon }]` and no promotion-code box (Stripe rejects both together). If the coupon is missing or doesn't match, the server logs an error and returns 503 `SALE_UNAVAILABLE` ("The sale price isn't available right now") without creating a Checkout. A buyer who was shown the sale price is never sent to a full-price Checkout. If Stripe is down, it also returns 503 so the buyer retries. Monthly checkout is unaffected either way.
 - Monthly checkout never reads a coupon and keeps promotion codes.
 - `duration=once` means one invoice, which on annual is the first year. Renewal is at full price.
-- Sale sessions carry `metadata.annual_sale`. An open full-price session from before the sale is expired and replaced, and a sale session is not reused after the sale ends. On the last day, sale sessions expire at the sale end. Stripe won't let a session expire less than 30 minutes after it's created, so a checkout opened in the last 30 minutes (for example at 23:59 UTC) stays payable until 30 minutes after it opened (00:29). This grace only benefits buyers who started before the cutoff, so the advertised end date stands. No new discounted session is created after the end, and the coupons' `redeem_by` (01:00 UTC) covers the grace. When the countdown reaches zero it clears the sale flag, so an open tab drops the banner and sale prices without a reload.
+- Sale sessions carry `metadata.annual_sale`. An open full-price session from before the sale is expired and replaced, and a sale session is not reused after the sale ends. On the last day, sale sessions expire at the sale end. Stripe won't let a session expire less than 30 minutes after it's created, so a checkout opened in the last 30 minutes (for example at 23:59 UTC) stays payable until 30 minutes after it opened (00:29). This grace only benefits buyers who started before the cutoff, so the advertised end date stands. No new discounted session is created after the end, and the coupons' `redeem_by` (01:00 UTC the next day) covers the grace. When the countdown reaches zero it clears the sale flag, so an open tab drops the banner and sale prices without a reload.
 - Banner and pricing copy ship in the build only when the env vars are set and the sale hasn't ended at build time. A `<head>` script shows them only inside the window.
 - Upgrade nudge (site-wide, not sale-only), from `src/lib/plan-upgrade-nudge.ts`: one card above the button. During the sale it reads "N banks away from X% off" (or "All Access · 40% off"), with a progress bar and "Add a bank for just $X/mo more". Otherwise it reads "Add 1 more bank for just $X/mo more", or "1 bank away from All Access" at 5 banks. Annual shows the yearly difference ÷ 12. The owner asked (2026-11-26) for no bracketed yearly figure on the nudge; the card's own billing line shows the exact first-year charge and renewal, and updates as banks are added. During the sale the per-month figure uses first-year sale prices, which the page frames with "−X% first year". One Bank shows the nudge only while the builder holds fewer than 2 banks. Subscribers buying add-ons don't see it.
 - Copy: the banner and Annual toggle say "up to 40%", and each card shows its exact struck-through price and sale price. UK ad rules (ASA/CTSI) require a significant share of the offer to get the full "up to" discount. All Access is one of the three plans and gets 40%.
@@ -43,24 +43,24 @@ Order matters: the coupons and env vars must exist **before** the production bui
 1. **Create the four live coupons.** Don't create promotion codes; customers can't type a bare coupon.
 
    ```bash
-   stripe coupons create --live --confirm -d id=bf2026-annual-25 -d percent_off=25 -d duration=once -d redeem_by=1796173200 -d "name=Black Friday: 25% off first year" -d "metadata[sale]=black-friday-2026"
+   stripe coupons create --live --confirm -d id=bf2026-annual-25 -d percent_off=25 -d duration=once -d redeem_by=1796259600 -d "name=Black Friday: 25% off first year" -d "metadata[sale]=black-friday-2026"
    ```
 
    ```bash
-   stripe coupons create --live --confirm -d id=bf2026-annual-30 -d percent_off=30 -d duration=once -d redeem_by=1796173200 -d "name=Black Friday: 30% off first year" -d "metadata[sale]=black-friday-2026"
+   stripe coupons create --live --confirm -d id=bf2026-annual-30 -d percent_off=30 -d duration=once -d redeem_by=1796259600 -d "name=Black Friday: 30% off first year" -d "metadata[sale]=black-friday-2026"
    ```
 
    ```bash
-   stripe coupons create --live --confirm -d id=bf2026-annual-35 -d percent_off=35 -d duration=once -d redeem_by=1796173200 -d "name=Black Friday: 35% off first year" -d "metadata[sale]=black-friday-2026"
+   stripe coupons create --live --confirm -d id=bf2026-annual-35 -d percent_off=35 -d duration=once -d redeem_by=1796259600 -d "name=Black Friday: 35% off first year" -d "metadata[sale]=black-friday-2026"
    ```
 
    ```bash
-   stripe coupons create --live --confirm -d id=bf2026-annual-40 -d percent_off=40 -d duration=once -d redeem_by=1796173200 -d "name=Black Friday: 40% off first year" -d "metadata[sale]=black-friday-2026"
+   stripe coupons create --live --confirm -d id=bf2026-annual-40 -d percent_off=40 -d duration=once -d redeem_by=1796259600 -d "name=Black Friday: 40% off first year" -d "metadata[sale]=black-friday-2026"
    ```
 
-   `redeem_by=1796173200` is 2026-12-02 01:00 UTC, one hour after the app stops applying the coupons. It's a backstop, not the window. Don't set `applies_to`: monthly and annual share products, so it can't tell them apart. The server does that.
+   `redeem_by=1796259600` is 2026-12-03 01:00 UTC (after the 2026-11-29 extension), one hour after the app stops applying the coupons. It's a backstop, not the window. Don't set `applies_to`: monthly and annual share products, so it can't tell them apart. The server does that.
 
-   Read each one back with `stripe coupons retrieve <id> --live` and check: `percent_off`, `duration: once`, `valid: true`, `redeem_by: 1796173200`, `livemode: true`.
+   Read each one back with `stripe coupons retrieve <id> --live` and check: `percent_off`, `duration: once`, `valid: true`, `redeem_by: 1796259600`, `livemode: true`.
 
 2. **Set the Vercel env vars (Production only):**
 
@@ -85,7 +85,7 @@ Order matters: the coupons and env vars must exist **before** the production bui
 3. **Merge the PR** so `main` builds with the env vars, and wait for the production deployment to be Ready.
 
 4. **Verify:**
-   - Any page shows the banner. `/pricing?interval=annual` shows the struck-through prices and "ends 1 Dec".
+   - Any page shows the banner. `/pricing?interval=annual` shows the struck-through prices and "ends 2 Dec".
    - Sign in and start an annual checkout for each tier. The Stripe page should show 25%, 35% or 40% off and no promotion-code field. Monthly should show full price with the code field. Don't pay; close the tab.
    - In the Stripe Dashboard, the session's metadata has `annual_sale=black-friday-2026`.
 

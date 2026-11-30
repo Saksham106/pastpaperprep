@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PricingContent } from "@/components/PricingContent";
 
@@ -132,6 +132,7 @@ describe("annual sale on the pricing page", () => {
     expect(bar()).toBeNull();
     within(card("Build Your Plan")).getAllByRole("checkbox").slice(0, 2).forEach((checkbox) => fireEvent.click(checkbox));
     expect(bar()).toHaveTextContent("2 banks$4.90/mo");
+    expect(bar()?.querySelector(".mobile-plan-bar-terms")?.textContent).toBe("$58.80 today, then $84/yr");
     fireEvent.click(within(card("One Bank")).getAllByRole("radio")[0]);
     expect(bar()?.querySelector("span")?.textContent).not.toBe("2 banks");
     expect(bar()).toHaveTextContent("$3/mo");
@@ -189,5 +190,48 @@ describe("upgrade nudge without a sale", () => {
   it("is not shown to subscribers buying an add-on", () => {
     const { container } = render(<PricingContent authenticated hasPaidAccess addOnIntent currentPlanProductIds={["bank_ib_sl"]} ownedBankIds={["ib-sl"]} initialBankIds={["igcse", "ib-hl"]} />);
     expect(container.querySelector(".plan-upgrade-nudge")).toBeNull();
+  });
+});
+
+describe("phone checkout bar and hand-off", () => {
+  afterEach(() => { vi.unstubAllGlobals(); });
+
+  it("starts the card's own checkout from the bar on signed-in Monthly", async () => {
+    const fetchMock = vi.fn(() => new Promise(() => {}));
+    vi.stubGlobal("fetch", fetchMock);
+    const { container } = render(<PricingContent authenticated hasPaidAccess={false} initialInterval="monthly" />);
+    within(card("Build Your Plan")).getAllByRole("checkbox").slice(0, 2).forEach((checkbox) => fireEvent.click(checkbox));
+    const bar = container.querySelector(".mobile-plan-bar") as HTMLElement;
+    expect(bar.querySelector(".mobile-plan-bar-terms")?.textContent).toBe("Billed monthly");
+
+    fireEvent.click(within(bar).getByRole("button", { name: "Continue" }));
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/api/billing/checkout", expect.anything()));
+  });
+
+  it("marks exactly one checkout action per buyable card for the bar", () => {
+    const { container } = render(<PricingContent authenticated={false} hasPaidAccess={false} initialInterval="monthly" />);
+    within(card("Build Your Plan")).getAllByRole("checkbox").slice(0, 2).forEach((checkbox) => fireEvent.click(checkbox));
+    const actions = card("Build Your Plan").querySelectorAll("[data-plan-cta] :is(button, a)");
+    expect(actions).toHaveLength(1);
+    expect(actions[0]).toHaveTextContent("Continue with 2 banks");
+    expect(container.querySelectorAll("[data-plan-cta]").length).toBe(1);
+  });
+
+  it("drops a One Bank hand-off once the URL selection changes, even when it changes back", () => {
+    Element.prototype.scrollIntoView = vi.fn();
+    const props = { authenticated: false, hasPaidAccess: false, initialInterval: "annual" as const };
+    const { rerender } = render(<PricingContent {...props} />);
+    const slugOf = (input: Element) => input.closest("label")?.getAttribute("data-bank-id");
+    const builderPicked = () => (within(card("Build Your Plan")).getAllByRole("checkbox") as HTMLInputElement[]).filter((box) => box.checked).map(slugOf).sort();
+    const radio = within(card("One Bank")).getAllByRole("radio")[0];
+    fireEvent.click(radio);
+    fireEvent.click(card("One Bank").querySelector("button.plan-upgrade-nudge") as HTMLButtonElement);
+    expect(builderPicked()).toEqual([slugOf(radio)]);
+
+    rerender(<PricingContent {...props} initialBankIds={["igcse", "ib-hl"]} />);
+    expect(builderPicked()).toEqual(["ib-hl", "igcse"]);
+    rerender(<PricingContent {...props} />);
+    expect(builderPicked()).toEqual([]);
   });
 });

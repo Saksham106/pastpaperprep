@@ -95,10 +95,13 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
   // stand across unrelated rerenders.
   const urlIntent = [initialInterval, initialLifetimeSelected ? "lifetime" : "", initialProductId ?? "", (initialBankIds ?? []).join(",")].join("|");
   const [appliedUrlIntent, setAppliedUrlIntent] = useState(urlIntent);
+  // One Bank's "add a second bank" hand-off; any new URL selection replaces it.
+  const [builderSeed, setBuilderSeed] = useState<{ bankIds: BankSlug[]; version: number } | null>(null);
   if (appliedUrlIntent !== urlIntent) {
     setAppliedUrlIntent(urlIntent);
     setInterval(initialInterval);
     setLifetimeSelected(initialLifetimeSelected ?? false);
+    setBuilderSeed(null);
   }
   const pricingPageRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -170,12 +173,9 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
     if (selectedBankIds.length) setLastPickedCard("single");
   }, []);
   // One Bank's "add a second bank" nudge: the builder takes that bank (keeping any it already has) and opens its list.
-  // A new URL selection (e.g. a bank's upgrade link) replaces an earlier hand-off.
-  const [seedState, setBuilderSeed] = useState<{ bankIds: BankSlug[]; version: number; urlIntent: string } | null>(null);
-  const builderSeed = seedState?.urlIntent === urlIntent ? seedState : null;
   const moveToBuilder = useCallback((bankId: BankSlug) => {
-    setBuilderSeed((current) => ({ bankIds: builderBankIds.includes(bankId) ? [...builderBankIds] : [...builderBankIds, bankId], version: (current?.version ?? 0) + 1, urlIntent }));
-  }, [builderBankIds, urlIntent]);
+    setBuilderSeed((current) => ({ bankIds: builderBankIds.includes(bankId) ? [...builderBankIds] : [...builderBankIds, bankId], version: (current?.version ?? 0) + 1 }));
+  }, [builderBankIds]);
   const chooseInterval = (nextInterval: BillingInterval | "lifetime") => {
     setLifetimeSelected(nextInterval === "lifetime");
     if (nextInterval !== "lifetime") setInterval(nextInterval);
