@@ -36,9 +36,6 @@ const bank = (entry: Omit<CatalogBank, "route">): CatalogBank => ({
   route: `/banks/${entry.slug}`,
 });
 
-/** Wave-2 CBSE banks staged hidden (pendingStorage; src/lib/held-banks.mjs lists the same slugs). */
-const HELD_CBSE_BANKS: ReadonlySet<string> = new Set(["cbse-12-economics", "cbse-12-accountancy"]);
-
 /** CBSE question and set counts from each bank's runtime; 0 until it lands. */
 const CBSE_COUNTS: Record<string, { questionCount: number; paperCount: number }> = {
   "cbse-10-maths": { questionCount: 3826, paperCount: 146 },
@@ -47,7 +44,7 @@ const CBSE_COUNTS: Record<string, { questionCount: number; paperCount: number }>
   "cbse-12-chemistry": { questionCount: 1844, paperCount: 75 },
   "cbse-12-maths": { questionCount: 2087, paperCount: 75 },
   "cbse-12-biology": { questionCount: 1805, paperCount: 68 },
-  // Wave 2, held until its crops are uploaded and read back and the owner switches it on.
+  // Wave 2 (Class 12 commerce), switched on 2026-11-29.
   "cbse-12-economics": { questionCount: 1438, paperCount: 75 },
   "cbse-12-accountancy": { questionCount: 2361, paperCount: 150 },
 };
@@ -110,8 +107,9 @@ export const BANK_CATALOG = [
   bank({ slug: "a-level-maths-9709", qualification: "Cambridge A Level", subject: "Mathematics", title: "Mathematics 9709", shortName: "Mathematics 9709", syllabusCode: "9709", level: "AS & A Level", questionCount: 2118, paperCount: 256, years: "2020-2026", access: "paid-bank", productId: "bank_a_level_maths_9709", release: "gated", delivery: "hosted" }),
   // CBSE (Central Board of Secondary Education, India): Class 10 and Class 12 board exams, 2023-2026 main and
   // compartment papers. Crops uploaded and read back, runtimes finalized, free 2023 crops in the free bucket, products
-  // migration applied: served under the shared release gate (switched on 2026-11-28). Class 10 Mathematics has
-  // Standard (041) and Basic (241) level tabs; the other five are one paper each, browsed by chapter.
+  // migration applied: served under the shared release gate (six switched on 2026-11-28; Class 12 Economics and Accountancy
+  // on 2026-11-29). Class 10 Mathematics has Standard (041) and Basic (241) level tabs, Class 12 Economics part tabs and
+  // Class 12 Accountancy route tabs; the rest are one paper each, browsed by chapter.
   // Counts: questions served, and printed sets (a "paper" here is one set, such as 56/1/1).
   ...([
     ["cbse-10-maths", "Mathematics", "Class 10 Mathematics", "041/241", "Class 10"],
@@ -122,7 +120,7 @@ export const BANK_CATALOG = [
     ["cbse-12-biology", "Biology", "Class 12 Biology", "044", "Class 12"],
     ["cbse-12-economics", "Economics", "Class 12 Economics", "030", "Class 12"],
     ["cbse-12-accountancy", "Accountancy", "Class 12 Accountancy", "055", "Class 12"],
-  ] as const).map(([slug, subject, title, syllabusCode, level]) => bank({ slug, qualification: "CBSE", subject, title, shortName: title, syllabusCode, level, ...CBSE_COUNTS[slug], years: "2023-2026", access: "paid-bank", productId: `bank_${slug.replaceAll("-", "_")}`, release: "gated", delivery: "hosted", ...(HELD_CBSE_BANKS.has(slug) ? { pendingStorage: true } : {}) })),
+  ] as const).map(([slug, subject, title, syllabusCode, level]) => bank({ slug, qualification: "CBSE", subject, title, shortName: title, syllabusCode, level, ...CBSE_COUNTS[slug], years: "2023-2026", access: "paid-bank", productId: `bank_${slug.replaceAll("-", "_")}`, release: "gated", delivery: "hosted" })),
 ] as const satisfies readonly CatalogBank[];
 
 export function getCatalogBank(slug: string) { return BANK_CATALOG.find((entry) => entry.slug === slug); }
