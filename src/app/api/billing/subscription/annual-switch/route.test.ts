@@ -192,6 +192,68 @@ describe("annual sale switch", () => {
     expect(data.estimate).toMatchObject({ amountDueTodayCents: 3200, creditCents: 400, firstYearCents: 3600 });
   });
 
+  describe("graduated multi-bank price (one charge line per tier)", () => {
+    // Live 2026-11-30 preview of a 3-bank monthly → annual switch: 1 × $48 tier 1 + 2 × $36 tier 2, 30% off, $7.87 credit.
+    const custom = { ...sub, metadata: { user_id: "user_1", product_id: "bundle_custom", billing_interval: "monthly", price_id: "price_cm", selected_bank_ids: JSON.stringify(["ib-hl", "ib-sl", "igcse"]) }, items: { data: [{ id: "si_1", quantity: 3, price: { ...monthly, id: "price_cm" }, current_period_end: 1_900_000_000 }] } };
+    const graduated = { id: "price_ca", active: true, billing_scheme: "tiered", tiers_mode: "graduated", tiers: [{ up_to: 1, unit_amount: 4800, flat_amount: null }, { up_to: null, unit_amount: 3600, flat_amount: null }], currency: "usd", recurring: { interval: "year", interval_count: 1 } };
+    const tierLine = (quantity: number, amount: number, discount: number, overrides: Record<string, unknown> = {}) => ({
+      amount, quantity, currency: "usd", discount_amounts: [{ amount: discount, discount: "di_1" }], period: { start: NOW, end: NOW + YEAR },
+      pricing: { type: "price_details", price_details: { price: "price_ca", product: "prod_custom" } },
+      parent: { type: "subscription_item_details", subscription_item_details: { proration: false, subscription: "sub_1", subscription_item: "si_1" } },
+      ...overrides,
+    });
+    const credit = { ...line(-787), discount_amounts: [{ amount: 0 }] };
+    const previewWith = (charges: unknown[], amountDue = 7613) => ({ currency: "usd", amount_due: amountDue, total: amountDue, subtotal: 11213, total_taxes: [], lines: { data: [credit, ...charges], has_more: false } });
+    const tier1 = tierLine(1, 4800, 1440);
+    const tier2 = tierLine(2, 7200, 2160);
+    beforeEach(() => {
+      mocks.list.mockResolvedValue({ data: [custom], has_more: false });
+      mocks.prices.mockResolvedValue(graduated);
+    });
+
+    it("accepts the live shape", async () => {
+      mocks.preview.mockResolvedValue(previewWith([tier1, tier2]));
+      const data = await (await POST(request({ intent: "preview" }))).json();
+      expect(data.estimate).toMatchObject({ amountDueTodayCents: 7613, creditCents: 787, firstYearCents: 8400, renewsAtCents: 12000, percentOff: 30 });
+    });
+
+    it.each([
+      ["a tier on a different price", [tier1, tierLine(2, 7200, 2160, { pricing: { type: "price_details", price_details: { price: "price_other" } } })]],
+      ["a tier billed as a proration", [tier1, tierLine(2, 7200, 2160, { parent: { subscription_item_details: { proration: true, subscription: "sub_1", subscription_item: "si_1" } } })]],
+      ["a tier on another subscription item", [tier1, tierLine(2, 7200, 2160, { parent: { subscription_item_details: { proration: false, subscription: "sub_1", subscription_item: "si_2" } } })]],
+      ["tiers split differently (2 + 1)", [tierLine(2, 9600, 2880), tierLine(1, 3600, 1080)]],
+      ["the coupon put on one tier only", [tierLine(1, 4800, 0), tierLine(2, 7200, 3600)]],
+      ["a missing tier", [tierLine(1, 4800, 0), tierLine(2, 7200, 0, { amount: 12000, quantity: 3 })]],
+      ["a tier year that starts at the old monthly anchor", [tierLine(1, 4800, 1440, { period: { start: NOW + 20 * 86_400, end: NOW + 20 * 86_400 + YEAR } }), tierLine(2, 7200, 2160, { period: { start: NOW + 20 * 86_400, end: NOW + 20 * 86_400 + YEAR } })]],
+      ["a short tier period", [tier1, tierLine(2, 7200, 2160, { period: { start: NOW, end: NOW + 200 * 86_400 } })]],
+    ])("refuses %s", async (_name, charges) => {
+      mocks.preview.mockResolvedValue(previewWith(charges as unknown[]));
+      expect((await POST(request({ intent: "preview" }))).status).toBe(409);
+    });
+
+    it("keeps one charge line for a fixed (per-unit) price, even if two lines add up", async () => {
+      mocks.prices.mockResolvedValue({ id: "price_ca", active: true, billing_scheme: "per_unit", unit_amount: 4000, currency: "usd", recurring: { interval: "year", interval_count: 1 } });
+      mocks.preview.mockResolvedValue({ ...goodPreview, amount_due: 7000, lines: { data: [line(-1400), line(4200), line(4200)], has_more: false } });
+      expect((await POST(request({ intent: "preview" }))).status).toBe(409);
+    });
+  });
+
+  it("does not charge when the sale ends while the confirm quote is in flight", async () => {
+    // Stripe dates the new year from the moment of the preview.
+    const freshPreview = () => {
+      const now = Math.floor(Date.now() / 1000);
+      const at = (amount: number, days: number) => ({ ...line(amount, days), period: { start: now, end: now + days * 86_400 } });
+      return { ...goodPreview, lines: { data: [at(-600, 20), at(3600, 365)], has_more: false } };
+    };
+    vi.setSystemTime(new Date("2026-12-02T23:59:50Z"));
+    mocks.preview.mockImplementation(async () => freshPreview());
+    const snapshot = await previewSnapshot();
+    mocks.preview.mockImplementation(async () => { const preview = freshPreview(); vi.setSystemTime(new Date("2026-12-03T00:00:01Z")); return preview; });
+    const response = await POST(request({ intent: "confirm", snapshot }));
+    expect(response.status).toBe(409);
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+
   it("refuses a credit line that is not a proration", async () => {
     mocks.preview.mockResolvedValue({ ...goodPreview, lines: { data: [{ ...line(-600), parent: { subscription_item_details: { proration: false } } }, line(3600)], has_more: false } });
     expect((await POST(request({ intent: "preview" }))).status).toBe(409);
