@@ -4,11 +4,16 @@ import { HELD_BANKS } from "@/lib/held-banks.mjs";
 import { CBSE_GUIDES } from "@/lib/article-clusters/cbse-guides-2026-11";
 
 // The guides follow the CBSE release gate, read when the articles module loads (at build), so load it with the gate set.
-async function articles(live: boolean) {
+// "held" previews held (wave 2) banks too, the way an owner switch-on would show them.
+async function articles(live: boolean, held = false) {
   vi.resetModules();
   if (live) {
     vi.stubEnv("PASTPAPERPREP_ENABLE_IGCSE_RELEASE_BANKS", "true");
     vi.stubEnv("PASTPAPERPREP_IGCSE_RELEASE_ASSETS_VERIFIED", "true");
+  }
+  if (held) {
+    vi.stubEnv("NODE_ENV", "development");
+    vi.stubEnv("PASTPAPERPREP_PREVIEW_PENDING_BANKS", "true");
   }
   return { ...(await import("@/lib/articles")), ...(await import("@/lib/article-links")) };
 }
@@ -26,7 +31,7 @@ describe("CBSE guides (2026-11-28)", () => {
   });
 
   it("publish as CBSE guides, listed on the /cbse hub, once CBSE is live", async () => {
-    const { ARTICLES, getArticleIndexDetail, articlesForExam } = await articles(true);
+    const { ARTICLES, getArticleIndexDetail, articlesForExam } = await articles(true, true);
     const hub = new Set(articlesForExam("CBSE").map((link) => link.href));
     for (const article of CBSE_GUIDES) {
       expect(ARTICLES.some((entry) => entry.slug === article.slug), article.slug).toBe(true);
@@ -42,6 +47,21 @@ describe("CBSE guides (2026-11-28)", () => {
     const released = CBSE_BANKS.filter((slug) => !HELD_BANKS.includes(slug));
     expect(released.length).toBeGreaterThanOrEqual(6);
     for (const slug of released) expect(articlesForBank(slug).length, slug).toBeGreaterThan(0);
+  });
+
+  it("keep a guide private while its bank is held, so it never links to a 404", async () => {
+    const { ALL_ARTICLES } = await articles(true);
+    // Whatever is held today (empty once every bank is switched on): its guides are drafts.
+    for (const held of HELD_BANKS.filter((slug) => slug.startsWith("cbse-"))) {
+      const guides = ALL_ARTICLES.filter((article) => article.answerLink?.href === `/banks/${held}`);
+      expect(guides.length, held).toBeGreaterThan(0);
+      for (const guide of guides) expect(guide.draft, guide.slug).toBe(true);
+    }
+  });
+
+  it("give every CBSE bank page, held ones included, a guide ready for switch-on (dev held-bank preview)", async () => {
+    const { articlesForBank } = await articles(true, true);
+    for (const slug of CBSE_BANKS) expect(articlesForBank(slug).length, slug).toBeGreaterThan(0);
   });
 
   it("never claim worked explanations, which the CBSE banks don't have", () => {

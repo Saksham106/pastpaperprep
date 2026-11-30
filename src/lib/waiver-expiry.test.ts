@@ -64,6 +64,9 @@ describe("gate-waiver expiry", () => {
   it("refuses to switch on a bank that no published guide links to, naming it", async () => {
     vi.stubEnv("PASTPAPERPREP_ENABLE_IGCSE_RELEASE_BANKS", "true");
     vi.stubEnv("PASTPAPERPREP_IGCSE_RELEASE_ASSETS_VERIFIED", "true");
+    // Same view as check-bank-guides.mts: the dev held-bank preview, since a held bank's guide is a draft until its bank shows.
+    vi.stubEnv("NODE_ENV", "development");
+    vi.stubEnv("PASTPAPERPREP_PREVIEW_PENDING_BANKS", "true");
     vi.resetModules();
     const { articlesForBank } = await import("@/lib/article-links");
     for (const bank of HELD_BANKS) {
