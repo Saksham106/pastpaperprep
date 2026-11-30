@@ -625,6 +625,20 @@ main { min-height: 72vh; }
 .filter-close { display: none; padding: 0; color: var(--ink); background: transparent; border: 0; }
 .filter-backdrop { display: none; }
 .filter-group { margin-top: 20px; }
+.filter-search { min-height: 36px; margin-top: 12px; display: flex; align-items: center; gap: 7px; padding: 0 4px 0 10px; color: var(--muted); background: var(--paper); border: 1px solid var(--line-strong); border-radius: 7px; transition: border-color 120ms ease; }
+.filter-search:focus-within { border-color: var(--cobalt); box-shadow: 0 0 0 2px color-mix(in srgb, var(--cobalt) 22%, transparent); }
+.filter-search svg { flex: 0 0 auto; width: 15px; height: 15px; }
+.filter-search input { width: 100%; min-width: 0; padding: 7px 0; color: var(--ink); background: transparent; border: 0; outline: 0; font-size: .83rem; }
+.filter-search input::placeholder { color: var(--muted); }
+.filter-search input::-webkit-search-cancel-button { display: none; }
+.filter-search-clear { width: 28px; height: 28px; flex: 0 0 auto; display: grid; place-items: center; padding: 0; color: var(--muted); background: transparent; border: 0; border-radius: 5px; cursor: pointer; }
+.filter-search-clear:hover { color: var(--ink); background: var(--surface-raised); }
+.filter-search-clear:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 1px; }
+.filter-search-parent + .filter-search-parent { margin-top: 8px; }
+.filter-search-parent-name { margin: 0 0 2px; color: var(--ink-soft); font-size: .76rem; font-weight: 750; }
+.filter-search-parent:has(.filter-search-parent-name) .filter-options { padding-left: 10px; border-left: 1px solid var(--line); }
+.filter-search-empty { margin-top: 18px; color: var(--muted); font-size: .81rem; }
+.filter-search-empty p { margin: 0 0 4px; }
 .filter-group h3 { margin: 0 0 7px; color: var(--ink-soft); font-size: .71rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
 .filter-options { display: grid; }
 .filter-group.filter-partial { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line); }
@@ -1687,8 +1701,10 @@ main { min-height: 72vh; }
   .explorer-layout { grid-template-columns: 1fr; }
   .filter-backdrop { position: fixed; z-index: 39; inset: 0; display: block; padding: 0; background: rgb(9 14 27 / .52); border: 0; border-radius: 0; }
   .filter-sidebar { display: none; position: fixed; z-index: 40; inset: 0 0 0 auto; width: min(350px, 92vw); max-height: none; overflow-y: auto; background: var(--surface-raised); border-left: 1px solid var(--line-strong); border-radius: 0; box-shadow: -20px 0 60px rgb(0 0 0 / .32); }
-  .filter-sidebar.is-open { display: block; }
+  .filter-sidebar.is-open { display: block; padding: 14px 18px 24px; }
   .filter-close { display: inline-flex; }
+  .filter-search { min-height: 42px; }
+  .filter-search input { font-size: 16px; }
   .pricing-current-plan { grid-template-columns: 1fr; align-items: stretch; }
   .billing-actions.compact { width: 100%; }
   .auth-page, .account-page { padding-block: 52px 76px; }
