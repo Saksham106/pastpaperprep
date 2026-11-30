@@ -36,7 +36,7 @@ export const PUBLIC_BANK_INDEX_FILES = {
   "cbse-12-physics": "cbse-12-physics.v1-d8592d697ffd.json",
   "cbse-12-biology": "cbse-12-biology.v1-325dd37c5dc7.json",
   "cbse-10-maths": "cbse-10-maths.v1-602d3fd28c6e.json",
-  "cbse-12-maths": "cbse-12-maths.v1-0f5fa8760ce5.json",
+  "cbse-12-maths": "cbse-12-maths.v1-07303249d19c.json",
   "cbse-12-economics": "cbse-12-economics.v1-aceede168402.json",
   "cbse-12-accountancy": "cbse-12-accountancy.v1-673a31466126.json"
 } as const;

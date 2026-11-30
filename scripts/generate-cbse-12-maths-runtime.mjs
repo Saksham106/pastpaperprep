@@ -2,9 +2,9 @@
 /**
  * Build the CBSE Class 12 Mathematics (041) candidate runtime from the pinned source workspace (cbse-12-maths-topic-practice,
  * commit 6b78d22 (v2), built with ../ppp-ingestion-toolkit 6351249; all 53 gates pass, two recorded waivers; coverage receipt PASS).
- * 0ce4b4e (coordinator 2026-11-29) holds 2025 Set 65/7/2 Q13, whose question crop lost its integrand's numerator, and its
- * twin in 65/7/3: 2,087 rows. aada7bb drops Q12's stray second piece (that numerator) and its transcript fragment. Every
- * served crop is byte-identical to ec81723's, the cut the uploaded release was made from.
+ * v2 releases 2025 Set 65/7/2 Q13 (held in 0ce4b4e: its question crop had lost the integrand's numerator to Q12's stray
+ * page-9 piece, dropped in aada7bb) with its re-cut complete crop, served as a .v2.webp revision, and its twin 65/7/3 Q11 as
+ * its own question: 2,089 rows. Every other served crop is byte-identical to ec81723's, the first uploaded cut.
  * Every input is SHA-256 pinned; any drift fails closed. The checks and the output shape live in scripts/cbse-runtime-builder.mjs
  * (shared by every CBSE bank); this file pins the source and holds the bank's decisions.
  *
