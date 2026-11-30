@@ -30,7 +30,9 @@ const slug = "cbse-12-maths";
 const FIRST_CANDIDATE = "6929531a08feab796a760c86559a7639d2d57796f14454840075cc95c74a13b5";
 /** 6b78d22 (v2): 2025 Set 65/7/2 Q13 released with its question crop re-cut complete (served as a .v2.webp revision), and
  * its twin 65/7/3 Q11 released as its own question; Q12's stray second piece stays dropped (aada7bb). */
-const CANDIDATE = "6bb6d5ea3e8545ad13038ebaa918be2d23c9580e7e095e752f22c643f40bbac1";
+const UPLOAD_CANDIDATE = "6bb6d5ea3e8545ad13038ebaa918be2d23c9580e7e095e752f22c643f40bbac1";
+/** 21f9c45: the same rows and crops with Q13's served transcript corrected (no stale note about the next question). */
+const CANDIDATE = "b85cf09336d527edbf5b10fce9012e177a3ba1a1f6584822a72213acef91e22d";
 const PREFIX = "cbse-12-maths/releases/full2088-v1-6929531a08fe";
 const RANDOM_VARIABLES = "Random variables and probability distributions (earlier syllabus)";
 type Row = Record<string, unknown> & { id: string; year: number; format: string; zone: string; subtopics: string[]; sourceQuestionUrl: string; questionImages: string[]; markschemeImages: string[] };
@@ -69,6 +71,8 @@ describe("CBSE Class 12 Maths runtime", () => {
     const q13 = runtime.questions.find((question) => question.id === "cbse12m-2025-m-172-q13")!;
     expect(q13).toMatchObject({ format: "multiple_choice", answer: "C", questionImages: ["questions/cbse12m-2025-m-172/q13-9-1.v2.webp"], markschemeImages: ["markschemes/cbse12m-2025-m-172/q13-6-1.webp"] });
     expect(runtime.questions.find((question) => question.id === "cbse12m-2025-m-173-q11")).toMatchObject({ format: "multiple_choice", answer: "C" });
+    // 21f9c45: the complete re-cut shows no part of the next question, so neither does its text.
+    expect(q13.accessibleText).not.toMatch(/next question/);
     // Q12 serves only its complete crop; the stray piece with Q13's numerator and its transcript fragment are gone.
     const q12 = runtime.questions.find((question) => question.id === "cbse12m-2025-m-172-q12")!;
     expect(q12.questionImages).toEqual(["questions/cbse12m-2025-m-172/q12-7-1.webp"]);
@@ -91,7 +95,7 @@ describe("CBSE Class 12 Maths runtime", () => {
     expect(runtime.runtimeArtifact.originalCandidateRuntimeSha256).toBe(CANDIDATE);
     expect(blankedCandidateSha256(candidate)).toBe(CANDIDATE);
     expect(() => assertContentSealedCandidate(slug, candidate)).not.toThrow();
-    expect(runtime.runtimeArtifact).toMatchObject({ sourceRepository: "cbse-12-maths-topic-practice", sourceCommit: "6b78d22" });
+    expect(runtime.runtimeArtifact).toMatchObject({ sourceRepository: "cbse-12-maths-topic-practice", sourceCommit: "21f9c45" });
     expect(createHash("sha256").update(readFileSync(join(ROOT, "src/data/cbse-12-maths-taxonomy.json"))).digest("hex")).toBe(runtime.taxonomy.sha256);
   });
 
@@ -168,7 +172,7 @@ describe("CBSE Class 12 Maths storage plan", () => {
   it("serves exactly its manifest's 4,672 crops under the first candidate's prefix, Q13's re-cut as a .v2.webp revision", () => {
     const refs = new Set(runtime.questions.flatMap((question) => [...question.questionImages, ...question.markschemeImages]));
     expect(refs.size).toBe(4672);
-    expect(manifest.originalCandidateRuntimeSha256).toBe(CANDIDATE);
+    expect(manifest.originalCandidateRuntimeSha256).toBe(UPLOAD_CANDIDATE);
     expect(manifest.objectPrefix).toBe(`${PREFIX}/`);
     expect(manifest.assets.map((asset) => asset.objectKey.slice(manifest.objectPrefix.length)).sort()).toEqual([...refs].sort());
     expect([...refs].filter((key) => key.endsWith(".v2.webp"))).toEqual(["questions/cbse12m-2025-m-172/q13-9-1.v2.webp"]);

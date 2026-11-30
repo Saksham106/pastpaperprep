@@ -29,7 +29,10 @@ const slug = "cbse-10-science";
 const FIRST_CANDIDATE = "957e2ef49450e08822aeb413448ed5053e7aff93536d502b656fa751452ab75f";
 /** ea15ffe (v2, toolkit main 6351249 with O22): 29 holds released on the 2023 compartment schemes that now reconcile,
  * 2025-m-142 Q29 held, 12 served crops re-cut (served as .v2.webp revisions). */
-const CANDIDATE = "77a1d9bdd06f32571d417d17cc9742b02e47aa4c243246b5f18b233c8f3aa1a3";
+/** The v2 candidate the 76 new crops were uploaded for (it names the current manifest). */
+const UPLOAD_CANDIDATE = "77a1d9bdd06f32571d417d17cc9742b02e47aa4c243246b5f18b233c8f3aa1a3";
+/** d9be716: the same rows and crops with 2026-e-183 Q17's transcript fixed (methanal reads HCHO). */
+const CANDIDATE = "5abb3bedc9763ecdf5de624fcc02b25949c7c830fed17789a39d9494d1516cd6";
 const PREFIX = "cbse-10-science/releases/full2375-v1-957e2ef49450";
 type Row = Record<string, unknown> & { id: string; year: number; paperId: string; format: string; session: string; primaryTopic: string; questionImages: string[]; markschemeImages: string[] };
 const runtime = runtimeJson as unknown as { questionCount: number; paperCount: number; years: string; heldQuestionIds: string[]; excludedFromSelfMarkingIds: string[]; gateWaivers: { gate: string; expires: string; papers: string[] }[]; paperFacts: Record<string, unknown>; publicationStatus: string; assetVerification: string; runtimeArtifact: { originalCandidateRuntimeSha256: string; sourceCommit: string; sourceRepository: string }; taxonomy: { sha256: string }; questions: Row[] };
@@ -85,7 +88,8 @@ describe("CBSE Class 10 Science runtime", () => {
     expect(runtime.runtimeArtifact.originalCandidateRuntimeSha256).toBe(CANDIDATE);
     expect(blankedCandidateSha256(candidate)).toBe(CANDIDATE);
     expect(() => assertContentSealedCandidate(slug, candidate)).not.toThrow();
-    expect(runtime.runtimeArtifact).toMatchObject({ sourceRepository: "cbse-10-science-topic-practice", sourceCommit: "ea15ffe" });
+    expect(runtime.runtimeArtifact).toMatchObject({ sourceRepository: "cbse-10-science-topic-practice", sourceCommit: "d9be716" });
+    expect(runtime.questions.find((question) => question.id === "cbse10s-2026-e-183-q17")?.accessibleText).toContain("the compound HCHO");
     expect(createHash("sha256").update(readFileSync(join(ROOT, "src/data/cbse-10-science-taxonomy.json"))).digest("hex")).toBe(runtime.taxonomy.sha256);
   });
 
@@ -151,7 +155,7 @@ describe("CBSE Class 10 Science storage plan", () => {
   it("serves exactly its manifest's 5,379 crops under the first candidate's prefix, the 12 re-cuts as .v2.webp revisions", () => {
     const refs = new Set(runtime.questions.flatMap((question) => [...question.questionImages, ...question.markschemeImages]));
     expect(refs.size).toBe(5379);
-    expect(manifest.originalCandidateRuntimeSha256).toBe(CANDIDATE);
+    expect(manifest.originalCandidateRuntimeSha256).toBe(UPLOAD_CANDIDATE);
     expect(manifest.objectPrefix).toBe(`${PREFIX}/`);
     expect(manifest.assets.map((asset) => asset.objectKey.slice(manifest.objectPrefix.length)).sort()).toEqual([...refs].sort());
     expect(manifest.assets.every((asset) => asset.contentType === "image/webp")).toBe(true);

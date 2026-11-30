@@ -33,8 +33,8 @@ export const CONFIG = {
   sourceRepository: "cbse-10-science-topic-practice",
   defaultSourceRoot: "/Users/sakshamgoel/Documents/ProjectsInternships/cbse-10-science-topic-practice",
   sourceRootEnv: "PASTPAPERPREP_CBSE_10_SCIENCE_SOURCE_ROOT",
-  sourceCommit: "ea15ffe",
-  toolkitCommit: "6351249",
+  sourceCommit: "d9be716",
+  toolkitCommit: "9114194",
   sha256: {
     canonicalManifest: "1baa08d43f78a89d2291216852b548334609ffa403f813b7f2efc15094f0ca80",
     labels: "d095f711918198215a6ed9a69120d58c59a017c84b22602b13fd3722df75227e",
@@ -48,6 +48,7 @@ export const CONFIG = {
     sourceManifest: "326b25ac6948f2e8c3ff7bd368e5bf6b35f688e9baae00ec60840a53d37cafa1",
     /** SHA-256 over the sorted "<file> <sha256>" lines of every top-level blind-results/*.json file. */
     blindResults: "b62c1fdc56b7e2ca23c04d2e6e4a45154aab5b118fd4813cad2004bf583e6f11",
+    transcriptCorrections: "8fa5a43f0efc479de44128f5dad570b2a01176f8f81a214b6b29dc88be711ead",
   },
   /** The CBSE Science (086) paper: 80 marks, 3 hours (curriculum 2025-26 assessment scheme; every set's maximum). */
   paperFacts: { 1: { name: "Science", durationMinutes: 180, totalMarks: 80 } },
@@ -56,6 +57,9 @@ export const CONFIG = {
   /** Settled two-letter official keys (mcq-key-settlements.json): either letter scores. */
   twoLetterKeys: { "cbse10s-2026-m-121-q8": ["A", "C"] },
   waivedGates: ["cbse.segmentation_clean"],
+  /** Questions whose accessible text is the reviewed fix in transcript-corrections.json, not the blind read (d9be716: the
+   * methanal structure in 2026-e-183 Q17 reads HCHO, owner review of #560). */
+  transcriptCorrections: ["cbse10s-2026-e-183-q17"],
   /**
    * ea15ffe's R28 boundary re-cut 12 served private crops after the upload (each visually reviewed in the source). The
    * upload is create-only, so each is served under its .v2.webp key beside the original.

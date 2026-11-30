@@ -144,12 +144,12 @@ export const RELEASE_BANKS = {
   // through their canonical question, 144 held), one segmentation lane, built with ../ppp-ingestion-toolkit.
   // v2 (ea15ffe, 2,403 rows, 116 held): the prefix still names the first candidate. 64 newly served crops are added and 12
   // crops re-cut after the upload are served as .v2.webp revisions beside their originals; 2025-m-142 Q29, held in v2,
-  // retires its two uploaded crops.
+  // retires its two uploaded crops. d9be716 fixed one transcript (2026-e-183 Q17), re-finalized against the same receipt.
   'cbse-10-science': {
     prefix: 'cbse-10-science/releases/full2375-v1-957e2ef49450',
     sourceRootEnv: 'PASTPAPERPREP_CBSE_10_SCIENCE_SOURCE_ROOT',
     candidateSeal: 'blanked-v1',
-    originalCandidateRuntimeSha256: '77a1d9bdd06f32571d417d17cc9742b02e47aa4c243246b5f18b233c8f3aa1a3',
+    originalCandidateRuntimeSha256: '5abb3bedc9763ecdf5de624fcc02b25949c7c830fed17789a39d9494d1516cd6',
     // Each retired crop as its first upload recorded it (the 4e952dc0 manifest and the upload log): key, SHA-256 and size.
     retiredCrops: [
       { key: 'markschemes/cbse10s-2025-m-142/q29-6-1.webp', sha256: 'b403540fa09af83beb18f7fc199ac3a54f8b8fca870cd58409ef23615b579977', size: 7298 },
@@ -191,7 +191,7 @@ export const RELEASE_BANKS = {
     prefix: 'cbse-12-maths/releases/full2088-v1-6929531a08fe',
     sourceRootEnv: 'PASTPAPERPREP_CBSE_12_MATHS_SOURCE_ROOT',
     candidateSeal: 'blanked-v1',
-    originalCandidateRuntimeSha256: '6bb6d5ea3e8545ad13038ebaa918be2d23c9580e7e095e752f22c643f40bbac1',
+    originalCandidateRuntimeSha256: 'b85cf09336d527edbf5b10fce9012e177a3ba1a1f6584822a72213acef91e22d',
     // v2 (6b78d22, 2,089 rows, 201 held): Q13 and its twin 2025-m-173 Q11 released; Q13's re-cut question crop is a .v2.webp
     // revision and the twin's two crops are new. aada7bb dropped Q12's stray second piece, which stays retired.
     retiredCrops: [

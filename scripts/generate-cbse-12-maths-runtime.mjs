@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Build the CBSE Class 12 Mathematics (041) candidate runtime from the pinned source workspace (cbse-12-maths-topic-practice,
- * commit 6b78d22 (v2), built with ../ppp-ingestion-toolkit 6351249; all 53 gates pass, two recorded waivers; coverage receipt PASS).
+ * commit 21f9c45 (v2), built with ../ppp-ingestion-toolkit 6351249; all 53 gates pass, two recorded waivers; coverage receipt PASS).
  * v2 releases 2025 Set 65/7/2 Q13 (held in 0ce4b4e: its question crop had lost the integrand's numerator to Q12's stray
  * page-9 piece, dropped in aada7bb) with its re-cut complete crop, served as a .v2.webp revision, and its twin 65/7/3 Q11 as
  * its own question: 2,089 rows. Every other served crop is byte-identical to ec81723's, the first uploaded cut.
@@ -34,7 +34,7 @@ export const CONFIG = {
   sourceRepository: "cbse-12-maths-topic-practice",
   defaultSourceRoot: "/Users/sakshamgoel/Documents/ProjectsInternships/cbse-12-maths-topic-practice",
   sourceRootEnv: "PASTPAPERPREP_CBSE_12_MATHS_SOURCE_ROOT",
-  sourceCommit: "6b78d22",
+  sourceCommit: "21f9c45",
   toolkitCommit: "6351249",
   sha256: {
     canonicalManifest: "674e5a2b0db720f1b136f9ee9b9cfd59ef131827b65b3ae5fc5a2da8c1abf62c",
@@ -53,7 +53,7 @@ export const CONFIG = {
     blindResults: "d73d88f10725576143543d4fcbab13009fc45747ff04471671dec01ca1c7ce28",
     /** Reviewed overlay: a case study's (iii)(b) OR branch adds its chapter as a secondary (both readers agreed; 6 rows). */
     reviewOverlays: { "case-study-or-branch.json": { overlay: "case-study-or-branch-2026-11-27", sha256: "4d6b83a2607601710d1f659df00058132c537c1e12fe5c1752653c5e3f353025", additions: 6 } },
-    transcriptCorrections: "ddcc4bf193d71d23058b9cbb74230f21de1ffa6b4bb92796731811d4560a276c",
+    transcriptCorrections: "816979c64d07469d1d77a258e79161f4c16bba70a933b522c5459033b1eef881",
   },
   /** The CBSE Mathematics (041) paper: 80 marks, 3 hours (curriculum 2025-26 assessment scheme; every set's maximum). */
   paperFacts: { 1: { name: "Mathematics", durationMinutes: 180, totalMarks: 80 } },
@@ -68,7 +68,7 @@ export const CONFIG = {
   /** Questions whose accessible text is the reviewed fix in transcript-corrections.json, not the blind read. */
   transcriptCorrections: [
     "cbse12m-2024-c-1s1-q6", "cbse12m-2024-m-121-q11", "cbse12m-2024-m-131-q18", "cbse12m-2024-m-151-q4", "cbse12m-2025-c-1s1-q25", "cbse12m-2025-c-1s1-q35",
-    "cbse12m-2025-m-112-q23-or", "cbse12m-2025-m-172-q12", "cbse12m-2026-c-171-q25", "cbse12m-2026-c-172-q12", "cbse12m-2026-m-121-q24", "cbse12m-2026-m-121-q25", "cbse12m-2026-m-122-q33",
+    "cbse12m-2025-m-112-q23-or", "cbse12m-2025-m-172-q12", "cbse12m-2025-m-172-q13", "cbse12m-2026-c-171-q25", "cbse12m-2026-c-172-q12", "cbse12m-2026-m-121-q24", "cbse12m-2026-m-121-q25", "cbse12m-2026-m-122-q33",
     "cbse12m-2026-m-131-q14", "cbse12m-2026-m-131-q15", "cbse12m-2026-m-131-q20", "cbse12m-2026-m-142-q24", "cbse12m-2026-m-142-q35", "cbse12m-2026-m-143-q22-or",
     "cbse12m-2026-m-143-q24", "cbse12m-2026-m-151-q17", "cbse12m-2026-m-151-q24", "cbse12m-2026-m-151-q24-or", "cbse12m-2026-m-151-q30-or", "cbse12m-2026-m-151-q35-or",
   ],

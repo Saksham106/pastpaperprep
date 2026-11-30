@@ -142,6 +142,7 @@ declare const data: {
       mcqKeySettlements: string;
       sourceManifest: string;
       blindResults: string;
+      transcriptCorrections: string;
     };
     sourceCandidateSha256: string;
     releaseTaxonomySha256: string;
