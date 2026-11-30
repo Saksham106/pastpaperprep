@@ -2,6 +2,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { pastPaperHubBoards } from "@/lib/past-paper-boards";
 import { hubBanks } from "@/lib/past-paper-pages";
+import { PAST_PAPER_HUB_BOARDS } from "@/lib/past-paper-hub-boards";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 describe("boards with a past-papers hub", () => {
   afterEach(() => vi.unstubAllEnvs());
@@ -14,5 +17,12 @@ describe("boards with a past-papers hub", () => {
     expect([...pastPaperHubBoards()].sort()).toEqual(fromHub);
     expect(pastPaperHubBoards()).not.toContain("cbse");
     expect(await hubBanks("cbse")).toEqual([]);
+  });
+
+  it("are what the root layout passes the header, generated from the archive manifests (no archive read per render)", () => {
+    expect([...PAST_PAPER_HUB_BOARDS].sort()).toEqual([...pastPaperHubBoards()].sort());
+    const layout = readFileSync(join(process.cwd(), "src/app/layout.tsx"), "utf8");
+    expect(layout).toContain("PAST_PAPER_HUB_BOARDS");
+    expect(layout).not.toMatch(/past-paper-boards|past-paper-pages|whole-paper-archive/);
   });
 });
