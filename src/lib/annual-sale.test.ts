@@ -7,11 +7,11 @@ const env = { STRIPE_SALE_COUPON_SINGLE: "bf-25", STRIPE_SALE_COUPON_BUILDER_SMA
 const inside = at("2026-11-28T12:00:00Z");
 
 describe("annual sale", () => {
-  it("runs 2026-11-26 00:00 to 2026-12-01 23:59:59 UTC", () => {
+  it("runs 2026-11-26 00:00 to 2026-12-02 23:59:59 UTC", () => {
     expect(isAnnualSaleWindow(at("2026-11-25T23:59:59.999Z"))).toBe(false);
     expect(isAnnualSaleWindow(at("2026-11-26T00:00:00Z"))).toBe(true);
-    expect(isAnnualSaleWindow(at("2026-12-01T23:59:59Z"))).toBe(true);
-    expect(isAnnualSaleWindow(at("2026-12-02T00:00:00Z"))).toBe(false);
+    expect(isAnnualSaleWindow(at("2026-12-02T23:59:59Z"))).toBe(true);
+    expect(isAnnualSaleWindow(at("2026-12-03T00:00:00Z"))).toBe(false);
     expect(isAnnualSaleWindow(Number.NaN)).toBe(false);
   });
 
@@ -28,7 +28,7 @@ describe("annual sale", () => {
 
   it("gives no coupon to monthly, outside the window, or with any coupon env var missing", () => {
     expect(annualSaleCoupon("monthly", "bundle_all", 1, inside, env)).toBeNull();
-    expect(annualSaleCoupon("annual", "bundle_all", 1, at("2026-12-02T00:00:00Z"), env)).toBeNull();
+    expect(annualSaleCoupon("annual", "bundle_all", 1, at("2026-12-03T00:00:00Z"), env)).toBeNull();
     expect(annualSaleCoupon("annual", "bundle_all", 1, inside, { ...env, STRIPE_SALE_COUPON_BUILDER_SMALL: " " })).toBeNull();
     expect(annualSaleCoupon("annual", "bundle_all", 1, inside, {})).toBeNull();
     // A custom bundle without a validated count never guesses a tier.
@@ -67,6 +67,6 @@ describe("annual sale", () => {
     };
     expect(run(inside)).toBe("live");
     expect(run(at("2026-11-25T12:00:00Z"))).toBeUndefined();
-    expect(run(at("2026-12-02T00:00:00Z"))).toBeUndefined();
+    expect(run(at("2026-12-03T00:00:00Z"))).toBeUndefined();
   });
 });

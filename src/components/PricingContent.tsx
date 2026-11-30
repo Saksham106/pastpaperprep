@@ -24,8 +24,11 @@ import { QualificationTabs } from "@/components/QualificationTabs";
 import { PricingBankFocus, secondSubjectOptions } from "@/components/PricingBankFocus";
 import { TestimonialGrid } from "@/components/Testimonial";
 import { PRICING_TESTIMONIALS } from "@/lib/testimonials";
-import { ANNUAL_SALE, ANNUAL_SALE_MAX_PERCENT, annualSaleLiveInBrowser, annualSaleTierForBankCount } from "@/lib/annual-sale";
+import { ANNUAL_SALE, ANNUAL_SALE_MAX_PERCENT, annualSaleLiveInBrowser, annualSaleTierForBankCount, formatSaleCents } from "@/lib/annual-sale";
 import { AnnualSaleHeadline, AnnualSalePrice } from "@/components/AnnualSalePrice";
+import { MobilePlanBar } from "@/components/MobilePlanBar";
+import { cardAnnualPerMonth } from "@/lib/annual-vs-monthly";
+import { PriceFigure } from "@/components/PriceFigure";
 import { useAnnualSaleLive } from "@/components/useAnnualSaleLive";
 
 function bankSlugForProduct(productId: string): BankSlug | undefined {
@@ -92,10 +95,13 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
   // stand across unrelated rerenders.
   const urlIntent = [initialInterval, initialLifetimeSelected ? "lifetime" : "", initialProductId ?? "", (initialBankIds ?? []).join(",")].join("|");
   const [appliedUrlIntent, setAppliedUrlIntent] = useState(urlIntent);
+  // One Bank's "add a second bank" hand-off; any new URL selection replaces it.
+  const [builderSeed, setBuilderSeed] = useState<{ bankIds: BankSlug[]; version: number } | null>(null);
   if (appliedUrlIntent !== urlIntent) {
     setAppliedUrlIntent(urlIntent);
     setInterval(initialInterval);
     setLifetimeSelected(initialLifetimeSelected ?? false);
+    setBuilderSeed(null);
   }
   const pricingPageRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -155,9 +161,21 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
     ? sellsAddOns && requestedAddOns.length <= PRICING_MODEL.builder.maxBanks ? requestedAddOns : []
     : initialCustomBankIds;
   const [builderBankIds, setBuilderBankIds] = useState<BankSlug[]>(() => [...(preselectedBankIds ?? [])]);
+  // The phone checkout bar follows whichever card the visitor picked in last.
+  const [lastPickedCard, setLastPickedCard] = useState<"single" | "builder" | null>(null);
+  const [singleBankIds, setSingleBankIds] = useState<BankSlug[]>([]);
   const handleBuilderSelectionChange = useCallback((selectedBankIds: readonly BankSlug[]) => {
     setBuilderBankIds([...selectedBankIds]);
+    if (selectedBankIds.length) setLastPickedCard("builder");
   }, []);
+  const handleSingleSelectionChange = useCallback((selectedBankIds: readonly BankSlug[]) => {
+    setSingleBankIds([...selectedBankIds]);
+    if (selectedBankIds.length) setLastPickedCard("single");
+  }, []);
+  // One Bank's "add a second bank" nudge: the builder takes that bank (keeping any it already has) and opens its list.
+  const moveToBuilder = useCallback((bankId: BankSlug) => {
+    setBuilderSeed((current) => ({ bankIds: builderBankIds.includes(bankId) ? [...builderBankIds] : [...builderBankIds, bankId], version: (current?.version ?? 0) + 1 }));
+  }, [builderBankIds]);
   const chooseInterval = (nextInterval: BillingInterval | "lifetime") => {
     setLifetimeSelected(nextInterval === "lifetime");
     if (nextInterval !== "lifetime") setInterval(nextInterval);
@@ -212,7 +230,7 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
     const canAdd = hasPaidAccess && !currentAllAccess && !manualAccess;
     const cardBanks = canAdd ? addOnBanks : availableBanks;
     return (
-      <article id={hasPaidAccess ? undefined : plan.mode === "all" ? "plan-all" : plan.mode === "builder" ? "plan-builder" : undefined} className={`pricing-option${plan.popular ? " pricing-option-popular" : ""}${current ? " pricing-option-current" : ""}`} data-plan-tone={plan.tone} data-current-plan={current ? "true" : undefined} data-mobile-order={plan.popular ? "first" : undefined} key={plan.name}>
+      <article id={hasPaidAccess ? undefined : plan.mode === "all" ? "plan-all" : plan.mode === "builder" ? "plan-builder" : undefined} className={`pricing-option${plan.popular ? " pricing-option-popular" : ""}${current ? " pricing-option-current" : ""}`} data-plan-mode={plan.mode} data-plan-tone={plan.tone} data-current-plan={current ? "true" : undefined} data-mobile-order={plan.popular ? "first" : undefined} key={plan.name}>
         <div className="pricing-option-heading">
           <div className="plan-title-block">
             <span className="plan-icon" aria-hidden="true"><PlanIcon weight="duotone" /></span>
@@ -222,10 +240,17 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
         </div>
         {saleAnnualCents !== null
           ? <AnnualSaleHeadline annualCents={saleAnnualCents} percentOff={salePercent} live={isBuilder} tagPercent={builderSaleFrom ? builderSalePercentRange : undefined} />
-          : <div className="plan-price"><strong aria-live={isBuilder ? "polite" : undefined}>{headlinePrice}</strong><span>/ month</span></div>}
+          : <div className="plan-price"><strong aria-live={isBuilder ? "polite" : undefined}><PriceFigure value={headlinePrice} /></strong><span>/ month</span></div>}
         {!hasPaidAccess && interval === "annual" ? saleShown
           ? <AnnualSalePrice annualCents={saleAnnualCents} percentOff={salePercent} from={builderSaleFrom} />
           : <p className="plan-billing-note">{billingNote}</p> : null}
+        {!hasPaidAccess && interval === "monthly" && !lifetimeSelected ? (() => {
+          // What this buyer would pay per month on annual: their own bank count once it's buyable.
+          const annual = cardAnnualPerMonth(plan.mode, annualSaleLive, isBuilder ? builderQuantity : undefined);
+          return <button type="button" className="plan-annual-switch" onClick={() => { trackProductEvent("annual_switch_line_click", { plan: plan.mode, perMonthCents: annual.cents, annualSale: annualSaleLive }); chooseInterval("annual"); }}>
+            Or {annual.from ? "from " : ""}<strong>{formatSaleCents(annual.cents)}/mo</strong> with annual{annualSaleLive ? <span className="plan-annual-switch-sale"> · {ANNUAL_SALE.name}</span> : null}
+          </button>;
+        })() : null}
         {hasPaidAccess && !canAdd && plan.mode === "all" ? null : plan.mode === "all" ? (
           <PlanCheckout
             options={[{ productId: "bundle_all", label: "All Access" }]}
@@ -239,16 +264,18 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
         ) : (
           <CustomBundleCheckout
             // The checkout owns its selection state; remount it when the URL-derived selection changes.
-            key={(preselectedBankIds ?? []).join(",")}
+            key={`${(preselectedBankIds ?? []).join(",")}${isBuilder && builderSeed ? `|seed-${builderSeed.version}` : ""}`}
             mode={plan.mode}
             interval={interval}
             authenticated={authenticated}
             hasPaidAccess={hasPaidAccess}
             allowPaidPurchase={canAdd}
             previewOnly={previewOnly}
-            initialBankIds={preselectedBankIds}
+            initialBankIds={isBuilder && builderSeed ? builderSeed.bankIds : preselectedBankIds}
+            autoOpenPicker={isBuilder && Boolean(builderSeed)}
+            onMoveToBuilder={!isBuilder && !hasPaidAccess ? moveToBuilder : undefined}
             availableBanks={cardBanks}
-            onSelectionChange={isBuilder ? handleBuilderSelectionChange : undefined}
+            onSelectionChange={isBuilder ? handleBuilderSelectionChange : handleSingleSelectionChange}
             // Someone building a 2+ bank plan is not nudged from One Bank as well.
             upgradeNudge={isBuilder || builderBankIds.length < 2}
             ctaLabel={hasPaidAccess && isBuilder ? `Add ${builderQuantity} banks` : checkoutCta}
@@ -380,6 +407,15 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
         </section>
 
         {!hasPaidAccess ? <p className="checkout-note">Secure checkout. Cancel any time. Existing subscribers remain grandfathered at their current price and access. <Link href="/refund-policy">Read the refund policy.</Link></p> : null}
+        {!hasPaidAccess && !lifetimeSelected && !previewOnly && !staticFallback ? <MobilePlanBar
+          plan={lastPickedCard === "builder" && builderBankIds.length >= 2
+            ? { mode: "builder", bankCount: builderBankIds.length }
+            : lastPickedCard === "single" && singleBankIds.length === 1
+              ? { mode: "single", bankCount: 1, bankName: availableBanks.find((bank) => bank.slug === singleBankIds[0])?.shortName }
+              : null}
+          interval={interval}
+          saleLive={annualSaleShown}
+        /> : null}
       </section>
     </div>
   );

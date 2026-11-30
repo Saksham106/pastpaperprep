@@ -23,7 +23,7 @@ function goalHeadline(goal: NonNullable<Nudge["goal"]>) {
  * then the price of the next bank. Without: just the price of the next bank. The whole card is the
  * control: the builder opens its bank list; One Bank goes to the builder with its bank kept.
  */
-export function PlanUpgradeNudge({ interval, mode, selectedBankIds }: { interval: BillingInterval; mode: "single" | "builder"; selectedBankIds: readonly BankSlug[] }) {
+export function PlanUpgradeNudge({ interval, mode, selectedBankIds, onMoveToBuilder }: { interval: BillingInterval; mode: "single" | "builder"; selectedBankIds: readonly BankSlug[]; onMoveToBuilder?: (bankId: BankSlug) => void }) {
   const saleLive = useAnnualSaleLive();
   const count = selectedBankIds.length;
   const nudge = planUpgradeNudge(interval, count, saleLive);
@@ -50,6 +50,10 @@ export function PlanUpgradeNudge({ interval, mode, selectedBankIds }: { interval
     </> : <span className="plan-upgrade-nudge-add plan-upgrade-nudge-add-only"><Plus aria-hidden="true" weight="bold" /><span>{mode === "single" ? addLine : <>Add 1 more bank for just {price} more</>}</span><ArrowRight className="plan-upgrade-nudge-arrow" aria-hidden="true" weight="bold" /></span>}
   </>;
 
+  if (mode === "single" && onMoveToBuilder) {
+    // Same page: hand the bank to the builder card, which opens its list for the second pick.
+    return <button type="button" className="plan-upgrade-nudge" onClick={() => { track(); onMoveToBuilder(selectedBankIds[0]); }}>{body}</button>;
+  }
   if (mode === "single") {
     const params = new URLSearchParams({ banks: selectedBankIds[0] });
     if (interval === "annual") params.set("interval", "annual");

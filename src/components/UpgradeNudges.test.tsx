@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 const track = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: track }));
 
-import { FeedTeaserCard, FeedTimelineCard, PracticeMilestone, readFeedNudgeDismissed, useUpgradeView, writeFeedNudgeDismissed } from "@/components/UpgradeNudges";
+import { FeedTeaserCard, FeedTimelineCard, PracticeMilestone, useUpgradeView } from "@/components/UpgradeNudges";
 import { bankYearFacts } from "@/lib/upgrade-copy";
 
 const facts = bankYearFacts("igcse")!;
@@ -16,8 +16,7 @@ afterEach(() => {
 
 describe("FeedTimelineCard", () => {
   it("shows free and paid years and links to the bank's plan", () => {
-    const onDismiss = vi.fn();
-    const { container } = render(<FeedTimelineCard bank="igcse" shortName="Mathematics 0580" facts={facts} href="/pricing?product=bank_igcse" slot={1} onDismiss={onDismiss} />);
+    const { container } = render(<FeedTimelineCard bank="igcse" shortName="Mathematics 0580" facts={facts} href="/pricing?product=bank_igcse" slot={1} />);
     expect(screen.getByRole("heading", { name: "Exams change. Practise the newest papers." })).toBeInTheDocument();
     expect(screen.getByText("2019–2026 papers, with every mark scheme, are on any plan.")).toBeInTheDocument();
     const chips = container.querySelectorAll(".upgrade-years li");
@@ -29,15 +28,13 @@ describe("FeedTimelineCard", () => {
     expect(link).toHaveAttribute("href", "/pricing?product=bank_igcse");
     fireEvent.click(link);
     expect(track).toHaveBeenCalledWith("upgrade_prompt_click", { bank: "igcse", placement: "feed_timeline" });
-    fireEvent.click(screen.getByRole("button", { name: "Not now" }));
-    expect(onDismiss).toHaveBeenCalled();
-    expect(track).toHaveBeenCalledWith("upgrade_prompt_dismiss", { bank: "igcse", placement: "feed_timeline" });
+    expect(screen.queryByRole("button", { name: "Not now" })).not.toBeInTheDocument();
   });
 });
 
 describe("FeedTeaserCard", () => {
   it("teases the newest paid question without loading it", () => {
-    const { container } = render(<FeedTeaserCard bank="igcse" question={{ year: 2026, session: "May/June", paper: 42, number: 7, marks: 6, primaryTopic: "Ratio" }} topicLabel="Ratio" href="/pricing?product=bank_igcse" slot={0} onDismiss={() => {}} />);
+    const { container } = render(<FeedTeaserCard bank="igcse" question={{ year: 2026, session: "May/June", paper: 42, number: 7, marks: 6, primaryTopic: "Ratio" }} topicLabel="Ratio" href="/pricing?product=bank_igcse" slot={0} />);
     expect(container.querySelector(".question-meta")).toHaveTextContent("2026 May/June Paper 42 Question 7 6 marks");
     expect(screen.getByText("This is from the 2026 paper")).toBeInTheDocument();
     expect(screen.getByText("Practise the newest questions on Ratio, with mark schemes.")).toBeInTheDocument();
@@ -56,15 +53,6 @@ describe("useUpgradeView", () => {
     const { rerender } = render(<Probe tick={1} />);
     rerender(<Probe tick={2} />);
     expect(track.mock.calls.filter(([name]) => name === "upgrade_prompt_view")).toEqual([["upgrade_prompt_view", { bank: "igcse", placement: "top_note" }]]);
-  });
-});
-
-describe("feed dismissal storage", () => {
-  it("survives storage that throws", () => {
-    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("blocked"); });
-    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => { throw new Error("blocked"); });
-    expect(() => writeFeedNudgeDismissed()).not.toThrow();
-    expect(readFeedNudgeDismissed()).toBe(false);
   });
 });
 

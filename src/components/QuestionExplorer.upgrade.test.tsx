@@ -70,12 +70,13 @@ describe("bank page upgrade nudges", () => {
     expect(signRequests.flat().some((id) => paidIds.has(id))).toBe(false);
   });
 
-  it("hides every in-feed card for the session after Not now", () => {
+  it("offers no way to switch the in-feed cards off", () => {
+    window.sessionStorage.setItem("ppp:feed-nudge-dismissed", "1"); // the old session flag is ignored
     render(<QuestionExplorer questions={mixed()} bankSlug="igcse" access={anonymous} initialState={state(true)} />);
-    fireEvent.click(within(document.querySelector(".is-teaser") as HTMLElement).getByRole("button", { name: "Not now" }));
-    expect(document.querySelectorAll('aside.upgrade-card')).toHaveLength(0);
-    expect(window.sessionStorage.getItem("ppp:feed-nudge-dismissed")).toBe("1");
-    expect(track).toHaveBeenCalledWith("upgrade_prompt_dismiss", { bank: "igcse", placement: "feed_teaser" });
+    const cards = document.querySelectorAll("aside.upgrade-card");
+    expect(cards.length).toBeGreaterThan(0);
+    for (const card of cards) expect(within(card as HTMLElement).queryByRole("button", { name: "Not now" })).toBeNull();
+    window.sessionStorage.removeItem("ppp:feed-nudge-dismissed");
   });
 
   it("never nudges someone who has the bank", () => {
@@ -177,12 +178,10 @@ describe("bank page upgrade nudges", () => {
     expect(screen.queryByText("10 practised. Nice.")).not.toBeInTheDocument();
   });
 
-  it("labels each in-feed card for screen readers and keeps focus after Not now", () => {
+  it("labels each in-feed card for screen readers", () => {
     render(<QuestionExplorer questions={mixed()} bankSlug="igcse" access={anonymous} initialState={state(true)} />);
     expect(screen.getAllByRole("complementary", { name: "Upgrade: newest paper" })[0]).toHaveClass("is-teaser");
     expect(screen.getAllByRole("complementary", { name: "Upgrade: exam years" })[0]).toHaveClass("is-timeline");
-    fireEvent.click(within(screen.getAllByRole("complementary", { name: "Upgrade: newest paper" })[0]).getByRole("button", { name: "Not now" }));
-    expect(document.activeElement).toBe(document.querySelector(".results-heading"));
   });
 
   it("shows the practice milestone under the answer that reached ten and announces it", async () => {
