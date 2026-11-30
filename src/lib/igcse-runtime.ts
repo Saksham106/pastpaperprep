@@ -266,7 +266,7 @@ const EXPECTED_CANDIDATE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
   "cbse-10-maths": "da3dfa9d1cbdea6d7c5b97e1b18f7d079d4713a9ae81180f301c7afe16700446",
   "cbse-12-maths": "6bb6d5ea3e8545ad13038ebaa918be2d23c9580e7e095e752f22c643f40bbac1",
   "cbse-12-economics": "c507a7c5c2505bfe56eac8f2db7f7601823b2d261c66288c4250b331fbaf3935",
-  "cbse-12-accountancy": "c1256c5ae6e4d41242e1aab035ea808e5acea4f5f126079b54b35dfcb16bfd2c",
+  "cbse-12-accountancy": "a730d5267310db3a4071c2e7c91a21732afee418ef182d1bf4eea4a85e4931d3",
 };
 
 const EXPECTED_SOURCE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
@@ -294,7 +294,7 @@ const EXPECTED_SOURCE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
   "cbse-10-maths": "da3dfa9d1cbdea6d7c5b97e1b18f7d079d4713a9ae81180f301c7afe16700446",
   "cbse-12-maths": "6bb6d5ea3e8545ad13038ebaa918be2d23c9580e7e095e752f22c643f40bbac1",
   "cbse-12-economics": "c507a7c5c2505bfe56eac8f2db7f7601823b2d261c66288c4250b331fbaf3935",
-  "cbse-12-accountancy": "c1256c5ae6e4d41242e1aab035ea808e5acea4f5f126079b54b35dfcb16bfd2c",
+  "cbse-12-accountancy": "a730d5267310db3a4071c2e7c91a21732afee418ef182d1bf4eea4a85e4931d3",
 };
 
 function canonicalSha256(value: unknown) {

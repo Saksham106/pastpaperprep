@@ -202,11 +202,13 @@ export const RELEASE_BANKS = {
   },
   // CBSE Class 12 Accountancy (055): 2,361 rows (75 sets printed as 150 route papers, 2023-2026 main + compartment;
   // 4,450 aliases served through their canonical question, 27 held), one segmentation lane, built with ../ppp-ingestion-toolkit.
+  // v2 (542c235) re-typed 14 one-mark items as MCQs, data only: the same crops, finalized against the same verified receipt;
+  // the prefix names the first candidate.
   'cbse-12-accountancy': {
     prefix: 'cbse-12-accountancy/releases/full2361-v1-c1256c5ae6e4',
     sourceRootEnv: 'PASTPAPERPREP_CBSE_12_ACCOUNTANCY_SOURCE_ROOT',
     candidateSeal: 'blanked-v1',
-    originalCandidateRuntimeSha256: 'c1256c5ae6e4d41242e1aab035ea808e5acea4f5f126079b54b35dfcb16bfd2c',
+    originalCandidateRuntimeSha256: 'a730d5267310db3a4071c2e7c91a21732afee418ef182d1bf4eea4a85e4931d3',
   },
 };
 
