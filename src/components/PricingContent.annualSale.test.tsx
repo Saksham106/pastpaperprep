@@ -218,6 +218,19 @@ describe("phone checkout bar and hand-off", () => {
     expect(container.querySelectorAll("[data-plan-cta]").length).toBe(1);
   });
 
+  it("watches the checkout action itself, so an open picker on screen can't hide the bar", async () => {
+    const observed: Element[] = [];
+    vi.stubGlobal("IntersectionObserver", class { observe(element: Element) { observed.push(element); } disconnect() {} unobserve() {} takeRecords() { return []; } });
+    render(<PricingContent authenticated={false} hasPaidAccess={false} initialInterval="annual" />);
+    within(card("Build Your Plan")).getAllByRole("checkbox").slice(0, 2).forEach((checkbox) => fireEvent.click(checkbox));
+
+    await waitFor(() => expect(observed.length).toBeGreaterThan(0));
+    const target = observed.at(-1) as HTMLElement;
+    expect(target.matches("[data-plan-cta] :is(button, a)")).toBe(true);
+    expect(target).toHaveTextContent("Continue with 2 banks");
+    expect(target.closest("details")).toBeNull();
+  });
+
   it("drops a One Bank hand-off once the URL selection changes, even when it changes back", () => {
     Element.prototype.scrollIntoView = vi.fn();
     const props = { authenticated: false, hasPaidAccess: false, initialInterval: "annual" as const };
