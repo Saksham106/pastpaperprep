@@ -154,11 +154,13 @@ export const RELEASE_BANKS = {
   },
   // CBSE Class 12 Physics (042): 1,624 rows (75 sets, 2023-2026 main + compartment; 720 aliases served through their canonical
   // question, 405 held), one segmentation lane, built with ../ppp-ingestion-toolkit.
+  // v2 (94393dd, 1,773 rows, 254 held): the prefix still names the first candidate; 362 crops of the 149 newly served 2026
+  // questions are added beside the verified ones (none re-cut or retired).
   'cbse-12-physics': {
     prefix: 'cbse-12-physics/releases/full1624-v1-d2e3683c8e1d',
     sourceRootEnv: 'PASTPAPERPREP_CBSE_12_PHYSICS_SOURCE_ROOT',
     candidateSeal: 'blanked-v1',
-    originalCandidateRuntimeSha256: 'd2e3683c8e1d91a9d7c540c229d251754379406d3b25c64c304a2e0eabea6225',
+    originalCandidateRuntimeSha256: '1c7d4f67cc692b2fb6daca2abcbafaa20d2d3d292b9f5986d3787a17484f2937',
   },
   // CBSE Class 12 Biology (044): 1,805 rows (69 sets, 2023-2026 main + compartment; 813 aliases served through their canonical
   // question, 35 held), one segmentation lane, built with ../ppp-ingestion-toolkit.
