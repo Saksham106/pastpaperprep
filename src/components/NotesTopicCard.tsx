@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import { BookOpenText, X } from "@phosphor-icons/react";
 import { IntentPrefetchLink } from "@/components/IntentPrefetchLink";
 import type { CourseTone } from "@/components/CourseIcon";
@@ -24,14 +24,39 @@ const readHidden = (bank: string) => {
   }
 };
 
+/**
+ * Ref callback that runs `onSeen` once half the element is on screen, and only once per `key` in `sent` (the page's
+ * shared set), so remounts and below-the-fold renders never count as views.
+ */
+function useSeenOnce(sent: Set<string> | undefined, key: string, onSeen: () => void) {
+  const observerRef = useRef<IntersectionObserver | null>(null);
+  const onSeenRef = useRef(onSeen);
+  useEffect(() => { onSeenRef.current = onSeen; });
+  useEffect(() => () => observerRef.current?.disconnect(), []);
+  return useCallback((node: Element | null) => {
+    observerRef.current?.disconnect();
+    observerRef.current = null;
+    if (!node || sent?.has(key)) return;
+    const send = () => {
+      if (sent?.has(key)) return;
+      sent?.add(key);
+      onSeenRef.current();
+    };
+    if (typeof IntersectionObserver === "undefined") { send(); return; }
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.5)) return;
+      observer.disconnect();
+      send();
+    }, { threshold: 0.5 });
+    observer.observe(node);
+    observerRef.current = observer;
+  }, [sent, key]);
+}
+
 /** "Revise this topic": the lessons for the picked subtopic or topic, above the bank's questions. Hidden for the session once closed. */
-export function NotesTopicCard({ bank, tone, view, courseHref }: { bank: string; tone?: CourseTone; view: NotesCardView; courseHref: string }) {
+export function NotesTopicCard({ bank, tone, view, courseHref, sentViews, onClosed }: { bank: string; tone?: CourseTone; view: NotesCardView; courseHref: string; sentViews?: Set<string>; onClosed?: () => void }) {
   const hidden = useSyncExternalStore(subscribe, () => readHidden(bank), () => false);
-  useEffect(() => {
-    if (!hidden) trackProductEvent("notes_card_view", { bank, kind: view.kind, lessons: view.lessons.length });
-    // Once per filter choice, not per render.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bank, view.key, hidden]);
+  const viewRef = useSeenOnce(sentViews, `notes_card:${view.key}`, () => trackProductEvent("notes_card_view", { bank, kind: view.kind, lessons: view.lessons.length }));
   if (hidden) return null;
   const close = () => {
     trackProductEvent("notes_card_dismiss", { bank, kind: view.kind });
@@ -39,9 +64,11 @@ export function NotesTopicCard({ bank, tone, view, courseHref }: { bank: string;
       window.sessionStorage.setItem(hiddenKey(bank), "1");
     } catch {}
     hiddenListeners.forEach((listener) => listener());
+    // The focused × is about to go: hand focus to something that stays.
+    onClosed?.();
   };
   return (
-    <section className={`notes-topic-card${tone ? ` course-tone-${tone}` : ""}`} data-subject-tone={tone} aria-label="Revise this topic">
+    <section ref={viewRef} className={`notes-topic-card${tone ? ` course-tone-${tone}` : ""}`} data-subject-tone={tone} aria-label="Revise this topic">
       <span className="notes-topic-card-icon" aria-hidden="true"><BookOpenText weight="bold" /></span>
       <div>
         <p className="notes-topic-card-kicker">Revise this topic</p>
@@ -66,9 +93,10 @@ function LessonRow({ lesson, onClick }: { lesson: NotesCardLesson; onClick: () =
 }
 
 /** "Unsure why? Revise …": the question's lesson, under its revealed answer. */
-export function AnswerReviseLink({ bank, tone, href, label, lesson }: { bank: string; tone?: CourseTone; href: string; label: string; lesson?: NotesCardLesson }) {
+export function AnswerReviseLink({ bank, tone, href, label, lesson, questionId, sentViews }: { bank: string; tone?: CourseTone; href: string; label: string; lesson?: NotesCardLesson; questionId: string; sentViews?: Set<string> }) {
+  const viewRef = useSeenOnce(sentViews, `answer_revise:${questionId}`, () => trackProductEvent("answer_revise_view", { bank, lesson: lesson?.item }));
   return (
-    <IntentPrefetchLink className={`answer-revise${tone ? ` course-tone-${tone}` : ""}`} data-subject-tone={tone} href={href} onClick={() => trackProductEvent("answer_revise_click", { bank, lesson: lesson?.item })}>
+    <IntentPrefetchLink ref={viewRef} className={`answer-revise${tone ? ` course-tone-${tone}` : ""}`} data-subject-tone={tone} href={href} onClick={() => trackProductEvent("answer_revise_click", { bank, lesson: lesson?.item })}>
       <span className="notes-topic-card-icon" aria-hidden="true"><BookOpenText weight="bold" /></span>
       <span className="answer-revise-text">Unsure why? <strong>Revise {lesson ? `${lesson.item} ${lesson.title}` : label}</strong>{lesson ? ` · ${lesson.minutes} min` : ""}</span>
       <span className="answer-revise-go">Open notes →</span>
