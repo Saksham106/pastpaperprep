@@ -70,7 +70,7 @@ function YearPapers({ view, subject }: { view: Extract<ListView, { kind: 'year' 
           const facts = [first.route === 'Core' || first.route === 'Extended' ? first.route : null, first.durationMinutes !== null ? formatDuration(first.durationMinutes) : null, first.maxMarks !== null ? `${first.maxMarks} marks` : null].filter(Boolean).join(' · ');
           return <li key={component}>
             <strong>Paper {component.toUpperCase()}</strong>{facts && <span> · {facts}</span>}
-            <span className={styles.sessionCodes}>{variants.map((p, i) => <span key={p.id}>{i > 0 && ', '}<Link href={paperHref(p)}>{paperCodes(bank, p)[0] ?? paperName(p)}</Link></span>)}</span>
+            <span className={styles.sessionCodes}>{variants.map((p, i) => <span key={p.id}>{i > 0 && ', '}<IntentPrefetchLink href={paperHref(p)}>{paperCodes(bank, p)[0] ?? paperName(p)}</IntentPrefetchLink></span>)}</span>
           </li>;
         })}</ul>
       </section>;
@@ -165,7 +165,7 @@ export function PastPaperListPage({ view }: { view: ListView }) {
       <nav aria-label="Browse by year"><h2>Browse by year</h2><div>{years.map(y => <IntentPrefetchLink key={y} href={`${subjectPath}/${y}`} aria-current={view.kind === 'year' && view.year === y ? 'page' : undefined}>{y}</IntentPrefetchLink>)}</div></nav>
       <nav aria-label="Browse by paper"><h2>Browse by paper</h2><div>{columns.map(c => <IntentPrefetchLink key={c.paper} href={c.href} aria-current={view.kind === 'paperNumber' && view.paper === c.paper ? 'page' : undefined}>{c.label}{c.note && <small>{c.note}</small>}</IntentPrefetchLink>)}</div></nav>
     </div>
-    {view.practice && <Link className={styles.practice} href={`/banks/${bank.slug}`}>Practise {name} questions by topic <ArrowRight aria-hidden="true" weight="bold" /></Link>}
+    {view.practice && <IntentPrefetchLink className={styles.practice} href={`/banks/${bank.slug}`}>Practise {name} questions by topic <ArrowRight aria-hidden="true" weight="bold" /></IntentPrefetchLink>}
     {getGradeThresholds(subject) && <Link className={styles.practice} href={`/grade-thresholds/${subject}`}>{name} grade thresholds <ArrowRight aria-hidden="true" weight="bold" /></Link>}
     {getNotesSubject(subject) && <Link className={styles.practice} href={`/revision-notes/${subject}`}>{name} revision notes <ArrowRight aria-hidden="true" weight="bold" /></Link>}
     {view.kind === 'subject' && articlesForBank(bank.slug).map(guide => <Link key={guide.href} className={styles.practice} href={guide.href}>{guide.title} <ArrowRight aria-hidden="true" weight="bold" /></Link>)}

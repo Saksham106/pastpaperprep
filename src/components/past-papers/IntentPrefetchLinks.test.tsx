@@ -38,6 +38,18 @@ describe('repeated related navigation', () => {
   });
 });
 
+describe('likely next clicks', () => {
+  it('prefetches the next session of a paper on sight and leaves the previous one to intent', () => {
+    // Paper 4 in three sessions: 2024 (42), 2025 (41, the one open) and 2026 (43).
+    const summary = IGCSE_PAPERS.find(p => p.id === '0580-2025-november-41')!;
+    const later = { ...summary, id: '0580-2026-june-43', year: 2026, session: 'May/June', sessionCode: 's', component: '43', variant: '3' };
+    const detail = { summary, version: 'v1', documents: {}, sources: {}, questions: [] } as unknown as WholePaperDetail;
+    const { container } = render(<PastPaperPaperPage view={{ kind: 'paper', bank: getCatalogBank('igcse')!, detail, all: [...IGCSE_PAPERS, later], practice: false }} />);
+    expect(container.querySelector('a[aria-label^="Next:"]')).toHaveAttribute('data-prefetch', 'null');
+    expect(container.querySelector('a[aria-label^="Previous:"]')).toHaveAttribute('data-prefetch', 'false');
+  });
+});
+
 describe('intent prefetch', () => {
   it('requires fresh intent when a reused link changes destination', () => {
     const { rerender } = render(<IntentPrefetchLink href="/one">Paper</IntentPrefetchLink>);

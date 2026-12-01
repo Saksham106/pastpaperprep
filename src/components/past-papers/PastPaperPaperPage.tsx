@@ -41,7 +41,7 @@ function ChipRow({ label, papers, current, text }: { label: string; papers: Whol
 
 function TopicButton({ bank, topic }: { bank: string; topic: PaperTopic }) {
   const questions = topic.numbers.map(n => `Q${n}`).join(', ');
-  return <Link className={styles.topic} href={topicFilterHref(bank, topic.topic)} title={`Practise ${topic.topic} (${questions} in this paper)`}>{topic.topic}<ArrowRight aria-hidden="true" weight="bold" /></Link>;
+  return <IntentPrefetchLink className={styles.topic} href={topicFilterHref(bank, topic.topic)} title={`Practise ${topic.topic} (${questions} in this paper)`}>{topic.topic}<ArrowRight aria-hidden="true" weight="bold" /></IntentPrefetchLink>;
 }
 
 const percent = (part: number, whole: number) => `${Math.round((part / whole) * 100)}%`;
@@ -117,10 +117,10 @@ export function PastPaperPaperPage({ view }: { view: PaperView }) {
         {session.length > 0 && <ChipRow label="Same session" papers={session} text={shortName} />}
         {(previous || next) && <nav aria-label={`Paper ${paperNumber} in other sessions`} className={styles.neighbours}>
           <h3>Paper {paperNumber} · other sessions</h3>
-          <div>{previous ? <Link href={paperHref(previous)} aria-label={`Previous: ${shortSession(previous.session)} ${previous.year} ${paperName(previous)}`}><ArrowLeft aria-hidden="true" weight="bold" /><span><b>{shortSession(previous.session)} {previous.year}</b>{previous.component !== p.component && <small>{paperName(previous)}</small>}</span></Link> : <span />}
-            {next ? <Link href={paperHref(next)} className={styles.next} aria-label={`Next: ${shortSession(next.session)} ${next.year} ${paperName(next)}`}><span><b>{shortSession(next.session)} {next.year}</b>{next.component !== p.component && <small>{paperName(next)}</small>}</span><ArrowRight aria-hidden="true" weight="bold" /></Link> : <span />}</div>
+          <div>{previous ? <IntentPrefetchLink href={paperHref(previous)} aria-label={`Previous: ${shortSession(previous.session)} ${previous.year} ${paperName(previous)}`}><ArrowLeft aria-hidden="true" weight="bold" /><span><b>{shortSession(previous.session)} {previous.year}</b>{previous.component !== p.component && <small>{paperName(previous)}</small>}</span></IntentPrefetchLink> : <span />}
+            {next ? <IntentPrefetchLink eager href={paperHref(next)} className={styles.next} aria-label={`Next: ${shortSession(next.session)} ${next.year} ${paperName(next)}`}><span><b>{shortSession(next.session)} {next.year}</b>{next.component !== p.component && <small>{paperName(next)}</small>}</span><ArrowRight aria-hidden="true" weight="bold" /></IntentPrefetchLink> : <span />}</div>
         </nav>}
-        <div className={styles.more}><Link href={`/past-papers/${subject}/${p.year}`}>All {p.year} papers</Link><Link href={`/past-papers/${subject}/${paperNumberSlug(p.paper)}`}>Every Paper {paperNumber}</Link></div>
+        <div className={styles.more}><IntentPrefetchLink href={`/past-papers/${subject}/${p.year}`}>All {p.year} papers</IntentPrefetchLink><IntentPrefetchLink href={`/past-papers/${subject}/${paperNumberSlug(p.paper)}`}>Every Paper {paperNumber}</IntentPrefetchLink></div>
       </section>
       {practice && <section className={styles.box} aria-labelledby="rail-practice">
         <div>
@@ -129,7 +129,7 @@ export function PastPaperPaperPage({ view }: { view: PaperView }) {
         </div>
         <div className={styles.more}>
           {topics.length > RAIL_TOPICS && <a href="#paper-questions">All {topics.length} topics <ArrowDown aria-hidden="true" weight="bold" /></a>}
-          <Link href={`/banks/${bank.slug}?paper=${encodeURIComponent(String(parseInt(p.paper, 10)))}`}>All Paper {paperNumber} questions by topic</Link>
+          <IntentPrefetchLink href={`/banks/${bank.slug}?paper=${encodeURIComponent(String(parseInt(p.paper, 10)))}`}>All Paper {paperNumber} questions by topic</IntentPrefetchLink>
         </div>
       </section>}
     </PaperWorkspace>
@@ -146,12 +146,12 @@ export function PastPaperPaperPage({ view }: { view: PaperView }) {
         <h3>Question by question</h3>
       </>}
       <p className={styles.count}>{view.complete ? `${questions.length} questions${p.maxMarks !== null ? ` · ${p.maxMarks} marks` : ''}` : p.questionCount > questions.length ? `${questions.length} of ${p.questionCount} questions listed` : `${questions.length} questions listed`}</p>
-      <ol aria-label="Questions in this paper">{questions.map(q => <li key={q.id}><b>Q{q.number}</b><span>{q.topics.map((topic, i) => <span key={topic}>{i > 0 && ', '}{practice ? <Link href={topicFilterHref(bank.slug, topic)}>{topic}</Link> : topic}</span>)}</span>{q.marks !== null && <em>{q.marks} {q.marks === 1 ? 'mark' : 'marks'}</em>}</li>)}</ol>
+      <ol aria-label="Questions in this paper">{questions.map(q => <li key={q.id}><b>Q{q.number}</b><span>{q.topics.map((topic, i) => <span key={topic}>{i > 0 && ', '}{practice ? <IntentPrefetchLink href={topicFilterHref(bank.slug, topic)}>{topic}</IntentPrefetchLink> : topic}</span>)}</span>{q.marks !== null && <em>{q.marks} {q.marks === 1 ? 'mark' : 'marks'}</em>}</li>)}</ol>
     </section>}
     {worked.length > 0 && <section className={`${styles.questions} ${styles.worked}`} aria-labelledby="worked-answers">
       <h2 id="worked-answers">{view.preview ? 'Worked answers: free preview' : 'Worked answers'}</h2>
       <p>{view.preview
-        ? <>Step-by-step solutions to {worked.length} of this paper&rsquo;s questions, with the mark-scheme points each step earns. The rest are worked the same way in the {practice ? <Link href={`/banks/${bank.slug}`}>{name} question bank</Link> : `${name} question bank`}, with a plan.</>
+        ? <>Step-by-step solutions to {worked.length} of this paper&rsquo;s questions, with the mark-scheme points each step earns. The rest are worked the same way in the {practice ? <IntentPrefetchLink href={`/banks/${bank.slug}`}>{name} question bank</IntentPrefetchLink> : `${name} question bank`}, with a plan.</>
         : 'Step-by-step solutions, with the mark-scheme points each step earns.'}</p>
       <WorkedAnswerHashOpener />
       {worked.map(w => <details key={w.number} id={`worked-q${w.number}`}>
