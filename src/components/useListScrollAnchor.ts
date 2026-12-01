@@ -114,15 +114,22 @@ export function useListScrollAnchor(list: RefObject<HTMLElement | null>, ready: 
       if (Date.now() - restore.startedAt > RESTORE_WINDOW_MS) { restore.state = "done"; return true; }
       const card = anchor.id ? root.querySelector<HTMLElement>(`article[data-question-id="${CSS.escape(anchor.id)}"]`) : null;
       if (!card && !(ready && !anchor.id)) return false;
+      const top = Math.max(0, Math.round(card ? window.scrollY + card.getBoundingClientRect().top - anchor.offset : anchor.y));
+      // Not reachable yet (the page below is still growing): scrolling now would stop at the bottom,
+      // where the growth would then push things around under the student. Wait for the page to grow.
+      if (top > document.documentElement.scrollHeight - window.innerHeight + 1) return false;
       restore.state = "done";
-      const top = card ? window.scrollY + card.getBoundingClientRect().top - anchor.offset : anchor.y;
-      window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: "instant" });
+      window.scrollTo({ top, behavior: "instant" });
       return true;
     };
     if (place()) return;
-    const observer = new MutationObserver(() => { if (place()) observer.disconnect(); });
-    observer.observe(root, { childList: true, subtree: true });
-    const timer = window.setTimeout(() => { place(); observer.disconnect(); }, RESTORE_WINDOW_MS);
-    return () => { observer.disconnect(); window.clearTimeout(timer); };
+    const check = () => { if (place()) stop(); };
+    const mutations = new MutationObserver(check);
+    mutations.observe(root, { childList: true, subtree: true });
+    const resizes = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(check);
+    resizes?.observe(document.documentElement);
+    const timer = window.setTimeout(() => { if (restore.state === "pending") restore.state = "done"; stop(); }, RESTORE_WINDOW_MS);
+    function stop() { mutations.disconnect(); resizes?.disconnect(); window.clearTimeout(timer); }
+    return stop;
   }, [list, ready]);
 }

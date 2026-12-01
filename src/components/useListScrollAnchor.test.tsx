@@ -9,6 +9,7 @@ function stubLayout() {
   let scrollY = 0;
   Object.defineProperty(window, "scrollY", { configurable: true, get: () => scrollY });
   Object.defineProperty(window, "innerHeight", { configurable: true, value: 800 });
+  Object.defineProperty(document.documentElement, "scrollHeight", { configurable: true, get: () => 500 + document.querySelectorAll("article[data-question-id]").length * 1000 + 800 });
   const scrollTo = vi.fn((options: ScrollToOptions) => { scrollY = options.top ?? 0; });
   window.scrollTo = scrollTo as unknown as typeof window.scrollTo;
   vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
