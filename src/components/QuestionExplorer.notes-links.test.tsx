@@ -73,6 +73,7 @@ describe("QuestionExplorer notes card and answer revise strip", () => {
     expect(await screen.findByText("Learn this topic")).toBeInTheDocument();
     expect(screen.queryByRole("region", { name: "Revise this topic" })).not.toBeInTheDocument();
     expect(window.sessionStorage.getItem("ppp-notes-card-hidden:ib-sl")).toBe("1");
+    expect(document.activeElement).toHaveClass("results-heading");
     view.unmount();
     render(<QuestionExplorer questions={[question]} bankSlug="ib-sl" access={fullAccess} initialState={state([name])} notesCard={notesCard} />);
     expect(screen.queryByRole("region", { name: "Revise this topic" })).not.toBeInTheDocument();

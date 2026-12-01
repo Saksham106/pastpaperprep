@@ -41,7 +41,8 @@ Page-speed data (Web Vitals: LCP, INP, CLS, FCP, TTFB) comes from the anonymous 
 | `question_list_more` | bank page, "Show 24 more questions" | `bank`, `shown` (questions listed after the click) |
 | `question_list_empty` | bank page, when the student's own filter or search leaves no questions, after the full bank index has loaded and the server search has answered successfully (a failed search falls back to local matching and is not counted); not for saved-only, worksheet or shared lists; once per settled state (800 ms), never the search text | `bank`, `filters` (number of picked values), `search` (boolean), `freeOnly` |
 | `question_image_first_load` | bank page loaded directly (not reached by in-app navigation): the first question image finishing loading, once per document | `bank`, `ms` (since the document started loading, so a page-load time), `host` (store of the source link), `verifiedCrop` (hash-checked crop, so `ms` includes that check) |
-| `answer_reveal` | bank page | `bank`, `freePreview`, `notes` (the question has a lesson, so the answer shows the revise strip) |
+| `answer_reveal` | bank page | `bank`, `freePreview` |
+| `answer_revise_view` | bank page, the "Unsure why? Revise …" strip under a revealed answer, once half of it is on screen; once per question per page | `bank`, `lesson?` (item, e.g. `1.6`) |
 | `answer_revise_click` | bank page, "Unsure why? Revise …" strip under a revealed answer | `bank`, `lesson?` (item, e.g. `1.6`) |
 | `explanation_open` | bank page, Explanation button | `bank`, `freePreview` |
 | `helper_open` | "Ask" button on an unlocked question card (or the phone page opened from its QR code, `surface: "phone"`) | `bank`, `freePreview`, `surface?` |
@@ -55,7 +56,7 @@ Page-speed data (Web Vitals: LCP, INP, CLS, FCP, TTFB) comes from the anonymous 
 | `question_full_paper_click` | bank page, "Full paper" link on an unlocked question card | `bank` |
 | `worked_answer_link_copy` | free past-paper page, copy-link icon on a worked-answer row | `bank`, `paper` (archive id), `question` (number) |
 | `question_notes_click` | bank page, "Learn this topic" link on a question card; only rendered while that bank's notes course is visible | `bank` |
-| `notes_card_view` | bank page, "Revise this topic" card shown above the questions: once per subtopic or topic choice (1–3 subtopics, or one topic), not after it is closed | `bank`, `kind` (`subtopic`, `topic`), `lessons` (rows shown) |
+| `notes_card_view` | bank page, "Revise this topic" card above the questions (1–3 subtopics, or one topic), once half of it is on screen; once per choice (and route) per page, never while closed | `bank`, `kind` (`subtopic`, `topic`), `lessons` (rows shown) |
 | `notes_card_click` | that card, a lesson row or "All notes" | `bank`, `kind`, `lesson` (item, or `all`) |
 | `notes_card_dismiss` | that card's ×; hides it for the rest of the browser session | `bank`, `kind` |
 | `question_report` | bank page, flag on an unlocked question card ("Report a problem"); once per question per page session | `bank`, `questionId`, `issue` (`question_image`, `mark_scheme`, `explanation`, `other`), `freePreview`, `hasExplanation`. No free text. |

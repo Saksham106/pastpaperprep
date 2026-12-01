@@ -108,7 +108,8 @@ export function notesLinksForBank(bankSlug: string): Record<string, LessonLink> 
 }
 
 /** One lesson on a bank's "Revise this topic" card. */
-export type NotesCardLesson = { href: string; item: string; title: string; minutes: number };
+/** `extension`: an Extended-only lesson (two-level courses), which a Core view must not recommend. */
+export type NotesCardLesson = { href: string; item: string; title: string; minutes: number; extension?: true };
 
 /**
  * The bank's "Revise this topic" card data: every lesson the bank can link, in syllabus order, and each subtopic filter
@@ -162,7 +163,7 @@ export function notesCardForBank(bankSlug: string): NotesCard | undefined {
   return {
     courseHref: `/revision-notes/${course.slug}`,
     courseName: course.name,
-    lessons: shown.map((lesson) => ({ href: lessonPath(course, lesson), item: lesson.item, title: lesson.title, minutes: lesson.readingMinutes })),
+    lessons: shown.map((lesson) => ({ href: lessonPath(course, lesson), item: lesson.item, title: lesson.title, minutes: lesson.readingMinutes, ...(course.practice.kind !== "aa-items" && lesson.level === course.levels.extension ? { extension: true as const } : {}) })),
     subtopics,
     topics,
   };

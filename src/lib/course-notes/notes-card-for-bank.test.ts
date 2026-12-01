@@ -28,6 +28,10 @@ describe("notesCardForBank", () => {
     expect(card.lessons.length).toBeGreaterThan(50);
     expect(card.subtopics).toEqual({});
     expect(card.topics.Number.href).toBe("/revision-notes/igcse-maths-0580/number");
+    // Extended-only sections are marked, so a Core view can leave them out.
+    const extended = card.lessons.filter((entry) => entry.extension);
+    expect(extended.length).toBeGreaterThan(0);
+    expect(card.lessons.find((entry) => entry.item === "1.1")?.extension).toBeUndefined();
     expect(card.lessons[card.topics.Number.lessons[0]].item).toBe("1.1");
   });
 
