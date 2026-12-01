@@ -7,7 +7,7 @@ import { PAGE_NAVIGATION } from "@/components/PageTransition";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, CaretDown, Gear, Key } from "@phosphor-icons/react/dist/ssr";
 import { QualificationTabs } from "@/components/QualificationTabs";
-import { CourseCards, groupCourses, subjectGroups, type CourseRow } from "@/components/CourseCards";
+import { CourseCards, groupCourses, PAPERS_COMING_SOON, subjectGroups, type CourseRow } from "@/components/CourseCards";
 import type { CourseTone } from "@/components/CourseIcon";
 import { PRACTICE_MODES } from "@/components/practice-modes";
 import { bankEntryHref, hasFreeTier } from "@/lib/access";
@@ -53,7 +53,7 @@ export function DashboardContent({ authenticated, accessibleBanks, availableBank
     { id: "ib-diploma", label: "IB Diploma", qualification: "ib", groups: groupsFor("International Baccalaureate") },
     { id: "cambridge-a-level", label: "Cambridge A Level", qualification: "a-level", groups: groupsFor("Cambridge A Level") },
     { id: "cbse", label: "CBSE", qualification: "cbse", groups: groupsFor("CBSE") },
-  ] as const).filter((panel) => panel.groups.length > 0).map((panel) => ({ id: panel.id, label: panel.label, qualification: panel.qualification, panel: <CourseCards groups={panel.groups} pageTransition /> }));
+  ] as const).filter((panel) => panel.groups.length > 0).map((panel) => ({ id: panel.id, label: panel.label, qualification: panel.qualification, panel: <CourseCards groups={panel.groups} pageTransition papersSoon={panel.qualification === "cbse" ? PAPERS_COMING_SOON.cbse : undefined} /> }));
   // A plan says which qualification a student studies, until they pick one themselves.
   const includedIb = availableBanks.filter((bank) => accessible.has(bank.slug) && bank.qualification === "International Baccalaureate").length;
   const includedIgcse = availableBanks.filter((bank) => accessible.has(bank.slug) && bank.qualification === "Cambridge IGCSE").length;

@@ -67,6 +67,8 @@ export function PastPaperHub({ banks, qualification, boards }: { banks: HubBank[
         <PaperFinder mode="subjects" subjects={banks.map(b => ({ name: b.name, code: /\b([09]\d{3})$/.exec(b.name)?.[1] ?? '', href: `/past-papers/${b.subjectSlug}` }))} />
       </div>
     </header>
+    {/* The header's "Full past papers" lands here for a CBSE student until CBSE has whole papers. */}
+    {!qualification && !available.has('cbse') && <Link className={styles.soonNote} href="/cbse">Full CBSE papers are coming soon. Practise CBSE by chapter <ArrowRight aria-hidden="true" weight="bold" /></Link>}
     <div className={styles.subjectGrid}>{GROUPS.map(([tone, name, matches]) => {
       const group = banks.filter(b => b.tone === tone && (!matches || matches(b)));
       return group.length > 0 && <section key={name} className={styles.subjectCard} data-subject-tone={tone} aria-label={name}>

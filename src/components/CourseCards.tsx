@@ -24,6 +24,9 @@ const meta = ({ count, meta }: { count: number; meta?: string }, unit: string) =
 
 export type CourseGroup = { name: string; tone: CourseTone; rows: CourseRow[] };
 
+/** Shown under the Full papers switch for a board whose whole papers aren't in the library yet. */
+export const PAPERS_COMING_SOON = { cbse: "Full CBSE papers are coming soon. Practise by chapter below for now." } as const;
+
 const SUBJECTS: readonly { name: string; tone: CourseTone; matches: (bank: Bank) => boolean }[] = [
   { name: "Mathematics", tone: "math", matches: (bank) => bank.subject.includes("Mathematics") || bank.subject.includes("Additional") },
   { name: "Chemistry", tone: "chemistry", matches: (bank) => bank.subject.includes("Chemistry") },
@@ -55,9 +58,11 @@ export function subjectGroups(banks: readonly Bank[]): { name: string; tone: Cou
  * depending on the By topic / Full papers switch (data-mode on an ancestor); courses without
  * full papers keep their topic link in both modes.
  */
-export function CourseCards({ groups, pageTransition = false }: { groups: readonly CourseGroup[]; pageTransition?: boolean }) {
+export function CourseCards({ groups, pageTransition = false, papersSoon }: { groups: readonly CourseGroup[]; pageTransition?: boolean; papersSoon?: string }) {
   const transition = pageTransition ? PAGE_NAVIGATION : undefined;
-  return <div className={styles.grid}>{groups.map((group) => <section className={`${styles.card} course-tone-${group.tone}`} data-subject-tone={group.tone} key={group.name}>
+  // With no full papers on the board, the Full papers switch says so instead of quietly repeating the topic links.
+  const soon = papersSoon && groups.every((group) => group.rows.every((row) => !row.papers)) ? <p className={styles.papersSoon} role="note">{papersSoon}</p> : null;
+  return <>{soon}<div className={styles.grid}>{groups.map((group) => <section className={`${styles.card} course-tone-${group.tone}`} data-subject-tone={group.tone} key={group.name}>
     <header className={styles.head}><h3>{group.name}</h3><span className={styles.mark}><CourseIcon tone={group.tone} /></span></header>
     <div className={styles.rows}>{group.rows.map((row) => <Fragment key={row.slug}>
       <Link className={styles.row} transitionTypes={transition} href={row.topics.href} data-bank-slug={row.slug} data-mode-item={row.papers ? "topics" : undefined} data-has-free-tier={row.freeTier ? "true" : undefined} aria-label={`${row.name}${row.fresh ? ", new" : ""}, practice by topic`}>
@@ -67,5 +72,5 @@ export function CourseCards({ groups, pageTransition = false }: { groups: readon
         <strong>{row.name}{row.tag && <em>{row.tag}</em>}</strong>{meta(row.papers, "papers")}<ArrowRight aria-hidden="true" weight="bold" />
       </Link>}
     </Fragment>)}</div>
-  </section>)}</div>;
+  </section>)}</div></>;
 }

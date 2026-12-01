@@ -17,6 +17,8 @@
 /* The By topic / Full papers switch shows one link per course. */
 .row[data-mode-item="papers"], :global([data-mode="papers"]) .row[data-mode-item="topics"] { display: none; }
 :global([data-mode="papers"]) .row[data-mode-item="papers"] { display: grid; }
+.papersSoon { display: none; margin: 0 0 14px; color: var(--muted, #5b6478); font: 600 .95rem/1.4 var(--font-body); }
+:global([data-mode="papers"]) .papersSoon { display: block; }
 
 /* Rows ease in when the switch or a tab reveals them (display: none → grid restarts the animation). */
 @media (prefers-reduced-motion: no-preference) {
