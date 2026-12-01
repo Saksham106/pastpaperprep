@@ -7,6 +7,7 @@ import { ArrowRight, CaretDown } from "@phosphor-icons/react/dist/ssr";
 import type { Bank } from "@/lib/banks";
 import { getCatalogRuntimeBanks } from "@/lib/catalog";
 import { CourseCards, groupCourses } from "@/components/CourseCards";
+import { HOME_POPULAR_BANKS } from "@/lib/recent-banks";
 import { PRACTICE_MODES } from "@/components/practice-modes";
 import { SmartSearch } from "@/components/SmartSearch";
 import { QualificationTabs } from "@/components/QualificationTabs";
@@ -37,7 +38,7 @@ const roundedDown = (count: number) => `${(Math.floor(count / 1000) * 1000).toLo
 export type HomePaperLinks = Readonly<Record<string, { href: string; count: number }>>;
 
 function SubjectCards({ banks, papers }: { banks: readonly Bank[]; papers: HomePaperLinks }) {
-  return <CourseCards groups={groupCourses(banks, (bank) => ({ slug: bank.slug, name: bank.shortName, topics: { href: bankEntryHref(bank.slug), count: bank.questionCount }, papers: papers[bank.slug], freeTier: hasFreeTier(bank.slug) }))} />;
+  return <CourseCards groups={groupCourses(banks, (bank) => ({ slug: bank.slug, name: bank.shortName, topics: { href: bankEntryHref(bank.slug), count: bank.questionCount }, papers: papers[bank.slug], freeTier: hasFreeTier(bank.slug) }))} popular={HOME_POPULAR_BANKS} />;
 }
 
 export function MarketingHome({ environment = process.env, papers = {}, news = [], comingSoon = [] }: { environment?: Record<string, string | undefined>; papers?: HomePaperLinks; news?: readonly UpdateNews[]; comingSoon?: readonly string[] }) {

@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { Fragment } from "react";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import type { Bank } from "@/lib/banks";
 import { CourseIcon, type CourseTone } from "@/components/CourseIcon";
+import { CourseRowLink, LikelyBanksProvider } from "@/components/CourseCardsPrefetch";
 import { PAGE_NAVIGATION } from "@/components/PageTransition";
 import styles from "./CourseCards.module.css";
 
@@ -55,17 +55,27 @@ export function subjectGroups(banks: readonly Bank[]): { name: string; tone: Cou
  * depending on the By topic / Full papers switch (data-mode on an ancestor); courses without
  * full papers keep their topic link in both modes.
  */
-export function CourseCards({ groups, pageTransition = false }: { groups: readonly CourseGroup[]; pageTransition?: boolean }) {
+export function CourseCards({ groups, pageTransition = false, included, popular }: {
+  groups: readonly CourseGroup[];
+  pageTransition?: boolean;
+  /** The student's paid banks: prefetched on sight, after their recently opened ones. */
+  included?: readonly string[];
+  /** Fallback for visitors with no history (home page): prefetched on sight. */
+  popular?: readonly string[];
+}) {
   const transition = pageTransition ? PAGE_NAVIGATION : undefined;
-  return <div className={styles.grid}>{groups.map((group) => <section className={`${styles.card} course-tone-${group.tone}`} data-subject-tone={group.tone} key={group.name}>
-    <header className={styles.head}><h3>{group.name}</h3><span className={styles.mark}><CourseIcon tone={group.tone} /></span></header>
-    <div className={styles.rows}>{group.rows.map((row) => <Fragment key={row.slug}>
-      <Link className={styles.row} transitionTypes={transition} href={row.topics.href} data-bank-slug={row.slug} data-mode-item={row.papers ? "topics" : undefined} data-has-free-tier={row.freeTier ? "true" : undefined} aria-label={`${row.name}${row.fresh ? ", new" : ""}, practice by topic`}>
-        <strong>{row.name}{row.tag && <em>{row.tag}</em>}</strong>{meta(row.topics, "questions")}<ArrowRight aria-hidden="true" weight="bold" />
-      </Link>
-      {row.papers && <Link className={styles.row} transitionTypes={transition} href={row.papers.href} data-papers-slug={row.slug} data-mode-item="papers" aria-label={`${row.name}${row.fresh ? ", new" : ""}, full past papers`}>
-        <strong>{row.name}{row.tag && <em>{row.tag}</em>}</strong>{meta(row.papers, "papers")}<ArrowRight aria-hidden="true" weight="bold" />
-      </Link>}
-    </Fragment>)}</div>
-  </section>)}</div>;
+  // A grid of ~45 courses: only the likely ones prefetch before a hover (CourseCardsPrefetch.tsx).
+  return <LikelyBanksProvider present={groups.flatMap((group) => group.rows.map((row) => row.slug))} included={included} popular={popular}>
+    <div className={styles.grid}>{groups.map((group) => <section className={`${styles.card} course-tone-${group.tone}`} data-subject-tone={group.tone} key={group.name}>
+      <header className={styles.head}><h3>{group.name}</h3><span className={styles.mark}><CourseIcon tone={group.tone} /></span></header>
+      <div className={styles.rows}>{group.rows.map((row) => <Fragment key={row.slug}>
+        <CourseRowLink bankSlug={row.slug} className={styles.row} transitionTypes={transition} href={row.topics.href} data-bank-slug={row.slug} data-mode-item={row.papers ? "topics" : undefined} data-has-free-tier={row.freeTier ? "true" : undefined} aria-label={`${row.name}${row.fresh ? ", new" : ""}, practice by topic`}>
+          <strong>{row.name}{row.tag && <em>{row.tag}</em>}</strong>{meta(row.topics, "questions")}<ArrowRight aria-hidden="true" weight="bold" />
+        </CourseRowLink>
+        {row.papers && <CourseRowLink bankSlug={row.slug} className={styles.row} transitionTypes={transition} href={row.papers.href} data-papers-slug={row.slug} data-mode-item="papers" aria-label={`${row.name}${row.fresh ? ", new" : ""}, full past papers`}>
+          <strong>{row.name}{row.tag && <em>{row.tag}</em>}</strong>{meta(row.papers, "papers")}<ArrowRight aria-hidden="true" weight="bold" />
+        </CourseRowLink>}
+      </Fragment>)}</div>
+    </section>)}</div>
+  </LikelyBanksProvider>;
 }

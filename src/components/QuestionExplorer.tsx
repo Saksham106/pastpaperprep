@@ -62,6 +62,7 @@ import { AssetPlaceholder, MarkSchemeImage, SourceCropImage } from "@/components
 import { visiblePlaceholderSize } from "@/lib/reviewed-blank-tails";
 import { QuestionReport } from "@/components/QuestionReport";
 import { fullPaperQuestionHref } from "@/lib/paper-question-links";
+import { rememberRecentBank } from "@/lib/recent-banks";
 import "./worksheet-workspace.css";
 
 type MultiKey = ExplorerFilterKey;
@@ -445,6 +446,8 @@ access: ExplorerAccess;
   const explorerRootRef = useRef<HTMLElement>(null);
 
   const bank = bankSlug ?? questions[0]?.bankSlug;
+  // Bank cards elsewhere prefetch the banks a student opened last (recent-banks.ts).
+  useEffect(() => { if (bank) rememberRecentBank(bank); }, [bank]);
   const routeConfig = routeConfigFor(bank);
   const routeSupported = Boolean(routeConfig);
   const effectiveCourseRoute: CourseRouteSelection = routeSupported ? courseRoute : "all";

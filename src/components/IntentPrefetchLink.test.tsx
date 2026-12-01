@@ -16,6 +16,18 @@ describe("IntentPrefetchLink prefetch decision", () => {
     expect(link).toHaveAttribute("data-prefetch", "null");
   });
 
+  it("prefetches eager links on viewport (default Next behaviour)", () => {
+    render(<IntentPrefetchLink eager href="/past-papers/example">Paper</IntentPrefetchLink>);
+    const link = screen.getByRole("link", { name: "Paper" });
+    expect(link).toHaveAttribute("data-prefetch", "null");
+    expect(link).not.toHaveAttribute("eager");
+  });
+
+  it("eager never overrides the no-prefetch policy", () => {
+    render(<IntentPrefetchLink eager href="/login?next=%2Fpricing">Sign in</IntentPrefetchLink>);
+    expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute("data-prefetch", "false");
+  });
+
   it("never prefetches per-request pages with no loading screen, even on intent", () => {
     render(<><IntentPrefetchLink href="/login?next=%2Fpricing">Sign in</IntentPrefetchLink><IntentPrefetchLink href="/worksheets/build?bank=ib-sl">Build</IntentPrefetchLink></>);
     for (const name of ["Sign in", "Build"]) {
