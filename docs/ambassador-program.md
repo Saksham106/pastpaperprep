@@ -37,7 +37,7 @@ Remove anyone who unsubscribed from earlier broadcasts before importing.
 
 ```sql
 select a.created_at, u.email, a.full_name, a.school, a.country, a.board, a.year_group,
-       a.final_exams_year, a.cohort_size, a.pitch,
+       a.final_exams_year, a.pitch,
        (select count(*) from public.ambassador_applications s
         where s.status = 'accepted' and lower(s.school) = lower(a.school)) as accepted_at_school
 from public.ambassador_applications a
@@ -46,7 +46,7 @@ where a.status = 'pending'
 order by a.created_at;
 ```
 
-Prefer applicants from schools with no accepted ambassador, bigger cohorts, and a concrete plan.
+Prefer applicants from schools with no accepted ambassador and a concrete plan.
 
 ## Recording a decision
 

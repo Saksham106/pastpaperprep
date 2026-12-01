@@ -4,7 +4,6 @@ import { useActionState } from "react";
 import { PaperPlaneTilt } from "@phosphor-icons/react";
 import {
   AMBASSADOR_BOARDS,
-  AMBASSADOR_COHORT_SIZES,
   AMBASSADOR_PITCH_MAX,
   AMBASSADOR_PITCH_MIN,
   initialAmbassadorFormState,
@@ -48,7 +47,7 @@ export function AmbassadorApplicationForm({ examYears }: { examYears: number[] }
       <label htmlFor="ambassador-school">School</label>
       <input id="ambassador-school" name="school" autoComplete="organization" defaultValue={typed.school} minLength={2} maxLength={120} required />
 
-      <div className="ambassador-form-row">
+      <div className="ambassador-form-row three">
         <div>
           <label htmlFor="ambassador-board">Course</label>
           <select id="ambassador-board" name="board" required defaultValue={typed.board ?? ""}>
@@ -60,21 +59,11 @@ export function AmbassadorApplicationForm({ examYears }: { examYears: number[] }
           <label htmlFor="ambassador-year-group">Year or grade</label>
           <input id="ambassador-year-group" name="yearGroup" placeholder="e.g. Year 11, DP1, Class 12" defaultValue={typed.yearGroup} maxLength={40} required />
         </div>
-      </div>
-
-      <div className="ambassador-form-row">
         <div>
           <label htmlFor="ambassador-exams">Final exams in</label>
           <select id="ambassador-exams" name="finalExamsYear" required defaultValue={typed.finalExamsYear ?? ""}>
             <option value="" disabled>Choose…</option>
             {examYears.map(year => <option key={year} value={year}>{year}</option>)}
-          </select>
-        </div>
-        <div>
-          <label htmlFor="ambassador-cohort">Students in your year taking it</label>
-          <select id="ambassador-cohort" name="cohortSize" required defaultValue={typed.cohortSize ?? ""}>
-            <option value="" disabled>Choose…</option>
-            {AMBASSADOR_COHORT_SIZES.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
           </select>
         </div>
       </div>

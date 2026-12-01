@@ -8,7 +8,6 @@ const valid = {
   board: "ib",
   yearGroup: "DP1",
   finalExamsYear: "2028",
-  cohortSize: "25_to_100",
   pitch: "I run the maths club and our year has a big WhatsApp group.",
   guardianOk: "on",
 };
@@ -30,7 +29,6 @@ describe("parseAmbassadorApplication", () => {
         board: "ib",
         yearGroup: "DP1",
         finalExamsYear: 2028,
-        cohortSize: "25_to_100",
         pitch: valid.pitch,
         guardianOk: true,
       },
@@ -45,7 +43,6 @@ describe("parseAmbassadorApplication", () => {
     ["yearGroup", "", /year or grade/],
     ["finalExamsYear", "2025", /final exams/],
     ["finalExamsYear", "2028.5", /final exams/],
-    ["cohortSize", "huge", /how many/],
     ["pitch", "too short", /more/],
     ["pitch", "x".repeat(601), /under 600/],
     ["guardianOk", null, /age/],

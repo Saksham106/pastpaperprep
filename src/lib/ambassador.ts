@@ -8,20 +8,12 @@ export const AMBASSADOR_BOARDS = [
   { value: "other", label: "Other" },
 ] as const;
 
-export const AMBASSADOR_COHORT_SIZES = [
-  { value: "under_25", label: "Fewer than 25" },
-  { value: "25_to_100", label: "25 to 100" },
-  { value: "over_100", label: "More than 100" },
-  { value: "not_sure", label: "Not sure" },
-] as const;
-
 export const AMBASSADOR_FIRST_EXAM_YEAR = 2026;
 export const AMBASSADOR_LAST_EXAM_YEAR = 2034;
 export const AMBASSADOR_PITCH_MIN = 20;
 export const AMBASSADOR_PITCH_MAX = 600;
 
 export type AmbassadorBoard = (typeof AMBASSADOR_BOARDS)[number]["value"];
-export type AmbassadorCohortSize = (typeof AMBASSADOR_COHORT_SIZES)[number]["value"];
 
 export type AmbassadorApplication = {
   fullName: string;
@@ -30,14 +22,13 @@ export type AmbassadorApplication = {
   board: AmbassadorBoard;
   yearGroup: string;
   finalExamsYear: number;
-  cohortSize: AmbassadorCohortSize;
   pitch: string;
   guardianOk: true;
 };
 
 export type AmbassadorStatus = "pending" | "accepted" | "declined";
 
-const FIELD_LIMITS = { fullName: 80, school: 120, country: 60, board: 20, yearGroup: 40, finalExamsYear: 4, cohortSize: 20, pitch: AMBASSADOR_PITCH_MAX + 50 } as const;
+const FIELD_LIMITS = { fullName: 80, school: 120, country: 60, board: 20, yearGroup: 40, finalExamsYear: 4, pitch: AMBASSADOR_PITCH_MAX + 50 } as const;
 export type AmbassadorFormField = keyof typeof FIELD_LIMITS;
 /** What the student typed, sent back with an error so React's post-action form reset keeps it. */
 export type AmbassadorFormValues = Partial<Record<AmbassadorFormField, string>> & { guardianOk?: boolean };
@@ -78,7 +69,6 @@ export function parseAmbassadorApplication(form: FormData): { ok: true; value: A
   const board = oneLine(form.get("board"));
   const yearGroup = oneLine(form.get("yearGroup"));
   const finalExamsYearRaw = oneLine(form.get("finalExamsYear"));
-  const cohortSize = oneLine(form.get("cohortSize"));
   const pitchRaw = form.get("pitch");
   const pitch = typeof pitchRaw === "string" ? pitchRaw.trim() : "";
   const finalExamsYear = /^\d{4}$/.test(finalExamsYearRaw) ? Number(finalExamsYearRaw) : NaN;
@@ -89,14 +79,13 @@ export function parseAmbassadorApplication(form: FormData): { ok: true; value: A
   if (!AMBASSADOR_BOARDS.some(option => option.value === board)) return { ok: false, message: "Choose your course." };
   if (!lengthBetween(yearGroup, 1, 40)) return { ok: false, message: "Enter your year or grade." };
   if (!(finalExamsYear >= AMBASSADOR_FIRST_EXAM_YEAR && finalExamsYear <= AMBASSADOR_LAST_EXAM_YEAR)) return { ok: false, message: "Choose the year of your final exams." };
-  if (!AMBASSADOR_COHORT_SIZES.some(option => option.value === cohortSize)) return { ok: false, message: "Choose roughly how many students take your course." };
   if (pitch.length < AMBASSADOR_PITCH_MIN) return { ok: false, message: "Tell us a little more about how you'd spread the word." };
   if (pitch.length > AMBASSADOR_PITCH_MAX) return { ok: false, message: `Keep your answer under ${AMBASSADOR_PITCH_MAX} characters.` };
   if (form.get("guardianOk") !== "on") return { ok: false, message: "Tick the box to confirm your age." };
 
   return {
     ok: true,
-    value: { fullName, school, country, board: board as AmbassadorBoard, yearGroup, finalExamsYear, cohortSize: cohortSize as AmbassadorCohortSize, pitch, guardianOk: true },
+    value: { fullName, school, country, board: board as AmbassadorBoard, yearGroup, finalExamsYear, pitch, guardianOk: true },
   };
 }
 

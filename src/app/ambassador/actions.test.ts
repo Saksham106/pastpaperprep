@@ -11,7 +11,7 @@ const userId = "00000000-0000-4000-8000-000000000001";
 
 function form(overrides: Record<string, string> = {}) {
   const data = new FormData();
-  const values = { fullName: "Asha Rao", school: "Example School", country: "India", board: "cbse", yearGroup: "Class 12", finalExamsYear: "2027", cohortSize: "over_100", pitch: "Our class group chat has 200 students in it.", guardianOk: "on", ...overrides };
+  const values = { fullName: "Asha Rao", school: "Example School", country: "India", board: "cbse", yearGroup: "Class 12", finalExamsYear: "2027", pitch: "Our class group chat has 200 students in it.", guardianOk: "on", ...overrides };
   for (const [key, value] of Object.entries(values)) data.set(key, value);
   return data;
 }
@@ -33,7 +33,6 @@ describe("submitAmbassadorApplication", () => {
       p_board: "cbse",
       p_year_group: "Class 12",
       p_final_exams_year: 2027,
-      p_cohort_size: "over_100",
       p_pitch: "Our class group chat has 200 students in it.",
       p_guardian_ok: true,
     });

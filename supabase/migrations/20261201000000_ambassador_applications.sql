@@ -11,7 +11,6 @@ create table if not exists public.ambassador_applications (
   board text not null check (board in ('igcse', 'ib', 'a_level', 'cbse', 'other')),
   year_group text not null check (char_length(year_group) between 1 and 40),
   final_exams_year smallint not null check (final_exams_year between 2026 and 2034),
-  cohort_size text not null check (cohort_size in ('under_25', '25_to_100', 'over_100', 'not_sure')),
   pitch text not null check (char_length(pitch) between 20 and 600),
   guardian_ok boolean not null check (guardian_ok),
   status text not null default 'pending' check (status in ('pending', 'accepted', 'declined')),
@@ -47,7 +46,6 @@ create or replace function public.submit_ambassador_application(
   p_board text,
   p_year_group text,
   p_final_exams_year integer,
-  p_cohort_size text,
   p_pitch text,
   p_guardian_ok boolean
 )
@@ -76,22 +74,21 @@ begin
     or coalesce(p_board in ('igcse', 'ib', 'a_level', 'cbse', 'other'), false) is false
     or coalesce(char_length(v_year_group) between 1 and 40, false) is false
     or coalesce(p_final_exams_year between 2026 and 2034, false) is false
-    or coalesce(p_cohort_size in ('under_25', '25_to_100', 'over_100', 'not_sure'), false) is false
     or coalesce(char_length(v_pitch) between 20 and 600, false) is false
     or p_guardian_ok is distinct from true then
     raise exception 'invalid ambassador application' using errcode = '22023';
   end if;
 
-  insert into public.ambassador_applications (user_id, full_name, school, country, board, year_group, final_exams_year, cohort_size, pitch, guardian_ok)
-  values (v_user, v_full_name, v_school, v_country, p_board, v_year_group, p_final_exams_year, p_cohort_size, v_pitch, true)
+  insert into public.ambassador_applications (user_id, full_name, school, country, board, year_group, final_exams_year, pitch, guardian_ok)
+  values (v_user, v_full_name, v_school, v_country, p_board, v_year_group, p_final_exams_year, v_pitch, true)
   on conflict (user_id) do nothing
   returning user_id into v_inserted;
 
   return case when v_inserted is null then 'already_applied' else 'submitted' end;
 end;
 $$;
-revoke all on function public.submit_ambassador_application(text, text, text, text, text, integer, text, text, boolean) from public, anon, authenticated, service_role;
-grant execute on function public.submit_ambassador_application(text, text, text, text, text, integer, text, text, boolean) to authenticated;
+revoke all on function public.submit_ambassador_application(text, text, text, text, text, integer, text, boolean) from public, anon, authenticated, service_role;
+grant execute on function public.submit_ambassador_application(text, text, text, text, text, integer, text, boolean) to authenticated;
 
 -- The signed-in account's own application status, or null when it hasn't applied.
 create or replace function public.my_ambassador_application_status()

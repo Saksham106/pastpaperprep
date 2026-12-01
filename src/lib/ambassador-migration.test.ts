@@ -22,7 +22,7 @@ describe("ambassador applications migration contract", () => {
   });
 
   it("lets only signed-in students call the functions", () => {
-    for (const fn of ["submit_ambassador_application\\(text, text, text, text, text, integer, text, text, boolean\\)", "my_ambassador_application_status\\(\\)"]) {
+    for (const fn of ["submit_ambassador_application\\(text, text, text, text, text, integer, text, boolean\\)", "my_ambassador_application_status\\(\\)"]) {
       expect(migration).toMatch(new RegExp(`revoke all on function public\\.${fn} from public, anon, authenticated, service_role`));
       expect(migration).toMatch(new RegExp(`grant execute on function public\\.${fn} to authenticated;`));
     }

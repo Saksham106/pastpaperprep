@@ -25,7 +25,6 @@ export async function submitAmbassadorApplication(_previous: AmbassadorFormState
     p_board: application.board,
     p_year_group: application.yearGroup,
     p_final_exams_year: application.finalExamsYear,
-    p_cohort_size: application.cohortSize,
     p_pitch: application.pitch,
     p_guardian_ok: application.guardianOk,
   });

@@ -28,12 +28,12 @@ const as = async (db, role, sub = '') => {
 
 const answers = {
   name: '  Asha   Rao ', school: 'Example School', country: 'India', board: 'ib', year: 'DP1',
-  exams: 2028, cohort: '25_to_100', pitch: 'I run the maths club at my school.', guardian: true,
+  exams: 2028, pitch: 'I run the maths club at my school.', guardian: true,
 };
 const submit = (db, overrides = {}) => {
   const a = { ...answers, ...overrides };
-  return db.query('select public.submit_ambassador_application($1, $2, $3, $4, $5, $6, $7, $8, $9) as result',
-    [a.name, a.school, a.country, a.board, a.year, a.exams, a.cohort, a.pitch, a.guardian]);
+  return db.query('select public.submit_ambassador_application($1, $2, $3, $4, $5, $6, $7, $8) as result',
+    [a.name, a.school, a.country, a.board, a.year, a.exams, a.pitch, a.guardian]);
 };
 const result = async (promise) => (await promise).rows[0].result;
 
@@ -58,7 +58,7 @@ test('invalid, missing and NULL answers are refused', async () => {
     await as(db, 'authenticated', student);
     for (const overrides of [
       { name: ' ' }, { school: null }, { country: 'x' }, { board: 'edexcel' }, { board: null }, { year: '' },
-      { exams: 2025 }, { exams: null }, { cohort: 'huge' }, { pitch: 'short' }, { pitch: 'x'.repeat(601) },
+      { exams: 2025 }, { exams: null }, { pitch: 'short' }, { pitch: 'x'.repeat(601) },
       { guardian: false }, { guardian: null },
     ]) {
       await assert.rejects(submit(db, overrides), /invalid ambassador application/, JSON.stringify(overrides));
@@ -91,7 +91,7 @@ test('students cannot touch the table directly; the service role can only record
     await db.query("update public.ambassador_applications set status = 'accepted', reviewed_at = now()");
     await assert.rejects(db.query("update public.ambassador_applications set school = 'Changed'"), /permission denied/);
     await assert.rejects(db.query('delete from public.ambassador_applications'), /permission denied/);
-    await assert.rejects(db.query(`insert into public.ambassador_applications (user_id, full_name, school, country, board, year_group, final_exams_year, cohort_size, pitch, guardian_ok) values ('${other}', 'Ab', 'School', 'India', 'ib', 'DP1', 2028, 'not_sure', 'twenty characters long!', true)`), /permission denied/);
+    await assert.rejects(db.query(`insert into public.ambassador_applications (user_id, full_name, school, country, board, year_group, final_exams_year, pitch, guardian_ok) values ('${other}', 'Ab', 'School', 'India', 'ib', 'DP1', 2028, 'twenty characters long!', true)`), /permission denied/);
     await as(db, 'authenticated', student);
     assert.equal((await db.query('select public.my_ambassador_application_status() as s')).rows[0].s, 'accepted');
   } finally { await db.close(); }

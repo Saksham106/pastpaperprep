@@ -31,7 +31,7 @@ describe("ambassador page", () => {
     const html = renderToStaticMarkup(await AmbassadorPage());
     expect(rpc).toHaveBeenCalledWith("my_ambassador_application_status");
     expect(html).toContain("<form");
-    for (const name of ["fullName", "school", "country", "board", "yearGroup", "finalExamsYear", "cohortSize", "pitch", "guardianOk"]) {
+    for (const name of ["fullName", "school", "country", "board", "yearGroup", "finalExamsYear", "pitch", "guardianOk"]) {
       expect(html).toContain(`name="${name}"`);
     }
   });
