@@ -63,8 +63,8 @@ function eventUuid(eventKey: string): string {
 
 /**
  * Best-effort, bounded PostHog capture. Never throws or logs provider data.
- * With current analytics consent the event is tied to the account; otherwise it is an
- * anonymous count (no account ID, no person profile) so the funnel stays measurable.
+ * Every event carries the account id as `user_id`. With current analytics consent it is also tied
+ * to the account's person profile; otherwise it has no person profile.
  */
 export async function captureConversionOutcome(input: ConversionInput): Promise<void> {
   const token = process.env.POSTHOG_PROJECT_TOKEN ?? process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
@@ -76,8 +76,8 @@ export async function captureConversionOutcome(input: ConversionInput): Promise<
     const host = process.env.POSTHOG_HOST ?? process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.i.posthog.com";
     const base = new URL(host);
     if (base.protocol !== "https:" || base.username || base.password || base.search || base.hash) return;
-    // Without consent, ids come from a keyed hash of the event key: retries still dedupe, but
-    // nobody holding an account or invoice ID can recompute them and link the count to a person.
+    // Without consent, event ids come from a keyed hash of the event key: retries still dedupe, and
+    // invoice ids aren't exposed through them.
     const idSource = consented ? input.eventKey : anonymousIdSource(input.eventKey);
     const eventId = eventUuid(`uuid:${idSource}`);
     const properties: Record<string, string | boolean | number | string[]> = {
@@ -88,6 +88,7 @@ export async function captureConversionOutcome(input: ConversionInput): Promise<
       $process_person_profile: consented,
       $geoip_disable: true,
       identified: consented,
+      user_id: input.userId,
     };
     if (input.product && PRODUCTS.has(input.product)) properties.product = input.product;
     if (input.interval && INTERVALS.has(input.interval)) properties.interval = input.interval;

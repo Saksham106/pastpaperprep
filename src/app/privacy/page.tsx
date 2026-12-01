@@ -15,10 +15,10 @@ export default function PrivacyPage() {
         <li><strong>What you send us</strong>, including messages to support and to the study helper.</li>
       </ul>
       <h2>How we use it</h2>
-      <p>We use this information to provide and secure your account, give you the access you paid for, save your progress, send emails about your account and subscription, prevent abuse, and understand how PastPaperPrep is used so we can improve it. Usage information is looked at in aggregate, not to make decisions about you. We don&apos;t use your information for advertising.</p>
+      <p>We use this information to provide and secure your account, give you the access you paid for, save your progress, send emails about your account and subscription, prevent abuse, and understand how PastPaperPrep is used so we can improve it. We don&apos;t use usage information to make decisions about you. We don&apos;t use your information for advertising.</p>
       <h2>Cookies and analytics</h2>
-      <p>Essential cookies keep you signed in and remember your preferences. We also collect anonymous, cookie-free statistics about how the site is used and how it performs.</p>
-      <p>Optional analytics cookies are used only if you allow them. They help us understand returning visits and, if you&apos;re signed in, link your activity to your account (including your email address) with our analytics provider. You can change your choice at any time using Cookie settings in the footer.</p>
+      <p>Essential cookies keep you signed in and remember your preferences. We also collect cookie-free statistics about how the site is used and how it performs. If you&apos;re signed in, these are linked to your account with our analytics provider.</p>
+      <p>Optional analytics cookies are used only if you allow them. They help us understand returning visits and, if you&apos;re signed in, add your email address to your analytics record. You can change your choice at any time using Cookie settings in the footer.</p>
       <h2>Referrals</h2>
       <p>If you arrive through a referral link, we remember it for a limited time and may connect it to your account if you sign up, so we can credit the person or partner who referred you.</p>
       <h2>The study helper</h2>

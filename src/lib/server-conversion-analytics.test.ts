@@ -19,6 +19,7 @@ describe("captureConversionOutcome consent gating", () => {
     expect(sent.distinct_id).toBe("account:auth-user-123");
     expect(sent.properties.$process_person_profile).toBe(true);
     expect(sent.properties.identified).toBe(true);
+    expect(sent.properties.user_id).toBe("auth-user-123");
   });
   it("keeps an accepted consent identified for twelve months", async () => {
     getUserById.mockResolvedValue({ data: { user: { id: "auth-user-123", user_metadata: { analytics_consent: { accepted: true, version: 2, updated_at: new Date(Date.now() - 200 * 86400000).toISOString() } } } }, error: null });
@@ -33,7 +34,7 @@ describe("captureConversionOutcome consent gating", () => {
     expect(sent.properties.$process_person_profile).toBe(false);
     expect(sent.properties.identified).toBe(false);
     expect(raw).not.toContain("account:");
-    expect(raw).not.toContain("auth-user-123");
+    expect(sent.properties.user_id).toBe("auth-user-123");
     return sent;
   };
   it.each([

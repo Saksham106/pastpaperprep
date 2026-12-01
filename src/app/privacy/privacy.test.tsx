@@ -13,8 +13,8 @@ describe("privacy policy", () => {
 
   it("keeps optional analytics optional and says how to change the choice", () => {
     render(<PrivacyPage />);
-    expect(screen.getByText(/anonymous, cookie-free statistics/i)).toBeInTheDocument();
-    expect(screen.getByText(/Optional analytics cookies are used only if you allow them/i)).toHaveTextContent(/including your email address/i);
+    expect(screen.getByText(/cookie-free statistics/i)).toHaveTextContent(/if you.re signed in, these are linked to your account/i);
+    expect(screen.getByText(/Optional analytics cookies are used only if you allow them/i)).toHaveTextContent(/add your email address/i);
     expect(screen.getByText(/Cookie settings in the footer/i)).toBeInTheDocument();
   });
 

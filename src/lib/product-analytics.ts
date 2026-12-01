@@ -7,7 +7,7 @@ import { accountIdFromCookieHeader } from "@/lib/supabase/auth-cookie";
 import { isExpectedRequestError as isExpectedControlFlow } from "@/lib/expected-request-error";
 export { isExpectedRequestError as isExpectedControlFlow } from "@/lib/expected-request-error";
 
-/** Signed-in account id for error and failure reports only (disclosed in /privacy); undefined when signed out. */
+/** Signed-in account id for every browser event and error report (disclosed in /privacy); undefined when signed out. */
 export function browserAccountId(): string | undefined {
   try { return typeof document === "undefined" ? undefined : accountIdFromCookieHeader(document.cookie); } catch { return undefined; }
 }
@@ -119,14 +119,16 @@ export function pinCaptureEndpoint(client: object | null | undefined) {
 }
 
 /**
- * Every anonymous event says whether the visitor is signed in (a boolean, never the account), their
- * network class and the release, so speed and behaviour can be split by those. Heatmap batches skip it.
+ * Every event says whether the visitor is signed in and, if so, carries the account's id as `user_id`
+ * (never the email), plus their network class and the release, so usage can be followed per account
+ * and speed split by network. No cookie or browser storage is added for it. Heatmap batches skip it.
  */
 function withEventContext<T extends { event?: string; properties?: Record<string, unknown> }>(event: T | null): T | null {
   if (!event?.properties || event.event === "$$heatmap" || typeof window === "undefined") return event;
   let context = {};
   try { context = analyticsEventContext(window); } catch { /* Context is optional enrichment. */ }
-  return { ...event, properties: { ...event.properties, ...context, signed_in: browserAccountId() !== undefined } };
+  const accountId = browserAccountId();
+  return { ...event, properties: { ...event.properties, ...context, signed_in: accountId !== undefined, ...(accountId ? { user_id: accountId } : {}) } };
 }
 
 /**
