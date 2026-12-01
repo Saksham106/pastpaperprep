@@ -113,7 +113,7 @@ order by activity_date;
 
 ## Where do new accounts come from?
 
-Accounts created from the release of PR #567 carry `signup_source` in `auth.users.raw_user_meta_data` (see `src/lib/signup-source.ts`; disclosed under "How you found us" in /privacy). It holds the referring host, an allowlisted `utm_source`/`utm_medium` (anything else is `other`), a coarse landing route and the time.
+Accounts created from the release of PR #567 carry `signup_source` in `auth.users.raw_user_meta_data` (see `src/lib/signup-source.ts`; covered in /privacy as "how you first found us"). It holds the referring host, an allowlisted `utm_source`/`utm_medium` (anything else is `other`), a coarse landing route and the time.
 
 Read it as a hint, not proof:
 - It is the **first touch of the browser tab's session**, not necessarily the visit that signed up.
