@@ -4,7 +4,7 @@ import { notesCardLesson, notesCardView, type NotesCardQuestion } from "@/lib/no
 
 const lesson = (item: string, extension = false) => ({ href: `/n/${item}`, item, title: `Lesson ${item}`, minutes: 20, ...(extension ? { extension: true as const } : {}) });
 const card: NotesCard = {
-  courseHref: "/n",
+  courseHref: "/n", courseName: "Course",
   lessons: [lesson("1.1"), lesson("1.6"), lesson("5.1"), lesson("6.1"), lesson("7.1"), lesson("7.2", true), lesson("7.3", true)],
   subtopics: { Moles: [1, 2], Atoms: [0], Wide: [0, 1, 2, 3], Vectors: [4, 5, 6] },
   topics: { Number: { href: "/n/number", lessons: [0, 1, 2, 3] }, Bonding: { lessons: [4] }, Geometry: { href: "/n/geometry", lessons: [5, 6, 4] } },

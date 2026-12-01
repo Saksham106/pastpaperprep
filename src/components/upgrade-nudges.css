@@ -35,3 +35,30 @@
 }
 .question-list > .upgrade-milestone { margin: 0; }
 .question-locked-upgrade { width: fit-content; min-height: 40px; margin-top: 8px; }
+
+/* Varied feed cards (2026-11-30): icon layout, value and sale tones, depth bar, mini pages, chat sample. */
+.upgrade-card.has-icon { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; }
+.upgrade-card-icon { width: 42px; height: 42px; display: grid; place-items: center; color: var(--cobalt-strong); background: var(--cobalt-faint); border-radius: 11px; font-size: 21px; }
+.upgrade-card.is-value { padding: 18px 20px; background: var(--subject-panel-tint, var(--surface-raised)); border: 1px solid color-mix(in srgb, var(--course-accent, var(--cobalt)) 25%, transparent); border-radius: 12px; box-shadow: var(--shadow-sm); }
+.upgrade-card.is-value .upgrade-eyebrow { color: var(--course-accent, var(--cobalt-strong)); }
+.upgrade-card.is-value .upgrade-card-icon { color: var(--course-accent, var(--cobalt-strong)); background: var(--course-pastel, var(--cobalt-faint)); }
+.upgrade-card.is-sale { position: relative; padding: 18px 20px; background: linear-gradient(180deg, color-mix(in srgb, #f5b82e 18%, var(--surface-raised)), var(--surface-raised) 75%); border: 1px solid color-mix(in srgb, #d9a21f 55%, var(--line)); border-radius: 12px; box-shadow: var(--shadow-sm); }
+.upgrade-card.is-sale .upgrade-eyebrow { color: color-mix(in srgb, #8a5a00 85%, var(--ink)); }
+.upgrade-card.is-sale h3 s { margin-left: 6px; color: var(--muted); font-weight: 500; font-size: .92rem; }
+.upgrade-sale-ends { position: absolute; top: 16px; right: 18px; padding: 4px 8px; color: #6e4700; background: #ffe7b0; border-radius: 999px; font: 700 .68rem/1 var(--font-mono); }
+.upgrade-split { display: flex; height: 12px; margin: 14px 0 6px; overflow: hidden; background: var(--cobalt); border-radius: 999px; }
+.upgrade-split i:first-child { display: block; background: color-mix(in srgb, var(--cobalt) 30%, var(--surface-raised)); }
+.upgrade-card .upgrade-split-key { display: flex; gap: 16px; font-size: .82rem; }
+.upgrade-split-key b { color: var(--ink); }
+.upgrade-pages { display: flex; gap: 6px; margin-top: 12px; }
+.upgrade-pages i { position: relative; width: 44px; height: 58px; background: #fff; border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 1px 2px rgb(0 0 0 / .06); }
+.upgrade-pages i::before { content: ""; position: absolute; inset: 9px 8px auto; height: 3px; background: var(--line); border-radius: 2px; box-shadow: 0 7px 0 var(--line), 0 14px 0 var(--line), 0 21px 0 var(--line); }
+.upgrade-pages i.is-scheme { background: var(--cobalt-faint); }
+.upgrade-chat { display: grid; gap: 6px; max-width: 440px; margin: 12px 0 10px; }
+.upgrade-chat span { padding: 8px 12px; color: var(--ink); background: var(--surface-raised); border: 1px solid var(--line); border-radius: 12px; font-size: .88rem; }
+.upgrade-chat span.is-student { justify-self: end; color: #fff; background: var(--cobalt); border-color: transparent; }
+@media (max-width: 640px) {
+  .upgrade-card.has-icon { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .upgrade-card.is-value, .upgrade-card.is-sale { padding: 15px 14px; }
+  .upgrade-sale-ends { position: static; display: inline-block; margin-bottom: 8px; }
+}
