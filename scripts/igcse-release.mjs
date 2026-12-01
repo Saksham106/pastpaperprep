@@ -142,19 +142,29 @@ export const RELEASE_BANKS = {
   },
   // CBSE Class 10 Science (086): 2,375 rows (78 sets, 2023-2026 main, compartment and the 2026 second exam; 966 aliases served
   // through their canonical question, 144 held), one segmentation lane, built with ../ppp-ingestion-toolkit.
+  // v2 (ea15ffe, 2,403 rows, 116 held): the prefix still names the first candidate. 64 newly served crops are added and 12
+  // crops re-cut after the upload are served as .v2.webp revisions beside their originals; 2025-m-142 Q29, held in v2,
+  // retires its two uploaded crops. d9be716 fixed one transcript (2026-e-183 Q17), re-finalized against the same receipt.
   'cbse-10-science': {
     prefix: 'cbse-10-science/releases/full2375-v1-957e2ef49450',
     sourceRootEnv: 'PASTPAPERPREP_CBSE_10_SCIENCE_SOURCE_ROOT',
     candidateSeal: 'blanked-v1',
-    originalCandidateRuntimeSha256: '31c5bcd4b7ac08eab25ef5da69116b02b8f22ec638e7551840f29a5a59c27f95',
+    originalCandidateRuntimeSha256: '5abb3bedc9763ecdf5de624fcc02b25949c7c830fed17789a39d9494d1516cd6',
+    // Each retired crop as its first upload recorded it (the 4e952dc0 manifest and the upload log): key, SHA-256 and size.
+    retiredCrops: [
+      { key: 'markschemes/cbse10s-2025-m-142/q29-6-1.webp', sha256: 'b403540fa09af83beb18f7fc199ac3a54f8b8fca870cd58409ef23615b579977', size: 7298 },
+      { key: 'questions/cbse10s-2025-m-142/q29-15-1.webp', sha256: '037f4e3fbdbb01ea9acba42e09fa0c259f651fcbd54713f69de36e77351fa1e1', size: 13650 },
+    ],
   },
   // CBSE Class 12 Physics (042): 1,624 rows (75 sets, 2023-2026 main + compartment; 720 aliases served through their canonical
   // question, 405 held), one segmentation lane, built with ../ppp-ingestion-toolkit.
+  // v2 (94393dd, 1,773 rows, 254 held): the prefix still names the first candidate; 362 crops of the 149 newly served 2026
+  // questions are added beside the verified ones (none re-cut or retired).
   'cbse-12-physics': {
     prefix: 'cbse-12-physics/releases/full1624-v1-d2e3683c8e1d',
     sourceRootEnv: 'PASTPAPERPREP_CBSE_12_PHYSICS_SOURCE_ROOT',
     candidateSeal: 'blanked-v1',
-    originalCandidateRuntimeSha256: 'd2e3683c8e1d91a9d7c540c229d251754379406d3b25c64c304a2e0eabea6225',
+    originalCandidateRuntimeSha256: '1c7d4f67cc692b2fb6daca2abcbafaa20d2d3d292b9f5986d3787a17484f2937',
   },
   // CBSE Class 12 Biology (044): 1,805 rows (69 sets, 2023-2026 main + compartment; 813 aliases served through their canonical
   // question, 35 held), one segmentation lane, built with ../ppp-ingestion-toolkit.
@@ -162,7 +172,7 @@ export const RELEASE_BANKS = {
     prefix: 'cbse-12-biology/releases/full1805-v1-0ba3847d4293',
     sourceRootEnv: 'PASTPAPERPREP_CBSE_12_BIOLOGY_SOURCE_ROOT',
     candidateSeal: 'blanked-v1',
-    originalCandidateRuntimeSha256: '0ba3847d4293e900e9ecc7e6418717a54d662be5c2b4b8bac4dd0f75f2693c96',
+    originalCandidateRuntimeSha256: 'e957d5e1a4c95421b04593556dca1fa7c5974a584f4e7e0d7473c268b8eb40f9',
   },
   // CBSE Class 10 Mathematics, Standard (041, paper 1) and Basic (241, paper 2): 3,826 rows (146 sets with questions of 156;
   // 2023-2026 main, compartment and the 2026 second exam; 2,503 aliases served through their canonical question, 58 held),
@@ -181,7 +191,12 @@ export const RELEASE_BANKS = {
     prefix: 'cbse-12-maths/releases/full2088-v1-6929531a08fe',
     sourceRootEnv: 'PASTPAPERPREP_CBSE_12_MATHS_SOURCE_ROOT',
     candidateSeal: 'blanked-v1',
-    originalCandidateRuntimeSha256: 'b21391bbdd68f8082798cbc81ebe878de96751c99f506558a28bfd199929e7a0',
+    originalCandidateRuntimeSha256: 'b85cf09336d527edbf5b10fce9012e177a3ba1a1f6584822a72213acef91e22d',
+    // v2 (6b78d22, 2,089 rows, 201 held): Q13 and its twin 2025-m-173 Q11 released; Q13's re-cut question crop is a .v2.webp
+    // revision and the twin's two crops are new. aada7bb dropped Q12's stray second piece, which stays retired.
+    retiredCrops: [
+      { key: 'questions/cbse12m-2025-m-172/q12-9-2.webp', sha256: 'd0b0b433b4087793211993bb98a4b3dd8c01aa5bf249268735c8681063d8d885', size: 1038 },
+    ],
   },
   // CBSE Class 12 Economics (030): 1,438 rows (75 sets, 2023-2026 main + compartment; 1,647 aliases served through their
   // canonical question, 6 held), one segmentation lane, built with ../ppp-ingestion-toolkit.
@@ -193,11 +208,13 @@ export const RELEASE_BANKS = {
   },
   // CBSE Class 12 Accountancy (055): 2,361 rows (75 sets printed as 150 route papers, 2023-2026 main + compartment;
   // 4,450 aliases served through their canonical question, 27 held), one segmentation lane, built with ../ppp-ingestion-toolkit.
+  // v2 (542c235) re-typed 14 one-mark items as MCQs, data only: the same crops, finalized against the same verified receipt;
+  // the prefix names the first candidate.
   'cbse-12-accountancy': {
     prefix: 'cbse-12-accountancy/releases/full2361-v1-c1256c5ae6e4',
     sourceRootEnv: 'PASTPAPERPREP_CBSE_12_ACCOUNTANCY_SOURCE_ROOT',
     candidateSeal: 'blanked-v1',
-    originalCandidateRuntimeSha256: 'c1256c5ae6e4d41242e1aab035ea808e5acea4f5f126079b54b35dfcb16bfd2c',
+    originalCandidateRuntimeSha256: 'a730d5267310db3a4071c2e7c91a21732afee418ef182d1bf4eea4a85e4931d3',
   },
 };
 
@@ -318,6 +335,8 @@ function sourceRelativePath(bank, reference, coordinatedLane) {
   const parts = reference.split('/');
   if (parts.length !== 3) throw new Error(`Unsupported referenced asset layout: ${reference}`);
   const [kind, paper, file] = parts;
+  // A CBSE crop revision (`<stem>.v2.webp`, cbse-runtime-builder.mjs cropRevisions) is the source's re-cut `<stem>.webp`.
+  if (bank.startsWith('cbse-')) return `data/segmentation/full/assets/${paper}/${kind}/${file.replace(/\.v2\.webp$/, '.webp')}`;
   if (bank === 'igcse-biology-0610' && reference === 'markschemes/0610-2025-w-23/q2-row1-1.webp') {
     return 'data/classification/full-coverage-batch-repairs/batch94-ms/assets/0610-2025-w-23/markscheme/q2-row1-1.v2.webp';
   }

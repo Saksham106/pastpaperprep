@@ -104,18 +104,18 @@ declare const data: {
       furtherSubtopicCodes: Array<string>;
       markAllocation: {
         "1"?: number;
-        "8"?: number;
-        "12"?: number;
-        "3"?: number;
-        "9"?: number;
-        "4"?: number;
-        "5"?: number;
-        "2"?: number;
-        "10"?: number;
-        "13"?: number;
         "7"?: number;
-        "6"?: number;
+        "8"?: number;
+        "9"?: number;
+        "10"?: number;
         "11"?: number;
+        "12"?: number;
+        "6"?: number;
+        "3"?: number;
+        "5"?: number;
+        "4"?: number;
+        "2"?: number;
+        "13"?: number;
       };
       taxonomyPath: string;
     };
@@ -142,6 +142,7 @@ declare const data: {
       mcqKeySettlements: string;
       sourceManifest: string;
       blindResults: string;
+      transcriptCorrections: string;
     };
     sourceCandidateSha256: string;
     releaseTaxonomySha256: string;

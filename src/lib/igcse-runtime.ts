@@ -176,11 +176,11 @@ export const IGCSE_RUNTIME_COUNTS = {
   "a-level-computer-science-9618": [750, 85],
   "a-level-further-maths-9231": [813, 116],
   "cbse-12-chemistry": [1844, 75],
-  "cbse-10-science": [2375, 78],
-  "cbse-12-physics": [1624, 74],
+  "cbse-10-science": [2403, 78],
+  "cbse-12-physics": [1773, 74],
   "cbse-12-biology": [1805, 68],
   "cbse-10-maths": [3826, 146],
-  "cbse-12-maths": [2087, 75],
+  "cbse-12-maths": [2089, 75],
   "cbse-12-economics": [1438, 75],
   "cbse-12-accountancy": [2361, 150],
 } as const;
@@ -260,13 +260,13 @@ const EXPECTED_CANDIDATE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
   "a-level-computer-science-9618": "a456b8f0af531650a0d6b02fce3f1e5f1c1e13062572ab575d92e0eceba2e4b6",
   "a-level-further-maths-9231": "3e81092533b4fa5c3459f0d3a4576af53beb264fe7a84d1006f58f5763fd0171",
   "cbse-12-chemistry": "e8801103f0b540e443bd1f0a53cd7ef26aecf68f023f2d9fef6dd7794dd9d9da",
-  "cbse-10-science": "31c5bcd4b7ac08eab25ef5da69116b02b8f22ec638e7551840f29a5a59c27f95",
-  "cbse-12-physics": "d2e3683c8e1d91a9d7c540c229d251754379406d3b25c64c304a2e0eabea6225",
-  "cbse-12-biology": "0ba3847d4293e900e9ecc7e6418717a54d662be5c2b4b8bac4dd0f75f2693c96",
+  "cbse-10-science": "5abb3bedc9763ecdf5de624fcc02b25949c7c830fed17789a39d9494d1516cd6",
+  "cbse-12-physics": "1c7d4f67cc692b2fb6daca2abcbafaa20d2d3d292b9f5986d3787a17484f2937",
+  "cbse-12-biology": "e957d5e1a4c95421b04593556dca1fa7c5974a584f4e7e0d7473c268b8eb40f9",
   "cbse-10-maths": "da3dfa9d1cbdea6d7c5b97e1b18f7d079d4713a9ae81180f301c7afe16700446",
-  "cbse-12-maths": "b21391bbdd68f8082798cbc81ebe878de96751c99f506558a28bfd199929e7a0",
+  "cbse-12-maths": "b85cf09336d527edbf5b10fce9012e177a3ba1a1f6584822a72213acef91e22d",
   "cbse-12-economics": "c507a7c5c2505bfe56eac8f2db7f7601823b2d261c66288c4250b331fbaf3935",
-  "cbse-12-accountancy": "c1256c5ae6e4d41242e1aab035ea808e5acea4f5f126079b54b35dfcb16bfd2c",
+  "cbse-12-accountancy": "a730d5267310db3a4071c2e7c91a21732afee418ef182d1bf4eea4a85e4931d3",
 };
 
 const EXPECTED_SOURCE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
@@ -288,13 +288,13 @@ const EXPECTED_SOURCE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
   "a-level-computer-science-9618": "a456b8f0af531650a0d6b02fce3f1e5f1c1e13062572ab575d92e0eceba2e4b6",
   "a-level-further-maths-9231": "3e81092533b4fa5c3459f0d3a4576af53beb264fe7a84d1006f58f5763fd0171",
   "cbse-12-chemistry": "e8801103f0b540e443bd1f0a53cd7ef26aecf68f023f2d9fef6dd7794dd9d9da",
-  "cbse-10-science": "31c5bcd4b7ac08eab25ef5da69116b02b8f22ec638e7551840f29a5a59c27f95",
-  "cbse-12-physics": "d2e3683c8e1d91a9d7c540c229d251754379406d3b25c64c304a2e0eabea6225",
-  "cbse-12-biology": "0ba3847d4293e900e9ecc7e6418717a54d662be5c2b4b8bac4dd0f75f2693c96",
+  "cbse-10-science": "5abb3bedc9763ecdf5de624fcc02b25949c7c830fed17789a39d9494d1516cd6",
+  "cbse-12-physics": "1c7d4f67cc692b2fb6daca2abcbafaa20d2d3d292b9f5986d3787a17484f2937",
+  "cbse-12-biology": "e957d5e1a4c95421b04593556dca1fa7c5974a584f4e7e0d7473c268b8eb40f9",
   "cbse-10-maths": "da3dfa9d1cbdea6d7c5b97e1b18f7d079d4713a9ae81180f301c7afe16700446",
-  "cbse-12-maths": "b21391bbdd68f8082798cbc81ebe878de96751c99f506558a28bfd199929e7a0",
+  "cbse-12-maths": "b85cf09336d527edbf5b10fce9012e177a3ba1a1f6584822a72213acef91e22d",
   "cbse-12-economics": "c507a7c5c2505bfe56eac8f2db7f7601823b2d261c66288c4250b331fbaf3935",
-  "cbse-12-accountancy": "c1256c5ae6e4d41242e1aab035ea808e5acea4f5f126079b54b35dfcb16bfd2c",
+  "cbse-12-accountancy": "a730d5267310db3a4071c2e7c91a21732afee418ef182d1bf4eea4a85e4931d3",
 };
 
 function canonicalSha256(value: unknown) {

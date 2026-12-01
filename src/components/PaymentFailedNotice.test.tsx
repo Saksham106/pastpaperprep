@@ -67,7 +67,8 @@ describe("PaymentFailedNotice", () => {
     expect(pay).toHaveAttribute("target", "_blank");
     expect(pay).toHaveAttribute("rel", "noopener noreferrer");
     expect(fetchMock).toHaveBeenCalledWith("/api/billing/payment-notice", { cache: "no-store" });
-    expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_notice_view", { placement: "dashboard", state: "grace", action: "pay" });
+    // The view is counted from a passive effect, which can flush just after the notice's text commits.
+    await waitFor(() => expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_notice_view", { placement: "dashboard", state: "grace", action: "pay" }));
     fireEvent.click(pay);
     expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_notice_click", { placement: "dashboard", state: "grace", action: "pay" });
   });
@@ -220,7 +221,7 @@ describe("PaymentFailedNotice: plan ending", () => {
     expect(strip).toHaveTextContent(/Your plan ends on Dec 1 and won't renew\./);
     const keep = screen.getByRole("link", { name: "Keep my plan" });
     expect(keep).toHaveAttribute("href", "/subscription/cancel?from=notice");
-    expect(trackProductEvent).toHaveBeenCalledWith("access_ending_notice_view", { placement: "bank", interval: "monthly" });
+    await waitFor(() => expect(trackProductEvent).toHaveBeenCalledWith("access_ending_notice_view", { placement: "bank", interval: "monthly" }));
     fireEvent.click(keep);
     expect(trackProductEvent).toHaveBeenCalledWith("access_ending_notice_click", { placement: "bank", interval: "monthly" });
   });
@@ -265,7 +266,7 @@ describe("PayFailedRenewalButton (checkout step)", () => {
     respond(grace);
     render(<PayFailedRenewalButton onResolved={onResolved} />);
     const pay = await screen.findByRole("link", { name: "Pay now" });
-    expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_notice_view", { placement: "checkout", state: "grace", action: "pay" });
+    await waitFor(() => expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_notice_view", { placement: "checkout", state: "grace", action: "pay" }));
     fireEvent.click(pay);
     expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_notice_click", { placement: "checkout", state: "grace", action: "pay" });
     respond(null, { purchaseBlocked: false, invoicePaid: true });

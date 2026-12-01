@@ -32,11 +32,11 @@ export const PUBLIC_BANK_INDEX_FILES = {
   "a-level-computer-science-9618": "a-level-computer-science-9618.v1-5e0ac36b9edb.json",
   "a-level-further-maths-9231": "a-level-further-maths-9231.v1-80c5d8ef46c2.json",
   "cbse-12-chemistry": "cbse-12-chemistry.v1-e2c05261c1e8.json",
-  "cbse-10-science": "cbse-10-science.v1-bd49c00456ab.json",
-  "cbse-12-physics": "cbse-12-physics.v1-6b25cadcb8d6.json",
+  "cbse-10-science": "cbse-10-science.v1-5bbc9a3ce8a6.json",
+  "cbse-12-physics": "cbse-12-physics.v1-d8592d697ffd.json",
   "cbse-12-biology": "cbse-12-biology.v1-325dd37c5dc7.json",
   "cbse-10-maths": "cbse-10-maths.v1-602d3fd28c6e.json",
-  "cbse-12-maths": "cbse-12-maths.v1-0f5fa8760ce5.json",
+  "cbse-12-maths": "cbse-12-maths.v1-07303249d19c.json",
   "cbse-12-economics": "cbse-12-economics.v1-aceede168402.json",
-  "cbse-12-accountancy": "cbse-12-accountancy.v1-673a31466126.json"
+  "cbse-12-accountancy": "cbse-12-accountancy.v1-7d9439c5386c.json"
 } as const;

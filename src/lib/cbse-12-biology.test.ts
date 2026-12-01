@@ -25,7 +25,10 @@ import { getSubtopicGroups, getTopicOptions } from "@/lib/taxonomy-router";
 
 const ROOT = process.cwd();
 const slug = "cbse-12-biology";
-const CANDIDATE = "0ba3847d4293e900e9ecc7e6418717a54d662be5c2b4b8bac4dd0f75f2693c96";
+/** The candidate the crops were uploaded for (it names the prefix and the manifest). */
+const FIRST_CANDIDATE = "0ba3847d4293e900e9ecc7e6418717a54d662be5c2b4b8bac4dd0f75f2693c96";
+/** 1c55cc5 (v2): the same crops and served rows; 2025-m-112 Q33's scheme marks now reconcile and 2025-m-113 Q32 became an alias. */
+const CANDIDATE = "e957d5e1a4c95421b04593556dca1fa7c5974a584f4e7e0d7473c268b8eb40f9";
 const PREFIX = "cbse-12-biology/releases/full1805-v1-0ba3847d4293";
 const FOOD = "Strategies for Enhancement in Food Production (earlier syllabus)";
 const ENVIRONMENT = "Environmental Issues (earlier syllabus)";
@@ -56,11 +59,13 @@ describe("CBSE Class 12 Biology: live in the private release lane", () => {
 });
 
 describe("CBSE Class 12 Biology runtime", () => {
-  it("ships 1,805 questions with questions in 68 of the 69 sets, holding 35", () => {
+  it("ships 1,805 questions with questions in 68 of the 69 sets, holding 34", () => {
     expect(runtime.questionCount).toBe(1805);
     expect(runtime.paperCount).toBe(68);
     expect(runtime.years).toBe("2023-2026");
-    expect(runtime.heldQuestionIds).toHaveLength(35);
+    expect(runtime.heldQuestionIds).toHaveLength(34);
+    // 1c55cc5: 2025-m-113 Q32 is an alias now, of a held question, so it is neither held nor served.
+    expect(runtime.heldQuestionIds).not.toContain("cbse12b-2025-m-113-q32");
     const served = new Set(runtime.questions.map((question) => question.id));
     expect(runtime.heldQuestionIds.some((id) => served.has(id))).toBe(false);
     expect(runtime.questions.every((question) => /^57\/[0-9A-Z]+\/\d$/.test(question.zone))).toBe(true);
@@ -72,7 +77,7 @@ describe("CBSE Class 12 Biology runtime", () => {
     expect(runtime.runtimeArtifact.originalCandidateRuntimeSha256).toBe(CANDIDATE);
     expect(blankedCandidateSha256(candidate)).toBe(CANDIDATE);
     expect(() => assertContentSealedCandidate(slug, candidate)).not.toThrow();
-    expect(runtime.runtimeArtifact).toMatchObject({ sourceRepository: "cbse-12-biology-topic-practice", sourceCommit: "23da57a" });
+    expect(runtime.runtimeArtifact).toMatchObject({ sourceRepository: "cbse-12-biology-topic-practice", sourceCommit: "1c55cc5" });
     expect(createHash("sha256").update(readFileSync(join(ROOT, "src/data/cbse-12-biology-taxonomy.json"))).digest("hex")).toBe(runtime.taxonomy.sha256);
   });
 
@@ -152,7 +157,7 @@ describe("CBSE Class 12 Biology storage plan", () => {
   it("plans a create-only upload of exactly the runtime's 4,093 crops under a new prefix", () => {
     const refs = new Set(runtime.questions.flatMap((question) => [...question.questionImages, ...question.markschemeImages]));
     expect(refs.size).toBe(4093);
-    expect(manifest.originalCandidateRuntimeSha256).toBe(CANDIDATE);
+    expect(manifest.originalCandidateRuntimeSha256).toBe(FIRST_CANDIDATE);
     expect(manifest.objectPrefix).toBe(`${PREFIX}/`);
     expect(manifest.assets.map((asset) => asset.objectKey.slice(manifest.objectPrefix.length)).sort()).toEqual([...refs].sort());
     expect(dryRun).toMatchObject({ r2Writes: 0, objects: 4093, uniqueKeys: 4093, mismatches: 0, localSha256ReHashed: 4093, sha256MatchesSegmentationRecord: 4093, bytes: manifest.assets.reduce((sum, asset) => sum + asset.size, 0) });

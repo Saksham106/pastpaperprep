@@ -35,7 +35,8 @@ describe("DashboardAnnouncement", () => {
     expect(shown()).toHaveTextContent("IB Business Management HL and SL");
     expect(shown()).toHaveAttribute("data-subject-tone", "economics");
     expect(within(strip).getAllByRole("button", { name: /show update/i })).toHaveLength(3);
-    expect(views()).toEqual([bankCard.id]);
+    // The view is counted from a passive effect, which can flush just after the card's text commits.
+    await waitFor(() => expect(views()).toEqual([bankCard.id]));
     expect(track).toHaveBeenCalledWith("announcement_view", { updateId: bankCard.id, type: "bank_add", bank: "ib-business-management-hl", position: 1 });
 
     const secondary = within(shown()).getByRole("link", { name: "Try it free" });
@@ -145,7 +146,7 @@ describe("DashboardAnnouncement", () => {
     expect(within(shown()).getByRole("link", { name: /switch to annual/i })).toHaveAttribute("href", "/pricing?interval=annual&from=announcement");
     expect(fetchMock).toHaveBeenCalledWith("/api/billing/subscription", expect.objectContaining({ cache: "no-store" }));
     // The strip waited for billing, so the nudge leads and nothing was counted before it arrived.
-    expect(views()).toEqual(["annual"]);
+    await waitFor(() => expect(views()).toEqual(["annual"]));
     unmount();
 
     render(<DashboardAnnouncement userId="u1" candidates={[pepperCard]} boards={["igcse"]} annualCheck />);

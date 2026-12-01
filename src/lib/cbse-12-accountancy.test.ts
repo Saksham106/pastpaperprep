@@ -27,11 +27,14 @@ import { getSubtopicGroups, getTopicOptions } from "@/lib/taxonomy-router";
 
 const ROOT = process.cwd();
 const slug = "cbse-12-accountancy";
-const CANDIDATE = "c1256c5ae6e4d41242e1aab035ea808e5acea4f5f126079b54b35dfcb16bfd2c";
+/** The candidate the crops were uploaded for (it names the prefix and the manifest). */
+const FIRST_CANDIDATE = "c1256c5ae6e4d41242e1aab035ea808e5acea4f5f126079b54b35dfcb16bfd2c";
+/** 542c235 (v2): 14 one-mark four-option items re-typed as MCQs (13 self-marked, 2023 67/4/1 Q27 a disputed key); same crops. */
+const CANDIDATE = "a730d5267310db3a4071c2e7c91a21732afee418ef182d1bf4eea4a85e4931d3";
 const PREFIX = "cbse-12-accountancy/releases/full2361-v1-c1256c5ae6e4";
 const TOPIC_13 = "Use of Spreadsheet in Business Applications";
 const DISPUTED = [
-  "cbse12acc-2023-c-2c1-q30-or", "cbse12acc-2023-c-2c2-q27-or", "cbse12acc-2023-m-211-q27", "cbse12acc-2023-m-232-q28", "cbse12acc-2024-m-221-q30",
+  "cbse12acc-2023-c-2c1-q30-or", "cbse12acc-2023-c-2c2-q27-or", "cbse12acc-2023-m-211-q27", "cbse12acc-2023-m-232-q28", "cbse12acc-2023-m-241-q27", "cbse12acc-2024-m-221-q30",
   "cbse12acc-2024-m-223-q28", "cbse12acc-2024-m-241-q30-or", "cbse12acc-2025-m-211-q27-or", "cbse12acc-2026-m-211-q27-or",
 ];
 const NOTICES = ["cbse12acc-2025-m-151-q27", "cbse12acc-2025-m-151-q27-or", "cbse12acc-2025-m-151-q9"];
@@ -78,7 +81,7 @@ describe("CBSE Class 12 Accountancy runtime", () => {
     // Both route papers of a set print the same set code.
     expect(runtime.questions.every((question) => /^67\/[0-9A-Z]+\/\d$/.test(question.zone))).toBe(true);
     expect(runtime.questions.every((question) => question.sourceQuestionUrl.startsWith("https://www.cbse.gov.in/"))).toBe(true);
-    expect(runtime.questions.filter((question) => question.format === "multiple_choice")).toHaveLength(1168);
+    expect(runtime.questions.filter((question) => question.format === "multiple_choice")).toHaveLength(1182);
   });
 
   it("is sealed to its pinned, content-derived candidate", () => {
@@ -86,7 +89,7 @@ describe("CBSE Class 12 Accountancy runtime", () => {
     expect(runtime.runtimeArtifact.originalCandidateRuntimeSha256).toBe(CANDIDATE);
     expect(blankedCandidateSha256(candidate)).toBe(CANDIDATE);
     expect(() => assertContentSealedCandidate(slug, candidate)).not.toThrow();
-    expect(runtime.runtimeArtifact).toMatchObject({ sourceRepository: "cbse-12-accountancy-topic-practice", sourceCommit: "e66da89" });
+    expect(runtime.runtimeArtifact).toMatchObject({ sourceRepository: "cbse-12-accountancy-topic-practice", sourceCommit: "542c235" });
     expect(createHash("sha256").update(readFileSync(join(ROOT, "src/data/cbse-12-accountancy-taxonomy.json"))).digest("hex")).toBe(runtime.taxonomy.sha256);
   });
 
@@ -114,7 +117,7 @@ describe("CBSE Class 12 Accountancy runtime", () => {
 
 describe("CBSE Class 12 Accountancy answers", () => {
   const answers = buildMcqAnswerMap(slug, runtime.questions);
-  it("shows CBSE's key with the note on the nine disputed keys, never self-marked", () => {
+  it("shows CBSE's key with the note on the ten disputed keys, never self-marked", () => {
     for (const id of DISPUTED) {
       const answer = answers.get(id);
       expect(answer?.answers, id).toHaveLength(1);
@@ -131,8 +134,10 @@ describe("CBSE Class 12 Accountancy answers", () => {
       expect(answers.get(id)?.note ?? null, id).toBeNull();
       expect(answers.get(id)?.answers.length, id).toBe(1);
     }
-    expect(runtime.questions.filter((question) => isMcqRow(slug, question))).toHaveLength(1168);
-    expect(answers.size).toBe(1168 - NOTICES.length);
+    expect(runtime.questions.filter((question) => isMcqRow(slug, question))).toHaveLength(1182);
+    expect(answers.size).toBe(1182 - NOTICES.length);
+    // v2 (542c235): the 14 one-mark four-option items re-typed as MCQs self-mark with their key, but 2023 67/4/1 Q27.
+    for (const [id, key] of [["cbse12acc-2023-m-141-q16", "D"], ["cbse12acc-2023-m-141-q3", "B"], ["cbse12acc-2023-m-241-q27-or", "C"], ["cbse12acc-2023-m-241-q30", "B"]]) expect(answers.get(id), id).toEqual({ answers: [key], note: null });
     expect(answers.get("cbse12acc-2025-m-151-q29-or")?.answers).toEqual(["A", "B", "D"]);
   });
 });
@@ -184,7 +189,7 @@ describe("CBSE Class 12 Accountancy storage plan", () => {
   it("plans a create-only upload of exactly the runtime's 5,509 crops under a new prefix", () => {
     const refs = new Set(runtime.questions.flatMap((question) => [...question.questionImages, ...question.markschemeImages]));
     expect(refs.size).toBe(5509);
-    expect(manifest.originalCandidateRuntimeSha256).toBe(CANDIDATE);
+    expect(manifest.originalCandidateRuntimeSha256).toBe(FIRST_CANDIDATE);
     expect(manifest.objectPrefix).toBe(`${PREFIX}/`);
     expect(manifest.assets.map((asset) => asset.objectKey.slice(manifest.objectPrefix.length)).sort()).toEqual([...refs].sort());
     expect(dryRun).toMatchObject({ r2Writes: 0, objects: 5509, uniqueKeys: 5509, mismatches: 0, localSha256ReHashed: 5509, sha256MatchesSegmentationRecord: 5509, bytes: manifest.assets.reduce((sum, asset) => sum + asset.size, 0) });

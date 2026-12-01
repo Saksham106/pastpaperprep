@@ -255,9 +255,73 @@ function checkPaperIssues(config, paper, servedIds, heldIds, waivers) {
   if (paper.printed_total !== total && !waiver) fail(`${paper.paper_id} printed total ${paper.printed_total} != ${total}`);
 }
 
-export async function buildRuntime(config, { sourceRoot = sourceRootPath(config) } = {}) {
+/**
+ * The bank's uploaded crops (relative key -> SHA-256) from its committed upload manifest. Uploads are create-only, so a
+ * crop re-cut after upload can't reuse its key: it is served as a crop revision. Fails closed: a missing manifest is
+ * allowed only for a bank that opts in to its first upload (`bootstrapUploadManifest: true`, which must then be removed),
+ * and an unreadable or malformed manifest always fails. Returns null only for that bootstrap.
+ */
+export async function uploadedCrops(config, repo) {
+  const file = path.join(repo, "data/storage", `${config.bank}.manifest.json`);
+  let text;
+  try {
+    text = await readFile(file, "utf8");
+  } catch (error) {
+    if (error?.code === "ENOENT" && config.bootstrapUploadManifest === true) return null;
+    if (error?.code === "ENOENT") throw new Error(`${config.label} has no upload manifest (${path.relative(repo, file)}); a bank's first build opts in with bootstrapUploadManifest: true`);
+    throw error;
+  }
+  if (config.bootstrapUploadManifest === true) throw new Error(`${config.label} has an upload manifest: remove bootstrapUploadManifest`);
+  const manifest = JSON.parse(text);
+  const prefix = manifest?.objectPrefix;
+  if (manifest?.bank !== config.bank || typeof prefix !== "string" || !prefix.endsWith("/") || !Array.isArray(manifest.assets) || !manifest.assets.length) {
+    throw new Error(`${config.label} upload manifest is malformed`);
+  }
+  const crops = new Map();
+  for (const asset of manifest.assets) {
+    if (typeof asset?.objectKey !== "string" || !asset.objectKey.startsWith(prefix) || !/^[0-9a-f]{64}$/.test(asset.sha256 ?? "")) throw new Error(`${config.label} upload manifest has a malformed asset: ${JSON.stringify(asset?.objectKey ?? asset)}`);
+    const key = asset.objectKey.slice(prefix.length);
+    if (crops.has(key)) throw new Error(`${config.label} upload manifest lists ${key} twice`);
+    crops.set(key, asset.sha256);
+  }
+  return crops;
+}
+
+/** `<stem>.webp` -> `<stem>.v2.webp`, the key a reviewed re-cut is served under (the uploader's crop-revision form). */
+export const revisedCropKey = (key) => key.replace(/\.webp$/, ".v2.webp");
+
+/**
+ * The served key for each source crop, given the uploaded crops and the bank's reviewed re-cuts (`cropRevisions`: relative
+ * key -> the re-cut's SHA-256). A listed re-cut must match its pin, differ from the uploaded original, and find its
+ * `.v2.webp` key free or already holding exactly that digest. Any other crop must match its uploaded digest, if uploaded.
+ */
+export function cropKeyResolver(config, uploaded) {
+  const fail = failer(config);
+  const revisions = new Map(Object.entries(config.cropRevisions ?? {}));
+  const used = new Set();
+  const servedKey = (key, asset) => {
+    const pin = revisions.get(key);
+    if (pin) {
+      if (asset.sha256 !== pin) fail(`crop revision ${key} is ${asset.sha256}, pinned ${pin}`);
+      if (uploaded?.get(key) === pin) fail(`crop revision ${key} is the uploaded crop itself`);
+      const revised = revisedCropKey(key);
+      const occupied = uploaded?.get(revised);
+      if (occupied && occupied !== pin) fail(`crop revision ${revised} is already uploaded as ${occupied}, not ${pin}`);
+      used.add(key);
+      return revised;
+    }
+    const before = uploaded?.get(key);
+    if (before && before !== asset.sha256) fail(`${key} was re-cut after upload (create-only): list it in cropRevisions`);
+    return key;
+  };
+  const unused = () => [...revisions.keys()].filter((key) => !used.has(key));
+  return { servedKey, unused };
+}
+
+export async function buildRuntime(config, { sourceRoot = sourceRootPath(config), repo = path.resolve(import.meta.dirname, "..") } = {}) {
   const fail = failer(config);
   const pins = config.sha256;
+  const { servedKey, unused: unusedRevisionKeys } = cropKeyResolver(config, await uploadedCrops(config, repo));
   const canonical = await pinned(config, sourceRoot, "data/canonical-manifest.json", pins.canonicalManifest);
   const finalLabels = await pinned(config, sourceRoot, "data/classification/final-labels.json", pins.labels);
   const overlay = await pinned(config, sourceRoot, "data/classification/secondary-subtopics.json", pins.secondarySubtopics);
@@ -442,8 +506,8 @@ export async function buildRuntime(config, { sourceRoot = sourceRootPath(config)
     for (const alias of entry.alias_ids) if (canonical.aliases[alias]?.canonical_id !== question.id) fail(`alias ${alias} does not resolve to ${question.id}`);
     const transcript = blind.transcripts.get(question.id);
     if (!transcript) fail(`${question.id} has no blind transcript`);
-    const questionImages = question.question_images.map((asset) => runtimeAsset(config, "questions", asset, paper.paper_id));
-    const markschemeImages = question.markscheme_images.map((asset) => runtimeAsset(config, "markschemes", asset, paper.paper_id));
+    const questionImages = question.question_images.map((asset) => servedKey(runtimeAsset(config, "questions", asset, paper.paper_id), asset));
+    const markschemeImages = question.markscheme_images.map((asset) => servedKey(runtimeAsset(config, "markschemes", asset, paper.paper_id), asset));
     if (!questionImages.length || !markschemeImages.length) fail(`${question.id} is missing crops`);
     crops += questionImages.length + markschemeImages.length;
     for (const topic of resolved) used.set(topic.id, (used.get(topic.id) ?? 0) + 1);
@@ -515,10 +579,14 @@ export async function buildRuntime(config, { sourceRoot = sourceRootPath(config)
   const stray = Object.keys(overlay.rows).filter((id) => !overlayRowsUsed.has(id));
   if (stray.length) fail(`overlay rows for questions not in the release: ${stray.join(", ")}`);
   if (questions.length !== expected.rows || new Set(questions.map((question) => question.id)).size !== expected.rows) fail(`rows ${questions.length}`);
-  if (questions.filter((question) => question.format === "multiple_choice").length !== expected.multipleChoice || questions.filter((question) => question.format === "structured").length !== expected.structured) fail("format counts drifted");
-  if (questions.filter((question) => config.freeYears.includes(question.year)).length !== expected.freeRows) fail("free-year count drifted");
+  const formatCounts = { multipleChoice: questions.filter((question) => question.format === "multiple_choice").length, structured: questions.filter((question) => question.format === "structured").length };
+  if (formatCounts.multipleChoice !== expected.multipleChoice || formatCounts.structured !== expected.structured) fail(`format counts drifted: ${JSON.stringify(formatCounts)}`);
+  const freeRows = questions.filter((question) => config.freeYears.includes(question.year)).length;
+  if (freeRows !== expected.freeRows) fail(`free-year count drifted: ${freeRows}`);
   if (questions.filter((question) => question.excludedFromSelfMarking).length !== config.excludedFromSelfMarking.length + (config.disputedKeys ?? []).length) fail("exclusion count drifted");
   if (crops !== expected.crops) fail(`crops ${crops}`);
+  const unusedRevisions = unusedRevisionKeys();
+  if (unusedRevisions.length) fail(`crop revisions not served: ${unusedRevisions.join(", ")}`);
   if (used.size !== expected.topics + (expected.earlierTopics ?? 0)) fail(`chapters used ${used.size}`);
   const years = questions.map((question) => question.year);
   const yearRange = `${Math.min(...years)}-${Math.max(...years)}`;
