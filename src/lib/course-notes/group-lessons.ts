@@ -107,6 +107,66 @@ export function notesLinksForBank(bankSlug: string): Record<string, LessonLink> 
   return Object.keys(links).length ? links : undefined;
 }
 
+/** One lesson on a bank's "Revise this topic" card. */
+export type NotesCardLesson = { href: string; item: string; title: string; minutes: number };
+
+/**
+ * The bank's "Revise this topic" card data: every lesson the bank can link, in syllabus order, and each subtopic filter
+ * label's lessons (indexes into `lessons`). AA labels are the taxonomy groups; bank-subtopics labels are the practice
+ * labels. Official-codes banks (0580) have no label map: the explorer ranks the lessons of the questions shown.
+ * `topics`: each topic filter value's lessons, with its notes page when the bank's topics are the course's (AA, 0580).
+ */
+export type NotesCard = { courseHref: string; lessons: NotesCardLesson[]; subtopics: Record<string, number[]>; topics: Record<string, { href?: string; lessons: number[] }> };
+
+export function notesCardForBank(bankSlug: string): NotesCard | undefined {
+  const course = coursesForBank(bankSlug)[0];
+  if (!course) return undefined;
+  const level = BANK_LEVELS[bankSlug];
+  if (course.practice.kind === "aa-items" && !level) return undefined;
+  const view = bankView(course, bankSlug);
+  const shown = course.lessons
+    .filter((lesson) => course.practice.kind === "aa-items" ? level === "HL" || lesson.level === "SL" : course.practice.kind === "bank-subtopics" ? view === "extension" || lesson.level === course.levels.base : true)
+    .sort((a, b) => compareItems(a.item, b.item));
+  if (!shown.length) return undefined;
+  const index = new Map(shown.map((lesson, i) => [lesson.item, i]));
+  const subtopics: Record<string, number[]> = {};
+  const add = (label: string, item: string) => {
+    const i = index.get(item);
+    if (i === undefined) return;
+    const list = (subtopics[label] ??= []);
+    if (!list.includes(i)) list.push(i);
+  };
+  if (course.practice.kind === "aa-items") {
+    for (const group of GROUPS) if (group.applicability.includes(level)) for (const item of group.memberOfficialItems) add(group.studentFacingName, item);
+  } else if (course.practice.kind === "bank-subtopics") {
+    for (const entry of course.items.items) for (const label of itemPracticeLabels(entry)) add(label, entry.item);
+  }
+  for (const list of Object.values(subtopics)) list.sort((a, b) => a - b);
+  const topics: NotesCard["topics"] = {};
+  if (course.practice.kind === "bank-subtopics") {
+    // The bank's topics are not the course's: a topic gets the lessons of its subtopics.
+    const parents = subtopicPracticeFile(course).parents;
+    for (const [label, list] of Object.entries(subtopics)) {
+      const topic = parents[label];
+      if (!topic) continue;
+      const entry = (topics[topic] ??= { lessons: [] });
+      for (const i of list) if (!entry.lessons.includes(i)) entry.lessons.push(i);
+    }
+    for (const entry of Object.values(topics)) entry.lessons.sort((a, b) => a - b);
+  } else {
+    for (const topic of course.topics) {
+      const list = shown.flatMap((lesson, i) => (lesson.topic === topic.n ? [i] : []));
+      if (list.length) topics[topic.name] = { href: `/revision-notes/${course.slug}/${topic.slug}`, lessons: list };
+    }
+  }
+  return {
+    courseHref: `/revision-notes/${course.slug}`,
+    lessons: shown.map((lesson) => ({ href: lessonPath(course, lesson), item: lesson.item, title: lesson.title, minutes: lesson.readingMinutes })),
+    subtopics,
+    topics,
+  };
+}
+
 /** Parent topic name to its topic notes page, for paper reports (topics there are primary topics). */
 export function notesTopicLinksForBank(bankSlug: string): Record<string, LessonLink> | undefined {
   const course = coursesForBank(bankSlug)[0];
