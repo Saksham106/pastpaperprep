@@ -12,7 +12,7 @@ How it's written:
 
 **Purpose and limits.** `/privacy` describes these in general terms (aggregate use, deletion with the account, requests by email); these are the specific internal limits behind it. Update the policy first before widening any of them.
 - **Used in aggregate to improve the product:** retention, how often accounts study, which areas get used. Not for decisions about, or outreach to, individual accounts. The queries below return counts, not lists of people.
-- **Every signed-in account is covered**, whatever its analytics-cookie choice. Nothing here is sent to an analytics provider. PostHog events carry the same account id as `user_id` for every signed-in visitor; its person profile (`account:<id>`, with email) still needs current consent. See `docs/analytics-events.md`.
+- **Every signed-in account is covered**, whatever its analytics-cookie choice. Nothing here is sent to an analytics provider. PostHog events carry the same account id as `user_id`, and since 2026-12-01 (no banner) every signed-in visitor also has a PostHog person profile (`account:<id>`, with email). See `docs/analytics-events.md`.
 - **Retention:** 13 months. Each write deletes a batch of older rows, and rows go with the account (`on delete cascade`).
 - **Objection:** someone who asks us to stop (hello@pastpaperprep.com) is added to `public.account_activity_opt_outs`. The function then never records them. Also delete their rows:
   `insert into public.account_activity_opt_outs (user_id) values ('<uuid>') on conflict do nothing; delete from public.account_activity_daily where user_id = '<uuid>';`

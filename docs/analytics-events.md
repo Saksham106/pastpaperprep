@@ -1,16 +1,15 @@
 # Analytics events
 
-PostHog receives two kinds of data.
+**No consent banner since 2026-12-01 (owner decision).** `ANALYTICS_CONSENT_REQUIRED = false` in `src/lib/analytics-consent.ts` treats every visitor as opted in: no banner, no footer Cookie settings link, and every consent check (browser `canCaptureConsented`, server `hasCurrentConsent`, the Pepper route's `browserConsent`) passes. `/privacy` says, in general terms, that cookies and account-linked analytics are used and that anyone can email to stop it; objections are handled by hand. **To bring the banner back,** set the constant to `true` and restore the consent wording in `/privacy` (see git history before #571). Everything below that mentions consent describes banner mode; the tests pin banner mode with a `vi.mock` so the revert path stays covered.
 
-- **Baseline, every visitor.** The browser client is cookieless, memory-only and creates no person profiles. Every event below is sent this way for every visitor. **Since 2026-12-01 (owner decision), a signed-in visitor's events also carry `user_id`** (the Supabase account UUID), whatever their cookie choice, so usage can be followed per account across days. Signed-out visitors stay anonymous.
-- **Consent adds a profile.** With analytics consent (v2, at most 12 months old), the same browser events are also sent as `consented_<name>` under `account:<id>`, with a person profile and the account email. Server conversion events and Pepper generations are then linked to that profile too.
+PostHog receives two layers of data, both on for everyone while the banner is off:
 
-Without consent, server conversions and Pepper generations still carry `user_id`, but:
-- `distinct_id` is `anon:<uuid>`
-- there is no person profile
-- `identified` is false
+- **Baseline.** The browser client is cookieless, memory-only and creates no person profiles; every event below is sent this way. A signed-in visitor's events carry `user_id` (the Supabase account UUID). Heatmaps, Web Vitals and dead clicks come only from this layer.
+- **Full layer** (`consented` client). The same browser events are also sent as `consented_<name>` under `account:<id>` with a 180-day cookie, a person profile and the account email when signed in. Server conversion events and Pepper generations are linked to that profile too. In banner mode this layer needs analytics consent (v2, at most 12 months old).
 
-Emails and names reach PostHog only with consent. To follow one account without consent, filter any event by `user_id` and look the id up in Supabase.
+In banner mode without consent, server conversions and Pepper generations still carry `user_id`, but `distinct_id` is `anon:<uuid>`, there is no person profile and `identified` is false.
+
+Volume: 30 days to 2026-12-01 had ~161k baseline and ~21k consented events. Everyone on the full layer roughly doubles browser events (~340k/month), still inside PostHog's 1M free tier.
 
 Page-speed data (Web Vitals: LCP, INP, CLS, FCP, TTFB) comes from the anonymous client as `$web_vitals`. It is switched on by PostHog's project setting (Web vitals autocapture), not in code, and nested URLs are scrubbed by `sanitizeAnalyticsEvent`. Code only asks for attribution on CLS, INP and LCP, so each event's `attribution` names the element involved (for CLS, `largestShiftTarget`, a CSS selector). Vercel Web Analytics and Speed Insights were removed in November 2026: they duplicated PostHog and bill per event on Vercel Pro.
 

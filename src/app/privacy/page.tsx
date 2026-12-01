@@ -17,8 +17,7 @@ export default function PrivacyPage() {
       <h2>How we use it</h2>
       <p>We use this information to provide and secure your account, give you the access you paid for, save your progress, send emails about your account and subscription, prevent abuse, and understand how PastPaperPrep is used so we can improve it. We don&apos;t use usage information to make decisions about you. We don&apos;t use your information for advertising.</p>
       <h2>Cookies and analytics</h2>
-      <p>Essential cookies keep you signed in and remember your preferences. We also collect cookie-free statistics about how the site is used and how it performs. If you&apos;re signed in, these are linked to your account with our analytics provider.</p>
-      <p>Optional analytics cookies are used only if you allow them. They help us understand returning visits and, if you&apos;re signed in, add your email address to your analytics record. You can change your choice at any time using Cookie settings in the footer.</p>
+      <p>We use cookies and similar technologies to keep you signed in, remember your preferences, and understand how PastPaperPrep is used and how it performs. This includes analytics, which may be linked to your account when you&apos;re signed in. If you&apos;d rather we didn&apos;t use your information for analytics, email us and we&apos;ll stop.</p>
       <h2>Referrals</h2>
       <p>If you arrive through a referral link, we remember it for a limited time and may connect it to your account if you sign up, so we can credit the person or partner who referred you.</p>
       <h2>The study helper</h2>
@@ -28,7 +27,7 @@ export default function PrivacyPage() {
       <h2>How long we keep it</h2>
       <p>We keep information for as long as your account is open or as long as we need it to provide the service, then delete it. Some records may be kept longer where the law requires it or to prevent fraud.</p>
       <h2>Your choices and rights</h2>
-      <p>You can ask to access, correct or delete your information, or ask us to stop using it for a particular purpose, by emailing <a href="mailto:hello@pastpaperprep.com">hello@pastpaperprep.com</a>. You can withdraw optional analytics at any time in Cookie settings.</p>
+      <p>You can ask to access, correct or delete your information, or ask us to stop using it for a particular purpose, by emailing <a href="mailto:hello@pastpaperprep.com">hello@pastpaperprep.com</a>.</p>
       <h2>Changes</h2>
       <p>We may update this policy from time to time. The date at the top shows when it last changed.</p>
     </article>

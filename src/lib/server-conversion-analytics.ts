@@ -1,7 +1,7 @@
 import "server-only";
 import { createHash, createHmac, randomUUID } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { ANALYTICS_CONSENT_MAX_AGE_SECONDS, stableAnalyticsDistinctId } from "@/lib/analytics-consent";
+import { ANALYTICS_CONSENT_MAX_AGE_SECONDS, ANALYTICS_CONSENT_REQUIRED, stableAnalyticsDistinctId } from "@/lib/analytics-consent";
 import { hasBankAccess, type ProductId } from "@/lib/access";
 import { BANK_CATALOG } from "@/lib/catalog";
 import { validateCustomBankIds } from "@/lib/custom-bundles";
@@ -131,8 +131,12 @@ function anonymousIdSource(eventKey: string): string {
   return secret ? createHmac("sha256", secret).update(`ppp-analytics-anon-v1:${eventKey}`).digest("hex") : randomUUID();
 }
 
-/** True only for an accepted v2 consent recorded in the last twelve months. Any lookup problem is "no". */
+/**
+ * True for every account while the banner is off (ANALYTICS_CONSENT_REQUIRED = false). With the banner on:
+ * true only for an accepted v2 consent recorded in the last twelve months, and any lookup problem is "no".
+ */
 export async function hasCurrentConsent(userId: string): Promise<boolean> {
+  if (!ANALYTICS_CONSENT_REQUIRED) return Boolean(userId);
   try {
     const lookup = createAdminClient().auth.admin.getUserById(userId);
     let lookupTimer: ReturnType<typeof setTimeout> | undefined;

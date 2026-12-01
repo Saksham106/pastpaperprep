@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { AnalyticsConsentBanner } from "@/components/AnalyticsConsentBanner";
 import { recordAccountActivity, recordAccountActivityAfterAuthChange } from "@/lib/account-activity";
 import { createClient } from "@/lib/supabase/browser";
-import { ANALYTICS_CONSENT_VERSION, analyticsChoiceMaxAgeSeconds, isConsentPromptPath, readBrowserAnalyticsConsent } from "@/lib/analytics-consent";
+import { ANALYTICS_CONSENT_REQUIRED, ANALYTICS_CONSENT_VERSION, analyticsChoiceMaxAgeSeconds, isConsentPromptPath, readBrowserAnalyticsConsent } from "@/lib/analytics-consent";
 import { rememberFirstTouch } from "@/lib/signup-source";
 import { disableProductAnalytics, initializeProductAnalytics, initializeConsentedAnalytics, setProductAnalyticsIdentity, trackConsentedProductEvent, trackProductEvent } from "@/lib/product-analytics";
 
@@ -42,8 +42,9 @@ export function SiteTelemetry() {
   const [bannerOpen, setBannerOpen] = useState<boolean | null>(null);
   // Opened from cookie settings: shown on any page until the visitor chooses or closes it.
   const [requested, setRequested] = useState(false);
-  const resolvedChoice = choice ?? browserChoice;
-  const showBanner = requested || (isConsentPromptPath(pathname) && (bannerOpen ?? (hydrated && browserChoice === null && !recentlyDismissed())));
+  // With the banner switched off (ANALYTICS_CONSENT_REQUIRED = false) every visitor counts as having allowed analytics.
+  const resolvedChoice = ANALYTICS_CONSENT_REQUIRED ? choice ?? browserChoice : true;
+  const showBanner = ANALYTICS_CONSENT_REQUIRED && (requested || (isConsentPromptPath(pathname) && (bannerOpen ?? (hydrated && browserChoice === null && !recentlyDismissed()))));
   const [saving, setSaving] = useState(false);
   const [analyticsReady, setAnalyticsReady] = useState(false);
   const [error, setError] = useState(false);
@@ -118,6 +119,27 @@ export function SiteTelemetry() {
     let mounted = true;
     const supabase = createClient();
     const version = ++generation.current;
+    if (!ANALYTICS_CONSENT_REQUIRED) {
+      // No banner: the full analytics layer runs for everyone, linked to the account when signed in.
+      // setProductAnalyticsIdentity resets the profile when the account changes or signs out.
+      const linkCurrentAccount = async (linkVersion: number) => {
+        let user: User | null = null;
+        try { const { data, error: authError } = await supabase.auth.getUser(); if (!authError && data.user) user = data.user as User; } catch { /* Signed-out analytics still runs. */ }
+        if (!mounted || linkVersion !== generation.current) return;
+        await initializeConsentedAnalytics();
+        if (!mounted || linkVersion !== generation.current) return;
+        await setProductAnalyticsIdentity(user?.id ?? null, user?.app_metadata?.role === "operator", user?.email);
+        if (mounted && linkVersion === generation.current) setAnalyticsReady(true);
+      };
+      void linkCurrentAccount(version);
+      const { data: { subscription } } = supabase.auth.onAuthStateChange(() => {
+        window.setTimeout(() => recordAccountActivityAfterAuthChange(lastBaselinePath.current), 0);
+        const nextVersion = ++generation.current;
+        // Supabase callbacks stay synchronous; look the account up once its lock is released.
+        window.setTimeout(() => { void linkCurrentAccount(nextVersion); }, 0);
+      });
+      return () => { mounted = false; generation.current++; subscription.unsubscribe(); };
+    }
     const initialCookie = readBrowserAnalyticsConsent();
     const bootstrap = async () => {
       try {

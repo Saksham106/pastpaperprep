@@ -1,5 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+// These tests cover banner mode (ANALYTICS_CONSENT_REQUIRED = true), the path a revert brings back.
+vi.mock("@/lib/analytics-consent", async (importOriginal) => ({ ...(await importOriginal<typeof import("@/lib/analytics-consent")>()), ANALYTICS_CONSENT_REQUIRED: true }));
 import { renderToString } from "react-dom/server";
 const { getUser, authListener, initialize, initializeOptional, disable, identify, track, trackOptional } = vi.hoisted(() => ({ getUser: vi.fn(), authListener: vi.fn(), initialize: vi.fn(), initializeOptional: vi.fn(), disable: vi.fn(), identify: vi.fn(), track: vi.fn(), trackOptional: vi.fn() }));
 const navigation = vi.hoisted(() => ({ pathname: "/" }));

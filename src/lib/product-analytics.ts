@@ -1,7 +1,7 @@
 "use client";
 
 import { analyticsEventContext, browserErrorContext, reactMismatchKind } from "@/lib/browser-error-context";
-import { readBrowserAnalyticsConsent, stableAnalyticsDistinctId } from "@/lib/analytics-consent";
+import { ANALYTICS_CONSENT_REQUIRED, readBrowserAnalyticsConsent, stableAnalyticsDistinctId } from "@/lib/analytics-consent";
 import { boundExceptionFrames, safeErrorMessage, scrubStack } from "@/lib/error-privacy";
 import { accountIdFromCookieHeader } from "@/lib/supabase/auth-cookie";
 import { isExpectedRequestError as isExpectedControlFlow } from "@/lib/expected-request-error";
@@ -25,7 +25,8 @@ let accountIdentity: string | null = null;
 let consentEnabled = false;
 
 function canCapture() { return true; }
-function canCaptureConsented() { return consentEnabled && readBrowserAnalyticsConsent() === true; }
+function hasAnalyticsPermission() { return !ANALYTICS_CONSENT_REQUIRED || readBrowserAnalyticsConsent() === true; }
+function canCaptureConsented() { return consentEnabled && hasAnalyticsPermission(); }
 
 /**
  * Browser events go to our own domain; vercel.json forwards /pp-relay/* to PostHog at the edge
@@ -279,7 +280,7 @@ export function initializeProductAnalytics() {
 }
 
 export function initializeConsentedAnalytics() {
-  consentEnabled = readBrowserAnalyticsConsent() === true;
+  consentEnabled = hasAnalyticsPermission();
   const epoch = generation;
   return loadConsentedClient().then(client => {
     if (client && epoch === generation && canCaptureConsented()) {
