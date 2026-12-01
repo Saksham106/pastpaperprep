@@ -38,7 +38,7 @@ describe("ambassador page", () => {
 
   it.each([
     ["pending", "Application received"],
-    ["accepted", "You&#x27;re an ambassador"],
+    ["accepted", "You’re an ambassador"],
     ["declined", "Thanks for applying"],
   ])("shows the %s status instead of the form", async (status, copy) => {
     signedIn();

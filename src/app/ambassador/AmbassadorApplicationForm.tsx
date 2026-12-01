@@ -27,7 +27,7 @@ export function AmbassadorApplicationForm({ examYears }: { examYears: number[] }
   if (state.status === "submitted" || state.status === "already_applied") {
     return (
       <div className="ambassador-status" role="status">
-        <h3>{state.status === "submitted" ? "Application sent" : "You've already applied"}</h3>
+        <h3>{state.status === "submitted" ? "Application sent" : "You’ve already applied"}</h3>
         <p>We review applications as they come in and will email you with our decision.</p>
       </div>
     );
@@ -135,7 +135,7 @@ function ApplicationSteps({ action, pending, examYears, state, initialStep, focu
 
         <label className="ambassador-check">
           <input type="checkbox" name="guardianOk" required={step === 2} defaultChecked={typed.guardianOk} />
-          <span>I&apos;m 13 or older, and if I&apos;m under 18, my parent or guardian knows I&apos;m applying.</span>
+          <span>I’m 13 or older, and if I’m under 18, my parent or guardian knows I’m applying.</span>
         </label>
 
         <button className="button primary" type="submit" disabled={pending}>

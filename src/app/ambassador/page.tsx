@@ -15,12 +15,12 @@ export const metadata: Metadata = {
 const ROLE = [
   { title: "Help classmates revise", body: "Show friends the papers, topics and worked answers that fit their course, so they practise what actually comes up." },
   { title: "Bring PastPaperPrep to your school", body: "Share it with study groups, class chats and clubs, and point teachers to the free past papers." },
-  { title: "Shape the site", body: "Tell us what's missing or confusing, and try new features before anyone else." },
+  { title: "Shape the site", body: "Tell us what’s missing or confusing, and try new features before anyone else." },
   { title: "Help students beyond your school", body: "Your feedback decides which papers, notes and subjects we add next, for every student who uses the site." },
 ];
 
 const PERKS = [
-  { title: "Free All Access", body: "Every question bank and every exam year, free for as long as you're an ambassador." },
+  { title: "Free All Access", body: "Every question bank and every exam year, free for as long as you’re an ambassador." },
   { title: "Certificate and reference letter", body: "A signed letter from the founder describing what you did, ready for your CV or university applications." },
   { title: "Early access", body: "New features before they launch, and a direct line to the team." },
   { title: "A title for your CV", body: "List \"PastPaperPrep Student Ambassador\" on your CV, LinkedIn and applications for as long as you hold the role." },
@@ -28,8 +28,8 @@ const PERKS = [
 
 const STATUS_COPY: Record<AmbassadorStatus, { title: string; body: string }> = {
   pending: { title: "Application received", body: "We review applications as they come in and will email you with our decision." },
-  accepted: { title: "You're an ambassador", body: "Check your email for your next steps." },
-  declined: { title: "Thanks for applying", body: "Your school already has its ambassadors. If a place opens up, we'll let you know." },
+  accepted: { title: "You’re an ambassador", body: "Check your email for your next steps." },
+  declined: { title: "Thanks for applying", body: "Your school already has its ambassadors. If a place opens up, we’ll let you know." },
 };
 
 async function readApplicant(): Promise<{ signedIn: boolean; status: AmbassadorStatus | null }> {
