@@ -35,7 +35,8 @@ import { currentQuestionIds } from "@/lib/question-id-aliases";
 import type { QuestionFilters, QuestionSort, UnifiedQuestion } from "@/lib/questions";
 import type { AssetRequest } from "@/lib/asset-access";
 import type { BankSlug } from "@/lib/banks";
-import { fetchFreeAssets, fetchPdfAssets, fetchSignedAssets, PdfSignError, pdfFailureReason, isSignedAssetFresh, signAssetBatches, lapsedSignedAssetExpiry, preferSignedFreeAssets, resetFreeAssetRecovery, signedAssetKey, type SignedAsset } from "@/lib/signed-assets";
+import { FREE_PUBLIC_ASSET_LIFETIME_MS, fetchFreeAssets, fetchPdfAssets, fetchSignedAssets, PdfSignError, pdfFailureReason, isSignedAssetFresh, signAssetBatches, lapsedSignedAssetExpiry, preferSignedFreeAssets, resetFreeAssetRecovery, signedAssetKey, type SignedAsset } from "@/lib/signed-assets";
+import type { FirstScreenFreeAsset } from "@/lib/free-public-assets";
 import { isFreePublicAssetUrl } from "@/lib/free-asset-index";
 import { pulseSuccess, shakeElement } from "@/lib/button-feedback";
 import { documentHasSupabaseAuthCookie, subscribeToSessionChanges } from "@/lib/supabase/auth-cookie";
@@ -295,6 +296,7 @@ function SessionQuestionExplorer({
   exportMarker,
   initialState = DEFAULT_EXPLORER_STATE,
   initialTeasers = [],
+  initialAssets = [],
   studyState = EMPTY_STUDY_STATE,
   bootstrapUrl,
   hydrateFromLocation = false,
@@ -313,6 +315,8 @@ access: ExplorerAccess;
   initialState?: ExplorerState;
   /** Paid teasers for `initialState`, picked by the server so feed cards render before the full index loads. */
   initialTeasers?: FeedTeaser[];
+  /** First-screen free question images from the prerender (bank-explorer.ts), so the LCP image is in the HTML. */
+  initialAssets?: readonly FirstScreenFreeAsset[];
   studyState?: ExplorerStudyState;
   bootstrapUrl?: string;
   hydrateFromLocation?: boolean;
@@ -400,7 +404,8 @@ access: ExplorerAccess;
   const [pdfStatus, setPdfStatus] = useState("");
   const [pdfStatusKind, setPdfStatusKind] = useState<"progress" | "success" | "error" | "cancelled">("progress");
   const shareButtonRef = useRef<HTMLButtonElement>(null);
-  const [signedAssets, setSignedAssets] = useState(new Map<string, SignedAsset>());
+  // Public free links live as long as an index read (signed-assets.ts), from this render on.
+  const [signedAssets, setSignedAssets] = useState(() => new Map<string, SignedAsset>(initialAssets.map((asset) => [signedAssetKey(asset.questionId, asset.kind), { ...asset, expiresAt: Date.now() + FREE_PUBLIC_ASSET_LIFETIME_MS }])));
   const signingAssetKeysRef = useRef(new Set<string>());
   const [failedAssetKeys, setFailedAssetKeys] = useState(new Set<string>());
   const [assetError, setAssetError] = useState("");
