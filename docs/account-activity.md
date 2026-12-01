@@ -10,7 +10,7 @@ How it's written:
 - The account comes from the session. A queued page is dropped if a different account is signed in by the time it would be sent.
 - These are pathname observations, so blocked scripts, closed tabs and offline visits are missed.
 
-**Purpose and limits.** These limits match `/privacy`. Change the policy first if any of them change.
+**Purpose and limits.** `/privacy` describes these in general terms (aggregate use, deletion with the account, requests by email); these are the specific internal limits behind it. Update the policy first before widening any of them.
 - **Used in aggregate to improve the product:** retention, how often accounts study, which areas get used. Not for decisions about, or outreach to, individual accounts. The queries below return counts, not lists of people.
 - **Every signed-in account is covered**, whatever its analytics-cookie choice. Nothing here is sent to an analytics provider. PostHog's account view (`account:<id>`) still needs current consent; see `docs/analytics-events.md`.
 - **Retention:** 13 months. Each write deletes a batch of older rows, and rows go with the account (`on delete cascade`).
