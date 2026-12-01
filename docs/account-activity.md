@@ -113,7 +113,15 @@ order by activity_date;
 
 ## Where do new accounts come from?
 
-Every account created from 2026-12-01 carries `signup_source` in `auth.users.raw_user_meta_data`: the referring host, `utm_source`/`utm_medium`/`utm_campaign` and the landing path of the visit that led to sign-up (see `src/lib/signup-source.ts`; disclosed under "How you found us" in /privacy). It covers every account, not just the ~27% that accept analytics. ChatGPT links carry `utm_source=chatgpt.com`, and some AI apps send no referrer, so check both fields.
+Accounts created from the release of PR #567 carry `signup_source` in `auth.users.raw_user_meta_data` (see `src/lib/signup-source.ts`; disclosed under "How you found us" in /privacy). It holds the referring host, an allowlisted `utm_source`/`utm_medium` (anything else is `other`), a coarse landing route and the time.
+
+Read it as a hint, not proof:
+- It is the **first touch of the browser tab's session**, not necessarily the visit that signed up.
+- It is user metadata, which the account holder could edit, so use it only in aggregate.
+- Tabs with storage or JavaScript off, a sign-up in a different tab, and accounts created before the release have no source; count them as unmeasured, not direct.
+- ChatGPT links carry `utm_source=chatgpt.com` (the MCP plugin uses `chatgpt` or `claude` with `utm_medium=mcp`), and some AI apps send no referrer, so check both fields.
+
+Retention: kept with the account and deleted with it. To remove one account's source on request, run the second query below as the service role.
 
 ```sql
 with s as (
@@ -123,18 +131,25 @@ with s as (
 )
 select
   case
-    when src is null then '(no source recorded)'
-    when coalesce(src->>'utm_source', src->>'referrer') ~* '(chatgpt|openai)' then 'ChatGPT'
-    when coalesce(src->>'utm_source', src->>'referrer') ~* '(perplexity|copilot|gemini|claude)' then 'Other AI'
-    when src->>'referrer' ~* 'google\.' then 'Google'
-    when src->>'referrer' ~* 'bing\.' then 'Bing'
-    when src->>'referrer' ~* '(duckduckgo|yahoo|ecosia|brave|yandex)' then 'Other search'
-    when src->>'referrer' ~* 'reddit' then 'Reddit'
-    when src->>'referrer' is not null then 'Other site: ' || (src->>'referrer')
+    when src is null then '(unmeasured)'
+    when coalesce(src->>'utm_source', '') ~* '^(chatgpt|openai)' or coalesce(src->>'referrer', '') ~* '(chatgpt|openai)' then 'ChatGPT'
+    when coalesce(src->>'utm_source', '') ~* '^(claude|perplexity|copilot|gemini)' or coalesce(src->>'referrer', '') ~* '(claude|perplexity|copilot|gemini)' then 'Other AI'
+    when coalesce(src->>'referrer', '') ~* '(^|\.)google\.' then 'Google'
+    when coalesce(src->>'referrer', '') ~* '(^|\.)bing\.' then 'Bing'
+    when coalesce(src->>'referrer', '') ~* '(duckduckgo|yahoo|ecosia|brave|yandex)' then 'Other search'
+    when coalesce(src->>'referrer', '') ~* 'reddit' or src->>'utm_source' = 'reddit' then 'Reddit'
+    when src->>'referrer' is not null then 'Other site'
+    when src->>'utm_source' is not null then 'Tagged link'
     else 'Direct'
   end as channel,
   count(*) as signups
-from s group by 1 order by 2 desc;
+from s group by 1 order by 2 desc, 1;
 ```
 
-Landing pages that start sign-ups: `select src->>'landing', count(*) ... group by 1 order by 2 desc`. Use it in aggregate only, like the rest of this page.
+```sql
+-- Remove one account's sign-up source (service role). Replace the id.
+update auth.users set raw_user_meta_data = raw_user_meta_data - 'signup_source'
+where id = '00000000-0000-0000-0000-000000000000';
+```
+
+Landing routes that start sign-ups: `select raw_user_meta_data->'signup_source'->>'landing' as landing, count(*) from auth.users where created_at >= now() - interval '28 days' group by 1 order by 2 desc`.

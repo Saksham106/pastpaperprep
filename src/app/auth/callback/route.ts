@@ -14,6 +14,17 @@ function isFirstOAuthSignIn(user: { app_metadata?: { provider?: string }; user_m
   return Math.abs(Date.parse(user.last_sign_in_at) - Date.parse(user.created_at)) < 120_000;
 }
 
+/** The source carried by signInWithGoogle, accepted only for the flow that set it. */
+function googleSignupSource(cookie: string | undefined, flowId: string | undefined) {
+  if (!cookie || !flowId) return null;
+  try {
+    const value = JSON.parse(cookie) as { flow?: unknown; source?: unknown };
+    return value.flow === flowId ? parseSignupSource(JSON.stringify(value.source)) : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function GET(request: NextRequest) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
@@ -25,7 +36,12 @@ export async function GET(request: NextRequest) {
   const failureUrl = new URL("/login", url.origin);
   failureUrl.searchParams.set("error", google ? "google" : "callback");
   if (google) failureUrl.searchParams.set("next", next);
-  const failure = () => NextResponse.redirect(failureUrl);
+  // Every callback, success or failure, clears the attempt's sign-up source cookie.
+  const withoutSignupSource = (response: NextResponse) => {
+    if (request.cookies.has(SIGNUP_SOURCE_COOKIE)) response.cookies.set(SIGNUP_SOURCE_COOKIE, "", { path: "/auth/callback", maxAge: 0 });
+    return response;
+  };
+  const failure = () => withoutSignupSource(NextResponse.redirect(failureUrl));
   if (!code || url.searchParams.has("error") || flowIds.length > 1 || (flowIds.length === 1 && !validOAuthFlowId(flowId))) return failure();
 
   try {
@@ -47,16 +63,14 @@ export async function GET(request: NextRequest) {
         await captureConversionOutcome({ outcome: "signup_confirmed", eventKey: `signup:${user.id}`, userId: user.id, occurredAt: user.created_at });
       }
     } catch { /* best effort */ }
-    // A first Google sign-in records how the visitor found us (set by signInWithGoogle); never overwrites an existing source.
-    const signupSource = parseSignupSource(request.cookies.get(SIGNUP_SOURCE_COOKIE)?.value);
+    // A first Google sign-in records how the visitor found us, only from the cookie this exact flow set (signInWithGoogle).
+    const signupSource = googleSignupSource(request.cookies.get(SIGNUP_SOURCE_COOKIE)?.value, flowId);
     try {
       if (signupSource && isFirstOAuthSignIn(user) && !user.user_metadata?.signup_source) {
         await supabase.auth.updateUser({ data: { signup_source: signupSource } });
       }
     } catch { /* best effort */ }
-    const response = NextResponse.redirect(new URL(destination, url.origin));
-    if (request.cookies.has(SIGNUP_SOURCE_COOKIE)) response.cookies.set(SIGNUP_SOURCE_COOKIE, "", { path: "/auth/callback", maxAge: 0 });
-    return response;
+    return withoutSignupSource(NextResponse.redirect(new URL(destination, url.origin)));
   } catch {
     return failure();
   }

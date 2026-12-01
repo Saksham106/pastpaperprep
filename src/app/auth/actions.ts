@@ -237,22 +237,30 @@ export async function signInWithGoogle(formData: FormData) {
   const callbackUrl = new URL("/auth/callback", siteUrl);
   callbackUrl.searchParams.set("next", next);
   logAuthDiagnostic({ attemptId, phase: "oauth_requested" });
-  // Google creates the account at /auth/callback, so carry the source there in a short-lived, callback-only cookie.
-  const signupSource = parseSignupSource(formData.get(SIGNUP_SOURCE_FIELD));
-  if (signupSource) {
-    try {
-      (await cookies()).set(SIGNUP_SOURCE_COOKIE, JSON.stringify(signupSource), { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/auth/callback", maxAge: 15 * 60 });
-    } catch { /* best effort: sign-in must not fail over attribution */ }
-  }
   let url: string | null = null;
+  let flowId: unknown;
   try {
     const supabase = await createClient();
     const { data, error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: callbackUrl.toString() } });
-    if (!error && data.url) url = googleAuthorizationUrl(data.url, callbackUrl, data.flowId);
-    else logAuthDiagnostic({ attemptId, phase: "oauth_result", outcome: "rejected", providerCode: error?.code ?? "unknown" });
+    if (!error && data.url) {
+      url = googleAuthorizationUrl(data.url, callbackUrl, data.flowId);
+      flowId = data.flowId;
+    } else logAuthDiagnostic({ attemptId, phase: "oauth_result", outcome: "rejected", providerCode: error?.code ?? "unknown" });
   } catch {
     logAuthDiagnostic({ attemptId, phase: "oauth_result", outcome: "rejected", providerCode: "unexpected_failure" });
   }
+  // Google creates the account at /auth/callback, so carry the source there in a short-lived, callback-only cookie
+  // bound to this attempt's flow ID. Every attempt replaces or clears it, so a stale source can't attach to a retry.
+  try {
+    const jar = await cookies();
+    const signupSource = url ? parseSignupSource(formData.get(SIGNUP_SOURCE_FIELD)) : null;
+    if (signupSource && typeof flowId === "string") {
+      jar.set(SIGNUP_SOURCE_COOKIE, JSON.stringify({ flow: flowId, source: signupSource }), { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/auth/callback", maxAge: 15 * 60 });
+    } else {
+      // The cookie is scoped to /auth/callback, so this page can't see it: expire it unconditionally.
+      jar.set(SIGNUP_SOURCE_COOKIE, "", { path: "/auth/callback", maxAge: 0 });
+    }
+  } catch { /* best effort: sign-in must not fail over attribution */ }
   if (!url) redirect(`/login?${new URLSearchParams({ error: "google", next })}`);
   logAuthDiagnostic({ attemptId, phase: "oauth_result", outcome: "accepted" });
   redirect(url);

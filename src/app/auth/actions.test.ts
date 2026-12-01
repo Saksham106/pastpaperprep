@@ -383,13 +383,22 @@ describe("signInWithGoogle", () => {
     expect(redirect).toHaveBeenCalledWith("https://accounts.google.com/o/oauth2/v2/auth?x=1");
   });
 
-  it("carries a valid sign-up source to the callback in a short-lived, callback-only cookie", async () => {
+  it("binds the sign-up source cookie to this OAuth flow and expires it on a source-less retry or a failure", async () => {
     const set = vi.fn();
-    cookies.mockResolvedValueOnce({ get: () => undefined, set } as never);
-    createClient.mockResolvedValue({ auth: { signInWithOAuth: vi.fn().mockResolvedValue({ data: { url: "https://accounts.google.com/o/oauth2/v2/auth?x=1" }, error: null }) } });
+    cookies.mockResolvedValue({ get: () => undefined, set } as never);
+    const signInWithOAuth = vi.fn().mockResolvedValue({ data: { url: "https://accounts.google.com/o/oauth2/v2/auth?x=1", flowId: "flow_abcdefgh12" }, error: null });
+    createClient.mockResolvedValue({ auth: { signInWithOAuth } });
     const source = { landing: "/banks/ib-hl", at: "2026-12-01T10:00:00.000Z", referrer: "chatgpt.com" };
     await expect(signInWithGoogle(form({ next: "/account", signup_source: JSON.stringify(source) }))).rejects.toThrow("NEXT_REDIRECT");
-    expect(set).toHaveBeenCalledWith("ppp_signup_source", JSON.stringify(source), expect.objectContaining({ httpOnly: true, sameSite: "lax", path: "/auth/callback", maxAge: 900 }));
+    expect(set).toHaveBeenLastCalledWith("ppp_signup_source", JSON.stringify({ flow: "flow_abcdefgh12", source }), expect.objectContaining({ httpOnly: true, sameSite: "lax", path: "/auth/callback", maxAge: 900 }));
+
+    await expect(signInWithGoogle(form({ next: "/account" }))).rejects.toThrow("NEXT_REDIRECT");
+    expect(set).toHaveBeenLastCalledWith("ppp_signup_source", "", { path: "/auth/callback", maxAge: 0 });
+
+    createClient.mockResolvedValue({ auth: { signInWithOAuth: vi.fn().mockResolvedValue({ data: { url: null }, error: { code: "validation_failed" } }) } });
+    await expect(signInWithGoogle(form({ next: "/account", signup_source: JSON.stringify(source) }))).rejects.toThrow("NEXT_REDIRECT");
+    expect(set).toHaveBeenLastCalledWith("ppp_signup_source", "", { path: "/auth/callback", maxAge: 0 });
+    cookies.mockImplementation(async () => ({ get: () => ({ value: "signed-referral" }) }) as never);
   });
 
   it("returns to login with a Google error when Supabase refuses or fails", async () => {

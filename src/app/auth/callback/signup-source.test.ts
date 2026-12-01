@@ -12,14 +12,15 @@ import { GET } from "./route";
 const source = { landing: "/banks/ib-hl", at: "2026-12-01T10:00:00.000Z", referrer: "chatgpt.com" };
 const now = new Date().toISOString();
 
-function callback(user: Record<string, unknown>, cookie = JSON.stringify(source)) {
+const flow = "flow_abcdefgh12";
+function callback(user: Record<string, unknown>, cookie = JSON.stringify({ flow, source }), flowId = flow) {
   const updateUser = vi.fn().mockResolvedValue({ error: null });
   createClient.mockResolvedValue({ auth: {
     exchangeCodeForSession: vi.fn().mockResolvedValue({ data: {}, error: null }),
     getUser: vi.fn().mockResolvedValue({ data: { user: { id: "user-1", ...user } }, error: null }),
     updateUser,
   } });
-  const request = new NextRequest("https://pastpaperprep.com/auth/callback?code=abc&provider=google&next=/dashboard", {
+  const request = new NextRequest(`https://pastpaperprep.com/auth/callback?code=abc&provider=google&next=/dashboard&sb_flow_id=${flowId}`, {
     headers: cookie ? { cookie: `ppp_signup_source=${encodeURIComponent(cookie)}` } : {},
   });
   return { updateUser, response: GET(request) };
@@ -45,8 +46,15 @@ describe("Google callback sign-up source", () => {
     expect(recorded.updateUser).not.toHaveBeenCalled();
   });
 
+  it("ignores a source set by a different Google attempt, and clears it", async () => {
+    const { updateUser, response } = callback({ app_metadata: { provider: "google" }, created_at: now, last_sign_in_at: now, user_metadata: {} }, JSON.stringify({ flow: "flow_otherattempt", source }));
+    const result = await response;
+    expect(updateUser).not.toHaveBeenCalled();
+    expect(result.cookies.get("ppp_signup_source")?.value).toBe("");
+  });
+
   it("signs the user in even when the source is missing or malformed", async () => {
-    for (const cookie of ["", "{bad"]) {
+    for (const cookie of ["", "{bad", JSON.stringify(source)]) {
       const { updateUser, response } = callback({ app_metadata: { provider: "google" }, created_at: now, last_sign_in_at: now, user_metadata: {} }, cookie);
       expect((await response).headers.get("location")).toBe("https://pastpaperprep.com/dashboard");
       expect(updateUser).not.toHaveBeenCalled();
