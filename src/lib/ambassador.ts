@@ -33,9 +33,19 @@ export type AmbassadorFormField = keyof typeof FIELD_LIMITS;
 /** What the student typed, sent back with an error so React's post-action form reset keeps it. */
 export type AmbassadorFormValues = Partial<Record<AmbassadorFormField, string>> & { guardianOk?: boolean };
 
+/** The form is two steps; fields not listed here are on step 1. */
+export const AMBASSADOR_STEP_TWO_FIELDS = ["pitch", "guardianOk"] as const;
+export type AmbassadorStep = 1 | 2;
+export type AmbassadorErrorField = AmbassadorFormField | "guardianOk";
+
+/** Which step to show for an error: the failing field's step, or step 2 (where the send button is). */
+export function ambassadorStepForField(field: AmbassadorErrorField | undefined): AmbassadorStep {
+  return field && !(AMBASSADOR_STEP_TWO_FIELDS as readonly string[]).includes(field) ? 1 : 2;
+}
+
 export type AmbassadorFormState =
   | { status: "idle" }
-  | { status: "error"; message: string; values?: AmbassadorFormValues }
+  | { status: "error"; message: string; field?: AmbassadorErrorField; values?: AmbassadorFormValues }
   | { status: "submitted" }
   | { status: "already_applied" };
 
@@ -62,7 +72,7 @@ export function ambassadorExamYears(now = new Date()): number[] {
 }
 
 /** Validates the submitted form. The database repeats every check; this only gives a readable message. */
-export function parseAmbassadorApplication(form: FormData): { ok: true; value: AmbassadorApplication } | { ok: false; message: string } {
+export function parseAmbassadorApplication(form: FormData): { ok: true; value: AmbassadorApplication } | { ok: false; message: string; field: AmbassadorErrorField } {
   const fullName = oneLine(form.get("fullName"));
   const school = oneLine(form.get("school"));
   const country = oneLine(form.get("country"));
@@ -73,15 +83,15 @@ export function parseAmbassadorApplication(form: FormData): { ok: true; value: A
   const pitch = typeof pitchRaw === "string" ? pitchRaw.trim() : "";
   const finalExamsYear = /^\d{4}$/.test(finalExamsYearRaw) ? Number(finalExamsYearRaw) : NaN;
 
-  if (!lengthBetween(fullName, 2, 80)) return { ok: false, message: "Enter your name." };
-  if (!lengthBetween(school, 2, 120)) return { ok: false, message: "Enter your school's name." };
-  if (!lengthBetween(country, 2, 60)) return { ok: false, message: "Enter your country." };
-  if (!AMBASSADOR_BOARDS.some(option => option.value === board)) return { ok: false, message: "Choose your course." };
-  if (!lengthBetween(yearGroup, 1, 40)) return { ok: false, message: "Enter your year or grade." };
-  if (!(finalExamsYear >= AMBASSADOR_FIRST_EXAM_YEAR && finalExamsYear <= AMBASSADOR_LAST_EXAM_YEAR)) return { ok: false, message: "Choose the year of your final exams." };
-  if (pitch.length < AMBASSADOR_PITCH_MIN) return { ok: false, message: "Tell us a little more about how you'd spread the word." };
-  if (pitch.length > AMBASSADOR_PITCH_MAX) return { ok: false, message: `Keep your answer under ${AMBASSADOR_PITCH_MAX} characters.` };
-  if (form.get("guardianOk") !== "on") return { ok: false, message: "Tick the box to confirm your age." };
+  if (!lengthBetween(fullName, 2, 80)) return { ok: false, message: "Enter your name.", field: "fullName" };
+  if (!lengthBetween(school, 2, 120)) return { ok: false, message: "Enter your school's name.", field: "school" };
+  if (!lengthBetween(country, 2, 60)) return { ok: false, message: "Enter your country.", field: "country" };
+  if (!AMBASSADOR_BOARDS.some(option => option.value === board)) return { ok: false, message: "Choose your course.", field: "board" };
+  if (!lengthBetween(yearGroup, 1, 40)) return { ok: false, message: "Enter your year or grade.", field: "yearGroup" };
+  if (!(finalExamsYear >= AMBASSADOR_FIRST_EXAM_YEAR && finalExamsYear <= AMBASSADOR_LAST_EXAM_YEAR)) return { ok: false, message: "Choose the year of your final exams.", field: "finalExamsYear" };
+  if (pitch.length < AMBASSADOR_PITCH_MIN) return { ok: false, message: "Tell us a little more about how you'd spread the word.", field: "pitch" };
+  if (pitch.length > AMBASSADOR_PITCH_MAX) return { ok: false, message: `Keep your answer under ${AMBASSADOR_PITCH_MAX} characters.`, field: "pitch" };
+  if (form.get("guardianOk") !== "on") return { ok: false, message: "Tick the box to confirm your age.", field: "guardianOk" };
 
   return {
     ok: true,

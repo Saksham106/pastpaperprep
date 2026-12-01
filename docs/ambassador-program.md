@@ -26,6 +26,7 @@ where u.email_confirmed_at is not null
     select 1 from public.entitlements e
     where e.user_id = u.id
       and e.status in ('active', 'trialing')
+      and e.starts_at <= now()
       and (e.expires_at is null or e.expires_at > now())
   )
 order by u.created_at;
@@ -39,14 +40,15 @@ Remove anyone who unsubscribed from earlier broadcasts before importing.
 select a.created_at, u.email, a.full_name, a.school, a.country, a.board, a.year_group,
        a.final_exams_year, a.pitch,
        (select count(*) from public.ambassador_applications s
-        where s.status = 'accepted' and lower(s.school) = lower(a.school)) as accepted_at_school
+        where s.status = 'accepted' and lower(s.school) = lower(a.school)
+          and lower(s.country) = lower(a.country)) as accepted_at_school
 from public.ambassador_applications a
 join auth.users u on u.id = a.user_id
 where a.status = 'pending'
 order by a.created_at;
 ```
 
-Prefer applicants from schools with no accepted ambassador and a concrete plan.
+Prefer applicants from schools with no accepted ambassador and a concrete plan. The two-per-school cap is a manual rule: `accepted_at_school` matches on typed school name and country, so check near-matches ("St Mary's" vs "Saint Mary's School") by eye before accepting a third.
 
 ## Recording a decision
 
@@ -58,6 +60,25 @@ set status = 'accepted', reviewed_at = now()
 where user_id = '<user id>' and status = 'pending';
 ```
 
-**Free All Access:** issue a complimentary `bundle_all` entitlement (`source = 'manual'`, `source_reference = 'ambassador'`, no `expires_at`). If the account already has a `bundle_all` row (unique per user and product), update that row instead of inserting a new one. To end access when someone leaves school or stops being active, set it to `revoked`.
+**Free All Access.** Grant it only when the account has no `bundle_all` row at all. The row is unique per account, and an existing one may be a Stripe purchase or another complimentary grant, so never overwrite it:
+
+```sql
+insert into public.entitlements (user_id, product_id, status, source, source_reference)
+values ('<user id>', 'bundle_all', 'active', 'manual', 'ambassador')
+on conflict (user_id, product_id) do nothing
+returning id;
+```
+
+No row returned means they already have a `bundle_all` row. Look at it before doing anything: if it's active they already have access, and if it's an expired or revoked purchase, ask before changing it. Read the row back, then send the acceptance email.
+
+To end ambassador access, revoke only the programme's own grant:
+
+```sql
+update public.entitlements set status = 'revoked', updated_at = now()
+where user_id = '<user id>' and product_id = 'bundle_all'
+  and source = 'manual' and source_reference = 'ambassador' and status = 'active';
+```
+
+If an ambassador starts paying, revoke the ambassador grant first, because a manual row stops the Stripe sync from updating that account's access.
 
 Then send the accepted or not-selected email from the drafts, including their referral link from `/account/referrals`.

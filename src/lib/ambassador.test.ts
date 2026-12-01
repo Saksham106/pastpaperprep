@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ambassadorExamYears, isAmbassadorStatus, parseAmbassadorApplication } from "./ambassador";
+import { ambassadorExamYears, ambassadorStepForField, isAmbassadorStatus, parseAmbassadorApplication } from "./ambassador";
 
 const valid = {
   fullName: "  Asha   Rao ",
@@ -49,7 +49,10 @@ describe("parseAmbassadorApplication", () => {
   ])("rejects %s = %j", (field, value, message) => {
     const result = parseAmbassadorApplication(form({ [field]: value }));
     expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.message).toMatch(message);
+    if (!result.ok) {
+      expect(result.message).toMatch(message);
+      expect(result.field).toBe(field);
+    }
   });
 
   it("ignores any user id the browser sends", () => {
@@ -70,5 +73,14 @@ describe("isAmbassadorStatus", () => {
     expect(["pending", "accepted", "declined"].every(isAmbassadorStatus)).toBe(true);
     expect(isAmbassadorStatus("approved")).toBe(false);
     expect(isAmbassadorStatus(null)).toBe(false);
+  });
+});
+
+describe("ambassadorStepForField", () => {
+  it("sends step 1 fields to step 1 and everything else to step 2", () => {
+    for (const field of ["fullName", "school", "country", "board", "yearGroup", "finalExamsYear"] as const) expect(ambassadorStepForField(field)).toBe(1);
+    expect(ambassadorStepForField("pitch")).toBe(2);
+    expect(ambassadorStepForField("guardianOk")).toBe(2);
+    expect(ambassadorStepForField(undefined)).toBe(2);
   });
 });
