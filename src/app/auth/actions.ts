@@ -11,6 +11,7 @@ import { createAuthAttemptId, logAuthDiagnostic } from "@/lib/auth-diagnostics";
 import { googleAuthorizationUrl } from "@/lib/oauth-pkce";
 import { completeEmailVerification } from "@/lib/email-verification";
 import { postAuthDestination } from "@/lib/post-auth-destination";
+import { parseSignupSource, SIGNUP_SOURCE_COOKIE, SIGNUP_SOURCE_FIELD } from "@/lib/signup-source";
 
 export async function requestMagicLink(
   _previousState: MagicLinkState,
@@ -32,8 +33,10 @@ export async function requestMagicLink(
 
   try {
     const supabase = await createClient();
+    // Supabase only applies `data` when this request creates the account, so a returning user's source is never overwritten.
+    const signupSource = parseSignupSource(formData.get(SIGNUP_SOURCE_FIELD));
     const { error } = await supabase.auth.signInWithOtp({
-      email, options: { emailRedirectTo: handoffUrl.toString(), shouldCreateUser: true },
+      email, options: { emailRedirectTo: handoffUrl.toString(), shouldCreateUser: true, ...(signupSource ? { data: { signup_source: signupSource } } : {}) },
     });
     if (error) {
       logAuthDiagnostic({ attemptId, phase: "magic_link_result", outcome: "rejected", providerCode: error.code ?? "unknown" });
@@ -114,10 +117,12 @@ export async function createAccountWithPassword(
   handoffUrl.searchParams.set("next", next);
   handoffUrl.searchParams.set("auth_attempt", attemptId);
   const consent = parseAnalyticsConsent((await cookies()).get("ppp_analytics_consent")?.value);
-  const options = consent === null ? { emailRedirectTo: handoffUrl.toString() } : {
-    emailRedirectTo: handoffUrl.toString(),
-    data: { analytics_consent: { accepted: consent, version: ANALYTICS_CONSENT_VERSION, updated_at: new Date().toISOString() } },
+  const signupSource = parseSignupSource(formData.get(SIGNUP_SOURCE_FIELD));
+  const metadata = {
+    ...(consent === null ? {} : { analytics_consent: { accepted: consent, version: ANALYTICS_CONSENT_VERSION, updated_at: new Date().toISOString() } }),
+    ...(signupSource ? { signup_source: signupSource } : {}),
   };
+  const options = Object.keys(metadata).length === 0 ? { emailRedirectTo: handoffUrl.toString() } : { emailRedirectTo: handoffUrl.toString(), data: metadata };
   const result = await supabase.auth.signUp({
     email,
     password,
@@ -232,6 +237,13 @@ export async function signInWithGoogle(formData: FormData) {
   const callbackUrl = new URL("/auth/callback", siteUrl);
   callbackUrl.searchParams.set("next", next);
   logAuthDiagnostic({ attemptId, phase: "oauth_requested" });
+  // Google creates the account at /auth/callback, so carry the source there in a short-lived, callback-only cookie.
+  const signupSource = parseSignupSource(formData.get(SIGNUP_SOURCE_FIELD));
+  if (signupSource) {
+    try {
+      (await cookies()).set(SIGNUP_SOURCE_COOKIE, JSON.stringify(signupSource), { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/auth/callback", maxAge: 15 * 60 });
+    } catch { /* best effort: sign-in must not fail over attribution */ }
+  }
   let url: string | null = null;
   try {
     const supabase = await createClient();

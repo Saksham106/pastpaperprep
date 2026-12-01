@@ -199,6 +199,23 @@ describe("password authentication actions", () => {
     expect(createClient).not.toHaveBeenCalled();
   });
 
+  it("stores a validated sign-up source only as new-account metadata, dropping anything malformed", async () => {
+    const signInWithOtp = vi.fn().mockResolvedValue({ error: null });
+    const signUp = vi.fn().mockResolvedValue({ data: { session: null }, error: null });
+    createClient.mockResolvedValue({ auth: { signInWithOtp, signUp } });
+    const source = { referrer: "www.bing.com", utm_source: "copilot", landing: "/banks/igcse?x=1", at: "2026-12-01T10:00:00Z", email: "leak@example.com" };
+    const stored = { landing: "/banks/igcse", at: "2026-12-01T10:00:00.000Z", referrer: "bing.com", utm_source: "copilot" };
+
+    await requestMagicLink(initialMagicLinkState, form({ email: "devon@example.com", signup_source: JSON.stringify(source) }));
+    expect(signInWithOtp.mock.calls[0][0].options.data).toEqual({ signup_source: stored });
+
+    await createAccountWithPassword(initialMagicLinkState, form({ email: "devon@example.com", password: "a strong password value", passwordConfirmation: "a strong password value", signup_source: JSON.stringify(source) }));
+    expect(signUp.mock.calls[0][0].options.data).toEqual({ signup_source: stored });
+
+    await requestMagicLink(initialMagicLinkState, form({ email: "devon@example.com", signup_source: "{not json" }));
+    expect(signInWithOtp.mock.calls[1][0].options).not.toHaveProperty("data");
+  });
+
   it("routes magic links through the scanner-safe token-hash handoff", async () => {
     const signInWithOtp = vi.fn().mockResolvedValue({ error: null });
     createClient.mockResolvedValue({ auth: { signInWithOtp } });
@@ -364,6 +381,15 @@ describe("signInWithGoogle", () => {
     await expect(signInWithGoogle(form({ next: "//evil.example" }))).rejects.toThrow("NEXT_REDIRECT");
     expect(signInWithOAuth).toHaveBeenCalledWith({ provider: "google", options: { redirectTo: "https://pastpaperprep.com/auth/callback?next=%2Fpricing" } });
     expect(redirect).toHaveBeenCalledWith("https://accounts.google.com/o/oauth2/v2/auth?x=1");
+  });
+
+  it("carries a valid sign-up source to the callback in a short-lived, callback-only cookie", async () => {
+    const set = vi.fn();
+    cookies.mockResolvedValueOnce({ get: () => undefined, set } as never);
+    createClient.mockResolvedValue({ auth: { signInWithOAuth: vi.fn().mockResolvedValue({ data: { url: "https://accounts.google.com/o/oauth2/v2/auth?x=1" }, error: null }) } });
+    const source = { landing: "/banks/ib-hl", at: "2026-12-01T10:00:00.000Z", referrer: "chatgpt.com" };
+    await expect(signInWithGoogle(form({ next: "/account", signup_source: JSON.stringify(source) }))).rejects.toThrow("NEXT_REDIRECT");
+    expect(set).toHaveBeenCalledWith("ppp_signup_source", JSON.stringify(source), expect.objectContaining({ httpOnly: true, sameSite: "lax", path: "/auth/callback", maxAge: 900 }));
   });
 
   it("returns to login with a Google error when Supabase refuses or fails", async () => {

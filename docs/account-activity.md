@@ -110,3 +110,31 @@ where activity_date > (now() at time zone 'utc')::date - 30
 group by activity_date
 order by activity_date;
 ```
+
+## Where do new accounts come from?
+
+Every account created from 2026-12-01 carries `signup_source` in `auth.users.raw_user_meta_data`: the referring host, `utm_source`/`utm_medium`/`utm_campaign` and the landing path of the visit that led to sign-up (see `src/lib/signup-source.ts`; disclosed under "How you found us" in /privacy). It covers every account, not just the ~27% that accept analytics. ChatGPT links carry `utm_source=chatgpt.com`, and some AI apps send no referrer, so check both fields.
+
+```sql
+with s as (
+  select created_at, raw_user_meta_data->'signup_source' as src
+  from auth.users
+  where created_at >= now() - interval '28 days'
+)
+select
+  case
+    when src is null then '(no source recorded)'
+    when coalesce(src->>'utm_source', src->>'referrer') ~* '(chatgpt|openai)' then 'ChatGPT'
+    when coalesce(src->>'utm_source', src->>'referrer') ~* '(perplexity|copilot|gemini|claude)' then 'Other AI'
+    when src->>'referrer' ~* 'google\.' then 'Google'
+    when src->>'referrer' ~* 'bing\.' then 'Bing'
+    when src->>'referrer' ~* '(duckduckgo|yahoo|ecosia|brave|yandex)' then 'Other search'
+    when src->>'referrer' ~* 'reddit' then 'Reddit'
+    when src->>'referrer' is not null then 'Other site: ' || (src->>'referrer')
+    else 'Direct'
+  end as channel,
+  count(*) as signups
+from s group by 1 order by 2 desc;
+```
+
+Landing pages that start sign-ups: `select src->>'landing', count(*) ... group by 1 order by 2 desc`. Use it in aggregate only, like the rest of this page.

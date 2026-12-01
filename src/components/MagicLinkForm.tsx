@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState, type FormEvent } from "react";
+import { SignupSourceField } from "@/components/SignupSourceField";
 import { PaperPlaneTilt } from "@phosphor-icons/react";
 import { requestMagicLink } from "@/app/auth/actions";
 import { initialMagicLinkState, isLikelyOrganizationEmail } from "@/lib/auth";
@@ -103,6 +104,7 @@ export function MagicLinkForm({ next = "/pricing" }: { next?: string }) {
   return (
     <form className={`auth-form${hasError ? " has-error" : ""}`} action={action} onSubmit={submit}>
       <input type="hidden" name="next" value={next} />
+      <SignupSourceField />
       <label htmlFor="email">Email address</label>
       <input ref={emailInput} id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" defaultValue={email} aria-invalid={hasError || undefined} required />
       <button className="button primary auth-submit" type="submit" disabled={pending}>

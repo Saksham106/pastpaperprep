@@ -5,7 +5,7 @@ export default function PrivacyPage() {
     <article className="legal-page shell">
       <p className="eyebrow">Legal</p>
       <h1>Privacy policy</h1>
-      <p className="legal-updated">Updated 27 November 2026</p>
+      <p className="legal-updated">Updated 1 December 2026</p>
       <h2>What we collect</h2>
       <p>We collect account details such as your email address, product access, saved questions, study activity, and basic technical logs needed to operate and secure the service. We also collect anonymous, cookieless usage and performance statistics. If you allow optional analytics cookies, our analytics provider also recognises returning visits and, when you are signed in, links your activity to your account.</p>
       <h2>How we use it</h2>
@@ -13,6 +13,8 @@ export default function PrivacyPage() {
       <p>We email you about your account and subscription, for example a reminder a few days before a plan you cancelled ends. These emails are based on your billing details only, never your study activity, and contain no offers.</p>
       <h2>Account activity</h2>
       <p>When you are signed in, we record in our own database which days you use PastPaperPrep, how many pages you open, and which parts of the site you use (for example question banks, past papers, notes or the study helper). We use it in aggregate to understand what helps students and to improve the product, not to make decisions about you or to contact you. It is linked to your account, is not shared with analytics providers and does not depend on your cookie choice. We keep it for 13 months and delete it with your account. To ask us to stop recording it and delete what we have, email hello@pastpaperprep.com.</p>
+      <h2>How you found us</h2>
+      <p>When you create an account, we record how the visit that led to it began: the website you came from (its domain only, such as google.com, not the full address or what you searched), any campaign tag in the link you followed (for example utm_source), the first page you opened and when. Until then it stays in your browser, for that tab only. The sign-in and sign-up forms send it with your request, and it is discarded if you sign in to an existing account. We store it with your account and use it only in aggregate, to see which sites and searches bring students to us.</p>
       <h2>Analytics</h2>
       <p>We measure pageviews, product use and performance anonymously, without cookies or persistent identifiers. This runs whatever your cookie choice. To see which countries visitors come from, we estimate an approximate country from your browser’s time zone; your IP address is not used for this.</p>
       <p>If you allow optional analytics cookies, we also recognise returning visits. If you are signed in and accept the current analytics choice, we link your activity to your account and share your email address with our analytics provider. Earlier analytics acceptance does not authorize email disclosure.</p>

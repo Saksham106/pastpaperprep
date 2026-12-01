@@ -6,9 +6,10 @@ import { createClient } from "@/lib/supabase/server";
 import { bindReferralToAuthenticatedUser } from "@/lib/referral-account";
 import { REFERRAL_COOKIE } from "@/lib/referral";
 import { captureConversionOutcome } from "@/lib/server-conversion-analytics";
+import { parseSignupSource, SIGNUP_SOURCE_COOKIE } from "@/lib/signup-source";
 
 // A first Google sign-in creates an already-confirmed account; count it like an email signup confirmation.
-function isFirstOAuthSignIn(user: { app_metadata?: { provider?: string }; created_at?: string; last_sign_in_at?: string }) {
+function isFirstOAuthSignIn(user: { app_metadata?: { provider?: string }; user_metadata?: Record<string, unknown>; created_at?: string; last_sign_in_at?: string }) {
   if (!user.app_metadata?.provider || user.app_metadata.provider === "email" || !user.created_at || !user.last_sign_in_at) return false;
   return Math.abs(Date.parse(user.last_sign_in_at) - Date.parse(user.created_at)) < 120_000;
 }
@@ -46,7 +47,16 @@ export async function GET(request: NextRequest) {
         await captureConversionOutcome({ outcome: "signup_confirmed", eventKey: `signup:${user.id}`, userId: user.id, occurredAt: user.created_at });
       }
     } catch { /* best effort */ }
-    return NextResponse.redirect(new URL(destination, url.origin));
+    // A first Google sign-in records how the visitor found us (set by signInWithGoogle); never overwrites an existing source.
+    const signupSource = parseSignupSource(request.cookies.get(SIGNUP_SOURCE_COOKIE)?.value);
+    try {
+      if (signupSource && isFirstOAuthSignIn(user) && !user.user_metadata?.signup_source) {
+        await supabase.auth.updateUser({ data: { signup_source: signupSource } });
+      }
+    } catch { /* best effort */ }
+    const response = NextResponse.redirect(new URL(destination, url.origin));
+    if (request.cookies.has(SIGNUP_SOURCE_COOKIE)) response.cookies.set(SIGNUP_SOURCE_COOKIE, "", { path: "/auth/callback", maxAge: 0 });
+    return response;
   } catch {
     return failure();
   }
