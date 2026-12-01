@@ -37,6 +37,7 @@ import type { AssetRequest } from "@/lib/asset-access";
 import type { BankSlug } from "@/lib/banks";
 import { FREE_PUBLIC_ASSET_LIFETIME_MS, fetchFreeAssets, fetchPdfAssets, fetchSignedAssets, PdfSignError, pdfFailureReason, isSignedAssetFresh, signAssetBatches, lapsedSignedAssetExpiry, preferSignedFreeAssets, resetFreeAssetRecovery, signedAssetKey, type SignedAsset } from "@/lib/signed-assets";
 import type { FirstScreenFreeAsset } from "@/lib/free-public-assets";
+import { useListScrollAnchor } from "@/components/useListScrollAnchor";
 import { isFreePublicAssetUrl } from "@/lib/free-asset-index";
 import { pulseSuccess, shakeElement } from "@/lib/button-feedback";
 import { documentHasSupabaseAuthCookie, subscribeToSessionChanges } from "@/lib/supabase/auth-cookie";
@@ -598,6 +599,9 @@ access: ExplorerAccess;
     return () => clearTimeout(timer);
   }, [deadEnd, bank, filters, normalizedListSearch, effectiveFreeOnly, activeFilterCount]);
   const accessResolved = locationHydrated && !bootstrapPending;
+  // Coming back to a long list lands on the question the student left, not on a shorter page's footer.
+  const questionListRef = useRef<HTMLDivElement>(null);
+  useListScrollAnchor(questionListRef, accessResolved && !listPending);
   const freeGate = getFreeQuestionGate({ resolved: accessResolved, authenticated: resolvedAccess.authenticated, bankAccess: resolvedAccess.bankAccess, freeOnly, freeQuestionCount: matchingFreeCount });
   // "Revise this topic": lessons for the picked subtopic or topic (filters only, not saved or shared sets).
   // The 0580 fallback ranks the questions on screen (shownQuestions), so it is computed after them.
@@ -1708,7 +1712,7 @@ access: ExplorerAccess;
             {Object.entries(filters).flatMap(([key, values]) => (values ?? []).map((value) => <button key={`${key}-${value}`} onClick={() => toggle(key as MultiKey, value)}>{key === "officialItems" ? `Syllabus ${value}` : formatPublicLabel(bank === "igcse" || bank === "igcse-additional" ? formatMathsPickerLabel(bank, value) : value)} <X /></button>))}
           </div>}
           {!savedWorksheetView && !sharedSetView && topicNotes && notesCard && resultQuestions.length > 0 && <NotesTopicCard key={topicNotes.key} bank={bank ?? ""} tone={notesTone} view={topicNotes} courseHref={notesCard.courseHref} sentViews={sentUpgradeViews} onClosed={() => resultsHeadingRef.current?.focus()} />}
-          <div className="question-list">
+          <div className="question-list" ref={questionListRef}>
             {shownQuestions.map((question, index) => {
               const unlocked = resolvedAccess.bankAccess || isPreviewQuestion(question.bankSlug, question.id);
               const questionAsset = signedAssets.get(signedAssetKey(question.id, "question"));
@@ -1955,7 +1959,7 @@ function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, 
   };
 
   return (
-    <article className={`question-card question-paper${selected && selectable ? " is-selected" : ""}`}>
+    <article className={`question-card question-paper${selected && selectable ? " is-selected" : ""}`} data-question-id={question.id}>
       <header className="question-card-header"><div className="question-meta"><span>{question.year} {question.session}</span>{isNotSatSeries(question.bankSlug, question.year, question.session) && <span>Not sat</span>}{qualificationIdOfSlug(question.bankSlug) === "cbse"
         // CBSE: one theory paper per subject (Class 10 Maths' level is its tab), printed as sets: cite the set once.
         ? <><span>Question {question.number}</span>{question.zone && <span>Set {question.zone}</span>}</>
