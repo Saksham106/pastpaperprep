@@ -6,6 +6,7 @@ import { AnalyticsConsentBanner } from "@/components/AnalyticsConsentBanner";
 import { recordAccountActivity, recordAccountActivityAfterAuthChange } from "@/lib/account-activity";
 import { createClient } from "@/lib/supabase/browser";
 import { ANALYTICS_CONSENT_VERSION, analyticsChoiceMaxAgeSeconds, isConsentPromptPath, readBrowserAnalyticsConsent } from "@/lib/analytics-consent";
+import { rememberFirstTouch } from "@/lib/signup-source";
 import { disableProductAnalytics, initializeProductAnalytics, initializeConsentedAnalytics, setProductAnalyticsIdentity, trackConsentedProductEvent, trackProductEvent } from "@/lib/product-analytics";
 
 const OPEN_EVENT = "ppp:open-analytics-consent";
@@ -51,6 +52,9 @@ export function SiteTelemetry() {
   const accepted = useRef(false);
   const lastBaselinePath = useRef<string | null>(null);
   const lastConsentedPath = useRef<string | null>(null);
+
+  // First page of the tab session, kept in this browser only until a sign-up form posts it (signup-source.ts).
+  useEffect(() => { rememberFirstTouch(); }, []);
 
   const syncIdentity = useCallback(async (user: User | null, version: number) => {
     if (version !== generation.current) return;

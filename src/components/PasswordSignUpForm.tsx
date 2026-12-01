@@ -7,6 +7,7 @@ import { initialMagicLinkState, isLikelyOrganizationEmail } from "@/lib/auth";
 import { useEmailOperationLock } from "./useEmailOperationLock";
 import { CheckEmailHeader, EmailCodeForm, OrganizationEmailNotice } from "@/components/CheckEmailHelp";
 import { trackProductEvent } from "@/lib/product-analytics";
+import { SignupSourceField } from "@/components/SignupSourceField";
 
 const RESEND_COOLDOWN_MS = 60_000;
 
@@ -109,6 +110,7 @@ export function PasswordSignUpForm({ next = "/pricing" }: { next?: string }) {
       trackProductEvent("signup_submit", { schoolEmail: isLikelyOrganizationEmail(email) });
     }}>
       <input type="hidden" name="next" value={next} />
+      <SignupSourceField />
       <label htmlFor="signup-email">Email address</label>
       <input ref={emailInput} id="signup-email" name="email" type="email" autoComplete="email" defaultValue={submittedEmail} placeholder="you@example.com" aria-invalid={hasError || undefined} required />
       <label htmlFor="signup-password">Password</label>

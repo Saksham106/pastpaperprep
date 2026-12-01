@@ -11,7 +11,7 @@ async function setup() {
   await db.exec(`
     create role service_role bypassrls; create role anon; create role authenticated;
     create schema auth;
-    create table auth.users(id uuid primary key, created_at timestamptz not null default now());
+    create table auth.users(id uuid primary key, created_at timestamptz not null default now(), raw_user_meta_data jsonb not null default '{}'::jsonb);
     create function auth.role() returns text language sql stable as $$ select current_setting('request.jwt.claim.role', true) $$;
     create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
     insert into auth.users values ('${student}'), ('${other}');
@@ -118,6 +118,36 @@ test('every report query in docs/account-activity.md runs against the schema', a
     const queries = [...doc.matchAll(/```sql\n([\s\S]*?)```/g)].map((match) => match[1]);
     assert.ok(queries.length >= 5);
     for (const query of queries) await db.query(query);
+  } finally { await db.close(); }
+});
+
+test('the sign-up source report puts each account in its channel', async () => {
+  const db = await setup();
+  try {
+    await db.exec('reset role');
+    const sources = {
+      '00000000-0000-0000-0000-0000000000a1': { utm_source: 'chatgpt.com', landing: '/banks/ib-hl', at: '2026-12-01T10:00:00Z' },
+      '00000000-0000-0000-0000-0000000000a2': { referrer: 'chatgpt.com', landing: '/', at: '2026-12-01T10:00:00Z' },
+      '00000000-0000-0000-0000-0000000000a3': { utm_source: 'claude', utm_medium: 'mcp', landing: '/banks/igcse', at: '2026-12-01T10:00:00Z' },
+      '00000000-0000-0000-0000-0000000000a4': { referrer: 'google.com', landing: '/articles/x', at: '2026-12-01T10:00:00Z' },
+      '00000000-0000-0000-0000-0000000000a5': { referrer: 'bing.com', landing: '/past-papers', at: '2026-12-01T10:00:00Z' },
+      '00000000-0000-0000-0000-0000000000a6': { referrer: 'old.reddit.com', landing: '/', at: '2026-12-01T10:00:00Z' },
+      '00000000-0000-0000-0000-0000000000a7': { referrer: 'example.org', landing: '/', at: '2026-12-01T10:00:00Z' },
+      '00000000-0000-0000-0000-0000000000a8': { utm_source: 'newsletter', landing: '/pricing', at: '2026-12-01T10:00:00Z' },
+      '00000000-0000-0000-0000-0000000000a9': { landing: '/', at: '2026-12-01T10:00:00Z' },
+    };
+    for (const [id, source] of Object.entries(sources)) {
+      await db.query('insert into auth.users (id, raw_user_meta_data) values ($1, $2)', [id, JSON.stringify({ signup_source: source })]);
+    }
+    const doc = await readFile(new URL('../../docs/account-activity.md', import.meta.url), 'utf8');
+    const section = doc.slice(doc.indexOf('## Where do new accounts come from?'));
+    const report = section.match(/```sql\n([\s\S]*?)```/)[1];
+    const channels = Object.fromEntries((await db.query(report)).rows.map((row) => [row.channel, Number(row.signups)]));
+    assert.deepEqual(channels, {
+      ChatGPT: 2, 'Other AI': 1, Google: 1, Bing: 1, Reddit: 1, 'Other site': 1, 'Tagged link': 1, Direct: 1,
+      // the two fixture accounts from setup() have no source
+      '(unmeasured)': 2,
+    });
   } finally { await db.close(); }
 });
 
