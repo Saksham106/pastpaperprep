@@ -113,8 +113,9 @@ export default async function TopicPage({
   );
 }
 
-/** Title-tag form of a long topic label: drop "Unit 1:" prefixes, a trailing "(A Level)" and the part before a colon. */
+/** Title-tag form of a long topic label: drop "Unit 1:" prefixes, a trailing "(A Level)" and the part before a colon or dash. */
 function shortTopicLabel(label: string): string {
   const bare = label.replace(/^Unit \d+:\s*/i, "").replace(/\s*\([^)]*\)\s*$/, "");
-  return bare.includes(": ") ? bare.slice(bare.indexOf(": ") + 2) : bare;
+  const split = /: | [–—-] /.exec(bare);
+  return split ? bare.slice(split.index + split[0].length) : bare;
 }
