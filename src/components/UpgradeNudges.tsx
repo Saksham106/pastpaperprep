@@ -142,7 +142,7 @@ export function FeedNewPapersCard({ bank, title, year, count, label, href, slot,
 }
 
 /** Printable worksheets: opens the page's own PDF flow, which asks a free reader to upgrade. */
-export function FeedPdfCard({ bank, onBuild, slot, sentViews }: Omit<CardProps, "href"> & { onBuild: () => void }) {
+export function FeedPdfCard({ bank, onBuild, slot, sentViews }: Omit<CardProps, "href"> & { onBuild: (opener: HTMLElement) => void }) {
   const viewRef = useUpgradeView(bank, "feed_pdf", sentViews, String(slot));
   return (
     <aside ref={viewRef} className="upgrade-card is-timeline has-icon" aria-label="Upgrade: printable worksheets">
@@ -152,7 +152,7 @@ export function FeedPdfCard({ bank, onBuild, slot, sentViews }: Omit<CardProps, 
         <h3>Turn this topic into a worksheet</h3>
         <p>Pick questions, then save one PDF with the mark scheme at the back. Ready for timed practice.</p>
         <div className="upgrade-pages" aria-hidden="true"><i /><i /><i /><i className="is-scheme" /></div>
-        <div className="upgrade-actions"><button type="button" className="button primary" onClick={() => { trackUpgrade("click", bank, "feed_pdf"); onBuild(); }}>Build a worksheet</button></div>
+        <div className="upgrade-actions"><button type="button" className="button primary" onClick={(event) => { trackUpgrade("click", bank, "feed_pdf"); onBuild(event.currentTarget); }}>Build a worksheet</button></div>
       </div>
     </aside>
   );
@@ -174,14 +174,14 @@ export function FeedNotesCard({ bank, courseName, lessons, href, tone, slot, sen
   );
 }
 
-/** Pepper, the study helper: free with weekly credits, more on a plan. */
+/** Pepper, the study helper: free with weekly credits, more on a plan. Opens Pepper's general chat, not a question. */
 export function FeedPepperCard({ bank, tone, slot, sentViews }: Omit<CardProps, "href"> & { tone?: CourseTone }) {
   const viewRef = useUpgradeView(bank, "feed_pepper", sentViews, String(slot));
   return (
     <aside ref={viewRef} className={`upgrade-card is-value${tone ? ` course-tone-${tone}` : ""}`} data-subject-tone={tone} aria-label="Ask Pepper">
-      <p className="upgrade-eyebrow">Stuck on a question?</p>
-      <h3>Ask Pepper to walk you through it</h3>
-      <div className="upgrade-chat" aria-hidden="true"><span className="is-student">I don&apos;t get the mark scheme for this one.</span><span>Let&apos;s go through it. What does the question give you first?</span></div>
+      <p className="upgrade-eyebrow">Need a hand?</p>
+      <h3>Ask Pepper, your study helper</h3>
+      <div className="upgrade-chat" aria-hidden="true"><span className="is-student">Can you explain this topic simply?</span><span>Sure. Here&apos;s the key idea, then we&apos;ll try a question together.</span></div>
       <p>Free accounts get {HELPER_WEEKLY_CREDITS.free} credits a week. A plan gives you {HELPER_WEEKLY_CREDITS.bank1}.</p>
       <div className="upgrade-actions"><button type="button" className="button secondary" onClick={(event) => { trackUpgrade("click", bank, "feed_pepper"); window.dispatchEvent(new CustomEvent<PepperOpenDetail>(PEPPER_OPEN_EVENT, { detail: { question: null, opener: event.currentTarget } })); }}>Ask Pepper</button></div>
     </aside>

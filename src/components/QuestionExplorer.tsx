@@ -55,7 +55,7 @@ import { PDF_TESTIMONIAL, testimonialForBank } from "@/lib/testimonials";
 import { qualificationIdOfSlug } from "@/lib/qualifications";
 import { FeedDepthCard, FeedNewPapersCard, FeedNotesCard, FeedPdfCard, FeedPepperCard, FeedSaleCard, FeedTeaserCard, FeedTimelineCard, PracticeMilestone, trackUpgrade, useUpgradeView } from "@/components/UpgradeNudges";
 import { depthHeadline, feedCardAt, feedCardOrder, type FeedCardKind } from "@/lib/feed-cards";
-import { annualSaleLiveInBrowser } from "@/lib/annual-sale";
+import { useAnnualSaleLive } from "@/components/useAnnualSaleLive";
 import { WorksheetEditCard } from "@/components/WorksheetEditCard";
 import { McqAnswerView } from "@/components/McqAnswerView";
 import { AssetPlaceholder, MarkSchemeImage, SourceCropImage } from "@/components/SourceCropImage";
@@ -428,6 +428,9 @@ access: ExplorerAccess;
   const filterTriggerRef = useRef<HTMLButtonElement>(null);
   const filterDialogRef = useRef<HTMLElement>(null);
   const pdfTriggerRef = useRef<HTMLButtonElement>(null);
+  // The control that opened a PDF dialog when it is not the toolbar button (a feed card), so focus returns there.
+  const pdfOpenerRef = useRef<HTMLElement | null>(null);
+  const pdfFocusTarget = () => (pdfOpenerRef.current?.isConnected ? pdfOpenerRef.current : pdfTriggerRef.current);
   const pdfBuildButtonRef = useRef<HTMLButtonElement>(null);
   const pdfStatusRef = useRef<HTMLElement>(null);
   // Bumped to start or cancel a download; a build whose number is stale stops at its next step.
@@ -667,13 +670,14 @@ access: ExplorerAccess;
     heading.scrollIntoView({ block: "start", behavior: "instant" });
   });
   // In-feed cards for free readers (owner, 2026-11-30): a rotation of upgrade and value cards, each kind once per pass.
-  const saleLive = useSyncExternalStore(subscribeToNothing, annualSaleLiveInBrowser, () => false);
+  const saleLive = useAnnualSaleLive(); // re-checks each minute, so an open tab drops the card when the sale ends
   const feedFacts = useMemo(() => {
     if (!feedNudges || !indexLoaded) return null;
     const paid = matching.filter((question) => !isPreviewQuestion(question.bankSlug, question.id));
     const free = matching.length - paid.length;
-    const subtopics = filters.subtopics ?? [];
-    const topics = filters.topics ?? [];
+    // The label comes from the same (deferred) filters as `matching`, so a new topic never shows the old counts.
+    const subtopics = listFilters.subtopics ?? [];
+    const topics = listFilters.topics ?? [];
     const label = subtopics.length === 1 ? subtopics[0] : !subtopics.length && topics.length === 1 ? topics[0] : null;
     const latest = paid.reduce((year, question) => Math.max(year, question.year), 0);
     const newest = latest >= new Date().getFullYear() ? paid.filter((question) => question.year === latest) : [];
@@ -684,17 +688,16 @@ access: ExplorerAccess;
       explained: paid.length > 0 && paid.every((question) => question.hasExplanation),
       newest: newest.length ? { year: latest, count: newest.length, title: sessions.length === 1 ? `The ${sessions[0]} ${latest} papers are in` : `The ${latest} papers are in` } : null,
     };
-  }, [feedNudges, indexLoaded, matching, filters]);
+  }, [feedNudges, indexLoaded, matching, listFilters]);
   const feedOrder = useMemo<FeedCardKind[]>(() => {
     if (!feedNudges) return [];
-    const order = feedCardOrder({
+    // The page's own first-paint teaser leads, keyed on the page's filters rather than the index, so the card under
+    // question 3 never changes when the index arrives. It counts toward the two-upgrade cadence.
+    const pinned = showsInitialResults && initialTeasers.length ? "teaser" : undefined;
+    return feedCardOrder({
       sale: saleLive, depth: Boolean(feedFacts?.headline), new_papers: Boolean(feedFacts?.newest), teaser: teaserPool.length > 0,
       pdf: true, timeline: Boolean(yearFacts), notes: Boolean(notesCard) && !topicNotes, pepper: Boolean(bank) && helperEnabledForBank(bank!),
-    });
-    // The page's own first-paint teaser stays first, so the card under question 3 never changes when the index arrives.
-    // Keyed on the page's own filters, not on the index: it must hold before and after the index arrives.
-    if (showsInitialResults && initialTeasers.length && order.includes("teaser")) return ["teaser", ...order.filter((kind) => kind !== "teaser")];
-    return order;
+    }, pinned);
   }, [feedNudges, saleLive, feedFacts, teaserPool.length, yearFacts, notesCard, topicNotes, bank, initialTeasers.length, showsInitialResults]);
   const renderFeedSlot = (position: number, isLast: boolean) => {
     if (!feedNudges) return null;
@@ -712,7 +715,7 @@ access: ExplorerAccess;
       case "timeline": return yearFacts ? <FeedTimelineCard {...common} shortName={bankShortName} facts={yearFacts} href={upgradeLink("feed_timeline")} /> : null;
       case "depth": return feedFacts?.headline && feedFacts.label ? <FeedDepthCard {...common} label={formatPublicLabel(feedFacts.label)} headline={feedFacts.headline} free={feedFacts.free} paid={feedFacts.paid} yearsLabel={feedFacts.yearsLabel} explained={feedFacts.explained} shortName={bankShortName} href={upgradeLink("feed_depth")} /> : null;
       case "new_papers": return feedFacts?.newest ? <FeedNewPapersCard {...common} title={feedFacts.newest.title} year={feedFacts.newest.year} count={feedFacts.newest.count} label={feedFacts.label ? formatPublicLabel(feedFacts.label) : undefined} href={upgradeLink("feed_new_papers")} /> : null;
-      case "pdf": return <FeedPdfCard {...common} onBuild={openPdfBuilder} />;
+      case "pdf": return <FeedPdfCard {...common} onBuild={openPdfFrom} />;
       case "notes": return notesCard ? <FeedNotesCard {...common} courseName={notesCard.courseName} lessons={notesCard.lessons.length} href={notesCard.courseHref} tone={notesTone} /> : null;
       case "pepper": return <FeedPepperCard {...common} tone={notesTone} />;
       case "sale": return <FeedSaleCard {...common} shortName={bankShortName} href={`${upgradeLink("feed_sale")}&interval=annual`} />;
@@ -999,7 +1002,7 @@ access: ExplorerAccess;
   useEffect(() => {
     if (!pdfOpen) return;
     const dialog = pdfDialogRef.current;
-    const trigger = pdfTriggerRef.current;
+    const trigger = pdfFocusTarget();
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const focusable = () => [...(dialog?.querySelectorAll<HTMLElement>("button:not([disabled]), input:not([disabled]), select:not([disabled]), a[href]") ?? [])];
@@ -1033,7 +1036,7 @@ access: ExplorerAccess;
 
   useEffect(() => {
     if (!pdfUpgradeOpen) return;
-    const trigger = pdfTriggerRef.current;
+    const trigger = pdfFocusTarget();
     const release = trapDialogFocus(pdfUpgradeDialogRef.current, () => setPdfUpgradeOpen(false));
     return () => { release(); trigger?.focus(); };
   }, [pdfUpgradeOpen]);
@@ -1495,6 +1498,7 @@ access: ExplorerAccess;
     return [...selectedIds].map((id) => byId.get(id)).filter((question): question is UnifiedQuestion => Boolean(question)).slice(0, MAX_PDF_QUESTIONS);
   })();
   const openPdfBuilder = () => {
+    pdfOpenerRef.current = null;
     if (bootstrapPending) return; // access is still unknown: a payer must not see the upgrade prompt
     if (worksheetId && (!worksheetReady || worksheetLoadFailed || !exportQuestions.length)) return;
     if (worksheetId && worksheetDirty) { setPendingWorksheetAction({ kind: "pdf" }); return; }
@@ -1590,6 +1594,11 @@ access: ExplorerAccess;
     }
   };
 
+  /** A feed card's "Build a worksheet": the same flow as Save PDF, with focus returning to the card's button. */
+  const openPdfFrom = (opener: HTMLElement) => {
+    openPdfBuilder();
+    pdfOpenerRef.current = opener;
+  };
   const showPdfUpgrade = () => {
     trackProductEvent("pdf_upgrade_view", { bank: bank ?? "unknown" });
     if (bank && !sentUpgradeViews.has("pdf_dialog:")) { sentUpgradeViews.add("pdf_dialog:"); trackUpgrade("view", bank, "pdf_dialog"); }

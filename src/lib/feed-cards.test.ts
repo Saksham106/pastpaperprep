@@ -30,6 +30,12 @@ describe("feedCardOrder", () => {
     expect(feedCardOrder({})).toEqual([]);
   });
 
+  it("lets a pinned first card count toward the two-upgrade cadence", () => {
+    expect(feedCardOrder({ sale: true, new_papers: true, teaser: true, notes: true, pepper: true }, "teaser"))
+      .toEqual(["teaser", "sale", "notes", "new_papers", "pepper"]);
+    expect(feedCardOrder({ pdf: true, notes: true }, "teaser")).toEqual(["pdf", "notes"]); // unavailable pin is ignored
+  });
+
   it("never repeats a kind within one pass, and cycles by round for long lists", () => {
     const order = feedCardOrder({ depth: true, pdf: true, notes: true });
     expect(new Set(order).size).toBe(order.length);

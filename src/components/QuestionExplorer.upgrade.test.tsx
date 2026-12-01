@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const track = vi.hoisted(() => vi.fn());
@@ -6,6 +6,7 @@ vi.mock("@/lib/product-analytics", async (importOriginal) => ({ ...(await import
 
 import { QuestionExplorer } from "@/components/QuestionExplorer";
 import { isPreviewQuestion } from "@/lib/access";
+import { ANNUAL_SALE } from "@/lib/annual-sale";
 import { prepareQuestionsForDelivery } from "@/lib/question-delivery";
 import { loadBankQuestions } from "@/lib/question-fixtures";
 import { freeAssetIds, freeAssetResponse, isFreeAssetRequest } from "../../test/free-asset-fetch";
@@ -149,6 +150,30 @@ describe("bank page upgrade nudges", () => {
     const [teaser] = paidQuestions;
     render(<QuestionExplorer questions={mixed()} bankSlug="igcse" access={anonymous} initialState={state(true)} initialTeasers={[{ id: teaser.id, year: teaser.year, session: teaser.session, paper: teaser.paper, number: teaser.number, marks: teaser.marks, primaryTopic: teaser.primaryTopic }]} />);
     expect(listChildren()[3]).toHaveClass("is-teaser");
+  });
+
+  it("drops the sale card from an open tab once the sale ends", () => {
+    vi.useFakeTimers({ toFake: ["Date", "setInterval", "clearInterval"] });
+    vi.setSystemTime(new Date(ANNUAL_SALE.endsAt - 30_000));
+    document.documentElement.setAttribute("data-annual-sale", "live");
+    try {
+      render(<QuestionExplorer questions={mixed()} bankSlug="igcse" access={anonymous} initialState={state(true)} />);
+      expect(screen.getByRole("complementary", { name: "Black Friday offer" })).toBeInTheDocument();
+      act(() => { vi.advanceTimersByTime(61_000); });
+      expect(screen.queryByRole("complementary", { name: "Black Friday offer" })).toBeNull();
+    } finally {
+      document.documentElement.removeAttribute("data-annual-sale");
+    }
+  });
+
+  it("returns keyboard focus to the worksheet card's button when the PDF dialog closes", () => {
+    render(<QuestionExplorer questions={mixed(30, 0)} bankSlug="igcse" access={anonymous} initialState={state(true)} />);
+    const button = screen.getAllByRole("button", { name: "Build a worksheet" })[0];
+    button.focus();
+    fireEvent.click(button);
+    expect(screen.getByRole("dialog", { name: "Saving PDFs needs paid access" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Close PDF access message" }));
+    expect(document.activeElement).toBe(button);
   });
 
   it("opens the PDF upgrade dialog from the worksheet card and tracks it under its own placement", () => {

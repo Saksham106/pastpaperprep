@@ -14,17 +14,19 @@ const CONVERSION: readonly FeedCardKind[] = ["sale", "depth", "new_papers", "tea
 const VALUE: readonly FeedCardKind[] = ["notes", "pepper"];
 
 /**
- * The page's card order: two upgrade cards, then a value card, repeating, each kind once.
- * When one list runs out the other carries on. Empty when nothing is available.
+ * The page's card order: two upgrade cards, then a value card, repeating, each kind once. When one list runs out the
+ * other carries on. `first` (the page's first-paint teaser) leads and counts toward the cadence. Empty when nothing fits.
  */
-export function feedCardOrder(available: Partial<Record<FeedCardKind, boolean>>): FeedCardKind[] {
-  const conversion = CONVERSION.filter((kind) => available[kind]);
-  const value = VALUE.filter((kind) => available[kind]);
+export function feedCardOrder(available: Partial<Record<FeedCardKind, boolean>>, first?: FeedCardKind): FeedCardKind[] {
+  const lead = first && available[first] ? first : undefined;
+  const conversion = CONVERSION.filter((kind) => available[kind] && kind !== lead);
+  const value = VALUE.filter((kind) => available[kind] && kind !== lead);
   const order: FeedCardKind[] = [];
+  let run = 0; // upgrade cards since the last value card
+  if (lead) { order.push(lead); run = VALUE.includes(lead) ? 0 : 1; }
   while (conversion.length || value.length) {
-    for (let i = 0; i < 2 && conversion.length; i += 1) order.push(conversion.shift()!);
-    if (value.length) order.push(value.shift()!);
-    else if (!conversion.length) break;
+    if ((run < 2 || !value.length) && conversion.length) { order.push(conversion.shift()!); run += 1; }
+    else { order.push(value.shift()!); run = 0; }
   }
   return order;
 }
