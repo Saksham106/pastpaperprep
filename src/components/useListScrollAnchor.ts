@@ -102,14 +102,27 @@ export function useListScrollAnchor(list: RefObject<HTMLElement | null>, ready: 
     return () => { for (const name of events) window.removeEventListener(name, cancel); };
   }, []);
 
+  // Restore as soon as the remembered question is on the page: the list can report ready before the
+  // last pages render, so watch for the card itself. A position past the list waits for `ready`.
   useEffect(() => {
-    if (!ready || restore.state !== "pending" || !list.current) return;
-    if (Date.now() - restore.startedAt > RESTORE_WINDOW_MS) { restore.state = "done"; return; }
-    restore.state = "done";
+    const root = list.current;
+    if (restore.state !== "pending" || !root) return;
     const anchor = readAnchor();
-    if (!anchor) return;
-    const card = anchor.id ? [...list.current.querySelectorAll<HTMLElement>("article[data-question-id]")].find((element) => element.dataset.questionId === anchor.id) : undefined;
-    const top = card ? window.scrollY + card.getBoundingClientRect().top - anchor.offset : anchor.y;
-    window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: "instant" });
+    if (!anchor) { restore.state = "done"; return; }
+    const place = () => {
+      if (restore.state !== "pending") return true;
+      if (Date.now() - restore.startedAt > RESTORE_WINDOW_MS) { restore.state = "done"; return true; }
+      const card = anchor.id ? root.querySelector<HTMLElement>(`article[data-question-id="${CSS.escape(anchor.id)}"]`) : null;
+      if (!card && !(ready && !anchor.id)) return false;
+      restore.state = "done";
+      const top = card ? window.scrollY + card.getBoundingClientRect().top - anchor.offset : anchor.y;
+      window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: "instant" });
+      return true;
+    };
+    if (place()) return;
+    const observer = new MutationObserver(() => { if (place()) observer.disconnect(); });
+    observer.observe(root, { childList: true, subtree: true });
+    const timer = window.setTimeout(() => { place(); observer.disconnect(); }, RESTORE_WINDOW_MS);
+    return () => { observer.disconnect(); window.clearTimeout(timer); };
   }, [list, ready]);
 }
