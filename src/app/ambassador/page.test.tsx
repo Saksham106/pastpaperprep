@@ -20,6 +20,7 @@ describe("ambassador page", () => {
     expect(html).toContain("Bring PastPaperPrep to your school");
     expect(html).toContain("at most two ambassadors per school");
     expect(html).toContain("Free All Access");
+    expect(html).toContain("A path to our internship");
     expect(html).toContain('href="/login?next=/ambassador"');
     expect(html).toContain("hello@pastpaperprep.com");
     expect(html).not.toContain("<form");

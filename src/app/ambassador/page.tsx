@@ -21,9 +21,9 @@ const ROLE = [
 
 const PERKS = [
   { title: "Free All Access", body: "Every question bank and every exam year, free for as long as you’re an ambassador." },
-  { title: "Certificate and reference letter", body: "A signed letter from the founder describing what you did, ready for your CV or university applications." },
+  { title: "Something real for your CV", body: "The title “PastPaperPrep Student Ambassador”, plus a certificate and a signed reference letter from the founder for university applications." },
   { title: "Early access", body: "New features before they launch, and a direct line to the team." },
-  { title: "A title for your CV", body: "List \"PastPaperPrep Student Ambassador\" on your CV, LinkedIn and applications for as long as you hold the role." },
+  { title: "A path to our internship", body: "Our top ambassadors can apply for the PastPaperPrep internship in their last two years of school (Year 12\u2060–\u206013, Grade 11\u2060–\u206012 or Class 11\u2060–\u206012)." },
 ];
 
 const STATUS_COPY: Record<AmbassadorStatus, { title: string; body: string }> = {
@@ -70,8 +70,8 @@ export default async function AmbassadorPage() {
 
       <section className="about-section" aria-labelledby="ambassador-perks-title">
         <div className="about-section-heading">
-          <p className="eyebrow">What you get</p>
-          <h2 id="ambassador-perks-title">Something real for your CV</h2>
+          <p className="eyebrow">Perks</p>
+          <h2 id="ambassador-perks-title">What&rsquo;s in it for you</h2>
         </div>
         <div className="about-difference-list">
           {PERKS.map(item => <article key={item.title}><h3>{item.title}</h3><p>{item.body}</p></article>)}
