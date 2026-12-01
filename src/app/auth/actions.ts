@@ -11,6 +11,7 @@ import { createAuthAttemptId, logAuthDiagnostic } from "@/lib/auth-diagnostics";
 import { googleAuthorizationUrl } from "@/lib/oauth-pkce";
 import { completeEmailVerification } from "@/lib/email-verification";
 import { postAuthDestination } from "@/lib/post-auth-destination";
+import { parseSignupSource, SIGNUP_SOURCE_COOKIE, SIGNUP_SOURCE_FIELD } from "@/lib/signup-source";
 
 export async function requestMagicLink(
   _previousState: MagicLinkState,
@@ -32,8 +33,10 @@ export async function requestMagicLink(
 
   try {
     const supabase = await createClient();
+    // Supabase only applies `data` when this request creates the account, so a returning user's source is never overwritten.
+    const signupSource = parseSignupSource(formData.get(SIGNUP_SOURCE_FIELD));
     const { error } = await supabase.auth.signInWithOtp({
-      email, options: { emailRedirectTo: handoffUrl.toString(), shouldCreateUser: true },
+      email, options: { emailRedirectTo: handoffUrl.toString(), shouldCreateUser: true, ...(signupSource ? { data: { signup_source: signupSource } } : {}) },
     });
     if (error) {
       logAuthDiagnostic({ attemptId, phase: "magic_link_result", outcome: "rejected", providerCode: error.code ?? "unknown" });
@@ -114,10 +117,12 @@ export async function createAccountWithPassword(
   handoffUrl.searchParams.set("next", next);
   handoffUrl.searchParams.set("auth_attempt", attemptId);
   const consent = parseAnalyticsConsent((await cookies()).get("ppp_analytics_consent")?.value);
-  const options = consent === null ? { emailRedirectTo: handoffUrl.toString() } : {
-    emailRedirectTo: handoffUrl.toString(),
-    data: { analytics_consent: { accepted: consent, version: ANALYTICS_CONSENT_VERSION, updated_at: new Date().toISOString() } },
+  const signupSource = parseSignupSource(formData.get(SIGNUP_SOURCE_FIELD));
+  const metadata = {
+    ...(consent === null ? {} : { analytics_consent: { accepted: consent, version: ANALYTICS_CONSENT_VERSION, updated_at: new Date().toISOString() } }),
+    ...(signupSource ? { signup_source: signupSource } : {}),
   };
+  const options = Object.keys(metadata).length === 0 ? { emailRedirectTo: handoffUrl.toString() } : { emailRedirectTo: handoffUrl.toString(), data: metadata };
   const result = await supabase.auth.signUp({
     email,
     password,
@@ -233,14 +238,29 @@ export async function signInWithGoogle(formData: FormData) {
   callbackUrl.searchParams.set("next", next);
   logAuthDiagnostic({ attemptId, phase: "oauth_requested" });
   let url: string | null = null;
+  let flowId: unknown;
   try {
     const supabase = await createClient();
     const { data, error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: callbackUrl.toString() } });
-    if (!error && data.url) url = googleAuthorizationUrl(data.url, callbackUrl, data.flowId);
-    else logAuthDiagnostic({ attemptId, phase: "oauth_result", outcome: "rejected", providerCode: error?.code ?? "unknown" });
+    if (!error && data.url) {
+      url = googleAuthorizationUrl(data.url, callbackUrl, data.flowId);
+      flowId = data.flowId;
+    } else logAuthDiagnostic({ attemptId, phase: "oauth_result", outcome: "rejected", providerCode: error?.code ?? "unknown" });
   } catch {
     logAuthDiagnostic({ attemptId, phase: "oauth_result", outcome: "rejected", providerCode: "unexpected_failure" });
   }
+  // Google creates the account at /auth/callback, so carry the source there in a short-lived, callback-only cookie
+  // bound to this attempt's flow ID. Every attempt replaces or clears it, so a stale source can't attach to a retry.
+  try {
+    const jar = await cookies();
+    const signupSource = url ? parseSignupSource(formData.get(SIGNUP_SOURCE_FIELD)) : null;
+    if (signupSource && typeof flowId === "string") {
+      jar.set(SIGNUP_SOURCE_COOKIE, JSON.stringify({ flow: flowId, source: signupSource }), { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/auth/callback", maxAge: 15 * 60 });
+    } else {
+      // The cookie is scoped to /auth/callback, so this page can't see it: expire it unconditionally.
+      jar.set(SIGNUP_SOURCE_COOKIE, "", { path: "/auth/callback", maxAge: 0 });
+    }
+  } catch { /* best effort: sign-in must not fail over attribution */ }
   if (!url) redirect(`/login?${new URLSearchParams({ error: "google", next })}`);
   logAuthDiagnostic({ attemptId, phase: "oauth_result", outcome: "accepted" });
   redirect(url);

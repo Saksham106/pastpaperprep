@@ -42,6 +42,8 @@ Page-speed data (Web Vitals: LCP, INP, CLS, FCP, TTFB) comes from the anonymous 
 | `question_list_empty` | bank page, when the student's own filter or search leaves no questions, after the full bank index has loaded and the server search has answered successfully (a failed search falls back to local matching and is not counted); not for saved-only, worksheet or shared lists; once per settled state (800 ms), never the search text | `bank`, `filters` (number of picked values), `search` (boolean), `freeOnly` |
 | `question_image_first_load` | bank page loaded directly (not reached by in-app navigation): the first question image finishing loading, once per document | `bank`, `ms` (since the document started loading, so a page-load time), `host` (store of the source link), `verifiedCrop` (hash-checked crop, so `ms` includes that check) |
 | `answer_reveal` | bank page | `bank`, `freePreview` |
+| `answer_revise_view` | bank page, the "Unsure why? Revise …" strip under a revealed answer, once half of it is on screen; once per question per page | `bank`, `lesson?` (item, e.g. `1.6`) |
+| `answer_revise_click` | bank page, "Unsure why? Revise …" strip under a revealed answer | `bank`, `lesson?` (item, e.g. `1.6`) |
 | `explanation_open` | bank page, Explanation button | `bank`, `freePreview` |
 | `helper_open` | "Ask" button on an unlocked question card (or the phone page opened from its QR code, `surface: "phone"`) | `bank`, `freePreview`, `surface?` |
 | `helper_chip` | a chip in the helper panel | `bank`, `chip` (`mark`, `hint`, `explain`), `freePreview` |
@@ -53,7 +55,10 @@ Page-speed data (Web Vitals: LCP, INP, CLS, FCP, TTFB) comes from the anonymous 
 | `helper_phone_qr` / `helper_signin_click` | "Use your phone's camera" QR shown / sign-in link in the helper panel | `bank`, `freePreview?`, `action?` |
 | `question_full_paper_click` | bank page, "Full paper" link on an unlocked question card | `bank` |
 | `worked_answer_link_copy` | free past-paper page, copy-link icon on a worked-answer row | `bank`, `paper` (archive id), `question` (number) |
-| `question_notes_click` | bank page, "Learn this topic" link on an AA question card; only rendered while the AA notes course is visible | `bank` |
+| `question_notes_click` | bank page, "Learn this topic" link on a question card; only rendered while that bank's notes course is visible | `bank` |
+| `notes_card_view` | bank page, "Revise this topic" card above the questions (1–3 subtopics, or one topic), once half of it is on screen; once per choice (and route) per page, never while closed | `bank`, `kind` (`subtopic`, `topic`), `lessons` (rows shown) |
+| `notes_card_click` | that card, a lesson row or "All notes" | `bank`, `kind`, `lesson` (item, or `all`) |
+| `notes_card_dismiss` | that card's ×; hides it for the rest of the browser session | `bank`, `kind` |
 | `question_report` | bank page, flag on an unlocked question card ("Report a problem"); once per question per page session | `bank`, `questionId`, `issue` (`question_image`, `mark_scheme`, `explanation`, `other`), `freePreview`, `hasExplanation`. No free text. |
 | `pdf_builder_open` | Save PDF / Download PDF | `bank`, `questionCount` |
 | `pdf_export_attempt` / `_success` / `_error` / `_blocked` | Download PDF. Since 2026-10-20 `_error` and `_blocked` carry `reason` (`daily_limit`, `auth`, `sign_unavailable`, `network`, `build`, `other`) and `status?`; hitting the daily limit is `pdf_export_blocked`, not an error | `bank`, `questionCount`, `content`, `source` (`worksheet` = My Worksheets, `save_dialog` = icon in the Save PDF card, `builder`) |
@@ -100,7 +105,9 @@ Page-speed data (Web Vitals: LCP, INP, CLS, FCP, TTFB) comes from the anonymous 
 | `notes_report` | lesson, "Report a problem" | `lesson`, `level`, `issue` (`maths_error`, `unclear`, `typo`, `broken`, `other`). No free text. |
 | `notes_cheatsheet_print` | cheat sheet, Save as PDF | `topic` (topic slug, or `course`), `level` |
 
-`placement` is one of `top_note`, `feed_teaser`, `feed_timeline`, `locked_card`, `practice_milestone`, `signup_gate`, `pdf_dialog`. The same value travels to pricing as `?from=`, so `pricing_view.from` shows which prompt sent the visitor.
+`placement` is one of `top_note`, `feed_teaser`, `feed_timeline`, `feed_depth`, `feed_new_papers`, `feed_pdf`, `feed_sale`, `feed_notes`, `feed_pepper`, `locked_card`, `practice_milestone`, `signup_gate`, `pdf_dialog`, `dashboard`, `announcement`. The same value travels to pricing as `?from=`, so `pricing_view.from` shows which prompt sent the visitor.
+
+**In-feed cards (free readers, free-only view):** a card after question 3, then every 5 questions, from a rotation (`src/lib/feed-cards.ts`): two upgrade cards, then a value card, each kind once per pass, cycling for long lists. Upgrade cards, strongest first: `feed_sale` (only while an annual sale is live), `feed_depth` (one topic or subtopic picked: "3× as many questions on this topic" from 1.5× up, else "N more questions"), `feed_new_papers` (the filter has this calendar year's papers), `feed_teaser`, `feed_pdf` (its button opens the PDF upgrade dialog, which then reports `pdf_dialog`), `feed_timeline`. Value cards: `feed_notes` (banks with visible notes, unless the "Revise this topic" card is showing) and `feed_pepper` (banks with Pepper). The server-picked first-paint teaser leads until the filters change and counts toward the two-upgrade cadence. The sale card follows `useAnnualSaleLive` (re-checked each minute), and the depth card's label and counts come from the same deferred filters. `feed_pepper` opens Pepper's general chat, not a question.
 
 **Free past papers funnel (everyone, ratios of totals):** `past_paper_open` → `past_paper_mark_open` → `past_paper_report_view` → `past_paper_practice_click` → `pricing_view`, broken down by `bank`. Linking to `conversion_outcome` needs analytics consent, like the other funnels.
 

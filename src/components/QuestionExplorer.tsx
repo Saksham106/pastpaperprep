@@ -6,6 +6,10 @@ import { Fragment, useCallback, useDeferredValue, useEffect, useId, useLayoutEff
 import { CALCULATOR_FILTER_BANKS } from "@/lib/calculator-policy.mjs";
 import dynamic from "next/dynamic";
 import { IntentPrefetchLink } from "@/components/IntentPrefetchLink";
+import { AnswerReviseLink, NotesTopicCard } from "@/components/NotesTopicCard";
+import type { CourseTone } from "@/components/CourseIcon";
+import type { NotesCard, NotesCardLesson } from "@/lib/course-notes/group-lessons";
+import { notesCardLesson, notesCardView } from "@/lib/notes-card";
 import { BookmarkSimple, BookOpenText, CaretDown, Check, CheckCircle, DownloadSimple, FilePlus, FileText, Funnel, MagnifyingGlass, ShareNetwork, X } from "@phosphor-icons/react";
 import type { PdfAnswerPlacement, PdfContent } from "@/lib/pdf-export";
 import { AnswerPlacementPrompt } from "@/components/AnswerPlacementPrompt";
@@ -22,7 +26,7 @@ import { fetchExplanation } from "@/lib/explanation-client";
 import type { Explanation } from "@/lib/explanation-format";
 import { hasFreeTier, isPreviewQuestion } from "@/lib/access";
 import { BANK_CATALOG } from "@/lib/catalog";
-import { bankYearFacts, feedTeaserPool, upgradeHref, UPGRADE_PRICE_LABEL, UPGRADE_PRICE_MONTH, type FeedTeaser, type UpgradePlacement } from "@/lib/upgrade-copy";
+import { bankYearFacts, feedTeaserPool, upgradeHref, yearRangeLabel, UPGRADE_PRICE_LABEL, UPGRADE_PRICE_MONTH, type FeedTeaser, type UpgradePlacement } from "@/lib/upgrade-copy";
 
 import { filterQuestions, routeZones } from "@/lib/question-filter";
 import { EXPLORER_PAGE_SIZE, parseExplorerState, serializeExplorerState, preserveClearedRoutePreset, stripRoutePreset, withRoutePreset, type ExplorerFilterKey, type ExplorerSearchParams, type ExplorerState } from "@/lib/explorer-state";
@@ -49,7 +53,9 @@ import { FreeQuestionSignupGate } from "@/components/FreeQuestionSignupGate";
 import { Testimonial } from "@/components/Testimonial";
 import { PDF_TESTIMONIAL, testimonialForBank } from "@/lib/testimonials";
 import { qualificationIdOfSlug } from "@/lib/qualifications";
-import { FeedTeaserCard, FeedTimelineCard, PracticeMilestone, trackUpgrade, useUpgradeView } from "@/components/UpgradeNudges";
+import { FeedDepthCard, FeedNewPapersCard, FeedNotesCard, FeedPdfCard, FeedPepperCard, FeedSaleCard, FeedTeaserCard, FeedTimelineCard, PracticeMilestone, trackUpgrade, useUpgradeView } from "@/components/UpgradeNudges";
+import { depthHeadline, feedCardAt, feedCardOrder, type FeedCardKind } from "@/lib/feed-cards";
+import { useAnnualSaleLive } from "@/components/useAnnualSaleLive";
 import { WorksheetEditCard } from "@/components/WorksheetEditCard";
 import { McqAnswerView } from "@/components/McqAnswerView";
 import { AssetPlaceholder, MarkSchemeImage, SourceCropImage } from "@/components/SourceCropImage";
@@ -295,6 +301,8 @@ function SessionQuestionExplorer({
   routePreset,
   fullPaperHrefs,
   notesLinks,
+  notesCard,
+  notesTone,
 }: {
 questions: UnifiedQuestion[];
 bankSlug?: BankSlug;
@@ -314,6 +322,10 @@ access: ExplorerAccess;
   fullPaperHrefs?: Record<string, string>;
   /** AA syllabus item id and subtopic group name -> lesson link. Only passed while the course is visible. */
   notesLinks?: Record<string, { href: string; label: string }>;
+  /** The "Revise this topic" card's lessons (bank pages with visible notes only). */
+  notesCard?: NotesCard;
+  /** Subject colour for the notes card and the answer's revise strip. */
+  notesTone?: CourseTone;
 }) {
   const [scopeOwner] = useState(() => typeof document === "undefined" ? null : cacheOwner());
   const activeScopeRef = useRef(true);
@@ -416,6 +428,9 @@ access: ExplorerAccess;
   const filterTriggerRef = useRef<HTMLButtonElement>(null);
   const filterDialogRef = useRef<HTMLElement>(null);
   const pdfTriggerRef = useRef<HTMLButtonElement>(null);
+  // The control that opened a PDF dialog when it is not the toolbar button (a feed card), so focus returns there.
+  const pdfOpenerRef = useRef<HTMLElement | null>(null);
+  const pdfFocusTarget = () => (pdfOpenerRef.current?.isConnected ? pdfOpenerRef.current : pdfTriggerRef.current);
   const pdfBuildButtonRef = useRef<HTMLButtonElement>(null);
   const pdfStatusRef = useRef<HTMLElement>(null);
   // Bumped to start or cancel a download; a build whose number is stale stops at its next step.
@@ -579,6 +594,8 @@ access: ExplorerAccess;
   }, [deadEnd, bank, filters, normalizedListSearch, effectiveFreeOnly, activeFilterCount]);
   const accessResolved = locationHydrated && !bootstrapPending;
   const freeGate = getFreeQuestionGate({ resolved: accessResolved, authenticated: resolvedAccess.authenticated, bankAccess: resolvedAccess.bankAccess, freeOnly, freeQuestionCount: matchingFreeCount });
+  // "Revise this topic": lessons for the picked subtopic or topic (filters only, not saved or shared sets).
+  // The 0580 fallback ranks the questions on screen (shownQuestions), so it is computed after them.
   const shownQuestions = useMemo(() => {
     if (!locationHydrated) {
       // Static HTML: the anonymous default (free filter, default sort) the server already computed.
@@ -599,6 +616,7 @@ access: ExplorerAccess;
     });
     return safeSample.slice(0, visible);
   }, [accessResolved, anonymous, freeGate.visibleCount, hydrateFromLocation, localPreview, locationHydrated, missingSharedCount, mountParams, questions, visible, resultQuestions, savedWorksheetView, sharedError, sharedSetView, worksheetId]);
+  const topicNotes = useMemo(() => notesCardView(notesCard, filters, shownQuestions.map((question) => ({ href: notesLinkFor(notesLinks, question)?.href, subtopics: question.subtopics })), effectiveCourseRoute), [notesCard, filters, shownQuestions, notesLinks, effectiveCourseRoute]);
   // A worksheet or shared set still loading: its results keep a screen of room, so the page below
   // doesn't rise into view and drop back when the questions arrive.
   const setViewPending = (sharedSetView && !sharedError && ((Boolean(indexUrl) && !indexLoaded) || bootstrapPending))
@@ -651,16 +669,57 @@ access: ExplorerAccess;
     if (heading.getBoundingClientRect().top >= offset) return;
     heading.scrollIntoView({ block: "start", behavior: "instant" });
   });
+  // In-feed cards for free readers (owner, 2026-11-30): a rotation of upgrade and value cards, each kind once per pass.
+  const saleLive = useAnnualSaleLive(); // re-checks each minute, so an open tab drops the card when the sale ends
+  const feedFacts = useMemo(() => {
+    if (!feedNudges || !indexLoaded) return null;
+    const paid = matching.filter((question) => !isPreviewQuestion(question.bankSlug, question.id));
+    const free = matching.length - paid.length;
+    // The label comes from the same (deferred) filters as `matching`, so a new topic never shows the old counts.
+    const subtopics = listFilters.subtopics ?? [];
+    const topics = listFilters.topics ?? [];
+    const label = subtopics.length === 1 ? subtopics[0] : !subtopics.length && topics.length === 1 ? topics[0] : null;
+    const latest = paid.reduce((year, question) => Math.max(year, question.year), 0);
+    const newest = latest >= new Date().getFullYear() ? paid.filter((question) => question.year === latest) : [];
+    const sessions = [...new Set(newest.map((question) => question.session))];
+    return {
+      free, paid: paid.length, label, headline: label ? depthHeadline(free, paid.length) : null,
+      yearsLabel: yearRangeLabel(paid.map((question) => question.year)),
+      explained: paid.length > 0 && paid.every((question) => question.hasExplanation),
+      newest: newest.length ? { year: latest, count: newest.length, title: sessions.length === 1 ? `The ${sessions[0]} ${latest} papers are in` : `The ${latest} papers are in` } : null,
+    };
+  }, [feedNudges, indexLoaded, matching, listFilters]);
+  const feedOrder = useMemo<FeedCardKind[]>(() => {
+    if (!feedNudges) return [];
+    // The page's own first-paint teaser leads, keyed on the page's filters rather than the index, so the card under
+    // question 3 never changes when the index arrives. It counts toward the two-upgrade cadence.
+    const pinned = showsInitialResults && initialTeasers.length ? "teaser" : undefined;
+    return feedCardOrder({
+      sale: saleLive, depth: Boolean(feedFacts?.headline), new_papers: Boolean(feedFacts?.newest), teaser: teaserPool.length > 0,
+      pdf: true, timeline: Boolean(yearFacts), notes: Boolean(notesCard) && !topicNotes, pepper: Boolean(bank) && helperEnabledForBank(bank!),
+    }, pinned);
+  }, [feedNudges, saleLive, feedFacts, teaserPool.length, yearFacts, notesCard, topicNotes, bank, initialTeasers.length, showsInitialResults]);
   const renderFeedSlot = (position: number, isLast: boolean) => {
     if (!feedNudges) return null;
     const slot = position === 3 ? 0 : position > 3 && (position - 3) % 5 === 0 ? (position - 3) / 5 : -1;
     if (slot < 0 || (isLast && position !== 3)) return null;
-    if (slot % 2 === 0) {
-      // No matching paid question: skip the slot rather than repeat the timeline card.
-      const teaser = teaserPool[slot / 2];
-      return teaser ? <FeedTeaserCard bank={nudgeBank} question={teaser} topicLabel={formatQuestionTopic(nudgeBank, teaser.primaryTopic)} href={upgradeLink("feed_teaser")} slot={slot} sentViews={sentUpgradeViews} /> : null;
+    const pick = feedCardAt(feedOrder, slot);
+    if (!pick) return null;
+    const common = { bank: nudgeBank, slot, sentViews: sentUpgradeViews };
+    switch (pick.kind) {
+      case "teaser": {
+        // A later pass shows the next paid question; none left means the slot stays empty.
+        const teaser = teaserPool[pick.round];
+        return teaser ? <FeedTeaserCard {...common} question={teaser} topicLabel={formatQuestionTopic(nudgeBank, teaser.primaryTopic)} href={upgradeLink("feed_teaser")} /> : null;
+      }
+      case "timeline": return yearFacts ? <FeedTimelineCard {...common} shortName={bankShortName} facts={yearFacts} href={upgradeLink("feed_timeline")} /> : null;
+      case "depth": return feedFacts?.headline && feedFacts.label ? <FeedDepthCard {...common} label={formatPublicLabel(feedFacts.label)} headline={feedFacts.headline} free={feedFacts.free} paid={feedFacts.paid} yearsLabel={feedFacts.yearsLabel} explained={feedFacts.explained} shortName={bankShortName} href={upgradeLink("feed_depth")} /> : null;
+      case "new_papers": return feedFacts?.newest ? <FeedNewPapersCard {...common} title={feedFacts.newest.title} year={feedFacts.newest.year} count={feedFacts.newest.count} label={feedFacts.label ? formatPublicLabel(feedFacts.label) : undefined} href={upgradeLink("feed_new_papers")} /> : null;
+      case "pdf": return <FeedPdfCard {...common} onBuild={openPdfFrom} />;
+      case "notes": return notesCard ? <FeedNotesCard {...common} courseName={notesCard.courseName} lessons={notesCard.lessons.length} href={notesCard.courseHref} tone={notesTone} /> : null;
+      case "pepper": return <FeedPepperCard {...common} tone={notesTone} />;
+      case "sale": return <FeedSaleCard {...common} shortName={bankShortName} href={`${upgradeLink("feed_sale")}&interval=annual`} />;
     }
-    return yearFacts ? <FeedTimelineCard bank={nudgeBank} shortName={bankShortName} facts={yearFacts} href={upgradeLink("feed_timeline")} slot={slot} sentViews={sentUpgradeViews} /> : null;
   };
   const [milestoneQuestionId, setMilestoneQuestionId] = useState("");
   const recordReveal = (questionId: string) => {
@@ -943,7 +1002,7 @@ access: ExplorerAccess;
   useEffect(() => {
     if (!pdfOpen) return;
     const dialog = pdfDialogRef.current;
-    const trigger = pdfTriggerRef.current;
+    const trigger = pdfFocusTarget();
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const focusable = () => [...(dialog?.querySelectorAll<HTMLElement>("button:not([disabled]), input:not([disabled]), select:not([disabled]), a[href]") ?? [])];
@@ -977,7 +1036,7 @@ access: ExplorerAccess;
 
   useEffect(() => {
     if (!pdfUpgradeOpen) return;
-    const trigger = pdfTriggerRef.current;
+    const trigger = pdfFocusTarget();
     const release = trapDialogFocus(pdfUpgradeDialogRef.current, () => setPdfUpgradeOpen(false));
     return () => { release(); trigger?.focus(); };
   }, [pdfUpgradeOpen]);
@@ -1439,6 +1498,7 @@ access: ExplorerAccess;
     return [...selectedIds].map((id) => byId.get(id)).filter((question): question is UnifiedQuestion => Boolean(question)).slice(0, MAX_PDF_QUESTIONS);
   })();
   const openPdfBuilder = () => {
+    pdfOpenerRef.current = null;
     if (bootstrapPending) return; // access is still unknown: a payer must not see the upgrade prompt
     if (worksheetId && (!worksheetReady || worksheetLoadFailed || !exportQuestions.length)) return;
     if (worksheetId && worksheetDirty) { setPendingWorksheetAction({ kind: "pdf" }); return; }
@@ -1534,6 +1594,11 @@ access: ExplorerAccess;
     }
   };
 
+  /** A feed card's "Build a worksheet": the same flow as Save PDF, with focus returning to the card's button. */
+  const openPdfFrom = (opener: HTMLElement) => {
+    openPdfBuilder();
+    pdfOpenerRef.current = opener;
+  };
   const showPdfUpgrade = () => {
     trackProductEvent("pdf_upgrade_view", { bank: bank ?? "unknown" });
     if (bank && !sentUpgradeViews.has("pdf_dialog:")) { sentUpgradeViews.add("pdf_dialog:"); trackUpgrade("view", bank, "pdf_dialog"); }
@@ -1637,12 +1702,13 @@ access: ExplorerAccess;
             {savedOnly && <button aria-label="Remove saved questions only filter" onClick={() => setSavedOnly(false)}>Saved only <X /></button>}
             {Object.entries(filters).flatMap(([key, values]) => (values ?? []).map((value) => <button key={`${key}-${value}`} onClick={() => toggle(key as MultiKey, value)}>{key === "officialItems" ? `Syllabus ${value}` : formatPublicLabel(bank === "igcse" || bank === "igcse-additional" ? formatMathsPickerLabel(bank, value) : value)} <X /></button>))}
           </div>}
+          {!savedWorksheetView && !sharedSetView && topicNotes && notesCard && resultQuestions.length > 0 && <NotesTopicCard key={topicNotes.key} bank={bank ?? ""} tone={notesTone} view={topicNotes} courseHref={notesCard.courseHref} sentViews={sentUpgradeViews} onClosed={() => resultsHeadingRef.current?.focus()} />}
           <div className="question-list">
             {shownQuestions.map((question, index) => {
               const unlocked = resolvedAccess.bankAccess || isPreviewQuestion(question.bankSlug, question.id);
               const questionAsset = signedAssets.get(signedAssetKey(question.id, "question"));
               const answerAsset = signedAssets.get(signedAssetKey(question.id, "answer"));
-              return <Fragment key={question.id}><QuestionCard question={question} notesLink={notesLinkFor(notesLinks, question)} fullPaperHref={fullPaperQuestionHref(fullPaperHrefs, question.id, question.number)} unlocked={unlocked} authenticated={resolvedAccess.authenticated} localPreview={localPreview} scopeIsCurrent={scopeIsCurrent} freeAnswer={!localPreview && isPreviewQuestion(question.bankSlug, question.id)} priority={index === 0} questionAsset={isSignedAssetFresh(questionAsset, assetEpoch) ? questionAsset : undefined} answerAsset={isSignedAssetFresh(answerAsset, assetEpoch) ? answerAsset : undefined} onQuestionAssetError={() => markQuestionAssetFailed(question.id)} onAnswerAssetError={() => markAnswerAssetFailed(question.id, answerAsset)} onAnswerAsset={(asset) => {
+              return <Fragment key={question.id}><QuestionCard question={question} notesLink={notesLinkFor(notesLinks, question)} notesLesson={notesCardLesson(notesCard, notesLinkFor(notesLinks, question)?.href)} notesTone={notesTone} sentViews={sentUpgradeViews} fullPaperHref={fullPaperQuestionHref(fullPaperHrefs, question.id, question.number)} unlocked={unlocked} authenticated={resolvedAccess.authenticated} localPreview={localPreview} scopeIsCurrent={scopeIsCurrent} freeAnswer={!localPreview && isPreviewQuestion(question.bankSlug, question.id)} priority={index === 0} questionAsset={isSignedAssetFresh(questionAsset, assetEpoch) ? questionAsset : undefined} answerAsset={isSignedAssetFresh(answerAsset, assetEpoch) ? answerAsset : undefined} onQuestionAssetError={() => markQuestionAssetFailed(question.id)} onAnswerAssetError={() => markAnswerAssetFailed(question.id, answerAsset)} onAnswerAsset={(asset) => {
                 if (!scopeIsCurrent()) return;
                 setSignedAssets((current) => new Map(current).set(signedAssetKey(question.id, "answer"), asset));
                 if (asset.details) setCatalogQuestions((current) => current.map((item) => item.id === question.id ? mergeQuestionRichDetails(item, asset.details!) : item));
@@ -1729,9 +1795,12 @@ function notesLinkFor(links: Record<string, { href: string; label: string }> | u
   return undefined;
 }
 
-function QuestionCard({ question, notesLink, fullPaperHref, unlocked, authenticated, localPreview, scopeIsCurrent, freeAnswer, priority = false, questionAsset, answerAsset, onQuestionAssetError, onAnswerAssetError, onAnswerAsset, selected, selectable, onSelect, saved, attempted, onToggleSaved, onAttempt, onReveal, locked }: {
+function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, fullPaperHref, unlocked, authenticated, localPreview, scopeIsCurrent, freeAnswer, priority = false, questionAsset, answerAsset, onQuestionAssetError, onAnswerAssetError, onAnswerAsset, selected, selectable, onSelect, saved, attempted, onToggleSaved, onAttempt, onReveal, locked }: {
   question: UnifiedQuestion;
   notesLink?: { href: string; label: string };
+  notesLesson?: NotesCardLesson;
+  notesTone?: CourseTone;
+  sentViews?: Set<string>;
   fullPaperHref?: string;
   unlocked: boolean;
   authenticated: boolean;
@@ -1887,7 +1956,7 @@ function QuestionCard({ question, notesLink, fullPaperHref, unlocked, authentica
         <div className="question-action-buttons">{unlocked ? ((question.solution || question.markschemeImageCount > 0) ? <button className="answer-toggle" disabled={answerLoading} aria-expanded={answerOpen} onClick={toggleAnswer} onPointerEnter={prefetchAnswer} onFocus={prefetchAnswer} onTouchStart={prefetchAnswer}>{answerLoading ? "Loading answer..." : answerOpen ? "Hide answer" : "Show answer"}</button> : <span className="muted">Answer coming soon</span>) : null}{showExplanationButton && <button className="answer-toggle" disabled={explanationLoading} aria-expanded={explanationOpen} onClick={toggleExplanation}>{explanationLoading ? "Loading explanation..." : explanationOpen ? "Hide explanation" : "Explanation"}</button>}{unlocked && !localPreview && helperEnabledForBank(question.bankSlug) && <HelperLauncher bank={question.bankSlug} questionId={question.id} questionLabel={`${question.year} ${question.session} · Paper ${question.paper} · Question ${question.number}`} authenticated={authenticated} freePreview={freeAnswer} />}{answerError && <span className="muted" role="alert">{answerError}</span>}{explanationError && <span className="muted" role="alert">{explanationError}</span>}</div>
         <div className="source-links">{attempted && <span className="study-state" title="Practised"><CheckCircle weight="fill" aria-hidden="true" /><span className="action-label">Practised</span></span>}{notesLink && <IntentPrefetchLink className="notes-link" href={notesLink.href} title={notesLink.label} onClick={() => trackProductEvent("question_notes_click", { bank: question.bankSlug })}><BookOpenText aria-hidden="true" weight="bold" /><span className="action-label">Learn this topic</span></IntentPrefetchLink>}{unlocked && fullPaperHref && <IntentPrefetchLink className="full-paper-button" href={fullPaperHref} title="Open the whole paper at this question, with its mark scheme" onClick={() => trackProductEvent("question_full_paper_click", { bank: question.bankSlug })}><FileText aria-hidden="true" weight="bold" /><span className="action-label">Full paper</span></IntentPrefetchLink>}{unlocked && <button className={`study-icon-button ${saved ? "is-saved" : ""}`} title={saved ? "Remove from saved" : "Save question"} aria-label={saved ? `Remove question from saved ${question.id}` : `Save question ${question.id}`} onClick={onToggleSaved}><BookmarkSimple weight={saved ? "fill" : "regular"} aria-hidden="true" /></button>}{unlocked && <QuestionReport bank={question.bankSlug} questionId={question.id} hasExplanation={Boolean(question.hasExplanation)} freePreview={isPreviewQuestion(question.bankSlug, question.id)} />}</div>
       </div>
-      {answerOpen && <div className="answer-panel">{answerAsset?.mcqAnswer ? <McqAnswerView answer={answerAsset.mcqAnswer} /> : <>{answerAsset?.urls.length ? <p className="answer-panel-label">Mark scheme</p> : null}{answerAsset?.urls.map((source, index) => <MarkSchemeImage key={source} src={source} size={answerAsset.sizesPx?.[index]} alt={`Official mark scheme page ${index + 1}`} onError={answerAssetFailed} />)}</>}{question.solution && (answerAsset?.urls.length || answerAsset?.mcqAnswer ? <div className="solution-wrap"><button className="text-button" aria-expanded={solutionOpen} onClick={() => setSolutionOpen((open) => !open)}>{solutionOpen ? "Hide worked text" : "Show worked text"}</button>{solutionOpen && <p>{question.solution}</p>}</div> : <p>{question.solution}</p>)}</div>}
+      {answerOpen && <div className="answer-panel">{answerAsset?.mcqAnswer ? <McqAnswerView answer={answerAsset.mcqAnswer} /> : <>{answerAsset?.urls.length ? <p className="answer-panel-label">Mark scheme</p> : null}{answerAsset?.urls.map((source, index) => <MarkSchemeImage key={source} src={source} size={answerAsset.sizesPx?.[index]} alt={`Official mark scheme page ${index + 1}`} onError={answerAssetFailed} />)}</>}{question.solution && (answerAsset?.urls.length || answerAsset?.mcqAnswer ? <div className="solution-wrap"><button className="text-button" aria-expanded={solutionOpen} onClick={() => setSolutionOpen((open) => !open)}>{solutionOpen ? "Hide worked text" : "Show worked text"}</button>{solutionOpen && <p>{question.solution}</p>}</div> : <p>{question.solution}</p>)}{notesLink && <AnswerReviseLink bank={question.bankSlug} tone={notesTone} href={notesLink.href} label={notesLink.label} lesson={notesLesson} questionId={question.id} sentViews={sentViews} />}</div>}
       {explanationOpen && explanation && <div className="answer-panel explanation-panel"><p className="answer-panel-label">Explanation</p><ExplanationPanel explanation={explanation} revise={notesLink} /></div>}
     </article>
   );

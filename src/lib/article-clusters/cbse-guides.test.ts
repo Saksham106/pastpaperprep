@@ -1,7 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CBSE_BANKS } from "@/lib/cbse";
 import { HELD_BANKS } from "@/lib/held-banks.mjs";
-import { CBSE_GUIDES } from "@/lib/article-clusters/cbse-guides-2026-11";
+import { CBSE_GUIDES as CBSE_GUIDES_2026_11 } from "@/lib/article-clusters/cbse-guides-2026-11";
+import { CBSE_EXAM_SEASON_GUIDES } from "@/lib/article-clusters/cbse-exam-season-2026-12";
+
+// The exam-season guides (date sheet, sample papers, 2026-12-01) sit behind the same gate and guards.
+const CBSE_GUIDES = [...CBSE_GUIDES_2026_11, ...CBSE_EXAM_SEASON_GUIDES];
 
 // The guides follow the CBSE release gate, read when the articles module loads (at build), so load it with the gate set.
 // "held" previews held (wave 2) banks too, the way an owner switch-on would show them.
@@ -69,7 +73,7 @@ describe("CBSE guides (2026-11-28)", () => {
   });
 
   it("date every competitor price they quote", () => {
-    for (const article of CBSE_GUIDES) {
+    for (const article of CBSE_GUIDES_2026_11) {
       const text = JSON.stringify(article);
       if (/₹\d/.test(text)) expect(text, article.slug).toContain("28 November 2026");
     }

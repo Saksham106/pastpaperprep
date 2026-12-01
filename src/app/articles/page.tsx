@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ArticlesIndex } from "@/components/Articles";
+import { JsonLd } from "@/components/JsonLd";
+import { ARTICLES } from "@/lib/articles";
 import { socialPreview } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -15,6 +17,23 @@ export const metadata: Metadata = {
   },
 };
 
+const SITE_URL = "https://pastpaperprep.com";
+
 export default function ArticlesPage() {
-  return <ArticlesIndex />;
+  return <>
+    <JsonLd data={{
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Past paper practice guides",
+      url: `${SITE_URL}/articles`,
+      ...(ARTICLES.length ? { dateModified: ARTICLES.map(({ updatedAt }) => updatedAt).sort().at(-1) } : {}),
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: ARTICLES.length,
+        itemListElement: ARTICLES.map((article, index) => ({ "@type": "ListItem", position: index + 1, name: article.title, url: `${SITE_URL}/articles/${article.slug}` })),
+      },
+    }} />
+    <ArticlesIndex />
+  </>;
 }

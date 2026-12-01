@@ -10,7 +10,7 @@ How it's written:
 - The account comes from the session. A queued page is dropped if a different account is signed in by the time it would be sent.
 - These are pathname observations, so blocked scripts, closed tabs and offline visits are missed.
 
-**Purpose and limits.** These limits match `/privacy`. Change the policy first if any of them change.
+**Purpose and limits.** `/privacy` describes these in general terms (aggregate use, deletion with the account, requests by email); these are the specific internal limits behind it. Update the policy first before widening any of them.
 - **Used in aggregate to improve the product:** retention, how often accounts study, which areas get used. Not for decisions about, or outreach to, individual accounts. The queries below return counts, not lists of people.
 - **Every signed-in account is covered**, whatever its analytics-cookie choice. Nothing here is sent to an analytics provider. PostHog's account view (`account:<id>`) still needs current consent; see `docs/analytics-events.md`.
 - **Retention:** 13 months. Each write deletes a batch of older rows, and rows go with the account (`on delete cascade`).
@@ -110,3 +110,46 @@ where activity_date > (now() at time zone 'utc')::date - 30
 group by activity_date
 order by activity_date;
 ```
+
+## Where do new accounts come from?
+
+Accounts created from the release of PR #567 carry `signup_source` in `auth.users.raw_user_meta_data` (see `src/lib/signup-source.ts`; covered in /privacy as "how you first found us"). It holds the referring host, an allowlisted `utm_source`/`utm_medium` (anything else is `other`), a coarse landing route and the time.
+
+Read it as a hint, not proof:
+- It is the **first touch of the browser tab's session**, not necessarily the visit that signed up.
+- It is user metadata, which the account holder could edit, so use it only in aggregate.
+- Tabs with storage or JavaScript off, a sign-up in a different tab, and accounts created before the release have no source; count them as unmeasured, not direct.
+- ChatGPT links carry `utm_source=chatgpt.com` (the MCP plugin uses `chatgpt` or `claude` with `utm_medium=mcp`), and some AI apps send no referrer, so check both fields.
+
+Retention: kept with the account and deleted with it. To remove one account's source on request, run the second query below as the service role.
+
+```sql
+with s as (
+  select created_at, raw_user_meta_data->'signup_source' as src
+  from auth.users
+  where created_at >= now() - interval '28 days'
+)
+select
+  case
+    when src is null then '(unmeasured)'
+    when coalesce(src->>'utm_source', '') ~* '^(chatgpt|openai)' or coalesce(src->>'referrer', '') ~* '(chatgpt|openai)' then 'ChatGPT'
+    when coalesce(src->>'utm_source', '') ~* '^(claude|perplexity|copilot|gemini)' or coalesce(src->>'referrer', '') ~* '(claude|perplexity|copilot|gemini)' then 'Other AI'
+    when coalesce(src->>'referrer', '') ~* '(^|\.)google\.' then 'Google'
+    when coalesce(src->>'referrer', '') ~* '(^|\.)bing\.' then 'Bing'
+    when coalesce(src->>'referrer', '') ~* '(duckduckgo|yahoo|ecosia|brave|yandex)' then 'Other search'
+    when coalesce(src->>'referrer', '') ~* 'reddit' or src->>'utm_source' = 'reddit' then 'Reddit'
+    when src->>'referrer' is not null then 'Other site'
+    when src->>'utm_source' is not null then 'Tagged link'
+    else 'Direct'
+  end as channel,
+  count(*) as signups
+from s group by 1 order by 2 desc, 1;
+```
+
+```sql
+-- Remove one account's sign-up source (service role). Replace the id.
+update auth.users set raw_user_meta_data = raw_user_meta_data - 'signup_source'
+where id = '00000000-0000-0000-0000-000000000000';
+```
+
+Landing routes that start sign-ups: `select raw_user_meta_data->'signup_source'->>'landing' as landing, count(*) from auth.users where created_at >= now() - interval '28 days' group by 1 order by 2 desc`.

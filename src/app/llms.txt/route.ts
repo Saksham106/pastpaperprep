@@ -14,6 +14,7 @@ import { GRADE_THRESHOLDS } from "@/lib/grade-thresholds";
 import { bankForSubjectSlug } from "@/lib/past-paper-catalog";
 import { getCatalogBank } from "@/lib/catalog";
 import { subjectSearchName } from "@/lib/past-paper-seo";
+import { getLandingManifests } from "@/lib/search-landing";
 
 // Built once at deploy from the same catalogue, prices and articles the pages render.
 export const dynamic = "force-static";
@@ -48,6 +49,11 @@ export async function GET() {
     ...COURSES.filter(isCourseVisible).map((course) => `- [${course.name} course notes](${SITE_URL}${coursePath(course)}): ${course.lessons.length} lessons with worked examples and links to practice questions`),
     ...NOTES_SUBJECTS.map((subject) => `- [${subject.name} revision notes](${SITE_URL}/revision-notes/${subject.subjectSlug}): ${subject.topics.length} topic summaries`),
   ];
+  // Same syllabus guides the sitemap lists: one per bank with a landing manifest.
+  const syllabusGuides = (await getLandingManifests()).flatMap(({ bankSlug }) => {
+    const bank = getCatalogBank(bankSlug);
+    return bank ? [`- [${subjectSearchName(bank)} syllabus guide](${SITE_URL}/syllabus/${bankSlug}): papers, timings, marks and the topic map`] : [];
+  });
   const thresholds = GRADE_THRESHOLDS.flatMap((subject) => {
     const bankSlug = bankForSubjectSlug(subject.subjectSlug);
     const bank = bankSlug ? getCatalogBank(bankSlug) : undefined;
@@ -79,7 +85,7 @@ ${aLevel.length ? `## Cambridge A Level question banks\n\n${aLevel.map(bankLine)
 - [All free past papers](${SITE_URL}/past-papers)
 ${papers.map((bank) => `- [${bank.name} past papers](${SITE_URL}/past-papers/${bank.subjectSlug}): ${bank.paperCount} papers, ${bank.years}`).join("\n")}
 
-` : ""}${notes.length ? `## Free revision notes\n\n${notes.join("\n")}\n\n` : ""}${thresholds.length ? `## Grade thresholds\n\n${thresholds.join("\n")}\n\n` : ""}## Guides
+` : ""}${notes.length ? `## Free revision notes\n\n${notes.join("\n")}\n\n` : ""}${thresholds.length ? `## Grade thresholds\n\n${thresholds.join("\n")}\n\n` : ""}${syllabusGuides.length ? `## Syllabus guides\n\n${syllabusGuides.join("\n")}\n\n` : ""}## Guides
 
 ${ARTICLES.map((article) => `- [${article.title}](${SITE_URL}/articles/${article.slug}): ${article.description}`).join("\n")}
 

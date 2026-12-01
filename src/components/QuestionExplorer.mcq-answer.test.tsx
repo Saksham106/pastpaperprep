@@ -70,3 +70,27 @@ describe("QuestionExplorer MCQ answers", () => {
     expect(card.querySelector(".mcq-answer")).toBeNull();
   });
 });
+
+describe("QuestionExplorer answer revise strip", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("points a revealed answer at the question's lesson, with its reading time", async () => {
+    stubFetch({ [mcq.id]: { answers: ["B"], note: null } });
+    const name = mcq.subtopics[0];
+    render(<QuestionExplorer questions={[mcq]} bankSlug="ib-sl" access={access} notesLinks={{ [name]: { href: "/l/2-6", label: "Quadratics" } }}
+      notesCard={{ courseHref: "/n", courseName: "Course", lessons: [{ href: "/l/2-6", item: "2.6", title: "Quadratics", minutes: 18 }], subtopics: {}, topics: {} }} notesTone="math" />);
+    fireEvent.click(within(document.querySelector(".question-card") as HTMLElement).getByRole("button", { name: "Show answer" }));
+    const answer = (await screen.findByText("Answer", { selector: ".answer-panel-label" })).closest(".answer-panel") as HTMLElement;
+    const revise = within(answer).getByRole("link", { name: /Unsure why\? Revise 2\.6 Quadratics · 18 min/ });
+    expect(revise).toHaveAttribute("href", "/l/2-6");
+    expect(revise).toHaveAttribute("data-subject-tone", "math");
+  });
+
+  it("shows no revise strip when the question has no lesson", async () => {
+    stubFetch({ [mcq.id]: { answers: ["B"], note: null } });
+    render(<QuestionExplorer questions={[mcq]} bankSlug="ib-sl" access={access} />);
+    fireEvent.click(within(document.querySelector(".question-card") as HTMLElement).getByRole("button", { name: "Show answer" }));
+    const answer = (await screen.findByText("Answer", { selector: ".answer-panel-label" })).closest(".answer-panel") as HTMLElement;
+    expect(within(answer).queryByText(/Unsure why/)).toBeNull();
+  });
+});

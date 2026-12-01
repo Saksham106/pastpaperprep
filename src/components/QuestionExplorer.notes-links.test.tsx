@@ -55,3 +55,37 @@ describe("QuestionExplorer notes links", () => {
     expect(screen.getByRole("link", { name: "Learn this topic" })).toHaveAttribute("href", "/revision-notes/igcse-maths-0580/number/1-1-types-of-number");
   });
 });
+
+describe("QuestionExplorer notes card and answer revise strip", () => {
+  afterEach(() => { vi.unstubAllGlobals(); window.sessionStorage.clear(); });
+  const list = () => prepareQuestionsForDelivery(loadBankQuestions("ib-sl").filter((q) => q.subtopics.length).slice(0, 1), entitlements);
+  const state = (subtopics: string[]) => ({ search: "", sort: "paper" as const, filters: { subtopics }, freeOnly: false, savedOnly: false, courseRoute: "all" as const, visible: 24 });
+
+  it("shows the picked subtopic's lessons above the questions and hides them for the session when closed", async () => {
+    const [question] = list();
+    const name = question.subtopics[0];
+    const notesCard = { courseHref: "/revision-notes/ib-math-aa", courseName: "IB Maths AA", lessons: [{ href: "/l/1", item: "2.6", title: "Quadratics", minutes: 18 }], subtopics: { [name]: [0] }, topics: {} };
+    const view = render(<QuestionExplorer questions={[question]} bankSlug="ib-sl" access={fullAccess} initialState={state([name])} notesLinks={{ [name]: { href: "/l/1", label: "Quadratics" } }} notesCard={notesCard} notesTone="math" />);
+    const card = screen.getByRole("region", { name: "Revise this topic" });
+    expect(card).toHaveAttribute("data-subject-tone", "math");
+    expect(screen.getByRole("link", { name: /2\.6\s*Quadratics\s*18 min/ })).toHaveAttribute("href", "/l/1");
+    screen.getByRole("button", { name: "Hide revision notes" }).click();
+    expect(await screen.findByText("Learn this topic")).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Revise this topic" })).not.toBeInTheDocument();
+    expect(window.sessionStorage.getItem("ppp-notes-card-hidden:ib-sl")).toBe("1");
+    expect(document.activeElement).toHaveClass("results-heading");
+    view.unmount();
+    render(<QuestionExplorer questions={[question]} bankSlug="ib-sl" access={fullAccess} initialState={state([name])} notesCard={notesCard} />);
+    expect(screen.queryByRole("region", { name: "Revise this topic" })).not.toBeInTheDocument();
+  });
+
+  it("shows no card without notes or without a topic choice", () => {
+    const [question] = list();
+    const notesCard = { courseHref: "/n", courseName: "Course", lessons: [{ href: "/l/1", item: "2.6", title: "Quadratics", minutes: 18 }], subtopics: { [question.subtopics[0]]: [0] }, topics: {} };
+    const view = render(<QuestionExplorer questions={[question]} bankSlug="ib-sl" access={fullAccess} initialState={state([question.subtopics[0]])} />);
+    expect(screen.queryByRole("region", { name: "Revise this topic" })).not.toBeInTheDocument();
+    view.unmount();
+    render(<QuestionExplorer questions={[question]} bankSlug="ib-sl" access={fullAccess} initialState={state([])} notesCard={notesCard} />);
+    expect(screen.queryByRole("region", { name: "Revise this topic" })).not.toBeInTheDocument();
+  });
+});

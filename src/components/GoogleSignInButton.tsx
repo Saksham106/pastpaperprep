@@ -4,6 +4,7 @@ import { useEffect, useRef, type RefObject } from "react";
 import { useFormStatus } from "react-dom";
 import { signInWithGoogle } from "@/app/auth/actions";
 import { trackProductEvent } from "@/lib/product-analytics";
+import { SignupSourceField } from "@/components/SignupSourceField";
 
 function GoogleMark() {
   return (
@@ -36,6 +37,7 @@ export function GoogleSignInButton({ next, mode = "sign-in" }: { next: string; m
       trackProductEvent("google_auth_click", { mode });
     }}>
       <input type="hidden" name="next" value={next} />
+      <SignupSourceField />
       <SubmitButton submittingRef={submittingRef} />
     </form>
   );

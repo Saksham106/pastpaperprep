@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const track = vi.hoisted(() => vi.fn());
@@ -6,6 +6,7 @@ vi.mock("@/lib/product-analytics", async (importOriginal) => ({ ...(await import
 
 import { QuestionExplorer } from "@/components/QuestionExplorer";
 import { isPreviewQuestion } from "@/lib/access";
+import { ANNUAL_SALE } from "@/lib/annual-sale";
 import { prepareQuestionsForDelivery } from "@/lib/question-delivery";
 import { loadBankQuestions } from "@/lib/question-fixtures";
 import { freeAssetIds, freeAssetResponse, isFreeAssetRequest } from "../../test/free-asset-fetch";
@@ -40,7 +41,7 @@ describe("bank page upgrade nudges", () => {
     }));
   });
 
-  afterEach(() => { vi.unstubAllGlobals(); track.mockClear(); });
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); track.mockClear(); });
 
   const listChildren = () => [...document.querySelectorAll(".question-list > *")];
 
@@ -54,17 +55,20 @@ describe("bank page upgrade nudges", () => {
     expect(track).toHaveBeenCalledWith("upgrade_prompt_view", { bank: "igcse", placement: "top_note" });
   });
 
-  it("slots a teaser after the 3rd question and the timeline after the 8th", async () => {
+  it("rotates the feed: a teaser after the 3rd question, then the worksheet card, then the timeline", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2031-03-01T00:00:00Z")); // no paper is this year's, so no "just added" card
     render(<QuestionExplorer questions={mixed()} bankSlug="igcse" access={anonymous} initialState={state(true)} />);
     const children = listChildren();
     expect(children.slice(0, 3).every((node) => node.matches("article.question-card"))).toBe(true);
     expect(children[3]).toHaveClass("is-teaser");
     expect(children.slice(4, 9).every((node) => node.matches("article.question-card"))).toBe(true);
-    expect(children[9]).toHaveClass("is-timeline");
+    expect(children[9]).toHaveAttribute("aria-label", "Upgrade: printable worksheets");
+    expect(children[15]).toHaveAttribute("aria-label", "Upgrade: exam years");
     const newestPaidYear = Math.max(...paidQuestions.slice(0, 30).map((question) => question.year));
     expect(children[3].querySelector(".question-meta")).toHaveTextContent(String(newestPaidYear));
     expect(within(children[3] as HTMLElement).getByRole("link")).toHaveAttribute("href", "/pricing?product=bank_igcse&from=feed_teaser");
-    expect(within(children[9] as HTMLElement).getByRole("link")).toHaveAttribute("href", "/pricing?product=bank_igcse&from=feed_timeline");
+    expect(within(children[15] as HTMLElement).getByRole("link")).toHaveAttribute("href", "/pricing?product=bank_igcse&from=feed_timeline");
     await waitFor(() => expect(signRequests.length).toBeGreaterThan(0));
     const paidIds = new Set(paidQuestions.map((question) => question.id));
     expect(signRequests.flat().some((id) => paidIds.has(id))).toBe(false);
@@ -91,13 +95,92 @@ describe("bank page upgrade nudges", () => {
     expect(document.querySelectorAll('aside.upgrade-card')).toHaveLength(0);
   });
 
-  it("skips teaser slots when no paid question matches instead of repeating the timeline", () => {
+  it("leaves the teaser out when no paid question matches and never shows one kind twice in a row", () => {
     render(<QuestionExplorer questions={mixed(30, 0)} bankSlug="igcse" access={anonymous} initialState={state(true)} />);
     const children = listChildren();
     const asides = children.filter((node) => node.matches('aside.upgrade-card'));
-    expect(asides).toHaveLength(2);
-    expect(asides.every((node) => node.classList.contains("is-timeline"))).toBe(true);
-    expect(children.indexOf(asides[0])).toBe(8);
+    expect(children.indexOf(asides[0])).toBe(3);
+    expect(asides.some((node) => node.classList.contains("is-teaser"))).toBe(false);
+    const labels = asides.map((node) => node.getAttribute("aria-label"));
+    expect(labels.slice(0, 2)).toEqual(["Upgrade: printable worksheets", "Upgrade: exam years"]);
+    expect(labels.every((label, i) => i === 0 || label !== labels[i - 1])).toBe(true);
+  });
+
+  it("leads with this year's papers once the bank has them", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    const newest = Math.max(...paidQuestions.slice(0, 30).map((question) => question.year));
+    vi.setSystemTime(new Date(`${newest}-11-30T00:00:00Z`));
+    render(<QuestionExplorer questions={mixed()} bankSlug="igcse" access={anonymous} initialState={state(true)} />);
+    const card = listChildren()[3] as HTMLElement;
+    expect(card).toHaveAttribute("aria-label", "Upgrade: newest papers");
+    expect(card).toHaveTextContent(new RegExp(`The (\\S+ )?${newest} papers are in`));
+    expect(within(card).getByRole("link")).toHaveAttribute("href", "/pricing?product=bank_igcse&from=feed_new_papers");
+  });
+
+  it("leads a picked subtopic with its depth card, and puts a live sale first", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-11-30T12:00:00Z"));
+    const counts = new Map<string, [number, number]>();
+    for (const question of bank) for (const label of question.subtopics.slice(0, 1)) {
+      const entry = counts.get(label) ?? [0, 0];
+      entry[isPreviewQuestion("igcse", question.id) ? 0 : 1] += 1;
+      counts.set(label, entry);
+    }
+    const [label] = [...counts].find(([, [free, paid]]) => free >= 6 && paid > free * 1.5)!;
+    const questions = prepareQuestionsForDelivery(bank.filter((question) => question.subtopics.includes(label)), []);
+    const view = render(<QuestionExplorer questions={questions} bankSlug="igcse" access={anonymous} initialState={{ ...state(true), filters: { subtopics: [label] } }} />);
+    const first = () => document.querySelector(".question-list > aside") as HTMLElement;
+    expect(first()).toHaveAttribute("aria-label", "Upgrade: more questions on this topic");
+    expect(first().querySelector("h3")).toHaveTextContent(/^\d+× as many questions on this topic$/);
+    view.unmount();
+    document.documentElement.setAttribute("data-annual-sale", "live");
+    try {
+      render(<QuestionExplorer questions={questions} bankSlug="igcse" access={anonymous} initialState={{ ...state(true), filters: { subtopics: [label] } }} />);
+      expect(first()).toHaveAttribute("aria-label", "Black Friday offer");
+      expect(within(first()).getByRole("link", { name: "Get the deal" })).toHaveAttribute("href", "/pricing?product=bank_igcse&from=feed_sale&interval=annual");
+    } finally {
+      document.documentElement.removeAttribute("data-annual-sale");
+    }
+  });
+
+  it("keeps the server's first-paint teaser in the first slot after the index loads", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    const newest = Math.max(...paidQuestions.slice(0, 30).map((question) => question.year));
+    vi.setSystemTime(new Date(`${newest}-11-30T00:00:00Z`)); // a "just added" card would otherwise lead
+    const [teaser] = paidQuestions;
+    render(<QuestionExplorer questions={mixed()} bankSlug="igcse" access={anonymous} initialState={state(true)} initialTeasers={[{ id: teaser.id, year: teaser.year, session: teaser.session, paper: teaser.paper, number: teaser.number, marks: teaser.marks, primaryTopic: teaser.primaryTopic }]} />);
+    expect(listChildren()[3]).toHaveClass("is-teaser");
+  });
+
+  it("drops the sale card from an open tab once the sale ends", () => {
+    vi.useFakeTimers({ toFake: ["Date", "setInterval", "clearInterval"] });
+    vi.setSystemTime(new Date(ANNUAL_SALE.endsAt - 30_000));
+    document.documentElement.setAttribute("data-annual-sale", "live");
+    try {
+      render(<QuestionExplorer questions={mixed()} bankSlug="igcse" access={anonymous} initialState={state(true)} />);
+      expect(screen.getByRole("complementary", { name: "Black Friday offer" })).toBeInTheDocument();
+      act(() => { vi.advanceTimersByTime(61_000); });
+      expect(screen.queryByRole("complementary", { name: "Black Friday offer" })).toBeNull();
+    } finally {
+      document.documentElement.removeAttribute("data-annual-sale");
+    }
+  });
+
+  it("returns keyboard focus to the worksheet card's button when the PDF dialog closes", () => {
+    render(<QuestionExplorer questions={mixed(30, 0)} bankSlug="igcse" access={anonymous} initialState={state(true)} />);
+    const button = screen.getAllByRole("button", { name: "Build a worksheet" })[0];
+    button.focus();
+    fireEvent.click(button);
+    expect(screen.getByRole("dialog", { name: "Saving PDFs needs paid access" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Close PDF access message" }));
+    expect(document.activeElement).toBe(button);
+  });
+
+  it("opens the PDF upgrade dialog from the worksheet card and tracks it under its own placement", () => {
+    render(<QuestionExplorer questions={mixed(30, 0)} bankSlug="igcse" access={anonymous} initialState={state(true)} />);
+    fireEvent.click(screen.getAllByRole("button", { name: "Build a worksheet" })[0]);
+    expect(screen.getByRole("dialog", { name: "Saving PDFs needs paid access" })).toBeInTheDocument();
+    expect(track).toHaveBeenCalledWith("upgrade_prompt_click", { bank: "igcse", placement: "feed_pdf" });
   });
 
   it("prices locked cards by year in the full-bank preview", () => {
