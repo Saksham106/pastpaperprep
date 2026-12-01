@@ -104,7 +104,9 @@ Page-speed data (Web Vitals: LCP, INP, CLS, FCP, TTFB) comes from the anonymous 
 | `notes_report` | lesson, "Report a problem" | `lesson`, `level`, `issue` (`maths_error`, `unclear`, `typo`, `broken`, `other`). No free text. |
 | `notes_cheatsheet_print` | cheat sheet, Save as PDF | `topic` (topic slug, or `course`), `level` |
 
-`placement` is one of `top_note`, `feed_teaser`, `feed_timeline`, `locked_card`, `practice_milestone`, `signup_gate`, `pdf_dialog`. The same value travels to pricing as `?from=`, so `pricing_view.from` shows which prompt sent the visitor.
+`placement` is one of `top_note`, `feed_teaser`, `feed_timeline`, `feed_depth`, `feed_new_papers`, `feed_pdf`, `feed_sale`, `feed_notes`, `feed_pepper`, `locked_card`, `practice_milestone`, `signup_gate`, `pdf_dialog`, `dashboard`, `announcement`. The same value travels to pricing as `?from=`, so `pricing_view.from` shows which prompt sent the visitor.
+
+**In-feed cards (free readers, free-only view):** a card after question 3, then every 5 questions, from a rotation (`src/lib/feed-cards.ts`): two upgrade cards, then a value card, each kind once per pass, cycling for long lists. Upgrade cards, strongest first: `feed_sale` (only while an annual sale is live), `feed_depth` (one topic or subtopic picked: "3× as many questions on this topic" from 1.5× up, else "N more questions"), `feed_new_papers` (the filter has this calendar year's papers), `feed_teaser`, `feed_pdf` (its button opens the PDF upgrade dialog, which then reports `pdf_dialog`), `feed_timeline`. Value cards: `feed_notes` (banks with visible notes, unless the "Revise this topic" card is showing) and `feed_pepper` (banks with Pepper). The server-picked first-paint teaser keeps slot 0 until the filters change.
 
 **Free past papers funnel (everyone, ratios of totals):** `past_paper_open` → `past_paper_mark_open` → `past_paper_report_view` → `past_paper_practice_click` → `pricing_view`, broken down by `bank`. Linking to `conversion_outcome` needs analytics consent, like the other funnels.
 

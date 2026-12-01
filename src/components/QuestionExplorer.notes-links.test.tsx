@@ -64,7 +64,7 @@ describe("QuestionExplorer notes card and answer revise strip", () => {
   it("shows the picked subtopic's lessons above the questions and hides them for the session when closed", async () => {
     const [question] = list();
     const name = question.subtopics[0];
-    const notesCard = { courseHref: "/revision-notes/ib-math-aa", lessons: [{ href: "/l/1", item: "2.6", title: "Quadratics", minutes: 18 }], subtopics: { [name]: [0] }, topics: {} };
+    const notesCard = { courseHref: "/revision-notes/ib-math-aa", courseName: "IB Maths AA", lessons: [{ href: "/l/1", item: "2.6", title: "Quadratics", minutes: 18 }], subtopics: { [name]: [0] }, topics: {} };
     const view = render(<QuestionExplorer questions={[question]} bankSlug="ib-sl" access={fullAccess} initialState={state([name])} notesLinks={{ [name]: { href: "/l/1", label: "Quadratics" } }} notesCard={notesCard} notesTone="math" />);
     const card = screen.getByRole("region", { name: "Revise this topic" });
     expect(card).toHaveAttribute("data-subject-tone", "math");
@@ -80,7 +80,7 @@ describe("QuestionExplorer notes card and answer revise strip", () => {
 
   it("shows no card without notes or without a topic choice", () => {
     const [question] = list();
-    const notesCard = { courseHref: "/n", lessons: [{ href: "/l/1", item: "2.6", title: "Quadratics", minutes: 18 }], subtopics: { [question.subtopics[0]]: [0] }, topics: {} };
+    const notesCard = { courseHref: "/n", courseName: "Course", lessons: [{ href: "/l/1", item: "2.6", title: "Quadratics", minutes: 18 }], subtopics: { [question.subtopics[0]]: [0] }, topics: {} };
     const view = render(<QuestionExplorer questions={[question]} bankSlug="ib-sl" access={fullAccess} initialState={state([question.subtopics[0]])} />);
     expect(screen.queryByRole("region", { name: "Revise this topic" })).not.toBeInTheDocument();
     view.unmount();

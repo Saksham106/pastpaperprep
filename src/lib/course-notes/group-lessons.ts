@@ -116,7 +116,7 @@ export type NotesCardLesson = { href: string; item: string; title: string; minut
  * labels. Official-codes banks (0580) have no label map: the explorer ranks the lessons of the questions shown.
  * `topics`: each topic filter value's lessons, with its notes page when the bank's topics are the course's (AA, 0580).
  */
-export type NotesCard = { courseHref: string; lessons: NotesCardLesson[]; subtopics: Record<string, number[]>; topics: Record<string, { href?: string; lessons: number[] }> };
+export type NotesCard = { courseHref: string; courseName: string; lessons: NotesCardLesson[]; subtopics: Record<string, number[]>; topics: Record<string, { href?: string; lessons: number[] }> };
 
 export function notesCardForBank(bankSlug: string): NotesCard | undefined {
   const course = coursesForBank(bankSlug)[0];
@@ -161,6 +161,7 @@ export function notesCardForBank(bankSlug: string): NotesCard | undefined {
   }
   return {
     courseHref: `/revision-notes/${course.slug}`,
+    courseName: course.name,
     lessons: shown.map((lesson) => ({ href: lessonPath(course, lesson), item: lesson.item, title: lesson.title, minutes: lesson.readingMinutes })),
     subtopics,
     topics,

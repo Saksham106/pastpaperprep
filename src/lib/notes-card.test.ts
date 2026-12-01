@@ -3,7 +3,7 @@ import type { NotesCard } from "@/lib/course-notes/group-lessons";
 import { notesCardLesson, notesCardView } from "@/lib/notes-card";
 
 const lesson = (item: string) => ({ href: `/n/${item}`, item, title: `Lesson ${item}`, minutes: 20 });
-const card: NotesCard = { courseHref: "/n", lessons: ["1.1", "1.6", "5.1", "6.1", "7.1"].map(lesson), subtopics: { Moles: [1, 2], Atoms: [0], Wide: [0, 1, 2, 3] }, topics: { Number: { href: "/n/number", lessons: [0, 1, 2, 3] }, Bonding: { lessons: [4] } } };
+const card: NotesCard = { courseHref: "/n", courseName: "Course", lessons: ["1.1", "1.6", "5.1", "6.1", "7.1"].map(lesson), subtopics: { Moles: [1, 2], Atoms: [0], Wide: [0, 1, 2, 3] }, topics: { Number: { href: "/n/number", lessons: [0, 1, 2, 3] }, Bonding: { lessons: [4] } } };
 
 describe("notesCardView", () => {
   it("lists every lesson that teaches the picked subtopic, in syllabus order", () => {
