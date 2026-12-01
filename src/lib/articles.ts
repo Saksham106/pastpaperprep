@@ -14,6 +14,9 @@ import { A_LEVEL_GUIDES } from "@/lib/article-clusters/a-level-guides-2026-11";
 import { A_LEVEL_ARTICLES } from "@/lib/article-clusters/a-level-articles-2026-11";
 import { NEW_SUBJECT_ARTICLES } from "@/lib/article-clusters/new-subjects-2026-11-24";
 import { CBSE_GUIDES } from "@/lib/article-clusters/cbse-guides-2026-11";
+import { CBSE_EXAM_SEASON_GUIDES } from "@/lib/article-clusters/cbse-exam-season-2026-12";
+import { RESULTS_THRESHOLDS_GUIDES } from "@/lib/article-clusters/results-thresholds-2026-12";
+import { REVISION_WEBSITE_GUIDES } from "@/lib/article-clusters/revision-websites-2026-12";
 import { getCatalogBanksForDisplay } from "@/lib/catalog";
 
 export type ArticleSection = {
@@ -74,6 +77,52 @@ export type ArticleIndexDetail = {
  * never invents a route, an article count, or a topic.
  */
 export const ARTICLE_INDEX_DETAILS: Readonly<Record<string, ArticleIndexDetail>> = {
+  "best-igcse-biology-revision-websites": { difficulty: "Foundational", exam: "Cambridge IGCSE", practiceLinks: [
+    { href: "/banks/igcse-biology-0610", label: "IGCSE Biology 0610: all topics" },
+  ] },
+  "best-igcse-chemistry-revision-websites": { difficulty: "Foundational", exam: "Cambridge IGCSE", practiceLinks: [
+    { href: "/banks/igcse-chemistry-0620", label: "IGCSE Chemistry 0620: all topics" },
+  ] },
+  "best-igcse-physics-revision-websites": { difficulty: "Foundational", exam: "Cambridge IGCSE", practiceLinks: [
+    { href: "/banks/igcse-physics-0625", label: "IGCSE Physics 0625: all topics" },
+  ] },
+  "pastopic-vs-pastpaperprep": { difficulty: "Foundational", exam: "Cambridge IGCSE", practiceLinks: [
+    { href: "/banks/igcse-chemistry-0620", label: "IGCSE Chemistry 0620: all topics" },
+    { href: "/banks/igcse", label: "IGCSE Maths 0580: all topics" },
+  ] },
+  "ib-maths-aa-vs-ai": { difficulty: "Intermediate", exam: "IB Diploma", practiceLinks: [
+    { href: "/banks/ib-hl?topic=Calculus", label: "IB Maths AA HL: Calculus" },
+    { href: "/banks/ib-ai-hl", label: "IB Maths AI HL" },
+  ] },
+  "cbse-date-sheet-2027-class-10-12": { difficulty: "Foundational", exam: "CBSE", practiceLinks: [
+    { href: "/banks/cbse-12-physics", label: "CBSE Class 12 Physics" },
+    { href: "/banks/cbse-10-maths", label: "CBSE Class 10 Maths" },
+  ] },
+  "cbse-class-12-sample-paper-marking-scheme-2026-27": { difficulty: "Intermediate", exam: "CBSE", practiceLinks: [
+    { href: "/banks/cbse-12-maths", label: "CBSE Class 12 Maths" },
+    { href: "/banks/cbse-12-chemistry", label: "CBSE Class 12 Chemistry" },
+  ] },
+  "cbse-class-10-sample-paper-marking-scheme-2026-27": { difficulty: "Foundational", exam: "CBSE", practiceLinks: [
+    { href: "/banks/cbse-10-maths", label: "CBSE Class 10 Maths" },
+    { href: "/banks/cbse-10-science", label: "CBSE Class 10 Science" },
+  ] },
+  "cambridge-november-2026-results-date": { difficulty: "Foundational", exam: "Cambridge IGCSE", practiceLinks: [
+    { href: "/banks/igcse", label: "IGCSE Maths 0580: all topics" },
+    { href: "/banks/igcse?topic=Algebra%20and%20graphs", label: "IGCSE Maths 0580: Algebra and graphs" },
+  ] },
+  "ib-november-2026-results-date": { difficulty: "Foundational", exam: "IB Diploma", practiceLinks: [
+    { href: "/banks/ib-hl", label: "IB Maths AA HL" },
+    { href: "/banks/ib-chemistry-hl", label: "IB Chemistry HL" },
+  ] },
+  "igcse-grade-thresholds-how-many-marks-for-an-a-star": { difficulty: "Foundational", exam: "Cambridge IGCSE", practiceLinks: [
+    { href: "/banks/igcse", label: "IGCSE Maths 0580: all topics" },
+    { href: "/banks/igcse-additional", label: "Additional Maths 0606: all topics" },
+  ] },
+  "igcse-maths-0580-most-tested-topics": { difficulty: "Intermediate", exam: "Cambridge IGCSE", practiceLinks: [
+    { href: "/banks/igcse?topic=Algebra%20and%20graphs", label: "IGCSE Maths 0580: Algebra and graphs" },
+    { href: "/banks/igcse?topic=Number", label: "IGCSE Maths 0580: Number" },
+    { href: "/banks/igcse?topic=Trigonometry", label: "IGCSE Maths 0580: Trigonometry" },
+  ] },
   "cbse-class-12-economics-previous-year-questions-chapter-wise": { difficulty: "Intermediate", exam: "CBSE", practiceLinks: [
     { href: "/banks/cbse-12-economics?topic=National%20Income%20and%20Related%20Aggregates", label: "CBSE Class 12 Economics: National Income and Related Aggregates" },
     { href: "/banks/cbse-12-economics?topic=Determination%20of%20Income%20and%20Employment", label: "CBSE Class 12 Economics: Determination of Income and Employment" },
@@ -1410,8 +1459,10 @@ export const ALL_ARTICLES: readonly Article[] = [
   ...A_LEVEL_GUIDES,
   ...A_LEVEL_ARTICLES,
   ...NEW_SUBJECT_ARTICLES,
+  ...RESULTS_THRESHOLDS_GUIDES,
+  ...REVISION_WEBSITE_GUIDES,
   // CBSE guides follow the CBSE release gate (read at build): drafts, so off every public surface, until a CBSE bank is live.
-  ...CBSE_GUIDES.map((article) => (cbseGuideLive(article) ? article : { ...article, draft: true })),
+  ...[...CBSE_GUIDES, ...CBSE_EXAM_SEASON_GUIDES].map((article) => (cbseGuideLive(article) ? article : { ...article, draft: true })),
 ] as const;
 
 export const ARTICLES: readonly Article[] = ALL_ARTICLES

@@ -6,7 +6,7 @@ import { pastPaperSitemapPaths } from "@/lib/past-paper-pages";
 import { PAST_PAPER_PAGES_UPDATED } from "@/lib/past-paper-seo";
 import { notesPaths } from "@/lib/revision-notes";
 import { GRADE_THRESHOLDS } from "@/lib/grade-thresholds";
-import { lastUpdated } from "@/lib/updates";
+import { bankLastUpdated, lastUpdated } from "@/lib/updates";
 
 const SITE_URL = "https://pastpaperprep.com";
 
@@ -32,9 +32,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${SITE_URL}/articles/${slug}`,
       lastModified: updatedAt,
     })),
-    ...getCatalogBanksForDisplay().map(({ slug }) => ({ url: `${SITE_URL}/banks/${slug}` })),
+    // Banks and syllabus guides carry the same date as their JSON-LD dateModified: the newest changelog entry for the bank.
+    ...getCatalogBanksForDisplay().map(({ slug }) => ({ url: `${SITE_URL}/banks/${slug}`, ...lastModified(bankLastUpdated(slug)) })),
     ...manifests.flatMap((manifest) => [
-      { url: `${SITE_URL}/syllabus/${manifest.bankSlug}` },
+      { url: `${SITE_URL}/syllabus/${manifest.bankSlug}`, ...lastModified(bankLastUpdated(manifest.bankSlug)) },
       ...manifest.topics.map((topic) => ({ url: `${SITE_URL}${topicPath(manifest.bankSlug, topic)}` })),
       ...manifest.papers.map((paper) => ({ url: `${SITE_URL}${paperPath(manifest.bankSlug, paper)}` })),
     ]),
@@ -47,4 +48,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
     ...GRADE_THRESHOLDS.map(({ subjectSlug }) => ({ url: `${SITE_URL}/grade-thresholds/${subjectSlug}` })),
   ];
+}
+
+function lastModified(date: string | undefined): { lastModified?: string } {
+  return date ? { lastModified: date } : {};
 }

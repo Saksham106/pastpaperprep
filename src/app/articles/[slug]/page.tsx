@@ -56,8 +56,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         datePublished: article.publishedAt,
         dateModified: article.updatedAt,
         mainEntityOfPage: url,
-        author: { "@type": "Organization", name: "PastPaperPrep Team" },
-        publisher: { "@type": "Organization", name: "PastPaperPrep", url: SITE_URL },
+        image: `${SITE_URL}${SOCIAL_IMAGE_URL}`,
+        inLanguage: "en",
+        author: { "@type": "Organization", name: "PastPaperPrep Team", url: `${SITE_URL}/about` },
+        publisher: { "@type": "Organization", name: "PastPaperPrep", url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/icon.svg` } },
       },
       {
         "@type": "FAQPage",

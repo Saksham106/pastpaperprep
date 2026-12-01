@@ -1,4 +1,5 @@
-import { lastUpdated } from "@/lib/updates";
+import { bankLastUpdated, lastUpdated } from "@/lib/updates";
+import type { BankSlug } from "@/lib/catalog";
 import { describe, expect, it } from "vitest";
 import robots, { AI_CRAWLERS } from "@/app/robots";
 import sitemap from "@/app/sitemap";
@@ -53,11 +54,14 @@ describe("search crawler routes", () => {
     }
     expect(new Set(urls).size).toBe(urls.length);
     expect(urls.every((url) => !url.includes("?"))).toBe(true);
-    // Only articles (their own updatedAt) and notes (their course's newest changelog entry) carry a date.
+    // Only articles (their own updatedAt), notes (their course's newest changelog entry) and bank and syllabus pages
+    // (the bank's newest changelog entry, the same date as their JSON-LD dateModified) carry a date.
     for (const entry of entries.filter(({ url }) => !url.includes("/articles/"))) {
       const path = entry.url.replace("https://pastpaperprep.com", "");
-      if (!path.startsWith("/revision-notes/")) expect(entry.lastModified, entry.url).toBeUndefined();
-      else expect(entry.lastModified).toBe(lastUpdated([path.split("/").slice(0, 3).join("/")]));
+      const bankOrSyllabus = /^\/(?:banks|syllabus)\/([^/]+)$/.exec(path)?.[1];
+      if (path.startsWith("/revision-notes/")) expect(entry.lastModified).toBe(lastUpdated([path.split("/").slice(0, 3).join("/")]));
+      else if (bankOrSyllabus) expect(entry.lastModified, entry.url).toBe(bankLastUpdated(bankOrSyllabus as BankSlug));
+      else expect(entry.lastModified, entry.url).toBeUndefined();
     }
     expect(entries.every((entry) => entry.changeFrequency === undefined)).toBe(true);
     expect(entries.every((entry) => entry.priority === undefined)).toBe(true);
