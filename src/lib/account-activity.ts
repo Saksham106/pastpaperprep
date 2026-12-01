@@ -1,7 +1,7 @@
 "use client";
 
 import { browserAccountId } from "@/lib/product-analytics";
-import { createClient } from "@/lib/supabase/browser";
+import { loadBrowserSupabase } from "@/lib/supabase/browser-lazy";
 
 /**
  * First-party account activity (supabase/migrations/20261127000000_account_activity_daily.sql):
@@ -42,7 +42,7 @@ let lastQueuedAccount: string | undefined;
  * page is queued: if a different account (or nobody) is signed in by the time it would be sent,
  * it is dropped rather than credited to someone else.
  */
-export function recordAccountActivity(pathname: string, client: () => RpcClient = createClient) {
+export function recordAccountActivity(pathname: string, client: () => RpcClient | Promise<RpcClient> = loadBrowserSupabase) {
   if (typeof window === "undefined") return;
   const account = browserAccountId();
   if (!account) return;
@@ -50,7 +50,7 @@ export function recordAccountActivity(pathname: string, client: () => RpcClient 
   const send = () => {
     if (browserAccountId() !== account) return;
     try {
-      void Promise.resolve(client().rpc("record_account_activity", { p_area: activityArea(pathname) })).catch(() => {});
+      void Promise.resolve(client()).then((rpc) => rpc.rpc("record_account_activity", { p_area: activityArea(pathname) })).catch(() => {});
     } catch { /* Never affect the page. */ }
   };
   // After the page has settled, so it never competes with what the student opened the page for.
@@ -62,7 +62,7 @@ export function recordAccountActivity(pathname: string, client: () => RpcClient 
  * After a sign-in on the page already open: count that page for the new account, once. Supabase
  * also reports a session on tab refocus, so nothing is sent unless the account actually changed.
  */
-export function recordAccountActivityAfterAuthChange(pathname: string | null | undefined, client: () => RpcClient = createClient) {
+export function recordAccountActivityAfterAuthChange(pathname: string | null | undefined, client: () => RpcClient | Promise<RpcClient> = loadBrowserSupabase) {
   if (!pathname || typeof window === "undefined") return;
   const account = browserAccountId();
   if (!account || account === lastQueuedAccount) return;

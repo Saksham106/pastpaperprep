@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { usePathname } from "next/navigation";
 import { AnalyticsConsentBanner } from "@/components/AnalyticsConsentBanner";
 import { recordAccountActivity, recordAccountActivityAfterAuthChange } from "@/lib/account-activity";
-import { createClient } from "@/lib/supabase/browser";
+import { loadBrowserSupabase } from "@/lib/supabase/browser-lazy";
 import { ANALYTICS_CONSENT_VERSION, analyticsChoiceMaxAgeSeconds, isConsentPromptPath, readBrowserAnalyticsConsent } from "@/lib/analytics-consent";
 import { rememberFirstTouch } from "@/lib/signup-source";
 import { disableProductAnalytics, initializeProductAnalytics, initializeConsentedAnalytics, setProductAnalyticsIdentity, trackConsentedProductEvent, trackProductEvent } from "@/lib/product-analytics";
@@ -116,11 +116,15 @@ export function SiteTelemetry() {
 
   useEffect(() => {
     let mounted = true;
-    const supabase = createClient();
+    let subscription: { unsubscribe(): void } | undefined;
     const version = ++generation.current;
     const initialCookie = readBrowserAnalyticsConsent();
+    // The auth client loads after the page is on screen (browser-lazy.ts); nothing here is needed for the first paint.
+    const clientReady = loadBrowserSupabase();
     const bootstrap = async () => {
       try {
+        const supabase = await clientReady;
+        if (!mounted || version !== generation.current) return;
         const { data, error: authError } = await supabase.auth.getUser();
         if (!mounted || version !== generation.current) return;
         if (!authError && data.user) await syncIdentity(data.user as User, version);
@@ -137,7 +141,9 @@ export function SiteTelemetry() {
       }
     };
     void bootstrap();
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(() => {
+    void clientReady.then((supabase) => {
+    if (!mounted) return;
+    subscription = supabase.auth.onAuthStateChange(() => {
       // Signing in without changing page: count the open page for the new account (deferred, like below).
       window.setTimeout(() => recordAccountActivityAfterAuthChange(lastBaselinePath.current), 0);
       const nextVersion = ++generation.current;
@@ -165,12 +171,13 @@ export function SiteTelemetry() {
             if (mounted && nextVersion === generation.current) { accepted.current = false; setAnalyticsReady(false); disableProductAnalytics(); }
           });
       }, 0);
-    });
+    }).data.subscription;
+    }).catch(() => { /* No auth client: analytics stays anonymous until the next page. */ });
     const open = () => { setError(false); setRequested(true); setBannerOpen(true); };
     window.addEventListener(OPEN_EVENT, open);
     // Invalidate every pending async path during cleanup to prevent stale identity changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    return () => { mounted = false; generation.current++; subscription.unsubscribe(); window.removeEventListener(OPEN_EVENT, open); };
+    return () => { mounted = false; generation.current++; subscription?.unsubscribe(); window.removeEventListener(OPEN_EVENT, open); };
   }, [syncIdentity]);
 
   useEffect(() => { void initializeProductAnalytics(); }, []);
@@ -198,7 +205,7 @@ export function SiteTelemetry() {
       if (choiceGeneration !== generation.current) return;
       try { localStorage.removeItem(DISMISS_KEY); } catch { /* optional */ }
       if (next) {
-        const { data, error: authError } = await createClient().auth.getUser();
+        const { data, error: authError } = await (await loadBrowserSupabase()).auth.getUser();
         if (choiceGeneration !== generation.current) return;
         if (authError && !isMissingSession(authError)) {
           disableProductAnalytics(); accepted.current = false; setAnalyticsReady(false); setChoice(false); setBannerOpen(true); setError(true); return;
