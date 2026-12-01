@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import { PaymentFailedNotice } from "@/components/PaymentFailedNotice";
 import { PricingPageClient } from "@/components/PricingPageClient";
 import { getBillingBanks } from "@/lib/banks";
 import { PRICING_INTENT_HINT_SCRIPT } from "@/lib/pricing-intent";
+import { PRICING_JSON_LD } from "@/lib/pricing-structured-data";
 import { socialPreview } from "@/lib/seo";
 import { formatUpdateDate, lastUpdated } from "@/lib/updates";
 
@@ -27,6 +29,7 @@ export const dynamic = "error";
 export default function PricingPage() {
   const updated = lastUpdated();
   return <>
+    <JsonLd data={PRICING_JSON_LD} />
     <script dangerouslySetInnerHTML={{ __html: PRICING_INTENT_HINT_SCRIPT }} />
     {/* Checkout refuses new plans while a renewal is unpaid, so say so before the student picks one. */}
     <PaymentFailedNotice placement="pricing" className="shell" />

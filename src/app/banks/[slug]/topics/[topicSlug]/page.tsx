@@ -44,6 +44,8 @@ export async function generateMetadata({
           `${subjectSearchName(bank)} ${topic.label} Previous Year Questions`,
           `${subjectSearchName(bank)} ${topic.label} PYQ`,
           `${topic.label} PYQ | ${subjectSearchName(bank)}`,
+          `${shortTopicLabel(topic.label)} PYQ | ${subjectSearchName(bank)}`,
+          `${shortTopicLabel(topic.label)} PYQ`,
         )),
         description: [
           `${topic.count.toLocaleString()} ${subjectSearchName(bank)} ${topic.label} previous year questions (PYQ) from ${years} board papers, with the marking scheme. 2023 questions are free.`,
@@ -61,6 +63,9 @@ export async function generateMetadata({
           `${subjectSearchName(bank)} ${topic.label} Questions`,
           `${topic.label} Questions | ${subjectSearchName(bank)}`,
           `${topic.label} | ${subjectSearchName(bank)}`,
+          `${shortTopicLabel(topic.label)} Questions | ${subjectSearchName(bank)}`,
+          `${shortTopicLabel(topic.label)} | ${subjectSearchName(bank)}`,
+          shortTopicLabel(topic.label),
         )),
         description: [
           `Practise ${topic.count.toLocaleString()} ${bankSearchName(bank)} ${topic.label} past-paper questions from ${bank.years}. Start with the free questions, check answers, and build a worksheet.`,
@@ -106,4 +111,10 @@ export default async function TopicPage({
       <BankQuestionExplorer slug={bank.slug} explorer={explorer} routePreset={routePreset} notesLinks={notesLinksForBank(bank.slug)} />
     </SearchDetail>
   );
+}
+
+/** Title-tag form of a long topic label: drop "Unit 1:" prefixes, a trailing "(A Level)" and the part before a colon. */
+function shortTopicLabel(label: string): string {
+  const bare = label.replace(/^Unit \d+:\s*/i, "").replace(/\s*\([^)]*\)\s*$/, "");
+  return bare.includes(": ") ? bare.slice(bare.indexOf(": ") + 2) : bare;
 }
