@@ -1,5 +1,8 @@
 import { preconnect, preload } from "react-dom";
 import { QuestionExplorer } from "@/components/QuestionExplorer";
+import { courseToneForBank } from "@/components/CourseIcon";
+import { getCatalogBank } from "@/lib/catalog";
+import type { NotesCard } from "@/lib/course-notes/group-lessons";
 import { hasFreeTier } from "@/lib/access";
 import { assetOriginsForBank } from "@/lib/asset-origins";
 import type { loadBankExplorer } from "@/lib/bank-explorer";
@@ -11,7 +14,7 @@ import { localPreviewBankIndexUrl, publicBankIndexUrl } from "@/lib/question-ind
 type BankExplorerData = NonNullable<Awaited<ReturnType<typeof loadBankExplorer>>>;
 
 /** The public question-bank explorer, shared by bank, topic, and paper routes. */
-export function BankQuestionExplorer({ slug, explorer, routePreset, fullPaperHrefs, notesLinks }: { slug: BankSlug; explorer: BankExplorerData; routePreset?: ExplorerSearchParams; fullPaperHrefs?: Record<string, string>; notesLinks?: Record<string, { href: string; label: string }> }) {
+export function BankQuestionExplorer({ slug, explorer, routePreset, fullPaperHrefs, notesLinks, notesCard }: { slug: BankSlug; explorer: BankExplorerData; routePreset?: ExplorerSearchParams; fullPaperHrefs?: Record<string, string>; notesLinks?: Record<string, { href: string; label: string }>; notesCard?: NotesCard }) {
   const { localPreview, initialState, initialQuestions, initialTeasers } = explorer;
   // Question images come from signed Storage/R2 URLs; open those connections while JS loads.
   for (const origin of assetOriginsForBank(slug)) preconnect(origin);
@@ -33,6 +36,13 @@ export function BankQuestionExplorer({ slug, explorer, routePreset, fullPaperHre
       routePreset={routePreset}
       fullPaperHrefs={fullPaperHrefs}
       notesLinks={notesLinks}
+      notesCard={notesCard}
+      notesTone={notesCard ? toneFor(slug) : undefined}
     />
   );
+}
+
+function toneFor(slug: string) {
+  const bank = getCatalogBank(slug);
+  return bank ? courseToneForBank(bank) : undefined;
 }

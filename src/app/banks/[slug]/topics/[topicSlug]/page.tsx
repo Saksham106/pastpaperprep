@@ -6,7 +6,7 @@ import { loadBankExplorer } from "@/lib/bank-explorer";
 import { getCatalogBank, getCatalogBanksForDisplay } from "@/lib/catalog";
 import { socialPreview } from "@/lib/seo";
 import { fitTitle, pageTitle, subjectSearchName } from "@/lib/past-paper-seo";
-import { notesLinksForBank } from "@/lib/course-notes/group-lessons";
+import { notesCardForBank, notesLinksForBank } from "@/lib/course-notes/group-lessons";
 import {
   bankSearchName,
   getLandingManifest,
@@ -103,7 +103,7 @@ export default async function TopicPage({
         .filter((item) => item.slug !== topic.slug)
         .map((item) => ({ label: item.label, href: topicPath(bank.slug, item), count: item.count }))}
     >
-      <BankQuestionExplorer slug={bank.slug} explorer={explorer} routePreset={routePreset} notesLinks={notesLinksForBank(bank.slug)} />
+      <BankQuestionExplorer slug={bank.slug} explorer={explorer} routePreset={routePreset} notesLinks={notesLinksForBank(bank.slug)} notesCard={notesCardForBank(bank.slug)} />
     </SearchDetail>
   );
 }
