@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ComponentProps, type ReactNode } from "react";
+import { createContext, useContext, useMemo, useSyncExternalStore, type ComponentProps, type ReactNode } from "react";
 import { IntentPrefetchLink } from "@/components/IntentPrefetchLink";
 import { pickLikelyBanks, readRecentBanks } from "@/lib/recent-banks";
 
@@ -19,13 +19,24 @@ export function LikelyBanksProvider({ present, included, popular, children }: {
   popular?: readonly string[];
   children: ReactNode;
 }) {
-  const [likely, setLikely] = useState<ReadonlySet<string>>(() => new Set());
+  // Server render and hydration see no stored banks; the browser value applies right after.
+  const hydrated = useSyncExternalStore(subscribeNothing, () => true, () => false);
+  const recent = useSyncExternalStore(subscribeToStorage, recentBanksSnapshot, () => "[]");
   const key = JSON.stringify([present, included ?? [], popular ?? []]);
-  useEffect(() => {
+  const likely = useMemo(() => {
+    if (!hydrated) return new Set<string>();
     const [presentNow, includedNow, popularNow] = JSON.parse(key) as [string[], string[], string[]];
-    setLikely(pickLikelyBanks({ present: presentNow, recent: readRecentBanks(), included: includedNow, popular: popularNow, cap: LIKELY_BANK_CAP }));
-  }, [key]);
+    return pickLikelyBanks({ present: presentNow, recent: JSON.parse(recent) as string[], included: includedNow, popular: popularNow, cap: LIKELY_BANK_CAP });
+  }, [hydrated, key, recent]);
   return <LikelyBanks.Provider value={likely}>{children}</LikelyBanks.Provider>;
+}
+
+const subscribeNothing = () => () => {};
+// A string snapshot keeps useSyncExternalStore's equality check stable between renders.
+const recentBanksSnapshot = () => JSON.stringify(readRecentBanks());
+function subscribeToStorage(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  return () => window.removeEventListener("storage", onChange);
 }
 
 export function CourseRowLink({ bankSlug, ...props }: Omit<ComponentProps<typeof IntentPrefetchLink>, "eager"> & { bankSlug: string }) {
