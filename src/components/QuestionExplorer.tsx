@@ -602,7 +602,8 @@ access: ExplorerAccess;
   const accessResolved = locationHydrated && !bootstrapPending;
   // Coming back to a long list lands on the question the student left, not on a shorter page's footer.
   const questionListRef = useRef<HTMLDivElement>(null);
-  useListScrollAnchor(questionListRef, accessResolved && !listPending);
+  // Settled = the whole bank index is in (the prerender holds only the first page) and filters have caught up.
+  useListScrollAnchor(questionListRef, accessResolved && listSettled);
   const freeGate = getFreeQuestionGate({ resolved: accessResolved, authenticated: resolvedAccess.authenticated, bankAccess: resolvedAccess.bankAccess, freeOnly, freeQuestionCount: matchingFreeCount });
   // "Revise this topic": lessons for the picked subtopic or topic (filters only, not saved or shared sets).
   // The 0580 fallback ranks the questions on screen (shownQuestions), so it is computed after them.
