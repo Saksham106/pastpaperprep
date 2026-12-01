@@ -97,3 +97,25 @@ it("ignores an unreadable or stale saved position", async () => {
   render(<List hook={again} count={72} ready />);
   expect(layout.scrollTo).not.toHaveBeenCalled();
 });
+
+it("restores once across the explorer's remount and never saves the half-loaded position over it", async () => {
+  const layout = stubLayout();
+  navigationType("reload");
+  const hook = await loadHook();
+  const key = `${hook.LIST_ANCHOR_PREFIX}/banks/ib-physics-hl?free=1&page=3`;
+  window.sessionStorage.setItem(key, JSON.stringify({ id: "q49", offset: -200, y: 50_200, at: Date.now() }));
+  // The browser already scrolled the short prerendered page; the hook starts the restore from the top.
+  layout.setScroll(9_000);
+  const first = render(<List hook={hook} count={24} ready={false} />);
+  expect(layout.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "instant" });
+  await act(async () => { fireEvent.scroll(window); await new Promise((resolve) => requestAnimationFrame(resolve)); });
+  expect(JSON.parse(window.sessionStorage.getItem(key)!).id).toBe("q49");
+  first.unmount(); // the account resolved: the explorer remounts under a new key
+  const second = render(<List hook={hook} count={24} ready={false} />);
+  second.rerender(<List hook={hook} count={72} ready />);
+  expect(layout.scrollTo).toHaveBeenLastCalledWith({ top: 49 * 1000 + 500 + 200, behavior: "instant" });
+  const calls = layout.scrollTo.mock.calls.length;
+  second.rerender(<List hook={hook} count={72} ready={false} />);
+  second.rerender(<List hook={hook} count={72} ready />);
+  expect(layout.scrollTo.mock.calls.length).toBe(calls);
+});
