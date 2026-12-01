@@ -1728,7 +1728,12 @@ access: ExplorerAccess;
             : partialTopicFallback
               ? <div className="empty-state"><strong>No questions are mainly on {filters.topics!.length === 1 ? filters.topics![0] : "these topics"}.</strong><span>{partialTopicFallback.toLocaleString("en-US")} {partialTopicFallback === 1 ? "question partly covers" : "questions partly cover"} {filters.topics!.length === 1 ? "it" : "them"}.</span>
                 <button type="button" className="text-button" onClick={() => { setPartialTopics(true); restartResults(); }}>Show {partialTopicFallback === 1 ? "it" : "them"}</button></div>
-              : <div className="empty-state"><strong>No questions match that combination.</strong><span>Clear a filter and try again.</span></div>)}
+              : effectiveFreeOnly && matching.length > 0
+                // The commonest dead end (question_list_empty, 2026-12-01): the filters match questions, just none in the free years.
+                ? <div className="empty-state"><strong>No free questions match these filters.</strong><span>{matching.length.toLocaleString("en-US")} {matching.length === 1 ? "question outside the free years matches" : "questions outside the free years match"}.</span>
+                  <button type="button" className="text-button" onClick={() => { setFreeOnly(false); restartResults(); }}>Show {matching.length === 1 ? "it" : "them"}</button></div>
+                : <div className="empty-state"><strong>No questions match that combination.</strong><span>Clear a filter and try again.</span>
+                  {(search || activeCount > 0) && <button type="button" className="text-button" onClick={clearFilters}>Clear filters</button>}</div>)}
           {!savedWorksheetView && !sharedError && !missingSharedCount && freeGate.active && bankSlug && <FreeQuestionSignupGate bankSlug={bankSlug} sentViews={sentUpgradeViews} bankFreeCount={bankFreeCount} bankName={bankShortName} remainingCount={freeGate.remainingCount} signupHref={signupHref} signinHref={signinHref} plansHref={upgradeLink("signup_gate")} plansLine={yearFacts ? `Want ${yearFacts.newerPaidLabel} too? Plans start at ${UPGRADE_PRICE_MONTH}.` : `Want every year? Plans start at ${UPGRADE_PRICE_MONTH}.`} />}
           {!savedWorksheetView && !sharedSetView && !freeGate.active && visible < filtered.length && <button className="load-more" onPointerEnter={prefetchNextPage} onFocus={prefetchNextPage} onTouchStart={prefetchNextPage} onClick={() => { setVisible((count) => count + EXPLORER_PAGE_SIZE); trackProductEvent("question_list_more", { bank: bank ?? "unknown", shown: Math.min(visible + EXPLORER_PAGE_SIZE, filtered.length) }); }}>Show 24 more questions</button>}
         </div>
