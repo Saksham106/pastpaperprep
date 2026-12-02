@@ -9,6 +9,8 @@ PostHog receives two layers of data, both on for everyone while the banner is of
 
 In banner mode without consent, server conversions and Pepper generations still carry `user_id`, but `distinct_id` is `anon:<uuid>`, there is no person profile and `identified` is false.
 
+**Identity handoff (full layer).** Full-layer events are held (up to 50, each keeping its own timestamp) from page start and from every auth change until the account is applied, so nothing goes out under the wrong account or gets lost before the client starts; the baseline is never held. `setProductAnalyticsIdentity` compares against the identity the SDK restored from its cookie (a signed-out reload resets a restored `account:A`). An auth change takes the account from the event's own session (no lookup), and a failed first lookup keeps the restored identity instead of treating it as a sign-out (`keepProductAnalyticsIdentity`).
+
 Volume: 30 days to 2026-12-01 had ~161k baseline and ~21k consented events. Everyone on the full layer roughly doubles browser events (~340k/month), still inside PostHog's 1M free tier.
 
 Page-speed data (Web Vitals: LCP, INP, CLS, FCP, TTFB) comes from the anonymous client as `$web_vitals`. It is switched on by PostHog's project setting (Web vitals autocapture), not in code, and nested URLs are scrubbed by `sanitizeAnalyticsEvent`. Code only asks for attribution on CLS, INP and LCP, so each event's `attribution` names the element involved (for CLS, `largestShiftTarget`, a CSS selector). Vercel Web Analytics and Speed Insights were removed in November 2026: they duplicated PostHog and bill per event on Vercel Pro.
@@ -135,7 +137,7 @@ Per-account activity for **all** signed-in accounts (days active, page views, ar
 | `$exception` with `error_source: handled_response` | an API route answered 5xx (`withFailureReporting`) | `route`, `http_status`, `error_code`, `bank?`, `stage?`, `storage_provider?`, `correlation_id` (also sent as the `x-correlation-id` response header) |
 | `$exception` with `error_source: auth_provider` | auth provider failures | `auth_phase`, `provider_code` |
 
-`conversion_outcome` carries a stable `$insert_id` per purchase or sign-up. Without consent, that ID is a keyed hash (the event still carries `user_id`).
+`conversion_outcome` carries a stable `$insert_id` and `$uuid` per purchase or sign-up, derived only from the event key (invoice, checkout or sign-up id), never from the consent state, so a webhook retry dedupes even across a consent-flag flip.
 
 ## Funnels and insights to create in PostHog
 

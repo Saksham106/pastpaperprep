@@ -91,17 +91,22 @@ describe("captureConversionOutcome consent gating", () => {
     return [sent.distinct_id, sent.uuid, sent.properties.$insert_id, sent.properties.$uuid].join("|");
   };
 
-  it("keys anonymous ids with a server secret so they cannot be traced to the account", async () => {
-    vi.stubEnv("SUPABASE_SECRET_KEY", "secret-a");
-    const first = await anonymousIds("signup:auth-user-123");
-    expect(await anonymousIds("signup:auth-user-123")).toBe(first);
-    vi.stubEnv("SUPABASE_SECRET_KEY", "secret-b");
-    expect(await anonymousIds("signup:auth-user-123")).not.toBe(first);
+  it("keeps the same event ids for one event whatever the consent state, so retries dedupe across a flag flip", async () => {
+    const eventIds = async (consent: unknown) => {
+      (fetch as ReturnType<typeof vi.fn>).mockClear();
+      getUserById.mockResolvedValue({ data: { user: { id: "auth-user-123", user_metadata: consent ? { analytics_consent: consent } : {} } }, error: null });
+      await captureConversionOutcome({ ...input, eventKey: "stripe:invoice:in_retry" });
+      const sent = JSON.parse(String((fetch as ReturnType<typeof vi.fn>).mock.calls[0][1].body));
+      return [sent.uuid, sent.properties.$insert_id, sent.properties.$uuid].join("|");
+    };
+    const withConsent = await eventIds({ accepted: true, version: 2, updated_at: new Date().toISOString() });
+    expect(await eventIds(null)).toBe(withConsent);
+    vi.stubEnv("SUPABASE_SECRET_KEY", "");
+    expect(await eventIds(null)).toBe(withConsent);
   });
 
-  it("uses one-off random anonymous ids when no server secret is configured", async () => {
-    vi.stubEnv("SUPABASE_SECRET_KEY", "");
-    expect(await anonymousIds("signup:auth-user-123")).not.toBe(await anonymousIds("signup:auth-user-123"));
+  it("gives different events different ids", async () => {
+    expect(await anonymousIds("signup:auth-user-123")).not.toBe(await anonymousIds("signup:auth-user-456"));
   });
 
   it("records which banks a purchase covers, by the same rule as access checks", async () => {

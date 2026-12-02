@@ -1,5 +1,5 @@
 import "server-only";
-import { createHash, createHmac, randomUUID } from "node:crypto";
+import { createHash } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { ANALYTICS_CONSENT_MAX_AGE_SECONDS, ANALYTICS_CONSENT_REQUIRED, stableAnalyticsDistinctId } from "@/lib/analytics-consent";
 import { hasBankAccess, type ProductId } from "@/lib/access";
@@ -76,9 +76,9 @@ export async function captureConversionOutcome(input: ConversionInput): Promise<
     const host = process.env.POSTHOG_HOST ?? process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.i.posthog.com";
     const base = new URL(host);
     if (base.protocol !== "https:" || base.username || base.password || base.search || base.hash) return;
-    // Without consent, event ids come from a keyed hash of the event key: retries still dedupe, and
-    // invoice ids aren't exposed through them.
-    const idSource = consented ? input.eventKey : anonymousIdSource(input.eventKey);
+    // Event ids come only from the event key (invoice / checkout / sign-up id), never from the consent state,
+    // so a retry dedupes even if consent or ANALYTICS_CONSENT_REQUIRED changed in between (a deploy or rollback).
+    const idSource = input.eventKey;
     const eventId = eventUuid(`uuid:${idSource}`);
     const properties: Record<string, string | boolean | number | string[]> = {
       outcome: input.outcome,
@@ -123,12 +123,6 @@ export async function captureConversionOutcome(input: ConversionInput): Promise<
   } catch {
     // Analytics must not change the outcome of auth, billing, or webhook processing.
   }
-}
-
-/** Keyed by a server-only secret; a one-off random id when none is configured (no dedupe, never linkable). */
-function anonymousIdSource(eventKey: string): string {
-  const secret = process.env.SUPABASE_SECRET_KEY;
-  return secret ? createHmac("sha256", secret).update(`ppp-analytics-anon-v1:${eventKey}`).digest("hex") : randomUUID();
 }
 
 /**
