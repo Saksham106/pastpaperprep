@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { use, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, CalendarCheck, Pause, Play, Sparkle, X } from "@phosphor-icons/react/dist/ssr";
 import { CourseIcon, type CourseTone } from "@/components/CourseIcon";
 import { PAGE_NAVIGATION } from "@/components/PageTransition";
@@ -9,6 +9,11 @@ import { ANNOUNCEMENT_SLIDES, annualAnnouncement, annualOfferFrom, isDismissed, 
 import { PEPPER_OPEN_EVENT, type PepperOpenDetail } from "@/lib/helper/site-config";
 import { trackProductEvent } from "@/lib/product-analytics";
 import { readRememberedBoard } from "@/lib/remembered-board";
+import { HelperFace } from "@/components/helper/HelperFace";
+import { HELPER_NAME } from "@/lib/helper/config";
+import { monthLabel, pickSuggestion, type Suggestion } from "@/lib/practice-progress";
+import { continueSlide, tipSlide, type PracticeStrip } from "@/lib/practice-slides";
+import { readDismissals as readPracticeDismissals, savePreference, usePracticeTimeZone, writeDismissal as writePracticeDismissal } from "@/components/practice/practice-client";
 import type { QualificationId } from "@/lib/qualifications";
 
 const DISMISS_KEY = (userId: string) => `ppp-announcements:${userId}`;
@@ -56,6 +61,8 @@ export type DashboardAnnouncementProps = {
   tones?: Readonly<Record<string, CourseTone>>;
   /** Shown when there is no card (the free plan card), so the dashboard never stacks two banners. */
   fallback?: ReactNode;
+  /** A student who has practised: a pinned "Continue" slide first, then at most one Pepper tip. */
+  practice?: PracticeStrip;
 };
 
 /** How long each card stays before the strip slides on by itself. */
@@ -69,11 +76,32 @@ function prefersReducedMotion() {
   try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; }
 }
 
+/** Waits for the streamed practice data (the dashboard shows a placeholder meanwhile), then shows the strip. */
+export function DashboardAnnouncementWithPractice({ practice, ...props }: Omit<DashboardAnnouncementProps, "practice"> & { practice: Promise<PracticeStrip | null> }) {
+  return <DashboardAnnouncement {...props} practice={use(practice) ?? undefined} />;
+}
+
 /**
- * Up to three dismissible "for you" cards (new banks, the annual-plan nudge, new papers, features) in one sliding strip.
- * It moves on by itself once round, unless the reader swipes, points at it, focuses it, pauses it or prefers reduced motion.
+ * The dashboard's one "for you" strip. For a student who has practised it opens on a pinned "Continue" slide (never
+ * dismissible), then at most one Pepper tip, then up to three dismissible cards in all (new banks, the annual-plan
+ * nudge, new papers, features). It moves on by itself once round and rests on the first slide, unless the reader
+ * swipes, points at it, focuses it, pauses it or prefers reduced motion.
  */
-export function DashboardAnnouncement({ userId, candidates, boards, annualCheck, tones = {}, fallback = null }: DashboardAnnouncementProps) {
+export function DashboardAnnouncement({ userId, candidates, boards, annualCheck, tones = {}, fallback = null, practice }: DashboardAnnouncementProps) {
+  usePracticeTimeZone();
+  // The first tip renders straight away; once this device's snoozes are read, a snoozed one gives way to the next.
+  const [tip, setTip] = useState<Suggestion | null>(practice?.suggestions[0] ?? null);
+  const [savedMonth, setSavedMonth] = useState<string | null>(null);
+  const [examMonth, setExamMonth] = useState(() => practice?.examChoices.slice(1).find((month) => month.endsWith("-05")) ?? practice?.examChoices[0] ?? "");
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reads this device's tip snoozes once after hydration
+    setTip(practice ? pickSuggestion(practice.suggestions, readPracticeDismissals(userId)) : null);
+  }, [practice, userId]);
+  const practiceSlides = useMemo(() => practice
+    ? [continueSlide(practice), ...(tip ? [tipSlide(tip, practice, HELPER_NAME)] : [])]
+    : [], [practice, tip]);
+  // Dismissible cards share three places with the tip; the pinned "Continue" slide sits on top.
+  const limit = ANNOUNCEMENT_SLIDES - (tip ? 1 : 0);
   const [ready, setReady] = useState(false);
   const [dismissals, setDismissals] = useState<Dismissals>({});
   const [board, setBoard] = useState<QualificationId | null>(null);
@@ -115,11 +143,12 @@ export function DashboardAnnouncement({ userId, candidates, boards, annualCheck,
 
   // The cards that need no billing read. A new bank leads regardless, so it shows at once; otherwise the strip waits
   // briefly for the nudge (it ranks ahead of papers and features), but never longer than ANNUAL_WAIT_MS.
-  const withoutOffer = useMemo(() => ready ? rankAnnouncements(candidates, { dismissals, boards: readerBoards }) : [],
+  const withoutOffer = useMemo(() => ready ? rankAnnouncements(candidates, { dismissals, boards: readerBoards }, limit) : [],
   // readerBoards is derived from boards and board.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  [ready, candidates, dismissals, boards, board]);
-  const holding = wantsAnnual && !annualChecked && !waitedForAnnual && withoutOffer[0]?.tier !== 0;
+  [ready, candidates, dismissals, boards, board, limit]);
+  // "Continue" or a new bank leads, so the strip shows at once instead of waiting for the billing read.
+  const holding = wantsAnnual && !annualChecked && !waitedForAnnual && withoutOffer[0]?.tier !== 0 && !practiceSlides.length;
   useEffect(() => {
     if (!holding) return;
     const timer = window.setTimeout(() => setWaitedForAnnual(true), ANNUAL_WAIT_MS);
@@ -127,16 +156,17 @@ export function DashboardAnnouncement({ userId, candidates, boards, annualCheck,
   }, [holding]);
   // The nudge only while it still applies (a later render can turn the billing check off).
   const offer = wantsAnnual ? annual : null;
-  const slides = useMemo(() => {
+  const cards = useMemo(() => {
     if (!ready || holding) return [];
     if (!offer) return withoutOffer;
     // Arriving after the strip was on screen, the nudge joins at the end instead of reordering what the reader sees.
     return shownFrom === "late"
-      ? [...withoutOffer.filter((item) => item.id !== offer.id), ...rankAnnouncements([offer], { dismissals })].slice(0, ANNOUNCEMENT_SLIDES)
-      : rankAnnouncements([...candidates, offer], { dismissals, boards: readerBoards });
+      ? [...withoutOffer.filter((item) => item.id !== offer.id), ...rankAnnouncements([offer], { dismissals })].slice(0, limit)
+      : rankAnnouncements([...candidates, offer], { dismissals, boards: readerBoards }, limit);
   // readerBoards is derived from boards and board.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, holding, offer, withoutOffer, shownFrom, candidates, dismissals, boards, board]);
+  }, [ready, holding, offer, withoutOffer, shownFrom, candidates, dismissals, boards, board, limit]);
+  const slides = useMemo(() => !ready || holding ? [] : [...practiceSlides, ...cards], [ready, holding, practiceSlides, cards]);
   // Remember whether the strip first appeared with the billing answer in or without it.
   useEffect(() => {
     if (shownFrom || !slides.length) return;
@@ -148,8 +178,10 @@ export function DashboardAnnouncement({ userId, candidates, boards, annualCheck,
   useEffect(() => {
     if (!active || viewed.current.has(active.id)) return;
     viewed.current.add(active.id);
-    trackProductEvent("announcement_view", { updateId: active.id, type: active.kind, bank: active.bank, position: slides.indexOf(active) + 1 });
-  }, [active, slides]);
+    if (active.kind === "practice") return;
+    if (active.tip) trackProductEvent("practice_suggestion_shown", { kind: active.tip, bank: practice?.bank });
+    else trackProductEvent("announcement_view", { updateId: active.id, type: active.kind, bank: active.bank, position: cards.indexOf(active) + 1 });
+  }, [active, cards, practice]);
 
   const stride = () => {
     const children = track.current?.children;
@@ -186,14 +218,40 @@ export function DashboardAnnouncement({ userId, candidates, boards, annualCheck,
 
   if (!active) return emptied ? null : <>{fallback}</>;
 
-  const log = (name: "announcement_click" | "announcement_dismiss", item: Announcement, target?: "primary" | "secondary") =>
-    trackProductEvent(name, { updateId: item.id, type: item.kind, bank: item.bank, target, position: slides.indexOf(item) + 1 });
+  // Practice slides report as practice events; the update cards keep their own (position counts update cards only).
+  const log = (name: "announcement_click" | "announcement_dismiss", item: Announcement, target?: "primary" | "secondary") => {
+    if (item.kind === "practice") {
+      if (name === "announcement_click") trackProductEvent(target === "secondary" ? "progress_page_open" : "practice_continue_click", target === "secondary" ? { entry: "dashboard" } : { bank: item.bank });
+      return;
+    }
+    if (item.tip) {
+      trackProductEvent(name === "announcement_click" ? "practice_suggestion_accepted" : "practice_suggestion_dismissed", { kind: item.tip, bank: practice?.bank });
+      return;
+    }
+    trackProductEvent(name, { updateId: item.id, type: item.kind, bank: item.bank, target, position: cards.indexOf(item) + 1 });
+  };
+  async function saveExam(item: Announcement) {
+    if (!examMonth) return;
+    log("announcement_click", item, "primary");
+    if (!(await savePreference({ examMonth }))) return;
+    if (item.tip) writePracticeDismissal(userId, item.tip);
+    trackProductEvent("practice_exam_month_set", { monthsAway: Math.max(0, practice?.examChoices.indexOf(examMonth) ?? 0) });
+    setSavedMonth(examMonth);
+  }
   function dismiss(item: Announcement) {
-    const next = { ...dismissals, [item.id]: Date.now() };
-    writeJson(DISMISS_KEY(userId), next);
+    if (item.pinned) return;
     log("announcement_dismiss", item);
     setAuto(false);
-    setDismissals(next);
+    if (item.tip) {
+      // A tip snoozes its kind for a week ("Not now" on the exam question is stored and never asked again).
+      writePracticeDismissal(userId, item.tip === "milestone" ? item.id.slice("tip:".length) : item.tip);
+      if (item.tip === "exam_ask") { void savePreference({ examPrompt: "dismissed" }); trackProductEvent("practice_exam_prompt_dismissed", {}); }
+      setTip(null);
+    } else {
+      const next = { ...dismissals, [item.id]: Date.now() };
+      writeJson(DISMISS_KEY(userId), next);
+      setDismissals(next);
+    }
     // The last card going leaves the slot empty for this visit rather than swapping in another banner;
     // focus moves to the page heading rather than falling to <body>.
     if (slides.length === 1) {
@@ -223,7 +281,8 @@ export function DashboardAnnouncement({ userId, candidates, boards, annualCheck,
       <div ref={track} className="dashboard-announcements-track" onScroll={onScroll} onPointerDown={takeOver} onWheel={takeOver} onTouchStart={takeOver}>
         {slides.map((item, at) => {
           const tone = item.bank ? tones[item.bank] : undefined;
-          const icon = tone ? <CourseIcon tone={tone} /> : <span className="course-icon" aria-hidden="true">{item.kind === "annual" ? <CalendarCheck weight="bold" /> : <Sparkle weight="fill" />}</span>;
+          const icon = item.tip ? <span className="course-icon dashboard-announcement-face" aria-hidden="true"><HelperFace size={30} /></span>
+            : tone ? <CourseIcon tone={tone} /> : <span className="course-icon" aria-hidden="true">{item.kind === "annual" ? <CalendarCheck weight="bold" /> : <Sparkle weight="fill" />}</span>;
           const cta = item.cta;
           const offscreen = at !== index;
           return (
@@ -235,14 +294,22 @@ export function DashboardAnnouncement({ userId, candidates, boards, annualCheck,
                 <p className="dashboard-announcement-eyebrow">{item.eyebrow}</p>
                 <strong>{item.title}</strong>
                 {item.body ? <span>{item.body}</span> : null}
+                {item.progress ? <i className="dashboard-announcement-progress" aria-hidden="true"><b style={{ width: `${item.progress.total ? Math.max(item.progress.done ? 2 : 0, Math.round((100 * item.progress.done) / item.progress.total)) : 0}%` }} /></i> : null}
               </div>
               <div className="dashboard-announcement-actions">
-                {"action" in cta
+                {item.examChoices ? savedMonth ? <span className="dashboard-announcement-saved">Saved: {monthLabel(savedMonth)}</span> : (
+                  <span className="dashboard-announcement-exam">
+                    <select aria-label="Exam month" value={examMonth} onChange={(event) => setExamMonth(event.target.value)}>
+                      {item.examChoices.map((month) => <option key={month} value={month}>{monthLabel(month)}</option>)}
+                    </select>
+                    <button type="button" className="button primary" onClick={() => void saveExam(item)}>Save</button>
+                  </span>
+                ) : "action" in cta
                   ? <button type="button" className="button primary" onClick={(event) => { log("announcement_click", item, "primary"); window.dispatchEvent(new CustomEvent<PepperOpenDetail>(PEPPER_OPEN_EVENT, { detail: { question: null, opener: event.currentTarget } })); }}>{cta.label}</button>
                   : <Link transitionTypes={PAGE_NAVIGATION} className="button primary" href={cta.href} onClick={() => log("announcement_click", item, "primary")}>{cta.label} <ArrowRight weight="bold" aria-hidden="true" /></Link>}
                 {item.secondary ? <Link transitionTypes={PAGE_NAVIGATION} className="dashboard-announcement-secondary" href={item.secondary.href} onClick={() => log("announcement_click", item, "secondary")}>{item.secondary.label}</Link> : null}
               </div>
-              <button type="button" className="dashboard-announcement-dismiss" aria-label={`Dismiss: ${item.title}`} onClick={() => dismiss(item)}><X weight="bold" aria-hidden="true" /></button>
+              {item.pinned ? null : <button type="button" className="dashboard-announcement-dismiss" aria-label={item.tip === "exam_ask" ? "Not now" : `Dismiss: ${item.title}`} title={item.tip === "exam_ask" ? "Not now" : undefined} onClick={() => dismiss(item)}><X weight="bold" aria-hidden="true" /></button>}
             </div>
           );
         })}

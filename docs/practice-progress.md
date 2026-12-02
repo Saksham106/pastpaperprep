@@ -15,14 +15,14 @@ Until the migration is applied, the preferences read fails and everything degrad
 ## Rules (`src/lib/practice-progress.ts`)
 
 - A week counts at **5 questions** (`WEEK_TARGET`). Streak = counted weeks in a row ending last week, plus this week once it counts. No freeze.
-- Dashboard row: the bank and main topic of the last practised question, "N of M practised" for that topic, **Next question** → `/banks/<bank>?topic=<topic>&unseen=1` (the explorer's "Not practised yet" filter, fixed at page open so cards don't vanish on reveal).
-- One suggestion per visit, first that applies and isn't snoozed: streak at risk (Fri–Sun, streak ≥ 2) → exam question (practice looks like revision, never asked before) → coverage gap → fresh milestone (≤ 14 days) → exam countdown (≤ 16 weeks) → "hasn't seen you" (≥ 4 days) → fresh start after a broken streak. Dismissing snoozes that kind for 7 days (milestones for good). "Not now" on the exam question is stored and never asked again.
+- Dashboard: the "For you" strip opens on a pinned **Continue** slide (never dismissible): the bank and main topic of the last practised question, "N of M practised" with a bar, **Next question** → `/banks/<bank>?topic=<topic>&unseen=1` (the explorer's "Not practised yet" filter, fixed at page open so cards don't vanish on reveal) and a streak link to /progress. Then at most one Pepper tip slide, then the usual update cards: three dismissible slides at most. The strip goes round once and rests on Continue.
+- One tip per visit, the first that applies and isn't snoozed: streak at risk (Fri–Sun, streak ≥ 2) → exam question (practice looks like revision, never asked before) → coverage gap → fresh milestone (≤ 14 days) → exam countdown (≤ 16 weeks) → "hasn't seen you" (≥ 4 days) → fresh start after a broken streak. Dismissing snoozes that kind for 7 days (milestones for good). "Not now" on the exam question is stored and never asked again.
 - Topic counts use the explorer's main-topic rule (`isMainTopic`), so "12/120" matches the default topic filter.
 - Never: mastery, grades, "weak", leaderboards, modals, email or push.
 
 ## Where it shows
 
-- `/dashboard`: one "Continue" row (streamed; hidden until the student has practised).
+- `/dashboard`: the pinned Continue slide and one tip in the existing "For you" strip (streamed; a placeholder holds the strip's space; students who haven't practised see the strip as before).
 - `/progress`: stats, a year heat map, per-bank topic bars (four most recent banks), milestones, exam month, switches. Linked from the account sidebar, the dashboard settings menu and the row's streak link.
 - Bank page: practised / total beside each topic (signed in, once practised) and the "Not practised yet" study filter.
 

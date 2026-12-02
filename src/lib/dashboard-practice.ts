@@ -1,12 +1,12 @@
+import "server-only";
 import { HELPER_NAME } from "@/lib/helper/config";
 import { coverageGap, examMonthChoices, milestones, nextQuestionHref, practiceSuggestions, WEEK_TARGET } from "@/lib/practice-progress";
 import { bankProgress, loadPracticeSnapshot } from "@/lib/practice-progress-server";
+import type { PracticeStrip } from "@/lib/practice-slides";
 import { createClient } from "@/lib/supabase/server";
-import { PracticeContinueRow, type PracticeContinueRowProps } from "@/components/practice/PracticeContinueRow";
-import { PracticeTimeZone } from "@/components/practice/PracticeTimeZone";
 
-/** The row's data, or null for an account that hasn't practised yet. Any read failure is null too. */
-export async function dashboardPracticeProps(userId: string): Promise<PracticeContinueRowProps | null> {
+/** The strip's practice data, or null for an account that hasn't practised yet. Any read failure is null too. */
+export async function dashboardPractice(userId: string): Promise<PracticeStrip | null> {
   try {
     const supabase = await createClient();
     const snapshot = await loadPracticeSnapshot(supabase, userId);
@@ -32,7 +32,6 @@ export async function dashboardPracticeProps(userId: string): Promise<PracticeCo
     }) : [];
 
     return {
-      userId,
       bank: progress.bank,
       bankName: progress.name,
       tone: progress.tone,
@@ -47,13 +46,4 @@ export async function dashboardPracticeProps(userId: string): Promise<PracticeCo
   } catch {
     return null;
   }
-}
-
-/**
- * Streams into the dashboard after the page shell: nothing for an account that hasn't practised yet, otherwise the
- * one "continue" row. A read failure hides the row rather than breaking the dashboard.
- */
-export async function DashboardPractice({ userId }: { userId: string }) {
-  const props = await dashboardPracticeProps(userId);
-  return props ? <PracticeContinueRow {...props} /> : <PracticeTimeZone />;
 }

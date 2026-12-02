@@ -1,7 +1,5 @@
-import { Suspense } from "react";
 import { DashboardContent } from "@/components/DashboardContent";
-import { DashboardPractice } from "@/components/practice/DashboardPractice";
-import { PracticeRowSkeleton } from "@/components/practice/PracticeContinueRow";
+import { dashboardPractice } from "@/lib/dashboard-practice";
 import { hasAnyPractice } from "@/lib/practice-progress-server";
 import { hasBankAccess } from "@/lib/access";
 import { getAvailableBanks, type BankSlug } from "@/lib/banks";
@@ -27,7 +25,7 @@ export default async function DashboardPage() {
   let hasPractice = false;
 
   if (typeof userId === "string") {
-    // One row is enough to know whether the "continue" row will show, so its space can be held while it streams.
+    // One row is enough to know whether the strip opens on "Continue": only then does it wait for the practice read.
     const [result, practice] = await Promise.all([
       fetchAccessEntitlements(supabase as never, userId),
       hasAnyPractice(supabase, userId),
@@ -60,5 +58,5 @@ export default async function DashboardPage() {
     boards: allAccess ? [] : [...new Set(accessibleBanks.map(qualificationIdOfSlug))],
     annualCheck: !lifetime && entitlements.some((row) => row.source === "stripe" && grants(row)),
   } : undefined;
-  return <DashboardContent authenticated={typeof userId === "string"} accessibleBanks={accessibleBanks} availableBanks={banks} newBanks={newBankSlugs({ banks, now })} announcements={announcements} practice={typeof userId === "string" ? <Suspense fallback={hasPractice ? <PracticeRowSkeleton /> : null}><DashboardPractice userId={userId} /></Suspense> : undefined} />;
+  return <DashboardContent authenticated={typeof userId === "string"} accessibleBanks={accessibleBanks} availableBanks={banks} newBanks={newBankSlugs({ banks, now })} announcements={announcements} practice={typeof userId === "string" && hasPractice ? dashboardPractice(userId) : undefined} />;
 }

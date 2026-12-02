@@ -13,7 +13,7 @@ import {
   type PracticeRow, type PracticeSummary, type TopicProgress,
 } from "@/lib/practice-progress";
 
-/** Set by the browser (PracticeTimeZone) so weeks and days follow the student's clock; UTC until then. */
+/** Set by the browser (usePracticeTimeZone, on the dashboard strip and /progress) so weeks and days follow the student's clock; UTC until then. */
 export const TIME_ZONE_COOKIE = "ppp-tz";
 const PAGE = 1000;
 /** A bound on one read; the heaviest account had 425 attempts on 2026-12-01. */

@@ -1,9 +1,10 @@
 import { annualSavingPercent, priceForBankCount, PRICING_MODEL } from "@/lib/pricing-model";
 import type { BankSlug } from "@/lib/banks";
 import type { QualificationId } from "@/lib/qualifications";
+import type { SuggestionKind } from "@/lib/practice-progress";
 
 /** Browser-safe half of the dashboard "for you" cards: choosing, dismissing and the annual nudge. Never imports the changelog. */
-export type AnnouncementKind = "bank_add" | "bank_included" | "bank_free" | "new_papers" | "feature" | "annual";
+export type AnnouncementKind = "bank_add" | "bank_included" | "bank_free" | "new_papers" | "feature" | "annual" | "practice" | "tip";
 export type AnnouncementLink = { label: string; href: string };
 export type Announcement = {
   /** The update's anchor id ("2026-11-24-ib-business-management-hl-and-sl"), or "annual" for the plan nudge. */
@@ -20,6 +21,14 @@ export type Announcement = {
   date: string;
   board?: QualificationId;
   bank?: BankSlug;
+  /** The practice "Continue" slide: always first and never dismissible (src/lib/practice-slides.ts). */
+  pinned?: boolean;
+  /** Practised / total, drawn as a bar under the copy. */
+  progress?: { done: number; total: number };
+  /** A Pepper tip slide: which rule produced it (dismissals snooze that kind, like the old practice line). */
+  tip?: SuggestionKind;
+  /** The exam-month question: months to pick from, instead of a link. */
+  examChoices?: string[];
 };
 
 export const ANNOUNCEMENT_MAX_AGE_DAYS = 30;
