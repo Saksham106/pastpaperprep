@@ -59,19 +59,44 @@ describe('intent prefetch', () => {
     expect(screen.getByRole('link')).toHaveAttribute('data-prefetch', 'false');
     rerender(<IntentPrefetchLink href="/one">Paper</IntentPrefetchLink>);
     expect(screen.getByRole('link')).toHaveAttribute('data-prefetch', 'false');
-    fireEvent.touchStart(screen.getByRole('link'));
+    fireEvent.touchStart(screen.getByRole('link'), { touches: [{ clientX: 10, clientY: 10 }] });
+    fireEvent.touchEnd(screen.getByRole('link'));
     expect(screen.getByRole('link')).toHaveAttribute('data-prefetch', 'null');
   });
-  it.each(['pointerEnter', 'mouseEnter', 'focus', 'touchStart'] as const)('restores automatic prefetch on %s without cancelling the event', event => {
+  it.each(['mouseEnter', 'focus', 'touchEnd'] as const)('restores automatic prefetch on %s without cancelling the event', event => {
     const handler = vi.fn();
     const props = { [`on${event[0].toUpperCase()}${event.slice(1)}`]: handler };
     render(<IntentPrefetchLink href="/past-papers/one" {...props}>Paper</IntentPrefetchLink>);
     const link = screen.getByRole('link');
     expect(link).toHaveAttribute('data-prefetch', 'false');
+    // A tap is touchstart then touchend without travel; the handler under test still gets its event.
+    if (event === 'touchEnd') fireEvent.touchStart(link, { touches: [{ clientX: 10, clientY: 10 }] });
     expect(fireEvent[event](link)).toBe(true);
     expect(link).toHaveAttribute('data-prefetch', 'null');
     expect(handler).toHaveBeenCalledTimes(1);
     expect(handler.mock.calls[0][0].defaultPrevented).toBe(false);
+  });
+});
+
+describe('touch and data saver', () => {
+  it('does not prefetch when a finger swipes across the link while scrolling', () => {
+    render(<IntentPrefetchLink href="/past-papers/one">Paper</IntentPrefetchLink>);
+    const link = screen.getByRole('link');
+    fireEvent.pointerEnter(link, { pointerType: 'touch' });
+    fireEvent.touchStart(link, { touches: [{ clientX: 10, clientY: 300 }] });
+    fireEvent.touchMove(link, { touches: [{ clientX: 12, clientY: 180 }] });
+    fireEvent.touchEnd(link);
+    expect(link).toHaveAttribute('data-prefetch', 'false');
+  });
+  it('never speculates with data saver on, even for eager links', () => {
+    Object.defineProperty(navigator, 'connection', { configurable: true, value: { saveData: true } });
+    try {
+      render(<><IntentPrefetchLink href="/past-papers/one">Hover me</IntentPrefetchLink><IntentPrefetchLink eager href="/past-papers/two">Likely</IntentPrefetchLink></>);
+      const hover = screen.getByRole('link', { name: 'Hover me' });
+      fireEvent.mouseEnter(hover); fireEvent.focus(hover);
+      expect(hover).toHaveAttribute('data-prefetch', 'false');
+      expect(screen.getByRole('link', { name: 'Likely' })).toHaveAttribute('data-prefetch', 'false');
+    } finally { delete (navigator as { connection?: unknown }).connection; }
   });
 });
 

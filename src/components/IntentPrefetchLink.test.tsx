@@ -12,7 +12,7 @@ describe("IntentPrefetchLink prefetch decision", () => {
     render(<IntentPrefetchLink href="/past-papers/example">Paper</IntentPrefetchLink>);
     const link = screen.getByRole("link", { name: "Paper" });
     expect(link).toHaveAttribute("data-prefetch", "false");
-    fireEvent.pointerEnter(link);
+    fireEvent.mouseEnter(link);
     expect(link).toHaveAttribute("data-prefetch", "null");
   });
 
