@@ -33,13 +33,14 @@ describe("loadPracticeRows", () => {
 
 describe("loadPracticePreferences", () => {
   const prefs = (result: unknown) => ({ from: () => ({ select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve(result) }) }) }) }) as unknown as PreferencesReader;
-  it("marks preferences unavailable when the table can't be read, so nothing is asked", async () => {
-    expect(await loadPracticePreferences(prefs({ data: null, error: { code: "42P01" } }), "u1")).toMatchObject({ available: false, streaksOn: true, suggestionsOn: true });
+  it("hides streaks and tips when preferences can't be read, so a muted streak never comes back", async () => {
+    expect(await loadPracticePreferences(prefs({ data: null, error: { code: "57014" } }), "u1")).toEqual({ available: false, examMonth: null, examAnswered: false, streaksOn: false, suggestionsOn: false });
+    expect(await loadPracticePreferences(prefs(Promise.reject(new Error("offline"))), "u1")).toMatchObject({ available: false, streaksOn: false, suggestionsOn: false });
   });
   it("reads month-only exam dates and switches", async () => {
     expect(await loadPracticePreferences(prefs({ data: { exam_month: "2027-05-01", exam_prompt_answered_at: null, streaks_enabled: false, suggestions_enabled: true }, error: null }), "u1"))
       .toEqual({ available: true, examMonth: "2027-05", examAnswered: true, streaksOn: false, suggestionsOn: true });
-    expect(await loadPracticePreferences(prefs({ data: null, error: null }), "u1")).toMatchObject({ available: true, examAnswered: false });
+    expect(await loadPracticePreferences(prefs({ data: null, error: null }), "u1")).toMatchObject({ available: true, examAnswered: false, streaksOn: true, suggestionsOn: true });
   });
 });
 

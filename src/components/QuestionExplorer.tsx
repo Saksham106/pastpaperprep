@@ -417,6 +417,13 @@ access: ExplorerAccess;
   // "Not practised yet" lists what was unseen when the page opened (or the filter was switched on), so a question
   // doesn't vanish from the list the moment its answer is revealed.
   const [seenAtLoad, setSeenAtLoad] = useState(new Set(studyState.attemptedIds));
+  // The practised list failed to load (or the server couldn't read it): counts and "Not practised yet" wait for a retry.
+  const [studyFailed, setStudyFailed] = useState(false);
+  const [studyAttempt, setStudyAttempt] = useState(0);
+  // Reveals saved on this page, so a member-state response that started earlier can't undo them.
+  const revealedRef = useRef(new Set<string>());
+  // Pages without a member read (tests, local previews) take the study state they were given.
+  const studyKnown = !bootstrapUrl || (studyStateLoaded && !studyFailed);
   const [studyError, setStudyError] = useState("");
   const [shareStatus, setShareStatus] = useState("");
   const [sharedIds, setSharedIds] = useState<string[] | null>(null);
@@ -514,9 +521,10 @@ access: ExplorerAccess;
   }), [catalogQuestions, routeScopedQuestions, topicSourceQuestions, bank, effectiveCourseRoute, routeChapters]);
   // "12/120" beside each topic once a signed-in student has practised here: counted like the default topic filter.
   const topicCounts = useMemo(() => {
-    if (!resolvedAccess.authenticated || !attemptedIds.size || !indexLoaded) return undefined;
+    // Only from complete reads: a failed index leaves a partial list, a failed practised list an empty one.
+    if (!resolvedAccess.authenticated || !studyKnown || !attemptedIds.size || !indexLoaded || indexError) return undefined;
     return Object.fromEntries(topicProgress(routeScopedQuestions, options.topics, attemptedIds).map((row) => [row.topic, row]));
-  }, [resolvedAccess.authenticated, attemptedIds, indexLoaded, routeScopedQuestions, options.topics]);
+  }, [resolvedAccess.authenticated, studyKnown, attemptedIds, indexLoaded, indexError, routeScopedQuestions, options.topics]);
 
   const searchSelected = useMemo(() => ({ topics: filters.topics ?? [], subtopics: filters.subtopics ?? [], years: filters.years ?? [] }), [filters.topics, filters.subtopics, filters.years]);
 
@@ -540,8 +548,10 @@ access: ExplorerAccess;
       : filterQuestions(routeQuestions, { ...listFilters, mainTopicOnly: !partial, search: listSearch, sort });
     const accessible = effectiveFreeOnly ? matched.filter((question) => isPreviewQuestion(question.bankSlug, question.id)) : matched;
     const studied = savedOnly ? accessible.filter((question) => savedIds.has(question.id)) : accessible;
+    // Until the practised list has loaded, "Not practised yet" lists nothing rather than treating every row as new.
+    if (unseenOnly && !studyKnown) return { matched, shown: [] };
     return { matched, shown: unseenOnly ? studied.filter((question) => !seenAtLoad.has(question.id)) : studied };
-  }, [bankSlug, catalogQuestions, listFilters, indexLoaded, partialTopics, listSearch, searchResult, sort, effectiveFreeOnly, savedOnly, savedIds, unseenOnly, seenAtLoad]);
+  }, [bankSlug, catalogQuestions, listFilters, indexLoaded, partialTopics, listSearch, searchResult, sort, effectiveFreeOnly, savedOnly, savedIds, unseenOnly, seenAtLoad, studyKnown]);
   const { matched: matching, shown: filtered } = useMemo(() => listFor(effectiveCourseRoute), [listFor, effectiveCourseRoute]);
   const savedWorksheetView = Boolean(worksheetId) && !addingQuestions;
   // A chapter no question is mainly about (Accountancy's "Use of Spreadsheet in Business Applications" is only ever a
@@ -852,8 +862,11 @@ access: ExplorerAccess;
         for (const [questionId, saved] of savedEditsRef.current) if (saved) snapshot.add(questionId); else snapshot.delete(questionId);
         setSavedIds(snapshot);
         setStudyStateLoaded(true);
-        setAttemptedIds(new Set(payload.studyState.attemptedIds));
-        setSeenAtLoad(new Set(payload.studyState.attemptedIds));
+        const practised = new Set(payload.studyState.attemptedIds);
+        setSeenAtLoad(new Set([...practised].filter((id) => !revealedRef.current.has(id))));
+        for (const questionId of revealedRef.current) practised.add(questionId);
+        setAttemptedIds(practised);
+        setStudyFailed(Boolean(payload.studyStateUnavailable));
         if (payload.studyStateUnavailable) {
           setStudyError("Saved and attempted question state could not load. Your bank access is unaffected.");
         }
@@ -861,6 +874,7 @@ access: ExplorerAccess;
       })
       .catch(() => {
         if (cancelled || !scopeIsCurrent()) return;
+        setStudyFailed(true);
         setIdentityResolved(true);
         setResolvedAccess({ authenticated: false, bankAccess: false, canExportPdf: false });
         setResolvedExportMarker(undefined);
@@ -870,7 +884,8 @@ access: ExplorerAccess;
         if (!cancelled && scopeIsCurrent()) setBootstrapPending(false);
       });
     return () => { cancelled = true; };
-  }, [bank, bootstrapUrl, scopeIsCurrent]);
+  // studyAttempt re-runs the member read when the student retries a failed practised list.
+  }, [bank, bootstrapUrl, scopeIsCurrent, studyAttempt]);
 
   useEffect(() => {
     if (!bank || !indexUrl) return;
@@ -1491,6 +1506,7 @@ access: ExplorerAccess;
     try {
       await updateStudyState(questionId, "attempt");
       if (!scopeIsCurrent()) return;
+      revealedRef.current.add(questionId);
       setAttemptedIds((current) => new Set(current).add(questionId));
     } catch {
       setStudyError("Your answer opened, but progress could not be saved.");
@@ -1667,6 +1683,9 @@ access: ExplorerAccess;
       {indexError && <div className="access-notice" role="alert"><span>{indexError}</span><button className="text-button" type="button" onClick={() => { setIndexError(""); setIndexAttempt((attempt) => attempt + 1); }}>Retry question index</button></div>}
       {assetError && <div className="access-notice" role="alert"><span>{assetError}</span><button className="text-button" type="button" onClick={retryQuestionAssets}>Retry images</button></div>}
       {studyError && <div className="access-notice" role="alert">{studyError}</div>}
+      {unseenOnly && !studyKnown && (studyFailed
+        ? <div className="access-notice" role="alert"><span>We couldn&apos;t load what you&apos;ve practised, so &ldquo;Not practised yet&rdquo; can&apos;t filter yet.</span><button className="text-button" type="button" onClick={() => { setStudyFailed(false); setStudyError(""); setStudyAttempt((attempt) => attempt + 1); }}>Retry</button></div>
+        : <p className="sr-only" role="status">Loading what you&apos;ve practised</p>)}
       {!resolvedAccess.bankAccess && <div className={`free-value-strip${nudgesActive && yearFacts ? " is-upgrade" : ""}`}><p>{nudgesActive && yearFacts ? (effectiveFreeOnly ? <><strong>You’re practising {yearFacts.freeLabel} papers.</strong> <span>The {yearFacts.newerPaidLabel} papers, including {yearFacts.latestYear}, need a plan.</span></> : <strong>Locked questions include the {yearFacts.newerPaidLabel} papers.</strong>) : <><strong>{sharedSetView ? "Free questions in this set are open." : effectiveFreeOnly ? "Free exam years are open." : "You’re browsing the full bank."}</strong> <span>{sharedSetView ? "Questions outside your plan stay locked; signing in unlocks every free question in the set." : effectiveFreeOnly ? "Practise now, or clear the Free questions only filter to preview the rest." : "Locked questions show what a paid bank plan unlocks."}</span></>}</p>{nudgesActive ? <IntentPrefetchLink ref={topNoteViewRef} className="free-value-link" href={upgradeLink("top_note")} onClick={() => trackUpgrade("click", nudgeBank, "top_note")}>Unlock from {UPGRADE_PRICE_LABEL}<span aria-hidden="true"> →</span></IntentPrefetchLink> : <IntentPrefetchLink className="free-value-link" href={plansHref}>{PLANS_LABEL}<span aria-hidden="true"> →</span></IntentPrefetchLink>}</div>}
 
       <div className="explorer-layout">

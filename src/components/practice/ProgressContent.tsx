@@ -13,6 +13,8 @@ export type ProgressContentProps = {
   detailed: BankProgress[];
   /** Older banks, count only. */
   others: PracticeSummary["banks"];
+  /** Banks in the student's plan; topic links into any other bank open its free questions. */
+  includedBanks?: readonly string[];
 };
 
 const shortDate = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
@@ -55,7 +57,7 @@ function HeatMap({ summary }: { summary: PracticeSummary }) {
   );
 }
 
-function BankSection({ progress, open }: { progress: BankProgress; open: boolean }) {
+function BankSection({ progress, open, free }: { progress: BankProgress; open: boolean; free: boolean }) {
   return (
     <details className={styles.bank} data-subject-tone={progress.tone} open={open}>
       <summary>
@@ -65,7 +67,7 @@ function BankSection({ progress, open }: { progress: BankProgress; open: boolean
       <ul className={styles.topics}>
         {progress.topics.map((row) => (
           <li key={row.topic}>
-            <Link href={nextQuestionHref(progress.bank, row.topic)}>{row.topic}</Link>
+            <Link href={nextQuestionHref(progress.bank, row.topic, { free })}>{row.topic}</Link>
             <span className={styles.topicBar} aria-hidden="true"><i style={{ width: `${pct(row.done, row.total)}%` }} /></span>
             <span className={row.done === 0 ? styles.none : styles.count}>{row.done === 0 ? "none yet" : `${row.done} / ${row.total}`}</span>
           </li>
@@ -77,7 +79,7 @@ function BankSection({ progress, open }: { progress: BankProgress; open: boolean
 }
 
 /** /progress for a student who has practised: stats, a year heat map, banks with topic bars, milestones, switches. */
-export function ProgressContent({ summary, preferences, detailed, others: olderBanks }: ProgressContentProps) {
+export function ProgressContent({ summary, preferences, detailed, others: olderBanks, includedBanks }: ProgressContentProps) {
   const others = olderBanks.map((bank) => ({ ...bank, info: getBank(bank.bank) })).filter((bank) => bank.info);
   const mostTopics = [...detailed].sort((a, b) => b.topics.filter((row) => row.done > 0).length / Math.max(1, b.topics.length) - a.topics.filter((row) => row.done > 0).length / Math.max(1, a.topics.length))[0];
   const list = milestones(summary, mostTopics ? { bankName: mostTopics.name, done: mostTopics.topics.filter((row) => row.done > 0).length, total: mostTopics.topics.length } : null)
@@ -102,7 +104,7 @@ export function ProgressContent({ summary, preferences, detailed, others: olderB
 
       <section className={styles.section} aria-labelledby="progress-banks">
         <header><h2 id="progress-banks">Your banks</h2></header>
-        {detailed.map((progress, index) => <BankSection key={progress.bank} progress={progress} open={index === 0} />)}
+        {detailed.map((progress, index) => <BankSection key={progress.bank} progress={progress} open={index === 0} free={Boolean(includedBanks && !includedBanks.includes(progress.bank))} />)}
         {others.map((bank) => (
           <Link key={bank.bank} className={styles.bankLink} data-subject-tone={courseToneForBank(bank.info!)} href={`/banks/${bank.bank}`}>
             <strong>{bank.info!.shortName}</strong><span>{bank.count} practised</span>

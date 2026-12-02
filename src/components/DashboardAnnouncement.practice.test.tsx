@@ -15,7 +15,7 @@ const papersCard: Announcement = { id: "2026-11-22-papers", kind: "new_papers", 
 const featureCard: Announcement = { id: "2026-11-25-ask-pepper", kind: "feature", eyebrow: "New", title: "Ask Pepper", tier: 3, date: "2026-11-25", cta: { label: "Ask Pepper", action: "pepper" } };
 
 const practice = (overrides: Partial<PracticeStrip> = {}): PracticeStrip => ({
-  bank: "ib-hl", bankName: "IB Math AA HL", tone: "math", topic: "Calculus", done: 46, total: 225,
+  bank: "ib-hl", bankName: "IB Math AA HL", tone: "math", topic: "Calculus", done: 46, total: 225, free: false, unseenLeft: true,
   href: "/banks/ib-hl?topic=Calculus&unseen=1",
   streak: { weeks: 4, thisWeek: 0, target: 5 },
   suggestions: [
@@ -46,7 +46,7 @@ describe("DashboardAnnouncement with practice", () => {
     const first = slide(1);
     expect(first).toHaveTextContent("Continue · IB Math AA HL");
     expect(first).toHaveTextContent("Calculus");
-    expect(first).toHaveTextContent("46 of 225 practised");
+    expect(first).toHaveTextContent("46 of 225 questions practised");
     expect(within(first).getByRole("link", { name: /Next question/ })).toHaveAttribute("href", "/banks/ib-hl?topic=Calculus&unseen=1");
     expect(within(first).getByRole("link", { name: "4-week streak" })).toHaveAttribute("href", "/progress");
     expect(within(first).queryByRole("button", { name: /Dismiss/ })).not.toBeInTheDocument();
@@ -110,6 +110,25 @@ describe("DashboardAnnouncement with practice", () => {
     expect(track.mock.calls.filter(([name]) => name === "announcement_view")).toHaveLength(0);
     fireEvent.click(screen.getByRole("button", { name: "Show update 3 of 3" }));
     await waitFor(() => expect(track).toHaveBeenCalledWith("announcement_view", { updateId: bankCard.id, type: "bank_add", bank: "ib-business-management-hl", position: 1 }));
+  });
+
+  it("says so when the exam month can't be saved, and lets the student try again", async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce({ ok: false, status: 503 }).mockResolvedValueOnce({ ok: true });
+    vi.stubGlobal("fetch", fetchMock);
+    const ask = { kind: "exam_ask" as const, id: "exam_ask", text: "Revising for exams? When are they?" };
+    render(<DashboardAnnouncement userId="u1" candidates={[]} boards={[]} annualCheck={false} practice={practice({ suggestions: [ask] })} />);
+    await screen.findByRole("complementary", { name: "For you" });
+    fireEvent.click(within(goTo(2)).getByRole("button", { name: "Save" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Couldn't save. Try again.");
+    fireEvent.click(within(slide(2)).getByRole("button", { name: "Try again" }));
+    expect(await screen.findByText("Saved: May 2027")).toBeInTheDocument();
+  });
+
+  it("offers a review, with free counts, when everything the student can open is practised", async () => {
+    render(<DashboardAnnouncement userId="u1" candidates={[]} boards={[]} annualCheck={false} practice={practice({ free: true, unseenLeft: false, done: 26, total: 26, href: "/banks/ib-hl?topic=Calculus&free=1" })} />);
+    await screen.findByRole("complementary", { name: "For you" });
+    expect(slide(1)).toHaveTextContent("All 26 free questions practised");
+    expect(within(slide(1)).getByRole("link", { name: /Review/ })).toHaveAttribute("href", "/banks/ib-hl?topic=Calculus&free=1");
   });
 
   it("asks the exam month in a tip slide: Save stores the month, Not now never asks again", async () => {

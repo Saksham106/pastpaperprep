@@ -14,7 +14,11 @@ export type PracticeStrip = {
   topic: string | null;
   done: number;
   total: number;
-  /** The topic's next unseen question (`unseen=1`). */
+  /** The bank isn't in their plan: counts and the link cover its free questions only. */
+  free: boolean;
+  /** False when everything they can open there is practised: the button reviews the topic instead. */
+  unseenLeft: boolean;
+  /** The topic's next unseen question (`unseen=1`), or the topic itself to review. */
   href: string;
   /** Null when streaks are turned off. */
   streak: { weeks: number; thisWeek: number; target: number } | null;
@@ -38,9 +42,13 @@ export function continueSlide(practice: PracticeStrip, today = new Date()): Anno
     pinned: true,
     eyebrow: `Continue · ${practice.bankName}`,
     title: practice.topic ?? practice.bankName,
-    body: practice.total > 0 ? `${practice.done} of ${practice.total} practised` : undefined,
+    body: practice.total > 0
+      ? practice.unseenLeft
+        ? `${practice.done} of ${practice.total}${practice.free ? " free" : ""} questions practised`
+        : `All ${practice.total}${practice.free ? " free" : ""} questions practised`
+      : undefined,
     progress: practice.total > 0 ? { done: practice.done, total: practice.total } : undefined,
-    cta: { label: "Next question", href: practice.href },
+    cta: { label: practice.unseenLeft ? "Next question" : "Review", href: practice.href },
     secondary: { label: streakLabel(practice.streak), href: "/progress" },
     tier: -2,
     date: today.toISOString().slice(0, 10),

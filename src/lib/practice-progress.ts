@@ -2,6 +2,7 @@ import { isMainTopic, STATUS_TOPIC } from "@/lib/question-filter";
 import { getTopicOptions } from "@/lib/taxonomy-router";
 import { getMathsPickerTopics, isCleanMathsBank } from "@/lib/maths-picker";
 import type { UnifiedQuestion } from "@/lib/questions";
+import { matchesCourseRoute, routeConfigFor, type CourseRouteSelection } from "@/lib/course-route";
 
 /**
  * Practice progress from plain rules over `attempts` (a revealed answer = "practised", never "correct").
@@ -36,7 +37,7 @@ export type PracticeSummary = {
   daysSinceLast: number | null;
   last: { bank: string; questionId: string; day: string } | null;
   /** Banks by most recent practice. */
-  banks: { bank: string; count: number; lastDay: string; questionIds: string[] }[];
+  banks: { bank: string; count: number; lastDay: string; lastAt: number; questionIds: string[] }[];
   /** Local day each count milestone was reached. */
   reachedTotals: Record<number, string>;
   /** Week start when each streak length was first reached. */
@@ -81,7 +82,7 @@ export function summarizePractice(rows: readonly PracticeRow[], { now = new Date
 
   const perDay: Record<string, number> = {};
   const perWeek = new Map<string, number>();
-  const banks = new Map<string, { bank: string; count: number; lastDay: string; questionIds: string[] }>();
+  const banks = new Map<string, { bank: string; count: number; lastDay: string; lastAt: number; questionIds: string[] }>();
   const reachedTotals: Record<number, string> = {};
   let total = 0;
   let last: PracticeSummary["last"] = null;
@@ -92,9 +93,10 @@ export function summarizePractice(rows: readonly PracticeRow[], { now = new Date
     if (day >= firstWeek) perDay[day] = (perDay[day] ?? 0) + 1;
     const week = weekStart(day);
     perWeek.set(week, (perWeek.get(week) ?? 0) + 1);
-    const entry = banks.get(row.bank) ?? { bank: row.bank, count: 0, lastDay: day, questionIds: [] };
+    const entry = banks.get(row.bank) ?? { bank: row.bank, count: 0, lastDay: day, lastAt: 0, questionIds: [] };
     entry.count += 1;
     entry.lastDay = day;
+    entry.lastAt = row.at.getTime();
     entry.questionIds.push(row.questionId);
     banks.set(row.bank, entry);
     if (total === 100 || total === 500) reachedTotals[total] = day;
@@ -142,7 +144,8 @@ export function summarizePractice(rows: readonly PracticeRow[], { now = new Date
     weekday: weekdayOf(today),
     daysSinceLast: last ? daysBetween(last.day, today) : null,
     last,
-    banks: [...banks.values()].sort((a, b) => b.lastDay.localeCompare(a.lastDay) || b.count - a.count),
+    // By the exact time of each bank's latest reveal, so the bank practised last always leads.
+    banks: [...banks.values()].sort((a, b) => b.lastAt - a.lastAt),
     reachedTotals,
     reachedStreaks,
   };
@@ -287,7 +290,8 @@ export function practiceSuggestions(context: SuggestionContext): Suggestion[] {
   if (!summary.total) return out;
   // Friday to Sunday, a streak of two or more that this week hasn't kept yet.
   if (streaksOn && summary.weekday >= 4 && summary.thisWeek < WEEK_TARGET && summary.streak >= 2) {
-    out.push({ kind: "streak_risk", id: "streak_risk", text: `Your ${summary.streak}-week streak ends Sunday. One topic is all it takes.` });
+    const left = WEEK_TARGET - summary.thisWeek;
+    out.push({ kind: "streak_risk", id: "streak_risk", text: `Your ${summary.streak}-week streak ends Sunday. ${left} more question${left === 1 ? "" : "s"} keeps it.` });
   }
   if (context.examPrompt === "ask" && !context.examMonth && looksLikeRevision(summary)) {
     out.push({ kind: "exam_ask", id: "exam_ask", text: "Revising for exams? When are they?" });
@@ -342,10 +346,57 @@ export function isPaperMarked(stored: unknown): boolean {
   return values.filter((value) => typeof value === "number").length >= Math.ceil(values.length * 0.9);
 }
 
-/** The explorer link that opens a topic at its next unseen question. */
-export function nextQuestionHref(bank: string, topic: string | null): string {
+/**
+ * The explorer link for a topic: at its next unseen question, on the student's route, free questions only when the
+ * bank isn't included in their plan. `review` drops the unseen filter (every question there is practised).
+ */
+export function nextQuestionHref(bank: string, topic: string | null, options: { route?: CourseRouteSelection | null; free?: boolean; review?: boolean } = {}): string {
   const params = new URLSearchParams();
   if (topic) params.set("topic", topic);
-  params.set("unseen", "1");
+  if (options.route) params.set("route", options.route);
+  if (options.free) params.set("free", "1");
+  if (!options.review) params.set("unseen", "1");
   return `/banks/${bank}?${params.toString()}`;
+}
+
+type PoolQuestion = TopicQuestion & Pick<UnifiedQuestion, "syllabusRoute">;
+export type ContinueTarget = {
+  topic: string | null;
+  /** The route the link and counts use (Core/Extended, an A Level paper, a CBSE tab); null when the bank has none. */
+  route: CourseRouteSelection | null;
+  done: number;
+  total: number;
+  /** False when every playable question in the bank's route is practised: the link becomes "Review". */
+  unseenLeft: boolean;
+  /** Progress over the playable pool (the coverage tip uses this, so it never points at an empty list). */
+  progress: TopicProgress[];
+};
+
+/** The route of the last practised question; a shared question ("both") falls back to the bank's default. */
+function continueRoute(bank: string, last: PoolQuestion | undefined): CourseRouteSelection | null {
+  const config = routeConfigFor(bank);
+  if (!config) return null;
+  const own = last?.syllabusRoute;
+  if (own && own !== "both" && config.options.some((option) => option.id === own)) return own;
+  return config.defaultSelection ?? (config.showAll ? "all" : config.options[0]?.id ?? null);
+}
+
+/**
+ * Where "Continue" goes: the main topic of the last reveal, counted over the questions this student can actually
+ * open (free questions on a bank outside their plan) on that question's route. When that topic has nothing unseen
+ * left, the next topic in syllabus order that does; when none do, the last topic again, as a review.
+ */
+export function continueTarget(bank: string, questions: readonly PoolQuestion[], topics: readonly string[], practisedIds: readonly string[], canOpen: (id: string) => boolean): ContinueTarget {
+  const byId = new Map(questions.map((question) => [question.id, question]));
+  const lastId = practisedIds.findLast((id) => byId.has(id));
+  const last = lastId ? byId.get(lastId) : undefined;
+  const route = continueRoute(bank, last);
+  const pool = questions.filter((question) => canOpen(question.id) && (!route || matchesCourseRoute(question.syllabusRoute, route)));
+  const progress = topicProgress(pool, topics, new Set(practisedIds));
+  const lastTopic = mainTopicOf(last, topics);
+  const start = Math.max(0, progress.findIndex((row) => row.topic === lastTopic));
+  const ordered = [...progress.slice(start), ...progress.slice(0, start)];
+  const open = ordered.find((row) => row.done < row.total);
+  const target = open ?? ordered[0];
+  return { topic: target?.topic ?? null, route, done: target?.done ?? 0, total: target?.total ?? 0, unseenLeft: Boolean(open), progress };
 }

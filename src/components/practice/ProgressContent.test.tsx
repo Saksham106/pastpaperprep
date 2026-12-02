@@ -46,6 +46,11 @@ describe("ProgressContent", () => {
     expect(screen.queryByRole("button", { name: "Add" })).not.toBeInTheDocument();
   });
 
+  it("opens free questions from topic links in a bank outside the student's plan", () => {
+    render(<ProgressContent summary={summary} preferences={prefs()} detailed={[aa]} others={[]} includedBanks={["ib-sl"]} />);
+    expect(screen.getByRole("link", { name: "Calculus" })).toHaveAttribute("href", "/banks/ib-hl?topic=Calculus&free=1&unseen=1");
+  });
+
   it("never claims mastery or grades", () => {
     const { container } = render(<ProgressContent summary={summary} preferences={prefs()} detailed={[aa]} others={[]} />);
     expect(container.textContent).not.toMatch(/master|grade|weak/i);

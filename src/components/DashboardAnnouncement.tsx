@@ -92,6 +92,7 @@ export function DashboardAnnouncement({ userId, candidates, boards, annualCheck,
   // The first tip renders straight away; once this device's snoozes are read, a snoozed one gives way to the next.
   const [tip, setTip] = useState<Suggestion | null>(practice?.suggestions[0] ?? null);
   const [savedMonth, setSavedMonth] = useState<string | null>(null);
+  const [examSaveFailed, setExamSaveFailed] = useState(false);
   const [examMonth, setExamMonth] = useState(() => practice?.examChoices.slice(1).find((month) => month.endsWith("-05")) ?? practice?.examChoices[0] ?? "");
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reads this device's tip snoozes once after hydration
@@ -233,7 +234,8 @@ export function DashboardAnnouncement({ userId, candidates, boards, annualCheck,
   async function saveExam(item: Announcement) {
     if (!examMonth) return;
     log("announcement_click", item, "primary");
-    if (!(await savePreference({ examMonth }))) return;
+    setExamSaveFailed(false);
+    if (!(await savePreference({ examMonth }))) { setExamSaveFailed(true); return; }
     if (item.tip) writePracticeDismissal(userId, item.tip);
     trackProductEvent("practice_exam_month_set", { monthsAway: Math.max(0, practice?.examChoices.indexOf(examMonth) ?? 0) });
     setSavedMonth(examMonth);
@@ -302,7 +304,8 @@ export function DashboardAnnouncement({ userId, candidates, boards, annualCheck,
                     <select aria-label="Exam month" value={examMonth} onChange={(event) => setExamMonth(event.target.value)}>
                       {item.examChoices.map((month) => <option key={month} value={month}>{monthLabel(month)}</option>)}
                     </select>
-                    <button type="button" className="button primary" onClick={() => void saveExam(item)}>Save</button>
+                    <button type="button" className="button primary" onClick={() => void saveExam(item)}>{examSaveFailed ? "Try again" : "Save"}</button>
+                    {examSaveFailed ? <span className="dashboard-announcement-error" role="alert">Couldn&apos;t save. Try again.</span> : null}
                   </span>
                 ) : "action" in cta
                   ? <button type="button" className="button primary" onClick={(event) => { log("announcement_click", item, "primary"); window.dispatchEvent(new CustomEvent<PepperOpenDetail>(PEPPER_OPEN_EVENT, { detail: { question: null, opener: event.currentTarget } })); }}>{cta.label}</button>

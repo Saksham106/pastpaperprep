@@ -8,9 +8,10 @@ import { PUBLIC_BANK_INDEX_FILES } from "@/lib/bank-index-manifest";
 import { publicMetadataToQuestion, type PublicBankIndex } from "@/lib/question-index";
 import type { UnifiedQuestion } from "@/lib/questions";
 import { currentQuestionId } from "@/lib/question-id-aliases";
+import { isPreviewQuestion } from "@/lib/access";
 import {
-  mainTopicOf, progressTopics, summarizePractice, topicProgress, validTimeZone,
-  type PracticeRow, type PracticeSummary, type TopicProgress,
+  continueTarget, mainTopicOf, progressTopics, summarizePractice, topicProgress, validTimeZone,
+  type ContinueTarget, type PracticeRow, type PracticeSummary, type TopicProgress,
 } from "@/lib/practice-progress";
 
 /** Set by the browser (usePracticeTimeZone, on the dashboard strip and /progress) so weeks and days follow the student's clock; UTC until then. */
@@ -30,7 +31,7 @@ export type PreferencesReader = {
 type PreferenceRow = { exam_month: string | null; exam_prompt_answered_at: string | null; streaks_enabled: boolean; suggestions_enabled: boolean };
 
 export type PracticePreferences = {
-  /** False when the table can't be read (not migrated yet, or a read error): nothing is asked or stored. */
+  /** False when the preferences can't be read: nothing is asked or stored, and streaks and tips stay hidden. */
   available: boolean;
   examMonth: string | null;
   examAnswered: boolean;
@@ -74,12 +75,13 @@ export async function loadPracticeRows(supabase: PracticeReader, userId: string)
 }
 
 export async function loadPracticePreferences(supabase: PreferencesReader, userId: string): Promise<PracticePreferences> {
-  const fallback: PracticePreferences = { available: false, examMonth: null, examAnswered: false, streaksOn: true, suggestionsOn: true };
+  // Unknown preferences never bring back a streak or tip the student may have turned off.
+  const fallback: PracticePreferences = { available: false, examMonth: null, examAnswered: false, streaksOn: false, suggestionsOn: false };
   try {
     const { data, error } = await supabase.from("practice_preferences")
       .select("exam_month, exam_prompt_answered_at, streaks_enabled, suggestions_enabled").eq("user_id", userId).maybeSingle();
     if (error) return fallback;
-    if (!data) return { ...fallback, available: true };
+    if (!data) return { available: true, examMonth: null, examAnswered: false, streaksOn: true, suggestionsOn: true };
     return {
       available: true,
       examMonth: data.exam_month ? data.exam_month.slice(0, 7) : null,
@@ -161,4 +163,28 @@ export async function loadPracticeSnapshot(supabase: unknown, userId: string): P
   ]);
   if (!rows) return null;
   return { summary: summarizePractice(rows, { timeZone }), preferences };
+}
+
+export type BankContinue = { bank: BankSlug; name: string; tone: CourseTone; free: boolean; target: ContinueTarget };
+
+/**
+ * "Continue" for one bank, counted over what this student can open: every question when the bank is in their plan,
+ * otherwise its free questions. Null if the bank can't be read.
+ */
+export async function bankContinue(bankSlug: string, practisedIds: readonly string[], included: boolean): Promise<BankContinue | null> {
+  const bank = getBank(bankSlug);
+  if (!bank) return null;
+  try {
+    const questions = await loadIndexQuestions(bank.slug);
+    const canOpen = included ? () => true : (id: string) => isPreviewQuestion(bank.slug, id);
+    return {
+      bank: bank.slug,
+      name: bank.shortName,
+      tone: courseToneForBank(bank),
+      free: !included,
+      target: continueTarget(bank.slug, questions, progressTopics(questions), practisedIds, canOpen),
+    };
+  } catch {
+    return null;
+  }
 }

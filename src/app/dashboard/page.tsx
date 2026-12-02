@@ -58,5 +58,5 @@ export default async function DashboardPage() {
     boards: allAccess ? [] : [...new Set(accessibleBanks.map(qualificationIdOfSlug))],
     annualCheck: !lifetime && entitlements.some((row) => row.source === "stripe" && grants(row)),
   } : undefined;
-  return <DashboardContent authenticated={typeof userId === "string"} accessibleBanks={accessibleBanks} availableBanks={banks} newBanks={newBankSlugs({ banks, now })} announcements={announcements} practice={typeof userId === "string" && hasPractice ? dashboardPractice(userId) : undefined} />;
+  return <DashboardContent authenticated={typeof userId === "string"} accessibleBanks={accessibleBanks} availableBanks={banks} newBanks={newBankSlugs({ banks, now })} announcements={announcements} practice={typeof userId === "string" && hasPractice ? dashboardPractice(userId, accessibleBanks) : undefined} />;
 }

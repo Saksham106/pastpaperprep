@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  coverageGap, examMonthChoices, isPaperMarked, localDay, looksLikeRevision, milestones, nextQuestionHref, pickSuggestion,
+  continueTarget, coverageGap, examMonthChoices, isPaperMarked, localDay, looksLikeRevision, milestones, nextQuestionHref, pickSuggestion,
   practiceSuggestions, summarizePractice, topicProgress, validTimeZone, weeksToExams, WEEK_TARGET, type PracticeRow,
   type SuggestionContext,
 } from "@/lib/practice-progress";
@@ -63,6 +63,15 @@ describe("summarizePractice", () => {
     expect(summary.daysSinceLast).toBe(5);
   });
 
+  it("leads with the bank revealed last, even when an earlier bank had more reveals that day", () => {
+    const summary = summarizePractice([
+      ...Array.from({ length: 3 }, (_, i) => ({ bank: "ib-hl", questionId: `m${i}`, at: at(`2026-11-30T09:0${i}:00Z`) })),
+      { bank: "igcse", questionId: "n1", at: at("2026-11-30T15:00:00Z") },
+    ], { now: NOW });
+    expect(summary.banks.map((bank) => bank.bank)).toEqual(["igcse", "ib-hl"]);
+    expect(summary.last?.bank).toBe("igcse");
+  });
+
   it("records the day 100 questions was reached", () => {
     const summary = summarizePractice([...rows("2026-10-01", 60), ...rows("2026-10-05", 60)], { now: NOW });
     expect(summary.reachedTotals[100]).toBe("2026-10-05");
@@ -108,7 +117,7 @@ describe("suggestions", () => {
   it("warns about a streak only from Friday, before this week counts", () => {
     expect(practiceSuggestions(context({}, streakRows, NOW))[0]?.kind).not.toBe("streak_risk");
     const risk = practiceSuggestions(context({}, streakRows, friday))[0];
-    expect(risk).toMatchObject({ kind: "streak_risk", text: "Your 4-week streak ends Sunday. One topic is all it takes." });
+    expect(risk).toMatchObject({ kind: "streak_risk", text: "Your 4-week streak ends Sunday. 5 more questions keeps it." });
     expect(practiceSuggestions(context({ streaksOn: false }, streakRows, friday)).some((item) => item.kind === "streak_risk")).toBe(false);
   });
 
@@ -152,6 +161,35 @@ describe("suggestions", () => {
   });
 });
 
+const pq = (id: string, primaryTopic: string, syllabusRoute: "" | "core" | "extended" | "both" = "") => ({ id, bankSlug: "igcse" as const, primaryTopic, secondaryTopics: [], subtopics: [], syllabusRoute });
+
+describe("continueTarget", () => {
+  const topics = ["Algebra", "Calculus", "Statistics"];
+  const bank = [pq("a1", "Algebra"), pq("a2", "Algebra"), pq("c1", "Calculus"), pq("c2", "Calculus"), pq("c3", "Calculus"), pq("s1", "Statistics")];
+  const all = () => true;
+
+  it("continues the last topic, counted over what the student can open", () => {
+    const free = (id: string) => id !== "c3";
+    expect(continueTarget("ib-hl", bank, topics, ["a1", "c1"], free)).toMatchObject({ topic: "Calculus", done: 1, total: 2, unseenLeft: true, route: null });
+  });
+
+  it("moves to the next playable topic when the last one is finished", () => {
+    expect(continueTarget("ib-hl", bank, topics, ["c1", "c2", "c3"], all)).toMatchObject({ topic: "Statistics", done: 0, total: 1, unseenLeft: true });
+    // A free student who has done every free Calculus question goes on to free questions elsewhere, not an empty list.
+    expect(continueTarget("ib-hl", bank, topics, ["c1"], (id) => id === "c1" || id === "a2")).toMatchObject({ topic: "Algebra", done: 0, total: 1 });
+  });
+
+  it("offers a review when everything playable is practised", () => {
+    expect(continueTarget("ib-hl", bank, topics, ["a1", "a2", "s1", "c1", "c2", "c3"], all)).toMatchObject({ topic: "Calculus", done: 3, total: 3, unseenLeft: false });
+  });
+
+  it("keeps the last question's route (Core/Extended) for the counts and the link", () => {
+    const routed = [pq("e1", "Algebra", "extended"), pq("e2", "Algebra", "extended"), pq("k1", "Algebra", "core"), pq("b1", "Algebra", "both")];
+    expect(continueTarget("igcse", routed, ["Algebra"], ["e1"], all)).toMatchObject({ route: "extended", done: 1, total: 3 });
+    expect(continueTarget("igcse", routed, ["Algebra"], ["k1"], all)).toMatchObject({ route: "core", done: 1, total: 2 });
+  });
+});
+
 describe("helpers", () => {
   it("counts whole weeks to the exam month and stops once it starts", () => {
     expect(weeksToExams("2027-05", "2026-12-01")).toBe(22);
@@ -169,7 +207,9 @@ describe("helpers", () => {
     expect(isPaperMarked([1, 2])).toBe(false);
   });
 
-  it("links a topic to its unseen questions", () => {
+  it("links a topic to its unseen questions, on the student's route and free questions where needed", () => {
     expect(nextQuestionHref("ib-hl", "Statistics and probability")).toBe("/banks/ib-hl?topic=Statistics+and+probability&unseen=1");
+    expect(nextQuestionHref("igcse", "Algebra", { route: "core", free: true })).toBe("/banks/igcse?topic=Algebra&route=core&free=1&unseen=1");
+    expect(nextQuestionHref("igcse", "Algebra", { review: true })).toBe("/banks/igcse?topic=Algebra");
   });
 });

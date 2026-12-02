@@ -2,14 +2,14 @@ import { describe, expect, it } from "vitest";
 import { continueSlide, streakLabel, tipSlide, type PracticeStrip } from "@/lib/practice-slides";
 
 const practice: PracticeStrip = {
-  bank: "ib-hl", bankName: "IB Math AA HL", tone: "math", topic: "Calculus", done: 46, total: 225, href: "/banks/ib-hl?topic=Calculus&unseen=1",
+  bank: "ib-hl", bankName: "IB Math AA HL", tone: "math", topic: "Calculus", done: 46, total: 225, free: false, unseenLeft: true, href: "/banks/ib-hl?topic=Calculus&unseen=1",
   streak: { weeks: 4, thisWeek: 2, target: 5 }, suggestions: [], examChoices: ["2026-12", "2027-01"],
 };
 
 describe("practice slides", () => {
   it("builds a pinned Continue slide that leads the strip", () => {
     expect(continueSlide(practice)).toMatchObject({
-      kind: "practice", pinned: true, eyebrow: "Continue · IB Math AA HL", title: "Calculus", body: "46 of 225 practised",
+      kind: "practice", pinned: true, eyebrow: "Continue · IB Math AA HL", title: "Calculus", body: "46 of 225 questions practised",
       progress: { done: 46, total: 225 }, cta: { label: "Next question", href: practice.href }, secondary: { label: "4-week streak", href: "/progress" },
     });
     expect(continueSlide(practice).tier).toBeLessThan(0);
