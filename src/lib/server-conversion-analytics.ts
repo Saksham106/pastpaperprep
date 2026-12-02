@@ -1,7 +1,7 @@
 import "server-only";
-import { createHash, createHmac, randomUUID } from "node:crypto";
+import { createHash } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { ANALYTICS_CONSENT_MAX_AGE_SECONDS, stableAnalyticsDistinctId } from "@/lib/analytics-consent";
+import { ANALYTICS_CONSENT_MAX_AGE_SECONDS, ANALYTICS_CONSENT_REQUIRED, stableAnalyticsDistinctId } from "@/lib/analytics-consent";
 import { hasBankAccess, type ProductId } from "@/lib/access";
 import { BANK_CATALOG } from "@/lib/catalog";
 import { validateCustomBankIds } from "@/lib/custom-bundles";
@@ -63,8 +63,8 @@ function eventUuid(eventKey: string): string {
 
 /**
  * Best-effort, bounded PostHog capture. Never throws or logs provider data.
- * With current analytics consent the event is tied to the account; otherwise it is an
- * anonymous count (no account ID, no person profile) so the funnel stays measurable.
+ * Every event carries the account id as `user_id`. With current analytics consent it is also tied
+ * to the account's person profile; otherwise it has no person profile.
  */
 export async function captureConversionOutcome(input: ConversionInput): Promise<void> {
   const token = process.env.POSTHOG_PROJECT_TOKEN ?? process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
@@ -76,9 +76,9 @@ export async function captureConversionOutcome(input: ConversionInput): Promise<
     const host = process.env.POSTHOG_HOST ?? process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.i.posthog.com";
     const base = new URL(host);
     if (base.protocol !== "https:" || base.username || base.password || base.search || base.hash) return;
-    // Without consent, ids come from a keyed hash of the event key: retries still dedupe, but
-    // nobody holding an account or invoice ID can recompute them and link the count to a person.
-    const idSource = consented ? input.eventKey : anonymousIdSource(input.eventKey);
+    // Event ids come only from the event key (invoice / checkout / sign-up id), never from the consent state,
+    // so a retry dedupes even if consent or ANALYTICS_CONSENT_REQUIRED changed in between (a deploy or rollback).
+    const idSource = input.eventKey;
     const eventId = eventUuid(`uuid:${idSource}`);
     const properties: Record<string, string | boolean | number | string[]> = {
       outcome: input.outcome,
@@ -88,6 +88,7 @@ export async function captureConversionOutcome(input: ConversionInput): Promise<
       $process_person_profile: consented,
       $geoip_disable: true,
       identified: consented,
+      user_id: input.userId,
     };
     if (input.product && PRODUCTS.has(input.product)) properties.product = input.product;
     if (input.interval && INTERVALS.has(input.interval)) properties.interval = input.interval;
@@ -124,14 +125,12 @@ export async function captureConversionOutcome(input: ConversionInput): Promise<
   }
 }
 
-/** Keyed by a server-only secret; a one-off random id when none is configured (no dedupe, never linkable). */
-function anonymousIdSource(eventKey: string): string {
-  const secret = process.env.SUPABASE_SECRET_KEY;
-  return secret ? createHmac("sha256", secret).update(`ppp-analytics-anon-v1:${eventKey}`).digest("hex") : randomUUID();
-}
-
-/** True only for an accepted v2 consent recorded in the last twelve months. Any lookup problem is "no". */
+/**
+ * True for every account while the banner is off (ANALYTICS_CONSENT_REQUIRED = false). With the banner on:
+ * true only for an accepted v2 consent recorded in the last twelve months, and any lookup problem is "no".
+ */
 export async function hasCurrentConsent(userId: string): Promise<boolean> {
+  if (!ANALYTICS_CONSENT_REQUIRED) return Boolean(userId);
   try {
     const lookup = createAdminClient().auth.admin.getUserById(userId);
     let lookupTimer: ReturnType<typeof setTimeout> | undefined;

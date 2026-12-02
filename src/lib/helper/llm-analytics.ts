@@ -92,6 +92,7 @@ export function buildGenerationProperties(
  * Best-effort: one batched POST for all rounds of a message. Never throws, no token means no-op. One consent lookup
  * per message, and only when the request's own browser has opted in. Linked to the account only when the browser's
  * consent cookie accepts AND the account's stored acceptance is current; otherwise a random per-trace anonymous id.
+ * Either way each event carries the account id as `user_id`.
  */
 export async function captureHelperGenerations(input: { userId: string; browserConsent: boolean; rounds: HelperRoundStats[]; meta: HelperTraceMeta }): Promise<void> {
   try {
@@ -108,7 +109,8 @@ export async function captureHelperGenerations(input: { userId: string; browserC
       event: "$ai_generation",
       distinct_id: distinctId,
       timestamp,
-      properties: buildGenerationProperties(traceId, round, input.rounds.length, input.meta, consented),
+      // The account id rides on every reply; consent only adds the person profile (and email) via the distinct id.
+      properties: { ...buildGenerationProperties(traceId, round, input.rounds.length, input.meta, consented), ...(input.userId ? { user_id: input.userId } : {}) },
     }));
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 1_500);

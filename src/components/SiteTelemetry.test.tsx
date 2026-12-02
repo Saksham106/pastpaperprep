@@ -1,11 +1,13 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+// These tests cover banner mode (ANALYTICS_CONSENT_REQUIRED = true), the path a revert brings back.
+vi.mock("@/lib/analytics-consent", async (importOriginal) => ({ ...(await importOriginal<typeof import("@/lib/analytics-consent")>()), ANALYTICS_CONSENT_REQUIRED: true }));
 import { renderToString } from "react-dom/server";
-const { getUser, authListener, initialize, initializeOptional, disable, identify, track, trackOptional } = vi.hoisted(() => ({ getUser: vi.fn(), authListener: vi.fn(), initialize: vi.fn(), initializeOptional: vi.fn(), disable: vi.fn(), identify: vi.fn(), track: vi.fn(), trackOptional: vi.fn() }));
+const { getUser, authListener, initialize, initializeOptional, disable, identify, track, trackOptional, begin, keep } = vi.hoisted(() => ({ begin: vi.fn(), keep: vi.fn(), getUser: vi.fn(), authListener: vi.fn(), initialize: vi.fn(), initializeOptional: vi.fn(), disable: vi.fn(), identify: vi.fn(), track: vi.fn(), trackOptional: vi.fn() }));
 const navigation = vi.hoisted(() => ({ pathname: "/" }));
 vi.mock("next/navigation", () => ({ usePathname: () => navigation.pathname }));
 vi.mock("@/lib/supabase/browser", () => ({ createClient: () => ({ auth: { getUser, onAuthStateChange: (cb: (event: string, session: unknown) => void) => { authListener.mockImplementation(cb); return { data: { subscription: { unsubscribe: vi.fn() } } }; } } }) }));
-vi.mock("@/lib/product-analytics", () => ({ browserAccountId: () => undefined, initializeProductAnalytics: initialize, initializeConsentedAnalytics: initializeOptional, disableProductAnalytics: disable, setProductAnalyticsIdentity: identify, trackProductEvent: track, trackConsentedProductEvent: trackOptional }));
+vi.mock("@/lib/product-analytics", () => ({ browserAccountId: () => undefined, beginProductAnalyticsIdentityChange: begin, keepProductAnalyticsIdentity: keep, initializeProductAnalytics: initialize, initializeConsentedAnalytics: initializeOptional, disableProductAnalytics: disable, setProductAnalyticsIdentity: identify, trackProductEvent: track, trackConsentedProductEvent: trackOptional }));
 import { SiteTelemetry } from "./SiteTelemetry";
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 beforeEach(() => { vi.clearAllMocks(); document.cookie = "ppp_analytics_consent=; Max-Age=0; path=/"; sessionStorage.clear(); localStorage.clear(); navigation.pathname = "/"; getUser.mockResolvedValue({ data: { user: null }, error: null }); initialize.mockResolvedValue(undefined); identify.mockResolvedValue(undefined); vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({ accepted: true, version: 2 }) })); });

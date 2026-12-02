@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -107,11 +107,9 @@ describe("SiteFooter", () => {
     expect(screen.getByRole("link", { name: "IB Physics notes" })).toHaveAttribute("href", "/revision-notes/ib-physics");
   });
 
-  it("reopens the consent banner via the cookie settings control", () => {
-    const dispatch = vi.spyOn(window, "dispatchEvent");
+  it("shows no cookie settings control while there is no consent banner", () => {
     render(<SiteFooter />);
-    fireEvent.click(screen.getByRole("button", { name: "Cookie settings" }));
-    expect(dispatch).toHaveBeenCalledWith(expect.objectContaining({ type: "ppp:open-analytics-consent" }));
+    expect(screen.queryByRole("button", { name: "Cookie settings" })).not.toBeInTheDocument();
   });
 
   it("links every available question bank", () => {
@@ -138,7 +136,6 @@ describe("SiteFooter", () => {
     ]);
     expect(screen.queryByRole("link", { name: /exam-style practice|trigonometry/i })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Frequently asked questions" })).toHaveAttribute("href", "/faq");
-    expect(screen.getByRole("button", { name: "Cookie settings" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "hello@pastpaperprep.com" })).toHaveAttribute("href", "mailto:hello@pastpaperprep.com");
   });
 

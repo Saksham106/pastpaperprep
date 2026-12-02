@@ -11,11 +11,13 @@ describe("privacy policy", () => {
     }
   });
 
-  it("keeps optional analytics optional and says how to change the choice", () => {
+  it("discloses cookies, account-linked analytics and how to opt out", () => {
     render(<PrivacyPage />);
-    expect(screen.getByText(/anonymous, cookie-free statistics/i)).toBeInTheDocument();
-    expect(screen.getByText(/Optional analytics cookies are used only if you allow them/i)).toHaveTextContent(/including your email address/i);
-    expect(screen.getByText(/Cookie settings in the footer/i)).toBeInTheDocument();
+    const analytics = screen.getByText(/We use cookies and similar technologies/i);
+    expect(analytics).toHaveTextContent(/linked to your account when you.re signed in/i);
+    expect(analytics).toHaveTextContent(/email us and we.ll stop/i);
+    // No banner, so the policy must not point at a cookie choice that no longer exists.
+    expect(screen.queryByText(/Cookie settings/i)).not.toBeInTheDocument();
   });
 
   it("discloses referral tracking, the AI provider and how to make a request", () => {

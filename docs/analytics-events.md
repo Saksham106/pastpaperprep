@@ -1,25 +1,26 @@
 # Analytics events
 
-PostHog receives two kinds of data.
+**No consent banner since 2026-12-01 (owner decision).** `ANALYTICS_CONSENT_REQUIRED = false` in `src/lib/analytics-consent.ts` treats every visitor as opted in: no banner, no footer Cookie settings link, and every consent check (browser `canCaptureConsented`, server `hasCurrentConsent`, the Pepper route's `browserConsent`) passes. `/privacy` says, in general terms, that cookies and account-linked analytics are used and that anyone can email to stop it; objections are handled by hand. **To bring the banner back,** set the constant to `true` and restore the consent wording in `/privacy` (see git history before #571). Everything below that mentions consent describes banner mode; the tests pin banner mode with a `vi.mock` so the revert path stays covered.
 
-- **Anonymous by default.** The browser client is cookieless, memory-only and creates no person profiles. Every event below is sent this way for every visitor.
-- **Identified only with consent.** With analytics consent (v2, at most 12 months old), the same browser events are also sent as `consented_<name>`, linked to the visitor. Server conversion events are then linked to the account (`account:<id>`).
+PostHog receives two layers of data, both on for everyone while the banner is off:
 
-Without consent, server conversions are still counted, anonymously:
-- `distinct_id` is `anon:<uuid>`
-- there is no person profile
-- `identified` is false
+- **Baseline.** The browser client is cookieless, memory-only and creates no person profiles; every event below is sent this way. A signed-in visitor's events carry `user_id` (the Supabase account UUID). Heatmaps, Web Vitals and dead clicks come only from this layer.
+- **Full layer** (`consented` client). The same browser events are also sent as `consented_<name>` under `account:<id>` with a 180-day cookie, a person profile and the account email when signed in. Server conversion events and Pepper generations are linked to that profile too. In banner mode this layer needs analytics consent (v2, at most 12 months old).
 
-No email, name or account ID is ever sent without consent.
+In banner mode without consent, server conversions and Pepper generations still carry `user_id`, but `distinct_id` is `anon:<uuid>`, there is no person profile and `identified` is false.
+
+**Identity handoff (full layer).** Full-layer events are held (up to 50, each keeping its own timestamp) from page start and from every auth change until the account is applied, so nothing goes out under the wrong account or gets lost before the client starts; the baseline is never held. `setProductAnalyticsIdentity` compares against the identity the SDK restored from its cookie (a signed-out reload resets a restored `account:A`). An auth change takes the account from the event's own session (no lookup), and a failed first lookup keeps the restored identity instead of treating it as a sign-out (`keepProductAnalyticsIdentity`).
+
+Volume: 30 days to 2026-12-01 had ~161k baseline and ~21k consented events. Everyone on the full layer roughly doubles browser events (~340k/month), still inside PostHog's 1M free tier.
 
 Page-speed data (Web Vitals: LCP, INP, CLS, FCP, TTFB) comes from the anonymous client as `$web_vitals`. It is switched on by PostHog's project setting (Web vitals autocapture), not in code, and nested URLs are scrubbed by `sanitizeAnalyticsEvent`. Code only asks for attribution on CLS, INP and LCP, so each event's `attribution` names the element involved (for CLS, `largestShiftTarget`, a CSS selector). Vercel Web Analytics and Speed Insights were removed in November 2026: they duplicated PostHog and bill per event on Vercel Pro.
 
-**Behaviour capture (anonymous client only, since 2026-11-24).** Autocapture and session replay stay off. This is part of the disclosed anonymous baseline, not the consent layer: it carries no identifier, and positions are only kept for public pages. The cookieless client also sends:
+**Behaviour capture (baseline client only, since 2026-11-24).** Autocapture and session replay stay off. This is part of the baseline, not the consent layer: heatmap batches carry no identifier, `$pageleave` and `$dead_click` carry `user_id` like other baseline events, and positions are only kept for public pages. The cookieless client also sends:
 - `$pageleave` (`capture_pageleave: true`), on every page. It carries `$prev_pageview_duration` and `$prev_pageview_max_scroll_percentage`; the next `$pageview` carries the same for the page before it. Cookieless mode has no client `$session_id`, so check what PostHog's Web analytics bounce and session figures actually use before relying on them; time on page and scroll depth come from these properties directly.
 - Heatmaps (`capture_heatmaps: true`): `$$heatmap` batches. `sanitizeAnalyticsEvent` keeps only `click`, `rageclick` and `deadclick` points (mouse-movement traces are dropped) on public study pages (`isBehaviourCapturePath`: home, banks, past papers, revision notes, articles, pricing, course landing pages, syllabus, grade thresholds, teachers, updates, FAQ). Sign-in, auth, account, dashboard, worksheets, invite/referral and every other route send no positions. Keys are re-keyed to origin and path. Heatmap data isn't billed; the free plan shows heatmaps for 3 chosen pages.
 - `$dead_click` (`capture_dead_clicks: { capture_dead_swipes: false }`): a click after which nothing on the page changed, from the same public pages only (billed as a normal event). `$dead_swipe` is off and also dropped by the scrubber. The SDK masks element text and attribute values (`mask_all_text`, `mask_all_element_attributes`), so elements carry only tag and position, and `$el_text` is dropped again in the scrubber. Add the `ph-no-deadclick` class to deliberately inert elements.
 - Invite and referral codes in paths (`/invite/<code>`, `/r/<code>`) become `:code` in every URL and path property.
-- Every anonymous event except heatmap batches carries `signed_in` (boolean, never the account), plus `connection` (`slow-2g`…`4g`), `save_data` and `release` where the browser exposes them (`analyticsEventContext`). Use them to split Web Vitals by network and to compare before/after a deploy.
+- Every baseline event except heatmap batches carries `signed_in` (boolean) and, when signed in, `user_id`, plus `connection` (`slow-2g`…`4g`), `save_data` and `release` where the browser exposes them (`analyticsEventContext`). Use them to split Web Vitals by network and to compare before/after a deploy.
 
 **Transport (since 2026-11-25).** Both browser clients send to `/pp-relay` on our own domain (`BROWSER_POSTHOG_API_HOST`), not to posthog.com. Tracker blockers block posthog.com, and EasyPrivacy (uBlock Origin's default list) also blocks the usual proxy paths (`/ingest/i/v0/*`, `/ingest/array/*/config.js`), PostHog's batch path `/i/v0/e/` on any host, and the add-on scripts `dead-clicks-autocapture.js` / `web-vitals-with-attribution.js` by name. So:
 - `vercel.json` `routes` forward `/pp-relay/static/*` and `/pp-relay/array/*` to `us-assets.i.posthog.com` and everything else to `us.i.posthog.com`. This runs at Vercel's edge (Edge Requests and Fast Data Transfer, no function).
@@ -117,7 +118,7 @@ Page-speed data (Web Vitals: LCP, INP, CLS, FCP, TTFB) comes from the anonymous 
 
 ## Account activity (our database, every signed-in account)
 
-PostHog sees accounts only with analytics consent. Per-account activity for **all** signed-in accounts (days active, page views, areas used) is kept first-party in Supabase (`account_activity_daily`) and never sent to PostHog. See `docs/account-activity.md` for the table, the report queries and what to do with each.
+Per-account activity for **all** signed-in accounts (days active, page views, areas used) is also kept first-party in Supabase (`account_activity_daily`), which survives ad blockers that drop PostHog requests. See `docs/account-activity.md` for the table, the report queries and what to do with each.
 
 ## Server events
 
@@ -130,17 +131,17 @@ PostHog sees accounts only with analytics consent. Per-account activity for **al
 - `surface`, `mode`, `photo`, `bank?`, `tier?`, `round`, `rounds_total`, `refused`, `navigated`;
 - `credits_reserved` and `credits_spent` (0 when the credits were given back).
 
-**Never** prompts, replies, tool data or photos. Account-linked only when the request's browser has opted in (`ppp_analytics_consent` = v2 accepted) **and** the account's acceptance is current; otherwise a random per-reply `anon:` id with no person profile |
-| `conversion_outcome` | sign-up confirmation, Stripe `invoice.paid`, lifetime checkout | `outcome` (`signup_confirmed`, `payment_initial_paid`, `payment_renewal_paid`, `lifetime_paid`), `product?`, `interval?`, `identified`; purchases also `bank_scope` (`banks` or `all`), `bank_count`, `banks` (bank slugs the purchase covers, by the same rule as access checks; custom bundles from `selected_bank_ids`; omitted for all-access) |
+**Never** prompts, replies, tool data or photos. Always carries `user_id`. Person-profile-linked (`account:<id>`) only when the request's browser has opted in (`ppp_analytics_consent` = v2 accepted) **and** the account's acceptance is current; otherwise a random per-reply `anon:` id with no person profile |
+| `conversion_outcome` | sign-up confirmation, Stripe `invoice.paid`, lifetime checkout | `outcome` (`signup_confirmed`, `payment_initial_paid`, `payment_renewal_paid`, `lifetime_paid`), `product?`, `interval?`, `identified`, `user_id`; purchases also `bank_scope` (`banks` or `all`), `bank_count`, `banks` (bank slugs the purchase covers, by the same rule as access checks; custom bundles from `selected_bank_ids`; omitted for all-access) |
 | `$exception` | unhandled server errors (`onRequestError`) | scrubbed message, `route`, `router_kind`, `route_type`, `method?`, `error_code?`, `digest?`, `correlation_id`, plus `release?` (first 12 of the commit SHA) and `region?` (e.g. `iad1`) on every server exception |
 | `$exception` with `error_source: handled_response` | an API route answered 5xx (`withFailureReporting`) | `route`, `http_status`, `error_code`, `bank?`, `stage?`, `storage_provider?`, `correlation_id` (also sent as the `x-correlation-id` response header) |
 | `$exception` with `error_source: auth_provider` | auth provider failures | `auth_phase`, `provider_code` |
 
-`conversion_outcome` carries a stable `$insert_id` per purchase or sign-up. Without consent, that ID is a keyed hash that can't be traced back to the account.
+`conversion_outcome` carries a stable `$insert_id` and `$uuid` per purchase or sign-up, derived only from the event key (invoice, checkout or sign-up id), never from the consent state, so a webhook retry dedupes even across a consent-flag flip.
 
 ## Funnels and insights to create in PostHog
 
-Browser events and server conversions never share an ID. Browser events are cookieless and anonymous, and the server counts purchases separately. So a single funnel from a prompt all the way to `conversion_outcome` only works for people who consented.
+Browser events and server conversions don't share a `distinct_id` without consent, so PostHog's funnel builder only links them for people who consented. For signed-in visitors, join on the `user_id` property instead (HogQL), which every browser event, conversion and Pepper generation carries.
 
 **Linked funnels (consented visitors only):**
 1. **Prompt to paid:** `consented_upgrade_prompt_view` → `consented_upgrade_prompt_click` → `consented_pricing_view` → `consented_checkout_start` → `conversion_outcome` where `identified = true` and `outcome` is `payment_initial_paid` or `lifetime_paid`. Break down by `placement`.
@@ -197,5 +198,5 @@ Safari's and Firefox's TypeError/ReferenceError shapes map to fixed templates (`
 
 Expected Next navigation/access markers and explicit auth/limit outcomes are excluded on both browser and server. A keyword such as `cooldown` inside a `ReferenceError` or `TypeError` is not an expected outcome: programming crashes still emit one exception per error object. Each browser error kind (name, scrubbed message and top three scrubbed frames) is reported at most three times per page load, so a throwing timer can't flood error tracking or use up another code location's budget. Page errors are skipped only when every stack line is a recognised browser-extension frame (`chrome-extension://`, `moz-extension://`, …); mixed, eval, unparsed or over-long stacks are still reported.
 
-`user_id` is the signed-in account's Supabase id (a UUID), added automatically to exceptions, `api_request_failed`, `asset_load_failed`, `api_request` and `entitlement_read_*` from the session cookie (`accountIdFromCookieHeader`, decoded without verification, so telemetry only). Signed-out traffic has none. It never splits an issue's grouping. Look the id up in Supabase when you need the person; names and emails never go to PostHog through this path (disclosed in /privacy).
+`user_id` is the signed-in account's Supabase id (a UUID), added automatically to every browser event (except heatmap batches), exceptions, `api_request` and `entitlement_read_*` from the session cookie (`accountIdFromCookieHeader`, decoded without verification, so telemetry only). Signed-out traffic has none. It never splits an issue's grouping. Look the id up in Supabase when you need the person; names and emails never go to PostHog through this path (disclosed in /privacy).
 

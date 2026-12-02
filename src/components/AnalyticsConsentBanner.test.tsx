@@ -12,8 +12,8 @@ describe("AnalyticsConsentBanner", () => {
     expect(screen.getByRole("heading", { name: "Help us improve PastPaperPrep." })).toBeVisible();
     expect(screen.queryByRole("button", { name: "Reject" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Customize" }).closest("p")).toHaveTextContent("analytics cookies");
-    expect(screen.getByRole("button", { name: "Customize" }).closest("p")).toHaveTextContent("Anonymous, cookie-free statistics help us improve practice.");
-    expect(screen.getByText(/if you’re signed in, links it to your account email/i)).toBeVisible();
+    expect(screen.getByRole("button", { name: "Customize" }).closest("p")).toHaveTextContent("Cookie-free statistics help us improve practice and, if you’re signed in, are linked to your account.");
+    expect(screen.getByText(/adds your account email/i)).toBeVisible();
     expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
     expect(onChoice).not.toHaveBeenCalled();
   });
@@ -32,7 +32,7 @@ describe("AnalyticsConsentBanner", () => {
     render(<AnalyticsConsentBanner onChoice={onChoice} onDismiss={vi.fn()} />);
     fireEvent.click(screen.getByRole("button", { name: "Sure, allow cookies" }));
     expect(onChoice).toHaveBeenCalledExactlyOnceWith(true);
-    expect(screen.getByText(/links it to your account email/i)).toBeVisible();
+    expect(screen.getByText(/adds your account email/i)).toBeVisible();
   });
 
   it("expands preferences in the same card with analytics off by default", () => {
