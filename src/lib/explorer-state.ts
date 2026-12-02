@@ -16,6 +16,8 @@ export type ExplorerState = {
   filters: ExplorerFilters;
   freeOnly: boolean;
   savedOnly: boolean;
+  /** Only questions this account hadn't practised when the page opened ("Next question" links). */
+  unseenOnly?: boolean;
   courseRoute: CourseRouteSelection;
   visible: number;
   /** Also show questions that cover a picked topic in only some of their parts. */
@@ -112,6 +114,7 @@ export function parseExplorerState(params: ExplorerSearchParams, options: { defa
     filters,
     freeOnly: params.free === undefined ? Boolean(options.defaultFreeOnly) : first(params.free) === "1",
     savedOnly: first(params.saved) === "1",
+    ...(first(params.unseen) === "1" ? { unseenOnly: true } : {}),
     courseRoute: route ?? implicitRoute(options.bank, filters, search, options.rememberedRoute),
     visible: boundedPage(params.page) * EXPLORER_PAGE_SIZE,
   };
@@ -133,6 +136,7 @@ export function serializeExplorerState(state: ExplorerState, options: { persistF
   if (state.freeOnly) params.set("free", "1");
   else if (options.persistFreeChoice) params.set("free", "0");
   if (state.savedOnly) params.set("saved", "1");
+  if (state.unseenOnly) params.set("unseen", "1");
   if (Boolean(state.partialTopics) !== Boolean(options.defaultPartialTopics)) params.set("partial", state.partialTopics ? "1" : "0");
   const page = Math.min(MAX_SHARED_PAGES, Math.max(1, Math.ceil(state.visible / EXPLORER_PAGE_SIZE)));
   if (page > 1) params.set("page", String(page));

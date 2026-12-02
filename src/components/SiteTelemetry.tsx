@@ -4,10 +4,10 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { usePathname } from "next/navigation";
 import { AnalyticsConsentBanner } from "@/components/AnalyticsConsentBanner";
 import { recordAccountActivity, recordAccountActivityAfterAuthChange } from "@/lib/account-activity";
-import { createClient } from "@/lib/supabase/browser";
-import { ANALYTICS_CONSENT_VERSION, analyticsChoiceMaxAgeSeconds, isConsentPromptPath, readBrowserAnalyticsConsent } from "@/lib/analytics-consent";
+import { loadBrowserSupabase } from "@/lib/supabase/browser-lazy";
+import { ANALYTICS_CONSENT_REQUIRED, ANALYTICS_CONSENT_VERSION, analyticsChoiceMaxAgeSeconds, isConsentPromptPath, readBrowserAnalyticsConsent } from "@/lib/analytics-consent";
 import { rememberFirstTouch } from "@/lib/signup-source";
-import { disableProductAnalytics, initializeProductAnalytics, initializeConsentedAnalytics, setProductAnalyticsIdentity, trackConsentedProductEvent, trackProductEvent } from "@/lib/product-analytics";
+import { beginProductAnalyticsIdentityChange, disableProductAnalytics, initializeProductAnalytics, initializeConsentedAnalytics, keepProductAnalyticsIdentity, setProductAnalyticsIdentity, trackConsentedProductEvent, trackProductEvent } from "@/lib/product-analytics";
 
 const OPEN_EVENT = "ppp:open-analytics-consent";
 const DISMISS_KEY = "ppp_analytics_consent_dismissed_at";
@@ -42,8 +42,9 @@ export function SiteTelemetry() {
   const [bannerOpen, setBannerOpen] = useState<boolean | null>(null);
   // Opened from cookie settings: shown on any page until the visitor chooses or closes it.
   const [requested, setRequested] = useState(false);
-  const resolvedChoice = choice ?? browserChoice;
-  const showBanner = requested || (isConsentPromptPath(pathname) && (bannerOpen ?? (hydrated && browserChoice === null && !recentlyDismissed())));
+  // With the banner switched off (ANALYTICS_CONSENT_REQUIRED = false) every visitor counts as having allowed analytics.
+  const resolvedChoice = ANALYTICS_CONSENT_REQUIRED ? choice ?? browserChoice : true;
+  const showBanner = ANALYTICS_CONSENT_REQUIRED && (requested || (isConsentPromptPath(pathname) && (bannerOpen ?? (hydrated && browserChoice === null && !recentlyDismissed()))));
   const [saving, setSaving] = useState(false);
   const [analyticsReady, setAnalyticsReady] = useState(false);
   const [error, setError] = useState(false);
@@ -116,11 +117,55 @@ export function SiteTelemetry() {
 
   useEffect(() => {
     let mounted = true;
-    const supabase = createClient();
+    let subscription: { unsubscribe(): void } | undefined;
     const version = ++generation.current;
+    if (!ANALYTICS_CONSENT_REQUIRED) {
+      // No banner: the full analytics layer runs for everyone, linked to the account when signed in.
+      // Full-layer events are held from here until the account is known (product-analytics.ts), so the
+      // first page and any account switch are sent under the right identity. Baseline capture never waits.
+      beginProductAnalyticsIdentityChange();
+      // `undefined` means the lookup failed: keep the identity the analytics client already has rather than
+      // treating a network blip as a sign-out.
+      const applyIdentity = async (applyVersion: number, user: User | null | undefined) => {
+        await initializeConsentedAnalytics();
+        if (!mounted || applyVersion !== generation.current) return;
+        if (user === undefined) await keepProductAnalyticsIdentity();
+        else await setProductAnalyticsIdentity(user?.id ?? null, user?.app_metadata?.role === "operator", user?.email);
+        if (mounted && applyVersion === generation.current) setAnalyticsReady(true);
+      };
+      // The auth client loads after the page is on screen (browser-lazy.ts).
+      const clientReady = loadBrowserSupabase();
+      void (async () => {
+        let user: User | null | undefined;
+        try {
+          const supabase = await clientReady;
+          if (!mounted || version !== generation.current) return;
+          const { data, error: authError } = await supabase.auth.getUser();
+          user = data.user ? data.user as User : !authError || isMissingSession(authError) ? null : undefined;
+        } catch { user = undefined; }
+        if (mounted && version === generation.current) await applyIdentity(version, user);
+      })();
+      void clientReady.then((supabase) => {
+        if (!mounted) return;
+        subscription = supabase.auth.onAuthStateChange((event, session) => {
+          window.setTimeout(() => recordAccountActivityAfterAuthChange(lastBaselinePath.current), 0);
+          const nextVersion = ++generation.current;
+          beginProductAnalyticsIdentityChange();
+          // The callback carries the new session, so nothing has to be looked up (a token refresh keeps the account).
+          const user = event === "SIGNED_OUT" || !session?.user ? null : session.user as User;
+          // Supabase callbacks stay synchronous; apply once its lock is released.
+          window.setTimeout(() => { void applyIdentity(nextVersion, user); }, 0);
+        }).data.subscription;
+      }, () => undefined);
+      return () => { mounted = false; generation.current++; subscription?.unsubscribe(); };
+    }
     const initialCookie = readBrowserAnalyticsConsent();
+    // The auth client loads after the page is on screen (browser-lazy.ts); nothing here is needed for the first paint.
+    const clientReady = loadBrowserSupabase();
     const bootstrap = async () => {
       try {
+        const supabase = await clientReady;
+        if (!mounted || version !== generation.current) return;
         const { data, error: authError } = await supabase.auth.getUser();
         if (!mounted || version !== generation.current) return;
         if (!authError && data.user) await syncIdentity(data.user as User, version);
@@ -137,7 +182,9 @@ export function SiteTelemetry() {
       }
     };
     void bootstrap();
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(() => {
+    void clientReady.then((supabase) => {
+    if (!mounted) return;
+    subscription = supabase.auth.onAuthStateChange(() => {
       // Signing in without changing page: count the open page for the new account (deferred, like below).
       window.setTimeout(() => recordAccountActivityAfterAuthChange(lastBaselinePath.current), 0);
       const nextVersion = ++generation.current;
@@ -165,12 +212,13 @@ export function SiteTelemetry() {
             if (mounted && nextVersion === generation.current) { accepted.current = false; setAnalyticsReady(false); disableProductAnalytics(); }
           });
       }, 0);
-    });
+    }).data.subscription;
+    }).catch(() => { /* No auth client: analytics stays anonymous until the next page. */ });
     const open = () => { setError(false); setRequested(true); setBannerOpen(true); };
     window.addEventListener(OPEN_EVENT, open);
     // Invalidate every pending async path during cleanup to prevent stale identity changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    return () => { mounted = false; generation.current++; subscription.unsubscribe(); window.removeEventListener(OPEN_EVENT, open); };
+    return () => { mounted = false; generation.current++; subscription?.unsubscribe(); window.removeEventListener(OPEN_EVENT, open); };
   }, [syncIdentity]);
 
   useEffect(() => { void initializeProductAnalytics(); }, []);
@@ -198,7 +246,7 @@ export function SiteTelemetry() {
       if (choiceGeneration !== generation.current) return;
       try { localStorage.removeItem(DISMISS_KEY); } catch { /* optional */ }
       if (next) {
-        const { data, error: authError } = await createClient().auth.getUser();
+        const { data, error: authError } = await (await loadBrowserSupabase()).auth.getUser();
         if (choiceGeneration !== generation.current) return;
         if (authError && !isMissingSession(authError)) {
           disableProductAnalytics(); accepted.current = false; setAnalyticsReady(false); setChoice(false); setBannerOpen(true); setError(true); return;

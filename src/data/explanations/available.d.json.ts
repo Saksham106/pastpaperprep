@@ -6,6 +6,8 @@ declare const data: {
   "ib-ai-sl": Array<string>;
   "ib-biology-hl": Array<string>;
   "ib-biology-sl": Array<string>;
+  "ib-business-management-hl": Array<string>;
+  "ib-business-management-sl": Array<string>;
   "ib-chemistry-hl": Array<string>;
   "ib-chemistry-sl": Array<string>;
   "ib-computer-science-hl": Array<string>;

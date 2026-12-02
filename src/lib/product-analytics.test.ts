@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+// These tests cover banner mode (ANALYTICS_CONSENT_REQUIRED = true), the path a revert brings back.
+vi.mock("@/lib/analytics-consent", async (importOriginal) => ({ ...(await importOriginal<typeof import("@/lib/analytics-consent")>()), ANALYTICS_CONSENT_REQUIRED: true }));
 
 const posthog = vi.hoisted(() => ({ init: vi.fn(), capture: vi.fn(), captureException: vi.fn(), identify: vi.fn(), reset: vi.fn(), opt_in_capturing: vi.fn(), opt_out_capturing: vi.fn() }));
-const posthogConsented = vi.hoisted(() => ({ init: vi.fn(), capture: vi.fn(), identify: vi.fn(), reset: vi.fn(), opt_in_capturing: vi.fn(), opt_out_capturing: vi.fn() }));
+const posthogConsented = vi.hoisted(() => ({ init: vi.fn(), capture: vi.fn(), get_distinct_id: vi.fn(), identify: vi.fn(), reset: vi.fn(), opt_in_capturing: vi.fn(), opt_out_capturing: vi.fn() }));
 
 vi.mock("posthog-js", () => ({ default: posthog }));
 
@@ -517,6 +519,24 @@ describe("PostHog product analytics", () => {
       await vi.waitFor(() => expect(posthog.captureException).toHaveBeenCalledTimes(1));
       expect(posthog.captureException.mock.calls[0][1]).toEqual({ user_id: id, page_translated: false, page_lang: "en", foreign_elements: 0, foreign_root_attributes: 0, page_age_s: expect.any(Number), visibility: "visible", ready_state: "complete", online: true });
       expect(JSON.stringify(posthog.captureException.mock.calls)).not.toContain("student@example.com");
+    } finally {
+      document.cookie = "sb-wrig-auth-token=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+    }
+  });
+
+  it("adds the signed-in account id to every baseline event, never the email, and skips heatmap batches", async () => {
+    vi.stubEnv("NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN", "phc_test_project_token");
+    const id = "7f1b6a2e-0000-4000-8000-000000000000";
+    document.cookie = `sb-wrig-auth-token=base64-${Buffer.from(JSON.stringify({ user: { id, email: "student@example.com" } })).toString("base64url")}; path=/`;
+    try {
+      const { initializeProductAnalytics } = await import("@/lib/product-analytics");
+      await initializeProductAnalytics();
+      const beforeSend = posthog.init.mock.calls[0][1].before_send;
+      const event = beforeSend({ event: "question_reveal", properties: { bank: "x" } });
+      expect(event?.properties).toMatchObject({ bank: "x", signed_in: true, user_id: id });
+      expect(JSON.stringify(event)).not.toContain("student@example.com");
+      const heatmap = beforeSend({ event: "$$heatmap", properties: { $heatmap_data: { "https://pastpaperprep.com/banks/x": [{ type: "click", x: 1, y: 1 }] } } });
+      expect(heatmap?.properties).not.toHaveProperty("user_id");
     } finally {
       document.cookie = "sb-wrig-auth-token=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
     }

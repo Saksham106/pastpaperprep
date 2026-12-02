@@ -2,22 +2,16 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/browser";
+import { loadBrowserSupabase } from "@/lib/supabase/browser-lazy";
 
 let pendingInviteHandoff: Promise<boolean> | null = null;
 
+/** Loads the auth client only for a real invite (after the fragment is cleared), so ordinary home visits don't pay for it. */
 function establishInviteSession(accessToken: string, refreshToken: string) {
-  try {
-    const supabase = createClient();
-    return Promise.resolve(supabase.auth.setSession({
-      access_token: accessToken,
-      refresh_token: refreshToken,
-    }))
-      .then(({ error }) => !error)
-      .catch(() => false);
-  } catch {
-    return Promise.resolve(false);
-  }
+  return loadBrowserSupabase()
+    .then((supabase) => supabase.auth.setSession({ access_token: accessToken, refresh_token: refreshToken }))
+    .then(({ error }) => !error)
+    .catch(() => false);
 }
 
 export function InviteHandoff() {

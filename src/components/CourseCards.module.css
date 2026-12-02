@@ -17,6 +17,11 @@
 /* The By topic / Full papers switch shows one link per course. */
 .row[data-mode-item="papers"], :global([data-mode="papers"]) .row[data-mode-item="topics"] { display: none; }
 :global([data-mode="papers"]) .row[data-mode-item="papers"] { display: grid; }
+/* A board without full papers: in Full papers mode the cards give way to one compact empty state. */
+.papersSoon { display: none; padding: 28px 24px; flex-direction: column; align-items: flex-start; gap: 14px; background: var(--paper, #fff); border: 1px dashed var(--line); border-radius: 18px; }
+.papersSoon p { margin: 0; color: var(--ink); font: 400 1.35rem/1.2 var(--font-serif); }
+:global([data-mode="papers"]) .papersSoon { display: flex; }
+:global([data-mode="papers"]) .grid[data-papers-empty] { display: none; }
 
 /* Rows ease in when the switch or a tab reveals them (display: none → grid restarts the animation). */
 @media (prefers-reduced-motion: no-preference) {

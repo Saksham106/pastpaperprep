@@ -1,13 +1,13 @@
 "use client";
 
 import { analyticsEventContext, browserErrorContext, reactMismatchKind } from "@/lib/browser-error-context";
-import { readBrowserAnalyticsConsent, stableAnalyticsDistinctId } from "@/lib/analytics-consent";
+import { ANALYTICS_CONSENT_REQUIRED, readBrowserAnalyticsConsent, stableAnalyticsDistinctId } from "@/lib/analytics-consent";
 import { boundExceptionFrames, safeErrorMessage, scrubStack } from "@/lib/error-privacy";
 import { accountIdFromCookieHeader } from "@/lib/supabase/auth-cookie";
 import { isExpectedRequestError as isExpectedControlFlow } from "@/lib/expected-request-error";
 export { isExpectedRequestError as isExpectedControlFlow } from "@/lib/expected-request-error";
 
-/** Signed-in account id for error and failure reports only (disclosed in /privacy); undefined when signed out. */
+/** Signed-in account id for every browser event and error report (disclosed in /privacy); undefined when signed out. */
 export function browserAccountId(): string | undefined {
   try { return typeof document === "undefined" ? undefined : accountIdFromCookieHeader(document.cookie); } catch { return undefined; }
 }
@@ -25,7 +25,8 @@ let accountIdentity: string | null = null;
 let consentEnabled = false;
 
 function canCapture() { return true; }
-function canCaptureConsented() { return consentEnabled && readBrowserAnalyticsConsent() === true; }
+function hasAnalyticsPermission() { return !ANALYTICS_CONSENT_REQUIRED || readBrowserAnalyticsConsent() === true; }
+function canCaptureConsented() { return consentEnabled && hasAnalyticsPermission(); }
 
 /**
  * Browser events go to our own domain; vercel.json forwards /pp-relay/* to PostHog at the edge
@@ -119,14 +120,16 @@ export function pinCaptureEndpoint(client: object | null | undefined) {
 }
 
 /**
- * Every anonymous event says whether the visitor is signed in (a boolean, never the account), their
- * network class and the release, so speed and behaviour can be split by those. Heatmap batches skip it.
+ * Every event says whether the visitor is signed in and, if so, carries the account's id as `user_id`
+ * (never the email), plus their network class and the release, so usage can be followed per account
+ * and speed split by network. No cookie or browser storage is added for it. Heatmap batches skip it.
  */
 function withEventContext<T extends { event?: string; properties?: Record<string, unknown> }>(event: T | null): T | null {
   if (!event?.properties || event.event === "$$heatmap" || typeof window === "undefined") return event;
   let context = {};
   try { context = analyticsEventContext(window); } catch { /* Context is optional enrichment. */ }
-  return { ...event, properties: { ...event.properties, ...context, signed_in: browserAccountId() !== undefined } };
+  const accountId = browserAccountId();
+  return { ...event, properties: { ...event.properties, ...context, signed_in: accountId !== undefined, ...(accountId ? { user_id: accountId } : {}) } };
 }
 
 /**
@@ -277,7 +280,7 @@ export function initializeProductAnalytics() {
 }
 
 export function initializeConsentedAnalytics() {
-  consentEnabled = readBrowserAnalyticsConsent() === true;
+  consentEnabled = hasAnalyticsPermission();
   const epoch = generation;
   return loadConsentedClient().then(client => {
     if (client && epoch === generation && canCaptureConsented()) {
@@ -319,32 +322,67 @@ function loadConsentedClient() {
   return consentClientPromise;
 }
 
+/**
+ * Full-layer events wait here while the account is being worked out (page start, sign-in, sign-out,
+ * account switch), so none is sent under the wrong account or lost before the client starts. Each keeps
+ * its own timestamp. Only used while analytics doesn't ask for consent; the baseline is never held.
+ */
+type HeldEvent = { name: string; properties: ProductEventProperties; at: Date };
+const MAX_HELD_EVENTS = 50;
+let identityPending = !ANALYTICS_CONSENT_REQUIRED;
+let heldEvents: HeldEvent[] = [];
+
+/** Call when the signed-in account may be changing; full-layer events are held until the identity is applied. */
+export function beginProductAnalyticsIdentityChange() {
+  if (!ANALYTICS_CONSENT_REQUIRED) identityPending = true;
+}
+
+function releaseHeldEvents(client: PostHogClient | null) {
+  identityPending = false;
+  const events = heldEvents;
+  heldEvents = [];
+  if (!client || !canCaptureConsented()) return;
+  for (const event of events) {
+    try { client.capture(`consented_${event.name}`, event.properties, { timestamp: event.at }); } catch { /* Best effort. */ }
+  }
+}
+
+/** The account couldn't be looked up (e.g. a network error): keep the identity the client already has and send held events under it. */
+export async function keepProductAnalyticsIdentity() {
+  const epoch = generation;
+  const client = canCaptureConsented() ? await loadConsentedClient() : null;
+  if (epoch === generation) releaseHeldEvents(client);
+}
+
 export async function setProductAnalyticsIdentity(userId: string | null, isOperator = false, email?: string | null) {
   const next = stableAnalyticsDistinctId(userId);
-  if (next === accountIdentity) {
-    if (next && canCaptureConsented() && email) {
-      const epoch = generation;
-      const client = await loadConsentedClient();
-      if (!client || epoch !== generation || !canCaptureConsented() || next !== accountIdentity) return;
-      try { client.identify(next, { is_operator: isOperator, ...(email ? { email } : {}) }); } catch { /* Best effort; never block auth. */ }
-    }
-    return;
-  }
-  const epoch = ++generation;
-  if (consentClient && accountIdentity !== null) {
+  const changed = next !== accountIdentity;
+  const epoch = changed ? ++generation : generation;
+  if (changed && consentClient && accountIdentity !== null) {
     try { consentClient.reset(true); } catch { /* Best effort. */ }
   }
   accountIdentity = next;
-  if (!next || !canCaptureConsented()) return;
+  if (!canCaptureConsented()) { if (epoch === generation) releaseHeldEvents(null); return; }
   const client = await loadConsentedClient();
-  if (!client || epoch !== generation || !canCaptureConsented()) return;
-  try { client.identify(next, { is_operator: isOperator, ...(email ? { email } : {}) }); } catch { /* Never block auth. */ }
+  if (epoch !== generation) return;
+  if (!client || !canCaptureConsented() || next !== accountIdentity) { releaseHeldEvents(null); return; }
+  try {
+    // The SDK restores its last identity from its cookie, which can belong to an account that has since
+    // signed out or been switched. Compare against that, not just what this page last set.
+    const restored = client.get_distinct_id();
+    const restoredAccount = typeof restored === "string" && restored.startsWith("account:") ? restored : null;
+    if (restoredAccount && restoredAccount !== next) client.reset(true);
+    if (next && (restoredAccount !== next || email)) client.identify(next, { is_operator: isOperator, ...(email ? { email } : {}) });
+  } catch { /* Never block auth. */ }
+  releaseHeldEvents(client);
 }
 
 export function disableProductAnalytics() {
   consentEnabled = false;
   generation++;
   accountIdentity = null;
+  identityPending = false;
+  heldEvents = [];
   try { consentClient?.opt_out_capturing(); } catch { /* Continue local cleanup. */ }
   try { consentClient?.reset(true); } catch { /* Clear only optional-channel identity. */ }
   if (typeof window === "undefined" || !projectToken()) return;
@@ -367,10 +405,15 @@ export function disableProductAnalytics() {
 }
 
 export function trackConsentedProductEvent(name: string, properties: ProductEventProperties = {}) {
+  const defined = Object.fromEntries(Object.entries(properties).filter(([, value]) => value !== undefined));
+  if (identityPending && hasAnalyticsPermission()) {
+    if (heldEvents.length < MAX_HELD_EVENTS) heldEvents.push({ name, properties: defined, at: new Date() });
+    return;
+  }
   const epoch = generation;
   void loadConsentedClient().then(client => {
     if (!client || !canCaptureConsented() || epoch !== generation) return;
-    try { client.capture(`consented_${name}`, Object.fromEntries(Object.entries(properties).filter(([, value]) => value !== undefined))); } catch { /* Best effort. */ }
+    try { client.capture(`consented_${name}`, defined); } catch { /* Best effort. */ }
   });
 }
 

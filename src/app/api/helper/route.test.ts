@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+// These tests cover banner mode (ANALYTICS_CONSENT_REQUIRED = true), the path a revert brings back.
+vi.mock("@/lib/analytics-consent", async (importOriginal) => ({ ...(await importOriginal<typeof import("@/lib/analytics-consent")>()), ANALYTICS_CONSENT_REQUIRED: true }));
 
 const mocks = vi.hoisted(() => ({
   getClaims: vi.fn(),

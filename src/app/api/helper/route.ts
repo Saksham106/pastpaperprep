@@ -7,7 +7,7 @@ import { consumeHelperCredits, releaseHelperCredits } from "@/lib/helper/allowan
 import { HELPER_BOARDS, helperBoard } from "@/lib/helper/config";
 import { formatCredits, helperCreditCost, HELPER_DAILY_CREDIT_GUARD } from "@/lib/helper/credits";
 import { HelperAccessError, loadHelperContext, type HelperContext } from "@/lib/helper/context";
-import { ANALYTICS_CONSENT_COOKIE, parseAnalyticsConsent } from "@/lib/analytics-consent";
+import { ANALYTICS_CONSENT_COOKIE, ANALYTICS_CONSENT_REQUIRED, parseAnalyticsConsent } from "@/lib/analytics-consent";
 import { captureHelperGenerations, type HelperRoundStats } from "@/lib/helper/llm-analytics";
 import { buildPepperMessages } from "@/lib/helper/pepper-prompt";
 import { parsePepperRequest } from "@/lib/helper/pepper-request";
@@ -121,7 +121,7 @@ async function handlePOST(request: Request) {
   // Model-call analytics (counts only, never text): collected per round, sent after the response has finished.
   const rounds: HelperRoundStats[] = [];
   const outcome = { refused: false, navigated: false, creditsSpent: cost };
-  const browserConsent = parseAnalyticsConsent(requestCookie(request, ANALYTICS_CONSENT_COOKIE)) === true;
+  const browserConsent = !ANALYTICS_CONSENT_REQUIRED || parseAnalyticsConsent(requestCookie(request, ANALYTICS_CONSENT_COOKIE)) === true;
   let finishAnalytics: () => void = () => {};
   const analyticsDone = new Promise<void>((resolve) => { finishAnalytics = resolve; });
   try {

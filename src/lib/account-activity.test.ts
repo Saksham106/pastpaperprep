@@ -12,6 +12,7 @@ describe("account activity", () => {
   it("maps pages to a fixed set of areas", () => {
     expect(activityArea("/")).toBe("home");
     expect(activityArea("/banks/igcse")).toBe("bank");
+    expect(activityArea("/progress")).toBe("account");
     expect(activityArea("/banks/ib-hl/topics/calculus")).toBe("bank");
     expect(activityArea("/past-papers/ib-math-aa-hl/2026-may-paper-2-tz3")).toBe("past_papers");
     expect(activityArea("/revision-notes/ib-maths-aa/5-16")).toBe("notes");
@@ -76,6 +77,21 @@ describe("account activity", () => {
     await vi.advanceTimersByTimeAsync(1500);
     expect(rpc).toHaveBeenCalledTimes(1);
     expect(rpc).toHaveBeenCalledWith("record_account_activity", { p_area: "bank" });
+  });
+
+  it("drops the send if the account changes while the auth client is still loading", async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("requestIdleCallback", undefined);
+    accountId.mockReturnValue("account-a");
+    const rpc = vi.fn().mockResolvedValue({ error: null });
+    let release!: (client: { rpc: typeof rpc }) => void;
+    const loading = new Promise<{ rpc: typeof rpc }>((resolve) => { release = resolve; });
+    recordAccountActivity("/banks/igcse", () => loading);
+    await vi.advanceTimersByTimeAsync(1500);
+    accountId.mockReturnValue("account-b"); // switched accounts while the lazy client import was held
+    release({ rpc });
+    await vi.runAllTimersAsync();
+    expect(rpc).not.toHaveBeenCalled();
   });
 });
 

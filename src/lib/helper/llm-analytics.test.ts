@@ -60,6 +60,7 @@ describe("helper LLM analytics", () => {
     const [event] = sent().batch;
     expect(event.distinct_id).toMatch(/^anon:[0-9a-f-]{36}$/);
     expect(event.properties.$process_person_profile).toBe(false);
+    expect(event.properties.user_id).toBe("u1");
   });
 
   it("counts a reply the student stopped as cancelled, not as a model error", () => {
@@ -68,11 +69,12 @@ describe("helper LLM analytics", () => {
     expect(buildGenerationProperties("t", round, 1, { ...meta, creditsSpent: 0 }, false)).toMatchObject({ credits_reserved: 20, credits_spent: 0 });
   });
 
-  it("is anonymous without consent", async () => {
+  it("carries the account id but no person profile without consent", async () => {
     await captureHelperGenerations({ userId: "u1", browserConsent: true, rounds: [round], meta });
     const [event] = sent().batch;
     expect(event.distinct_id).toMatch(/^anon:[0-9a-f-]{36}$/);
-    expect(JSON.stringify(event)).not.toContain("u1");
+    expect(event.properties.user_id).toBe("u1");
+    expect(JSON.stringify(event)).not.toContain("account:");
     expect(event.properties.$process_person_profile).toBe(false);
   });
 

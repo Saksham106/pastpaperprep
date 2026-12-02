@@ -89,4 +89,13 @@ describe("InviteHandoff", () => {
     await waitFor(() => expect(replace).toHaveBeenCalledWith("/login?error=invite"));
     expect(window.location.hash).toBe("");
   });
+
+  it("never loads the auth client on an ordinary visit", async () => {
+    window.history.replaceState({}, "", "/");
+    createClient.mockClear();
+    render(<InviteHandoff />);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(createClient).not.toHaveBeenCalled();
+    expect(replace).not.toHaveBeenCalled();
+  });
 });

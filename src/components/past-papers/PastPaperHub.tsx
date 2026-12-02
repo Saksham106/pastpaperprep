@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { IntentPrefetchLink } from '@/components/IntentPrefetchLink';
 import { ArrowRight, CaretDown, FileText, Target, Timer } from '@phosphor-icons/react/dist/ssr';
 import { CourseIcon, type CourseTone } from '@/components/CourseIcon';
 import { JsonLd } from '@/components/JsonLd';
@@ -67,13 +68,15 @@ export function PastPaperHub({ banks, qualification, boards }: { banks: HubBank[
         <PaperFinder mode="subjects" subjects={banks.map(b => ({ name: b.name, code: /\b([09]\d{3})$/.exec(b.name)?.[1] ?? '', href: `/past-papers/${b.subjectSlug}` }))} />
       </div>
     </header>
+    {/* The header's "Full past papers" lands here for a CBSE student until CBSE has whole papers. */}
+    {!qualification && !available.has('cbse') && <Link className={styles.soonNote} href="/cbse">Full CBSE papers are coming soon. Practise CBSE by chapter <ArrowRight aria-hidden="true" weight="bold" /></Link>}
     <div className={styles.subjectGrid}>{GROUPS.map(([tone, name, matches]) => {
       const group = banks.filter(b => b.tone === tone && (!matches || matches(b)));
       return group.length > 0 && <section key={name} className={styles.subjectCard} data-subject-tone={tone} aria-label={name}>
         <header className={styles.subjectHead}><h2>{name}</h2><span className={styles.subjectMark}><CourseIcon tone={tone} /></span></header>
-        <div className={styles.bankRows}>{group.map(b => <Link key={b.bankSlug} className={styles.bankRow} href={`/past-papers/${b.subjectSlug}`}>
+        <div className={styles.bankRows}>{group.map(b => <IntentPrefetchLink key={b.bankSlug} className={styles.bankRow} href={`/past-papers/${b.subjectSlug}`}>
           <strong>{b.name}</strong><span>{b.paperCount.toLocaleString('en-US')} papers</span><ArrowRight aria-hidden="true" weight="bold" />
-        </Link>)}</div>
+        </IntentPrefetchLink>)}</div>
       </section>;
     })}</div>
     {qualification && <section className={styles.faq} aria-labelledby="hub-overview">

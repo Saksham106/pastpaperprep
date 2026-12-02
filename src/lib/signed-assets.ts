@@ -292,7 +292,7 @@ export async function fetchPdfAssets(
 
 const FREE_ASSET_SAFETY_SECONDS = 300;
 /** Public links never expire; re-read the static index daily so a long-open tab picks up a deploy. */
-const FREE_PUBLIC_ASSET_LIFETIME_MS = 24 * 60 * 60 * 1000;
+export const FREE_PUBLIC_ASSET_LIFETIME_MS = 24 * 60 * 60 * 1000;
 
 type LoadedIndex = { loadedAt: number; index: Promise<FreeAssetIndex | null> };
 const freeIndexes = new WeakMap<Fetcher, Map<BankSlug, LoadedIndex>>();

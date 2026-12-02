@@ -1,3 +1,13 @@
+/**
+ * Owner decision 2026-12-01: no cookie banner. Every visitor gets the full analytics layer (the
+ * `consented` PostHog client: a persistent cookie, and an account-linked profile with email when
+ * signed in), and server events link to the account. Set this to true to bring the banner back:
+ * the banner, the footer's Cookie settings link and every consent check (browser and server)
+ * return exactly as before, and choices saved earlier in the consent cookie still apply.
+ * /privacy must be updated in the same change either way.
+ */
+export const ANALYTICS_CONSENT_REQUIRED = false;
+
 export const ANALYTICS_CONSENT_COOKIE = "ppp_analytics_consent";
 export const ANALYTICS_CONSENT_VERSION = 2 as const;
 /** An acceptance lasts twelve months before the visitor is asked again. */
