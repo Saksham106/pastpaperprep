@@ -17,10 +17,12 @@ describe("ambassador page", () => {
 
   it("explains the role and asks signed-out visitors to sign in", async () => {
     const html = renderToStaticMarkup(await AmbassadorPage());
-    expect(html).toContain("Bring PastPaperPrep to your school");
-    expect(html).toContain("at most two ambassadors per school");
+    expect(html).toContain("PastPaperPrep ambassador");
+    expect(html).toContain("Two spots per school");
     expect(html).toContain("Free All Access");
-    expect(html).toContain("A path to our internship");
+    expect(html).toContain("A path to our internship program");
+    expect(html).toContain('href="#apply"');
+    expect(html).toContain('id="apply"');
     expect(html).toContain('href="/login?next=/ambassador"');
     expect(html).toContain("hello@pastpaperprep.com");
     expect(html).not.toContain("<form");

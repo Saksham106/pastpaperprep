@@ -111,7 +111,7 @@ function ApplicationSteps({ action, pending, examYears, state, initialStep, focu
           </div>
           <div>
             <label htmlFor="ambassador-year-group">Year or grade</label>
-            <input id="ambassador-year-group" name="yearGroup" placeholder="e.g. Year 11, DP1, Class 12" defaultValue={typed.yearGroup} maxLength={40} required />
+            <input id="ambassador-year-group" name="yearGroup" placeholder="e.g. Year 11 or DP1" defaultValue={typed.yearGroup} maxLength={40} required />
           </div>
           <div>
             <label htmlFor="ambassador-exams">Final exams in</label>
