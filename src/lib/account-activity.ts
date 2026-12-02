@@ -21,6 +21,8 @@ const AREA_PREFIXES: Array<[string, ActivityArea]> = [
   ["/dashboard", "dashboard"],
   ["/pricing", "pricing"],
   ["/account", "account"],
+  // Practice progress sits beside the account pages.
+  ["/progress", "account"],
   ["/articles", "articles"],
 ];
 

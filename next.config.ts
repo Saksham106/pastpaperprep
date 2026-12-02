@@ -43,6 +43,9 @@ const nextConfig: NextConfig = {
     "/banks/**": ["./src/data/image-shapes/*.json"],
     "/api/private-bank-index/[bank]": ["./src/data/image-shapes/*.json"],
     "/api/helper": ["./public/search/*.json", "./public/bank-index/*.json"],
+    // Practice progress reads topic totals from the same public index the bank page loads (src/lib/practice-progress-server.ts).
+    "/dashboard": ["./public/bank-index/*.json"],
+    "/progress": ["./public/bank-index/*.json"],
     "/past-papers": ["./src/data/paper-archives/*.json", "./src/data/paper-archive-readback.json"],
     "/past-papers/**": ["./src/data/paper-archives/*.json", "./src/data/paper-archive-readback.json"],
   },
