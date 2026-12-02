@@ -38,6 +38,18 @@ describe('repeated related navigation', () => {
   });
 });
 
+describe('likely next clicks', () => {
+  it('prefetches the next session of a paper on sight and leaves the previous one to intent', () => {
+    // Paper 4 in three sessions: 2024 (42), 2025 (41, the one open) and 2026 (43).
+    const summary = IGCSE_PAPERS.find(p => p.id === '0580-2025-november-41')!;
+    const later = { ...summary, id: '0580-2026-june-43', year: 2026, session: 'May/June', sessionCode: 's', component: '43', variant: '3' };
+    const detail = { summary, version: 'v1', documents: {}, sources: {}, questions: [] } as unknown as WholePaperDetail;
+    const { container } = render(<PastPaperPaperPage view={{ kind: 'paper', bank: getCatalogBank('igcse')!, detail, all: [...IGCSE_PAPERS, later], practice: false }} />);
+    expect(container.querySelector('a[aria-label^="Next:"]')).toHaveAttribute('data-prefetch', 'null');
+    expect(container.querySelector('a[aria-label^="Previous:"]')).toHaveAttribute('data-prefetch', 'false');
+  });
+});
+
 describe('intent prefetch', () => {
   it('requires fresh intent when a reused link changes destination', () => {
     const { rerender } = render(<IntentPrefetchLink href="/one">Paper</IntentPrefetchLink>);
@@ -47,19 +59,44 @@ describe('intent prefetch', () => {
     expect(screen.getByRole('link')).toHaveAttribute('data-prefetch', 'false');
     rerender(<IntentPrefetchLink href="/one">Paper</IntentPrefetchLink>);
     expect(screen.getByRole('link')).toHaveAttribute('data-prefetch', 'false');
-    fireEvent.touchStart(screen.getByRole('link'));
+    fireEvent.touchStart(screen.getByRole('link'), { touches: [{ clientX: 10, clientY: 10 }] });
+    fireEvent.touchEnd(screen.getByRole('link'));
     expect(screen.getByRole('link')).toHaveAttribute('data-prefetch', 'null');
   });
-  it.each(['pointerEnter', 'mouseEnter', 'focus', 'touchStart'] as const)('restores automatic prefetch on %s without cancelling the event', event => {
+  it.each(['mouseEnter', 'focus', 'touchEnd'] as const)('restores automatic prefetch on %s without cancelling the event', event => {
     const handler = vi.fn();
     const props = { [`on${event[0].toUpperCase()}${event.slice(1)}`]: handler };
     render(<IntentPrefetchLink href="/past-papers/one" {...props}>Paper</IntentPrefetchLink>);
     const link = screen.getByRole('link');
     expect(link).toHaveAttribute('data-prefetch', 'false');
+    // A tap is touchstart then touchend without travel; the handler under test still gets its event.
+    if (event === 'touchEnd') fireEvent.touchStart(link, { touches: [{ clientX: 10, clientY: 10 }] });
     expect(fireEvent[event](link)).toBe(true);
     expect(link).toHaveAttribute('data-prefetch', 'null');
     expect(handler).toHaveBeenCalledTimes(1);
     expect(handler.mock.calls[0][0].defaultPrevented).toBe(false);
+  });
+});
+
+describe('touch and data saver', () => {
+  it('does not prefetch when a finger swipes across the link while scrolling', () => {
+    render(<IntentPrefetchLink href="/past-papers/one">Paper</IntentPrefetchLink>);
+    const link = screen.getByRole('link');
+    fireEvent.pointerEnter(link, { pointerType: 'touch' });
+    fireEvent.touchStart(link, { touches: [{ clientX: 10, clientY: 300 }] });
+    fireEvent.touchMove(link, { touches: [{ clientX: 12, clientY: 180 }] });
+    fireEvent.touchEnd(link);
+    expect(link).toHaveAttribute('data-prefetch', 'false');
+  });
+  it('never speculates with data saver on, even for eager links', () => {
+    Object.defineProperty(navigator, 'connection', { configurable: true, value: { saveData: true } });
+    try {
+      render(<><IntentPrefetchLink href="/past-papers/one">Hover me</IntentPrefetchLink><IntentPrefetchLink eager href="/past-papers/two">Likely</IntentPrefetchLink></>);
+      const hover = screen.getByRole('link', { name: 'Hover me' });
+      fireEvent.mouseEnter(hover); fireEvent.focus(hover);
+      expect(hover).toHaveAttribute('data-prefetch', 'false');
+      expect(screen.getByRole('link', { name: 'Likely' })).toHaveAttribute('data-prefetch', 'false');
+    } finally { delete (navigator as { connection?: unknown }).connection; }
   });
 });
 
