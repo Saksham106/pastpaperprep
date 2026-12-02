@@ -13,7 +13,7 @@ export default async function ProgressLayout({ children }: Readonly<{ children: 
 
   return (
     <div className="account-settings-layout">
-      <AccountSettingsNav />
+      <AccountSettingsNav email={typeof data.claims.email === "string" ? data.claims.email : null} />
       <div className="account-settings-content">{children}</div>
     </div>
   );

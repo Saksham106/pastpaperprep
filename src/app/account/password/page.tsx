@@ -28,7 +28,7 @@ export default async function PasswordPage({
           ? "Create a password for this invited email address. You’ll use it to sign in next time."
           : "Email-link sign-in will keep working after you save a password."}</p>
         <PasswordSettingsForm />
-        <p className="auth-fine-print"><Link href="/account">Back to your account</Link></p>
+        <p className="auth-fine-print"><Link href="/account/security">Back to settings</Link></p>
       </div>
     </section>
   );

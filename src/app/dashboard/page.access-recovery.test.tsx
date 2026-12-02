@@ -37,7 +37,7 @@ beforeEach(() => {
 });
 afterEach(() => vi.useRealTimers());
 const NORMAL: Record<string, string> = {
-  "dashboard": "Normal dashboard", "account": "Your access and security.",
+  "dashboard": "Normal dashboard", "account": "Your plan",
   "account/billing": "Normal billing", "worksheets/build": "Normal builder",
 };
 describe.each([

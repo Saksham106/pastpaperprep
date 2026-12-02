@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { AccountPageHeader } from "@/components/AccountPageHeader";
 import { getBank } from "@/lib/banks";
 import { courseToneForBank } from "@/components/CourseIcon";
-import { addDays, examMonthChoices, milestones, nextQuestionHref, weeksToExams, WEEK_TARGET, type PracticeSummary } from "@/lib/practice-progress";
+import { examMonthChoices, milestones, nextQuestionHref, weeksToExams, WEEK_TARGET, type PracticeSummary } from "@/lib/practice-progress";
 import type { BankProgress, PracticePreferences } from "@/lib/practice-progress-server";
+import { PracticeHeatMap } from "@/components/practice/PracticeHeatMap";
 import { ProgressExamMonth, ProgressMilestonePaper, ProgressSwitches, ProgressView } from "@/components/practice/ProgressControls";
 import styles from "@/components/practice/progress.module.css";
 
@@ -20,40 +22,21 @@ export type ProgressContentProps = {
 const shortDate = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 const pct = (done: number, total: number) => total > 0 ? Math.max(done > 0 ? 1.5 : 0, (100 * done) / total) : 0;
 
-function level(count: number) {
-  return count === 0 ? 0 : count < 4 ? 1 : count < 8 ? 2 : count < 15 ? 3 : 4;
-}
-
-/** A year of practice, one square per day (GitHub-style), from revealed answers only. */
+/** Practice per day from revealed answers only, with a range switch; a few all-time numbers sit beside it. */
 function HeatMap({ summary }: { summary: PracticeSummary }) {
-  const start = summary.weeks[0].start;
-  const days = Object.values(summary.perDay);
-  const activeDays = days.length;
-  const practised = days.reduce((sum, count) => sum + count, 0);
-  const months: { column: number; label: string }[] = [];
-  summary.weeks.forEach((week, column) => {
-    const firstOfMonth = Array.from({ length: 7 }, (_, i) => addDays(week.start, i)).find((day) => day.endsWith("-01"));
-    // A month starting in the last two columns would be clipped at the edge; its squares speak for themselves.
-    if (firstOfMonth && column < summary.weeks.length - 2) months.push({ column, label: new Date(`${firstOfMonth}T00:00:00Z`).toLocaleString("en-GB", { month: "short", timeZone: "UTC" }) });
-  });
+  const days = Object.entries(summary.perDay);
+  const [bestDay, bestCount] = days.reduce<[string | null, number]>((best, [day, count]) => count > best[1] ? [day, count] : best, [null, 0]);
+  const month = summary.today.slice(0, 7);
+  const thisMonth = days.reduce((sum, [day, count]) => day.startsWith(month) ? sum + count : sum, 0);
   return (
-    <figure className={styles.heat}>
-      <div className={styles.heatScroll}>
-        <div className={styles.heatMonths} aria-hidden="true">{months.map(({ column, label }) => <span key={column} style={{ gridColumn: column + 2 }}>{label}</span>)}</div>
-        <div className={styles.heatGrid} role="img" aria-label={`${practised} questions practised on ${activeDays} days in the last year`}>
-          <span className={styles.heatDay} style={{ gridRow: 1 }}>Mon</span>
-          <span className={styles.heatDay} style={{ gridRow: 3 }}>Wed</span>
-          <span className={styles.heatDay} style={{ gridRow: 5 }}>Fri</span>
-          {summary.weeks.flatMap((week, column) => Array.from({ length: 7 }, (_, row) => {
-            const day = addDays(start, column * 7 + row);
-            if (day > summary.today) return null;
-            const count = summary.perDay[day] ?? 0;
-            return <i key={day} data-level={level(count)} style={{ gridColumn: column + 2, gridRow: row + 1 }} title={count ? `${count} on ${shortDate(day)}` : undefined} />;
-          }))}
-        </div>
-      </div>
-      <figcaption className={styles.heatLegend}>Less {[0, 1, 2, 3, 4].map((value) => <i key={value} data-level={value} />)} More</figcaption>
-    </figure>
+    <div className={styles.heat}>
+      <PracticeHeatMap perDay={summary.perDay} weekStarts={summary.weeks.map((week) => week.start)} today={summary.today} />
+      <dl className={styles.heatStats}>
+        <div><dt>Active days</dt><dd>{days.length}</dd></div>
+        <div><dt>This month</dt><dd>{thisMonth}</dd></div>
+        {bestDay ? <div><dt>Best day</dt><dd>{bestCount}<small> on {shortDate(bestDay)}</small></dd></div> : null}
+      </dl>
+    </div>
   );
 }
 
@@ -89,7 +72,7 @@ export function ProgressContent({ summary, preferences, detailed, others: olderB
   return (
     <section className={styles.page}>
       <ProgressView practised />
-      <h1 className={styles.title}>Your progress</h1>
+      <AccountPageHeader title="Your progress" />
       <div className={styles.stats}>
         {preferences.streaksOn && <div><span className={styles.label}>Weekly streak</span><strong>{summary.streak} {summary.streak === 1 ? "week" : "weeks"}</strong><span>Best: {summary.best} · {WEEK_TARGET} a week keeps it</span></div>}
         <div><span className={styles.label}>This week</span><strong>{summary.thisWeek} <small>/ {WEEK_TARGET}</small></strong><span>{summary.thisWeek >= WEEK_TARGET ? "Counted" : "Ends Sunday"}</span></div>
@@ -98,7 +81,7 @@ export function ProgressContent({ summary, preferences, detailed, others: olderB
       </div>
 
       <section className={styles.section} aria-labelledby="progress-when">
-        <header><h2 id="progress-when">When you practise</h2><span>Questions practised per day</span></header>
+        <header><h2 id="progress-when">When you practise</h2></header>
         <HeatMap summary={summary} />
       </section>
 

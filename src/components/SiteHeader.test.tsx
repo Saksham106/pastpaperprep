@@ -36,7 +36,7 @@ describe("SiteHeader", () => {
     expect(screen.getByRole("link", { name: "Pricing" })).toHaveAttribute("href", "/pricing");
     expect(screen.getByRole("link", { name: "Articles" })).toHaveAttribute("href", "/articles");
     expect(screen.getByRole("link", { name: "Pricing" })).toHaveClass("nav-pricing");
-    expect(screen.getByRole("link", { name: "My account" })).toHaveAttribute("href", "/account");
+    expect(screen.getByRole("link", { name: "My account" })).toHaveAttribute("href", "/progress");
     expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute("href", "/dashboard");
     expect(screen.getByRole("link", { name: /pastpaperprep home/i })).toHaveAttribute("href", "/");
   });

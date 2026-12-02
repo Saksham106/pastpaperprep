@@ -24,7 +24,11 @@ describe("ProgressContent", () => {
     expect(screen.getByText(/Best: 4 · 5 a week keeps it/)).toBeInTheDocument();
     expect(screen.getByText("May 2027")).toBeInTheDocument();
     expect(screen.getByText(/22 weeks to go/)).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "24 questions practised on 4 days in the last year" })).toBeInTheDocument();
+    const heat = screen.getByRole("img", { name: "24 questions practised on 4 days" });
+    // A month-old history opens on the 1M calendar, not a mostly empty year.
+    expect(screen.getByRole("button", { name: "1M" })).toHaveAttribute("aria-pressed", "true");
+    expect(heat.textContent).toContain("25");
+    expect(screen.getByText("24 questions on 4 days")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Statistics and probability" })).toHaveAttribute("href", "/banks/ib-hl?topic=Statistics+and+probability&unseen=1");
     expect(screen.getByText("none yet")).toBeInTheDocument();
     const milestones = screen.getByRole("heading", { name: "Milestones" }).closest("section")!;

@@ -2737,3 +2737,73 @@ main { min-height: 72vh; }
 .access-upgrade-dialog .testimonial-inline { margin: 2px auto 18px; }
 :root[data-session] [data-signed-out-only] { display: none; }
 :root:not([data-session]) [data-signed-in-only] { display: none; }
+
+/* ---------- Account pages, 2026-12 redesign: one header, one card style, Progress first ---------- */
+.account-settings-layout { grid-template-columns: 220px minmax(0, 1fr); }
+.account-settings-nav { gap: 2px; padding: 10px; background: var(--surface-raised); border-radius: 16px; }
+.account-settings-identity { min-width: 0; margin: 0 0 8px; padding: 4px 6px 12px; display: flex; align-items: center; gap: 10px; color: var(--muted); border-bottom: 1px solid var(--line); font-size: .8rem; }
+.account-settings-identity span:first-child { flex: none; width: 30px; height: 30px; display: grid; place-items: center; color: var(--cobalt-strong); background: var(--cobalt-faint); border-radius: 50%; font: 700 .85rem/1 var(--font-body); }
+.account-settings-identity span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-settings-nav a { min-height: 42px; padding: 10px 12px; gap: 10px; border-radius: 10px; font-weight: 650; }
+.account-settings-nav a svg { flex: none; font-size: 1.15rem; }
+.account-settings-nav a[aria-current="page"] { color: var(--cobalt-strong); background: var(--cobalt-faint); box-shadow: none; }
+
+.account-settings-content > * { max-width: 1000px; }
+.account-settings-content .account-page, .account-settings-content .account-section-page { max-width: 1000px; min-height: 0; }
+.account-page-header { margin: 0 0 26px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+.account-page-header > div { min-width: 0; }
+.account-page-header .eyebrow { margin: 0 0 8px; }
+.account-page-header h1 { margin: 0; font: 400 clamp(2.2rem, 4vw, 3rem)/1.02 var(--font-serif); letter-spacing: -.02em; }
+.account-page-lede { max-width: 60ch; margin: 8px 0 0; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+.account-page-header-action { flex: none; }
+
+/* Cards: the same surface, border and radius everywhere. */
+.account-settings-content .account-plan-overview,
+.account-settings-content .account-setting-row,
+.account-settings-content .account-hub-empty,
+.account-settings-content .account-hub-portal,
+.account-settings-content .account-hub-access,
+.account-settings-content .account-detail-block,
+.account-settings-content .account-referral-actions > li,
+.account-settings-content .account-referral-rewards,
+.account-settings-content .account-referral-progress > div { padding: 20px 22px; background: var(--surface-raised); border: 1px solid var(--line); border-radius: 14px; }
+.account-settings-content .account-card + .account-card { margin-top: 12px; }
+
+.account-plan-overview > div:first-child { gap: 6px; }
+.account-plan-overview strong { font: 650 1.12rem/1.25 var(--font-body); }
+.account-plan-badge { justify-self: start; padding: 4px 9px; color: var(--muted); background: var(--paper); border-radius: 999px; font: 600 .66rem/1.2 var(--font-mono) !important; letter-spacing: .06em; text-transform: uppercase; }
+.account-plan-overview[data-plan="access"] .account-plan-badge { color: var(--success); background: var(--success-soft); }
+
+.account-settings-group { display: grid; gap: 10px; }
+.account-settings-group .account-setting-row { margin-top: 0; }
+.account-setting-row strong { font: 650 1rem/1.3 var(--font-body); }
+.account-setting-row .account-setting-value { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+
+/* Billing: plain section titles instead of numbered headings; empty states read as one card with an action. */
+.account-group-title { margin: 30px 0 12px; font: 650 1.05rem/1.3 var(--font-body); letter-spacing: 0; }
+.account-hub-section:first-of-type .account-group-title { margin-top: 0; }
+.account-billing-hub .account-hub-section { margin-top: 0; }
+.account-settings-content .account-hub-empty { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.account-hub-empty h3, .account-hub-portal h3 { margin: 0 0 4px; font: 650 1.02rem/1.3 var(--font-body); }
+.account-settings-content .account-hub-empty p, .account-settings-content .account-hub-portal p { font-size: .88rem; }
+.account-settings-content .account-hub-portal { margin-bottom: 10px; }
+.account-settings-content .account-hub-access { border-left: 3px solid var(--success); }
+.account-hub-loading { margin: 0; color: var(--muted); font-size: .9rem; }
+.account-hub-section#billing .account-billing-detail { margin-top: 0; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.account-settings-content .account-detail-block h2 { margin: 0 0 6px; font: 650 1rem/1.3 var(--font-body); letter-spacing: 0; }
+
+/* Referrals */
+.account-settings-content .account-referral-progress { margin: 0 0 12px; gap: 10px; }
+.account-settings-content .account-referral-number { font: 400 2.4rem/1 var(--font-serif); }
+.account-settings-content .account-referral-actions { margin: 0 0 12px; gap: 10px; }
+
+@media (max-width: 760px) {
+  .account-settings-layout { grid-template-columns: minmax(0, 1fr); }
+  .account-settings-nav { display: flex; gap: 6px; overflow-x: auto; padding: 6px; scrollbar-width: none; }
+  .account-settings-nav::-webkit-scrollbar { display: none; }
+  .account-settings-identity { display: none; }
+  .account-settings-nav a { flex: none; min-height: 38px; padding: 8px 12px; font-size: .84rem; }
+  .account-settings-nav a[aria-current="page"] { box-shadow: none; }
+  .account-page-header { flex-direction: column; align-items: flex-start; }
+  .account-settings-content .account-hub-empty { flex-direction: column; align-items: flex-start; }
+}

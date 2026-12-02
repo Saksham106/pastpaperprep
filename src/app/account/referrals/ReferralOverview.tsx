@@ -1,4 +1,5 @@
 import type { CustomerReferralSummary } from "@/lib/customer-referrals";
+import { AccountPageHeader } from "@/components/AccountPageHeader";
 import { CopyReferralLink } from "./CopyReferralLink";
 import { PreferredSourceBonus } from "./PreferredSourceBonus";
 import { ReferralMoreInfo } from "./ReferralMoreInfo";
@@ -11,9 +12,7 @@ export function ReferralOverview({ summary }: { summary: CustomerReferralSummary
   const breakdown = `${verifiedSignups} ${verifiedSignups === 1 ? "referral" : "referrals"}${preferredSourceBonus ? " + Google bonus" : ""}`;
   return (
     <section className="account-section-page account-referrals-page">
-      <p className="eyebrow">Account</p>
-      <h1>Share PastPaperPrep.</h1>
-      <p>Earn points. 5 points = 1 month free.</p>
+      <AccountPageHeader title="Referrals" lede="Earn points. 5 points = 1 month free." />
       <div className="account-referral-progress" aria-label="Referral progress">
         <div>
           <span className="account-referral-number">{progress} / 5</span>
@@ -22,7 +21,7 @@ export function ReferralOverview({ summary }: { summary: CustomerReferralSummary
         </div>
         <div>
           <span className="account-referral-number">{awardedRewards}</span>
-          <strong>Credits awarded</strong>
+          <strong>Free months earned</strong>
         </div>
       </div>
       <ol className="account-referral-actions" aria-label="Ways to earn points">

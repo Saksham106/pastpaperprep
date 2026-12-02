@@ -14,7 +14,7 @@ export default async function AccountLayout({ children }: Readonly<{ children: R
 
   return (
     <div className="account-settings-layout">
-      <AccountSettingsNav />
+      <AccountSettingsNav email={typeof data.claims.email === "string" ? data.claims.email : null} />
       <div className="account-settings-content"><PaymentFailedNotice placement="account" />{children}</div>
     </div>
   );
