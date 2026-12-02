@@ -17,7 +17,7 @@ async function setup() {
     grant usage on schema public to anon, authenticated, service_role;
     create function public.set_updated_at() returns trigger language plpgsql as $$ begin new.updated_at = now(); return new; end $$;
   `);
-  await db.exec(await readFile(new URL('../migrations/20261201000000_practice_preferences.sql', import.meta.url), 'utf8'));
+  await db.exec(await readFile(new URL('../migrations/20261201010000_practice_preferences.sql', import.meta.url), 'utf8'));
   return db;
 }
 

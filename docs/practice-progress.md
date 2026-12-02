@@ -5,7 +5,7 @@ Plain rules over data we already store. No AI calls and no Pepper credits: Peppe
 ## Data
 
 - **Practised** = a row in `public.attempts` (written when a signed-in student reveals an answer, timed at the first reveal). It never means "correct". The unused `correct` / `confidence` columns stay unused.
-- **Preferences** = `public.practice_preferences` (migration `20261201000000_practice_preferences.sql`): exam month (month only), whether the exam question was answered or dismissed, and the streak and suggestion switches. Owner-only RLS; `service_role` can read and delete (support requests), never write.
+- **Preferences** = `public.practice_preferences` (migration `20261201010000_practice_preferences.sql`): exam month (month only), whether the exam question was answered or dismissed, and the streak and suggestion switches. Owner-only RLS; `service_role` can read and delete (support requests), never write.
 - **Paper self-marks** stay in the browser (`pastpaperprep:marks:*`), so "First full paper marked" is per device.
 - `account_activity_daily` is **not** used: it's aggregate-only (see `docs/account-activity.md`). Widening its use needs a /privacy change first.
 - Time zone: the browser sets a `ppp-tz` cookie; days and Monday–Sunday weeks follow it (UTC until it's set).
