@@ -6,7 +6,7 @@ import Image from "next/image";
 import { ArrowRight, CaretDown } from "@phosphor-icons/react/dist/ssr";
 import type { Bank } from "@/lib/banks";
 import { getCatalogRuntimeBanks } from "@/lib/catalog";
-import { CourseCards, groupCourses, PAPERS_COMING_SOON } from "@/components/CourseCards";
+import { CourseCards, groupCourses, PAPERS_COMING_SOON, type PapersSoon } from "@/components/CourseCards";
 import { PRACTICE_MODES } from "@/components/practice-modes";
 import { SmartSearch } from "@/components/SmartSearch";
 import { QualificationTabs } from "@/components/QualificationTabs";
@@ -36,7 +36,7 @@ const roundedDown = (count: number) => `${(Math.floor(count / 1000) * 1000).toLo
 /** Full-paper library facts per bank, from the build-time archive; absent while the library is off. */
 export type HomePaperLinks = Readonly<Record<string, { href: string; count: number }>>;
 
-function SubjectCards({ banks, papers, papersSoon }: { banks: readonly Bank[]; papers: HomePaperLinks; papersSoon?: string }) {
+function SubjectCards({ banks, papers, papersSoon }: { banks: readonly Bank[]; papers: HomePaperLinks; papersSoon?: PapersSoon }) {
   return <CourseCards papersSoon={papersSoon} groups={groupCourses(banks, (bank) => ({ slug: bank.slug, name: bank.shortName, topics: { href: bankEntryHref(bank.slug), count: bank.questionCount }, papers: papers[bank.slug], freeTier: hasFreeTier(bank.slug) }))} />;
 }
 

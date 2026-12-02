@@ -4,6 +4,7 @@ import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import type { Bank } from "@/lib/banks";
 import { CourseIcon, type CourseTone } from "@/components/CourseIcon";
 import { PAGE_NAVIGATION } from "@/components/PageTransition";
+import { PapersComingSoon } from "@/components/PapersComingSoon";
 import styles from "./CourseCards.module.css";
 
 /** One course inside a subject card: its topic-practice link and, when the library has it, its full papers. */
@@ -24,8 +25,9 @@ const meta = ({ count, meta }: { count: number; meta?: string }, unit: string) =
 
 export type CourseGroup = { name: string; tone: CourseTone; rows: CourseRow[] };
 
-/** Shown under the Full papers switch for a board whose whole papers aren't in the library yet. */
-export const PAPERS_COMING_SOON = { cbse: "Full CBSE papers are coming soon. Practise by chapter below for now." } as const;
+/** Full papers mode on a board whose whole papers aren't in the library yet: this replaces the cards. */
+export const PAPERS_COMING_SOON = { cbse: { text: "Full CBSE papers are coming soon.", action: "Practise by chapter" } } as const;
+export type PapersSoon = { text: string; action: string };
 
 const SUBJECTS: readonly { name: string; tone: CourseTone; matches: (bank: Bank) => boolean }[] = [
   { name: "Mathematics", tone: "math", matches: (bank) => bank.subject.includes("Mathematics") || bank.subject.includes("Additional") },
@@ -58,11 +60,11 @@ export function subjectGroups(banks: readonly Bank[]): { name: string; tone: Cou
  * depending on the By topic / Full papers switch (data-mode on an ancestor); courses without
  * full papers keep their topic link in both modes.
  */
-export function CourseCards({ groups, pageTransition = false, papersSoon }: { groups: readonly CourseGroup[]; pageTransition?: boolean; papersSoon?: string }) {
+export function CourseCards({ groups, pageTransition = false, papersSoon }: { groups: readonly CourseGroup[]; pageTransition?: boolean; papersSoon?: PapersSoon }) {
   const transition = pageTransition ? PAGE_NAVIGATION : undefined;
-  // With no full papers on the board, the Full papers switch says so instead of quietly repeating the topic links.
-  const soon = papersSoon && groups.every((group) => group.rows.every((row) => !row.papers)) ? <p className={styles.papersSoon} role="note">{papersSoon}</p> : null;
-  return <>{soon}<div className={styles.grid}>{groups.map((group) => <section className={`${styles.card} course-tone-${group.tone}`} data-subject-tone={group.tone} key={group.name}>
+  // With no full papers on the board, Full papers mode shows an empty state instead of the topic links again.
+  const empty = Boolean(papersSoon) && groups.every((group) => group.rows.every((row) => !row.papers));
+  return <>{empty && <PapersComingSoon className={styles.papersSoon} text={papersSoon!.text} action={papersSoon!.action} />}<div className={styles.grid} data-papers-empty={empty ? "true" : undefined}>{groups.map((group) => <section className={`${styles.card} course-tone-${group.tone}`} data-subject-tone={group.tone} key={group.name}>
     <header className={styles.head}><h3>{group.name}</h3><span className={styles.mark}><CourseIcon tone={group.tone} /></span></header>
     <div className={styles.rows}>{group.rows.map((row) => <Fragment key={row.slug}>
       <Link className={styles.row} transitionTypes={transition} href={row.topics.href} data-bank-slug={row.slug} data-mode-item={row.papers ? "topics" : undefined} data-has-free-tier={row.freeTier ? "true" : undefined} aria-label={`${row.name}${row.fresh ? ", new" : ""}, practice by topic`}>
