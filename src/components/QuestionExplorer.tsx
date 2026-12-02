@@ -751,6 +751,8 @@ access: ExplorerAccess;
     } catch { /* storage unavailable: no milestone */ }
   };
   const topNoteViewRef = useUpgradeView(nudgeBank, "top_note");
+  // A free-only dead end where paid questions match: the clearest moment to offer the plan (question_list_empty, 2026-12-01).
+  const emptyResultsViewRef = useUpgradeView(nudgeBank, "empty_results", sentUpgradeViews, JSON.stringify(filters));
   const lockedViewSentRef = useRef(false);
   const showsLockedCard = nudgesActive && shownQuestions.some((question) => !isPreviewQuestion(question.bankSlug, question.id));
   useEffect(() => {
@@ -1742,8 +1744,9 @@ access: ExplorerAccess;
                 <button type="button" className="text-button" onClick={() => { setPartialTopics(true); restartResults(); }}>Show {partialTopicFallback === 1 ? "it" : "them"}</button></div>
               : effectiveFreeOnly && matching.length > 0
                 // The commonest dead end (question_list_empty, 2026-12-01): the filters match questions, just none in the free years.
-                ? <div className="empty-state"><strong>No free questions match these filters.</strong><span>{matching.length.toLocaleString("en-US")} {matching.length === 1 ? "question outside the free years matches" : "questions outside the free years match"}.</span>
-                  <button type="button" className="text-button" onClick={() => { setFreeOnly(false); restartResults(); }}>Show {matching.length === 1 ? "it" : "them"}</button></div>
+                ? <div className="empty-state"><strong>No free questions match these filters.</strong><span>{matching.length.toLocaleString("en-US")} {matching.length === 1 ? "question outside the free years matches" : "questions outside the free years match"}{nudgesActive ? <>, in a plan from {UPGRADE_PRICE_MONTH}</> : null}.</span>
+                  <div className="empty-state-actions">{nudgesActive && <IntentPrefetchLink ref={emptyResultsViewRef} className="button primary" href={upgradeLink("empty_results")} onClick={() => trackUpgrade("click", nudgeBank, "empty_results")}>Unlock {matching.length === 1 ? "it" : "them"}</IntentPrefetchLink>}
+                  <button type="button" className="text-button" onClick={() => { setFreeOnly(false); restartResults(); }}>{nudgesActive ? "Preview" : "Show"} {matching.length === 1 ? "it" : "them"}</button></div></div>
                 : <div className="empty-state"><strong>No questions match that combination.</strong><span>Clear a filter and try again.</span>
                   {(search || activeCount > 0) && <button type="button" className="text-button" onClick={clearFilters}>Clear filters</button>}</div>)}
           {!savedWorksheetView && !sharedError && !missingSharedCount && freeGate.active && bankSlug && <FreeQuestionSignupGate bankSlug={bankSlug} sentViews={sentUpgradeViews} bankFreeCount={bankFreeCount} bankName={bankShortName} remainingCount={freeGate.remainingCount} signupHref={signupHref} signinHref={signinHref} plansHref={upgradeLink("signup_gate")} plansLine={yearFacts ? `Want ${yearFacts.newerPaidLabel} too? Plans start at ${UPGRADE_PRICE_MONTH}.` : `Want every year? Plans start at ${UPGRADE_PRICE_MONTH}.`} />}

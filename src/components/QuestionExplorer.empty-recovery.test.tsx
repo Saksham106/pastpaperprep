@@ -25,7 +25,9 @@ it("offers the matching paid questions when free-only filters leave nothing", as
     initialState={{ search: "", sort: "paper", filters: { years: [String(paidYear)] }, freeOnly: true, savedOnly: false, courseRoute: "all", visible: 24 }} />);
   expect(await screen.findByText("No free questions match these filters.")).toBeInTheDocument();
   expect(screen.getByText(new RegExp(`^${matching.toLocaleString("en-US")} questions? outside the free years match`))).toBeInTheDocument();
-  fireEvent.click(screen.getByRole("button", { name: /^Show (it|them)$/ }));
+  // The conversion moment: the plan that holds them, tracked as its own placement.
+  expect(screen.getByRole("link", { name: /^Unlock (it|them)$/ })).toHaveAttribute("href", "/pricing?product=bank_igcse&from=empty_results");
+  fireEvent.click(screen.getByRole("button", { name: /^Preview (it|them)$/ }));
   expect(screen.queryByText("No free questions match these filters.")).toBeNull();
   expect(screen.getByRole("checkbox", { name: "Free questions only" })).not.toBeChecked();
 });
