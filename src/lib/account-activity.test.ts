@@ -77,5 +77,20 @@ describe("account activity", () => {
     expect(rpc).toHaveBeenCalledTimes(1);
     expect(rpc).toHaveBeenCalledWith("record_account_activity", { p_area: "bank" });
   });
+
+  it("drops the send if the account changes while the auth client is still loading", async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("requestIdleCallback", undefined);
+    accountId.mockReturnValue("account-a");
+    const rpc = vi.fn().mockResolvedValue({ error: null });
+    let release!: (client: { rpc: typeof rpc }) => void;
+    const loading = new Promise<{ rpc: typeof rpc }>((resolve) => { release = resolve; });
+    recordAccountActivity("/banks/igcse", () => loading);
+    await vi.advanceTimersByTimeAsync(1500);
+    accountId.mockReturnValue("account-b"); // switched accounts while the lazy client import was held
+    release({ rpc });
+    await vi.runAllTimersAsync();
+    expect(rpc).not.toHaveBeenCalled();
+  });
 });
 

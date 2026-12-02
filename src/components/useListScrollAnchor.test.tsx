@@ -120,3 +120,23 @@ it("restores once across the explorer's remount and never saves the half-loaded 
   second.rerender(<List hook={hook} count={72} ready />);
   expect(layout.scrollTo.mock.calls.length).toBe(calls);
 });
+
+it("leaves the browser's own restore on when session storage is blocked", async () => {
+  stubLayout();
+  navigationType("reload");
+  vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("blocked"); });
+  const hook = await loadHook();
+  render(<List hook={hook} count={72} ready />);
+  expect(window.history.scrollRestoration).toBe("auto");
+});
+
+it("waits for the list the student left (URL filters applied) even when the card is already on the page", async () => {
+  const layout = stubLayout();
+  navigationType("reload");
+  const hook = await loadHook();
+  window.sessionStorage.setItem(`${hook.LIST_ANCHOR_PREFIX}/banks/ib-physics-hl?free=1&page=3`, JSON.stringify({ id: "q10", offset: 0, y: 10_500, at: Date.now() }));
+  const view = render(<List hook={hook} count={72} ready={false} />);
+  expect(layout.scrollTo).not.toHaveBeenCalledWith(expect.objectContaining({ top: 10_500 }));
+  view.rerender(<List hook={hook} count={72} ready />);
+  expect(layout.scrollTo).toHaveBeenLastCalledWith({ top: 10_500, behavior: "instant" });
+});

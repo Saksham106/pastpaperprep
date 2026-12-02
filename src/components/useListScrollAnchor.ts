@@ -49,6 +49,15 @@ function anchorFor(list: HTMLElement): Anchor | null {
   return { id: "", offset: 0, y: Math.round(window.scrollY), at: Date.now() };
 }
 
+function storageWorks(): boolean {
+  try {
+    const probe = `${LIST_ANCHOR_PREFIX}probe`;
+    window.sessionStorage.setItem(probe, "1");
+    window.sessionStorage.removeItem(probe);
+    return true;
+  } catch { return false; }
+}
+
 function readAnchor(): Anchor | null {
   try {
     const value = JSON.parse(window.sessionStorage.getItem(anchorKey()) ?? "null") as Partial<Anchor> | null;
@@ -68,6 +77,8 @@ function writeAnchor(anchor: Anchor | null) {
 export function useListScrollAnchor(list: RefObject<HTMLElement | null>, ready: boolean) {
   // The browser's restore would land on a page shorter than the list will be; this hook restores instead.
   useEffect(() => {
+    // Without working session storage nothing could be restored: leave the browser's own restore on.
+    if (!storageWorks()) return;
     startRestoreIfReturning();
     if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
     // Start a pending restore from the top, so the list grows below the screen instead of under it.
@@ -113,7 +124,9 @@ export function useListScrollAnchor(list: RefObject<HTMLElement | null>, ready: 
       if (restore.state !== "pending") return true;
       if (Date.now() - restore.startedAt > RESTORE_WINDOW_MS) { restore.state = "done"; return true; }
       const card = anchor.id ? root.querySelector<HTMLElement>(`article[data-question-id="${CSS.escape(anchor.id)}"]`) : null;
-      if (!card && !(ready && !anchor.id)) return false;
+      // The list must be the one the student left (URL filters applied, whole index in) before anchoring.
+      if (!ready) return false;
+      if (!card && anchor.id) return false;
       const top = Math.max(0, Math.round(card ? window.scrollY + card.getBoundingClientRect().top - anchor.offset : anchor.y));
       // Not reachable yet (the page below is still growing): scrolling now would stop at the bottom,
       // where the growth would then push things around under the student. Wait for the page to grow.
