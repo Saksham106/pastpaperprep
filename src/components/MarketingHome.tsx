@@ -6,7 +6,7 @@ import Image from "next/image";
 import { ArrowRight, CaretDown } from "@phosphor-icons/react/dist/ssr";
 import type { Bank } from "@/lib/banks";
 import { getCatalogRuntimeBanks } from "@/lib/catalog";
-import { CourseCards, groupCourses } from "@/components/CourseCards";
+import { CourseCards, groupCourses, PAPERS_COMING_SOON, type PapersSoon } from "@/components/CourseCards";
 import { HOME_POPULAR_BANKS } from "@/lib/recent-banks";
 import { PRACTICE_MODES } from "@/components/practice-modes";
 import { SmartSearch } from "@/components/SmartSearch";
@@ -37,8 +37,8 @@ const roundedDown = (count: number) => `${(Math.floor(count / 1000) * 1000).toLo
 /** Full-paper library facts per bank, from the build-time archive; absent while the library is off. */
 export type HomePaperLinks = Readonly<Record<string, { href: string; count: number }>>;
 
-function SubjectCards({ banks, papers }: { banks: readonly Bank[]; papers: HomePaperLinks }) {
-  return <CourseCards groups={groupCourses(banks, (bank) => ({ slug: bank.slug, name: bank.shortName, topics: { href: bankEntryHref(bank.slug), count: bank.questionCount }, papers: papers[bank.slug], freeTier: hasFreeTier(bank.slug) }))} popular={HOME_POPULAR_BANKS} />;
+function SubjectCards({ banks, papers, papersSoon }: { banks: readonly Bank[]; papers: HomePaperLinks; papersSoon?: PapersSoon }) {
+  return <CourseCards papersSoon={papersSoon} groups={groupCourses(banks, (bank) => ({ slug: bank.slug, name: bank.shortName, topics: { href: bankEntryHref(bank.slug), count: bank.questionCount }, papers: papers[bank.slug], freeTier: hasFreeTier(bank.slug) }))} popular={HOME_POPULAR_BANKS} />;
 }
 
 export function MarketingHome({ environment = process.env, papers = {}, news = [], comingSoon = [] }: { environment?: Record<string, string | undefined>; papers?: HomePaperLinks; news?: readonly UpdateNews[]; comingSoon?: readonly string[] }) {
@@ -70,7 +70,7 @@ export function MarketingHome({ environment = process.env, papers = {}, news = [
 
     <section className={`shell ${styles.banks}`} id="question-banks" data-home-section="banks" aria-labelledby="question-banks-heading">
       <h2 className="sr-only" id="question-banks-heading">Question banks</h2>
-      <QualificationTabs modes={hasFullPapers ? PRACTICE_MODES : undefined} items={[...(cambridgeBanks.length > 0 ? [{ id: "cambridge-catalog", label: "Cambridge IGCSE", qualification: "igcse" as const, panel: <SubjectCards banks={cambridgeBanks} papers={papers} /> }] : []), ...(ibBanks.length > 0 ? [{ id: "ib-catalog", label: "IB Diploma", qualification: "ib" as const, panel: <SubjectCards banks={ibBanks} papers={papers} /> }] : []), ...(aLevelBanks.length > 0 ? [{ id: "a-level-catalog", label: "Cambridge A Level", qualification: "a-level" as const, panel: <SubjectCards banks={aLevelBanks} papers={papers} /> }] : []), ...(cbseBanks.length > 0 ? [{ id: "cbse-catalog", label: "CBSE", qualification: "cbse" as const, panel: <SubjectCards banks={cbseBanks} papers={papers} /> }] : [])]} />
+      <QualificationTabs modes={hasFullPapers ? PRACTICE_MODES : undefined} items={[...(cambridgeBanks.length > 0 ? [{ id: "cambridge-catalog", label: "Cambridge IGCSE", qualification: "igcse" as const, panel: <SubjectCards banks={cambridgeBanks} papers={papers} /> }] : []), ...(ibBanks.length > 0 ? [{ id: "ib-catalog", label: "IB Diploma", qualification: "ib" as const, panel: <SubjectCards banks={ibBanks} papers={papers} /> }] : []), ...(aLevelBanks.length > 0 ? [{ id: "a-level-catalog", label: "Cambridge A Level", qualification: "a-level" as const, panel: <SubjectCards banks={aLevelBanks} papers={papers} /> }] : []), ...(cbseBanks.length > 0 ? [{ id: "cbse-catalog", label: "CBSE", qualification: "cbse" as const, panel: <SubjectCards banks={cbseBanks} papers={papers} papersSoon={PAPERS_COMING_SOON.cbse} /> }] : [])]} />
     </section>
 
     <section className={styles.proofBand} data-home-section="proof" aria-labelledby="proof-heading">
