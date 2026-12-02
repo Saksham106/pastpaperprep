@@ -92,6 +92,9 @@ const nextConfig: NextConfig = {
     // One quality for everything. The landing artwork at 75 looks the same as 90 at display
     // size and is 30-45% smaller (it was asking for 85, which Next coerced up to 90).
     qualities: [75],
+    // AVIF first: the home hero layers are ~300 KB each as WebP at desktop widths and LCP on the
+    // home page (2026-12-01 field audit); AVIF carries the same artwork in far fewer bytes.
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",

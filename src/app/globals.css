@@ -637,7 +637,10 @@ main { min-height: 72vh; }
 }
 .access-notice { margin-top: 10px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; color: var(--muted); font-size: .84rem; }
 .access-notice a { color: var(--cobalt); font-weight: 830; }
-.free-value-strip { margin-top: 10px; padding: 9px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--cobalt-faint); border: 0; border-radius: 8px; font-size: .84rem; }
+.free-value-strip { margin-top: 10px; padding: 9px 14px; display: grid; background: var(--cobalt-faint); border: 0; border-radius: 8px; font-size: .84rem; }
+/* Every version shares one grid cell, so the strip is as tall as its tallest version whichever one shows. */
+.free-value-variant { grid-area: 1 / 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.free-value-variant[data-active="false"] { visibility: hidden; }
 .free-value-strip p { min-width: 0; margin: 0; color: var(--ink-soft); }
 .free-value-strip p span { color: var(--muted); }
 .free-value-link { flex: 0 0 auto; color: var(--cobalt-strong); font-weight: 750; white-space: nowrap; }
@@ -829,6 +832,7 @@ main { min-height: 72vh; }
 .muted { color: var(--muted); font-size: .8rem; }
 .empty-state { padding: 64px 20px; display: grid; gap: 6px; text-align: center; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: 14px; }
 .empty-state strong { color: var(--ink); }
+.empty-state-actions { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
 .load-more { min-height: 46px; margin: 24px auto 0; padding: 0 18px; display: block; color: var(--surface); background: var(--ink); border: 0; border-radius: 10px; font-weight: 820; }
 .free-question-signup-gate { position: relative; margin: 34px 0 24px; padding: clamp(26px, 4vw, 40px); overflow: hidden; color: var(--ink); background: color-mix(in srgb, var(--paper-warm) 68%, var(--surface)); border: 0; border-top: 3px solid var(--burgundy); border-bottom: 1px solid var(--line-strong); border-radius: 0; box-shadow: none; }
 .free-question-signup-gate::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: color-mix(in srgb, var(--burgundy) 22%, transparent); }
@@ -2186,7 +2190,7 @@ main { min-height: 72vh; }
   .explorer-toolbar .sort-select-menu { left: 0; right: 0; min-width: 0; }
   .explorer-toolbar .toolbar-icon-button { width: 44px; min-height: 44px; }
   .free-value-strip { margin-top: 6px; padding: 8px 12px; font-size: .78rem; }
-  .free-value-strip:not(.is-upgrade) p span { display: none; }
+  .free-value-variant:not(.is-upgrade) p span { display: none; }
   .question-list { gap: 12px; }
   .question-actions { padding: 10px 13px; }
 }

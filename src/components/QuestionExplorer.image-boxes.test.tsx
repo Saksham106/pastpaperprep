@@ -41,3 +41,28 @@ it("renders each card's loading placeholder in its image's real shape, so the im
   expect(card.querySelector(".question-images .asset-placeholder")).toBeNull();
   expect(shapes(card)).toEqual(before);
 });
+
+it("server-renders the first screen's free question images with the same links as the free index", async () => {
+  const { renderToString } = await import("react-dom/server");
+  const explorer = (await loadBankExplorer("igcse"))!;
+  expect(explorer.initialAssets.length).toBeGreaterThan(0);
+  expect(explorer.initialAssets.length).toBeLessThanOrEqual(3);
+  const index = buildFreeAssetIndex("igcse", await loadBankAssetManifest("igcse"), (_id, details) => details);
+  for (const asset of explorer.initialAssets) expect(asset.urls).toEqual(index.questions[asset.questionId]?.question?.urls);
+
+  const html = renderToString(<QuestionExplorer questions={explorer.initialQuestions} bankSlug="igcse" initialAssets={explorer.initialAssets}
+    access={{ authenticated: false, bankAccess: false, canExportPdf: false }} initialState={explorer.initialState} />);
+  // The LCP image is in the HTML, high priority, before any script or index fetch runs.
+  const first = explorer.initialAssets[0].urls[0];
+  expect(html).toContain(first.replace(/&/g, "&amp;"));
+  expect(html).toMatch(/fetchPriority="high"|fetchpriority="high"/);
+});
+
+it("never puts a paid question's image on the first screen", async () => {
+  const { freeQuestionAssetsForFirstScreen } = await import("@/lib/free-public-assets");
+  const explorer = (await loadBankExplorer("igcse"))!;
+  const paid = (await import("@/lib/question-loader")).loadBankQuestions("igcse")
+    .then((questions) => questions.find((question) => !explorer.initialAssets.some((asset) => asset.questionId === question.id) && question.year >= 2023)!);
+  const question = await paid;
+  expect(freeQuestionAssetsForFirstScreen("igcse", [{ id: question.id, questionAssetPaths: question.questionAssetPaths }])).toEqual([]);
+});

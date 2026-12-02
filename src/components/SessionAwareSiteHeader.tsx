@@ -2,27 +2,31 @@
 
 import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
-import { createClient } from "@/lib/supabase/browser";
+import { loadBrowserSupabase } from "@/lib/supabase/browser-lazy";
 import { setSessionHint } from "@/lib/supabase/auth-cookie";
 
 export function SessionAwareSiteHeader({ pastPapers = false, paperBoards = [], notes = false }: { pastPapers?: boolean; paperBoards?: readonly string[]; notes?: boolean }) {
   const [authenticated, setAuthenticated] = useState(false);
 
   useEffect(() => {
-    const supabase = createClient();
     let active = true;
-    void supabase.auth.getSession().then(({ data }) => {
+    let subscription: { unsubscribe(): void } | undefined;
+    // Loaded after the page is on screen; the <head> session hint covers the first paint.
+    void loadBrowserSupabase().then((supabase) => {
       if (!active) return;
-      setAuthenticated(Boolean(data.session?.user));
-      setSessionHint(Boolean(data.session?.user));
-    });
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setAuthenticated(Boolean(session?.user));
-      setSessionHint(Boolean(session?.user));
-    });
+      void supabase.auth.getSession().then(({ data }) => {
+        if (!active) return;
+        setAuthenticated(Boolean(data.session?.user));
+        setSessionHint(Boolean(data.session?.user));
+      });
+      subscription = supabase.auth.onAuthStateChange((_event, session) => {
+        setAuthenticated(Boolean(session?.user));
+        setSessionHint(Boolean(session?.user));
+      }).data.subscription;
+    }).catch(() => { /* No auth client: the header keeps its signed-out links. */ });
     return () => {
       active = false;
-      subscription.unsubscribe();
+      subscription?.unsubscribe();
     };
   }, []);
 

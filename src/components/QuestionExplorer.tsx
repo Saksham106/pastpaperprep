@@ -35,7 +35,10 @@ import { currentQuestionIds } from "@/lib/question-id-aliases";
 import type { QuestionFilters, QuestionSort, UnifiedQuestion } from "@/lib/questions";
 import type { AssetRequest } from "@/lib/asset-access";
 import type { BankSlug } from "@/lib/banks";
-import { fetchFreeAssets, fetchPdfAssets, fetchSignedAssets, PdfSignError, pdfFailureReason, isSignedAssetFresh, signAssetBatches, lapsedSignedAssetExpiry, preferSignedFreeAssets, resetFreeAssetRecovery, signedAssetKey, type SignedAsset } from "@/lib/signed-assets";
+import { FREE_PUBLIC_ASSET_LIFETIME_MS, fetchFreeAssets, fetchPdfAssets, fetchSignedAssets, PdfSignError, pdfFailureReason, isSignedAssetFresh, signAssetBatches, lapsedSignedAssetExpiry, preferSignedFreeAssets, resetFreeAssetRecovery, signedAssetKey, type SignedAsset } from "@/lib/signed-assets";
+import type { FirstScreenFreeAsset } from "@/lib/free-public-assets";
+import { useListScrollAnchor } from "@/components/useListScrollAnchor";
+import { buildPaperPath } from "@/lib/worksheet-build-links";
 import { isFreePublicAssetUrl } from "@/lib/free-asset-index";
 import { pulseSuccess, shakeElement } from "@/lib/button-feedback";
 import { documentHasSupabaseAuthCookie, subscribeToSessionChanges } from "@/lib/supabase/auth-cookie";
@@ -296,6 +299,7 @@ function SessionQuestionExplorer({
   exportMarker,
   initialState = DEFAULT_EXPLORER_STATE,
   initialTeasers = [],
+  initialAssets = [],
   studyState = EMPTY_STUDY_STATE,
   bootstrapUrl,
   hydrateFromLocation = false,
@@ -314,6 +318,8 @@ access: ExplorerAccess;
   initialState?: ExplorerState;
   /** Paid teasers for `initialState`, picked by the server so feed cards render before the full index loads. */
   initialTeasers?: FeedTeaser[];
+  /** First-screen free question images from the prerender (bank-explorer.ts), so the LCP image is in the HTML. */
+  initialAssets?: readonly FirstScreenFreeAsset[];
   studyState?: ExplorerStudyState;
   bootstrapUrl?: string;
   hydrateFromLocation?: boolean;
@@ -401,7 +407,8 @@ access: ExplorerAccess;
   const [pdfStatus, setPdfStatus] = useState("");
   const [pdfStatusKind, setPdfStatusKind] = useState<"progress" | "success" | "error" | "cancelled">("progress");
   const shareButtonRef = useRef<HTMLButtonElement>(null);
-  const [signedAssets, setSignedAssets] = useState(new Map<string, SignedAsset>());
+  // Public free links live as long as an index read (signed-assets.ts), from this render on.
+  const [signedAssets, setSignedAssets] = useState(() => new Map<string, SignedAsset>(initialAssets.map((asset) => [signedAssetKey(asset.questionId, asset.kind), { ...asset, expiresAt: Date.now() + FREE_PUBLIC_ASSET_LIFETIME_MS }])));
   const signingAssetKeysRef = useRef(new Set<string>());
   const [failedAssetKeys, setFailedAssetKeys] = useState(new Set<string>());
   const [assetError, setAssetError] = useState("");
@@ -596,6 +603,10 @@ access: ExplorerAccess;
     return () => clearTimeout(timer);
   }, [deadEnd, bank, filters, normalizedListSearch, effectiveFreeOnly, activeFilterCount]);
   const accessResolved = locationHydrated && !bootstrapPending;
+  // Coming back to a long list lands on the question the student left, not on a shorter page's footer.
+  const questionListRef = useRef<HTMLDivElement>(null);
+  // Settled = the whole bank index is in (the prerender holds only the first page) and filters have caught up.
+  useListScrollAnchor(questionListRef, accessResolved && listSettled);
   const freeGate = getFreeQuestionGate({ resolved: accessResolved, authenticated: resolvedAccess.authenticated, bankAccess: resolvedAccess.bankAccess, freeOnly, freeQuestionCount: matchingFreeCount });
   // "Revise this topic": lessons for the picked subtopic or topic (filters only, not saved or shared sets).
   // The 0580 fallback ranks the questions on screen (shownQuestions), so it is computed after them.
@@ -743,6 +754,8 @@ access: ExplorerAccess;
     } catch { /* storage unavailable: no milestone */ }
   };
   const topNoteViewRef = useUpgradeView(nudgeBank, "top_note");
+  // A free-only dead end where paid questions match: the clearest moment to offer the plan (question_list_empty, 2026-12-01).
+  const emptyResultsViewRef = useUpgradeView(nudgeBank, "empty_results", sentUpgradeViews, JSON.stringify(filters));
   const lockedViewSentRef = useRef(false);
   const showsLockedCard = nudgesActive && shownQuestions.some((question) => !isPreviewQuestion(question.bankSlug, question.id));
   useEffect(() => {
@@ -1656,7 +1669,12 @@ access: ExplorerAccess;
       {indexError && <div className="access-notice" role="alert"><span>{indexError}</span><button className="text-button" type="button" onClick={() => { setIndexError(""); setIndexAttempt((attempt) => attempt + 1); }}>Retry question index</button></div>}
       {assetError && <div className="access-notice" role="alert"><span>{assetError}</span><button className="text-button" type="button" onClick={retryQuestionAssets}>Retry images</button></div>}
       {studyError && <div className="access-notice" role="alert">{studyError}</div>}
-      {!resolvedAccess.bankAccess && <div className={`free-value-strip${nudgesActive && yearFacts ? " is-upgrade" : ""}`}><p>{nudgesActive && yearFacts ? (effectiveFreeOnly ? <><strong>You’re practising {yearFacts.freeLabel} papers.</strong> <span>The {yearFacts.newerPaidLabel} papers, including {yearFacts.latestYear}, need a plan.</span></> : <strong>Locked questions include the {yearFacts.newerPaidLabel} papers.</strong>) : <><strong>{sharedSetView ? "Free questions in this set are open." : effectiveFreeOnly ? "Free exam years are open." : "You’re browsing the full bank."}</strong> <span>{sharedSetView ? "Questions outside your plan stay locked; signing in unlocks every free question in the set." : effectiveFreeOnly ? "Practise now, or clear the Free questions only filter to preview the rest." : "Locked questions show what a paid bank plan unlocks."}</span></>}</p>{nudgesActive ? <IntentPrefetchLink ref={topNoteViewRef} className="free-value-link" href={upgradeLink("top_note")} onClick={() => trackUpgrade("click", nudgeBank, "top_note")}>Unlock from {UPGRADE_PRICE_LABEL}<span aria-hidden="true"> →</span></IntentPrefetchLink> : <IntentPrefetchLink className="free-value-link" href={plansHref}>{PLANS_LABEL}<span aria-hidden="true"> →</span></IntentPrefetchLink>}</div>}
+      {/* One fixed slot: the visitor and member versions are stacked, so the strip keeps its height while access
+          resolves and the cards below never move (bank CLS, 2026-12-01). Only the active version is visible. */}
+      <div className="free-value-strip">
+        <div className={`free-value-variant${!resolvedAccess.bankAccess && nudgesActive && yearFacts ? " is-upgrade" : ""}`} aria-hidden={resolvedAccess.bankAccess || undefined} data-active={!resolvedAccess.bankAccess}><p>{nudgesActive && yearFacts ? (effectiveFreeOnly ? <><strong>You’re practising {yearFacts.freeLabel} papers.</strong> <span>The {yearFacts.newerPaidLabel} papers, including {yearFacts.latestYear}, need a plan.</span></> : <strong>Locked questions include the {yearFacts.newerPaidLabel} papers.</strong>) : <><strong>{sharedSetView ? "Free questions in this set are open." : effectiveFreeOnly ? "Free exam years are open." : "You’re browsing the full bank."}</strong> <span>{sharedSetView ? "Questions outside your plan stay locked; signing in unlocks every free question in the set." : effectiveFreeOnly ? "Practise now, or clear the Free questions only filter to preview the rest." : "Locked questions show what a paid bank plan unlocks."}</span></>}</p>{nudgesActive ? <IntentPrefetchLink ref={topNoteViewRef} className="free-value-link" href={upgradeLink("top_note")} onClick={() => trackUpgrade("click", nudgeBank, "top_note")}>Unlock from {UPGRADE_PRICE_LABEL}<span aria-hidden="true"> →</span></IntentPrefetchLink> : <IntentPrefetchLink className="free-value-link" href={plansHref}>{PLANS_LABEL}<span aria-hidden="true"> →</span></IntentPrefetchLink>}</div>
+        <div className="free-value-variant is-member" aria-hidden={!resolvedAccess.bankAccess || undefined} data-active={resolvedAccess.bankAccess}><p><strong>Your plan includes every {bankShortName} question.</strong> <span>Pick any of them for a printable paper.</span></p>{resolvedAccess.canExportPdf && bank ? <IntentPrefetchLink className="free-value-link" href={buildPaperPath(bank)} tabIndex={resolvedAccess.bankAccess ? undefined : -1}>Build a paper<span aria-hidden="true"> →</span></IntentPrefetchLink> : null}</div>
+      </div>
 
       <div className="explorer-layout">
         {filtersOpen && <button className="filter-backdrop" type="button" tabIndex={-1} aria-hidden="true" onClick={() => setFiltersOpen(false)} />}
@@ -1664,7 +1682,8 @@ access: ExplorerAccess;
           <div className="filter-sidebar-heading"><strong id="filter-sidebar-title">Filters</strong><button className="filter-close" type="button" aria-label="Close filters" onClick={() => setFiltersOpen(false)}><X /></button></div>
           <FilterSearch bank={bank} topics={options.topics} subtopics={searchSubtopics} earlier={searchEarlierSubtopics} years={options.years} selected={searchSelected} onToggle={toggle} questions={topicSourceQuestions}>
           {!resolvedAccess.bankAccess && bankHasFreeTier && <div className="filter-group" role="group" aria-labelledby="filter-access"><h3 id="filter-access">Access</h3><div className="filter-options"><label><input aria-label="Free questions only" type="checkbox" checked={effectiveFreeOnly} onChange={() => { setFreeOnly((current) => !current); restartResults(); }} /><span>Free questions only</span></label></div></div>}
-          {(resolvedAccess.authenticated || !bootstrapPending) && <div className="filter-group" role="group" aria-labelledby="filter-study"><h3 id="filter-study">Study</h3><div className="filter-options"><label><input aria-label="Saved questions only" type="checkbox" checked={savedOnly} onChange={() => { if (!resolvedAccess.authenticated) { openSigninPrompt({ reason: "saved-filter" }); return; } setSavedOnly((current) => !current); restartResults(); }} /><span>Saved questions only</span></label></div></div>}
+          {/* Always in the sidebar, so it never pops in under the reader; it waits for the account before it answers a click. */}
+          <div className="filter-group" role="group" aria-labelledby="filter-study"><h3 id="filter-study">Study</h3><div className="filter-options"><label><input aria-label="Saved questions only" type="checkbox" checked={savedOnly} disabled={bootstrapPending && !resolvedAccess.authenticated} onChange={() => { if (!resolvedAccess.authenticated) { openSigninPrompt({ reason: "saved-filter" }); return; } setSavedOnly((current) => !current); restartResults(); }} /><span>Saved questions only</span></label></div></div>
           <FilterGroup label="Topics" filterKey="topics" values={options.topics} selected={filters.topics ?? []} onToggle={toggle} />
           {!!filters.topics?.length && <div className="filter-group filter-partial"><div className="filter-options"><label><input type="checkbox" checked={partialTopics} onChange={() => { setPartialTopics((current) => !current); restartResults(); }} /><span>Include questions that partly cover a topic</span></label></div></div>}
           <FilterGroup label="Subtopics" filterKey="subtopics" values={visibleSubtopics} selected={filters.subtopics ?? []} onToggle={toggle} bank={bank} />
@@ -1706,7 +1725,7 @@ access: ExplorerAccess;
             {Object.entries(filters).flatMap(([key, values]) => (values ?? []).map((value) => <button key={`${key}-${value}`} onClick={() => toggle(key as MultiKey, value)}>{key === "officialItems" ? `Syllabus ${value}` : formatPublicLabel(bank === "igcse" || bank === "igcse-additional" ? formatMathsPickerLabel(bank, value) : value)} <X /></button>))}
           </div>}
           {!savedWorksheetView && !sharedSetView && topicNotes && notesCard && resultQuestions.length > 0 && <NotesTopicCard key={topicNotes.key} bank={bank ?? ""} tone={notesTone} view={topicNotes} courseHref={notesCard.courseHref} sentViews={sentUpgradeViews} onClosed={() => resultsHeadingRef.current?.focus()} />}
-          <div className="question-list">
+          <div className="question-list" ref={questionListRef}>
             {shownQuestions.map((question, index) => {
               const unlocked = resolvedAccess.bankAccess || isPreviewQuestion(question.bankSlug, question.id);
               const questionAsset = signedAssets.get(signedAssetKey(question.id, "question"));
@@ -1726,7 +1745,13 @@ access: ExplorerAccess;
             : partialTopicFallback
               ? <div className="empty-state"><strong>No questions are mainly on {filters.topics!.length === 1 ? filters.topics![0] : "these topics"}.</strong><span>{partialTopicFallback.toLocaleString("en-US")} {partialTopicFallback === 1 ? "question partly covers" : "questions partly cover"} {filters.topics!.length === 1 ? "it" : "them"}.</span>
                 <button type="button" className="text-button" onClick={() => { setPartialTopics(true); restartResults(); }}>Show {partialTopicFallback === 1 ? "it" : "them"}</button></div>
-              : <div className="empty-state"><strong>No questions match that combination.</strong><span>Clear a filter and try again.</span></div>)}
+              : effectiveFreeOnly && matching.length > 0
+                // The commonest dead end (question_list_empty, 2026-12-01): the filters match questions, just none in the free years.
+                ? <div className="empty-state"><strong>No free questions match these filters.</strong><span>{matching.length.toLocaleString("en-US")} {matching.length === 1 ? "question outside the free years matches" : "questions outside the free years match"}{nudgesActive ? <>, in a plan from {UPGRADE_PRICE_MONTH}</> : null}.</span>
+                  <div className="empty-state-actions">{nudgesActive && <IntentPrefetchLink ref={emptyResultsViewRef} className="button primary" href={upgradeLink("empty_results")} onClick={() => trackUpgrade("click", nudgeBank, "empty_results")}>Unlock {matching.length === 1 ? "it" : "them"}</IntentPrefetchLink>}
+                  <button type="button" className="text-button" onClick={() => { setFreeOnly(false); restartResults(); }}>{nudgesActive ? "Preview" : "Show"} {matching.length === 1 ? "it" : "them"}</button></div></div>
+                : <div className="empty-state"><strong>No questions match that combination.</strong><span>Clear a filter and try again.</span>
+                  {(search || activeCount > 0) && <button type="button" className="text-button" onClick={clearFilters}>Clear filters</button>}</div>)}
           {!savedWorksheetView && !sharedError && !missingSharedCount && freeGate.active && bankSlug && <FreeQuestionSignupGate bankSlug={bankSlug} sentViews={sentUpgradeViews} bankFreeCount={bankFreeCount} bankName={bankShortName} remainingCount={freeGate.remainingCount} signupHref={signupHref} signinHref={signinHref} plansHref={upgradeLink("signup_gate")} plansLine={yearFacts ? `Want ${yearFacts.newerPaidLabel} too? Plans start at ${UPGRADE_PRICE_MONTH}.` : `Want every year? Plans start at ${UPGRADE_PRICE_MONTH}.`} />}
           {!savedWorksheetView && !sharedSetView && !freeGate.active && visible < filtered.length && <button className="load-more" onPointerEnter={prefetchNextPage} onFocus={prefetchNextPage} onTouchStart={prefetchNextPage} onClick={() => { setVisible((count) => count + EXPLORER_PAGE_SIZE); trackProductEvent("question_list_more", { bank: bank ?? "unknown", shown: Math.min(visible + EXPLORER_PAGE_SIZE, filtered.length) }); }}>Show 24 more questions</button>}
         </div>
@@ -1948,7 +1973,7 @@ function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, 
   };
 
   return (
-    <article className={`question-card question-paper${selected && selectable ? " is-selected" : ""}`}>
+    <article className={`question-card question-paper${selected && selectable ? " is-selected" : ""}`} data-question-id={question.id}>
       <header className="question-card-header"><div className="question-meta"><span>{question.year} {question.session}</span>{isNotSatSeries(question.bankSlug, question.year, question.session) && <span>Not sat</span>}{qualificationIdOfSlug(question.bankSlug) === "cbse"
         // CBSE: one theory paper per subject (Class 10 Maths' level is its tab), printed as sets: cite the set once.
         ? <><span>Question {question.number}</span>{question.zone && <span>Set {question.zone}</span>}</>

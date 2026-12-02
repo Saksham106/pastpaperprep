@@ -8,6 +8,10 @@ import { mergeQuestionRichDetails, publicMetadataToQuestion, toPublicQuestionMet
 import { loadQuestionImageShapes } from "@/lib/question-image-shapes";
 import { loadBankQuestions } from "@/lib/question-loader";
 import { FEED_TEASER_LIMIT, feedTeaserPool, type FeedTeaser } from "@/lib/upgrade-copy";
+import { freeQuestionAssetsForFirstScreen } from "@/lib/free-public-assets";
+
+/** Cards on a first screen: their free images ship in the HTML (the rest come from the index). */
+const FIRST_SCREEN_IMAGE_QUESTIONS = 3;
 
 /**
  * Static first page of a bank explorer, optionally narrowed by a route preset (a topic or
@@ -46,11 +50,18 @@ export async function loadBankExplorer(slug: BankSlug, routePreset: ExplorerSear
       ? mergeQuestionRichDetails(sized, getQuestionRichDetails(sourceQuestion, [], new Date(), localPreview))
       : sized;
   });
+  // The first screen's free question images go in the HTML, so the LCP image starts loading with
+  // the page instead of after hydration and the whole-bank free index (field LCP, 2026-12-01).
+  const initialAssets = localPreview || !hasFreeTier(slug) ? [] : freeQuestionAssetsForFirstScreen(slug,
+    initialQuestions.slice(0, FIRST_SCREEN_IMAGE_QUESTIONS).flatMap((question) => {
+      const source = sourceById.get(question.id);
+      return source ? [{ id: question.id, questionAssetPaths: source.questionAssetPaths, imageSizes: question.imageSizes }] : [];
+    }));
   // The page's paid-question teasers, so the feed cards are in the HTML instead of arriving with the full index.
   const initialTeasers = initialState.freeOnly
     ? feedTeaserPool(routeMatches.filter((question) => matchesCourseRoute(question.syllabusRoute, initialState.courseRoute)))
       .slice(0, FEED_TEASER_LIMIT)
       .map(({ id, year, session, paper, number, marks, primaryTopic }): FeedTeaser => ({ id, year, session, paper, number, marks, primaryTopic }))
     : [];
-  return { localPreview, initialState, initialQuestions, initialTeasers, routeMatches };
+  return { localPreview, initialState, initialQuestions, initialAssets, initialTeasers, routeMatches };
 }

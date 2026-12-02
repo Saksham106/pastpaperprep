@@ -43,6 +43,34 @@ export function listFreePublicAssets(bank: BankSlug, manifest: AssetManifest): F
   return assets;
 }
 
+/** One kind's public links, crops and sizes for a free question, as the static index lists them. */
+function publicAssetEntry(bank: BankSlug, questionId: string, kind: AssetKind, paths: readonly string[], sizes: Array<[number, number] | null>) {
+  return {
+    urls: paths.map(freePublicAssetUrl),
+    displayCrops: paths.map((path) => reviewedBlankTailForSignedAsset(bank, questionId, kind, path)),
+    ...sizesPxField(sizes),
+  };
+}
+
+/**
+ * The first screen's free question images, built from the loaded questions at prerender so the
+ * page HTML carries the LCP image instead of waiting for scripts and the whole-bank index. Same
+ * links as public/free-assets/<bank>.json (buildFreeAssetIndex); paid questions never qualify.
+ */
+export function freeQuestionAssetsForFirstScreen(
+  bank: BankSlug,
+  questions: ReadonlyArray<{ id: string; questionAssetPaths: readonly string[]; imageSizes?: Array<[number, number] | null> }>,
+): FirstScreenFreeAsset[] {
+  return questions.flatMap((question) => {
+    const paths = question.questionAssetPaths;
+    if (!isPreviewQuestion(bank, question.id) || !paths.length || !paths.every(isSafeFreeAssetPath)) return [];
+    const sizes = paths.map((_, index) => question.imageSizes?.[index] ?? null);
+    return [{ questionId: question.id, kind: "question" as const, ...publicAssetEntry(bank, question.id, "question", paths, sizes) }];
+  });
+}
+export type FirstScreenFreeAsset = { questionId: string; kind: "question"; urls: string[]; displayCrops: Array<VisibleImageCropOrNull>; sizesPx?: Array<[number, number] | null> };
+type VisibleImageCropOrNull = ReturnType<typeof reviewedBlankTailForSignedAsset>;
+
 /**
  * The same payload /api/assets/free returns for each free question, with public links instead of
  * signed ones. `details` must already be the free-visitor projection (richDetailsFor with no
@@ -63,9 +91,7 @@ export function buildFreeAssetIndex(
       // An explicit empty entry is a successful text-only/absent result, not an index miss.
       // Keep omitted entries in older indexes distinguishable so they still use safe fallback.
       question[kind] = {
-        urls: paths.map(freePublicAssetUrl),
-        displayCrops: paths.map((path) => reviewedBlankTailForSignedAsset(bank, questionId, kind, path)),
-        ...sizesPxField(deliveredAssetSizes(entry, kind)),
+        ...publicAssetEntry(bank, questionId, kind, paths, deliveredAssetSizes(entry, kind)),
         ...(mcqAnswer ? { mcqAnswer } : {}),
       };
     }

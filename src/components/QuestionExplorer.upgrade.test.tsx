@@ -47,7 +47,9 @@ describe("bank page upgrade nudges", () => {
 
   it("leads with the newest paid years in the top note", () => {
     render(<QuestionExplorer questions={mixed()} bankSlug="igcse" access={anonymous} initialState={state(true)} />);
-    const note = document.querySelector(".free-value-strip")!;
+    // The strip stacks a visitor and a member version in one slot (fixed height); the visitor one shows here.
+    const note = document.querySelector('.free-value-variant[data-active="true"]')!;
+    expect(document.querySelectorAll(".free-value-strip > .free-value-variant")).toHaveLength(2);
     expect(note).toHaveClass("is-upgrade");
     expect(note).toHaveTextContent("You’re practising 2016–2018 papers.");
     expect(note).toHaveTextContent("The 2019–2026 papers, including 2026, need a plan.");
@@ -85,7 +87,12 @@ describe("bank page upgrade nudges", () => {
 
   it("never nudges someone who has the bank", () => {
     render(<QuestionExplorer questions={mixed()} bankSlug="igcse" access={fullAccess} initialState={state(false)} />);
-    expect(document.querySelector(".free-value-strip")).toBeNull();
+    // Members see their own line in the same slot; the visitor version (and any upgrade link) is hidden from them.
+    const active = document.querySelector('.free-value-variant[data-active="true"]')!;
+    expect(active).toHaveClass("is-member");
+    expect(active).toHaveTextContent("Your plan includes every");
+    expect(document.querySelector('.free-value-variant[data-active="false"]')).toHaveAttribute("aria-hidden", "true");
+    expect(document.querySelector('a[href*="from=top_note"]')).toBeNull();
     expect(document.querySelectorAll('aside.upgrade-card')).toHaveLength(0);
     expect(track.mock.calls.some(([name]) => String(name).startsWith("upgrade_prompt"))).toBe(false);
   });

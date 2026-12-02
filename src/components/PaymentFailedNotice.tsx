@@ -7,7 +7,7 @@ import type { AccessEndingNotice } from "@/lib/access-end-reminder";
 import type { PaymentFailedNotice as Notice } from "@/lib/payment-failed-notice";
 import { trackProductEvent } from "@/lib/product-analytics";
 import { accountIdFromCookieHeader, documentHasSupabaseAuthCookie } from "@/lib/supabase/auth-cookie";
-import { createClient } from "@/lib/supabase/browser";
+import { loadBrowserSupabase } from "@/lib/supabase/browser-lazy";
 import styles from "./PaymentFailedNotice.module.css";
 
 export type PaymentNoticePlacement = "dashboard" | "account" | "bank" | "pricing";
@@ -149,16 +149,18 @@ function useOnReturn(onReturn: () => void) {
 function useAccountChange(onChange: () => void) {
   useEffect(() => {
     let last = currentAccount();
+    let active = true;
     let subscription: { unsubscribe(): void } | undefined;
-    try {
-      subscription = createClient().auth.onAuthStateChange((_event, session) => {
+    void loadBrowserSupabase().then((supabase) => {
+      if (!active) return;
+      subscription = supabase.auth.onAuthStateChange((_event, session) => {
         const id = session?.user?.id?.toLowerCase();
         if (id === last) return;
         last = id;
         onChange();
       }).data.subscription;
-    } catch { /* No auth client: account changes are still caught on return to the tab. */ }
-    return () => subscription?.unsubscribe();
+    }).catch(() => { /* No auth client: account changes are still caught on return to the tab. */ });
+    return () => { active = false; subscription?.unsubscribe(); };
   }, [onChange]);
 }
 
