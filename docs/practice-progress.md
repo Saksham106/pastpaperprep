@@ -1,0 +1,29 @@
+# Practice progress (streaks, continue, /progress)
+
+Plain rules over data we already store. No AI calls and no Pepper credits: Pepper's face and name only present a line.
+
+## Data
+
+- **Practised** = a row in `public.attempts` (written when a signed-in student reveals an answer, timed at the first reveal). It never means "correct". The unused `correct` / `confidence` columns stay unused.
+- **Preferences** = `public.practice_preferences` (migration `20261201000000_practice_preferences.sql`): exam month (month only), whether the exam question was answered or dismissed, and the streak and suggestion switches. Owner-only RLS; `service_role` can read and delete (support requests), never write.
+- **Paper self-marks** stay in the browser (`pastpaperprep:marks:*`), so "First full paper marked" is per device.
+- `account_activity_daily` is **not** used: it's aggregate-only (see `docs/account-activity.md`). Widening its use needs a /privacy change first.
+- Time zone: the browser sets a `ppp-tz` cookie; days and Monday–Sunday weeks follow it (UTC until it's set).
+
+Until the migration is applied, the preferences read fails and everything degrades: no exam question, streaks and suggestions on, no switches on /progress.
+
+## Rules (`src/lib/practice-progress.ts`)
+
+- A week counts at **5 questions** (`WEEK_TARGET`). Streak = counted weeks in a row ending last week, plus this week once it counts. No freeze.
+- Dashboard row: the bank and main topic of the last practised question, "N of M practised" for that topic, **Next question** → `/banks/<bank>?topic=<topic>&unseen=1` (the explorer's "Not practised yet" filter, fixed at page open so cards don't vanish on reveal).
+- One suggestion per visit, first that applies and isn't snoozed: streak at risk (Fri–Sun, streak ≥ 2) → exam question (practice looks like revision, never asked before) → coverage gap → fresh milestone (≤ 14 days) → exam countdown (≤ 16 weeks) → "hasn't seen you" (≥ 4 days) → fresh start after a broken streak. Dismissing snoozes that kind for 7 days (milestones for good). "Not now" on the exam question is stored and never asked again.
+- Topic counts use the explorer's main-topic rule (`isMainTopic`), so "12/120" matches the default topic filter.
+- Never: mastery, grades, "weak", leaderboards, modals, email or push.
+
+## Where it shows
+
+- `/dashboard`: one "Continue" row (streamed; hidden until the student has practised).
+- `/progress`: stats, a year heat map, per-bank topic bars (four most recent banks), milestones, exam month, switches. Linked from the account sidebar, the dashboard settings menu and the row's streak link.
+- Bank page: practised / total beside each topic (signed in, once practised) and the "Not practised yet" study filter.
+
+Analytics: `practice_*` and `progress_page_*` in `docs/analytics-events.md`.

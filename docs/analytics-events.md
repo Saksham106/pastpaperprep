@@ -65,6 +65,11 @@ Page-speed data (Web Vitals: LCP, INP, CLS, FCP, TTFB) comes from the anonymous 
 | `pdf_upgrade_view` | PDF prompt for people without access | `bank` |
 | `upgrade_prompt_view` / `_click` / `_dismiss` | upgrade prompts | `bank`, `placement` |
 | `announcement_view` / `_click` / `_dismiss` | dashboard "For you" strip (signed in, up to 3 sliding cards; since 2026-11-26). `_view` fires once per card per page load, when that card is the one on show | `updateId` (the `/updates` anchor id, or `annual`), `type` (`bank_add`, `bank_included`, `bank_free`, `new_papers`, `feature`, `annual`), `bank?`, `position` (1–3 in the strip), `target?` (`primary`, `secondary`; click only) |
+| `practice_suggestion_shown` / `_accepted` / `_dismissed` | dashboard "Continue" row, the one Pepper line under it (signed in, has practised; rules only, no AI). `_shown` once per suggestion per page load | `kind` (`streak_risk`, `exam_ask`, `coverage`, `milestone`, `exam_countdown`, `back`, `streak_reset`), `bank?` |
+| `practice_continue_click` | dashboard "Continue" row, **Next question** (opens the topic with "Not practised yet") | `bank` |
+| `practice_exam_month_set` / `practice_exam_prompt_dismissed` | exam month saved from the dashboard line or /progress; "Not now" on the dashboard question (never asked again) | `monthsAway` (0–23, or -1 when cleared); none |
+| `practice_streaks_muted` / `practice_suggestions_muted` | /progress switches | `on` (the new value) |
+| `progress_page_open` / `progress_page_view` | the streak link on the dashboard row; /progress loaded | `entry` (`dashboard`); `practised` (has any practice) |
 | `free_gate_view` / `_elevated` / `_dismiss` / `_signup_click` / `_signin_click` | 20-question sign-up prompt. Since 2026-10-15 `free_gate_view` fires once per page when the prompt first scrolls into view (it used to fire on mount, which overcounted it). | `bank`, `limit`, `remainingCount` |
 | `auth_page_view` | sign-in / sign-up page, once per mode shown (switching modes counts again) | `mode` (`sign-in`, `sign-up`), `from` (`bank`, `pricing`, `worksheets`, `past_papers`, `notes`, `account`, `dashboard`, `home`, `other`), `bank?` |
 | `google_auth_click` | Continue with Google | `mode` |

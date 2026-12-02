@@ -1,0 +1,351 @@
+import { isMainTopic, STATUS_TOPIC } from "@/lib/question-filter";
+import { getTopicOptions } from "@/lib/taxonomy-router";
+import { getMathsPickerTopics, isCleanMathsBank } from "@/lib/maths-picker";
+import type { UnifiedQuestion } from "@/lib/questions";
+
+/**
+ * Practice progress from plain rules over `attempts` (a revealed answer = "practised", never "correct").
+ * Browser-safe: no server imports. No AI and no credits.
+ */
+
+/** A week counts towards the streak once this many questions are practised in it (Monday–Sunday, local time). */
+export const WEEK_TARGET = 5;
+/** Weeks kept for the heat map (a little over a year, so the grid starts on a Monday). */
+export const HEATMAP_WEEKS = 53;
+/** A dismissed suggestion of one kind stays away this long. */
+export const SUGGESTION_SNOOZE_DAYS = 7;
+const DAY_MS = 86_400_000;
+
+export type PracticeRow = { bank: string; questionId: string; at: Date };
+
+export type PracticeSummary = {
+  total: number;
+  /** Questions practised per local day ("YYYY-MM-DD"), for the heat map window only. */
+  perDay: Record<string, number>;
+  /** Oldest first; the last entry is the current week. */
+  weeks: { start: string; count: number }[];
+  /** Consecutive counted weeks ending last week, plus this week once it counts. */
+  streak: number;
+  best: number;
+  /** The streak that ended before last week, when last week didn't count (for "new week, new streak"). */
+  brokenStreak: number;
+  thisWeek: number;
+  today: string;
+  /** 0 = Monday … 6 = Sunday, local. */
+  weekday: number;
+  daysSinceLast: number | null;
+  last: { bank: string; questionId: string; day: string } | null;
+  /** Banks by most recent practice. */
+  banks: { bank: string; count: number; lastDay: string; questionIds: string[] }[];
+  /** Local day each count milestone was reached. */
+  reachedTotals: Record<number, string>;
+  /** Week start when each streak length was first reached. */
+  reachedStreaks: Record<number, string>;
+};
+
+export function validTimeZone(value: string | undefined | null): string {
+  if (!value || value.length > 64) return "UTC";
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: value });
+    return value;
+  } catch {
+    return "UTC";
+  }
+}
+
+const dayFormatters = new Map<string, Intl.DateTimeFormat>();
+/** The local calendar day ("YYYY-MM-DD") of an instant in a time zone. */
+export function localDay(at: Date, timeZone: string): string {
+  let formatter = dayFormatters.get(timeZone);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" });
+    dayFormatters.set(timeZone, formatter);
+  }
+  return formatter.format(at);
+}
+
+const toUtc = (day: string) => Date.parse(`${day}T00:00:00Z`);
+const fromUtc = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+export const addDays = (day: string, days: number) => fromUtc(toUtc(day) + days * DAY_MS);
+export const daysBetween = (from: string, to: string) => Math.round((toUtc(to) - toUtc(from)) / DAY_MS);
+/** 0 = Monday … 6 = Sunday. */
+export const weekdayOf = (day: string) => (new Date(toUtc(day)).getUTCDay() + 6) % 7;
+export const weekStart = (day: string) => addDays(day, -weekdayOf(day));
+
+export function summarizePractice(rows: readonly PracticeRow[], { now = new Date(), timeZone = "UTC" }: { now?: Date; timeZone?: string } = {}): PracticeSummary {
+  const zone = validTimeZone(timeZone);
+  const today = localDay(now, zone);
+  const thisWeekStart = weekStart(today);
+  const firstWeek = addDays(thisWeekStart, -7 * (HEATMAP_WEEKS - 1));
+  const sorted = [...rows].sort((a, b) => a.at.getTime() - b.at.getTime());
+
+  const perDay: Record<string, number> = {};
+  const perWeek = new Map<string, number>();
+  const banks = new Map<string, { bank: string; count: number; lastDay: string; questionIds: string[] }>();
+  const reachedTotals: Record<number, string> = {};
+  let total = 0;
+  let last: PracticeSummary["last"] = null;
+  for (const row of sorted) {
+    const day = localDay(row.at, zone);
+    if (day > today) continue;
+    total += 1;
+    if (day >= firstWeek) perDay[day] = (perDay[day] ?? 0) + 1;
+    const week = weekStart(day);
+    perWeek.set(week, (perWeek.get(week) ?? 0) + 1);
+    const entry = banks.get(row.bank) ?? { bank: row.bank, count: 0, lastDay: day, questionIds: [] };
+    entry.count += 1;
+    entry.lastDay = day;
+    entry.questionIds.push(row.questionId);
+    banks.set(row.bank, entry);
+    if (total === 100 || total === 500) reachedTotals[total] = day;
+    last = { bank: row.bank, questionId: row.questionId, day };
+  }
+
+  // Streaks over every week from the first practice to now (not only the heat-map window).
+  const weekKeys = [...perWeek.keys()].sort();
+  const reachedStreaks: Record<number, string> = {};
+  let best = 0;
+  let run = 0;
+  if (weekKeys.length) {
+    for (let week = weekKeys[0]; week < thisWeekStart; week = addDays(week, 7)) {
+      run = (perWeek.get(week) ?? 0) >= WEEK_TARGET ? run + 1 : 0;
+      if (run > best) best = run;
+      if (run > 0) reachedStreaks[run] ??= week;
+    }
+  }
+  // `run` is now the streak ending last week.
+  const thisWeek = perWeek.get(thisWeekStart) ?? 0;
+  const streak = run + (thisWeek >= WEEK_TARGET ? 1 : 0);
+  if (streak > best) best = streak;
+  if (streak > run) reachedStreaks[streak] ??= thisWeekStart;
+  let brokenStreak = 0;
+  if (run === 0 && weekKeys.length) {
+    for (let week = addDays(thisWeekStart, -14); week >= weekKeys[0]; week = addDays(week, -7)) {
+      if ((perWeek.get(week) ?? 0) < WEEK_TARGET) break;
+      brokenStreak += 1;
+    }
+  }
+
+  const weeks = Array.from({ length: HEATMAP_WEEKS }, (_, i) => {
+    const start = addDays(firstWeek, 7 * i);
+    return { start, count: perWeek.get(start) ?? 0 };
+  });
+  return {
+    total,
+    perDay,
+    weeks,
+    streak,
+    best,
+    brokenStreak,
+    thisWeek,
+    today,
+    weekday: weekdayOf(today),
+    daysSinceLast: last ? daysBetween(last.day, today) : null,
+    last,
+    banks: [...banks.values()].sort((a, b) => b.lastDay.localeCompare(a.lastDay) || b.count - a.count),
+    reachedTotals,
+    reachedStreaks,
+  };
+}
+
+export type TopicProgress = { topic: string; done: number; total: number };
+type TopicQuestion = Pick<UnifiedQuestion, "id" | "bankSlug" | "primaryTopic" | "secondaryTopics" | "subtopics">;
+
+/** The bank's topic list in syllabus order, as the explorer shows it, without status labels ("Earlier syllabus"). */
+export function progressTopics(questions: readonly UnifiedQuestion[]): string[] {
+  if (!questions.length) return [];
+  const bank = questions[0].bankSlug;
+  const all = isCleanMathsBank(bank) ? getMathsPickerTopics(questions as UnifiedQuestion[]) : getTopicOptions(questions as UnifiedQuestion[]);
+  return all.filter((topic) => !STATUS_TOPIC.test(topic));
+}
+
+/**
+ * Practised / total per topic, counting a question under the topics it is mainly on: the same rule as the explorer's
+ * default topic filter, so "12 / 120" matches what that filter lists.
+ */
+export function topicProgress(questions: readonly TopicQuestion[], topics: readonly string[], practised: ReadonlySet<string>): TopicProgress[] {
+  return topics.map((topic) => {
+    let total = 0;
+    let done = 0;
+    for (const question of questions) {
+      if (!isMainTopic(question, topic)) continue;
+      total += 1;
+      if (practised.has(question.id)) done += 1;
+    }
+    return { topic, done, total };
+  }).filter((row) => row.total > 0);
+}
+
+/** The first listed topic a question is mainly on. */
+export function mainTopicOf(question: TopicQuestion | undefined, topics: readonly string[]): string | null {
+  if (!question) return null;
+  return topics.find((topic) => isMainTopic(question, topic)) ?? null;
+}
+
+/** Started in one topic, nothing yet in another: the most-practised topic and the largest untouched one. */
+export function coverageGap(progress: readonly TopicProgress[]): { practised: TopicProgress; untouched: TopicProgress } | null {
+  const practised = [...progress].sort((a, b) => b.done - a.done)[0];
+  const untouched = progress.filter((row) => row.done === 0 && row.total >= 10).sort((a, b) => b.total - a.total)[0];
+  if (!practised || !untouched || practised.done < 20) return null;
+  return { practised, untouched };
+}
+
+/** Practice that looks like revision: two counted weeks in the last four, or 40+ questions in the last 14 days. */
+export function looksLikeRevision(summary: Pick<PracticeSummary, "weeks" | "perDay" | "today">): boolean {
+  const recentWeeks = summary.weeks.slice(-5, -1).filter((week) => week.count >= WEEK_TARGET).length;
+  if (recentWeeks >= 2) return true;
+  let fortnight = 0;
+  for (let i = 0; i < 14; i += 1) fortnight += summary.perDay[addDays(summary.today, -i)] ?? 0;
+  return fortnight >= 40;
+}
+
+export const EXAM_MONTH = /^(\d{4})-(0[1-9]|1[0-2])$/;
+
+/** Whole weeks from today until the first day of the exam month ("YYYY-MM"); null once that month has started. */
+export function weeksToExams(examMonth: string | null, today: string): number | null {
+  if (!examMonth || !EXAM_MONTH.test(examMonth)) return null;
+  const days = daysBetween(today, `${examMonth}-01`);
+  return days > 0 ? Math.max(1, Math.round(days / 7)) : null;
+}
+
+export const monthName = (examMonth: string) => new Date(`${examMonth}-01T00:00:00Z`).toLocaleString("en-GB", { month: "long", timeZone: "UTC" });
+export const monthLabel = (examMonth: string) => new Date(`${examMonth}-01T00:00:00Z`).toLocaleString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+
+/** The months a student can pick: this month and the next 23. */
+export function examMonthChoices(today: string): string[] {
+  const [year, month] = today.split("-").map(Number);
+  return Array.from({ length: 24 }, (_, i) => {
+    const index = year * 12 + (month - 1) + i;
+    return `${Math.floor(index / 12)}-${String((index % 12) + 1).padStart(2, "0")}`;
+  });
+}
+
+export type MilestoneId = "questions-100" | "every-topic" | "streak-4" | "questions-500" | "streak-8";
+export type Milestone = { id: MilestoneId; title: string; reached: boolean; detail: string; day?: string };
+
+export function milestones(summary: Pick<PracticeSummary, "total" | "best" | "reachedTotals" | "reachedStreaks">, everyTopic: { bankName: string; done: number; total: number } | null): Milestone[] {
+  const count = (target: 100 | 500): Milestone => ({
+    id: `questions-${target}`,
+    title: `${target} questions`,
+    reached: summary.total >= target,
+    detail: summary.total >= target ? "Practised" : `${summary.total} so far`,
+    day: summary.reachedTotals[target],
+  });
+  const streak = (weeks: 4 | 8): Milestone => ({
+    id: `streak-${weeks}`,
+    title: `${weeks}-week streak`,
+    reached: summary.best >= weeks,
+    detail: summary.best >= weeks ? "Reached" : `Best so far: ${summary.best}`,
+    day: summary.reachedStreaks[weeks],
+  });
+  const allTouched = Boolean(everyTopic && everyTopic.total > 0 && everyTopic.done === everyTopic.total);
+  return [
+    count(100),
+    {
+      id: "every-topic",
+      title: "Every topic touched",
+      reached: allTouched,
+      detail: everyTopic ? `${everyTopic.done} of ${everyTopic.total} topics in ${everyTopic.bankName}` : "In any one bank",
+    },
+    streak(4),
+    count(500),
+    streak(8),
+  ];
+}
+
+export type SuggestionKind = "streak_risk" | "exam_ask" | "coverage" | "milestone" | "exam_countdown" | "back" | "streak_reset";
+export type Suggestion = {
+  kind: SuggestionKind;
+  /** Stable per message, for dismissals ("milestone:questions-100"). */
+  id: string;
+  text: string;
+  action?: { label: string; href: string };
+};
+
+export type SuggestionContext = {
+  summary: PracticeSummary;
+  helperName: string;
+  streaksOn: boolean;
+  /** "ask" only when preferences can be stored and the question was never answered or dismissed. */
+  examPrompt: "ask" | "answered" | "unavailable";
+  examMonth: string | null;
+  topicName: string | null;
+  gap: ReturnType<typeof coverageGap>;
+  gapHref?: string;
+  milestones: readonly Milestone[];
+};
+
+const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+/**
+ * Every message that applies now, most important first. The page shows only the first that isn't snoozed, so a
+ * visit never gets more than one. Playful, never insulting; "practised", never "mastered".
+ */
+export function practiceSuggestions(context: SuggestionContext): Suggestion[] {
+  const { summary, helperName, streaksOn } = context;
+  const out: Suggestion[] = [];
+  if (!summary.total) return out;
+  // Friday to Sunday, a streak of two or more that this week hasn't kept yet.
+  if (streaksOn && summary.weekday >= 4 && summary.thisWeek < WEEK_TARGET && summary.streak >= 2) {
+    out.push({ kind: "streak_risk", id: "streak_risk", text: `Your ${summary.streak}-week streak ends Sunday. One topic is all it takes.` });
+  }
+  if (context.examPrompt === "ask" && !context.examMonth && looksLikeRevision(summary)) {
+    out.push({ kind: "exam_ask", id: "exam_ask", text: "Revising for exams? When are they?" });
+  }
+  if (context.gap) {
+    out.push({
+      kind: "coverage",
+      id: `coverage:${context.gap.untouched.topic}`,
+      text: `${context.gap.practised.done} ${context.gap.practised.topic} done, none on ${context.gap.untouched.topic} yet.`,
+      action: context.gapHref ? { label: "Try it", href: context.gapHref } : undefined,
+    });
+  }
+  const fresh = context.milestones.filter((item) => item.reached && item.day && daysBetween(item.day, summary.today) <= 14 && (streaksOn || !item.id.startsWith("streak")));
+  const milestone = fresh.at(-1);
+  if (milestone) {
+    const text = milestone.id.startsWith("streak") ? `${milestone.title}! ${helperName}'s impressed.` : `${milestone.title} practised. ${helperName}'s impressed.`;
+    out.push({ kind: "milestone", id: `milestone:${milestone.id}`, text });
+  }
+  const weeks = weeksToExams(context.examMonth, summary.today);
+  if (weeks !== null && weeks <= 16 && context.examMonth) {
+    out.push({ kind: "exam_countdown", id: "exam_countdown", text: `${weeks} week${weeks === 1 ? "" : "s"} to your ${monthName(context.examMonth)} exams.` });
+  }
+  if (summary.daysSinceLast !== null && summary.daysSinceLast >= 4 && summary.last) {
+    const since = summary.daysSinceLast < 7 ? `since ${DAY_NAMES[weekdayOf(summary.last.day)]}` : `in ${summary.daysSinceLast} days`;
+    out.push({ kind: "back", id: "back", text: `${helperName} hasn't seen you ${since} 👀${context.topicName ? ` ${context.topicName} is where you left off.` : ""}` });
+  }
+  if (streaksOn && summary.streak === 0 && summary.brokenStreak >= 2) {
+    out.push({ kind: "streak_reset", id: "streak_reset", text: `New week, new streak. ${WEEK_TARGET} questions starts it.` });
+  }
+  return out;
+}
+
+/** Dismissal times (ms) by suggestion kind, or by id for milestones. */
+export type SuggestionDismissals = Readonly<Record<string, number>>;
+export const dismissalKey = (item: Suggestion) => item.kind === "milestone" ? item.id : item.kind;
+
+/** The first suggestion not snoozed or already seen. */
+export function pickSuggestion(suggestions: readonly Suggestion[], dismissed: SuggestionDismissals, now = Date.now()): Suggestion | null {
+  return suggestions.find((item) => {
+    const at = dismissed[dismissalKey(item)];
+    if (typeof at !== "number") return true;
+    // A dismissed milestone is done; other kinds come back after the snooze.
+    return item.kind !== "milestone" && now - at > SUGGESTION_SNOOZE_DAYS * DAY_MS;
+  }) ?? null;
+}
+
+/** A paper counts as marked once at least 90% of its questions have a mark (disputed keys stay blank). */
+export function isPaperMarked(stored: unknown): boolean {
+  if (!stored || typeof stored !== "object" || Array.isArray(stored)) return false;
+  const values = Object.values(stored as Record<string, unknown>);
+  if (values.length < 2) return false;
+  return values.filter((value) => typeof value === "number").length >= Math.ceil(values.length * 0.9);
+}
+
+/** The explorer link that opens a topic at its next unseen question. */
+export function nextQuestionHref(bank: string, topic: string | null): string {
+  const params = new URLSearchParams();
+  if (topic) params.set("topic", topic);
+  params.set("unseen", "1");
+  return `/banks/${bank}?${params.toString()}`;
+}

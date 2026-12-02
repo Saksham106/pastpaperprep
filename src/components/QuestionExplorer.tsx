@@ -32,6 +32,7 @@ import { filterQuestions, routeZones } from "@/lib/question-filter";
 import { EXPLORER_PAGE_SIZE, parseExplorerState, serializeExplorerState, preserveClearedRoutePreset, stripRoutePreset, withRoutePreset, type ExplorerFilterKey, type ExplorerSearchParams, type ExplorerState } from "@/lib/explorer-state";
 import { encodeSharedSet, parseSharedSet } from "@/lib/shared-question-set";
 import { currentQuestionIds } from "@/lib/question-id-aliases";
+import { topicProgress, type TopicProgress } from "@/lib/practice-progress";
 import type { QuestionFilters, QuestionSort, UnifiedQuestion } from "@/lib/questions";
 import type { AssetRequest } from "@/lib/asset-access";
 import type { BankSlug } from "@/lib/banks";
@@ -349,6 +350,7 @@ access: ExplorerAccess;
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [freeOnly, setFreeOnly] = useState(initialState.freeOnly);
   const [savedOnly, setSavedOnly] = useState(initialState.savedOnly);
+  const [unseenOnly, setUnseenOnly] = useState(Boolean(initialState.unseenOnly));
   // A topic page lists everything tagged with its topic; the bank page keeps to main topics.
   const topicPage = Boolean(routePreset?.topic);
   const [partialTopics, setPartialTopics] = useState(Boolean(initialState.partialTopics));
@@ -412,6 +414,9 @@ access: ExplorerAccess;
   const [savedIds, setSavedIds] = useState(new Set(studyState.savedIds));
   const [studyStateLoaded, setStudyStateLoaded] = useState(false);
   const [attemptedIds, setAttemptedIds] = useState(new Set(studyState.attemptedIds));
+  // "Not practised yet" lists what was unseen when the page opened (or the filter was switched on), so a question
+  // doesn't vanish from the list the moment its answer is revealed.
+  const [seenAtLoad, setSeenAtLoad] = useState(new Set(studyState.attemptedIds));
   const [studyError, setStudyError] = useState("");
   const [shareStatus, setShareStatus] = useState("");
   const [sharedIds, setSharedIds] = useState<string[] | null>(null);
@@ -507,6 +512,11 @@ access: ExplorerAccess;
     officialCodeRefs: unique(catalogQuestions, (q) => q.officialCodeRefs ?? []),
     retrievalFacets: unique(catalogQuestions, (q) => q.retrievalFacets ?? []),
   }), [catalogQuestions, routeScopedQuestions, topicSourceQuestions, bank, effectiveCourseRoute, routeChapters]);
+  // "12/120" beside each topic once a signed-in student has practised here: counted like the default topic filter.
+  const topicCounts = useMemo(() => {
+    if (!resolvedAccess.authenticated || !attemptedIds.size || !indexLoaded) return undefined;
+    return Object.fromEntries(topicProgress(routeScopedQuestions, options.topics, attemptedIds).map((row) => [row.topic, row]));
+  }, [resolvedAccess.authenticated, attemptedIds, indexLoaded, routeScopedQuestions, options.topics]);
 
   const searchSelected = useMemo(() => ({ topics: filters.topics ?? [], subtopics: filters.subtopics ?? [], years: filters.years ?? [] }), [filters.topics, filters.subtopics, filters.years]);
 
@@ -529,8 +539,9 @@ access: ExplorerAccess;
         .filter((question) => searchResult!.ids.has(question.id))
       : filterQuestions(routeQuestions, { ...listFilters, mainTopicOnly: !partial, search: listSearch, sort });
     const accessible = effectiveFreeOnly ? matched.filter((question) => isPreviewQuestion(question.bankSlug, question.id)) : matched;
-    return { matched, shown: savedOnly ? accessible.filter((question) => savedIds.has(question.id)) : accessible };
-  }, [bankSlug, catalogQuestions, listFilters, indexLoaded, partialTopics, listSearch, searchResult, sort, effectiveFreeOnly, savedOnly, savedIds]);
+    const studied = savedOnly ? accessible.filter((question) => savedIds.has(question.id)) : accessible;
+    return { matched, shown: unseenOnly ? studied.filter((question) => !seenAtLoad.has(question.id)) : studied };
+  }, [bankSlug, catalogQuestions, listFilters, indexLoaded, partialTopics, listSearch, searchResult, sort, effectiveFreeOnly, savedOnly, savedIds, unseenOnly, seenAtLoad]);
   const { matched: matching, shown: filtered } = useMemo(() => listFor(effectiveCourseRoute), [listFor, effectiveCourseRoute]);
   const savedWorksheetView = Boolean(worksheetId) && !addingQuestions;
   // A chapter no question is mainly about (Accountancy's "Use of Spreadsheet in Business Applications" is only ever a
@@ -546,9 +557,9 @@ access: ExplorerAccess;
     const current = routeConfig.options.find((option) => option.id === effectiveCourseRoute);
     const other = routeConfig.options.find((option) => option.id !== effectiveCourseRoute && listFor(option.id).shown.length > 0);
     if (!current || !other) return null;
-    const narrowed = Object.values(listFilters).some((picked) => Array.isArray(picked) && picked.length) || Boolean(listSearch.trim()) || savedOnly;
+    const narrowed = Object.values(listFilters).some((picked) => Array.isArray(picked) && picked.length) || Boolean(listSearch.trim()) || savedOnly || unseenOnly;
     return { id: other.id, from: current.label, to: other.label, count: listFor(other.id).shown.length, narrowed };
-  }, [filtered.length, routeConfig, effectiveCourseRoute, listFor, listFilters, listSearch, savedOnly]);
+  }, [filtered.length, routeConfig, effectiveCourseRoute, listFor, listFilters, listSearch, savedOnly, unseenOnly]);
   const sharedSetView = !worksheetId && (sharedIds !== null || Boolean(sharedError));
   const sharedSetQuestions = useMemo(() => {
     if (!sharedIds || (indexUrl && !indexLoaded) || indexError || bootstrapPending) return [];
@@ -747,7 +758,7 @@ access: ExplorerAccess;
     lockedViewSentRef.current = true;
     trackUpgrade("view", nudgeBank, "locked_card");
   }, [showsLockedCard, nudgeBank]);
-  const activeCount = Object.values(filters).reduce((count, values) => count + (values?.length ?? 0), (effectiveFreeOnly ? 1 : 0) + (savedOnly ? 1 : 0));
+  const activeCount = Object.values(filters).reduce((count, values) => count + (values?.length ?? 0), (effectiveFreeOnly ? 1 : 0) + (savedOnly ? 1 : 0) + (unseenOnly ? 1 : 0));
   // Free-year questions sign through the cookie-less, CDN-cached route as soon as the URL state
   // is known; only locked questions wait for the member bootstrap.
   const freeAssetRequests = useMemo(() => !locationHydrated || localPreview || listPending ? [] : shownQuestions
@@ -787,6 +798,7 @@ access: ExplorerAccess;
       setVisible(next.visible);
       setFreeOnly(next.freeOnly);
       setSavedOnly(next.savedOnly);
+      setUnseenOnly(Boolean(next.unseenOnly));
       setPartialTopics(Boolean(next.partialTopics));
       setCourseRoute(supportsCourseRoute(bank) ? next.courseRoute : defaultRouteSelection(bank));
       setShowMoreFilters(SECONDARY_FILTER_KEYS.some((key) => Boolean(next.filters[key]?.length)));
@@ -841,6 +853,7 @@ access: ExplorerAccess;
         setSavedIds(snapshot);
         setStudyStateLoaded(true);
         setAttemptedIds(new Set(payload.studyState.attemptedIds));
+        setSeenAtLoad(new Set(payload.studyState.attemptedIds));
         if (payload.studyStateUnavailable) {
           setStudyError("Saved and attempted question state could not load. Your bank access is unaffected.");
         }
@@ -1059,12 +1072,12 @@ access: ExplorerAccess;
 
   useEffect(() => {
     if (!locationHydrated || bootstrapPending) return;
-    const query = sharedSetView ? new URLSearchParams(window.location.search) : serializeExplorerState({ search, sort, filters, freeOnly: effectiveFreeOnly, savedOnly, courseRoute: effectiveCourseRoute, visible, partialTopics }, { persistFreeChoice: !resolvedAccess.bankAccess, defaultPartialTopics: topicPage, bank });
+    const query = sharedSetView ? new URLSearchParams(window.location.search) : serializeExplorerState({ search, sort, filters, freeOnly: effectiveFreeOnly, savedOnly, unseenOnly, courseRoute: effectiveCourseRoute, visible, partialTopics }, { persistFreeChoice: !resolvedAccess.bankAccess, defaultPartialTopics: topicPage, bank });
     const params = routePreset && !sharedSetView && !worksheetId ? stripRoutePreset(preserveClearedRoutePreset(new URLSearchParams(query), routePreset), routePreset) : new URLSearchParams(query);
     if (worksheetId) { params.set("worksheet", worksheetId); if (worksheetMode === "edit") params.set("mode", "edit"); }
     const nextUrl = `${window.location.pathname}${params.size ? `?${params}` : ""}${window.location.hash}`;
     window.history.replaceState(window.history.state, "", nextUrl);
-  }, [bootstrapPending, effectiveCourseRoute, effectiveFreeOnly, filters, locationHydrated, partialTopics, resolvedAccess.bankAccess, routePreset, savedOnly, search, sharedSetView, sort, topicPage, visible, worksheetId, worksheetMode, bank]);
+  }, [bootstrapPending, effectiveCourseRoute, effectiveFreeOnly, filters, locationHydrated, partialTopics, resolvedAccess.bankAccess, routePreset, savedOnly, unseenOnly, search, sharedSetView, sort, topicPage, visible, worksheetId, worksheetMode, bank]);
 
   const applySignedAssets = (assets: Map<string, SignedAsset>, owner: string | null) => {
     if (!scopeIsCurrent() || !assets.size) return;
@@ -1312,6 +1325,7 @@ access: ExplorerAccess;
     setFilters({});
     setFreeOnly(false);
     setSavedOnly(false);
+    setUnseenOnly(false);
     setPartialTopics(topicPage);
     // A paper tab is the student's paper, not a filter: Clear filters keeps it.
     if (!routeConfig?.remember) setCourseRoute("all");
@@ -1661,8 +1675,8 @@ access: ExplorerAccess;
           <div className="filter-sidebar-heading"><strong id="filter-sidebar-title">Filters</strong><button className="filter-close" type="button" aria-label="Close filters" onClick={() => setFiltersOpen(false)}><X /></button></div>
           <FilterSearch bank={bank} topics={options.topics} subtopics={searchSubtopics} earlier={searchEarlierSubtopics} years={options.years} selected={searchSelected} onToggle={toggle} questions={topicSourceQuestions}>
           {!resolvedAccess.bankAccess && bankHasFreeTier && <div className="filter-group" role="group" aria-labelledby="filter-access"><h3 id="filter-access">Access</h3><div className="filter-options"><label><input aria-label="Free questions only" type="checkbox" checked={effectiveFreeOnly} onChange={() => { setFreeOnly((current) => !current); restartResults(); }} /><span>Free questions only</span></label></div></div>}
-          {(resolvedAccess.authenticated || !bootstrapPending) && <div className="filter-group" role="group" aria-labelledby="filter-study"><h3 id="filter-study">Study</h3><div className="filter-options"><label><input aria-label="Saved questions only" type="checkbox" checked={savedOnly} onChange={() => { if (!resolvedAccess.authenticated) { openSigninPrompt({ reason: "saved-filter" }); return; } setSavedOnly((current) => !current); restartResults(); }} /><span>Saved questions only</span></label></div></div>}
-          <FilterGroup label="Topics" filterKey="topics" values={options.topics} selected={filters.topics ?? []} onToggle={toggle} />
+          {(resolvedAccess.authenticated || !bootstrapPending) && <div className="filter-group" role="group" aria-labelledby="filter-study"><h3 id="filter-study">Study</h3><div className="filter-options"><label><input aria-label="Saved questions only" type="checkbox" checked={savedOnly} onChange={() => { if (!resolvedAccess.authenticated) { openSigninPrompt({ reason: "saved-filter" }); return; } setSavedOnly((current) => !current); restartResults(); }} /><span>Saved questions only</span></label>{resolvedAccess.authenticated && <label><input aria-label="Not practised yet" type="checkbox" checked={unseenOnly} onChange={() => { if (!unseenOnly) setSeenAtLoad(new Set(attemptedIds)); setUnseenOnly((current) => !current); restartResults(); }} /><span>Not practised yet</span></label>}</div></div>}
+          <FilterGroup label="Topics" filterKey="topics" values={options.topics} selected={filters.topics ?? []} onToggle={toggle} progress={topicCounts} />
           {!!filters.topics?.length && <div className="filter-group filter-partial"><div className="filter-options"><label><input type="checkbox" checked={partialTopics} onChange={() => { setPartialTopics((current) => !current); restartResults(); }} /><span>Include questions that partly cover a topic</span></label></div></div>}
           <FilterGroup label="Subtopics" filterKey="subtopics" values={visibleSubtopics} selected={filters.subtopics ?? []} onToggle={toggle} bank={bank} />
           <FilterGroup label="Earlier syllabus" filterKey="subtopics" values={earlierSubtopics} selected={filters.subtopics ?? []} onToggle={toggle} bank={bank} />
@@ -1700,6 +1714,7 @@ access: ExplorerAccess;
           {!savedWorksheetView && !sharedSetView && activeCount > 0 && <div className="active-filters">
             {effectiveFreeOnly && <button aria-label="Remove free questions only filter" onClick={() => setFreeOnly(false)}>Free only <X /></button>}
             {savedOnly && <button aria-label="Remove saved questions only filter" onClick={() => setSavedOnly(false)}>Saved only <X /></button>}
+            {unseenOnly && <button aria-label="Remove not practised yet filter" onClick={() => setUnseenOnly(false)}>Not practised yet <X /></button>}
             {Object.entries(filters).flatMap(([key, values]) => (values ?? []).map((value) => <button key={`${key}-${value}`} onClick={() => toggle(key as MultiKey, value)}>{key === "officialItems" ? `Syllabus ${value}` : formatPublicLabel(bank === "igcse" || bank === "igcse-additional" ? formatMathsPickerLabel(bank, value) : value)} <X /></button>))}
           </div>}
           {!savedWorksheetView && !sharedSetView && topicNotes && notesCard && resultQuestions.length > 0 && <NotesTopicCard key={topicNotes.key} bank={bank ?? ""} tone={notesTone} view={topicNotes} courseHref={notesCard.courseHref} sentViews={sentUpgradeViews} onClosed={() => resultsHeadingRef.current?.focus()} />}
@@ -1764,10 +1779,10 @@ access: ExplorerAccess;
   );
 }
 
-function FilterGroup({ label, filterKey, values, selected, onToggle, bank }: { label: string; filterKey: MultiKey; values: string[]; selected: string[]; onToggle: (key: MultiKey, value: string) => void; bank?: string }) {
+function FilterGroup({ label, filterKey, values, selected, onToggle, bank, progress }: { label: string; filterKey: MultiKey; values: string[]; selected: string[]; onToggle: (key: MultiKey, value: string) => void; bank?: string; /** Practised / total per value (topics, signed in). */ progress?: Readonly<Record<string, TopicProgress>> }) {
   if (!values.length) return null;
   const headingId = label === "Earlier syllabus" ? `filter-${filterKey}-earlier` : `filter-${filterKey}`;
-  return <div className="filter-group" role="group" aria-labelledby={headingId}><h3 id={headingId}>{label}</h3><div className="filter-options">{values.map((value) => { const publicLabel = formatPublicLabel(bank === "igcse" || bank === "igcse-additional" ? formatMathsPickerLabel(bank, value) : value); return <label key={value}><input aria-label={`${label}: ${publicLabel}`} type="checkbox" checked={selected.includes(value)} onChange={() => onToggle(filterKey, value)} /><span>{publicLabel}</span></label>; })}</div></div>;
+  return <div className="filter-group" role="group" aria-labelledby={headingId}><h3 id={headingId}>{label}</h3><div className="filter-options">{values.map((value) => { const publicLabel = formatPublicLabel(bank === "igcse" || bank === "igcse-additional" ? formatMathsPickerLabel(bank, value) : value); return <label key={value}><input aria-label={`${label}: ${publicLabel}`} type="checkbox" checked={selected.includes(value)} onChange={() => onToggle(filterKey, value)} /><span>{publicLabel}</span>{progress?.[value] && <small className={`filter-progress${progress[value].done ? "" : " is-none"}`} title={`${progress[value].done} of ${progress[value].total} practised`}>{progress[value].done}/{progress[value].total}</small>}</label>; })}</div></div>;
 }
 
 /** Resolves once every image is decoded (failures included), or after `timeoutMs`. */

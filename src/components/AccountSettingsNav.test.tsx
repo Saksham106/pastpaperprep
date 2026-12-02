@@ -12,11 +12,12 @@ describe("AccountSettingsNav", () => {
     render(<AccountSettingsNav activePath="/account/billing"/>);
     expect(screen.getByRole("link",{name:"Subscription & billing"})).toHaveAttribute("aria-current","page");
   });
-  it("offers four clear settings destinations and marks the current page", () => {
+  it("offers progress plus four settings destinations and marks the current page", () => {
     pathname = "/account/referrals";
     render(<AccountSettingsNav />);
     const nav = screen.getByRole("navigation", { name: /account settings/i });
-    expect(nav.querySelectorAll("a")).toHaveLength(4);
+    expect(nav.querySelectorAll("a")).toHaveLength(5);
+    expect(screen.getByRole("link", { name: "Progress" })).toHaveAttribute("href", "/progress");
     expect(screen.getByRole("link", { name: "Overview" })).toHaveAttribute("href", "/account");
     expect(screen.getByRole("link", { name: "Subscription & billing" })).toHaveAttribute("href", "/account/billing");
     expect(screen.getByRole("link", { name: "Referrals" })).toHaveAttribute("aria-current", "page");

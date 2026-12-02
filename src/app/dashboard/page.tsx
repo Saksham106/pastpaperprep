@@ -1,4 +1,8 @@
+import { Suspense } from "react";
 import { DashboardContent } from "@/components/DashboardContent";
+import { DashboardPractice } from "@/components/practice/DashboardPractice";
+import { PracticeRowSkeleton } from "@/components/practice/PracticeContinueRow";
+import { hasAnyPractice } from "@/lib/practice-progress-server";
 import { hasBankAccess } from "@/lib/access";
 import { getAvailableBanks, type BankSlug } from "@/lib/banks";
 import { AccessReadRecovery } from "@/components/AccessReadRecovery";
@@ -20,8 +24,15 @@ export default async function DashboardPage() {
   let accessibleBanks: BankSlug[] = [];
   let entitlements: (AccessEntitlement & { source?: unknown })[] = [];
 
+  let hasPractice = false;
+
   if (typeof userId === "string") {
-    const result = await fetchAccessEntitlements(supabase as never, userId);
+    // One row is enough to know whether the "continue" row will show, so its space can be held while it streams.
+    const [result, practice] = await Promise.all([
+      fetchAccessEntitlements(supabase as never, userId),
+      hasAnyPractice(supabase, userId),
+    ]);
+    hasPractice = practice;
     if (result.error) {
       if (isFutureIssuedJwtError(result.error)) {
         captureServerException(new Error("Access verification failed"), {
@@ -49,5 +60,5 @@ export default async function DashboardPage() {
     boards: allAccess ? [] : [...new Set(accessibleBanks.map(qualificationIdOfSlug))],
     annualCheck: !lifetime && entitlements.some((row) => row.source === "stripe" && grants(row)),
   } : undefined;
-  return <DashboardContent authenticated={typeof userId === "string"} accessibleBanks={accessibleBanks} availableBanks={banks} newBanks={newBankSlugs({ banks, now })} announcements={announcements} />;
+  return <DashboardContent authenticated={typeof userId === "string"} accessibleBanks={accessibleBanks} availableBanks={banks} newBanks={newBankSlugs({ banks, now })} announcements={announcements} practice={typeof userId === "string" ? <Suspense fallback={hasPractice ? <PracticeRowSkeleton /> : null}><DashboardPractice userId={userId} /></Suspense> : undefined} />;
 }

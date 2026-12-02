@@ -12,6 +12,7 @@ describe("account activity", () => {
   it("maps pages to a fixed set of areas", () => {
     expect(activityArea("/")).toBe("home");
     expect(activityArea("/banks/igcse")).toBe("bank");
+    expect(activityArea("/progress")).toBe("account");
     expect(activityArea("/banks/ib-hl/topics/calculus")).toBe("bank");
     expect(activityArea("/past-papers/ib-math-aa-hl/2026-may-paper-2-tz3")).toBe("past_papers");
     expect(activityArea("/revision-notes/ib-maths-aa/5-16")).toBe("notes");

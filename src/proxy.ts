@@ -39,6 +39,8 @@ export const config = {
     // Signed-in cancel / pause pages refresh the session like /account.
     "/subscription/:path*",
     "/dashboard/:path*",
+    // Practice progress is signed-in and per-request, like /dashboard.
+    "/progress/:path*",
     // /pricing itself is CDN-served and reads the session through /api/pricing/account;
     // a proxy match would put a function in front of every cache hit.
     "/pricing/preview",

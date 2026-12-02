@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const sections = [
+  { href: "/progress", label: "Progress" },
   { href: "/account", label: "Overview" },
   { href: "/account/billing", label: "Subscription & billing" },
   { href: "/account/referrals", label: "Referrals" },
