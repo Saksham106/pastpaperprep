@@ -73,8 +73,8 @@ function ApplicationSteps({ action, pending, examYears, state, initialStep, focu
     setStep(next);
   };
 
-  // On step 1 the browser has already checked step 1's fields (step 2's aren't required yet),
-  // so "Next" and Enter just move on without sending anything.
+  // On step 1 the browser checks only step 1's fields (step 2's checks switch on with step 2,
+  // so a half-written answer can't block Next), and "Next" and Enter just move on.
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     if (step === 1) {
       event.preventDefault();
@@ -130,7 +130,7 @@ function ApplicationSteps({ action, pending, examYears, state, initialStep, focu
 
       <div className="ambassador-step-fields" hidden={step !== 2}>
         <label htmlFor="ambassador-pitch">How would you get students at your school using PastPaperPrep?</label>
-        <textarea ref={stepTwoStart} id="ambassador-pitch" name="pitch" rows={4} defaultValue={typed.pitch} minLength={AMBASSADOR_PITCH_MIN} maxLength={AMBASSADOR_PITCH_MAX} required={step === 2} />
+        <textarea ref={stepTwoStart} id="ambassador-pitch" name="pitch" rows={4} defaultValue={typed.pitch} minLength={step === 2 ? AMBASSADOR_PITCH_MIN : undefined} maxLength={AMBASSADOR_PITCH_MAX} required={step === 2} />
         <small>Two or three sentences is plenty: clubs, study groups, class chats, teachers you know.</small>
 
         <label className="ambassador-check">
@@ -148,7 +148,12 @@ function ApplicationSteps({ action, pending, examYears, state, initialStep, focu
         </button>
       </div>
 
-      {state.status === "error" && <p className="form-message error" role="alert">{state.message}</p>}
+      {state.status === "error" && (
+        <p className="form-message error" role="alert">
+          {state.message}
+          {state.signedOut && <> <a className="text-link" href="/login?next=/ambassador" target="_blank" rel="noopener">Sign in in a new tab</a>, then send again here.</>}
+        </p>
+      )}
     </form>
   );
 }

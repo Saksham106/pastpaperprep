@@ -52,26 +52,57 @@ Prefer applicants from schools with no accepted ambassador and a concrete plan. 
 
 ## Recording a decision
 
-Each of these is a production write and needs owner approval:
+Each of these is a production write and needs owner approval. Replace `<user id>` in the first line, then run the whole block as one statement.
+
+**Accept.** Acceptance and access happen together. The block either records the acceptance with current All Access, or changes nothing and says why:
 
 ```sql
-update public.ambassador_applications
-set status = 'accepted', reviewed_at = now()
-where user_id = '<user id>' and status = 'pending';
+do $$
+declare
+  v_user uuid := '<user id>';
+  v_ent public.entitlements%rowtype;
+begin
+  perform 1 from public.ambassador_applications where user_id = v_user and status = 'pending' for update;
+  if not found then
+    raise exception 'No pending application for this account (already decided, or wrong id).';
+  end if;
+
+  select * into v_ent from public.entitlements where user_id = v_user and product_id = 'bundle_all' for update;
+  if not found then
+    insert into public.entitlements (user_id, product_id, status, source, source_reference)
+    values (v_user, 'bundle_all', 'active', 'manual', 'ambassador');
+  elsif not (v_ent.status in ('active', 'trialing') and v_ent.starts_at <= now()
+             and (v_ent.expires_at is null or v_ent.expires_at > now())) then
+    raise exception 'Existing bundle_all row is not current (status %, source %). Nothing changed; sort it out by hand first.', v_ent.status, v_ent.source;
+  end if;
+
+  update public.ambassador_applications set status = 'accepted', reviewed_at = now()
+  where user_id = v_user and status = 'pending';
+end $$;
 ```
 
-**Free All Access.** Grant it only when the account has no `bundle_all` row at all. The row is unique per account, and an existing one may be a Stripe purchase or another complimentary grant, so never overwrite it:
+An existing **current** `bundle_all` row (a Stripe purchase or another grant) is left untouched, because they already have access. A row that has expired, been revoked or starts in the future stops the block. Never overwrite it.
+
+**Decline:**
 
 ```sql
-insert into public.entitlements (user_id, product_id, status, source, source_reference)
-values ('<user id>', 'bundle_all', 'active', 'manual', 'ambassador')
-on conflict (user_id, product_id) do nothing
-returning id;
+update public.ambassador_applications set status = 'declined', reviewed_at = now()
+where user_id = '<user id>' and status = 'pending'
+returning user_id;
 ```
 
-No row returned means they already have a `bundle_all` row. Look at it before doing anything: if it's active they already have access, and if it's an expired or revoked purchase, ask before changing it. Read the row back, then send the acceptance email.
+**Read back before emailing.** Both columns must be true:
 
-To end ambassador access, revoke only the programme's own grant:
+```sql
+select a.status = 'accepted' as accepted,
+       exists (select 1 from public.entitlements e
+               where e.user_id = a.user_id and e.product_id = 'bundle_all'
+                 and e.status in ('active', 'trialing') and e.starts_at <= now()
+                 and (e.expires_at is null or e.expires_at > now())) as has_all_access
+from public.ambassador_applications a where a.user_id = '<user id>';
+```
+
+**End ambassador access.** Revoke only the programme's own grant:
 
 ```sql
 update public.entitlements set status = 'revoked', updated_at = now()

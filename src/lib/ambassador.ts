@@ -45,7 +45,7 @@ export function ambassadorStepForField(field: AmbassadorErrorField | undefined):
 
 export type AmbassadorFormState =
   | { status: "idle" }
-  | { status: "error"; message: string; field?: AmbassadorErrorField; values?: AmbassadorFormValues }
+  | { status: "error"; message: string; field?: AmbassadorErrorField; signedOut?: true; values?: AmbassadorFormValues }
   | { status: "submitted" }
   | { status: "already_applied" };
 

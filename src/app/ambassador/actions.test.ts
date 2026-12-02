@@ -41,7 +41,7 @@ describe("submitAmbassadorApplication", () => {
 
   it("refuses signed-out visitors before touching the database", async () => {
     createClient.mockResolvedValue({ auth: { getClaims: async () => ({ data: { claims: null } }) }, rpc });
-    expect(await submitAmbassadorApplication(idle, form())).toMatchObject({ status: "error", message: "Sign in to apply.", values: { fullName: "Asha Rao", pitch: "Our class group chat has 200 students in it.", guardianOk: true } });
+    expect(await submitAmbassadorApplication(idle, form())).toMatchObject({ status: "error", message: "Your session has ended.", signedOut: true, values: { fullName: "Asha Rao", pitch: "Our class group chat has 200 students in it.", guardianOk: true } });
     expect(rpc).not.toHaveBeenCalled();
   });
 

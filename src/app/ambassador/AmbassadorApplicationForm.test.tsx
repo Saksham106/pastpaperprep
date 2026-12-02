@@ -55,6 +55,18 @@ describe("AmbassadorApplicationForm", () => {
     expect(screen.getByLabelText("Final exams in")).toHaveValue("2028");
   });
 
+  it("can go back from a half-written step 2 and move forward again", async () => {
+    const user = userEvent.setup();
+    render(<AmbassadorApplicationForm examYears={[2027, 2028]} />);
+    await fillStepOne(user);
+    await user.click(screen.getByRole("button", { name: "Next" }));
+    await user.type(screen.getByLabelText(/How would you get students/), "Too short");
+    await user.click(screen.getByRole("button", { name: "Back" }));
+    await user.click(screen.getByRole("button", { name: "Next" }));
+    expect(screen.getByText("Step 2 of 2 · Your plan")).toBeInTheDocument();
+    expect(screen.getByLabelText(/How would you get students/)).toHaveValue("Too short");
+  });
+
   it("sends every answer from both steps", async () => {
     submitAmbassadorApplication.mockResolvedValue({ status: "submitted" });
     const user = userEvent.setup();
@@ -89,14 +101,18 @@ describe("AmbassadorApplicationForm", () => {
   });
 
   it("stays on step 2 for errors there or without a field", async () => {
-    submitAmbassadorApplication.mockResolvedValue({ status: "error", message: "Sign in to apply.", values: { fullName: "Asha Rao", pitch: "I run the maths club at my school.", guardianOk: true } });
+    submitAmbassadorApplication.mockResolvedValue({ status: "error", message: "Your session has ended.", signedOut: true, values: { fullName: "Asha Rao", pitch: "I run the maths club at my school.", guardianOk: true } });
     const user = userEvent.setup();
     render(<AmbassadorApplicationForm examYears={[2027, 2028]} />);
     await fillStepOne(user);
     await user.click(screen.getByRole("button", { name: "Next" }));
     await fillStepTwo(user);
     await user.click(screen.getByRole("button", { name: "Send application" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("Sign in to apply.");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Your session has ended. Sign in in a new tab, then send again here.");
+    const link = screen.getByRole("link", { name: "Sign in in a new tab" });
+    expect(link).toHaveAttribute("href", "/login?next=/ambassador");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(screen.getByLabelText(/How would you get students/)).toHaveValue("I run the maths club at my school.");
     expect(screen.getByText("Step 2 of 2 · Your plan")).toBeInTheDocument();
   });
 });

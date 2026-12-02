@@ -9,10 +9,11 @@ const SAVE_FAILED = "We couldn't save your application. Please try again.";
 /** Saves the signed-in student's application. The RPC takes the account from the JWT, never the form. */
 export async function submitAmbassadorApplication(_previous: AmbassadorFormState, form: FormData): Promise<AmbassadorFormState> {
   // Errors carry the answers back, because React resets the form after every action.
-  const failed = (message: string, field?: AmbassadorErrorField): AmbassadorFormState => ({ status: "error", message, field, values: ambassadorFormValues(form) });
+  const failed = (message: string, field?: AmbassadorErrorField, signedOut?: true): AmbassadorFormState => ({ status: "error", message, field, signedOut, values: ambassadorFormValues(form) });
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
-  if (!claims?.claims?.sub) return failed("Sign in to apply.");
+  // Session gone (expired or signed out elsewhere): the form offers sign-in in a new tab so the answers here survive.
+  if (!claims?.claims?.sub) return failed("Your session has ended.", undefined, true);
 
   const parsed = parseAmbassadorApplication(form);
   if (!parsed.ok) return failed(parsed.message, parsed.field);
