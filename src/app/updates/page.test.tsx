@@ -24,6 +24,12 @@ describe("Updates page", () => {
     }
   });
 
+  it("links IB banks by level, never to a bare subject slug with no page", () => {
+    const bm = UPDATES.filter((update) => hrefs(update.links).some((href) => href.includes("ib-business-management")));
+    expect(bm.length).toBeGreaterThanOrEqual(2);
+    for (const update of bm) expect(hrefs(update.links).filter((href) => href.startsWith("/banks/"))).toEqual(["/banks/ib-business-management-hl", "/banks/ib-business-management-sl"]);
+  });
+
   it("drops links to banks that aren't live and to the past-paper library while it's off", () => {
     const resolve = linkResolver({ pastPapers: false, liveBanks: new Set(["igcse"]) });
     expect(resolve([{ label: "a", href: "/banks/igcse" }, { label: "b", href: "/banks/ib-hl" }, { label: "c", href: "/past-papers/x" }, { label: "d", href: "/worksheets" }]).map((link) => link.label)).toEqual(["a", "d"]);
