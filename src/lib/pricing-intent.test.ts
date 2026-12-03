@@ -7,13 +7,15 @@ const intent = (search: string) => parsePricingIntent(new URLSearchParams(search
 
 describe("parsePricingIntent", () => {
   it("defaults to the plain monthly grid", () => {
-    expect(intent("")).toEqual({ initialInterval: "monthly", initialLifetimeSelected: false, initialProductId: undefined, initialBankIds: undefined, addOnIntent: false, source: undefined, checkoutStatus: undefined });
+    expect(intent("")).toEqual({ initialInterval: "monthly", initialLifetimeSelected: false, initialProductId: undefined, initialBankIds: undefined, addOnIntent: false, source: undefined, checkoutStatus: undefined, autoContinue: false });
   });
 
   it("keeps only allowlisted products, available banks and known placements", () => {
     expect(intent("?product=bank_evil&banks=igcse,nope,igcse,ib-sl&from=email&interval=weekly")).toMatchObject({ initialProductId: undefined, initialBankIds: ["igcse", "ib-sl"], addOnIntent: true, source: undefined, initialInterval: "monthly" });
     expect(intent("?product=bank_igcse&from=locked_card&interval=annual&checkout=cancelled")).toMatchObject({ initialProductId: "bank_igcse", source: "locked_card", initialInterval: "annual", checkoutStatus: "cancelled", addOnIntent: true });
     expect(intent("?plan=lifetime")).toMatchObject({ initialLifetimeSelected: true, addOnIntent: false });
+    expect(intent("?product=bundle_all&continue=1")).toMatchObject({ initialProductId: "bundle_all", autoContinue: true });
+    expect(intent("?product=bundle_all&continue=yes")).toMatchObject({ autoContinue: false });
   });
 });
 

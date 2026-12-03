@@ -9,16 +9,20 @@ import { trackProductEvent } from "@/lib/product-analytics";
 
 type AuthMode = "sign-in" | "sign-up";
 
-export function AuthEntry({ next, hasLinkError = false, hasGoogleError = false, initialMode = "sign-in" }: { next: string; hasLinkError?: boolean; hasGoogleError?: boolean; initialMode?: AuthMode }) {
+/** Set when sign-in interrupted a checkout: the plan they picked and today's price. */
+export type AuthCheckoutContext = { label: string; price: string };
+
+export function AuthEntry({ next, hasLinkError = false, hasGoogleError = false, initialMode = "sign-in", checkout }: { next: string; hasLinkError?: boolean; hasGoogleError?: boolean; initialMode?: AuthMode; checkout?: AuthCheckoutContext }) {
   const [mode, setMode] = useState<AuthMode>(initialMode);
   const signingIn = mode === "sign-in";
   const headingRef = useRef<HTMLHeadingElement>(null);
   const previousModeRef = useRef(mode);
+  const checkoutFlow = Boolean(checkout);
 
   // One view per mode shown, so the sign-up funnel starts where the form is actually seen.
   useEffect(() => {
-    trackProductEvent("auth_page_view", { mode, ...authDestination(next) });
-  }, [mode, next]);
+    trackProductEvent("auth_page_view", { mode, ...authDestination(next), ...(checkoutFlow ? { checkout: true } : {}) });
+  }, [mode, next, checkoutFlow]);
 
   useEffect(() => {
     if (previousModeRef.current === mode) return;
@@ -28,11 +32,18 @@ export function AuthEntry({ next, hasLinkError = false, hasGoogleError = false, 
 
   return (
     <>
-      <p className="eyebrow">{signingIn ? "Your study space" : "Start studying"}</p>
-      <h1 ref={headingRef} tabIndex={-1}>{signingIn ? "Sign in to PastPaperPrep." : "Create your account."}</h1>
-      <p>{signingIn
-        ? "Your saved questions, filters, and progress are waiting."
-        : "Save questions, track progress, and keep your revision in one place."}</p>
+      {checkout ? <>
+        <p className="eyebrow">One step to checkout</p>
+        <h1 ref={headingRef} tabIndex={-1}>{signingIn ? "Sign in to continue." : "Create your account to continue."}</h1>
+        <p className="auth-checkout-plan"><strong>{checkout.label}</strong> · {checkout.price}</p>
+        <p>We link the plan to your account. Checkout opens right after.</p>
+      </> : <>
+        <p className="eyebrow">{signingIn ? "Your study space" : "Start studying"}</p>
+        <h1 ref={headingRef} tabIndex={-1}>{signingIn ? "Sign in to PastPaperPrep." : "Create your account."}</h1>
+        <p>{signingIn
+          ? "Your saved questions, filters, and progress are waiting."
+          : "Save questions, track progress, and keep your revision in one place."}</p>
+      </>}
 
       {signingIn && hasLinkError && (
         <p className="form-message error auth-link-error" role="alert">

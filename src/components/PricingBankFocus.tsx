@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CheckoutButton } from "@/components/BillingActions";
 import type { Bank } from "@/lib/banks";
 import type { ProductId } from "@/lib/access";
+import { checkoutSignInHref } from "@/lib/checkout-request";
 import { trackProductEvent } from "@/lib/product-analytics";
 import { formatPrice, PRICING_MODEL, priceForBankCount } from "@/lib/pricing-model";
 import { bankYearFacts, type UpgradePlacement } from "@/lib/upgrade-copy";
@@ -92,7 +93,7 @@ export function PricingBankFocus({ bank, productId, interval, authenticated, pre
             ? <><button className="button primary" type="button" disabled>{label}</button><p className="custom-bundle-selection-note">Preview only — checkout is disabled.</p></>
             : authenticated
               ? <CheckoutButton interval={interval} productId={productId} label={label} />
-              : <Link prefetch={false} className="button primary" href={`/login?next=${encodeURIComponent(pricingReturn)}`} onClick={() => trackProductEvent("checkout_auth_required", { interval, productId })}>{label}</Link>}
+              : <Link prefetch={false} className="button primary" href={checkoutSignInHref(pricingReturn)} onClick={() => trackProductEvent("checkout_auth_required", { interval, productId })}>{label}</Link>}
           <p className="plan-assurance">Secure checkout · Cancel any time</p>
         </div>
         {otherBanks.length ? <div className="pricing-bank-focus-more">
