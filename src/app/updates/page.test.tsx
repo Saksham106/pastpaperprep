@@ -47,9 +47,9 @@ describe("Updates page", () => {
   it("makes a row with one link clickable through its title, and keeps several links separate", () => {
     render(<UpdatesPage />);
     const log = screen.getByRole("region", { name: "All updates" });
-    expect(within(log).getByRole("link", { name: "IB Maths AI course notes" })).toHaveAttribute("href", "/revision-notes/ib-math-ai");
-    expect(within(log).queryByRole("link", { name: "Every question now explained" })).toBeNull();
-    expect(within(log).getAllByRole("link", { name: "Chemistry HL" })[0]).toHaveAttribute("href", "/banks/ib-chemistry-hl");
+    expect(within(log).getByRole("link", { name: "Revise a topic from its questions" })).toHaveAttribute("href", "/revision-notes");
+    expect(within(log).queryByRole("link", { name: "11 more A Level guides" })).toBeNull();
+    expect(within(log).getByRole("link", { name: "Moving up from IGCSE" })).toHaveAttribute("href", "/articles/igcse-to-a-level-guide");
   });
 
   it("shows each date once, with that day's updates under it", () => {
