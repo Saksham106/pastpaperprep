@@ -91,7 +91,7 @@ describe("varied feed cards", () => {
     const opened = vi.fn();
     window.addEventListener(PEPPER_OPEN_EVENT, opened);
     render(<FeedPepperCard bank="ib-sl" slot={2} />);
-    expect(screen.getByText("Free accounts get 150 credits a week. A plan gives you 700.")).toBeInTheDocument();
+    expect(screen.getByText("Free accounts get 300 credits a week. A plan gives you 700.")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Ask Pepper" }));
     expect(opened).toHaveBeenCalledTimes(1);
     expect(track).toHaveBeenCalledWith("upgrade_prompt_click", { bank: "ib-sl", placement: "feed_pepper" });

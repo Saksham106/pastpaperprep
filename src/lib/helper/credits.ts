@@ -12,7 +12,7 @@ export type HelperTier = (typeof HELPER_TIERS)[number];
 
 /** Credits each plan gets per week (Monday 00:00 UTC to the next). Lifetime counts as All Access. */
 export const HELPER_WEEKLY_CREDITS: Readonly<Record<HelperTier, number>> = {
-  free: 150,
+  free: 300,
   bank1: 700,
   bank2: 1200,
   bank3: 1700,
@@ -94,10 +94,10 @@ export function resetDay(resetsAt: string, locale?: string, timeZone?: string): 
 
 /**
  * Signed-out visitors: messages a week per browser, and per network (a school or home behind one address shares it).
- * A free account gets HELPER_WEEKLY_CREDITS.free / HELPER_CREDIT_COST.message, three times as many. Rule answers are free.
+ * A free account gets HELPER_WEEKLY_CREDITS.free / HELPER_CREDIT_COST.message, twice as many. Rule answers are free.
  */
-export const HELPER_GUEST_WEEKLY_MESSAGES = 5;
-export const HELPER_GUEST_NETWORK_WEEKLY_MESSAGES = 60;
+export const HELPER_GUEST_WEEKLY_MESSAGES = 15;
+export const HELPER_GUEST_NETWORK_WEEKLY_MESSAGES = 200;
 export const HELPER_FREE_WEEKLY_MESSAGES = HELPER_WEEKLY_CREDITS.free / HELPER_CREDIT_COST.message;
 
 /** What a guest has left this week, sent with each reply. */

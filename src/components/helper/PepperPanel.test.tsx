@@ -74,27 +74,25 @@ describe("PepperPanel from the floating button (no question)", () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
-  it("lets signed-out visitors ask about the site, with their weekly count", async () => {
+  it("lets signed-out visitors ask about the site, with no counter in the chat", async () => {
     auth.user = null;
     fetchMock.mockResolvedValueOnce(ndjson([
       { type: "text", text: "Every past paper is free." },
-      { type: "done", guest: { left: 4, limit: 5 } },
+      { type: "done", guest: { left: 4, limit: 15 } },
     ]));
     render(panel());
-    expect(await screen.findByText(/5 free messages this week/)).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "What's free?" }));
+    await userEvent.click(await screen.findByRole("button", { name: "What's free?" }));
     expect(await screen.findByText("Every past paper is free.")).toBeInTheDocument();
     expect(JSON.parse(fetchMock.mock.calls[0][1].body as string).messages).toEqual([{ role: "user", text: "What can I use for free?" }]);
-    expect(await screen.findByText(/4 of 5 free messages left this week/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Get more with a free account" })).toHaveAttribute("href", "/login?mode=sign-up&next=%2F");
+    expect(screen.queryByText(/free messages/)).not.toBeInTheDocument();
     expect(track).toHaveBeenCalledWith("helper_send", expect.objectContaining({ guest: true }));
   });
 
   it("asks a guest who has used this week's messages to sign up, keeping the chat", async () => {
     auth.user = null;
     fetchMock
-      .mockResolvedValueOnce(ndjson([{ type: "text", text: "Plans start monthly." }, { type: "done", guest: { left: 0, limit: 5 } }]))
-      .mockResolvedValueOnce(new Response(JSON.stringify({ error: "That's this week's 5 free messages.", guest: { left: 0, limit: 5 }, signIn: true }), { status: 429 }));
+      .mockResolvedValueOnce(ndjson([{ type: "text", text: "Plans start monthly." }, { type: "done", guest: { left: 0, limit: 15 } }]))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ error: "That's this week's 15 free messages.", guest: { left: 0, limit: 15 }, signIn: true }), { status: 429 }));
     render(panel());
     await userEvent.type(await screen.findByRole("textbox"), "how much?{Enter}");
     expect(await screen.findByText("Plans start monthly.")).toBeInTheDocument();
@@ -117,7 +115,7 @@ describe("PepperPanel from the floating button (no question)", () => {
 
   it("keeps a guest's chat when the panel reopens, and drops it once someone signs in", async () => {
     auth.user = null;
-    fetchMock.mockResolvedValueOnce(ndjson([{ type: "text", text: "Hello guest." }, { type: "done", guest: { left: 4, limit: 5 } }]));
+    fetchMock.mockResolvedValueOnce(ndjson([{ type: "text", text: "Hello guest." }, { type: "done", guest: { left: 4, limit: 15 } }]));
     const first = render(panel());
     await userEvent.type(await screen.findByRole("textbox"), "hi{Enter}");
     expect(await screen.findByText("Hello guest.")).toBeInTheDocument();
@@ -351,13 +349,13 @@ describe("PepperPanel from the floating button (no question)", () => {
     expect(track).toHaveBeenCalledWith("helper_limit", { surface: "site" });
   });
 
-  it("shows the week's credits from the account, then what each reply leaves", async () => {
-    creditsClient.load.mockResolvedValueOnce({ tier: "bank1", weekly: 700, planLeft: 700, packLeft: 0, resetsAt: "2026-11-30T12:00:00.000Z" });
-    fetchMock.mockResolvedValueOnce(ndjson([{ type: "text", text: "Sure." }, { type: "done", cost: 10, credits: { tier: "bank1", weekly: 700, planLeft: 690, packLeft: 1000, resetsAt: "2026-11-30T12:00:00.000Z" } }]));
+  it("keeps credits out of the chat while there are some left (they live on the account page)", async () => {
+    creditsClient.load.mockResolvedValueOnce({ tier: "bank1", weekly: 700, planLeft: 20, packLeft: 0, resetsAt: "2026-11-30T12:00:00.000Z" });
+    fetchMock.mockResolvedValueOnce(ndjson([{ type: "text", text: "Sure." }, { type: "done", cost: 10, credits: { tier: "bank1", weekly: 700, planLeft: 10, packLeft: 0, resetsAt: "2026-11-30T12:00:00.000Z" } }]));
     render(panel());
-    expect(await screen.findByText(/100% left · 700 credits · resets Mon/)).toBeInTheDocument();
-    await userEvent.type(screen.getByRole("textbox"), "vectors{Enter}");
-    expect(await screen.findByText(/98% left · 690 \+ 1,000 pack credits · resets Mon/)).toBeInTheDocument();
+    await userEvent.type(await screen.findByRole("textbox"), "vectors{Enter}");
+    expect(await screen.findByText("Sure.")).toBeInTheDocument();
+    expect(screen.queryByText(/credits/)).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Get more credits" })).not.toBeInTheDocument();
   });
 });

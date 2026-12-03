@@ -31,8 +31,6 @@ export const maxDuration = 120;
 const NO_STORE = { "Cache-Control": "private, no-store, max-age=0" } as const;
 /** Owner choice (2026-11-25): Sonnet 5.5 at medium effort is plenty for school-level help and site navigation. */
 const DEFAULT_MODEL = "claude-sonnet-5-5";
-/** Signed-out visitors ask about the site and get pointed around: Haiku 5.5 does that at about 1/20 of Sonnet's price. */
-const GUEST_MODEL = "claude-haiku-5-5";
 const BUSY = "The helper is busy right now. Try again in a minute.";
 const FAILED = "The helper couldn't answer. Try again.";
 const REFUSED = "I can't help with that one. Try asking in a different way.";
@@ -206,7 +204,7 @@ async function handlePOST(request: Request) {
       try {
         const result = await runSiteAgent({
           api: anthropic().beta.messages,
-          model: userId ? process.env.HELPER_MODEL?.trim() || DEFAULT_MODEL : process.env.HELPER_GUEST_MODEL?.trim() || GUEST_MODEL,
+          model: userId ? process.env.HELPER_MODEL?.trim() || DEFAULT_MODEL : process.env.HELPER_GUEST_MODEL?.trim() || process.env.HELPER_MODEL?.trim() || DEFAULT_MODEL,
           data,
           messages: buildPepperMessages(parsed, context, [note]),
           send: (event) => {

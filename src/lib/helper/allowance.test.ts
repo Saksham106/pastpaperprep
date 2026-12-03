@@ -23,7 +23,7 @@ describe("helper credits", () => {
     });
     expect(adminRpc).toHaveBeenCalledWith("consume_helper_credits", { p_user_id: "u1", p_weekly_credits: 700, p_cost: 10 });
     adminRpc.mockResolvedValueOnce({ data: { status: "limit", reason: "week", plan_left: 0, pack_left: 0 }, error: null });
-    expect(await consumeHelperCredits("u1", "free", 20, NOW)).toMatchObject({ status: "limit", reason: "week", credits: { weekly: 150, planLeft: 0 } });
+    expect(await consumeHelperCredits("u1", "free", 20, NOW)).toMatchObject({ status: "limit", reason: "week", credits: { weekly: 300, planLeft: 0 } });
     for (const status of ["busy", "disabled"]) {
       adminRpc.mockResolvedValueOnce({ data: { status }, error: null });
       expect(await consumeHelperCredits("u1", "free", 10, NOW)).toEqual({ status });

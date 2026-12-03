@@ -7,12 +7,12 @@ import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type S
 import { courseToneForBank } from "@/components/CourseIcon";
 import { HelperFace } from "@/components/helper/HelperFace";
 import { HelperMessage } from "@/components/helper/HelperMessage";
-import { creditsLeft, CreditsLine, OutOfCredits } from "@/components/helper/PepperCredits";
+import { creditsLeft, OutOfCredits } from "@/components/helper/PepperCredits";
 import type { PepperLayout } from "@/components/helper/usePepperLayout";
 import { forgetGuestChat, forgetSiteChat, PHOTO_SENT, recallGuestChat, rememberGuestChat, questionThread, recallSiteChat, rememberSiteChat, siteThread, type SiteOpened, type SiteTurn } from "@/components/helper/site-chat-memory";
 import { getCatalogBank } from "@/lib/catalog";
 import { HelperRequestError, photoToDataUrl } from "@/lib/helper/client";
-import { HELPER_CREDIT_COST, HELPER_FREE_WEEKLY_MESSAGES, HELPER_GUEST_WEEKLY_MESSAGES, helperCreditCost, type HelperCredits, type HelperGuestAllowance } from "@/lib/helper/credits";
+import { HELPER_CREDIT_COST, HELPER_FREE_WEEKLY_MESSAGES, helperCreditCost, type HelperCredits } from "@/lib/helper/credits";
 import { loadHelperCredits } from "@/lib/helper/credits-client";
 import { HELPER_CHIP_PROMPTS, HELPER_CHIPS, HELPER_MAX_TEXT, HELPER_MAX_TURNS, HELPER_NAME, HELPER_PHOTO_NOTE, helperPhonePath, type HelperMode } from "@/lib/helper/config";
 import { parseMarkLine } from "@/lib/helper/marking";
@@ -93,8 +93,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [credits, setCredits] = useState<HelperCredits | null>(null);
-  // Signed-out visitors: messages left this week, and whether they have to sign in to go on.
-  const [guestAllowance, setGuestAllowance] = useState<HelperGuestAllowance | null>(null);
+  // Signed-out visitors: whether they have to sign in to go on.
   const [guestStop, setGuestStop] = useState<"limit" | "unavailable" | null>(null);
   const [qr, setQr] = useState<{ open: boolean; src?: string }>({ open: false });
   // Bumped when a reply lands, so the face gives a small hop.
@@ -155,7 +154,6 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
       else forgetGuestChat();
       setTurnState(userId ? recallSiteChat(userId, thread) : thread === siteThread ? recallGuestChat() : []);
       setCredits(null);
-      setGuestAllowance(null);
       setGuestStop(null);
       setError("");
       setDraft("");
@@ -253,7 +251,6 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
           setOpenTick((tick) => tick + 1);
         } else if (event.type === "done") {
           if (event.credits) setCredits(event.credits);
-          if (event.guest) setGuestAllowance(event.guest);
           rules = Boolean(event.rules);
         } else if (event.type === "error") outcome.failure = { message: event.message, status: event.status };
       }, controller.signal);
@@ -277,7 +274,6 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
       if (guest && caught instanceof HelperRequestError && caught.signIn) {
         // Used up: the chat stays with a sign-up card. Guest messages off or unreadable: back to the sign-in panel.
         setError("");
-        if (status === 429) setGuestAllowance({ left: 0, limit: HELPER_GUEST_WEEKLY_MESSAGES });
         setGuestStop(status === 429 || status === 503 ? "limit" : "unavailable");
         trackProductEvent(status === 429 ? "helper_limit" : "helper_error", { ...analytics, guest: true, code: status });
       } else if (status === 429) {
@@ -520,12 +516,6 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
               {question && <button type="button" className={styles.iconButton} aria-label="Attach a photo of your working" disabled={busy || identity.status !== "user"} onClick={() => choosePhoto(null)}><Camera weight="bold" /></button>}
               <button type="submit" className={styles.send} aria-label="Send" disabled={busy || (!draft.trim() && !photo) || !canChat || (guest && guestStop !== null)}><ArrowUp weight="bold" /></button>
             </div>
-            {credits && <CreditsLine credits={credits} cost={photo ? helperCreditCost(true) : undefined} surface={analytics.surface} />}
-            {guest && guestStop === null && (
-              <p className={styles.guestLine}>
-                {guestAllowance ? `${guestAllowance.left} of ${guestAllowance.limit}` : HELPER_GUEST_WEEKLY_MESSAGES} free messages {guestAllowance ? "left " : ""}this week · <a href={`/login?mode=sign-up&next=${encodeURIComponent(returnPath)}`} onClick={() => trackProductEvent("helper_signin_click", { ...analytics, action: "sign_up", guest: true, place: "footer" })}>Get more with a free account</a>
-              </p>
-            )}
             <p className={styles.footnote}>{question ? "The mark scheme has the final say." : `${HELPER_NAME} can make mistakes.`}</p>
           </form>
           {question && <input ref={fileRef} type="file" accept="image/*" hidden onChange={(event) => void onPhotoChosen(event.target.files?.[0])} />}
