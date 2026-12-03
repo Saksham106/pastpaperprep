@@ -113,4 +113,11 @@ describe("helper LLM analytics", () => {
     expect(conversationProperties(long, false)).toEqual({});
     expect(conversationProperties(undefined, true)).toEqual({});
   });
+
+  it("groups a chat's messages into one PostHog session, only for a well-formed chat id", () => {
+    const chat = "0f8fad5b-d9cb-469f-a165-70867728950e";
+    expect(buildGenerationProperties("t", round, 1, { ...meta, chat }, false).$ai_session_id).toBe(chat);
+    expect(buildGenerationProperties("t", round, 1, { ...meta, chat: "not-a-uuid <script>" }, false)).not.toHaveProperty("$ai_session_id");
+    expect(buildGenerationProperties("t", round, 1, meta, false)).not.toHaveProperty("$ai_session_id");
+  });
 });

@@ -54,4 +54,34 @@ describe("Pepper chat history", () => {
     expect(stored()).toEqual([]);
     expect(memory.recallSiteChat("u1")).toEqual([]);
   });
+
+  it("keeps one chat id per chat, across a reload, and a new one after Clear chat", async () => {
+    let memory = await reload();
+    const first = memory.chatSessionId("u1");
+    expect(first).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    expect(memory.chatSessionId("u1")).toBe(first);
+    expect(memory.chatSessionId("u1", "q:igcse:q1")).not.toBe(first);
+    expect(memory.chatSessionId("u2")).not.toBe(first);
+    memory = await reload();
+    expect(memory.chatSessionId("u1")).toBe(first);
+
+    memory.rememberSiteChat("u1", [{ role: "user", text: "hi" }]);
+    memory.rememberSiteChat("u1", []);
+    expect(memory.chatSessionId("u1")).not.toBe(first);
+  });
+
+  it("keeps a guest's chat id in memory only, and drops every id on sign-out", async () => {
+    let memory = await reload();
+    const guest = memory.chatSessionId(null);
+    expect(memory.chatSessionId(null)).toBe(guest);
+    expect(sessionStorage.getItem("ppp:pepper-chat-ids:v1")).toBeNull();
+    memory.forgetGuestChat();
+    expect(memory.chatSessionId(null)).not.toBe(guest);
+
+    const account = memory.chatSessionId("u1");
+    memory.forgetSiteChat();
+    expect(sessionStorage.getItem("ppp:pepper-chat-ids:v1")).toBeNull();
+    memory = await reload();
+    expect(memory.chatSessionId("u1")).not.toBe(account);
+  });
 });
