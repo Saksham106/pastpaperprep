@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { findAccessEndingNotice, otherAccessOutlasts, planEditableWith, reminderMode, type ReminderSubscription } from "@/lib/access-end-reminder";
 import { LAPSED_SUBSCRIPTION_STATUSES } from "@/lib/checkout-errors";
 import { withFailureReporting } from "@/lib/route-failure-reporting";
-import { findPaymentFailedNotice, hasLapsedSubscription, type SubscriptionLike } from "@/lib/payment-failed-notice";
+import { findFailedRenewal, hasLapsedSubscription, listSubscriptionsWithLatestInvoice, readPaymentFailureReason, withFailureReason } from "@/lib/payment-failed-notice";
 import { createStripeClient } from "@/lib/stripe";
 import { getStripeConfig, isStripeBillingEnabled } from "@/lib/stripe-config";
 import { hasOpenBilling } from "@/lib/subscription-lifecycle";
@@ -40,19 +40,7 @@ async function handleGET(request: Request) {
 
     const stripeConfig = getStripeConfig();
     const stripe = createStripeClient(stripeConfig.secretKey);
-    const subscriptions: SubscriptionLike[] = [];
-    let startingAfter: string | undefined;
-    for (let page = 0; ; page += 1) {
-      if (page === MAX_PAGES) throw new Error("Subscription list exceeds safe read limit");
-      const result = await stripe.subscriptions.list({
-        customer: customerId, status: "all", limit: 100, expand: ["data.latest_invoice"],
-        ...(startingAfter ? { starting_after: startingAfter } : {}),
-      });
-      subscriptions.push(...(result.data as unknown as SubscriptionLike[]));
-      if (!result.has_more) break;
-      startingAfter = result.data.at(-1)?.id;
-      if (!startingAfter) throw new Error("Stripe subscription pagination did not advance");
-    }
+    const subscriptions = await listSubscriptionsWithLatestInvoice(stripe, customerId, MAX_PAGES);
 
     let invoicePaid: boolean | undefined;
     if (invoiceParam) {
@@ -68,7 +56,9 @@ async function handleGET(request: Request) {
     }
 
     const nowSeconds = Math.floor(Date.now() / 1000);
-    const notice = findPaymentFailedNotice(subscriptions, { customerId, userId: user.id, nowSeconds });
+    const renewal = findFailedRenewal(subscriptions, { customerId, userId: user.id, nowSeconds });
+    // Why it failed, so the notice can say so; a failed read just leaves the reason out.
+    const notice = renewal ? withFailureReason(renewal, await readPaymentFailureReason(stripe, renewal.notice.invoiceId)) : null;
     // "Your plan ends soon": only with reminders switched on, and never beside an unpaid bill.
     let ending = !notice && reminderMode() === "send" && process.env.STRIPE_PLAN_EDITOR_ENABLED === "true"
       ? findAccessEndingNotice(subscriptions as unknown as ReminderSubscription[], { customerId, userId: user.id, nowSeconds }, planEditableWith(stripeConfig))

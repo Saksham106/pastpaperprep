@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 const getUser = vi.fn(); const adminRpc = vi.fn(); const subscriptionsList = vi.fn(); const invoicesRetrieve = vi.fn(); const entitlementsEq = vi.fn();
-const sessionsList = vi.fn(); const invoicesList = vi.fn();
+const sessionsList = vi.fn(); const invoicesList = vi.fn(); const invoicePaymentsList = vi.fn();
 let billingEnabled = true;
 vi.mock("@/lib/supabase/server", () => ({ createClient: vi.fn(async () => ({ auth: { getUser } })) }));
 vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: vi.fn(() => ({ rpc: adminRpc, from: () => ({ select: () => ({ eq: entitlementsEq }) }) })) }));
-vi.mock("@/lib/stripe", () => ({ createStripeClient: vi.fn(() => ({ subscriptions: { list: subscriptionsList }, invoices: { retrieve: invoicesRetrieve, list: invoicesList }, checkout: { sessions: { list: sessionsList } } })) }));
+vi.mock("@/lib/stripe", () => ({ createStripeClient: vi.fn(() => ({ subscriptions: { list: subscriptionsList }, invoicePayments: { list: invoicePaymentsList }, invoices: { retrieve: invoicesRetrieve, list: invoicesList }, checkout: { sessions: { list: sessionsList } } })) }));
 // Current-price checks are covered by account-plan-target's own tests; here a legacy product stands in for "not editable".
 vi.mock("@/lib/account-plan-target", () => ({ readEditableCurrentPlan: (sub: { metadata?: { product_id?: string } }) => { if (sub.metadata?.product_id === "bundle_igcse") throw new Error("legacy"); return {}; } }));
 vi.mock("@/lib/stripe-config", () => ({ isStripeBillingEnabled: () => billingEnabled, getStripeConfig: () => ({ secretKey: "«redacted:sk_test_…»" }) }));
@@ -71,6 +71,25 @@ describe("GET /api/billing/payment-notice", () => {
     expect(body).toMatchObject({ purchaseBlocked: true, notice: { invoiceId: "in_a", amountCents: 1000, currency: "usd", accessEnded: false, payUrl: "https://invoice.stripe.com/i/acct_1/x" } });
     expect(body).not.toHaveProperty("invoicePaid");
     expect(JSON.stringify(body)).not.toContain("cus_a");
+  });
+
+  it("adds why the payment failed and whether the saved card can be retried, without raw Stripe codes", async () => {
+    signedInWithCustomer();
+    subscriptionsList.mockResolvedValue({ data: [{ ...pastDue, default_payment_method: "pm_1" }], has_more: false });
+    invoicePaymentsList.mockResolvedValue({ data: [{ invoice: "in_a", is_default: true, payment: { payment_intent: { last_payment_error: { code: "card_declined", decline_code: "insufficient_funds", message: "Your card has insufficient funds." } } } }] });
+    const body = await (await GET(request())).json();
+    expect(invoicePaymentsList).toHaveBeenCalledWith({ invoice: "in_a", limit: 10, expand: ["data.payment.payment_intent"] });
+    expect(body.notice).toMatchObject({ reason: "insufficient_funds", canRetry: true });
+    expect(JSON.stringify(body)).not.toContain("card_declined");
+    expect(JSON.stringify(body)).not.toContain("pm_1");
+  });
+
+  it("still shows the notice when the failure reason can't be read", async () => {
+    signedInWithCustomer();
+    subscriptionsList.mockResolvedValue({ data: [pastDue], has_more: false });
+    invoicePaymentsList.mockRejectedValue(new Error("Stripe down"));
+    const body = await (await GET(request())).json();
+    expect(body.notice).toMatchObject({ invoiceId: "in_a", reason: null, canRetry: false });
   });
 
   it("pages through the whole list so a later page's renewal is not missed", async () => {

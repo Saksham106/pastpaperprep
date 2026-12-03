@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { X } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import type { AccessEndingNotice } from "@/lib/access-end-reminder";
-import type { PaymentFailedNotice as Notice } from "@/lib/payment-failed-notice";
+import { PAYMENT_FAILURE_REASONS, retryAllowed, type PaymentFailedNotice as Notice, type PaymentFailureReason } from "@/lib/payment-failed-notice";
 import { trackProductEvent } from "@/lib/product-analytics";
 import { accountIdFromCookieHeader, documentHasSupabaseAuthCookie } from "@/lib/supabase/auth-cookie";
 import { loadBrowserSupabase } from "@/lib/supabase/browser-lazy";
@@ -16,6 +16,7 @@ type EventPlacement = PaymentNoticePlacement | "checkout";
 const DISMISS_KEY = "ppp:payment-notice-dismissed";
 const CLEAR_KEY = "ppp:payment-notice-clear";
 const CLEAR_TTL_MS = 15 * 60 * 1000;
+const POPUP_KEY = "ppp:payment-notice-popup";
 
 function today() {
   const now = new Date();
@@ -50,6 +51,25 @@ function dismissalKey(accountId: string | undefined, invoiceId: string) {
   return `${accountId ?? ""}|${invoiceId}|${today()}`;
 }
 
+/**
+ * The pop-up opens once per account per failed bill, ever, on this browser; after that only the banner shows.
+ * Every bill it was shown for is remembered (not just the latest), so another account or an older bill can't
+ * make it reopen. If storage is blocked we can't remember it, so it never opens at all.
+ */
+const POPUP_MEMORY = 50;
+function claimPopup(accountId: string | undefined, invoiceId: string) {
+  const key = `${accountId ?? ""}|${invoiceId}`;
+  let seen: string[] = [];
+  try {
+    const parsed: unknown = JSON.parse(read("localStorage", POPUP_KEY) ?? "[]");
+    seen = Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === "string") : [];
+  } catch { seen = []; }
+  if (seen.includes(key)) return false;
+  const next = [...seen, key].slice(-POPUP_MEMORY);
+  write("localStorage", POPUP_KEY, JSON.stringify(next));
+  return read("localStorage", POPUP_KEY) === JSON.stringify(next);
+}
+
 function money(cents: number, currency: string) {
   try { return new Intl.NumberFormat("en-US", { style: "currency", currency: currency.toUpperCase() }).format(cents / 100); } catch { return null; }
 }
@@ -63,16 +83,94 @@ export function noticeState(notice: Notice): "grace" | "ended" | "no_date" {
   return notice.accessEnded ? "ended" : notice.accessEndsAt ? "grace" : "no_date";
 }
 
-export function noticeCopy(notice: Notice, placement: PaymentNoticePlacement) {
+const REASON_COPY: Record<PaymentFailureReason, string> = {
+  insufficient_funds: "Not enough funds on your card.",
+  declined: "Your bank declined it.",
+  link_declined: "Your Link payment was declined.",
+  expired_card: "Your card has expired.",
+  incorrect_details: "Your card details were rejected.",
+  card_unusable: "Your bank blocked this card.",
+  authentication_required: "Your bank needs you to confirm it.",
+};
+
+/** One extra hint, shown only in the pop-up where there's room for it. */
+const REASON_TIP: Partial<Record<PaymentFailureReason, string>> = {
+  declined: "Some banks block online payments until you allow them in your banking app.",
+  authentication_required: "Confirm it on the payment page, then you're done.",
+};
+
+export function reasonCopy(reason: PaymentFailureReason | null) {
+  return reason ? REASON_COPY[reason] ?? null : null;
+}
+
+export function reasonTip(reason: PaymentFailureReason | null) {
+  return reason ? REASON_TIP[reason] ?? null : null;
+}
+
+/** First line: what happened. */
+export function noticeTitle(notice: Notice) {
   const amount = money(notice.amountCents, notice.currency);
-  const payment = amount ? `Your latest renewal payment of ${amount} didn't go through` : "Your latest renewal payment didn't go through";
+  return amount ? `Your ${amount} renewal didn't go through.` : "Your renewal didn't go through.";
+}
+
+/** What Stripe does next and what it means for access, in one short line. */
+export function noticeNext(notice: Notice, placement: PaymentNoticePlacement) {
+  const parts: string[] = [];
+  const retry = notice.nextRetryAt ? shortDate(notice.nextRetryAt) : null;
+  // Stripe's retry reuses the same card, so it's only worth mentioning when the card itself isn't the problem.
+  const autoRetry = retry && retryAllowed(notice.reason, true) ? retry : null;
   const ends = notice.accessEndsAt ? shortDate(notice.accessEndsAt) : null;
-  // On pricing the student came to buy: say that paying is also the way to change plan.
-  const plan = placement === "pricing";
-  if (notice.accessEnded) return `${payment}, so your access has stopped. Pay now to restore it${plan ? " and change your plan" : ""}.`;
-  if (ends) return `${payment}. Pay by ${ends} to keep access${plan ? " and change your plan" : ""}.`;
-  // No date we can stand behind (a pause or a scheduled change): don't promise anything about access.
-  return `${payment}. Pay now to keep your plan${plan ? " or change it" : ""}.`;
+  if (notice.accessEnded) parts.push("Access paused until it's paid.");
+  else {
+    if (autoRetry) parts.push(`We'll retry ${autoRetry}.`);
+    if (ends) parts.push(`Access until ${ends}.`);
+  }
+  if (placement === "pricing") parts.push("Pay it to change plan.");
+  return parts.join(" ");
+}
+
+/** Banner second line: why, then what's next. */
+export function noticeDetail(notice: Notice, placement: PaymentNoticePlacement) {
+  return [reasonCopy(notice.reason), noticeNext(notice, placement)].filter(Boolean).join(" ");
+}
+
+type RetryFeedback =
+  | { kind: "pending" }
+  | { kind: "paid" }
+  | { kind: "message"; text: string; hideRetry: boolean };
+
+function retryFeedback(status: unknown, reason: PaymentFailureReason | null): RetryFeedback {
+  if (status === "declined") {
+    if (reason === "insufficient_funds") return { kind: "message", text: "Still not enough funds. Try another card, or retry after topping up.", hideRetry: false };
+    const why = reasonCopy(reason);
+    const blocked = reason !== null && !retryAllowed(reason, true);
+    return { kind: "message", text: `Declined again.${why && blocked ? ` ${why}` : ""} Try another card.`, hideRetry: blocked };
+  }
+  if (status === "not_retryable") return { kind: "message", text: "This card can't be charged again. Try another card.", hideRetry: true };
+  if (status === "pending") return { kind: "message", text: "Payment processing. This can take a minute.", hideRetry: true };
+  if (status === "slow") return { kind: "message", text: "Still processing. Check back in a few minutes.", hideRetry: true };
+  return { kind: "message", text: "Couldn't retry just now. Try another card, or email hello@pastpaperprep.com.", hideRetry: false };
+}
+
+const REASONS = new Set<string>(PAYMENT_FAILURE_REASONS);
+const readReason = (value: unknown): PaymentFailureReason | null => typeof value === "string" && REASONS.has(value) ? value as PaymentFailureReason : null;
+
+/** How long "Retry my card" keeps checking a payment that is still processing: 6 × 5 s. */
+const PENDING_CHECKS = 6;
+const PENDING_CHECK_MS = 5_000;
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Charges the shown bill again with the saved card. The server re-derives the bill and verifies "paid". */
+async function retrySavedCard(invoiceId: string): Promise<{ status: unknown; reason: PaymentFailureReason | null }> {
+  try {
+    const response = await fetch("/api/billing/payment-notice/retry", {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ invoiceId }),
+    });
+    const body = await response.json().catch(() => null) as { status?: unknown; reason?: unknown } | null;
+    return { status: body?.status ?? "error", reason: readReason(body?.reason) };
+  } catch {
+    return { status: "error", reason: null };
+  }
 }
 
 function trustedPortalUrl(value: unknown) {
@@ -128,8 +226,14 @@ async function fetchNotice(invoiceId?: string): Promise<NoticeResponse> {
   }
 }
 
-function track(name: "payment_failed_notice_view" | "payment_failed_notice_click", placement: EventPlacement, notice: Notice | null) {
-  trackProductEvent(name, { placement, state: notice ? noticeState(notice) : "no_date", action: notice?.payUrl ? "pay" : "portal" });
+type NoticeAction = "pay" | "different_card" | "confirm" | "portal" | "retry";
+
+function track(name: "payment_failed_notice_view" | "payment_failed_notice_click", placement: EventPlacement, notice: Notice | null, action?: NoticeAction, surface?: "banner" | "popup") {
+  trackProductEvent(name, {
+    placement, state: notice ? noticeState(notice) : "no_date", action: action ?? (notice?.payUrl ? "pay" : "portal"),
+    ...(surface ? { surface } : {}),
+    ...(placement === "checkout" ? {} : { reason: notice?.reason ?? "unknown", can_retry: notice?.canRetry ?? false }),
+  });
 }
 
 /** Re-runs `onReturn` when the student comes back to this tab (after paying in another). */
@@ -173,16 +277,25 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
   const [ending, setEnding] = useState<{ ending: AccessEndingNotice; accountId: string | undefined } | null>(null);
   const [portalPending, setPortalPending] = useState(false);
   const [portalError, setPortalError] = useState(false);
+  const [retry, setRetry] = useState<RetryFeedback | null>(null);
+  const [retryHidden, setRetryHidden] = useState(false);
   const request = useRef(0);
   const viewed = useRef<string | null>(null);
   const awaitingPayment = useRef(false);
+  const shownInvoice = useRef<string | null>(null);
+  /** Bumped when the account or bill changes: an older retry's answer is then dropped. */
+  const retryGeneration = useRef(0);
+  const [popup, setPopup] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   const check = useCallback(async () => {
     // Latest request wins, and only for the account that asked: a slow answer never restores a stale bill.
     const id = ++request.current;
     const accountId = currentAccount();
     if (!documentHasSupabaseAuthCookie(document.cookie) || recentlyClear(accountId)) {
+      shownInvoice.current = null;
       setShown(null);
+      setPopup(null);
       setEnding(null);
       return;
     }
@@ -193,16 +306,27 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
     const endingLive = result.ending && read("localStorage", DISMISS_KEY) !== dismissalKey(accountId, `ending:${result.ending.endsAt}`) ? result.ending : null;
     if (!next && !endingLive && accountId) write("sessionStorage", CLEAR_KEY, `${accountId}|${Date.now() + CLEAR_TTL_MS}`);
     if (next || endingLive) write("sessionStorage", CLEAR_KEY, null);
-    setShown(next && read("localStorage", DISMISS_KEY) !== dismissalKey(accountId, next.invoiceId) ? { notice: next, accountId } : null);
+    const visible = next && read("localStorage", DISMISS_KEY) !== dismissalKey(accountId, next.invoiceId) ? next : null;
+    // A different bill (or none) starts fresh; the same bill keeps the student's retry feedback.
+    if (shownInvoice.current !== (visible?.invoiceId ?? null)) { retryGeneration.current += 1; setRetry(null); setRetryHidden(false); }
+    shownInvoice.current = visible?.invoiceId ?? null;
+    const openPopup = visible ? claimPopup(accountId, visible.invoiceId) : false;
+    setPopup((current) => openPopup ? visible!.invoiceId : current && current === visible?.invoiceId ? current : null);
+    setShown(visible ? { notice: visible, accountId } : null);
     setEnding(!next && endingLive && ENDING_PLACEMENTS.has(placement) ? { ending: endingLive, accountId } : null);
   }, [placement]);
 
   const reset = useCallback(() => {
     request.current += 1; // Drops any answer still in flight for the previous account.
+    retryGeneration.current += 1;
     awaitingPayment.current = false;
     setShown(null);
     setEnding(null);
     setPortalError(false);
+    setRetry(null);
+    setRetryHidden(false);
+    setPopup(null);
+    shownInvoice.current = null;
     void check();
   }, [check]);
 
@@ -231,6 +355,15 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
     trackProductEvent("access_ending_notice_view", { placement, interval: ending.ending.interval });
   }, [ending, placement]);
 
+  const popupOpen = Boolean(popup && shown?.notice.invoiceId === popup);
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!popupOpen || !dialog || dialog.open) return;
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    trackProductEvent("payment_failed_popup_view", { placement });
+  }, [popupOpen, placement]);
+
   if (!shown && ending) {
     const { ending: plan, accountId } = ending;
     return (
@@ -246,18 +379,51 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
   if (!shown) return null;
   const { notice, accountId } = shown;
   const state = noticeState(notice);
+  const confirm = notice.reason === "authentication_required";
+  const showRetry = notice.canRetry && !retryHidden && retry?.kind !== "paid";
 
-  function clicked() {
+  function clicked(action: NoticeAction, surface: "banner" | "popup") {
     awaitingPayment.current = true;
-    track("payment_failed_notice_click", placement, notice);
+    track("payment_failed_notice_click", placement, notice, action, surface);
   }
 
-  async function openPortal() {
-    clicked();
+  async function openPortal(surface: "banner" | "popup") {
+    clicked("portal", surface);
     setPortalPending(true);
     setPortalError(false);
     if (!await openBillingPortal(navigate)) setPortalError(true);
     setPortalPending(false);
+  }
+
+  async function retryCard(surface: "banner" | "popup") {
+    clicked("retry", surface);
+    // The answer only counts for the account, bill and click that asked.
+    const generation = ++retryGeneration.current;
+    const invoiceId = notice.invoiceId;
+    const current = () => generation === retryGeneration.current && currentAccount() === accountId && shownInvoice.current === invoiceId;
+    setRetry({ kind: "pending" });
+    const result = await retrySavedCard(invoiceId);
+    if (!current()) return;
+    trackProductEvent("payment_failed_retry_result", { placement, surface, result: typeof result.status === "string" ? result.status : "error", reason: result.reason ?? notice.reason ?? "unknown" });
+    const paid = () => { awaitingPayment.current = false; setRetry({ kind: "paid" }); };
+    if (result.status === "paid") return paid();
+    const feedback = retryFeedback(result.status, result.reason);
+    if (feedback.kind === "message" && feedback.hideRetry) setRetryHidden(true);
+    setRetry(feedback);
+    // The bill moved on (paid elsewhere, or a newer one): show what the server says now.
+    if (result.status === "stale") return void check();
+    if (result.status !== "pending") return;
+    // Processing: re-check this exact bill for a while, then stop and say so.
+    for (let attempt = 0; attempt < PENDING_CHECKS; attempt += 1) {
+      await wait(PENDING_CHECK_MS);
+      if (!current()) return;
+      const status = await fetchNotice(invoiceId);
+      if (!current()) return;
+      if (status.ok && status.invoicePaid) return paid();
+      // No longer this account's open bill (voided, or a newer one): show the server's view.
+      if (status.ok && status.notice?.invoiceId !== invoiceId) return void check();
+    }
+    setRetry(retryFeedback("slow", null));
   }
 
   function dismiss() {
@@ -265,18 +431,77 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
     setShown(null);
   }
 
+  /** Closing the pop-up leaves the banner in place. */
+  function closePopup() {
+    const dialog = dialogRef.current;
+    if (dialog?.open) {
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
+    }
+    if (popup) trackProductEvent("payment_failed_popup_close", { placement });
+    setPopup(null);
+  }
+
+  const paid = retry?.kind === "paid";
+  const feedback = <>
+    {retry?.kind === "message" ? <p className={styles.feedback} role="alert">{retry.text}</p> : null}
+    {portalError ? <p className={styles.error} role="alert">The billing portal didn&apos;t open. Try again or email hello@pastpaperprep.com.</p> : null}
+  </>;
+  const buttons = (surface: "banner" | "popup") => <>
+    {notice.payUrl
+      ? <a className={`button primary ${styles.action}`} href={notice.payUrl} target="_blank" rel="noopener noreferrer" onClick={() => { clicked(confirm ? "confirm" : "different_card", surface); if (surface === "popup") closePopup(); }}>{confirm ? "Confirm payment" : "Use another card"}</a>
+      : <button className={`button primary ${styles.action}`} type="button" disabled={portalPending} onClick={() => openPortal(surface)}>Update card</button>}
+    {showRetry
+      ? <button className={`button secondary ${styles.action}`} type="button" disabled={retry?.kind === "pending"} onClick={() => retryCard(surface)}>{retry?.kind === "pending" ? "Retrying…" : "Retry my card"}</button>
+      : null}
+  </>;
+  const why = reasonCopy(notice.reason);
+  const tip = reasonTip(notice.reason);
+
+  const dialog = popupOpen ? (
+    // Closes on the X, Escape, or a click on the dimmed backdrop (the dialog element itself, outside the panel).
+    <dialog ref={dialogRef} className={styles.dialog} aria-labelledby="payment-popup-title" onClose={closePopup} onClick={(event) => { if (event.target === event.currentTarget) closePopup(); }}>
+      <div className={styles.dialogPanel}>
+        <button className={styles.dialogClose} type="button" aria-label="Close" onClick={closePopup}><X weight="bold" aria-hidden="true" /></button>
+        {paid ? <>
+          <h2 id="payment-popup-title" className={styles.dialogTitle}>Payment received</h2>
+          <p className={styles.dialogText}>You&apos;re all set.</p>
+          <div className={styles.dialogActions}><button className={`button primary ${styles.action}`} type="button" onClick={closePopup}>Done</button></div>
+        </> : <>
+          <h2 id="payment-popup-title" className={styles.dialogTitle}>{noticeTitle(notice)}</h2>
+          {why ? <p className={styles.dialogText}>{why}{tip ? ` ${tip}` : ""}</p> : null}
+          <p className={styles.dialogNext}>{noticeNext(notice, placement)}</p>
+          {feedback}
+          <div className={styles.dialogActions}>{buttons("popup")}</div>
+        </>}
+      </div>
+    </dialog>
+  ) : null;
+
+  if (paid) {
+    return (
+      <div className={[styles.slot, className].filter(Boolean).join(" ")} data-placement={placement}>
+        <div className={styles.notice} role="status" data-state="paid">
+          <p className={styles.message}><strong className={styles.title}>Payment received. You&apos;re all set.</strong></p>
+          <button className={styles.dismiss} type="button" aria-label="Close" onClick={() => setShown(null)}><X weight="bold" aria-hidden="true" /></button>
+        </div>
+        {dialog}
+      </div>
+    );
+  }
+
   return (
     <div className={[styles.slot, className].filter(Boolean).join(" ")} data-placement={placement}>
       <div className={styles.notice} role="status" data-state={state}>
-        <p className={styles.message}>
-          {noticeCopy(notice, placement)}
-          {portalError ? <span className={styles.error}> The billing portal didn&apos;t open. Try again or email hello@pastpaperprep.com.</span> : null}
-        </p>
-        {notice.payUrl
-          ? <a className={`button primary ${styles.action}`} href={notice.payUrl} target="_blank" rel="noopener noreferrer" onClick={clicked}>Pay now</a>
-          : <button className={`button primary ${styles.action}`} type="button" disabled={portalPending} onClick={openPortal}>Update payment method</button>}
+        <div className={styles.message}>
+          <p className={styles.title}>{noticeTitle(notice)}</p>
+          <p className={styles.detail}>{noticeDetail(notice, placement)}</p>
+          {popupOpen ? null : feedback}
+        </div>
+        <div className={styles.actions}>{buttons("banner")}</div>
         <button className={styles.dismiss} type="button" aria-label="Hide for today" onClick={dismiss}><X weight="bold" aria-hidden="true" /></button>
       </div>
+      {dialog}
     </div>
   );
 }

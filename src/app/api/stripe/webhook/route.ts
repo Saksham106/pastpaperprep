@@ -14,6 +14,7 @@ import { captureConversionOutcome } from "@/lib/server-conversion-analytics";
 import { lifetimeCheckoutMetadataIsValid, LIFETIME_OFFER } from "@/lib/lifetime-offer";
 import { finishLifetimeConversion } from "@/lib/lifetime-conversion-fulfillment";
 import { fulfillHelperPack, revokeHelperPackPayment } from "@/lib/helper/pack-fulfillment";
+import { adoptRenewalPaymentMethod } from "@/lib/renewal-card-adoption";
 
 export const runtime = "nodejs";
 
@@ -237,6 +238,14 @@ async function handlePOST(request: Request) {
       } catch {
         // Lookup/analytics failure must never affect invoice or entitlement processing.
       }
+    }
+    // A renewal paid with a different saved card (the failed-payment notice's "Use another card") becomes the
+    // card for future renewals. Best effort: it never blocks invoice or entitlement processing.
+    try {
+      const adopted = await adoptRenewalPaymentMethod(stripe, invoice);
+      if (adopted === "adopted") serverLog("info", "stripe_renewal_card_adopted", { livemode: event.livemode });
+    } catch {
+      serverLog("warn", "stripe_renewal_card_adoption_failed", { livemode: event.livemode });
     }
     // Most paid invoices have nothing to do with entitlements. Two kinds reconcile them: the app editor's exact
     // scheduled renewal, and a renewal (or early-resume charge) for a period a pause touches, whose access
