@@ -1,0 +1,561 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "4.12",
+  "slug": "water-potential",
+  "title": "Water potential",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "[[water-potential|Water potential]] ($\\psi_w$) measures how much potential energy water has, compared with pure water, which is set at 0 kPa. The net movement of water is always from higher to lower water potential. In a plant cell, $\\psi_w = \\psi_s + \\psi_p$: solutes make it more negative and pressure against the cell wall makes it less negative, which explains how plant tissue changes in different solutions.",
+  "goals": [
+    {
+      "text": "Describe water potential as potential energy per unit volume of water, given in kPa relative to pure water.",
+      "bullets": [
+        "D2.3.8"
+      ]
+    },
+    {
+      "text": "Explain, using potential energy, why water moves from higher to lower water potential.",
+      "bullets": [
+        "D2.3.9"
+      ]
+    },
+    {
+      "text": "Use $\\psi_w = \\psi_s + \\psi_p$ to calculate water potential, solute potential or pressure potential.",
+      "bullets": [
+        "D2.3.10"
+      ]
+    },
+    {
+      "text": "Explain why solute potential is zero or negative, and when pressure potential is positive or negative.",
+      "bullets": [
+        "D2.3.10"
+      ]
+    },
+    {
+      "text": "Explain the changes in solute, pressure and water potential when plant tissue is put in a [[hypotonic|hypotonic]] or [[hypertonic|hypertonic]] solution.",
+      "bullets": [
+        "D2.3.11"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.6",
+    "2.14",
+    "4.11"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "water potential equation",
+    "solute potential and pressure potential",
+    "psi w = psi s + psi p",
+    "water potential calculation kPa",
+    "turgid and plasmolysed cells water potential",
+    "negative pressure potential in xylem"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-osmosis-direction",
+      "prompt": "Two solutions are separated by a partially permeable membrane. Which way is the net movement of water by [[osmosis|osmosis]]?",
+      "hint": "Water moves; the solute stays where it is.",
+      "options": [
+        {
+          "text": "towards the side with the higher solute concentration",
+          "correct": true
+        },
+        {
+          "text": "towards the side with the lower solute concentration",
+          "correct": false
+        },
+        {
+          "text": "there is no movement unless ATP is used",
+          "correct": false
+        }
+      ],
+      "explain": "Water moves passively towards the more concentrated solution. Revise it in {{lesson:2.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "towards the side with the higher solute concentration"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-xylem-tension",
+      "prompt": "While a plant transpires, what state is the water in its [[xylem|xylem]] vessels in?",
+      "hint": "Evaporation from the leaves pulls on the water column.",
+      "options": [
+        {
+          "text": "under tension, pulled from above",
+          "correct": true
+        },
+        {
+          "text": "under high pressure, pushed by the leaves",
+          "correct": false
+        },
+        {
+          "text": "pumped upwards by active transport in the vessels",
+          "correct": false
+        }
+      ],
+      "explain": "Transpiration pulls water up, so the sap is under tension; cohesion keeps the column unbroken. Xylem vessels are dead and pump nothing. Revise it in {{lesson:2.14}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "under tension, pulled from above"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-plasmolysis",
+      "prompt": "A plant cell is put in a hypertonic solution. What is [[plasmolysis|plasmolysis]]?",
+      "hint": "Which part moves, and away from what?",
+      "options": [
+        {
+          "text": "the plasma membrane pulling away from the cell wall as the cell loses water",
+          "correct": true
+        },
+        {
+          "text": "the cell wall bursting as the cell takes in water",
+          "correct": false
+        },
+        {
+          "text": "the cell wall shrinking inwards with the cytoplasm",
+          "correct": false
+        }
+      ],
+      "explain": "The cytoplasm and vacuole shrink and the membrane pulls away from the rigid wall. Revise it in {{lesson:4.11}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the plasma membrane pulling away from the cell wall as the cell loses water"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "potential",
+      "heading": "What water potential measures",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In {{lesson:4.11}} you predicted [[osmosis|osmosis]] from solute concentrations. That works for two solutions, but in a plant cell the pressure of the cell wall matters too. Water potential puts both effects into one number."
+        },
+        {
+          "type": "text",
+          "text": "Water can do work as it moves, so it has potential energy. Water potential is that potential energy per unit volume of water. Its symbol is $\\psi_w$ (psi, said \"sigh\")."
+        },
+        {
+          "type": "text",
+          "text": "Nobody can measure the absolute potential energy of water. So every value is compared with a standard: pure water at atmospheric pressure and 20 °C, which is given a water potential of zero."
+        },
+        {
+          "type": "text",
+          "text": "Energy per unit volume has the same units as pressure ($1\\text{ J m}^{-3} = 1\\text{ Pa}$). So water potential is given in kilopascals, kPa."
+        },
+        {
+          "type": "definition",
+          "term": "water potential",
+          "statement": "The potential energy per unit volume of water, compared with a reference of pure water at normal atmospheric pressure and 20 °C, which is set at 0 kPa.",
+          "plain": "How ready water is to move: pure water at normal pressure scores zero."
+        },
+        {
+          "type": "text",
+          "text": "At atmospheric pressure, dissolving any solute in water lowers its water potential below zero. So most values in living things are negative, and the more negative the value, the lower the water potential: −300 kPa is higher than −800 kPa."
+        },
+        {
+          "type": "result",
+          "statement": "Water moves from a region of higher water potential to a region of lower water potential.",
+          "why": "Like a ball rolling downhill, water moves on its own only from where it has more potential energy to where it has less. Moving the other way would need energy to be put in."
+        },
+        {
+          "type": "text",
+          "text": "Water molecules still cross a membrane both ways. The net movement stops when the water potentials on the two sides are equal."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-cell-to-cell",
+          "question": "In a leaf, cell P has a water potential of −450 kPa and the cell next to it, Q, has a water potential of −690 kPa. Explain the direction of water movement between the two cells. [3]",
+          "steps": [
+            "Decide which value is higher: the less negative one.",
+            "Apply the rule: higher to lower, by osmosis.",
+            "Give the reason in terms of potential energy."
+          ],
+          "answer": "Cell P has the higher water potential, because −450 kPa is less negative than −690 kPa. Water moves by osmosis from higher to lower water potential, so the net movement of water is from P to Q. Water in P has more potential energy per unit volume, and it loses some of this potential energy as it moves into Q.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "P is less negative so higher water potential; osmosis from higher to lower water potential, so P to Q; water loses potential energy moving down",
+            "requires": [
+              "higher water potential",
+              "less negative",
+              "osmosis",
+              "from P to Q",
+              "potential energy"
+            ],
+            "forbids": [
+              "from Q to P",
+              "lower to higher",
+              "active transport"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-direction",
+          "prompt": "A root cell with a water potential of −610 kPa is next to soil water with a water potential of −150 kPa. What is the net movement of water?",
+          "hint": "Which value is less negative?",
+          "options": [
+            {
+              "text": "from the soil water into the cell",
+              "correct": true
+            },
+            {
+              "text": "from the cell into the soil water",
+              "correct": false
+            },
+            {
+              "text": "none, because both values are negative",
+              "correct": false
+            }
+          ],
+          "explain": "−150 kPa is higher than −610 kPa, so water moves from the soil water into the cell.",
+          "verify": {
+            "kind": "choice",
+            "truth": "from the soil water into the cell"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-why-zero",
+          "prompt": "Why is pure water at atmospheric pressure given a water potential of 0 kPa?",
+          "hint": "Can the total potential energy of water be measured?",
+          "options": [
+            {
+              "text": "Absolute values can't be measured, so pure water is used as the reference point.",
+              "correct": true
+            },
+            {
+              "text": "Pure water has no potential energy.",
+              "correct": false
+            },
+            {
+              "text": "No sample of water can ever have a water potential above zero.",
+              "correct": false
+            }
+          ],
+          "explain": "Zero is a chosen reference, not \"no energy\". Water under pressure can have a water potential above zero.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Absolute values can't be measured, so pure water is used as the reference point."
+          }
+        }
+      ]
+    },
+    {
+      "id": "components",
+      "heading": "Solute potential and pressure potential",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a cell with a wall, such as a plant cell, two things set the water potential: the solutes dissolved in it and the pressure on it."
+        },
+        {
+          "type": "formula",
+          "tex": "\\psi_w = \\psi_s + \\psi_p",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Solute potential, $\\psi_s$, is the effect of solutes. Solute particles attract water molecules, so less of the water is free to move and its potential energy falls."
+        },
+        {
+          "type": "text",
+          "text": "Pure water has a solute potential of 0 kPa. Any solution has a negative solute potential, and the more concentrated it is, the more negative. Solute potential is never positive."
+        },
+        {
+          "type": "text",
+          "text": "Pressure potential, $\\psi_p$, is the effect of pressure. When a plant cell takes in water, its contents push against the cell wall and the wall pushes back. That pressure raises water potential, so $\\psi_p$ is positive in a turgid cell, and zero once the cell no longer presses on its wall."
+        },
+        {
+          "type": "text",
+          "text": "Pressure potential can also be negative. In [[xylem|xylem]] vessels of a transpiring plant, sap is pulled upwards under tension ({{lesson:2.14}}). Tension is a negative pressure, so $\\psi_p$ in the xylem is negative."
+        },
+        {
+          "type": "example",
+          "id": "ex-calc-water-potential",
+          "question": "A turgid cell in a sunflower stem has a solute potential of −1150 kPa and a pressure potential of +430 kPa. Calculate its water potential.",
+          "steps": [
+            "Write the equation: $\\psi_w = \\psi_s + \\psi_p$.",
+            "Substitute with signs: $\\psi_w = -1150 + 430$.",
+            "$\\psi_w = -720$ kPa.",
+            "Check: a positive $\\psi_p$ makes $\\psi_w$ less negative than $\\psi_s$, and it is."
+          ],
+          "answer": "$\\psi_w = -720\\text{ kPa}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "-1150 + 430",
+            "unit": "kPa"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-calc-pressure-potential",
+          "question": "A cell in a potato tuber has a water potential of −380 kPa and a solute potential of −910 kPa. Calculate its pressure potential.",
+          "steps": [
+            "Rearrange: $\\psi_p = \\psi_w - \\psi_s$.",
+            "Substitute, keeping the brackets: $\\psi_p = -380 - (-910)$.",
+            "Subtracting a negative is adding: $-380 + 910 = 530$.",
+            "Check: $-910 + 530 = -380$, the water potential given. A positive $\\psi_p$ fits a cell pressing on its wall."
+          ],
+          "answer": "$\\psi_p = +530\\text{ kPa}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "-380 - (-910)",
+            "unit": "kPa",
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-calc-solute-potential",
+          "prompt": "A root hair cell has a water potential of −260 kPa and a pressure potential of +340 kPa. Calculate its solute potential, in kPa. Include the sign.",
+          "hint": "$\\psi_s = \\psi_w - \\psi_p$.",
+          "answer": {
+            "value": -600,
+            "tolerance": 0
+          },
+          "explain": "$\\psi_s = -260 - 340 = -600$ kPa. A positive answer such as +80 can't be right: solute potential is never positive.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "-260 - 340",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-xylem-sign",
+          "prompt": "What is the pressure potential of the sap in the xylem of a plant that is transpiring fast?",
+          "hint": "Is the sap pushed or pulled?",
+          "options": [
+            {
+              "text": "negative, because the sap is under tension",
+              "correct": true
+            },
+            {
+              "text": "positive, because the vessel walls press on the sap",
+              "correct": false
+            },
+            {
+              "text": "zero, because xylem vessels are dead",
+              "correct": false
+            },
+            {
+              "text": "positive, because the solutes in the sap push on the walls",
+              "correct": false
+            }
+          ],
+          "explain": "Transpiration pulls the sap up, so it is under tension: a negative pressure potential. Solutes affect solute potential, not pressure potential.",
+          "verify": {
+            "kind": "choice",
+            "truth": "negative, because the sap is under tension"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tissue",
+      "heading": "Plant tissue in hypotonic and hypertonic solutions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[hypotonic|hypotonic]] solution has a lower solute concentration than the cells, so a higher (less negative) water potential than cells that are not already fully turgid. In it, plant cells change in this order:"
+        },
+        {
+          "type": "text",
+          "text": "1. Water enters the cells by osmosis, because the solution's water potential is higher."
+        },
+        {
+          "type": "text",
+          "text": "2. The vacuole and cytoplasm swell and press the membrane against the wall, so pressure potential rises."
+        },
+        {
+          "type": "text",
+          "text": "3. The water entering dilutes the cell sap a little, so solute potential rises slightly (becomes less negative)."
+        },
+        {
+          "type": "text",
+          "text": "4. Both changes raise the cells' water potential. When it equals the solution's, net entry stops. The cells are turgid, and the wall stops them bursting."
+        },
+        {
+          "type": "text",
+          "text": "A [[hypertonic|hypertonic]] solution has a lower water potential than the cells, so water leaves them. The cells press less on their walls, and pressure potential falls until it reaches zero when they stop pressing."
+        },
+        {
+          "type": "text",
+          "text": "As more water leaves, the cell sap becomes more concentrated, so solute potential falls (becomes more negative). The membrane pulls away from the wall: [[plasmolysis|plasmolysis]]. Pressure potential stays at zero, not below it."
+        },
+        {
+          "type": "text",
+          "text": "Net loss stops when the cells' water potential, now equal to their solute potential, matches the solution's. In a mass-change experiment ({{lesson:4.11}}), the solution in which tissue mass doesn't change has the same water potential as the tissue."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-hypotonic",
+          "question": "Discs of carrot that had lost some water are put in distilled water. Using solute and pressure potentials, explain what happens to the carrot cells. [5]",
+          "steps": [
+            "Compare water potentials to give the direction of movement.",
+            "Give each potential's change, with its direction.",
+            "Say when, and why, net movement stops."
+          ],
+          "answer": "Distilled water has a water potential of 0 kPa, higher than the water potential of the carrot cells, so water enters the cells by osmosis. The cytoplasm and vacuole swell and push the membrane against the cell wall, so pressure potential increases (becomes more positive). The entering water dilutes the cell sap, so solute potential increases slightly (becomes less negative). Because $\\psi_w = \\psi_s + \\psi_p$, the cells' water potential rises until it equals 0 kPa. Then net entry of water stops and the cells are turgid.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "distilled water has higher water potential; water enters by osmosis; pressure potential increases; solute potential increases (less negative); cell water potential rises to 0, net entry stops, turgid",
+            "requires": [
+              "higher than the water potential",
+              "osmosis",
+              [
+                "pressure potential increases",
+                "pressure potential rises"
+              ],
+              [
+                "solute potential increases",
+                "solute potential rises"
+              ],
+              "less negative",
+              [
+                "net entry of water stops",
+                "net movement stops"
+              ],
+              "turgid"
+            ],
+            "forbids": [
+              "burst",
+              "solute potential decreases",
+              "pressure potential decreases"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-calc-equilibrium",
+          "question": "Onion epidermis cells are left in a sucrose solution with a water potential of −620 kPa until there is no further net movement of water. Their solute potential is then −890 kPa. Calculate their pressure potential.",
+          "steps": [
+            "No net movement means the cells' water potential equals the solution's: $\\psi_w = -620$ kPa.",
+            "Rearrange: $\\psi_p = \\psi_w - \\psi_s = -620 - (-890)$.",
+            "$\\psi_p = 270$ kPa, positive, so the cells still press on their walls: they are not plasmolysed."
+          ],
+          "answer": "$\\psi_p = +270\\text{ kPa}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "-620 - (-890)",
+            "unit": "kPa",
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hypertonic-changes",
+          "prompt": "Plant tissue is moved into a hypertonic solution until its cells are plasmolysed. Which changes happen in the cells?",
+          "hint": "Water leaves. What happens to the pressure on the wall, and to the concentration of the sap?",
+          "options": [
+            {
+              "text": "pressure potential falls to zero and solute potential becomes more negative",
+              "correct": true
+            },
+            {
+              "text": "pressure potential rises and solute potential becomes less negative",
+              "correct": false
+            },
+            {
+              "text": "pressure potential becomes negative and solute potential is unchanged",
+              "correct": false
+            },
+            {
+              "text": "water potential rises and solute potential becomes positive",
+              "correct": false
+            }
+          ],
+          "explain": "With water leaving, the cell stops pressing on its wall, so $\\psi_p$ falls to zero. The sap gets more concentrated, so $\\psi_s$ falls. The second option describes a hypotonic solution.",
+          "verify": {
+            "kind": "choice",
+            "truth": "pressure potential falls to zero and solute potential becomes more negative"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-plasmolysed-solute",
+          "prompt": "Plasmolysed cells have reached equilibrium in a salt solution with a water potential of −1380 kPa. What is their solute potential, in kPa? Include the sign.",
+          "hint": "What is the pressure potential of a plasmolysed cell?",
+          "answer": {
+            "value": -1380,
+            "tolerance": 0
+          },
+          "explain": "At equilibrium $\\psi_w = -1380$ kPa. A plasmolysed cell has $\\psi_p = 0$, so $\\psi_s = -1380 - 0 = -1380$ kPa.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "-1380 - 0",
+            "dp": 0,
+            "signed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Water potential is the potential energy per unit volume of water, in kPa. Pure water at normal atmospheric pressure and 20 °C is the zero reference.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Water moves from higher (less negative) to lower (more negative) water potential, losing potential energy. Net movement stops when the water potentials are equal.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\psi_w = \\psi_s + \\psi_p",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Solute potential is 0 kPa for pure water and negative for any solution. Pressure potential is positive in a turgid cell, zero in a flaccid or plasmolysed cell, and negative in xylem sap under tension.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Hypotonic solution (cells not already fully turgid): water enters, $\\psi_p$ rises, $\\psi_s$ rises slightly, cells become turgid. Hypertonic solution: water leaves, $\\psi_p$ falls (to zero once the cells stop pressing on their walls), $\\psi_s$ falls, and the cells can become plasmolysed.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Reading −800 kPa as a higher water potential than −300 kPa. The less negative value is the higher one, and water moves towards the more negative value.",
+    "Giving solute potential a positive value. It is 0 kPa for pure water and negative for any solution.",
+    "Dropping the minus sign when rearranging: $\\psi_p = \\psi_w - \\psi_s$, and subtracting a negative $\\psi_s$ means adding.",
+    "Writing that the cell wall stops water entering, as if it were a barrier. The wall is freely permeable; it pushes back on the swelling cell, and the rising pressure potential brings the cell's water potential up to the solution's, when net entry stops.",
+    "Saying a plasmolysed cell has a negative pressure potential. It falls to zero; negative pressure potentials occur in xylem sap under tension."
+  ],
+  "examTips": [
+    "\"Explain\" the changes in tissue put in a solution (Paper 2): compare water potentials for the direction of osmosis, say how $\\psi_p$ and $\\psi_s$ each change with its direction (\"$\\psi_s$ increases, becomes less negative\"), and say net movement stops when the water potentials are equal.",
+    "\"Calculate\" (Paper 1A or Paper 2): write $\\psi_w = \\psi_s + \\psi_p$, substitute with signs, and give the answer with its sign and kPa. Check that $\\psi_s$ is not positive.",
+    "Write \"higher (less negative)\" or \"lower (more negative)\" rather than \"bigger\" or \"smaller\" for water potentials; examiners need the direction to be unambiguous."
+  ],
+  "readingMinutes": 20
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findPaymentFailedNotice, hasLapsedSubscription, trustedHostedInvoiceUrl, type SubscriptionLike } from "@/lib/payment-failed-notice";
+import { findFailedRenewal, findPaymentFailedNotice, hasLapsedSubscription, paymentFailureReason, readPaymentFailureReason, retryAllowed, trustedHostedInvoiceUrl, withFailureReason, type SubscriptionLike } from "@/lib/payment-failed-notice";
 
 const USER = "11111111-1111-4111-8111-111111111111";
 const DAY = 86_400;
@@ -32,6 +32,8 @@ describe("findPaymentFailedNotice", () => {
       accessEnded: false,
       nextRetryAt: new Date((START + 5 * DAY) * 1000).toISOString(),
       payUrl: "https://invoice.stripe.com/i/acct_1/test_abc",
+      reason: null,
+      canRetry: false,
     });
   });
 
@@ -116,5 +118,65 @@ describe("trustedHostedInvoiceUrl", () => {
     expect(trustedHostedInvoiceUrl("https://invoice.stripe.com/other")).toBeNull();
     expect(trustedHostedInvoiceUrl("not a url")).toBeNull();
     expect(trustedHostedInvoiceUrl(42)).toBeNull();
+  });
+});
+
+describe("paymentFailureReason", () => {
+  it("maps Stripe codes to a few safe categories", () => {
+    expect(paymentFailureReason({ code: "card_declined", decline_code: "insufficient_funds" })).toBe("insufficient_funds");
+    expect(paymentFailureReason({ code: "card_declined", decline_code: "partner_insufficient_funds" })).toBe("insufficient_funds");
+    expect(paymentFailureReason({ code: "expired_card" })).toBe("expired_card");
+    expect(paymentFailureReason({ code: "authentication_required" })).toBe("authentication_required");
+    expect(paymentFailureReason({ code: "incorrect_cvc" })).toBe("incorrect_details");
+    expect(paymentFailureReason({ code: "card_declined", decline_code: "stolen_card" })).toBe("card_unusable");
+    expect(paymentFailureReason({ code: "card_declined", decline_code: "generic_decline", payment_method: { type: "link" } })).toBe("link_declined");
+    expect(paymentFailureReason({ code: "card_declined", decline_code: "do_not_honor" })).toBe("declined");
+  });
+
+  it("gives null without any code", () => {
+    expect(paymentFailureReason(null)).toBeNull();
+    expect(paymentFailureReason({})).toBeNull();
+  });
+});
+
+describe("retryAllowed", () => {
+  it("needs a saved method and a failure the same card could get past", () => {
+    expect(retryAllowed("insufficient_funds", true)).toBe(true);
+    expect(retryAllowed("declined", true)).toBe(true);
+    expect(retryAllowed(null, true)).toBe(true);
+    expect(retryAllowed("insufficient_funds", false)).toBe(false);
+    for (const reason of ["expired_card", "incorrect_details", "card_unusable", "authentication_required"] as const) expect(retryAllowed(reason, true)).toBe(false);
+  });
+});
+
+describe("findFailedRenewal + withFailureReason", () => {
+  it("knows whether a saved card exists and recomputes retry once the reason is known", () => {
+    const renewal = findFailedRenewal([sub({ default_payment_method: "pm_1" })], ctx);
+    expect(renewal?.hasSavedMethod).toBe(true);
+    expect(renewal?.notice.canRetry).toBe(true);
+    expect(withFailureReason(renewal!, "insufficient_funds")).toMatchObject({ reason: "insufficient_funds", canRetry: true });
+    expect(withFailureReason(renewal!, "expired_card")).toMatchObject({ reason: "expired_card", canRetry: false });
+    expect(findFailedRenewal([sub()], ctx)?.hasSavedMethod).toBe(false);
+  });
+});
+
+describe("readPaymentFailureReason", () => {
+  const payment = (invoice: string, error: unknown, isDefault = true) => ({ invoice, is_default: isDefault, payment: { payment_intent: { last_payment_error: error } } });
+  const reader = (data: unknown[] | Error) => ({
+    invoicePayments: { list: async () => { if (data instanceof Error) throw data; return { data }; } },
+  });
+
+  it("reads the default payment of that invoice", async () => {
+    const stripe = reader([
+      payment("in_1", { code: "expired_card" }, false),
+      payment("in_1", { code: "card_declined", decline_code: "insufficient_funds" }),
+    ]);
+    await expect(readPaymentFailureReason(stripe, "in_1")).resolves.toBe("insufficient_funds");
+  });
+
+  it("ignores payments of other invoices and returns null on errors or odd shapes", async () => {
+    await expect(readPaymentFailureReason(reader([payment("in_2", { code: "expired_card" })]), "in_1")).resolves.toBeNull();
+    await expect(readPaymentFailureReason(reader(new Error("boom")), "in_1")).resolves.toBeNull();
+    await expect(readPaymentFailureReason(reader([{ invoice: "in_1", payment: { payment_intent: "pi_1" } }]), "in_1")).resolves.toBeNull();
   });
 });

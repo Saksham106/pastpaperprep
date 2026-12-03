@@ -51,12 +51,13 @@ function Stage({ stage, level, understood, nextItem }: { stage: TopicStage; leve
   if (!shown.length) return null;
   const done = shown.filter((lesson) => understood.has(lesson.item)).length;
   const progress = done === shown.length ? "full" : done > 0 ? "part" : "none";
-  const questions = stage.hlOnly ? `${stage.counts.extension} ${labels.extension} questions` : `${stage.counts.base} ${labels.base} · ${stage.counts.extension} ${labels.extension} questions`;
+  const counts = stage.counts;
+  const questions = !counts ? "" : stage.hlOnly ? `${counts.extension} ${labels.extension} questions` : `${counts.base} ${labels.base} · ${counts.extension} ${labels.extension} questions`;
   return (
     <div className={styles.stage} data-stage={stage.id} data-progress={progress} style={{ "--p": `${Math.round((100 * done) / shown.length)}%` } as CSSProperties}>
       <span className={styles.node} aria-hidden="true" />
       <div className={styles.gName} data-group-name>{shown.length > 1 ? stage.name : ""}</div>
-      <div className={styles.gQs}>{stage.counts[stage.hlOnly ? "extension" : level] === 0 ? <span>{questions}</span> : <Link href={stage.hrefs[level]} onClick={() => trackPracticeClick(ctx, course.banks[level], stage.id)} title={`Practice: ${stage.name}`}>{questions}</Link>}</div>
+      <div className={styles.gQs}>{!counts || !stage.hrefs ? null : counts[stage.hlOnly ? "extension" : level] === 0 ? <span>{questions}</span> : <Link href={stage.hrefs[level]} onClick={() => trackPracticeClick(ctx, course.banks[level], stage.id)} title={`Practice: ${stage.name}`}>{questions}</Link>}</div>
       <div className={styles.cards}>
         {shown.map((lesson) => (
           <LessonCard key={lesson.item} lesson={lesson} done={understood.has(lesson.item)} next={lesson.item === nextItem} />
@@ -93,7 +94,7 @@ export function CourseTopicView({ topic, courseHref, stages }: { topic: { n: num
             <div className={styles.tNum}>{topic.label ? topic.label.toUpperCase() : <>TOPIC {topic.n}</>}</div>
             <h1>{topic.name}</h1>
             <p className={styles.tMeta}>
-              {shownCount} lessons{level === "extension" ? ` · ${hlOnlyCount} ${labels.extensionOnly}` : ""} · {topic.questionTotals[level]} past-paper questions {course.bankPhrase.replace("{level}", labels[level])}
+              {shownCount} lessons{level === "extension" ? ` · ${hlOnlyCount} ${labels.extensionOnly}` : ""}{topic.questionTotals[level] ? ` · ${topic.questionTotals[level]} past-paper questions ${course.bankPhrase.replace("{level}", labels[level])}` : ""}
             </p>
           </div>
           <div className={styles.tActions}>

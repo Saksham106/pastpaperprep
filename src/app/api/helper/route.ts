@@ -5,10 +5,13 @@ import { getBank, type BankSlug } from "@/lib/banks";
 import { fetchAccessEntitlements } from "@/lib/custom-bundle-access";
 import { consumeHelperCredits, releaseHelperCredits } from "@/lib/helper/allowance";
 import { HELPER_BOARDS, helperBoard } from "@/lib/helper/config";
-import { formatCredits, helperCreditCost, HELPER_DAILY_CREDIT_GUARD } from "@/lib/helper/credits";
+import { accountNote, asksAboutBilling, billingNote, creditsLine, guestNote, planLine } from "@/lib/helper/account-note";
+import { formatCredits, helperCreditCost, type HelperCredits, HELPER_DAILY_CREDIT_GUARD, HELPER_FREE_WEEKLY_MESSAGES, HELPER_GUEST_WEEKLY_MESSAGES } from "@/lib/helper/credits";
+import { consumeHelperGuest, guestCookieHeader, guestIdFrom, HELPER_GUEST_COOKIE, helperGuestKeys, releaseHelperGuest, requestNetwork, type HelperGuestCharge, type HelperGuestKeys } from "@/lib/helper/guest";
 import { HelperAccessError, loadHelperContext, type HelperContext } from "@/lib/helper/context";
 import { ANALYTICS_CONSENT_COOKIE, ANALYTICS_CONSENT_REQUIRED, parseAnalyticsConsent } from "@/lib/analytics-consent";
-import { captureHelperGenerations, type HelperRoundStats } from "@/lib/helper/llm-analytics";
+import { captureHelperGenerations, type HelperConversation, type HelperRoundStats } from "@/lib/helper/llm-analytics";
+import { HELPER_OPENED_NOTE } from "@/lib/helper/pepper-prompt";
 import { buildPepperMessages } from "@/lib/helper/pepper-prompt";
 import { parsePepperRequest } from "@/lib/helper/pepper-request";
 import { HELPER_SITE_CUT_OFF, runSiteAgent, type Send } from "@/lib/helper/site-agent";
@@ -39,7 +42,15 @@ function limitMessage(reason: "week" | "day", left: number, cost: number): strin
   return "You've used this week's credits.";
 }
 
-const jsonError = (error: string, status: number, extra: Record<string, unknown> = {}) => NextResponse.json({ error, ...extra }, { status, headers: NO_STORE });
+const jsonError = (error: string, status: number, extra: Record<string, unknown> = {}, headers: Record<string, string> = {}) => NextResponse.json({ error, ...extra }, { status, headers: { ...NO_STORE, ...headers } });
+
+/** Guests whose allowance can't be read see the sign-in panel instead (signIn: true), so nothing breaks for them. */
+const GUEST_SIGN_IN = "Sign in to use the study helper.";
+function guestLimitMessage(reason: "guest" | "network"): string {
+  return reason === "guest"
+    ? `That's this week's ${HELPER_GUEST_WEEKLY_MESSAGES} free messages. A free account gets ${HELPER_FREE_WEEKLY_MESSAGES} a week.`
+    : `Guest messages from this network are used up this week. A free account gets ${HELPER_FREE_WEEKLY_MESSAGES} a week.`;
+}
 
 let client: Anthropic | undefined;
 function anthropic(): Anthropic {
@@ -74,11 +85,19 @@ async function handlePOST(request: Request) {
   const supabase = await createClient();
   const { data: claimsData } = await supabase.auth.getClaims();
   const userId = typeof claimsData?.claims?.sub === "string" ? claimsData.claims.sub : null;
-  if (!userId) return jsonError("Sign in required", 401);
+  // Signed-out visitors get Pepper for the site (questions about it, finding things); a question's help and photos
+  // stay behind an account.
+  if (!userId && (question || parsed.image)) return jsonError("Sign in required", 401);
 
-  const accessResult = await fetchAccessEntitlements(supabase as never, userId);
-  if (accessResult.error) return jsonError("Could not verify access", 503);
-  const entitlements = accessResult.rows as AccessEntitlement[];
+  let entitlements: AccessEntitlement[] = [];
+  if (userId) {
+    const accessResult = await fetchAccessEntitlements(supabase as never, userId);
+    if (accessResult.error) return jsonError("Could not verify access", 503);
+    entitlements = accessResult.rows as AccessEntitlement[];
+  }
+  const latest = parsed.messages[parsed.messages.length - 1].text;
+  // Started now, read after the charge: billing only when the message is about it (a live Stripe read).
+  const billing = userId && asksAboutBilling(latest) ? billingNote(userId) : Promise.resolve(null);
 
   let data: SiteData;
   let context: HelperContext | null = null;
@@ -95,32 +114,72 @@ async function handlePOST(request: Request) {
 
   // Rules first: an exact paper, topic or subject opens with no model call and costs the student nothing.
   if (!question && !parsed.image) {
-    const last = parsed.messages[parsed.messages.length - 1].text;
-    const shortcut = siteShortcut(data, last, parsed.page, parsed.messages.length > 1);
+    const shortcut = siteShortcut(data, latest, parsed.page, parsed.messages.length > 1);
     if (shortcut) {
-      console.info(JSON.stringify({ event: "helper_usage", surface: "site", rules: true, kind: shortcut.navigation.kind }));
+      console.info(JSON.stringify({ event: "helper_usage", surface: "site", rules: true, kind: shortcut.navigation.kind, guest: !userId }));
+      const reply = `${shortcut.reply}\n${HELPER_OPENED_NOTE(shortcut.navigation.label, shortcut.navigation.path)}`;
+      try {
+        after(captureHelperGenerations({
+          userId,
+          browserConsent: !ANALYTICS_CONSENT_REQUIRED || parseAnalyticsConsent(requestCookie(request, ANALYTICS_CONSENT_COOKIE)) === true,
+          rounds: [{ round: 0, model: "rules", stopReason: "end_turn", inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, latencyMs: 0, error: false }],
+          meta: { surface: "site", mode: parsed.mode, navigated: true, creditsReserved: 0, creditsSpent: 0, rules: true, guest: !userId, ...(userId ? {} : { tier: "guest" }) },
+          conversation: { input: parsed.messages, output: reply },
+        }));
+      } catch {
+        // Analytics never blocks an answer.
+      }
       const lines = [{ type: "navigate", ...shortcut.navigation }, { type: "text", text: shortcut.reply }, { type: "done", rules: true }];
       return new Response(lines.map((line) => JSON.stringify(line)).join("\n") + "\n", { headers: { ...NO_STORE, "Content-Type": "application/x-ndjson; charset=utf-8" } });
     }
   }
 
   // The plan tier and the cost are the server's: entitlements read above, and whether this message carries a photo.
-  const tier = helperTier(entitlements);
+  const tier = userId ? helperTier(entitlements) : "guest";
   const cost = helperCreditCost(Boolean(parsed.image));
-  // One charge per message, however many model calls it takes (src/lib/helper/allowance.ts).
-  const allowance = await consumeHelperCredits(userId, tier, cost);
-  if (allowance.status !== "ok") {
-    if (allowance.status === "disabled") return jsonError("The study helper is paused right now. Try again later.", 503);
-    if (allowance.status === "busy") return jsonError("The helper is very busy today. Try again tomorrow.", 503);
-    if (allowance.status === "error") return jsonError("Could not check your credits", 503);
-    return jsonError(limitMessage(allowance.reason, allowance.credits.planLeft + allowance.credits.packLeft, cost), 429, { reason: allowance.reason, cost, credits: allowance.credits });
-  }
-  const { charge, credits } = allowance;
   const surface = question ? "question" : "site";
+  let charge: { kind: "account"; userId: string; charge: Parameters<typeof releaseHelperCredits>[1] } | { kind: "guest"; keys: HelperGuestKeys; charge: HelperGuestCharge };
+  let credits: HelperCredits | null = null;
+  let guestLeft = 0;
+  const responseHeaders: Record<string, string> = {};
+  let note: string;
+  if (userId) {
+    // One charge per message, however many model calls it takes (src/lib/helper/allowance.ts).
+    const allowance = await consumeHelperCredits(userId, tier as Exclude<typeof tier, "guest">, cost);
+    if (allowance.status !== "ok") {
+      if (allowance.status === "disabled") return jsonError("The study helper is paused right now. Try again later.", 503);
+      if (allowance.status === "busy") return jsonError("The helper is very busy today. Try again tomorrow.", 503);
+      if (allowance.status === "error") return jsonError("Could not check your credits", 503);
+      return jsonError(limitMessage(allowance.reason, allowance.credits.planLeft + allowance.credits.packLeft, cost), 429, { reason: allowance.reason, cost, credits: allowance.credits });
+    }
+    charge = { kind: "account", userId, charge: allowance.charge };
+    credits = allowance.credits;
+    note = accountNote([planLine(entitlements), creditsLine(allowance.credits), await billing]);
+  } else {
+    const guest = guestIdFrom(requestCookie(request, HELPER_GUEST_COOKIE));
+    if (guest.isNew) responseHeaders["Set-Cookie"] = guestCookieHeader(guest.id);
+    const keys = helperGuestKeys(guest.id, requestNetwork(request.headers));
+    if (!keys) return jsonError(GUEST_SIGN_IN, 401, { signIn: true });
+    const allowance = await consumeHelperGuest(keys);
+    if (allowance.status === "limit") {
+      return jsonError(guestLimitMessage(allowance.reason), 429, { reason: allowance.reason, guest: { left: 0, limit: HELPER_GUEST_WEEKLY_MESSAGES }, signIn: true }, responseHeaders);
+    }
+    if (allowance.status === "busy") return jsonError("Lots of visitors are asking right now. Sign in to keep going.", 503, { signIn: true }, responseHeaders);
+    if (allowance.status !== "ok") return jsonError(GUEST_SIGN_IN, 401, { signIn: true });
+    charge = { kind: "guest", keys, charge: allowance.charge };
+    guestLeft = allowance.left;
+    note = guestNote(allowance.left);
+  }
+  const giveBack = () => charge.kind === "account" ? releaseHelperCredits(charge.userId, charge.charge) : releaseHelperGuest(charge.keys, charge.charge);
 
-  // Model-call analytics (counts only, never text): collected per round, sent after the response has finished.
+  // Model-call analytics: counts collected per round, plus the message text below, sent after the response has finished.
   const rounds: HelperRoundStats[] = [];
-  const outcome = { refused: false, navigated: false, creditsSpent: cost };
+  const outcome = { refused: false, navigated: false, creditsSpent: userId ? cost : 0 };
+  // What the student typed and what Pepper wrote, for the owner's message log (photos reduced to a marker).
+  const conversation: HelperConversation = {
+    input: parsed.messages.map((turn, index) => ({ role: turn.role, text: index === parsed.messages.length - 1 && parsed.image ? `[photo] ${turn.text}` : turn.text })),
+    output: "",
+  };
   const browserConsent = !ANALYTICS_CONSENT_REQUIRED || parseAnalyticsConsent(requestCookie(request, ANALYTICS_CONSENT_COOKIE)) === true;
   let finishAnalytics: () => void = () => {};
   const analyticsDone = new Promise<void>((resolve) => { finishAnalytics = resolve; });
@@ -129,7 +188,8 @@ async function handlePOST(request: Request) {
       userId,
       browserConsent,
       rounds,
-      meta: { surface, mode: parsed.mode, photo: Boolean(parsed.image), ...(question ? { bank: question.bank } : {}), refused: outcome.refused, navigated: outcome.navigated, creditsReserved: cost, creditsSpent: outcome.creditsSpent, tier },
+      meta: { surface, mode: parsed.mode, photo: Boolean(parsed.image), ...(question ? { bank: question.bank } : {}), refused: outcome.refused, navigated: outcome.navigated, creditsReserved: userId ? cost : 0, creditsSpent: outcome.creditsSpent, tier, guest: !userId },
+      conversation,
     })));
   } catch {
     finishAnalytics();
@@ -144,29 +204,33 @@ async function handlePOST(request: Request) {
       try {
         const result = await runSiteAgent({
           api: anthropic().beta.messages,
-          model: process.env.HELPER_MODEL?.trim() || DEFAULT_MODEL,
+          model: userId ? process.env.HELPER_MODEL?.trim() || DEFAULT_MODEL : process.env.HELPER_GUEST_MODEL?.trim() || process.env.HELPER_MODEL?.trim() || DEFAULT_MODEL,
           data,
-          messages: buildPepperMessages(parsed, context),
-          send: (event) => { if (event.type === "text") sentText = true; send(event); },
+          messages: buildPepperMessages(parsed, context, [note]),
+          send: (event) => {
+            if (event.type === "text") { sentText = true; conversation.output += event.text; }
+            if (event.type === "navigate") conversation.output += `\n${HELPER_OPENED_NOTE(event.label, event.path)}`;
+            send(event);
+          },
           signal: abort.signal,
           onRound: (stats) => { rounds.push(stats); },
-          usage: { surface, mode: parsed.mode, photo: Boolean(parsed.image), ...(question ? { bank: question.bank } : {}) },
-          // Practice sets follow the paper builder's rule: only banks the student's plan covers.
-          tools: { canBuild: (bank) => hasBankAccess(bank as BankSlug, entitlements) },
+          usage: { surface, mode: parsed.mode, photo: Boolean(parsed.image), ...(question ? { bank: question.bank } : {}), guest: !userId },
+          // Practice sets follow the paper builder's rule: only banks the student's plan covers (none for a guest).
+          tools: { canBuild: (bank) => Boolean(userId) && hasBankAccess(bank as BankSlug, entitlements) },
         });
         outcome.refused = result.refused;
         outcome.navigated = result.navigated;
         if (!result.sentText && !result.navigated) {
           // Nothing reached the student: give the message back (only ever before the first words).
-          await releaseHelperCredits(userId, charge);
+          await giveBack();
           outcome.creditsSpent = 0;
           send({ type: "error", message: REFUSED, status: 422 });
         } else {
-          send({ type: "done", credits, cost });
+          send(credits ? { type: "done", credits, cost } : { type: "done", guest: { left: guestLeft, limit: HELPER_GUEST_WEEKLY_MESSAGES } });
         }
       } catch (error) {
         if (abort.signal.aborted) return;
-        if (!sentText) { await releaseHelperCredits(userId, charge); outcome.creditsSpent = 0; }
+        if (!sentText) { await giveBack(); outcome.creditsSpent = 0; }
         const busy = error instanceof Anthropic.RateLimitError || (error instanceof Anthropic.APIError && (error.status ?? 0) >= 500);
         if (sentText) send({ type: "text", text: HELPER_SITE_CUT_OFF });
         send({ type: "error", message: busy ? BUSY : FAILED, status: busy ? 503 : 502 });
@@ -184,7 +248,8 @@ async function handlePOST(request: Request) {
     headers: {
       ...NO_STORE,
       "Content-Type": "application/x-ndjson; charset=utf-8",
-      "X-Helper-Credits-Left": String(credits.planLeft + credits.packLeft),
+      "X-Helper-Credits-Left": String(credits ? credits.planLeft + credits.packLeft : guestLeft),
+      ...responseHeaders,
       ...(context ? { "X-Helper-Free-Preview": context.freePreview ? "1" : "0" } : {}),
     },
   });

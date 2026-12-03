@@ -1,0 +1,710 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "3.2",
+  "slug": "metabolic-pathways-and-enzyme-inhibition",
+  "title": "Metabolic pathways and enzyme inhibition",
+  "level": "AHL",
+  "topic": 3,
+  "summary": "[[metabolism|Metabolism]] runs as pathways of [[enzyme|enzyme]]-catalysed steps, inside or outside cells, and its energy transfers always release some heat. [[competitive-inhibition|Competitive inhibitors]] such as statins take the [[active-site|active site]]; [[non-competitive-inhibition|non-competitive inhibitors]] bind an [[allosteric-site|allosteric site]]. Cells control pathways by [[feedback-inhibition|feedback inhibition]], and penicillin kills growing bacteria by bonding permanently to a cell-wall enzyme.",
+  "goals": [
+    {
+      "text": "Distinguish intracellular from extracellular enzyme-catalysed reactions, using glycolysis, the Krebs cycle and digestion in the gut.",
+      "bullets": [
+        "C1.1.11"
+      ]
+    },
+    {
+      "text": "Explain why metabolism always releases heat, and how mammals and birds use it to keep a constant body temperature.",
+      "bullets": [
+        "C1.1.12"
+      ]
+    },
+    {
+      "text": "Compare linear pathways (glycolysis) with cyclical ones (the Krebs and Calvin cycles).",
+      "bullets": [
+        "C1.1.13"
+      ]
+    },
+    {
+      "text": "Explain competitive inhibition (statins) and non-competitive inhibition at an allosteric site, and predict how substrate concentration affects each.",
+      "bullets": [
+        "C1.1.14",
+        "C1.1.15"
+      ]
+    },
+    {
+      "text": "Explain how isoleucine controls its own production by feedback inhibition.",
+      "bullets": [
+        "C1.1.16"
+      ]
+    },
+    {
+      "text": "Explain how penicillin permanently inactivates transpeptidases, and how a changed transpeptidase makes bacteria resistant.",
+      "bullets": [
+        "C1.1.17"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.6",
+    "2.4",
+    "3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "competitive vs non-competitive inhibition",
+    "allosteric inhibition",
+    "end-product inhibition isoleucine",
+    "how statins work",
+    "how penicillin works",
+    "linear and cyclic metabolic pathways"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-specificity",
+      "prompt": "Why does each enzyme usually catalyse only one reaction?",
+      "hint": "Think about what must happen before an enzyme can act on a molecule.",
+      "options": [
+        {
+          "text": "Only its substrate fits and binds to its active site.",
+          "correct": true
+        },
+        {
+          "text": "Each enzyme is used up after one reaction.",
+          "correct": false
+        },
+        {
+          "text": "Its active site can change to fit any substrate.",
+          "correct": false
+        }
+      ],
+      "explain": "The active site's shape and chemistry match one substrate. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Only its substrate fits and binds to its active site."
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-substrate-plateau",
+      "prompt": "The enzyme concentration is fixed and the substrate concentration keeps rising. What happens to the rate of reaction?",
+      "hint": "There is a fixed number of active sites.",
+      "options": [
+        {
+          "text": "It rises, then levels off when the active sites are all occupied.",
+          "correct": true
+        },
+        {
+          "text": "It keeps rising in proportion to the substrate concentration.",
+          "correct": false
+        },
+        {
+          "text": "It rises, then falls as the enzyme is denatured.",
+          "correct": false
+        }
+      ],
+      "explain": "Once nearly every active site is occupied, extra substrate can't raise the rate. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "It rises, then levels off when the active sites are all occupied."
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-tertiary",
+      "prompt": "What gives an enzyme's active site its specific shape?",
+      "hint": "Which level of protein structure is the 3D folding of one chain?",
+      "options": [
+        {
+          "text": "the tertiary structure, held by bonds between R groups",
+          "correct": true
+        },
+        {
+          "text": "the peptide bonds alone",
+          "correct": false
+        },
+        {
+          "text": "the shape of the substrate",
+          "correct": false
+        }
+      ],
+      "explain": "Bonds between R groups hold the 3D [[tertiary-structure|tertiary structure]]; change them and the active site changes. Revise it in {{lesson:2.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the tertiary structure, held by bonds between R groups"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "pathways",
+      "heading": "Metabolic pathways: where they run, their shape and heat",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most of [[metabolism|metabolism]] runs as pathways: chains of reactions, each catalysed by its own [[enzyme|enzyme]]. The product of one step is the substrate of the next."
+        },
+        {
+          "type": "text",
+          "text": "Intracellular reactions happen inside the cell that made the enzyme. [[glycolysis|Glycolysis]] runs in the cytoplasm, and the [[krebs-cycle|Krebs cycle]] in the matrix of the [[mitochondrion|mitochondria]]. You'll study both in {{lesson:3.4}} and {{lesson:3.5}}."
+        },
+        {
+          "type": "text",
+          "text": "Extracellular reactions happen outside the cell. Large food molecules can't be absorbed, so gland cells secrete digestive enzymes into the gut. There the enzymes [[hydrolysis|hydrolyse]] food: amylase breaks starch into maltose, proteases break proteins into peptides, and lipase breaks fats into fatty acids and glycerol."
+        },
+        {
+          "type": "text",
+          "text": "A linear pathway runs from a starting substrate to an end product. Glycolysis is linear: glucose (6 carbons) goes in, and two pyruvate (3 carbons each) come out."
+        },
+        {
+          "type": "text",
+          "text": "In a cyclical pathway, the last step regenerates the compound the first step uses. In the Krebs cycle, a 2-carbon acetyl group joins a 4-carbon compound; two carbon dioxide molecules are removed and the 4-carbon compound is regenerated."
+        },
+        {
+          "type": "text",
+          "text": "The [[calvin-cycle|Calvin cycle]] in chloroplasts is cyclical too. Carbon dioxide joins RuBP, a 5-carbon compound, and most of the triose phosphate made is used to regenerate RuBP ({{lesson:3.8}})."
+        },
+        {
+          "type": "text",
+          "text": "No energy transfer in a cell is 100% efficient. In every transfer, part of the energy is lost to the surroundings as heat. So metabolism always generates heat; it can't be avoided."
+        },
+        {
+          "type": "text",
+          "text": "In respiration, for example, only part of the energy released from glucose is transferred to ATP."
+        },
+        {
+          "type": "text",
+          "text": "Mammals and birds rely on this heat to keep their body temperature constant, usually above their surroundings. Some other animals, such as tuna, use it to warm their muscles."
+        },
+        {
+          "type": "example",
+          "id": "ex-heat-percentage",
+          "question": "Aerobic respiration of one mole of glucose releases 2880 kJ of energy. In a cell, 915 kJ of this is transferred to ATP. Calculate the percentage of the released energy that is lost as heat, to 3 significant figures.",
+          "steps": [
+            "Energy not transferred to ATP: $2880 - 915 = 1965\\text{ kJ}$, lost as heat.",
+            "Percentage: $\\dfrac{1965}{2880} \\times 100 = 68.22\\ldots$, so 68.2%."
+          ],
+          "answer": "$\\text{heat} \\approx 68.2\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(2880-915)/2880*100",
+            "sf": 3,
+            "unit": "%"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-glycolysis-krebs",
+          "question": "Compare and contrast glycolysis and the Krebs cycle as metabolic pathways. [3]",
+          "steps": [
+            "Similarity: inside cells, one enzyme per step.",
+            "Differences: location, and linear versus cyclical."
+          ],
+          "answer": "Both are intracellular pathways in which each step is catalysed by a different enzyme. Glycolysis takes place in the cytoplasm, whereas the Krebs cycle takes place in the mitochondrial matrix. Glycolysis is linear, from glucose to pyruvate, whereas the Krebs cycle is cyclical because its last step regenerates the 4-carbon compound that accepts the acetyl group.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both intracellular, one enzyme per step; glycolysis cytoplasm vs Krebs matrix; glycolysis linear vs Krebs cyclical, regenerates 4C compound",
+            "requires": [
+              "intracellular",
+              "different enzyme",
+              "cytoplasm",
+              [
+                "mitochondrial matrix",
+                "matrix of the mitochondria"
+              ],
+              "linear",
+              "cyclical",
+              "regenerates"
+            ],
+            "forbids": [
+              "extracellular",
+              "glycolysis is cyclical",
+              "Krebs cycle is linear"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-extracellular",
+          "prompt": "Which of these is an extracellular enzyme-catalysed reaction?",
+          "hint": "Which reaction happens outside the cell that made the enzyme?",
+          "options": [
+            {
+              "text": "hydrolysis of starch by amylase in the small intestine",
+              "correct": true
+            },
+            {
+              "text": "conversion of glucose to pyruvate in a muscle cell",
+              "correct": false
+            },
+            {
+              "text": "the Krebs cycle in a liver cell",
+              "correct": false
+            },
+            {
+              "text": "fixation of carbon dioxide in a leaf cell",
+              "correct": false
+            }
+          ],
+          "explain": "Amylase is secreted into the gut and digests starch there. The other three happen inside cells.",
+          "verify": {
+            "kind": "choice",
+            "truth": "hydrolysis of starch by amylase in the small intestine"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-heat-cause",
+          "prompt": "Why does metabolism always release some heat?",
+          "hint": "Think about how much of the energy released reaches its target.",
+          "options": [
+            {
+              "text": "No energy transfer in a cell is 100% efficient.",
+              "correct": true
+            },
+            {
+              "text": "Cells make heat on purpose to keep enzymes at their optimum.",
+              "correct": false
+            },
+            {
+              "text": "Enzymes release heat as they are denatured.",
+              "correct": false
+            }
+          ],
+          "explain": "Some energy is always lost as heat when it is transferred. Mammals and birds use that heat, but it is a by-product, not a purpose.",
+          "verify": {
+            "kind": "choice",
+            "truth": "No energy transfer in a cell is 100% efficient."
+          }
+        }
+      ]
+    },
+    {
+      "id": "reversible-inhibition",
+      "heading": "Competitive and non-competitive inhibition",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An inhibitor slows or stops an enzyme. The two types here bind reversibly: they attach and detach, and the enzyme works again once the inhibitor leaves."
+        },
+        {
+          "type": "text",
+          "text": "A competitive inhibitor is similar in shape and chemistry to the substrate. It binds to the [[active-site|active site]], so substrate and inhibitor compete for the same site."
+        },
+        {
+          "type": "definition",
+          "term": "competitive inhibition",
+          "statement": "Inhibition by a substance similar in shape to the substrate that binds reversibly to the active site, so the substrate cannot bind. Its effect falls as the substrate concentration rises.",
+          "plain": "The inhibitor takes the substrate's seat, but only for a while."
+        },
+        {
+          "type": "text",
+          "text": "More substrate makes it more likely that substrate, not inhibitor, reaches each free active site. At a very high substrate concentration, the rate gets close to the uninhibited maximum."
+        },
+        {
+          "type": "definition",
+          "term": "allosteric site",
+          "statement": "A binding site on an enzyme away from the active site. Only specific substances can bind to it, and binding is reversible.",
+          "plain": "A second docking point on the enzyme, which works like a switch."
+        },
+        {
+          "type": "text",
+          "text": "A non-competitive inhibitor binds to an allosteric site. It forms bonds with amino acids there, which changes the enzyme's [[tertiary-structure|tertiary structure]] (its conformation). The active site changes shape enough that the enzyme can't catalyse the reaction."
+        },
+        {
+          "type": "definition",
+          "term": "non-competitive inhibition",
+          "statement": "Inhibition by a substance that binds reversibly to an allosteric site, changing the shape of the active site so catalysis cannot happen. Raising the substrate concentration does not overcome it.",
+          "plain": "The inhibitor bends the enzyme out of shape from the side."
+        },
+        {
+          "type": "figure",
+          "id": "3-2-inhibitor-binding",
+          "alt": "Two enzymes side by side. Left, competitive inhibition: an inhibitor with a shape similar to the substrate sits in the active site, and the substrate above it cannot bind. Right, non-competitive inhibition: an inhibitor is bound in an allosteric site on the far side of the enzyme from the active site. The active site has changed shape, and the substrate above it no longer fits.",
+          "caption": "A competitive inhibitor occupies the active site. A non-competitive inhibitor binds elsewhere and changes the active site."
+        },
+        {
+          "type": "text",
+          "text": "Substrate can't remove an inhibitor from a different site, so inhibited enzyme molecules stay out of action and the maximum rate stays lower."
+        },
+        {
+          "type": "figure",
+          "id": "3-2-inhibition-graph",
+          "alt": "Graph of rate of reaction against substrate concentration with three curves. With no inhibitor, the rate rises steeply and levels off near a dashed line marking the maximum rate. With a competitive inhibitor, the curve rises more slowly but keeps approaching the same maximum at high substrate concentration. With a non-competitive inhibitor, the curve levels off at a much lower maximum.",
+          "caption": "More substrate overcomes a competitive inhibitor, but not a non-competitive one."
+        },
+        {
+          "type": "text",
+          "text": "Statins are drugs that lower blood cholesterol. They are competitive inhibitors of HMG-CoA reductase, a liver enzyme for an early step in making cholesterol: part of a statin molecule resembles the substrate."
+        },
+        {
+          "type": "text",
+          "text": "The liver makes less cholesterol, so the blood cholesterol concentration falls, lowering the risk of coronary heart disease."
+        },
+        {
+          "type": "example",
+          "id": "ex-inhibitor-data",
+          "question": "An enzyme from pea seeds was tested with and without an inhibitor. At a low substrate concentration, the inhibitor lowered the rate from 0.84 to 0.31 μmol min⁻¹. At a high substrate concentration, it lowered the rate from 2.46 to 2.27 μmol min⁻¹. Calculate the percentage decrease in rate at the high substrate concentration, to 3 significant figures, and deduce the type of inhibition.",
+          "steps": [
+            "High substrate: $\\dfrac{2.46 - 2.27}{2.46} \\times 100 = 7.723\\ldots$, so 7.72%.",
+            "Compare with low substrate: $\\dfrac{0.84 - 0.31}{0.84} \\times 100 = 63.1\\%$.",
+            "The inhibition almost disappears when substrate is plentiful, so substrate is outcompeting the inhibitor: the inhibition is competitive."
+          ],
+          "answer": "$\\text{decrease} \\approx 7.72\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(2.46-2.27)/2.46*100",
+            "sf": 3,
+            "unit": "%"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-substrate-effect",
+          "question": "Explain why raising the substrate concentration reduces the effect of a competitive inhibitor but not of a non-competitive inhibitor. [4]",
+          "steps": [
+            "Competitive: same site, so substrate can win the competition.",
+            "Non-competitive: different site, so no competition."
+          ],
+          "answer": "A competitive inhibitor binds to the active site, so the substrate and inhibitor compete for the same site. At a higher substrate concentration, substrate molecules are more likely to collide with free active sites than inhibitor molecules, so the rate approaches the uninhibited maximum. A non-competitive inhibitor binds to an allosteric site, so the substrate does not compete with it. Its binding changes the shape of the active site, so those enzyme molecules cannot catalyse the reaction at any substrate concentration, and the maximum rate stays lower.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "competitive binds active site, competes; more substrate more likely to collide, rate approaches maximum; non-competitive binds allosteric site, no competition; active site changes shape; maximum rate stays lower",
+            "requires": [
+              "binds to the active site",
+              "compete",
+              "more likely to collide",
+              "allosteric site",
+              "changes the shape of the active site",
+              "maximum rate stays lower"
+            ],
+            "forbids": [
+              "non-competitive inhibitor binds to the active site",
+              "denatured",
+              "binds permanently"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-statin",
+          "prompt": "How does a statin inhibit the liver enzyme it targets?",
+          "hint": "Statins resemble the enzyme's substrate.",
+          "options": [
+            {
+              "text": "It binds reversibly to the active site in place of the substrate.",
+              "correct": true
+            },
+            {
+              "text": "It binds to an allosteric site and changes the active site's shape.",
+              "correct": false
+            },
+            {
+              "text": "It bonds permanently to the active site.",
+              "correct": false
+            },
+            {
+              "text": "It denatures the enzyme.",
+              "correct": false
+            }
+          ],
+          "explain": "Statins are competitive inhibitors: similar in shape to the substrate, binding reversibly to the active site.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It binds reversibly to the active site in place of the substrate."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-noncompetitive-high-substrate",
+          "prompt": "A non-competitive inhibitor is added to an enzyme. Compared with no inhibitor, what is the rate at a very high substrate concentration?",
+          "hint": "Does the substrate compete with this inhibitor for a site?",
+          "options": [
+            {
+              "text": "lower, because substrate can't displace the inhibitor from allosteric sites",
+              "correct": true
+            },
+            {
+              "text": "the same, because the substrate outcompetes the inhibitor",
+              "correct": false
+            },
+            {
+              "text": "zero, because every enzyme molecule is denatured",
+              "correct": false
+            }
+          ],
+          "explain": "Substrate can't displace an inhibitor from a different site, so the maximum rate stays lower. Binding is reversible, so the enzyme is not denatured.",
+          "verify": {
+            "kind": "choice",
+            "truth": "lower, because substrate can't displace the inhibitor from allosteric sites"
+          }
+        }
+      ]
+    },
+    {
+      "id": "regulation",
+      "heading": "Feedback inhibition and penicillin",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A cell shouldn't waste energy and raw materials making a product it has plenty of. In [[feedback-inhibition|feedback inhibition]], the end product of a pathway inhibits an enzyme near the start."
+        },
+        {
+          "type": "definition",
+          "term": "feedback inhibition",
+          "statement": "Control of a metabolic pathway in which its end product inhibits an enzyme early in the pathway, so the product's concentration regulates its own rate of production.",
+          "plain": "When there is enough product, the product itself turns the pathway down."
+        },
+        {
+          "type": "text",
+          "text": "Bacteria and plants make the amino acid isoleucine from threonine in a five-step pathway. The first enzyme is threonine deaminase."
+        },
+        {
+          "type": "text",
+          "text": "Isoleucine binds to an allosteric site on threonine deaminase and inhibits it non-competitively. The more isoleucine there is, the more enzyme molecules are inhibited, and the whole pathway slows."
+        },
+        {
+          "type": "text",
+          "text": "When the cell uses isoleucine, for example in protein synthesis, its concentration falls. Isoleucine leaves the allosteric sites, because binding is reversible, and the pathway speeds up again. Inhibiting the first enzyme also stops intermediates building up."
+        },
+        {
+          "type": "figure",
+          "id": "3-2-isoleucine-feedback",
+          "alt": "A pathway from left to right: threonine, then enzyme 1, threonine deaminase, then four intermediates joined by enzymes 2, 3, 4 and 5, ending in isoleucine. A dashed arrow runs from isoleucine back to enzyme 1. The label reads: high isoleucine concentration, isoleucine binds to the allosteric site of threonine deaminase and inhibits it, non-competitive and reversible. A note below reads: as the cell uses isoleucine, its concentration falls, so it leaves the site and the pathway speeds up again."
+        },
+        {
+          "type": "text",
+          "text": "Some inhibitors bind irreversibly. In mechanism-based inhibition, the enzyme starts to catalyse a reaction with the inhibitor as if it were the substrate. The reaction leaves the inhibitor covalently bonded in the active site, chemically changing it, so the enzyme is permanently inactivated."
+        },
+        {
+          "type": "text",
+          "text": "Penicillin is an [[antibiotic|antibiotic]] that works this way. Its targets are transpeptidases: bacterial enzymes that make cross-links between the peptidoglycan chains of the cell wall."
+        },
+        {
+          "type": "text",
+          "text": "Penicillin resembles the ends of the chains that transpeptidases normally link. It enters the active site, the enzyme opens a ring in the penicillin molecule, and penicillin becomes bonded there permanently."
+        },
+        {
+          "type": "text",
+          "text": "Without new cross-links, the wall of a growing bacterium is weak. Water enters by [[osmosis|osmosis]], and the cell bursts. Human cells have no cell wall, so penicillin has no target in them."
+        },
+        {
+          "type": "text",
+          "text": "Some bacteria have a transpeptidase with a changed active site, caused by a [[mutation|mutation]] in its gene. Penicillin can no longer bind, but the enzyme still makes cross-links. (Other resistant bacteria make an enzyme that breaks penicillin down.)"
+        },
+        {
+          "type": "text",
+          "text": "When penicillin is used, these bacteria survive and reproduce, so resistance spreads through the population by [[natural-selection|natural selection]] ({{lesson:3.19}}). Penicillin doesn't cause the mutation; it only selects bacteria that already have it."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-isoleucine",
+          "question": "Explain how isoleucine regulates its own production in bacteria. [4]",
+          "steps": [
+            "Name the end product, the first enzyme and the binding site.",
+            "Say what binding does, then why the pathway restarts."
+          ],
+          "answer": "Isoleucine is the end product of a pathway that starts with threonine. When the isoleucine concentration is high, isoleucine binds to the allosteric site of threonine deaminase, the first enzyme in the pathway. This changes the shape of the active site, so less threonine is converted and less isoleucine is made. Binding is reversible, so when the isoleucine concentration falls, isoleucine leaves the allosteric site and the pathway speeds up again. This is feedback inhibition.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "end product isoleucine binds allosteric site of threonine deaminase, first enzyme; active site changes shape; less made; reversible so pathway resumes when isoleucine falls; feedback inhibition",
+            "requires": [
+              "end product",
+              "allosteric site",
+              "threonine deaminase",
+              "first enzyme",
+              "changes the shape of the active site",
+              "reversible",
+              "feedback inhibition"
+            ],
+            "forbids": [
+              "binds to the active site of threonine deaminase",
+              "last enzyme",
+              "threonine inhibits"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-penicillin",
+          "question": "Explain how penicillin kills bacteria, and how a change to transpeptidase can make bacteria resistant to it. [6]",
+          "steps": [
+            "The enzyme's job, then how penicillin inactivates it.",
+            "The effect on the wall, then the resistant enzyme."
+          ],
+          "answer": "Transpeptidase is the enzyme that makes cross-links between peptidoglycan chains in the bacterial cell wall. Penicillin enters its active site, and the enzyme starts to act on it as a substrate. Penicillin becomes bonded permanently to the active site, which is chemically changed, so the enzyme is inactivated by mechanism-based inhibition. Without cross-links, the wall of a growing bacterium is weak, so water enters by osmosis and the cell bursts. A mutation can change the transpeptidase active site so that penicillin no longer binds but the enzyme still makes cross-links. Bacteria with this enzyme are resistant.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "transpeptidase cross-links peptidoglycan; penicillin bonds permanently to active site (mechanism-based); weak wall, osmosis, bursts; mutation changes active site so penicillin no longer binds but cross-linking continues",
+            "requires": [
+              "cross-links",
+              "peptidoglycan",
+              "active site",
+              [
+                "permanently",
+                "irreversibly"
+              ],
+              "mechanism-based",
+              "osmosis",
+              "bursts",
+              "mutation",
+              "no longer binds"
+            ],
+            "forbids": [
+              "binds reversibly",
+              "develop resistance",
+              "viruses"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-feedback-target",
+          "prompt": "In the pathway that makes isoleucine, which enzyme does isoleucine inhibit?",
+          "hint": "Inhibiting which step stops intermediates building up?",
+          "options": [
+            {
+              "text": "threonine deaminase, the first enzyme",
+              "correct": true
+            },
+            {
+              "text": "the last enzyme, which forms isoleucine",
+              "correct": false
+            },
+            {
+              "text": "every enzyme in the pathway equally",
+              "correct": false
+            }
+          ],
+          "explain": "Isoleucine binds to the allosteric site of threonine deaminase, the first enzyme, so the whole pathway slows from the start.",
+          "verify": {
+            "kind": "choice",
+            "truth": "threonine deaminase, the first enzyme"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mechanism-based",
+          "prompt": "Penicillin and a competitive inhibitor both resemble a substrate. What makes penicillin a mechanism-based inhibitor?",
+          "hint": "Can the enzyme recover after penicillin binds?",
+          "options": [
+            {
+              "text": "It bonds irreversibly and chemically changes the active site.",
+              "correct": true
+            },
+            {
+              "text": "It binds to an allosteric site.",
+              "correct": false
+            },
+            {
+              "text": "Its effect is overcome by adding more substrate.",
+              "correct": false
+            }
+          ],
+          "explain": "A competitive inhibitor leaves the active site again; penicillin is bonded there permanently, so the enzyme never works again.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It bonds irreversibly and chemically changes the active site."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-resistance",
+          "prompt": "Some bacteria resist penicillin because of a mutation in their transpeptidase gene. Why is such a bacterium not killed by penicillin?",
+          "hint": "Think about the enzyme penicillin needs to bind to.",
+          "options": [
+            {
+              "text": "Its transpeptidase has a changed active site that penicillin can't bind to.",
+              "correct": true
+            },
+            {
+              "text": "The penicillin caused a mutation that protects it.",
+              "correct": false
+            },
+            {
+              "text": "Its cell wall contains no peptidoglycan.",
+              "correct": false
+            }
+          ],
+          "explain": "The changed enzyme still builds the wall, but penicillin can't bind it. The mutation arose by chance, before the bacterium met penicillin.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Its transpeptidase has a changed active site that penicillin can't bind to."
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Intracellular: glycolysis (cytoplasm), the Krebs cycle (mitochondrial matrix). Extracellular: digestive enzymes hydrolysing food in the gut.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Linear pathway: substrate to end product (glycolysis). Cyclical pathway: the last step regenerates the compound the first step uses (Krebs cycle, Calvin cycle).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "No energy transfer in metabolism is 100% efficient, so heat is always released. Mammals and birds use it to keep a constant body temperature.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Competitive inhibitor (for example a statin): similar in shape to the substrate, binds reversibly to the active site. Its effect falls as substrate concentration rises.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Non-competitive inhibitor: binds reversibly to a specific allosteric site and changes the shape of the active site. More substrate doesn't overcome it, so the maximum rate is lower.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Feedback inhibition: a pathway's end product inhibits an early enzyme. Isoleucine binds to the allosteric site of threonine deaminase, the first enzyme of its pathway.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Mechanism-based inhibition is irreversible: penicillin bonds permanently in the active site of transpeptidases, which cross-link bacterial cell walls. A mutated transpeptidase that penicillin can't bind makes bacteria resistant.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying a non-competitive inhibitor binds to the active site. It binds to an allosteric site; only a competitive inhibitor binds to the active site.",
+    "Saying more substrate overcomes non-competitive inhibition. The substrate doesn't compete with it, so the maximum rate stays lower; only competitive inhibition is reduced by more substrate.",
+    "Saying competitive or non-competitive inhibitors denature the enzyme. They bind reversibly, and the enzyme works again once they leave.",
+    "Saying animals produce heat in order to keep warm. Heat release is unavoidable because energy transfers are inefficient; mammals and birds make use of it.",
+    "Saying bacteria develop resistance because penicillin is present. A chance mutation, such as one in the transpeptidase gene, comes first; penicillin only selects the bacteria that carry it."
+  ],
+  "examTips": [
+    "Paper 1A often shows rate against substrate concentration. A competitive inhibitor's curve rises towards the uninhibited maximum; a non-competitive inhibitor's curve levels off lower.",
+    "\"Explain\" feedback inhibition: name the end product, the first enzyme it inhibits, the allosteric site and the change to the active site, then say binding is reversible so the pathway restarts.",
+    "\"Compare and contrast\" the inhibitor types in paired sentences with \"whereas\": binding site, likeness to the substrate, effect of more substrate."
+  ],
+  "readingMinutes": 24
+}

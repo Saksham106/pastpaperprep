@@ -1,0 +1,796 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "4.7",
+  "slug": "cell-division-and-mitosis",
+  "title": "Cell division and mitosis",
+  "level": "SL",
+  "topic": 4,
+  "summary": "Every new cell comes from a parent cell dividing in two. In eukaryotes, first the [[nucleus|nucleus]] divides, by [[mitosis|mitosis]] or [[meiosis|meiosis]]; then [[cytokinesis|cytokinesis]] splits the cytoplasm. Mitosis gives two genetically identical nuclei, because each replicated [[chromosome|chromosome]] is split into its two identical [[chromatid|chromatids]].",
+  "goals": [
+    {
+      "text": "Describe how a parent cell divides into two daughter cells, and how cytokinesis splits the cytoplasm in animal and plant cells.",
+      "bullets": [
+        "D2.1.1",
+        "D2.1.2"
+      ]
+    },
+    {
+      "text": "Describe equal and unequal cytokinesis, with oogenesis and yeast budding as unequal examples, and explain why each daughter cell needs a mitochondrion.",
+      "bullets": [
+        "D2.1.3"
+      ]
+    },
+    {
+      "text": "Compare the roles of mitosis and meiosis, and explain why DNA must be replicated before either.",
+      "bullets": [
+        "D2.1.4",
+        "D2.1.5"
+      ]
+    },
+    {
+      "text": "Outline how [[histone|histones]] condense chromosomes and how microtubules move them.",
+      "bullets": [
+        "D2.1.6"
+      ]
+    },
+    {
+      "text": "Describe the phases of mitosis, and identify them in diagrams and micrographs.",
+      "bullets": [
+        "D2.1.7",
+        "D2.1.8"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.5",
+    "1.6",
+    "4.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "mitosis",
+    "phases of mitosis",
+    "cytokinesis",
+    "PMAT prophase metaphase anaphase telophase",
+    "cell division",
+    "onion root tip mitosis"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-semi-conservative",
+      "prompt": "After [[semi-conservative-replication|semi-conservative replication]], what does each new DNA molecule contain?",
+      "hint": "One strand of the original molecule acts as a template.",
+      "options": [
+        {
+          "text": "one original strand and one new strand",
+          "correct": true
+        },
+        {
+          "text": "two original strands",
+          "correct": false
+        },
+        {
+          "text": "two new strands",
+          "correct": false
+        },
+        {
+          "text": "short old and new pieces mixed along both strands",
+          "correct": false
+        }
+      ],
+      "explain": "Each original strand is a template for a new complementary strand, so every new molecule keeps one old strand. Complementary base pairing makes the two copies identical. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "one original strand and one new strand"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-histones",
+      "prompt": "What are [[histone|histones]]?",
+      "hint": "They are found in eukaryotic chromosomes alongside the DNA.",
+      "options": [
+        {
+          "text": "proteins that DNA winds around",
+          "correct": true
+        },
+        {
+          "text": "enzymes that copy DNA",
+          "correct": false
+        },
+        {
+          "text": "sections of DNA that code for proteins",
+          "correct": false
+        },
+        {
+          "text": "membranes around the chromosomes",
+          "correct": false
+        }
+      ],
+      "explain": "DNA wraps around groups of histone proteins, forming nucleosomes. Revise it in {{lesson:1.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "proteins that DNA winds around"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "cytokinesis",
+      "heading": "Cell division and cytokinesis",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Living things make new cells in one way only: an existing cell divides. The parent cell, sometimes called the mother cell, splits to form two daughter cells."
+        },
+        {
+          "type": "text",
+          "text": "In a eukaryote, the [[nucleus|nucleus]] divides first, by [[mitosis|mitosis]] or meiosis. Then the cytoplasm is shared out between the two new cells."
+        },
+        {
+          "type": "definition",
+          "term": "cytokinesis",
+          "statement": "The splitting of a parent cell's cytoplasm between its daughter cells, usually just after nuclear division.",
+          "plain": "Cutting the cell in two once there are two nuclei."
+        },
+        {
+          "type": "text",
+          "text": "In an animal cell, a ring of the proteins actin and myosin forms just inside the cell membrane, around the cell's middle. The ring contracts and pulls the membrane inwards, making a groove called the cleavage furrow."
+        },
+        {
+          "type": "text",
+          "text": "The furrow deepens until the membrane pinches together and the cell splits in two."
+        },
+        {
+          "type": "text",
+          "text": "A plant cell can't be pinched: its rigid cell wall is in the way. Instead, [[vesicle|vesicles]] gather across the middle of the cell and fuse. Their membranes become the new cell membranes, and the material they carry builds a new cell wall between the two cells."
+        },
+        {
+          "type": "text",
+          "text": "Usually cytokinesis is equal: the two daughter cells get about the same amount of cytoplasm. Either way, each must get at least one [[mitochondrion|mitochondrion]]."
+        },
+        {
+          "type": "text",
+          "text": "A cell can't build a mitochondrion from scratch; new ones form only when an existing one divides. The same is true of chloroplasts in plant cells. A daughter cell with none could never get any."
+        },
+        {
+          "type": "text",
+          "text": "Two examples of unequal cytokinesis:"
+        },
+        {
+          "type": "text",
+          "text": "1. Oogenesis in humans, the making of egg cells. Each of the two meiotic divisions hands almost all the cytoplasm to one cell, which becomes the large egg. The other cells are tiny polar bodies that break down."
+        },
+        {
+          "type": "text",
+          "text": "2. Budding in yeast, such as baker's yeast (Saccharomyces cerevisiae). A small bud swells out of the parent cell, receives a nucleus, and separates as a new, smaller cell."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-cytokinesis",
+          "question": "Compare and contrast cytokinesis in animal cells and plant cells. [3]",
+          "steps": [
+            "Start with what both do, then pair the differences point by point."
+          ],
+          "answer": "In both, cytokinesis divides the cytoplasm into two daughter cells after the nucleus has divided. In animal cells, a contractile ring of actin and myosin pulls the cell membrane inwards, forming a cleavage furrow. In plant cells, vesicles fuse across the middle of the cell instead, because the cell wall stops the cell being pinched. The vesicles form new membrane and a new cell wall between the daughter cells, whereas animal cells form no wall.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both split the cytoplasm after nuclear division; animal: actin-myosin ring pinches the membrane; plant: vesicles build membrane and wall",
+            "requires": [
+              "both",
+              "actin and myosin",
+              [
+                "pulls the cell membrane inwards",
+                "cleavage furrow"
+              ],
+              "vesicles",
+              "new cell wall"
+            ],
+            "forbids": [
+              "plant cells pinch",
+              "animal cells form a cell wall",
+              "cytokinesis divides the nucleus"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-plant-cytokinesis",
+          "prompt": "Why does a dividing plant cell use vesicles, rather than a contracting ring, to split its cytoplasm?",
+          "hint": "What surrounds a plant cell that an animal cell doesn't have?",
+          "options": [
+            {
+              "text": "its cell wall stops the membrane being pinched inwards",
+              "correct": true
+            },
+            {
+              "text": "plant cells contain no actin or myosin",
+              "correct": false
+            },
+            {
+              "text": "plant cells have no cell membrane",
+              "correct": false
+            },
+            {
+              "text": "the vesicles divide the nucleus as well",
+              "correct": false
+            }
+          ],
+          "explain": "The rigid wall can't be pulled inwards, so the cell builds new membrane and wall from the middle outwards instead.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its cell wall stops the membrane being pinched inwards"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mitochondria-share",
+          "prompt": "Why must each daughter cell receive at least one mitochondrion during cytokinesis?",
+          "hint": "Think about where new mitochondria come from.",
+          "options": [
+            {
+              "text": "new mitochondria form only by division of existing ones",
+              "correct": true
+            },
+            {
+              "text": "the nucleus is stored inside a mitochondrion",
+              "correct": false
+            },
+            {
+              "text": "mitochondria pull the two cells apart",
+              "correct": false
+            },
+            {
+              "text": "cytokinesis is always exactly equal",
+              "correct": false
+            }
+          ],
+          "explain": "A cell can't assemble a mitochondrion from its parts, so a daughter cell with none could never make any.",
+          "verify": {
+            "kind": "choice",
+            "truth": "new mitochondria form only by division of existing ones"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nuclear-division",
+      "heading": "Mitosis, meiosis and DNA replication",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The nucleus must divide before the cell does. Otherwise one daughter cell would get no nucleus: it would be anucleate."
+        },
+        {
+          "type": "text",
+          "text": "An anucleate cell has lost the genes in the nucleus, so it can't make new mRNA for most of its proteins, and it can never divide. Eukaryotes have two kinds of nuclear division."
+        },
+        {
+          "type": "definition",
+          "term": "mitosis",
+          "statement": "Division of a nucleus into two genetically identical nuclei, each with the same number of chromosomes as the parent nucleus.",
+          "plain": "Splitting one nucleus into two exact copies of it."
+        },
+        {
+          "type": "text",
+          "text": "Mitosis keeps the chromosome number and the whole genome the same. It makes the extra cells needed for growth, for repair and for asexual reproduction."
+        },
+        {
+          "type": "definition",
+          "term": "meiosis",
+          "statement": "Nuclear division in two rounds that halves the chromosome number and produces genetically different nuclei.",
+          "plain": "Halving the chromosomes and shuffling them."
+        },
+        {
+          "type": "text",
+          "text": "Meiosis is needed in every sexual life cycle. In humans it produces the cells that become sperm and eggs. Halving the number means fertilization restores it, instead of doubling it each generation. {{lesson:4.8}} teaches how meiosis works."
+        },
+        {
+          "type": "text",
+          "text": "Both kinds of division need the DNA copied first. Until it is replicated, each [[chromosome|chromosome]] is one long DNA molecule. Semi-conservative replication copies it, and base pairing makes the two copies identical."
+        },
+        {
+          "type": "definition",
+          "term": "chromatid",
+          "statement": "One of the two DNA molecules of a chromosome after replication. Sister chromatids are identical copies (until crossing over in meiosis swaps sections), held together, mainly at the centromere, until anaphase (anaphase II in meiosis).",
+          "plain": "Half of a replicated chromosome: one of its two identical copies."
+        },
+        {
+          "type": "text",
+          "text": "So a replicated chromosome is two [[chromatid|chromatids]]. During division they separate, and each daughter nucleus gets one. Once separated, each chromatid counts as a chromosome in its own right."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-replication-first",
+          "question": "Explain why DNA must be replicated before a nucleus divides by mitosis. [3]",
+          "steps": [
+            "Say what replication makes, then link it to what each daughter nucleus needs."
+          ],
+          "answer": "Replication copies each chromosome's DNA molecule, so each chromosome then consists of two identical sister chromatids. In mitosis the sister chromatids separate, and one goes to each daughter nucleus. Without replication, each daughter nucleus would get only part of the genetic material. With it, both nuclei receive a complete genome with the same chromosome number as the parent.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "replication makes two identical chromatids per chromosome; they separate, one to each nucleus; each nucleus gets a full genome and the same chromosome number",
+            "requires": [
+              [
+                "two identical sister chromatids",
+                "two identical chromatids"
+              ],
+              "separate",
+              "one goes to each daughter nucleus",
+              [
+                "complete genome",
+                "full set"
+              ],
+              "same chromosome number"
+            ],
+            "forbids": [
+              "replication happens during prophase",
+              "homologous chromosomes separate",
+              "halves the chromosome number"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-pea-chromatids",
+          "question": "Body cells of the garden pea (Pisum sativum) have 14 chromosomes. How many chromatids does a pea cell contain at metaphase of mitosis?",
+          "steps": [
+            "By metaphase, the DNA has already been replicated.",
+            "Each of the 14 chromosomes is now two sister chromatids: $14 \\times 2$."
+          ],
+          "answer": "$\\text{chromatids} = 28$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "14*2"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-maize-daughter",
+          "prompt": "A maize (Zea mays) cell at metaphase of mitosis contains 40 chromatids. How many chromosomes will each of its daughter nuclei contain?",
+          "hint": "Each chromosome is two chromatids, and each daughter nucleus gets one chromatid of every chromosome.",
+          "answer": {
+            "value": 20,
+            "tolerance": 0
+          },
+          "explain": "40 chromatids are 20 replicated chromosomes. Each daughter nucleus gets one chromatid of each, so it has 20 chromosomes, the same as the parent cell.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "40/2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-anucleate",
+          "prompt": "Why does the nucleus divide before the cytoplasm?",
+          "hint": "Think about what a daughter cell would be missing otherwise.",
+          "options": [
+            {
+              "text": "so that neither daughter cell is left without a nucleus",
+              "correct": true
+            },
+            {
+              "text": "so that the chromosome number is halved",
+              "correct": false
+            },
+            {
+              "text": "so that the DNA can be replicated",
+              "correct": false
+            },
+            {
+              "text": "so that the daughter cells are genetically different",
+              "correct": false
+            }
+          ],
+          "explain": "A cell with no nucleus has lost the nuclear genes that direct it. Replication happens before nuclear division, and mitosis neither halves the number nor makes cells different.",
+          "verify": {
+            "kind": "choice",
+            "truth": "so that neither daughter cell is left without a nucleus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "condense-move",
+      "heading": "Condensing and moving chromosomes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two things happen in both mitosis and meiosis: chromosomes condense, and then they are moved."
+        },
+        {
+          "type": "text",
+          "text": "A human chromosome's DNA can be several centimetres long. Stretched out, it would tangle and break as it was pulled through the cell."
+        },
+        {
+          "type": "text",
+          "text": "So, at the start of division, the DNA coils up. It is already wound around [[histone|histones]]. The chain of DNA and histones then coils, and coils again, which is called supercoiling. The chromosomes become short and thick, and visible with a light microscope."
+        },
+        {
+          "type": "text",
+          "text": "Chromosomes are moved by the spindle: protein fibres called microtubules that grow out from the two poles of the cell. Microtubules attach to each chromosome at its centromere."
+        },
+        {
+          "type": "text",
+          "text": "Motor proteins, using energy from ATP, move chromosomes along the microtubules. The microtubules also shorten, which pulls the chromosomes or chromatids towards the poles."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-condense-move",
+          "question": "Outline how chromosomes are condensed and moved during mitosis. [4]",
+          "steps": [
+            "Condensation first (two points), then movement (two points)."
+          ],
+          "answer": "DNA is wound around histone proteins. Supercoiling of the DNA and histones condenses each chromosome into a short, thick structure. Microtubules grow from the poles of the cell and attach to the chromosomes at their centromeres. Motor proteins and the shortening of microtubules pull the chromatids to opposite poles.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "DNA wound on histones; supercoiling condenses chromosomes; microtubules attach at centromeres; motor proteins and shortening microtubules move chromatids to poles",
+            "requires": [
+              "histone",
+              "supercoiling",
+              "microtubules",
+              [
+                "centromere",
+                "centromeres"
+              ],
+              [
+                "motor proteins",
+                "shortening"
+              ],
+              "opposite poles"
+            ],
+            "forbids": [
+              "histones replicate",
+              "microtubules push the chromosomes to the equator by supercoiling",
+              "DNA is replicated by supercoiling"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-supercoiling",
+          "prompt": "What makes chromosomes short and thick at the start of nuclear division?",
+          "hint": "Which proteins does the DNA wind around?",
+          "options": [
+            {
+              "text": "supercoiling of DNA with histones",
+              "correct": true
+            },
+            {
+              "text": "replication of the DNA",
+              "correct": false
+            },
+            {
+              "text": "microtubules pulling on the centromeres",
+              "correct": false
+            },
+            {
+              "text": "breakdown of the nuclear membrane",
+              "correct": false
+            }
+          ],
+          "explain": "Coiling around histones, then coiling again, condenses the DNA. Replication doubles it but doesn't shorten it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "supercoiling of DNA with histones"
+          }
+        }
+      ]
+    },
+    {
+      "id": "phases",
+      "heading": "The phases of mitosis",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mitosis runs continuously, but it is split into four phases, in this order: prophase, metaphase, anaphase, telophase."
+        },
+        {
+          "type": "text",
+          "text": "Prophase: the chromosomes condense by supercoiling, so each shows as two sister chromatids joined at a centromere. Spindle microtubules grow from the poles, and the nuclear membrane breaks down."
+        },
+        {
+          "type": "text",
+          "text": "Metaphase: microtubules from opposite poles attach to the centromere of every chromosome. The chromosomes line up across the middle of the cell, its equator."
+        },
+        {
+          "type": "text",
+          "text": "Anaphase: the sister chromatids of each chromosome separate. The microtubules pull them to opposite poles, centromere first."
+        },
+        {
+          "type": "text",
+          "text": "Telophase: the chromosomes reach the poles and uncoil. A nuclear membrane forms around each group, giving two nuclei. Cytokinesis usually begins at about this time."
+        },
+        {
+          "type": "figure",
+          "id": "4-7-mitosis-phases",
+          "alt": "The four phases of mitosis in an animal cell with two chromosomes, one long and one short. Prophase: each chromosome is condensed and made of two sister chromatids joined at a centromere, and the nuclear membrane is breaking down. Metaphase: spindle microtubules from the two poles attach to the centromeres, and the chromosomes line up on the equator. Anaphase: sister chromatids have separated and are pulled towards opposite poles. Telophase: one copy of each chromosome is at each pole, a nuclear membrane forms around each group, and a cleavage furrow pinches the cell.",
+          "caption": "The phases of mitosis in an animal cell. Each pole receives one chromatid of every chromosome."
+        },
+        {
+          "type": "text",
+          "text": "Why are the daughter nuclei identical? The two sister chromatids are identical copies. Every chromosome sends one chromatid to each pole, so each nucleus gets one copy of every chromosome."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-identical-nuclei",
+          "question": "Explain how mitosis gives each daughter nucleus the same genetic information as the parent nucleus. [4]",
+          "steps": [
+            "Start with replication, then follow the chromosomes through the phases."
+          ],
+          "answer": "Before mitosis, the DNA is replicated, so each chromosome consists of two identical sister chromatids. In prophase the chromosomes condense, and in metaphase microtubules attach to every centromere and the chromosomes line up at the equator. In anaphase the sister chromatids of every chromosome separate and are pulled to opposite poles. In telophase a nuclear membrane forms around each group, so each nucleus has one copy of every chromosome, with the same chromosome number as the parent.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "replication gives identical sister chromatids; chromosomes align at the equator; chromatids separate to opposite poles in anaphase; each nucleus gets one copy of every chromosome and the same number",
+            "requires": [
+              "replicated",
+              "identical sister chromatids",
+              "equator",
+              [
+                "separate",
+                "pulled to opposite poles"
+              ],
+              "one copy of every chromosome",
+              "same chromosome number"
+            ],
+            "forbids": [
+              "homologous chromosomes separate",
+              "crossing over",
+              "half the chromosome number"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-anaphase-event",
+          "prompt": "In which phase of mitosis do sister chromatids move apart towards opposite poles?",
+          "hint": "It comes straight after the chromosomes line up at the equator.",
+          "options": [
+            {
+              "text": "anaphase",
+              "correct": true
+            },
+            {
+              "text": "metaphase",
+              "correct": false
+            },
+            {
+              "text": "prophase",
+              "correct": false
+            },
+            {
+              "text": "telophase",
+              "correct": false
+            }
+          ],
+          "explain": "Chromosomes line up in metaphase; their chromatids separate and move to the poles in anaphase; they arrive and uncoil in telophase.",
+          "verify": {
+            "kind": "choice",
+            "truth": "anaphase"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-prophase-event",
+          "prompt": "A cell's nuclear membrane is breaking down and its chromosomes are becoming visible. Which phase has it reached?",
+          "hint": "The nuclear membrane disappears in one phase and re-forms in another.",
+          "options": [
+            {
+              "text": "prophase",
+              "correct": true
+            },
+            {
+              "text": "telophase",
+              "correct": false
+            },
+            {
+              "text": "metaphase",
+              "correct": false
+            },
+            {
+              "text": "anaphase",
+              "correct": false
+            }
+          ],
+          "explain": "The nuclear membrane breaks down in prophase as the chromosomes condense. It re-forms in telophase, when the chromosomes uncoil.",
+          "verify": {
+            "kind": "choice",
+            "truth": "prophase"
+          }
+        }
+      ]
+    },
+    {
+      "id": "identify",
+      "heading": "Identifying phases in micrographs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The usual practical is a root tip squash, often of onion (Allium cepa). Root tips grow fast, so many cells are dividing. A stain makes the chromosomes dark enough to see with a light microscope."
+        },
+        {
+          "type": "text",
+          "text": "Most cells you see are not dividing at all: they are in interphase. They have a complete nucleus, often with a dark nucleolus, but no separate chromosomes. Interphase is not a phase of mitosis."
+        },
+        {
+          "type": "text",
+          "text": "To identify a phase, look at where the chromosomes are:"
+        },
+        {
+          "type": "text",
+          "text": "Prophase: thread-like chromosomes inside a nucleus that still looks round. Metaphase: one band of chromosomes across the middle. Anaphase: two groups moving apart, often V-shaped with the centromere leading. Telophase: two dense groups at opposite ends, with a new cell wall or furrow often forming between them."
+        },
+        {
+          "type": "figure",
+          "id": "4-7-root-tip-cells",
+          "alt": "Six plant cells from a stained root tip, drawn as a grid and lettered J, K, L, M, N and P. J and P each have an intact nucleus with a dark nucleolus and no separate chromosomes visible. K has its chromosomes in a band across the middle of the cell. L has a round nucleus filled with visible thread-like chromosomes. M has two dense groups of chromosomes at opposite ends and a new cell wall forming across the middle. N has two groups of V-shaped chromosomes moving apart towards opposite ends.",
+          "caption": "Root tip cells as they look in a stained squash, drawn schematically."
+        },
+        {
+          "type": "example",
+          "id": "ex-identify-k-n",
+          "question": "Identify the phase of mitosis in cells K and N in the figure, giving the feature that shows it. [2]",
+          "steps": [
+            "Look only at where the chromosomes are in each cell."
+          ],
+          "answer": "Cell K is in metaphase, because its chromosomes are lined up in a band across the equator of the cell. Cell N is in anaphase, because two groups of V-shaped chromatids are moving apart towards opposite poles.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "K metaphase: chromosomes in a band at the equator; N anaphase: V-shaped chromatids moving to opposite poles",
+            "requires": [
+              "K is in metaphase",
+              "equator",
+              "N is in anaphase",
+              [
+                "moving apart",
+                "opposite poles"
+              ]
+            ],
+            "forbids": [
+              "K is in anaphase",
+              "N is in telophase",
+              "N is in metaphase"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cell-l",
+          "prompt": "In the figure, which phase is cell L in?",
+          "hint": "The chromosomes are visible, but where are they?",
+          "options": [
+            {
+              "text": "prophase",
+              "correct": true
+            },
+            {
+              "text": "interphase",
+              "correct": false
+            },
+            {
+              "text": "metaphase",
+              "correct": false
+            },
+            {
+              "text": "telophase",
+              "correct": false
+            }
+          ],
+          "explain": "Condensed threads fill a round nucleus that is still in one piece: prophase. In interphase no separate chromosomes show.",
+          "verify": {
+            "kind": "choice",
+            "truth": "prophase"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cell-m",
+          "prompt": "In the figure, which phase is cell M in?",
+          "hint": "Look at the middle of the cell as well as the ends.",
+          "options": [
+            {
+              "text": "telophase",
+              "correct": true
+            },
+            {
+              "text": "anaphase",
+              "correct": false
+            },
+            {
+              "text": "prophase",
+              "correct": false
+            },
+            {
+              "text": "metaphase",
+              "correct": false
+            }
+          ],
+          "explain": "The chromosomes have reached the ends and a new wall is forming across the middle: telophase, with cytokinesis starting.",
+          "verify": {
+            "kind": "choice",
+            "truth": "telophase"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you place mitosis in the whole cell cycle, with interphase, and count dividing cells to find the mitotic index.",
+          "lesson": "4.9"
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "New cells come only from existing cells: a parent cell divides into two daughter cells. In eukaryotes the nucleus divides first, then the cytoplasm."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Cytokinesis: in animal cells an actin and myosin ring pinches the membrane in; in plant cells vesicles build new membrane and cell wall across the middle."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Cytokinesis is usually equal, but unequal in human oogenesis and yeast budding. Each daughter cell needs at least one mitochondrion, as they form only by division."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Mitosis keeps the chromosome number and makes genetically identical nuclei. Meiosis halves the chromosome number and makes genetically different nuclei."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "DNA is replicated before mitosis or meiosis begins, so each chromosome is two identical sister chromatids, held together until anaphase (anaphase II in meiosis)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Supercoiling with histones condenses chromosomes. Spindle microtubules, motor proteins and microtubule shortening move them."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Prophase: condense, nuclear membrane breaks down. Metaphase: line up at the equator. Anaphase: sister chromatids to opposite poles. Telophase: uncoil, two nuclear membranes form."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling cytokinesis a phase of mitosis. Mitosis divides the nucleus; cytokinesis divides the cytoplasm.",
+    "Writing \"a ring of proteins\" for animal cytokinesis. Name both proteins: actin and myosin.",
+    "Saying a plant cell pinches in two. Its wall prevents that: vesicles build new membrane and wall across the middle.",
+    "Saying DNA replicates in prophase. It is already replicated when mitosis starts; in prophase the chromosomes condense.",
+    "Saying homologous chromosomes separate in mitosis. In anaphase of mitosis, sister chromatids separate.",
+    "Naming interphase as a phase of mitosis. It is the time between divisions; mitosis is prophase, metaphase, anaphase and telophase."
+  ],
+  "examTips": [
+    "To \"identify\" a phase on a micrograph (Paper 1A or 1B), look only at where the chromosomes are: condensed threads in a still-round nucleus, a band across the middle, two groups moving apart, or two groups at the ends.",
+    "To \"explain\" how mitosis gives identical cells (Paper 2), link the steps: replication makes identical sister chromatids, they line up and separate to opposite poles, so each nucleus gets one copy of every chromosome.",
+    "To \"compare and contrast\" cytokinesis, give one similarity, then pair each animal feature with its plant counterpart in the same sentence."
+  ],
+  "readingMinutes": 24
+}

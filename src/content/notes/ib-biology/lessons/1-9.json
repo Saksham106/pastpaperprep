@@ -1,0 +1,857 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "1.9",
+  "slug": "chromosomes-karyotypes-genomes",
+  "title": "Chromosomes, karyotypes and genomes",
+  "level": "SL",
+  "topic": 1,
+  "summary": "Each [[species|species]] has its own set of [[chromosome|chromosomes]]: 46 in humans, 48 in chimpanzees. A [[karyogram|karyogram]] sorts a cell's chromosomes into pairs so you can count and compare them. A [[genome|genome]] is all of an organism's genetic information: members of a [[species|species]] share most of it, different species differ far more, and whole genomes can now be sequenced quickly and cheaply.",
+  "goals": [
+    {
+      "text": "Recall that chromosome numbers vary between species, with humans at 46 and chimpanzees at 48, and explain why diploid cells normally have an even number.",
+      "bullets": [
+        "A3.1.6"
+      ]
+    },
+    {
+      "text": "Classify chromosomes in a karyogram by length, centromere position and banding, and evaluate the evidence that human chromosome 2 formed by a fusion.",
+      "bullets": [
+        "A3.1.7"
+      ]
+    },
+    {
+      "text": "Describe how [[single-nucleotide-polymorphism|single-nucleotide polymorphisms]] give diversity within a species, and why genomes of different species differ much more, in size and in [[dna|DNA]] base sequence.",
+      "bullets": [
+        "A3.1.8",
+        "A3.1.9"
+      ]
+    },
+    {
+      "text": "Compare genome sizes from data and judge whether genome size follows complexity.",
+      "bullets": [
+        "A3.1.10"
+      ]
+    },
+    {
+      "text": "Outline how whole genome sequencing has become faster and cheaper, and its uses in evolution research and personalized medicine.",
+      "bullets": [
+        "A3.1.11"
+      ]
+    },
+    {
+      "text": "Explain why crosses between species with different chromosome numbers rarely give fertile offspring, and how barcodes in environmental DNA identify the species in a habitat.",
+      "bullets": [
+        "A3.1.13",
+        "A3.1.15"
+      ],
+      "level": "AHL"
+    }
+  ],
+  "prerequisites": [
+    "1.2",
+    "1.5",
+    "1.8"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "karyotype and karyogram",
+    "chromosome number",
+    "human chromosome 2 fusion",
+    "genome size",
+    "whole genome sequencing",
+    "environmental DNA barcoding"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-base-pairing",
+      "prompt": "In double-stranded DNA, which base pairs with adenine?",
+      "hint": "DNA has four bases; one of the options is found only in RNA.",
+      "options": [
+        {
+          "text": "thymine",
+          "correct": true
+        },
+        {
+          "text": "uracil",
+          "correct": false
+        },
+        {
+          "text": "guanine",
+          "correct": false
+        },
+        {
+          "text": "cytosine",
+          "correct": false
+        }
+      ],
+      "explain": "A pairs with T and C with G. Uracil replaces thymine in RNA. Revise it in {{lesson:1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "thymine"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-chromosome",
+      "prompt": "What is a chromosome in a eukaryotic cell?",
+      "hint": "It is much bigger than a single [[gene|gene]].",
+      "options": [
+        {
+          "text": "one long DNA molecule with proteins, carrying many genes",
+          "correct": true
+        },
+        {
+          "text": "a single gene that codes for one protein",
+          "correct": false
+        },
+        {
+          "text": "a protein that copies DNA before division",
+          "correct": false
+        }
+      ],
+      "explain": "Each chromosome is one linear DNA molecule wound around histone proteins, with many genes along it. Revise it in {{lesson:1.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "one long DNA molecule with proteins, carrying many genes"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-species",
+      "prompt": "By the biological species concept, two organisms are the same species if they can…",
+      "hint": "Think about the offspring, not the parents' appearance.",
+      "options": [
+        {
+          "text": "interbreed and produce fertile offspring",
+          "correct": true
+        },
+        {
+          "text": "interbreed, even if all the offspring are sterile",
+          "correct": false
+        },
+        {
+          "text": "look alike and live in the same habitat",
+          "correct": false
+        }
+      ],
+      "explain": "The offspring must be fertile. Organisms that look alike can still be separate species. Revise it in {{lesson:1.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "interbreed and produce fertile offspring"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "karyograms",
+      "heading": "Chromosome numbers and karyograms",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Chromosome numbers vary widely between species of plants and animals. Humans have 46 chromosomes in most body cells; chimpanzees, our closest relatives, have 48. You don't need to learn any other numbers."
+        },
+        {
+          "type": "text",
+          "text": "Most body cells of animals and plants are [[diploid|diploid]]: they have two sets of chromosomes, one set from each parent. So the chromosomes come in [[homologous-chromosomes|homologous pairs]], with the same genes in the same order on both members of a pair. That is why diploid cells normally have an even number of chromosomes. (A rare exception: in some insects, such as grasshoppers, males have a single X chromosome with no partner.)"
+        },
+        {
+          "type": "text",
+          "text": "A karyotype is the number and type of chromosomes in a cell. To see it, a dividing cell is stopped when its chromosomes are condensed. The chromosomes are stained, which gives each one a pattern of light and dark bands, and photographed."
+        },
+        {
+          "type": "definition",
+          "term": "karyogram",
+          "statement": "An image of the chromosomes from one cell, arranged in homologous pairs and sorted by length, centromere position and banding pattern.",
+          "plain": "A photo of a cell's chromosomes, lined up in matching pairs."
+        },
+        {
+          "type": "text",
+          "text": "Three features identify each chromosome: its length, the position of its centromere (near the middle, off-centre or near one end) and its banding pattern. The two members of a pair match in all three, except X and Y in a male mammal."
+        },
+        {
+          "type": "figure",
+          "id": "1-9-chromosome-features",
+          "alt": "Three stained chromosomes side by side. The first is long with its centromere near the middle. The second is medium length with its centromere off-centre. The third is short with its centromere near one end. Each has a different pattern of dark bands.",
+          "caption": "Length, centromere position and bands: the three features used to pair chromosomes."
+        },
+        {
+          "type": "text",
+          "text": "In a human karyogram, the 22 pairs of autosomes are numbered roughly from longest to shortest. The sex chromosomes come last: XX in a female, XY in a male. A karyogram also reveals an abnormal number, such as an extra copy of one chromosome."
+        },
+        {
+          "type": "example",
+          "id": "ex-make-karyogram",
+          "question": "Outline how the chromosomes in a karyogram are identified and arranged. [3]",
+          "steps": [
+            "Say when the chromosomes are photographed and why they can be told apart.",
+            "Name the three features.",
+            "Say how they are arranged."
+          ],
+          "answer": "The chromosomes of a dividing cell are stained and photographed while they are condensed. Each chromosome is identified by its length, the position of its centromere and its banding pattern. Matching chromosomes are placed together as homologous pairs, arranged from longest to shortest, with the sex chromosomes at the end.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "stained condensed chromosomes; identified by length, centromere position, banding; arranged in homologous pairs by decreasing length",
+            "requires": [
+              "length",
+              "centromere",
+              [
+                "banding pattern",
+                "bands"
+              ],
+              [
+                "homologous pairs",
+                "pairs"
+              ],
+              [
+                "longest to shortest",
+                "decreasing length"
+              ]
+            ],
+            "forbids": [
+              "by colour",
+              "by the number of genes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-even-number",
+          "prompt": "Why do diploid cells normally have an even number of chromosomes?",
+          "hint": "Where did each set of chromosomes come from?",
+          "options": [
+            {
+              "text": "the chromosomes are in homologous pairs, one of each pair from each parent",
+              "correct": true
+            },
+            {
+              "text": "each chromosome is copied into two chromatids before division",
+              "correct": false
+            },
+            {
+              "text": "every chromosome carries an even number of genes",
+              "correct": false
+            },
+            {
+              "text": "larger species need more chromosomes",
+              "correct": false
+            }
+          ],
+          "explain": "Two sets, one from each parent, give pairs. Chromatids are copies made before division; they don't change the chromosome number.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the chromosomes are in homologous pairs, one of each pair from each parent"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-karyogram-sex",
+          "prompt": "A human karyogram shows 22 pairs of autosomes, one X chromosome and one Y chromosome. What can you deduce?",
+          "hint": "Count the total, then look at the sex chromosomes.",
+          "options": [
+            {
+              "text": "the person is male with a normal chromosome number",
+              "correct": true
+            },
+            {
+              "text": "the person is female with a normal chromosome number",
+              "correct": false
+            },
+            {
+              "text": "the person has an extra chromosome",
+              "correct": false
+            },
+            {
+              "text": "the person is missing an autosome",
+              "correct": false
+            }
+          ],
+          "explain": "$22 \\times 2 + 2 = 46$, the normal number, and XY is male.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the person is male with a normal chromosome number"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Chromosome number is a shared trait of a species: all its members normally have the same number. Closely related species sometimes cross-breed, but if their chromosome numbers differ, the hybrid is unlikely to be fertile.",
+          "level": "AHL"
+        },
+        {
+          "type": "text",
+          "text": "The reason is [[meiosis|meiosis]]. The hybrid's chromosomes from its two parents are not all homologous, so they cannot all pair up. Meiosis fails or gives gametes with unbalanced sets of chromosomes.",
+          "level": "AHL"
+        },
+        {
+          "type": "example",
+          "id": "ex-mule-sterile",
+          "question": "A horse (Equus caballus) has 64 chromosomes and a donkey (Equus asinus) has 62. Explain why their hybrid offspring, the mule, is almost always sterile. [3]",
+          "steps": [
+            "Work out the mule's chromosomes: half of each parent's number.",
+            "Say why they can't pair.",
+            "Link this to meiosis and gametes."
+          ],
+          "answer": "The mule receives 32 chromosomes from the horse and 31 from the donkey, so it has 63. The horse and donkey chromosomes are not all homologous, so they cannot all form pairs in meiosis. Meiosis fails or produces gametes with unbalanced sets of chromosomes, so the mule cannot make viable gametes.",
+          "video": null,
+          "level": "AHL",
+          "verify": {
+            "kind": "explanation",
+            "truth": "32 + 31 = 63 chromosomes; not all homologous so cannot pair in meiosis; no viable gametes",
+            "requires": [
+              "63",
+              "homologous",
+              [
+                "form pairs",
+                "pair"
+              ],
+              "meiosis",
+              "gametes"
+            ],
+            "forbids": [
+              "mules are a species",
+              "no chromosomes from"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hybrid-plants",
+          "prompt": "Two closely related plant species have 14 and 18 chromosomes. One is pollinated with pollen from the other and a hybrid grows. What is most likely?",
+          "hint": "Think about pairing in meiosis.",
+          "level": "AHL",
+          "options": [
+            {
+              "text": "the hybrid is sterile, because its chromosomes cannot all pair in meiosis",
+              "correct": true
+            },
+            {
+              "text": "the hybrid is fertile, because its parents are closely related",
+              "correct": false
+            },
+            {
+              "text": "the hybrid is sterile, because it has no chromosomes from one parent",
+              "correct": false
+            }
+          ],
+          "explain": "The hybrid gets 7 + 9 = 16 chromosomes that are not all homologous, so they cannot all pair. Being closely related isn't enough.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the hybrid is sterile, because its chromosomes cannot all pair in meiosis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chromosome-2",
+      "heading": "Human chromosome 2: testing a hypothesis",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Humans have one pair of chromosomes fewer than chimpanzees, gorillas and orangutans. A hypothesis explains why: two chromosomes, still separate in chimpanzees as their chromosomes 12 and 13, joined end to end in the human lineage to form human chromosome 2. Both chromosomes were present in the shared ancestor of humans and chimpanzees."
+        },
+        {
+          "type": "text",
+          "text": "This is a testable hypothesis: it makes predictions that observations could show to be wrong. A statement that no observation could contradict, such as a claim about what a chromosome number is \"meant\" to be, is not testable."
+        },
+        {
+          "type": "text",
+          "text": "The predictions were tested, and they hold. Human chromosome 2 is about as long as chimpanzee chromosomes 12 and 13 together, and its banding pattern matches theirs placed end to end."
+        },
+        {
+          "type": "text",
+          "text": "Telomeres are repeated DNA sequences that cap the ends of chromosomes. Human chromosome 2 also has telomere sequences near its middle, where the fusion would be. It also carries the remains of a second, inactive centromere, where chimpanzee 13's centromere would sit."
+        },
+        {
+          "type": "figure",
+          "id": "1-9-chromosome-2-fusion",
+          "alt": "Chimpanzee chromosomes 12 and 13, each with its own centromere and telomere sequences at both ends, and an arrow labelled fusion pointing to human chromosome 2. Human chromosome 2 is as long as the two together. Its upper part has the bands of chromosome 12 and its lower part the bands of chromosome 13. Labels mark telomere sequences at both ends, the active centromere, telomere sequences near the middle at the fusion point, and the remnant of a second, inactive centromere.",
+          "caption": "The fusion hypothesis. Schematic: bands simplified."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-chromosome-2",
+          "question": "Evaluate the hypothesis that human chromosome 2 formed by the fusion of two chromosomes found in a shared ancestor of humans and chimpanzees. [4]",
+          "steps": [
+            "Start from the numbers the hypothesis explains.",
+            "Give the evidence from length and bands.",
+            "Give the evidence from telomeres and centromeres.",
+            "Weigh it up: how strong is it, and what can't it do?"
+          ],
+          "answer": "Humans have 46 chromosomes but chimpanzees have 48, and one fusion would explain the missing pair. Human chromosome 2 is about as long as chimpanzee chromosomes 12 and 13 together, and its banding pattern matches theirs placed end to end. Telomere sequences, normally found only at chromosome ends, occur near the middle of chromosome 2, and it has the remains of a second, inactive centromere. These independent lines of evidence all fit predictions of the hypothesis, but the fusion cannot be observed directly, so the evidence strongly supports the hypothesis rather than proving it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "46 vs 48; length and banding match 12 + 13; internal telomere sequences; remnant centromere; supports, not proves",
+            "requires": [
+              "46",
+              "48",
+              [
+                "banding pattern",
+                "bands"
+              ],
+              "telomere",
+              [
+                "second, inactive centromere",
+                "second centromere",
+                "remnant centromere"
+              ],
+              [
+                "supports",
+                "support"
+              ]
+            ],
+            "forbids": [
+              "humans evolved from chimpanzees",
+              "proves the hypothesis",
+              "is proved"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-telomere-evidence",
+          "prompt": "Which observation most directly supports the idea that two chromosomes fused end to end to form human chromosome 2?",
+          "hint": "Which sequences are normally found only at the tips of chromosomes?",
+          "options": [
+            {
+              "text": "telomere sequences are found near the middle of chromosome 2",
+              "correct": true
+            },
+            {
+              "text": "chromosome 2 is one of the longest human chromosomes",
+              "correct": false
+            },
+            {
+              "text": "chromosome 2 has one active centromere, like other chromosomes",
+              "correct": false
+            },
+            {
+              "text": "humans and chimpanzees share most of their genes",
+              "correct": false
+            }
+          ],
+          "explain": "Telomere repeats belong at chromosome ends, so finding them mid-chromosome marks where two ends joined. Length alone, or one centromere, fits any long chromosome.",
+          "verify": {
+            "kind": "choice",
+            "truth": "telomere sequences are found near the middle of chromosome 2"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-testable",
+          "prompt": "Which of these is a testable hypothesis?",
+          "hint": "Could any observation ever show it to be wrong?",
+          "options": [
+            {
+              "text": "chimpanzee chromosomes 12 and 13 have the same bands as the two parts of human chromosome 2",
+              "correct": true
+            },
+            {
+              "text": "humans were always meant to have 46 chromosomes",
+              "correct": false
+            },
+            {
+              "text": "the human chromosome number is better than the chimpanzee number",
+              "correct": false
+            }
+          ],
+          "explain": "Comparing banding patterns could show the first one false, so it is testable. The others are claims about purpose or value that no observation could contradict.",
+          "verify": {
+            "kind": "choice",
+            "truth": "chimpanzee chromosomes 12 and 13 have the same bands as the two parts of human chromosome 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "genomes",
+      "heading": "Genomes within and between species",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "genome",
+          "statement": "All the genetic information of an organism: the whole base sequence of its DNA.",
+          "plain": "Every piece of DNA an organism carries: all its genes and the DNA between them."
+        },
+        {
+          "type": "text",
+          "text": "A genome includes the genes and the non-coding DNA between them. A [[gene|gene]] is a length of DNA at a particular position on a chromosome that codes for a polypeptide or an RNA molecule."
+        },
+        {
+          "type": "text",
+          "text": "Members of one species share most of their genome: the same genes, on the same chromosomes, in the same order. Two humans have the same base at roughly 999 positions in every 1,000."
+        },
+        {
+          "type": "definition",
+          "term": "single-nucleotide polymorphism (SNP)",
+          "statement": "A position in the base sequence where individuals of a species can have different bases.",
+          "plain": "One letter of the DNA that varies from person to person."
+        },
+        {
+          "type": "text",
+          "text": "SNPs arise by [[base-substitution|base substitution]] mutations. Most are in non-coding DNA and have little or no effect, but some change a protein. Together, SNPs give each individual's genome some diversity."
+        },
+        {
+          "type": "text",
+          "text": "Eukaryote genomes vary in two ways: in size, the total amount of DNA, measured in base pairs; and in base sequence. Two species differ far more than two members of one species: a human and a chimpanzee differ at roughly ten times as many single bases as two humans do."
+        },
+        {
+          "type": "text",
+          "text": "Genome databases list the genome sizes of thousands of species, so you can compare taxonomic groups. You might expect more complex organisms to have bigger genomes. The data don't support this: many plants and amphibians have far more DNA than humans, mostly as non-coding, repeated sequences."
+        },
+        {
+          "type": "example",
+          "id": "ex-onion-ratio",
+          "question": "The genome of the onion (Allium cepa) is about 16 billion base pairs and the human genome about 3.1 billion base pairs. Calculate how many times larger the onion genome is, to 2 significant figures.",
+          "steps": [
+            "Divide the onion's size by the human's. Both are in billions of base pairs, so the units cancel: $\\frac{16}{3.1} = 5.161...$",
+            "Round to 2 significant figures: 5.2. The ratio has no unit."
+          ],
+          "answer": "$\\text{ratio} \\approx 5.2$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "16/3.1",
+            "sf": 2
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-genome-complexity",
+          "question": "Approximate genome sizes, in billions of base pairs: baker's yeast (Saccharomyces cerevisiae) 0.012; fruit fly (Drosophila melanogaster) 0.18; human 3.1; axolotl (Ambystoma mexicanum) 32; Japanese canopy plant (Paris japonica) 149. Using these data, discuss whether genome size is related to the complexity of an organism. [3]",
+          "steps": [
+            "Find the part of the data that fits a link.",
+            "Find the part that doesn't, and quote numbers.",
+            "Conclude, with a reason."
+          ],
+          "answer": "Some data fit a link: the single-celled yeast has the smallest genome, and the fruit fly's is much smaller than the human's. However, the axolotl's genome is about ten times the size of the human's and the canopy plant's almost fifty times, yet neither organism is more complex than a human. So genome size is not a reliable guide to complexity, because much of a large genome is non-coding DNA.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "yeast smallest and fly smaller than human fit; axolotl about 10× and Paris about 48× human do not; not reliable, much non-coding DNA",
+            "requires": [
+              "yeast",
+              [
+                "axolotl",
+                "canopy plant"
+              ],
+              [
+                "ten times",
+                "fifty times"
+              ],
+              [
+                "not a reliable",
+                "not reliably",
+                "no clear"
+              ],
+              "non-coding"
+            ],
+            "forbids": [
+              "bigger genome means more complex",
+              "proves that genome size"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-snp-identity",
+          "prompt": "A 4,000-base stretch of DNA from two people of the same species differs at 5 positions (SNPs). Calculate the percentage of bases that are the same, to 1 decimal place.",
+          "hint": "Bases that match = total − differences.",
+          "answer": {
+            "value": 99.9,
+            "tolerance": 0
+          },
+          "explain": "$\\frac{4000 - 5}{4000} \\times 100 = 99.875 \\approx 99.9\\%$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(4000-5)/4000*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-variation-scale",
+          "prompt": "Which statement about genomes is correct?",
+          "hint": "Compare two members of one species with members of two species.",
+          "options": [
+            {
+              "text": "two members of one species differ far less in base sequence than members of two different species",
+              "correct": true
+            },
+            {
+              "text": "members of one species have identical base sequences",
+              "correct": false
+            },
+            {
+              "text": "all eukaryotes have genomes of about the same size",
+              "correct": false
+            },
+            {
+              "text": "a SNP is a difference in the number of chromosomes",
+              "correct": false
+            }
+          ],
+          "explain": "SNPs make individuals of a species slightly different; species differ much more, in size and sequence. A SNP is a single-base difference.",
+          "verify": {
+            "kind": "choice",
+            "truth": "two members of one species differ far less in base sequence than members of two different species"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sequencing",
+      "heading": "Whole genome sequencing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Whole genome sequencing finds the base sequence of an organism's entire genome. The first human genome took about 13 years and cost about 3 billion US dollars, finishing in 2003."
+        },
+        {
+          "type": "text",
+          "text": "Today a human genome can be sequenced in about a day for a few hundred dollars. Machines now read millions of DNA fragments at once, and computers assemble them."
+        },
+        {
+          "type": "text",
+          "text": "A current use is research into evolutionary relationships. Researchers compare the genomes of species: the fewer the differences in base sequence, the more recently the species probably shared a common ancestor."
+        },
+        {
+          "type": "text",
+          "text": "A potential future use is personalized medicine. A patient's genome could show which diseases they are at higher risk of, and which drugs and doses will work best for them."
+        },
+        {
+          "type": "example",
+          "id": "ex-personalized-medicine",
+          "question": "Outline how whole genome sequencing could allow medicine to be personalized. [3]",
+          "steps": [
+            "What is sequenced, and why is it now practical?",
+            "What would doctors look for in the sequence?",
+            "What would they do with it?"
+          ],
+          "answer": "Sequencing is now fast and cheap, so a patient's whole genome could be sequenced. Doctors could find the alleles and SNPs linked to the risk of particular diseases or to how the patient responds to drugs. They could then screen early for those diseases, and choose the drugs and doses that suit that patient.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "fast cheap sequencing of patient's genome; find alleles or SNPs linked to disease risk or drug response; screen, choose drugs and doses",
+            "requires": [
+              [
+                "fast",
+                "quick"
+              ],
+              [
+                "cheap",
+                "low cost"
+              ],
+              [
+                "alleles",
+                "SNPs"
+              ],
+              "risk",
+              "drugs",
+              "doses"
+            ],
+            "forbids": [
+              "changes the patient's genome",
+              "cures all"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sequencing-use",
+          "prompt": "Which is a current research use of whole genome sequencing?",
+          "hint": "Sequencing reads a genome; it doesn't change it or count chromosomes.",
+          "options": [
+            {
+              "text": "comparing the genomes of species to find their evolutionary relationships",
+              "correct": true
+            },
+            {
+              "text": "changing the base sequence of a patient's faulty gene",
+              "correct": false
+            },
+            {
+              "text": "counting the chromosomes in a cell from a photograph",
+              "correct": false
+            },
+            {
+              "text": "making many copies of one gene to insert into bacteria",
+              "correct": false
+            }
+          ],
+          "explain": "Sequencing reads the bases. Changing a gene is gene editing, counting chromosomes is karyotyping, and copying a gene is PCR.",
+          "verify": {
+            "kind": "choice",
+            "truth": "comparing the genomes of species to find their evolutionary relationships"
+          }
+        }
+      ]
+    },
+    {
+      "id": "edna",
+      "heading": "Environmental DNA and barcodes",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Organisms constantly shed DNA into their surroundings, in skin cells, mucus, faeces, urine, pollen and gametes. DNA collected from a sample of water, soil or air, rather than from the organism itself, is environmental DNA (eDNA)."
+        },
+        {
+          "type": "text",
+          "text": "A DNA barcode is a short, standard section of DNA whose base sequence differs between species but varies little within one. Part of a mitochondrial gene is often used for animals, and parts of chloroplast genes for plants."
+        },
+        {
+          "type": "text",
+          "text": "1. Collect samples from the habitat and extract the DNA."
+        },
+        {
+          "type": "text",
+          "text": "2. Copy the barcode regions many times using the [[polymerase-chain-reaction|polymerase chain reaction (PCR)]], then sequence them."
+        },
+        {
+          "type": "text",
+          "text": "3. Compare each sequence with a reference library of barcodes from known species. Each match identifies a species that lives, or recently lived, in the habitat."
+        },
+        {
+          "type": "text",
+          "text": "This lets the biodiversity of a habitat be investigated rapidly: many species from one sample, with no need to catch or see them, so rare or hidden species are found too. But eDNA shows which species are present, not how many individuals, and a species missing from the library can't be named."
+        },
+        {
+          "type": "example",
+          "id": "ex-river-edna",
+          "question": "Ecologists want to find out which fish species live in a river without catching any fish. Explain how environmental DNA and DNA barcodes could be used. [4]",
+          "steps": [
+            "Where does the DNA come from, and what is sampled?",
+            "How is the barcode region made detectable?",
+            "How is each species identified?"
+          ],
+          "answer": "Fish shed DNA into the water in cells, mucus and faeces, so water samples are taken from the river. The DNA in each sample is extracted, and the barcode region is copied many times by PCR. The barcode sequences are read and compared with a reference library of barcodes from known species. Each match identifies a fish species that lives, or recently lived, in the river, so many species are found from a few samples.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "fish shed DNA into water; water samples; extract and amplify barcodes by PCR; sequence and compare with reference library to identify species",
+            "requires": [
+              "shed",
+              "water samples",
+              "PCR",
+              "barcode",
+              "reference library",
+              [
+                "compared",
+                "match"
+              ]
+            ],
+            "forbids": [
+              "counts the number of fish",
+              "population size"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-edna-limit",
+          "prompt": "Which is a limitation of surveying a lake using eDNA and barcodes?",
+          "hint": "What can a DNA sequence in a water sample not tell you?",
+          "options": [
+            {
+              "text": "it shows which species are present but not how many individuals there are",
+              "correct": true
+            },
+            {
+              "text": "it cannot detect rare or hidden species",
+              "correct": false
+            },
+            {
+              "text": "every organism must be caught to take a DNA sample",
+              "correct": false
+            },
+            {
+              "text": "it can only identify plants",
+              "correct": false
+            }
+          ],
+          "explain": "eDNA detects presence, not population size. Finding rare species without catching them is one of its strengths, and it works for animals and plants.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it shows which species are present but not how many individuals there are"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Chromosome numbers vary between species: humans have 46, chimpanzees 48. Diploid cells have homologous pairs, one set from each parent, so they normally have an even number of chromosomes.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A karyogram shows the chromosomes of one cell in homologous pairs, identified by length, centromere position and banding pattern. It shows the karyotype (number and type of chromosomes), the sex (in humans, XX or XY) and abnormal numbers.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Human chromosome 2 probably formed by the fusion of two chromosomes of a shared ancestor, still separate as chimpanzee 12 and 13. Evidence: matching length and bands, telomere sequences near its middle, a remnant second centromere. The hypothesis is testable and strongly supported, not proved.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A genome is all of an organism's genetic information. Members of a species share most of their genome, with SNPs giving diversity; genomes of different species vary much more, in size (total DNA) and base sequence.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Genome size does not reliably follow complexity: many plants and amphibians have far larger genomes than humans.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Whole genome sequencing keeps getting faster and cheaper. It is used now to study evolutionary relationships, and could allow personalized medicine.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Chromosome number is normally shared within a species. A hybrid of closely related species with different chromosome numbers is unlikely to be fertile: its chromosomes cannot all pair in meiosis.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL"
+        },
+        {
+          "type": "fact",
+          "text": "eDNA from water, soil or air, with barcodes amplified by PCR and matched to a reference library, identifies the species in a habitat rapidly; it shows presence, not numbers.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Mixing up karyotype and karyogram. The karyotype is the number and type of chromosomes; the karyogram is the image that shows them in pairs.",
+    "Writing that humans evolved from chimpanzees. Both descend from a shared ancestor, which had the two chromosomes that fused in the human lineage.",
+    "Saying the chromosome 2 evidence proves the fusion. It strongly supports the hypothesis; the fusion itself can't be observed.",
+    "Assuming a bigger genome means a more complex organism. Onions and axolotls have far larger genomes than humans.",
+    "Writing that members of a species have identical genomes. They share most of their base sequence, but SNPs differ between individuals.",
+    "HL: Saying eDNA counts a population. It shows which species are present, not how many individuals."
+  ],
+  "examTips": [
+    "\"Evaluate\" the chromosome 2 hypothesis: give two or three pieces of evidence for it, then a limitation, then a conclusion that it is supported, not proved.",
+    "HL: \"Describe\" how karyotyping helps decide whether organisms are one species: name length, centromere position and banding, and say that members of a species share a chromosome number, so a different number suggests a different species. A matching number alone doesn't prove one species: different species can share a number.",
+    "In Paper 1B data on genome sizes, quote values and work out ratios, then say whether the trend holds for every group before concluding."
+  ],
+  "readingMinutes": 29
+}

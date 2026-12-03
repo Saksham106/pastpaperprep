@@ -1,18 +1,20 @@
 import Link from "next/link";
 
 export function AccountPlanOverview({ hasBankAccess, setupPending = false }: { hasBankAccess: boolean; setupPending?: boolean }) {
+  const pending = setupPending && !hasBankAccess;
   return (
-    <div className="account-plan-overview">
+    <div className="account-plan-overview" data-plan={hasBankAccess ? "access" : "free"}>
       <div>
-        <strong>Your access</strong>
+        <span className="account-plan-badge">{hasBankAccess ? "Bank access" : pending ? "Setting up" : "Free account"}</span>
+        <strong>{hasBankAccess ? "Your banks are unlocked" : pending ? "Your new plan is on its way" : "Free questions in every bank"}</strong>
         <span>{hasBankAccess
-          ? "Bank access is active. Check Subscription for any paid plans, their banks and renewal dates."
-          : setupPending
-            ? "Your new plan is being set up. It will show here shortly."
-            : "You can practise free questions without a paid plan. Any complimentary access is shown separately from billing."}</span>
+          ? "Every year, worked solutions, PDFs and more Pepper credits. Banks and renewal dates are under Billing."
+          : pending
+            ? "It will show here in a moment."
+            : "Upgrade for every year, PDFs and more Pepper credits."}</span>
       </div>
       <div className="account-plan-actions">
-        {setupPending && !hasBankAccess ? null : <Link className="button secondary" href={hasBankAccess ? "/account/subscription" : "/pricing"}>{hasBankAccess ? "Subscription details" : "View plans"}</Link>}
+        {pending ? null : <Link className={hasBankAccess ? "button secondary" : "button primary"} href={hasBankAccess ? "/account/subscription" : "/pricing"}>{hasBankAccess ? "Plan details" : "See plans"}</Link>}
       </div>
     </div>
   );

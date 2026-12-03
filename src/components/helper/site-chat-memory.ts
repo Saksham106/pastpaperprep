@@ -116,3 +116,10 @@ export function forgetSiteChat(): void {
   memory = null;
   removeOthers(null);
 }
+
+// A signed-out visitor's site chat: this page load only (never stored), so it survives closing and reopening the panel
+// but not a reload. Cleared when someone signs in.
+let guestTurns: SiteTurn[] = [];
+export const recallGuestChat = (): SiteTurn[] => guestTurns;
+export function rememberGuestChat(turns: SiteTurn[]): void { guestTurns = turns.slice(-MAX_TURNS); }
+export function forgetGuestChat(): void { guestTurns = []; }

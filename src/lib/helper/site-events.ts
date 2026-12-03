@@ -1,7 +1,7 @@
 // Browser-safe: the site helper's stream, one JSON event per line, and the browser's reader for it.
 import { HelperRequestError } from "@/lib/helper/client";
 import type { HelperMode } from "@/lib/helper/config";
-import { parseHelperCredits, type HelperCredits } from "@/lib/helper/credits";
+import { parseHelperCredits, parseHelperGuest, type HelperCredits, type HelperGuestAllowance } from "@/lib/helper/credits";
 import type { HelperTurn } from "@/lib/helper/request";
 import { safeHelperPath } from "@/lib/helper/site-paths";
 
@@ -11,8 +11,8 @@ export type SiteHelperEvent =
   /** What Pepper is doing right now, shown while it works. */
   | { type: "step"; label: string }
   | SiteNavigationEvent
-  /** credits is absent when the rules answered without AI, so nothing was spent. */
-  | { type: "done"; credits?: HelperCredits; cost?: number; rules?: boolean }
+  /** credits is absent when the rules answered without AI, so nothing was spent; guest is a signed-out visitor's allowance. */
+  | { type: "done"; credits?: HelperCredits; cost?: number; rules?: boolean; guest?: HelperGuestAllowance }
   | { type: "error"; message: string; status: number };
 
 /** One line of the stream, or null for anything malformed or unsafe (a navigation to a path we don't allow). */
@@ -42,6 +42,7 @@ export function parseSiteEvent(line: string): SiteHelperEvent | null {
         ...(parseHelperCredits(event.credits) ? { credits: parseHelperCredits(event.credits)! } : {}),
         ...(typeof event.cost === "number" ? { cost: event.cost } : {}),
         ...(event.rules === true ? { rules: true } : {}),
+        ...(parseHelperGuest(event.guest) ? { guest: parseHelperGuest(event.guest)! } : {}),
       };
     case "error":
       return typeof event.message === "string" ? { type: "error", message: event.message, status: typeof event.status === "number" ? event.status : 0 } : null;
@@ -65,14 +66,16 @@ export async function streamPepper(
   if (!response.ok || !response.body) {
     let message = "The helper couldn't answer. Try again.";
     let credits: HelperCredits | null = null;
+    let signIn = false;
     try {
-      const body = await response.json() as { error?: unknown; credits?: unknown };
+      const body = await response.json() as { error?: unknown; credits?: unknown; signIn?: unknown };
       if (typeof body.error === "string") message = body.error;
       credits = parseHelperCredits(body.credits);
+      signIn = body.signIn === true;
     } catch {
       // Keep the generic message.
     }
-    throw new HelperRequestError(message, response.status, credits);
+    throw new HelperRequestError(message, response.status, credits, signIn);
   }
   const reader = response.body.getReader();
   const decoder = new TextDecoder();

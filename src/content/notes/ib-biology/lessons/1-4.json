@@ -1,0 +1,833 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "1.4",
+  "slug": "origins-of-cells",
+  "title": "Origins of cells",
+  "level": "AHL",
+  "topic": 1,
+  "summary": "The first cells arose more than 3.5 billion years ago from carbon compounds that formed without life. Fatty acid vesicles and [[rna|RNA]] may have bridged the gap from molecules to cells. Every organism alive today descends from one [[last-universal-common-ancestor|last universal common ancestor]] (LUCA), which may have lived near hydrothermal vents.",
+  "goals": [
+    {
+      "text": "Outline the conditions on early Earth and explain how they let carbon compounds form without living organisms.",
+      "bullets": [
+        "A2.1.1"
+      ]
+    },
+    {
+      "text": "Evaluate the Miller–Urey experiment as evidence for how the first carbon compounds formed.",
+      "bullets": [
+        "A2.1.4"
+      ]
+    },
+    {
+      "text": "Discuss what makes something living, and why viruses are considered non-living.",
+      "bullets": [
+        "A2.1.2"
+      ]
+    },
+    {
+      "text": "Outline what the first cells needed, why their origin is hard to test, and how fatty acid vesicles and RNA could have met those needs.",
+      "bullets": [
+        "A2.1.3",
+        "A2.1.5",
+        "A2.1.6"
+      ]
+    },
+    {
+      "text": "Outline the evidence for LUCA, how the age of early life is estimated, and why LUCA may have lived near hydrothermal vents.",
+      "bullets": [
+        "A2.1.7",
+        "A2.1.8",
+        "A2.1.9"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2",
+    "1.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "origin of life",
+    "Miller-Urey experiment",
+    "RNA world hypothesis",
+    "LUCA last universal common ancestor",
+    "are viruses alive",
+    "hydrothermal vents and the origin of life"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-rna-feature",
+      "prompt": "Which feature does RNA have that DNA does not?",
+      "hint": "Compare the bases and the sugar of the two nucleic acids.",
+      "options": [
+        {
+          "text": "the base uracil",
+          "correct": true
+        },
+        {
+          "text": "the base thymine",
+          "correct": false
+        },
+        {
+          "text": "the sugar deoxyribose",
+          "correct": false
+        },
+        {
+          "text": "two strands joined by hydrogen bonds",
+          "correct": false
+        }
+      ],
+      "explain": "RNA has uracil in place of thymine, the sugar ribose, and is usually a single strand. Revise it in {{lesson:1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the base uracil"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-universal-code",
+      "prompt": "What does it mean to say that the [[genetic-code|genetic code]] is universal?",
+      "hint": "The code links codons to amino acids.",
+      "options": [
+        {
+          "text": "almost all organisms use the same codons for the same amino acids",
+          "correct": true
+        },
+        {
+          "text": "all organisms have the same genes",
+          "correct": false
+        },
+        {
+          "text": "all organisms have the same base sequence in their DNA",
+          "correct": false
+        }
+      ],
+      "explain": "The code is the rule linking each codon to an amino acid, and almost every organism uses the same rule. Genes and base sequences differ between organisms. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "almost all organisms use the same codons for the same amino acids"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "early-earth",
+      "heading": "Early Earth and the first carbon compounds",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Earth formed about 4.5 billion years ago. Its early surface and atmosphere were very different from today."
+        },
+        {
+          "type": "text",
+          "text": "The early atmosphere had almost no free oxygen ($\\ce{O2}$). Ozone ($\\ce{O3}$) forms from oxygen, so there was no ozone layer. The ozone layer absorbs ultraviolet (UV) light, so far more UV reached the surface than does now."
+        },
+        {
+          "type": "text",
+          "text": "The air held much higher concentrations of carbon dioxide ($\\ce{CO2}$) and methane ($\\ce{CH4}$). Both are [[greenhouse-gas|greenhouse gases]], so temperatures were higher than today."
+        },
+        {
+          "type": "text",
+          "text": "UV light, lightning and volcanic heat supplied energy. With the gases as raw materials, simple carbon compounds such as amino acids could form spontaneously."
+        },
+        {
+          "type": "text",
+          "text": "This doesn't happen now: free oxygen would oxidize such compounds, and microorganisms would quickly use them up."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-uv",
+          "question": "Explain why the surface of early Earth received more ultraviolet light than it does today. [3]",
+          "steps": [
+            "Start from the missing gas: oxygen.",
+            "Link it to ozone, then to what ozone does."
+          ],
+          "answer": "The early atmosphere had almost no free oxygen. Ozone forms from oxygen, so there was no ozone layer. The ozone layer absorbs ultraviolet light, so without it more ultraviolet light reached the surface.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "almost no free oxygen; ozone forms from oxygen so no ozone layer; ozone absorbs UV so more UV reached the surface",
+            "requires": [
+              [
+                "no free oxygen",
+                "almost no free oxygen"
+              ],
+              "ozone forms from oxygen",
+              "no ozone layer",
+              "absorbs ultraviolet"
+            ],
+            "forbids": [
+              "carbon dioxide absorbs ultraviolet",
+              "methane absorbs ultraviolet"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Can simple gases really make carbon compounds? In 1952, Stanley Miller and Harold Urey tested this with a closed glass apparatus that modelled early Earth."
+        },
+        {
+          "type": "figure",
+          "id": "1-4-miller-urey",
+          "alt": "The Miller–Urey apparatus, a closed loop of glass. Bottom left, a flask of boiling water labelled ocean sits over heat. Water vapour rises up a tube into a large flask at top right, holding methane, ammonia, hydrogen and water vapour, with no oxygen, labelled atmosphere. Two electrodes enter the large flask and spark between their tips, labelled lightning. Gases leave the bottom of the flask through a condenser, which cools them so droplets form, labelled rain. The liquid runs down to a trap, where products collect and are sampled, and then back to the boiling flask.",
+          "caption": "Each part models part of early Earth. Oxygen was kept out."
+        },
+        {
+          "type": "text",
+          "text": "Boiling water gave water vapour, like an ocean. It mixed with methane, ammonia and hydrogen, with no oxygen. Sparks gave energy like lightning, and a condenser made \"rain\" that collected in a trap."
+        },
+        {
+          "type": "text",
+          "text": "After a week the water held several amino acids, such as glycine, and other carbon compounds that weren't there at the start."
+        },
+        {
+          "type": "text",
+          "text": "Strengths: it showed that carbon compounds needed by life can form from inorganic gases without living organisms. It was controlled and repeatable."
+        },
+        {
+          "type": "text",
+          "text": "Limitations: the early atmosphere probably held more carbon dioxide and nitrogen than the gases used, so the conditions may not have been realistic. It made only small molecules, not polymers or cells."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-miller-urey",
+          "question": "Evaluate the Miller–Urey experiment as evidence for how carbon compounds first formed on Earth. [4]",
+          "steps": [
+            "\"Evaluate\" needs strengths and limitations.",
+            "Strengths: what it showed, and how it modelled early Earth.",
+            "Limitations: the gas mixture, and how far the products went.",
+            "Finish with a judgement."
+          ],
+          "answer": "The experiment showed that amino acids can form from simple inorganic gases without living organisms. It modelled early Earth with no free oxygen, with water vapour, and with sparks as an energy source like lightning. However, the early atmosphere probably contained more carbon dioxide and nitrogen than the gases used, so the conditions may not have been realistic. It produced only simple molecules such as amino acids, not polymers or cells, so it does not show how life itself began. Overall, it is good evidence that carbon compounds can form without life, but weak evidence for the exact route on early Earth.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "amino acids formed from inorganic gases without life; modelled no oxygen, water vapour, lightning; but real atmosphere had more CO2 and N2; only monomers, not polymers or cells",
+            "requires": [
+              "amino acids",
+              [
+                "inorganic gases",
+                "simple inorganic gases"
+              ],
+              [
+                "no free oxygen",
+                "without oxygen"
+              ],
+              "lightning",
+              "carbon dioxide",
+              [
+                "not polymers",
+                "no polymers"
+              ],
+              "cells"
+            ],
+            "forbids": [
+              "created life",
+              "produced living cells",
+              "made cells",
+              "contained oxygen"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mu-gas",
+          "prompt": "Which gas did Miller and Urey keep out of their apparatus?",
+          "hint": "Which gas was missing from early Earth's atmosphere?",
+          "options": [
+            {
+              "text": "oxygen",
+              "correct": true
+            },
+            {
+              "text": "methane",
+              "correct": false
+            },
+            {
+              "text": "ammonia",
+              "correct": false
+            },
+            {
+              "text": "hydrogen",
+              "correct": false
+            }
+          ],
+          "explain": "Early Earth had almost no free oxygen, so the apparatus had none. Oxygen would also have oxidized the products.",
+          "verify": {
+            "kind": "choice",
+            "truth": "oxygen"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-early-temperature",
+          "prompt": "Why were temperatures on early Earth higher than today?",
+          "hint": "Which gases trap heat?",
+          "options": [
+            {
+              "text": "Higher concentrations of carbon dioxide and methane trapped more heat.",
+              "correct": true
+            },
+            {
+              "text": "The missing ozone layer let in ultraviolet light, which heated the surface.",
+              "correct": false
+            },
+            {
+              "text": "Free oxygen in the air trapped heat.",
+              "correct": false
+            }
+          ],
+          "explain": "Carbon dioxide and methane are greenhouse gases. The missing ozone layer explains the extra UV, not the higher temperatures.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Higher concentrations of carbon dioxide and methane trapped more heat."
+          }
+        }
+      ]
+    },
+    {
+      "id": "living",
+      "heading": "Cells: the smallest units of life",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "What makes something living? A living thing carries out all the processes of life for itself: [[metabolism|metabolism]], nutrition, excretion, growth, response to stimuli, homeostasis, movement and reproduction ({{lesson:1.6}})."
+        },
+        {
+          "type": "text",
+          "text": "A cell is the smallest unit that can do all of this on its own. With a membrane, enzymes, ribosomes and genes, a typical cell takes in materials, makes its own proteins and divides. A single organelle or DNA molecule can't survive or reproduce alone."
+        },
+        {
+          "type": "text",
+          "text": "Some non-living things share one feature: a crystal grows, a flame uses fuel. None carries out all the processes of life, or has genes that pass its features on."
+        },
+        {
+          "type": "text",
+          "text": "[[virus|Viruses]] sit on the boundary. A virus is genetic material (DNA or RNA) inside a protein coat. Outside a host cell it does nothing: no metabolism, no nutrition, no growth, no response."
+        },
+        {
+          "type": "text",
+          "text": "A virus can only be copied inside a host cell, using that cell's ribosomes, enzymes and ATP. It is not made of cells. For these reasons, viruses are considered non-living."
+        },
+        {
+          "type": "text",
+          "text": "Some biologists argue the other way, because viruses have genes and evolve. A \"discuss\" answer gives both sides, then concludes."
+        },
+        {
+          "type": "example",
+          "id": "ex-viruses-nonliving",
+          "question": "A student says that a virus must be alive because it contains genes. Explain why most biologists consider viruses to be non-living. [3]",
+          "steps": [
+            "Give the processes of life a virus can't carry out itself.",
+            "Answer the student's point about genes."
+          ],
+          "answer": "Viruses are not made of cells and have no cytoplasm or ribosomes of their own. They carry out no metabolism outside a host cell, so they take in no nutrients and release no energy. They cannot reproduce independently: they can only be copied inside a host cell, using its enzymes and ribosomes. Having genes is not enough, because a living thing carries out all the processes of life itself.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "not cells, no cytoplasm or ribosomes; no metabolism outside host; only copied inside a host cell using its enzymes and ribosomes; genes alone not enough",
+            "requires": [
+              "not made of cells",
+              [
+                "no metabolism",
+                "carry out no metabolism"
+              ],
+              [
+                "cannot reproduce independently",
+                "only be copied inside a host cell"
+              ],
+              "ribosomes"
+            ],
+            "forbids": [
+              "antibiotics",
+              "viruses are alive"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-smallest-unit",
+          "prompt": "Which is the smallest unit that can carry out all the processes of life on its own?",
+          "hint": "It must be able to take in materials, make proteins and reproduce by itself.",
+          "options": [
+            {
+              "text": "a cell",
+              "correct": true
+            },
+            {
+              "text": "a mitochondrion",
+              "correct": false
+            },
+            {
+              "text": "a virus",
+              "correct": false
+            },
+            {
+              "text": "a DNA molecule",
+              "correct": false
+            }
+          ],
+          "explain": "Only a whole cell carries out every process of life itself. Organelles, DNA and viruses all depend on a cell.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a cell"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-virus-reason",
+          "prompt": "Which is a reason for considering viruses to be non-living?",
+          "hint": "Which option is something living things do that viruses can't?",
+          "options": [
+            {
+              "text": "They can be copied only inside a host cell, using its ribosomes and enzymes.",
+              "correct": true
+            },
+            {
+              "text": "They contain genetic material.",
+              "correct": false
+            },
+            {
+              "text": "They evolve over time.",
+              "correct": false
+            },
+            {
+              "text": "They cause disease.",
+              "correct": false
+            }
+          ],
+          "explain": "Living things reproduce using their own machinery. Genes and evolution are arguments for calling viruses living, and causing disease says nothing either way.",
+          "verify": {
+            "kind": "choice",
+            "truth": "They can be copied only inside a host cell, using its ribosomes and enzymes."
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-cells",
+      "heading": "From molecules to the first cells",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Today, every new cell comes from the division of an existing cell ([[cell-theory|cell theory]]). Cells are too complex to form from non-living chemicals now. So how did the first cells arise?"
+        },
+        {
+          "type": "text",
+          "text": "Four things had to emerge first. Catalysis: molecules that speed up reactions. Self-replication: molecules that can be copied, so information is inherited."
+        },
+        {
+          "type": "text",
+          "text": "Self-assembly: molecules that join into larger structures on their own. Compartmentalization: a membrane keeping the molecules together and apart from the surroundings."
+        },
+        {
+          "type": "text",
+          "text": "These ideas are hard to test. Scientific claims must be testable, but early Earth's exact conditions can't be recreated, and the first protocells left no fossils. So scientists test single steps: can this one happen under plausible conditions?"
+        },
+        {
+          "type": "text",
+          "text": "Compartments could have formed on their own from fatty acids. A fatty acid has a hydrophilic head and a long [[hydrophobic|hydrophobic]] tail, so it is [[amphipathic|amphipathic]]."
+        },
+        {
+          "type": "figure",
+          "id": "1-4-fatty-acid-vesicle",
+          "alt": "Three panels joined by arrows. Panel 1, one fatty acid: a circle labelled hydrophilic head with a single line below it labelled hydrophobic tail. Panel 2, in water, a bilayer: two rows of fatty acids, heads facing the water above and below, tails pointing inwards towards each other. Panel 3, a spherical vesicle: a ring of fatty acids with heads facing outwards and an inner ring with heads facing inwards, tails meeting in the middle of the wall, with the space inside labelled inside and the space around labelled water outside. A note reads: no enzymes or cells needed, the molecules arrange themselves, self-assembly.",
+          "caption": "The tails hide from water inside the bilayer. Closing into a sphere leaves no exposed edge."
+        },
+        {
+          "type": "text",
+          "text": "In water, at a high enough concentration, fatty acids coalesce spontaneously into a bilayer, with the tails inside and the heads facing water on both sides. The bilayer closes into a hollow sphere, a [[vesicle|vesicle]], because that leaves no tails exposed at an edge."
+        },
+        {
+          "type": "text",
+          "text": "No enzymes are needed: this is self-assembly. Molecules inside the vesicle stay together, at concentrations that can differ from outside. So the chemistry inside can differ from the surroundings."
+        },
+        {
+          "type": "example",
+          "id": "ex-vesicle-compartment",
+          "question": "Explain how fatty acids could have formed the first compartments, and why a compartment was needed. [4]",
+          "steps": [
+            "Start from the structure of a fatty acid.",
+            "Describe what happens in water.",
+            "End with why enclosing molecules matters."
+          ],
+          "answer": "Fatty acids are amphipathic, with a hydrophilic head and a hydrophobic tail. In water they spontaneously coalesce into a bilayer, with the tails facing inwards and the heads facing the water. The bilayer closes into a spherical vesicle that encloses a volume of water. Inside the vesicle, molecules stay together at concentrations that can differ from those outside, so the internal chemistry can differ from the surroundings.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "amphipathic: hydrophilic head, hydrophobic tail; spontaneously form bilayer in water; closes into spherical vesicle; inside concentrations and chemistry differ from outside",
+            "requires": [
+              "amphipathic",
+              "hydrophobic tail",
+              [
+                "spontaneously",
+                "spontaneous"
+              ],
+              "bilayer",
+              "vesicle",
+              [
+                "differ from the surroundings",
+                "differ from those outside"
+              ]
+            ],
+            "forbids": [
+              "phospholipid",
+              "need enzymes"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Inside a cell today, DNA stores genes and proteins act as enzymes. But copying DNA needs enzymes, and making enzymes needs genes. Which came first?"
+        },
+        {
+          "type": "text",
+          "text": "[[rna|RNA]] can do both jobs. Its base sequence stores information, and complementary base pairing lets one strand act as a template for a copy. Some RNA molecules also fold into shapes that catalyse reactions: these are ribozymes."
+        },
+        {
+          "type": "text",
+          "text": "So RNA may have acted as the genes and the catalysts of the first cells. Later, more stable DNA took over storing information, and proteins took over most catalysis."
+        },
+        {
+          "type": "text",
+          "text": "A trace of this remains in every [[ribosome|ribosome]]: RNA, not protein, catalyses [[peptide-bond|peptide bond]] formation. The RNA-first idea is still a hypothesis: it fits the evidence, but nobody can watch it happen."
+        },
+        {
+          "type": "example",
+          "id": "ex-rna-first",
+          "question": "Explain why RNA is thought to have been the first genetic material. [3]",
+          "steps": [
+            "Information and copying: what makes RNA a possible gene.",
+            "Catalysis: what makes RNA a possible enzyme.",
+            "Evidence still seen in cells today."
+          ],
+          "answer": "RNA stores information as a sequence of bases. It can be replicated, because complementary base pairing lets one strand act as a template. Some RNA molecules are ribozymes with catalytic activity, so RNA could have acted as both genes and enzymes in early cells. Ribozymes in ribosomes still catalyse peptide bond formation today.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "base sequence stores information; replicated by complementary base pairing; ribozymes catalytic, so both genes and enzymes; ribosomes still use ribozymes for peptide bonds",
+            "requires": [
+              [
+                "sequence of bases",
+                "base sequence"
+              ],
+              [
+                "replicated",
+                "copied"
+              ],
+              "ribozymes",
+              "catalytic",
+              "both genes and enzymes",
+              "ribosomes"
+            ],
+            "forbids": [
+              "double-stranded",
+              "proved"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-vesicle-requirement",
+          "prompt": "A fatty acid vesicle forms around a mixture of RNA molecules. Which requirement for the first cells does the vesicle itself supply?",
+          "hint": "What does a membrane do to the molecules inside it?",
+          "options": [
+            {
+              "text": "compartmentalization",
+              "correct": true
+            },
+            {
+              "text": "catalysis",
+              "correct": false
+            },
+            {
+              "text": "self-replication",
+              "correct": false
+            },
+            {
+              "text": "a universal genetic code",
+              "correct": false
+            }
+          ],
+          "explain": "The vesicle encloses the RNA, separating it from the surroundings. Any catalysis or copying would come from the RNA, not the membrane.",
+          "verify": {
+            "kind": "choice",
+            "truth": "compartmentalization"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-origin-testing",
+          "prompt": "Why is it hard to test hypotheses about how the first cells formed?",
+          "hint": "Think about the evidence scientists would need, and whether it survives.",
+          "options": [
+            {
+              "text": "Early-Earth conditions can't be recreated exactly, and the first cells left no fossils.",
+              "correct": true
+            },
+            {
+              "text": "Claims about the past are not scientific, so they are never tested.",
+              "correct": false
+            },
+            {
+              "text": "Cells still form from non-living chemicals today, so there is nothing to explain.",
+              "correct": false
+            }
+          ],
+          "explain": "The claims are scientific because parts of them can be tested, but the exact conditions are unknown and protocells did not fossilize. New cells today come only from existing cells.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Early-Earth conditions can't be recreated exactly, and the first cells left no fossils."
+          }
+        }
+      ]
+    },
+    {
+      "id": "luca",
+      "heading": "LUCA: one ancestor for all life",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "last universal common ancestor (LUCA)",
+          "statement": "The most recent organism from which all living things on Earth are descended. It was not the first cell: other cells lived before it and alongside it.",
+          "plain": "The great-great-…-grandparent shared by every living thing."
+        },
+        {
+          "type": "text",
+          "text": "Two kinds of evidence show that all life shares one [[common-ancestor|common ancestor]]:"
+        },
+        {
+          "type": "text",
+          "text": "1. The [[genetic-code|genetic code]] is universal. With only minor variations, every organism uses the same codons for the same amino acids. A code this arbitrary is very unlikely to have arisen the same way more than once."
+        },
+        {
+          "type": "text",
+          "text": "2. Some genes are shared by all organisms, such as genes for ribosomal RNA and ribosomal proteins. All cellular organisms also use DNA, ATP and ribosomes."
+        },
+        {
+          "type": "text",
+          "text": "Other early forms of life probably evolved too. They died out, most likely outcompeted by LUCA and its descendants, so nothing alive today descends from them."
+        },
+        {
+          "type": "text",
+          "text": "How do we date early life? Three approaches give estimates:"
+        },
+        {
+          "type": "text",
+          "text": "1. Fossils in dated rocks. Radiometric dating gives the age of rocks holding microfossils or stromatolites (layered rocks built by bacteria)."
+        },
+        {
+          "type": "text",
+          "text": "2. Chemical traces. Organisms that fix carbon take up carbon-12 slightly more readily than carbon-13, so ancient carbon rich in carbon-12 suggests life was present."
+        },
+        {
+          "type": "text",
+          "text": "3. Molecular clocks. Differences in a gene's base sequence build up at a roughly steady rate, so counting them estimates when two lineages split."
+        },
+        {
+          "type": "text",
+          "text": "The estimates are uncertain. The oldest likely signs of life are at least 3.7 billion years old, and LUCA may be over 4 billion years old. Life has been evolving for an immense time."
+        },
+        {
+          "type": "check",
+          "id": "check-molecular-clock",
+          "prompt": "A conserved gene from a bacterium and an archaeon differs at 236 of 680 aligned positions. Assume lineages diverge by 1% of positions every 0.12 billion years. Estimate, in billion years, how long ago they shared an ancestor, to 2 decimal places.",
+          "hint": "Find the percentage of positions that differ, then multiply by the time per 1%.",
+          "answer": {
+            "value": 4.16,
+            "tolerance": 0
+          },
+          "explain": "$\\frac{236}{680}\\times 100 = 34.7\\%$, and $34.7\\ldots \\times 0.12 = 4.16$ billion years. It assumes a constant rate, so it is only an estimate.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "236/680*100*0.12",
+            "dp": 2
+          }
+        },
+        {
+          "type": "text",
+          "text": "Where did LUCA live? Seafloor hydrothermal vents release hot water rich in minerals and hydrogen, giving energy and raw materials without sunlight."
+        },
+        {
+          "type": "text",
+          "text": "Fossil evidence: rocks that formed as precipitates around ancient seafloor vents in Quebec, Canada, hold tiny iron-rich tubes and filaments like those made by vent bacteria today. They are at least 3.7 billion years old."
+        },
+        {
+          "type": "text",
+          "text": "Genomic evidence: conserved sequences shared by bacteria and archaea show genes LUCA probably had. Many code for proteins suited to hot, oxygen-free places rich in hydrogen and iron–sulfur minerals, as at vents."
+        },
+        {
+          "type": "example",
+          "id": "ex-vent-evidence",
+          "question": "Outline the evidence that LUCA evolved near hydrothermal vents. [3]",
+          "steps": [
+            "One point on fossils, with their setting.",
+            "One or two points on genomes."
+          ],
+          "answer": "Fossilized microorganisms have been found in rocks that formed as precipitates around ancient seafloor hydrothermal vents. These are among the oldest evidence of life, at least 3.7 billion years old. Genomic analysis of bacteria and archaea finds conserved sequences that LUCA probably had. These genes code for proteins suited to hot, oxygen-free conditions rich in hydrogen, like those at vents.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "fossilized microorganisms in ancient vent precipitates, at least 3.7 billion years old; genomic analysis finds conserved sequences; genes suited to hot, oxygen-free, hydrogen-rich vent conditions",
+            "requires": [
+              [
+                "fossilized",
+                "fossils"
+              ],
+              "hydrothermal vents",
+              "conserved sequences",
+              [
+                "genomic",
+                "genomes"
+              ],
+              [
+                "oxygen-free",
+                "no oxygen"
+              ]
+            ],
+            "forbids": [
+              "LUCA has been found",
+              "found LUCA",
+              "dissolved oxygen"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-luca-evidence",
+          "prompt": "Which observation is evidence that all living organisms share one common ancestor?",
+          "hint": "Look for a feature that every organism shares and that need not have been that way.",
+          "options": [
+            {
+              "text": "Almost all organisms use the same codons for the same amino acids.",
+              "correct": true
+            },
+            {
+              "text": "Viruses and cells both contain genetic material.",
+              "correct": false
+            },
+            {
+              "text": "Unrelated animals often have similar body shapes.",
+              "correct": false
+            },
+            {
+              "text": "All cells have a nucleus.",
+              "correct": false
+            }
+          ],
+          "explain": "A shared, arbitrary code points to one origin. Viruses are not cells, similar shapes can evolve separately, and prokaryotes have no nucleus.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Almost all organisms use the same codons for the same amino acids."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-luca-not-first",
+          "prompt": "Which statement about LUCA is correct?",
+          "hint": "Is a common ancestor the same thing as the first living cell?",
+          "options": [
+            {
+              "text": "It lived alongside other early cells whose lineages died out.",
+              "correct": true
+            },
+            {
+              "text": "It was the first cell to form on Earth.",
+              "correct": false
+            },
+            {
+              "text": "It used a genetic code different from all organisms alive today.",
+              "correct": false
+            },
+            {
+              "text": "Living LUCA cells have been found at hydrothermal vents.",
+              "correct": false
+            }
+          ],
+          "explain": "LUCA is the most recent ancestor of all life today, not the first cell. Its code is the one all its descendants inherited, and it is known only by inference.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It lived alongside other early cells whose lineages died out."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-earth-day",
+          "prompt": "Imagine Earth's 4.54 billion years squeezed into one 24-hour day. Modern humans appeared about 300,000 years ago. For how many seconds at the end of the day have humans existed? Give your answer to 1 decimal place.",
+          "hint": "Find the fraction of Earth's history, then multiply by the seconds in a day: $24 \\times 60 \\times 60$.",
+          "answer": {
+            "value": 5.7,
+            "tolerance": 0
+          },
+          "explain": "$\\dfrac{300\\,000}{4\\,540\\,000\\,000} \\times 86\\,400 = 5.709\\ldots$, so about 5.7 seconds. Life has existed for most of the day.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "300000/(4.54*10**9)*24*60*60",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Early Earth: almost no free oxygen, so no ozone layer and more UV; high carbon dioxide and methane, so higher temperatures. Carbon compounds could form spontaneously, by reactions that don't build them up now.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Miller–Urey: water vapour, methane, ammonia and hydrogen, no oxygen, plus sparks, gave amino acids. Carbon compounds can form without life, but the gas mix was probably unrealistic and no polymers or cells formed.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A cell is the smallest unit that carries out all the processes of life itself. Viruses are considered non-living: not cells, no metabolism, copied only inside a host cell.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "The first cells needed catalysis, self-replication, self-assembly and compartmentalization. Fatty acids self-assemble into bilayer vesicles; RNA can be replicated and can catalyse reactions (ribozymes, still active in ribosomes).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "LUCA, the most recent ancestor of all life (not the first cell), is inferred from the universal genetic code and shared genes. Vent-precipitate fossils and conserved genes suited to hot, oxygen-free conditions suggest it lived near hydrothermal vents.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Fossils in dated rocks, carbon isotopes and molecular clocks date early life. Estimates are uncertain, but life has evolved for over 3.5 billion years.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that the Miller–Urey experiment produced life or cells. It produced simple carbon compounds such as amino acids, nothing living.",
+    "Putting oxygen in the early atmosphere or in the Miller–Urey apparatus. There was almost no free oxygen, which is why there was no ozone layer.",
+    "Calling LUCA the first cell. It is the most recent ancestor of all life today; other cells existed before and alongside it.",
+    "Writing that viruses are alive because they have genes. Give the reasons they are considered non-living: not cells, no metabolism, copied only inside a host cell.",
+    "Writing that the RNA world is proven. It is a hypothesis, supported by RNA storing information, being replicated and acting as a catalyst."
+  ],
+  "examTips": [
+    "\"Evaluate\" the Miller–Urey experiment: give strengths and limitations, then a judgement. Describing the apparatus alone earns few marks.",
+    "\"Discuss\" whether viruses are living: give both sides (genes and evolution versus no cells, no metabolism, host-only reproduction), then a conclusion.",
+    "In Paper 1A questions on early life, distrust options that overclaim: \"proved\", \"made cells\", \"LUCA has been found\". The evidence supports hypotheses; it does not prove them."
+  ],
+  "readingMinutes": 27
+}

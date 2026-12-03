@@ -1,0 +1,723 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "3.22",
+  "slug": "interactions-in-communities",
+  "title": "Interactions in communities",
+  "level": "SL",
+  "topic": 3,
+  "summary": "A [[community|community]] is every population in an area, and its species affect each other: they eat, compete with, help, exploit or infect one another. This lesson sorts those relationships, shows how to test for competition with a [[chi-squared-test|chi-squared test]], and explains how predators and resources control population sizes.",
+  "goals": [
+    {
+      "text": "Define a community and give one example each of herbivory, predation, [[interspecific-competition|interspecific competition]], parasitism, pathogenicity and [[mutualism|mutualism]].",
+      "bullets": [
+        "C4.1.10",
+        "C4.1.11"
+      ]
+    },
+    {
+      "text": "Outline the benefits to both partners in root nodules of legumes, mycorrhizae of orchids and zooxanthellae in hard corals.",
+      "bullets": [
+        "C4.1.12"
+      ]
+    },
+    {
+      "text": "Explain how an introduced species becomes invasive by outcompeting endemic species, and how allelopathy and [[antibiotic|antibiotic]] secretion deter competitors.",
+      "bullets": [
+        "C4.1.13",
+        "C4.1.18"
+      ]
+    },
+    {
+      "text": "Describe laboratory, field-observation and removal approaches to testing for interspecific competition, and say why a result indicates but does not prove it.",
+      "bullets": [
+        "C4.1.14"
+      ]
+    },
+    {
+      "text": "Apply a chi-squared test to presence and absence data for two species and state the conclusion in terms of the [[null-hypothesis|null hypothesis]].",
+      "bullets": [
+        "C4.1.15"
+      ]
+    },
+    {
+      "text": "Explain predator–prey cycles as density-dependent control, using a real case study, and distinguish top-down from bottom-up control.",
+      "bullets": [
+        "C4.1.16",
+        "C4.1.17"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.18",
+    "3.20",
+    "3.21"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "ecological community",
+    "types of ecological interaction",
+    "mutualism examples",
+    "invasive species competition",
+    "chi-squared test two species",
+    "predator prey cycle",
+    "top-down and bottom-up control",
+    "allelopathy"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-interspecific",
+      "prompt": "Ladybirds and lacewing larvae in one garden both feed on aphids. What kind of competition is this?",
+      "hint": "Are the competitors the same species or different species?",
+      "options": [
+        {
+          "text": "interspecific competition",
+          "correct": true
+        },
+        {
+          "text": "intraspecific competition",
+          "correct": false
+        },
+        {
+          "text": "predation",
+          "correct": false
+        }
+      ],
+      "explain": "Two different species using the same limited resource are in interspecific competition; intraspecific competition is within one species. Revise it in {{lesson:2.18}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "interspecific competition"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-density",
+      "prompt": "Which of these limits a population more strongly as the population gets denser?",
+      "hint": "Which factor depends on how crowded the population is?",
+      "options": [
+        {
+          "text": "the spread of an infectious disease",
+          "correct": true
+        },
+        {
+          "text": "a sudden frost",
+          "correct": false
+        },
+        {
+          "text": "a flood",
+          "correct": false
+        }
+      ],
+      "explain": "Disease spreads faster when individuals are crowded together, so it is density-dependent. Frost and floods kill a similar share whatever the density. Revise it in {{lesson:3.21}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the spread of an infectious disease"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "relationships",
+      "heading": "Communities and interspecific relationships",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Think of a pond: frogs, pondweed, water fleas, and the fungi and bacteria in the mud. Each species forms a population, and together they make up the [[community|community]]."
+        },
+        {
+          "type": "definition",
+          "term": "community",
+          "statement": "All the populations of the different species that live and interact in one area, including plants, animals, fungi and bacteria.",
+          "plain": "Every living thing in a place, of every species."
+        },
+        {
+          "type": "text",
+          "text": "A community is only the living part. Add the abiotic environment (water, soil, light, temperature) and you have an [[ecosystem|ecosystem]]."
+        },
+        {
+          "type": "text",
+          "text": "Species in a community interact in six main ways. Learn one example of each."
+        },
+        {
+          "type": "text",
+          "text": "1. Herbivory: an animal feeds on a plant. Rabbits graze grass."
+        },
+        {
+          "type": "text",
+          "text": "2. Predation: one animal kills and eats another. The Canada lynx hunts snowshoe hares."
+        },
+        {
+          "type": "text",
+          "text": "3. [[interspecific-competition|Interspecific competition]]: two species use the same limited resource. Grey and red squirrels compete for tree seeds and nuts."
+        },
+        {
+          "type": "text",
+          "text": "4. [[mutualism|Mutualism]]: both species benefit. Legumes such as peas and their root-nodule bacteria."
+        },
+        {
+          "type": "text",
+          "text": "5. Parasitism: a parasite lives on or in a host and feeds on it, harming it but usually not killing it quickly. A tapeworm in the human intestine absorbs digested food."
+        },
+        {
+          "type": "text",
+          "text": "6. Pathogenicity: a [[pathogen|pathogen]] infects a host and causes disease. Potato blight (Phytophthora infestans) rots potato leaves and tubers."
+        },
+        {
+          "type": "example",
+          "id": "ex-classify-relationships",
+          "question": "Identify the type of interspecific relationship in each case. (a) A koala eats eucalyptus leaves. (b) A tick feeds on the blood of a deer for several days. (c) A chytrid fungus infects the skin of frogs and causes a fatal disease. [3]",
+          "steps": [
+            "Ask who benefits and who is harmed.",
+            "Ask how: eating a plant, feeding on a living host, or causing disease."
+          ],
+          "answer": "(a) Herbivory: the koala is a primary consumer feeding on a plant. (b) Parasitism: the tick feeds on the living deer and harms it without killing it. (c) Pathogenicity: the fungus is a pathogen that causes disease in the frog.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "koala on eucalyptus is herbivory; tick on deer is parasitism; disease-causing fungus is pathogenicity",
+            "requires": [
+              "herbivory",
+              "parasitism",
+              "pathogenicity"
+            ],
+            "forbids": [
+              "predation",
+              "mutualism"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-community",
+          "prompt": "Which of these is a community?",
+          "hint": "A community has many species, and only living things.",
+          "options": [
+            {
+              "text": "all the organisms of every species in a lake",
+              "correct": true
+            },
+            {
+              "text": "all the perch in a lake",
+              "correct": false
+            },
+            {
+              "text": "all the organisms in a lake, plus its water and mud",
+              "correct": false
+            },
+            {
+              "text": "all the fish in a lake",
+              "correct": false
+            }
+          ],
+          "explain": "A community is every population in the area. The perch alone are one population. Adding the water and mud makes an ecosystem. The fish leave out the plants, fungi, bacteria and other animals.",
+          "verify": {
+            "kind": "choice",
+            "truth": "all the organisms of every species in a lake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mutualism",
+      "heading": "Mutualism: three examples",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "mutualism",
+          "statement": "An interspecific relationship in which both species benefit.",
+          "plain": "Two species that help each other."
+        },
+        {
+          "type": "text",
+          "text": "For each example, learn what each partner gives and gets."
+        },
+        {
+          "type": "text",
+          "text": "Root nodules in Fabaceae (the legume family): peas, beans and clover have root swellings called nodules, full of Rhizobium bacteria. The bacteria fix nitrogen from the soil air into ammonium, which the plant uses to make amino acids. The plant gives the bacteria sugars from photosynthesis and a protected place to live."
+        },
+        {
+          "type": "text",
+          "text": "Mycorrhizae in Orchidaceae (the orchid family): a mycorrhiza is a fungus living in and around plant roots. Orchid seeds have almost no food store, so a seedling depends on its fungus for sugars and minerals. The fungal hyphae spread through the soil, absorbing water and minerals such as phosphate for the plant. Once the orchid is green, it gives the fungus sugars from photosynthesis."
+        },
+        {
+          "type": "text",
+          "text": "Zooxanthellae in hard corals: zooxanthellae are photosynthetic algae living inside the cells of reef-building corals. They give the coral sugars and oxygen from photosynthesis. The coral gives them a protected place in shallow, sunlit water, plus carbon dioxide and nitrogen and phosphorus compounds from its metabolism."
+        },
+        {
+          "type": "example",
+          "id": "ex-coral-benefits",
+          "question": "Outline the benefits to each partner in the relationship between a hard coral and its zooxanthellae. [3]",
+          "steps": [
+            "Name the relationship and where the algae live.",
+            "Give what the coral gets.",
+            "Give what the algae get."
+          ],
+          "answer": "The relationship is mutualism: zooxanthellae are photosynthetic algae living inside the coral's cells. The algae pass sugars and oxygen from photosynthesis to the coral, which meets most of its energy needs. The coral protects the algae in shallow, sunlit water and supplies the carbon dioxide and nitrogen and phosphorus compounds they need.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "mutualism; algae give coral sugars and oxygen from photosynthesis; coral gives protection, carbon dioxide and nutrients",
+            "requires": [
+              "mutualism",
+              [
+                "sugars",
+                "glucose"
+              ],
+              "carbon dioxide",
+              [
+                "protects",
+                "protection",
+                "protected"
+              ]
+            ],
+            "forbids": [
+              "parasitism",
+              "coral photosynthesizes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-legume-benefits",
+          "prompt": "Which describes the benefits in the mutualism between a bean plant and the Rhizobium bacteria in its root nodules?",
+          "hint": "Which partner can fix nitrogen, and which can photosynthesize?",
+          "options": [
+            {
+              "text": "the plant gets fixed nitrogen; the bacteria get sugars",
+              "correct": true
+            },
+            {
+              "text": "the plant gets sugars; the bacteria get fixed nitrogen",
+              "correct": false
+            },
+            {
+              "text": "the plant gets water; the bacteria get nothing",
+              "correct": false
+            },
+            {
+              "text": "the plant gets phosphate; the bacteria get oxygen",
+              "correct": false
+            }
+          ],
+          "explain": "The bacteria fix nitrogen for the plant, and the plant supplies sugars made in photosynthesis.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the plant gets fixed nitrogen; the bacteria get sugars"
+          }
+        }
+      ]
+    },
+    {
+      "id": "competitors",
+      "heading": "Invasive species and chemical weapons",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An endemic species is native to an area. An introduced species has been brought in by humans. Most introduced species stay rare. One becomes an [[invasive-species|invasive species]] when it spreads and harms endemic species, often because it gets a shared resource better than they do, so they decline."
+        },
+        {
+          "type": "definition",
+          "term": "invasive species",
+          "statement": "An introduced species that spreads and harms endemic species, often by outcompeting them for resources.",
+          "plain": "A newcomer that takes over."
+        },
+        {
+          "type": "text",
+          "text": "Choose a local example if you can. A well-studied one is the grey squirrel (Sciurus carolinensis), brought to Britain from North America in the late 1800s. Grey squirrels digest acorns, which are rich in bitter tannins, far better than the endemic red squirrel (Sciurus vulgaris), so they get more energy from the same oak woods. (Greys also carry a virus that kills reds.)"
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-grey-squirrel",
+          "question": "Explain how the grey squirrel became an invasive species in Britain. [4]",
+          "steps": [
+            "Say it was introduced and which endemic species it competes with.",
+            "Name the resource and the grey squirrel's advantage in getting it.",
+            "Link the advantage to survival, breeding and spread."
+          ],
+          "answer": "The grey squirrel was introduced to Britain from North America. It competes with the endemic red squirrel for the same food, such as acorns and nuts. Grey squirrels digest acorns more efficiently, so they get more energy from the same woodland. More grey squirrels survive the winter and breed, so their population spreads while the red squirrel is outcompeted and declines.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "introduced; competes with endemic red squirrel for food; digests acorns better; survives and breeds more, spreads; reds outcompeted",
+            "requires": [
+              "introduced",
+              "endemic",
+              "digest acorns",
+              [
+                "spreads",
+                "spread"
+              ],
+              [
+                "outcompeted",
+                "outcompetes"
+              ]
+            ],
+            "forbids": [
+              "predation",
+              "grey squirrels eat red squirrels"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Some species compete with chemicals: they release a substance into their surroundings that deters potential competitors."
+        },
+        {
+          "type": "text",
+          "text": "Allelopathy is this in plants. The tree of heaven (Ailanthus altissima) releases ailanthone from its roots and fallen leaves. It stops other plants' seeds germinating and slows their growth, leaving more light, water and minerals for the tree."
+        },
+        {
+          "type": "text",
+          "text": "Secretion of [[antibiotic|antibiotics]] is this in microorganisms. The soil bacterium Streptomyces griseus secretes streptomycin, which kills or slows the growth of other bacteria competing for the same nutrients."
+        },
+        {
+          "type": "check",
+          "id": "check-chemical-competition",
+          "prompt": "Soil under a bush contains a substance from its roots that stops other plants' seeds germinating. What is this an example of?",
+          "hint": "A plant is releasing a chemical that deters competitors.",
+          "options": [
+            {
+              "text": "allelopathy",
+              "correct": true
+            },
+            {
+              "text": "mutualism",
+              "correct": false
+            },
+            {
+              "text": "pathogenicity",
+              "correct": false
+            },
+            {
+              "text": "herbivory",
+              "correct": false
+            }
+          ],
+          "explain": "A plant releasing a chemical that harms potential competitors is allelopathy.",
+          "verify": {
+            "kind": "choice",
+            "truth": "allelopathy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "testing",
+      "heading": "Testing for interspecific competition",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "If one species does better when another is absent, interspecific competition is indicated, but not proven: something else, such as a difference in soil or shade, might explain it. There are three approaches."
+        },
+        {
+          "type": "text",
+          "text": "1. Laboratory experiments. Two species of flour beetle (Tribolium) each thrive alone in jars of flour. Together, one always dies out; which one depends on temperature and humidity."
+        },
+        {
+          "type": "text",
+          "text": "2. Field observations by [[random-sampling|random sampling]]. Record whether each species is present in random [[quadrat|quadrats]], and test whether they occur together more or less often than chance predicts."
+        },
+        {
+          "type": "text",
+          "text": "3. Field manipulation by removing one species. On a Scottish rocky shore, the barnacle Chthamalus stellatus lived only on the upper shore. Where the larger barnacle Semibalanus balanoides was removed from the rocks below, Chthamalus survived there too. Its [[realized-niche|realized niche]] was smaller than its [[fundamental-niche|fundamental niche]] because of competition."
+        },
+        {
+          "type": "result",
+          "statement": "Hypotheses can be tested by experiments and by observations. An experiment changes one variable and controls the others; an observation records what happens naturally, without changing anything.",
+          "why": "Observations show patterns in real sites; only an experiment can control other variables."
+        },
+        {
+          "type": "text",
+          "text": "For field observations you use a [[chi-squared-test|chi-squared test]]. Start with the [[null-hypothesis|null hypothesis]]: there is no association between the two species, so any pattern is due to chance."
+        },
+        {
+          "type": "text",
+          "text": "Record the counts in a 2 × 2 contingency table: quadrats with both species, with only one, or with neither. Then work out the expected count in each cell if there were no association."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{expected count} = \\frac{\\text{row total} \\times \\text{column total}}{\\text{grand total}}",
+          "tag": "learn"
+        },
+        {
+          "type": "formula",
+          "tex": "\\chi^2 = \\sum \\frac{(O - E)^2}{E}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "$O$ is each observed count and $E$ its expected count. A 2 × 2 table has $(2 - 1)(2 - 1) = 1$ degree of freedom. At $p = 0.05$ the critical value is 3.84 (the question gives it)."
+        },
+        {
+          "type": "result",
+          "statement": "If $\\chi^2$ is greater than the critical value, reject the null hypothesis: the association is significant. If it is smaller, do not reject the null hypothesis.",
+          "why": "A large $\\chi^2$ means the observed counts are further from the expected ones than chance alone would usually produce."
+        },
+        {
+          "type": "text",
+          "text": "[[statistical-significance|Statistical significance]] at $p = 0.05$ means that, if the null hypothesis were true, a difference this large would arise by chance less than 5% of the time. A negative association (fewer quadrats with both than expected) may be evidence of competition. A positive one suggests the species share needs or help each other."
+        },
+        {
+          "type": "example",
+          "id": "ex-chi-squared-heath",
+          "question": "Eighty quadrats were placed at random on a heath, and the presence of heather (Calluna vulgaris) and bracken (Pteridium aquilinum) was recorded. $\\begin{array}{l|cc} & \\text{bracken present} & \\text{bracken absent} \\\\ \\hline \\text{heather present} & 8 & 32 \\\\ \\text{heather absent} & 26 & 14 \\end{array}$ Calculate $\\chi^2$ and state what it shows. The critical value at $p = 0.05$ with 1 degree of freedom is 3.84.",
+          "steps": [
+            "Null hypothesis: there is no association between the distributions of heather and bracken.",
+            "Totals: heather present 40, heather absent 40; bracken present 34, bracken absent 46; grand total 80.",
+            "Expected counts: both $\\frac{40 \\times 34}{80} = 17$; heather only $\\frac{40 \\times 46}{80} = 23$; bracken only 17; neither 23.",
+            "Each $\\frac{(O - E)^2}{E}$: $\\frac{(8 - 17)^2}{17} = 4.76$, $\\frac{(32 - 23)^2}{23} = 3.52$, $\\frac{(26 - 17)^2}{17} = 4.76$, $\\frac{(14 - 23)^2}{23} = 3.52$.",
+            "Add them: $\\chi^2 = 16.6$ (3 s.f.).",
+            "$16.6 > 3.84$, so reject the null hypothesis. The association is significant, and negative: the two plants occur together in 8 quadrats where 17 were expected."
+          ],
+          "answer": "$\\chi^2 \\approx 16.6$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "chi2indep([[8, 32], [26, 14]])",
+            "sf": 3
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-not-proven",
+          "question": "Explain why the negative association between heather and bracken indicates, but does not prove, that they compete. [3]",
+          "steps": [
+            "Say what the pattern is consistent with.",
+            "Give another explanation that an observation cannot rule out.",
+            "Say what would test the hypothesis more directly."
+          ],
+          "answer": "The negative association fits the hypothesis that one species excludes the other where they compete for a shared resource such as light. But a field observation does not control other variables: the two plants may simply need different conditions, such as different soil moisture or pH. A field experiment that removes one species from some plots and measures whether the other then grows better would test the hypothesis more directly.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "negative association consistent with competition; observation does not control other variables such as different abiotic needs; removal experiment tests it",
+            "requires": [
+              "negative association",
+              [
+                "does not control",
+                "not controlled"
+              ],
+              [
+                "different conditions",
+                "different abiotic"
+              ],
+              [
+                "removes one species",
+                "removal"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "proved"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-expected-count",
+          "prompt": "In 60 random quadrats on a shore, limpets were present in 24 and mussels in 35. If there is no association, how many quadrats would be expected to contain both?",
+          "hint": "Row total × column total ÷ grand total.",
+          "answer": {
+            "value": 14,
+            "tolerance": 0
+          },
+          "explain": "Expected $= \\frac{24 \\times 35}{60} = 14$ quadrats.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "24*35/60",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-chi-conclusion",
+          "prompt": "A chi-squared test on the presence of two moss species gives $\\chi^2 = 2.1$. The critical value at $p = 0.05$ is 3.84. What should you conclude?",
+          "hint": "Compare $\\chi^2$ with the critical value.",
+          "options": [
+            {
+              "text": "do not reject the null hypothesis: no significant association",
+              "correct": true
+            },
+            {
+              "text": "reject the null hypothesis: the two mosses compete",
+              "correct": false
+            },
+            {
+              "text": "the mosses are proved to be distributed independently",
+              "correct": false
+            },
+            {
+              "text": "reject the null hypothesis: a significant positive association",
+              "correct": false
+            }
+          ],
+          "explain": "$2.1 < 3.84$, so the difference from the expected counts could be due to chance. You do not reject the null hypothesis, but that does not prove the mosses are independent: it only means there is no significant evidence of an association.",
+          "verify": {
+            "kind": "choice",
+            "truth": "do not reject the null hypothesis: no significant association"
+          }
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "heading": "Predators, prey and population control",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Predation is a [[density-dependent-factor|density-dependent factor]]: when prey are dense, predators find them more easily and, after a lag, predator numbers rise, so a larger proportion of the prey is killed. A real case study is the Canada lynx (Lynx canadensis) and the snowshoe hare (Lepus americanus) in northern Canada. Fur-trapping records kept for over a century show both populations cycling about every ten years."
+        },
+        {
+          "type": "figure",
+          "id": "3-22-predator-prey-cycles",
+          "alt": "Graph of population size against time. The prey, snowshoe hare, rises and falls in regular cycles with large peaks. The predator, lynx, also cycles, with smaller peaks that come a little after each hare peak. Dotted lines from the first hare peak and the first lynx peak down to the time axis mark the lag between them.",
+          "caption": "The predator peaks after the prey, and the cycle repeats."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-lynx-hare",
+          "question": "Explain how predation by lynx acts as density-dependent control of the snowshoe hare population. [5]",
+          "steps": [
+            "Start with many hares: what happens to the proportion caught?",
+            "Follow the lynx: more food, more young, after a lag.",
+            "Follow the hares down, then the lynx down, then the hares back up.",
+            "Name the control."
+          ],
+          "answer": "When hares are dense, lynx find and catch them more easily, so a larger proportion of the hares is killed. With plenty of food more lynx survive and breed, so after a lag the lynx population rises. Predation then pushes the hare death rate above the birth rate, and the hare population falls. Lynx now run short of food, breed less and starve, so their population falls and the hares recover. Because the effect of predation increases with hare density, it is density-dependent control, and it keeps both populations cycling.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "dense prey: larger proportion caught; lynx rise after a lag; hare death rate exceeds birth rate; lynx starve and fall; hares recover; density-dependent",
+            "requires": [
+              "larger proportion",
+              "lag",
+              "death rate",
+              [
+                "starve",
+                "breed less"
+              ],
+              "density-dependent"
+            ],
+            "forbids": [
+              "density-independent",
+              "at the same time"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Populations in a community can be controlled from either end of the food chain."
+        },
+        {
+          "type": "text",
+          "text": "Top-down control: organisms at a higher trophic level limit the level below. Sea otters (Enhydra lutris) eat sea urchins, which graze kelp. Where otters were hunted out, urchins multiplied and stripped the kelp forests; where otters returned, the kelp recovered."
+        },
+        {
+          "type": "text",
+          "text": "Bottom-up control: the supply of resources at a lower level limits the levels above. In a lake short of phosphate, algae grow slowly, so there is little food for zooplankton and the fish that eat them. Adding phosphate can raise numbers at every level."
+        },
+        {
+          "type": "result",
+          "statement": "Both kinds of control are possible in any community, but one is usually dominant.",
+          "why": "Even the hare cycle has both: food shortage at high density helps start the crash, but predation drives it."
+        },
+        {
+          "type": "check",
+          "id": "check-top-down",
+          "prompt": "Wolves are removed from a valley. Deer numbers soar and young trees are eaten before they can grow. Which kind of control was the wolves' presence?",
+          "hint": "Were the deer limited by something above them or below them in the food chain?",
+          "options": [
+            {
+              "text": "top-down control",
+              "correct": true
+            },
+            {
+              "text": "bottom-up control",
+              "correct": false
+            },
+            {
+              "text": "density-independent control",
+              "correct": false
+            },
+            {
+              "text": "mutualism",
+              "correct": false
+            }
+          ],
+          "explain": "A predator at a higher trophic level was limiting the deer, and through them the trees: that is top-down control. Bottom-up control would be the trees' growth limiting the deer.",
+          "verify": {
+            "kind": "choice",
+            "truth": "top-down control"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "A community is all the populations living and interacting in an area. Interspecific relationships: mutualism, interspecific competition, herbivory, predation, parasitism and pathogenicity.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Mutualism benefits both species. Legume root nodules: bacteria give fixed nitrogen, plant gives sugars. Orchid mycorrhizae: fungus gives minerals and water (and sugars to seedlings), orchid gives sugars. Coral zooxanthellae: algae give sugars and oxygen, coral gives protection, carbon dioxide and nutrients.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "An introduced species becomes invasive when it spreads and harms endemic species, often by outcompeting them for resources. Allelopathy (plants) and antibiotic secretion (microbes) release chemicals that deter competitors.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Competition is indicated, not proven, if one species does better without the other. Test it by laboratory experiments, random-sampling field observations, or removing one species in the field.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\chi^2 = \\sum \\frac{(O - E)^2}{E}, \\quad E = \\frac{\\text{row total} \\times \\text{column total}}{\\text{grand total}}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Chi-squared for two species: 2 × 2 table, 1 degree of freedom. If $\\chi^2$ is greater than the critical value (given in the question: 3.84 at $p = 0.05$), reject the null hypothesis of no association.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Predation is density-dependent: predator numbers follow prey numbers after a lag (lynx and snowshoe hare). Top-down control comes from higher trophic levels (such as predators), bottom-up from resources at lower levels; one usually dominates.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling a community one species, or including the abiotic environment. One species is a population; living plus non-living is an ecosystem.",
+    "Calling the bacteria in legume root nodules parasites, or the relationship intraspecific. Both partners benefit and they are different species: interspecific mutualism.",
+    "Saying fungi or bacteria secrete antibiotics to help humans. They release them to deter competing microbes.",
+    "Using percentages instead of counts in a chi-squared test. $O$ and $E$ must be counts, such as numbers of quadrats.",
+    "Writing that a significant chi-squared result proves competition. It shows an association, which may have another cause.",
+    "Drawing or describing predator and prey peaks at the same time. Predator numbers rise and fall after a lag."
+  ],
+  "examTips": [
+    "\"Outline\" a mutualism: give one benefit for each partner and name the substance (fixed nitrogen, sugars, minerals, carbon dioxide).",
+    "\"Calculate\" $\\chi^2$: show the expected counts, then the sum. Conclude with \"reject\" or \"do not reject the null hypothesis\" and compare with the critical value.",
+    "In Paper 1A, decide the relationship type by asking who benefits and who is harmed: both benefit is mutualism; one lives on or in a living host and feeds on it is parasitism; disease is pathogenicity.",
+    "\"Explain\" a predator–prey graph in Paper 1B or Paper 2: describe the lag, then link prey density to predator food supply and breeding, and use the words \"density-dependent\"."
+  ],
+  "readingMinutes": 26
+}

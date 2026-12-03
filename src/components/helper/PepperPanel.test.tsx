@@ -27,7 +27,7 @@ vi.mock("@/lib/supabase/browser", () => ({
   }),
 }));
 
-import { forgetSiteChat } from "@/components/helper/site-chat-memory";
+import { forgetGuestChat, forgetSiteChat } from "@/components/helper/site-chat-memory";
 import { PepperPanel } from "@/components/helper/PepperPanel";
 
 function ndjson(events: unknown[]) {
@@ -68,15 +68,80 @@ describe("PepperPanel from the floating button (no question)", () => {
     auth.user = { id: "u1" };
     auth.listeners = [];
     forgetSiteChat();
+    forgetGuestChat();
     window.history.replaceState(null, "", "/");
     vi.stubGlobal("fetch", fetchMock);
   });
   afterEach(() => vi.unstubAllGlobals());
 
-  it("asks signed-out students to sign in", async () => {
+  it("lets signed-out visitors ask about the site, with no counter in the chat", async () => {
     auth.user = null;
+    fetchMock.mockResolvedValueOnce(ndjson([
+      { type: "text", text: "Every past paper is free." },
+      { type: "done", guest: { left: 4, limit: 15 } },
+    ]));
     render(panel());
+    await userEvent.click(await screen.findByRole("button", { name: "What's free?" }));
+    expect(await screen.findByText("Every past paper is free.")).toBeInTheDocument();
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body as string).messages).toEqual([{ role: "user", text: "What can I use for free?" }]);
+    expect(screen.queryByText(/free messages/)).not.toBeInTheDocument();
+    expect(track).toHaveBeenCalledWith("helper_send", expect.objectContaining({ guest: true }));
+  });
+
+  it("asks a guest who has used this week's messages to sign up, keeping the chat", async () => {
+    auth.user = null;
+    fetchMock
+      .mockResolvedValueOnce(ndjson([{ type: "text", text: "Plans start monthly." }, { type: "done", guest: { left: 0, limit: 15 } }]))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ error: "That's this week's 15 free messages.", guest: { left: 0, limit: 15 }, signIn: true }), { status: 429 }));
+    render(panel());
+    await userEvent.type(await screen.findByRole("textbox"), "how much?{Enter}");
+    expect(await screen.findByText("Plans start monthly.")).toBeInTheDocument();
+    await userEvent.type(screen.getByRole("textbox"), "and yearly?{Enter}");
+    expect(await screen.findByText(/Want to keep going\?/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Create free account" })).toBeInTheDocument();
+    expect(screen.getByText("Plans start monthly.")).toBeInTheDocument();
+    expect(screen.getByRole("textbox")).toBeDisabled();
+    expect(track).toHaveBeenCalledWith("helper_limit", expect.objectContaining({ guest: true }));
+  });
+
+  it("keeps a guest's chat open when Pepper is only busy, so they can retry", async () => {
+    auth.user = null;
+    fetchMock
+      .mockResolvedValueOnce(new Response(JSON.stringify({ error: "Lots of visitors are asking right now. Sign in to keep going.", signIn: true }), { status: 503 }))
+      .mockResolvedValueOnce(ndjson([{ type: "text", text: "Back now." }, { type: "done", guest: { left: 13, limit: 15 } }]));
+    render(panel());
+    await userEvent.type(await screen.findByRole("textbox"), "what's free?{Enter}");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Lots of visitors");
+    expect(screen.getByRole("textbox")).toBeEnabled();
+    expect(screen.getByRole("textbox")).toHaveValue("what's free?");
+    expect(screen.queryByText(/Want to keep going\?/)).not.toBeInTheDocument();
+    await userEvent.type(screen.getByRole("textbox"), "{Enter}");
+    expect(await screen.findByText("Back now.")).toBeInTheDocument();
+  });
+
+  it("falls back to the sign-in panel when guest messages are unavailable", async () => {
+    auth.user = null;
+    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ error: "Sign in to use the study helper.", signIn: true }), { status: 401 }));
+    render(panel());
+    await userEvent.type(await screen.findByRole("textbox"), "what's free?{Enter}");
     expect(await screen.findByRole("link", { name: "Create free account" })).toBeInTheDocument();
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+  });
+
+  it("keeps a guest's chat when the panel reopens, and drops it once someone signs in", async () => {
+    auth.user = null;
+    fetchMock.mockResolvedValueOnce(ndjson([{ type: "text", text: "Hello guest." }, { type: "done", guest: { left: 4, limit: 15 } }]));
+    const first = render(panel());
+    await userEvent.type(await screen.findByRole("textbox"), "hi{Enter}");
+    expect(await screen.findByText("Hello guest.")).toBeInTheDocument();
+    first.unmount();
+    const second = render(panel());
+    expect(await screen.findByText("Hello guest.")).toBeInTheDocument();
+    second.unmount();
+    auth.user = { id: "u1" };
+    render(panel());
+    expect(await screen.findByRole("button", { name: "Make a practice set" })).toBeInTheDocument();
+    expect(screen.queryByText("Hello guest.")).not.toBeInTheDocument();
   });
 
   it("fills the box from a starter without sending", async () => {
@@ -138,7 +203,7 @@ describe("PepperPanel from the floating button (no question)", () => {
   it("never opens a page it may not open", async () => {
     const watch = watchLinkClicks();
     fetchMock.mockResolvedValueOnce(ndjson([
-      { type: "navigate", kind: "page", path: "/account", label: "Account" },
+      { type: "navigate", kind: "page", path: "/admin", label: "Admin" },
       { type: "text", text: "Done." },
       { type: "done", cost: 10 },
     ]));
@@ -299,13 +364,13 @@ describe("PepperPanel from the floating button (no question)", () => {
     expect(track).toHaveBeenCalledWith("helper_limit", { surface: "site" });
   });
 
-  it("shows the week's credits from the account, then what each reply leaves", async () => {
-    creditsClient.load.mockResolvedValueOnce({ tier: "bank1", weekly: 700, planLeft: 700, packLeft: 0, resetsAt: "2026-11-30T12:00:00.000Z" });
-    fetchMock.mockResolvedValueOnce(ndjson([{ type: "text", text: "Sure." }, { type: "done", cost: 10, credits: { tier: "bank1", weekly: 700, planLeft: 690, packLeft: 1000, resetsAt: "2026-11-30T12:00:00.000Z" } }]));
+  it("keeps credits out of the chat while there are some left (they live on the account page)", async () => {
+    creditsClient.load.mockResolvedValueOnce({ tier: "bank1", weekly: 700, planLeft: 20, packLeft: 0, resetsAt: "2026-11-30T12:00:00.000Z" });
+    fetchMock.mockResolvedValueOnce(ndjson([{ type: "text", text: "Sure." }, { type: "done", cost: 10, credits: { tier: "bank1", weekly: 700, planLeft: 10, packLeft: 0, resetsAt: "2026-11-30T12:00:00.000Z" } }]));
     render(panel());
-    expect(await screen.findByText(/100% left · 700 credits · resets Mon/)).toBeInTheDocument();
-    await userEvent.type(screen.getByRole("textbox"), "vectors{Enter}");
-    expect(await screen.findByText(/98% left · 690 \+ 1,000 pack credits · resets Mon/)).toBeInTheDocument();
+    await userEvent.type(await screen.findByRole("textbox"), "vectors{Enter}");
+    expect(await screen.findByText("Sure.")).toBeInTheDocument();
+    expect(screen.queryByText(/credits/)).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Get more credits" })).not.toBeInTheDocument();
   });
 });

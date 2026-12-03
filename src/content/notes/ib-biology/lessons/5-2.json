@@ -1,0 +1,699 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "5.2",
+  "slug": "mathematics-and-statistics",
+  "title": "Mathematics and statistics",
+  "level": "SL",
+  "topic": 5,
+  "summary": "Data questions use a small toolkit: proportions and allele frequencies, [[magnification|magnification]] from a scale bar, rates and [[percentage-change|percentage change]], averages and spread, and four tools that turn data into conclusions. Two are indices (the [[simpson-reciprocal-index|Simpson reciprocal index]] for diversity, the [[lincoln-index|Lincoln index]] for population size); two are tests (the [[chi-squared-test|chi-squared test]] for counts, the [[t-test|t-test]] for two means).",
+  "goals": [
+    {
+      "text": "Work with fractions, percentages, ratios, densities, reciprocals and scientific notation, calculate allele frequencies, and estimate to check answers.",
+      "bullets": [
+        "T3.1"
+      ]
+    },
+    {
+      "text": "Calculate the magnification of a micrograph and the actual size of a structure from a scale bar.",
+      "bullets": [
+        "T3.3"
+      ]
+    },
+    {
+      "text": "Calculate rates of change from a table or graph, and percentage change and percentage difference.",
+      "bullets": [
+        "T3.4"
+      ]
+    },
+    {
+      "text": "Tell continuous from discrete variables, and direct or inverse proportionality from positive or negative [[correlation|correlation]].",
+      "bullets": [
+        "T3.5"
+      ]
+    },
+    {
+      "text": "Calculate the mean, median and mode, and use the range, interquartile range, [[standard-deviation|standard deviation]] and [[standard-error|standard error]].",
+      "bullets": [
+        "T3.2"
+      ]
+    },
+    {
+      "text": "Use the Simpson and Lincoln indices, and use chi-squared and t-tests to decide whether to reject a [[null-hypothesis|null hypothesis]].",
+      "bullets": [
+        "T3.6"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.5",
+    "3.20",
+    "3.22",
+    "4.11"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "biology maths skills",
+    "scale bar calculation",
+    "percentage change biology",
+    "standard error and standard deviation",
+    "Simpson reciprocal index calculation",
+    "t-test biology"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-magnification",
+      "prompt": "How do you calculate the magnification of an image?",
+      "hint": "Magnification says how many times bigger the image is than the real object.",
+      "options": [
+        {
+          "text": "image size divided by actual size",
+          "correct": true
+        },
+        {
+          "text": "actual size divided by image size",
+          "correct": false
+        },
+        {
+          "text": "image size multiplied by actual size",
+          "correct": false
+        }
+      ],
+      "explain": "Magnification is image size divided by actual size, with both in the same unit. Revise it in {{lesson:1.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "image size divided by actual size"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-sd",
+      "prompt": "Two sets of quadrat counts have the same mean, but set A has a much larger standard deviation. What does this show?",
+      "hint": "Standard deviation is about spread, not size.",
+      "options": [
+        {
+          "text": "the counts in set A vary more",
+          "correct": true
+        },
+        {
+          "text": "set A contains more organisms",
+          "correct": false
+        },
+        {
+          "text": "set A was counted less carefully",
+          "correct": false
+        }
+      ],
+      "explain": "A larger standard deviation means the counts are more spread out around the same mean. Revise it in {{lesson:3.20}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the counts in set A vary more"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "proportions",
+      "heading": "Proportions, frequencies and scale",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Estimate before you calculate: if you expect about 400 and the calculator shows 4000, look for a slip."
+        },
+        {
+          "type": "text",
+          "text": "$\\frac{3}{20} = 0.15 = 15\\%$ are three ways to write one proportion of a whole. A ratio compares parts, such as 3 : 1 in a genetic cross. A density is an amount per unit area or volume: 48 limpets on 4 m² is 12 per m²."
+        },
+        {
+          "type": "text",
+          "text": "Scientific notation handles very large and very small numbers: 0.000 002 m is $2 \\times 10^{-6}$ m, or 2 μm."
+        },
+        {
+          "type": "text",
+          "text": "An [[allele-frequency|allele frequency]] is also a proportion: the share of all copies of a gene in a population that are one particular allele. A diploid organism carries two copies of each gene that is not on a sex chromosome, so a population of 50 holds 100 copies of such a gene."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{allele frequency} = \\frac{\\text{copies of the allele}}{2 \\times \\text{number of diploid individuals}}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-allele-cattle",
+          "question": "In Shorthorn cattle, coat colour is controlled by two alleles, $C^R$ and $C^W$, and each genotype has its own coat colour. A herd has 150 red ($C^RC^R$), 120 roan ($C^RC^W$) and 30 white ($C^WC^W$) cattle. Calculate the frequency of the $C^W$ allele.",
+          "steps": [
+            "Total copies of the gene: $2 \\times (150 + 120 + 30) = 600$.",
+            "Copies of $C^W$: one in each roan animal, two in each white one: $120 + 2 \\times 30 = 180$.",
+            "Frequency: $180 \\div 600 = 0.3$.",
+            "Sense check: the frequency of $C^R$ is $1 - 0.3 = 0.7$. With two alleles, the frequencies add to 1."
+          ],
+          "answer": "$\\text{frequency of } C^W = 0.3$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(120 + 2*30)/(2*(150 + 120 + 30))"
+          }
+        },
+        {
+          "type": "text",
+          "text": "For sizes from a micrograph, use [[magnification|magnification]]. Measure the image in mm and convert both lengths to one unit (1 mm = 1000 μm). On a scale bar, its length on the page is the image size and its label is the actual size."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{magnification} = \\frac{\\text{image size}}{\\text{actual size}}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-scale-bar",
+          "question": "An electron micrograph of a chloroplast has a scale bar 30 mm long, labelled 2 μm. The chloroplast is 57 mm long on the micrograph. Calculate its actual length.",
+          "steps": [
+            "Scale bar in μm: 30 mm = 30 000 μm.",
+            "Magnification: $30\\,000 \\div 2 = 15\\,000$, written ×15 000 (or $1.5 \\times 10^4$).",
+            "Chloroplast image: 57 mm = 57 000 μm.",
+            "Actual length: $57\\,000 \\div 15\\,000 = 3.8$ μm.",
+            "Estimate: the chloroplast is just under twice the bar, about 4 μm."
+          ],
+          "answer": "$\\text{actual length} = 3.8\\,\\mu\\text{m}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "57*1000/(30*1000/2)",
+            "unit": "μm"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pollen-size",
+          "prompt": "A scale bar 20 mm long is labelled 50 μm. A pollen grain in the same image is 14 mm across. What is its actual diameter, in μm?",
+          "hint": "The grain is $\\frac{14}{20}$ of the bar's length.",
+          "answer": {
+            "value": 35,
+            "tolerance": 0
+          },
+          "explain": "The grain is $14 \\div 20 = 0.7$ of the bar, so it is $0.7 \\times 50 = 35$ μm across.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "14/20*50",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "change",
+      "heading": "Rates, change and relationships",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A rate is how fast something changes. On a graph against time it is the gradient (on a curve, the gradient of a tangent drawn at that point); from a table, use the difference between two readings."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{rate} = \\frac{\\text{change in quantity}}{\\text{time taken}}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "If you time how long each trial takes to reach the same end point, such as a colour change, the relative rate is $\\frac{1}{\\text{time}}$, in $\\text{s}^{-1}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-rate-catalase",
+          "question": "Liver catalase is added to hydrogen peroxide and the oxygen released is collected. $\\begin{array}{l|cccc} \\text{time / s} & 0 & 30 & 60 & 90 \\\\ \\hline \\text{oxygen / cm}^3 & 0 & 18 & 30 & 36 \\end{array}$ Calculate the mean rate of oxygen release between 30 s and 90 s.",
+          "steps": [
+            "Change in volume: $36 - 18 = 18$ cm³.",
+            "Time taken: $90 - 30 = 60$ s.",
+            "Rate: $18 \\div 60 = 0.30$ cm³ s⁻¹."
+          ],
+          "answer": "$\\text{rate} = \\pu{0.30 cm3 s-1}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(36 - 18)/(90 - 30)",
+            "unit": "cm3 s-1"
+          }
+        },
+        {
+          "type": "text",
+          "text": "[[percentage-change|Percentage change]] compares a final value with the starting value. Percentage difference compares two groups measured side by side: divide the difference by the reference value, usually the control."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{percentage change} = \\frac{\\text{final} - \\text{initial}}{\\text{initial}} \\times 100",
+          "tag": "learn"
+        },
+        {
+          "type": "check",
+          "id": "check-hedgehog-change",
+          "prompt": "A survey counted 640 hedgehogs in a county in 2015 and 488 in 2025. Calculate the percentage change, in %, to 3 significant figures.",
+          "hint": "Divide the change by the 2015 count. A fall gives a negative answer.",
+          "answer": {
+            "value": -23.8,
+            "tolerance": 0
+          },
+          "explain": "$\\frac{488 - 640}{640} \\times 100 = -23.75$, so $-23.8\\%$ to 3 s.f. The minus sign shows a decrease.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(488 - 640)/640*100",
+            "dp": 1,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-percent-difference",
+          "prompt": "Bean plants given a fertilizer reach a mean height of 42.0 cm. Untreated control plants reach 35.0 cm. Calculate the percentage difference of the treated plants from the control, in %.",
+          "hint": "Divide the difference by the control value.",
+          "answer": {
+            "value": 20,
+            "tolerance": 0
+          },
+          "explain": "$\\frac{42.0 - 35.0}{35.0} \\times 100 = 20\\%$: the treated plants are 20% taller than the control.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(42.0 - 35.0)/35.0*100",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reciprocal-rate",
+          "prompt": "In an amylase experiment, the starch has all been digested after 125 s. Calculate the rate as $\\frac{1}{\\text{time}}$, in $\\text{s}^{-1}$.",
+          "hint": "Divide 1 by the time in seconds.",
+          "answer": {
+            "value": 0.008,
+            "tolerance": 0
+          },
+          "explain": "Rate $= 1 \\div 125 = 0.008$ s⁻¹, or $8 \\times 10^{-3}$ s⁻¹.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1/125",
+            "dp": 3
+          }
+        },
+        {
+          "type": "text",
+          "text": "A continuous variable can take any value in a range, such as mass, length or temperature. A discrete variable takes separate values, usually counts, such as the number of seeds in a pod."
+        },
+        {
+          "type": "text",
+          "text": "Two variables are directly proportional when doubling one doubles the other: the graph is a straight line through the origin. They are inversely proportional when doubling one halves the other."
+        },
+        {
+          "type": "text",
+          "text": "In a positive [[correlation|correlation]] both variables tend to rise together; in a negative one, one tends to fall as the other rises. The points scatter about a trend instead of lying on an exact line."
+        },
+        {
+          "type": "result",
+          "statement": "A correlation does not show that one variable causes the other.",
+          "why": "Both may depend on a third factor, or the link may be chance; only a controlled experiment tests cause."
+        },
+        {
+          "type": "check",
+          "id": "check-discrete",
+          "prompt": "Which of these is a discrete variable?",
+          "hint": "Can the value be 2.5, or only whole numbers?",
+          "options": [
+            {
+              "text": "the number of eggs in a nest",
+              "correct": true
+            },
+            {
+              "text": "the mass of a newborn lamb",
+              "correct": false
+            },
+            {
+              "text": "the length of a leaf",
+              "correct": false
+            },
+            {
+              "text": "the temperature of a pond",
+              "correct": false
+            }
+          ],
+          "explain": "Eggs are counted in whole numbers, so the number is discrete. Mass, length and temperature can take any value in a range, so they are continuous.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the number of eggs in a nest"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-inverse",
+          "prompt": "Each time the enzyme concentration is doubled, the time taken for a colour change halves. How are the time taken and the enzyme concentration related?",
+          "hint": "What happens to one when the other doubles?",
+          "options": [
+            {
+              "text": "inversely proportional",
+              "correct": true
+            },
+            {
+              "text": "directly proportional",
+              "correct": false
+            },
+            {
+              "text": "positively correlated",
+              "correct": false
+            }
+          ],
+          "explain": "Doubling one halves the other, so they are inversely proportional. The rate, $\\frac{1}{\\text{time}}$, is then directly proportional to the enzyme concentration.",
+          "verify": {
+            "kind": "choice",
+            "truth": "inversely proportional"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spread",
+      "heading": "Averages and spread",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The mean is the total divided by the number of values, the median the middle value in order, and the mode the most common value. An extreme value drags the mean but not the median."
+        },
+        {
+          "type": "text",
+          "text": "The range is largest minus smallest. The interquartile range (IQR), $Q_3 - Q_1$, is the spread of the middle half: $Q_1$ and $Q_3$ are the medians of the lower and upper halves (leave out the median itself when the number of values is odd)."
+        },
+        {
+          "type": "text",
+          "text": "The [[standard-deviation|standard deviation]] (SD) measures how spread out the values are around the mean; your calculator gives it. The [[standard-error|standard error]] (SE) measures how precisely the sample mean estimates the true mean."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{SE} = \\frac{\\text{SD}}{\\sqrt{n}}",
+          "tag": "learn"
+        },
+        {
+          "type": "result",
+          "statement": "SD describes the spread of the data; SE describes the uncertainty in the mean. Measuring more values makes the SE smaller, but not the SD on average.",
+          "why": "SE divides by $\\sqrt{n}$, which grows with the sample size, while the natural variation between individuals stays the same."
+        },
+        {
+          "type": "example",
+          "id": "ex-se-seedlings",
+          "question": "The heights of eight seedlings, in mm, are 31, 28, 35, 30, 33, 29, 34 and 32. Calculate the standard error of the mean height.",
+          "steps": [
+            "Mean: $252 \\div 8 = 31.5$ mm.",
+            "Sample SD from the calculator: 2.449 mm.",
+            "SE: $2.449 \\div \\sqrt{8} = 2.449 \\div 2.828 = 0.866$ mm.",
+            "To 2 s.f.: 0.87 mm, so the mean is $31.5 \\pm 0.87$ mm (± 1 SE)."
+          ],
+          "answer": "$\\text{SE} \\approx 0.87\\text{ mm}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "sdsample([31, 28, 35, 30, 33, 29, 34, 32])/sqrt(8)",
+            "sf": 2,
+            "unit": "mm"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-iqr-aphids",
+          "prompt": "The numbers of aphids on 11 rose leaves, in order, are 0, 2, 3, 3, 4, 4, 5, 5, 6, 7, 41. Calculate the interquartile range.",
+          "hint": "The median is the 6th value. $Q_1$ is the median of the five values below it, $Q_3$ of the five above.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "$Q_1 = 3$ and $Q_3 = 6$, so IQR $= 6 - 3 = 3$ aphids. The one leaf with 41 aphids pulls the mean (7.3) and range (41) up, but not the median or IQR.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "quartile3([0, 2, 3, 3, 4, 4, 5, 5, 6, 7, 41]) - quartile1([0, 2, 3, 3, 4, 4, 5, 5, 6, 7, 41])",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-se-sample-size",
+          "prompt": "A student measures 10 leaves from a tree, then 40 more from the same tree. What is most likely to happen?",
+          "hint": "Which measure divides by $\\sqrt{n}$?",
+          "options": [
+            {
+              "text": "the standard error of the mean gets smaller",
+              "correct": true
+            },
+            {
+              "text": "the standard deviation gets much smaller",
+              "correct": false
+            },
+            {
+              "text": "the mean leaf length rises",
+              "correct": false
+            }
+          ],
+          "explain": "More values make the mean more precise, so the SE falls. The leaves vary as much as before, so the SD stays about the same, and there is no reason for the mean to rise.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the standard error of the mean gets smaller"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tests",
+      "heading": "Indices and statistical tests",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "Simpson reciprocal index",
+          "statement": "A measure of the diversity of a sample, calculated from the number of individuals of each species.",
+          "plain": "It goes up with more species, and with more even numbers of each."
+        },
+        {
+          "type": "formula",
+          "tex": "D = \\frac{N(N - 1)}{\\sum n(n - 1)}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "In the [[simpson-reciprocal-index|Simpson reciprocal index]], $N$ is the total number of organisms and $n$ the number of each species. $D$ is 1 when every organism belongs to one species. It rises with [[species-richness|species richness]] and with evenness. Compare $D$ between sites sampled in the same way; one value alone tells you little."
+        },
+        {
+          "type": "example",
+          "id": "ex-simpson-stream",
+          "question": "A kick sample from a stream holds 12 mayfly nymphs, 8 caddisfly larvae, 15 freshwater shrimps and 5 water snails. Calculate the Simpson reciprocal index.",
+          "steps": [
+            "$N = 12 + 8 + 15 + 5 = 40$, so $N(N - 1) = 40 \\times 39 = 1560$.",
+            "$\\sum n(n - 1) = 12 \\times 11 + 8 \\times 7 + 15 \\times 14 + 5 \\times 4 = 132 + 56 + 210 + 20 = 418$.",
+            "$D = 1560 \\div 418 = 3.73$ (3 s.f.)."
+          ],
+          "answer": "$D \\approx 3.73$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "40*39/(12*11 + 8*7 + 15*14 + 5*4)",
+            "sf": 3
+          }
+        },
+        {
+          "type": "text",
+          "text": "The [[lincoln-index|Lincoln index]] ({{lesson:3.20}}) estimates the size of a population that moves: $M \\times \\frac{N}{R}$, with $M$ marked first, $N$ caught second and $R$ of those marked. It assumes the marks stay on and do no harm, marked animals mix back in, and no animals arrive, leave, are born or die between the samples. This $N$ is not Simpson's $N$."
+        },
+        {
+          "type": "check",
+          "id": "check-lincoln-boatmen",
+          "prompt": "In a pond, 40 water boatmen are caught, marked and released. The next day 45 are caught, and 9 of them are marked. Estimate the population.",
+          "hint": "$M \\times \\frac{N}{R}$, with $R$ the marked animals in the second catch.",
+          "answer": {
+            "value": 200,
+            "tolerance": 0
+          },
+          "explain": "Population $= 40 \\times \\frac{45}{9} = 200$ water boatmen.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "40*45/9",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "A [[chi-squared-test|chi-squared test]] compares observed counts ($O$) with the counts expected ($E$) under the [[null-hypothesis|null hypothesis]]: $\\chi^2 = \\sum \\frac{(O - E)^2}{E}$. Its use for two species in quadrats is in {{lesson:3.22}}. When counts in $k$ categories are compared with counts expected from a fixed ratio, there are $k - 1$ degrees of freedom; for a table of two species in quadrats, use (rows − 1) × (columns − 1)."
+        },
+        {
+          "type": "check",
+          "id": "check-chi-maggots",
+          "prompt": "In a choice chamber, 40 blowfly larvae move to a dark side or a light side: 31 end up in the dark and 9 in the light. With no preference, 20 are expected on each side. Calculate $\\chi^2$.",
+          "hint": "Work out $\\frac{(O - E)^2}{E}$ for each side, then add.",
+          "answer": {
+            "value": 12.1,
+            "tolerance": 0
+          },
+          "explain": "$\\frac{(31 - 20)^2}{20} + \\frac{(9 - 20)^2}{20} = 6.05 + 6.05 = 12.1$. With 1 degree of freedom the critical value at $p = 0.05$ is 3.84, so reject the null hypothesis of no preference: the larvae show a significant preference for the dark.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "chi2gof([31, 9], [20, 20])",
+            "dp": 1
+          }
+        },
+        {
+          "type": "definition",
+          "term": "t-test",
+          "statement": "A statistical test of whether the means of two samples differ by more than chance alone would explain.",
+          "plain": "Is the gap between two averages real, or could it be luck?"
+        },
+        {
+          "type": "text",
+          "text": "Use a [[t-test|t-test]] for a continuous variable measured in two independent groups. The version IB questions use is the independent two-sample t-test with pooled variance, two-tailed: the null hypothesis is that there is no difference between the two means. Your calculator or spreadsheet gives $t$: the further apart the means and the smaller the spread, the larger $t$. Degrees of freedom $= n_1 + n_2 - 2$, where $n_1$ and $n_2$ are the two sample sizes."
+        },
+        {
+          "type": "result",
+          "statement": "If $t$ (ignoring any minus sign) is greater than the critical value at $p = 0.05$, reject the null hypothesis: the difference between the means is significant. If it is smaller, do not reject the null hypothesis: the difference could be due to chance.",
+          "why": "A large $t$ means a difference this big would rarely arise by chance if the two populations had the same mean."
+        },
+        {
+          "type": "example",
+          "id": "ex-ttest-ivy",
+          "question": "Ivy leaves were picked at random from a sunny wall and a shaded wall. Leaf lengths in cm: sun 4.2, 3.8, 4.5, 4.0, 3.6, 4.1; shade 5.1, 4.6, 5.4, 4.9, 4.4, 5.0. Calculate $t$ and state what it shows. Critical values at $p = 0.05$: $\\begin{array}{l|ccc} \\text{degrees of freedom} & 9 & 10 & 11 \\\\ \\hline \\text{critical } t & 2.26 & 2.23 & 2.20 \\end{array}$",
+          "steps": [
+            "Null hypothesis: there is no difference between the mean leaf lengths in sun and shade.",
+            "Means: sun 4.03 cm, shade 4.90 cm. Calculator two-sample t-test: $t = 4.46$ (3 s.f.).",
+            "Degrees of freedom: $6 + 6 - 2 = 10$, so the critical value is 2.23.",
+            "$4.46 > 2.23$, so reject the null hypothesis: the shade leaves are significantly longer. This supports a link with shading but does not prove the cause."
+          ],
+          "answer": "$t \\approx 4.46$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "ttest2([5.1, 4.6, 5.4, 4.9, 4.4, 5.0], [4.2, 3.8, 4.5, 4.0, 3.6, 4.1])",
+            "sf": 3
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-ttest-pulse",
+          "question": "A student compares the resting pulse rates of 8 students who play sport with 8 who do not. A t-test gives $t = 1.32$; with 14 degrees of freedom the critical value at $p = 0.05$ is 2.14. Explain what the student should conclude. [3]",
+          "steps": [
+            "Compare $t$ with the critical value.",
+            "Say what happens to the null hypothesis.",
+            "Say what that means for the difference between the means."
+          ],
+          "answer": "The calculated value of t, 1.32, is smaller than the critical value of 2.14 at p = 0.05. So the null hypothesis, that there is no difference between the mean pulse rates, is not rejected. The difference between the two means is not significant and could be due to chance, so these data do not show that playing sport affects resting pulse rate.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "t smaller than critical value; null hypothesis not rejected; difference not significant, could be chance",
+            "requires": [
+              [
+                "smaller than the critical value",
+                "less than the critical value"
+              ],
+              [
+                "not rejected",
+                "do not reject"
+              ],
+              "not significant",
+              [
+                "due to chance",
+                "by chance"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "proved",
+              "is rejected"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-test",
+          "prompt": "A student wants to know whether the mean mass of garden snails differs between two gardens. Which should she use?",
+          "hint": "She is comparing two means.",
+          "options": [
+            {
+              "text": "a t-test",
+              "correct": true
+            },
+            {
+              "text": "a chi-squared test",
+              "correct": false
+            },
+            {
+              "text": "the Simpson reciprocal index",
+              "correct": false
+            },
+            {
+              "text": "the Lincoln index",
+              "correct": false
+            }
+          ],
+          "explain": "A t-test compares two means. Chi-squared compares counts with expected counts, the Simpson index measures diversity, and the Lincoln index estimates population size.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a t-test"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Allele frequency = copies of the allele ÷ all copies of the gene (two per diploid individual for a gene not on a sex chromosome). Density is an amount per unit area or volume. A rate is change ÷ time; when you time each trial to the same end point, relative rate = 1/time.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{magnification} = \\frac{\\text{image size}}{\\text{actual size}}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{percentage change} = \\frac{\\text{final} - \\text{initial}}{\\text{initial}} \\times 100",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Continuous variables take any value in a range; discrete variables take separate values, usually counts. Directly proportional: doubling one doubles the other. Inversely proportional: doubling one halves the other. A correlation is a trend, not proof of cause.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "The median and IQR resist outliers; the mean and range do not. SD describes the spread of the data; SE $= \\frac{\\text{SD}}{\\sqrt{n}}$ describes how precisely the mean is known.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "D = \\frac{N(N - 1)}{\\sum n(n - 1)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A t-test compares the means of two independent samples (degrees of freedom $= n_1 + n_2 - 2$); a chi-squared test compares observed with expected counts (degrees of freedom: categories − 1, or (rows − 1) × (columns − 1) for a table). If the statistic (for $t$, ignoring its sign) is greater than the critical value for its degrees of freedom at $p = 0.05$, reject the null hypothesis. Significant does not mean proved.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Dividing lengths in different units with a scale bar. Convert the bar and the image to the same unit (1 mm = 1000 μm) first.",
+    "Giving magnification a unit. It is a ratio: write ×15 000.",
+    "Dividing a percentage change by the final value. Divide by the initial value, and keep the minus sign for a decrease.",
+    "Counting individuals instead of alleles. Each diploid individual has two copies of a gene not on a sex chromosome, and a heterozygote has one copy of each allele.",
+    "Writing \"accept the null hypothesis\" or \"the test proves\". Write \"do not reject the null hypothesis\", and remember that significant does not mean proved."
+  ],
+  "examTips": [
+    "\"Calculate\": show the working with the numbers in, then give the answer to the precision of the data, with its unit (none for magnification, ratios and indices).",
+    "In Paper 1B data questions, estimate before you calculate a scale-bar answer: compare the structure's length with the bar's.",
+    "\"Deduce\" from a test result: compare the statistic with the critical value, say whether you reject the null hypothesis, then say what that means for the biology.",
+    "\"Identify\" a relationship: name it briefly (positive or negative correlation, or direct or inverse proportion). \"Describe\" needs more: the trend in the variables' own words."
+  ],
+  "readingMinutes": 25
+}

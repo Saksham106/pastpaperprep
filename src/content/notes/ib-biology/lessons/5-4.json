@@ -1,0 +1,704 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "5.4",
+  "slug": "designing-collecting-and-evaluating-investigations",
+  "title": "Designing, collecting and evaluating investigations",
+  "level": "SL",
+  "topic": 5,
+  "summary": "Every investigation runs the same loop: ask a focused question, design a method that changes one thing and measures another, collect and process data, then judge what it shows and how far to trust it. Data questions and your internal assessment test each step.",
+  "goals": [
+    {
+      "text": "Write a focused research question, a testable [[hypothesis|hypothesis]] and a prediction explained with biology.",
+      "bullets": [
+        "I1.1"
+      ]
+    },
+    {
+      "text": "Identify and justify the independent, dependent and [[controlled-variable|controlled variables]], and justify the range and number of measurements.",
+      "bullets": [
+        "I1.2"
+      ]
+    },
+    {
+      "text": "Plan a valid method with a pilot, a control run, calibrated instruments, constant conditions and random samples.",
+      "bullets": [
+        "I1.2"
+      ]
+    },
+    {
+      "text": "Record and process data, decide whether to keep or remove an [[outlier|outlier]], and assess [[accuracy|accuracy]], [[precision|precision]], [[reliability|reliability]] and [[validity|validity]].",
+      "bullets": [
+        "I2.1"
+      ]
+    },
+    {
+      "text": "Draw a justified conclusion, evaluate the hypothesis and the method, and suggest realistic improvements and extensions.",
+      "bullets": [
+        "I3.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.20",
+    "4.18",
+    "5.1",
+    "5.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "independent dependent controlled variables",
+    "how to write a hypothesis",
+    "control experiment purpose",
+    "accuracy precision reliability validity",
+    "evaluate an investigation improvements",
+    "IB biology internal assessment design"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-random-sample",
+      "prompt": "Why should sample positions in a field study be chosen at random?",
+      "hint": "Think about what happens when the investigator picks the spots.",
+      "options": [
+        {
+          "text": "so the sample is not biased and represents the whole area",
+          "correct": true
+        },
+        {
+          "text": "so there is no sampling error at all",
+          "correct": false
+        },
+        {
+          "text": "so fewer samples are needed",
+          "correct": false
+        }
+      ],
+      "explain": "Random positions give every part of the area an equal chance of selection, so the investigator can't bias the sample. Some sampling error remains. Revise it in {{lesson:3.20}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "so the sample is not biased and represents the whole area"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-precise-not-accurate",
+      "prompt": "A digital thermometer reads 21.4, 21.5, 21.4 and 21.5 °C in water that is really at 19.0 °C. How would you describe these readings?",
+      "hint": "Are the readings close to each other? Are they close to the true value?",
+      "options": [
+        {
+          "text": "precise but not accurate",
+          "correct": true
+        },
+        {
+          "text": "accurate but not precise",
+          "correct": false
+        },
+        {
+          "text": "both accurate and precise",
+          "correct": false
+        }
+      ],
+      "explain": "The readings agree closely (precise) but sit about 2.5 °C above the true value (not accurate). Revise it in {{lesson:5.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "precise but not accurate"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "questions-variables",
+      "heading": "Research questions, hypotheses and variables",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "\"Does temperature affect water fleas?\" is too vague to test. A focused research question names what you change, what you measure and the organism: \"What is the effect of water temperature (10–25 °C) on the heart rate of water fleas (Daphnia magna)?\""
+        },
+        {
+          "type": "definition",
+          "term": "hypothesis",
+          "statement": "A provisional explanation that can be tested by experiment or observation and leads to predictions.",
+          "plain": "Your best explained guess about why something happens, in a form you can test."
+        },
+        {
+          "type": "text",
+          "text": "A prediction is the measurable result you expect if the hypothesis is right. Explain it with biology you know."
+        },
+        {
+          "type": "text",
+          "text": "A hypothesis must be testable: some result could show it to be wrong. Results can support or refute it, never prove it, so hypotheses are tested again and again."
+        },
+        {
+          "type": "example",
+          "id": "ex-daphnia-hypothesis",
+          "question": "A student plans to investigate the effect of water temperature on the heart rate of water fleas (Daphnia magna). State a hypothesis and a prediction, and explain the prediction. [3]",
+          "steps": [
+            "Hypothesis: give a cause and a reason that can be tested.",
+            "Prediction: say what will be measured and which way it will change.",
+            "Explain with biology: link temperature to the rate of reactions in the cells."
+          ],
+          "answer": "Hypothesis: higher water temperature raises the body temperature of water fleas, which cannot regulate it, so the heart beats faster. Prediction: mean heartbeats per minute will increase as water temperature increases from 10 °C to 25 °C. This is because molecules gain kinetic energy at higher temperature, so enzyme-catalysed reactions in the heart muscle, including cell respiration, go faster.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "testable hypothesis linking temperature to heart rate; measurable directional prediction; explained by kinetic energy and faster enzyme-catalysed reactions",
+            "requires": [
+              [
+                "Hypothesis",
+                "hypothesis"
+              ],
+              [
+                "heartbeats per minute",
+                "heart rate"
+              ],
+              "increase",
+              "kinetic energy",
+              [
+                "enzyme-catalysed",
+                "enzymes"
+              ]
+            ],
+            "forbids": [
+              "prove",
+              "kill"
+            ]
+          }
+        },
+        {
+          "type": "definition",
+          "term": "independent variable",
+          "statement": "The variable the investigator deliberately changes between trials.",
+          "plain": "What you change."
+        },
+        {
+          "type": "definition",
+          "term": "dependent variable",
+          "statement": "The variable that is measured to see how it responds to changes in the independent variable.",
+          "plain": "What you measure."
+        },
+        {
+          "type": "definition",
+          "term": "controlled variable",
+          "statement": "A variable that could affect the dependent variable and is therefore kept the same in every trial.",
+          "plain": "What you keep the same, so it can't spoil the result."
+        },
+        {
+          "type": "text",
+          "text": "Name each variable precisely: \"number of heartbeats per minute\", not \"the heart\". To justify a controlled variable, say how it would change the dependent variable if it varied."
+        },
+        {
+          "type": "example",
+          "id": "ex-radish-variables",
+          "question": "A student soaks batches of radish seeds in sodium chloride solutions of different concentrations and records how many of each batch have germinated after four days. Identify the independent and dependent variables, and state and justify two controlled variables. [4]",
+          "steps": [
+            "Independent variable: the factor the student sets for each batch.",
+            "Dependent variable: what is counted, made comparable between batches.",
+            "Controlled variable 1, with how it would affect germination.",
+            "Controlled variable 2, with how it would affect germination."
+          ],
+          "answer": "The independent variable is the concentration of sodium chloride solution. The dependent variable is the percentage of seeds in each batch that germinate within four days. Temperature must be kept the same, because it changes the rate of the enzyme-catalysed reactions in germination. Seeds should come from one batch of the same variety, because varieties and seed ages germinate at different rates.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "IV salt concentration; DV percentage germinated; temperature controlled because it affects enzyme activity; seed batch or variety controlled because germination rates differ",
+            "requires": [
+              "concentration of sodium chloride",
+              "percentage of seeds",
+              "Temperature",
+              [
+                "enzyme-catalysed",
+                "enzymes"
+              ],
+              [
+                "variety",
+                "batch"
+              ]
+            ],
+            "forbids": [
+              "fair test",
+              "amount of seeds"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-identify-dv",
+          "prompt": "Students time how long slices of apple take to turn brown after dipping them in lemon juice diluted to different concentrations. What is the dependent variable?",
+          "hint": "The dependent variable is the one you measure.",
+          "options": [
+            {
+              "text": "time taken for the slices to turn brown",
+              "correct": true
+            },
+            {
+              "text": "concentration of the lemon juice",
+              "correct": false
+            },
+            {
+              "text": "size of the apple slices",
+              "correct": false
+            },
+            {
+              "text": "the apple slices",
+              "correct": false
+            }
+          ],
+          "explain": "The time to browning is measured, so it is the dependent variable. Juice concentration is the independent variable, slice size should be controlled, and \"the apple slices\" is not a variable.",
+          "verify": {
+            "kind": "choice",
+            "truth": "time taken for the slices to turn brown"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-testable-hypothesis",
+          "prompt": "Which of these is a testable scientific hypothesis?",
+          "hint": "Could any result from an experiment show it to be wrong?",
+          "options": [
+            {
+              "text": "woodlice move towards damp areas because they lose water quickly in dry air",
+              "correct": true
+            },
+            {
+              "text": "woodlice are the most interesting animals under logs",
+              "correct": false
+            },
+            {
+              "text": "woodlice prefer some places to others for reasons of their own",
+              "correct": false
+            }
+          ],
+          "explain": "Only the first gives a cause that an experiment, such as a choice chamber with damp and dry sides, could support or refute. The others are opinion or untestable.",
+          "verify": {
+            "kind": "choice",
+            "truth": "woodlice move towards damp areas because they lose water quickly in dry air"
+          }
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "heading": "Designing a valid method",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "validity",
+          "statement": "The extent to which a method measures what it is intended to measure, so that the conclusions drawn from it are justified.",
+          "plain": "Does the method really answer the question you asked?"
+        },
+        {
+          "type": "text",
+          "text": "In an experiment, a method is valid only if the independent variable is the one thing that differs between trials. These choices protect it:"
+        },
+        {
+          "type": "text",
+          "text": "1. Range: usually five or more values of the independent variable, spread widely enough to show the trend and any peak, such as an enzyme's optimum."
+        },
+        {
+          "type": "text",
+          "text": "2. Repeats: at least three trials per value, more if results vary a lot, so a mean can be calculated and odd results spotted."
+        },
+        {
+          "type": "text",
+          "text": "3. Pilot: a quick trial run to check the method works and to choose the range, timings and quantities."
+        },
+        {
+          "type": "text",
+          "text": "4. Calibration: check each instrument against a known standard, such as a pH probe in a buffer of known pH."
+        },
+        {
+          "type": "text",
+          "text": "5. Constant conditions: hold controlled variables steady, for example temperature with a thermostatic water bath."
+        },
+        {
+          "type": "text",
+          "text": "6. [[random-sampling|Random sampling]]: let chance pick the organisms, leaves or field sites, so your choices can't bias the results."
+        },
+        {
+          "type": "definition",
+          "term": "control experiment",
+          "statement": "A set-up identical to the experiment except that the factor being tested is absent (or set at a known standard), run to show that any effect is caused by that factor.",
+          "plain": "The same set-up without the thing you are testing, to show it really caused the result."
+        },
+        {
+          "type": "example",
+          "id": "ex-yeast-control",
+          "question": "Students collect the gas released by yeast in glucose solution at 35 °C in a gas syringe. Describe a suitable control experiment and outline its purpose. [2]",
+          "steps": [
+            "Change only the thing being tested: here, living yeast.",
+            "Say what the control rules out, not just \"for comparison\"."
+          ],
+          "answer": "An identical tube with the same volume of glucose solution at 35 °C, but with boiled and cooled yeast, whose enzymes are denatured. If no gas collects in it, the gas in the experiment must come from respiration by living yeast, not from another cause such as warming air expanding.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "identical set-up with boiled yeast (enzymes denatured); shows the gas comes only from respiration by living yeast, ruling out other causes",
+            "requires": [
+              "boiled",
+              "denatured",
+              "respiration",
+              [
+                "not from another cause",
+                "rules out"
+              ]
+            ],
+            "forbids": [
+              "killed enzymes",
+              "for comparison"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-best-control",
+          "prompt": "Students test whether a fungicide spray slows the growth of mould on slices of bread. Which is the best control?",
+          "hint": "The control should differ only in the factor being tested.",
+          "options": [
+            {
+              "text": "bread sprayed with the same volume of water instead",
+              "correct": true
+            },
+            {
+              "text": "bread sprayed with twice as much fungicide",
+              "correct": false
+            },
+            {
+              "text": "bread kept in a refrigerator with no spray",
+              "correct": false
+            },
+            {
+              "text": "a second slice sprayed with the fungicide",
+              "correct": false
+            }
+          ],
+          "explain": "Spraying water keeps everything else the same, including wetting the bread, so any difference is due to the fungicide. The refrigerator also changes temperature; the other two are not controls.",
+          "verify": {
+            "kind": "choice",
+            "truth": "bread sprayed with the same volume of water instead"
+          }
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "heading": "Recording and processing data",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Record [[quantitative-data|quantitative data]] in a table: the independent variable first, units and [[uncertainty|uncertainty]] in the column headings, and every value in a column to the same number of decimal places."
+        },
+        {
+          "type": "text",
+          "text": "Note relevant [[qualitative-data|qualitative data]] too, such as a wilted seedling; it often explains odd results."
+        },
+        {
+          "type": "text",
+          "text": "Process raw data into means, rates or percentage changes, then plot them: a line graph or scatter graph for a continuous independent variable, a bar chart for categories."
+        },
+        {
+          "type": "text",
+          "text": "An [[outlier|outlier]] is a value far from the rest. Among a few repeats, judge it by eye: the odd value widens the interquartile range, so the $1.5 \\times \\text{IQR}$ rule ({{lesson:4.18}}) can miss it. Removing one needs a reason."
+        },
+        {
+          "type": "result",
+          "statement": "Remove an outlier only when you can name a cause, such as a leak, and say why. With no known cause, keep it and discuss it.",
+          "why": "It may be real biological variation; deleting inconvenient data makes the conclusion invalid."
+        },
+        {
+          "type": "example",
+          "id": "ex-catalase-outlier",
+          "question": "A student collects oxygen released from hydrogen peroxide by a yeast suspension in 60 s, five times. The volumes are 18.4, 17.9, 18.8, 9.6 and 18.1 cm³. Their notes say the bung was loose in the fourth trial. Calculate the mean volume of oxygen, justifying how you treat the fourth result.",
+          "steps": [
+            "Spot the outlier: 9.6 cm³ is about half of the others.",
+            "Justify: a loose bung lets oxygen escape, a known cause, so leave it out.",
+            "Add the other four: $18.4 + 17.9 + 18.8 + 18.1 = 73.2$ cm³.",
+            "Divide by four, not five: $73.2 \\div 4 = 18.3$ cm³. Same decimal places as the data."
+          ],
+          "answer": "$\\text{mean} = 18.3\\text{ cm}^{3}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "avg([18.4, 17.9, 18.8, 18.1])",
+            "unit": "cm^3"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Four words judge data quality. [[precision|Precision]] ({{lesson:5.1}}) is how close repeated readings are to each other."
+        },
+        {
+          "type": "definition",
+          "term": "accuracy",
+          "statement": "How close a measured value is to the true value.",
+          "plain": "Did you hit the real value?"
+        },
+        {
+          "type": "definition",
+          "term": "reliability",
+          "statement": "The consistency of results when the measurement or the whole investigation is repeated.",
+          "plain": "Do you get the same answer again?"
+        },
+        {
+          "type": "text",
+          "text": "Repeats and means improve reliability, not accuracy: an instrument that reads 2 °C high does so every time. Validity asks whether the method measured the right thing with other variables controlled."
+        },
+        {
+          "type": "check",
+          "id": "check-probe-accuracy",
+          "prompt": "In a water bath at a true 37.0 °C, a probe reads 38.9, 39.0, 38.9, 39.1 and 39.0 °C. What would improve these readings most?",
+          "hint": "The readings agree closely. What is wrong with them, and do repeats fix it?",
+          "options": [
+            {
+              "text": "calibrate the probe against a reference thermometer",
+              "correct": true
+            },
+            {
+              "text": "take ten readings instead of five and find the mean",
+              "correct": false
+            },
+            {
+              "text": "use a probe that reads to more decimal places",
+              "correct": false
+            }
+          ],
+          "explain": "The readings are precise but about 2 °C too high: a systematic error. More repeats or decimal places keep the same offset; calibration removes it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "calibrate the probe against a reference thermometer"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-keep-outlier",
+          "prompt": "Five seedlings grown in the same conditions reach heights of 42, 45, 39, 44 and 13 mm. The student's notes record nothing unusual. What should the student do with the 13 mm value?",
+          "hint": "Is there a known cause that would justify removing it?",
+          "options": [
+            {
+              "text": "keep it and discuss it, as no error is known",
+              "correct": true
+            },
+            {
+              "text": "remove it because it is far from the others",
+              "correct": false
+            },
+            {
+              "text": "replace it with the mean of the other four",
+              "correct": false
+            },
+            {
+              "text": "remove it because it does not fit the hypothesis",
+              "correct": false
+            }
+          ],
+          "explain": "With no recorded error, the short seedling may be real variation, so it stays in and is discussed. Removing or replacing data without a known cause is not justified.",
+          "verify": {
+            "kind": "choice",
+            "truth": "keep it and discuss it, as no error is known"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluating",
+      "heading": "Concluding and evaluating",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A conclusion answers the research question from the processed data: state the trend with values, say whether it supports or refutes the hypothesis, explain it with biology, and compare it with published findings."
+        },
+        {
+          "type": "text",
+          "text": "Then judge how far to trust the data. Overlapping error bars suggest a difference may be due to chance; a statistical test decides ({{lesson:5.3}}). A conclusion holds only for the range, organism and conditions tested."
+        },
+        {
+          "type": "example",
+          "id": "ex-daphnia-evaluate",
+          "question": "Four water fleas were tested at each temperature. Mean heart rate (± standard deviation) in beats per minute: 10 °C, 152 ± 9; 15 °C, 198 ± 11; 20 °C, 241 ± 30; 25 °C, 247 ± 28. The student concludes that heart rate rises with temperature at every temperature tested. Evaluate this conclusion. [4]",
+          "steps": [
+            "Where the data support it: 10 to 20 °C.",
+            "Where they don't: compare the 20 and 25 °C means with their standard deviations.",
+            "Name what would decide it, and the design's limits."
+          ],
+          "answer": "The data support the conclusion from 10 °C to 20 °C: mean heart rate rises by 89 beats per minute, far more than the standard deviations. From 20 °C to 25 °C the means differ by only 6 while the standard deviations are about 30, so the data overlap and the rise may be due to chance; a t-test is needed to decide. With only four animals per temperature the sample is small, and the conclusion holds only within 10–25 °C.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "supported 10-20 °C (rise of 89 with small SDs); 20-25 °C difference of 6 within SDs of about 30, so overlap/may be chance; t-test needed; small sample of four; only valid within range tested",
+            "requires": [
+              "support",
+              "89",
+              "overlap",
+              [
+                "t-test",
+                "statistical test"
+              ],
+              [
+                "only four",
+                "Only four"
+              ],
+              "10–25 °C"
+            ],
+            "forbids": [
+              "proves",
+              "proved"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Random errors scatter readings unpredictably, such as judging a colour change by eye; repeats and means reduce their effect. Systematic errors shift every reading the same way, such as an uncalibrated probe; only calibration or a better method removes them."
+        },
+        {
+          "type": "text",
+          "text": "An improvement names a realistic, specific change and the weakness it fixes; \"use better equipment\" earns nothing. An extension asks a new, related question, such as testing another species."
+        },
+        {
+          "type": "example",
+          "id": "ex-amylase-improve",
+          "question": "To find the effect of temperature on amylase, a student mixes amylase and starch solutions at room temperature, places the tube in a water bath, and records the time until a drop of the mixture no longer turns iodine blue-black. Each temperature is tested once. Suggest three improvements, giving a reason for each. [3]",
+          "steps": [
+            "The solutions start at room temperature, so the reaction begins at the wrong temperature.",
+            "Judging colour by eye is subjective.",
+            "One trial per temperature can't show reliability."
+          ],
+          "answer": "Pre-incubate the amylase and starch solutions separately in the water bath before mixing, so the reaction runs at the intended temperature from the start. Measure the colour with a colorimeter, so the end point is judged objectively. Repeat each temperature at least three times and calculate a mean, so the results are more reliable and outliers can be spotted.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "pre-incubate solutions at the bath temperature before mixing; use a colorimeter to judge the end point objectively; at least three repeats and a mean for reliability",
+            "requires": [
+              "Pre-incubate",
+              "intended temperature",
+              "colorimeter",
+              "objectively",
+              [
+                "Repeat",
+                "repeats"
+              ],
+              "mean",
+              "reliable"
+            ],
+            "forbids": [
+              "better equipment",
+              "more careful"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-systematic-error",
+          "prompt": "Which of these causes a systematic error?",
+          "hint": "A systematic error shifts every reading in the same direction.",
+          "options": [
+            {
+              "text": "a stopwatch that is always started 2 s late",
+              "correct": true
+            },
+            {
+              "text": "judging by eye when a solution has changed colour",
+              "correct": false
+            },
+            {
+              "text": "natural variation in heart rate between animals",
+              "correct": false
+            }
+          ],
+          "explain": "Starting late makes every time 2 s too short, always the same way: systematic. Judging colour by eye and differences between animals scatter readings both ways.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a stopwatch that is always started 2 s late"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-realistic-improvement",
+          "prompt": "Students count stomata on leaves taken from the lowest branches of one hedge plant. Which is the best improvement?",
+          "hint": "A good improvement is specific and fixes a named weakness.",
+          "options": [
+            {
+              "text": "sample leaves chosen at random from several plants",
+              "correct": true
+            },
+            {
+              "text": "use a better microscope",
+              "correct": false
+            },
+            {
+              "text": "count the stomata more carefully",
+              "correct": false
+            },
+            {
+              "text": "use leaves from the lowest branches of the same plant again",
+              "correct": false
+            }
+          ],
+          "explain": "Leaves from one plant and one height may not represent the species; random samples from several plants fix that. \"Better\" and \"more carefully\" name no specific change.",
+          "verify": {
+            "kind": "choice",
+            "truth": "sample leaves chosen at random from several plants"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "A research question names the variables and the organism. A hypothesis is a testable explanation; a prediction is the measurable result it leads to, explained with biology. Data support or refute a hypothesis, never prove it.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Independent variable: changed. Dependent variable: measured. Controlled variables: kept the same; justify each by how it would affect the dependent variable.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A well-designed experiment: a pilot, usually five or more values of the independent variable, at least three repeats, calibrated instruments and constant conditions, plus a control run and random samples where they apply.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Accuracy: closeness to the true value. Precision: closeness of repeated readings. Reliability: consistency when repeated (improved by repeats and means). Validity: the method measures what it claims.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Remove an outlier only with a known cause, and say why; otherwise keep it and discuss it.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Random errors scatter readings and are reduced by repeats; systematic errors shift every reading one way and need calibration or a better method. An improvement names a specific change and the weakness it fixes.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Justifying a controlled variable with \"fair test\" alone. Say how it would change the dependent variable.",
+    "Naming the dependent variable vaguely (\"the amount of seeds\"). Name what is measured: \"percentage of seeds germinated\".",
+    "Giving a control's purpose as \"for comparison\" alone. Say that it shows the tested factor caused the result.",
+    "Saying repeats make results more accurate. They improve reliability; a systematic error stays in every repeat.",
+    "Removing an outlier because it looks wrong or doesn't fit the hypothesis. Remove it only with a known cause."
+  ],
+  "examTips": [
+    "\"Identify\" a variable: name exactly what is changed or measured. \"Justify\" a controlled variable: add how it would affect the dependent variable.",
+    "In Paper 1B, \"suggest\" how to make results more reliable needs both parts: repeat the measurements and calculate a mean.",
+    "\"Suggest\" an improvement: one specific change with the weakness it fixes, one point per mark.",
+    "\"Evaluate\" a conclusion: say where the data support it, where they don't (overlapping error bars, small sample, limited range), and what would settle it."
+  ],
+  "readingMinutes": 25
+}

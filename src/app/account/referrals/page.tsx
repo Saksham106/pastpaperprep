@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getCustomerReferralSummary } from "@/lib/customer-referrals";
 import { ReferralOverview } from "./ReferralOverview";
+import { AccountPageHeader } from "@/components/AccountPageHeader";
 
 export const metadata = { title: "Referrals" };
 
@@ -14,9 +15,7 @@ export default async function ReferralsPage() {
   if (!summary) {
     return (
       <section className="account-section-page">
-        <p className="eyebrow">Account</p>
-        <h1>Referrals</h1>
-        <p>Customer referrals are not available for this account. Partner referrals have separate terms.</p>
+        <AccountPageHeader title="Referrals" lede="Customer referrals are not available for this account. Partner referrals have separate terms." />
       </section>
     );
   }

@@ -1,0 +1,785 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "4.16",
+  "slug": "genotype-phenotype-and-monohybrid-crosses",
+  "title": "Genotype, phenotype and monohybrid crosses",
+  "level": "SL",
+  "topic": 4,
+  "summary": "You inherit one copy of each [[gene|gene]] from each parent, so your [[diploid|diploid]] body cells hold two [[allele|alleles]] of every autosomal gene: your [[genotype|genotype]]. Your [[phenotype|phenotype]], what you are actually like, depends on which alleles are dominant or recessive and on your environment. A [[punnett-grid|Punnett grid]] predicts the likely offspring of a cross.",
+  "goals": [
+    {
+      "text": "Explain how two [[haploid|haploid]] [[gamete|gametes]] form a [[diploid|diploid]] zygote with two copies of each autosomal gene.",
+      "bullets": [
+        "D3.2.1"
+      ]
+    },
+    {
+      "text": "Tell a gene from an allele, and describe a genotype as [[homozygous|homozygous]] or [[heterozygous|heterozygous]].",
+      "bullets": [
+        "D3.2.3"
+      ]
+    },
+    {
+      "text": "Suggest human traits set by genotype, by environment or by both, and explain [[phenotypic-plasticity|phenotypic plasticity]].",
+      "bullets": [
+        "D3.2.4",
+        "D3.2.6"
+      ]
+    },
+    {
+      "text": "Explain why homozygous dominant and heterozygous organisms look alike, with PKU as a recessive disease.",
+      "bullets": [
+        "D3.2.5",
+        "D3.2.7"
+      ]
+    },
+    {
+      "text": "Describe how to cross flowering plants, and predict F1 and F2 offspring with Punnett grids.",
+      "bullets": [
+        "D3.2.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.5",
+    "1.9",
+    "4.3",
+    "4.7",
+    "4.8",
+    "4.13",
+    "4.14"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "monohybrid cross",
+    "Punnett square",
+    "genotype and phenotype",
+    "dominant and recessive alleles",
+    "homozygous and heterozygous",
+    "phenylketonuria PKU"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-cat-gamete",
+      "prompt": "A body cell of a domestic cat contains 38 [[chromosome|chromosomes]]. How many chromosomes does one of its sperm cells contain?",
+      "hint": "Sperm are made by [[meiosis|meiosis]]. What does meiosis do to the chromosome number?",
+      "answer": {
+        "value": 19,
+        "tolerance": 0
+      },
+      "explain": "Meiosis halves the chromosome number, so a haploid sperm has $38 \\div 2 = 19$ chromosomes, one from each pair. Revise it in {{lesson:4.8}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "38/2",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-pollination",
+      "prompt": "What is [[pollination|pollination]]?",
+      "hint": "It happens before any gametes fuse.",
+      "options": [
+        {
+          "text": "transfer of pollen from an anther to a stigma",
+          "correct": true
+        },
+        {
+          "text": "fusion of a male gamete with a female gamete",
+          "correct": false
+        },
+        {
+          "text": "transfer of pollen from a stigma to an anther",
+          "correct": false
+        },
+        {
+          "text": "growth of a seed into a new plant",
+          "correct": false
+        }
+      ],
+      "explain": "Pollination moves pollen from an anther to a stigma. Fusion of gametes, [[fertilization|fertilization]], comes later. Revise it in {{lesson:4.14}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "transfer of pollen from an anther to a stigma"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "alleles",
+      "heading": "Gametes, genes and alleles",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Gametes are haploid: meiosis gives them one set of chromosomes. At fertilization two haploid gametes, one from each parent, fuse to form a diploid zygote with two sets."
+        },
+        {
+          "type": "text",
+          "text": "This is how inheritance works in every eukaryote with a sexual life cycle, from oak trees to humans."
+        },
+        {
+          "type": "text",
+          "text": "Body cells grow from the zygote by mitosis, so they keep the pairs of [[homologous-chromosomes|homologous chromosomes]]. Both chromosomes of a pair carry the same genes in the same order. So in a diploid cell, every autosomal gene is present twice."
+        },
+        {
+          "type": "text",
+          "text": "Autosomal means carried on an autosome: any chromosome except the sex chromosomes (X and Y in humans). A human male (XY) has only one copy of genes on the X, as {{lesson:4.17}} shows."
+        },
+        {
+          "type": "definition",
+          "term": "locus",
+          "statement": "The position on a chromosome where a particular gene is found. The plural is loci.",
+          "plain": "A gene's address on its chromosome."
+        },
+        {
+          "type": "definition",
+          "term": "allele",
+          "statement": "One of the different forms of a gene. The alleles of a gene occupy the same locus and differ slightly in base sequence.",
+          "plain": "The gene is the instruction, such as fruit colour; alleles are its versions, such as red and yellow."
+        },
+        {
+          "type": "figure",
+          "id": "4-16-homologous-pair",
+          "alt": "A pair of homologous chromosomes drawn side by side, one inherited from the mother and one from the father. Two loci are marked as bands at the same height on both chromosomes. At the upper locus both chromosomes carry allele capital A, so the genotype is AA, homozygous. At the lower locus one chromosome carries allele capital R and the other carries allele small r, so the genotype is Rr, heterozygous.",
+          "caption": "Each chromosome of the pair carries one allele at a given locus."
+        },
+        {
+          "type": "definition",
+          "term": "genotype",
+          "statement": "The alleles that an organism carries for one or more genes, inherited from its parents.",
+          "plain": "The genetic make-up, written as letters such as $Rr$."
+        },
+        {
+          "type": "definition",
+          "term": "homozygous",
+          "statement": "Having two identical alleles of a gene, such as $RR$ or $rr$.",
+          "plain": "Both copies are the same version."
+        },
+        {
+          "type": "definition",
+          "term": "heterozygous",
+          "statement": "Having two different alleles of a gene, such as $Rr$.",
+          "plain": "The two copies are different versions."
+        },
+        {
+          "type": "text",
+          "text": "Write the alleles of a gene as a capital and a lower-case letter, such as $R$ and $r$. A gamete is haploid, so it carries one."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-two-copies",
+          "question": "Outline why a human skin cell carries two alleles of each autosomal gene, but an egg cell carries only one. [4]",
+          "steps": [
+            "Start with how the egg was made.",
+            "Say what fertilization forms.",
+            "Link the zygote to the skin cell."
+          ],
+          "answer": "An egg cell is a haploid gamete made by meiosis, so it has one chromosome from each homologous pair and one allele of each gene. At fertilization a haploid sperm and a haploid egg fuse to form a diploid zygote. The zygote has two copies of each autosomal gene, one from each parent, on a pair of homologous chromosomes. Skin cells are produced from the zygote by mitosis, so they keep both copies.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "egg haploid from meiosis; gametes fuse to a diploid zygote, one copy from each parent; skin cells from mitosis keep two copies",
+            "requires": [
+              "haploid",
+              "meiosis",
+              [
+                "fertilization",
+                "fuse"
+              ],
+              "diploid zygote",
+              "one from each parent",
+              "mitosis"
+            ],
+            "forbids": [
+              "egg cell is diploid",
+              "skin cells are made by meiosis",
+              "skin cell is haploid"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gene-or-allele",
+          "prompt": "One gene controls fruit colour in tomatoes. One version gives red fruit and another gives yellow. What are these versions called?",
+          "hint": "The gene is the instruction. What are its versions called?",
+          "options": [
+            {
+              "text": "alleles",
+              "correct": true
+            },
+            {
+              "text": "genes",
+              "correct": false
+            },
+            {
+              "text": "loci",
+              "correct": false
+            },
+            {
+              "text": "genotypes",
+              "correct": false
+            }
+          ],
+          "explain": "They are forms of one gene at one locus: alleles.",
+          "verify": {
+            "kind": "choice",
+            "truth": "alleles"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rice-egg",
+          "prompt": "Rice (Oryza sativa) body cells are diploid, with 24 chromosomes. How many alleles of one autosomal gene does a rice egg cell carry?",
+          "hint": "How many sets of chromosomes does a gamete have?",
+          "options": [
+            {
+              "text": "one",
+              "correct": true
+            },
+            {
+              "text": "two",
+              "correct": false
+            },
+            {
+              "text": "twelve",
+              "correct": false
+            },
+            {
+              "text": "twenty-four",
+              "correct": false
+            }
+          ],
+          "explain": "The egg is haploid, with one chromosome from each pair, so one allele of each gene.",
+          "verify": {
+            "kind": "choice",
+            "truth": "one"
+          }
+        }
+      ]
+    },
+    {
+      "id": "phenotype",
+      "heading": "Phenotype: genes and environment",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "phenotype",
+          "statement": "All the characteristics of an organism that can be observed or measured. They result from its genotype acting together with its environment.",
+          "plain": "What an organism is actually like, from height to blood group."
+        },
+        {
+          "type": "text",
+          "text": "Some human traits depend on genotype alone: no diet or climate changes your ABO blood group, or albinism (no melanin pigment)."
+        },
+        {
+          "type": "text",
+          "text": "Some depend on environment alone: the language you speak, or a scar."
+        },
+        {
+          "type": "text",
+          "text": "Most depend on both. Adult height depends on many genes and on childhood diet and health. Skin colour depends on alleles and on how much sunlight the skin gets."
+        },
+        {
+          "type": "definition",
+          "term": "phenotypic plasticity",
+          "statement": "The ability of an organism to develop traits that suit the environment it experiences, by changing which genes it expresses and how strongly.",
+          "plain": "Same genes, different traits, depending on conditions."
+        },
+        {
+          "type": "text",
+          "text": "Plasticity works through [[gene-expression|gene expression]], not a change in genotype: the alleles stay the same, but which genes are transcribed, and how much, changes."
+        },
+        {
+          "type": "text",
+          "text": "Skin tans in strong sunlight because pigment cells in the skin increase expression of genes for melanin production, and the tan fades in winter. People who move to high altitude make more red blood cells; back at sea level, the count falls."
+        },
+        {
+          "type": "text",
+          "text": "So plastic changes can reverse during an individual's life. In plants, shade leaves are often thinner and broader than sunlit leaves on the same plant."
+        },
+        {
+          "type": "mistake",
+          "text": "Saying phenotypic plasticity changes the alleles. Only the pattern of gene expression changes, which is why the change can reverse."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-hare-coat",
+          "question": "Snowshoe hares (Lepus americanus) grow a white coat in autumn and a brown coat in spring. Changing day length triggers the switch. Explain why this is an example of phenotypic plasticity. [4]",
+          "steps": [
+            "Make four points: same genotype, changed gene expression, a trait suited to the season, reversibility."
+          ],
+          "answer": "The hare's genotype is the same all year, because its alleles do not change. Changing day length alters the pattern of gene expression in the cells that make hair, so different amounts of pigment are made. The hare develops a phenotype suited to its environment, white for camouflage in winter snow and brown in summer. The change is reversible within the hare's lifetime, so it is plasticity and not a change in genotype.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "same genotype; day length changes gene expression; trait suits the season; reversible",
+            "requires": [
+              [
+                "genotype is the same",
+                "alleles do not change",
+                "same alleles"
+              ],
+              "gene expression",
+              [
+                "suited to its environment",
+                "camouflage"
+              ],
+              "reversible"
+            ],
+            "forbids": [
+              "mutation",
+              "new alleles",
+              "alleles change",
+              "the hare chooses"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-trait-cause",
+          "prompt": "Which human trait results from an interaction between genotype and environment?",
+          "hint": "Look for a trait that both alleles and living conditions can change.",
+          "options": [
+            {
+              "text": "adult height",
+              "correct": true
+            },
+            {
+              "text": "ABO blood group",
+              "correct": false
+            },
+            {
+              "text": "the language a person speaks",
+              "correct": false
+            },
+            {
+              "text": "a scar from an injury",
+              "correct": false
+            }
+          ],
+          "explain": "Height depends on genes and on childhood diet and health. Blood group depends on alleles alone; a language or a scar on environment alone.",
+          "verify": {
+            "kind": "choice",
+            "truth": "adult height"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dandelion-plasticity",
+          "prompt": "Genetically identical dandelions grow small leaves on a windy mountain. Moved to a sheltered field, the same plants grow large new leaves. What explains this?",
+          "hint": "The plants are identical, and the change happens within their lifetime.",
+          "options": [
+            {
+              "text": "a change in which genes are expressed",
+              "correct": true
+            },
+            {
+              "text": "new alleles for small leaves",
+              "correct": false
+            },
+            {
+              "text": "mutations caused by wind",
+              "correct": false
+            },
+            {
+              "text": "heterozygous genotypes",
+              "correct": false
+            }
+          ],
+          "explain": "Same genotype in both places, a change within the plants' lifetime: phenotypic plasticity, through gene expression.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a change in which genes are expressed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dominance",
+      "heading": "Dominant and recessive alleles",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A heterozygote carries two different alleles; often only one shows in the phenotype."
+        },
+        {
+          "type": "definition",
+          "term": "dominant allele",
+          "statement": "An allele whose effect on the phenotype is the same with one copy as with two.",
+          "plain": "One copy is enough for it to show."
+        },
+        {
+          "type": "definition",
+          "term": "recessive allele",
+          "statement": "An allele that affects the phenotype only when no dominant allele is present: for an autosomal gene, only in a homozygote.",
+          "plain": "It shows only when no dominant allele is there to mask it."
+        },
+        {
+          "type": "text",
+          "text": "The dominant allele gets the capital letter. In tomatoes, $R$ gives red fruit and $r$ yellow, so $RR$ and $Rr$ plants have red fruit and only $rr$ plants yellow."
+        },
+        {
+          "type": "text",
+          "text": "Why does one allele hide the other? Many genes code for a protein, often an enzyme. A dominant allele usually codes for a working protein. A recessive allele often codes for a protein that doesn't work, or none at all."
+        },
+        {
+          "type": "text",
+          "text": "A heterozygote's one working allele makes enough protein for the same phenotype as a homozygous dominant organism. The recessive allele is still there and can be passed on."
+        },
+        {
+          "type": "result",
+          "statement": "When one allele is fully dominant over the other, homozygous dominant and heterozygous organisms have the same phenotype.",
+          "why": "One copy of the dominant allele makes enough of its product to produce the trait."
+        },
+        {
+          "type": "text",
+          "text": "Not every pair of alleles behaves like this. {{lesson:4.17}} covers incomplete dominance and codominance, where a heterozygote differs from both homozygotes."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-tomato-dominance",
+          "question": "In tomatoes, allele $R$ codes for an enzyme needed to make lycopene, the red pigment of the fruit. Allele $r$ codes for a version of the enzyme that does not work. Explain why plants with genotypes $RR$ and $Rr$ both have red fruit. [4]",
+          "steps": [
+            "Name the relationship between the alleles.",
+            "Say what the heterozygote's cells still make, and link it to the phenotype."
+          ],
+          "answer": "Allele $R$ is dominant and allele $r$ is recessive. An $Rr$ plant has one $R$ allele, so its cells still make the working enzyme. One copy of $R$ produces enough enzyme to make enough lycopene to colour the fruit red. The $r$ allele has no effect while $R$ is present, so $RR$ and $Rr$ plants have the same phenotype.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "R dominant, r recessive; one R makes enough working enzyme; same phenotype",
+            "requires": [
+              "dominant",
+              "recessive",
+              [
+                "one R allele",
+                "one copy of R"
+              ],
+              "enough enzyme",
+              "same phenotype"
+            ],
+            "forbids": [
+              "r allele is destroyed",
+              "recessive allele is removed",
+              "dominant allele is more common",
+              "blend"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Phenylketonuria (PKU) is a recessive genetic disease in humans. Its gene is on an autosome and codes for phenylalanine hydroxylase, the enzyme that converts the amino acid phenylalanine into tyrosine."
+        },
+        {
+          "type": "text",
+          "text": "The PKU allele arose by mutation and codes for an enzyme that doesn't work. In a person with two PKU alleles, phenylalanine builds up in the blood. Untreated, it harms brain development."
+        },
+        {
+          "type": "text",
+          "text": "A heterozygote's normal allele makes enough enzyme, so they have no symptoms. They are a carrier: they can pass the allele on."
+        },
+        {
+          "type": "text",
+          "text": "Many countries test newborns for PKU, and affected children eat a low-phenylalanine diet that prevents most of the harm. So even this phenotype depends on environment as well as genotype."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-pku",
+          "question": "Outline the cause of phenylketonuria (PKU), and why it is described as recessive. [4]",
+          "steps": [
+            "Name the gene's product and what it does.",
+            "Say what the PKU allele changes, then why heterozygotes are unaffected."
+          ],
+          "answer": "PKU results from a mutated allele of the gene for phenylalanine hydroxylase, which is on an autosome. The PKU allele codes for an enzyme that does not work, so phenylalanine is not converted to tyrosine. Phenylalanine builds up in the blood and harms brain development. PKU is recessive because a heterozygote's normal allele makes enough enzyme, so only people with two recessive alleles have the disease.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "mutated autosomal allele; non-working phenylalanine hydroxylase; phenylalanine not converted to tyrosine and builds up; heterozygotes make enough enzyme",
+            "requires": [
+              [
+                "autosome",
+                "autosomal"
+              ],
+              [
+                "phenylalanine hydroxylase",
+                "enzyme"
+              ],
+              "tyrosine",
+              [
+                "builds up",
+                "accumulates"
+              ],
+              "brain",
+              [
+                "two recessive alleles",
+                "homozygous recessive"
+              ],
+              [
+                "heterozygote",
+                "heterozygous",
+                "carrier"
+              ]
+            ],
+            "forbids": [
+              "sex-linked",
+              "X chromosome",
+              "dominant allele causes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cat-hair",
+          "prompt": "In cats, the allele for short hair is dominant to the allele for long hair. Which cats have short hair?",
+          "hint": "How many copies of a dominant allele are needed for it to show?",
+          "options": [
+            {
+              "text": "homozygous dominant and heterozygous cats",
+              "correct": true
+            },
+            {
+              "text": "homozygous dominant cats only",
+              "correct": false
+            },
+            {
+              "text": "heterozygous cats only",
+              "correct": false
+            },
+            {
+              "text": "homozygous recessive cats only",
+              "correct": false
+            }
+          ],
+          "explain": "One dominant allele is enough for short hair. Only cats with two recessive alleles have long hair.",
+          "verify": {
+            "kind": "choice",
+            "truth": "homozygous dominant and heterozygous cats"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pku-carrier",
+          "prompt": "Which statement about a person heterozygous for the PKU allele is correct?",
+          "hint": "How much enzyme does one normal allele make?",
+          "options": [
+            {
+              "text": "they have no symptoms but can pass on the allele",
+              "correct": true
+            },
+            {
+              "text": "they have a mild form of PKU",
+              "correct": false
+            },
+            {
+              "text": "they cannot pass on an allele that has no effect",
+              "correct": false
+            },
+            {
+              "text": "they are more likely to be male",
+              "correct": false
+            }
+          ],
+          "explain": "One normal allele makes enough enzyme, yet half a carrier's gametes carry the PKU allele. The gene is autosomal, so sex makes no difference.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they have no symptoms but can pass on the allele"
+          }
+        }
+      ]
+    },
+    {
+      "id": "crosses",
+      "heading": "Monohybrid crosses in flowering plants",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A monohybrid cross follows one gene from parents to offspring. Breeders use such crosses to develop new varieties of crops and ornamental plants, such as disease-resistant wheat or new tulip colours."
+        },
+        {
+          "type": "text",
+          "text": "Pollen grains carry the male gametes, and the female gametes are in ovules inside the ovary. So to cross two plants, pollination must carry pollen from one to the other."
+        },
+        {
+          "type": "text",
+          "text": "Peas and many other plants make male and female gametes in the same flower. A pea flower's own pollen usually reaches its own stigma: self-pollination, and so self-fertilization."
+        },
+        {
+          "type": "text",
+          "text": "Self-pollinating for many generations gives a true-breeding line: homozygous plants whose offspring all share their phenotype."
+        },
+        {
+          "type": "text",
+          "text": "To make a planned cross: 1. Remove the anthers from a flower of one parent before they release pollen. 2. Brush pollen from the other parent onto its stigma. 3. Cover the flower with a bag, so no other pollen arrives. 4. Grow the seeds and record each offspring's phenotype."
+        },
+        {
+          "type": "text",
+          "text": "The parents are the P generation, and their offspring the F1 generation. Crossing F1 plants together, or self-pollinating them, gives the F2 generation."
+        },
+        {
+          "type": "definition",
+          "term": "Punnett grid",
+          "statement": "A table that pairs each possible gamete of one parent with each possible gamete of the other, to predict the genotypes and phenotypes of their offspring and the ratios between them.",
+          "plain": "Gametes along the edges, offspring in the boxes."
+        },
+        {
+          "type": "text",
+          "text": "Put one parent's gametes along the top and the other's down the side, one allele each. Fill each box from its row and column. Each box is equally likely."
+        },
+        {
+          "type": "example",
+          "id": "ex-cross-maize-f2",
+          "question": "In maize (Zea mays), the allele for smooth kernels ($S$) is dominant to the allele for wrinkled kernels ($s$). A true-breeding smooth plant is crossed with a true-breeding wrinkled plant, and the F1 plants are self-pollinated. Deduce the expected ratio of phenotypes in the F2 generation.",
+          "steps": [
+            "P generation: true-breeding means homozygous, so the cross is $SS \\times ss$.",
+            "$SS$ makes only $S$ gametes and $ss$ only $s$, so every F1 plant is $Ss$, with smooth kernels.",
+            "F1 self-pollinated: $Ss \\times Ss$. Each parent makes $S$ and $s$ gametes in equal numbers.",
+            "Punnett grid: $\\begin{array}{c|cc} & S & s \\\\ \\hline S & SS & Ss \\\\ s & Ss & ss \\end{array}$",
+            "Genotypes $1\\,SS : 2\\,Ss : 1\\,ss$. $SS$ and $Ss$ are smooth; only $ss$ is wrinkled.",
+            "This is a prediction. An F1 plant's ear holds F2 kernels: of 480, expect about 360 smooth and 120 wrinkled, rarely exactly."
+          ],
+          "answer": "$\\text{smooth} : \\text{wrinkled} = 3 : 1$",
+          "video": null,
+          "verify": {
+            "kind": "ratio",
+            "truth": "[1 + 2, 1]"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-pku-probability",
+          "question": "A woman who is a carrier of PKU and a man who has PKU plan to have a child. Using a Punnett grid, determine the probability that their child will have PKU.",
+          "steps": [
+            "Let $A$ be the normal allele and $a$ the PKU allele. The woman is $Aa$ and the man $aa$.",
+            "Her gametes are $A$ or $a$, half each. His are all $a$.",
+            "Punnett grid: $\\begin{array}{c|cc} & A & a \\\\ \\hline a & Aa & aa \\\\ a & Aa & aa \\end{array}$",
+            "Two of the four boxes are $aa$: 2 in 4.",
+            "Each child comes from a new fertilization, so every child has the same chance."
+          ],
+          "answer": "$\\mathrm{P}(\\text{PKU}) = \\frac{1}{2}$",
+          "video": null,
+          "verify": {
+            "kind": "fraction",
+            "truth": "Rational(2, 4)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tomato-stems",
+          "prompt": "In tomatoes, purple stems ($A$) are dominant to green stems ($a$). Two heterozygous plants are crossed, and 640 seedlings grow. How many would you expect to have green stems?",
+          "hint": "What fraction of the boxes in $Aa \\times Aa$ is $aa$?",
+          "answer": {
+            "value": 160,
+            "tolerance": 0
+          },
+          "explain": "One box in four is $aa$, so expect $\\frac{1}{4} \\times 640 = 160$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "640*Rational(1, 4)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rice-parents",
+          "prompt": "In rice, tall stems ($T$) are dominant to semi-dwarf stems ($t$). A tall plant crossed with a semi-dwarf plant gives 58 tall and 61 semi-dwarf offspring. What is the genotype of the tall parent?",
+          "hint": "Semi-dwarf offspring are $tt$. Where did their alleles come from?",
+          "options": [
+            {
+              "text": "heterozygous",
+              "correct": true
+            },
+            {
+              "text": "homozygous dominant",
+              "correct": false
+            },
+            {
+              "text": "homozygous recessive",
+              "correct": false
+            }
+          ],
+          "explain": "Semi-dwarf offspring got a $t$ from each parent, so the tall parent is $Tt$. $Tt \\times tt$ gives about $1 : 1$; a $TT$ parent would give only tall plants.",
+          "verify": {
+            "kind": "choice",
+            "truth": "heterozygous"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you follow two genes at once, in dihybrid crosses with a four-by-four Punnett grid.",
+          "lesson": "4.19"
+        },
+        {
+          "type": "examTip",
+          "text": "To \"construct\" a Punnett grid, show the parents' genotypes, label the gametes on the edges, fill every box, then state the ratio or probability asked for."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Haploid gametes from two parents fuse at fertilization to form a diploid zygote, so diploid body cells have two copies of every autosomal gene, one from each parent."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Alleles are different forms of one gene, at the same locus. Homozygous: two identical alleles ($TT$ or $tt$). Heterozygous: two different alleles ($Tt$)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Phenotype results from genotype and environment. Phenotypic plasticity changes traits by changing gene expression, not genotype, and can be reversible."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "With full dominance, homozygous dominant and heterozygous organisms share a phenotype, usually because one dominant allele makes enough of its product."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "PKU is autosomal recessive: the allele codes for a non-working enzyme, so phenylalanine is not converted to tyrosine. Carriers have no symptoms."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To cross plants: remove one flower's anthers before they shed pollen, brush on the other parent's pollen, bag the flower. P, then F1, then F2."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "One autosomal gene, full dominance: heterozygote × heterozygote gives expected genotypes $1 : 2 : 1$ and phenotypes $3 : 1$; heterozygote × homozygous recessive gives $1 : 1$. These are probabilities, not exact counts."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using gene and allele as if they meant the same thing. The gene is the instruction at one locus; alleles are its versions.",
+    "Thinking a dominant allele is the common one. Dominance describes a heterozygote's phenotype, not how often an allele occurs.",
+    "Writing a gamete with two alleles of the same gene. Gametes are haploid: $S$, never $Ss$.",
+    "Treating a Punnett grid ratio as exact. It gives probabilities, so small numbers of offspring often differ from it.",
+    "Calling PKU sex-linked. The gene is on an autosome, so either sex can inherit it equally."
+  ],
+  "examTips": [
+    "To \"distinguish\" dominant from recessive, pair them in one sentence: a dominant allele shows with one copy, a recessive allele only when no dominant allele is present.",
+    "To \"explain\" why $Tt$ looks like $TT$, link the steps: one dominant allele, so enough working protein, so the same phenotype.",
+    "Give a probability as a fraction or a percentage. If you give a ratio, say which phenotype each number is.",
+    "To \"suggest\" examples of traits, give one set by genotype alone (blood group), one by environment alone (a scar) and one by both (height)."
+  ],
+  "readingMinutes": 26
+}

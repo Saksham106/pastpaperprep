@@ -1,0 +1,659 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "1.8",
+  "slug": "variation-species-and-naming",
+  "title": "Variation, species and naming",
+  "level": "SL",
+  "topic": 1,
+  "summary": "No two organisms are exactly alike, but [[variation|variation]] falls into groups we call [[species|species]]. Each species gets a two-part scientific name, genus then species, and the [[biological-species-concept|biological species concept]] defines a species by breeding: its members can produce fertile offspring together.",
+  "goals": [
+    {
+      "text": "Recognize [[variation|variation]] as a feature of all living things and the basis of classification, and describe how Linnaeus grouped organisms into [[species|species]] by shared traits.",
+      "bullets": [
+        "A3.1.1",
+        "A3.1.2"
+      ]
+    },
+    {
+      "text": "Write [[binomial-nomenclature|binomial names]] correctly, and use them to deduce which species are closely related.",
+      "bullets": [
+        "A3.1.3"
+      ]
+    },
+    {
+      "text": "Define a species with the [[biological-species-concept|biological species concept]], give its challenges, and explain why diverging [[population|populations]] make the line between population and species hard to draw.",
+      "bullets": [
+        "A3.1.4",
+        "A3.1.5"
+      ]
+    },
+    {
+      "text": "Explain why the biological species concept fails for organisms that only reproduce asexually and for bacteria that swap genes.",
+      "bullets": [
+        "A3.1.12"
+      ],
+      "level": "AHL"
+    },
+    {
+      "text": "Construct and use a [[dichotomous-key|dichotomous key]] for local plants or animals.",
+      "bullets": [
+        "A3.1.14"
+      ],
+      "level": "AHL"
+    }
+  ],
+  "prerequisites": [],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "what is a species",
+    "binomial nomenclature",
+    "genus and species names",
+    "biological species concept",
+    "speciation and populations",
+    "dichotomous key"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-sexual-genes",
+      "prompt": "In sexual reproduction, where do the offspring's genes come from?",
+      "hint": "Two gametes fuse to make the new individual.",
+      "options": [
+        {
+          "text": "half from each parent",
+          "correct": true
+        },
+        {
+          "text": "all from the mother",
+          "correct": false
+        },
+        {
+          "text": "all from the father",
+          "correct": false
+        }
+      ],
+      "explain": "A gamete from each parent fuses at fertilization, so the offspring gets half its genes from each. That mixing is one reason no two offspring are the same.",
+      "verify": {
+        "kind": "choice",
+        "truth": "half from each parent"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-sterile",
+      "prompt": "An animal is healthy and can mate, but it can never produce offspring. Which word describes it?",
+      "hint": "The opposite of fertile.",
+      "options": [
+        {
+          "text": "sterile",
+          "correct": true
+        },
+        {
+          "text": "fertile",
+          "correct": false
+        },
+        {
+          "text": "recessive",
+          "correct": false
+        }
+      ],
+      "explain": "An organism that cannot produce offspring is sterile. You will need the difference between fertile and sterile offspring to define a species.",
+      "verify": {
+        "kind": "choice",
+        "truth": "sterile"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "variation-species",
+      "heading": "Variation and species",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Look closely at any group of living things and you find differences. People differ in height, blood group and fingerprints. Oak trees in one wood differ in leaf shape and how early they come into leaf. Even identical twins have different fingerprints."
+        },
+        {
+          "type": "definition",
+          "term": "variation",
+          "statement": "The differences in traits between individual organisms.",
+          "plain": "No two organisms are exactly alike in every trait."
+        },
+        {
+          "type": "text",
+          "text": "[[variation|Variation]] is a feature of all life. Much of it is inherited, and that inherited variation is what [[natural-selection|natural selection]] acts on."
+        },
+        {
+          "type": "text",
+          "text": "Variation is not random scatter, though. Individuals of one kind usually differ a little from each other, and much more from other kinds. Lions vary, but every lion is more like other lions than like a tiger. That clustering is what lets biologists name and classify organisms."
+        },
+        {
+          "type": "text",
+          "text": "In the 1700s Carl Linnaeus sorted organisms into groups by their shared traits, mostly visible structure: the shape of flowers, teeth or skeletons. His smallest groups were species."
+        },
+        {
+          "type": "definition",
+          "term": "species",
+          "statement": "A group of organisms that share a set of traits distinguishing them from all other groups. This is Linnaeus' original definition, based on appearance (morphology).",
+          "plain": "One kind of organism: its members look alike and differ from other kinds."
+        },
+        {
+          "type": "text",
+          "text": "Grouping by appearance alone runs into two problems. Members of one [[species|species]] can look very different: a peacock and a peahen (Pavo cristatus), or cabbage, kale and broccoli, which are all varieties of one plant species, Brassica oleracea. And different species can look almost identical: the chiffchaff and the willow warbler are two species of small bird that are easiest to tell apart by their songs."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-morphology",
+          "question": "Outline two reasons why grouping organisms into species only by their appearance can give the wrong answer. [2]",
+          "steps": [
+            "One reason for each mark: think of one species that looks like several, then several species that look like one.",
+            "Give an example for each, so the point is clear."
+          ],
+          "answer": "Members of one species can look very different, for example males and females, or crop varieties bred from one wild plant, so one species could be split into several. Different species can look almost identical, such as the chiffchaff and the willow warbler, so two species could be grouped as one.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "one species can look very different (sexes, varieties) so is split; different species can look almost identical so are lumped together",
+            "requires": [
+              [
+                "look very different",
+                "differ greatly in appearance"
+              ],
+              [
+                "look almost identical",
+                "look alike"
+              ]
+            ],
+            "forbids": [
+              "always look the same"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-morphology-problem",
+          "prompt": "In some deep-sea anglerfish, the male is tiny and lives fused to the much larger female. Why does this cause trouble for Linnaeus' way of defining species?",
+          "hint": "Linnaeus grouped organisms by how they look.",
+          "options": [
+            {
+              "text": "males and females of one species look so different they could be named as two species",
+              "correct": true
+            },
+            {
+              "text": "the males and females cannot breed with each other",
+              "correct": false
+            },
+            {
+              "text": "the fish show no variation at all",
+              "correct": false
+            },
+            {
+              "text": "fish cannot be given scientific names",
+              "correct": false
+            }
+          ],
+          "explain": "Grouping by appearance would put the tiny males and the large females in different species, although they breed together. The fish do breed, they do vary, and every species can be named.",
+          "verify": {
+            "kind": "choice",
+            "truth": "males and females of one species look so different they could be named as two species"
+          }
+        }
+      ]
+    },
+    {
+      "id": "binomial",
+      "heading": "Naming species: the binomial system",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Common names change from place to place. A \"robin\" in Britain is a small red-breasted bird, Erithacus rubecula; in North America it is a much larger thrush, Turdus migratorius. Scientists everywhere use one agreed scientific name for each species instead."
+        },
+        {
+          "type": "definition",
+          "term": "binomial nomenclature",
+          "statement": "The system of giving each species a two-part scientific name: the genus name, then the species name.",
+          "plain": "First name: the group (genus). Second name: which species in that group."
+        },
+        {
+          "type": "text",
+          "text": "In [[binomial-nomenclature|binomial nomenclature]] the genus name always starts with a capital letter, and the species name is all lower case: Panthera leo for the lion, Panthera tigris for the tiger. After the first full use, the genus can be shortened to its initial: P. leo."
+        },
+        {
+          "type": "result",
+          "statement": "Species that share a genus name have similar traits and are closely related. A shared second (species) name in different genera tells you nothing about relationship.",
+          "why": "The genus groups similar species together. The species name only picks one species out within its genus, so many unrelated genera reuse words like vulgaris (\"common\"): thyme is Thymus vulgaris and the starling is Sturnus vulgaris."
+        },
+        {
+          "type": "example",
+          "id": "ex-deduce-bears",
+          "question": "The scientific names of four mammals are: brown bear, Ursus arctos; polar bear, Ursus maritimus; giant panda, Ailuropoda melanoleuca; Arctic hare, Lepus arcticus. Deduce which two of these mammals are most closely related, giving a reason. [2]",
+          "steps": [
+            "Look only at the first word of each name, the genus.",
+            "Find the two names that share it: Ursus arctos and Ursus maritimus.",
+            "Ignore look-alike second names (arctos, arcticus) and shared habitats: neither shows relationship."
+          ],
+          "answer": "The brown bear and the polar bear are most closely related. They share the genus name Ursus, and species grouped in one genus are similar and closely related.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "brown bear and polar bear, because they share the genus Ursus",
+            "requires": [
+              [
+                "brown bear and the polar bear",
+                "polar bear and the brown bear"
+              ],
+              [
+                "genus name Ursus",
+                "genus Ursus"
+              ]
+            ],
+            "forbids": [
+              "Arctic hare and the polar bear",
+              "same species"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-genus-shark",
+          "prompt": "The tiger shark's scientific name is Galeocerdo cuvier. Which part names its genus?",
+          "hint": "The genus comes first and has the capital letter.",
+          "options": [
+            {
+              "text": "Galeocerdo",
+              "correct": true
+            },
+            {
+              "text": "cuvier",
+              "correct": false
+            },
+            {
+              "text": "shark",
+              "correct": false
+            },
+            {
+              "text": "tiger",
+              "correct": false
+            }
+          ],
+          "explain": "The first word, with its capital letter, is the genus: Galeocerdo. The second word, cuvier, is the species name. \"Tiger\" and \"shark\" are only parts of the common name.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Galeocerdo"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-write-oak",
+          "prompt": "Which is the correct way to write the scientific name of the English oak?",
+          "hint": "Capital letter for the genus only.",
+          "options": [
+            {
+              "text": "Quercus robur",
+              "correct": true
+            },
+            {
+              "text": "Quercus Robur",
+              "correct": false
+            },
+            {
+              "text": "quercus robur",
+              "correct": false
+            },
+            {
+              "text": "robur Quercus",
+              "correct": false
+            }
+          ],
+          "explain": "The genus comes first with a capital letter, and the species name follows in lower case: Quercus robur.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Quercus robur"
+          }
+        }
+      ]
+    },
+    {
+      "id": "biological-species",
+      "heading": "The biological species concept and speciation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A later definition of a species is based on breeding rather than on appearance."
+        },
+        {
+          "type": "definition",
+          "term": "biological species concept",
+          "statement": "Organisms belong to the same species if they can interbreed and produce fertile offspring.",
+          "plain": "If two organisms can have offspring that can themselves breed, they are the same species."
+        },
+        {
+          "type": "text",
+          "text": "\"Fertile\" matters. A horse and a donkey can mate, but their offspring, the mule, is sterile. So under the [[biological-species-concept|biological species concept]], horses and donkeys are different [[species|species]]."
+        },
+        {
+          "type": "text",
+          "text": "The definition has challenges:"
+        },
+        {
+          "type": "text",
+          "text": "1. Fossils and extinct organisms can't be tested: we can't see whether they interbred."
+        },
+        {
+          "type": "text",
+          "text": "2. Groups that live far apart never meet, so we can't tell whether they could interbreed."
+        },
+        {
+          "type": "text",
+          "text": "3. Some pairs named as separate species do produce fertile hybrids. Polar bears and brown bears have bred in the wild, and some of their hybrid offspring have had young of their own."
+        },
+        {
+          "type": "text",
+          "text": "4. Testing breeding in the wild is slow or impossible for most organisms."
+        },
+        {
+          "type": "text",
+          "text": "So competing definitions exist. Linnaeus' grouping by shared traits is one; others group organisms by how similar their DNA is. No single definition works for every organism."
+        },
+        {
+          "type": "check",
+          "id": "check-hybrid-sterile",
+          "prompt": "Two kinds of fern are crossed. The hybrid plants grow well but never produce spores or offspring. What does this suggest?",
+          "hint": "Can the offspring themselves breed?",
+          "options": [
+            {
+              "text": "the two kinds of fern are different species",
+              "correct": true
+            },
+            {
+              "text": "the two kinds of fern are the same species",
+              "correct": false
+            },
+            {
+              "text": "the hybrids are a new species",
+              "correct": false
+            }
+          ],
+          "explain": "Members of one species produce fertile offspring. These hybrids are sterile, so the two ferns are probably different species. The hybrids are not a new species: as they are, they can't breed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the two kinds of fern are different species"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "population",
+          "statement": "A group of organisms of one species that live in the same area at the same time and, if they reproduce sexually, normally interbreed.",
+          "plain": "One species, one place, breeding together."
+        },
+        {
+          "type": "text",
+          "text": "A species often exists as several [[population|populations]]. If something stops two populations interbreeding ([[reproductive-isolation|reproductive isolation]]), they change separately: different mutations arise and different traits are selected. Over many generations they become less and less alike."
+        },
+        {
+          "type": "definition",
+          "term": "speciation",
+          "statement": "The formation of new species when one existing species splits into two or more.",
+          "plain": "One species becomes two."
+        },
+        {
+          "type": "text",
+          "text": "[[speciation|Speciation]] is how new species arise, and it is usually gradual, not a single event. Part-way through, two populations may differ in appearance but still produce some fertile offspring. There is no moment when one species becomes two, so deciding whether they are two populations of one species or two species is partly arbitrary."
+        },
+        {
+          "type": "text",
+          "text": "One species changing gradually over time, without splitting, is not speciation: there is still only one species."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-arbitrary",
+          "question": "Explain why biologists can disagree about whether two populations are one species or two. [3]",
+          "steps": [
+            "Say how speciation usually happens: gradually.",
+            "Link this to the populations becoming different over many generations once they stop interbreeding.",
+            "Conclude: there is no single point where they become two species, so the decision is arbitrary."
+          ],
+          "answer": "Speciation, when one species splits into two, usually happens gradually rather than in one event. Once two populations stop interbreeding, their traits diverge further over many generations. There is no single point at which they become separate species, so part-way through they may still produce some fertile offspring, and where the line is drawn is an arbitrary decision.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "speciation is gradual; populations that stop interbreeding diverge over generations; no single point, so the decision is arbitrary",
+            "requires": [
+              "gradually",
+              [
+                "stop interbreeding",
+                "do not interbreed"
+              ],
+              [
+                "no single point",
+                "no clear point"
+              ],
+              "arbitrary"
+            ],
+            "forbids": [
+              "happens suddenly",
+              "in a single generation"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-speciation",
+          "prompt": "Which of these is speciation?",
+          "hint": "Count the species before and after.",
+          "options": [
+            {
+              "text": "one species splitting into two species",
+              "correct": true
+            },
+            {
+              "text": "one species changing gradually without splitting",
+              "correct": false
+            },
+            {
+              "text": "two species producing sterile hybrids",
+              "correct": false
+            },
+            {
+              "text": "a population growing larger",
+              "correct": false
+            }
+          ],
+          "explain": "Speciation means one species becomes two or more. Gradual change within one species still leaves one species, producing sterile hybrids doesn't split a species, and growth changes only a population's size.",
+          "verify": {
+            "kind": "choice",
+            "truth": "one species splitting into two species"
+          }
+        }
+      ]
+    },
+    {
+      "id": "asexual-keys",
+      "heading": "Where the concept fails, and dichotomous keys",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The [[biological-species-concept|biological species concept]] assumes organisms reproduce sexually and that genes stay within a species. Two groups break those assumptions."
+        },
+        {
+          "type": "text",
+          "text": "Organisms that only reproduce asexually: each individual produces offspring alone, so \"can they interbreed?\" has no meaning. Bacteria divide by binary fission, and some animals are all female, such as the New Mexico whiptail lizard (Aspidoscelis neomexicanus), whose eggs develop without fertilization."
+        },
+        {
+          "type": "text",
+          "text": "Bacteria with horizontal gene transfer: genes can pass from one bacterial cell to another, even of a different species, for example on plasmids. Antibiotic-resistance genes spread this way. Genes cross between groups, so there is no sealed-off gene pool to mark where one species ends."
+        },
+        {
+          "type": "text",
+          "text": "For these organisms, biologists define species by shared traits and similar DNA base sequences instead."
+        },
+        {
+          "type": "check",
+          "id": "check-bacteria-hgt",
+          "prompt": "Why is the biological species concept hard to apply to bacteria?",
+          "hint": "Think about how bacteria reproduce and how genes move between them.",
+          "options": [
+            {
+              "text": "they reproduce asexually and pass genes between species",
+              "correct": true
+            },
+            {
+              "text": "they have no DNA",
+              "correct": false
+            },
+            {
+              "text": "they are too small to give scientific names",
+              "correct": false
+            },
+            {
+              "text": "they only reproduce sexually",
+              "correct": false
+            }
+          ],
+          "explain": "Bacteria divide asexually, so the interbreeding test can't be used, and horizontal gene transfer moves genes across species. Bacteria do have DNA, and they are named with binomials like any species (Escherichia coli).",
+          "verify": {
+            "kind": "choice",
+            "truth": "they reproduce asexually and pass genes between species"
+          }
+        },
+        {
+          "type": "text",
+          "text": "To identify the species you find, use a [[dichotomous-key|dichotomous key]]: numbered steps, each with two contrasting descriptions. You pick the one that fits your specimen and follow it to the next step or to a name."
+        },
+        {
+          "type": "text",
+          "text": "To build one, use plants or animals near you, such as the trees in your school grounds. Choose features that are easy to see and clear-cut, such as leaf shape or number of legs. Avoid vague size words like \"large\" and \"small\" (a measured threshold such as \"longer than 10 cm\" is fine), and features that change with age or season. Split the group in two at each step, and test the key on fresh specimens."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-key",
+          "question": "A student collects a leaf from each of four trees in the school grounds. Horse chestnut and ash leaves are divided into separate leaflets; oak and beech leaves are single blades. Horse chestnut leaflets spread from one point, while ash leaflets sit in pairs along a central stalk. Oak leaves are deeply lobed; beech leaves have an unlobed, wavy edge. Construct a dichotomous key to identify the four trees. [3]",
+          "steps": [
+            "Find one feature that splits the four leaves into two pairs: divided into leaflets, or a single blade.",
+            "Find a feature that splits each pair: how the leaflets are arranged, and whether the edge is lobed.",
+            "Write each step as two opposite statements, ending each branch with a name or \"go to\" another step.",
+            "Test the key with each leaf: every leaf should reach exactly one name."
+          ],
+          "answer": "1a. Leaf divided into separate leaflets: go to 2. 1b. Leaf a single blade: go to 3. 2a. Leaflets spread from one point: horse chestnut. 2b. Leaflets in pairs along a central stalk: ash. 3a. Leaf edge deeply lobed: oak. 3b. Leaf edge not lobed: beech.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "first step splits compound from simple leaves; second steps split leaflet arrangement and lobed edge; each branch ends in one tree",
+            "requires": [
+              "go to 2",
+              "go to 3",
+              "horse chestnut",
+              "ash",
+              "oak",
+              "beech"
+            ],
+            "forbids": [
+              "large leaf",
+              "small leaf"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-key-couplet",
+          "prompt": "Which pair of statements would work best as one step in a dichotomous key?",
+          "hint": "The two statements should be opposites, and every specimen should clearly fit one.",
+          "options": [
+            {
+              "text": "leaf edge toothed / leaf edge smooth",
+              "correct": true
+            },
+            {
+              "text": "leaf large / leaf small",
+              "correct": false
+            },
+            {
+              "text": "leaf green / leaf has a stalk",
+              "correct": false
+            },
+            {
+              "text": "tree in flower / tree not in flower",
+              "correct": false
+            }
+          ],
+          "explain": "A toothed or smooth edge is clear-cut and fits every leaf. \"Large\" and \"small\" are a matter of opinion, green and stalked are not opposites, and flowering depends on the season.",
+          "verify": {
+            "kind": "choice",
+            "truth": "leaf edge toothed / leaf edge smooth"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Variation is a feature of all life: no two organisms are alike in every trait. Variation clusters into groups, which lets us name and classify organisms.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Linnaeus defined a species as a group sharing a set of traits (appearance). One species can look varied, and different species can look alike.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Binomial name: genus (capital letter) then species (lower case), e.g. Panthera leo. A shared genus means similar, closely related species; a shared second name alone shows no relationship.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Biological species concept: a group of organisms that can interbreed and produce fertile offspring. It can't be tested on fossils or groups that never meet, some separate species form fertile hybrids, and competing definitions exist.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Speciation: one species splits into two or more. It is usually gradual, so whether two diverging populations are one species or two can be an arbitrary decision.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "The biological species concept fails for organisms that only reproduce asexually and for bacteria, which pass genes between species by horizontal gene transfer.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL"
+        },
+        {
+          "type": "fact",
+          "text": "A dichotomous key gives two contrasting descriptions at each numbered step. Build one from clear-cut, visible features, not vague size words (large, small) or seasonal features.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Defining a species as organisms that can interbreed, without \"fertile offspring\". Horses and donkeys interbreed, but mules are sterile.",
+    "Writing Panthera Leo or panthera leo. The genus takes a capital letter and the species name is lower case: Panthera leo.",
+    "Taking a shared second name as a sign of relationship. Only a shared genus, the first word, shows species are closely related.",
+    "Sorting organisms into species by appearance alone. Males and females, or crop varieties, can look very different yet be one species.",
+    "Calling gradual change within one species speciation. Speciation means one species splitting into two or more.",
+    "HL: Applying the interbreeding test to bacteria or to organisms that only reproduce asexually. They don't interbreed, and bacteria swap genes across species.",
+    "HL: Using vague size words (large, small), or features that change with the seasons, in a dichotomous key. Choose clear-cut features every specimen shows."
+  ],
+  "examTips": [
+    "\"Define\" species (Paper 2 Section A): a group of organisms that can interbreed and produce fertile offspring. The word \"fertile\" earns the mark.",
+    "\"Deduce\" relationships from scientific names (Paper 1A): only a shared genus counts. Ignore habitat and look-alike second names.",
+    "\"Explain\" why two populations are hard to classify: link gradual divergence to there being no single point where one species becomes two.",
+    "HL: \"Construct\" a dichotomous key: number each step, give two opposite statements, and end every branch with one name."
+  ],
+  "readingMinutes": 22
+}

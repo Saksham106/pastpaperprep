@@ -1,0 +1,672 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "5.1",
+  "slug": "experimental-techniques",
+  "title": "Experimental techniques",
+  "level": "SL",
+  "topic": 5,
+  "summary": "Data questions often describe a practical technique and ask what it is for, how it is done or what its results mean. This lesson gathers them in one place: working safely and ethically, measuring with the right [[precision|precision]], the standard lab and field techniques, and the technology used to collect and process data.",
+  "goals": [
+    {
+      "text": "Spot the safety, ethical and environmental issues in an investigation and say how to deal with each.",
+      "bullets": [
+        "T1.1"
+      ]
+    },
+    {
+      "text": "Choose instruments for mass, volume, time, temperature and length, record readings to a suitable precision, and make counts, drawings, qualitative observations and classifications.",
+      "bullets": [
+        "T1.2"
+      ]
+    },
+    {
+      "text": "Explain the purpose and outline the method of chromatography, [[colorimetry|colorimetry]], serial dilutions, molecular modelling, the graticule and temporary mounts.",
+      "bullets": [
+        "T1.3"
+      ]
+    },
+    {
+      "text": "Explain how organisms are identified and sampled, what a [[karyogram|karyogram]] shows and how to read a [[cladogram|cladogram]].",
+      "bullets": [
+        "T1.3"
+      ]
+    },
+    {
+      "text": "Say how sensors, databases, simulations, spreadsheets and image analysis help to collect and process data.",
+      "bullets": [
+        "T2.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.9",
+    "3.20"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "biology practical skills",
+    "how to prepare a temporary mount",
+    "serial dilution",
+    "colorimeter calibration curve",
+    "random and systematic sampling",
+    "data logger advantages"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-karyogram",
+      "prompt": "What does a karyogram show?",
+      "hint": "Think about how the chromosomes are laid out in the image.",
+      "options": [
+        {
+          "text": "the chromosomes of one cell arranged in pairs by size and shape",
+          "correct": true
+        },
+        {
+          "text": "the base sequence of every gene in a cell",
+          "correct": false
+        },
+        {
+          "text": "the order in which the chromosomes replicate",
+          "correct": false
+        }
+      ],
+      "explain": "A karyogram is an image of one cell's chromosomes, arranged in homologous pairs from largest to smallest. It shows their number and structure, not their base sequences. Revise it in {{lesson:1.9}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the chromosomes of one cell arranged in pairs by size and shape"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-random-sampling",
+      "prompt": "Why are quadrat positions chosen with random numbers?",
+      "hint": "What goes wrong when you choose the positions yourself?",
+      "options": [
+        {
+          "text": "so every position has an equal chance of being picked",
+          "correct": true
+        },
+        {
+          "text": "so that every quadrat contains the organism",
+          "correct": false
+        },
+        {
+          "text": "so that there is no sampling error",
+          "correct": false
+        }
+      ],
+      "explain": "Random positions give every part of the area an equal chance, which avoids bias. Some quadrats may then be empty, and sampling error still remains. Revise it in {{lesson:3.20}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "so every position has an equal chance of being picked"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "safety-measuring",
+      "heading": "Working safely and measuring carefully",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Safety: name the hazard and the precaution, such as eye protection with irritants, or washing hands after handling soil or microorganisms."
+        },
+        {
+          "type": "text",
+          "text": "2. Ethics: avoid harm or distress. Handle animals gently and return them alive; people taking part give informed consent."
+        },
+        {
+          "type": "text",
+          "text": "3. Environment: disturb habitats as little as possible and dispose of chemicals and cultures safely."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-stream-issues",
+          "question": "Students collect mayfly larvae from a shallow stream to count them. Outline one safety, one ethical and one environmental issue, and how each is addressed. [3]",
+          "steps": [
+            "Safety: name a hazard in or near water, and a precaution.",
+            "Ethics: the larvae are living animals, so say how harm is avoided.",
+            "Environment: say how damage to the habitat is kept small."
+          ],
+          "answer": "Safety: students could slip or fall into the water, so they wear boots, stay in shallow water and work in pairs, and they wash their hands afterwards. Ethics: the larvae could be harmed, so they are handled gently, kept in stream water and returned alive to where they were found. Environment: turning stones disturbs the habitat, so as small an area as possible is sampled and the stones are put back.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "slipping hazard with boots and pairs; larvae handled gently and returned alive; small area sampled and stones replaced",
+            "requires": [
+              [
+                "slip",
+                "fall"
+              ],
+              [
+                "boots",
+                "work in pairs"
+              ],
+              [
+                "returned alive",
+                "return them alive"
+              ],
+              [
+                "small an area",
+                "smallest area"
+              ],
+              [
+                "put back",
+                "replaced"
+              ]
+            ],
+            "forbids": [
+              "kept in the laboratory",
+              "killed"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Pick an instrument whose scale suits the quantity: a balance for mass (g), a measuring cylinder, pipette or syringe for volume (cm³), a stopwatch (s), a thermometer or probe (°C), a ruler (mm), or a graticule for cells (μm)."
+        },
+        {
+          "type": "definition",
+          "term": "precision",
+          "statement": "How close repeated measurements of the same quantity are to each other; also, how fine the smallest division of the instrument's scale is.",
+          "plain": "Precise readings agree closely and are read to a small division."
+        },
+        {
+          "type": "text",
+          "text": "Record each variable to the same number of decimal places, matching the instrument: a balance reading to 0.01 g gives 3.40 g, not 3.4 g."
+        },
+        {
+          "type": "text",
+          "text": "[[precision|Precision]] is not [[accuracy|accuracy]], closeness to the true value. A balance that was not zeroed can give precise readings that are all wrong."
+        },
+        {
+          "type": "definition",
+          "term": "quantitative data",
+          "statement": "Data recorded as numbers: measurements with units, or counts.",
+          "plain": "Anything you can write as a number."
+        },
+        {
+          "type": "definition",
+          "term": "qualitative data",
+          "statement": "Observations recorded in words or drawings rather than numbers, such as colours, textures and behaviour.",
+          "plain": "What you notice but don't measure."
+        },
+        {
+          "type": "text",
+          "text": "Counts, such as stomata in a field of view, are [[quantitative-data|quantitative data]]; counting for longer makes one miscount matter less. Colour changes and descriptions are [[qualitative-data|qualitative data]]."
+        },
+        {
+          "type": "text",
+          "text": "A drawing from observation shows what you see: sharp pencil, single lines, no shading, ruled label lines touching the structure with no arrowheads, a title and the magnification."
+        },
+        {
+          "type": "text",
+          "text": "Annotations add a short note on a feature (\"thick wall: support\"). A plan diagram shows tissue outlines only, never single cells."
+        },
+        {
+          "type": "text",
+          "text": "Classifying sorts observations into categories, such as simple or compound leaves, decided before you start."
+        },
+        {
+          "type": "check",
+          "id": "check-precise-not-accurate",
+          "prompt": "A student weighs the same seed five times. The readings agree to within 0.01 g, but all are 0.30 g above the true mass because the balance was not zeroed. How should the readings be described?",
+          "hint": "Precision is about agreement between readings; accuracy is about the true value.",
+          "options": [
+            {
+              "text": "precise but not accurate",
+              "correct": true
+            },
+            {
+              "text": "accurate but not precise",
+              "correct": false
+            },
+            {
+              "text": "both accurate and precise",
+              "correct": false
+            },
+            {
+              "text": "neither accurate nor precise",
+              "correct": false
+            }
+          ],
+          "explain": "The readings agree closely, so they are precise, but all are far from the true mass, so they are not accurate. Zeroing the balance fixes this.",
+          "verify": {
+            "kind": "choice",
+            "truth": "precise but not accurate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lab-techniques",
+      "heading": "Laboratory techniques",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper or thin layer chromatography separates the substances in a mixture, such as leaf pigments. Spot the extract on a pencil line, stand the strip in solvent below the line, and let the solvent rise."
+        },
+        {
+          "type": "text",
+          "text": "With the same solvent and paper, each substance is identified by its $R_f$ value: distance moved by the spot ÷ distance moved by the solvent front ({{lesson:3.6}})."
+        },
+        {
+          "type": "definition",
+          "term": "colorimetry",
+          "statement": "Measuring how much light of a chosen colour a solution absorbs, to estimate the concentration of a coloured substance in it.",
+          "plain": "The deeper the colour, the more light is absorbed."
+        },
+        {
+          "type": "text",
+          "text": "In [[colorimetry|colorimetry]], a colorimeter reads the absorbance of a sample in a cuvette. Zero it first with a blank (solvent alone), and use a filter of the colour the solution absorbs: green light for a red solution."
+        },
+        {
+          "type": "text",
+          "text": "A spectrophotometer does the same at any chosen wavelength. Measure standards of known concentration, plot a calibration curve of absorbance against concentration, and read the unknown from it."
+        },
+        {
+          "type": "text",
+          "text": "Serial dilutions make those standards: dilute by the same factor again and again, each time from the solution before. One volume plus nine of water dilutes tenfold."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{concentration after } n \\text{ dilutions by the same factor} = \\frac{\\text{starting concentration}}{(\\text{dilution factor})^{n}}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-serial-dilution-glucose",
+          "question": "A student starts with a 4.8 % glucose solution. She makes three dilutions in turn, each by mixing 5.0 cm³ of the previous solution with 5.0 cm³ of distilled water. Calculate the concentration of the last solution.",
+          "steps": [
+            "Each step mixes equal volumes, so the dilution factor is $(5.0 + 5.0) \\div 5.0 = 2$.",
+            "After three dilutions: $4.8 \\div 2^{3} = 4.8 \\div 8$.",
+            "So the last solution is 0.60 %. Check: 4.8 → 2.4 → 1.2 → 0.60."
+          ],
+          "answer": "$\\text{concentration} = 0.60\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "4.8*(5.0/(5.0+5.0))**3",
+            "unit": "%"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-colorimetry-unknown",
+          "prompt": "Over the range used, a calibration curve of absorbance against starch concentration is a straight line through the origin. A 2.0 % starch standard gives an absorbance of 0.64. An unknown sample gives 0.24. What is the starch concentration of the unknown, in %?",
+          "hint": "On a straight line through the origin, concentration is proportional to absorbance.",
+          "answer": {
+            "value": 0.75,
+            "tolerance": 0
+          },
+          "explain": "Concentration $= 2.0 \\times \\frac{0.24}{0.64} = 0.75$ %. With a real curve, read across from 0.24 on the absorbance axis to the line, then down.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2.0*0.24/0.64",
+            "dp": 2
+          }
+        },
+        {
+          "type": "text",
+          "text": "Molecular models show shapes in 3D: ball-and-stick kits for a glucose ring, or software that rotates a protein from an online database to show its active site. Every model simplifies, so pick one that shows the feature you need."
+        },
+        {
+          "type": "text",
+          "text": "An eyepiece graticule is a scale with no units. Calibrate it for each objective against a stage micrometer (a scale of known length), then multiply divisions by the length of one division ({{lesson:1.5}})."
+        },
+        {
+          "type": "check",
+          "id": "check-graticule-length",
+          "prompt": "At one magnification, 50 eyepiece graticule divisions line up with 0.40 mm on a stage micrometer. A root hair cell is 23 divisions long. What is its actual length in μm?",
+          "hint": "Convert 0.40 mm to μm, then find the length of one division.",
+          "answer": {
+            "value": 184,
+            "tolerance": 0
+          },
+          "explain": "0.40 mm $= 400$ μm, so one division $= 400 \\div 50 = 8$ μm. Length $= 23 \\times 8 = 184$ μm.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "0.40*1000/50*23",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "A temporary mount holds a thin specimen on a slide: thin layers let light through, and a stain adds contrast."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-moss-mount",
+          "question": "Describe how to prepare a temporary mount of a moss leaf and view it with a light microscope. [4]",
+          "steps": [
+            "Put the specimen on the slide.",
+            "Add a liquid: water, or a stain for contrast.",
+            "Lower the coverslip so no air is trapped.",
+            "View from low power, focusing coarse then fine."
+          ],
+          "answer": "Place a single thin moss leaf flat on a clean slide. Add a drop of water or a stain such as iodine solution. Lower a coverslip at an angle with a mounted needle, so that no air bubbles are trapped. View under the low-power objective first, focusing with the coarse then the fine adjustment, before moving to higher power.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "thin specimen on slide; drop of water or stain; coverslip lowered at an angle to avoid air bubbles; low power first, coarse then fine focus",
+            "requires": [
+              "on a clean slide",
+              [
+                "drop of water",
+                "stain"
+              ],
+              "at an angle",
+              "air bubbles",
+              "low-power",
+              "fine adjustment"
+            ],
+            "forbids": [
+              "second slide",
+              "high power first"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "organisms",
+      "heading": "Organisms, sampling, karyograms and cladograms",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Identify an organism with a [[dichotomous-key|dichotomous key]], a field guide or an app ({{lesson:1.8}}), then classify it by the features it shares with others."
+        },
+        {
+          "type": "text",
+          "text": "[[random-sampling|Random sampling]] places [[quadrat|quadrats]] at random coordinates. It suits estimating a population in a fairly uniform area ({{lesson:3.20}})."
+        },
+        {
+          "type": "text",
+          "text": "Systematic sampling places samples at regular intervals, usually along a transect: a line across a gradient, such as from a pond edge into a meadow. It shows how distribution changes along it."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-heather-transect",
+          "question": "A student wants to know how the percentage cover of heather changes with distance from a footpath, up to 20 m away. Explain why systematic sampling suits this, and outline the method. [4]",
+          "steps": [
+            "Link the aim to a gradient of distance.",
+            "Say what random positions could miss.",
+            "Describe the transect and the regular intervals.",
+            "Add repeats to make the results more reliable."
+          ],
+          "answer": "The aim is to see a change along a gradient, so samples are needed at known distances from the path. Random positions could leave some distances unsampled. Lay a tape measure as a transect at right angles to the path and place a quadrat at regular intervals, such as every 2 m, recording the percentage cover of heather in each. Repeat with several transects and find the mean cover at each distance.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "gradient needs samples at known distances; random positions may miss distances; transect at right angles with quadrats at regular intervals; repeat transects and average",
+            "requires": [
+              "gradient",
+              [
+                "unsampled",
+                "miss"
+              ],
+              "transect",
+              "regular intervals",
+              [
+                "several transects",
+                "repeat"
+              ]
+            ],
+            "forbids": [
+              "random coordinates"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Karyotyping finds the number and structure of chromosomes. Dividing cells are stopped at metaphase, stained, photographed and arranged into a [[karyogram|karyogram]] by size, centromere position and banding."
+        },
+        {
+          "type": "text",
+          "text": "In humans it shows sex (XX or XY) and abnormalities, such as three copies of chromosome 21 in Down syndrome."
+        },
+        {
+          "type": "check",
+          "id": "check-karyotype-metaphase",
+          "prompt": "Why are cells for karyotyping stopped at metaphase?",
+          "hint": "When are chromosomes easiest to see and tell apart?",
+          "options": [
+            {
+              "text": "the chromosomes are most condensed and visible",
+              "correct": true
+            },
+            {
+              "text": "the chromosomes have not yet replicated",
+              "correct": false
+            },
+            {
+              "text": "the nucleus is largest at this stage",
+              "correct": false
+            }
+          ],
+          "explain": "At metaphase the chromosomes are fully condensed, so they can be seen, counted and matched by banding. They have already replicated.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the chromosomes are most condensed and visible"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "cladogram",
+          "statement": "A branching diagram showing the probable evolutionary relationships between groups of organisms, each branch point marking a hypothetical common ancestor.",
+          "plain": "A family tree of species, worked out from shared features or sequences."
+        },
+        {
+          "type": "text",
+          "text": "A [[cladogram|cladogram]] starts at the root, the common ancestor of all its groups. Each node is a hypothetical common ancestor; each terminal branch ends in a group."
+        },
+        {
+          "type": "figure",
+          "id": "5-1-arthropod-cladogram",
+          "alt": "Cladogram of five arthropods, root on the left and tips on the right. From the root, the spider branches off first, then the centipede, then the crab; the last node splits the beetle from the butterfly. Labels mark the root (common ancestor of all five), one node (a hypothetical common ancestor) and the terminal branch to the spider.",
+          "caption": "The beetle and the butterfly share the most recent common ancestor, so they are the most closely related pair."
+        },
+        {
+          "type": "result",
+          "statement": "The more recent the node two groups share, the more closely related they are.",
+          "why": "A recent shared ancestor leaves less time for differences to build up."
+        },
+        {
+          "type": "check",
+          "id": "check-cladogram-reading",
+          "prompt": "Which statement does the arthropod cladogram support?",
+          "hint": "For each pair, find the node where their branches meet. The nearer the tips, the closer the relationship.",
+          "options": [
+            {
+              "text": "the crab is more closely related to the beetle than to the centipede",
+              "correct": true
+            },
+            {
+              "text": "the centipede is more closely related to the spider than to the crab",
+              "correct": false
+            },
+            {
+              "text": "the butterfly evolved from the beetle",
+              "correct": false
+            },
+            {
+              "text": "the spider is the oldest of the five living groups",
+              "correct": false
+            }
+          ],
+          "explain": "The crab meets the beetle at a more recent node than it meets the centipede. The beetle and butterfly share an ancestor; neither evolved from the other. All five are living groups, so none is older.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the crab is more closely related to the beetle than to the centipede"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you build cladograms from base or amino acid sequences and choose between them by parsimony.",
+          "lesson": "1.11"
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "heading": "Technology for collecting and processing data",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sensors with a data logger measure temperature, pH, light intensity, gas concentrations or heart rate, recording at set intervals with no one watching."
+        },
+        {
+          "type": "text",
+          "text": "Databases hold data you could not collect yourself, such as gene sequences and protein structures. You search them and extract what you need."
+        },
+        {
+          "type": "text",
+          "text": "Simulations generate data when a real experiment would be too slow, costly or unethical, such as selection over hundreds of generations. Their output depends on their assumptions."
+        },
+        {
+          "type": "text",
+          "text": "Spreadsheets calculate means, standard deviations and percentage changes for every row at once; graphs and computer models then show patterns."
+        },
+        {
+          "type": "text",
+          "text": "Image analysis software measures lengths and areas, or counts objects, on photographs. Calibrate it with a scale bar first, so pixels convert to real units."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-data-logger",
+          "question": "A student records the temperature inside a compost heap for 48 hours. Suggest three advantages of a temperature probe and data logger over a thermometer read by eye. [3]",
+          "steps": [
+            "Think about readings at night.",
+            "Think about how often readings can be taken.",
+            "Think about human error in reading a scale."
+          ],
+          "answer": "The data logger keeps recording through the night, when no one is there to read a thermometer. It can take readings at short, regular intervals, giving far more data. The readings are objective, with no error from misreading the scale.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "records overnight unattended; frequent regular readings give more data; objective, no misreading",
+            "requires": [
+              [
+                "night",
+                "no one is there"
+              ],
+              [
+                "regular intervals",
+                "more data"
+              ],
+              [
+                "objective",
+                "misreading"
+              ]
+            ],
+            "forbids": [
+              "more accurate"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-image-analysis",
+          "prompt": "A student wants to measure the area of fungus damage on 40 leaves. Which method is most suitable?",
+          "hint": "Which tool measures areas on pictures?",
+          "options": [
+            {
+              "text": "image analysis of calibrated photographs",
+              "correct": true
+            },
+            {
+              "text": "a colorimeter reading of each leaf",
+              "correct": false
+            },
+            {
+              "text": "a computer simulation of fungal growth",
+              "correct": false
+            },
+            {
+              "text": "a sensor and data logger on one leaf",
+              "correct": false
+            }
+          ],
+          "explain": "Image analysis measures areas on calibrated photographs. A colorimeter reads solutions, a simulation makes model data and a sensor does not measure area.",
+          "verify": {
+            "kind": "choice",
+            "truth": "image analysis of calibrated photographs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "For every investigation, address safety (hazard and precaution), ethics (avoid harm; consent from people) and the environment (minimal disturbance, safe disposal).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Precision is how closely repeated readings agree and how fine the scale is; accuracy is closeness to the true value. Record each variable to the same number of decimal places the instrument allows.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Drawings from observation: sharp pencil, single lines, no shading, ruled label lines touching the structure with no arrowheads, title and magnification. Plan diagrams show tissue outlines only.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Chromatography separates the substances in a mixture and identifies them by $R_f$ (same solvent and paper). Colorimetry measures absorbance to find concentration from a calibration curve, after zeroing with a blank.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{concentration after } n \\text{ dilutions by the same factor} = \\frac{\\text{starting concentration}}{(\\text{dilution factor})^{n}}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Temporary mount: thin specimen on a slide, water or stain, coverslip lowered at an angle. Calibrate the eyepiece graticule against a stage micrometer for each objective.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Random sampling estimates a population in a uniform area; systematic sampling along a transect shows change along a gradient. On a cladogram, the more recent the shared node, the closer the relationship.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Sensors with data loggers record often, unattended and objectively. Databases, simulations, spreadsheets and calibrated image analysis collect and process data that would be hard to get by hand.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing \"more accurate\" with no reason. Say why: a longer count makes one miscount matter less, or a sensor removes misreading.",
+    "Writing \"amount\" for a measured variable. Name it: the number of bubbles, the volume of gas, the mass of tissue.",
+    "Shading drawings or using arrowheads on label lines. Use single clean lines and ruled label lines that touch the structure.",
+    "Describing how to view the slide when asked only how to prepare a temporary mount. Answer the steps asked for, and use a coverslip, not a second slide.",
+    "Reading tip order on a cladogram as relatedness. Find the node where two branches meet: the more recent it is, the closer they are."
+  ],
+  "examTips": [
+    "\"Describe\" a method, such as a temporary mount: give the steps in order, one point each. A 3-mark question needs three separate steps.",
+    "\"Suggest\" an advantage of a sensor or a longer count: give a specific reason (more readings, unattended, objective), not just \"more accurate\".",
+    "In Paper 1B data questions, \"identify\" a technique by its proper name: chromatography, colorimetry, serial dilution, transect.",
+    "\"Calculate\" an actual length with a graticule: find the length of one division at that objective first, then multiply, and give the unit (usually μm)."
+  ],
+  "readingMinutes": 23
+}

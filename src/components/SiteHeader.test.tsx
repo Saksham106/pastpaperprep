@@ -34,9 +34,8 @@ describe("SiteHeader", () => {
     render(<SiteHeader authenticated />);
 
     expect(screen.getByRole("link", { name: "Pricing" })).toHaveAttribute("href", "/pricing");
-    expect(screen.getByRole("link", { name: "Articles" })).toHaveAttribute("href", "/articles");
     expect(screen.getByRole("link", { name: "Pricing" })).toHaveClass("nav-pricing");
-    expect(screen.getByRole("link", { name: "My account" })).toHaveAttribute("href", "/account");
+    expect(screen.getByRole("link", { name: "My account" })).toHaveAttribute("href", "/progress");
     expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute("href", "/dashboard");
     expect(screen.getByRole("link", { name: /pastpaperprep home/i })).toHaveAttribute("href", "/");
   });
@@ -54,7 +53,6 @@ describe("SiteHeader", () => {
   it("keeps pricing available before sign-in", () => {
     render(<SiteHeader authenticated={false} />);
     expect(screen.getByRole("link", { name: "Pricing" })).toHaveAttribute("href", "/pricing");
-    expect(screen.getByRole("link", { name: "Articles" })).toHaveAttribute("href", "/articles");
     expect(screen.getByRole("link", { name: "Pricing" })).toHaveClass("nav-pricing");
     expect(screen.getByRole("link", { name: "Log in" })).toHaveAttribute("href", "/login?next=/pricing");
     expect(screen.getByRole("link", { name: "Log in" })).toHaveClass("nav-login");
@@ -96,11 +94,11 @@ describe("SiteHeader", () => {
     expect(screen.getByRole("link", { name: "Log in" })).toHaveAttribute("aria-current", "page");
   });
 
-  it("marks articles as the current destination", () => {
+  it("leaves articles out of the header; the footer links them", () => {
     usePathname.mockReturnValue("/articles/how-to-use-maths-past-papers-effectively");
     render(<SiteHeader authenticated={false} />);
 
-    expect(screen.getByRole("link", { name: "Articles" })).toHaveAttribute("aria-current", "page");
+    expect(screen.queryByRole("link", { name: "Articles" })).not.toBeInTheDocument();
   });
 
   it("opens and closes the phone menu from one button", () => {
@@ -178,7 +176,7 @@ describe("SiteHeader", () => {
     const { container } = render(<SiteHeader authenticated={false} />);
     const pages = container.querySelector("#site-menu .nav-pages");
     const actions = container.querySelector("#site-menu .nav-actions");
-    expect([...(pages?.querySelectorAll("a") ?? [])].map((a) => a.textContent)).toEqual(["Practice by topic", "Articles", "Pricing"]);
+    expect([...(pages?.querySelectorAll("a") ?? [])].map((a) => a.textContent)).toEqual(["Practice by topic", "Pricing"]);
     expect(actions).toContainElement(screen.getByRole("link", { name: "Log in" }));
     expect(actions).toContainElement(screen.getByRole("link", { name: /start practising/i }));
     expect(actions).toContainElement(screen.getByRole("button", { name: /switch to dark theme/i }));

@@ -1,0 +1,764 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "3.19",
+  "slug": "hiv-antibiotics-zoonoses-and-vaccines",
+  "title": "HIV, antibiotics, zoonoses and vaccines",
+  "level": "SL",
+  "topic": 3,
+  "summary": "HIV spreads in body fluids and kills [[helper-t-lymphocyte|helper T-lymphocytes]], so the body makes too few [[antibody|antibodies]] and AIDS follows. [[antibiotic|Antibiotics]] block processes that bacteria have and our cells lack, so they can't touch [[virus|viruses]], and bacteria evolve [[antibiotic-resistance|resistance]] to them. [[zoonosis|Zoonoses]] such as COVID-19 jump to humans from other species. [[vaccine|Vaccines]] build immunity without the disease, and enough immune people give [[herd-immunity|herd immunity]]. You also calculate [[percentage-change|percentage change]] and percentage difference from COVID-19 data.",
+  "goals": [
+    {
+      "text": "Outline how HIV is transmitted in body fluids, and explain how the loss of helper T-lymphocytes leads to AIDS.",
+      "bullets": [
+        "C3.2.11",
+        "C3.2.12"
+      ]
+    },
+    {
+      "text": "Explain why antibiotics kill bacteria but not human cells or viruses, and how resistance to several antibiotics evolves.",
+      "bullets": [
+        "C3.2.13",
+        "C3.2.14"
+      ]
+    },
+    {
+      "text": "Define a zoonosis and outline how tuberculosis, rabies, Japanese encephalitis and COVID-19 reach humans.",
+      "bullets": [
+        "C3.2.15"
+      ]
+    },
+    {
+      "text": "Explain how vaccines give immunity, and how herd immunity prevents epidemics.",
+      "bullets": [
+        "C3.2.16",
+        "C3.2.17"
+      ]
+    },
+    {
+      "text": "Calculate percentage change and percentage difference, and evaluate data from the COVID-19 pandemic.",
+      "bullets": [
+        "C3.2.18"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.6",
+    "3.17",
+    "3.18"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "how HIV causes AIDS",
+    "why antibiotics don't work on viruses",
+    "evolution of antibiotic resistance",
+    "zoonotic diseases",
+    "how vaccines work",
+    "herd immunity",
+    "percentage change and percentage difference"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-antigen",
+      "prompt": "What does an antibody bind to?",
+      "hint": "Antibodies are made in response to molecules on the surface of a [[pathogen|pathogen]].",
+      "options": [
+        {
+          "text": "a specific antigen",
+          "correct": true
+        },
+        {
+          "text": "any foreign cell",
+          "correct": false
+        },
+        {
+          "text": "a memory cell",
+          "correct": false
+        },
+        {
+          "text": "an antibiotic",
+          "correct": false
+        }
+      ],
+      "explain": "Each antibody binds to one specific [[antigen|antigen]]. Revise it in {{lesson:3.18}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a specific antigen"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-bacteria",
+      "prompt": "Which of these do bacteria have but human cells lack?",
+      "hint": "Think about what surrounds the plasma membrane, and the size of the ribosomes.",
+      "options": [
+        {
+          "text": "a cell wall, and 70S ribosomes in the cytoplasm",
+          "correct": true
+        },
+        {
+          "text": "DNA and ribosomes",
+          "correct": false
+        },
+        {
+          "text": "a plasma membrane",
+          "correct": false
+        },
+        {
+          "text": "a nucleus and 80S ribosomes",
+          "correct": false
+        }
+      ],
+      "explain": "Bacteria have a cell wall, and 70S ribosomes in their cytoplasm; the ribosomes in human cytoplasm are 80S (human mitochondria have their own smaller, [[prokaryote|prokaryote]]-like ribosomes, but only inside the mitochondria). Revise it in {{lesson:1.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a cell wall, and 70S ribosomes in the cytoplasm"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "hiv",
+      "heading": "HIV and AIDS",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "HIV (human immunodeficiency [[virus|virus]]) passes between people in body fluids: blood, semen, vaginal fluid and breast milk. It spreads by unprotected sex, shared hypodermic needles, transfusion of unscreened blood, and from mother to baby during pregnancy, birth or breastfeeding. It is not spread by saliva, sweat, insect bites or sharing cups."
+        },
+        {
+          "type": "check",
+          "id": "check-hiv-route",
+          "prompt": "Which of these can transmit HIV?",
+          "hint": "HIV must get from the body fluids of one person into the body of another.",
+          "options": [
+            {
+              "text": "sharing a needle used to inject drugs",
+              "correct": true
+            },
+            {
+              "text": "a mosquito bite",
+              "correct": false
+            },
+            {
+              "text": "drinking from the same cup",
+              "correct": false
+            },
+            {
+              "text": "shaking hands",
+              "correct": false
+            }
+          ],
+          "explain": "A shared needle carries infected blood into the bloodstream. Mosquitoes, saliva and skin contact don't pass HIV on.",
+          "verify": {
+            "kind": "choice",
+            "truth": "sharing a needle used to inject drugs"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Of the [[lymphocyte|lymphocytes]], HIV infects mainly [[helper-t-lymphocyte|helper T-lymphocytes]], and kills them. B-lymphocytes are not infected."
+        },
+        {
+          "type": "text",
+          "text": "Helper T-lymphocytes activate B-lymphocytes, which divide to form plasma cells that secrete [[antibody|antibodies]]. As helper T-lymphocyte numbers fall over several years, fewer antibodies are made."
+        },
+        {
+          "type": "text",
+          "text": "The person can no longer fight opportunistic infections, such as some pneumonias and tuberculosis, that a healthy immune system would control. This is AIDS (acquired immunodeficiency syndrome)."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-hiv-aids",
+          "question": "Explain how infection with HIV can lead to AIDS. [4]",
+          "steps": [
+            "Name the cells HIV kills.",
+            "Link them to antibody production.",
+            "Give the consequence, and name the condition."
+          ],
+          "answer": "HIV infects helper T-lymphocytes and kills them, so their number falls. Helper T-lymphocytes activate B-lymphocytes, so fewer plasma cells form and fewer antibodies are produced. The person can no longer fight opportunistic infections that a healthy immune system would control. This condition is AIDS, acquired immunodeficiency syndrome.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "HIV kills helper T-lymphocytes; fewer B-lymphocytes activated so fewer antibodies; opportunistic infections; AIDS",
+            "requires": [
+              "helper T-lymphocytes",
+              [
+                "kills them",
+                "killed"
+              ],
+              "fewer antibodies",
+              "opportunistic infections",
+              "AIDS"
+            ],
+            "forbids": [
+              "infects B-lymphocytes",
+              "kills all white blood cells",
+              "antibiotic"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hiv-antibodies",
+          "prompt": "Why does a person with AIDS produce fewer antibodies?",
+          "hint": "Which lymphocytes does HIV kill, and what do those cells normally do?",
+          "options": [
+            {
+              "text": "too few helper T-lymphocytes are left to activate B-lymphocytes",
+              "correct": true
+            },
+            {
+              "text": "HIV infects and kills the B-lymphocytes",
+              "correct": false
+            },
+            {
+              "text": "HIV breaks down antibodies in the blood",
+              "correct": false
+            },
+            {
+              "text": "HIV infects red blood cells",
+              "correct": false
+            }
+          ],
+          "explain": "HIV kills helper T-lymphocytes. B-lymphocytes survive but are rarely activated, so few antibodies are made.",
+          "verify": {
+            "kind": "choice",
+            "truth": "too few helper T-lymphocytes are left to activate B-lymphocytes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "antibiotics",
+      "heading": "Antibiotics and resistance",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "antibiotic",
+          "statement": "A chemical that kills bacteria or stops them growing by blocking a process that bacteria have and human cells lack, or carry out with different structures.",
+          "plain": "A drug that hits a target only bacteria have."
+        },
+        {
+          "type": "text",
+          "text": "Bacteria are [[prokaryote|prokaryotes]], and each [[antibiotic|antibiotic]] targets a difference from our cells. Penicillin blocks the building of the bacterial cell wall; human cells have no wall. Streptomycin and tetracycline block protein synthesis on 70S ribosomes; ribosomes in human cytoplasm are 80S."
+        },
+        {
+          "type": "text",
+          "text": "Antibiotics fail against viruses. A virus has no metabolism of its own: no cell wall, no ribosomes, no enzymes of its own for these processes. It reproduces using the host cell's ribosomes and enzymes, so there is nothing for an antibiotic to block."
+        },
+        {
+          "type": "check",
+          "id": "check-antibiotic-flu",
+          "prompt": "A patient with influenza asks for antibiotics. Why would they not help?",
+          "hint": "What do antibiotics block, and does a virus have it?",
+          "options": [
+            {
+              "text": "viruses have no metabolism of their own for antibiotics to block",
+              "correct": true
+            },
+            {
+              "text": "the influenza virus has become resistant to antibiotics",
+              "correct": false
+            },
+            {
+              "text": "antibiotics only work on fungi",
+              "correct": false
+            },
+            {
+              "text": "antibiotics destroy the patient's antibodies",
+              "correct": false
+            }
+          ],
+          "explain": "A virus uses the host cell's processes, which antibiotics don't target. Resistance is not the reason: antibiotics never worked on viruses.",
+          "verify": {
+            "kind": "choice",
+            "truth": "viruses have no metabolism of their own for antibiotics to block"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Bacteria vary. A random mutation, or a plasmid from another bacterium, can give a few cells a resistance gene, for example for an enzyme that breaks the antibiotic down."
+        },
+        {
+          "type": "text",
+          "text": "The antibiotic is a selection pressure: susceptible bacteria die, resistant ones survive and reproduce, and their offspring inherit the gene. Bacteria reproduce fast, so [[antibiotic-resistance|antibiotic resistance]] spreads quickly. The bacteria evolve, not the patient."
+        },
+        {
+          "type": "text",
+          "text": "Exposure to many antibiotics has selected strains of pathogenic bacteria that resist several of them, such as MRSA (methicillin-resistant Staphylococcus aureus) and multidrug-resistant tuberculosis."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-resistance",
+          "question": "Over ten years, a hospital found that more and more of the Klebsiella pneumoniae bacteria from its patients survived the antibiotic it used most. Explain how this resistance evolved. [4]",
+          "steps": [
+            "Start with variation: where the gene came from.",
+            "Name the selection pressure, then who survives and reproduces.",
+            "Finish with inheritance and the change in the population."
+          ],
+          "answer": "A random mutation, or a plasmid gained from another bacterium, gave some bacteria a gene for resistance. Using the antibiotic in the hospital was a selection pressure. Bacteria without the gene were killed, while resistant bacteria survived. The survivors reproduced and passed the resistance gene to their offspring. Over many generations the proportion of resistant bacteria in the population increased.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "variation by mutation or plasmid; antibiotic is a selection pressure; susceptible die, resistant survive and reproduce; offspring inherit the gene; proportion of resistant bacteria rises",
+            "requires": [
+              [
+                "mutation",
+                "plasmid"
+              ],
+              "selection pressure",
+              "survived",
+              [
+                "reproduced",
+                "reproduce"
+              ],
+              [
+                "offspring",
+                "passed the resistance gene"
+              ],
+              [
+                "proportion of resistant bacteria",
+                "more resistant bacteria"
+              ]
+            ],
+            "forbids": [
+              "patient became resistant",
+              "in order to survive",
+              "needed to become resistant"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Careful use slows the emergence of multiresistant bacteria: prescribe antibiotics only for bacterial infections, finish the course as prescribed, stop routine use in healthy farm animals, and keep hospitals hygienic."
+        },
+        {
+          "type": "text",
+          "text": "New techniques open new lines of research. Automated tests and computer models now screen libraries of millions of chemicals for antibacterial activity, and this approach is finding new candidate antibiotics, such as halicin, found in 2020."
+        },
+        {
+          "type": "check",
+          "id": "check-resistance-practice",
+          "prompt": "Which practice speeds up the evolution of antibiotic resistance?",
+          "hint": "Resistance spreads fastest when antibiotics are used where they aren't needed.",
+          "options": [
+            {
+              "text": "giving antibiotics to healthy farm animals to make them grow faster",
+              "correct": true
+            },
+            {
+              "text": "washing hands between patients",
+              "correct": false
+            },
+            {
+              "text": "testing which bacterium causes an infection before prescribing",
+              "correct": false
+            },
+            {
+              "text": "screening chemical libraries for new antibiotics",
+              "correct": false
+            }
+          ],
+          "explain": "Routine use on healthy animals selects resistant bacteria with no medical benefit. The other three slow resistance or help replace failing antibiotics.",
+          "verify": {
+            "kind": "choice",
+            "truth": "giving antibiotics to healthy farm animals to make them grow faster"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zoonoses",
+      "heading": "Zoonoses",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "zoonosis",
+          "statement": "An infectious disease that passes to humans from another animal species.",
+          "plain": "A disease people catch from animals."
+        },
+        {
+          "type": "text",
+          "text": "[[zoonosis|Zoonoses]] are common: most new human infectious diseases come from animals. The [[pathogen|pathogens]] reach us in varied ways:"
+        },
+        {
+          "type": "text",
+          "text": "1. Bovine tuberculosis: the bacterium Mycobacterium bovis infects cattle. People catch it from unpasteurized milk or by breathing droplets from infected animals. (Most human tuberculosis is caused by Mycobacterium tuberculosis, which passes between people.)"
+        },
+        {
+          "type": "text",
+          "text": "2. Rabies: a virus in the saliva of infected mammals, mostly dogs, enters through a bite. It is almost always fatal once symptoms start."
+        },
+        {
+          "type": "text",
+          "text": "3. Japanese encephalitis: a virus of pigs and wading birds in Asia, carried to humans by mosquitoes. It inflames the brain."
+        },
+        {
+          "type": "text",
+          "text": "4. COVID-19: caused by the coronavirus SARS-CoV-2, which probably came from bats (the exact route is still debated). From late 2019 it spread between people in airborne droplets and became a pandemic."
+        },
+        {
+          "type": "text",
+          "text": "Its consequences were profound: millions of deaths, overloaded hospitals, lockdowns, closed schools and worldwide economic damage."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-zoonoses",
+          "question": "Outline, using two named examples, how zoonoses can reach humans. [4]",
+          "steps": [
+            "Define a zoonosis.",
+            "Give a first example with its animal source and route into humans.",
+            "Give a second example with a different route."
+          ],
+          "answer": "A zoonosis is an infectious disease that transfers to humans from another species. Rabies is caused by a virus in the saliva of infected dogs and other mammals, and it enters humans through a bite. Japanese encephalitis is caused by a virus that lives in pigs and wading birds. Mosquitoes carry it from these animals to humans when they bite.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "definition of zoonosis; rabies via bites of infected mammals; Japanese encephalitis from pigs and birds via mosquitoes",
+            "requires": [
+              "another species",
+              "rabies",
+              "bite",
+              [
+                "Japanese encephalitis",
+                "tuberculosis"
+              ],
+              [
+                "mosquitoes",
+                "milk"
+              ]
+            ],
+            "forbids": [
+              "rabies is caused by a bacterium",
+              "spread only between humans"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-zoonosis-route",
+          "prompt": "Which zoonosis reaches humans through the bite of an infected mosquito?",
+          "hint": "Which one has pigs and wading birds as its animal hosts?",
+          "options": [
+            {
+              "text": "Japanese encephalitis",
+              "correct": true
+            },
+            {
+              "text": "rabies",
+              "correct": false
+            },
+            {
+              "text": "bovine tuberculosis",
+              "correct": false
+            },
+            {
+              "text": "COVID-19",
+              "correct": false
+            }
+          ],
+          "explain": "Mosquitoes carry Japanese encephalitis from pigs and wading birds. Rabies enters through a bite, bovine tuberculosis through milk or droplets, and COVID-19 in airborne droplets.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Japanese encephalitis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vaccines",
+      "heading": "Vaccines and herd immunity",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "vaccine",
+          "statement": "A preparation of antigens, or of DNA or RNA coding for them, that builds immunity against a specific pathogen without causing the disease.",
+          "plain": "A safe preview of a pathogen that trains the immune system."
+        },
+        {
+          "type": "text",
+          "text": "A [[vaccine|vaccine]] contains [[antigen|antigens]]: a killed or weakened pathogen, or purified parts of it. Or it contains RNA or DNA coding for an antigen, which your own cells then make; COVID-19 mRNA vaccines code for the virus's spike protein."
+        },
+        {
+          "type": "text",
+          "text": "The [[adaptive-immune-system|adaptive immune system]] responds to the antigen without the disease, leaving long-lived [[memory-cell|memory cells]]. If the real pathogen arrives, they give a fast, large secondary response that usually destroys it before it causes disease. This is immunization."
+        },
+        {
+          "type": "check",
+          "id": "check-vaccine-contents",
+          "prompt": "What does a vaccine contain?",
+          "hint": "A vaccine provides something for the immune system to respond to.",
+          "options": [
+            {
+              "text": "antigens, or nucleic acid coding for an antigen",
+              "correct": true
+            },
+            {
+              "text": "antibodies against the pathogen",
+              "correct": false
+            },
+            {
+              "text": "memory cells from an immune person",
+              "correct": false
+            },
+            {
+              "text": "antibiotics",
+              "correct": false
+            }
+          ],
+          "explain": "A vaccine supplies the antigen, or its code. The person's own lymphocytes make the antibodies and memory cells.",
+          "verify": {
+            "kind": "choice",
+            "truth": "antigens, or nucleic acid coding for an antigen"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "herd immunity",
+          "statement": "Protection of a whole population from an infectious disease that spreads between people, when a high enough percentage of its members are immune.",
+          "plain": "Enough immune people stop the disease reaching the rest."
+        },
+        {
+          "type": "text",
+          "text": "An infected person passes a pathogen on mainly to people who are not immune. If a sufficient percentage of the population is immune, transmission is greatly impeded, chains of infection die out and an epidemic is unlikely. This is [[herd-immunity|herd immunity]]."
+        },
+        {
+          "type": "text",
+          "text": "People depend on each other: each person's immunity also protects those who can't be vaccinated, such as newborn babies. The more easily a disease spreads, the higher the percentage that must be immune."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-herd-immunity",
+          "question": "In a town, 95% of children are vaccinated against measles. Explain how this protects the 5% who are not vaccinated. [3]",
+          "steps": [
+            "Say what vaccination does to the vaccinated children.",
+            "Link this to transmission.",
+            "Say what that means for the unvaccinated children, and name the effect."
+          ],
+          "answer": "The vaccinated children are immune, so they are unlikely to catch the disease or pass it on. An infected child therefore meets few people who are not immune, so transmission is greatly impeded and chains of infection die out. The unvaccinated children are unlikely to be exposed to the pathogen, so they are protected by herd immunity.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "vaccinated are immune and don't pass it on; transmission impeded; unvaccinated rarely exposed: herd immunity",
+            "requires": [
+              "immune",
+              [
+                "pass it on",
+                "transmission"
+              ],
+              "few people who are not immune",
+              "herd immunity"
+            ],
+            "forbids": [
+              "antibodies from the vaccinated",
+              "everyone must be vaccinated"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Research is published so other scientists can check it, and news reports often appear before that checking is finished, so treat early reports with care. Vaccines are tested rigorously, and the risk of serious side effects is minimal but not nil. Science gives a pragmatic truth, that the benefit far outweighs the risk, not certainty."
+        },
+        {
+          "type": "check",
+          "id": "check-vaccine-safety",
+          "prompt": "Which statement about the safety of an approved vaccine is most scientifically accurate?",
+          "hint": "Science deals in evidence and risk, not certainty.",
+          "options": [
+            {
+              "text": "the risk of serious side effects is very small but not zero",
+              "correct": true
+            },
+            {
+              "text": "it has been proved to be completely safe",
+              "correct": false
+            },
+            {
+              "text": "it is unsafe, because a few people had side effects",
+              "correct": false
+            },
+            {
+              "text": "it is safe because it contains antibodies, not antigens",
+              "correct": false
+            }
+          ],
+          "explain": "Trials show the risk is minimal, so vaccination is the pragmatic choice, but no test can prove a risk is zero.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the risk of serious side effects is very small but not zero"
+          }
+        }
+      ]
+    },
+    {
+      "id": "covid-data",
+      "heading": "Evaluating COVID-19 data",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Use [[percentage-change|percentage change]] for one quantity at two times, dividing by the initial value. A fall gives a negative answer."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{percentage change} = \\frac{\\text{final value} - \\text{initial value}}{\\text{initial value}} \\times 100",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Use percentage difference to compare two groups, dividing by the reference value: the control, or the value the question names."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{percentage difference} = \\frac{\\text{value} - \\text{reference value}}{\\text{reference value}} \\times 100",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-percentage-change-cases",
+          "question": "A city recorded 2840 new COVID-19 cases in the week a vaccination campaign began, and 1065 new cases in one week two months later. Calculate the percentage change in weekly cases, to 3 significant figures.",
+          "steps": [
+            "Initial value 2840, final value 1065.",
+            "$\\frac{1065 - 2840}{2840} \\times 100 = \\frac{-1775}{2840} \\times 100 = -62.5$",
+            "The minus sign shows a decrease."
+          ],
+          "answer": "$\\text{percentage change} = -62.5\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(1065-2840)/2840*100",
+            "sf": 3,
+            "unit": "%",
+            "signed": true
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-percentage-difference-admissions",
+          "question": "In one month, adults aged over 60 who were not vaccinated were admitted to hospital with COVID-19 at a rate of 48.6 per 100 000. Vaccinated adults of the same age were admitted at 7.3 per 100 000. Calculate how much lower the rate was for vaccinated adults, as a percentage of the unvaccinated rate, to 3 significant figures.",
+          "steps": [
+            "The question names the reference: the unvaccinated rate, 48.6. It asks how much lower, so subtract the vaccinated rate from it.",
+            "$\\frac{48.6 - 7.3}{48.6} \\times 100 = \\frac{41.3}{48.6} \\times 100 = 84.979...$",
+            "Round: the rate was 85.0% lower in vaccinated adults."
+          ],
+          "answer": "$\\text{percentage by which the rate is lower} \\approx 85.0\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(48.6-7.3)/48.6*100",
+            "sf": 3,
+            "unit": "%"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-percentage-change-hospital",
+          "prompt": "A region had 1520 people in hospital with COVID-19 on 1 March and 2204 on 1 April. Calculate the percentage change.",
+          "hint": "Divide the change by the value on 1 March.",
+          "answer": {
+            "value": 45,
+            "tolerance": 0
+          },
+          "explain": "$\\frac{2204 - 1520}{1520} \\times 100 = \\frac{684}{1520} \\times 100 = 45\\%$, an increase.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(2204-1520)/1520*100",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "When you evaluate pandemic data, look for limitations as well as trends. Compare rates (per 100 000 people), not totals, when populations differ. Case counts depend on how much testing is done. Age, lockdowns or new variants may explain a difference, and a correlation does not prove cause."
+        },
+        {
+          "type": "check",
+          "id": "check-evaluate-deaths",
+          "prompt": "A news report says country P had three times as many COVID-19 deaths as country Q, so P handled the pandemic worse. What should you check first?",
+          "hint": "Could the difference come from something other than how the pandemic was handled?",
+          "options": [
+            {
+              "text": "deaths per 100 000 people in each country, not total deaths",
+              "correct": true
+            },
+            {
+              "text": "nothing, because a threefold difference is too large to question",
+              "correct": false
+            },
+            {
+              "text": "the land area of each country",
+              "correct": false
+            },
+            {
+              "text": "how many antibiotics each country used",
+              "correct": false
+            }
+          ],
+          "explain": "If P has three times as many people, its death rate could equal Q's. Age structure and testing also need checking. Antibiotics don't treat COVID-19.",
+          "verify": {
+            "kind": "choice",
+            "truth": "deaths per 100 000 people in each country, not total deaths"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "HIV spreads in blood, semen, vaginal fluid and breast milk. It kills helper T-lymphocytes, so fewer antibodies are made; opportunistic infections the body can no longer fight then take hold: this is AIDS.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Antibiotics block processes in bacteria that eukaryotic cells lack: building a bacterial cell wall, or protein synthesis on 70S ribosomes (eukaryotic cytoplasm has 80S). Viruses have no metabolism of their own, so antibiotics don't affect them.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Antibiotic use selects resistant bacteria, and strains resistant to several antibiotics have evolved. Careful use slows this.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Zoonoses transfer from other species to humans: bovine tuberculosis (from cattle, in milk or droplets), rabies (bites), Japanese encephalitis (mosquitoes), COVID-19 (probably from bats).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Vaccines contain antigens, or nucleic acid coding for them, and leave memory cells without the disease. When enough people are immune, herd immunity impedes transmission.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{percentage change} = \\frac{\\text{final value} - \\text{initial value}}{\\text{initial value}} \\times 100",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying antibiotics treat HIV, influenza or COVID-19. They act only on bacteria.",
+    "Saying a patient \"becomes resistant\", or bacteria change because they need to. The antibiotic selects bacteria that are already resistant.",
+    "Saying vaccines contain antibodies. They contain antigens, or nucleic acid coding for them.",
+    "Saying HIV kills all white blood cells or the B-lymphocytes. It kills helper T-lymphocytes.",
+    "Dividing a percentage change by the final value. Divide by the initial value, and keep the minus sign for a decrease."
+  ],
+  "examTips": [
+    "\"Explain\" how HIV leads to AIDS: helper T-lymphocytes killed, fewer antibodies, opportunistic infections. Each link earns a mark.",
+    "\"Explain\" resistance in terms of bacteria and the antibiotic: variation, selection pressure, survive, reproduce, pass on the gene. General natural selection points score nothing.",
+    "In Paper 1A, antibiotics fail against viruses because viruses have no metabolism of their own, not because of resistance.",
+    "\"Evaluate\" COVID-19 data in Paper 1B or Paper 2 Section A: give a trend with figures, then a limitation such as totals instead of rates or testing levels."
+  ],
+  "readingMinutes": 23
+}

@@ -20,7 +20,7 @@ describe("DashboardContent", () => {
     expect(worksheetsLink.parentElement).toHaveClass("dashboard-heading-actions");
     expect(worksheetsLink.closest(".dashboard-qualification-row")).toBeNull();
     expect(worksheetsLink.closest('[role="tablist"]')).toBeNull();
-    expect(screen.getByRole("link", { name: /my account/i })).toHaveAttribute("href", "/account");
+    expect(screen.getByRole("link", { name: /plan & credits/i })).toHaveAttribute("href", "/account");
     expect(screen.getByRole("link", { name: /password settings/i })).toHaveAttribute("href", "/account/password");
     expect(screen.getByRole("link", { name: /view your access/i })).toHaveAttribute("href", "/account/subscription");
     expect(screen.queryByRole("link", { name: /manage plan/i })).not.toBeInTheDocument();

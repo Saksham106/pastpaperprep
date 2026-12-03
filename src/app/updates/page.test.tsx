@@ -24,6 +24,12 @@ describe("Updates page", () => {
     }
   });
 
+  it("links IB banks by level, never to a bare subject slug with no page", () => {
+    const bm = UPDATES.filter((update) => hrefs(update.links).some((href) => href.includes("ib-business-management")));
+    expect(bm.length).toBeGreaterThanOrEqual(2);
+    for (const update of bm) expect(hrefs(update.links).filter((href) => href.startsWith("/banks/"))).toEqual(["/banks/ib-business-management-hl", "/banks/ib-business-management-sl"]);
+  });
+
   it("drops links to banks that aren't live and to the past-paper library while it's off", () => {
     const resolve = linkResolver({ pastPapers: false, liveBanks: new Set(["igcse"]) });
     expect(resolve([{ label: "a", href: "/banks/igcse" }, { label: "b", href: "/banks/ib-hl" }, { label: "c", href: "/past-papers/x" }, { label: "d", href: "/worksheets" }]).map((link) => link.label)).toEqual(["a", "d"]);
@@ -47,9 +53,9 @@ describe("Updates page", () => {
   it("makes a row with one link clickable through its title, and keeps several links separate", () => {
     render(<UpdatesPage />);
     const log = screen.getByRole("region", { name: "All updates" });
-    expect(within(log).getByRole("link", { name: "IB Maths AI course notes" })).toHaveAttribute("href", "/revision-notes/ib-math-ai");
-    expect(within(log).queryByRole("link", { name: "Every question now explained" })).toBeNull();
-    expect(within(log).getAllByRole("link", { name: "Chemistry HL" })[0]).toHaveAttribute("href", "/banks/ib-chemistry-hl");
+    expect(within(log).getByRole("link", { name: "Revise a topic from its questions" })).toHaveAttribute("href", "/revision-notes");
+    expect(within(log).queryByRole("link", { name: "11 more A Level guides" })).toBeNull();
+    expect(within(log).getByRole("link", { name: "Moving up from IGCSE" })).toHaveAttribute("href", "/articles/igcse-to-a-level-guide");
   });
 
   it("shows each date once, with that day's updates under it", () => {

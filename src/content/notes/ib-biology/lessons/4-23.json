@@ -1,0 +1,587 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "4.23",
+  "slug": "gene-pools-and-the-hardy-weinberg-equation",
+  "title": "Gene pools and the Hardy–Weinberg equation",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "A [[gene-pool|gene pool]] is every [[allele|allele]] of every gene in a [[population|population]]. [[natural-selection|Natural selection]] changes how common each allele is, its [[allele-frequency|allele frequency]], in three patterns: directional, stabilizing and disruptive. The [[hardy-weinberg-equation|Hardy–Weinberg equation]] predicts [[genotype|genotype]] frequencies when allele frequencies are stable and mating is random, so a mismatch shows that one of its conditions is broken.",
+  "goals": [
+    {
+      "text": "Describe a gene pool, calculate allele frequencies from genotype counts, and explain why isolated populations, including human ones, have different allele frequencies.",
+      "bullets": [
+        "D4.1.9",
+        "D4.1.10"
+      ]
+    },
+    {
+      "text": "Explain how natural selection between individuals with different heritable traits changes allele frequencies, and how artificial selection differs.",
+      "bullets": [
+        "D4.1.11",
+        "D4.1.15"
+      ]
+    },
+    {
+      "text": "Distinguish [[directional-selection|directional]], [[stabilizing-selection|stabilizing]] and [[disruptive-selection|disruptive selection]] from data or graphs.",
+      "bullets": [
+        "D4.1.12"
+      ]
+    },
+    {
+      "text": "Use $p + q = 1$ and $p^2 + 2pq + q^2 = 1$ to calculate allele and genotype frequencies.",
+      "bullets": [
+        "D4.1.13"
+      ]
+    },
+    {
+      "text": "State the conditions for genetic equilibrium and deduce which one is broken when genotype frequencies don't fit.",
+      "bullets": [
+        "D4.1.14"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.16",
+    "4.17",
+    "4.22",
+    "1.13"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "Hardy-Weinberg calculation",
+    "Hardy Weinberg equilibrium",
+    "allele frequency",
+    "p and q genetics",
+    "directional stabilizing disruptive selection",
+    "artificial selection",
+    "gene pool"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-heterozygous",
+      "prompt": "A plant has the genotype Tt. Which word describes it?",
+      "hint": "Are its two alleles of the gene the same or different?",
+      "options": [
+        {
+          "text": "heterozygous",
+          "correct": true
+        },
+        {
+          "text": "homozygous dominant",
+          "correct": false
+        },
+        {
+          "text": "homozygous recessive",
+          "correct": false
+        }
+      ],
+      "explain": "Tt has two different alleles of the gene, so it is [[heterozygous|heterozygous]]. TT is [[homozygous|homozygous]] dominant and tt is homozygous recessive. Revise it in {{lesson:4.16}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "heterozygous"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-selection",
+      "prompt": "In natural selection, which individuals pass on their alleles most often?",
+      "hint": "Surviving is only half of it.",
+      "options": [
+        {
+          "text": "those best suited to the environment, which survive and reproduce more",
+          "correct": true
+        },
+        {
+          "text": "the strongest individuals, whether or not they reproduce",
+          "correct": false
+        },
+        {
+          "text": "those that change their traits during life to suit the environment",
+          "correct": false
+        }
+      ],
+      "explain": "Better-suited individuals survive and reproduce more, so their alleles are passed on more often. Strength only matters if it leads to more offspring, and traits gained during life are not inherited. Revise it in {{lesson:4.22}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "those best suited to the environment, which survive and reproduce more"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "gene-pools",
+      "heading": "Gene pools and allele frequencies",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture every copy of every gene carried by all the members of a [[population|population]] that breed together. That collection is its [[gene-pool|gene pool]]. Each diploid individual carries just two copies of each gene (in humans, males have only one copy of most genes on the X chromosome), but the gene pool can hold many [[allele|alleles]] of it."
+        },
+        {
+          "type": "text",
+          "text": "To describe a gene pool, biologists give the [[allele-frequency|allele frequency]] of each allele: the share of all copies of the gene that are that allele."
+        },
+        {
+          "type": "definition",
+          "term": "allele frequency",
+          "statement": "The proportion of all copies of a gene in a gene pool that are one particular allele, given as a decimal or a percentage.",
+          "plain": "Out of every copy of the gene in the population, what fraction is this allele?"
+        },
+        {
+          "type": "text",
+          "text": "To find it from genotype counts, count alleles, not individuals. Each [[homozygous|homozygous]] individual carries two copies of one allele; each [[heterozygous|heterozygous]] individual carries one copy of each. In a diploid population, for a gene not on a sex chromosome, the total number of copies is twice the number of individuals."
+        },
+        {
+          "type": "example",
+          "id": "ex-allele-frequency-mice",
+          "question": "A population of 250 field mice is genotyped for a coat-colour gene with alleles B and b. There are 90 BB, 110 Bb and 50 bb mice. Calculate the frequency of allele b.",
+          "steps": [
+            "Total copies of the gene: $2 \\times 250 = 500$.",
+            "Copies of b: each bb mouse has two and each Bb mouse has one, so $2 \\times 50 + 110 = 210$.",
+            "Frequency of b: $210 \\div 500 = 0.42$.",
+            "Check: the frequency of B is $1 - 0.42 = 0.58$, and the two add up to 1."
+          ],
+          "answer": "$\\text{frequency of b} = 0.42$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(2*50 + 110)/(2*250)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-allele-frequency-count",
+          "prompt": "A population of 400 snails has 210 RR, 140 Rr and 50 rr individuals. What is the frequency of allele R?",
+          "hint": "Each RR snail carries two copies of R and each Rr snail carries one. There are 800 copies of the gene in total.",
+          "answer": {
+            "value": 0.7,
+            "tolerance": 0
+          },
+          "explain": "Copies of R $= 2 \\times 210 + 140 = 560$, out of $2 \\times 400 = 800$ copies. Frequency $= 560 \\div 800 = 0.7$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(2*210 + 140)/(2*400)",
+            "dp": 2
+          }
+        },
+        {
+          "type": "text",
+          "text": "Populations of one species that are cut off from each other by mountains, sea or distance don't interbreed, so no alleles flow between their gene pools. Each gene pool then changes on its own: through different [[selection-pressure|selection pressures]], new mutations, and chance, which has the biggest effect in small populations. Over many generations their allele frequencies drift apart. If the gap grows large enough, [[reproductive-isolation|reproductive isolation]] can follow and lead to [[speciation|speciation]]."
+        },
+        {
+          "type": "text",
+          "text": "Human populations show this. Allele frequency databases, such as gnomAD or the 1000 Genomes Project data in Ensembl, list the frequency of an allele in each population. Take the ABO blood group gene, with alleles for A, B and O. In many Indigenous populations of Central and South America almost everyone is group O, so the O allele frequency is close to 1. The B allele, by contrast, reaches some of its highest frequencies in parts of Central and South Asia."
+        },
+        {
+          "type": "check",
+          "id": "check-isolated-populations",
+          "prompt": "Two populations of a lizard live on islands 200 km apart. Why are their allele frequencies likely to differ?",
+          "hint": "What stops differences from being evened out?",
+          "options": [
+            {
+              "text": "no interbreeding between them, so each gene pool changes separately",
+              "correct": true
+            },
+            {
+              "text": "lizards on each island change their alleles to suit the island",
+              "correct": false
+            },
+            {
+              "text": "they are already separate species",
+              "correct": false
+            },
+            {
+              "text": "allele frequencies are fixed when a population first forms",
+              "correct": false
+            }
+          ],
+          "explain": "With no gene flow, selection, mutation and chance change each gene pool separately. Individuals cannot change their alleles, and the two groups stay one species unless they can no longer interbreed. Allele frequencies are not fixed; they change over generations.",
+          "verify": {
+            "kind": "choice",
+            "truth": "no interbreeding between them, so each gene pool changes separately"
+          }
+        }
+      ]
+    },
+    {
+      "id": "selection",
+      "heading": "Selection changes allele frequencies",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Darwin explained [[evolution|evolution]] by [[natural-selection|natural selection]] without knowing about genes. Later biologists joined his theory to Mendel's genetics, an approach called neo-Darwinism, and described evolution as a change in allele frequencies in a gene pool over generations."
+        },
+        {
+          "type": "text",
+          "text": "Individuals differ in heritable traits. Where a [[selection-pressure|selection pressure]] acts, those with a better-suited trait have higher [[fitness|fitness]]: they survive and reproduce more. They pass on the alleles behind that trait to more offspring, so those alleles become more frequent in the next generation's gene pool. Alleles for less-suited traits become rarer."
+        },
+        {
+          "type": "text",
+          "text": "Selection acts on phenotypes. Plot the number of individuals against a varying trait, such as beak size, and selection can change the curve in three ways."
+        },
+        {
+          "type": "figure",
+          "id": "4-23-selection-types",
+          "alt": "Three graphs of number of individuals against a phenotype such as beak size. In each, a dashed bell curve shows the population before selection and a solid curve shows it after. Directional selection: the solid curve has the same shape but has moved towards one extreme, so the mean shifts. Stabilizing selection: the solid curve is narrower and taller around the same mean, so variation falls. Disruptive selection: the solid curve has two peaks at the extremes and a dip in the middle.",
+          "caption": "The dashed curve is the population before selection; the solid curve is after several generations."
+        },
+        {
+          "type": "definition",
+          "term": "directional selection",
+          "statement": "Selection that favours one extreme of a range of phenotypes, so the mean of the population shifts towards that extreme.",
+          "plain": "One end wins, so the whole curve moves."
+        },
+        {
+          "type": "text",
+          "text": "Example of [[directional-selection|directional selection]]: after a drought on one Galápagos island left mainly large, hard seeds, medium ground finches (Geospiza fortis) with deeper beaks survived better, and the mean beak depth of the next generation rose."
+        },
+        {
+          "type": "definition",
+          "term": "stabilizing selection",
+          "statement": "Selection that favours intermediate phenotypes and acts against both extremes, so variation decreases while the mean stays about the same.",
+          "plain": "The middle wins, so the curve gets narrower."
+        },
+        {
+          "type": "text",
+          "text": "Example of [[stabilizing-selection|stabilizing selection]]: human babies of very low or very high birth weight were historically less likely to survive than babies of medium weight."
+        },
+        {
+          "type": "definition",
+          "term": "disruptive selection",
+          "statement": "Selection that favours both extremes of a range of phenotypes over the intermediates, so the population may split into two peaks.",
+          "plain": "Both ends win, so the middle of the curve sinks."
+        },
+        {
+          "type": "text",
+          "text": "Example of [[disruptive-selection|disruptive selection]]: black-bellied seedcrackers (Pyrenestes ostrinus) with large bills crack hard seeds, and those with small bills feed well on soft seeds. Birds with medium bills do neither well and survive less."
+        },
+        {
+          "type": "result",
+          "statement": "All three types of selection change allele frequencies, stabilizing selection included.",
+          "why": "In each, some phenotypes leave fewer offspring, so the alleles that produce them are passed on less often. In stabilizing selection, alleles that push the trait to an extreme become rarer."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-birth-weight",
+          "question": "Explain how stabilizing selection acting on human birth weight would affect the gene pool. [4]",
+          "steps": [
+            "Say which phenotypes are selected against and which are favoured.",
+            "Link survival to reproduction and passing on alleles.",
+            "Say what happens to allele frequencies.",
+            "Say what happens to the mean and the variation."
+          ],
+          "answer": "Babies of very low or very high birth weight are less likely to survive. Babies of intermediate birth weight have a selective advantage, so more of them survive to reproduce and pass on their alleles for intermediate birth weight. The alleles that cause extreme birth weights are passed on less often, so allele frequencies in the gene pool change. The variation in birth weight decreases while the mean stays about the same.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "extremes less likely to survive; intermediates survive to reproduce and pass on alleles; alleles for extremes passed on less so allele frequencies change; variation decreases, mean about the same",
+            "requires": [
+              [
+                "less likely to survive",
+                "lower survival"
+              ],
+              [
+                "intermediate",
+                "medium"
+              ],
+              [
+                "survive to reproduce",
+                "reproduce"
+              ],
+              [
+                "pass on",
+                "passed on"
+              ],
+              "allele frequencies",
+              [
+                "variation in birth weight decreases",
+                "variation decreases"
+              ],
+              "mean stays"
+            ],
+            "forbids": [
+              "mean shifts",
+              "two peaks",
+              "allele frequencies stay the same",
+              "in order to"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-selection-type-snails",
+          "prompt": "On a shore with patches of pale sand and dark rock, pale snails are hidden on sand and dark snails on rock. Snails of medium shade are seen and eaten by birds on both. Which type of selection is this?",
+          "hint": "Which phenotypes survive best: one extreme, both extremes or the middle?",
+          "options": [
+            {
+              "text": "disruptive selection",
+              "correct": true
+            },
+            {
+              "text": "stabilizing selection",
+              "correct": false
+            },
+            {
+              "text": "directional selection",
+              "correct": false
+            },
+            {
+              "text": "artificial selection",
+              "correct": false
+            }
+          ],
+          "explain": "Both extremes (pale and dark) survive better than the intermediates, so this is disruptive selection. Stabilizing selection favours the middle, directional favours one extreme only, and no human is choosing which snails breed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "disruptive selection"
+          }
+        },
+        {
+          "type": "text",
+          "text": "In artificial selection, humans choose which individuals breed because they have traits people want, such as high milk yield in dairy cattle or large grains in wheat. This [[selective-breeding|selective breeding]] changes allele frequencies too, but the choice is deliberate."
+        },
+        {
+          "type": "text",
+          "text": "Human actions can also cause natural selection by accident. When an [[antibiotic|antibiotic]] is used, bacteria that already carry a resistance allele survive and multiply, so [[antibiotic-resistance|antibiotic resistance]] spreads. Nobody chose those bacteria to breed, so this is natural, not artificial, selection."
+        },
+        {
+          "type": "check",
+          "id": "check-artificial-or-natural",
+          "prompt": "Which of these is artificial selection?",
+          "hint": "Did a person deliberately choose which individuals would breed?",
+          "options": [
+            {
+              "text": "breeding only from the hens that lay the most eggs",
+              "correct": true
+            },
+            {
+              "text": "insects becoming resistant after years of insecticide spraying",
+              "correct": false
+            },
+            {
+              "text": "bacteria becoming resistant after a course of antibiotics",
+              "correct": false
+            },
+            {
+              "text": "fish in a heavily fished sea maturing at a smaller size",
+              "correct": false
+            }
+          ],
+          "explain": "Only the hen breeder deliberately chooses which individuals reproduce. In the other three, humans set up a selection pressure without deliberately choosing which individuals breed, so they are natural selection.",
+          "verify": {
+            "kind": "choice",
+            "truth": "breeding only from the hens that lay the most eggs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hardy-weinberg",
+      "heading": "The Hardy–Weinberg equation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Take a gene with two alleles, dominant A and recessive a. Call the frequency of A $p$ and the frequency of a $q$. Every copy of the gene is one or the other, so they add up to 1."
+        },
+        {
+          "type": "formula",
+          "tex": "p + q = 1",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "If mating is random, each offspring gets two alleles picked at random from the gene pool. The chance of AA is $p \\times p = p^2$, of aa is $q^2$, and of Aa is $2pq$, because A can come from either parent. These three genotypes are the only ones possible, so their frequencies add up to 1."
+        },
+        {
+          "type": "formula",
+          "tex": "p^2 + 2pq + q^2 = 1",
+          "tag": "learn"
+        },
+        {
+          "type": "definition",
+          "term": "Hardy–Weinberg equation",
+          "statement": "$p^2 + 2pq + q^2 = 1$, where $p^2$, $2pq$ and $q^2$ are the expected frequencies of the homozygous dominant, heterozygous and homozygous recessive genotypes, for a population in genetic equilibrium.",
+          "plain": "From the allele frequencies, it predicts how common each genotype should be."
+        },
+        {
+          "type": "text",
+          "text": "Usually you know only how many individuals show the recessive phenotype. Those are all aa, so in a population at equilibrium their frequency is $q^2$. Find $q$ by square root, then $p = 1 - q$, then any genotype frequency."
+        },
+        {
+          "type": "example",
+          "id": "ex-hw-white-flowers",
+          "question": "In a population of 2400 wild plants, a recessive allele gives white flowers and a dominant allele gives purple flowers. 150 plants have white flowers. Assuming the population is in Hardy–Weinberg equilibrium, calculate the number of plants that are heterozygous.",
+          "steps": [
+            "White plants are homozygous recessive: $q^2 = 150 \\div 2400 = 0.0625$.",
+            "$q = \\sqrt{0.0625} = 0.25$.",
+            "$p = 1 - 0.25 = 0.75$.",
+            "Heterozygous frequency: $2pq = 2 \\times 0.75 \\times 0.25 = 0.375$.",
+            "Number: $0.375 \\times 2400 = 900$ plants.",
+            "Check: $p^2 = 0.5625$ gives 1350 homozygous purple plants, and $1350 + 900 + 150 = 2400$."
+          ],
+          "answer": "$\\text{heterozygous plants} = 900$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "2*(1 - (150/2400)**0.5)*(150/2400)**0.5*2400"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hw-dominant-phenotype",
+          "prompt": "In a population of rabbits, 96% show the dominant phenotype for a coat-colour gene with two alleles. Assuming Hardy–Weinberg equilibrium, what is the frequency of the dominant allele?",
+          "hint": "The dominant phenotype includes heterozygotes. Start from the recessive phenotype instead.",
+          "answer": {
+            "value": 0.8,
+            "tolerance": 0
+          },
+          "explain": "Recessive phenotype $= 100\\% - 96\\% = 4\\%$, so $q^2 = 0.04$ and $q = 0.2$. Then $p = 1 - 0.2 = 0.8$. Taking $\\sqrt{0.96}$ is wrong, because the 96% includes heterozygous rabbits.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1 - (1 - 0.96)**0.5",
+            "dp": 2
+          }
+        },
+        {
+          "type": "text",
+          "text": "The equation's predictions hold only for a population in genetic equilibrium, where allele frequencies stay the same from one generation to the next. That needs all of these conditions:"
+        },
+        {
+          "type": "text",
+          "text": "1. A large population, so chance events don't change allele frequencies."
+        },
+        {
+          "type": "text",
+          "text": "2. Random mating: individuals don't choose partners by genotype or phenotype, and don't mate with relatives or themselves."
+        },
+        {
+          "type": "text",
+          "text": "3. No natural selection: all genotypes survive and reproduce equally well."
+        },
+        {
+          "type": "text",
+          "text": "4. No mutation creating new alleles or changing one allele into another."
+        },
+        {
+          "type": "text",
+          "text": "5. No migration: no individuals, and so no alleles, enter or leave the population."
+        },
+        {
+          "type": "result",
+          "statement": "If observed genotype frequencies clearly don't fit the values $p^2 + 2pq + q^2 = 1$ predicts, at least one Hardy–Weinberg condition is not being met.",
+          "why": "Under all five conditions, allele frequencies stay constant and genotypes form at random, so a clear mismatch means something is changing allele frequencies or mating is not random."
+        },
+        {
+          "type": "example",
+          "id": "ex-hw-fit-lizards",
+          "question": "A population of 400 lizards has 184 AA, 112 Aa and 104 aa individuals. Calculate the number of heterozygotes expected if the population were in Hardy–Weinberg equilibrium, and suggest which condition is not being met.",
+          "steps": [
+            "Find $p$ from the counts: copies of A $= 2 \\times 184 + 112 = 480$ out of 800, so $p = 0.6$ and $q = 0.4$.",
+            "Expected heterozygote frequency: $2pq = 2 \\times 0.6 \\times 0.4 = 0.48$.",
+            "Expected number: $0.48 \\times 400 = 192$.",
+            "Compare: only 112 are heterozygous, far fewer than 192, and there are more homozygotes than expected ($p^2 \\times 400 = 144$ AA, $q^2 \\times 400 = 64$ aa).",
+            "Too few heterozygotes suggests non-random mating, for example lizards mating with partners of the same genotype or with relatives. Lower survival of heterozygotes (selection) would also fit."
+          ],
+          "answer": "$\\text{expected heterozygotes} = 192$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "2*((2*184 + 112)/800)*(1 - (2*184 + 112)/800)*400"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hw-condition-selfing",
+          "prompt": "In a population of a plant that often fertilizes itself, there are far more homozygous plants than the Hardy–Weinberg equation predicts. Which condition is not being met?",
+          "hint": "Who is each plant breeding with?",
+          "options": [
+            {
+              "text": "random mating",
+              "correct": true
+            },
+            {
+              "text": "no mutation",
+              "correct": false
+            },
+            {
+              "text": "no migration",
+              "correct": false
+            },
+            {
+              "text": "a large population",
+              "correct": false
+            }
+          ],
+          "explain": "Self-fertilization is not random mating: a plant always breeds with itself. Each generation of selfing turns half of the heterozygotes' offspring into homozygotes, so homozygotes build up. Nothing in the question points to mutation, migration or a small population.",
+          "verify": {
+            "kind": "choice",
+            "truth": "random mating"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "A gene pool is all the genes and all their alleles in a population. Allele frequency is the share of all copies of a gene that are one allele; count alleles (two per diploid individual for a gene not on a sex chromosome), not individuals.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Geographically isolated populations don't exchange alleles, so selection, mutation and chance change their gene pools separately and their allele frequencies differ (e.g. ABO blood group alleles across human populations).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Natural selection changes allele frequencies: individuals with better-suited heritable traits survive and reproduce more, so their alleles become commoner. Directional selection favours one extreme (mean shifts), stabilizing favours the middle (variation falls), disruptive favours both extremes. All three change allele frequencies.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Artificial selection is humans deliberately choosing which individuals breed (crops, domesticated animals). Antibiotic resistance is natural selection, because nobody chooses the survivors.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "p + q = 1 \\qquad p^2 + 2pq + q^2 = 1",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Genetic equilibrium needs a large population, random mating, no selection, no mutation and no migration. Genotype frequencies that clearly don't fit $p^2 + 2pq + q^2$ (more than chance variation in a sample) mean at least one condition is broken.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Taking the square root of the dominant phenotype's frequency to get $p$. The dominant phenotype includes heterozygotes; start from the recessive phenotype, which is $q^2$.",
+    "Using $q^2$ as the allele frequency. $q^2$ is a genotype frequency; take the square root to get $q$.",
+    "Counting individuals instead of alleles. A population of $N$ diploid individuals holds $2N$ copies of each gene not on a sex chromosome.",
+    "Assuming a dominant allele is the common one. Dominance says nothing about frequency; a dominant allele can be rare.",
+    "Saying stabilizing selection leaves allele frequencies unchanged. Alleles for the extremes become rarer.",
+    "Saying individuals evolve or develop resistance. Individuals carry the alleles they inherited; selection changes allele frequencies in the population.",
+    "Calling antibiotic resistance artificial selection. Humans caused the selection pressure but did not choose which bacteria breed."
+  ],
+  "examTips": [
+    "\"Calculate\" with Hardy–Weinberg: write $q^2$, $q$ and $p$ as separate lines before the answer, so each step can earn credit.",
+    "\"Distinguish\" between types of selection: say which phenotypes are favoured and what happens to the mean and to the variation for each.",
+    "In Paper 1A, a graph of two phenotype distributions often asks for the type of selection: two peaks means disruptive, a narrower curve stabilizing, a shifted curve directional.",
+    "\"Explain\" a change in allele frequency (Paper 2): link variation, selection pressure, survival and reproduction, passing on alleles, and the change in frequency, one point per sentence.",
+    "\"Suggest\" why genotype frequencies don't fit the equation: name a specific condition, such as non-random mating or different survival of genotypes."
+  ],
+  "readingMinutes": 22
+}

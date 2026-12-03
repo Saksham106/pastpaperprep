@@ -11,6 +11,7 @@ const mocks = vi.hoisted(() => ({
   stream: vi.fn(),
   after: vi.fn(),
   capture: vi.fn<(input: unknown) => Promise<void>>(async () => {}),
+  billingNote: vi.fn<(userId: string) => Promise<string | null>>(async () => null),
 }));
 
 vi.mock("server-only", () => ({}));
@@ -18,6 +19,7 @@ vi.mock("next/server", async (importOriginal) => ({ ...(await importOriginal<typ
 vi.mock("@/lib/helper/llm-analytics", () => ({ captureHelperGenerations: mocks.capture }));
 vi.mock("@/lib/supabase/server", () => ({ createClient: async () => ({ auth: { getClaims: mocks.getClaims }, rpc: mocks.rpc }) }));
 vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ rpc: mocks.adminRpc }) }));
+vi.mock("@/lib/helper/account-note", async (importOriginal) => ({ ...(await importOriginal<typeof import("@/lib/helper/account-note")>()), billingNote: mocks.billingNote }));
 vi.mock("@/lib/custom-bundle-access", () => ({ fetchAccessEntitlements: mocks.fetchAccessEntitlements }));
 vi.mock("@/lib/helper/context", () => {
   class HelperAccessError extends Error {}
@@ -97,9 +99,10 @@ describe("POST /api/helper (one Pepper for every surface)", () => {
     expect(mocks.getClaims).not.toHaveBeenCalled();
   });
 
-  it("needs a sign-in, and answer access for an attached question", async () => {
-    mocks.getClaims.mockResolvedValueOnce({ data: { claims: null } });
-    expect((await POST(request(siteBody()))).status).toBe(401);
+  it("needs a sign-in for a question or a photo, and answer access for an attached question", async () => {
+    mocks.getClaims.mockResolvedValue({ data: { claims: null } });
+    expect((await POST(request(questionBody()))).status).toBe(401);
+    mocks.getClaims.mockResolvedValue({ data: { claims: { sub: "user-1" } } });
     mocks.loadHelperContext.mockRejectedValueOnce(new HelperAccessError("no"));
     expect((await POST(request(questionBody()))).status).toBe(403);
     expect(mocks.adminRpc).not.toHaveBeenCalled();
@@ -122,7 +125,7 @@ describe("POST /api/helper (one Pepper for every surface)", () => {
   it("streams a question reply with the mode instruction and the credits left", async () => {
     const response = await POST(request(questionBody("hint")));
     expect(response.headers.get("X-Helper-Free-Preview")).toBe("1");
-    expect(await events(response)).toEqual([{ type: "text", text: "Try " }, { type: "text", text: "expanding." }, { type: "done", credits: credits("free", 150), cost: 10 }]);
+    expect(await events(response)).toEqual([{ type: "text", text: "Try " }, { type: "text", text: "expanding." }, { type: "done", credits: credits("free", 300), cost: 10 }]);
     const messages = mocks.stream.mock.calls[0][0].messages as Array<{ role: string; content: unknown }>;
     expect(String(messages.at(-1)!.content)).toContain(HELPER_MODE_INSTRUCTIONS.hint);
   });
@@ -140,7 +143,7 @@ describe("POST /api/helper (one Pepper for every surface)", () => {
 
   it("charges the plan's weekly credits, worked out on the server from entitlements", async () => {
     await (await POST(request(siteBody()))).text();
-    expect(consumeCalls()[0][1]).toEqual({ p_user_id: "user-1", p_weekly_credits: 150, p_cost: 10 });
+    expect(consumeCalls()[0][1]).toEqual({ p_user_id: "user-1", p_weekly_credits: 300, p_cost: 10 });
     const allAccess = { productId: "bundle_all", status: "active", startsAt: "2020-01-01T00:00:00Z", expiresAt: null };
     mocks.fetchAccessEntitlements.mockResolvedValue({ rows: [allAccess], error: null });
     await (await POST(request(siteBody()))).text();
@@ -155,7 +158,7 @@ describe("POST /api/helper (one Pepper for every surface)", () => {
     consumeWith({ status: "limit", reason: "week", week_start: "2026-11-23", plan_left: 0, pack_left: 0 });
     const limited = await POST(request(questionBody()));
     expect(limited.status).toBe(429);
-    expect(await limited.json()).toEqual({ error: "You've used this week's credits.", reason: "week", cost: 10, credits: credits("free", 150, 0, 0) });
+    expect(await limited.json()).toEqual({ error: "You've used this week's credits.", reason: "week", cost: 10, credits: credits("free", 300, 0, 0) });
     consumeWith({ status: "limit", reason: "day", week_start: "2026-11-23", plan_left: 0, pack_left: 500 });
     expect((await (await POST(request(questionBody()))).json()).error).toContain("today's limit");
     expect(mocks.stream).not.toHaveBeenCalled();
@@ -206,7 +209,7 @@ describe("POST /api/helper (one Pepper for every surface)", () => {
     expect(logged).not.toContain("secret");
   });
 
-  it("schedules one analytics capture with after(), carrying per-round counts and no text", async () => {
+  it("schedules one analytics capture with after(), carrying per-round counts and the exchange's text", async () => {
     const response = await POST(request(siteBody()));
     await events(response);
     expect(mocks.after).toHaveBeenCalledTimes(1);
@@ -218,7 +221,7 @@ describe("POST /api/helper (one Pepper for every surface)", () => {
     expect(arg.rounds[0]).toMatchObject({ round: 0, stopReason: "end_turn", inputTokens: 1, outputTokens: 1, error: false });
     expect(arg.meta).toMatchObject({ surface: "site", photo: false, refused: false, navigated: false, creditsReserved: expect.any(Number), creditsSpent: expect.any(Number) });
     expect(arg.browserConsent).toBe(false);
-    expect(JSON.stringify(arg)).not.toContain("expanding");
+    expect((arg as { conversation?: unknown }).conversation).toEqual({ input: [{ role: "user", text: "what is a vector?" }], output: "Try expanding." });
   });
 
   it("passes this browser's analytics choice, read from its consent cookie", async () => {
@@ -240,8 +243,112 @@ describe("POST /api/helper (one Pepper for every surface)", () => {
     expect(arg.rounds).toEqual([expect.objectContaining({ error: true, httpStatus: 529 })]);
   });
 
-  it("sends no analytics for the rules shortcut", async () => {
+  it("logs rule answers as a free, model-free exchange", async () => {
     await POST(request({ page: "/", messages: [{ role: "user", text: "igcse maths 0580" }] }));
-    expect(mocks.capture).not.toHaveBeenCalled();
+    expect(mocks.capture).toHaveBeenCalledTimes(1);
+    const arg = mocks.capture.mock.calls[0][0] as { rounds: Array<{ model: string }>; meta: Record<string, unknown>; conversation: { input: unknown[]; output: string } };
+    expect(arg.rounds[0].model).toBe("rules");
+    expect(arg.meta).toMatchObject({ rules: true, creditsSpent: 0, guest: false });
+    expect(arg.conversation.input).toEqual([{ role: "user", text: "igcse maths 0580" }]);
+    expect(consumeCalls()).toHaveLength(0);
+    expect(mocks.stream).not.toHaveBeenCalled();
+  });
+
+  it("tells Pepper the student's plan and credits, and reads billing only for billing questions", async () => {
+    await (await POST(request(siteBody()))).text();
+    expect(mocks.billingNote).not.toHaveBeenCalled();
+    const note = String((mocks.stream.mock.calls[0][0].messages as Array<{ content: unknown }>).at(-1)!.content);
+    expect(note).toContain("Plan: free account");
+    expect(note).toContain("Pepper credits left after this message: 140 of 300");
+
+    mocks.stream.mockClear();
+    mocks.billingNote.mockResolvedValueOnce("A renewal payment of 9.99 USD failed.");
+    await (await POST(request(siteBody("why did my payment fail?")))).text();
+    expect(mocks.billingNote).toHaveBeenCalledWith("user-1");
+    expect(JSON.stringify(mocks.stream.mock.calls[0][0].messages)).toContain("A renewal payment of 9.99 USD failed.");
+  });
+});
+
+describe("POST /api/helper for signed-out visitors", () => {
+  const GUEST = "22222222-2222-4222-8222-222222222222";
+  const guestOk = { status: "ok", left: 4, week_start: "2026-11-30", usage_date: "2026-12-02" };
+  const guestCalls = (name: string) => mocks.adminRpc.mock.calls.filter(([called]) => called === name);
+  const guestRequest = (body: unknown, cookie?: string) => new Request("https://pastpaperprep.com/api/helper", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-real-ip": "203.0.113.9", ...(cookie ? { cookie } : {}) },
+    body: JSON.stringify(body),
+  });
+  const guestRpc = (data: unknown) => mocks.adminRpc.mockImplementation(async (name: string) => name === "consume_helper_guest" ? { data, error: null } : { data: null, error: null });
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.stubEnv("ANTHROPIC_API_KEY", "test-key");
+    vi.stubEnv("SUPABASE_SECRET_KEY", "test-secret");
+    vi.spyOn(console, "info").mockImplementation(() => {});
+    mocks.getClaims.mockResolvedValue({ data: { claims: null } });
+    guestRpc(guestOk);
+    mocks.stream.mockImplementation(() => fakeStream(["Every past paper ", "is free."]));
+  });
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("answers on the same model as accounts, counts the message by hashed keys, and sets the browser cookie once", async () => {
+    const response = await POST(guestRequest(siteBody("what's free?")));
+    expect(response.status).toBe(200);
+    expect(response.headers.get("set-cookie")).toMatch(/^ppp_pepper_guest=[0-9a-f-]{36}; Path=\/api\/helper; Max-Age=\d+; HttpOnly; Secure; SameSite=Lax$/);
+    expect((await events(response)).at(-1)).toEqual({ type: "done", guest: { left: 4, limit: 15 } });
+    const [, args] = guestCalls("consume_helper_guest")[0] as [string, Record<string, unknown>];
+    expect(args.p_guest_key).toMatch(/^[0-9a-f]{64}$/);
+    expect(args.p_network_key).toMatch(/^[0-9a-f]{64}$/);
+    expect(JSON.stringify(args)).not.toContain("203.0.113.9");
+    expect(args).toMatchObject({ p_guest_limit: 15, p_network_limit: 200 });
+    const call = mocks.stream.mock.calls[0][0] as { model: string; messages: unknown[]; tools: Array<{ name: string }> };
+    expect(call.model).toBe("claude-sonnet-5-5");
+    expect(JSON.stringify(call.messages)).toContain("The student is not signed in");
+    expect(mocks.fetchAccessEntitlements).not.toHaveBeenCalled();
+    expect(mocks.billingNote).not.toHaveBeenCalled();
+
+    const again = await POST(guestRequest(siteBody("and plans?"), `ppp_pepper_guest=${GUEST}`));
+    expect(again.headers.get("set-cookie")).toBeNull();
+    await again.text();
+    const [, second] = guestCalls("consume_helper_guest")[1] as [string, Record<string, unknown>];
+    expect(second.p_network_key).toBe(args.p_network_key);
+    expect(second.p_guest_key).not.toBe(args.p_guest_key);
+  });
+
+  it("asks a guest who has used the week's messages to sign up", async () => {
+    guestRpc({ status: "limit", reason: "guest" });
+    const response = await POST(guestRequest(siteBody(), `ppp_pepper_guest=${GUEST}`));
+    expect(response.status).toBe(429);
+    expect(await response.json()).toMatchObject({ signIn: true, reason: "guest", guest: { left: 0, limit: 15 } });
+    expect(mocks.stream).not.toHaveBeenCalled();
+  });
+
+  it("falls back to the sign-in panel when guest messages are off, unreadable or unkeyed", async () => {
+    for (const data of [{ status: "disabled" }, null]) {
+      guestRpc(data);
+      const response = await POST(guestRequest(siteBody()));
+      expect(response.status).toBe(401);
+      expect(await response.json()).toMatchObject({ signIn: true });
+    }
+    vi.stubEnv("SUPABASE_SECRET_KEY", "");
+    mocks.adminRpc.mockClear();
+    expect((await POST(guestRequest(siteBody()))).status).toBe(401);
+    expect(guestCalls("consume_helper_guest")).toHaveLength(0);
+    expect(mocks.stream).not.toHaveBeenCalled();
+  });
+
+  it("gives the message back when no words reached the guest", async () => {
+    mocks.stream.mockImplementation(() => fakeStream([], "refusal"));
+    await (await POST(guestRequest(siteBody(), `ppp_pepper_guest=${GUEST}`))).text();
+    const [, args] = guestCalls("release_helper_guest")[0] as [string, Record<string, unknown>];
+    expect(args).toMatchObject({ p_week_start: "2026-11-30", p_usage_date: "2026-12-02" });
+    expect(args.p_guest_key).toMatch(/^[0-9a-f]{64}$/);
+  });
+
+  it("opens exact pages by the rules for free, without counting a message", async () => {
+    const lines = await events(await POST(guestRequest({ page: "/", messages: [{ role: "user", text: "igcse maths 0580" }] })));
+    expect(lines.at(-1)).toEqual({ type: "done", rules: true });
+    expect(guestCalls("consume_helper_guest")).toHaveLength(0);
+    expect((mocks.capture.mock.calls[0][0] as { meta: Record<string, unknown>; userId: unknown }).meta).toMatchObject({ guest: true, rules: true });
   });
 });

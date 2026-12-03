@@ -1,0 +1,626 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "3.21",
+  "slug": "population-growth-and-its-control",
+  "title": "Population growth and its control",
+  "level": "SL",
+  "topic": 3,
+  "summary": "Every environment can support only so many individuals of a [[population|population]]: its [[carrying-capacity|carrying capacity]]. With plenty of resources a population grows exponentially, then slows and levels off in a [[sigmoid-growth-curve|sigmoid curve]], held near the carrying capacity by [[density-dependent-factor|density-dependent factors]] acting as [[negative-feedback|negative feedback]]. Members of a species compete for limited resources, but many also cooperate.",
+  "goals": [
+    {
+      "text": "Define carrying capacity and give resources that can limit it.",
+      "bullets": [
+        "C4.1.5"
+      ]
+    },
+    {
+      "text": "Explain how density-dependent factors (competition, predation and the spread of [[pathogen|pathogens]]) push a population back towards its carrying capacity, and how density-independent factors differ.",
+      "bullets": [
+        "C4.1.6"
+      ]
+    },
+    {
+      "text": "Describe and explain the phases of a sigmoid growth curve, using a case study, and test growth against the exponential model on a log scale.",
+      "bullets": [
+        "C4.1.7"
+      ]
+    },
+    {
+      "text": "Model sigmoid growth with yeast or duckweed, and analyse the data.",
+      "bullets": [
+        "C4.1.8"
+      ]
+    },
+    {
+      "text": "Give reasons for [[intraspecific-competition|intraspecific competition]], and real examples of both competition and cooperation within a species.",
+      "bullets": [
+        "C4.1.9"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.8",
+    "2.16",
+    "2.18",
+    "3.15",
+    "3.17"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "carrying capacity",
+    "density-dependent factors",
+    "density-independent factors",
+    "sigmoid growth curve",
+    "S-shaped population curve",
+    "exponential population growth",
+    "yeast population growth practical",
+    "duckweed growth",
+    "intraspecific competition and cooperation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-negative-feedback",
+      "prompt": "A variable controlled by negative feedback rises above its set point. What happens next?",
+      "hint": "Negative feedback opposes the change.",
+      "options": [
+        {
+          "text": "responses bring it back down towards the set point",
+          "correct": true
+        },
+        {
+          "text": "responses push it even further above the set point",
+          "correct": false
+        },
+        {
+          "text": "nothing happens until it reaches a maximum",
+          "correct": false
+        }
+      ],
+      "explain": "Negative feedback reverses a change, so the variable returns towards its set point. Pushing it further away would be positive feedback. Revise it in {{lesson:3.15}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "responses bring it back down towards the set point"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-interspecific",
+      "prompt": "Foxes and buzzards in the same wood both hunt rabbits. What is this relationship between the foxes and the buzzards?",
+      "hint": "Are the competitors the same species or different species?",
+      "options": [
+        {
+          "text": "interspecific competition",
+          "correct": true
+        },
+        {
+          "text": "intraspecific competition",
+          "correct": false
+        },
+        {
+          "text": "mutualism",
+          "correct": false
+        }
+      ],
+      "explain": "Two different species competing for the same food is [[interspecific-competition|interspecific competition]]. Neither benefits from the other, so it isn't mutualism. Revise it in {{lesson:2.18}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "interspecific competition"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "carrying-capacity",
+      "heading": "Carrying capacity and density-dependent control",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rabbits on a small island have only so much grass to eat and so many places to dig burrows. However fast they breed, the island can only feed and shelter a certain number of them."
+        },
+        {
+          "type": "definition",
+          "term": "carrying capacity",
+          "statement": "The maximum size of a population of a species that an environment can support sustainably, given the resources available.",
+          "plain": "The most individuals the environment's resources can keep alive, year after year."
+        },
+        {
+          "type": "text",
+          "text": "The [[carrying-capacity|carrying capacity]] is set by whichever resource runs short first, the [[limiting-factor|limiting factor]]. Examples: food, water, light and mineral ions for plants, dissolved oxygen in water, nesting or burrow sites, and space. If a resource changes, for example in a drought, the carrying capacity changes too."
+        },
+        {
+          "type": "text",
+          "text": "When individuals need a resource that is in limited supply, they compete for it. The more individuals there are, the less each one gets."
+        },
+        {
+          "type": "check",
+          "id": "check-limiting-resource",
+          "prompt": "Beech seedlings grow on the floor of a dense beech wood, where the canopy above blocks most of the sunlight. Which resource most likely sets their carrying capacity?",
+          "hint": "Which resource is in shortest supply on a shaded forest floor?",
+          "options": [
+            {
+              "text": "light",
+              "correct": true
+            },
+            {
+              "text": "carbon dioxide",
+              "correct": false
+            },
+            {
+              "text": "oxygen",
+              "correct": false
+            },
+            {
+              "text": "space above ground",
+              "correct": false
+            }
+          ],
+          "explain": "Under a dense canopy, light is in shortest supply, so it limits how many seedlings can photosynthesize enough to survive. Carbon dioxide and oxygen are plentiful in air.",
+          "verify": {
+            "kind": "choice",
+            "truth": "light"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Two kinds of factor change population size. Density-independent factors, such as a flood, a fire, a drought or a severe winter, kill a similar proportion of individuals however crowded they are. They make numbers fluctuate, but they don't steer the population to any particular size."
+        },
+        {
+          "type": "definition",
+          "term": "density-dependent factor",
+          "statement": "A factor whose effect on a population becomes stronger as the population density increases, such as competition for limited resources, predation, or the spread of pathogens and pests.",
+          "plain": "Something that hits a crowded population harder than a sparse one."
+        },
+        {
+          "type": "text",
+          "text": "1. Competition: in a dense population each individual gets less food, water or space, so more starve or fail to breed."
+        },
+        {
+          "type": "text",
+          "text": "2. Predation: dense prey are easier for predators to find and catch, and predator numbers can rise when prey are plentiful."
+        },
+        {
+          "type": "text",
+          "text": "3. Disease and pests: a [[pathogen|pathogen]] or a pest such as a parasitic mite spreads faster when individuals live close together."
+        },
+        {
+          "type": "result",
+          "statement": "Density-dependent factors control population size by negative feedback: they raise the death rate or lower the birth rate when the population is above the carrying capacity, and weaken when it is below, so numbers are pushed back towards the carrying capacity.",
+          "why": "Their effect grows with density, so the further a population rises, the harder it is pushed down."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-density-control",
+          "question": "Explain how density-dependent factors keep a population of field mice close to the carrying capacity of a meadow. [4]",
+          "steps": [
+            "Start with what happens above the carrying capacity: resources per mouse.",
+            "Link that to competition, then to birth and death rates.",
+            "Add the other density-dependent factors: predation and disease.",
+            "Finish with what happens below the carrying capacity, and name the control."
+          ],
+          "answer": "When the population rises above the carrying capacity, there is less food and shelter per mouse, so competition increases. More mice starve or fail to breed, so the death rate rises and the birth rate falls. Dense mice are also easier for predators such as owls to catch, and pathogens spread faster between mice in close contact, raising the death rate further. When the population falls below the carrying capacity these effects weaken and numbers rise again, so this is negative feedback.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "above K less resource per individual so more competition; death rate rises and birth rate falls; more predation and faster spread of pathogens in dense populations; below K effects weaken and numbers rise: negative feedback",
+            "requires": [
+              "above the carrying capacity",
+              "competition",
+              [
+                "death rate rises",
+                "death rate increases"
+              ],
+              "birth rate falls",
+              "predators",
+              "pathogens",
+              "below the carrying capacity",
+              "negative feedback"
+            ],
+            "forbids": [
+              "positive feedback",
+              "death rate falls"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-density-independent",
+          "prompt": "Which of these is a density-independent factor for a population of field voles?",
+          "hint": "Which one would kill about the same share of voles whether there were few or many?",
+          "options": [
+            {
+              "text": "a flood that drowns voles in their burrows",
+              "correct": true
+            },
+            {
+              "text": "a virus passing between voles sharing crowded burrows",
+              "correct": false
+            },
+            {
+              "text": "owls catching more voles where voles are common",
+              "correct": false
+            },
+            {
+              "text": "voles competing for seeds in a bad year",
+              "correct": false
+            }
+          ],
+          "explain": "A flood drowns voles whether they are crowded or not, so its effect doesn't depend on density. Disease spread, predation and competition all get stronger as density rises.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a flood that drowns voles in their burrows"
+          }
+        }
+      ]
+    },
+    {
+      "id": "growth-curves",
+      "heading": "Population growth curves",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When a few individuals arrive in a new habitat with plenty of resources, the population first grows exponentially. Resources are plentiful, competition is weak, and there are few predators or pathogens, so the birth rate far exceeds the death rate. Each new individual also breeds, so the more there are, the faster numbers rise: the population increases by the same factor in each equal time interval, for example doubling every week."
+        },
+        {
+          "type": "text",
+          "text": "Growth can't stay exponential. As numbers rise, resources run short and density-dependent factors grow stronger, so growth slows and then stops. The result is a [[sigmoid-growth-curve|sigmoid growth curve]]."
+        },
+        {
+          "type": "definition",
+          "term": "sigmoid growth curve",
+          "statement": "An S-shaped curve of population size against time, with an exponential phase, a transitional phase in which growth slows, and a plateau phase at the carrying capacity.",
+          "plain": "Fast growth, then slowing, then levelling off."
+        },
+        {
+          "type": "figure",
+          "id": "3-21-sigmoid-curve",
+          "alt": "Sigmoid population growth curve: population size against time. The curve starts low and rises more and more steeply in the exponential phase, then rises less and less steeply in the transitional phase, then levels off in the plateau phase. A dashed horizontal line near the top marks the carrying capacity, and the plateau runs along it.",
+          "caption": "The three phases of the sigmoid curve."
+        },
+        {
+          "type": "text",
+          "text": "1. Exponential phase: resources are plentiful, and births greatly outnumber deaths."
+        },
+        {
+          "type": "text",
+          "text": "2. Transitional phase: resources start to become limiting, so competition, predation and disease increase. The population still grows, but more and more slowly."
+        },
+        {
+          "type": "text",
+          "text": "3. Plateau phase: the population has reached the carrying capacity. Births and deaths still happen, but they are about equal, so numbers fluctuate around a steady level."
+        },
+        {
+          "type": "text",
+          "text": "Case study: sheep (Ovis aries) were brought to the island of Tasmania early in the 1800s. Their numbers rose very fast for a few decades, then by the middle of the century stopped rising and fluctuated around a plateau of roughly 1.5 to 2 million, the carrying capacity of the grazing land."
+        },
+        {
+          "type": "text",
+          "text": "The sigmoid curve is an idealized model. Real populations are messier: numbers can overshoot the carrying capacity and crash, and the carrying capacity itself shifts with seasons and weather. In 1911, 25 reindeer (Rangifer tarandus) were released on St Paul Island, Alaska. They grew to about 2000 by 1938, stripped the island of the lichens they fed on, and fell to fewer than ten by 1950. A model is a simplification of a complex system: useful for prediction and comparison, but not an exact description."
+        },
+        {
+          "type": "check",
+          "id": "check-plateau",
+          "prompt": "Which statement describes a population in the plateau phase of a sigmoid curve?",
+          "hint": "The population size is steady. What does that say about gains and losses?",
+          "options": [
+            {
+              "text": "the birth rate and death rate are about equal",
+              "correct": true
+            },
+            {
+              "text": "no new individuals are being born",
+              "correct": false
+            },
+            {
+              "text": "resources are unlimited",
+              "correct": false
+            },
+            {
+              "text": "the death rate is greater than the birth rate",
+              "correct": false
+            }
+          ],
+          "explain": "At the plateau, individuals are still born and still die, but in about equal numbers, so the size stays near the carrying capacity. Resources are limiting, not unlimited. More deaths than births would make the population fall.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the birth rate and death rate are about equal"
+          }
+        },
+        {
+          "type": "text",
+          "text": "To test whether growth is exponential, plot population size on a logarithmic scale (10, 100, 1000 equally spaced) against time on an ordinary scale. Exponential growth gives a straight rising line. Where the line bends over and flattens, growth is slower than exponential. You can test the same thing from a table: in exponential growth the percentage increase is the same in every equal time interval."
+        },
+        {
+          "type": "check",
+          "id": "check-log-shape",
+          "prompt": "A population grows exponentially. It is plotted with a logarithmic scale for population size and an ordinary scale for time. What shape is the graph?",
+          "hint": "Equal time steps multiply the population by the same factor, and a log scale turns equal factors into equal steps.",
+          "options": [
+            {
+              "text": "a straight line sloping upwards",
+              "correct": true
+            },
+            {
+              "text": "an S-shaped curve",
+              "correct": false
+            },
+            {
+              "text": "a curve that gets steeper and steeper",
+              "correct": false
+            },
+            {
+              "text": "a horizontal line",
+              "correct": false
+            }
+          ],
+          "explain": "On a log scale, multiplying by the same factor each interval moves the line up by the same distance each interval, so exponential growth is a straight rising line. The ever-steepening curve is what exponential growth looks like on an ordinary scale.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a straight line sloping upwards"
+          }
+        },
+        {
+          "type": "text",
+          "text": "You can model sigmoid growth in the lab with organisms that reproduce quickly. The guide recommends two:"
+        },
+        {
+          "type": "text",
+          "text": "1. Duckweed (Lemna minor), a tiny floating plant: start a few fronds on pond water or a nutrient solution in a container, and count the fronds every two or three days. Space on the water surface, light and mineral ions become limiting."
+        },
+        {
+          "type": "text",
+          "text": "2. Yeast (Saccharomyces cerevisiae): add a little yeast to a sugar solution, and every few hours count the cells in a small sample under a microscope, using a counting slide that holds a known volume (a haemocytometer). Sugar runs out and ethanol, a toxic waste product, builds up."
+        },
+        {
+          "type": "text",
+          "text": "Keep temperature and light constant, so that the only thing changing is the population itself. Plot the counts against time, then plot them again on a log scale to see where growth stops being exponential."
+        },
+        {
+          "type": "example",
+          "id": "ex-duckweed-growth",
+          "question": "A student counts duckweed fronds in a beaker every 3 days. Day 0: 16; day 3: 32; day 6: 65; day 9: 128; day 12: 190; day 15: 230. (a) Show that growth was exponential from day 0 to day 9. (b) Calculate the percentage increase from day 9 to day 12, to 2 significant figures.",
+          "steps": [
+            "(a) Percentage increase in each interval: day 0 to 3, $\\frac{32 - 16}{16} \\times 100 = 100\\%$; day 3 to 6, about 103%; day 6 to 9, about 97%.",
+            "The population roughly doubles in every 3-day interval: the same factor each time, so growth was exponential. On a log scale these points lie on a straight line.",
+            "(b) Percentage increase $= \\frac{190 - 128}{128} \\times 100 = 48.4...\\%$",
+            "Round: 48%. This is about half the earlier rate, so growth has entered the transitional phase."
+          ],
+          "answer": "(b) percentage increase $\\approx 48\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(190 - 128)/128*100",
+            "sf": 2
+          }
+        },
+        {
+          "type": "figure",
+          "id": "3-21-log-scale-test",
+          "alt": "Graph of the duckweed frond counts with a logarithmic vertical axis marked 10, 100 and 1000 and an ordinary time axis from day 0 to day 15. The points for days 0, 3, 6 and 9 lie on a straight rising line, showing exponential growth. The points for days 12 and 15 fall below the dashed continuation of that line, so the line bends over and growth is slower than exponential.",
+          "caption": "The duckweed counts on a log scale: straight while growth is exponential, then bending over."
+        },
+        {
+          "type": "check",
+          "id": "check-doubling",
+          "prompt": "While resources are plentiful, a population of algae in a pond doubles every 3 days. It starts at 400 cells per cm³. How many cells per cm³ will there be after 15 days, if growth stays exponential?",
+          "hint": "How many 3-day doublings fit into 15 days?",
+          "answer": {
+            "value": 12800,
+            "tolerance": 0
+          },
+          "explain": "15 days is $15 \\div 3 = 5$ doublings, so the population is $400 \\times 2^5 = 400 \\times 32 = 12\\,800$ cells per cm³.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "400 * 2**(15/3)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-yeast-curve",
+          "question": "Yeast cells are added to a flask of sugar solution at a constant temperature. The number of cells follows a sigmoid curve. Explain the shape of the curve. [4]",
+          "steps": [
+            "Exponential phase: give the reason numbers multiply.",
+            "Transitional phase: name what becomes limiting, and the effect on growth.",
+            "Plateau: link it to carrying capacity and to the balance of new cells and deaths."
+          ],
+          "answer": "At first there is plenty of sugar and little competition, so the cells reproduce by budding again and again and the population grows exponentially. As numbers rise, sugar is used up, so it becomes limiting and competition increases, and toxic ethanol builds up. The rate of increase slows in the transitional phase because fewer new cells form and more cells die. The population levels off at the carrying capacity of the flask, where the rate at which new cells form equals the death rate.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "plenty of sugar so exponential growth; sugar used up so limiting and competition rises, ethanol builds up; growth slows; levels at carrying capacity where new cells equal deaths",
+            "requires": [
+              "exponentially",
+              "sugar is used up",
+              "ethanol",
+              [
+                "competition increases",
+                "more competition"
+              ],
+              "slows",
+              "carrying capacity",
+              "equals the death rate"
+            ],
+            "forbids": [
+              "lag phase",
+              "stop reproducing"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "In a closed flask the story doesn't end at the plateau: once the sugar is gone and ethanol has built up, the yeast population declines."
+        }
+      ]
+    },
+    {
+      "id": "intraspecific",
+      "heading": "Competition and cooperation within a species",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "intraspecific competition",
+          "statement": "Competition between individuals of the same species for a resource that is in limited supply.",
+          "plain": "Members of one species struggling with each other for the same thing."
+        },
+        {
+          "type": "text",
+          "text": "[[intraspecific-competition|Intraspecific competition]] is often intense, because members of a species usually need the same resources: the same food, water, light, nest sites, territories and mates. [[interspecific-competition|Interspecific competition]], between different species, usually involves only some shared resources."
+        },
+        {
+          "type": "text",
+          "text": "Examples of competition within a species:"
+        },
+        {
+          "type": "text",
+          "text": "1. Red deer (Cervus elaphus) stags roar and fight in the breeding season for access to females."
+        },
+        {
+          "type": "text",
+          "text": "2. European robins (Erithacus rubecula) defend feeding territories against other robins, even in winter."
+        },
+        {
+          "type": "text",
+          "text": "3. Tree seedlings of one species growing close together compete for light, water and mineral ions; many die and only a few become adult trees."
+        },
+        {
+          "type": "text",
+          "text": "Members of a species also cooperate, when working together gains each of them more than acting alone:"
+        },
+        {
+          "type": "text",
+          "text": "1. Emperor penguins (Aptenodytes forsteri) huddle in tight groups through the Antarctic winter, which cuts each bird's heat loss."
+        },
+        {
+          "type": "text",
+          "text": "2. Grey wolves (Canis lupus) hunt in packs and can bring down prey, such as elk, that is too large for one wolf."
+        },
+        {
+          "type": "text",
+          "text": "3. Honeybee (Apis mellifera) workers divide the work of the colony: foraging, feeding larvae, building comb and guarding the hive."
+        },
+        {
+          "type": "check",
+          "id": "check-intraspecific",
+          "prompt": "Which of these is an example of intraspecific competition?",
+          "hint": "It must be competition, and between members of one species.",
+          "options": [
+            {
+              "text": "two male frogs of one species fighting over a calling site",
+              "correct": true
+            },
+            {
+              "text": "a fox and an owl hunting the same voles",
+              "correct": false
+            },
+            {
+              "text": "worker ants carrying food back to their nest",
+              "correct": false
+            },
+            {
+              "text": "a tick feeding on a deer's blood",
+              "correct": false
+            }
+          ],
+          "explain": "The two frogs are one species competing for a limited resource. A fox and an owl are different species (interspecific competition). Worker ants cooperate, and a tick on a deer is parasitism.",
+          "verify": {
+            "kind": "choice",
+            "truth": "two male frogs of one species fighting over a calling site"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-compete-cooperate",
+          "question": "Distinguish between intraspecific competition and intraspecific cooperation, giving one example of each. [4]",
+          "steps": [
+            "Say what competition is and who loses out.",
+            "Give a named example.",
+            "Contrast it with cooperation: who benefits.",
+            "Give a named example."
+          ],
+          "answer": "In intraspecific competition, members of the same species struggle for a resource in limited supply, so each gets less of it. For example, red deer stags fight each other for access to females in the breeding season. In intraspecific cooperation, members of the same species work together, and each gains more than it would alone. For example, emperor penguins huddle together in winter, which reduces each bird's heat loss.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "competition: members of same species struggle for limited resource, each gets less (e.g. red deer stags); cooperation: members work together, each gains more (e.g. penguins huddling)",
+            "requires": [
+              "members of the same species",
+              "limited supply",
+              [
+                "red deer",
+                "robins",
+                "seedlings"
+              ],
+              "work together",
+              "gains more",
+              [
+                "penguins",
+                "wolves",
+                "honeybee"
+              ]
+            ],
+            "forbids": [
+              "between the same species",
+              "different species"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Carrying capacity is the maximum population size an environment can support sustainably. It is set by limited resources such as food, water, light, mineral ions, oxygen, nest sites and space.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Density-independent factors (floods, fire, drought, severe weather) make numbers fluctuate. Density-dependent factors (competition, predation, spread of pathogens and pests) grow stronger with density and push numbers back towards the carrying capacity by negative feedback.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Sigmoid curve: exponential phase (resources plentiful, numbers multiply), transitional phase (resources becoming limiting, growth slows), plateau phase (births about equal deaths, at the carrying capacity). It is an idealized model; real populations can overshoot and crash.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "On a graph with a log scale for population and an ordinary time scale, exponential growth is a straight rising line. Yeast and duckweed are used to model sigmoid growth in the lab.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Intraspecific competition is between members of the same species, which usually need the same resources (red deer stags, robins' territories). Members of a species can also cooperate (penguins huddling, wolves hunting in packs, honeybee workers).",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Defining carrying capacity as the most individuals that can fit in an area. It is the maximum population size the environment's resources can support sustainably.",
+    "Calling floods, fires or cold winters density-dependent. They kill a similar share whatever the density; they cause fluctuations but don't push numbers back to the carrying capacity.",
+    "Saying no births or deaths happen at the plateau. Both continue, at about equal rates.",
+    "Calling any increase \"exponential\". Exponential growth multiplies by the same factor in each equal time interval; test it with a log scale.",
+    "Spending marks on a lag phase. The IB model of the sigmoid curve has three phases (exponential, transitional and plateau); a lag phase isn't expected.",
+    "Writing intraspecific competition as competition \"between the same species\". It is competition between individuals (members) of the same species."
+  ],
+  "examTips": [
+    "\"Define\" carrying capacity in one sentence: the maximum population size of a species that an environment can support sustainably.",
+    "\"Explain\" density-dependent control: name each factor, say why it grows stronger with density, link it to the birth or death rate, and end with negative feedback.",
+    "In Paper 1B or Paper 2 Section A data questions, \"describe\" a growth curve phase by phase with values and times, and use comparisons (\"increases\", \"levels off\"), not values alone.",
+    "\"Distinguish\" competition and cooperation: make each point a contrast, and give a named organism for each."
+  ],
+  "readingMinutes": 23
+}

@@ -1,0 +1,654 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "3.5",
+  "slug": "link-reaction-krebs-cycle-electron-transport-chain",
+  "title": "The link reaction, Krebs cycle and electron transport chain",
+  "level": "AHL",
+  "topic": 3,
+  "summary": "In [[aerobic-respiration|aerobic respiration]], pyruvate enters the [[mitochondrion|mitochondrion]] and is fully oxidized to carbon dioxide by the link reaction and the [[krebs-cycle|Krebs cycle]], which load reduced [[nad|NAD]]. Reduced NAD passes electrons to the [[electron-transport-chain|electron transport chain]], which pumps protons; the protons flow back through [[atp|ATP]] synthase and make most of the cell's ATP. Oxygen accepts the electrons at the end, which is why this stage needs it.",
+  "goals": [
+    {
+      "text": "Outline the link reaction: pyruvate is decarboxylated and oxidized, and the acetyl group is carried into the Krebs cycle by coenzyme A.",
+      "bullets": [
+        "C1.2.11"
+      ]
+    },
+    {
+      "text": "Outline the Krebs cycle from citrate and oxaloacetate, and count its carbon dioxide, reduced NAD and ATP per acetyl group and per glucose.",
+      "bullets": [
+        "C1.2.12"
+      ]
+    },
+    {
+      "text": "Explain how reduced NAD hands electrons to the electron transport chain and how their flow builds a proton gradient across the inner membrane.",
+      "bullets": [
+        "C1.2.13",
+        "C1.2.14"
+      ]
+    },
+    {
+      "text": "Explain how ATP synthase uses the proton gradient to make ATP, and why oxygen is needed as the terminal electron acceptor.",
+      "bullets": [
+        "C1.2.15",
+        "C1.2.16"
+      ]
+    },
+    {
+      "text": "Compare [[lipid|lipids]] and carbohydrates as respiratory substrates, including energy per gram and which pathways each can use.",
+      "bullets": [
+        "C1.2.17"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.4",
+    "2.8",
+    "2.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "link reaction acetyl CoA",
+    "Krebs cycle citrate oxaloacetate",
+    "electron transport chain and proton gradient",
+    "chemiosmosis ATP synthase",
+    "oxygen final electron acceptor",
+    "fat vs carbohydrate respiration energy"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-glycolysis-products",
+      "prompt": "Per glucose, what does [[glycolysis|glycolysis]] give, apart from a net 2 ATP?",
+      "hint": "Glucose is split into two 3-carbon molecules and partly oxidized.",
+      "options": [
+        {
+          "text": "2 pyruvate and 2 reduced NAD",
+          "correct": true
+        },
+        {
+          "text": "2 pyruvate and 2 carbon dioxide",
+          "correct": false
+        },
+        {
+          "text": "2 lactate and 2 NAD",
+          "correct": false
+        }
+      ],
+      "explain": "Glycolysis ends with two pyruvate and two reduced NAD. No carbon dioxide is released until pyruvate enters the mitochondrion. Revise it in {{lesson:3.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "2 pyruvate and 2 reduced NAD"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-nad-reduced",
+      "prompt": "When NAD accepts hydrogen removed from a substrate, what happens to NAD?",
+      "hint": "Each hydrogen atom brings an electron.",
+      "options": [
+        {
+          "text": "it is reduced",
+          "correct": true
+        },
+        {
+          "text": "it is oxidized",
+          "correct": false
+        },
+        {
+          "text": "it is hydrolysed",
+          "correct": false
+        }
+      ],
+      "explain": "Gaining hydrogen, and so electrons, reduces NAD; the substrate is oxidized. Revise it in {{lesson:3.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it is reduced"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-cristae",
+      "prompt": "Which membrane of a mitochondrion is folded into cristae?",
+      "hint": "The folds give a large area for the proteins that make ATP.",
+      "options": [
+        {
+          "text": "the inner membrane",
+          "correct": true
+        },
+        {
+          "text": "the outer membrane",
+          "correct": false
+        },
+        {
+          "text": "both membranes equally",
+          "correct": false
+        }
+      ],
+      "explain": "The inner membrane is folded into cristae; the outer membrane is smooth. Revise it in {{lesson:2.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the inner membrane"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "link-krebs",
+      "heading": "The link reaction and the Krebs cycle",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[[glycolysis|Glycolysis]] leaves each glucose as two pyruvate, with most of its energy still inside. If oxygen is available, pyruvate is moved into the matrix of the [[mitochondrion|mitochondrion]], where it is oxidized completely to carbon dioxide."
+        },
+        {
+          "type": "text",
+          "text": "Two kinds of reaction do this, again and again. Decarboxylation removes carbon as $\\ce{CO2}$. Oxidation removes hydrogen, and [[nad|NAD]] accepts it; this is dehydrogenation, as in glycolysis."
+        },
+        {
+          "type": "figure",
+          "id": "3-5-link-krebs",
+          "alt": "Diagram of the link reaction and Krebs cycle, all in the mitochondrial matrix. Pyruvate, 3 carbons, from glycolysis goes down an arrow labelled link reaction: carbon dioxide leaves, NAD becomes reduced NAD, and coenzyme A joins, giving acetyl CoA, 2 carbons. The acetyl group enters a circle labelled Krebs cycle, one turn per acetyl group, where it joins oxaloacetate, 4 carbons, to form citrate, 6 carbons. Going round the circle from citrate, two steps each release carbon dioxide and reduced NAD, one step gives ATP, and later steps give reduced NAD and reduced FAD before oxaloacetate is formed again. A footer reads: each turn gives 2 carbon dioxide from two decarboxylations, 3 reduced NAD and 1 reduced FAD from four oxidations, and 1 ATP.",
+          "caption": "Each glucose gives two pyruvate, so everything here happens twice per glucose."
+        },
+        {
+          "type": "text",
+          "text": "The link reaction. Each pyruvate (3C) is decarboxylated, losing one $\\ce{CO2}$, and oxidized, reducing one NAD. The 2-carbon acetyl group left is attached to coenzyme A, making acetyl CoA, which delivers it to the Krebs cycle."
+        },
+        {
+          "type": "text",
+          "text": "The [[krebs-cycle|Krebs cycle]]. The acetyl group (2C) is transferred to oxaloacetate (4C), forming citrate (6C), and coenzyme A is released for reuse. A series of [[enzyme|enzyme]]-catalysed reactions then turns citrate back into oxaloacetate, ready to accept the next acetyl group."
+        },
+        {
+          "type": "text",
+          "text": "On the way round there are two decarboxylations (2 $\\ce{CO2}$ released) and four oxidations. Three of the oxidations reduce NAD; the fourth reduces another hydrogen carrier, FAD. One ATP is also formed. You need to name only citrate and oxaloacetate."
+        },
+        {
+          "type": "definition",
+          "term": "Krebs cycle",
+          "statement": "A cycle in the mitochondrial matrix in which an acetyl group joins oxaloacetate (4C) to form citrate (6C); oxaloacetate is regenerated by two decarboxylations and four oxidations, giving 2 $\\ce{CO2}$, 3 reduced NAD, 1 reduced FAD and 1 ATP per turn.",
+          "plain": "A wheel that takes in 2-carbon pieces and turns them into carbon dioxide, loading hydrogen carriers as it goes."
+        },
+        {
+          "type": "result",
+          "statement": "Per glucose, the link reaction and two turns of the Krebs cycle give 6 $\\ce{CO2}$, 8 reduced NAD, 2 reduced FAD and 2 ATP.",
+          "why": "Link reaction: 2 $\\ce{CO2}$ and 2 reduced NAD. Krebs cycle: two turns of 2 $\\ce{CO2}$, 3 reduced NAD, 1 reduced FAD and 1 ATP. All six carbons of glucose leave as $\\ce{CO2}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-co2-from-pyruvate",
+          "question": "Mitochondria isolated from a heart muscle cell are given 540 pyruvate molecules and fully oxidize them. Calculate the number of carbon dioxide molecules released by the link reaction and Krebs cycle together.",
+          "steps": [
+            "Each pyruvate loses one $\\ce{CO2}$ in the link reaction.",
+            "Its acetyl group gives two $\\ce{CO2}$ in one turn of the Krebs cycle.",
+            "Total: $3 \\times 540 = 1620$. Check: pyruvate has 3 carbons, and all of them leave as $\\ce{CO2}$."
+          ],
+          "answer": "$\\ce{CO2}\\text{ molecules} = 1620$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "540*(1+2)"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-krebs",
+          "question": "Outline how an acetyl group is oxidized in the Krebs cycle. [4]",
+          "steps": [
+            "Start: where, and what the acetyl group joins.",
+            "Middle: decarboxylations and oxidations, with numbers.",
+            "End: oxaloacetate regenerated, plus the ATP."
+          ],
+          "answer": "The Krebs cycle happens in the matrix of the mitochondrion. The acetyl group is transferred from acetyl CoA to oxaloacetate, forming citrate. The reactions that turn citrate back into oxaloacetate include two decarboxylations, releasing two molecules of carbon dioxide. There are four oxidations, which are dehydrogenations, and in three of them hydrogen is accepted by NAD, forming reduced NAD (FAD accepts it in the fourth). One ATP is formed per turn. Oxaloacetate is regenerated, so it can accept another acetyl group.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "matrix; acetyl + oxaloacetate -> citrate; two decarboxylations release CO2; four oxidations/dehydrogenations reduce NAD; ATP formed; oxaloacetate regenerated",
+            "requires": [
+              "matrix",
+              "oxaloacetate",
+              "citrate",
+              [
+                "two decarboxylations",
+                "decarboxylated twice"
+              ],
+              "carbon dioxide",
+              [
+                "four oxidations",
+                "dehydrogenations"
+              ],
+              "reduced NAD",
+              "ATP",
+              "regenerated"
+            ],
+            "forbids": [
+              "energy is produced",
+              "citrate is a 4-carbon",
+              "oxaloacetate is a 6-carbon",
+              "in the cytoplasm"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-link-reaction",
+          "prompt": "Which change happens to pyruvate in the link reaction?",
+          "hint": "Pyruvate has 3 carbons; acetyl groups have 2.",
+          "options": [
+            {
+              "text": "decarboxylation and oxidation",
+              "correct": true
+            },
+            {
+              "text": "decarboxylation only",
+              "correct": false
+            },
+            {
+              "text": "phosphorylation and lysis",
+              "correct": false
+            },
+            {
+              "text": "reduction to lactate",
+              "correct": false
+            }
+          ],
+          "explain": "Pyruvate loses one carbon as $\\ce{CO2}$ (decarboxylation) and loses hydrogen to NAD (oxidation). Phosphorylation and lysis are glycolysis stages.",
+          "verify": {
+            "kind": "choice",
+            "truth": "decarboxylation and oxidation"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-citrate-formed",
+          "prompt": "How is citrate formed in the Krebs cycle?",
+          "hint": "Count carbons: 2 + 4.",
+          "options": [
+            {
+              "text": "an acetyl group is transferred to oxaloacetate",
+              "correct": true
+            },
+            {
+              "text": "oxaloacetate is decarboxylated",
+              "correct": false
+            },
+            {
+              "text": "pyruvate is joined to coenzyme A",
+              "correct": false
+            },
+            {
+              "text": "two acetyl groups join together",
+              "correct": false
+            }
+          ],
+          "explain": "A 2-carbon acetyl group plus 4-carbon oxaloacetate gives 6-carbon citrate.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an acetyl group is transferred to oxaloacetate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "etc",
+      "heading": "The electron transport chain and chemiosmosis",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "So far, aerobic respiration has made only 4 ATP per glucose (a net 2 in glycolysis, 2 in the Krebs cycle). The energy is mostly in the reduced NAD. The last stage transfers it to [[atp|ATP]]."
+        },
+        {
+          "type": "text",
+          "text": "Reduced NAD comes from three stages: the Krebs cycle, the link reaction and glycolysis. Each reduced NAD gives a pair of electrons to the first carrier of the [[electron-transport-chain|electron transport chain]], and becomes NAD again, ready to accept more hydrogen."
+        },
+        {
+          "type": "figure",
+          "id": "3-5-etc-chemiosmosis",
+          "alt": "Section through the inner mitochondrial membrane, with the intermembrane space at the top, labelled high proton concentration, and the matrix at the bottom, labelled low proton concentration. In the membrane are three electron carrier proteins. Reduced NAD in the matrix becomes NAD and gives 2 electrons to the first carrier. Dashed arrows show electrons passing from carrier to carrier. Solid arrows show protons, H plus, pumped through each carrier from the matrix to the intermembrane space. From the last carrier, a dashed arrow takes electrons into the matrix, where oxygen plus 4 protons plus 4 electrons form 2 water, labelled oxygen, terminal electron acceptor. At the right, ATP synthase spans the membrane; a solid arrow shows protons moving down through it into the matrix, where ADP plus phosphate becomes ATP.",
+          "caption": "Electron flow pumps protons up their concentration gradient; ATP synthase lets them back down."
+        },
+        {
+          "type": "text",
+          "text": "1. Electron flow. The carriers sit in the inner membrane. Electrons pass from one carrier to the next, and each transfer releases a small amount of energy. You don't need the carriers' names."
+        },
+        {
+          "type": "text",
+          "text": "2. Proton pumping. Carriers use that energy to pump protons ($\\ce{H+}$) from the matrix across the inner membrane into the intermembrane space. Protons build up there, forming a proton concentration gradient. The intermembrane space is small, an example of [[compartmentalization|compartmentalization]], so the gradient builds quickly."
+        },
+        {
+          "type": "text",
+          "text": "3. [[chemiosmosis|Chemiosmosis]]. The inner membrane is impermeable to protons except through ATP synthase. Protons diffuse back through it, down their concentration gradient, into the matrix. ATP synthase couples the energy released by this flow to the phosphorylation of ADP: $\\text{ADP} + \\text{P}_\\text{i} \\rightarrow \\text{ATP}$."
+        },
+        {
+          "type": "definition",
+          "term": "chemiosmosis",
+          "statement": "Synthesis of ATP using a proton gradient across a membrane: protons diffuse down their concentration gradient through ATP synthase, which uses the energy released to phosphorylate ADP.",
+          "plain": "Protons pumped uphill flow back downhill through a turbine that makes ATP."
+        },
+        {
+          "type": "text",
+          "text": "4. Oxygen. At the end of the chain, oxygen is the terminal electron acceptor. It accepts electrons from the last carrier and protons from the matrix, forming water (metabolic water)."
+        },
+        {
+          "type": "formula",
+          "tex": "\\ce{O2 + 4H+ + 4e- -> 2H2O}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "Removing electrons from the end of the chain keeps them flowing. Without oxygen, the carriers stay reduced, so electron flow, proton pumping and ATP synthesis by chemiosmosis stop. Reduced NAD in the matrix can no longer be oxidized, so NAD there runs out and the link reaction and Krebs cycle stop too."
+        },
+        {
+          "type": "example",
+          "id": "ex-reduced-nad-count",
+          "question": "A yeast cell respires 75 glucose molecules aerobically. Calculate how many reduced NAD molecules pass electrons to the electron transport chain.",
+          "steps": [
+            "Per glucose: glycolysis 2, link reaction 2 (one per pyruvate), Krebs cycle 6 (three per turn, two turns).",
+            "Total per glucose: $2 + 2 + 6 = 10$.",
+            "For 75 glucose: $10 \\times 75 = 750$."
+          ],
+          "answer": "$\\text{reduced NAD} = 750$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "75*(2+2+6)"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-chemiosmosis",
+          "question": "Explain how the energy carried by reduced NAD is used to synthesize ATP in a mitochondrion. [6]",
+          "steps": [
+            "Electrons: from reduced NAD, along the chain, releasing energy.",
+            "Protons: pumped into the intermembrane space, forming a gradient.",
+            "ATP synthase: protons flow back, ADP phosphorylated.",
+            "Oxygen: accepts electrons at the end."
+          ],
+          "answer": "Reduced NAD gives a pair of electrons to the electron transport chain in the inner mitochondrial membrane and is oxidized back to NAD. Electrons pass from carrier to carrier, releasing energy. This energy is used to pump protons from the matrix into the intermembrane space. A proton concentration gradient is formed across the inner membrane. Protons diffuse back into the matrix through ATP synthase, down their concentration gradient. ATP synthase uses the energy released to phosphorylate ADP, forming ATP, which is chemiosmosis. Oxygen is the terminal electron acceptor and combines with electrons and protons to form water.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "reduced NAD donates electrons to ETC; electron flow releases energy; protons pumped matrix -> intermembrane space; proton gradient; protons diffuse back through ATP synthase; ADP phosphorylated (chemiosmosis); oxygen terminal acceptor forms water",
+            "requires": [
+              "pair of electrons",
+              "inner mitochondrial membrane",
+              "releasing energy",
+              "pump protons",
+              "intermembrane space",
+              [
+                "proton concentration gradient",
+                "proton gradient"
+              ],
+              "ATP synthase",
+              "phosphorylate ADP",
+              "chemiosmosis",
+              "terminal electron acceptor"
+            ],
+            "forbids": [
+              "energy is produced",
+              "protons are pumped into the matrix",
+              "oxygen accepts protons from the intermembrane space"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-proton-direction",
+          "prompt": "During electron transport, where are protons pumped to?",
+          "hint": "ATP synthase lets them flow back into the matrix.",
+          "options": [
+            {
+              "text": "from the matrix into the intermembrane space",
+              "correct": true
+            },
+            {
+              "text": "from the intermembrane space into the matrix",
+              "correct": false
+            },
+            {
+              "text": "from the cytoplasm into the matrix",
+              "correct": false
+            }
+          ],
+          "explain": "Pumping builds a high proton concentration in the intermembrane space. Protons return to the matrix only through ATP synthase.",
+          "verify": {
+            "kind": "choice",
+            "truth": "from the matrix into the intermembrane space"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-oxygen-role",
+          "prompt": "What is the role of oxygen in aerobic respiration?",
+          "hint": "Look at the end of the chain.",
+          "options": [
+            {
+              "text": "It accepts electrons from the chain and protons from the matrix, forming water.",
+              "correct": true
+            },
+            {
+              "text": "It is the source of the carbon dioxide released.",
+              "correct": false
+            },
+            {
+              "text": "It oxidizes glucose directly in glycolysis.",
+              "correct": false
+            },
+            {
+              "text": "It flows through ATP synthase to make ATP.",
+              "correct": false
+            }
+          ],
+          "explain": "Oxygen is the terminal electron acceptor. The carbon dioxide comes from decarboxylation in the link reaction and Krebs cycle.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It accepts electrons from the chain and protons from the matrix, forming water."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-leaky-membrane",
+          "prompt": "A toxin makes the inner mitochondrial membrane permeable to protons. Electron transport continues. What happens to ATP synthesis by ATP synthase?",
+          "hint": "What drives ATP synthase?",
+          "options": [
+            {
+              "text": "It falls, because the proton gradient cannot build up.",
+              "correct": true
+            },
+            {
+              "text": "It rises, because protons reach the matrix faster.",
+              "correct": false
+            },
+            {
+              "text": "It is unchanged, because electrons still flow.",
+              "correct": false
+            }
+          ],
+          "explain": "Protons leak back without passing through ATP synthase, so there is little gradient to drive it. Electron flow alone makes no ATP.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It falls, because the proton gradient cannot build up."
+          }
+        }
+      ]
+    },
+    {
+      "id": "substrates",
+      "heading": "Lipids and carbohydrates as respiratory substrates",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cells also respire [[lipid|lipids]]. A [[triglyceride|triglyceride]] is hydrolysed to glycerol and fatty acids. Fatty acids are broken down, two carbons at a time, into acetyl groups, which coenzyme A carries into the Krebs cycle as acetyl CoA."
+        },
+        {
+          "type": "text",
+          "text": "So fatty acids skip glycolysis and the link reaction. Glycolysis, and so [[anaerobic-respiration|anaerobic respiration]], can only use carbohydrate. So the fatty acids, which hold most of a lipid's energy, can be respired only aerobically: their acetyl groups go through the Krebs cycle and electron transport chain, which need oxygen."
+        },
+        {
+          "type": "text",
+          "text": "Lipids release about twice as much energy per gram as carbohydrates. Their molecules contain less oxygen relative to carbon and hydrogen, so more of the hydrogen and carbon is available to be oxidized. More oxidizable hydrogen means more reduced NAD, so more ATP from the electron transport chain."
+        },
+        {
+          "type": "example",
+          "id": "ex-energy-per-gram",
+          "question": "Complete oxidation of 4.0 g of a triglyceride releases 156 kJ. Complete oxidation of 6.0 g of starch releases 99 kJ. Calculate how many times more energy per gram the triglyceride releases, to 2 significant figures.",
+          "steps": [
+            "Triglyceride: $156 \\div 4.0 = 39\\text{ kJ g}^{-1}$.",
+            "Starch: $99 \\div 6.0 = 16.5\\text{ kJ g}^{-1}$.",
+            "Ratio: $39 \\div 16.5 = 2.36\\ldots$, so 2.4. Compare per gram, not the totals."
+          ],
+          "answer": "$\\text{ratio} \\approx 2.4$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(156/4.0)/(99/6.0)",
+            "sf": 2
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-lipid-vs-carb",
+          "question": "Distinguish between lipids and carbohydrates as substrates for [[cell-respiration|cell respiration]]. [3]",
+          "steps": [
+            "Energy per gram, with the reason.",
+            "Pathways: glycolysis and anaerobic respiration.",
+            "Where lipids enter."
+          ],
+          "answer": "Lipids release more energy per gram than carbohydrates, because their molecules contain less oxygen, so more of their hydrogen and carbon can be oxidized. Carbohydrates can be respired by glycolysis and anaerobic respiration, whereas lipids cannot. Fatty acids are broken into acetyl groups that enter the Krebs cycle as acetyl CoA, so lipids can be respired only aerobically.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "lipids more energy per gram (less O, more oxidizable H and C); only carbohydrates via glycolysis / anaerobic; fatty acids -> acetyl CoA -> Krebs, aerobic only",
+            "requires": [
+              "more energy per gram",
+              "less oxygen",
+              "can be oxidized",
+              "glycolysis",
+              "anaerobic respiration",
+              "acetyl CoA",
+              "only aerobically"
+            ],
+            "forbids": [
+              "energy is produced",
+              "lipids are respired anaerobically",
+              "lipids contain more oxygen"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-anaerobic-substrate",
+          "prompt": "A muscle fibre has run out of oxygen. Which substrate can it still respire?",
+          "hint": "Which pathway works without oxygen, and what does it start from?",
+          "options": [
+            {
+              "text": "glucose, by glycolysis",
+              "correct": true
+            },
+            {
+              "text": "fatty acids, by glycolysis",
+              "correct": false
+            },
+            {
+              "text": "fatty acids, by the Krebs cycle",
+              "correct": false
+            },
+            {
+              "text": "both, equally well",
+              "correct": false
+            }
+          ],
+          "explain": "Only carbohydrate goes through glycolysis, the one stage that works without oxygen. Fatty acids enter as acetyl CoA and need the oxygen-dependent stages.",
+          "verify": {
+            "kind": "choice",
+            "truth": "glucose, by glycolysis"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-why-lipid-energy",
+          "prompt": "Why does a gram of lipid release more energy in respiration than a gram of carbohydrate?",
+          "hint": "Compare how much of each molecule is already oxidized.",
+          "options": [
+            {
+              "text": "It contains less oxygen, so more of its hydrogen and carbon can be oxidized.",
+              "correct": true
+            },
+            {
+              "text": "It has more oxygen to oxidize itself.",
+              "correct": false
+            },
+            {
+              "text": "It is broken down by glycolysis faster.",
+              "correct": false
+            }
+          ],
+          "explain": "Carbohydrates are already partly oxidized (more oxygen per carbon). Lipids have more hydrogen to pass to NAD, so more ATP forms.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It contains less oxygen, so more of its hydrogen and carbon can be oxidized."
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Link reaction (matrix): pyruvate (3C) is decarboxylated and oxidized, reducing NAD; the acetyl group (2C) is carried by coenzyme A as acetyl CoA.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Krebs cycle (matrix): acetyl (2C) + oxaloacetate (4C) → citrate (6C); two decarboxylations and four oxidations (dehydrogenations) regenerate oxaloacetate. Per turn: 2 $\\ce{CO2}$, 3 reduced NAD, 1 reduced FAD, 1 ATP.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Reduced NAD from all three earlier stages (glycolysis, link reaction, Krebs cycle) gives a pair of electrons to the electron transport chain in the inner mitochondrial membrane.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Electron flow releases energy that pumps protons from the matrix into the intermembrane space. In chemiosmosis, protons diffuse back through ATP synthase, which phosphorylates ADP.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Oxygen is the terminal electron acceptor: it takes electrons and matrix protons to form water, keeping electrons flowing. No oxygen: the chain, chemiosmosis, the Krebs cycle and the link reaction stop.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Lipids release more energy per gram than carbohydrates (less oxygen, more oxidizable H and C). Only carbohydrates go through glycolysis and anaerobic respiration; fatty acids enter the Krebs cycle as acetyl CoA, so need oxygen.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling citrate 4-carbon and oxaloacetate 6-carbon. Citrate is 6C; oxaloacetate is 4C and accepts the acetyl group.",
+    "Saying protons are pumped into the matrix. They are pumped from the matrix into the intermembrane space, and flow back to the matrix through ATP synthase.",
+    "Saying the carbon dioxide comes from oxygen, or that oxygen makes ATP. Carbon dioxide comes from decarboxylation; oxygen accepts electrons and protons, forming water.",
+    "Saying electron flow makes ATP directly. It pumps protons; ATP synthase makes ATP as the protons flow back.",
+    "Saying lipids can be respired anaerobically. Only carbohydrates enter glycolysis; fatty acids need the aerobic stages."
+  ],
+  "examTips": [
+    "\"Explain\" chemiosmosis (Paper 2 Section B): link each step to the next, in order: electrons from reduced NAD, energy released, protons pumped into the intermembrane space, gradient, back through ATP synthase, ADP phosphorylated, oxygen accepts electrons.",
+    "Paper 1A often asks which stage decarboxylates or reduces NAD. Link reaction and Krebs cycle: both. Glycolysis: reduced NAD but no $\\ce{CO2}$. Electron transport chain: neither; it oxidizes reduced NAD.",
+    "\"State\" where each stage happens: glycolysis in the cytoplasm; link reaction and Krebs cycle in the matrix; electron transport chain and ATP synthase in the inner mitochondrial membrane."
+  ],
+  "readingMinutes": 22
+}

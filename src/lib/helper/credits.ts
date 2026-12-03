@@ -12,7 +12,7 @@ export type HelperTier = (typeof HELPER_TIERS)[number];
 
 /** Credits each plan gets per week (Monday 00:00 UTC to the next). Lifetime counts as All Access. */
 export const HELPER_WEEKLY_CREDITS: Readonly<Record<HelperTier, number>> = {
-  free: 150,
+  free: 300,
   bank1: 700,
   bank2: 1200,
   bank3: 1700,
@@ -90,4 +90,23 @@ export const formatCredits = (n: number): string => number.format(n);
 /** When the week resets in the reader's own time zone, e.g. "Mon 12 AM" or "Sun 7 PM". */
 export function resetDay(resetsAt: string, locale?: string, timeZone?: string): string {
   return new Intl.DateTimeFormat(locale ?? "en-US", { weekday: "short", hour: "numeric", ...(timeZone ? { timeZone } : {}) }).format(new Date(resetsAt));
+}
+
+/**
+ * Signed-out visitors: messages a week per browser, and per network (a school or home behind one address shares it).
+ * A free account gets HELPER_WEEKLY_CREDITS.free / HELPER_CREDIT_COST.message, twice as many. Rule answers are free.
+ */
+export const HELPER_GUEST_WEEKLY_MESSAGES = 15;
+export const HELPER_GUEST_NETWORK_WEEKLY_MESSAGES = 200;
+export const HELPER_FREE_WEEKLY_MESSAGES = HELPER_WEEKLY_CREDITS.free / HELPER_CREDIT_COST.message;
+
+/** What a guest has left this week, sent with each reply. */
+export type HelperGuestAllowance = { left: number; limit: number };
+
+export function parseHelperGuest(value: unknown): HelperGuestAllowance | null {
+  if (!value || typeof value !== "object") return null;
+  const { left, limit } = value as Record<string, unknown>;
+  return typeof left === "number" && typeof limit === "number" && Number.isSafeInteger(left) && Number.isSafeInteger(limit) && left >= 0 && limit > 0 && left <= limit
+    ? { left, limit }
+    : null;
 }

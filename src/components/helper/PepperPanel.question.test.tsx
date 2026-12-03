@@ -76,7 +76,7 @@ describe("PepperPanel with a question attached", () => {
 
     expect(await screen.findByText("expanding")).toBeInTheDocument();
     expect(screen.getByText("Give me a hint.")).toBeInTheDocument();
-    expect(screen.getByText(/93% left · 140 credits · resets Mon/)).toBeInTheDocument();
+    expect(screen.queryByText(/credits/)).not.toBeInTheDocument();
     const sent = JSON.parse(fetchMock.mock.calls[0][1].body as string);
     expect(sent).toMatchObject({ question: { bank: "igcse", questionId: "q1" }, mode: "hint", messages: [{ role: "user", text: "Give me a hint." }] });
     expect(track).toHaveBeenCalledWith("helper_chip", expect.objectContaining({ chip: "hint" }));
