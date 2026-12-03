@@ -8,11 +8,10 @@ import { NOTES_HOME_HREF } from "@/lib/course-notes/visibility";
 import { requestPracticeMode } from "@/lib/practice-mode";
 import { BOARD_CHANGE_EVENT, readRememberedBoard } from "@/lib/remembered-board";
 
-function current(pathname: string, destination: "papers" | "banks" | "articles" | "pricing" | "account" | "worksheets" | "dashboard" | "login" | "notes") {
+function current(pathname: string, destination: "papers" | "banks" | "pricing" | "account" | "worksheets" | "dashboard" | "login" | "notes") {
   if (destination === "papers") return pathname === "/past-papers" || pathname.startsWith("/past-papers/");
   // Topic practice lives on the course picker (/dashboard) and the banks it opens.
   if (destination === "banks") return pathname === "/dashboard" || pathname.startsWith("/banks/");
-  if (destination === "articles") return pathname === "/articles" || pathname.startsWith("/articles/");
   if (destination === "pricing") return pathname === "/pricing";
   if (destination === "account") return pathname === "/account" || pathname.startsWith("/account/");
   if (destination === "worksheets") return pathname === "/worksheets" || pathname.startsWith("/worksheets/");
@@ -44,7 +43,6 @@ export function HeaderNavigation({ authenticated, workspaceIcon, menuOpen = fals
         {pastPapers && <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className={current(pathname, "papers") ? "nav-active" : undefined} aria-current={current(pathname, "papers") ? "page" : undefined} href={papersHref}>Full past papers</IntentPrefetchLink>}
         <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className={current(pathname, "banks") ? "nav-active" : undefined} aria-current={current(pathname, "banks") ? "page" : undefined} href="/dashboard" onClick={() => requestPracticeMode("topics")}>Practice by topic</IntentPrefetchLink>
         {notes && <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className={current(pathname, "notes") ? "nav-active" : undefined} aria-current={current(pathname, "notes") ? "page" : undefined} href={NOTES_HOME_HREF}>Notes</IntentPrefetchLink>}
-        <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className={current(pathname, "articles") ? "nav-active" : undefined} aria-current={current(pathname, "articles") ? "page" : undefined} href="/articles">Articles</IntentPrefetchLink>
         <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className={`nav-pricing${current(pathname, "pricing") ? " nav-active" : ""}`} aria-current={current(pathname, "pricing") ? "page" : undefined} href="/pricing">Pricing</IntentPrefetchLink>
       </div>
       <div className="nav-actions">
