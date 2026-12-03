@@ -9,15 +9,15 @@ import { HelperFace } from "@/components/helper/HelperFace";
 import { HelperMessage } from "@/components/helper/HelperMessage";
 import { creditsLeft, CreditsLine, OutOfCredits } from "@/components/helper/PepperCredits";
 import type { PepperLayout } from "@/components/helper/usePepperLayout";
-import { forgetSiteChat, PHOTO_SENT, questionThread, recallSiteChat, rememberSiteChat, siteThread, type SiteOpened, type SiteTurn } from "@/components/helper/site-chat-memory";
+import { forgetGuestChat, forgetSiteChat, PHOTO_SENT, recallGuestChat, rememberGuestChat, questionThread, recallSiteChat, rememberSiteChat, siteThread, type SiteOpened, type SiteTurn } from "@/components/helper/site-chat-memory";
 import { getCatalogBank } from "@/lib/catalog";
 import { HelperRequestError, photoToDataUrl } from "@/lib/helper/client";
-import { HELPER_CREDIT_COST, helperCreditCost, type HelperCredits } from "@/lib/helper/credits";
+import { HELPER_CREDIT_COST, HELPER_FREE_WEEKLY_MESSAGES, HELPER_GUEST_WEEKLY_MESSAGES, helperCreditCost, type HelperCredits, type HelperGuestAllowance } from "@/lib/helper/credits";
 import { loadHelperCredits } from "@/lib/helper/credits-client";
 import { HELPER_CHIP_PROMPTS, HELPER_CHIPS, HELPER_MAX_TEXT, HELPER_MAX_TURNS, HELPER_NAME, HELPER_PHOTO_NOTE, helperPhonePath, type HelperMode } from "@/lib/helper/config";
 import { parseMarkLine } from "@/lib/helper/marking";
 import { HELPER_OPENED_NOTE } from "@/lib/helper/pepper-prompt";
-import { HELPER_SITE_STARTERS } from "@/lib/helper/site-config";
+import { HELPER_GUEST_STARTERS, HELPER_SITE_STARTERS } from "@/lib/helper/site-config";
 import { streamPepper } from "@/lib/helper/site-events";
 import { helperPageContext, helperPageKind } from "@/lib/helper/site-paths";
 import { trackProductEvent } from "@/lib/product-analytics";
@@ -93,6 +93,9 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [credits, setCredits] = useState<HelperCredits | null>(null);
+  // Signed-out visitors: messages left this week, and whether they have to sign in to go on.
+  const [guestAllowance, setGuestAllowance] = useState<HelperGuestAllowance | null>(null);
+  const [guestStop, setGuestStop] = useState<"limit" | "unavailable" | null>(null);
   const [qr, setQr] = useState<{ open: boolean; src?: string }>({ open: false });
   // Bumped when a reply lands, so the face gives a small hop.
   const [hop, setHop] = useState(0);
@@ -119,6 +122,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
     setTurnState((current) => {
       const next = typeof update === "function" ? update(current) : update;
       if (userRef.current) rememberSiteChat(userRef.current, next, thread);
+      else if (thread === siteThread) rememberGuestChat(next);
       return next;
     });
   }, [thread]);
@@ -148,8 +152,11 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
       cancelRun();
       userRef.current = userId;
       if (!userId) forgetSiteChat();
-      setTurnState(userId ? recallSiteChat(userId, thread) : []);
+      else forgetGuestChat();
+      setTurnState(userId ? recallSiteChat(userId, thread) : thread === siteThread ? recallGuestChat() : []);
       setCredits(null);
+      setGuestAllowance(null);
+      setGuestStop(null);
       setError("");
       setDraft("");
       setPhoto(null);
@@ -187,10 +194,13 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
     const list = listRef.current;
     if (list) list.scrollTop = list.scrollHeight;
   }, [turns]);
+  // Signed out: Pepper answers questions about the site and finds pages; help with a question needs an account.
+  const guest = identity.status === "signed-out";
+  const canChat = identity.status === "user" || (guest && !question && guestStop !== "unavailable");
   // Typing comes first: the message box takes focus on open (not on touch screens, where it would pop the keyboard).
   useEffect(() => {
-    if (identity.status === "user" && window.matchMedia?.("(pointer: fine)").matches) inputRef.current?.focus();
-  }, [identity.status]);
+    if (canChat && window.matchMedia?.("(pointer: fine)").matches) inputRef.current?.focus();
+  }, [canChat]);
   useEffect(() => {
     const path = pendingOpenRef.current;
     pendingOpenRef.current = null;
@@ -201,7 +211,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
   }, [openTick]);
 
   const send = async (mode: HelperMode, text: string, image: string | null) => {
-    if (busyRef.current || (!text && !image) || identity.status !== "user") return;
+    if (busyRef.current || (!text && !image) || !canChat || (guest && (image || guestStop))) return;
     busyRef.current = true;
     const run = ++runRef.current;
     const current = () => runRef.current === run;
@@ -214,7 +224,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
     setError("");
     setDraft("");
     setPhoto(null);
-    trackProductEvent("helper_send", { ...analytics, mode, photo: Boolean(image), page: helperPageKind(window.location.pathname) });
+    trackProductEvent("helper_send", { ...analytics, mode, photo: Boolean(image), page: helperPageKind(window.location.pathname), ...(guest ? { guest: true } : {}) });
     const controller = new AbortController();
     abortRef.current = controller;
     let reply = "";
@@ -243,6 +253,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
           setOpenTick((tick) => tick + 1);
         } else if (event.type === "done") {
           if (event.credits) setCredits(event.credits);
+          if (event.guest) setGuestAllowance(event.guest);
           rules = Boolean(event.rules);
         } else if (event.type === "error") outcome.failure = { message: event.message, status: event.status };
       }, controller.signal);
@@ -263,7 +274,13 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
       setDraft((Object.values(HELPER_CHIP_PROMPTS) as string[]).includes(text) ? "" : text);
       if (image) setPhoto(image);
       setError(caught instanceof HelperRequestError ? caught.message : "The helper couldn't answer. Check your connection and try again.");
-      if (status === 429) {
+      if (guest && caught instanceof HelperRequestError && caught.signIn) {
+        // Used up: the chat stays with a sign-up card. Guest messages off or unreadable: back to the sign-in panel.
+        setError("");
+        if (status === 429) setGuestAllowance({ left: 0, limit: HELPER_GUEST_WEEKLY_MESSAGES });
+        setGuestStop(status === 429 || status === 503 ? "limit" : "unavailable");
+        trackProductEvent(status === 429 ? "helper_limit" : "helper_error", { ...analytics, guest: true, code: status });
+      } else if (status === 429) {
         if (caught instanceof HelperRequestError && caught.credits) setCredits(caught.credits);
         trackProductEvent("helper_limit", analytics);
       }
@@ -391,7 +408,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
           <h2 id={titleId}>{HELPER_NAME}</h2>
           <p>{question ? question.label : "Questions · papers · topics"}</p>
         </div>
-        {identity.status === "user" && !empty && <button type="button" className={styles.clear} onClick={clearChat}>Clear chat</button>}
+        {canChat && !empty && <button type="button" className={styles.clear} onClick={clearChat}>Clear chat</button>}
         {variant === "sheet" && onExpandedChange && layout !== "overlay" && (
           <button type="button" className={styles.close} aria-label={expanded ? (layout === "phone" ? "Half height" : "Back to side panel") : (layout === "phone" ? "Full height" : "Full screen")} title={expanded ? "Shrink" : "Expand"} onClick={() => onExpandedChange(!expanded)}>
             {expanded ? <ArrowsInSimple weight="bold" /> : <ArrowsOutSimple weight="bold" />}
@@ -400,7 +417,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
         {onClose && <button type="button" className={styles.close} aria-label={`Close ${HELPER_NAME}`} onClick={onClose}><X weight="bold" /></button>}
       </header>
 
-      {identity.status === "signed-out" ? (
+      {guest && !canChat ? (
         <div className={styles.signin}>
           {question
             ? <><p className={styles.greet}>Stuck on this one? <em>I can help.</em></p><p className={styles.muted}>Hints, full explanations, and marking from a photo of your working. Free with an account.</p></>
@@ -411,7 +428,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
       ) : (
         <>
           <div className={styles.list} ref={listRef} aria-live="polite">
-            {identity.status === "user" && empty && (question ? (
+            {canChat && empty && (question ? (
               <div className={styles.start}>
                 <p className={styles.greet}>I&apos;ve read this question <em>and its mark scheme.</em></p>
                 <div className={styles.tiles}>
@@ -433,9 +450,17 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
               </div>
             ) : (
               <div className={styles.start}>
-                <p className={styles.greet}>What do you want to practise? <em>I&apos;ll open it.</em></p>
+                {guest
+                  ? <p className={styles.greet}>Questions about the site? <em>Ask me.</em></p>
+                  : <p className={styles.greet}>What do you want to practise? <em>I&apos;ll open it.</em></p>}
                 <div className={styles.starters}>
-                  {HELPER_SITE_STARTERS.map((starter) => (
+                  {guest ? HELPER_GUEST_STARTERS.map((starter) => (
+                    <button key={starter.id} type="button" className={styles.starter} disabled={busy} onClick={() => {
+                      trackProductEvent("helper_chip", { ...analytics, chip: starter.id, guest: true });
+                      if ("send" in starter) void send("chat", starter.send, null);
+                      else { setDraft(starter.fill); inputRef.current?.focus(); }
+                    }}>{starter.label}</button>
+                  )) : HELPER_SITE_STARTERS.map((starter) => (
                     <button key={starter.id} type="button" className={styles.starter} onClick={() => {
                       trackProductEvent("helper_chip", { ...analytics, chip: starter.id });
                       setDraft(starter.fill);
@@ -463,6 +488,13 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
           </div>
 
           {error && <p className={styles.error} role="alert">{error}</p>}
+          {guest && guestStop === "limit" && (
+            <div className={styles.guestStop}>
+              <p><b>Want to keep going?</b> A free account gets {HELPER_FREE_WEEKLY_MESSAGES} messages a week, plus hints and marking on every question.</p>
+              <a className="button primary" href={`/login?mode=sign-up&next=${encodeURIComponent(returnPath)}`} onClick={() => trackProductEvent("helper_signin_click", { ...analytics, action: "sign_up", guest: true })}>Create free account</a>
+              <p className={styles.muted}>Have an account? <a href={`/login?next=${encodeURIComponent(returnPath)}`} onClick={() => trackProductEvent("helper_signin_click", { ...analytics, action: "sign_in", guest: true })}>Sign in</a></p>
+            </div>
+          )}
           {credits && creditsLeft(credits) < (photo ? helperCreditCost(true) : HELPER_CREDIT_COST.message) && <OutOfCredits credits={credits} surface={analytics.surface} />}
 
           <form className={styles.composer} onSubmit={submit}>
@@ -478,17 +510,22 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
                 className={styles.input}
                 rows={1}
                 maxLength={HELPER_MAX_TEXT}
-                placeholder={photo ? "Add a note, or just send" : !empty ? "Ask a follow-up" : question ? "Ask anything about this question" : "e.g. 2023 Paper 2 vectors questions"}
+                placeholder={photo ? "Add a note, or just send" : !empty ? "Ask a follow-up" : question ? "Ask anything about this question" : guest ? "e.g. How do I cancel my plan?" : "e.g. 2023 Paper 2 vectors questions"}
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
                 onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); event.currentTarget.form?.requestSubmit(); } }}
                 aria-label={`Message ${HELPER_NAME}`}
-                disabled={identity.status !== "user"}
+                disabled={!canChat || (guest && guestStop !== null)}
               />
               {question && <button type="button" className={styles.iconButton} aria-label="Attach a photo of your working" disabled={busy || identity.status !== "user"} onClick={() => choosePhoto(null)}><Camera weight="bold" /></button>}
-              <button type="submit" className={styles.send} aria-label="Send" disabled={busy || (!draft.trim() && !photo) || identity.status !== "user"}><ArrowUp weight="bold" /></button>
+              <button type="submit" className={styles.send} aria-label="Send" disabled={busy || (!draft.trim() && !photo) || !canChat || (guest && guestStop !== null)}><ArrowUp weight="bold" /></button>
             </div>
             {credits && <CreditsLine credits={credits} cost={photo ? helperCreditCost(true) : undefined} surface={analytics.surface} />}
+            {guest && guestStop === null && (
+              <p className={styles.guestLine}>
+                {guestAllowance ? `${guestAllowance.left} of ${guestAllowance.limit}` : HELPER_GUEST_WEEKLY_MESSAGES} free messages {guestAllowance ? "left " : ""}this week · <a href={`/login?mode=sign-up&next=${encodeURIComponent(returnPath)}`} onClick={() => trackProductEvent("helper_signin_click", { ...analytics, action: "sign_up", guest: true, place: "footer" })}>Get more with a free account</a>
+              </p>
+            )}
             <p className={styles.footnote}>{question ? "The mark scheme has the final say." : `${HELPER_NAME} can make mistakes.`}</p>
           </form>
           {question && <input ref={fileRef} type="file" accept="image/*" hidden onChange={(event) => void onPhotoChosen(event.target.files?.[0])} />}

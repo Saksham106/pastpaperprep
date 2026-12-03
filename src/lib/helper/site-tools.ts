@@ -34,6 +34,17 @@ export const HELPER_STATIC_PAGES: readonly SearchPage[] = [
   { path: "/faq", label: "FAQ" },
   { path: "/grade-thresholds", label: "Grade thresholds" },
   { path: "/updates", label: "What's new" },
+  { path: "/progress", label: "Your progress" },
+  { path: "/account", label: "Your plan and credits" },
+  { path: "/account/billing", label: "Subscription and billing" },
+  { path: "/account/referrals", label: "Referrals" },
+  { path: "/account/security", label: "Account settings" },
+  { path: "/login", label: "Sign in or create an account" },
+  { path: "/refund-policy", label: "Refund policy" },
+  { path: "/terms", label: "Terms" },
+  { path: "/privacy", label: "Privacy" },
+  { path: "/ambassador", label: "Student ambassadors" },
+  { path: "/teachers", label: "For teachers" },
 ];
 export type SiteNavigation = { kind: "bank" | "page" | "build"; path: string; label: string; bank?: string };
 

@@ -23,7 +23,7 @@ describe("privacy policy", () => {
   it("discloses referral tracking, the AI provider and how to make a request", () => {
     render(<PrivacyPage />);
     expect(screen.getByText(/referral link/i)).toHaveTextContent(/connect it to your account/i);
-    expect(screen.getByText(/passed to our AI provider/i)).toHaveTextContent(/don.t keep these conversations or photos/i);
+    expect(screen.getByText(/passed to our AI provider/i)).toHaveTextContent(/keep the text of these conversations.*not your photos/i);
     expect(screen.getByText(/never stored by PastPaperPrep/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "hello@pastpaperprep.com" })).toHaveAttribute("href", "mailto:hello@pastpaperprep.com");
     expect(screen.getByText(/don.t sell your personal information/i)).toBeInTheDocument();

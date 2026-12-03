@@ -27,7 +27,7 @@ vi.mock("@/lib/supabase/browser", () => ({
   }),
 }));
 
-import { forgetSiteChat } from "@/components/helper/site-chat-memory";
+import { forgetGuestChat, forgetSiteChat } from "@/components/helper/site-chat-memory";
 import { PepperPanel } from "@/components/helper/PepperPanel";
 
 function ndjson(events: unknown[]) {
@@ -68,15 +68,67 @@ describe("PepperPanel from the floating button (no question)", () => {
     auth.user = { id: "u1" };
     auth.listeners = [];
     forgetSiteChat();
+    forgetGuestChat();
     window.history.replaceState(null, "", "/");
     vi.stubGlobal("fetch", fetchMock);
   });
   afterEach(() => vi.unstubAllGlobals());
 
-  it("asks signed-out students to sign in", async () => {
+  it("lets signed-out visitors ask about the site, with their weekly count", async () => {
     auth.user = null;
+    fetchMock.mockResolvedValueOnce(ndjson([
+      { type: "text", text: "Every past paper is free." },
+      { type: "done", guest: { left: 4, limit: 5 } },
+    ]));
     render(panel());
+    expect(await screen.findByText(/5 free messages this week/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "What's free?" }));
+    expect(await screen.findByText("Every past paper is free.")).toBeInTheDocument();
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body as string).messages).toEqual([{ role: "user", text: "What can I use for free?" }]);
+    expect(await screen.findByText(/4 of 5 free messages left this week/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Get more with a free account" })).toHaveAttribute("href", "/login?mode=sign-up&next=%2F");
+    expect(track).toHaveBeenCalledWith("helper_send", expect.objectContaining({ guest: true }));
+  });
+
+  it("asks a guest who has used this week's messages to sign up, keeping the chat", async () => {
+    auth.user = null;
+    fetchMock
+      .mockResolvedValueOnce(ndjson([{ type: "text", text: "Plans start monthly." }, { type: "done", guest: { left: 0, limit: 5 } }]))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ error: "That's this week's 5 free messages.", guest: { left: 0, limit: 5 }, signIn: true }), { status: 429 }));
+    render(panel());
+    await userEvent.type(await screen.findByRole("textbox"), "how much?{Enter}");
+    expect(await screen.findByText("Plans start monthly.")).toBeInTheDocument();
+    await userEvent.type(screen.getByRole("textbox"), "and yearly?{Enter}");
+    expect(await screen.findByText(/Want to keep going\?/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Create free account" })).toBeInTheDocument();
+    expect(screen.getByText("Plans start monthly.")).toBeInTheDocument();
+    expect(screen.getByRole("textbox")).toBeDisabled();
+    expect(track).toHaveBeenCalledWith("helper_limit", expect.objectContaining({ guest: true }));
+  });
+
+  it("falls back to the sign-in panel when guest messages are unavailable", async () => {
+    auth.user = null;
+    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ error: "Sign in to use the study helper.", signIn: true }), { status: 401 }));
+    render(panel());
+    await userEvent.type(await screen.findByRole("textbox"), "what's free?{Enter}");
     expect(await screen.findByRole("link", { name: "Create free account" })).toBeInTheDocument();
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+  });
+
+  it("keeps a guest's chat when the panel reopens, and drops it once someone signs in", async () => {
+    auth.user = null;
+    fetchMock.mockResolvedValueOnce(ndjson([{ type: "text", text: "Hello guest." }, { type: "done", guest: { left: 4, limit: 5 } }]));
+    const first = render(panel());
+    await userEvent.type(await screen.findByRole("textbox"), "hi{Enter}");
+    expect(await screen.findByText("Hello guest.")).toBeInTheDocument();
+    first.unmount();
+    const second = render(panel());
+    expect(await screen.findByText("Hello guest.")).toBeInTheDocument();
+    second.unmount();
+    auth.user = { id: "u1" };
+    render(panel());
+    expect(await screen.findByRole("button", { name: "Make a practice set" })).toBeInTheDocument();
+    expect(screen.queryByText("Hello guest.")).not.toBeInTheDocument();
   });
 
   it("fills the box from a starter without sending", async () => {
@@ -138,7 +190,7 @@ describe("PepperPanel from the floating button (no question)", () => {
   it("never opens a page it may not open", async () => {
     const watch = watchLinkClicks();
     fetchMock.mockResolvedValueOnce(ndjson([
-      { type: "navigate", kind: "page", path: "/account", label: "Account" },
+      { type: "navigate", kind: "page", path: "/admin", label: "Admin" },
       { type: "text", text: "Done." },
       { type: "done", cost: 10 },
     ]));

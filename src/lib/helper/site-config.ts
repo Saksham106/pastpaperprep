@@ -22,6 +22,14 @@ export const HELPER_SITE_STARTERS = [
   { id: "explain", label: "Explain a topic", fill: "Explain " },
 ] as const;
 
+/** Signed-out visitors: questions about the site send straight away; finding things fills the box. */
+export const HELPER_GUEST_STARTERS = [
+  { id: "free", label: "What's free?", send: "What can I use for free?" },
+  { id: "price", label: "How much is it?", send: "How much does a plan cost?" },
+  { id: "paper", label: "Find a past paper", fill: "Open the past paper for " },
+  { id: "questions", label: "Find questions", fill: "Find me questions on " },
+] as const;
+
 /** Paths where the site helper's button never shows. */
 export function siteHelperHidden(pathname: string): boolean {
   return pathname === "/login" || pathname.startsWith("/auth") || pathname.startsWith("/helper/");

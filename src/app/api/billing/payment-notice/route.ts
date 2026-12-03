@@ -4,6 +4,7 @@ import { LAPSED_SUBSCRIPTION_STATUSES } from "@/lib/checkout-errors";
 import { withFailureReporting } from "@/lib/route-failure-reporting";
 import { findPaymentFailedNotice, hasLapsedSubscription, type SubscriptionLike } from "@/lib/payment-failed-notice";
 import { createStripeClient } from "@/lib/stripe";
+import { listCustomerSubscriptions } from "@/lib/stripe-customer-subscriptions";
 import { getStripeConfig, isStripeBillingEnabled } from "@/lib/stripe-config";
 import { hasOpenBilling } from "@/lib/subscription-lifecycle";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -12,7 +13,6 @@ import { createClient } from "@/lib/supabase/server";
 export const runtime = "nodejs";
 const NO_STORE = { "Cache-Control": "private, no-store, max-age=0" };
 const INVOICE_ID = /^in_[A-Za-z0-9]{8,64}$/;
-const MAX_PAGES = 5;
 
 /**
  * Read-only: is the signed-in account's latest renewal unpaid, and would checkout still refuse a
@@ -40,19 +40,7 @@ async function handleGET(request: Request) {
 
     const stripeConfig = getStripeConfig();
     const stripe = createStripeClient(stripeConfig.secretKey);
-    const subscriptions: SubscriptionLike[] = [];
-    let startingAfter: string | undefined;
-    for (let page = 0; ; page += 1) {
-      if (page === MAX_PAGES) throw new Error("Subscription list exceeds safe read limit");
-      const result = await stripe.subscriptions.list({
-        customer: customerId, status: "all", limit: 100, expand: ["data.latest_invoice"],
-        ...(startingAfter ? { starting_after: startingAfter } : {}),
-      });
-      subscriptions.push(...(result.data as unknown as SubscriptionLike[]));
-      if (!result.has_more) break;
-      startingAfter = result.data.at(-1)?.id;
-      if (!startingAfter) throw new Error("Stripe subscription pagination did not advance");
-    }
+    const subscriptions: SubscriptionLike[] = await listCustomerSubscriptions(stripe, customerId);
 
     let invoicePaid: boolean | undefined;
     if (invoiceParam) {

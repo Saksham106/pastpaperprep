@@ -3,8 +3,11 @@ import type { HelperCredits } from "@/lib/helper/credits";
 import { HELPER_IMAGE_MAX_EDGE } from "@/lib/helper/config";
 
 export class HelperRequestError extends Error {
-  /** On a 429, the balance the server reported, so the panel can say when credits come back. */
-  constructor(message: string, readonly status: number, readonly credits: HelperCredits | null = null) {
+  /**
+   * On a 429, the balance the server reported, so the panel can say when credits come back. `signIn`: a signed-out
+   * visitor who has to sign in to go on (used up, or guest messages unavailable).
+   */
+  constructor(message: string, readonly status: number, readonly credits: HelperCredits | null = null, readonly signIn = false) {
     super(message);
   }
 }

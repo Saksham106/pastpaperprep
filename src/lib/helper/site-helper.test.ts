@@ -53,7 +53,7 @@ describe("safeHelperPath", () => {
   });
 
   it("rejects other sites, account, auth and API routes, and odd characters", () => {
-    for (const bad of ["https://evil.example", "//evil.example", "/account", "/api/helper", "/auth/callback", "/login", "/r/abc", "/invite/x", "/helper/igcse/q1", "/banks/../account", "/banks\\x", "/banks/igcse#x", "javascript:alert(1)", "", 5, null]) {
+    for (const bad of ["https://evil.example", "//evil.example", "/admin", "/api/helper", "/auth/callback", "/signup", "/r/abc", "/invite/x", "/helper/igcse/q1", "/banks/../account", "/banks\\x", "/banks/igcse#x", "javascript:alert(1)", "", 5, null]) {
       expect(safeHelperPath(bad), String(bad)).toBeNull();
     }
   });
@@ -69,7 +69,7 @@ describe("safeHelperPath", () => {
     expect(helperPageKind("/banks/igcse")).toBe("bank");
     expect(helperPageKind("/banks/igcse/topics/number")).toBe("topic");
     expect(helperPageKind("/past-papers/igcse-maths-0580/0580-s24-22")).toBe("paper");
-    expect(helperPageKind("/account")).toBe("other");
+    expect(helperPageKind("/admin")).toBe("other");
   });
 });
 
@@ -147,7 +147,7 @@ describe("site tools", () => {
     expect(run("open_page", { path: "/banks/igcse/topics/number", label: "Number" }).navigation).toMatchObject({ bank: "igcse" });
     expect(run("open_page", { path: "/articles/topic-questions-vs-full-past-papers", label: "Guide" }).navigation?.path).toBe("/articles/topic-questions-vs-full-past-papers");
     // Invented pages under an allowed section, and banks without their exact link, are refused.
-    for (const path of ["/account", "/api/billing/checkout", "https://example.com", "/banks/made-up", "/articles/made-up-guide", "/revision-notes/ib-math-aa/made-up", "/banks/igcse", "/past-papers/igcse-maths-0580/made-up"]) {
+    for (const path of ["/admin", "/api/billing/checkout", "https://example.com", "/banks/made-up", "/articles/made-up-guide", "/revision-notes/ib-math-aa/made-up", "/banks/igcse", "/past-papers/igcse-maths-0580/made-up"]) {
       expect(run("open_page", { path, label: "x" }).navigation, path).toBeUndefined();
     }
   });
@@ -204,7 +204,7 @@ describe("site request and events", () => {
     expect(parseSiteEvent('{"type":"step","label":""}')).toBeNull();
     expect(parseSiteEvent('{"type":"text","text":"Hi"}')).toEqual({ type: "text", text: "Hi" });
     expect(parseSiteEvent('{"type":"navigate","kind":"bank","path":"/banks/igcse?year=2023","label":"2023"}')).toMatchObject({ path: "/banks/igcse?year=2023" });
-    expect(parseSiteEvent('{"type":"navigate","kind":"page","path":"/account","label":"x"}')).toBeNull();
+    expect(parseSiteEvent('{"type":"navigate","kind":"page","path":"/admin","label":"x"}')).toBeNull();
     expect(parseSiteEvent("not json")).toBeNull();
   });
 });

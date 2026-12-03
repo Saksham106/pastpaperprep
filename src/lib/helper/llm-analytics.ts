@@ -7,8 +7,10 @@ import { hasCurrentConsent } from "@/lib/server-conversion-analytics";
  * PostHog LLM analytics for Pepper: one `$ai_generation` event per model call.
  * Property names follow https://posthog.com/docs/llm-analytics/manual-capture.
  *
- * PRIVACY: counts and fixed vocabularies only. Prompts, replies, tool inputs/outputs, photos and question text are
- * never read here: every property is picked by name from a typed allowlist, so extra fields passed in are dropped.
+ * PRIVACY: the round properties are counts and fixed vocabularies only, picked by name from a typed allowlist, so
+ * extra fields passed in are dropped. Message text is a separate, explicit input (`conversation`): what the student
+ * typed and what Pepper wrote, owner decision 2026-12-02, so the owner can read what people ask. Photos, tool inputs and
+ * results and the attached question's materials are never logged. HELPER_LOG_MESSAGES=off turns the text off.
  */
 
 /** One model call, as reported by runSiteAgent's `onRound`. */
@@ -41,7 +43,32 @@ export type HelperTraceMeta = {
   /** Credits actually charged: 0 when they were given back (nothing reached the student). */
   creditsSpent?: number;
   tier?: string;
+  /** A signed-out visitor. */
+  guest?: boolean;
+  /** Answered by the rules, with no model call. */
+  rules?: boolean;
 };
+
+/** The text of one message exchange: the history sent (photos already reduced to a marker) and the reply. */
+export type HelperConversation = { input: { role: "user" | "assistant"; text: string }[]; output: string };
+
+const MAX_LOGGED_TURNS = 12;
+const MAX_LOGGED_CHARS = 4_000;
+const PHOTO_MARKER = /data:image\/[a-z+.-]+;base64,[A-Za-z0-9+/=]+/g;
+const clip = (text: string) => {
+  const clean = text.replace(PHOTO_MARKER, "[photo]");
+  return clean.length > MAX_LOGGED_CHARS ? `${clean.slice(0, MAX_LOGGED_CHARS)}…` : clean;
+};
+
+/** Pure: PostHog's `$ai_input` / `$ai_output_choices` for the last round, or nothing when logging is off. */
+export function conversationProperties(conversation: HelperConversation | undefined, enabled = process.env.HELPER_LOG_MESSAGES !== "off"): Record<string, unknown> {
+  if (!enabled || !conversation || !Array.isArray(conversation.input)) return {};
+  const input = conversation.input.slice(-MAX_LOGGED_TURNS)
+    .filter((turn) => (turn.role === "user" || turn.role === "assistant") && typeof turn.text === "string")
+    .map((turn) => ({ role: turn.role, content: clip(turn.text) }));
+  const output = typeof conversation.output === "string" ? clip(conversation.output) : "";
+  return { $ai_input: input, $ai_output_choices: [{ role: "assistant", content: output }] };
+}
 
 const SURFACES = new Set(["question", "site"]);
 const SAFE_WORD = /^[a-z0-9][a-z0-9_-]{0,63}$/;
@@ -85,6 +112,8 @@ export function buildGenerationProperties(
   if (typeof meta.creditsReserved === "number" && Number.isFinite(meta.creditsReserved) && meta.creditsReserved >= 0) properties.credits_reserved = meta.creditsReserved;
   if (typeof meta.creditsSpent === "number" && Number.isFinite(meta.creditsSpent) && meta.creditsSpent >= 0) properties.credits_spent = meta.creditsSpent;
   if (typeof meta.tier === "string" && SAFE_WORD.test(meta.tier)) properties.tier = meta.tier;
+  if (meta.guest === true) properties.guest = true;
+  if (meta.rules === true) properties.rules = true;
   return properties;
 }
 
@@ -94,7 +123,7 @@ export function buildGenerationProperties(
  * consent cookie accepts AND the account's stored acceptance is current; otherwise a random per-trace anonymous id.
  * Either way each event carries the account id as `user_id`.
  */
-export async function captureHelperGenerations(input: { userId: string; browserConsent: boolean; rounds: HelperRoundStats[]; meta: HelperTraceMeta }): Promise<void> {
+export async function captureHelperGenerations(input: { userId: string | null; browserConsent: boolean; rounds: HelperRoundStats[]; meta: HelperTraceMeta; conversation?: HelperConversation }): Promise<void> {
   try {
     const token = process.env.POSTHOG_PROJECT_TOKEN ?? process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
     if (!token || !input.rounds.length) return;
@@ -105,12 +134,18 @@ export async function captureHelperGenerations(input: { userId: string; browserC
     const traceId = randomUUID();
     const distinctId = (consented ? stableAnalyticsDistinctId(input.userId) : null) ?? `anon:${randomUUID()}`;
     const timestamp = new Date().toISOString();
-    const batch = input.rounds.map((round) => ({
+    const last = input.rounds.length - 1;
+    const batch = input.rounds.map((round, index) => ({
       event: "$ai_generation",
       distinct_id: distinctId,
       timestamp,
       // The account id rides on every reply; consent only adds the person profile (and email) via the distinct id.
-      properties: { ...buildGenerationProperties(traceId, round, input.rounds.length, input.meta, consented), ...(input.userId ? { user_id: input.userId } : {}) },
+      // The text rides on the last round only: the whole exchange, once.
+      properties: {
+        ...buildGenerationProperties(traceId, round, input.rounds.length, input.meta, consented),
+        ...(input.userId ? { user_id: input.userId } : {}),
+        ...(index === last ? conversationProperties(input.conversation) : {}),
+      },
     }));
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 1_500);
