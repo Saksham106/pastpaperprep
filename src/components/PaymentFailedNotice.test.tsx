@@ -8,12 +8,12 @@ const authListeners = new Set<AuthListener>();
 vi.mock("@/lib/supabase/browser", () => ({
   createClient: () => ({ auth: { onAuthStateChange: (listener: AuthListener) => { authListeners.add(listener); return { data: { subscription: { unsubscribe: () => authListeners.delete(listener) } } }; } } }),
 }));
-import { PayFailedRenewalButton, PaymentFailedNotice, noticeCopy } from "@/components/PaymentFailedNotice";
+import { PayFailedRenewalButton, PaymentFailedNotice, noticeDetail, noticeTitle } from "@/components/PaymentFailedNotice";
 import type { PaymentFailedNotice as Notice } from "@/lib/payment-failed-notice";
 
 const grace: Notice = {
   invoiceId: "in_1", amountCents: 1000, currency: "usd", accessEndsAt: "2026-12-10T12:00:00.000Z", accessEnded: false,
-  nextRetryAt: "2026-11-28T12:00:00.000Z", payUrl: "https://invoice.stripe.com/i/acct_1/x",
+  nextRetryAt: "2026-11-28T12:00:00.000Z", payUrl: "https://invoice.stripe.com/i/acct_1/x", reason: "insufficient_funds", canRetry: true,
 };
 const fetchMock = vi.fn();
 const ACCOUNT_A = "11111111-1111-4111-8111-111111111111";
@@ -58,25 +58,84 @@ describe("PaymentFailedNotice", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it("shows the amount, the access date and a Pay now link to Stripe's invoice", async () => {
+  it("says why it failed, when Stripe retries, and offers a different card or a retry", async () => {
     respond(grace);
     render(<PaymentFailedNotice placement="dashboard" />);
-    expect(await screen.findByRole("status")).toHaveTextContent("Your latest renewal payment of $10.00 didn't go through. Pay by Dec 10 to keep access.");
-    const pay = screen.getByRole("link", { name: "Pay now" });
+    const status = await screen.findByRole("status");
+    expect(status).toHaveTextContent("Your $10.00 renewal payment didn't go through.");
+    expect(status).toHaveTextContent("Your card didn't have enough funds. We'll try again automatically on Nov 28. You keep access until Dec 10.");
+    const pay = screen.getByRole("link", { name: "Use a different card" });
     expect(pay).toHaveAttribute("href", grace.payUrl);
     expect(pay).toHaveAttribute("target", "_blank");
     expect(pay).toHaveAttribute("rel", "noopener noreferrer");
+    expect(screen.getByRole("button", { name: "Retry my card" })).toBeEnabled();
     expect(fetchMock).toHaveBeenCalledWith("/api/billing/payment-notice", { cache: "no-store" });
     // The view is counted from a passive effect, which can flush just after the notice's text commits.
-    await waitFor(() => expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_notice_view", { placement: "dashboard", state: "grace", action: "pay" }));
+    await waitFor(() => expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_notice_view", { placement: "dashboard", state: "grace", action: "pay", reason: "insufficient_funds", can_retry: true }));
     fireEvent.click(pay);
-    expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_notice_click", { placement: "dashboard", state: "grace", action: "pay" });
+    expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_notice_click", { placement: "dashboard", state: "grace", action: "different_card", reason: "insufficient_funds", can_retry: true });
+  });
+
+  it("retries the saved card and only says paid when the server confirms it", async () => {
+    respond(grace);
+    render(<PaymentFailedNotice placement="bank" />);
+    const retry = await screen.findByRole("button", { name: "Retry my card" });
+    fetchMock.mockImplementationOnce(async () => new Response(JSON.stringify({ status: "paid" }), { status: 200 }));
+    fireEvent.click(retry);
+    expect(await screen.findByText("Payment received. You're all set.")).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledWith("/api/billing/payment-notice/retry", {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ invoiceId: "in_1" }),
+    });
+    expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_notice_click", expect.objectContaining({ action: "retry" }));
+    expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_retry_result", { placement: "bank", result: "paid", reason: "insufficient_funds" });
+    expect(screen.queryByRole("link", { name: "Use a different card" })).not.toBeInTheDocument();
+  });
+
+  it("explains a repeat decline and keeps both options", async () => {
+    respond(grace);
+    render(<PaymentFailedNotice placement="bank" />);
+    fetchMock.mockImplementationOnce(async () => new Response(JSON.stringify({ status: "declined", reason: "insufficient_funds" }), { status: 200 }));
+    fireEvent.click(await screen.findByRole("button", { name: "Retry my card" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Still not enough funds on that card.");
+    expect(screen.getByRole("button", { name: "Retry my card" })).toBeEnabled();
+    expect(screen.getByRole("link", { name: "Use a different card" })).toBeInTheDocument();
+    expect(screen.queryByText(/Payment received/)).not.toBeInTheDocument();
+  });
+
+  it("hides the retry once the card can't be charged again", async () => {
+    respond(grace);
+    render(<PaymentFailedNotice placement="bank" />);
+    fetchMock.mockImplementationOnce(async () => new Response(JSON.stringify({ status: "declined", reason: "expired_card" }), { status: 200 }));
+    fireEvent.click(await screen.findByRole("button", { name: "Retry my card" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Declined again. Your saved card has expired. Try a different card.");
+    expect(screen.queryByRole("button", { name: "Retry my card" })).not.toBeInTheDocument();
+  });
+
+  it("treats a failed retry request as an error, never as paid", async () => {
+    respond(grace);
+    render(<PaymentFailedNotice placement="bank" />);
+    fetchMock.mockImplementationOnce(async () => new Response("{}", { status: 503 }));
+    fireEvent.click(await screen.findByRole("button", { name: "Retry my card" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("We couldn't retry just now.");
+    expect(screen.queryByText(/Payment received/)).not.toBeInTheDocument();
+  });
+
+  it("offers no retry when the card itself is the problem, and asks to confirm when the bank needs it", async () => {
+    respond({ ...grace, reason: "expired_card", canRetry: false });
+    const expired = render(<PaymentFailedNotice placement="dashboard" />);
+    expect(await screen.findByRole("status")).toHaveTextContent("Your saved card has expired. You keep access until Dec 10.");
+    expect(screen.queryByRole("button", { name: "Retry my card" })).not.toBeInTheDocument();
+    expired.unmount();
+    respond({ ...grace, invoiceId: "in_3", reason: "authentication_required", canRetry: false });
+    render(<PaymentFailedNotice placement="dashboard" />);
+    fireEvent.click(await screen.findByRole("link", { name: "Confirm payment" }));
+    expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_notice_click", expect.objectContaining({ action: "confirm", reason: "authentication_required" }));
   });
 
   it("re-checks when the student comes back from paying, and clears the notice", async () => {
     respond(grace);
     render(<PaymentFailedNotice placement="account" />);
-    fireEvent.click(await screen.findByRole("link", { name: "Pay now" }));
+    fireEvent.click(await screen.findByRole("link", { name: "Use a different card" }));
     respond(null);
     await act(async () => { window.dispatchEvent(new Event("focus")); });
     await waitFor(() => expect(screen.queryByRole("status")).not.toBeInTheDocument());
@@ -85,19 +144,22 @@ describe("PaymentFailedNotice", () => {
 
   it("explains lost access, makes no access promise without a date, and on pricing ties paying to changing plan", () => {
     const ended = { ...grace, accessEnded: true, accessEndsAt: null };
-    const undated = { ...grace, accessEndsAt: null };
-    expect(noticeCopy(ended, "bank")).toBe("Your latest renewal payment of $10.00 didn't go through, so your access has stopped. Pay now to restore it.");
-    expect(noticeCopy(undated, "account")).toBe("Your latest renewal payment of $10.00 didn't go through. Pay now to keep your plan.");
-    expect(noticeCopy(grace, "pricing")).toBe("Your latest renewal payment of $10.00 didn't go through. Pay by Dec 10 to keep access and change your plan.");
-    expect(noticeCopy(ended, "pricing")).toBe("Your latest renewal payment of $10.00 didn't go through, so your access has stopped. Pay now to restore it and change your plan.");
-    expect(noticeCopy(undated, "pricing")).toBe("Your latest renewal payment of $10.00 didn't go through. Pay now to keep your plan or change it.");
+    const undated = { ...grace, accessEndsAt: null, nextRetryAt: null };
+    const unknown = { ...grace, reason: null };
+    expect(noticeTitle(grace)).toBe("Your $10.00 renewal payment didn't go through.");
+    expect(noticeDetail(ended, "bank")).toBe("Your card didn't have enough funds. Your access is paused until it's paid.");
+    expect(noticeDetail(undated, "account")).toBe("Your card didn't have enough funds.");
+    expect(noticeDetail(unknown, "account")).toBe("We'll try again automatically on Nov 28. You keep access until Dec 10.");
+    expect(noticeDetail(grace, "pricing")).toBe("Your card didn't have enough funds. We'll try again automatically on Nov 28. You keep access until Dec 10. Pay it to change your plan.");
+    // Stripe's retry with the same expired card can't help, so no retry date is promised.
+    expect(noticeDetail({ ...grace, reason: "expired_card" }, "account")).toBe("Your saved card has expired. You keep access until Dec 10.");
   });
 
   it("falls back to the billing portal and only follows Stripe's portal host", async () => {
     const navigate = vi.fn();
     respond({ ...grace, payUrl: null });
     render(<PaymentFailedNotice placement="bank" navigate={navigate} />);
-    const button = await screen.findByRole("button", { name: "Update payment method" });
+    const button = await screen.findByRole("button", { name: "Update card" });
     fetchMock.mockImplementationOnce(async () => new Response(JSON.stringify({ url: "https://evil.example/session" }), { status: 200 }));
     fireEvent.click(button);
     expect(await screen.findByText(/billing portal didn't open/)).toBeInTheDocument();
@@ -106,7 +168,7 @@ describe("PaymentFailedNotice", () => {
     fireEvent.click(button);
     await waitFor(() => expect(navigate).toHaveBeenCalledWith("https://billing.stripe.com/p/session/x"));
     expect(fetchMock).toHaveBeenCalledWith("/api/billing/portal", { method: "POST" });
-    expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_notice_click", { placement: "bank", state: "grace", action: "portal" });
+    expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_notice_click", { placement: "bank", state: "grace", action: "portal", reason: "insufficient_funds", can_retry: true });
   });
 
   it("hides one account's one bill for the rest of the day", async () => {
@@ -156,7 +218,7 @@ describe("PaymentFailedNotice", () => {
     await act(async () => { authEvent(ACCOUNT_B); });
     await act(async () => { slow.resolve(body(grace)); });
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Pay now" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Use a different card" })).not.toBeInTheDocument();
   });
 
   it("clears a shown notice when another account signs in or the student signs out", async () => {
@@ -190,7 +252,7 @@ describe("PaymentFailedNotice", () => {
   it("lets only the latest re-check decide", async () => {
     respond(grace);
     render(<PaymentFailedNotice placement="account" />);
-    fireEvent.click(await screen.findByRole("link", { name: "Pay now" }));
+    fireEvent.click(await screen.findByRole("link", { name: "Use a different card" }));
     const slow = deferred();
     fetchMock.mockImplementationOnce(() => slow.promise);
     await act(async () => { window.dispatchEvent(new Event("focus")); });

@@ -25,9 +25,36 @@
   line-height: 1.45;
 }
 
+.message p {
+  margin: 0;
+}
+
+.title {
+  font-weight: 650;
+}
+
+.detail {
+  margin-top: 2px;
+  font-weight: 450;
+  color: var(--ink);
+}
+
+.feedback {
+  margin-top: 6px;
+  font-weight: 600;
+}
+
 .error {
+  margin-top: 6px;
   color: var(--danger);
   font-weight: 500;
+}
+
+.actions {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .paid {
@@ -79,10 +106,25 @@
     order: 3;
     width: 100%;
   }
+
+  .actions {
+    order: 3;
+    width: 100%;
+  }
+
+  .actions .action {
+    flex: 1 1 160px;
+  }
 }
 
 /* A plan that won't renew: calm, not an error. */
 .notice[data-state="ending"] {
   background: var(--cobalt-faint);
   border-color: color-mix(in srgb, var(--cobalt) 24%, transparent);
+}
+
+/* Retry went through (verified by the server). */
+.notice[data-state="paid"] {
+  background: var(--success-soft);
+  border-color: color-mix(in srgb, var(--success) 28%, transparent);
 }
