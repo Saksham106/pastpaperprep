@@ -35,7 +35,7 @@ describe("Pepper's account note", () => {
   it("leads with a failed payment and where to pay it", () => {
     const notice: PaymentFailedNotice = { invoiceId: "in_1", amountCents: 999, currency: "usd", accessEndsAt: "2026-12-09T00:00:00Z", accessEnded: false, nextRetryAt: "2026-12-05T00:00:00Z", payUrl: null };
     const lines = billingLines([{ id: "sub_1", status: "past_due", customer: "cus_1" }], notice);
-    expect(lines[0]).toBe("A renewal payment of 9.99 USD failed. Paid access continues until 9 December 2026 unless it is paid. The card will be tried again on 5 December 2026.");
+    expect(lines[0]).toBe("A payment of 9.99 USD is unpaid. Paid access continues until 9 December 2026 unless it is paid. The card will be tried again on 5 December 2026.");
     expect(lines[1]).toContain("/account/billing");
     expect(billingLines([], { ...notice, accessEnded: true })[0]).toContain("paid access has stopped");
   });
@@ -43,10 +43,13 @@ describe("Pepper's account note", () => {
   it("describes renewing, cancelling, trial and paused subscriptions without card details", () => {
     const sub = (extra: Record<string, unknown>) => ({ id: "sub", customer: "cus_1", status: "active", items: { data: [{ current_period_end: at("2027-01-02T00:00:00Z"), price: { recurring: { interval: "month" } } }] }, ...extra }) as unknown as SubscriptionLike;
     expect(billingLines([sub({})], null)).toEqual(["A monthly subscription renews on 2 January 2027."]);
-    expect(billingLines([sub({ cancel_at_period_end: true })], null)[0]).toBe("A monthly subscription is set to cancel; access lasts until 2 January 2027. It can be kept from /account/billing.");
+    expect(billingLines([sub({ cancel_at_period_end: true })], null)[0]).toBe("A monthly subscription is set to cancel; access lasts until 2 January 2027.");
     expect(billingLines([sub({ status: "trialing" })], null)[0]).toBe("A monthly subscription is in a free trial until 2 January 2027.");
     expect(billingLines([sub({ pause_collection: { behavior: "void" } })], null)[0]).toBe("A monthly subscription is paused.");
     expect(billingLines([sub({ status: "canceled" })], null)).toEqual([]);
+    // States we can't describe exactly get no claim at all (Pepper sends those to hello@).
+    expect(billingLines([sub({ status: "incomplete" })], null)).toEqual([]);
+    expect(billingLines([sub({ status: "past_due" })], null)).toEqual([]);
   });
 
   it("wraps the lines and drops empty ones", () => {

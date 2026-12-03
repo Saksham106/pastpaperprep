@@ -271,10 +271,11 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
       setDraft((Object.values(HELPER_CHIP_PROMPTS) as string[]).includes(text) ? "" : text);
       if (image) setPhoto(image);
       setError(caught instanceof HelperRequestError ? caught.message : "The helper couldn't answer. Check your connection and try again.");
-      if (guest && caught instanceof HelperRequestError && caught.signIn) {
+      if (guest && caught instanceof HelperRequestError && caught.signIn && status !== 503) {
         // Used up: the chat stays with a sign-up card. Guest messages off or unreadable: back to the sign-in panel.
+        // Busy (503) is neither: the message shows and the draft comes back, so they can retry or open a page by name.
         setError("");
-        setGuestStop(status === 429 || status === 503 ? "limit" : "unavailable");
+        setGuestStop(status === 429 ? "limit" : "unavailable");
         trackProductEvent(status === 429 ? "helper_limit" : "helper_error", { ...analytics, guest: true, code: status });
       } else if (status === 429) {
         if (caught instanceof HelperRequestError && caught.credits) setCredits(caught.credits);

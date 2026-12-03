@@ -104,6 +104,21 @@ describe("PepperPanel from the floating button (no question)", () => {
     expect(track).toHaveBeenCalledWith("helper_limit", expect.objectContaining({ guest: true }));
   });
 
+  it("keeps a guest's chat open when Pepper is only busy, so they can retry", async () => {
+    auth.user = null;
+    fetchMock
+      .mockResolvedValueOnce(new Response(JSON.stringify({ error: "Lots of visitors are asking right now. Sign in to keep going.", signIn: true }), { status: 503 }))
+      .mockResolvedValueOnce(ndjson([{ type: "text", text: "Back now." }, { type: "done", guest: { left: 13, limit: 15 } }]));
+    render(panel());
+    await userEvent.type(await screen.findByRole("textbox"), "what's free?{Enter}");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Lots of visitors");
+    expect(screen.getByRole("textbox")).toBeEnabled();
+    expect(screen.getByRole("textbox")).toHaveValue("what's free?");
+    expect(screen.queryByText(/Want to keep going\?/)).not.toBeInTheDocument();
+    await userEvent.type(screen.getByRole("textbox"), "{Enter}");
+    expect(await screen.findByText("Back now.")).toBeInTheDocument();
+  });
+
   it("falls back to the sign-in panel when guest messages are unavailable", async () => {
     auth.user = null;
     fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ error: "Sign in to use the study helper.", signIn: true }), { status: 401 }));

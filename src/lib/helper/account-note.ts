@@ -47,8 +47,8 @@ export function billingLines(subscriptions: readonly SubscriptionLike[], notice:
   const lines: string[] = [];
   if (notice) {
     lines.push(notice.accessEnded
-      ? `A renewal payment of ${money(notice.amountCents, notice.currency)} failed and paid access has stopped until it is paid.`
-      : `A renewal payment of ${money(notice.amountCents, notice.currency)} failed.${notice.accessEndsAt ? ` Paid access continues until ${day(notice.accessEndsAt)} unless it is paid.` : ""}${notice.nextRetryAt ? ` The card will be tried again on ${day(notice.nextRetryAt)}.` : ""}`);
+      ? `A payment of ${money(notice.amountCents, notice.currency)} is unpaid and paid access has stopped until it is paid.`
+      : `A payment of ${money(notice.amountCents, notice.currency)} is unpaid.${notice.accessEndsAt ? ` Paid access continues until ${day(notice.accessEndsAt)} unless it is paid.` : ""}${notice.nextRetryAt ? ` The card will be tried again on ${day(notice.nextRetryAt)}.` : ""}`);
     lines.push("They can pay it now on /account/billing (open it for them). Say this plainly and first.");
   }
   for (const subscription of (subscriptions as Raw[]).filter((sub) => ["active", "trialing", "past_due", "unpaid", "paused"].includes(sub.status)).slice(0, 3)) {
@@ -59,9 +59,9 @@ export function billingLines(subscriptions: readonly SubscriptionLike[], notice:
     if (subscription.pause_collection || subscription.status === "paused") lines.push(`${what} is paused.`);
     else if (subscription.cancel_at_period_end === true || typeof subscription.cancel_at === "number") {
       const until = typeof subscription.cancel_at === "number" ? subscription.cancel_at : end;
-      lines.push(`${what} is set to cancel${until ? `; access lasts until ${day(until)}` : ""}. It can be kept from /account/billing.`);
+      lines.push(`${what} is set to cancel${until ? `; access lasts until ${day(until)}` : ""}.`);
     } else if (subscription.status === "trialing") lines.push(`${what} is in a free trial${end ? ` until ${day(end)}` : ""}.`);
-    else if (!notice && end) lines.push(`${what} renews on ${day(end)}.`);
+    else if (subscription.status === "active" && !notice && end) lines.push(`${what} renews on ${day(end)}.`);
   }
   return lines;
 }
@@ -75,7 +75,8 @@ export async function billingNote(userId: string, timeoutMs = 2_500): Promise<st
     const subscriptions = await listCustomerSubscriptions(createStripeClient(getStripeConfig().secretKey), customerId);
     const notice = findPaymentFailedNotice(subscriptions, { customerId, userId, nowSeconds: Math.floor(Date.now() / 1000) });
     const lines = billingLines(subscriptions, notice);
-    return lines.length ? lines.join(" ") : "No subscription billing: nothing is due.";
+    // Nothing found is not proof that nothing is due (a status we don't describe, a one-off invoice): say nothing.
+    return lines.length ? lines.join(" ") : null;
   })().catch(() => null);
   try {
     return await Promise.race([read, new Promise<null>((resolve) => setTimeout(() => resolve(null), timeoutMs))]);
@@ -86,5 +87,5 @@ export async function billingNote(userId: string, timeoutMs = 2_500): Promise<st
 
 /** The whole note for a signed-in student. */
 export function accountNote(lines: (string | null)[]): string {
-  return `About this student's account (from our records, current right now; answer questions about it from here, and don't repeat it unprompted):\n${lines.filter(Boolean).map((line) => `- ${line}`).join("\n")}`;
+  return `About this student's account (from our records, current right now; answer questions about it from here, don't repeat it unprompted, and send anything it doesn't cover to hello@pastpaperprep.com):\n${lines.filter(Boolean).map((line) => `- ${line}`).join("\n")}`;
 }
