@@ -60,7 +60,7 @@ describe("AccountPage checkout confirmation", () => {
     expect(status).toHaveTextContent(/finishing your plan setup/i);
     expect(status).toHaveTextContent(/if you just paid/i);
     expect(status).not.toHaveTextContent(/payment successful/i);
-    expect(screen.getByText("Your new plan is being set up. It will show here shortly.")).toBeInTheDocument();
+    expect(screen.getByText("Your new plan is on its way")).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "View plans" })).not.toBeInTheDocument();
   });
 
@@ -79,7 +79,7 @@ describe("AccountPage checkout confirmation", () => {
 
     expect(sessionsRetrieve).toHaveBeenCalledWith("cs_test_new");
     expect(screen.getByRole("status")).toHaveTextContent("You’re all set.");
-    expect(screen.getByRole("link", { name: "Subscription details" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Plan details" })).toBeInTheDocument();
   });
 
   // Regression (owner review of 42a22145): a bank bought ten minutes earlier made a second purchase look settled.
@@ -124,12 +124,11 @@ describe("AccountPage checkout confirmation", () => {
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 
-  it("offers a labeled Appearance control from Account Overview", async () => {
+  it("keeps the plan page to plan and credits; appearance and sign-out live in Settings", async () => {
     render(await AccountPage({ searchParams: Promise.resolve({}) }));
-    const appearance = screen.getByRole("group", { name: "Appearance" });
-    expect(appearance).toHaveTextContent(/light or dark/i);
-    expect(appearance).not.toHaveTextContent(/follows your device/i);
-    expect(appearance.querySelector("button.theme-toggle")).toHaveAccessibleName("Switch to dark theme");
+    expect(screen.getByRole("heading", { level: 1, name: "Your plan" })).toBeInTheDocument();
+    expect(screen.queryByRole("group", { name: "Appearance" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /sign out/i })).not.toBeInTheDocument();
   });
 
   it("does not show a success message for untrusted checkout values", async () => {

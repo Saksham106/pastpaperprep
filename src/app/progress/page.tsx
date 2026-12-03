@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AccountPageHeader } from "@/components/AccountPageHeader";
 import { createClient } from "@/lib/supabase/server";
 import { hasBankAccess, type AccessEntitlement } from "@/lib/access";
 import { getAvailableBanks } from "@/lib/banks";
@@ -20,11 +21,11 @@ export default async function ProgressPage() {
     : [null, null];
 
   if (!snapshot) {
-    return <section className={styles.page}><h1 className={styles.title}>Your progress</h1><p className={styles.empty}>Your progress couldn&apos;t load just now. Try again in a moment.</p><ProgressView practised={false} /></section>;
+    return <section className={styles.page}><AccountPageHeader title="Your progress" /><p className={styles.empty}>Your progress couldn&apos;t load just now. Try again in a moment.</p><ProgressView practised={false} /></section>;
   }
   const { summary, preferences } = snapshot;
   if (!summary.total) {
-    return <section className={styles.page}><h1 className={styles.title}>Your progress</h1><p className={styles.empty}>Nothing practised yet. Reveal an answer in any bank and it shows up here.</p><Link className="button primary" href="/dashboard">Start practising</Link><ProgressView practised={false} /></section>;
+    return <section className={styles.page}><AccountPageHeader title="Your progress" /><p className={styles.empty}>Nothing practised yet. Reveal an answer in any bank and it shows up here.</p><Link className="button primary" href="/dashboard">Start practising</Link><ProgressView practised={false} /></section>;
   }
   const detailed = (await Promise.all(summary.banks.slice(0, DETAILED_BANKS).map((bank) => bankProgress(bank.bank, bank.questionIds))))
     .filter((bank): bank is BankProgress => Boolean(bank));

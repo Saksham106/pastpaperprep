@@ -12,6 +12,14 @@ const rows = (day: string, count: number, bank = "ib-hl", prefix = day): Practic
   Array.from({ length: count }, (_, i) => ({ bank, questionId: `${prefix}-q${i}`, at: at(`${day}T12:00:00Z`) }));
 
 describe("summarizePractice", () => {
+  it("counts active days and the best day over all practice, not only the heat-map window", () => {
+    const summary = summarizePractice([...rows("2024-03-05", 9, "ib-hl", "old"), ...rows("2026-11-20", 3), ...rows("2026-11-27", 3, "ib-hl", "b")], { now: NOW });
+    expect(summary.activeDays).toBe(3);
+    expect(summary.bestDay).toEqual({ day: "2024-03-05", count: 9 });
+    expect(summary.perDay["2024-03-05"]).toBeUndefined();
+    expect(summarizePractice([], { now: NOW }).bestDay).toBeNull();
+  });
+
   it("counts a week once it reaches the target and keeps the streak alive into an unfinished week", () => {
     const summary = summarizePractice([
       ...rows("2026-11-09", WEEK_TARGET), // week of 9 Nov

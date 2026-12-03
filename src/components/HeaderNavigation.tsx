@@ -13,7 +13,7 @@ function current(pathname: string, destination: "papers" | "banks" | "pricing" |
   // Topic practice lives on the course picker (/dashboard) and the banks it opens.
   if (destination === "banks") return pathname === "/dashboard" || pathname.startsWith("/banks/");
   if (destination === "pricing") return pathname === "/pricing";
-  if (destination === "account") return pathname === "/account" || pathname.startsWith("/account/");
+  if (destination === "account") return pathname === "/account" || pathname.startsWith("/account/") || pathname === "/progress";
   if (destination === "worksheets") return pathname === "/worksheets" || pathname.startsWith("/worksheets/");
   if (destination === "notes") return pathname === NOTES_HOME_HREF || pathname.startsWith(`${NOTES_HOME_HREF}/`);
   if (destination === "login") return pathname === "/login";
@@ -47,7 +47,7 @@ export function HeaderNavigation({ authenticated, workspaceIcon, menuOpen = fals
       </div>
       <div className="nav-actions">
         {authenticated && <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className={`nav-worksheets${current(pathname, "worksheets") ? " nav-active" : ""}`} aria-current={current(pathname, "worksheets") ? "page" : undefined} href="/worksheets">My worksheets</IntentPrefetchLink>}
-        <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className={`${authenticated ? "" : "nav-login "}${current(pathname, authenticated ? "account" : "login") ? "nav-active" : ""}`.trim() || undefined} aria-current={current(pathname, authenticated ? "account" : "login") ? "page" : undefined} href={authenticated ? "/account" : "/login?next=/pricing"}>{authenticated ? "My account" : "Log in"}</IntentPrefetchLink>
+        <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className={`${authenticated ? "" : "nav-login "}${current(pathname, authenticated ? "account" : "login") ? "nav-active" : ""}`.trim() || undefined} aria-current={current(pathname, authenticated ? "account" : "login") ? "page" : undefined} href={authenticated ? "/progress" : "/login?next=/pricing"}>{authenticated ? "My account" : "Log in"}</IntentPrefetchLink>
         <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION}
           className={`nav-cta${current(pathname, "dashboard") ? " nav-active" : ""}`}
           aria-current={current(pathname, "dashboard") ? "page" : undefined}

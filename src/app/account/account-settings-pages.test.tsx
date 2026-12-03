@@ -31,8 +31,14 @@ describe("combined account pages",()=>{
   vi.mocked(createClient).mockResolvedValueOnce({auth:{getClaims:async()=>({data:{claims:null}})}} as never);
   await expect(BillingPage()).rejects.toMatchObject({digest:expect.stringContaining("/login?next=/account/billing")});
  });
- it("keeps password settings and sign-out available",()=>{
-  render(<SecurityPage/>);
+ it("keeps email, appearance, password settings and sign-out together in Settings",async()=>{
+  vi.mocked(createClient).mockResolvedValueOnce({auth:{getClaims:async()=>({data:{claims:{sub:"user_example",email:"student@example.com"}}})}} as never);
+  render(await SecurityPage());
+  expect(screen.getByRole("heading",{level:1,name:"Settings"})).toBeVisible();
+  expect(screen.getByText("student@example.com")).toBeVisible();
+  const appearance=screen.getByRole("group",{name:"Appearance"});
+  expect(appearance).toHaveTextContent(/light or dark/i);
+  expect(appearance.querySelector("button.theme-toggle")).toHaveAccessibleName("Switch to dark theme");
   expect(screen.getByRole("link",{name:/password settings/i})).toHaveAttribute("href","/account/password");
   expect(screen.getByRole("button",{name:/sign out/i})).toBeVisible();
  });
