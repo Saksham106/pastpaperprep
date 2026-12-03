@@ -52,14 +52,22 @@ function dismissalKey(accountId: string | undefined, invoiceId: string) {
 }
 
 /**
- * The pop-up opens once per account per failed bill, then the banner carries on alone.
- * If storage is blocked we can't remember it was shown, so it doesn't open at all.
+ * The pop-up opens once per account per failed bill, ever, on this browser; after that only the banner shows.
+ * Every bill it was shown for is remembered (not just the latest), so another account or an older bill can't
+ * make it reopen. If storage is blocked we can't remember it, so it never opens at all.
  */
+const POPUP_MEMORY = 50;
 function claimPopup(accountId: string | undefined, invoiceId: string) {
   const key = `${accountId ?? ""}|${invoiceId}`;
-  if (read("localStorage", POPUP_KEY) === key) return false;
-  write("localStorage", POPUP_KEY, key);
-  return read("localStorage", POPUP_KEY) === key;
+  let seen: string[] = [];
+  try {
+    const parsed: unknown = JSON.parse(read("localStorage", POPUP_KEY) ?? "[]");
+    seen = Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === "string") : [];
+  } catch { seen = []; }
+  if (seen.includes(key)) return false;
+  const next = [...seen, key].slice(-POPUP_MEMORY);
+  write("localStorage", POPUP_KEY, JSON.stringify(next));
+  return read("localStorage", POPUP_KEY) === JSON.stringify(next);
 }
 
 function money(cents: number, currency: string) {
@@ -428,20 +436,22 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
   const tip = reasonTip(notice.reason);
 
   const dialog = popupOpen ? (
-    <dialog ref={dialogRef} className={styles.dialog} aria-labelledby="payment-popup-title" onClose={closePopup}>
-      <button className={styles.dialogClose} type="button" aria-label="Close" onClick={closePopup}><X weight="bold" aria-hidden="true" /></button>
-      {paid ? <>
-        <h2 id="payment-popup-title" className={styles.dialogTitle}>Payment received</h2>
-        <p className={styles.dialogText}>You&apos;re all set.</p>
-        <div className={styles.dialogActions}><button className={`button primary ${styles.action}`} type="button" onClick={closePopup}>Done</button></div>
-      </> : <>
-        <h2 id="payment-popup-title" className={styles.dialogTitle}>{noticeTitle(notice)}</h2>
-        {why ? <p className={styles.dialogText}>{why}{tip ? ` ${tip}` : ""}</p> : null}
-        <p className={styles.dialogNext}>{noticeNext(notice, placement)}</p>
-        {feedback}
-        <div className={styles.dialogActions}>{buttons("popup")}</div>
-        <button className={styles.notNow} type="button" onClick={closePopup}>Not now</button>
-      </>}
+    // Closes on the X, Escape, or a click on the dimmed backdrop (the dialog element itself, outside the panel).
+    <dialog ref={dialogRef} className={styles.dialog} aria-labelledby="payment-popup-title" onClose={closePopup} onClick={(event) => { if (event.target === event.currentTarget) closePopup(); }}>
+      <div className={styles.dialogPanel}>
+        <button className={styles.dialogClose} type="button" aria-label="Close" onClick={closePopup}><X weight="bold" aria-hidden="true" /></button>
+        {paid ? <>
+          <h2 id="payment-popup-title" className={styles.dialogTitle}>Payment received</h2>
+          <p className={styles.dialogText}>You&apos;re all set.</p>
+          <div className={styles.dialogActions}><button className={`button primary ${styles.action}`} type="button" onClick={closePopup}>Done</button></div>
+        </> : <>
+          <h2 id="payment-popup-title" className={styles.dialogTitle}>{noticeTitle(notice)}</h2>
+          {why ? <p className={styles.dialogText}>{why}{tip ? ` ${tip}` : ""}</p> : null}
+          <p className={styles.dialogNext}>{noticeNext(notice, placement)}</p>
+          {feedback}
+          <div className={styles.dialogActions}>{buttons("popup")}</div>
+        </>}
+      </div>
     </dialog>
   ) : null;
 

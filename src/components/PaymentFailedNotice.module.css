@@ -135,7 +135,7 @@
   width: min(440px, calc(100% - 32px));
   max-height: calc(100dvh - 32px);
   margin: auto;
-  padding: 30px 28px 22px;
+  padding: 0;
   overflow: auto;
   color: var(--ink);
   background: var(--surface-raised);
@@ -143,6 +143,11 @@
   border-top: 4px solid var(--danger);
   border-radius: 16px;
   box-shadow: 0 30px 90px rgb(25 34 54 / .28);
+}
+
+.dialogPanel {
+  position: relative;
+  padding: 30px 28px 26px;
 }
 
 .dialog::backdrop {
@@ -210,23 +215,6 @@
   width: 100%;
 }
 
-.notNow {
-  display: block;
-  margin: 12px auto 0;
-  padding: 6px 10px;
-  color: var(--muted);
-  font: inherit;
-  font-weight: 600;
-  background: transparent;
-  border: 0;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.notNow:hover,
-.notNow:focus-visible {
-  color: var(--ink);
-}
 
 @media (prefers-reduced-motion: reduce) {
   .dialog[open] { animation: none; }

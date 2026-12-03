@@ -36,7 +36,10 @@ function signOut() { document.cookie = "sb-project-auth-token=; Max-Age=0; path=
 function authEvent(id: string | null) { for (const listener of [...authListeners]) listener(id ? "SIGNED_IN" : "SIGNED_OUT", id ? { user: { id } } : null); }
 // jsdom can't follow links; stop the default so clicks only exercise our handlers.
 /** The one-time pop-up was already shown for this bill, so tests can look at the banner alone. */
-function popupSeen(invoiceId = "in_1", account = ACCOUNT_A) { localStorage.setItem("ppp:payment-notice-popup", `${account}|${invoiceId}`); }
+function popupSeen(invoiceId = "in_1", account = ACCOUNT_A) {
+  const seen = JSON.parse(localStorage.getItem("ppp:payment-notice-popup") ?? "[]") as string[];
+  localStorage.setItem("ppp:payment-notice-popup", JSON.stringify([...seen, `${account}|${invoiceId}`]));
+}
 function blockNavigation(event: MouseEvent) { if ((event.target as Element | null)?.closest("a")) event.preventDefault(); }
 
 beforeEach(() => {
@@ -287,7 +290,8 @@ describe("PaymentFailedNotice: one-time pop-up", () => {
     expect(within(dialog).getByRole("link", { name: "Use another card" })).toHaveAttribute("href", grace.payUrl);
     expect(within(dialog).getByRole("button", { name: "Retry my card" })).toBeEnabled();
     await waitFor(() => expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_popup_view", { placement: "dashboard" }));
-    fireEvent.click(within(dialog).getByRole("button", { name: "Not now" }));
+    expect(within(dialog).queryByRole("button", { name: "Not now" })).not.toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Close" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("Your $10.00 renewal didn't go through.");
     expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_popup_close", { placement: "dashboard" });
@@ -297,6 +301,35 @@ describe("PaymentFailedNotice: one-time pop-up", () => {
     render(<PaymentFailedNotice placement="bank" />);
     expect(await screen.findByRole("status")).toBeInTheDocument();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("never comes back for the same bill: not on re-checks, new pages, or after another account used the browser", async () => {
+    localStorage.removeItem("ppp:payment-notice-popup");
+    respond(grace);
+    const first = render(<PaymentFailedNotice placement="dashboard" />);
+    const dialog = await screen.findByRole("dialog");
+    // A click on the dimmed backdrop (the dialog element itself) closes it.
+    fireEvent.click(dialog);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("link", { name: "Use another card" }));
+    await act(async () => { window.dispatchEvent(new Event("focus")); });
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    first.unmount();
+
+    signIn(ACCOUNT_B);
+    respond({ ...grace, invoiceId: "in_b" });
+    const other = render(<PaymentFailedNotice placement="dashboard" />);
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
+    other.unmount();
+
+    signIn(ACCOUNT_A);
+    respond(grace);
+    for (const placement of ["bank", "account", "pricing"] as const) {
+      const page = render(<PaymentFailedNotice placement={placement} />);
+      expect(await screen.findByRole("status")).toBeInTheDocument();
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      page.unmount();
+    }
   });
 
   it("opens again for a newer bill or another account", async () => {
