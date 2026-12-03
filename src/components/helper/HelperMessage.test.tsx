@@ -1,6 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { HelperMessage } from "@/components/helper/HelperMessage";
+import { escapeLoneDollars, HelperMessage } from "@/components/helper/HelperMessage";
 
 describe("HelperMessage", () => {
   it("draws a marking reply as a score, mark points and a fix note", () => {
@@ -17,6 +17,23 @@ describe("HelperMessage", () => {
     render(<HelperMessage text={"Try expanding the bracket first."} />);
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
     expect(screen.getByText("Try expanding the bracket first.")).toBeInTheDocument();
+  });
+
+  it("keeps dollar prices as text and still draws inline maths", async () => {
+    const { container } = render(<HelperMessage text={"One bank is **$6 a month** or $48 a year, and $2x+3$ is maths."} />);
+    // KaTeX loads on demand for maths mounted without server markup.
+    await waitFor(() => expect(container.querySelectorAll(".katex")).toHaveLength(1));
+    expect(container.textContent).toContain("$6 a month or $48 a year");
+  });
+});
+
+describe("escapeLoneDollars", () => {
+  it("escapes only dollars that can't pair up as maths", () => {
+    expect(escapeLoneDollars("$6 a month or $48 a year")).toBe("\\$6 a month or \\$48 a year");
+    expect(escapeLoneDollars("Packs: $4.99 for 1,000, $12.99 for 3,000")).toBe("Packs: \\$4.99 for 1,000, \\$12.99 for 3,000");
+    expect(escapeLoneDollars("Solve $2x+3=7$ for $x$.")).toBe("Solve $2x+3=7$ for $x$.");
+    expect(escapeLoneDollars("costs $5 but $x$ is free")).toBe("costs \\$5 but $x$ is free");
+    expect(escapeLoneDollars("already \\$5 escaped")).toBe("already \\$5 escaped");
   });
 });
 

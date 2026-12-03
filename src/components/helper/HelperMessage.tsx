@@ -6,9 +6,38 @@ import { ExplanationMath } from "@/components/ExplanationMath";
 import { parseMarkLine } from "@/lib/helper/marking";
 import styles from "./helper.module.css";
 
+/**
+ * Escapes dollars that don't open or close inline maths, so "$6 a month or $48 a year" stays text.
+ * Pandoc's rule: an opening `$` has no space after it; its closing `$` has no space before it and no digit after it.
+ * A `$` with a space before it starts a new span, so an earlier unclosed one stays a price.
+ */
+export function escapeLoneDollars(text: string): string {
+  let out = "";
+  let index = 0;
+  while (index < text.length) {
+    const char = text[index];
+    if (char === "\\" && index + 1 < text.length) { out += text.slice(index, index + 2); index += 2; continue; }
+    if (char !== "$") { out += char; index += 1; continue; }
+    const next = text[index + 1];
+    let close = -1;
+    if (next && !/\s|\$/.test(next)) {
+      for (let at = index + 2; at < text.length; at += 1) {
+        if (text[at] === "\\") { at += 1; continue; }
+        if (text[at] !== "$") continue;
+        if (/\s/.test(text[at - 1])) break; // a new opener: this dollar never closed
+        if (!/\d/.test(text[at + 1] ?? "")) { close = at; break; }
+      }
+    }
+    if (close === -1) { out += "\\$"; index += 1; continue; }
+    out += text.slice(index, close + 1);
+    index = close + 1;
+  }
+  return out;
+}
+
 /** One line of text: **bold** spans, the rest with inline $maths$. */
 function Inline({ text }: { text: string }) {
-  const pieces = text.split(/\*\*(.+?)\*\*/g);
+  const pieces = escapeLoneDollars(text).split(/\*\*(.+?)\*\*/g);
   return <>{pieces.map((piece, index) => piece
     ? index % 2 ? <strong key={index}><ExplanationMath text={piece} /></strong> : <ExplanationMath key={index} text={piece} />
     : null)}</>;
