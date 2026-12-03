@@ -1,0 +1,568 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "4.8",
+  "slug": "meiosis-and-variation",
+  "title": "Meiosis and variation",
+  "level": "SL",
+  "topic": 4,
+  "summary": "[[meiosis|Meiosis]] turns one [[diploid|diploid]] nucleus into four [[haploid|haploid]] nuclei, so [[gamete|gametes]] carry one set of [[chromosome|chromosomes]] and [[fertilization|fertilization]] restores two. Along the way, [[crossing-over|crossing over]] and [[random-orientation|random orientation]] shuffle alleles, which is why sexual reproduction produces so much [[variation|variation]]. When chromosomes fail to separate, [[non-disjunction|non-disjunction]], gametes get the wrong number, as in Down syndrome.",
+  "goals": [
+    {
+      "text": "Use the terms diploid and haploid, and explain why a sexual life cycle needs meiosis.",
+      "bullets": [
+        "D2.1.9"
+      ]
+    },
+    {
+      "text": "Outline the two rounds of separation in meiosis that make four haploid nuclei from one diploid nucleus.",
+      "bullets": [
+        "D2.1.9"
+      ]
+    },
+    {
+      "text": "Explain how non-disjunction in meiosis can lead to Down syndrome.",
+      "bullets": [
+        "D2.1.10"
+      ]
+    },
+    {
+      "text": "Explain how random orientation of bivalents and crossing over make gametes genetically different.",
+      "bullets": [
+        "D2.1.11"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.5",
+    "1.8",
+    "1.9",
+    "4.7"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "meiosis I and meiosis II",
+    "diploid and haploid",
+    "reduction division",
+    "non-disjunction Down syndrome",
+    "trisomy 21",
+    "crossing over and random orientation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-replicated-chromosome",
+      "prompt": "After DNA replication, what does each chromosome consist of?",
+      "hint": "Replication copies each DNA molecule once.",
+      "options": [
+        {
+          "text": "two sister chromatids held together",
+          "correct": true
+        },
+        {
+          "text": "two homologous chromosomes held together",
+          "correct": false
+        },
+        {
+          "text": "four chromatids held together",
+          "correct": false
+        },
+        {
+          "text": "one chromatid with twice the length",
+          "correct": false
+        }
+      ],
+      "explain": "Each chromosome becomes two identical DNA molecules, [[chromatid|chromatids]], held together until anaphase. Revise it in {{lesson:4.7}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "two sister chromatids held together"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-dog-chromatids",
+      "prompt": "A dog (Canis familiaris) skin cell has 78 chromosomes. It replicates its DNA and enters [[mitosis|mitosis]]. How many chromatids does it hold at metaphase?",
+      "hint": "After replication, how many chromatids make up each chromosome?",
+      "answer": {
+        "value": 156,
+        "tolerance": 0
+      },
+      "explain": "Each of the 78 chromosomes is two sister chromatids, so $78 \\times 2 = 156$. Revise it in {{lesson:4.7}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "78*2",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "reduction",
+      "heading": "Meiosis halves the chromosome number",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most of your body cells hold 46 chromosomes in two sets of 23. One set came from your mother's egg, the other from your father's sperm."
+        },
+        {
+          "type": "text",
+          "text": "So chromosomes come in pairs of [[homologous-chromosomes|homologous chromosomes]], one from each parent. The two carry the same genes in the same order, but often different alleles. (The X and Y chromosomes of a male are the exception: they share only a few genes.)"
+        },
+        {
+          "type": "definition",
+          "term": "diploid",
+          "statement": "Having two sets of chromosomes, one set from each parent. The diploid number is written $2n$.",
+          "plain": "Chromosomes come in matching pairs."
+        },
+        {
+          "type": "definition",
+          "term": "haploid",
+          "statement": "Having one set of chromosomes: one chromosome from each homologous pair. The haploid number is written $n$.",
+          "plain": "One of each chromosome, with no pairs."
+        },
+        {
+          "type": "text",
+          "text": "In humans, $2n = 46$ and $n = 23$. Most body cells are diploid; gametes are haploid."
+        },
+        {
+          "type": "text",
+          "text": "Why does a sexual life cycle need meiosis? At fertilization two gametes fuse, so their chromosomes add together. If gametes were diploid, the chromosome number would double every generation."
+        },
+        {
+          "type": "text",
+          "text": "Meiosis halves the number, so fertilization restores it: $n + n = 2n$. The zygote is diploid, and the species keeps the same chromosome number generation after generation."
+        },
+        {
+          "type": "text",
+          "text": "How does meiosis halve it? DNA is replicated first, so each chromosome is two sister chromatids. Then the nucleus divides twice, with no replication in between."
+        },
+        {
+          "type": "text",
+          "text": "Meiosis I: homologous chromosomes pair up side by side, as bivalents. Spindle microtubules then pull the two chromosomes of each pair to opposite poles. This first round of separation halves the number: each of the two nuclei is haploid, though every chromosome still has two chromatids."
+        },
+        {
+          "type": "text",
+          "text": "Meiosis II: in each haploid nucleus, the sister chromatids of every chromosome separate and move to opposite poles, as in mitosis. This second round of separation gives four haploid nuclei, each chromosome now a single chromatid."
+        },
+        {
+          "type": "figure",
+          "id": "4-8-meiosis-overview",
+          "alt": "Meiosis in a cell with four chromosomes. On the left, a diploid cell after DNA replication holds two homologous pairs, a long pair and a short pair; in each pair one chromosome is from the mother and one from the father, and each chromosome is two sister chromatids. Meiosis I separates the homologous chromosomes, giving two haploid cells, each with one long and one short chromosome still made of two chromatids. Meiosis II separates the sister chromatids, giving four haploid cells, each with one long and one short single-chromatid chromosome.",
+          "caption": "One diploid nucleus gives four haploid nuclei. Meiosis I separates homologues; meiosis II separates sister chromatids."
+        },
+        {
+          "type": "example",
+          "id": "ex-sunflower-chromatids",
+          "question": "A sunflower (Helianthus annuus) cell with 34 chromosomes undergoes meiosis. Deduce the number of chromatids in each nucleus at the end of meiosis I.",
+          "steps": [
+            "$2n = 34$, so there are 17 homologous pairs.",
+            "After replication, each of the 34 chromosomes has two chromatids.",
+            "Meiosis I sends one chromosome of each pair to each pole, so each nucleus gets 17 chromosomes.",
+            "These still have two chromatids each: $17 \\times 2 = 34$ chromatids.",
+            "Meiosis II then separates them, giving four nuclei with 17 single-chromatid chromosomes."
+          ],
+          "answer": "$\\text{chromatids per nucleus} = 34$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(34/2)*2"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-two-divisions",
+          "question": "Outline how the two divisions of meiosis produce haploid nuclei from a diploid nucleus. [4]",
+          "steps": [
+            "Start with replication, then give one sentence for what each division separates."
+          ],
+          "answer": "DNA is replicated before meiosis, so each chromosome consists of two sister chromatids. In meiosis I, homologous chromosomes pair as bivalents and are then pulled to opposite poles. This halves the chromosome number, giving two haploid nuclei. In meiosis II, the sister chromatids of each chromosome separate, giving four haploid nuclei.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "replication gives two chromatids; meiosis I separates homologues and halves the number; meiosis II separates sister chromatids; four haploid nuclei",
+            "requires": [
+              "replicated",
+              "homologous chromosomes",
+              "bivalents",
+              "opposite poles",
+              "halves",
+              "sister chromatids",
+              "four haploid"
+            ],
+            "forbids": [
+              "meiosis II halves",
+              "homologous chromosomes separate in meiosis II",
+              "replicated again"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-halving-step",
+          "prompt": "Which event halves the chromosome number in meiosis?",
+          "hint": "After which division is each nucleus haploid?",
+          "options": [
+            {
+              "text": "separation of homologous chromosomes in meiosis I",
+              "correct": true
+            },
+            {
+              "text": "separation of sister chromatids in meiosis II",
+              "correct": false
+            },
+            {
+              "text": "replication of DNA before meiosis",
+              "correct": false
+            },
+            {
+              "text": "fusion of gametes at fertilization",
+              "correct": false
+            }
+          ],
+          "explain": "Each nucleus gets one chromosome of each pair in meiosis I. Meiosis II separates chromatids, so the chromosome number stays the same.",
+          "verify": {
+            "kind": "choice",
+            "truth": "separation of homologous chromosomes in meiosis I"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fruit-fly-zygote",
+          "prompt": "A fruit fly (Drosophila melanogaster) sperm cell contains 4 chromosomes. How many chromosomes does a fruit fly zygote contain?",
+          "hint": "The zygote forms from two haploid gametes.",
+          "answer": {
+            "value": 8,
+            "tolerance": 0
+          },
+          "explain": "Sperm and egg each bring $n = 4$, so the zygote has $2n = 8$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4*2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-diploid-gametes",
+          "prompt": "Suppose human gametes were diploid. What would the zygote be like?",
+          "hint": "Add the sets of chromosomes from the two gametes.",
+          "options": [
+            {
+              "text": "it would have four sets of chromosomes",
+              "correct": true
+            },
+            {
+              "text": "it would be haploid",
+              "correct": false
+            },
+            {
+              "text": "it would be diploid, as usual",
+              "correct": false
+            },
+            {
+              "text": "it would have no homologous pairs",
+              "correct": false
+            }
+          ],
+          "explain": "Two sets plus two sets makes four. Meiosis prevents this doubling by halving the number in gametes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it would have four sets of chromosomes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "non-disjunction",
+      "heading": "Non-disjunction and Down syndrome",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "non-disjunction",
+          "statement": "The failure of a pair of homologous chromosomes (in meiosis I) or of two sister chromatids (in meiosis II) to separate, so both move to the same pole.",
+          "plain": "A pair that should split goes the same way."
+        },
+        {
+          "type": "text",
+          "text": "One gamete then gets an extra chromosome ($n + 1$), and another is missing one ($n - 1$). Most embryos from such gametes don't survive."
+        },
+        {
+          "type": "text",
+          "text": "Down syndrome is the best-known exception. If the two chromosome 21s fail to separate, a gamete gets two copies of chromosome 21: 24 chromosomes in all."
+        },
+        {
+          "type": "text",
+          "text": "Fertilization with a normal gamete (23 chromosomes) gives a zygote with 47 chromosomes and three copies of chromosome 21. This is trisomy 21."
+        },
+        {
+          "type": "text",
+          "text": "The zygote's cells divide by mitosis, so every body cell has the extra chromosome, and a [[karyogram|karyogram]] shows three chromosome 21s. The extra copies of its genes cause the features of Down syndrome, such as learning difficulties and a higher risk of heart defects."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-trisomy",
+          "question": "A child has 47 chromosomes in each body cell, including three copies of chromosome 21. Explain how an error in meiosis in one parent could cause this. [4]",
+          "steps": [
+            "Name the error and say what failed to separate.",
+            "Follow the chromosome into a gamete, then into the zygote."
+          ],
+          "answer": "Non-disjunction occurred in meiosis in one parent: the two chromosome 21s, or the two sister chromatids of chromosome 21, failed to separate. Both moved to the same pole, so one gamete received two copies of chromosome 21 and 24 chromosomes in total. At fertilization this gamete fused with a normal haploid gamete with 23 chromosomes. The zygote had 47 chromosomes with three copies of chromosome 21 (trisomy 21), and every body cell inherited this by mitosis.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "non-disjunction; chromosome 21s fail to separate; gamete with two copies of 21; fertilization with a normal gamete; zygote with 47 chromosomes, trisomy 21",
+            "requires": [
+              "non-disjunction",
+              "failed to separate",
+              "two copies of chromosome 21",
+              "fertilization",
+              "47 chromosomes",
+              [
+                "trisomy 21",
+                "three copies"
+              ]
+            ],
+            "forbids": [
+              "gene mutation",
+              "meiosis in the child",
+              "missing chromosome 21"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-maize-monosomy",
+          "prompt": "Maize (Zea mays) has $2n = 20$. Non-disjunction gives a gamete that is missing one chromosome. How many chromosomes will the zygote have if this gamete fuses with a normal gamete?",
+          "hint": "Work out $n$, take one away for the faulty gamete, then add the normal one.",
+          "answer": {
+            "value": 19,
+            "tolerance": 0
+          },
+          "explain": "$n = 10$, so the faulty gamete has 9. With a normal gamete of 10, the zygote has 19.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(20/2 - 1) + 20/2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-down-cells",
+          "prompt": "A child has Down syndrome after non-disjunction in one parent's meiosis. Which describes the child's chromosomes?",
+          "hint": "The error happened before the zygote formed.",
+          "options": [
+            {
+              "text": "an extra chromosome 21 in every body cell",
+              "correct": true
+            },
+            {
+              "text": "an extra chromosome 21 in the gametes only",
+              "correct": false
+            },
+            {
+              "text": "one chromosome 21 missing from every body cell",
+              "correct": false
+            },
+            {
+              "text": "a gene mutation on chromosome 21, with the normal number",
+              "correct": false
+            }
+          ],
+          "explain": "The zygote had three copies of chromosome 21, and mitosis passed them to every body cell.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an extra chromosome 21 in every body cell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "variation",
+      "heading": "How meiosis creates variation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two gametes from the same parent are almost never genetically identical. Meiosis shuffles alleles in two ways, both in meiosis I."
+        },
+        {
+          "type": "definition",
+          "term": "random orientation",
+          "statement": "In metaphase I, each bivalent lines up at the equator with either chromosome facing either pole, independently of every other bivalent.",
+          "plain": "Which pole gets mum's or dad's chromosome is a coin toss for each pair."
+        },
+        {
+          "type": "figure",
+          "id": "4-8-random-orientation",
+          "alt": "Two possible orientations of two bivalents at the equator in metaphase I. In arrangement 1, both chromosomes from the mother face the left pole and both from the father face the right pole, so one gamete gets both maternal chromosomes and the other gets both paternal chromosomes. In arrangement 2, the short pair is flipped, so each gamete gets one maternal and one paternal chromosome. Together the two arrangements give four kinds of gamete.",
+          "caption": "Two bivalents give $2^2 = 4$ combinations of maternal and paternal chromosomes."
+        },
+        {
+          "type": "text",
+          "text": "With $n$ pairs, a gamete can get $2^n$ different combinations of maternal and paternal chromosomes. For humans, $2^{23}$ is over 8 million, from random orientation alone."
+        },
+        {
+          "type": "example",
+          "id": "ex-pea-combinations",
+          "question": "Garden pea (Pisum sativum) has $2n = 14$. Calculate how many combinations of maternal and paternal chromosomes its gametes can have through random orientation alone.",
+          "steps": [
+            "$2n = 14$, so there are $n = 7$ bivalents.",
+            "Each bivalent can face either way, independently: 2 choices each.",
+            "Multiply: $2^7 = 128$."
+          ],
+          "answer": "$\\text{combinations} = 128$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "2**(14/2)"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "crossing over",
+          "statement": "The exchange of DNA between non-sister chromatids of a bivalent in prophase I. The chromatids break at the same point and swap sections.",
+          "plain": "Partner chromosomes trade matching pieces."
+        },
+        {
+          "type": "text",
+          "text": "The points where chromatids have crossed over show as crosses, called chiasmata. Because the swapped sections carry matching genes, a chromatid gets maternal alleles on one side of the break and paternal alleles on the other."
+        },
+        {
+          "type": "text",
+          "text": "If the homologues carry different alleles on both sides of the break, that chromatid now has a combination of alleles that neither the maternal nor the paternal chromosome carried. Crossovers happen at different positions in each meiosis, so the number of possible gametes is far larger than $2^n$."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-two-mechanisms",
+          "question": "Explain how meiosis produces genetically different gametes from one parent. [5]",
+          "steps": [
+            "Give both mechanisms, in the order they happen, and say what each one mixes."
+          ],
+          "answer": "In prophase I, homologous chromosomes pair up as bivalents. Crossing over happens between non-sister chromatids, which break at the same point and exchange sections of DNA. This gives chromatids new combinations of maternal and paternal alleles. In metaphase I, the bivalents line up at the equator with random orientation, each independently of the others. So each gamete gets a random mix of maternal and paternal chromosomes.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "bivalents in prophase I; crossing over between non-sister chromatids exchanges DNA; new allele combinations; random orientation in metaphase I, independent; random mix of chromosomes",
+            "requires": [
+              "bivalents",
+              "non-sister chromatids",
+              "exchange",
+              "new combinations",
+              "random orientation",
+              "independently",
+              "random mix"
+            ],
+            "forbids": [
+              "sister chromatids exchange",
+              "mutation",
+              "mitosis",
+              "meiosis II"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ten-chromosomes",
+          "prompt": "A plant species has $2n = 10$. How many combinations of maternal and paternal chromosomes can its gametes have through random orientation alone?",
+          "hint": "Find $n$ first, then work out $2^n$.",
+          "answer": {
+            "value": 32,
+            "tolerance": 0
+          },
+          "explain": "$n = 5$, so $2^5 = 32$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2**(10/2)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-crossing-over-where",
+          "prompt": "Between which structures does crossing over happen?",
+          "hint": "Swapping between identical copies would change nothing.",
+          "options": [
+            {
+              "text": "non-sister chromatids of a bivalent",
+              "correct": true
+            },
+            {
+              "text": "sister chromatids of one chromosome",
+              "correct": false
+            },
+            {
+              "text": "chromosomes from different homologous pairs",
+              "correct": false
+            },
+            {
+              "text": "chromatids separating in meiosis II",
+              "correct": false
+            }
+          ],
+          "explain": "Sister chromatids are identical copies. Crossing over swaps sections between a maternal and a paternal chromatid of one bivalent, in prophase I.",
+          "verify": {
+            "kind": "choice",
+            "truth": "non-sister chromatids of a bivalent"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you link random orientation to the independent assortment of unlinked genes, and crossing over to recombinants in crosses.",
+          "lesson": "4.19"
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diploid ($2n$): two sets of chromosomes, one from each parent. Haploid ($n$): one set. Humans: $2n = 46$, $n = 23$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Meiosis halves the chromosome number, so fertilization restores it ($n + n = 2n$) instead of doubling it every generation."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "After one DNA replication, meiosis I separates homologous chromosomes (halving the number) and meiosis II separates sister chromatids: one diploid nucleus gives four haploid nuclei."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Non-disjunction: homologues or sister chromatids fail to separate. A gamete with two chromosome 21s plus a normal gamete gives 47 chromosomes: trisomy 21, Down syndrome."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Crossing over (prophase I) swaps sections between non-sister chromatids, making new allele combinations. Random orientation of bivalents (metaphase I) gives $2^n$ chromosome combinations, where $n$ is the haploid number."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying meiosis II halves the chromosome number. Meiosis I separates homologues and halves it; meiosis II separates sister chromatids, as in mitosis.",
+    "Saying crossing over happens between sister chromatids. They are identical copies; crossing over is between non-sister chromatids of a bivalent.",
+    "Calling Down syndrome a gene mutation. The genes are normal; there is a whole extra chromosome 21, from non-disjunction.",
+    "Thinking a haploid cell has half of each chromosome. It has one whole chromosome from each homologous pair.",
+    "Mixing up the two sources of variation. Random orientation shuffles whole chromosomes; crossing over shuffles alleles within a chromosome."
+  ],
+  "examTips": [
+    "To \"distinguish\" mitosis from meiosis, pair each difference: two cells with the parent's chromosome number and identical genes, versus four haploid, genetically different cells.",
+    "To \"explain\" Down syndrome, give every link: non-disjunction, a gamete with two chromosome 21s, fertilization, a zygote with 47 chromosomes (trisomy 21). Each link is a marking point.",
+    "In Paper 1A, check which division a question names: homologues separate in anaphase I, sister chromatids in anaphase II.",
+    "For variation, name both mechanisms and say when each happens: crossing over in prophase I, random orientation in metaphase I."
+  ],
+  "readingMinutes": 18
+}

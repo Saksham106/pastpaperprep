@@ -1,0 +1,653 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "3.3",
+  "slug": "atp-and-cell-respiration",
+  "title": "ATP and cell respiration",
+  "level": "SL",
+  "topic": 3,
+  "summary": "[[atp|ATP]] (adenosine triphosphate) is the [[nucleotide|nucleotide]] that carries energy to wherever a cell needs it: its [[hydrolysis|hydrolysis]] to ADP and phosphate releases energy for [[active-transport|active transport]], synthesis and movement. [[cell-respiration|Cell respiration]] remakes ATP using energy released from glucose, fatty acids and other carbon compounds. [[aerobic-respiration|Aerobic respiration]] needs oxygen and, in eukaryotic cells, mitochondria, and gives far more ATP than [[anaerobic-respiration|anaerobic respiration]], which in humans turns glucose into lactate in the cytoplasm.",
+  "goals": [
+    {
+      "text": "State the full name of ATP and outline the properties that make it the energy currency of cells.",
+      "bullets": [
+        "C1.2.1"
+      ]
+    },
+    {
+      "text": "Outline the life processes in a cell that ATP hydrolysis powers.",
+      "bullets": [
+        "C1.2.2"
+      ]
+    },
+    {
+      "text": "Describe the energy transfers when ATP is hydrolysed to ADP and phosphate, and when ATP is made from them.",
+      "bullets": [
+        "C1.2.3"
+      ]
+    },
+    {
+      "text": "Outline cell respiration as the use of energy from carbon compounds to make ATP, and distinguish it from [[gas-exchange|gas exchange]].",
+      "bullets": [
+        "C1.2.4"
+      ]
+    },
+    {
+      "text": "Compare aerobic and anaerobic respiration in human cells, and write the word equation for each.",
+      "bullets": [
+        "C1.2.5"
+      ]
+    },
+    {
+      "text": "Explain how variables affect the rate of cell respiration, and calculate rates from respirometer and sensor data.",
+      "bullets": [
+        "C1.2.6"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2",
+    "2.1",
+    "2.10",
+    "3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "adenosine triphosphate",
+    "ATP and ADP cycle",
+    "aerobic vs anaerobic respiration",
+    "respiration word equations",
+    "respirometer",
+    "rate of respiration"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-nucleotide-parts",
+      "prompt": "Which three parts make up a [[nucleotide|nucleotide]]?",
+      "hint": "DNA and RNA are chains of these units.",
+      "options": [
+        {
+          "text": "a phosphate group, a pentose sugar and a base",
+          "correct": true
+        },
+        {
+          "text": "a phosphate group, glycerol and a fatty acid",
+          "correct": false
+        },
+        {
+          "text": "an amino group, a carboxyl group and an R group",
+          "correct": false
+        }
+      ],
+      "explain": "A nucleotide is a phosphate, a 5-carbon sugar and a nitrogenous base. Revise it in {{lesson:1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a phosphate group, a pentose sugar and a base"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-hydrolysis",
+      "prompt": "What happens in a [[hydrolysis|hydrolysis]] reaction?",
+      "hint": "\"Hydro\" means water; \"lysis\" means splitting.",
+      "options": [
+        {
+          "text": "water is used to split a molecule into smaller ones",
+          "correct": true
+        },
+        {
+          "text": "water is released as two molecules are joined",
+          "correct": false
+        },
+        {
+          "text": "oxygen is used to break a molecule down",
+          "correct": false
+        }
+      ],
+      "explain": "Hydrolysis uses water to split a bond. Joining molecules with the release of water is condensation. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "water is used to split a molecule into smaller ones"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "atp",
+      "heading": "ATP: the energy currency of cells",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Almost everything a cell does needs energy. That energy is handed out by one molecule, [[atp|ATP]], in the way one currency pays for every purchase."
+        },
+        {
+          "type": "definition",
+          "term": "ATP",
+          "statement": "Adenosine triphosphate: a [[nucleotide|nucleotide]] made of the base adenine, the sugar ribose and three phosphate groups. It distributes energy within cells.",
+          "plain": "The cell's small change for energy: made in one place, spent wherever it is needed."
+        },
+        {
+          "type": "figure",
+          "id": "3-3-atp-adp-cycle",
+          "alt": "Top: ATP drawn as a chain of three phosphate groups joined to the sugar ribose, which is joined to the base adenine. Adenine plus ribose is adenosine, and the three phosphates make it a triphosphate, so ATP is a nucleotide. Bottom: a cycle. An arrow from ATP to ADP plus phosphate is labelled hydrolysis, water used, energy released for active transport, synthesis and movement. An arrow back from ADP plus phosphate to ATP is labelled condensation, water released, energy required, supplied by cell respiration.",
+          "caption": "ATP is used and remade over and over: hydrolysis releases energy, and making ATP again requires it."
+        },
+        {
+          "type": "text",
+          "text": "Hydrolysis of ATP removes the last phosphate group, leaving ADP (adenosine diphosphate) and phosphate. This releases energy. Making ATP again from ADP and phosphate is a condensation reaction, and it requires energy. That energy comes mainly from [[cell-respiration|cell respiration]]; in plants, light energy absorbed in chloroplasts also makes ATP."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{ATP} + \\ce{H2O} \\rightarrow \\text{ADP} + \\text{phosphate} \\quad (\\text{energy released})",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "The energy released by one hydrolysis is small but enough for many tasks in the cell, such as one cycle of a membrane pump or one step in joining monomers into a macromolecule. Some is always lost as heat."
+        },
+        {
+          "type": "text",
+          "text": "Why ATP suits the job: it is soluble, so it moves freely through the cytoplasm. It is stable at the pH and temperature of a cell, and is hydrolysed quickly only when an [[enzyme|enzyme]] catalyses it, so energy is released only where and when it is needed. It is quickly remade from ADP and phosphate, so a cell keeps only a small amount and recycles it all the time."
+        },
+        {
+          "type": "text",
+          "text": "ATP supplies energy for three kinds of process. [[active-transport|Active transport]]: pump proteins move ions and molecules across membranes against their concentration gradient. Synthesis of macromolecules ([[anabolism|anabolism]]): building proteins, DNA, RNA and glycogen from their monomers. Movement: of whole cells, such as muscle fibres contracting or a sperm swimming, and of parts of cells, such as chromosomes pulled apart in mitosis."
+        },
+        {
+          "type": "example",
+          "id": "ex-atp-suitability",
+          "question": "Outline why ATP is well suited to distributing energy within cells. [3]",
+          "steps": [
+            "Give one property per sentence, each with what it does for the cell.",
+            "Use the words \"released\" and \"hydrolysis\", never \"produced\"."
+          ],
+          "answer": "ATP is soluble in water, so it moves freely through the cytoplasm to wherever energy is needed. It is stable in the cell and is hydrolysed only when an enzyme catalyses the reaction, so energy is released only where and when it is needed. Hydrolysis of ATP to ADP and phosphate releases an amount of energy that suits many cell tasks. ATP is quickly regenerated from ADP and phosphate, so a small amount is recycled continuously.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "soluble so moves freely; stable, hydrolysed only with an enzyme so energy released where needed; hydrolysis to ADP and phosphate releases a useful amount; quickly regenerated",
+            "requires": [
+              "soluble",
+              "stable",
+              "enzyme",
+              "ADP and phosphate",
+              [
+                "regenerated",
+                "remade"
+              ]
+            ],
+            "forbids": [
+              "energy is produced",
+              "stores large amounts",
+              "creates energy"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-atp-direction",
+          "prompt": "Which describes the change from ATP to ADP and phosphate?",
+          "hint": "Is water used or released? Does the cell gain usable energy?",
+          "options": [
+            {
+              "text": "hydrolysis that releases energy",
+              "correct": true
+            },
+            {
+              "text": "hydrolysis that requires energy",
+              "correct": false
+            },
+            {
+              "text": "condensation that releases energy",
+              "correct": false
+            },
+            {
+              "text": "condensation that requires energy",
+              "correct": false
+            }
+          ],
+          "explain": "Water splits off the last phosphate (hydrolysis), and energy is released. The reverse, a condensation, requires energy.",
+          "verify": {
+            "kind": "choice",
+            "truth": "hydrolysis that releases energy"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-no-atp",
+          "prompt": "Which process in a cell does not need energy from ATP?",
+          "hint": "Which of these moves substances down a concentration gradient?",
+          "options": [
+            {
+              "text": "diffusion of oxygen into the cell",
+              "correct": true
+            },
+            {
+              "text": "pumping ions across the plasma membrane against a concentration gradient",
+              "correct": false
+            },
+            {
+              "text": "joining amino acids into a polypeptide",
+              "correct": false
+            },
+            {
+              "text": "moving chromosomes to the poles in mitosis",
+              "correct": false
+            }
+          ],
+          "explain": "Diffusion is passive. Active transport, synthesis of macromolecules and movement of cell components all use energy released by ATP hydrolysis.",
+          "verify": {
+            "kind": "choice",
+            "truth": "diffusion of oxygen into the cell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "respiration",
+      "heading": "Cell respiration: aerobic and anaerobic",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "cell respiration",
+          "statement": "The release of energy from carbon compounds in a series of enzyme-controlled reactions inside cells, used to make ATP from ADP and phosphate.",
+          "plain": "Cells break down food molecules step by step and use the energy to recharge ADP into ATP."
+        },
+        {
+          "type": "text",
+          "text": "Respiration is a kind of [[catabolism|catabolism]]: large molecules are broken down. Every living cell does it all the time, plant cells included, by day and by night."
+        },
+        {
+          "type": "text",
+          "text": "The main substrates are glucose (a [[monosaccharide|monosaccharide]]) and fatty acids from [[lipid|lipids]]. Many other carbon compounds can be used too, such as amino acids when a cell breaks down protein."
+        },
+        {
+          "type": "text",
+          "text": "Don't confuse it with [[gas-exchange|gas exchange]]. Cell respiration is chemical reactions inside cells. Gas exchange is the diffusion of gases such as oxygen and carbon dioxide across an exchange surface, such as the alveoli in mammals. Gas exchange supplies the oxygen that aerobic respiration uses and removes the carbon dioxide it releases."
+        },
+        {
+          "type": "text",
+          "text": "[[aerobic-respiration|Aerobic respiration]] uses oxygen. In eukaryotic cells it begins in the cytoplasm and is completed in the [[mitochondrion|mitochondria]], so a eukaryotic cell without mitochondria can't do it. Aerobic prokaryotes have no mitochondria; they use their plasma membrane instead. It can use glucose, fatty acids or amino acids, and gives a large yield of ATP, around 30 per glucose."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{glucose} + \\text{oxygen} \\rightarrow \\text{carbon dioxide} + \\text{water}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "[[anaerobic-respiration|Anaerobic respiration]] uses no oxygen. In humans it happens only in the cytoplasm and needs no mitochondria. It can use only carbohydrate, usually glucose, and gives a small yield: 2 ATP per glucose. Its only waste product is lactate; no carbon dioxide is released."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{glucose} \\rightarrow \\text{lactate}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "Anaerobic respiration is wasteful but fast. Muscles use it during short, intense activity such as a sprint, when oxygen can't reach them quickly enough for aerobic respiration to supply all the ATP."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{array}{l|l|l} & \\text{aerobic} & \\text{anaerobic (humans)} \\\\ \\hline \\text{oxygen} & \\text{needed} & \\text{not needed} \\\\ \\text{substrates} & \\text{glucose, fatty acids, amino acids} & \\text{carbohydrate (glucose) only} \\\\ \\text{site} & \\text{cytoplasm, then mitochondria} & \\text{cytoplasm only} \\\\ \\text{waste products} & \\ce{CO2} \\text{ and water} & \\text{lactate} \\\\ \\text{ATP per glucose} & \\text{large (about 30)} & \\text{small (2)} \\end{array}",
+          "tag": "learn"
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you learn the steps: glycolysis, how making lactate keeps it going, and anaerobic respiration in yeast.",
+          "lesson": "3.4"
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-aerobic-anaerobic",
+          "question": "A student says aerobic and anaerobic respiration in human cells differ only in whether oxygen is used. Distinguish between the two processes to show they differ in four other ways as well. [4]",
+          "steps": [
+            "Make every point about both types, joined by \"whereas\".",
+            "Cover substrates, waste products, site and ATP yield; oxygen is a fifth point."
+          ],
+          "answer": "Aerobic respiration requires oxygen, whereas anaerobic respiration does not. Aerobic respiration can use glucose, fatty acids and amino acids, whereas anaerobic respiration can use only glucose. Aerobic respiration produces carbon dioxide and water, whereas anaerobic respiration produces only lactate. Aerobic respiration takes place partly in mitochondria, whereas anaerobic respiration takes place only in the cytoplasm. Aerobic respiration gives a large yield of ATP per glucose, whereas anaerobic respiration gives a small yield.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "oxygen needed vs not; many substrates vs glucose only; CO2 and water vs lactate; mitochondria vs cytoplasm only; large vs small ATP yield",
+            "requires": [
+              "requires oxygen",
+              "fatty acids",
+              "carbon dioxide and water",
+              "only lactate",
+              "mitochondria",
+              "cytoplasm",
+              "large yield of ATP",
+              "whereas"
+            ],
+            "forbids": [
+              "lactate and carbon dioxide",
+              "energy is produced",
+              "ethanol"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-respiration-vs-gas-exchange",
+          "question": "Distinguish between cell respiration and gas exchange in a mammal. [2]",
+          "steps": [
+            "Say what each process is and where it happens.",
+            "Link them: one supplies what the other uses."
+          ],
+          "answer": "Cell respiration is a series of chemical reactions inside cells that release energy from carbon compounds to make ATP, whereas gas exchange is the diffusion of oxygen and carbon dioxide across an exchange surface such as the alveoli. Aerobic respiration uses oxygen and releases carbon dioxide, whereas gas exchange brings that oxygen into the blood and removes that carbon dioxide from the body.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "respiration = reactions in cells releasing energy to make ATP; gas exchange = diffusion of gases across an exchange surface",
+            "requires": [
+              "chemical reactions",
+              "inside cells",
+              "ATP",
+              "diffusion",
+              [
+                "exchange surface",
+                "alveoli"
+              ]
+            ],
+            "forbids": [
+              "respiration is breathing",
+              "energy is produced"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sprint-product",
+          "prompt": "During a sprint, a runner's leg muscles respire anaerobically. Apart from ATP, what do they produce from glucose?",
+          "hint": "No oxygen is used, and no carbon dioxide is released.",
+          "options": [
+            {
+              "text": "lactate only",
+              "correct": true
+            },
+            {
+              "text": "lactate and carbon dioxide",
+              "correct": false
+            },
+            {
+              "text": "ethanol and carbon dioxide",
+              "correct": false
+            },
+            {
+              "text": "carbon dioxide and water",
+              "correct": false
+            }
+          ],
+          "explain": "Human anaerobic respiration makes lactate and nothing else. Carbon dioxide and water come from aerobic respiration; ethanol and carbon dioxide come from yeast.",
+          "verify": {
+            "kind": "choice",
+            "truth": "lactate only"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fatty-acids",
+          "prompt": "Which substrate can human cells respire aerobically but not anaerobically?",
+          "hint": "Anaerobic respiration can use only carbohydrate.",
+          "options": [
+            {
+              "text": "fatty acids",
+              "correct": true
+            },
+            {
+              "text": "glucose",
+              "correct": false
+            },
+            {
+              "text": "oxygen",
+              "correct": false
+            }
+          ],
+          "explain": "Fatty acids can be respired only aerobically. Glucose can be used by both types; oxygen is not a substrate but is needed for aerobic respiration.",
+          "verify": {
+            "kind": "choice",
+            "truth": "fatty acids"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-no-mitochondria",
+          "prompt": "Mature human red blood cells have no mitochondria. Which type of cell respiration can they carry out?",
+          "hint": "Which type needs mitochondria?",
+          "options": [
+            {
+              "text": "anaerobic respiration only",
+              "correct": true
+            },
+            {
+              "text": "aerobic respiration only",
+              "correct": false
+            },
+            {
+              "text": "both aerobic and anaerobic respiration",
+              "correct": false
+            },
+            {
+              "text": "neither, because they carry oxygen",
+              "correct": false
+            }
+          ],
+          "explain": "Aerobic respiration is completed in mitochondria, so without them a cell respires anaerobically in its cytoplasm.",
+          "verify": {
+            "kind": "choice",
+            "truth": "anaerobic respiration only"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rate",
+      "heading": "Measuring the rate of respiration",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The rate of cell respiration is how fast it happens. You measure it as oxygen used or carbon dioxide released per unit time. To compare samples of different sizes, divide by the mass of the organisms too."
+        },
+        {
+          "type": "text",
+          "text": "Variables that affect it: temperature (the rate rises towards an optimum as the enzymes work faster, then falls as they are denatured); oxygen and substrate availability; and how active the organism is. Germinating seeds respire much faster than dry ones, and exercising muscle faster than resting muscle."
+        },
+        {
+          "type": "figure",
+          "id": "3-3-respirometer",
+          "alt": "A simple respirometer. A boiling tube closed with an airtight bung holds germinating seeds resting on a wire gauze platform, with soda lime below the gauze to absorb carbon dioxide. A narrow capillary tube runs from the bung and then sideways along a millimetre scale. A drop of coloured liquid sits in the capillary tube. An arrow shows the drop moving towards the boiling tube as the seeds use oxygen.",
+          "caption": "The gauze keeps the organisms off the soda lime, which is caustic."
+        },
+        {
+          "type": "text",
+          "text": "In a respirometer, soda lime or potassium hydroxide absorbs the carbon dioxide the organisms release. The only change left is the oxygen they take up, so the gas volume and pressure in the tube fall, and the drop moves towards the organisms. The distance it moves in a set time gives the rate."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{volume of oxygen used} = \\pi r^{2} \\times \\text{distance moved by the drop}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "Here $r$ is the internal radius of the capillary tube. Keep the tube in a water bath, because temperature changes the rate and also makes the gas expand or contract. Set up a control tube with glass beads of the same volume instead of organisms: any drop movement there is not caused by respiration. Handle animals such as woodlice gently and return them afterwards."
+        },
+        {
+          "type": "text",
+          "text": "Other methods: an oxygen or carbon dioxide sensor with a data logger in a sealed chamber, or for yeast, the volume of carbon dioxide collected in a gas syringe."
+        },
+        {
+          "type": "example",
+          "id": "ex-respirometer-rate",
+          "question": "A respirometer holds germinating pea seeds in a water bath at 25 °C. The capillary tube has an internal radius of 0.40 mm, and the drop moves 35 mm in 20 minutes. Calculate the rate of oxygen uptake in mm³ min⁻¹, to 2 significant figures.",
+          "steps": [
+            "Volume of oxygen used: $\\pi \\times 0.40^{2} \\times 35 = 17.59\\ldots\\text{ mm}^{3}$.",
+            "Rate: $\\dfrac{17.59\\ldots}{20} = 0.8796\\ldots$, so 0.88 to 2 significant figures.",
+            "Check: use the radius, not the diameter, and keep every length in mm."
+          ],
+          "answer": "$\\text{rate} \\approx 0.88\\text{ mm}^{3}\\text{ min}^{-1}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "pi*0.40**2*35/20",
+            "sf": 2,
+            "unit": "mm^3 min^-1"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-sensor-rate-per-gram",
+          "question": "A carbon dioxide sensor is sealed in a chamber with 12 g of woodlice. The carbon dioxide concentration rises from 450 ppm to 1170 ppm in 6 minutes. Calculate the rate of carbon dioxide release per gram of woodlice.",
+          "steps": [
+            "Rise in concentration: $1170 - 450 = 720$ ppm.",
+            "Per minute: $\\dfrac{720}{6} = 120$ ppm min⁻¹.",
+            "Per gram: $\\dfrac{120}{12} = 10$ ppm min⁻¹ g⁻¹."
+          ],
+          "answer": "$\\text{rate} = 10\\text{ ppm min}^{-1}\\text{ g}^{-1}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(1170-450)/6/12"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-drop-direction",
+          "prompt": "In a respirometer with soda lime, the organisms respire aerobically. Why does the drop move towards them?",
+          "hint": "What happens to the carbon dioxide they release?",
+          "options": [
+            {
+              "text": "Oxygen is taken up, and the carbon dioxide released is absorbed, so the gas volume falls.",
+              "correct": true
+            },
+            {
+              "text": "Carbon dioxide is released, so the gas volume rises.",
+              "correct": false
+            },
+            {
+              "text": "The volumes of oxygen used and carbon dioxide released are equal, so the gas volume falls.",
+              "correct": false
+            },
+            {
+              "text": "The soda lime releases oxygen, which the organisms absorb.",
+              "correct": false
+            }
+          ],
+          "explain": "Soda lime removes the carbon dioxide, so only the oxygen uptake changes the gas volume. Without soda lime, and with glucose as the substrate, equal volumes of oxygen used and carbon dioxide released would leave the drop almost still.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Oxygen is taken up, and the carbon dioxide released is absorbed, so the gas volume falls."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-temperature-rise",
+          "prompt": "A respirometer with germinating seeds is moved from a water bath at 15 °C to one at 25 °C. What happens to the rate of respiration, and why?",
+          "hint": "Respiration is a series of enzyme-catalysed reactions.",
+          "options": [
+            {
+              "text": "It increases, because the respiratory enzymes catalyse reactions faster.",
+              "correct": true
+            },
+            {
+              "text": "It decreases, because the enzymes are denatured.",
+              "correct": false
+            },
+            {
+              "text": "It stays the same, because the seeds have the same mass.",
+              "correct": false
+            }
+          ],
+          "explain": "Both temperatures are well below the point where plant enzymes denature, so warming speeds up respiration.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It increases, because the respiratory enzymes catalyse reactions faster."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-oxygen-rate",
+          "prompt": "An oxygen sensor in a sealed flask of germinating barley reads 20.6% oxygen at the start and 18.2% after 30 minutes. Calculate the mean rate of oxygen use in % min⁻¹, to 2 decimal places.",
+          "hint": "Rate = change ÷ time.",
+          "answer": {
+            "value": 0.08,
+            "tolerance": 0
+          },
+          "explain": "$(20.6 - 18.2) \\div 30 = 2.4 \\div 30 = 0.08$% min⁻¹.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(20.6-18.2)/30",
+            "dp": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "ATP (adenosine triphosphate) is a nucleotide: adenine, ribose and three phosphate groups. It is soluble, stable until an enzyme hydrolyses it, releases a useful amount of energy and is quickly remade.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "ATP supplies energy for active transport, synthesis of macromolecules (anabolism) and movement of whole cells and of cell components such as chromosomes.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Hydrolysis of ATP to ADP and phosphate releases energy; making ATP from ADP and phosphate requires energy, supplied mainly by cell respiration (and by light in chloroplasts).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Cell respiration releases energy from carbon compounds, mainly glucose and fatty acids, to make ATP. Gas exchange is the diffusion of gases across an exchange surface: a different process.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Aerobic respiration needs oxygen and (in eukaryotic cells) mitochondria, uses many substrates, releases carbon dioxide and water, and gives much ATP. Anaerobic respiration in humans needs neither, uses only carbohydrate (usually glucose), makes only lactate in the cytoplasm, and gives little ATP.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Rate of respiration = oxygen used or carbon dioxide released per unit time (often per gram). In a respirometer, carbon dioxide is absorbed and the drop measures oxygen uptake.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying energy is \"produced\" or \"made\" in respiration. Energy is released from carbon compounds, and some of it is transferred to ATP.",
+    "Saying ATP stores large amounts of energy. A cell keeps only a little ATP and remakes it continuously; each hydrolysis releases a small, usable amount.",
+    "Using \"respiration\" to mean breathing or gas exchange. Cell respiration is chemical reactions inside cells; gas exchange is diffusion across an exchange surface.",
+    "Writing that humans release carbon dioxide (or ethanol) in anaerobic respiration. The only waste product in humans is lactate.",
+    "Placing anaerobic respiration in the mitochondria. It happens only in the cytoplasm; in eukaryotic cells, mitochondria are needed only for aerobic respiration.",
+    "Saying plants respire only at night. All living cells respire all the time; plants photosynthesize only in light.",
+    "Using the diameter of the capillary tube in $\\pi r^{2}$. Halve the diameter to get the radius first."
+  ],
+  "examTips": [
+    "\"Distinguish\" aerobic and anaerobic respiration: make each point about both types (\"aerobic … whereas anaerobic …\"). A point about one type alone earns no mark.",
+    "\"State\" the full name of ATP: adenosine triphosphate, spelled out.",
+    "\"Explain\" a respirometer drop movement (Paper 1B) in two linked steps: the organisms take up oxygen, and the carbon dioxide is absorbed, so the gas volume and pressure fall.",
+    "When asked the purpose of a control, say what it shows, for example \"any movement is caused by respiration of the seeds\". \"For comparison\" alone earns no mark.",
+    "Give rates with units, such as mm³ min⁻¹, and to no more significant figures than the data."
+  ],
+  "readingMinutes": 22
+}

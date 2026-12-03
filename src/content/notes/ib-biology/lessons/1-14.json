@@ -1,0 +1,623 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "1.14",
+  "slug": "biodiversity-and-conservation",
+  "title": "Biodiversity and conservation",
+  "level": "SL",
+  "topic": 1,
+  "summary": "[[biodiversity|Biodiversity]] is life's variety at three levels: [[ecosystem|ecosystems]], [[species|species]] and genes. Human activity is now driving species to extinction, and destroying whole ecosystems, faster than new species arise. Repeated surveys give the evidence, and conservation needs several methods at once, with the EDGE programme picking out the most unusual species at risk.",
+  "goals": [
+    {
+      "text": "Describe biodiversity at the level of ecosystems, species and genes.",
+      "bullets": [
+        "A4.2.1"
+      ]
+    },
+    {
+      "text": "Compare the number of species alive today with past levels, and explain why estimates of species numbers differ.",
+      "bullets": [
+        "A4.2.2"
+      ]
+    },
+    {
+      "text": "Use case studies to outline how humans have caused species extinctions and the loss of whole ecosystems.",
+      "bullets": [
+        "A4.2.3",
+        "A4.2.4"
+      ]
+    },
+    {
+      "text": "Outline the evidence for a biodiversity crisis, why surveys must be repeated, and the main human causes of the crisis.",
+      "bullets": [
+        "A4.2.5",
+        "A4.2.6"
+      ]
+    },
+    {
+      "text": "Explain why conservation needs in situ, ex situ and restoration methods together, and why the EDGE programme prioritizes certain species.",
+      "bullets": [
+        "A4.2.7",
+        "A4.2.8"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.8"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "biodiversity crisis",
+    "sixth mass extinction",
+    "species richness and evenness",
+    "in situ and ex situ conservation",
+    "rewilding",
+    "EDGE of Existence"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-species",
+      "prompt": "Two populations of mice look different but can interbreed and produce fertile offspring. Under the biological species concept, what are they?",
+      "hint": "What matters is breeding, not appearance.",
+      "options": [
+        {
+          "text": "one species",
+          "correct": true
+        },
+        {
+          "text": "two species",
+          "correct": false
+        },
+        {
+          "text": "two genera",
+          "correct": false
+        }
+      ],
+      "explain": "Organisms that can interbreed to produce fertile offspring belong to one species, however different they look. Revise it in {{lesson:1.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "one species"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "levels",
+      "heading": "What biodiversity is, and how much there is",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "biodiversity",
+          "statement": "The variety of living things on Earth, counted at three levels: the variety of ecosystems, of species, and of genes within each species.",
+          "plain": "How many different kinds of places, kinds of life, and versions of each kind there are."
+        },
+        {
+          "type": "definition",
+          "term": "ecosystem",
+          "statement": "A community of interacting organisms together with the non-living (abiotic) environment around them.",
+          "plain": "The living things in a place plus the soil, water, air and climate they depend on."
+        },
+        {
+          "type": "text",
+          "text": "1. Ecosystem diversity: the range of different [[ecosystem|ecosystems]] in an area, such as coral reef, mangrove, rainforest and grassland."
+        },
+        {
+          "type": "text",
+          "text": "2. Species diversity: the range of different [[species|species]] in an area, and how evenly their numbers are shared out."
+        },
+        {
+          "type": "text",
+          "text": "3. Genetic diversity: the range of different alleles within a species. A species with many alleles is more likely to have some individuals that survive a new disease or a change in climate."
+        },
+        {
+          "type": "text",
+          "text": "Taxonomists have named and described roughly 2 million species. Estimates of the true total run to around 8 million or far more, because most insects, fungi, deep-sea animals and microorganisms are still undiscovered."
+        },
+        {
+          "type": "text",
+          "text": "The fossil record shows mass extinctions, but each was followed by recovery, and diversity has risen overall. Fossil evidence suggests that more species are alive now than at any earlier point in Earth's history."
+        },
+        {
+          "type": "text",
+          "text": "Counts also depend on how people classify. Classification is pattern recognition, and two experts can group the same specimens differently. \"Splitters\" treat small differences as enough to make separate species; \"lumpers\" group those forms into fewer, more variable species. The same group of organisms can therefore be listed as different numbers of species."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-species-count",
+          "question": "Explain why the number of species on Earth is not known accurately. [3]",
+          "steps": [
+            "Say that many species are still undiscovered, and which kinds.",
+            "Add that the known total depends on how specimens are classified.",
+            "Give the lumpers and splitters contrast as the reason."
+          ],
+          "answer": "Many species have not yet been discovered, especially small organisms such as insects, fungi and microorganisms, and those in habitats that are hard to reach, such as the deep sea. The number of species also depends on how organisms are classified, because the same observations can be grouped in different ways. Splitters recognize more species than lumpers do for the same group of organisms.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "many species undiscovered; count depends on classification; splitters recognize more species than lumpers",
+            "requires": [
+              [
+                "not yet been discovered",
+                "undiscovered"
+              ],
+              [
+                "classified",
+                "classification"
+              ],
+              "splitters",
+              "lumpers"
+            ],
+            "forbids": [
+              "all species have been discovered",
+              "fewer species than in the past"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-genetic-diversity",
+          "prompt": "A conservation project protects one large meadow. Botanists find that its cowslip plants differ widely in flower colour, flowering time and drought tolerance. Which level of biodiversity does this variation show?",
+          "hint": "The plants are all one species.",
+          "options": [
+            {
+              "text": "genetic diversity",
+              "correct": true
+            },
+            {
+              "text": "species diversity",
+              "correct": false
+            },
+            {
+              "text": "ecosystem diversity",
+              "correct": false
+            }
+          ],
+          "explain": "All the plants are cowslips, so the variation is within one species: genetic diversity. Species diversity compares different species, and ecosystem diversity compares different ecosystems.",
+          "verify": {
+            "kind": "choice",
+            "truth": "genetic diversity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "losses",
+      "heading": "Extinctions and lost ecosystems",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Earth has had five mass extinctions, caused by natural events such as asteroid impacts and huge volcanic eruptions. Many biologists say a sixth is now under way, and this one is anthropogenic: caused by humans. You only need to study the human causes."
+        },
+        {
+          "type": "text",
+          "text": "North Island giant moa (Dinornis novaezealandiae): a huge flightless bird of New Zealand, a land megafauna species. People first settled New Zealand around 700 years ago, and within about two centuries every moa species was gone. Moa had never met a mammal predator, so they did not flee. Settlers hunted adults and took eggs, and burnt forest. Moa bred slowly, laying few eggs, so losses could not be replaced."
+        },
+        {
+          "type": "text",
+          "text": "Caribbean monk seal (Neomonachus tropicalis): a marine mammal of the Caribbean Sea and Gulf of Mexico. From the late 1400s, Europeans killed huge numbers on the beaches where the seals rested, mainly for oil from their blubber. Overfishing later reduced their food supply. The last confirmed sighting was in 1952, and the species was declared extinct in 2008."
+        },
+        {
+          "type": "text",
+          "text": "A third extinction you study yourself should be from your own region. One example from North America is the passenger pigeon (Ectopistes migratorius). Billions lived in the 1800s, but commercial hunting of their crowded nesting colonies, and the felling of the forests they fed and nested in, wiped them out. The last one died in a zoo in 1914."
+        },
+        {
+          "type": "text",
+          "text": "Whole ecosystems are lost when their habitat is destroyed or changed so much that the community cannot survive. Again, study only causes that come directly or indirectly from humans."
+        },
+        {
+          "type": "text",
+          "text": "Mixed dipterocarp forest, Southeast Asia: lowland rainforest in Borneo, Sumatra and the Malay Peninsula, dominated by tall dipterocarp trees and among the richest forests on Earth. Much of it has been logged for valuable timber, then cleared for oil palm and pulpwood plantations. Logged forest dries out and burns more easily in droughts. Animals such as orangutans lose their habitat."
+        },
+        {
+          "type": "text",
+          "text": "A second lost ecosystem should, if possible, be local to you. One example is the Aral Sea in Central Asia, once among the world's largest lakes. From the 1960s its feeder rivers were diverted to irrigate cotton. The lake shrank to a fraction of its size, became far saltier, and lost its native fish and its fishing industry. This loss is indirectly anthropogenic."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-monk-seal",
+          "question": "Explain how human activity led to the extinction of the Caribbean monk seal. [3]",
+          "steps": [
+            "Name the main cause and why people did it.",
+            "Say why the seals were easy to kill.",
+            "Add the second, indirect cause."
+          ],
+          "answer": "Caribbean monk seals were overhunted from the late 1400s onwards, mainly for oil from their blubber. They rested in groups on beaches, so hunters could easily kill large numbers. Overfishing also reduced their food supply, so populations could not recover and the species became extinct.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "overhunted for blubber oil; easy to kill on beaches; overfishing reduced food",
+            "requires": [
+              [
+                "overhunted",
+                "overhunting",
+                "hunted"
+              ],
+              [
+                "oil",
+                "blubber"
+              ],
+              "beaches",
+              "overfishing"
+            ],
+            "forbids": [
+              "climate change",
+              "asteroid"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-anthropogenic-loss",
+          "prompt": "Which loss of a wetland ecosystem is anthropogenic?",
+          "hint": "Anthropogenic means caused, directly or indirectly, by humans.",
+          "options": [
+            {
+              "text": "draining a marsh to create farmland",
+              "correct": true
+            },
+            {
+              "text": "a volcanic eruption burying a marsh in ash",
+              "correct": false
+            },
+            {
+              "text": "a river naturally changing course away from a marsh",
+              "correct": false
+            }
+          ],
+          "explain": "Drainage for farming is a human action. A volcanic eruption and a river changing course on its own are natural events.",
+          "verify": {
+            "kind": "choice",
+            "truth": "draining a marsh to create farmland"
+          }
+        }
+      ]
+    },
+    {
+      "id": "crisis",
+      "heading": "The biodiversity crisis: evidence and causes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Is biodiversity really falling fast? The evidence comes from repeated, reliable surveys across many habitats. IPBES, an intergovernmental panel of scientists that reviews biodiversity research, brings such studies together. Its 2019 global assessment estimated that about a million animal and plant species are threatened with extinction."
+        },
+        {
+          "type": "definition",
+          "term": "species richness",
+          "statement": "The number of different species in an area. Evenness is how similar the population sizes of those species are.",
+          "plain": "Richness counts the kinds; evenness says whether they are shared out fairly or one kind dominates."
+        },
+        {
+          "type": "text",
+          "text": "A survey records [[species-richness|species richness]] and the numbers of each species, which give evenness. Two woods with the same 5 tree species are not equally diverse if one is 96% beech: the more even wood has higher biodiversity."
+        },
+        {
+          "type": "text",
+          "text": "One survey is a snapshot. To show change, the same sites must be surveyed again over years, with the same methods and effort, so that a fall in richness or evenness is real and not caused by a change in how it was measured."
+        },
+        {
+          "type": "text",
+          "text": "Surveys are done by expert scientists and by citizen scientists, members of the public who record wildlife. Citizens can cover far more places and years than scientists alone, cheaply. But they may misidentify species, record unevenly (more in gardens and parks, fewer in remote areas) and vary their effort. Training, photo checks and expert review reduce these problems."
+        },
+        {
+          "type": "text",
+          "text": "Evidence becomes verifiable when it is published in a peer-reviewed source that sets out the methods, so others can check and repeat them."
+        },
+        {
+          "type": "example",
+          "id": "ex-percent-change-moths",
+          "question": "A light-trap survey caught 538 moths of 47 species at one site in 2005. The same trap, used the same way at the same site in 2023, caught 331 moths. Calculate the percentage change in the number of moths caught, to 3 significant figures.",
+          "steps": [
+            "Change $= 331 - 538 = -207$ moths.",
+            "Divide by the original value and multiply by 100: $\\frac{-207}{538} \\times 100 = -38.475...$",
+            "Round to 3 significant figures: $-38.5\\%$, a decrease.",
+            "The method was kept the same, so the fall is not just a change in sampling."
+          ],
+          "answer": "$\\approx -38.5\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(331 - 538)/538*100",
+            "sf": 3,
+            "unit": "%",
+            "signed": true
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-repeat-surveys",
+          "question": "Explain why repeated surveys are needed to provide evidence of a biodiversity crisis. [3]",
+          "steps": [
+            "Say what one survey can and cannot show.",
+            "Say what repeating it shows, naming richness and evenness.",
+            "Add the condition that makes the comparison fair."
+          ],
+          "answer": "A single survey only shows biodiversity at one point in time. Repeating the survey at the same sites over many years shows whether species richness and evenness are falling. The surveys must use the same methods and effort, so that any change is real and not due to a difference in sampling.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "one survey shows one time; repeats show change in richness and evenness; same methods so change is real",
+            "requires": [
+              "one point in time",
+              "species richness",
+              "evenness",
+              "same methods"
+            ],
+            "forbids": [
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "The overarching cause is human population growth: more people need more land, food, water, wood and energy. The specific causes are:"
+        },
+        {
+          "type": "text",
+          "text": "1. Hunting and other over-exploitation, such as overfishing: harvesting faster than populations can replace themselves."
+        },
+        {
+          "type": "text",
+          "text": "2. Urbanization, and 3. deforestation and land clearance for agriculture: both destroy and split up natural habitat."
+        },
+        {
+          "type": "text",
+          "text": "4. Pollution, such as pesticides, fertilizer run-off and plastics."
+        },
+        {
+          "type": "text",
+          "text": "5. Pests, diseases and [[invasive-species|invasive alien species]] carried to new places by global trade and travel. The chytrid fungus, moved around the world with traded frogs, has wiped out many amphibian species."
+        },
+        {
+          "type": "check",
+          "id": "check-evenness",
+          "prompt": "Two ponds each hold the same 4 species of water snail. Pond X has 25 of each species. In pond Y, one species makes up 94 of 100 snails. Which statement is correct?",
+          "hint": "Richness counts species; evenness compares their numbers.",
+          "options": [
+            {
+              "text": "the ponds have equal richness but pond X is more even",
+              "correct": true
+            },
+            {
+              "text": "pond X has higher species richness",
+              "correct": false
+            },
+            {
+              "text": "the ponds have equal biodiversity",
+              "correct": false
+            },
+            {
+              "text": "pond Y is more even because one species dominates",
+              "correct": false
+            }
+          ],
+          "explain": "Both ponds have 4 species, so richness is equal. Pond X's numbers are shared evenly, while pond Y is dominated by one species, so pond X is more even and more diverse.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the ponds have equal richness but pond X is more even"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-citizen-science",
+          "prompt": "A national butterfly count relies on thousands of volunteers. Which is a methodological concern specific to data recorded by volunteers?",
+          "hint": "Think about who is doing the identifying, and where.",
+          "options": [
+            {
+              "text": "some species may be misidentified",
+              "correct": true
+            },
+            {
+              "text": "the data cover too many sites",
+              "correct": false
+            },
+            {
+              "text": "the counts are too cheap to be valid",
+              "correct": false
+            }
+          ],
+          "explain": "Volunteers vary in skill, so misidentification is a real concern, along with uneven effort and coverage. Many sites and low cost are benefits of citizen science, not problems.",
+          "verify": {
+            "kind": "choice",
+            "truth": "some species may be misidentified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "conservation",
+      "heading": "Conserving biodiversity",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "No one method can save every species: each has different needs, and each method has limits. Conservation uses several approaches together."
+        },
+        {
+          "type": "definition",
+          "term": "in situ conservation",
+          "statement": "Conserving a species in its natural habitat. Ex situ conservation keeps it outside that habitat, for example in a zoo, botanic garden or seed bank.",
+          "plain": "In situ: protect it where it lives. Ex situ: look after it somewhere else."
+        },
+        {
+          "type": "text",
+          "text": "1. [[in-situ-conservation|In situ conservation]] protects the whole ecosystem, so the species keeps its natural behaviour and interactions. Nature reserves need active management: stopping poaching, controlling invasive species, managing grazing or fire, and linking reserves with corridors so populations are not isolated."
+        },
+        {
+          "type": "definition",
+          "term": "rewilding",
+          "statement": "Restoring natural processes to an area, for example by reintroducing apex predators and keystone species, reconnecting habitats and reducing human management.",
+          "plain": "Put back what is missing, then let nature run itself."
+        },
+        {
+          "type": "text",
+          "text": "2. [[rewilding|Rewilding]] and reclamation repair degraded ecosystems. When wolves were brought back to Yellowstone National Park, USA, in 1995, they changed where elk grazed, and riverside willows and aspens began to recover in places. Reclamation can mean re-flooding drained peat bogs, replanting native mangroves or removing invasive plants. Planting trees alone is not rewilding."
+        },
+        {
+          "type": "text",
+          "text": "3. Ex situ conservation is a back-up when the wild population is too small or the habitat is lost. Zoos run captive breeding programmes and release animals back into the wild. Botanic gardens grow rare plants."
+        },
+        {
+          "type": "text",
+          "text": "4. Seed and tissue banks store germ plasm: seeds dried and kept cold, and frozen sperm, eggs, embryos or tissue. These keep genetic diversity for decades or longer in a small space, but the stored material cannot adapt to changes in the wild."
+        },
+        {
+          "type": "check",
+          "id": "check-in-situ",
+          "prompt": "A rare orchid grows only on one limestone hillside. Which action is in situ conservation?",
+          "hint": "In situ means in its natural habitat.",
+          "options": [
+            {
+              "text": "fencing the hillside to keep out grazing goats",
+              "correct": true
+            },
+            {
+              "text": "storing its seeds in a seed bank",
+              "correct": false
+            },
+            {
+              "text": "growing it in a botanic garden glasshouse",
+              "correct": false
+            }
+          ],
+          "explain": "Fencing protects the orchid where it grows naturally. Seed banks and botanic gardens keep it away from its habitat, so they are ex situ.",
+          "verify": {
+            "kind": "choice",
+            "truth": "fencing the hillside to keep out grazing goats"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Money and time are limited, so conservationists must choose. The EDGE of Existence programme ranks species on two scores:"
+        },
+        {
+          "type": "text",
+          "text": "1. Evolutionarily Distinct (ED): how much unique evolutionary history a species carries. A species on a long branch of the [[cladogram|cladogram]], with few or no close relatives, scores high."
+        },
+        {
+          "type": "text",
+          "text": "2. Globally Endangered (GE): how close it is to extinction, from its threat category on the IUCN Red List."
+        },
+        {
+          "type": "text",
+          "text": "Species high on both get priority. Losing one of them loses a long branch of evolutionary history and genes found nowhere else, and such species often get little attention. Attenborough's long-beaked echidna (Zaglossus attenboroughi) is one: an egg-laying mammal from a group with only five living species, found in one mountain range in New Guinea and critically endangered."
+        },
+        {
+          "type": "text",
+          "text": "Which species to save is not only a scientific question: it has ethical, economic, political, social and cultural sides, so priorities need open debate."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-edge-priority",
+          "question": "Two species are equally endangered. One is a rodent with dozens of close relatives in its genus; the other is a frog that is the only living member of its family. Suggest why the EDGE programme would give the frog higher priority. [3]",
+          "steps": [
+            "Name the score that differs between the two species.",
+            "Link few relatives to unique evolutionary history.",
+            "Say what extinction of the frog would lose."
+          ],
+          "answer": "Both species have the same globally endangered score, so the difference is in evolutionary distinctiveness. The frog has no close relatives, so it carries a large amount of unique evolutionary history. If it became extinct, a whole lineage and its unique genes would be lost, whereas the rodent's relatives would keep much of its genetic history.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "same GE; frog more evolutionarily distinct with no close relatives; extinction loses whole lineage and unique genes",
+            "requires": [
+              "evolutionary distinctiveness",
+              "no close relatives",
+              "unique evolutionary history",
+              [
+                "whole lineage",
+                "unique genes"
+              ]
+            ],
+            "forbids": [
+              "more endangered",
+              "keystone"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-edge",
+          "prompt": "Which species would score highest for EDGE priority?",
+          "hint": "It needs both scores to be high.",
+          "options": [
+            {
+              "text": "a critically endangered lizard with no close living relatives",
+              "correct": true
+            },
+            {
+              "text": "a common lizard with no close living relatives",
+              "correct": false
+            },
+            {
+              "text": "a critically endangered lizard with many close relatives",
+              "correct": false
+            },
+            {
+              "text": "a common lizard with many close relatives",
+              "correct": false
+            }
+          ],
+          "explain": "EDGE priority needs both high evolutionary distinctiveness (few or no close relatives) and a high risk of extinction. Only the first lizard has both.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a critically endangered lizard with no close living relatives"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Biodiversity has three levels: ecosystem diversity, species diversity and genetic diversity (variety of alleles within a species).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "About 2 million species are described and many more are undiscovered. Fossil evidence suggests more species are alive now than ever before. Species counts depend on classification: splitters recognize more species than lumpers.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "The sixth mass extinction is anthropogenic. Case studies: North Island giant moa (overhunting, forest burning, slow breeding), Caribbean monk seal (hunted for blubber oil, overfishing), plus a local example. Lost ecosystems: mixed dipterocarp forest in Southeast Asia (logging, oil palm, fire), plus a local example.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Evidence for the crisis comes from repeated, reliable, peer-reviewed surveys of species richness and evenness, by scientists and citizen scientists. Causes: human population growth overall; over-exploitation, urbanization, deforestation and land clearance for farming, pollution, and pests, diseases and invasive species spread by global transport.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Conservation needs several approaches: in situ protection and managed reserves, rewilding and reclamation, and ex situ zoos, botanic gardens and seed or tissue banks. EDGE prioritizes species that are both evolutionarily distinct and globally endangered.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Counting only species when describing biodiversity. Ecosystem and genetic diversity count too.",
+    "Saying there were more species in the past. Fossil evidence suggests more species are alive now than ever before.",
+    "Treating species richness as the whole of biodiversity. Two areas with the same number of species can differ in evenness.",
+    "Calling seed banks or zoos in situ conservation. They keep the species outside its habitat, so they are ex situ.",
+    "Describing rewilding as planting trees. Rewilding restores natural processes, for example by reintroducing keystone species or apex predators.",
+    "Saying EDGE picks the most endangered species. It needs high evolutionary distinctiveness as well as a high risk of extinction."
+  ],
+  "examTips": [
+    "\"Outline\" causes of the biodiversity crisis: give each cause with a brief effect on habitat or populations, as each linked point usually earns a mark.",
+    "\"Explain\" an extinction: name the human cause, then say why the species could not recover (slow breeding, easy to kill, food lost).",
+    "In Paper 1B or Paper 2 Section A survey data, comment on richness and evenness separately, and quote the change with numbers and units.",
+    "\"Describe\" the EDGE programme: mention both parts, evolutionary distinctiveness (few close relatives) and global endangerment."
+  ],
+  "readingMinutes": 24
+}

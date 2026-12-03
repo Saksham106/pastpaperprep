@@ -1,0 +1,727 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "4.4",
+  "slug": "gene-expression-from-promoter-to-protein",
+  "title": "Gene expression from promoter to protein",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "Gene expression runs one way: [[rna|RNA]] is built, and [[mrna|mRNA]] is read, 5′ to 3′. In [[eukaryote|eukaryotes]], [[transcription-factor|transcription factors]] at the [[promoter|promoter]] start [[transcription|transcription]], the mRNA is capped, tailed and spliced before it leaves the nucleus, and many [[polypeptide|polypeptides]] are modified before they work. Proteasomes break unwanted proteins down so their amino acids are reused.",
+  "goals": [
+    {
+      "text": "Explain what 5′ to 3′ means in transcription and in [[translation|translation]].",
+      "bullets": [
+        "D1.2.12"
+      ]
+    },
+    {
+      "text": "Outline how transcription factors and RNA polymerase bind at the promoter to start transcription.",
+      "bullets": [
+        "D1.2.13"
+      ]
+    },
+    {
+      "text": "Give examples of DNA that does not code for polypeptides, and describe how pre-mRNA becomes mature mRNA, including alternative splicing.",
+      "bullets": [
+        "D1.2.14",
+        "D1.2.15",
+        "D1.2.16"
+      ]
+    },
+    {
+      "text": "Describe how translation is initiated, and the roles of the A, P and E sites during elongation.",
+      "bullets": [
+        "D1.2.17"
+      ]
+    },
+    {
+      "text": "Outline the two-stage change from pre-proinsulin to insulin, and explain why proteasomes constantly recycle proteins.",
+      "bullets": [
+        "D1.2.18",
+        "D1.2.19"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2",
+    "1.5",
+    "1.6",
+    "2.3",
+    "2.4",
+    "2.8",
+    "4.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "5' cap and poly-A tail",
+    "introns and exons splicing",
+    "alternative splicing",
+    "A P E sites of the ribosome",
+    "pre-proinsulin to insulin",
+    "proteasome protein recycling"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-uracil",
+      "prompt": "During transcription, which base in the new RNA pairs with adenine in the DNA template strand?",
+      "hint": "One base found in DNA is never found in RNA.",
+      "options": [
+        {
+          "text": "uracil",
+          "correct": true
+        },
+        {
+          "text": "thymine",
+          "correct": false
+        },
+        {
+          "text": "guanine",
+          "correct": false
+        },
+        {
+          "text": "cytosine",
+          "correct": false
+        }
+      ],
+      "explain": "RNA has uracil in place of thymine, so uracil pairs with adenine. Revise it in {{lesson:4.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "uracil"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-antiparallel",
+      "prompt": "The two strands of a DNA molecule are [[antiparallel|antiparallel]]. What does this mean?",
+      "hint": "Each strand has two different ends.",
+      "options": [
+        {
+          "text": "they run in opposite directions",
+          "correct": true
+        },
+        {
+          "text": "they run in the same direction",
+          "correct": false
+        },
+        {
+          "text": "they have the same base sequence",
+          "correct": false
+        },
+        {
+          "text": "their bases are joined by covalent bonds",
+          "correct": false
+        }
+      ],
+      "explain": "One strand runs 5′ to 3′ and its partner runs 3′ to 5′ alongside it. Revise it in {{lesson:1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "they run in opposite directions"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "transcription",
+      "heading": "Starting transcription, and its direction",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Each strand of a nucleic acid has two different ends. The 5′ end (say \"five prime\") has a phosphate group on carbon 5′ of the last sugar; the 3′ end has an –OH group on carbon 3′."
+        },
+        {
+          "type": "text",
+          "text": "A strand can only grow at its 3′ end. In transcription, RNA polymerase links each new nucleotide to the 3′ carbon of the last one, so RNA is made 5′ to 3′. The template is antiparallel to the RNA, so the template is read from its 3′ end towards its 5′ end."
+        },
+        {
+          "type": "result",
+          "statement": "Transcription is 5′ to 3′: the RNA grows at its 3′ end, so the template strand is read 3′ to 5′. Translation is 5′ to 3′: a [[ribosome|ribosome]] reads mRNA from its 5′ end towards its 3′ end.",
+          "why": "Nucleotides are added only at the 3′ end of a strand, and paired strands are antiparallel."
+        },
+        {
+          "type": "definition",
+          "term": "promoter",
+          "statement": "A non-coding DNA sequence just before the start of a gene, where transcription factors and RNA polymerase bind so that transcription can begin.",
+          "plain": "The gene's \"start here\" signal."
+        },
+        {
+          "type": "definition",
+          "term": "transcription factor",
+          "statement": "A protein that binds to a specific DNA base sequence, such as a promoter, and so controls whether a gene is transcribed.",
+          "plain": "A protein switch that lets RNA polymerase start on a gene."
+        },
+        {
+          "type": "text",
+          "text": "In eukaryotes, transcription factors bind to the promoter first. RNA polymerase then binds there with them, separates the two DNA strands at the start of the gene and begins making RNA. You don't need to name any transcription factor."
+        },
+        {
+          "type": "figure",
+          "id": "4-4-promoter",
+          "alt": "A length of double-stranded DNA drawn as two horizontal lines. The top strand runs 5 prime to 3 prime from left to right; the bottom, template strand runs 3 prime to 5 prime. A shaded region on the left is labelled promoter, not transcribed. Two small ovals labelled transcription factors sit on the promoter. Just to the right, a large oval labelled RNA polymerase surrounds both strands where they have separated, at the start of the region labelled gene, transcribed. A short RNA strand leaves the polymerase: its 5 prime end trails out to the left and its 3 prime end, where it grows, is inside the polymerase. An arrow pointing right is labelled direction of transcription.",
+          "caption": "Transcription factors bind to the promoter, then RNA polymerase binds and moves into the gene."
+        },
+        {
+          "type": "text",
+          "text": "Different cell types make different transcription factors, so the transcription factors present help decide which genes are transcribed: one way genes are switched on and off."
+        },
+        {
+          "type": "example",
+          "id": "ex-mrna-ends",
+          "question": "A DNA template strand reads 3′-TAC CGA TTG ACT-5′. Deduce the mRNA transcribed from it, labelling its ends, and state which end of the template RNA polymerase started from.",
+          "steps": [
+            "Pair each base: A with U (RNA has no thymine), T with A, C with G, G with C.",
+            "The mRNA is antiparallel to the template, and RNA grows 5′ to 3′, so the first base made pairs with the template's 3′ end."
+          ],
+          "answer": "The mRNA is 5′-AUG GCU AAC UGA-3′. RNA polymerase started at the 3′ end of the template, making the 5′ end of the mRNA first.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "pair bases with U for A; mRNA 5'-AUG GCU AAC UGA-3'; polymerase starts at the template's 3' end",
+            "requires": [
+              "AUG GCU AAC UGA",
+              "3′ end of the template",
+              "5′ end of the mRNA first"
+            ],
+            "forbids": [
+              "UAC CGA",
+              "AUG GCT",
+              "5′ end of the template"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-start-transcription",
+          "question": "Outline how the transcription of a eukaryotic gene begins and continues. [4]",
+          "steps": [
+            "What binds at the promoter, and in what order?",
+            "How is the RNA built, and in which direction?"
+          ],
+          "answer": "Transcription factors bind to the promoter, a non-coding sequence at the start of the gene. RNA polymerase binds to the promoter with the transcription factors. RNA polymerase unwinds the DNA and separates the two strands. Free RNA nucleotides pair with the template strand by complementary base pairing, such as uracil with adenine. RNA polymerase links the nucleotides in the 5′ to 3′ direction, moving along the template strand.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "transcription factors bind the promoter; RNA polymerase binds; strands separated; complementary base pairing; nucleotides linked 5' to 3'",
+            "requires": [
+              "transcription factors",
+              "promoter",
+              "RNA polymerase",
+              [
+                "unwinds",
+                "separates"
+              ],
+              "complementary base pairing",
+              "5′ to 3′"
+            ],
+            "forbids": [
+              "DNA polymerase",
+              "the promoter is transcribed",
+              "3′ to 5′ direction"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rna-growth",
+          "prompt": "During transcription, where are new nucleotides added to the growing RNA strand?",
+          "hint": "RNA is made in the 5′ to 3′ direction.",
+          "options": [
+            {
+              "text": "at its 3′ end",
+              "correct": true
+            },
+            {
+              "text": "at its 5′ end",
+              "correct": false
+            },
+            {
+              "text": "at either end",
+              "correct": false
+            }
+          ],
+          "explain": "Each new nucleotide is linked to the 3′ carbon of the last one, so the strand grows at its 3′ end.",
+          "verify": {
+            "kind": "choice",
+            "truth": "at its 3′ end"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tf-binding",
+          "prompt": "When a gene is switched on, what do transcription factors bind to?",
+          "hint": "This happens before any RNA exists.",
+          "options": [
+            {
+              "text": "the promoter of the gene",
+              "correct": true
+            },
+            {
+              "text": "the start codon of the mRNA",
+              "correct": false
+            },
+            {
+              "text": "the small subunit of the ribosome",
+              "correct": false
+            }
+          ],
+          "explain": "Transcription factors bind to the promoter in the DNA. Start [[codon|codons]] and ribosomes belong to translation, which comes later.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the promoter of the gene"
+          }
+        }
+      ]
+    },
+    {
+      "id": "processing",
+      "heading": "Non-coding DNA and mature mRNA",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Only a small part of the DNA in a human cell codes for polypeptides. Four kinds of non-coding DNA in eukaryotes to know:"
+        },
+        {
+          "type": "text",
+          "text": "Regulators of gene expression: promoters and other sequences that transcription factors bind to. They control when, and how much, a gene is transcribed."
+        },
+        {
+          "type": "text",
+          "text": "[[intron|Introns]]: sequences inside a gene that are transcribed but removed from the RNA before translation."
+        },
+        {
+          "type": "text",
+          "text": "Telomeres: short sequences repeated many times at the ends of each chromosome. A little DNA is lost from the ends at each replication, so the telomeres shorten instead of the genes."
+        },
+        {
+          "type": "text",
+          "text": "Genes for [[trna|tRNA]] and rRNA: they are transcribed, but the RNA itself is the final product. tRNA carries amino acids, and rRNA forms part of every ribosome; neither is translated."
+        },
+        {
+          "type": "definition",
+          "term": "intron",
+          "statement": "A non-coding sequence within a eukaryotic gene that is transcribed and then removed from the pre-mRNA. The sequences that remain and are joined together are exons.",
+          "plain": "The interruptions in a gene: copied, then cut out."
+        },
+        {
+          "type": "text",
+          "text": "In eukaryotes, the first RNA copy of a gene, the pre-mRNA, is changed in the nucleus before it leaves. This [[post-transcriptional-modification|post-transcriptional modification]] has three parts. Splicing: the introns are cut out and the exons are joined. A 5′ cap, a modified guanine nucleotide, is added to the 5′ end. A poly-A tail, a chain of many adenine nucleotides, is added to the 3′ end."
+        },
+        {
+          "type": "text",
+          "text": "The cap and tail protect the mRNA from enzymes that break RNA down, so it is stable for long enough to be translated many times. The finished, mature mRNA leaves through a nuclear pore. [[prokaryote|Prokaryotes]] have no nucleus, so ribosomes can start translating mRNA while it is still being made; their genes usually have no introns."
+        },
+        {
+          "type": "figure",
+          "id": "4-4-splicing",
+          "alt": "Three rows. Top row, labelled pre-mRNA in the nucleus: from the 5 prime end, exon 1, intron, exon 2, intron, exon 3, intron, exon 4, then the 3 prime end. An arrow down is labelled introns removed, exons spliced, cap and tail added. Middle row, labelled mature mRNA: a circle labelled 5 prime cap, then exons 1, 2, 3 and 4 joined end to end, then a run of A letters labelled 3 prime poly-A tail. Bottom row, labelled alternative splicing, another mature mRNA from the same gene: cap, exons 1, 2 and 4, then the poly-A tail, with a note that exon 3 is left out, giving a different polypeptide.",
+          "caption": "Splicing keeps the exons in their original order; alternative splicing leaves some out."
+        },
+        {
+          "type": "text",
+          "text": "Splicing doesn't always keep every exon. In alternative splicing, different combinations of exons are joined, so one gene gives several mature mRNAs, each coding for a different polypeptide. This is one reason humans make many more different polypeptides than they have genes."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-processing",
+          "question": "Outline how pre-mRNA becomes mature mRNA in a eukaryotic cell. [3]",
+          "steps": [
+            "Give the three changes, which end each affects, and why."
+          ],
+          "answer": "Introns are removed from the pre-mRNA in the nucleus. The exons are spliced together to form a continuous coding sequence. A 5′ cap is added to the 5′ end and a poly-A tail to the 3′ end. The cap and tail stabilize the mRNA by protecting it from breakdown.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "introns removed; exons spliced; 5' cap and 3' poly-A tail added; these stabilize the mRNA",
+            "requires": [
+              "introns are removed",
+              [
+                "exons are spliced",
+                "exons are joined"
+              ],
+              "5′ cap",
+              "poly-A tail",
+              [
+                "stabilize",
+                "protecting it from breakdown"
+              ]
+            ],
+            "forbids": [
+              "exons are removed",
+              "introns are joined",
+              "cap is added to the 3′ end"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-transcribed-not-translated",
+          "prompt": "Which of these DNA sequences is transcribed but never translated?",
+          "hint": "Some RNA does its job as RNA.",
+          "options": [
+            {
+              "text": "a gene for rRNA",
+              "correct": true
+            },
+            {
+              "text": "a promoter",
+              "correct": false
+            },
+            {
+              "text": "an exon of a gene for a membrane protein",
+              "correct": false
+            }
+          ],
+          "explain": "rRNA genes are transcribed, and the rRNA becomes part of ribosomes without being translated. A promoter is not transcribed; an exon of a protein gene ends up in mRNA that is translated.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a gene for rRNA"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-alt-splicing",
+          "prompt": "One gene in a eukaryotic cell gives rise to three different polypeptides. What is the best explanation?",
+          "hint": "What happens to the pre-mRNA in the nucleus?",
+          "options": [
+            {
+              "text": "its exons are joined in different combinations",
+              "correct": true
+            },
+            {
+              "text": "its introns are translated in some cells",
+              "correct": false
+            },
+            {
+              "text": "its mRNA is read in both directions",
+              "correct": false
+            }
+          ],
+          "explain": "Alternative splicing joins different combinations of exons, giving several mature mRNAs from one gene. Introns are removed, and mRNA is read only 5′ to 3′.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its exons are joined in different combinations"
+          }
+        }
+      ]
+    },
+    {
+      "id": "translation",
+      "heading": "Starting translation: the A, P and E sites",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Translation in eukaryotes starts in a fixed order. 1. The small subunit of the ribosome attaches to the 5′ end of the mRNA, at the cap. 2. It moves along the mRNA towards the 3′ end until it reaches the start codon, AUG. 3. The initiator tRNA, carrying methionine, pairs its [[anticodon|anticodon]] with the start codon. 4. The large subunit attaches, completing the ribosome, with the initiator tRNA in its P site. 5. A second tRNA, for the next codon, binds at the A site."
+        },
+        {
+          "type": "text",
+          "text": "The ribosome has three binding sites for tRNA: from the 5′ side, E, P and A. Each has one job during elongation."
+        },
+        {
+          "type": "text",
+          "text": "A site: a tRNA carrying the next amino acid binds, its anticodon paired with the codon. P site: holds the tRNA attached to the growing polypeptide, which is then transferred to the amino acid in the A site by a peptide bond. E site: the empty tRNA leaves. The ribosome then moves one codon towards the 3′ end, so the A site is free again."
+        },
+        {
+          "type": "figure",
+          "id": "4-4-ribosome-sites",
+          "alt": "A ribosome on an mRNA strand that runs from 5 prime on the left to 3 prime on the right. The large subunit sits above the mRNA and the small subunit below. Three sites are marked across the large subunit, from left to right: E, P and A. In the E site a tRNA with nothing attached is leaving, shown by an arrow pointing up and out. In the P site a tRNA carries a chain of amino acids labelled growing polypeptide, which leaves through the top of the ribosome. In the A site a tRNA carries one amino acid, labelled tRNA carrying the next amino acid, and its base is labelled anticodon pairs with codon. An arrow below the ribosome points right, labelled ribosome moves one codon at a time.",
+          "caption": "From the 5′ side: E (exit), P (polypeptide held), A (amino acid arrives)."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-initiation",
+          "question": "The small subunit of a ribosome has attached to a eukaryotic mRNA. Describe the next steps in the initiation of translation. [3]",
+          "steps": [
+            "The attachment is in the question, so it earns nothing: start from the next step.",
+            "Give the movement, the initiator tRNA and the large subunit, in order."
+          ],
+          "answer": "The small subunit moves along the mRNA from the 5′ end towards the 3′ end until it reaches the start codon, AUG. The initiator tRNA, carrying methionine, binds to the start codon by complementary base pairing with its anticodon. The large subunit then attaches, with the initiator tRNA in the P site. A second tRNA binds to the next codon at the A site.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "small subunit moves 5' to 3' to the start codon AUG; initiator tRNA pairs with it; large subunit attaches; second tRNA at the A site",
+            "requires": [
+              "start codon",
+              "initiator tRNA",
+              "anticodon",
+              "large subunit",
+              "P site"
+            ],
+            "forbids": [
+              "moves along the mRNA from the 3′ end",
+              "RNA polymerase",
+              "large subunit binds to the mRNA first"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-elongation-sites",
+          "question": "Explain how the A, P and E sites of a ribosome allow a polypeptide to grow by one amino acid. [4]",
+          "steps": [
+            "Follow one tRNA: it arrives at A, moves to P, leaves from E.",
+            "Say where the peptide bond forms and what moves the tRNAs."
+          ],
+          "answer": "A tRNA carrying the next amino acid binds to the A site, where its anticodon pairs with the codon. The tRNA in the P site holds the growing polypeptide. The polypeptide is transferred to the amino acid on the tRNA in the A site, linked by a peptide bond. The ribosome moves one codon towards the 3′ end, so that tRNA moves to the P site. The tRNA that has given up its amino acid moves to the E site and leaves the ribosome.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "tRNA with amino acid binds at A; P holds the growing polypeptide; peptide bond to the A-site amino acid; ribosome moves one codon; empty tRNA leaves from E",
+            "requires": [
+              "A site",
+              "anticodon",
+              "P site",
+              "growing polypeptide",
+              "peptide bond",
+              "one codon",
+              "E site",
+              "leaves"
+            ],
+            "forbids": [
+              "A site holds the growing polypeptide",
+              "tRNA enters at the E site"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-p-site",
+          "prompt": "Just before a new peptide bond forms, which site holds the tRNA attached to the growing polypeptide?",
+          "hint": "The next amino acid has just arrived at the A site.",
+          "options": [
+            {
+              "text": "the P site",
+              "correct": true
+            },
+            {
+              "text": "the A site",
+              "correct": false
+            },
+            {
+              "text": "the E site",
+              "correct": false
+            }
+          ],
+          "explain": "The P site holds the tRNA with the polypeptide. The polypeptide is then transferred to the amino acid in the A site.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the P site"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-scan-direction",
+          "prompt": "After it attaches to the mRNA, which way does the small subunit move to find the start codon?",
+          "hint": "Translation is 5′ to 3′.",
+          "options": [
+            {
+              "text": "from the 5′ end towards the 3′ end",
+              "correct": true
+            },
+            {
+              "text": "from the 3′ end towards the 5′ end",
+              "correct": false
+            }
+          ],
+          "explain": "It attaches at the 5′ end and moves towards the 3′ end until it reaches AUG; then the large subunit attaches.",
+          "verify": {
+            "kind": "choice",
+            "truth": "from the 5′ end towards the 3′ end"
+          }
+        }
+      ]
+    },
+    {
+      "id": "modification",
+      "heading": "Finishing and recycling proteins",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Many new polypeptides can't work yet: they may need to be cut, folded, joined to others or have groups such as carbohydrates added."
+        },
+        {
+          "type": "text",
+          "text": "Pancreatic beta cells make insulin on ribosomes of the rough endoplasmic reticulum (rER) as pre-proinsulin, which is modified in two stages. Stage 1, in the rER: the signal sequence at the start of the chain, which directed it into the rER, is cut off. This leaves proinsulin, which folds and forms disulfide bonds. Stage 2, in the Golgi apparatus and its vesicles: enzymes cut out a middle section, the C-peptide. What remains is insulin, two polypeptide chains held together by disulfide bonds."
+        },
+        {
+          "type": "text",
+          "text": "Neither cut changes the order of amino acids in the parts that remain: that [[primary-structure|primary structure]] was set during translation."
+        },
+        {
+          "type": "text",
+          "text": "Proteins don't last forever: some become damaged or misfolded, and some are needed only briefly. Unwanted proteins are tagged and fed into a proteasome, a barrel-shaped complex of protein-digesting enzymes. It uses ATP to unfold the protein and pull it in, then hydrolyses it to short peptides, which are broken down to amino acids."
+        },
+        {
+          "type": "text",
+          "text": "The amino acids are reused to make new proteins. A cell's [[proteome|proteome]], all the proteins it has at a given time, stays functional only through this constant breakdown and synthesis."
+        },
+        {
+          "type": "example",
+          "id": "ex-insulin",
+          "question": "Outline how pre-proinsulin is modified to form insulin. [3]",
+          "steps": [
+            "Two stages, two places: rER, then Golgi apparatus.",
+            "Name what is removed at each stage and what is left."
+          ],
+          "answer": "Pre-proinsulin is made by ribosomes on the rough endoplasmic reticulum. In the rER the signal sequence is removed, forming proinsulin. Proinsulin folds and forms disulfide bonds. In the Golgi apparatus and its vesicles, the C-peptide is cut out. This leaves insulin: two polypeptide chains linked by disulfide bonds.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "signal sequence removed in the rER gives proinsulin; folds with disulfide bonds; C-peptide removed in the Golgi; insulin is two chains linked by disulfide bonds",
+            "requires": [
+              "signal sequence",
+              "proinsulin",
+              "disulfide bonds",
+              "C-peptide",
+              "two polypeptide chains"
+            ],
+            "forbids": [
+              "insulin is one polypeptide chain",
+              "C-peptide is removed in the rER"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-proteasome",
+          "question": "Explain why a cell keeps breaking proteins down while it also makes new ones. [3]",
+          "steps": [
+            "Why must some proteins go? Give two reasons.",
+            "What happens to the products, and what does that keep working?"
+          ],
+          "answer": "Proteins become damaged or misfolded over time, and they could harm the cell if they were kept. The cell needs different proteins at different times, so proteins that are no longer needed must be removed. Proteasomes hydrolyse these proteins into peptides, which are broken down to amino acids. The amino acids are recycled to make new proteins, so the proteome stays functional.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "damaged or misfolded proteins removed; needs change over time; proteasomes hydrolyse proteins; amino acids recycled to keep the proteome functional",
+            "requires": [
+              [
+                "damaged",
+                "misfolded"
+              ],
+              [
+                "different proteins at different times",
+                "no longer needed"
+              ],
+              "hydrolyse",
+              "recycled",
+              "proteome"
+            ],
+            "forbids": [
+              "ATP is needed for hydrolysis",
+              "energy is produced"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-insulin-order",
+          "prompt": "Which shows the modification of insulin in the right order?",
+          "hint": "Each stage removes a piece, so the name gets shorter.",
+          "options": [
+            {
+              "text": "pre-proinsulin, then proinsulin, then insulin",
+              "correct": true
+            },
+            {
+              "text": "proinsulin, then pre-proinsulin, then insulin",
+              "correct": false
+            },
+            {
+              "text": "insulin, then proinsulin, then pre-proinsulin",
+              "correct": false
+            }
+          ],
+          "explain": "Removing the signal sequence turns pre-proinsulin into proinsulin; removing the C-peptide turns proinsulin into insulin.",
+          "verify": {
+            "kind": "choice",
+            "truth": "pre-proinsulin, then proinsulin, then insulin"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-proteasome-products",
+          "prompt": "What does a cell get from a protein broken down through a proteasome?",
+          "hint": "Proteins are polymers. What are their monomers?",
+          "options": [
+            {
+              "text": "amino acids, reused to make new proteins",
+              "correct": true
+            },
+            {
+              "text": "nucleotides, reused to make RNA",
+              "correct": false
+            },
+            {
+              "text": "glucose, used in cell respiration",
+              "correct": false
+            }
+          ],
+          "explain": "Proteasomes hydrolyse proteins to peptides, and these are broken down to amino acids, which are reused in translation.",
+          "verify": {
+            "kind": "choice",
+            "truth": "amino acids, reused to make new proteins"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Transcription and translation are 5′ to 3′: RNA grows at its 3′ end (the template is read 3′ to 5′), and ribosomes read mRNA from 5′ to 3′.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "In eukaryotes, transcription starts at the promoter, a non-coding sequence before the gene: transcription factors bind to it, then RNA polymerase.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Non-coding DNA includes regulators of gene expression (such as promoters), introns, telomeres, and genes for tRNA and rRNA (transcribed, never translated).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Eukaryotic pre-mRNA becomes mature mRNA in the nucleus: introns removed, exons spliced, 5′ cap and 3′ poly-A tail added for stability. Alternative splicing joins different exons, so one gene codes for several polypeptides.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Initiation of translation: small subunit attaches at the 5′ end and moves to AUG, initiator tRNA pairs with it, large subunit attaches. A site: next tRNA arrives. P site: holds the growing polypeptide. E site: empty tRNA leaves.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Pre-proinsulin → proinsulin (signal sequence removed, rER) → insulin (C-peptide removed, Golgi). Proteasomes hydrolyse unwanted proteins to short peptides, which are broken down to amino acids for reuse.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying the template is read 5′ to 3′. RNA is built 5′ to 3′, so the antiparallel template is read 3′ to 5′.",
+    "Saying the promoter is transcribed. It is a non-coding sequence where transcription factors and RNA polymerase bind.",
+    "Mixing up introns and exons: introns are removed; exons are joined and kept.",
+    "Swapping the ends: the cap goes on the 5′ end, the poly-A tail on the 3′ end.",
+    "Saying a new tRNA binds at the P or E site during elongation. It binds at the A site (only the initiator tRNA starts in the P site); empty tRNAs leave from the E site.",
+    "Writing that proteasomes use ATP to hydrolyse proteins. ATP is used to unfold the protein and feed it in."
+  ],
+  "examTips": [
+    "\"Outline\" mRNA processing (Paper 2): introns removed, exons spliced, 5′ cap, 3′ poly-A tail, and the purpose of the cap and tail: stability.",
+    "\"Describe\" initiation of translation in order: small subunit at the 5′ end, movement to the start codon, initiator tRNA, large subunit. A step given in the question earns nothing, so start after it.",
+    "On a ribosome diagram (Paper 1A), find the mRNA's 5′ and 3′ ends first: the sites run E, P, A from the 5′ side."
+  ],
+  "readingMinutes": 26
+}

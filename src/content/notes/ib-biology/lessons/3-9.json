@@ -1,0 +1,663 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "3.9",
+  "slug": "cell-signalling-and-receptors",
+  "title": "Cell signalling and receptors",
+  "level": "AHL",
+  "topic": 3,
+  "summary": "Cells communicate with chemicals. A signalling chemical, the [[ligand|ligand]], binds to a specific [[receptor|receptor]] protein, so only cells that have that receptor respond. Bacteria use signals to sense their own numbers (quorum sensing); animals use hormones, neurotransmitters, cytokines and calcium ions. Binding starts a [[signal-transduction-pathway|signal transduction pathway]] inside the cell.",
+  "goals": [
+    {
+      "text": "Explain that receptors are proteins whose binding sites fit specific ligands, so only cells with the right receptor respond.",
+      "bullets": [
+        "C2.1.1"
+      ]
+    },
+    {
+      "text": "Describe quorum sensing, using bioluminescence in Vibrio fischeri as the example.",
+      "bullets": [
+        "C2.1.2"
+      ]
+    },
+    {
+      "text": "Distinguish hormones, neurotransmitters, cytokines and calcium ions as signals, and contrast local and distant effects.",
+      "bullets": [
+        "C2.1.3",
+        "C2.1.5"
+      ]
+    },
+    {
+      "text": "Name the chemical groups of hormones and neurotransmitters, and suggest why so many different chemicals are used.",
+      "bullets": [
+        "C2.1.4"
+      ]
+    },
+    {
+      "text": "Compare transmembrane and intracellular receptors, and outline how ligand binding starts a signal transduction pathway.",
+      "bullets": [
+        "C2.1.6",
+        "C2.1.7"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "2.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "ligand and receptor",
+    "quorum sensing Vibrio fischeri",
+    "types of signalling chemicals",
+    "hormone vs neurotransmitter",
+    "transmembrane vs intracellular receptors",
+    "signal transduction"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-hydrophobic-term",
+      "prompt": "A substance is non-polar and does not dissolve in water. Which word describes it?",
+      "hint": "Which kind of substance forms no hydrogen bonds with water?",
+      "options": [
+        {
+          "text": "hydrophobic",
+          "correct": true
+        },
+        {
+          "text": "hydrophilic",
+          "correct": false
+        },
+        {
+          "text": "ionic",
+          "correct": false
+        }
+      ],
+      "explain": "Non-polar substances are [[hydrophobic|hydrophobic]]: water molecules are more attracted to each other than to them. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "hydrophobic"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-bilayer-core",
+      "prompt": "Which part of a phospholipid bilayer forms its hydrophobic core?",
+      "hint": "Which part of a phospholipid avoids water?",
+      "options": [
+        {
+          "text": "the fatty acid tails",
+          "correct": true
+        },
+        {
+          "text": "the phosphate heads",
+          "correct": false
+        },
+        {
+          "text": "the glycerol and phosphate",
+          "correct": false
+        }
+      ],
+      "explain": "The fatty acid tails face inwards, away from the water on both sides. Revise it in {{lesson:2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the fatty acid tails"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-steroid-crossing",
+      "prompt": "Why can [[steroid|steroids]] such as oestradiol pass through a phospholipid bilayer?",
+      "hint": "Think about which substances mix with the core of the bilayer.",
+      "options": [
+        {
+          "text": "They are non-polar, so they can pass through the hydrophobic core.",
+          "correct": true
+        },
+        {
+          "text": "They are hydrophilic, so they dissolve in the phosphate heads.",
+          "correct": false
+        },
+        {
+          "text": "They pass through protein channels in the membrane.",
+          "correct": false
+        }
+      ],
+      "explain": "Steroids are non-polar, so they dissolve in and diffuse through the hydrophobic core. Revise it in {{lesson:2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "They are non-polar, so they can pass through the hydrophobic core."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "receptors",
+      "heading": "Ligands, receptors and quorum sensing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every cell is bathed in chemical signals. It responds to a signal only if it has a matching receptor."
+        },
+        {
+          "type": "definition",
+          "term": "ligand",
+          "statement": "A signalling chemical that binds to a specific receptor.",
+          "plain": "The message molecule that a receptor recognizes."
+        },
+        {
+          "type": "text",
+          "text": "A [[receptor|receptor]] is a protein with a binding site for one particular ligand. The site's shape and chemical properties (its charged, polar and non-polar groups) match the ligand, so other chemicals don't bind."
+        },
+        {
+          "type": "text",
+          "text": "This specificity explains targeting. A signal may reach many cells, but only the cells that make its receptor, its target cells, respond."
+        },
+        {
+          "type": "text",
+          "text": "Bacteria signal too. In quorum sensing, each cell releases a little of a signalling chemical. The more cells crowded into a space, the higher its concentration. Above a threshold concentration, enough receptors are occupied to switch on particular genes in all the cells together."
+        },
+        {
+          "type": "text",
+          "text": "The standard example is the marine bacterium Vibrio fischeri. It lives at low density in open seawater, and at very high density in the light organ of some squid, such as the Hawaiian bobtail squid (Euprymna scolopes)."
+        },
+        {
+          "type": "text",
+          "text": "Each V. fischeri cell releases a signalling molecule that diffuses out. In open water it diffuses away, so its concentration stays low and the cells don't glow. In the crowded light organ it builds up, binds to receptors inside the bacteria and switches on the genes for bioluminescence, including the gene for the light-emitting enzyme luciferase."
+        },
+        {
+          "type": "text",
+          "text": "Light from a few cells would be too faint to matter, so glowing only at high density saves energy. The squid uses the light to hide its shadow from predators below; the bacteria get food and shelter."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-quorum",
+          "question": "Explain how quorum sensing lets Vibrio fischeri produce light only when its population density is high. [4]",
+          "steps": [
+            "Start with release: every cell releases the signalling molecule.",
+            "Link population density to the molecule's concentration.",
+            "Then the chain: threshold, binding to receptors, genes switched on, light.",
+            "Add the low-density case to make the contrast clear."
+          ],
+          "answer": "Each bacterium releases a signalling molecule, a ligand, which diffuses out of the cell. As population density increases, the concentration of the signalling molecule increases. Above a threshold concentration, the ligand binds to specific receptors in the bacteria. This switches on the expression of genes for bioluminescence, such as the luciferase gene, so the bacteria emit light. At low density the molecule diffuses away and stays below the threshold, so no light is produced.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "each cell releases ligand; concentration rises with density; above threshold binds receptors in bacteria; bioluminescence genes expressed; low density diffuses away",
+            "requires": [
+              [
+                "releases a signalling molecule",
+                "releases a ligand"
+              ],
+              [
+                "concentration of the signalling molecule increases",
+                "concentration increases"
+              ],
+              "threshold",
+              [
+                "binds to specific receptors",
+                "binds to receptors"
+              ],
+              [
+                "expression of genes",
+                "genes for bioluminescence"
+              ],
+              [
+                "diffuses away",
+                "below the threshold"
+              ]
+            ],
+            "forbids": [
+              "squid DNA",
+              "genes of the squid",
+              "squid's genes"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-glow-data",
+          "question": "A culture of a glowing marine bacterium was sampled as it grew. Cell density ($10^{8}$ cells cm⁻³): 1, 2, 4, 8, 16. Light emitted (arbitrary units): 0.1, 0.1, 0.2, 9.5, 41. Suggest why light emission rose sharply between 4 and 8 × $10^{8}$ cells cm⁻³, instead of rising in step with cell number. [3]",
+          "steps": [
+            "Describe first: density doubles each time, but light stays almost zero, then jumps about fifty-fold.",
+            "So something switches on at a particular density: a threshold.",
+            "Link the threshold to the signal's concentration and to gene expression."
+          ],
+          "answer": "As cell density rises, the concentration of the signalling molecule released by the cells rises. Between 4 and 8 × $10^{8}$ cells cm⁻³ the concentration passes a threshold. Above the threshold the signalling molecule binds to enough receptors to switch on the genes for bioluminescence in the cells. Below it these genes are switched off, so light does not rise in proportion to cell number.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "signal concentration rises with density; passes threshold between 4 and 8; binds receptors, switches on bioluminescence genes; below threshold genes off",
+            "requires": [
+              "concentration of the signalling molecule",
+              "threshold",
+              [
+                "binds to enough receptors",
+                "binds to receptors"
+              ],
+              [
+                "genes for bioluminescence",
+                "luciferase gene"
+              ],
+              [
+                "switched off",
+                "not switched on"
+              ]
+            ],
+            "forbids": [
+              "each cell produces the same amount of light"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-target-cells",
+          "prompt": "A hormone passes every cell in the body, but only liver and muscle cells respond to it. What is the best explanation?",
+          "hint": "What must a cell have to respond to a ligand?",
+          "options": [
+            {
+              "text": "Only liver and muscle cells have receptors with a binding site for the hormone.",
+              "correct": true
+            },
+            {
+              "text": "The blood carries the hormone only to liver and muscle cells.",
+              "correct": false
+            },
+            {
+              "text": "Other cells break the hormone down before it can act.",
+              "correct": false
+            },
+            {
+              "text": "Only liver and muscle cells can make the hormone.",
+              "correct": false
+            }
+          ],
+          "explain": "The hormone reaches every tissue, but only cells with its specific receptor respond: these are its target cells.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Only liver and muscle cells have receptors with a binding site for the hormone."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-quorum-genes",
+          "prompt": "In the squid's light organ, Vibrio fischeri starts to glow. Whose genes are switched on?",
+          "hint": "Where are the receptors for the signalling molecule?",
+          "options": [
+            {
+              "text": "genes in the bacteria",
+              "correct": true
+            },
+            {
+              "text": "genes in the squid's light organ cells",
+              "correct": false
+            },
+            {
+              "text": "genes in both the bacteria and the squid",
+              "correct": false
+            }
+          ],
+          "explain": "The signalling molecule binds to receptors in the bacteria, and bacterial genes for bioluminescence are expressed. The squid only provides the crowded space.",
+          "verify": {
+            "kind": "choice",
+            "truth": "genes in the bacteria"
+          }
+        }
+      ]
+    },
+    {
+      "id": "animal-signals",
+      "heading": "Signalling chemicals in animals",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Animal signalling chemicals are grouped by what they do, not by what they are made of. Learn four categories."
+        },
+        {
+          "type": "text",
+          "text": "1. [[hormone|Hormones]] are secreted by endocrine glands into the blood, which carries them all round the body. They act on target cells far from the gland. Example: insulin from the pancreas."
+        },
+        {
+          "type": "text",
+          "text": "2. [[neurotransmitter|Neurotransmitters]] are released by a neuron at a [[synapse|synapse]]. They diffuse across the synaptic cleft, the narrow gap between the two cells, and bind to receptors on the next cell. Example: acetylcholine."
+        },
+        {
+          "type": "text",
+          "text": "3. Cytokines are small proteins released by many cells, especially cells of the immune system. They act mainly on nearby cells, controlling processes such as the immune response, inflammation and cell division. Examples: interleukins and interferons."
+        },
+        {
+          "type": "text",
+          "text": "4. Calcium ions, $\\ce{Ca^2+}$, are kept at a very low concentration in the cytoplasm. When channels open, $\\ce{Ca^2+}$ enters the cytoplasm from outside the cell or from internal stores. The rise triggers a response inside that cell, such as neurotransmitter release at a synapse or contraction of a muscle fibre."
+        },
+        {
+          "type": "text",
+          "text": "Distance matters. A neurotransmitter crosses a cleft of only about 20 nm, so its effect is local: fast, brief and on one cell. A hormone reaches every tissue in the blood, so its effect can be distant and widespread, slower to start and longer lasting."
+        },
+        {
+          "type": "text",
+          "text": "The chemicals themselves are very varied. Hormones include amines (small molecules made from one amino acid), such as epinephrine (adrenaline) and melatonin; proteins, such as insulin and glucagon; and [[steroid|steroids]], such as oestradiol and testosterone."
+        },
+        {
+          "type": "text",
+          "text": "Neurotransmitters include amino acids (glutamate, glycine), peptides (endorphins), amines (dopamine, serotonin) and a gas, nitric oxide ($\\ce{NO}$). You may see it listed as \"nitrous oxide\", but the gas neurons release is $\\ce{NO}$."
+        },
+        {
+          "type": "text",
+          "text": "Why so many? Each chemical has its own receptors, so a body can send many separate messages without mixing them up. Properties also suit the job: water-soluble hormones travel easily in blood plasma, hydrophobic steroids cross membranes to reach receptors inside cells, and small neurotransmitters can be released and removed quickly."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-hormone-nt",
+          "question": "Distinguish between the ways a hormone and a neurotransmitter reach their target cells. [3]",
+          "steps": [
+            "Pair each point: \"a hormone … whereas a neurotransmitter …\".",
+            "Cover where each is released, how far and how it travels, and how many cells it can reach."
+          ],
+          "answer": "A hormone is secreted into the blood, whereas a neurotransmitter is released into the synaptic cleft. A hormone is carried in the blood over long distances, whereas a neurotransmitter diffuses a very short distance across the cleft. A hormone can reach target cells in many parts of the body, whereas a neurotransmitter acts only on the postsynaptic cell next to the neuron.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "hormone into blood vs neurotransmitter into synaptic cleft; blood carries far vs diffuses short distance; many body parts vs one postsynaptic cell",
+            "requires": [
+              "secreted into the blood",
+              "synaptic cleft",
+              "carried in the blood",
+              [
+                "diffuses a very short distance",
+                "diffuses across the cleft"
+              ],
+              "many parts of the body",
+              "postsynaptic cell",
+              "whereas"
+            ],
+            "forbids": [
+              "neurotransmitter is carried in the blood",
+              "hormone diffuses across the synaptic cleft"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-calcium-category",
+          "prompt": "A rise in $\\ce{Ca^2+}$ concentration in the cytoplasm of a muscle fibre makes it contract. Which description of this signal is correct?",
+          "hint": "Does the calcium travel to another cell, or act inside the cell where its concentration rises?",
+          "options": [
+            {
+              "text": "calcium ions signalling inside the cell where their concentration rises",
+              "correct": true
+            },
+            {
+              "text": "a hormone carried to the muscle in the blood",
+              "correct": false
+            },
+            {
+              "text": "a cytokine released by immune cells",
+              "correct": false
+            },
+            {
+              "text": "a neurotransmitter crossing a synaptic cleft",
+              "correct": false
+            }
+          ],
+          "explain": "Calcium ions are their own category: a rise in their concentration in the cytoplasm triggers a response inside that same cell.",
+          "verify": {
+            "kind": "choice",
+            "truth": "calcium ions signalling inside the cell where their concentration rises"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hormone-groups",
+          "prompt": "Which matches each hormone to its chemical group?",
+          "hint": "Steroids have four fused rings; insulin is a chain of amino acids.",
+          "options": [
+            {
+              "text": "epinephrine: amine; insulin: protein; testosterone: steroid",
+              "correct": true
+            },
+            {
+              "text": "epinephrine: steroid; insulin: protein; testosterone: amine",
+              "correct": false
+            },
+            {
+              "text": "epinephrine: amine; insulin: steroid; testosterone: protein",
+              "correct": false
+            },
+            {
+              "text": "epinephrine: protein; insulin: amine; testosterone: steroid",
+              "correct": false
+            }
+          ],
+          "explain": "Epinephrine is an amine made from one amino acid, insulin is a protein, and testosterone is a steroid.",
+          "verify": {
+            "kind": "choice",
+            "truth": "epinephrine: amine; insulin: protein; testosterone: steroid"
+          }
+        }
+      ]
+    },
+    {
+      "id": "receptor-types",
+      "heading": "Transmembrane and intracellular receptors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Where a receptor sits depends on one question: can its ligand cross the plasma membrane?"
+        },
+        {
+          "type": "figure",
+          "id": "3-9-receptor-types",
+          "alt": "A plasma membrane runs across the middle. On the left, a transmembrane receptor spans the membrane. Its part outside the cell is hydrophilic and has the binding site, where a hydrophilic ligand is bound; the ligand stays outside the cell. The narrow part inside the bilayer has hydrophobic amino acids next to the fatty acid tails. The part in the cytoplasm is hydrophilic, and an arrow from it leads to: signal transduction pathway, then response. On the right, a hydrophobic ligand such as a steroid diffuses through the bilayer and binds an intracellular receptor in the cytoplasm or nucleus, which has hydrophilic amino acids on its surface. An arrow from it also leads to: signal transduction pathway, then response.",
+          "caption": "The ligand's solubility decides where its receptor is."
+        },
+        {
+          "type": "text",
+          "text": "Transmembrane receptors span the plasma membrane. Their ligands are [[hydrophilic|hydrophilic]] (or very large), so they can't pass through the [[hydrophobic|hydrophobic]] core of the bilayer and stay outside the cell. Examples: insulin, epinephrine and most neurotransmitters (nitric oxide, a small gas, diffuses into cells instead)."
+        },
+        {
+          "type": "text",
+          "text": "Their amino acids are arranged to fit the membrane. The region crossing the bilayer has hydrophobic amino acids, which sit among the fatty acid tails. The parts outside and inside the cell have hydrophilic amino acids, in contact with water. The binding site is on the outer part."
+        },
+        {
+          "type": "text",
+          "text": "Intracellular receptors are in the cytoplasm or the nucleus. Their ligands are hydrophobic, such as the steroid hormones oestradiol, progesterone and testosterone, which diffuse through the bilayer into the cell. These receptors are not in a membrane, so hydrophilic amino acids on their surface keep them dissolved."
+        },
+        {
+          "type": "text",
+          "text": "Either way, binding changes the receptor's shape and activates it. This sets off a [[signal-transduction-pathway|signal transduction pathway]]: a chain of events inside the cell, each step triggering the next, ending in the response."
+        },
+        {
+          "type": "definition",
+          "term": "signal transduction pathway",
+          "statement": "The sequence of events inside a cell, started when a ligand binds to its receptor, that passes the signal on and leads to the cell's response.",
+          "plain": "The relay that carries a message from the receptor to the parts of the cell that respond."
+        },
+        {
+          "type": "text",
+          "text": "So a transmembrane receptor's ligand doesn't need to enter the cell: the receptor passes the signal on. Responses include opening ion channels, activating enzymes and changing which genes are transcribed. You'll meet the main pathways in {{lesson:3.10}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-receptors",
+          "question": "Compare and contrast transmembrane receptors and intracellular receptors. [5]",
+          "steps": [
+            "Similarities first: both are specific proteins, and binding starts a pathway.",
+            "Then pair the differences: location, the ligand and whether it enters, the amino acids on the outside of the receptor."
+          ],
+          "answer": "Both are proteins with a binding site for a specific ligand. In both, binding of the ligand activates the receptor and starts a signal transduction pathway. Transmembrane receptors are in the plasma membrane, whereas intracellular receptors are in the cytoplasm or nucleus. Transmembrane receptors bind hydrophilic ligands that stay outside the cell, whereas intracellular receptors bind hydrophobic ligands, such as steroids, that diffuse through the membrane into the cell. Transmembrane receptors have hydrophobic amino acids in the region that crosses the membrane, whereas intracellular receptors have hydrophilic amino acids on their surface.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both proteins with specific binding site; both start signal transduction; plasma membrane vs cytoplasm/nucleus; hydrophilic ligand outside vs hydrophobic ligand enters; hydrophobic amino acids in membrane region vs hydrophilic surface",
+            "requires": [
+              "both",
+              "specific ligand",
+              "signal transduction pathway",
+              "plasma membrane",
+              "cytoplasm or nucleus",
+              "hydrophilic ligands",
+              "stay outside the cell",
+              "hydrophobic ligands",
+              [
+                "diffuse through the membrane",
+                "enter the cell",
+                "into the cell"
+              ],
+              "hydrophobic amino acids",
+              "hydrophilic amino acids",
+              "whereas"
+            ],
+            "forbids": [
+              "steroids bind to transmembrane receptors",
+              "hydrophilic ligands enter the cell",
+              "hydrophobic ligands stay outside"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-receptor-site",
+          "prompt": "A hormone is a small, hydrophilic protein. Where is its receptor most likely to be?",
+          "hint": "Can a hydrophilic molecule cross the hydrophobic core of the membrane?",
+          "options": [
+            {
+              "text": "in the plasma membrane, with the binding site outside the cell",
+              "correct": true
+            },
+            {
+              "text": "in the plasma membrane, with the binding site facing the cytoplasm",
+              "correct": false
+            },
+            {
+              "text": "in the cytoplasm",
+              "correct": false
+            },
+            {
+              "text": "in the nucleus",
+              "correct": false
+            }
+          ],
+          "explain": "A hydrophilic ligand can't cross the bilayer, so it binds a transmembrane receptor whose binding site faces outwards.",
+          "verify": {
+            "kind": "choice",
+            "truth": "in the plasma membrane, with the binding site outside the cell"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-membrane-amino-acids",
+          "prompt": "Which amino acids are found in the part of a transmembrane receptor that lies inside the phospholipid bilayer?",
+          "hint": "What surrounds that part of the protein?",
+          "options": [
+            {
+              "text": "hydrophobic amino acids",
+              "correct": true
+            },
+            {
+              "text": "hydrophilic amino acids",
+              "correct": false
+            },
+            {
+              "text": "charged amino acids",
+              "correct": false
+            }
+          ],
+          "explain": "That region is surrounded by the hydrophobic fatty acid tails, so it has hydrophobic amino acids. Charged amino acids are hydrophilic.",
+          "verify": {
+            "kind": "choice",
+            "truth": "hydrophobic amino acids"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-outside-ligand",
+          "prompt": "A ligand that never enters a cell still causes a response inside it. How?",
+          "hint": "What happens to the receptor when the ligand binds?",
+          "options": [
+            {
+              "text": "Binding changes the receptor's shape, which sets off a chain of events inside the cell.",
+              "correct": true
+            },
+            {
+              "text": "The receptor carries the ligand into the cell, where the ligand acts.",
+              "correct": false
+            },
+            {
+              "text": "The ligand makes the membrane leaky, so water floods into the cell.",
+              "correct": false
+            },
+            {
+              "text": "The ligand is broken down outside, and its products enter the cell.",
+              "correct": false
+            }
+          ],
+          "explain": "The receptor relays the signal: binding activates it, and it starts a signal transduction pathway inside the cell.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Binding changes the receptor's shape, which sets off a chain of events inside the cell."
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "A ligand is a signalling chemical. It binds to a receptor protein whose binding site matches its shape and chemical properties, so only cells with that receptor respond.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Quorum sensing: bacteria release a signalling chemical whose concentration rises with population density; above a threshold it binds to receptors and switches on genes. In Vibrio fischeri these are the genes for bioluminescence.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Animal signals: hormones (carried in the blood to distant targets), neurotransmitters (diffuse across a synaptic cleft: local and fast), cytokines (proteins acting mainly on nearby cells), calcium ions (a rise in cytoplasmic $\\ce{Ca^2+}$ triggers a response inside that cell).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Hormones include amines, proteins and steroids. Neurotransmitters include amino acids, peptides, amines and nitric oxide.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Transmembrane receptors: in the plasma membrane, hydrophobic amino acids where they cross the bilayer, bind hydrophilic ligands that stay outside. Intracellular receptors: in the cytoplasm or nucleus, hydrophilic surface, bind hydrophobic ligands (such as steroids) that enter the cell.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Ligand binding changes the receptor's shape and starts a signal transduction pathway: a sequence of events inside the cell that leads to the response.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying every signalling chemical enters the cell. Hydrophilic ligands stay outside and bind transmembrane receptors; only hydrophobic ones, such as steroids, diffuse through the membrane into the cell.",
+    "Saying the squid's genes are switched on in quorum sensing. The ligand binds to receptors in Vibrio fischeri, and the bacteria's own bioluminescence genes are expressed.",
+    "Leaving out the threshold in quorum sensing. The genes switch on only once the signal's concentration passes a threshold, not gradually as cells multiply.",
+    "Saying hormones travel only to their target cells. The blood carries a hormone to every tissue; only cells with its receptor respond.",
+    "Calling calcium ions a hormone or a neurotransmitter. They are a category of their own: a rise in their concentration in the cytoplasm triggers a response inside the cell."
+  ],
+  "examTips": [
+    "Call the signalling chemical a ligand and say it binds to a specific receptor. In \"explain\" answers, link binding to the start of a signal transduction pathway.",
+    "\"Describe\" quorum sensing (Paper 2): release of the signal, concentration rising with population density, a threshold, binding to receptors, genes expressed, and the Vibrio fischeri example.",
+    "\"Compare and contrast\" receptors: pair every point (\"transmembrane … whereas intracellular …\") and cover location, whether the ligand is hydrophilic or hydrophobic and enters the cell, and the amino acids facing the membrane or water.",
+    "In Paper 1A, decide a signal's category from how it travels: secreted by a gland into the blood means a hormone; released by a neuron across a synaptic cleft means a neurotransmitter."
+  ],
+  "readingMinutes": 22
+}

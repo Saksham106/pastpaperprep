@@ -1,0 +1,657 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "3.13",
+  "slug": "synaptic-transmission-drugs-and-pain",
+  "title": "Synaptic transmission, drugs and pain",
+  "level": "AHL",
+  "topic": 3,
+  "summary": "Chemicals from outside the body can change what happens at a [[synapse|synapse]]: neonicotinoid pesticides block acetylcholine [[receptor|receptors]] in insects, and cocaine stops a [[neurotransmitter|neurotransmitter]] being taken back up. Inhibitory synapses make a [[neuron|neuron]] less likely to fire, and [[summation|summation]] of all its inputs decides whether an [[action-potential|action potential]] starts. Pain begins when positive ions enter nerve endings in the skin, and consciousness emerges from billions of interacting neurons.",
+  "goals": [
+    {
+      "text": "Explain how neonicotinoids block synaptic transmission in insects, and how cocaine blocks the reuptake of a neurotransmitter.",
+      "bullets": [
+        "C2.2.12"
+      ]
+    },
+    {
+      "text": "Explain how an inhibitory neurotransmitter hyperpolarizes the postsynaptic membrane.",
+      "bullets": [
+        "C2.2.13"
+      ]
+    },
+    {
+      "text": "Explain how excitatory and inhibitory inputs from several presynaptic neurons add together to decide, all or nothing, whether an action potential starts.",
+      "bullets": [
+        "C2.2.14"
+      ]
+    },
+    {
+      "text": "Outline how free nerve endings in the skin respond to heat, acid or capsaicin, leading to pain perceived in the brain.",
+      "bullets": [
+        "C2.2.15"
+      ]
+    },
+    {
+      "text": "Describe consciousness as an emergent property of interacting neurons in the brain.",
+      "bullets": [
+        "C2.2.16"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.7",
+    "3.11",
+    "3.12"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "neonicotinoids and bees",
+    "how cocaine affects synapses",
+    "IPSP and hyperpolarization",
+    "summation of postsynaptic potentials",
+    "pain receptors and capsaicin",
+    "consciousness as an emergent property"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-ach-binding",
+      "prompt": "At an excitatory synapse, what happens when acetylcholine binds to its receptors on the postsynaptic membrane?",
+      "hint": "The receptor is also an ion channel. Which positive ion is more concentrated outside?",
+      "options": [
+        {
+          "text": "Sodium ions diffuse in and the membrane is depolarized.",
+          "correct": true
+        },
+        {
+          "text": "Calcium ions diffuse into the presynaptic neuron.",
+          "correct": false
+        },
+        {
+          "text": "Potassium ions are pumped in and the membrane is hyperpolarized.",
+          "correct": false
+        },
+        {
+          "text": "The receptors release more acetylcholine into the cleft.",
+          "correct": false
+        }
+      ],
+      "explain": "Binding opens the channel, sodium ions diffuse in, and the postsynaptic membrane is depolarized. Calcium entry happens earlier, in the presynaptic neuron. Revise it in {{lesson:3.11}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Sodium ions diffuse in and the membrane is depolarized."
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-threshold",
+      "prompt": "A neuron's membrane is depolarized, but not as far as the [[threshold-potential|threshold potential]]. What happens?",
+      "hint": "Voltage-gated sodium channels open only at threshold.",
+      "options": [
+        {
+          "text": "No action potential starts.",
+          "correct": true
+        },
+        {
+          "text": "A smaller action potential starts.",
+          "correct": false
+        },
+        {
+          "text": "An action potential starts but travels more slowly.",
+          "correct": false
+        }
+      ],
+      "explain": "Below threshold, the voltage-gated sodium channels stay shut, so nothing starts. Action potentials are all or nothing. Revise it in {{lesson:3.12}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "No action potential starts."
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-exocytosis",
+      "prompt": "How do vesicles release neurotransmitter into the synaptic cleft?",
+      "hint": "The vesicle membrane joins another membrane.",
+      "options": [
+        {
+          "text": "The vesicle fuses with the plasma membrane and empties outside the cell.",
+          "correct": true
+        },
+        {
+          "text": "The plasma membrane folds inwards and takes in the neurotransmitter.",
+          "correct": false
+        },
+        {
+          "text": "Pump proteins move the neurotransmitter out using ATP.",
+          "correct": false
+        }
+      ],
+      "explain": "That is [[exocytosis|exocytosis]]. Folding inwards to take material in is endocytosis. Revise it in {{lesson:2.7}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "The vesicle fuses with the plasma membrane and empties outside the cell."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "drugs",
+      "heading": "Drugs and pesticides at the synapse",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At a [[synapse|synapse]], a [[neurotransmitter|neurotransmitter]] is released by [[exocytosis|exocytosis]], binds to [[receptor|receptors]] on the postsynaptic membrane, then is removed from the cleft. Removal keeps each signal brief."
+        },
+        {
+          "type": "text",
+          "text": "Exogenous chemicals are chemicals from outside the body. Some interfere with one of these steps, so they change synaptic transmission."
+        },
+        {
+          "type": "text",
+          "text": "A neurotransmitter is removed from the cleft in one of two main ways. Acetylcholine is broken down by an enzyme in the cleft, acetylcholinesterase. Others, such as dopamine, are carried back into the presynaptic neuron by transporter proteins and reused. This is reuptake."
+        },
+        {
+          "type": "figure",
+          "id": "3-13-drug-actions",
+          "alt": "Two synapses side by side, not to scale. Left, an insect synapse with a neonicotinoid: neonicotinoid molecules are bound to all the acetylcholine receptors on the postsynaptic membrane, and acetylcholine molecules in the synaptic cleft cannot bind, so transmission is blocked. Right, a brain synapse with cocaine: cocaine is bound to the reuptake transporters in the presynaptic membrane, so dopamine is not taken back into the presynaptic neuron. Many dopamine molecules stay in the cleft, and dopamine is bound to every receptor on the postsynaptic membrane.",
+          "caption": "Neonicotinoids act on the postsynaptic side; cocaine acts on the presynaptic side."
+        },
+        {
+          "type": "text",
+          "text": "Neonicotinoids are pesticides, often coated onto crop seeds. They bind to the acetylcholine receptors in the postsynaptic membranes of insect neurons."
+        },
+        {
+          "type": "text",
+          "text": "Acetylcholinesterase does not break neonicotinoids down, so they stay bound. Acetylcholine can no longer bind to those receptors, and synaptic transmission is blocked. The insect is paralysed and dies."
+        },
+        {
+          "type": "text",
+          "text": "Neonicotinoids bind much more strongly to insect receptors than to mammal ones, so they are far less toxic to humans. But they also kill useful insects, such as honeybees that feed on treated crops."
+        },
+        {
+          "type": "text",
+          "text": "Cocaine acts at brain synapses that use dopamine, a neurotransmitter linked with pleasure and reward. It binds to the dopamine reuptake transporters in the presynaptic membrane and blocks them."
+        },
+        {
+          "type": "text",
+          "text": "Dopamine then stays in the cleft and keeps binding to receptors. The postsynaptic neurons are stimulated more strongly and for longer than normal. This causes the feeling of euphoria, and is one reason cocaine is addictive."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-cocaine",
+          "question": "Explain how cocaine changes synaptic transmission at synapses that use dopamine. [4]",
+          "steps": [
+            "Start with what normally removes dopamine: reuptake.",
+            "Say where cocaine binds and what it blocks.",
+            "Link this to dopamine in the cleft and to the postsynaptic neuron."
+          ],
+          "answer": "Normally, dopamine is removed from the synaptic cleft by reuptake into the presynaptic neuron through transporter proteins. Cocaine binds to these transporter proteins and blocks reuptake. Dopamine therefore stays in the synaptic cleft. It keeps binding to receptors on the postsynaptic membrane, so the postsynaptic neuron is stimulated more and for longer.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "dopamine normally removed by reuptake via transporters; cocaine binds transporters and blocks reuptake; dopamine stays in cleft; keeps binding receptors so postsynaptic neuron stimulated more and longer",
+            "requires": [
+              "reuptake",
+              "transporter proteins",
+              "blocks reuptake",
+              [
+                "stays in the synaptic cleft",
+                "remains in the synaptic cleft"
+              ],
+              "keeps binding to receptors",
+              [
+                "stimulated more",
+                "stimulated for longer"
+              ]
+            ],
+            "forbids": [
+              "blocks the receptors",
+              "prevents the release of dopamine",
+              "binds to dopamine receptors"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-drugs",
+          "question": "Distinguish between the actions of neonicotinoids and cocaine on synaptic transmission. [2]",
+          "steps": [
+            "Give each chemical's site of action: which membrane, which protein.",
+            "Give the effect of each on transmission."
+          ],
+          "answer": "Neonicotinoids bind to acetylcholine receptors on the postsynaptic membrane, so transmission is blocked. Cocaine binds to reuptake transporters on the presynaptic membrane, so dopamine stays in the cleft and transmission is increased.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "neonicotinoids: postsynaptic acetylcholine receptors, transmission blocked; cocaine: presynaptic reuptake transporters, transmission increased",
+            "requires": [
+              "acetylcholine receptors",
+              "postsynaptic membrane",
+              "reuptake transporters",
+              "presynaptic membrane",
+              "transmission is blocked",
+              "transmission is increased"
+            ],
+            "forbids": [
+              "prevent the release of acetylcholine",
+              "cocaine blocks receptors"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-neonic-site",
+          "prompt": "Where do neonicotinoids bind at an insect synapse?",
+          "hint": "Which protein does acetylcholine itself bind to?",
+          "options": [
+            {
+              "text": "acetylcholine receptors in the postsynaptic membrane",
+              "correct": true
+            },
+            {
+              "text": "calcium channels in the presynaptic membrane",
+              "correct": false
+            },
+            {
+              "text": "reuptake transporters in the presynaptic membrane",
+              "correct": false
+            },
+            {
+              "text": "vesicles inside the presynaptic neuron",
+              "correct": false
+            }
+          ],
+          "explain": "Neonicotinoids occupy the acetylcholine receptors and are not broken down, so acetylcholine can't bind. Reuptake transporters are where cocaine acts.",
+          "verify": {
+            "kind": "choice",
+            "truth": "acetylcholine receptors in the postsynaptic membrane"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cocaine-effect",
+          "prompt": "A person has taken cocaine. What happens to dopamine at the affected synapses in their brain?",
+          "hint": "Cocaine stops one way of removing dopamine.",
+          "options": [
+            {
+              "text": "It stays in the synaptic cleft for longer.",
+              "correct": true
+            },
+            {
+              "text": "Less of it is released from the presynaptic neuron.",
+              "correct": false
+            },
+            {
+              "text": "It can no longer bind to postsynaptic receptors.",
+              "correct": false
+            },
+            {
+              "text": "It is broken down faster in the cleft.",
+              "correct": false
+            }
+          ],
+          "explain": "Reuptake is blocked, so dopamine stays in the cleft and keeps binding to its receptors.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It stays in the synaptic cleft for longer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "summation",
+      "heading": "Inhibitory synapses and summation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The synapses in {{lesson:3.11}} are excitatory: the neurotransmitter depolarizes the postsynaptic membrane, giving an excitatory postsynaptic potential (EPSP). Other synapses are inhibitory."
+        },
+        {
+          "type": "text",
+          "text": "An inhibitory neurotransmitter, such as GABA in the brain, binds to receptors that open channels for chloride ions ($\\ce{Cl-}$) or potassium ions. $\\ce{Cl-}$ diffuses in, or $\\ce{K+}$ diffuses out."
+        },
+        {
+          "type": "text",
+          "text": "Either way, the inside becomes more negative than at rest: the postsynaptic membrane is hyperpolarized. This is an [[inhibitory-postsynaptic-potential|inhibitory postsynaptic potential]] (IPSP)."
+        },
+        {
+          "type": "definition",
+          "term": "inhibitory postsynaptic potential",
+          "statement": "A hyperpolarization of the postsynaptic membrane, caused by an inhibitory neurotransmitter binding to its receptors, which moves the membrane potential further from the threshold potential.",
+          "plain": "A push away from firing."
+        },
+        {
+          "type": "text",
+          "text": "A hyperpolarized membrane, at say −75 mV instead of −70 mV, is further from the [[threshold-potential|threshold potential]]. So a bigger depolarization is needed to start an action potential."
+        },
+        {
+          "type": "text",
+          "text": "A neuron in the brain or spinal cord has synapses with many presynaptic neurons, some excitatory and some inhibitory. One EPSP on its own is usually too small to reach the threshold."
+        },
+        {
+          "type": "definition",
+          "term": "summation",
+          "statement": "The adding together of the excitatory and inhibitory postsynaptic potentials from several presynaptic neurons (or from repeated impulses in one); the net effect decides whether the postsynaptic neuron reaches the threshold potential.",
+          "plain": "The neuron adds up its inputs for and against firing."
+        },
+        {
+          "type": "text",
+          "text": "Through [[summation|summation]], if the net depolarization reaches the threshold, an action potential starts in the postsynaptic neuron. If it falls short, nothing passes on. The outcome is all or nothing: there is no half-sized action potential."
+        },
+        {
+          "type": "figure",
+          "id": "3-13-summation-trace",
+          "alt": "Trace of membrane potential in millivolts against time for one postsynaptic neuron, starting at the resting potential of about minus 70 millivolts, with the threshold potential, about minus 50 millivolts, shown as a dashed line. Four events follow. Excitatory neuron A firing alone gives a small rise, an EPSP, that stays below threshold. Inhibitory neuron C firing alone gives a small dip below the resting potential, an IPSP. Excitatory neurons A and B firing together give summed EPSPs that reach the threshold, and a full action potential follows. A, B and C firing together give a smaller rise, because the IPSP cancels part of the EPSPs, so the threshold is not reached and no action potential starts.",
+          "caption": "A and B are excitatory presynaptic neurons; C is inhibitory."
+        },
+        {
+          "type": "example",
+          "id": "ex-summation-sum",
+          "question": "A postsynaptic neuron has a resting potential of −70 mV and a threshold potential of −50 mV. At one moment, three excitatory synapses each depolarize it by 8 mV, and one inhibitory synapse hyperpolarizes it by 6 mV. Assuming the effects simply add, calculate the membrane potential, and state whether an action potential starts.",
+          "steps": [
+            "Excitatory inputs: $3 \\times 8 = 24$ mV of depolarization.",
+            "Inhibitory input: 6 mV of hyperpolarization.",
+            "Net: $-70 + 24 - 6 = -52$ mV.",
+            "−52 mV has not reached the threshold of −50 mV, so no action potential starts. Without the inhibitory synapse it would be −46 mV, which is past threshold."
+          ],
+          "answer": "$\\text{membrane potential} = -52\\text{ mV}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "-70+3*8-6",
+            "signed": true
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-ipsp",
+          "question": "Explain how an inhibitory neurotransmitter can stop a postsynaptic neuron from firing, even while some excitatory synapses on it are active. [4]",
+          "steps": [
+            "What the inhibitory neurotransmitter does to the membrane: hyperpolarizes it.",
+            "How the neuron combines its inputs: summation.",
+            "Link to the threshold."
+          ],
+          "answer": "The inhibitory neurotransmitter binds to receptors on the postsynaptic membrane. This opens channels, so chloride ions diffuse in or potassium ions diffuse out. The membrane is hyperpolarized, giving an inhibitory postsynaptic potential. The effects of the excitatory and inhibitory synapses are summed, so the hyperpolarization cancels part of the depolarization. If the net change does not reach the threshold potential, no action potential starts.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "binds receptors; Cl- in or K+ out; hyperpolarized (IPSP); excitatory and inhibitory effects summed; threshold not reached so no action potential",
+            "requires": [
+              "binds to receptors",
+              [
+                "chloride ions diffuse in",
+                "potassium ions diffuse out"
+              ],
+              "hyperpolarized",
+              "summed",
+              "threshold potential",
+              "no action potential"
+            ],
+            "forbids": [
+              "depolarizes the membrane",
+              "smaller action potential",
+              "less negative"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ipsp-direction",
+          "prompt": "An inhibitory neurotransmitter binds to a postsynaptic neuron at its resting potential. What happens to the membrane?",
+          "hint": "Inhibitory inputs move the membrane away from threshold.",
+          "options": [
+            {
+              "text": "It becomes more negative inside: it is hyperpolarized.",
+              "correct": true
+            },
+            {
+              "text": "It becomes less negative inside: it is depolarized.",
+              "correct": false
+            },
+            {
+              "text": "It reaches threshold and an action potential starts.",
+              "correct": false
+            },
+            {
+              "text": "It stays exactly at the resting potential.",
+              "correct": false
+            }
+          ],
+          "explain": "Chloride ions diffusing in, or potassium ions diffusing out, make the inside more negative. That is an IPSP.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It becomes more negative inside: it is hyperpolarized."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-all-or-nothing",
+          "prompt": "The summed inputs to a postsynaptic neuron just reach the threshold potential. What happens if one more excitatory synapse fires at the same moment?",
+          "hint": "Does the size of an action potential depend on how far past threshold the membrane goes?",
+          "options": [
+            {
+              "text": "A normal, full-sized action potential starts.",
+              "correct": true
+            },
+            {
+              "text": "A larger action potential starts.",
+              "correct": false
+            },
+            {
+              "text": "Two action potentials start side by side.",
+              "correct": false
+            },
+            {
+              "text": "No action potential starts, because the neuron is overloaded.",
+              "correct": false
+            }
+          ],
+          "explain": "Once threshold is reached, the action potential is always the same size. Summation only decides whether it happens.",
+          "verify": {
+            "kind": "choice",
+            "truth": "A normal, full-sized action potential starts."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-summation-mv",
+          "prompt": "A neuron rests at −70 mV, and its threshold is −55 mV. Four excitatory synapses each depolarize it by 5 mV, and two inhibitory synapses each hyperpolarize it by 4 mV, all at once. Assuming the effects simply add, calculate the membrane potential in mV.",
+          "hint": "Add the depolarizations, subtract the hyperpolarizations, starting from −70.",
+          "answer": {
+            "value": -58,
+            "tolerance": 0
+          },
+          "explain": "$-70 + 4 \\times 5 - 2 \\times 4 = -58$ mV. That has not reached −55 mV, so no action potential starts.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "-70+4*5-2*4",
+            "dp": 0,
+            "signed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "pain-consciousness",
+      "heading": "Pain and consciousness",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Pain is detected by free nerve endings of [[sensory-neuron|sensory neurons]] in the skin. They are \"free\" because they are bare branches of the neuron, with no special receptor cell around them."
+        },
+        {
+          "type": "text",
+          "text": "Their membranes contain channels for positively charged ions. The channels open in response to stimuli such as high temperature, acid, or capsaicin, the chemical in chilli peppers."
+        },
+        {
+          "type": "text",
+          "text": "Positive ions, such as $\\ce{Na+}$ and $\\ce{Ca^2+}$, diffuse into the nerve ending and depolarize its membrane. When the threshold potential is reached, action potentials start."
+        },
+        {
+          "type": "text",
+          "text": "The impulses pass along sensory neurons to the spinal cord and on to the brain. Pain is perceived in the brain, not in the skin: the nerve ending only detects the stimulus."
+        },
+        {
+          "type": "text",
+          "text": "Chilli feels hot because capsaicin opens the same channels that high temperature opens. It does not heat the skin at all."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-chilli-pain",
+          "question": "A cook chopping chilli peppers without gloves feels a burning pain in the skin of their hands. Explain how capsaicin from the peppers causes this pain. [4]",
+          "steps": [
+            "Where capsaicin acts: free nerve endings.",
+            "What it opens, and which ions move.",
+            "Threshold, impulses, and where pain is perceived."
+          ],
+          "answer": "Capsaicin acts on the free nerve endings of sensory neurons in the skin. It opens channels for positively charged ions in their membranes. Positive ions diffuse into the nerve endings and depolarize the membrane until the threshold potential is reached. Nerve impulses then pass along the sensory neuron to the spinal cord and on to the brain. Pain is perceived in the brain.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "free nerve endings of sensory neurons; capsaicin opens channels for positive ions; positive ions diffuse in, threshold reached; impulses to the brain where pain is perceived",
+            "requires": [
+              "free nerve endings",
+              "channels for positively charged ions",
+              "diffuse into",
+              "threshold potential",
+              "sensory neuron",
+              "brain",
+              "pain is perceived"
+            ],
+            "forbids": [
+              "heats the skin",
+              "raises the temperature",
+              "pain is felt in the skin"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pain-ions",
+          "prompt": "Acid touches the skin and opens channels in free nerve endings. Which change starts nerve impulses towards the brain?",
+          "hint": "Which ions do these channels let through, and which way do they move?",
+          "options": [
+            {
+              "text": "Positive ions diffuse in, depolarizing the membrane to threshold.",
+              "correct": true
+            },
+            {
+              "text": "Negative ions diffuse in, hyperpolarizing the membrane.",
+              "correct": false
+            },
+            {
+              "text": "Positive ions are pumped out, making the inside more negative.",
+              "correct": false
+            },
+            {
+              "text": "The acid itself travels along the neuron to the brain.",
+              "correct": false
+            }
+          ],
+          "explain": "The channels let positive ions in. The membrane depolarizes, and at threshold action potentials start.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Positive ions diffuse in, depolarizing the membrane to threshold."
+          }
+        },
+        {
+          "type": "text",
+          "text": "Feeling pain is part of consciousness: your awareness of yourself and your surroundings. No single neuron is conscious. Each one only receives signals, sums them, and fires or stays silent."
+        },
+        {
+          "type": "text",
+          "text": "Consciousness arises from the interactions of billions of neurons in the brain, linked by their synapses. It is an [[emergent-property|emergent property]]: a property of the whole system that none of its parts has, and that studying single neurons can't predict."
+        },
+        {
+          "type": "check",
+          "id": "check-emergent",
+          "prompt": "Why is consciousness described as an emergent property?",
+          "hint": "Does any one neuron have it?",
+          "options": [
+            {
+              "text": "It arises from interactions between many neurons, and no single neuron has it.",
+              "correct": true
+            },
+            {
+              "text": "Each neuron is slightly conscious, and the brain adds these up.",
+              "correct": false
+            },
+            {
+              "text": "It is produced by one neurotransmitter released throughout the brain.",
+              "correct": false
+            },
+            {
+              "text": "It appears only when pain receptors are stimulated.",
+              "correct": false
+            }
+          ],
+          "explain": "An emergent property belongs to the whole system and comes from the interactions of its parts, not from any part alone.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It arises from interactions between many neurons, and no single neuron has it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Neonicotinoids bind to acetylcholine receptors at insect synapses and are not broken down by acetylcholinesterase. The receptors stay blocked, transmission stops, and the insect is paralysed and dies.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Cocaine binds to dopamine reuptake transporters in the presynaptic membrane. Dopamine stays in the cleft and keeps stimulating the postsynaptic neuron.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "An inhibitory neurotransmitter opens channels that let $\\ce{Cl-}$ in or $\\ce{K+}$ out. The postsynaptic membrane is hyperpolarized: an inhibitory postsynaptic potential (IPSP).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Summation: EPSPs and IPSPs from several presynaptic neurons add together. An action potential starts only if the net depolarization reaches the threshold potential, and it is all or nothing.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Free nerve endings of sensory neurons in the skin have channels for positive ions that open with high temperature, acid or capsaicin. Ions enter, threshold is reached, and impulses travel to the brain, where pain is perceived.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Consciousness is an emergent property: it arises from interactions between billions of neurons in the brain, and no single neuron has it.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying neonicotinoids stop acetylcholine being released. They bind to the acetylcholine receptors on the postsynaptic membrane and block them.",
+    "Saying cocaine blocks dopamine receptors. It blocks the reuptake transporters on the presynaptic neuron, so dopamine stays in the cleft and keeps binding.",
+    "Writing that an inhibitory neurotransmitter depolarizes the membrane. It hyperpolarizes it: the inside becomes more negative than at rest.",
+    "Thinking that more EPSPs make a bigger action potential. Summation only decides whether threshold is reached; every action potential is the same size.",
+    "Saying pain is felt in the skin. Free nerve endings only detect the stimulus; pain is perceived in the brain.",
+    "Writing that capsaicin heats the skin. It opens the same channels for positive ions that high temperature opens."
+  ],
+  "examTips": [
+    "Paper 1A may show a synapse with a drug in it. Check which side it acts on: neonicotinoids at postsynaptic acetylcholine receptors, cocaine at presynaptic reuptake transporters.",
+    "\"Explain\" summation: say the membrane is hyperpolarized by inhibitory inputs and depolarized by excitatory ones, that the effects add, and link the net effect to the threshold and the all-or-nothing outcome.",
+    "\"Outline\" pain perception step by step: free nerve endings, channels for positive ions open, ions diffuse in, threshold reached, impulses along sensory neurons, pain perceived in the brain. Name the stimulus the question gives."
+  ],
+  "readingMinutes": 21
+}

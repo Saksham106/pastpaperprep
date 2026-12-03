@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "4.2",
+  "slug": "dna-replication-in-detail",
+  "title": "DNA replication in detail",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "[[dna-polymerase|DNA polymerase]] can only add nucleotides to the 3′ end of a strand, so every new strand grows from its 5′ end to its 3′ end. The two templates are [[antiparallel|antiparallel]], so one new strand, the [[leading-strand|leading strand]], is made continuously, while the other is made in short pieces called Okazaki fragments. In prokaryotes, primase, DNA polymerase III, DNA polymerase I and DNA ligase share the work, and DNA polymerase III proofreads as it goes.",
+  "goals": [
+    {
+      "text": "Tell the 5′ and 3′ ends of a strand apart, and explain why DNA polymerase builds new strands only in the 5′ to 3′ direction.",
+      "bullets": [
+        "D1.1.6"
+      ]
+    },
+    {
+      "text": "Compare replication on the leading and lagging strands, using the terms continuous, discontinuous and Okazaki fragments, and say how often each needs an RNA primer.",
+      "bullets": [
+        "D1.1.7"
+      ]
+    },
+    {
+      "text": "Outline what DNA primase, DNA polymerase III, DNA polymerase I and DNA ligase each do in prokaryotic replication.",
+      "bullets": [
+        "D1.1.8"
+      ]
+    },
+    {
+      "text": "Explain how DNA polymerase III proofreads a new strand by removing and replacing a mismatched nucleotide.",
+      "bullets": [
+        "D1.1.9"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2",
+    "4.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "leading and lagging strand",
+    "Okazaki fragments",
+    "5 prime and 3 prime ends of DNA",
+    "DNA polymerase I and III",
+    "primase and ligase",
+    "DNA proofreading"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-base-pairing",
+      "prompt": "In DNA, which base pairs with guanine?",
+      "hint": "The pairs are always one larger base with one smaller base.",
+      "options": [
+        {
+          "text": "cytosine",
+          "correct": true
+        },
+        {
+          "text": "thymine",
+          "correct": false
+        },
+        {
+          "text": "adenine",
+          "correct": false
+        },
+        {
+          "text": "uracil",
+          "correct": false
+        }
+      ],
+      "explain": "Guanine pairs with cytosine, and adenine with thymine. Uracil is found only in RNA. Revise it in {{lesson:1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "cytosine"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-helicase",
+      "prompt": "What does [[helicase|helicase]] do in DNA replication?",
+      "hint": "It acts before any new strand can be built.",
+      "options": [
+        {
+          "text": "It unwinds the double helix and separates the two strands.",
+          "correct": true
+        },
+        {
+          "text": "It links free nucleotides into a new strand.",
+          "correct": false
+        },
+        {
+          "text": "It breaks the covalent bonds of the sugar–phosphate backbone.",
+          "correct": false
+        }
+      ],
+      "explain": "Helicase breaks the hydrogen bonds between paired bases, so each strand can act as a template. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "It unwinds the double helix and separates the two strands."
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-semi-conservative",
+      "prompt": "After one round of replication, what does each new DNA molecule contain?",
+      "hint": "Each original strand acts as a template.",
+      "options": [
+        {
+          "text": "one original strand and one new strand",
+          "correct": true
+        },
+        {
+          "text": "two new strands",
+          "correct": false
+        },
+        {
+          "text": "two original strands",
+          "correct": false
+        }
+      ],
+      "explain": "Replication is semi-conservative: each molecule keeps one original strand as the template for its new partner. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "one original strand and one new strand"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "directionality",
+      "heading": "The 5′ and 3′ ends of a strand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In {{lesson:4.1}} you saw [[dna-polymerase|DNA polymerase]] build a new strand along a template. At HL you also need to know which way it builds, because that shapes everything else in this lesson."
+        },
+        {
+          "type": "text",
+          "text": "Recall from {{lesson:1.2}} that the carbons of deoxyribose are numbered 1′ to 5′. The phosphate is attached to carbon 5′, and carbon 3′ carries an OH (hydroxyl) group. In a strand, each phosphate is also bonded to carbon 3′ of the nucleotide before it."
+        },
+        {
+          "type": "text",
+          "text": "So the two ends of a strand differ. At the 5′ end (5′ terminal), the last phosphate on carbon 5′ is bonded to nothing further. At the 3′ end (3′ terminal), the last sugar has a free OH group on carbon 3′."
+        },
+        {
+          "type": "figure",
+          "id": "4-2-adding-nucleotide",
+          "alt": "Part of a DNA molecule during replication, drawn as circles for phosphates, pentagons for deoxyribose and rectangles for bases. On the right, the template strand of three nucleotides runs from its 3 prime end at the top to its 5 prime end at the bottom. On the left, the new strand starts with a free phosphate at its 5 prime end at the top and has two nucleotides, bases A and G, paired with T and C. Below them, a free nucleotide with base C pairs with G on the template. A dashed line labelled new bond joins the phosphate of the free nucleotide to carbon 3 prime of the last sugar of the new strand. An arrow beside the new strand points down, labelled grows 5 prime to 3 prime.",
+          "caption": "The new nucleotide's phosphate (on its carbon 5′) bonds to carbon 3′ at the end of the growing strand."
+        },
+        {
+          "type": "result",
+          "statement": "DNA polymerases add nucleotides only to the 3′ end of a strand: they bond the phosphate on carbon 5′ of a free nucleotide to carbon 3′ at the end of the strand. So a new strand always grows in the 5′ to 3′ direction.",
+          "why": "The active site of DNA polymerase catalyses only this one linking reaction, so it can never add a nucleotide to the 5′ end."
+        },
+        {
+          "type": "text",
+          "text": "The new strand and its template are [[antiparallel|antiparallel]]. So while the new strand grows 5′ to 3′, DNA polymerase moves along the template from the template's 3′ end towards its 5′ end."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-direction",
+          "question": "Explain why a new strand of DNA can only be built in the 5′ to 3′ direction. [3]",
+          "steps": [
+            "Say how the two ends differ.",
+            "Say which end DNA polymerase adds to, and which bond it makes.",
+            "Conclude the direction."
+          ],
+          "answer": "The 5′ end of a strand has a free phosphate on carbon 5′, and the 3′ end has a free OH group on carbon 3′ of deoxyribose. DNA polymerase can only bond the phosphate on carbon 5′ of a free nucleotide to carbon 3′ at the end of the strand. So nucleotides are only ever added to the 3′ end, and the new strand grows in the 5′ to 3′ direction.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "5′ end has free phosphate, 3′ end has free OH; polymerase links nucleotide's 5′ phosphate to strand's 3′ carbon; added only to 3′ end; grows 5′ to 3′",
+            "requires": [
+              "free phosphate on carbon 5′",
+              "free OH group on carbon 3′",
+              "phosphate on carbon 5′ of a free nucleotide",
+              "only ever added to the 3′ end",
+              "5′ to 3′ direction"
+            ],
+            "forbids": [
+              "added to the 5′ end",
+              "3′ to 5′ direction"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-new-strand-sequence",
+          "prompt": "A template strand reads 3′-TACGGT-5′. Which is the new strand built on it?",
+          "hint": "Pair each base, then remember the new strand is antiparallel to the template.",
+          "options": [
+            {
+              "text": "5′-ATGCCA-3′",
+              "correct": true
+            },
+            {
+              "text": "3′-ATGCCA-5′",
+              "correct": false
+            },
+            {
+              "text": "5′-AUGCCA-3′",
+              "correct": false
+            },
+            {
+              "text": "5′-TACGGT-3′",
+              "correct": false
+            }
+          ],
+          "explain": "T pairs with A and C with G, giving ATGCCA. The new strand runs the opposite way to the template, so its 5′ end lies opposite the template's 3′ end. Uracil is found only in RNA.",
+          "verify": {
+            "kind": "choice",
+            "truth": "5′-ATGCCA-3′"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-add-where",
+          "prompt": "Where does DNA polymerase add the next nucleotide to a growing strand?",
+          "hint": "Which end of the strand has a free carbon 3′?",
+          "options": [
+            {
+              "text": "at the 3′ end, bonded to carbon 3′ of the last sugar",
+              "correct": true
+            },
+            {
+              "text": "at the 5′ end, bonded to the free phosphate",
+              "correct": false
+            },
+            {
+              "text": "at either end, depending on the template",
+              "correct": false
+            }
+          ],
+          "explain": "The new nucleotide's phosphate bonds to carbon 3′ at the 3′ end. DNA polymerase can never add to the 5′ end, whatever the template.",
+          "verify": {
+            "kind": "choice",
+            "truth": "at the 3′ end, bonded to carbon 3′ of the last sugar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "leading-lagging",
+      "heading": "Leading and lagging strands",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[[helicase|Helicase]] unwinds the DNA at a replication fork, and the fork moves along the molecule as replication goes on. Both separated strands are copied at the same fork."
+        },
+        {
+          "type": "text",
+          "text": "DNA polymerase can't start a strand from nothing: it can only add to an existing 3′ end. So each new stretch of DNA begins at an RNA primer, a short strand of RNA nucleotides paired with the template."
+        },
+        {
+          "type": "text",
+          "text": "The two templates are antiparallel, and every new strand grows 5′ to 3′. So the two new strands must grow in opposite directions: one towards the fork, one away from it."
+        },
+        {
+          "type": "definition",
+          "term": "leading strand",
+          "statement": "The new strand that grows towards the replication fork. It is made continuously, in one piece, from a single RNA primer as the fork opens.",
+          "plain": "The strand that can simply follow the fork."
+        },
+        {
+          "type": "text",
+          "text": "The other new strand, the lagging strand, must grow away from the fork. It is made discontinuously, in short sections called Okazaki fragments. As the fork exposes more template, a new RNA primer is laid down and a new fragment is built from it."
+        },
+        {
+          "type": "figure",
+          "id": "4-2-replication-fork",
+          "alt": "A replication fork in a prokaryote. On the right is unreplicated double-stranded DNA, and an arrow shows the fork moving to the right. Helicase sits where the two template strands separate. The top template runs from 3 prime on the left to 5 prime on the right; the bottom template runs from 5 prime on the left to 3 prime on the right. Below the top template, the leading strand is one continuous piece running 5 prime to 3 prime from left to right, with one RNA primer at its left end, and its arrowhead points towards the fork, where DNA polymerase III adds nucleotides to its 3 prime end. Above the bottom template, the lagging strand is three separate Okazaki fragments, each running 5 prime to 3 prime from right to left, away from the fork, with its own RNA primer at its right end. The primer nearest the fork is labelled as made by primase. At the gap between the two oldest fragments, a label says DNA polymerase I replaces the primer with DNA, then DNA ligase seals the gap.",
+          "caption": "Both new strands grow 5′ to 3′. The enzymes labelled here are explained in the next section."
+        },
+        {
+          "type": "result",
+          "statement": "Leading strand: continuous, needs an RNA primer only once. Lagging strand: discontinuous, made as Okazaki fragments, needs a new RNA primer for every fragment. Both are built 5′ to 3′.",
+          "why": "The leading strand grows towards the fork and can follow it; the lagging strand grows away from it, so it must restart each time more template is exposed."
+        },
+        {
+          "type": "example",
+          "id": "ex-deduce-leading",
+          "question": "In a diagram of a replication fork, a template strand runs 3′ to 5′ from left to right, and the fork is moving to the right. Deduce whether the new strand made on this template is the leading strand or the lagging strand. [2]",
+          "steps": [
+            "The new strand is antiparallel, so it runs 5′ to 3′ from left to right.",
+            "It grows at its 3′ end, so it grows to the right, the same way as the fork.",
+            "A strand that follows the fork is made continuously."
+          ],
+          "answer": "The new strand runs 5′ to 3′ from left to right, because it is antiparallel to the template. Nucleotides are added to its 3′ end, so it grows towards the fork and can be made continuously. It is the leading strand.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "new strand antiparallel, so 5′ to 3′ left to right; grows at 3′ end towards the fork; continuous, so leading strand",
+            "requires": [
+              "5′ to 3′ from left to right",
+              "towards the fork",
+              "leading strand"
+            ],
+            "forbids": [
+              "away from the fork",
+              "lagging strand"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-lagging",
+          "question": "Explain why DNA replication is continuous on one new strand but discontinuous on the other. [4]",
+          "steps": [
+            "Start from the cause: antiparallel templates, and DNA polymerase builds only 5′ to 3′.",
+            "Leading strand: towards the fork, so continuous, one primer.",
+            "Lagging strand: away from the fork, so Okazaki fragments, a primer for each."
+          ],
+          "answer": "The two template strands are antiparallel. DNA polymerase can only add nucleotides to the 3′ end, so each new strand is built in the 5′ to 3′ direction. On the leading strand this direction is towards the replication fork, so the strand is made continuously from one RNA primer. On the lagging strand it is away from the fork, so the strand is made in short Okazaki fragments as the fork exposes more template. Each Okazaki fragment needs its own RNA primer, so primers are added repeatedly on the lagging strand.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "templates antiparallel; polymerase adds only to 3′ end so 5′ to 3′; leading towards fork, continuous, one primer; lagging away from fork, Okazaki fragments; primer for each fragment",
+            "requires": [
+              "antiparallel",
+              "only add nucleotides to the 3′ end",
+              "towards the replication fork",
+              "made continuously",
+              "away from the fork",
+              "Okazaki fragments",
+              "its own RNA primer"
+            ],
+            "forbids": [
+              "3′ to 5′ direction",
+              "lagging strand is made continuously",
+              "leading strand is made discontinuously"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-primer-count",
+          "prompt": "One replication fork in a bacterium copies 36,000 base pairs. On the lagging strand, Okazaki fragments here are about 1,500 nucleotides long. How many RNA primers are needed for both new strands at this fork?",
+          "hint": "Count the lagging strand's fragments, then remember the leading strand.",
+          "options": [
+            {
+              "text": "$25$",
+              "correct": true
+            },
+            {
+              "text": "$24$",
+              "correct": false
+            },
+            {
+              "text": "$2$",
+              "correct": false
+            }
+          ],
+          "explain": "The lagging strand needs $36\\,000 \\div 1500 = 24$ primers, one per fragment. The leading strand needs just one, so $24 + 1 = 25$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "36000/1500 + 1"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-okazaki",
+          "prompt": "Which statement about Okazaki fragments is correct?",
+          "hint": "In which direction is every new piece of DNA built?",
+          "options": [
+            {
+              "text": "They are made on the lagging strand, each in the 5′ to 3′ direction.",
+              "correct": true
+            },
+            {
+              "text": "They are made on the leading strand as it follows the fork.",
+              "correct": false
+            },
+            {
+              "text": "They are made in the 3′ to 5′ direction, towards the fork.",
+              "correct": false
+            },
+            {
+              "text": "They are short RNA strands that start replication.",
+              "correct": false
+            }
+          ],
+          "explain": "Okazaki fragments are short sections of DNA on the lagging strand. Like all new DNA, each is built 5′ to 3′, away from the fork. The short RNA strands are the primers.",
+          "verify": {
+            "kind": "choice",
+            "truth": "They are made on the lagging strand, each in the 5′ to 3′ direction."
+          }
+        }
+      ]
+    },
+    {
+      "id": "enzymes",
+      "heading": "The enzymes of replication in prokaryotes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You need to know this for prokaryotes, such as the bacterium Escherichia coli. Behind helicase at each fork, four enzymes act in this order."
+        },
+        {
+          "type": "text",
+          "text": "1. DNA primase makes each RNA primer. It joins RNA nucleotides complementary to the template, giving DNA polymerase a 3′ end to build on. It acts once on the leading strand and once for every Okazaki fragment."
+        },
+        {
+          "type": "text",
+          "text": "2. DNA polymerase III adds DNA nucleotides to the 3′ end of the primer, by [[complementary-base-pairing|complementary base pairing]] with the template, in the 5′ to 3′ direction. It builds the leading strand and every Okazaki fragment, so it makes almost all the new DNA."
+        },
+        {
+          "type": "text",
+          "text": "3. DNA polymerase I removes the RNA nucleotides of each primer and replaces them with DNA nucleotides."
+        },
+        {
+          "type": "text",
+          "text": "4. DNA ligase seals the gap left between neighbouring fragments. It forms the last covalent bond between a sugar and a phosphate in the backbone, joining the Okazaki fragments into one continuous strand."
+        },
+        {
+          "type": "text",
+          "text": "The finished product is [[semi-conservative-replication|semi-conservative]]: each new DNA molecule has one template strand and one new strand made entirely of DNA."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-enzymes",
+          "question": "Outline the roles of DNA primase, DNA polymerase III, DNA polymerase I and DNA ligase in DNA replication in prokaryotes. [4]",
+          "steps": [
+            "One sentence per enzyme, in the order they act.",
+            "Say what each acts on and what it does."
+          ],
+          "answer": "DNA primase makes a short RNA primer, complementary to the template, which provides a 3′ end. DNA polymerase III adds DNA nucleotides to the 3′ end of the primer, building the new strand 5′ to 3′ by complementary base pairing. DNA polymerase I removes the RNA primer and replaces it with DNA nucleotides. DNA ligase joins the Okazaki fragments by forming the covalent bond in the sugar–phosphate backbone that seals each gap.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "primase makes RNA primer; pol III adds DNA nucleotides to 3′ end 5′ to 3′; pol I removes primer and replaces with DNA; ligase joins Okazaki fragments with backbone covalent bond",
+            "requires": [
+              "DNA primase makes a short RNA primer",
+              "DNA polymerase III adds DNA nucleotides",
+              "removes the RNA primer",
+              "replaces it with DNA",
+              "joins the Okazaki fragments"
+            ],
+            "forbids": [
+              "primase removes",
+              "ligase forms hydrogen bonds",
+              "DNA polymerase I adds the primer"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-enzyme-order",
+          "prompt": "In which order do these enzymes act on one Okazaki fragment?",
+          "hint": "A fragment must be started, built, have its primer swapped, then be joined.",
+          "options": [
+            {
+              "text": "primase, DNA polymerase III, DNA polymerase I, DNA ligase",
+              "correct": true
+            },
+            {
+              "text": "DNA polymerase III, primase, DNA ligase, DNA polymerase I",
+              "correct": false
+            },
+            {
+              "text": "primase, DNA polymerase I, DNA polymerase III, DNA ligase",
+              "correct": false
+            },
+            {
+              "text": "DNA ligase, primase, DNA polymerase III, DNA polymerase I",
+              "correct": false
+            }
+          ],
+          "explain": "Primase lays down the primer, DNA polymerase III extends it, DNA polymerase I replaces the primer with DNA, and ligase seals the last gap.",
+          "verify": {
+            "kind": "choice",
+            "truth": "primase, DNA polymerase III, DNA polymerase I, DNA ligase"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-faulty-ligase",
+          "prompt": "A bacterium makes a faulty DNA ligase. Which new strand is most affected?",
+          "hint": "Which strand is made of many pieces that must be joined?",
+          "options": [
+            {
+              "text": "the lagging strand, which is left as separate Okazaki fragments",
+              "correct": true
+            },
+            {
+              "text": "the leading strand, which can no longer be started",
+              "correct": false
+            },
+            {
+              "text": "both strands equally, because no nucleotides can be added",
+              "correct": false
+            }
+          ],
+          "explain": "Ligase joins fragments; it doesn't start strands or add nucleotides. The lagging strand is built as many fragments, so it is left with many gaps.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the lagging strand, which is left as separate Okazaki fragments"
+          }
+        }
+      ]
+    },
+    {
+      "id": "proofreading",
+      "heading": "Proofreading by DNA polymerase III",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Complementary base pairing makes copying accurate, but now and then DNA polymerase III adds a nucleotide whose base doesn't pair with the template, such as T opposite G. This is a mismatched base."
+        },
+        {
+          "type": "text",
+          "text": "DNA polymerase III checks each nucleotide it has just added. If the base at the 3′ terminal is mismatched, it removes that nucleotide and adds one with the correctly matched base in its place. Then it carries on building the strand."
+        },
+        {
+          "type": "text",
+          "text": "Proofreading greatly cuts the number of errors. If a mismatch is not corrected, it can be copied at the next replication as a changed base pair: a [[mutation|mutation]]."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-proofreading",
+          "question": "Explain how DNA polymerase III reduces the number of errors in newly replicated DNA. [3]",
+          "steps": [
+            "Name the error: a mismatched base at the 3′ terminal.",
+            "Say what the enzyme does: removes it, then replaces it.",
+            "Give the result."
+          ],
+          "answer": "DNA polymerase III checks whether the base of each nucleotide it adds pairs correctly with the template. If the nucleotide at the 3′ terminal has a mismatched base, DNA polymerase III removes it. It then replaces it with a nucleotide whose base is correctly matched and continues adding nucleotides. So errors are corrected before they can become mutations.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "pol III checks pairing; mismatched nucleotide at 3′ terminal removed; replaced by correctly matched nucleotide; fewer mutations",
+            "requires": [
+              "mismatched base",
+              "3′ terminal",
+              "removes it",
+              "correctly matched"
+            ],
+            "forbids": [
+              "DNA ligase",
+              "DNA polymerase I",
+              "helicase"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-proofread-what",
+          "prompt": "During proofreading, what does DNA polymerase III remove?",
+          "hint": "Proofreading fixes the most recent mistake, where the enzyme is working.",
+          "options": [
+            {
+              "text": "the nucleotide with a mismatched base at the 3′ terminal of the new strand",
+              "correct": true
+            },
+            {
+              "text": "the RNA primer at the 5′ end of the new strand",
+              "correct": false
+            },
+            {
+              "text": "the nucleotide in the template strand opposite the mismatch",
+              "correct": false
+            }
+          ],
+          "explain": "DNA polymerase III removes the wrong nucleotide it has just added, at the 3′ terminal. The template is never changed, and primers are removed by DNA polymerase I.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the nucleotide with a mismatched base at the 3′ terminal of the new strand"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-error-fold",
+          "prompt": "In a lab test, normal DNA polymerase III made 3 errors per 10 million nucleotides added. A mutant form that can't proofread made 420 errors per 10 million. How many times more errors did the mutant make?",
+          "hint": "\"How many times more\" means divide, not subtract.",
+          "options": [
+            {
+              "text": "$140$",
+              "correct": true
+            },
+            {
+              "text": "$417$",
+              "correct": false
+            },
+            {
+              "text": "$1260$",
+              "correct": false
+            }
+          ],
+          "explain": "$420 \\div 3 = 140$. Subtracting gives 417, which is a difference, not a ratio.",
+          "verify": {
+            "kind": "exact",
+            "truth": "420/3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "A strand has a 5′ end (free phosphate on carbon 5′) and a 3′ end (free OH on carbon 3′). DNA polymerases bond the 5′ phosphate of a new nucleotide to the 3′ end, so new strands grow 5′ to 3′.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Leading strand: made continuously towards the fork, from one RNA primer. Lagging strand: made discontinuously away from the fork, as Okazaki fragments, each with its own RNA primer.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Prokaryotes: primase makes RNA primers; DNA polymerase III adds DNA nucleotides 5′ to 3′; DNA polymerase I replaces primers with DNA; DNA ligase seals the gaps between fragments.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Proofreading (prokaryotes): DNA polymerase III removes a nucleotide with a mismatched base from the 3′ terminal and replaces it with a correctly matched one.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying DNA polymerase adds nucleotides to the 5′ end, or builds the lagging strand 3′ to 5′. It adds only to the 3′ end, so every new strand, including each Okazaki fragment, grows 5′ to 3′.",
+    "Saying only the lagging strand needs a primer. The leading strand needs one too, but only once; the lagging strand needs one for every Okazaki fragment.",
+    "Calling the primer DNA, or saying primase removes it. Primase makes a primer of RNA; in prokaryotes, DNA polymerase I removes it and puts DNA in its place.",
+    "Saying DNA ligase forms hydrogen bonds between bases. It forms the covalent bond in the sugar–phosphate backbone that joins neighbouring fragments.",
+    "Giving proofreading to ligase or primase. In prokaryotes, proofreading is DNA polymerase III removing a mismatched nucleotide from the 3′ terminal and replacing it."
+  ],
+  "examTips": [
+    "\"Explain\" leading and lagging strands (Paper 2 Section B): chain the reasons. Antiparallel templates, DNA polymerase builds only 5′ to 3′, so one strand grows towards the fork (continuous) and the other away from it (Okazaki fragments, a primer each). Each link earns a mark.",
+    "\"Outline\" the enzymes: one sentence per enzyme, saying what it acts on and what it does. Write DNA polymerase I and DNA polymerase III, not just \"DNA polymerase\": their roles differ.",
+    "On a strand diagram (Paper 1A, Paper 2 Section A), the 5′ end has the free phosphate and the 3′ end has the free OH on carbon 3′ of deoxyribose. The next nucleotide always joins at the 3′ end."
+  ],
+  "readingMinutes": 23
+}

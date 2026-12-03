@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 320" role="img" aria-labelledby="t">
+  <title id="t">Side view across the Amazon basin, not to scale, with the Atlantic Ocean on the right (east) and the Andes mountains on the left (west). An arrow along the top shows moist air moving west from the ocean. Rain from a cloud near the coast falls on the easternmost stretch of rainforest. From each stretch of forest, a dashed arrow shows water vapour rising by transpiration and drifting west, where it forms a cloud that rains on the next stretch of forest to the west. The same water falls as rain several times as the air crosses the forest.</title>
+  <defs><marker id="ah424a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>
+  <!-- ground, ocean, Andes -->
+  <path d="M20 250 L640 250" stroke="currentColor" stroke-width="1.6"/>
+  <rect x="640" y="250" width="130" height="24" fill="var(--t2-ink)" fill-opacity="0.3"/>
+  <path d="M20 250 L60 150 L90 190 L120 130 L160 250 Z" fill="var(--muted)" fill-opacity="0.35" stroke="currentColor" stroke-width="1.4"/>
+  <text x="90" y="272" font-size="15" fill="currentColor" text-anchor="middle">Andes (west)</text>
+  <text x="705" y="296" font-size="15" fill="currentColor" text-anchor="middle">Atlantic Ocean</text>
+  <text x="705" y="314" font-size="15" fill="currentColor" text-anchor="middle">(east)</text>
+  <!-- moist air -->
+  <path d="M740 34 L190 34" stroke="currentColor" stroke-width="1.8" fill="none" marker-end="url(#ah424a)"/>
+  <text x="470" y="24" font-size="15" fill="currentColor" text-anchor="middle">moist air moves west</text>
+  <!-- forests -->
+  <g fill="var(--t3-ink)" fill-opacity="0.45" stroke="currentColor" stroke-width="1.2">
+    <circle cx="200" cy="228" r="14"/><circle cx="226" cy="222" r="16"/><circle cx="252" cy="228" r="14"/>
+    <circle cx="380" cy="228" r="14"/><circle cx="406" cy="222" r="16"/><circle cx="432" cy="228" r="14"/>
+    <circle cx="560" cy="228" r="14"/><circle cx="586" cy="222" r="16"/><circle cx="612" cy="228" r="14"/>
+  </g>
+  <g stroke="currentColor" stroke-width="2">
+    <path d="M200 242 L200 250 M226 238 L226 250 M252 242 L252 250"/>
+    <path d="M380 242 L380 250 M406 238 L406 250 M432 242 L432 250"/>
+    <path d="M560 242 L560 250 M586 238 L586 250 M612 242 L612 250"/>
+  </g>
+  <text x="406" y="272" font-size="15" fill="currentColor" text-anchor="middle">rainforest</text>
+  <!-- clouds -->
+  <g fill="var(--muted)" fill-opacity="0.3" stroke="currentColor" stroke-width="1.2">
+    <ellipse cx="320" cy="92" rx="48" ry="20"/>
+    <ellipse cx="500" cy="92" rx="48" ry="20"/>
+    <ellipse cx="680" cy="92" rx="48" ry="20"/>
+  </g>
+  <!-- transpiration arrows (up and west, dashed) -->
+  <g stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4" fill="none">
+    <path d="M584 200 L518 116" marker-end="url(#ah424a)"/>
+    <path d="M404 200 L338 116" marker-end="url(#ah424a)"/>
+  </g>
+  <!-- rain (down and slightly west) -->
+  <g stroke="var(--t2-ink)" stroke-width="1.6">
+    <path d="M656 116 L604 196 M672 116 L620 196 M688 116 L636 196"/>
+    <path d="M476 116 L424 196 M492 116 L440 196 M508 116 L456 196"/>
+    <path d="M296 116 L244 196 M312 116 L260 196 M328 116 L276 196"/>
+  </g>
+  <!-- labels -->
+  <g stroke="currentColor" stroke-width="1">
+    <path d="M560 170 L638 204"/>
+    <path d="M664 150 L700 150"/>
+    <path d="M520 74 L540 58"/>
+  </g>
+  <text x="642" y="214" font-size="14" fill="currentColor">transpiration</text>
+  <text x="704" y="155" font-size="14" fill="currentColor">rain</text>
+  <text x="544" y="60" font-size="14" fill="currentColor">clouds form</text>
+</svg>

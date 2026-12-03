@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "4.5",
+  "slug": "mutation",
+  "title": "Mutation",
+  "level": "SL",
+  "topic": 4,
+  "summary": "A [[gene|gene]] [[mutation|mutation]] is a change to the base sequence of a [[gene|gene]]: a base is swapped, added or removed. Some mutations change nothing, some change one amino acid, and some wreck the whole [[polypeptide|polypeptide]]. Mutations happen at random, and they are the original source of every new allele that evolution works with.",
+  "goals": [
+    {
+      "text": "Distinguish [[base-substitution|base substitutions]], insertions and deletions in a [[dna|DNA]] base sequence.",
+      "bullets": [
+        "D1.3.1"
+      ]
+    },
+    {
+      "text": "Explain why a [[base-substitution|base substitution]] may or may not change one amino acid, and why insertions and deletions usually stop a polypeptide working.",
+      "bullets": [
+        "D1.3.2",
+        "D1.3.3"
+      ]
+    },
+    {
+      "text": "Outline the causes of gene mutation, with examples of chemical [[mutagen|mutagens]] and mutagenic radiation, and explain why mutation is random.",
+      "bullets": [
+        "D1.3.4",
+        "D1.3.5"
+      ]
+    },
+    {
+      "text": "Compare mutations in germ cells and somatic cells, and explain why mutation is the source of all genetic variation.",
+      "bullets": [
+        "D1.3.6",
+        "D1.3.7"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2",
+    "1.3",
+    "1.9",
+    "2.3",
+    "4.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "types of mutation",
+    "frameshift mutation",
+    "point mutation",
+    "mutagens",
+    "germ line and somatic mutations",
+    "silent mutation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-count-bases",
+      "prompt": "A polypeptide is 150 amino acids long. How many mRNA bases code for it, not counting the stop [[codon|codon]]?",
+      "hint": "Each amino acid is coded for by one codon. How many bases are in a codon?",
+      "answer": {
+        "value": 450,
+        "tolerance": 0
+      },
+      "explain": "One codon of three bases per amino acid: $150 \\times 3 = 450$ bases. Revise it in {{lesson:4.3}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "150*3",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-degenerate-code",
+      "prompt": "The codons ACU, ACC, ACA and ACG all code for threonine. What property of the [[genetic-code|genetic code]] does this show?",
+      "hint": "Four different codons, one amino acid.",
+      "options": [
+        {
+          "text": "it is degenerate",
+          "correct": true
+        },
+        {
+          "text": "it is universal",
+          "correct": false
+        },
+        {
+          "text": "it has a start codon",
+          "correct": false
+        }
+      ],
+      "explain": "More than one codon can code for the same amino acid: [[degeneracy|degeneracy]]. Universal means all organisms use the same code. Revise it in {{lesson:4.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it is degenerate"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "types",
+      "heading": "Substitutions, insertions and deletions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A gene is a sequence of [[nucleotide|nucleotides]] in [[dna|DNA]]. A gene mutation is a structural change to that base sequence, at the molecular level. There are three kinds."
+        },
+        {
+          "type": "figure",
+          "id": "4-5-mutation-types",
+          "alt": "Four rows of the same DNA base sequence split into triplets. Original: ATG CAT GGA TCA. Substitution: ATG CTT GGA TCA, one A replaced by T, so only the second triplet changes. Insertion: ATG CAA TGG ATC A, an extra A added, so this triplet and every later one change, a frameshift. Deletion: ATG CTG GAT CA, one A removed, so this triplet and every later one change, a frameshift.",
+          "caption": "One base changed, added or removed. Only the substitution leaves the later triplets alone."
+        },
+        {
+          "type": "definition",
+          "term": "base substitution",
+          "statement": "A mutation in which one base in the DNA sequence is replaced by a different base. The number of bases stays the same.",
+          "plain": "One letter of the code is swapped for another."
+        },
+        {
+          "type": "text",
+          "text": "An insertion adds one or more nucleotides to the sequence, and a deletion removes one or more."
+        },
+        {
+          "type": "text",
+          "text": "Base substitutions are the source of [[single-nucleotide-polymorphism|single-nucleotide polymorphisms]] (SNPs): positions where individuals of a species differ by one base."
+        },
+        {
+          "type": "text",
+          "text": "In a coding sequence, a substitution changes only one codon. Because of degeneracy, the new codon may code for the same amino acid, so the polypeptide is unchanged. Otherwise one amino acid is replaced by another. Rarely, the new codon is a stop codon, which cuts the polypeptide short."
+        },
+        {
+          "type": "example",
+          "id": "ex-deduce-valine-codon",
+          "question": "Part of an mRNA molecule contains the codon GUU. The table shows what some codons code for. $\\begin{array}{c|c} \\text{codon} & \\text{amino acid} \\\\ \\hline \\text{GUU} & \\text{valine} \\\\ \\text{GUC} & \\text{valine} \\\\ \\text{GCU} & \\text{alanine} \\end{array}$ Base substitution X in the gene changes this codon to GUC. Base substitution Y changes it to GCU. Deduce the effect of each on the polypeptide. [2]",
+          "steps": [
+            "Look up the amino acid for each new codon in the table.",
+            "X gives GUC, valine: the same amino acid as GUU.",
+            "Y gives GCU, alanine: a different amino acid."
+          ],
+          "answer": "Substitution X has no effect on the polypeptide, because the code is degenerate and GUC also codes for valine. Substitution Y replaces valine with alanine, so the polypeptide differs by one amino acid.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "X: GUC is still valine, no change (degeneracy); Y: valine replaced by alanine, one amino acid",
+            "requires": [
+              [
+                "no effect",
+                "unchanged"
+              ],
+              [
+                "degenerate",
+                "degeneracy"
+              ],
+              "alanine",
+              "one amino acid"
+            ],
+            "forbids": [
+              "frameshift",
+              "every amino acid after"
+            ]
+          }
+        },
+        {
+          "type": "definition",
+          "term": "frameshift mutation",
+          "statement": "An insertion or deletion, in the coding sequence of a gene, of a number of bases that is not a multiple of three. It shifts the reading frame, so every codon after it is changed.",
+          "plain": "The triplets are read from the wrong starting point from the mutation onwards."
+        },
+        {
+          "type": "text",
+          "text": "After a frameshift, many amino acids are wrong, and a stop codon often turns up early. So the polypeptide is very likely to stop functioning."
+        },
+        {
+          "type": "text",
+          "text": "Adding or removing a multiple of three bases keeps the reading frame. A small change like this adds or removes an amino acid or two. Large insertions or deletions change so much of the polypeptide that it usually stops working too."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-substitution-deletion",
+          "question": "Compare and contrast the likely effects on a polypeptide of a base substitution and of the deletion of one nucleotide near the start of the coding sequence of a gene. [4]",
+          "steps": [
+            "Give one similarity, then contrast how many codons each one changes and what that does to the polypeptide."
+          ],
+          "answer": "Both are changes to the base sequence of the gene, and both can change the amino acid sequence of the polypeptide. A base substitution changes only one codon, so it replaces one amino acid, or none if the new codon still gives the same amino acid; rarely it makes a stop codon. The deletion causes a frameshift, so every codon after it is changed and many amino acids are wrong. The polypeptide made after the deletion is very likely to stop functioning, while after a substitution it often still works.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both change base sequence; substitution one codon, one or no amino acid changed; deletion frameshift, every later codon changed; likely non-functional",
+            "requires": [
+              "both",
+              "one codon",
+              "same amino acid",
+              "frameshift",
+              [
+                "every codon after",
+                "all codons after"
+              ],
+              [
+                "stop functioning",
+                "not function"
+              ]
+            ],
+            "forbids": [
+              "substitution always changes",
+              "deletion changes one amino acid"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-name-mutation",
+          "prompt": "Part of a gene reads GCA TTC AGT. After a mutation it reads GCA TTG CAG T. Which type of mutation has occurred?",
+          "hint": "Count the bases before and after.",
+          "options": [
+            {
+              "text": "insertion",
+              "correct": true
+            },
+            {
+              "text": "substitution",
+              "correct": false
+            },
+            {
+              "text": "deletion",
+              "correct": false
+            }
+          ],
+          "explain": "The new sequence has one extra base, a G after TT. Every triplet from there on is shifted, which a substitution would not do.",
+          "verify": {
+            "kind": "choice",
+            "truth": "insertion"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-in-frame-deletion",
+          "prompt": "Which deletion from the coding sequence of a gene keeps the reading frame?",
+          "hint": "Codons are read three bases at a time.",
+          "options": [
+            {
+              "text": "three adjacent nucleotides",
+              "correct": true
+            },
+            {
+              "text": "one nucleotide",
+              "correct": false
+            },
+            {
+              "text": "two adjacent nucleotides",
+              "correct": false
+            },
+            {
+              "text": "four adjacent nucleotides",
+              "correct": false
+            }
+          ],
+          "explain": "Removing a multiple of three bases leaves the later codons in their original frame. One, two or four bases shift every later codon.",
+          "verify": {
+            "kind": "choice",
+            "truth": "three adjacent nucleotides"
+          }
+        }
+      ]
+    },
+    {
+      "id": "causes",
+      "heading": "Causes of mutation, and why it is random",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "mutagen",
+          "statement": "A chemical or a form of radiation that increases the rate of mutation by changing the base sequence of DNA.",
+          "plain": "Something in the environment that makes DNA changes more likely."
+        },
+        {
+          "type": "text",
+          "text": "Chemical mutagens include benzo[a]pyrene and nitrosamines in tobacco smoke, and mustard gas. Mutagenic radiation includes ultraviolet (UV) light from the Sun, X-rays and gamma rays."
+        },
+        {
+          "type": "text",
+          "text": "Mutations also happen without any mutagen. DNA polymerase sometimes adds the wrong nucleotide during DNA replication, and not every error is corrected. Enzymes repair damaged DNA, but repair can itself make mistakes."
+        },
+        {
+          "type": "text",
+          "text": "Mutation is random. It can happen at any base in the [[genome|genome]], in genes or in non-coding DNA. Some bases are more likely to change than others: UV, for example, mostly damages sites where two pyrimidine bases (C or T) sit side by side."
+        },
+        {
+          "type": "text",
+          "text": "No natural mechanism is known that changes a particular base on purpose to give an organism a useful trait. A mutation is not a response to what the organism needs."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-resistance-claim",
+          "question": "A student writes: \"Bacteria treated with an antibiotic mutated so that they could resist it.\" Explain why biologists reject this wording. [3]",
+          "steps": [
+            "Say what is random about mutation, then how resistance really spreads."
+          ],
+          "answer": "Mutations are random: they can happen at any base, and they are not caused by what the bacteria need. No natural mechanism is known that changes a particular base to produce a useful trait. A resistance mutation arises by chance in a few bacteria, possibly before the antibiotic is used. The antibiotic kills bacteria without it, so the resistant ones survive and reproduce: natural selection.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "mutation random, not directed by need; no natural mechanism for a deliberate change; resistance arises by chance; antibiotic selects resistant bacteria",
+            "requires": [
+              "random",
+              "no natural mechanism",
+              "by chance",
+              [
+                "survive",
+                "natural selection"
+              ]
+            ],
+            "forbids": [
+              "bacteria needed to",
+              "in order to resist",
+              "decided"
+            ]
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you see how gene knockout and CRISPR let scientists change chosen genes on purpose.",
+          "lesson": "4.6"
+        },
+        {
+          "type": "check",
+          "id": "check-chemical-mutagen",
+          "prompt": "Which of these is a chemical mutagen?",
+          "hint": "Two of the options are not mutagens at all, and one is radiation.",
+          "options": [
+            {
+              "text": "benzo[a]pyrene in tobacco smoke",
+              "correct": true
+            },
+            {
+              "text": "ultraviolet light",
+              "correct": false
+            },
+            {
+              "text": "glucose",
+              "correct": false
+            },
+            {
+              "text": "sodium chloride",
+              "correct": false
+            }
+          ],
+          "explain": "Benzo[a]pyrene is a chemical that changes DNA bases. UV light is a mutagen too, but it is radiation, not a chemical.",
+          "verify": {
+            "kind": "choice",
+            "truth": "benzo[a]pyrene in tobacco smoke"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mutation-random",
+          "prompt": "Which statement about gene mutation is correct?",
+          "hint": "Think about where mutations can happen and whether every base is equally likely to change.",
+          "options": [
+            {
+              "text": "it can happen anywhere in the genome",
+              "correct": true
+            },
+            {
+              "text": "it happens when an organism needs a new trait",
+              "correct": false
+            },
+            {
+              "text": "it happens only in genes, never in non-coding DNA",
+              "correct": false
+            },
+            {
+              "text": "every base is equally likely to mutate",
+              "correct": false
+            }
+          ],
+          "explain": "Mutations occur at random anywhere in the base sequence, though some bases change more often than others. They are not directed by need.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it can happen anywhere in the genome"
+          }
+        }
+      ]
+    },
+    {
+      "id": "consequences",
+      "heading": "Germ cells, somatic cells and variation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Germ cells are the cells that divide to produce [[gamete|gametes]] (sperm or eggs). A mutation in a germ cell can end up in a gamete. If that gamete is fertilized, every cell of the offspring carries the mutated gene, so it is inherited."
+        },
+        {
+          "type": "text",
+          "text": "Somatic cells are all the other body cells. In humans, a somatic mutation passes to the cells made from that cell by mitosis, but never to offspring."
+        },
+        {
+          "type": "definition",
+          "term": "cancer",
+          "statement": "A disease in which cells divide uncontrollably and can invade nearby tissues and spread, because of mutations in genes that control cell division. Most of these mutations arise in somatic cells.",
+          "plain": "Cells that keep dividing when they should stop."
+        },
+        {
+          "type": "text",
+          "text": "A cancer usually needs several mutations to build up in one cell line. Some people inherit a mutated allele that raises their risk, but the cancer itself still needs further mutations in somatic cells."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-skin-cancer",
+          "question": "A man develops skin cancer after years of sunburn. Explain why his children will not inherit the mutations that caused his cancer. [3]",
+          "steps": [
+            "Name the cause, the cell type, and which cells can pass mutations on."
+          ],
+          "answer": "Ultraviolet radiation in sunlight is a mutagen that changed the base sequence of DNA in his skin cells. Skin cells are somatic cells, which do not produce gametes. Only mutations in germ cells, which produce sperm or eggs, can be passed to offspring, so his children will not inherit these mutations.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "UV is a mutagen; skin cells are somatic and do not make gametes; only germ cell mutations are inherited",
+            "requires": [
+              "mutagen",
+              "somatic",
+              "germ cells",
+              [
+                "gametes",
+                "sperm or eggs"
+              ]
+            ],
+            "forbids": [
+              "acquired characteristic",
+              "cause is environmental",
+              "damages the cell"
+            ]
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you study how mutations in genes that control the cell cycle lead to tumours.",
+          "lesson": "4.9"
+        },
+        {
+          "type": "text",
+          "text": "Every allele that exists began as a mutation of an older one, so mutation is where all genetic [[variation|variation]] first comes from. Meiosis and fertilization make new combinations of alleles, but they don't make new alleles."
+        },
+        {
+          "type": "text",
+          "text": "For an individual, most mutations are neutral or harmful. Neutral ones include most in non-coding DNA and those that leave the amino acid unchanged. Harmful ones stop a protein working or make it work less well. Only a few are beneficial."
+        },
+        {
+          "type": "text",
+          "text": "Over many generations, [[natural-selection|natural selection]] makes beneficial alleles more common. Without mutation, selection would run out of variation to act on, so mutation is essential for evolution."
+        },
+        {
+          "type": "text",
+          "text": "Nature of science: companies sell genetic tests that read your SNPs and report disease risks. A raised risk is a probability, not a diagnosis, and most diseases also depend on other genes and on lifestyle. Without expert interpretation, results can cause needless worry or false reassurance."
+        },
+        {
+          "type": "check",
+          "id": "check-germ-cell",
+          "prompt": "In humans, in which cells must a mutation happen for it to be passed on to offspring?",
+          "hint": "Which cells give rise to sperm and eggs?",
+          "options": [
+            {
+              "text": "cells that produce gametes",
+              "correct": true
+            },
+            {
+              "text": "skin cells exposed to sunlight",
+              "correct": false
+            },
+            {
+              "text": "any body cell",
+              "correct": false
+            },
+            {
+              "text": "cancer cells",
+              "correct": false
+            }
+          ],
+          "explain": "Only germ cells make gametes, so only their mutations reach the next generation. Skin and cancer cells are somatic.",
+          "verify": {
+            "kind": "choice",
+            "truth": "cells that produce gametes"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mutation-evolution",
+          "prompt": "Why is mutation essential for evolution by natural selection?",
+          "hint": "Where do new alleles come from?",
+          "options": [
+            {
+              "text": "it is the only source of new alleles",
+              "correct": true
+            },
+            {
+              "text": "most mutations are beneficial",
+              "correct": false
+            },
+            {
+              "text": "mutations happen when a species needs to adapt",
+              "correct": false
+            },
+            {
+              "text": "meiosis needs mutations to happen",
+              "correct": false
+            }
+          ],
+          "explain": "Meiosis and fertilization only reshuffle existing alleles. New alleles come from mutation, even though most mutations are neutral or harmful.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it is the only source of new alleles"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Gene mutations change a gene's base sequence: a substitution swaps one base, an insertion adds bases, a deletion removes them."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A base substitution in a coding sequence changes one codon. Because the code is degenerate, it may leave the amino acid unchanged or replace one; rarely it makes a stop codon. Substitutions produce SNPs."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Inserting or deleting a number of bases that is not a multiple of three in a coding sequence causes a frameshift: every later codon changes, so the polypeptide very likely stops functioning. Large insertions or deletions usually stop it working too."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Causes: mutagens (chemicals such as benzo[a]pyrene; UV, X-rays and gamma rays) and errors in DNA replication or repair."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Mutation is random: anywhere in the genome, though some bases mutate more often. No natural mechanism makes a chosen change to produce a trait."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In humans, germ-cell mutations can be inherited; somatic mutations are not, but they can cause cancer."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Mutation is the original source of all new alleles. Most mutations are neutral or harmful, yet they are essential for evolution by natural selection."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that a base substitution always changes the polypeptide. The code is degenerate, so the new codon may code for the same amino acid.",
+    "Calling every insertion or deletion a frameshift. Adding or removing a multiple of three bases keeps the reading frame.",
+    "Saying a mutation happened because the organism needed a new trait. Mutations are random; natural selection then acts on them.",
+    "Answering that a mutagen \"damages the cell\". Say it changes the base sequence of DNA.",
+    "Saying a somatic mutation is not inherited because the environment caused it. The reason is that, in humans, somatic cells don't produce gametes."
+  ],
+  "examTips": [
+    "To \"distinguish\" the three types, count the bases: the same number means a substitution, more means an insertion, fewer means a deletion.",
+    "In Paper 1A sequence questions, split both sequences into triplets from the same start, then find the first triplet that differs.",
+    "To \"explain\" whether a mutation is inherited, name the cell type: in humans, only mutations in germ cells reach gametes and offspring."
+  ],
+  "readingMinutes": 18
+}

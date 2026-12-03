@@ -1,0 +1,609 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "4.6",
+  "slug": "gene-knockout-and-crispr",
+  "title": "Gene knockout and CRISPR",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "To find out what a gene does, scientists make it stop working and see what changes: a [[gene-knockout|gene knockout]]. [[crispr-cas9|CRISPR–Cas9]] lets them cut and edit a chosen gene precisely, and it now treats sickle cell disease. Some sequences stay almost unchanged across species for hundreds of millions of years; you need two hypotheses for why.",
+  "goals": [
+    {
+      "text": "Explain how making a gene inoperative reveals its function, and why knockout collections of model organisms help research.",
+      "bullets": [
+        "D1.3.8"
+      ]
+    },
+    {
+      "text": "Interpret data comparing knockout and wild-type organisms.",
+      "bullets": [
+        "D1.3.8"
+      ]
+    },
+    {
+      "text": "Outline how a guide RNA and the enzyme Cas9 edit a chosen gene, using the sickle cell treatment as an example.",
+      "bullets": [
+        "D1.3.9"
+      ]
+    },
+    {
+      "text": "Discuss the ethical issues of [[genome|genome]] editing and why countries are working towards shared regulation.",
+      "bullets": [
+        "D1.3.9"
+      ]
+    },
+    {
+      "text": "Explain two hypotheses for conserved and highly conserved sequences, and how they could be tested.",
+      "bullets": [
+        "D1.3.10"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.9",
+    "4.5"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "knockout mice",
+    "CRISPR Cas9 gene editing",
+    "guide RNA",
+    "conserved sequences",
+    "Casgevy sickle cell CRISPR",
+    "ethics of gene editing"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-genome",
+      "prompt": "What is the genome of an organism?",
+      "hint": "It is more than one gene or one chromosome.",
+      "options": [
+        {
+          "text": "all of its genetic information",
+          "correct": true
+        },
+        {
+          "text": "all the genes on one chromosome",
+          "correct": false
+        },
+        {
+          "text": "all the proteins its cells make",
+          "correct": false
+        }
+      ],
+      "explain": "The genome is the whole of an organism's genetic information, all of its DNA. Revise it in {{lesson:1.9}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "all of its genetic information"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-frameshift",
+      "prompt": "Which change to a gene is most likely to stop it coding for a working protein?",
+      "hint": "Which change alters every codon after it?",
+      "options": [
+        {
+          "text": "one base deleted near the start of the gene",
+          "correct": true
+        },
+        {
+          "text": "one base substituted, giving a codon for the same amino acid",
+          "correct": false
+        },
+        {
+          "text": "one base substituted near the end of the gene",
+          "correct": false
+        }
+      ],
+      "explain": "Deleting one base shifts the reading frame, so every codon after it changes. Revise it in {{lesson:4.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "one base deleted near the start of the gene"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "knockout",
+      "heading": "Gene knockout: finding what a gene does",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sequencing a [[genome|genome]] tells you the base sequence of every [[gene|gene]], but not what most of them do. One direct way to find out: stop a gene working and see what goes wrong."
+        },
+        {
+          "type": "definition",
+          "term": "gene knockout",
+          "statement": "A technique that changes a gene so that it is inoperative, then compares the organism with normal organisms to find the gene's function from the change in phenotype.",
+          "plain": "Switch one gene off for good and watch what the organism can no longer do."
+        },
+        {
+          "type": "text",
+          "text": "The knockout organisms are compared with wild-type organisms (with a working gene) of the same strain, kept in the same conditions. The gene should then be the only difference, so a difference in [[phenotype|phenotype]] shows what the gene's product normally does."
+        },
+        {
+          "type": "text",
+          "text": "You don't need to know how a knockout is made. Today it is often done with CRISPR–Cas9, the next section's tool."
+        },
+        {
+          "type": "text",
+          "text": "Making a knockout takes time, so libraries of knockout strains exist for model organisms such as the house mouse (Mus musculus), baker's yeast (Saccharomyces cerevisiae) and thale cress (Arabidopsis thaliana). Researchers simply order the strain they need. For yeast there is one for almost every gene."
+        },
+        {
+          "type": "text",
+          "text": "Read results with care. No visible change doesn't prove a gene has no function: another gene may do the same job, or the effect may show only in other conditions. If knockouts never survive, the gene is essential. Mouse results may not apply to humans."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-knockout-design",
+          "question": "Explain how researchers could use knockout mice to find out what one gene does. [3]",
+          "steps": [
+            "Say what is done to the gene.",
+            "Say what the knockout mice are compared with, and how the comparison is kept fair.",
+            "Say what a difference shows."
+          ],
+          "answer": "The gene is changed so that it is inoperative and its product is not made. The knockout mice are compared with wild-type mice that have the working gene, kept in the same conditions. Any difference in phenotype between the two groups suggests what the gene's product normally does.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "gene made inoperative; compared with wild-type mice in the same conditions; difference in phenotype shows the gene's function",
+            "requires": [
+              "inoperative",
+              [
+                "compared with wild-type",
+                "compared with normal"
+              ],
+              "same conditions",
+              "difference in phenotype"
+            ],
+            "forbids": [
+              "gene is added",
+              "proves the function"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-root-hair-knockout",
+          "question": "Thale cress plants with one gene knocked out had a mean of 9 root hairs per mm of root. Wild-type plants grown alongside them had a mean of 26 per mm. Calculate the percentage change in root hair density caused by the knockout, to 3 significant figures, and state what it suggests about the gene.",
+          "steps": [
+            "Change from wild type: $9 - 26 = -17$ hairs per mm.",
+            "Divide by the wild-type value and multiply by 100: $\\frac{-17}{26} \\times 100 = -65.38...$, so $-65.4\\%$.",
+            "The gene's product seems to be needed for normal root hair formation. Some hairs still form, so other genes must also be involved."
+          ],
+          "answer": "$\\approx -65.4\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(9 - 26)/26*100",
+            "sf": 3,
+            "unit": "%",
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-knockout-purpose",
+          "prompt": "Why do researchers knock out a gene in a model organism?",
+          "hint": "What do they compare afterwards?",
+          "options": [
+            {
+              "text": "to find the gene's function from the change in phenotype",
+              "correct": true
+            },
+            {
+              "text": "to read the gene's base sequence",
+              "correct": false
+            },
+            {
+              "text": "to make many copies of the gene",
+              "correct": false
+            },
+            {
+              "text": "to increase how much of the gene's protein is made",
+              "correct": false
+            }
+          ],
+          "explain": "Knocking a gene out stops its product being made, so the change in phenotype shows its function. Reading or copying a gene doesn't change it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "to find the gene's function from the change in phenotype"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-no-visible-change",
+          "prompt": "Mice with a gene knocked out look and behave like wild-type mice. Which conclusion is best supported?",
+          "hint": "Could anything else cover for the missing gene?",
+          "options": [
+            {
+              "text": "Another gene may do the same job, or the effect shows only in other conditions.",
+              "correct": true
+            },
+            {
+              "text": "The gene has no function.",
+              "correct": false
+            },
+            {
+              "text": "The gene must be essential for survival.",
+              "correct": false
+            }
+          ],
+          "explain": "No visible change doesn't prove a gene does nothing. An essential gene's knockout would not survive at all.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Another gene may do the same job, or the effect shows only in other conditions."
+          }
+        }
+      ]
+    },
+    {
+      "id": "crispr",
+      "heading": "CRISPR–Cas9: editing a chosen gene",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To edit one gene, you must find one short sequence among millions or billions of bases, then cut there and nowhere else. [[crispr-cas9|CRISPR–Cas9]] does both."
+        },
+        {
+          "type": "text",
+          "text": "It comes from prokaryotes. CRISPR sequences are short repeats in their DNA, separated by stretches of other DNA, and Cas9 is an enzyme they make. You don't need their role in prokaryotes."
+        },
+        {
+          "type": "definition",
+          "term": "CRISPR–Cas9",
+          "statement": "A gene-editing system in which a guide RNA, matching a chosen DNA sequence, leads the enzyme Cas9 to that sequence, where Cas9 cuts both strands of the DNA.",
+          "plain": "An address label (the guide RNA) attached to molecular scissors (Cas9)."
+        },
+        {
+          "type": "text",
+          "text": "1. Scientists design a guide RNA. About 20 of its bases are complementary to the target sequence in the gene; the rest of it binds Cas9."
+        },
+        {
+          "type": "text",
+          "text": "2. The guide RNA and Cas9 are put into the cells together. The guide RNA pairs with the target DNA by [[complementary-base-pairing|complementary base pairing]]."
+        },
+        {
+          "type": "text",
+          "text": "3. Cas9 cuts both strands of the DNA at that point."
+        },
+        {
+          "type": "figure",
+          "id": "4-6-crispr-cas9",
+          "alt": "CRISPR–Cas9 at its target. A DNA double helix runs from left to right. In the middle the two strands are separated, and a large rounded shape labelled Cas9 enzyme surrounds this open region. Inside it, a short guide RNA strand lies alongside the lower DNA strand and is joined to it by base pairs; the matching stretch of the lower strand is labelled target DNA sequence. The end of the guide RNA curls up into the Cas9 enzyme. Two cut marks, one on each DNA strand at the same point, are labelled cut in both strands.",
+          "caption": "The guide RNA finds the target by base pairing; Cas9 does the cutting."
+        },
+        {
+          "type": "text",
+          "text": "4. The cell repairs the cut. Its usual repair often adds or loses a few bases. Unless the number is a multiple of three, that causes a [[frameshift-mutation|frameshift]], so the gene is knocked out. If scientists also supply DNA with the sequence they want, the cell can copy it into the gap, correcting or changing the gene."
+        },
+        {
+          "type": "text",
+          "text": "A successful use: sickle cell disease. Blood stem cells are collected from the patient and edited outside the body. The edit stops a gene that normally switches off fetal haemoglobin after birth, so the new red blood cells contain fetal haemoglobin, which does not sickle. The edited cells are put back into the patient's blood and settle in the bone marrow."
+        },
+        {
+          "type": "text",
+          "text": "This treatment (Casgevy) was approved in 2023, first in the UK. Most patients in its trials had no severe pain crises for at least a year. The edit is in somatic cells, so it is not inherited."
+        },
+        {
+          "type": "text",
+          "text": "Some uses raise ethical issues that must be settled first. Editing embryos or gametes (germline editing) passes the change to future generations, who cannot consent. Cas9 sometimes cuts similar sequences elsewhere (off-target cuts). Treatments are very expensive. And where does treating disease end and \"enhancing\" healthy people begin?"
+        },
+        {
+          "type": "text",
+          "text": "In 2018 a scientist in China announced twins born from edited embryos; he was widely condemned and jailed. Rules on genome editing differ between countries, so work banned in one could move to another. So there is an international effort, through global summits and the World Health Organization, to harmonize regulation."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-crispr-knockout",
+          "question": "Outline how CRISPR–Cas9 can be used to make a specific gene inoperative. [4]",
+          "steps": [
+            "How the target is found: the guide RNA.",
+            "What Cas9 does.",
+            "How the repair knocks the gene out."
+          ],
+          "answer": "A guide RNA is made with a base sequence complementary to a target sequence in the gene. The guide RNA binds the Cas9 enzyme and pairs with the target DNA by complementary base pairing. Cas9 cuts both strands of the DNA at the target. When the cell repairs the cut, bases are often inserted or deleted. If the number is not a multiple of three, this causes a frameshift, so the gene no longer codes for a functional protein.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "guide RNA complementary to target; binds Cas9 and pairs with target by complementary base pairing; Cas9 cuts both strands; repair inserts or deletes bases; frameshift, no functional protein",
+            "requires": [
+              "guide RNA",
+              "complementary",
+              "Cas9",
+              "cuts both strands",
+              "repairs",
+              [
+                "inserted or deleted",
+                "insertion or deletion"
+              ],
+              "frameshift"
+            ],
+            "forbids": [
+              "Cas9 finds the target",
+              "guide RNA cuts",
+              "protein guide"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-what-targets-cas9",
+          "prompt": "What makes Cas9 cut one particular gene and not others?",
+          "hint": "Which molecule carries the matching sequence?",
+          "options": [
+            {
+              "text": "the guide RNA pairing with a complementary DNA sequence",
+              "correct": true
+            },
+            {
+              "text": "Cas9 recognizing the gene's promoter",
+              "correct": false
+            },
+            {
+              "text": "the gene being the only one that is transcribed",
+              "correct": false
+            },
+            {
+              "text": "Cas9 cutting at random, then scientists choosing the right cells",
+              "correct": false
+            }
+          ],
+          "explain": "The guide RNA's sequence is complementary to the target, so it base-pairs only there. Cas9 cuts wherever the guide RNA has paired.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the guide RNA pairing with a complementary DNA sequence"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-edit-inherited",
+          "prompt": "A patient's blood stem cells are edited with CRISPR–Cas9 to treat sickle cell disease. Can the patient pass the edit on to their children?",
+          "hint": "Which cells were edited?",
+          "options": [
+            {
+              "text": "No, because only somatic cells were edited, not germ cells.",
+              "correct": true
+            },
+            {
+              "text": "Yes, because stem cells can become any cell, including gametes.",
+              "correct": false
+            },
+            {
+              "text": "Yes, because the edit changes the whole genome.",
+              "correct": false
+            }
+          ],
+          "explain": "Blood stem cells make blood cells only. Gametes come from germ cells, which were not edited, so the edit is not inherited.",
+          "verify": {
+            "kind": "choice",
+            "truth": "No, because only somatic cells were edited, not germ cells."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-harmonize-regulation",
+          "prompt": "Why is there an international effort to harmonize the regulation of genome editing?",
+          "hint": "What happens if one country allows what another bans?",
+          "options": [
+            {
+              "text": "Countries regulate it differently, so banned work could move elsewhere.",
+              "correct": true
+            },
+            {
+              "text": "CRISPR–Cas9 works only in some countries' laboratories.",
+              "correct": false
+            },
+            {
+              "text": "Every country already bans all use of CRISPR–Cas9.",
+              "correct": false
+            }
+          ],
+          "explain": "Scientists work under different national rules. Shared standards stop risky uses moving to wherever the rules are weakest.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Countries regulate it differently, so banned work could move elsewhere."
+          }
+        }
+      ]
+    },
+    {
+      "id": "conserved",
+      "heading": "Conserved sequences",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Compare a gene across species and most of it varies. Some sequences barely do."
+        },
+        {
+          "type": "definition",
+          "term": "conserved sequence",
+          "statement": "A base sequence (or the amino acid sequence it codes for) that is the same or nearly the same in members of a species, or in a group of species. A highly conserved sequence has stayed the same or nearly the same over very long periods of evolution, so even distantly related species share it.",
+          "plain": "A sequence evolution has hardly changed."
+        },
+        {
+          "type": "text",
+          "text": "An example: the [[histone|histone]] protein H4. Its 102 amino acids differ at only two positions between peas and cows, whose ancestors split well over a billion years ago."
+        },
+        {
+          "type": "text",
+          "text": "Yet [[mutation|mutations]] happen at random all through the genome. Two hypotheses have been proposed to explain this."
+        },
+        {
+          "type": "text",
+          "text": "Hypothesis 1: functional requirements. The gene's product only works with an exact shape. A histone, for example, must fit DNA closely. Almost any change makes the product work worse, so individuals with it survive and reproduce less. [[natural-selection|Natural selection]] removes those alleles, so mutations arise but don't persist."
+        },
+        {
+          "type": "text",
+          "text": "Hypothesis 2: slower rates of mutation. Some regions may mutate less often, for example because they are repaired more efficiently. Fewer changes arise in the first place."
+        },
+        {
+          "type": "text",
+          "text": "A good hypothesis makes predictions you can test. Some base changes don't alter the amino acid, because the genetic code is degenerate. If hypothesis 1 is right, these silent changes still build up at the normal rate. If hypothesis 2 is right, they are rare too."
+        },
+        {
+          "type": "example",
+          "id": "ex-percent-identity",
+          "question": "A protein has 154 amino acids. Between yeast and humans, 9 of its amino acids differ. Calculate the percentage of amino acids that are identical, to 3 significant figures.",
+          "steps": [
+            "Identical amino acids: $154 - 9 = 145$.",
+            "Percentage: $\\frac{145}{154} \\times 100 = 94.155...$, so $94.2\\%$.",
+            "Yeast and humans are very distantly related, so this protein is highly conserved."
+          ],
+          "answer": "$\\approx 94.2\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(154 - 9)/154*100",
+            "sf": 3,
+            "unit": "%"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-conserved-hypotheses",
+          "question": "Explain two hypotheses that could account for highly conserved sequences in genes. [4]",
+          "steps": [
+            "Hypothesis 1: link the product's function to selection against changes.",
+            "Hypothesis 2: fewer mutations in the first place.",
+            "One sentence per marking point."
+          ],
+          "answer": "One hypothesis is that the gene product has a function that needs its exact structure. Most mutations in the gene would make the product work less well, so individuals with them would survive and reproduce less. Natural selection removes these mutations, so the sequence stays the same. Another hypothesis is that the sequence has a slower rate of mutation, so fewer changes arise.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "function needs exact structure; mutations reduce function so lower survival/reproduction; natural selection removes them; or slower rate of mutation so fewer changes arise",
+            "requires": [
+              "function",
+              [
+                "survive and reproduce less",
+                "less likely to survive"
+              ],
+              "natural selection",
+              [
+                "slower rate of mutation",
+                "lower rate of mutation"
+              ],
+              "fewer changes"
+            ],
+            "forbids": [
+              "never mutate",
+              "no mutations occur",
+              "needs to stay the same"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-highly-conserved",
+          "prompt": "Which observation best shows that a sequence is highly conserved?",
+          "hint": "Highly conserved means unchanged over long periods of evolution.",
+          "options": [
+            {
+              "text": "It is almost identical in fungi, plants and animals.",
+              "correct": true
+            },
+            {
+              "text": "It is identical in two members of one family.",
+              "correct": false
+            },
+            {
+              "text": "It varies widely between closely related species.",
+              "correct": false
+            }
+          ],
+          "explain": "Fungi, plants and animals split very long ago, so a shared sequence has stayed the same for a long time. Relatives sharing a sequence says little about evolutionary time.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It is almost identical in fungi, plants and animals."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-silent-changes",
+          "prompt": "In a highly conserved gene, base changes that alter an amino acid are rare, but silent changes (no amino acid change) are as common as in other genes. Which hypothesis does this support?",
+          "hint": "Which hypothesis predicts that only harmful changes are rare?",
+          "options": [
+            {
+              "text": "functional requirements of the gene product",
+              "correct": true
+            },
+            {
+              "text": "a slower rate of mutation in the gene",
+              "correct": false
+            },
+            {
+              "text": "neither, because conserved genes do not mutate",
+              "correct": false
+            }
+          ],
+          "explain": "Mutations clearly arise at the normal rate, since silent changes build up. Only the changes that alter the product are missing, so selection is removing them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "functional requirements of the gene product"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Gene knockout: a gene is made inoperative, and the knockout organisms are compared with wild type in the same conditions; the change in phenotype shows the gene's function.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Libraries of knockout strains exist for model organisms such as mice, yeast and thale cress.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "CRISPR–Cas9: a guide RNA pairs with a complementary target sequence in the DNA, and Cas9 cuts both strands there. Repair can knock the gene out (frameshift) or insert a supplied sequence.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Successful use: blood stem cells edited with CRISPR–Cas9 make fetal haemoglobin, treating sickle cell disease (approved 2023). In humans, somatic edits are not inherited.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Ethics: germline edits are inherited without consent; off-target cuts; cost; enhancement. National rules differ, so regulation is being harmonized internationally.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Conserved sequences are the same or nearly so across a species or group of species; highly conserved ones over long periods of evolution. Hypotheses: functional requirements of the product (selection removes changes), or slower rates of mutation.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying Cas9 finds the target gene. The guide RNA finds it by complementary base pairing; Cas9 is the enzyme that cuts.",
+    "Concluding a gene has no function because its knockout looks normal. Another gene may do the same job, or the effect may show only in other conditions.",
+    "Mixing up knockout with sequencing or PCR. Knockout changes a gene to stop it working; sequencing reads it and PCR copies it.",
+    "Writing that conserved sequences never mutate. Mutations still arise; either selection removes them or they arise less often.",
+    "Saying a CRISPR treatment of body cells will be inherited. In humans, only edits to germ cells, gametes or embryos pass to offspring."
+  ],
+  "examTips": [
+    "\"Outline\" CRISPR–Cas9: name the guide RNA, complementary base pairing with the target, Cas9 cutting both strands, and what the repair does. Each is usually a mark.",
+    "In knockout data (Paper 1B, Paper 2 Section A), compare with the wild type, quote values with units, and say the data \"suggest\" a function; don't write \"prove\".",
+    "\"Discuss\" or \"evaluate\" an ethical issue of CRISPR: give points on both sides, separate somatic from germline editing, and end with a conclusion."
+  ],
+  "readingMinutes": 22
+}

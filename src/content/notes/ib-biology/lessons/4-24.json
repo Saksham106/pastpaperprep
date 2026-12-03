@@ -1,0 +1,663 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "4.24",
+  "slug": "ecosystem-stability-and-keystone-species",
+  "title": "Ecosystem stability and keystone species",
+  "level": "SL",
+  "topic": 4,
+  "summary": "A stable [[ecosystem|ecosystem]] keeps the same kind of [[community|community]] for very long periods and recovers after damage. It needs a supply of energy, recycled nutrients, genetic diversity and a climate its species can tolerate. Clearing too much Amazon rainforest could pass a [[tipping-point|tipping point]], and removing a [[keystone-species|keystone species]] can make a whole community collapse.",
+  "goals": [
+    {
+      "text": "Describe [[ecosystem-stability|ecosystem stability]], using evidence of ecosystems that have lasted for millions of years.",
+      "bullets": [
+        "D4.2.1"
+      ]
+    },
+    {
+      "text": "Outline the four requirements for stability: an energy supply, nutrient recycling, genetic diversity, and climate within tolerance.",
+      "bullets": [
+        "D4.2.2"
+      ]
+    },
+    {
+      "text": "Explain how [[transpiration|transpiration]] by a large area of Amazon rainforest keeps rain falling, why deforestation could pass a tipping point, and calculate the [[percentage-change|percentage change]] in forest area.",
+      "bullets": [
+        "D4.2.3"
+      ]
+    },
+    {
+      "text": "Outline how sealed mesocosms can be used to test the effect of a variable on ecosystem stability.",
+      "bullets": [
+        "D4.2.4"
+      ]
+    },
+    {
+      "text": "Explain why removing a keystone species can lead to the collapse of an ecosystem.",
+      "bullets": [
+        "D4.2.5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.14",
+    "2.11",
+    "2.16",
+    "3.19",
+    "3.22",
+    "3.25"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "ecosystem stability",
+    "requirements for a stable ecosystem",
+    "Amazon rainforest tipping point",
+    "mesocosm experiment",
+    "keystone species examples",
+    "percentage change deforestation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-transpiration",
+      "prompt": "What is transpiration?",
+      "hint": "Think about what leaves lose through their stomata.",
+      "options": [
+        {
+          "text": "loss of water vapour from leaves and stems",
+          "correct": true
+        },
+        {
+          "text": "uptake of water by roots",
+          "correct": false
+        },
+        {
+          "text": "release of oxygen in photosynthesis",
+          "correct": false
+        },
+        {
+          "text": "movement of sugars in the phloem",
+          "correct": false
+        }
+      ],
+      "explain": "Transpiration is the loss of water vapour from a plant's leaves and stems, mostly through the stomata. Roots taking up water replaces that loss, but it is not transpiration itself. Revise it in {{lesson:2.11}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "loss of water vapour from leaves and stems"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-decomposers",
+      "prompt": "What do decomposers do in [[nutrient-cycling|nutrient cycling]]?",
+      "hint": "What happens to the elements in a dead leaf?",
+      "options": [
+        {
+          "text": "release inorganic nutrients from dead organic matter",
+          "correct": true
+        },
+        {
+          "text": "recycle energy back to the producers",
+          "correct": false
+        },
+        {
+          "text": "capture light energy to make carbon compounds",
+          "correct": false
+        }
+      ],
+      "explain": "Decomposers break down dead organic matter and release inorganic nutrients that producers can absorb again. Energy is not recycled: it is lost as heat. Revise it in {{lesson:3.25}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "release inorganic nutrients from dead organic matter"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "stability",
+      "heading": "Stable ecosystems and what they need",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some ecosystems are older than almost every species living in them today. Fossil leaves and pollen show that tropical rainforest has grown in northern South America for more than 50 million years."
+        },
+        {
+          "type": "text",
+          "text": "Deserts can last as long. Fossil sand dunes, now hardened into sandstone, show that the Namib Desert in south-west Africa has been dry for tens of millions of years."
+        },
+        {
+          "type": "definition",
+          "term": "ecosystem stability",
+          "statement": "The ability of an ecosystem to keep the same kind of community over long periods, resisting change and recovering after disturbance.",
+          "plain": "A stable ecosystem stays the same kind of ecosystem, even though parts of it change."
+        },
+        {
+          "type": "text",
+          "text": "[[ecosystem-stability|Stability]] doesn't mean nothing changes. Populations rise and fall, and fires, storms or droughts damage the [[ecosystem|ecosystem]]. But the same kind of [[community|community]] persists and recovers."
+        },
+        {
+          "type": "text",
+          "text": "1. A supply of energy. In most ecosystems, producers capture light energy in photosynthesis. Energy flows along food chains and is lost as heat, so new energy must keep arriving."
+        },
+        {
+          "type": "text",
+          "text": "2. Recycling of nutrients. An ecosystem holds a limited amount of carbon, nitrogen, phosphorus and other elements. Decomposers release them from dead matter so producers can use them again: this is [[nutrient-cycling|nutrient cycling]]."
+        },
+        {
+          "type": "text",
+          "text": "3. Genetic diversity. Variation within each population makes it likely that some individuals survive a new disease or a change in conditions. Natural selection lets the population adapt instead of dying out."
+        },
+        {
+          "type": "text",
+          "text": "4. Climate within tolerance. Each species survives only within its [[range-of-tolerance|range of tolerance]] for [[abiotic-factor|abiotic factors]] such as temperature and rainfall. If the climate moves outside those ranges, species die out or move away."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-energy-nutrients",
+          "question": "Explain why an ecosystem needs a continuous supply of energy but not a continuous supply of nutrients. [3]",
+          "steps": [
+            "Say how energy enters and what happens to it at each trophic level.",
+            "Conclude that energy can't be reused.",
+            "Contrast with nutrients: name who recycles them."
+          ],
+          "answer": "Energy enters most ecosystems as light, which producers convert to chemical energy. At every trophic level energy is released in respiration and lost as heat, which cannot be recycled, so energy must be supplied continuously. Nutrients are not lost in this way: decomposers break down dead organic matter and release inorganic nutrients, which producers absorb and use again.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "energy is lost as heat at each trophic level and cannot be recycled; decomposers release nutrients from dead matter for producers to reuse",
+            "requires": [
+              "lost as heat",
+              [
+                "cannot be recycled",
+                "can't be recycled"
+              ],
+              "decomposers",
+              [
+                "use again",
+                "use them again",
+                "reuse"
+              ]
+            ],
+            "forbids": [
+              "energy is recycled",
+              "energy is produced",
+              "energy is made"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-weak-requirement",
+          "prompt": "Every water snail in an isolated pond is descended from three snails, so they are almost genetically identical. Which requirement for stability is weakest for this population?",
+          "hint": "Which requirement is about variation within a population?",
+          "options": [
+            {
+              "text": "genetic diversity",
+              "correct": true
+            },
+            {
+              "text": "supply of energy",
+              "correct": false
+            },
+            {
+              "text": "recycling of nutrients",
+              "correct": false
+            },
+            {
+              "text": "climate within tolerance",
+              "correct": false
+            }
+          ],
+          "explain": "Near-identical snails share the same weaknesses. One new disease or change in conditions could kill them all, because no individuals carry alleles that help them survive it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "genetic diversity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "amazon",
+      "heading": "The Amazon: a possible tipping point",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The Amazon rainforest makes much of its own rain. Moist air blows in from the Atlantic Ocean and rain falls on the forest. Trees take up the water through their roots and release it again as water vapour by [[transpiration|transpiration]]."
+        },
+        {
+          "type": "text",
+          "text": "The vapour rises, cools and condenses into clouds, which drift west and rain again. The same water can fall several times as the air crosses the basin. So the western forest depends on the forest to the east of it."
+        },
+        {
+          "type": "figure",
+          "id": "4-24-amazon-rain-recycling",
+          "alt": "Side view across the Amazon basin, with the Atlantic Ocean in the east and the Andes in the west. Moist air moves west. Rain falls on the forest, the trees release water vapour by transpiration, the vapour forms clouds further west, and these rain on the next stretch of forest. The cycle repeats across the basin.",
+          "caption": "Transpiration returns rain to the air, so water falls on the forest again and again as the air moves west."
+        },
+        {
+          "type": "text",
+          "text": "Transpiration also cools the forest, because evaporating water absorbs heat from the leaves and the air around them. The rising moist air helps drive air flows that carry water vapour inland, as far as farmland in southern Brazil."
+        },
+        {
+          "type": "text",
+          "text": "Clearing forest breaks the cycle. Fewer trees transpire less, so the air carries less water vapour and less rain falls downwind. The dry season gets longer and hotter. Drought and fire then kill more trees, which cuts transpiration further: a positive feedback."
+        },
+        {
+          "type": "definition",
+          "term": "tipping point",
+          "statement": "A threshold beyond which a small further change causes a large, self-reinforcing shift in an ecosystem to a different state, often one that is hard or impossible to reverse.",
+          "plain": "The point after which a change keeps going by itself."
+        },
+        {
+          "type": "text",
+          "text": "If too much forest is cleared, the rest may no longer make enough rain to sustain itself. Large areas could then turn into savanna, grassland with scattered trees. That would be a [[tipping-point|tipping point]]: the rainforest would not grow back even if clearing stopped."
+        },
+        {
+          "type": "text",
+          "text": "Nobody knows exactly how much clearing is too much. Model estimates range from about 20% to 40% of the original forest lost, and climate change and fire may lower the threshold. It can't be tested by experiment, so every estimate is uncertain."
+        },
+        {
+          "type": "text",
+          "text": "To measure how much forest has gone, calculate the [[percentage-change|percentage change]] from the original area. A loss gives a negative value."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{percentage change} = \\frac{\\text{final area} - \\text{original area}}{\\text{original area}} \\times 100",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-percentage-forest-loss",
+          "question": "Satellite images show that a region of rainforest covered 86 400 km² in 1990 and 61 900 km² in 2020. Calculate the percentage change in forest area, to 3 significant figures.",
+          "steps": [
+            "Original area 86 400 km², final area 61 900 km².",
+            "$\\frac{61\\,900 - 86\\,400}{86\\,400} \\times 100 = \\frac{-24\\,500}{86\\,400} \\times 100 = -28.356...$",
+            "Round to 3 significant figures. The minus sign shows a loss of forest."
+          ],
+          "answer": "$\\text{percentage change} \\approx -28.4\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(61900-86400)/86400*100",
+            "sf": 3,
+            "unit": "%"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-rainfall-loss",
+          "question": "Explain how clearing a large area of rainforest in the eastern Amazon could reduce rainfall in the western Amazon. [4]",
+          "steps": [
+            "Start with what trees add to the air.",
+            "Follow the water vapour west.",
+            "End with the feedback that could pass a tipping point."
+          ],
+          "answer": "Trees release water vapour into the air by transpiration. With fewer trees, less water vapour enters the moist air moving west across the forest. Less vapour condenses to form clouds, so less rain falls on the forest further west. Drier conditions kill more trees and reduce transpiration further, a positive feedback that could pass a tipping point.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "less transpiration means less water vapour carried west, fewer clouds and less rain downwind; drought kills more trees in a positive feedback",
+            "requires": [
+              "transpiration",
+              "less water vapour",
+              [
+                "condenses",
+                "clouds"
+              ],
+              "less rain",
+              "positive feedback"
+            ],
+            "forbids": [
+              "more rain",
+              "more transpiration"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-percentage-reserve",
+          "prompt": "A forest reserve covered 3250 hectares when it was set up. Logging since then has left 2730 hectares. Calculate the percentage change in forest area.",
+          "hint": "Subtract the original area from the final area, then divide by the original area.",
+          "answer": {
+            "value": -16,
+            "tolerance": 0
+          },
+          "explain": "$\\frac{2730 - 3250}{3250} \\times 100 = \\frac{-520}{3250} \\times 100 = -16\\%$, a loss of 16% of the forest.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(2730-3250)/3250*100",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-threshold-uncertain",
+          "prompt": "Why is the minimum area of Amazon rainforest needed to keep its rainfall going uncertain?",
+          "hint": "Could anyone run a controlled experiment on the whole forest?",
+          "options": [
+            {
+              "text": "it can only be estimated from models and observations, not tested by experiment",
+              "correct": true
+            },
+            {
+              "text": "rainfall in the Amazon does not depend on the trees",
+              "correct": false
+            },
+            {
+              "text": "transpiration releases too little water to affect rainfall",
+              "correct": false
+            }
+          ],
+          "explain": "The forest does supply much of its own rain, so a threshold exists. But no one can clear part of the Amazon to find it, so scientists rely on models and observations, and their estimates differ.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it can only be estimated from models and observations, not tested by experiment"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mesocosms",
+      "heading": "Mesocosms: testing stability in a jar",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You can't experiment on a whole ecosystem, but you can build a small model of one. A mesocosm is a small model ecosystem set up for experiments, such as a tank or jar of water, sediment, plants, small animals and microorganisms."
+        },
+        {
+          "type": "text",
+          "text": "Open tanks work, but sealed glass vessels are better. Light passes in through the glass and heat escapes, so energy still enters and leaves. No matter gets in or out, so the community must recycle its own nutrients, just as a stable ecosystem does."
+        },
+        {
+          "type": "figure",
+          "id": "4-24-sealed-mesocosm",
+          "alt": "A sealed glass jar with an airtight lid, holding pond water above sediment. Pondweed grows from the sediment, algae float in the water and water snails cling to the glass. The sediment holds decomposers such as bacteria and fungi. A lamp shines light energy in, heat leaves through the glass, and no matter enters or leaves.",
+          "caption": "A sealed mesocosm exchanges energy with its surroundings, but not matter."
+        },
+        {
+          "type": "text",
+          "text": "Aquatic and microbial mesocosms usually work better than terrestrial ones. Small organisms with short life cycles build up large populations in a small space."
+        },
+        {
+          "type": "text",
+          "text": "To test a variable, set up several identical vessels, change one variable between them, and keep everything else the same. Repeat each condition in several vessels. Then watch for weeks: a stable mesocosm keeps its species and its oxygen level fairly steady."
+        },
+        {
+          "type": "text",
+          "text": "Look after the organisms by following the IB's guidelines for experiments with living things. Use plants, invertebrates and microorganisms rather than vertebrates such as fish, check the vessels often, and don't cause animals pain or lasting harm."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-mesocosm-temperature",
+          "question": "Outline how sealed mesocosms could be used to investigate the effect of temperature on the stability of a pond ecosystem. [4]",
+          "steps": [
+            "Describe identical vessels.",
+            "Name the independent variable, its values and the replicates.",
+            "Say what you keep the same.",
+            "Say what you measure, and how often, to judge stability."
+          ],
+          "answer": "Set up several identical sealed glass vessels, each with the same volumes of pond water and sediment and the same plants and invertebrates. Keep groups of vessels at different temperatures, such as 15 °C, 20 °C and 25 °C, with three replicates at each temperature. Keep the light intensity and all other conditions the same for every vessel. Every few days for several weeks, record the dissolved oxygen concentration and the number of each species, and judge vessels that keep their species and steady oxygen levels as stable.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "identical sealed vessels at several temperatures with replicates, other variables controlled, dissolved oxygen and species counted over weeks",
+            "requires": [
+              "sealed",
+              "identical",
+              "replicates",
+              "light intensity",
+              "several weeks",
+              [
+                "dissolved oxygen",
+                "number of each species"
+              ]
+            ],
+            "forbids": [
+              "open to the air",
+              "add food"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sealed-exchange",
+          "prompt": "What does a sealed glass mesocosm exchange with its surroundings?",
+          "hint": "Light can pass through glass. Can anything material?",
+          "options": [
+            {
+              "text": "energy only",
+              "correct": true
+            },
+            {
+              "text": "matter only",
+              "correct": false
+            },
+            {
+              "text": "both energy and matter",
+              "correct": false
+            },
+            {
+              "text": "neither energy nor matter",
+              "correct": false
+            }
+          ],
+          "explain": "Light enters and heat leaves through the glass, but the seal keeps all matter in. That is why the community must recycle its own nutrients.",
+          "verify": {
+            "kind": "choice",
+            "truth": "energy only"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-aquatic-mesocosm",
+          "prompt": "Why are aquatic mesocosms usually more successful than terrestrial ones?",
+          "hint": "Think about the size and life cycles of the organisms you can fit in a jar.",
+          "options": [
+            {
+              "text": "small aquatic organisms build up large populations quickly in a small volume",
+              "correct": true
+            },
+            {
+              "text": "aquatic organisms do not need light",
+              "correct": false
+            },
+            {
+              "text": "water stops energy leaving the vessel",
+              "correct": false
+            },
+            {
+              "text": "aquatic communities do not need nutrient recycling",
+              "correct": false
+            }
+          ],
+          "explain": "Algae, small invertebrates and microorganisms reproduce fast, so a jar holds whole, self-sustaining populations. Aquatic producers still need light, energy still leaves as heat, and nutrients must still be recycled.",
+          "verify": {
+            "kind": "choice",
+            "truth": "small aquatic organisms build up large populations quickly in a small volume"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keystone",
+      "heading": "Keystone species",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In most communities the species with the biggest effects are the most common ones, such as the main trees in a forest. A few species matter far more than their numbers suggest, like the keystone that holds a stone arch together."
+        },
+        {
+          "type": "definition",
+          "term": "keystone species",
+          "statement": "A species that has a disproportionately large effect on the structure of its community compared with its abundance, so that its removal can cause the ecosystem to collapse.",
+          "plain": "Take it out and the whole community changes."
+        },
+        {
+          "type": "text",
+          "text": "Sea otters (Enhydra lutris) in Pacific kelp forests are a [[keystone-species|keystone species]]. They eat sea urchins, which graze on kelp. Where otters were hunted out, urchin numbers soared and the urchins ate the kelp down to bare rock. Many of the fish and invertebrates living in the kelp forest disappeared with it."
+        },
+        {
+          "type": "text",
+          "text": "On rocky shores of the Pacific coast of North America, the ochre sea star (Pisaster ochraceus) eats mussels. When ecologist Robert Paine removed the sea stars from a stretch of shore, mussels took over the space and the number of species there fell by about half."
+        },
+        {
+          "type": "result",
+          "statement": "Removing a keystone species changes the populations of many other species and can lead to ecosystem collapse.",
+          "why": "Often a species it kept in check is released, takes over, and destroys the habitat or food that others depend on. Other keystone species provide food or habitat that many species need."
+        },
+        {
+          "type": "text",
+          "text": "So conservation often targets keystone species: protecting one protects much of its community. Bringing sea otters back has let kelp forests regrow in some places."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-elephant-keystone",
+          "question": "African elephants (Loxodonta africana) push over and eat young trees in savanna. Explain why the elephant is described as a keystone species, and predict what could happen to the savanna if elephants were removed. [4]",
+          "steps": [
+            "Say what makes a species a keystone species.",
+            "Say what the elephants do to the community.",
+            "Predict the change to the vegetation without them.",
+            "Follow it through to the other species."
+          ],
+          "answer": "Elephants are not numerous, but they have a disproportionate effect on the structure of the savanna community. By pushing over and eating young trees, they stop trees spreading and keep the savanna as open grassland. Without elephants, trees and shrubs would grow up and the grassland would turn into woodland. Grazing animals and other species that need open grassland would lose their habitat and decline, so the savanna community could collapse.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "disproportionate effect for their numbers; they keep the savanna open; removal lets woodland spread so grassland species lose habitat and decline",
+            "requires": [
+              "disproportionate",
+              "open grassland",
+              "woodland",
+              [
+                "lose their habitat",
+                "decline"
+              ]
+            ],
+            "forbids": [
+              "most common",
+              "largest biomass"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-keystone-evidence",
+          "prompt": "Which observation best shows that a species is a keystone species?",
+          "hint": "A keystone species' effect is out of proportion to its abundance.",
+          "options": [
+            {
+              "text": "it is uncommon, yet removing it changes the numbers of many other species",
+              "correct": true
+            },
+            {
+              "text": "it has the largest biomass in the community",
+              "correct": false
+            },
+            {
+              "text": "it is found in many different ecosystems",
+              "correct": false
+            },
+            {
+              "text": "it is the most common producer in the community",
+              "correct": false
+            }
+          ],
+          "explain": "A keystone species has a large effect for its abundance, so removing a rare species and seeing many populations change is the evidence. Large biomass or being common describes a dominant species, not a keystone one.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it is uncommon, yet removing it changes the numbers of many other species"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-keystone-stream",
+          "prompt": "In a stream, a predatory fish eats mainly one kind of insect larva, which grazes algae off the rocks. The fish is a keystone species. What is the most likely result of removing it?",
+          "hint": "Follow the food chain one step at a time.",
+          "options": [
+            {
+              "text": "the larvae increase and the algae on the rocks decrease",
+              "correct": true
+            },
+            {
+              "text": "the larvae decrease and the algae increase",
+              "correct": false
+            },
+            {
+              "text": "the larvae and the algae both decrease",
+              "correct": false
+            },
+            {
+              "text": "the community returns to balance with no change",
+              "correct": false
+            }
+          ],
+          "explain": "Without the fish, nothing keeps the larvae in check, so their numbers rise. More larvae graze more algae, so the algae decline, and so do the animals that depend on them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the larvae increase and the algae on the rocks decrease"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Ecosystem stability: an ecosystem keeps the same kind of community over long periods and recovers after disturbance. Fossils show some, such as tropical rainforest in South America, have lasted tens of millions of years.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Stability needs a continuous supply of energy, recycling of nutrients by decomposers, genetic diversity within populations, and climate within the species' ranges of tolerance.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Amazon: transpiration by a large area of forest cools the forest, helps drive air flows and supplies water vapour that falls again as rain further west. Clearing too much could pass a tipping point to savanna; the minimum forest area needed is uncertain.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Measure deforestation as the percentage change from the original forest area: $\\frac{\\text{final} - \\text{original}}{\\text{original}} \\times 100$. A loss is negative.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Mesocosms model ecosystems. Sealed glass vessels exchange energy but not matter with their surroundings. Aquatic or microbial mesocosms usually work better than terrestrial ones.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A keystone species has an effect on its community out of proportion to its abundance. Removing one, such as sea otters from kelp forests, can make the ecosystem collapse.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying energy is recycled in an ecosystem. Energy flows through it and is lost as heat; only nutrients are recycled.",
+    "Treating a stable ecosystem as unchanging. Populations still fluctuate; what persists is the kind of community, which recovers after disturbance.",
+    "Dividing the change in forest area by the final area. Divide by the original area, and give a loss as a negative percentage.",
+    "Saying a sealed mesocosm is cut off from energy. Light enters and heat leaves through the glass; only matter is kept in.",
+    "Calling a keystone species the most common or the biggest species. Its effect is large compared with its abundance.",
+    "Quoting the Amazon tipping point as a known figure. Estimates differ, so say the minimum forest area needed is uncertain."
+  ],
+  "examTips": [
+    "\"Explain\" how deforestation reduces rainfall: give the links in order (fewer trees, less transpiration, less water vapour, fewer clouds, less rain downwind, then the positive feedback). Each link usually earns a mark.",
+    "\"Calculate\" a percentage change: show the subtraction and the division with the numbers in, then give the answer with its sign and a % unit.",
+    "\"Outline\" a mesocosm investigation: name the independent variable and its values, what you keep the same, the replicates, and what you measure to judge stability.",
+    "In Paper 1A, expect the removal of a keystone species to cause large changes in other populations, such as a sharp rise in a species it ate, not a quick return to balance."
+  ],
+  "readingMinutes": 24
+}

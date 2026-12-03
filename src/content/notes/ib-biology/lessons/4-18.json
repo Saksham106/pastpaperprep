@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "4.18",
+  "slug": "continuous-variation",
+  "title": "Continuous variation",
+  "level": "SL",
+  "topic": 4,
+  "summary": "Some traits, such as ABO blood group, fall into a few separate categories. Others, such as skin colour and height, show [[continuous-variation|continuous variation]]: a smooth range of values, caused by [[polygenic-inheritance|polygenic inheritance]], the environment, or both. You summarize such data with a mean, median or mode, and show its spread with a [[box-and-whisker-plot|box-and-whisker plot]].",
+  "goals": [
+    {
+      "text": "Distinguish continuous from discrete [[variation|variation]], with skin colour and ABO blood group as examples.",
+      "bullets": [
+        "D3.2.14"
+      ]
+    },
+    {
+      "text": "Explain how many genes and environmental factors together give a continuous range of [[phenotype|phenotypes]].",
+      "bullets": [
+        "D3.2.14"
+      ]
+    },
+    {
+      "text": "Calculate the mean, median and mode of a set of measurements.",
+      "bullets": [
+        "D3.2.14"
+      ]
+    },
+    {
+      "text": "Draw and read a box-and-whisker plot, and identify [[outlier|outliers]] with the $1.5 \\times \\text{IQR}$ rule.",
+      "bullets": [
+        "D3.2.15"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.8",
+    "4.16"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "continuous and discontinuous variation",
+    "polygenic inheritance skin colour",
+    "box and whisker plot",
+    "interquartile range outlier",
+    "mean median mode biology"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-phenotype",
+      "prompt": "Which statement describes an organism's phenotype?",
+      "hint": "Genotype is the alleles. Phenotype is what you can see or measure.",
+      "options": [
+        {
+          "text": "its observable or measurable characteristics",
+          "correct": true
+        },
+        {
+          "text": "the alleles it carries",
+          "correct": false
+        },
+        {
+          "text": "the genes on one of its chromosomes",
+          "correct": false
+        },
+        {
+          "text": "the characteristics it will pass to its offspring",
+          "correct": false
+        }
+      ],
+      "explain": "Phenotype is what you can observe or measure, the result of genotype and environment together. Revise it in {{lesson:4.16}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "its observable or measurable characteristics"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-variation",
+      "prompt": "Which statement about variation within a species is correct?",
+      "hint": "Think of the people in your class.",
+      "options": [
+        {
+          "text": "no two individuals are exactly alike in every trait",
+          "correct": true
+        },
+        {
+          "text": "only members of different species differ from each other",
+          "correct": false
+        },
+        {
+          "text": "all variation is caused by the environment",
+          "correct": false
+        },
+        {
+          "text": "all variation is caused by alleles",
+          "correct": false
+        }
+      ],
+      "explain": "Individuals of one species all differ a little. Some differences are inherited, some come from the environment. Revise it in {{lesson:1.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "no two individuals are exactly alike in every trait"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "continuous",
+      "heading": "Continuous variation and its causes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every person has one of four ABO blood groups: A, B, AB or O. There is nothing in between. Variation that falls into distinct categories like this is discrete variation."
+        },
+        {
+          "type": "definition",
+          "term": "continuous variation",
+          "statement": "Variation in which a trait can take any value within a range, so individuals do not fall into separate categories.",
+          "plain": "A smooth spread of values, not a few boxes."
+        },
+        {
+          "type": "text",
+          "text": "Human skin colour and height vary continuously. Lined up, a class of students would form a smooth series from lightest to darkest skin, or shortest to tallest."
+        },
+        {
+          "type": "text",
+          "text": "A discrete trait is often controlled by one gene with a few alleles, and the environment barely affects it. ABO blood group depends on one gene alone. Continuous variation has two causes, which often act together: many genes and the environment."
+        },
+        {
+          "type": "definition",
+          "term": "polygenic inheritance",
+          "statement": "Inheritance of a trait that is controlled by two or more genes, often each with a small, additive effect on the phenotype.",
+          "plain": "Many genes each nudge the trait a little."
+        },
+        {
+          "type": "text",
+          "text": "A model shows how. Suppose three genes control how much melanin, the brown pigment, skin cells make. Each gene has one allele that adds a dose of pigment ($A$, $B$ or $C$) and one that adds none ($a$, $b$, $c$). Neither allele is dominant: the doses simply add up."
+        },
+        {
+          "type": "text",
+          "text": "A person with $aabbcc$ has no doses, and one with $AABBCC$ has six. So three genes already give seven shades. Most people fall near the middle, because many more genotypes give three doses than give none or six."
+        },
+        {
+          "type": "text",
+          "text": "Real skin colour is influenced by many more genes, so the steps between shades become tiny. The environment then blurs them: sunlight stimulates skin cells to make more melanin, so skin tans. The result is a continuous range."
+        },
+        {
+          "type": "text",
+          "text": "The environment can cause continuous variation on its own. Identical twins have the same alleles, yet their masses can differ because of diet and exercise."
+        },
+        {
+          "type": "text",
+          "text": "Plotted as a histogram, a continuous trait in a large sample often has a bell shape: most values near the middle, fewer towards the extremes."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-skin-colour",
+          "question": "Explain why human skin colour shows continuous variation. [4]",
+          "steps": [
+            "Name what sets skin colour, then the genetic cause, then the environmental cause.",
+            "Finish by linking both causes to a continuous range."
+          ],
+          "answer": "Skin colour depends on how much melanin the skin makes. It shows polygenic inheritance: several genes affect melanin production. The effects of their alleles add together, so many combinations of alleles give many shades that differ only slightly. Sunlight is an environmental factor that increases melanin production, so it shifts each person's shade. Together these give a continuous range of skin colours with no distinct categories.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "melanin; polygenic, several genes; additive effects give many slightly different shades; sunlight increases melanin; continuous range with no categories",
+            "requires": [
+              "melanin",
+              [
+                "polygenic",
+                "several genes",
+                "many genes"
+              ],
+              [
+                "add together",
+                "additive"
+              ],
+              [
+                "sunlight",
+                "environmental"
+              ],
+              [
+                "continuous range",
+                "no distinct categories"
+              ]
+            ],
+            "forbids": [
+              "one gene",
+              "a single gene",
+              "dominant allele",
+              "blend"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-discrete-trait",
+          "prompt": "Which human trait shows discrete variation?",
+          "hint": "Look for the trait with a few separate categories and nothing in between.",
+          "options": [
+            {
+              "text": "ABO blood group",
+              "correct": true
+            },
+            {
+              "text": "skin colour",
+              "correct": false
+            },
+            {
+              "text": "height",
+              "correct": false
+            },
+            {
+              "text": "body mass",
+              "correct": false
+            }
+          ],
+          "explain": "Everyone is A, B, AB or O. Skin colour, height and mass take any value in a range.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ABO blood group"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-clone-cause",
+          "prompt": "Cuttings taken from one geranium plant are genetically identical, yet their leaf lengths vary continuously. What causes this variation?",
+          "hint": "What differs between the cuttings if their alleles are the same?",
+          "options": [
+            {
+              "text": "environmental factors",
+              "correct": true
+            },
+            {
+              "text": "polygenic inheritance",
+              "correct": false
+            },
+            {
+              "text": "different alleles in each cutting",
+              "correct": false
+            },
+            {
+              "text": "a dominant allele for long leaves",
+              "correct": false
+            }
+          ],
+          "explain": "The cuttings share one genotype, so differences in light, water or soil must cause the spread.",
+          "verify": {
+            "kind": "choice",
+            "truth": "environmental factors"
+          }
+        }
+      ]
+    },
+    {
+      "id": "averages",
+      "heading": "Mean, median and mode",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To summarize measurements of a continuous trait, give a measure of central tendency: one value for the middle of the data. There are three."
+        },
+        {
+          "type": "text",
+          "text": "The mean is the sum of the values divided by how many there are: $\\bar{x} = \\frac{\\sum x}{n}$."
+        },
+        {
+          "type": "text",
+          "text": "The median is the middle value once the values are in order. With an even number of values, it is the mean of the two middle values."
+        },
+        {
+          "type": "text",
+          "text": "The mode is the most frequent value. For grouped data on a histogram, give the modal class: the class with the most values."
+        },
+        {
+          "type": "text",
+          "text": "In a symmetrical, bell-shaped distribution the three are about equal. One extreme value pulls the mean towards it but barely moves the median, so the median suits data with outliers."
+        },
+        {
+          "type": "example",
+          "id": "ex-bean-averages",
+          "question": "A student measured ten runner bean seeds (Phaseolus coccineus). Their lengths, in mm, were 22, 18, 26, 20, 15, 22, 19, 24, 17 and 22. Determine the mean, median and mode, in mm.",
+          "steps": [
+            "Mean: the sum is $205$, so $\\bar{x} = \\frac{205}{10} = 20.5$ mm.",
+            "Median: order the values first: 15, 17, 18, 19, 20, 22, 22, 22, 24, 26.",
+            "There are ten values, so take the mean of the 5th and 6th: $\\frac{20 + 22}{2} = 21$ mm.",
+            "Mode: 22 mm appears three times, more than any other value."
+          ],
+          "answer": "$\\text{mean} = 20.5, \\; \\text{median} = 21, \\; \\text{mode} = 22$",
+          "video": null,
+          "verify": {
+            "kind": "list",
+            "truth": "[avg([22, 18, 26, 20, 15, 22, 19, 24, 17, 22]), med([22, 18, 26, 20, 15, 22, 19, 24, 17, 22]), 22]",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lamb-mean",
+          "prompt": "Five newborn lambs had masses of 4.2, 3.8, 5.1, 4.6 and 4.3 kg. Calculate their mean mass, in kg, to 1 decimal place.",
+          "hint": "Add the five masses, then divide by five.",
+          "answer": {
+            "value": 4.4,
+            "tolerance": 0
+          },
+          "explain": "The sum is $22.0$ kg, and $22.0 \\div 5 = 4.4$ kg.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "avg([4.2, 3.8, 5.1, 4.6, 4.3])",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-robust-average",
+          "prompt": "A sample of nine shore crabs includes one crab far larger than the rest. Which average is least affected by this crab?",
+          "hint": "Which average depends only on the position of the middle value?",
+          "options": [
+            {
+              "text": "the median",
+              "correct": true
+            },
+            {
+              "text": "the mean",
+              "correct": false
+            },
+            {
+              "text": "the mean and the median equally",
+              "correct": false
+            }
+          ],
+          "explain": "The large value adds to the sum, so it raises the mean. It only sits at the end of the ordered list, so the middle value barely changes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the median"
+          }
+        }
+      ]
+    },
+    {
+      "id": "box-plots",
+      "heading": "Box-and-whisker plots",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A box-and-whisker plot shows the spread of a continuous variable, such as the heights of students in a year group, in one small picture. Plots drawn side by side on one axis make groups easy to compare."
+        },
+        {
+          "type": "text",
+          "text": "It is built on the median and the quartiles. Put the data in order and split it at the median into a lower half and an upper half. With an odd number of values, leave the median out of both halves."
+        },
+        {
+          "type": "text",
+          "text": "The first quartile ($Q_1$) is the median of the lower half, and the third quartile ($Q_3$) the median of the upper half. The interquartile range is $\\text{IQR} = Q_3 - Q_1$: the middle half of the data."
+        },
+        {
+          "type": "definition",
+          "term": "box-and-whisker plot",
+          "statement": "A graph of one variable that shows the minimum, first quartile, median, third quartile, maximum and any outliers. The box spans the interquartile range, with a line at the median.",
+          "plain": "A box for the middle half of the data, with whiskers for the rest."
+        },
+        {
+          "type": "definition",
+          "term": "outlier",
+          "statement": "A value lying more than $1.5 \\times \\text{IQR}$ beyond the box: greater than $Q_3 + 1.5 \\times \\text{IQR}$ or less than $Q_1 - 1.5 \\times \\text{IQR}$.",
+          "plain": "A value unusually far from the rest."
+        },
+        {
+          "type": "text",
+          "text": "Plot each outlier as a separate point. Each whisker ends at the most extreme value that is not an outlier, so on the plot the minimum and maximum are the smallest and largest values that are not outliers."
+        },
+        {
+          "type": "figure",
+          "id": "4-18-box-plot",
+          "alt": "Horizontal box-and-whisker plot of hand span in millimetres, on an axis from 180 to 240. The left whisker starts at the minimum, 182. The box runs from the first quartile, 192.5, to the third quartile, 206.5, with the median line at 200. The width of the box is labelled IQR. The right whisker ends at 212, the largest value that is not an outlier. A dashed line at 227.5 marks the third quartile plus 1.5 times the IQR. One outlier, 236, is a separate dot beyond the dashed line.",
+          "caption": "Twelve students' hand spans: the data in the example below."
+        },
+        {
+          "type": "text",
+          "text": "An outlier may be a measuring or recording error, or a real but unusual individual. Keep it unless you have a reason to remove it, and state the reason."
+        },
+        {
+          "type": "example",
+          "id": "ex-hand-span-quartiles",
+          "question": "The hand spans of twelve students, in mm and in order, were 182, 188, 191, 194, 196, 199, 201, 203, 205, 208, 212 and 236. Determine $Q_1$, $Q_3$ and the IQR, and the value above which a hand span is an outlier.",
+          "steps": [
+            "Twelve values: the median is the mean of the 6th and 7th, $\\frac{199 + 201}{2} = 200$ mm.",
+            "Lower half, the first six values: $Q_1 = \\frac{191 + 194}{2} = 192.5$ mm.",
+            "Upper half, the last six values: $Q_3 = \\frac{205 + 208}{2} = 206.5$ mm.",
+            "$\\text{IQR} = 206.5 - 192.5 = 14$ mm, so $1.5 \\times \\text{IQR} = 21$ mm.",
+            "Upper limit: $206.5 + 21 = 227.5$ mm. 236 mm is above it, so it is an outlier. Lower limit: $192.5 - 21 = 171.5$ mm, so 182 mm is not.",
+            "So the upper whisker ends at 212 mm and 236 mm is a separate point, as in the figure."
+          ],
+          "answer": "$Q_1 = 192.5, \\; Q_3 = 206.5, \\; \\text{IQR} = 14, \\; \\text{upper limit} = 227.5$",
+          "video": null,
+          "verify": {
+            "kind": "list",
+            "truth": "[quartile1([182, 188, 191, 194, 196, 199, 201, 203, 205, 208, 212, 236]), quartile3([182, 188, 191, 194, 196, 199, 201, 203, 205, 208, 212, 236]), quartile3([182, 188, 191, 194, 196, 199, 201, 203, 205, 208, 212, 236]) - quartile1([182, 188, 191, 194, 196, 199, 201, 203, 205, 208, 212, 236]), quartile3([182, 188, 191, 194, 196, 199, 201, 203, 205, 208, 212, 236]) + 1.5*(quartile3([182, 188, 191, 194, 196, 199, 201, 203, 205, 208, 212, 236]) - quartile1([182, 188, 191, 194, 196, 199, 201, 203, 205, 208, 212, 236]))]",
+            "dp": 1
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-mint",
+          "question": "Cuttings were taken from one spearmint plant (Mentha spicata), so all were genetically identical. Twenty grew in bright light and twenty in shade. After six weeks, the box-and-whisker plots of their heights showed: bright light, minimum 18 cm, $Q_1$ 22 cm, median 25 cm, $Q_3$ 27 cm, maximum 31 cm; shade, minimum 24 cm, $Q_1$ 30 cm, median 34 cm, $Q_3$ 39 cm, maximum 44 cm. Compare and contrast the heights of the two groups, and suggest why heights varied within each group. [4]",
+          "steps": [
+            "Compare the medians first, quoting both values.",
+            "Compare the spread: $\\text{IQR} = Q_3 - Q_1$ for each group.",
+            "Say whether the ranges overlap.",
+            "For the variation within a group, use the fact that the cuttings share one genotype."
+          ],
+          "answer": "The plants in shade were taller: their median height was 34 cm, compared with 25 cm in bright light. Heights in shade were more spread out, with an IQR of 9 cm compared with 5 cm in bright light. The ranges overlap between 24 cm and 31 cm, so some plants in bright light were taller than some in shade. The cuttings were genetically identical, so the variation within each group must be due to environmental factors, such as differences in water or light between positions.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "shade median higher (34 vs 25 cm); shade more spread, IQR 9 vs 5 cm; ranges overlap 24-31 cm; identical genotype so variation within a group is environmental",
+            "requires": [
+              "median",
+              [
+                "IQR",
+                "interquartile range"
+              ],
+              "overlap",
+              [
+                "genetically identical",
+                "same genotype"
+              ],
+              "environmental"
+            ],
+            "forbids": [
+              "polygenic",
+              "different alleles",
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-box-shows",
+          "prompt": "On a box-and-whisker plot, what does the length of the box show?",
+          "hint": "The box runs from one quartile to the other.",
+          "options": [
+            {
+              "text": "the interquartile range",
+              "correct": true
+            },
+            {
+              "text": "the range",
+              "correct": false
+            },
+            {
+              "text": "the mean",
+              "correct": false
+            },
+            {
+              "text": "the standard deviation",
+              "correct": false
+            }
+          ],
+          "explain": "The box runs from $Q_1$ to $Q_3$, so its length is the IQR, holding the middle half of the data.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the interquartile range"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bat-lower-limit",
+          "prompt": "For the forearm lengths of a sample of bats, $Q_1 = 40$ mm and $Q_3 = 52$ mm. Below what length, in mm, would a forearm be an outlier?",
+          "hint": "Find the IQR, multiply it by 1.5, and subtract that from $Q_1$.",
+          "answer": {
+            "value": 22,
+            "tolerance": 0
+          },
+          "explain": "$\\text{IQR} = 52 - 40 = 12$ mm and $1.5 \\times 12 = 18$ mm, so the limit is $40 - 18 = 22$ mm.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "40 - 1.5*(52 - 40)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Continuous variation: a trait takes any value in a range (skin colour, height). Discrete variation: distinct categories (ABO blood group)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Continuous variation is caused by polygenic inheritance, environmental factors, or both. Many genes with small additive effects give many phenotypes that differ slightly."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Skin colour: several genes add to melanin production, and sunlight increases it, so shades form a continuous range."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Mean $= \\frac{\\sum x}{n}$; median = middle value of the ordered data (the mean of the two middle values if $n$ is even); mode = most frequent value. Outliers move the mean far more than the median."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A box-and-whisker plot shows $Q_1$, median and $Q_3$, whiskers to the smallest and largest values that are not outliers, and each outlier as a point. The box is the IQR $= Q_3 - Q_1$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Outlier: more than $1.5 \\times \\text{IQR}$ above $Q_3$ or below $Q_1$. Whiskers end at the most extreme values that are not outliers."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling ABO blood group continuous. It has four distinct categories, so it is discrete; skin colour and height are continuous.",
+    "Explaining continuous variation by genes alone. Environmental factors, such as sunlight or diet, also contribute, and can cause it on their own.",
+    "Picking one middle value as the median of an even number of values. Order the data, then take the mean of the two middle values.",
+    "Measuring the $1.5 \\times \\text{IQR}$ limit from the median. Add it to $Q_3$, or subtract it from $Q_1$.",
+    "Drawing a whisker out to an outlier. End the whisker at the most extreme value that is not an outlier, and plot the outlier as a separate point."
+  ],
+  "examTips": [
+    "To \"compare and contrast\" two box-and-whisker plots, refer to both groups in every point: medians, then IQRs or ranges, then overlap, quoting values with units.",
+    "To \"identify\" an outlier with a reason, show the limit, $Q_3 + 1.5 \\times \\text{IQR}$ or $Q_1 - 1.5 \\times \\text{IQR}$, and state that the value lies beyond it.",
+    "To \"distinguish\" continuous and discrete variation, pair them in one sentence with an example of each.",
+    "In Paper 1A, a histogram with a smooth spread of values points to polygenic inheritance, environmental factors or both, not one gene alone."
+  ],
+  "readingMinutes": 18
+}

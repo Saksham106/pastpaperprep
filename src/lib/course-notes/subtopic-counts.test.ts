@@ -17,6 +17,9 @@ import type { ViewLevel } from "./types";
 
 const VIEWS: ViewLevel[] = ["base", "extension"];
 
+/** Lessons with no bank practice on purpose: IB Biology's skills lessons (no bank label fits). Any other gap fails. */
+const UNPRACTISED: Record<string, string[]> = { "ib-biology": ["5.1", "5.2", "5.3", "5.4"] };
+
 /** The generated public index (what the explorer loads in the browser), converted the way the client does. */
 function loadIndex(bank: string) {
   const file = join(process.cwd(), "public/bank-index", PUBLIC_BANK_INDEX_FILES[bank as keyof typeof PUBLIC_BANK_INDEX_FILES]);
@@ -28,9 +31,15 @@ describe.each(COURSES.filter((course) => course.practice.kind === "bank-subtopic
   const file = subtopicPracticeFile(course);
   const levels = [course.levels.labels.base, course.levels.labels.extension];
   const routes = course.practice.kind === "bank-subtopics" ? course.practice.routes : undefined;
+  const unpractised = new Set(UNPRACTISED[slug] ?? []);
+  const practised = course.items.items.filter((entry) => !unpractised.has(entry.item));
 
   it("every item names a practice label, and the generated file is up to date (npm run generate:notes-practice)", async () => {
-    for (const entry of course.items.items) expect(entry.practice?.trim(), entry.item).toBeTruthy();
+    for (const entry of practised) expect(entry.practice?.trim(), entry.item).toBeTruthy();
+    for (const item of unpractised) {
+      expect(course.items.items.find((entry) => entry.item === item)?.practice, item).toBeUndefined();
+      expect(lessonPractice(course, item), item).toBeUndefined();
+    }
     const questions = Object.fromEntries(await Promise.all(levels.map(async (level) => [level, await loadBankQuestions(course.banks[level] as BankSlug)] as const)));
     const fresh = buildSubtopicPractice(course, course.items, questions, (bank) => hasFreeTier(bank as BankSlug));
     expect(file, `src/data/notes-practice/${slug}.json is stale; run npm run generate:notes-practice`).toEqual(fresh);
@@ -46,7 +55,7 @@ describe.each(COURSES.filter((course) => course.practice.kind === "bank-subtopic
     it(`every lesson's ${course.levels.labels[view]} link opens exactly the advertised questions in the browser's index, for a visitor too`, () => {
       const indexes = Object.fromEntries(levels.map((level) => [course.banks[level], loadIndex(course.banks[level])]));
       const mismatches: string[] = [];
-      for (const entry of course.items.items) {
+      for (const entry of practised) {
         const practice = lessonPractice(course, entry.item)!;
         expect(practice.name, entry.item).toBe(entry.practice);
         const url = new URL(practice.hrefs[view], "https://example.test");
@@ -79,9 +88,10 @@ describe.each(COURSES.filter((course) => course.practice.kind === "bank-subtopic
       const entries = course.items.items.filter((entry) => entry.topic === topic.n);
       expect(stages.map((stage) => stage.id)).toEqual(entries.map((entry) => entry.item));
       for (const stage of stages) {
-        const practice = lessonPractice(course, stage.id)!;
-        expect(stage.counts).toEqual(practice.counts);
-        expect(stage.hrefs).toEqual(practice.hrefs);
+        const practice = lessonPractice(course, stage.id);
+        // A lesson with no bank practice gets a stage with no question link.
+        expect(stage.counts).toEqual(practice?.counts);
+        expect(stage.hrefs).toEqual(practice?.hrefs);
       }
     }
   });
@@ -95,7 +105,9 @@ describe.each(COURSES.filter((course) => course.practice.kind === "bank-subtopic
         const counts = labels.map((label) => file.subtopics[label][level]);
         expect(totals[view], `${topic.slug} ${view}`).toBeGreaterThanOrEqual(Math.max(0, ...counts));
         expect(totals[view], `${topic.slug} ${view}`).toBeLessThanOrEqual(counts.reduce((sum, n) => sum + n, 0));
-        expect(totals[view], `${topic.slug} ${view}`).toBeGreaterThan(0);
+        // A topic whose lessons have no bank practice (Biology skills) totals 0 and its page leaves the count out.
+        if (labels.length) expect(totals[view], `${topic.slug} ${view}`).toBeGreaterThan(0);
+        else expect(totals[view], `${topic.slug} ${view}`).toBe(0);
       }
     }
   });

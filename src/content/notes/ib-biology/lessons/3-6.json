@@ -1,0 +1,811 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "3.6",
+  "slug": "photosynthesis-pigments-and-limiting-factors",
+  "title": "Photosynthesis, pigments and limiting factors",
+  "level": "SL",
+  "topic": 3,
+  "summary": "[[photosynthesis|Photosynthesis]] turns light energy into chemical energy: water is split, its hydrogen converts carbon dioxide to glucose, and its oxygen is released. [[photosynthetic-pigment|Photosynthetic pigments]] absorb only certain wavelengths; you separate them by chromatography and compare absorption and action spectra. Experiments show which [[limiting-factor|limiting factor]] controls the rate, and enrichment experiments predict growth at higher carbon dioxide.",
+  "goals": [
+    {
+      "text": "Outline photosynthesis as the transformation of light energy into chemical energy in carbon compounds, and write its word equation.",
+      "bullets": [
+        "C1.3.1",
+        "C1.3.2"
+      ]
+    },
+    {
+      "text": "Explain how hydrogen from split water is used to convert carbon dioxide to glucose, and why the oxygen released comes from water.",
+      "bullets": [
+        "C1.3.2",
+        "C1.3.3"
+      ]
+    },
+    {
+      "text": "Separate leaf pigments by chromatography, calculate Rf values and identify pigments by colour and Rf.",
+      "bullets": [
+        "C1.3.4"
+      ]
+    },
+    {
+      "text": "Explain why pigments absorb only certain wavelengths, and read absorption spectra with wavelengths and colours.",
+      "bullets": [
+        "C1.3.5"
+      ]
+    },
+    {
+      "text": "Compare absorption and action spectra, and calculate rates of photosynthesis from oxygen or carbon dioxide data to build an [[action-spectrum|action spectrum]].",
+      "bullets": [
+        "C1.3.6"
+      ]
+    },
+    {
+      "text": "Describe how to vary light intensity, carbon dioxide concentration or temperature in an experiment, state hypotheses and identify the variables.",
+      "bullets": [
+        "C1.3.7"
+      ]
+    },
+    {
+      "text": "Evaluate greenhouse and FACE experiments as ways to predict future photosynthesis and plant growth.",
+      "bullets": [
+        "C1.3.8"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.5",
+    "2.1",
+    "2.11",
+    "2.16",
+    "2.17"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "photosynthesis word equation",
+    "chromatography of leaf pigments",
+    "Rf value calculation",
+    "absorption spectrum and action spectrum",
+    "limiting factors of photosynthesis",
+    "FACE experiments"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-chloroplast",
+      "prompt": "In which organelle does photosynthesis take place in a leaf cell?",
+      "hint": "It contains chlorophyll.",
+      "options": [
+        {
+          "text": "chloroplast",
+          "correct": true
+        },
+        {
+          "text": "mitochondrion",
+          "correct": false
+        },
+        {
+          "text": "nucleus",
+          "correct": false
+        },
+        {
+          "text": "ribosome",
+          "correct": false
+        }
+      ],
+      "explain": "Revise it in {{lesson:1.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "chloroplast"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-glucose",
+      "prompt": "Which type of carbohydrate is glucose?",
+      "hint": "It is a single sugar unit.",
+      "options": [
+        {
+          "text": "monosaccharide",
+          "correct": true
+        },
+        {
+          "text": "polysaccharide",
+          "correct": false
+        },
+        {
+          "text": "disaccharide",
+          "correct": false
+        }
+      ],
+      "explain": "Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "monosaccharide"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-stomata",
+      "prompt": "How does carbon dioxide enter a leaf for photosynthesis?",
+      "hint": "Think of the pores in the leaf surface.",
+      "options": [
+        {
+          "text": "by diffusion through open stomata",
+          "correct": true
+        },
+        {
+          "text": "by active transport into the xylem",
+          "correct": false
+        },
+        {
+          "text": "through the waxy cuticle by osmosis",
+          "correct": false
+        }
+      ],
+      "explain": "Revise it in {{lesson:2.11}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "by diffusion through open stomata"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "light-to-chemical",
+      "heading": "From light energy to glucose",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In [[photosynthesis|photosynthesis]], light energy is transformed into chemical energy in the carbon compounds a plant builds from carbon dioxide and water."
+        },
+        {
+          "type": "text",
+          "text": "That chemical energy passes along food chains and supplies most of the energy in ecosystems. Not all: some, such as those around deep-sea vents, depend on [[chemoautotroph|chemoautotrophs]]."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{carbon dioxide} + \\text{water} \\xrightarrow{\\text{light energy}} \\text{glucose} + \\text{oxygen}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "In symbols: $\\ce{6CO2 + 6H2O -> C6H12O6 + 6O2}$. From glucose the plant goes on to make starch, cellulose and other carbon compounds. (Strictly, 12 water molecules are split and 6 re-formed, so all the oxygen released can come from water.)"
+        },
+        {
+          "type": "text",
+          "text": "Glucose contains hydrogen, but carbon dioxide has none. The hydrogen comes from water, split using light energy absorbed by chlorophyll: [[photolysis|photolysis]]."
+        },
+        {
+          "type": "definition",
+          "term": "photolysis",
+          "statement": "The splitting of water molecules using energy from light, giving hydrogen ions (protons), electrons and oxygen.",
+          "plain": "Light breaks water apart; the hydrogen is used and the oxygen is released."
+        },
+        {
+          "type": "text",
+          "text": "The hydrogen is used to reduce carbon dioxide to glucose. The oxygen from water is released as a by-product, so the oxygen given out comes from water, not carbon dioxide. Plants, algae and cyanobacteria all do this; fungi do not photosynthesize."
+        },
+        {
+          "type": "text",
+          "text": "Plants also respire all the time. They give out oxygen overall only when photosynthesis, which needs light, outpaces respiration."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you learn how photolysis happens in photosystem II and how the hydrogen reaches carbon dioxide.",
+          "lesson": "3.7"
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-oxygen-source",
+          "question": "A culture of green algae in a lit flask releases oxygen. Explain where this oxygen comes from and what happens to the hydrogen from the same reaction. [3]",
+          "steps": [
+            "Name the reaction, then follow the oxygen and the hydrogen."
+          ],
+          "answer": "Light energy absorbed by the algae is used to split water molecules, which is photolysis. The oxygen from the split water is released as a by-product, so it does not come from carbon dioxide. The hydrogen from the water is used to reduce carbon dioxide, converting it to glucose.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "light splits water (photolysis); oxygen from water released as by-product; hydrogen used to reduce/convert carbon dioxide to glucose",
+            "requires": [
+              [
+                "split water",
+                "splits water",
+                "splitting of water"
+              ],
+              "photolysis",
+              "by-product",
+              [
+                "reduce carbon dioxide",
+                "convert carbon dioxide",
+                "converting it to glucose"
+              ]
+            ],
+            "forbids": [
+              "oxygen comes from carbon dioxide",
+              "energy is produced",
+              "from the carbon dioxide molecules"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-oxygen-source",
+          "prompt": "A plant is given water labelled with a heavy oxygen isotope. Where does the labelled oxygen appear?",
+          "hint": "Which molecule is split to release oxygen gas?",
+          "options": [
+            {
+              "text": "in the oxygen gas the plant releases",
+              "correct": true
+            },
+            {
+              "text": "in the glucose the plant makes",
+              "correct": false
+            },
+            {
+              "text": "in the carbon dioxide the plant takes in",
+              "correct": false
+            },
+            {
+              "text": "nowhere, because water is not used",
+              "correct": false
+            }
+          ],
+          "explain": "Photolysis splits water, and its oxygen is released as oxygen gas.",
+          "verify": {
+            "kind": "choice",
+            "truth": "in the oxygen gas the plant releases"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-oxygen-groups",
+          "prompt": "Which group of organisms does not release oxygen as a by-product of photosynthesis?",
+          "hint": "Which group does not photosynthesize?",
+          "options": [
+            {
+              "text": "fungi",
+              "correct": true
+            },
+            {
+              "text": "algae",
+              "correct": false
+            },
+            {
+              "text": "cyanobacteria",
+              "correct": false
+            },
+            {
+              "text": "flowering plants",
+              "correct": false
+            }
+          ],
+          "explain": "Fungi are not photosynthetic.",
+          "verify": {
+            "kind": "choice",
+            "truth": "fungi"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chromatography",
+      "heading": "Separating pigments by chromatography",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[chloroplast|chloroplast]] holds several [[photosynthetic-pigment|photosynthetic pigments]]: chlorophyll a, chlorophyll b and carotenoids (carotenes and xanthophylls)."
+        },
+        {
+          "type": "text",
+          "text": "To separate them, grind a leaf with propanone and put a small, concentrated spot of extract on a pencil origin line near the bottom of chromatography paper or a thin-layer plate. Stand it in solvent, with the line above the surface. Pigments dissolve and stick differently, so the rising solvent carries each a different distance. Mark the solvent front before it reaches the top."
+        },
+        {
+          "type": "figure",
+          "id": "3-6-chromatogram",
+          "alt": "A chromatogram of leaf pigments on a vertical strip of paper. A pencil origin line runs across near the bottom with the leaf extract spotted on it, and the bottom of the strip stands in solvent. A dashed line near the top marks the solvent front. Four separated spots lie above the origin. From the top: carotene, orange-yellow, just below the solvent front; xanthophyll, yellow; chlorophyll a, blue-green; chlorophyll b, yellow-green, the lowest. An arrow from the origin line to the solvent front is labelled distance moved by solvent; a shorter arrow from the origin line to the centre of the chlorophyll a spot is labelled moved by pigment.",
+          "caption": "A typical paper chromatogram. Measure both distances from the origin line, to the centre of the spot."
+        },
+        {
+          "type": "definition",
+          "term": "Rf value",
+          "statement": "The distance a substance moves from the origin line divided by the distance the solvent front moves from the origin line, in the same chromatogram.",
+          "plain": "The fraction of the solvent's journey the pigment travelled: between 0 and 1, no units."
+        },
+        {
+          "type": "formula",
+          "tex": "R_f = \\dfrac{\\text{distance moved by pigment}}{\\text{distance moved by solvent front}}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "Identify spots by colour and Rf. Carotene (orange-yellow) usually runs furthest; chlorophyll a (blue-green) runs further than chlorophyll b (yellow-green). Xanthophyll (yellow) moves to different places with different solvents, so use the reference values a question gives."
+        },
+        {
+          "type": "example",
+          "id": "ex-rf-spinach",
+          "question": "A chromatogram of spinach leaf extract is run on paper. The solvent front is 9.6 cm from the origin line, and the centre of a blue-green spot is 5.4 cm from the origin line. Calculate the Rf value of the pigment, to 2 decimal places.",
+          "steps": [
+            "$R_f = \\dfrac{5.4}{9.6} = 0.5625 \\approx 0.56$, with no units. Blue-green fits chlorophyll a."
+          ],
+          "answer": "$R_f \\approx 0.56$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "5.4/9.6",
+            "dp": 2
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-predict-spot",
+          "question": "On a thin-layer plate run with a particular solvent, the reference Rf values are: carotene 0.94, chlorophyll a 0.57, chlorophyll b 0.42 and xanthophyll 0.31. The solvent front moves 7.5 cm. Calculate how far from the origin line the chlorophyll b spot should be.",
+          "steps": [
+            "Distance moved by pigment $= R_f \\times$ distance moved by solvent front $= 0.42 \\times 7.5 = 3.15$ cm.",
+            "Here xanthophyll runs below both chlorophylls, unlike the figure: always use the given values."
+          ],
+          "answer": "$\\text{distance} = 3.15\\text{ cm}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "0.42*7.5"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pencil-line",
+          "prompt": "Why is the origin line drawn in pencil and kept above the solvent surface?",
+          "hint": "What would happen to ink, or to pigment sitting in the solvent?",
+          "options": [
+            {
+              "text": "Pencil does not dissolve and run, and pigments are not washed off into the solvent.",
+              "correct": true
+            },
+            {
+              "text": "Pencil absorbs the pigments so they stay on the line.",
+              "correct": false
+            },
+            {
+              "text": "It makes the solvent move up the paper faster.",
+              "correct": false
+            }
+          ],
+          "explain": "Ink would run, and a submerged spot would dissolve into the solvent.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Pencil does not dissolve and run, and pigments are not washed off into the solvent."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rf-carotene",
+          "prompt": "On a paper chromatogram the solvent front is 11.0 cm from the origin line, and an orange-yellow spot is 10.3 cm from it. Calculate its Rf value, to 2 decimal places.",
+          "hint": "Divide the pigment's distance by the solvent's distance.",
+          "answer": {
+            "value": 0.94,
+            "tolerance": 0
+          },
+          "explain": "$10.3 \\div 11.0 = 0.936... \\approx 0.94$. An orange-yellow spot this close to the front is carotene.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "10.3/11.0",
+            "dp": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "spectra",
+      "heading": "Absorption and action spectra",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Visible light runs from about 400 nm (violet) through blue and green to 700 nm (red). The shorter the wavelength, the more energy each photon carries."
+        },
+        {
+          "type": "text",
+          "text": "Electrons in a pigment can only have certain energy levels. A photon is absorbed only if its energy matches the gap to a higher level, which excites the electron. Each pigment's structure sets its gaps, so it absorbs only certain wavelengths; the rest are reflected or pass through."
+        },
+        {
+          "type": "text",
+          "text": "Chlorophyll absorbs mainly blue and red light. It absorbs little green, which is reflected, so leaves look green. Excited electrons pass their energy into the reactions that make carbon compounds: light energy becomes chemical energy."
+        },
+        {
+          "type": "text",
+          "text": "An [[absorption-spectrum|absorption spectrum]] shows how much light a pigment absorbs at each wavelength; label the axis with wavelengths and colours. An action spectrum shows the rate of photosynthesis at each wavelength: light a plant with one wavelength at a time, measure oxygen released or carbon dioxide taken up per minute, and plot rate against wavelength."
+        },
+        {
+          "type": "figure",
+          "id": "3-6-spectra",
+          "alt": "Two graphs with the same horizontal axis: wavelength from 400 to 700 nanometres, with the colours violet, blue, green, yellow, orange and red written under it. Top graph, light absorbed in percent: chlorophyll a peaks in blue-violet light near 430 nanometres and in red light near 660 nanometres; chlorophyll b peaks near 455 and 645 nanometres; carotenoids absorb only blue and blue-green light, between about 420 and 500 nanometres. All three absorb very little green light, around 550 nanometres. Bottom graph, the action spectrum, rate of photosynthesis: high in blue light, lowest in green light but not zero, high again in red light, then falling sharply beyond about 690 nanometres.",
+          "caption": "Absorption spectra of three pigments (top) and the action spectrum of the whole plant (bottom)."
+        },
+        {
+          "type": "text",
+          "text": "The spectra match closely, as only absorbed light drives photosynthesis: both peak in blue and red and dip in green. But the action spectrum is higher in blue-green than chlorophyll alone predicts, because carotenoids absorb there and pass the energy on. In green the rate is low, not zero."
+        },
+        {
+          "type": "example",
+          "id": "ex-co2-uptake-rate",
+          "question": "A leaf is sealed in a clear chamber with a carbon dioxide sensor and lit with red light of 670 nm. The carbon dioxide concentration falls from 420 ppm to 357 ppm in 15 minutes. Calculate the rate of carbon dioxide uptake.",
+          "steps": [
+            "Rate $= \\dfrac{420 - 357}{15} = 4.2$ ppm per minute. Repeat at other wavelengths to build the action spectrum."
+          ],
+          "answer": "$\\text{rate} = 4.2\\text{ ppm min}^{-1}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(420-357)/15"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-spectra",
+          "question": "Compare and contrast the absorption spectrum of chlorophyll with the action spectrum of photosynthesis. [4]",
+          "steps": [
+            "Two similarities, then two differences."
+          ],
+          "answer": "Both spectra have peaks in blue and in red light. Both are lowest in green light. The absorption spectrum shows the percentage of light absorbed by the pigment, whereas the action spectrum shows the rate of photosynthesis at each wavelength. The action spectrum is higher than chlorophyll's absorption in blue-green light, because carotenoids absorb those wavelengths and pass the energy on.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both peak blue and red; both lowest in green; absorption = light absorbed vs action = rate of photosynthesis; action higher in blue-green due to carotenoids/accessory pigments",
+            "requires": [
+              [
+                "peaks in blue and in red",
+                "peak in blue and red"
+              ],
+              [
+                "lowest in green",
+                "low in green"
+              ],
+              [
+                "light absorbed",
+                "percentage of light absorbed"
+              ],
+              "rate of photosynthesis",
+              [
+                "carotenoids",
+                "accessory pigments"
+              ]
+            ],
+            "forbids": [
+              "green light is not absorbed at all",
+              "no photosynthesis in green",
+              "produces energy"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-leaf-green",
+          "prompt": "Why do most leaves look green?",
+          "hint": "What happens to the light that chlorophyll does not absorb?",
+          "options": [
+            {
+              "text": "Chlorophyll absorbs little green light, so most green light is reflected.",
+              "correct": true
+            },
+            {
+              "text": "Chlorophyll absorbs green light most strongly.",
+              "correct": false
+            },
+            {
+              "text": "Green light is the only light that reaches the leaf.",
+              "correct": false
+            }
+          ],
+          "explain": "We see the wavelengths that are not absorbed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Chlorophyll absorbs little green light, so most green light is reflected."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-why-specific",
+          "prompt": "Why does a pigment absorb only certain wavelengths of light?",
+          "hint": "Think about electrons and energy levels.",
+          "options": [
+            {
+              "text": "A photon is absorbed only if its energy matches the gap needed to excite an electron in the pigment.",
+              "correct": true
+            },
+            {
+              "text": "Pigments absorb every wavelength, but only some are used.",
+              "correct": false
+            },
+            {
+              "text": "Only wavelengths of the same colour as the pigment are absorbed.",
+              "correct": false
+            }
+          ],
+          "explain": "A photon's energy depends on its wavelength; only matching photons are absorbed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "A photon is absorbed only if its energy matches the gap needed to excite an electron in the pigment."
+          }
+        }
+      ]
+    },
+    {
+      "id": "limiting-factors",
+      "heading": "Investigating limiting factors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The rate of photosynthesis depends on light intensity, carbon dioxide concentration and temperature. The [[limiting-factor|limiting factor]] is the one furthest from its optimum: changing it towards its optimum (usually raising it) increases the rate; changing the others does not."
+        },
+        {
+          "type": "figure",
+          "id": "3-6-limiting-factors",
+          "alt": "Graph of rate of photosynthesis against light intensity, with two curves starting at the origin. The upper curve, high carbon dioxide concentration, rises steeply and levels off at a high rate. The lower curve, low carbon dioxide concentration, rises along the same line at first, then levels off at a lower rate. Point P is on the steep rising part where both curves overlap. Point Q is on the flat part of the low carbon dioxide curve, below the higher curve.",
+          "caption": "Where a curve rises, the factor on the horizontal axis limits the rate. Where it levels off, something else does."
+        },
+        {
+          "type": "text",
+          "text": "Temperature differs: the rate rises to an optimum, then falls quickly as [[enzyme|enzymes]] are [[denaturation|denatured]]."
+        },
+        {
+          "type": "text",
+          "text": "Use an aquatic plant such as fanwort (Cabomba caroliniana), algae in beads, or leaf discs. To vary light intensity, move a lamp nearer or further, using an LED or a heat screen so temperature stays constant. To vary carbon dioxide, dissolve different concentrations of sodium hydrogencarbonate in the water. To vary temperature, use water baths."
+        },
+        {
+          "type": "text",
+          "text": "Measure the rate as oxygen released per minute (gas syringe or bubble count) or carbon dioxide taken up (a $\\ce{CO2}$ sensor or hydrogencarbonate indicator)."
+        },
+        {
+          "type": "text",
+          "text": "The factor you change is the [[independent-variable|independent variable]], the rate is the [[dependent-variable|dependent variable]], and the other factors are [[controlled-variable|controlled variables]]."
+        },
+        {
+          "type": "text",
+          "text": "A [[hypothesis|hypothesis]] can come from theory before the experiment (\"carbon dioxide is a raw material, so more will raise the rate\") or from a pattern in results afterwards. Either way it is provisional: repeated tests can support it or reject it, never prove it."
+        },
+        {
+          "type": "example",
+          "id": "ex-mean-oxygen-rate",
+          "question": "Cabomba is kept at 20 °C in water with 0.5% sodium hydrogencarbonate, and oxygen is collected in a gas syringe for 5 minutes. Three trials give 2.6 cm³, 2.3 cm³ and 2.9 cm³. Calculate the mean rate of oxygen release.",
+          "steps": [
+            "Mean volume: $(2.6 + 2.3 + 2.9) \\div 3 = 2.6$ cm³.",
+            "Rate $= 2.6 \\div 5 = 0.52$ cm³ per minute."
+          ],
+          "answer": "$\\text{rate} = 0.52\\text{ cm}^{3}\\text{ min}^{-1}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "((2.6+2.3+2.9)/3)/5",
+            "dp": 2
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-graph",
+          "question": "Using the graph of rate against light intensity, explain which factor limits the rate of photosynthesis at P and at Q on the low carbon dioxide curve. [3]",
+          "steps": [
+            "At each point, ask whether more light raises the rate; use the other curve as evidence."
+          ],
+          "answer": "At P, the rate increases as light intensity increases, so light intensity is the limiting factor. At Q, increasing light intensity no longer increases the rate, so light intensity is not limiting. At the same light intensity the rate is higher at high carbon dioxide concentration, so carbon dioxide concentration is the limiting factor at Q.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "P: rate rises with light so light limiting; Q: plateau so light not limiting; higher curve at high CO2 so CO2 limiting at Q",
+            "requires": [
+              [
+                "rate increases as light intensity increases",
+                "rate rises as light intensity increases"
+              ],
+              "light intensity is the limiting factor",
+              [
+                "no longer increases",
+                "levels off"
+              ],
+              "carbon dioxide concentration is the limiting factor"
+            ],
+            "forbids": [
+              "no limiting factor",
+              "temperature is the limiting factor at Q",
+              "light intensity is the limiting factor at Q"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-plateau",
+          "prompt": "On a graph of rate of photosynthesis against carbon dioxide concentration, the curve has levelled off. What does this show?",
+          "hint": "Would more carbon dioxide help here?",
+          "options": [
+            {
+              "text": "Another factor, such as light intensity or temperature, is now limiting.",
+              "correct": true
+            },
+            {
+              "text": "There is no limiting factor at this point.",
+              "correct": false
+            },
+            {
+              "text": "Carbon dioxide is still the limiting factor.",
+              "correct": false
+            }
+          ],
+          "explain": "Extra carbon dioxide no longer raises the rate, so something else limits it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Another factor, such as light intensity or temperature, is now limiting."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-controlled",
+          "prompt": "A student puts fanwort in water baths from 10 °C to 40 °C and measures oxygen released per minute. Which is a controlled variable?",
+          "hint": "Which factor must stay the same so only temperature affects the rate?",
+          "options": [
+            {
+              "text": "light intensity",
+              "correct": true
+            },
+            {
+              "text": "temperature of the water",
+              "correct": false
+            },
+            {
+              "text": "volume of oxygen released per minute",
+              "correct": false
+            }
+          ],
+          "explain": "Temperature is the independent variable and oxygen per minute the dependent variable.",
+          "verify": {
+            "kind": "choice",
+            "truth": "light intensity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "co2-enrichment",
+      "heading": "Carbon dioxide enrichment experiments",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To predict the effect of rising carbon dioxide, scientists grow plants at future concentrations and compare them with plants at today's level."
+        },
+        {
+          "type": "text",
+          "text": "In enclosed greenhouses, light, temperature, water and nutrients are easy to control, so differences can be put down to carbon dioxide. But conditions are artificial: no natural weather, competition or pests."
+        },
+        {
+          "type": "text",
+          "text": "In free-air carbon dioxide enrichment (FACE), rings of pipes release carbon dioxide over a field or natural ecosystem, and sensors hold a set concentration. Control rings are treated the same but get no extra carbon dioxide. Results apply better to the real world, but weather can't be controlled and the trials are expensive."
+        },
+        {
+          "type": "text",
+          "text": "Both usually show faster photosynthesis and growth at higher carbon dioxide, but field gains are often smaller, as water or nitrogen becomes limiting. Control is easier in a laboratory, but some questions need the field."
+        },
+        {
+          "type": "example",
+          "id": "ex-face-yield",
+          "question": "In an imaginary FACE trial, wheat in rings at 550 ppm carbon dioxide yields 6.9 tonnes per hectare, and wheat in control rings at today's concentration yields 6.0 tonnes per hectare. Calculate the percentage increase in yield.",
+          "steps": [
+            "Percentage increase $= \\dfrac{6.9 - 6.0}{6.0} \\times 100 = 15\\%$. Divide by the control value."
+          ],
+          "answer": "$\\text{percentage increase} = 15\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(6.9-6.0)/6.0*100"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-face-advantage",
+          "prompt": "What is the main advantage of FACE experiments over enclosed greenhouse experiments?",
+          "hint": "Which is closer to real growing conditions?",
+          "options": [
+            {
+              "text": "Plants grow in natural field conditions, so the results apply better to the real world.",
+              "correct": true
+            },
+            {
+              "text": "Temperature and rainfall are controlled more precisely.",
+              "correct": false
+            },
+            {
+              "text": "They are cheaper and easier to run.",
+              "correct": false
+            }
+          ],
+          "explain": "FACE trades some control for realism.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Plants grow in natural field conditions, so the results apply better to the real world."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-face-control",
+          "prompt": "Which would be a controlled variable when comparing FACE rings with control rings?",
+          "hint": "Which factor must be the same in both kinds of ring?",
+          "options": [
+            {
+              "text": "the plant species and variety grown in the rings",
+              "correct": true
+            },
+            {
+              "text": "the carbon dioxide concentration in the rings",
+              "correct": false
+            },
+            {
+              "text": "the final mass of the crop",
+              "correct": false
+            }
+          ],
+          "explain": "Carbon dioxide is the independent variable and crop mass a dependent variable.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the plant species and variety grown in the rings"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Photosynthesis transforms light energy into chemical energy in carbon compounds: carbon dioxide + water → glucose + oxygen.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Photolysis splits water using light energy; the hydrogen reduces carbon dioxide to glucose and the oxygen is released.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Rf = distance moved by pigment ÷ distance moved by solvent front, both from the origin line; between 0 and 1, no units.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Chlorophyll's absorption spectrum and the action spectrum both peak in blue and red and dip in green; the action spectrum plots rate, which stays above zero in green.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Where a rate curve rises, the factor on the horizontal axis limits it; where it levels off, another factor does.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Greenhouse experiments control variables well but are artificial; FACE experiments are realistic but harder to control.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying the oxygen released comes from carbon dioxide. It comes from water.",
+    "Measuring Rf distances from the bottom of the paper or to the top of a spot. Measure from the origin line to the centre of the spot, and to the solvent front.",
+    "Saying green light gives no photosynthesis. The rate in green light is low, not zero.",
+    "Saying there is no limiting factor where a curve levels off. Another factor is limiting there.",
+    "Naming a variable vaguely (\"amount of carbon dioxide\"). Name it precisely, for example concentration of sodium hydrogencarbonate solution."
+  ],
+  "examTips": [
+    "\"Calculate\" an Rf value: show both distances from the origin line, divide, and give 2 decimal places with no unit.",
+    "On limiting-factor graphs (Paper 1A), compare curves at the same point on the horizontal axis: if another curve is higher there, the factor that differs between them limits the lower one.",
+    "In Paper 1B and Paper 2 data questions, give rates with units, such as cm³ min⁻¹, and identify the independent, dependent and controlled variables by precise names."
+  ],
+  "readingMinutes": 26
+}

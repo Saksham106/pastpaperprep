@@ -1,0 +1,653 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "2.5",
+  "slug": "membrane-structure-and-diffusion",
+  "title": "Membrane structure and diffusion",
+  "level": "SL",
+  "topic": 2,
+  "summary": "Every cell membrane is built on a [[phospholipid-bilayer|phospholipid bilayer]]: a thin, self-sealing sheet whose oily core holds back ions and polar molecules but lets oxygen and carbon dioxide diffuse straight through. Proteins, cholesterol and carbohydrate chains sit in and on the bilayer, a pattern described by the [[fluid-mosaic-model|fluid mosaic model]].",
+  "goals": [
+    {
+      "text": "Explain why [[phospholipid|phospholipids]] form continuous bilayers in water, and why a bilayer is a barrier to ions, polar molecules and large molecules.",
+      "bullets": [
+        "B2.1.1",
+        "B2.1.2"
+      ]
+    },
+    {
+      "text": "Explain how oxygen and carbon dioxide cross a membrane by [[simple-diffusion|simple diffusion]].",
+      "bullets": [
+        "B2.1.3"
+      ]
+    },
+    {
+      "text": "Distinguish integral from peripheral proteins, and give examples of what membrane proteins do.",
+      "bullets": [
+        "B2.1.4"
+      ]
+    },
+    {
+      "text": "Outline where [[glycoprotein|glycoproteins]] and glycolipids carry their carbohydrate, and their roles in cell adhesion and recognition.",
+      "bullets": [
+        "B2.1.9"
+      ]
+    },
+    {
+      "text": "Draw the fluid mosaic model in two dimensions, with [[hydrophilic|hydrophilic]] and [[hydrophobic|hydrophobic]] regions labelled.",
+      "bullets": [
+        "B2.1.10"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "2.1",
+    "2.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "fluid mosaic model diagram",
+    "phospholipid bilayer barrier",
+    "simple diffusion oxygen carbon dioxide",
+    "integral and peripheral proteins",
+    "glycoproteins and glycolipids function",
+    "cell membrane structure"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-phospholipid-head",
+      "prompt": "Which part of a phospholipid is hydrophilic?",
+      "hint": "Which part carries a charge?",
+      "options": [
+        {
+          "text": "the phosphate head",
+          "correct": true
+        },
+        {
+          "text": "the two fatty acid tails",
+          "correct": false
+        },
+        {
+          "text": "the whole molecule",
+          "correct": false
+        }
+      ],
+      "explain": "The charged phosphate group attracts water; the hydrocarbon tails are hydrophobic. Revise it in {{lesson:2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the phosphate head"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-ions-dissolve",
+      "prompt": "Why do sodium and chloride ions dissolve in water?",
+      "hint": "Water molecules are polar.",
+      "options": [
+        {
+          "text": "the charged ions are attracted to the partial charges on water molecules",
+          "correct": true
+        },
+        {
+          "text": "the ions form covalent bonds with water molecules",
+          "correct": false
+        },
+        {
+          "text": "the ions are non-polar, like water",
+          "correct": false
+        }
+      ],
+      "explain": "Water's partial charges surround and attract each ion, so ions are hydrophilic. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the charged ions are attracted to the partial charges on water molecules"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "bilayer",
+      "heading": "The lipid bilayer: a sheet and a barrier",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[phospholipid|phospholipid]] is [[amphipathic|amphipathic]]: it has a [[hydrophilic|hydrophilic]] phosphate head and two [[hydrophobic|hydrophobic]] fatty acid tails. In water, phospholipids arrange themselves into a [[phospholipid-bilayer|bilayer]], heads facing the water on both sides and tails forming the core ({{lesson:2.2}})."
+        },
+        {
+          "type": "text",
+          "text": "This happens on its own, with no enzymes and no energy input. Other amphipathic [[lipid|lipids]], such as glycolipids and cholesterol, fit into the bilayer in the same way."
+        },
+        {
+          "type": "text",
+          "text": "An edge would leave tails touching water, so a bilayer doesn't stay as a small patch. It forms a continuous sheet that closes around itself, enclosing a space, and a small tear reseals. So a membrane can surround a whole cell, or an organelle, with no gaps."
+        },
+        {
+          "type": "text",
+          "text": "The core of the bilayer is a layer of hydrocarbon chains. Ions such as $\\ce{Na+}$ and $\\ce{Cl-}$, and polar molecules such as glucose, are hydrophilic: they are attracted to water and can't easily enter the hydrophobic core. Large molecules, such as proteins and polysaccharides, are too big to pass between the phospholipids."
+        },
+        {
+          "type": "text",
+          "text": "So the membrane has low permeability to most substances dissolved in water. It separates two watery solutions, the cytoplasm and the fluid outside the cell, and lets the cell keep different concentrations on each side. Cells move these substances across with membrane proteins ({{lesson:2.6}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-bilayer-barrier",
+          "question": "Explain why a phospholipid bilayer is an effective barrier between the cytoplasm and the fluid outside a cell. [3]",
+          "steps": [
+            "Start with what forms the core, then link each kind of particle to why it can't cross.",
+            "Three marks: the hydrophobic core, hydrophilic particles, large particles."
+          ],
+          "answer": "The core of the bilayer is formed by the fatty acid tails, which are hydrophobic. Ions and polar molecules are hydrophilic, so they cannot easily pass through the hydrophobic core. Large molecules, such as proteins, are too big to pass between the phospholipids. So the membrane has low permeability to most substances dissolved in the solutions on either side.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "hydrophobic core of fatty acid tails; ions and polar molecules are hydrophilic so cannot easily cross the core; large molecules too big; low permeability",
+            "requires": [
+              [
+                "hydrophobic core"
+              ],
+              [
+                "ions"
+              ],
+              [
+                "polar molecules"
+              ],
+              [
+                "too big",
+                "large molecules"
+              ],
+              [
+                "low permeability"
+              ]
+            ],
+            "forbids": [
+              "impermeable to everything",
+              "nothing can pass"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bilayer-forms",
+          "prompt": "Why do phospholipids in water form a bilayer without any energy input?",
+          "hint": "Which part of each molecule must avoid water?",
+          "options": [
+            {
+              "text": "the tails cluster away from water while the heads stay in contact with it",
+              "correct": true
+            },
+            {
+              "text": "covalent bonds form between neighbouring phospholipids",
+              "correct": false
+            },
+            {
+              "text": "the tails are attracted to water, so they point outwards",
+              "correct": false
+            },
+            {
+              "text": "enzymes in the water join the phospholipids together",
+              "correct": false
+            }
+          ],
+          "explain": "Water molecules attract the heads and each other, leaving the hydrophobic tails together in the middle. No bonds are made between phospholipids.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the tails cluster away from water while the heads stay in contact with it"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-slowest-across",
+          "prompt": "An artificial bilayer contains no proteins. Which of these would cross it most slowly?",
+          "hint": "Which particle carries a charge?",
+          "options": [
+            {
+              "text": "potassium ions",
+              "correct": true
+            },
+            {
+              "text": "oxygen molecules",
+              "correct": false
+            },
+            {
+              "text": "carbon dioxide molecules",
+              "correct": false
+            }
+          ],
+          "explain": "Ions are charged and hydrophilic, so the hydrophobic core keeps them out. Oxygen and carbon dioxide are small and non-polar.",
+          "verify": {
+            "kind": "choice",
+            "truth": "potassium ions"
+          }
+        }
+      ]
+    },
+    {
+      "id": "diffusion",
+      "heading": "Simple diffusion",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Particles in a liquid or gas move about randomly. Where there are more of them, more move away than arrive, so there is a net movement from the higher concentration to the lower one. The difference in concentration is a [[concentration-gradient|concentration gradient]]."
+        },
+        {
+          "type": "definition",
+          "term": "simple diffusion",
+          "statement": "The net movement of particles down their concentration gradient, by random motion, passing directly between the phospholipids of a membrane.",
+          "plain": "Small non-polar molecules slip through the bilayer from where there are more of them to where there are fewer."
+        },
+        {
+          "type": "text",
+          "text": "Oxygen and carbon dioxide are small and non-polar, so they pass between the phospholipids, through the hydrophobic core. Their own random motion moves them: [[simple-diffusion|simple diffusion]] is passive and uses no ATP. The steeper the concentration gradient, the faster the net movement."
+        },
+        {
+          "type": "text",
+          "text": "In a respiring cell, mitochondria use oxygen, so the oxygen concentration inside stays lower than outside and oxygen diffuses in. Respiration releases carbon dioxide, so its concentration inside is higher and it diffuses out. Using up oxygen keeps the concentration gradient going. A photosynthesizing cell in bright light is the exception: it makes oxygen faster than it uses it, so oxygen diffuses out and carbon dioxide diffuses in."
+        },
+        {
+          "type": "text",
+          "text": "Simple diffusion isn't selective: any particle small and non-polar enough crosses, and the cell can't stop it."
+        },
+        {
+          "type": "example",
+          "id": "ex-oxygen-into-alga",
+          "question": "A single-celled alga lives in pond water. Explain how oxygen enters the alga at night. [4]",
+          "steps": [
+            "At night there is no light, so no photosynthesis; the cell still respires. That sets the direction of the gradient.",
+            "Then say why oxygen can cross the bilayer, and name the process."
+          ],
+          "answer": "At night the alga carries out aerobic cell respiration but no photosynthesis, so its mitochondria use oxygen. This keeps the oxygen concentration inside the cell lower than in the pond water, giving a concentration gradient. Oxygen molecules are small and non-polar, so they pass between the phospholipids through the hydrophobic core. This is simple diffusion: a net movement down the concentration gradient that does not use ATP.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "respiration uses oxygen, keeping inside concentration lower; oxygen small and non-polar passes between phospholipids; simple diffusion down the concentration gradient, no ATP",
+            "requires": [
+              [
+                "respiration"
+              ],
+              [
+                "concentration inside the cell lower",
+                "lower concentration inside"
+              ],
+              [
+                "small and non-polar"
+              ],
+              [
+                "between the phospholipids"
+              ],
+              [
+                "simple diffusion"
+              ],
+              [
+                "does not use ATP",
+                "no ATP",
+                "passive"
+              ]
+            ],
+            "forbids": [
+              "uses ATP to",
+              "against the concentration gradient",
+              "through channel proteins"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-co2-leaves",
+          "prompt": "Carbon dioxide leaves a respiring liver cell. Which describes how it crosses the membrane?",
+          "hint": "Is it active or passive, and does it need a protein?",
+          "options": [
+            {
+              "text": "net movement down its concentration gradient, between phospholipids, without ATP",
+              "correct": true
+            },
+            {
+              "text": "movement through protein pumps, using ATP",
+              "correct": false
+            },
+            {
+              "text": "net movement from lower to higher concentration, between phospholipids",
+              "correct": false
+            },
+            {
+              "text": "movement attached to glycoproteins on the outer surface",
+              "correct": false
+            }
+          ],
+          "explain": "Carbon dioxide is small and non-polar, so it diffuses straight through the bilayer, from the higher concentration inside the cell to the lower one outside.",
+          "verify": {
+            "kind": "choice",
+            "truth": "net movement down its concentration gradient, between phospholipids, without ATP"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-pair-diffuses",
+          "prompt": "Which pair of substances can both cross a membrane by simple diffusion?",
+          "hint": "Both must be small and non-polar.",
+          "options": [
+            {
+              "text": "oxygen and carbon dioxide",
+              "correct": true
+            },
+            {
+              "text": "glucose and oxygen",
+              "correct": false
+            },
+            {
+              "text": "sodium ions and carbon dioxide",
+              "correct": false
+            },
+            {
+              "text": "proteins and oxygen",
+              "correct": false
+            }
+          ],
+          "explain": "Glucose is polar, sodium ions are charged and proteins are far too large; each needs another route.",
+          "verify": {
+            "kind": "choice",
+            "truth": "oxygen and carbon dioxide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "proteins",
+      "heading": "Membrane proteins and carbohydrates",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A membrane holds many different proteins. They differ in structure, in where they sit and in what they do."
+        },
+        {
+          "type": "text",
+          "text": "[[integral-protein|Integral proteins]] are embedded in the hydrophobic core: some sit in one layer, and many span the whole membrane. The part in contact with the fatty acid tails has hydrophobic amino acids on its surface; the parts sticking out into water are hydrophilic."
+        },
+        {
+          "type": "text",
+          "text": "Peripheral proteins don't enter the core. They are attached to the inner or the outer surface, often bound to an integral protein, and their surface is hydrophilic."
+        },
+        {
+          "type": "text",
+          "text": "Functions include channels and pumps that move particles across ({{lesson:2.6}}), receptors that bind hormones such as insulin, enzymes, carriers of electrons in mitochondria and chloroplasts, and binding to neighbouring cells."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-proteins",
+          "question": "Distinguish between integral and peripheral proteins in a cell membrane. [2]",
+          "steps": [
+            "\"Distinguish\": give each difference as a matched pair, using \"whereas\"."
+          ],
+          "answer": "Integral proteins are embedded in the hydrophobic core of the membrane, in one layer or both, whereas peripheral proteins are attached to one surface and do not enter the core. Integral proteins have hydrophobic regions in contact with the fatty acid tails, whereas peripheral proteins have a hydrophilic surface.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "integral embedded in hydrophobic core, peripheral attached to one surface; integral has hydrophobic regions, peripheral hydrophilic",
+            "requires": [
+              [
+                "embedded"
+              ],
+              [
+                "attached to one surface",
+                "on one surface"
+              ],
+              [
+                "hydrophobic regions"
+              ],
+              [
+                "whereas"
+              ]
+            ],
+            "forbids": [
+              "peripheral proteins span",
+              "peripheral proteins are embedded"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Some membrane proteins and lipids have short chains of sugar units covalently attached: they are [[glycoprotein|glycoproteins]] and glycolipids. The carbohydrate always faces outwards, on the extracellular side."
+        },
+        {
+          "type": "text",
+          "text": "1. Cell recognition. The pattern of carbohydrate chains acts like a name tag for the cell's type and its owner. The ABO blood groups, for example, are set by the carbohydrate chains on red blood cells, and immune cells use such markers to recognize the body's own cells."
+        },
+        {
+          "type": "text",
+          "text": "2. Cell adhesion. Carbohydrate chains bind to molecules on neighbouring cells, helping cells stick together in tissues."
+        },
+        {
+          "type": "check",
+          "id": "check-carbohydrate-side",
+          "prompt": "Where are the carbohydrate chains of glycoproteins and glycolipids found?",
+          "hint": "What must the chains touch to do their jobs of recognition and adhesion?",
+          "options": [
+            {
+              "text": "on the outer surface, facing the fluid outside the cell",
+              "correct": true
+            },
+            {
+              "text": "on the inner surface, facing the cytoplasm",
+              "correct": false
+            },
+            {
+              "text": "inside the hydrophobic core, between the fatty acid tails",
+              "correct": false
+            }
+          ],
+          "explain": "The chains are hydrophilic and work by contact with other cells, so they project from the extracellular side.",
+          "verify": {
+            "kind": "choice",
+            "truth": "on the outer surface, facing the fluid outside the cell"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-peripheral-protein",
+          "prompt": "A membrane protein is easily separated from the membrane with a salt solution, leaving the bilayer intact. What type of protein is it most likely to be?",
+          "hint": "Which kind never enters the hydrophobic core?",
+          "options": [
+            {
+              "text": "a peripheral protein",
+              "correct": true
+            },
+            {
+              "text": "an integral protein that spans the membrane",
+              "correct": false
+            },
+            {
+              "text": "an integral protein embedded in one layer",
+              "correct": false
+            }
+          ],
+          "explain": "Peripheral proteins are only attached to a surface, so they come away without disturbing the bilayer. Integral proteins are held in the hydrophobic core.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a peripheral protein"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fluid-mosaic",
+      "heading": "The fluid mosaic model",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The [[fluid-mosaic-model|fluid mosaic model]] describes a membrane in two words. Fluid: phospholipids and many proteins move sideways within their own layer, so the bilayer behaves like a thin liquid film. Mosaic: proteins are scattered through it, like tiles in a pattern."
+        },
+        {
+          "type": "text",
+          "text": "Animal cell membranes also contain cholesterol. Its molecules sit between the phospholipids in each layer, with a small hydroxyl group level with the heads and the rest among the tails."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you also learn how fatty acid saturation and cholesterol adjust membrane fluidity, and how fluidity lets vesicles form and fuse.",
+          "lesson": "2.7"
+        },
+        {
+          "type": "figure",
+          "id": "2-5-fluid-mosaic",
+          "alt": "A two-dimensional drawing of the fluid mosaic model. Two rows of phospholipids form a bilayer: round phosphate heads, one labelled as a phospholipid head and all labelled hydrophilic, face the water outside the cell at the top and the cytoplasm at the bottom, and the fatty acid tails of both rows point inwards to form the hydrophobic core. Two integral proteins span both layers; one carries a branched carbohydrate chain on the outer surface, making it a glycoprotein. A third integral protein is embedded in the lower layer only. A peripheral protein is attached to the inner surface, below the heads, and does not enter the core. In the top layer, one lipid carries a short carbohydrate chain on the outer surface: a glycolipid. Two cholesterol molecules sit between phospholipids, one in each layer, each with a small hydroxyl group level with the heads and its rings among the tails.",
+          "caption": "The fluid mosaic model. Carbohydrate chains face outwards; peripheral proteins stay on a surface."
+        },
+        {
+          "type": "text",
+          "text": "To draw it, show two rows of phospholipids with heads outwards and tails meeting in the middle. Add an integral protein spanning both layers, a peripheral protein on one surface, a glycoprotein with its carbohydrate on the outside, and cholesterol between phospholipids. Label the hydrophilic heads and the hydrophobic core."
+        },
+        {
+          "type": "example",
+          "id": "ex-correct-membrane-drawing",
+          "question": "A student's drawing of a membrane shows: a peripheral protein in the middle of the bilayer, between the fatty acid tails; the carbohydrate chain of a glycoprotein projecting into the cytoplasm; and, in the lower layer, phospholipids with their tails pointing down into the cytoplasm. Explain how each part should be corrected. [3]",
+          "steps": [
+            "Give the correction for each error, then the reason, so each of the three points is explained, not just stated."
+          ],
+          "answer": "The peripheral protein should be drawn attached to one surface of the bilayer, because peripheral proteins are hydrophilic and do not enter the hydrophobic core. The carbohydrate chain should project from the outer surface, because glycoproteins carry their carbohydrate on the extracellular side, where it works in cell recognition. The lower phospholipids should have their tails pointing up into the core and their heads facing the cytoplasm, because the tails are hydrophobic and the heads are hydrophilic.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "peripheral protein on a surface, not in the core; carbohydrate chain on the extracellular side; lower-layer tails point into the core, heads face the cytoplasm",
+            "requires": [
+              [
+                "attached to one surface"
+              ],
+              [
+                "do not enter the hydrophobic core",
+                "not in the hydrophobic core"
+              ],
+              [
+                "outer surface",
+                "extracellular side"
+              ],
+              [
+                "tails pointing up into the core",
+                "tails pointing into the core"
+              ],
+              [
+                "heads facing the cytoplasm"
+              ]
+            ],
+            "forbids": [
+              "carbohydrate chain should face the cytoplasm",
+              "tails are hydrophilic"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fluid-meaning",
+          "prompt": "What does \"fluid\" mean in the fluid mosaic model?",
+          "hint": "Think about what the molecules in each layer can do.",
+          "options": [
+            {
+              "text": "phospholipids and proteins can move sideways within their layer",
+              "correct": true
+            },
+            {
+              "text": "the membrane is a layer of water around the cell",
+              "correct": false
+            },
+            {
+              "text": "phospholipids constantly flip between the two layers",
+              "correct": false
+            },
+            {
+              "text": "any substance can flow through the membrane",
+              "correct": false
+            }
+          ],
+          "explain": "Molecules drift sideways within each layer. Flipping from one layer to the other is rare, and the core still blocks ions and polar molecules.",
+          "verify": {
+            "kind": "choice",
+            "truth": "phospholipids and proteins can move sideways within their layer"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-label-core",
+          "prompt": "On a drawing of the fluid mosaic model, which label belongs to the region between the two rows of phosphate heads?",
+          "hint": "What lies between the two rows of heads?",
+          "options": [
+            {
+              "text": "hydrophobic fatty acid tails",
+              "correct": true
+            },
+            {
+              "text": "hydrophilic fatty acid tails",
+              "correct": false
+            },
+            {
+              "text": "cytoplasm",
+              "correct": false
+            }
+          ],
+          "explain": "The tails of both layers meet in the middle and form the hydrophobic core. The cytoplasm lies on one side of the whole membrane.",
+          "verify": {
+            "kind": "choice",
+            "truth": "hydrophobic fatty acid tails"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Phospholipids form bilayers in water with no energy input: hydrophilic heads face the water on both sides, and hydrophobic tails form the core. Other amphipathic lipids, such as cholesterol, fit into the bilayer. The sheet is continuous and closes around itself.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "The hydrophobic core has low permeability to ions, polar molecules and large molecules, so a membrane is a barrier between the cytoplasm and the fluid outside.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Simple diffusion: net movement down a concentration gradient by random motion, directly between phospholipids. Oxygen and carbon dioxide, small and non-polar, cross this way. It is passive (no ATP) and not selective.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Integral proteins are embedded in the hydrophobic core, in one layer or spanning both; peripheral proteins are attached to one surface. Membrane proteins vary widely: channels, pumps, receptors, enzymes, electron carriers and adhesion proteins.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Glycoproteins and glycolipids carry carbohydrate chains on the extracellular side, used in cell recognition and cell adhesion.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A fluid mosaic drawing shows the phospholipid bilayer, integral and peripheral proteins, a glycoprotein with its carbohydrate outside, and cholesterol between phospholipids, with hydrophilic heads and the hydrophobic core labelled.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying ions cross the bilayer by simple diffusion. Ions are charged, so the hydrophobic core blocks them; they cross through membrane proteins.",
+    "Saying simple diffusion uses energy from ATP. It is passive: the particles' own random motion moves them down the concentration gradient.",
+    "Writing \"from high to low\" without saying high to low what. Say net movement from a higher to a lower concentration of that substance: down its concentration gradient.",
+    "Drawing the carbohydrate chains of glycoproteins on the cytoplasm side. They always face outwards.",
+    "Drawing a peripheral protein inside the hydrophobic core. Only integral proteins enter it; peripheral proteins sit on a surface."
+  ],
+  "examTips": [
+    "\"Draw\" the fluid mosaic model (Paper 2): two clear rows of phospholipids, a label line touching each required part, and labels for the hydrophilic heads and the hydrophobic region.",
+    "\"Explain\" whether a substance crosses the bilayer: state its size and whether it is charged, polar or non-polar, then link that to the hydrophobic core.",
+    "\"Distinguish\" integral from peripheral proteins by position: embedded in the core versus attached to one surface."
+  ],
+  "readingMinutes": 20
+}

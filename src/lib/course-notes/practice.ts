@@ -194,8 +194,9 @@ export type TopicStage = {
   name: string;
   /** Every item in the stage is extension-level (AA: HL only). */
   hlOnly: boolean;
-  counts: PerView<number>;
-  hrefs: PerView<string>;
+  /** Absent for a lesson with no bank practice (IB Biology's skills lessons: no bank label fits them). */
+  counts?: PerView<number>;
+  hrefs?: PerView<string>;
   lessons: StageLesson[];
 };
 
@@ -227,8 +228,8 @@ export function topicStages(course: Course, topic: Course["topics"][number]): To
   return course.items.items
     .filter((entry) => entry.topic === topic.n)
     .map((entry) => {
-      const info = lessonPractice(course, entry.item)!;
-      return { id: entry.item, name: entry.name, hlOnly: isExtension(course, entry.level), counts: info.counts, hrefs: info.hrefs, lessons: [stageLesson(course, entry.item)!] };
+      const info = lessonPractice(course, entry.item);
+      return { id: entry.item, name: entry.name, hlOnly: isExtension(course, entry.level), ...(info ? { counts: info.counts, hrefs: info.hrefs } : {}), lessons: [stageLesson(course, entry.item)!] };
     });
 }
 

@@ -1,5 +1,6 @@
 // Light visibility check for site chrome. Reads each course.json only, so the layout never bundles lesson content.
 // Keep this list in step with registry.ts (a test checks it).
+import ibBiologyJson from "@/content/notes/ib-biology/course.json";
 import ibChemistryJson from "@/content/notes/ib-chemistry/course.json";
 import ibMathAaJson from "@/content/notes/ib-math-aa/course.json";
 import ibMathAiJson from "@/content/notes/ib-math-ai/course.json";
@@ -8,7 +9,7 @@ import igcseMaths0580Json from "@/content/notes/igcse-maths-0580/course.json";
 import igcsePhysics0625Json from "@/content/notes/igcse-physics-0625/course.json";
 
 /** Every course's slug and publish flag (the JSON objects themselves, so tests can flip `published`). */
-export const COURSE_FLAGS: readonly { slug: string; published: boolean }[] = [ibMathAaJson, igcseMaths0580Json, ibChemistryJson, ibPhysicsJson, ibMathAiJson, igcsePhysics0625Json];
+export const COURSE_FLAGS: readonly { slug: string; published: boolean }[] = [ibMathAaJson, igcseMaths0580Json, ibChemistryJson, ibPhysicsJson, ibMathAiJson, igcsePhysics0625Json, ibBiologyJson];
 
 /** The IB Maths AA notes, linked from the footer and the IB hub. */
 export const NOTES_INDEX_HREF = `/revision-notes/${ibMathAaJson.slug}`;

@@ -1,0 +1,689 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "1.5",
+  "slug": "microscopy-and-micrographs",
+  "title": "Microscopy and micrographs",
+  "level": "SL",
+  "topic": 1,
+  "summary": "[[cell-theory|Cell theory]] says every living organism is made of cells, and microscopes let us see them. You will measure cells with a light microscope, calculate [[magnification|magnification]] and actual size, see what electron microscopes and fluorescent labels add, and identify, draw and annotate structures in micrographs.",
+  "goals": [
+    {
+      "text": "Outline cell theory, and use it to deduce that a newly discovered organism will be made of cells.",
+      "bullets": [
+        "A2.2.1"
+      ]
+    },
+    {
+      "text": "Make and stain a temporary mount, focus a light microscope and measure cells with a calibrated graticule.",
+      "bullets": [
+        "A2.2.2"
+      ]
+    },
+    {
+      "text": "Calculate magnification and actual size, and produce a scale bar for a drawing or micrograph.",
+      "bullets": [
+        "A2.2.2"
+      ]
+    },
+    {
+      "text": "Outline what electron microscopy, freeze fracture and cryo-EM add, and how fluorescent stains and immunofluorescence label cells for the light microscope.",
+      "bullets": [
+        "A2.2.3"
+      ]
+    },
+    {
+      "text": "Identify cells in micrographs as prokaryote, plant or animal, and name structures in electron micrographs.",
+      "bullets": [
+        "A2.2.10"
+      ]
+    },
+    {
+      "text": "Draw and annotate [[organelle|organelles]] and cell structures from electron micrographs, with functions.",
+      "bullets": [
+        "A2.2.11"
+      ]
+    }
+  ],
+  "prerequisites": [],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "magnification and actual size",
+    "eyepiece graticule",
+    "temporary mount",
+    "light vs electron microscope",
+    "cell theory",
+    "identifying organelles in electron micrographs"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-mm-to-um",
+      "prompt": "How many micrometres (μm) are there in 1 mm?",
+      "hint": "Micro means one millionth; milli means one thousandth.",
+      "answer": {
+        "value": 1000,
+        "tolerance": 0
+      },
+      "explain": "1 mm = 1000 μm, and 1 μm = 1000 nm. Cells are usually measured in μm.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "10**-3/10**-6",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-membrane",
+      "prompt": "Which part of a cell controls what enters and leaves it?",
+      "hint": "It is the boundary of every cell, inside any wall.",
+      "options": [
+        {
+          "text": "the cell membrane",
+          "correct": true
+        },
+        {
+          "text": "the cell wall",
+          "correct": false
+        },
+        {
+          "text": "the nucleus",
+          "correct": false
+        },
+        {
+          "text": "the cytoplasm",
+          "correct": false
+        }
+      ],
+      "explain": "The cell membrane (plasma membrane) controls entry and exit. A plant cell wall is usually freely permeable: it gives strength but doesn't select what passes.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the cell membrane"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "cell-theory",
+      "heading": "Cells and cell theory",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every organism examined so far, from a bacterium to a blue whale, is built from cells: one cell, or trillions."
+        },
+        {
+          "type": "definition",
+          "term": "cell theory",
+          "statement": "All living organisms are composed of one or more cells; the cell is the basic structural unit of life; and new cells form only from pre-existing cells.",
+          "plain": "Life is built from cells, and cells come from other cells."
+        },
+        {
+          "type": "text",
+          "text": "Biologists built this [[theory|theory]] by generalizing from thousands of organisms seen under microscopes."
+        },
+        {
+          "type": "text",
+          "text": "Deductive reasoning runs the other way, from a general theory to a particular prediction. If all organisms are made of cells, a newly discovered organism should be too. Viewing its tissues under a microscope tests the prediction."
+        },
+        {
+          "type": "example",
+          "id": "ex-deduce-tube-worm",
+          "question": "A new species of tube worm is found near a deep-sea hot spring. Explain what cell theory predicts about its structure, and how the prediction could be tested. [3]",
+          "steps": [
+            "State the theory.",
+            "Apply it to this organism: deduction.",
+            "Say what observation tests it."
+          ],
+          "answer": "Cell theory states that all living organisms are composed of one or more cells. By deductive reasoning, the tube worm is predicted to be made of cells. The prediction is tested by examining thin sections of its tissues under a microscope for cells.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "theory: all organisms made of cells; deduce the worm is made of cells; test by viewing its tissues under a microscope",
+            "requires": [
+              [
+                "composed of one or more cells",
+                "made of one or more cells"
+              ],
+              [
+                "deductive",
+                "deduction"
+              ],
+              [
+                "predict",
+                "predicted"
+              ],
+              [
+                "microscope"
+              ]
+            ],
+            "forbids": [
+              "inductive reasoning",
+              "proves cell theory",
+              "proves that cell theory"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-deductive",
+          "prompt": "Which of these is deductive reasoning?",
+          "hint": "Deduction goes from a general theory to a particular case.",
+          "options": [
+            {
+              "text": "all organisms are made of cells, so this new fungus will be made of cells",
+              "correct": true
+            },
+            {
+              "text": "every plant examined has cells, so all plants probably do",
+              "correct": false
+            },
+            {
+              "text": "this new fungus has cells, so cell theory is proved",
+              "correct": false
+            }
+          ],
+          "explain": "Deduction applies a general rule to one case. Generalizing from examples is induction, and a supporting case never proves a theory.",
+          "verify": {
+            "kind": "choice",
+            "truth": "all organisms are made of cells, so this new fungus will be made of cells"
+          }
+        }
+      ]
+    },
+    {
+      "id": "light-microscope",
+      "heading": "Using a light microscope",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A light microscope can show living cells, in colour. A temporary mount holds a specimen thin enough for light to pass through, in liquid under a coverslip:"
+        },
+        {
+          "type": "text",
+          "text": "1. Place a thin layer of tissue, such as onion epidermis, on a clean slide."
+        },
+        {
+          "type": "text",
+          "text": "2. Add a drop of water or a stain."
+        },
+        {
+          "type": "text",
+          "text": "3. Lower a coverslip at an angle with a mounted needle, so air bubbles are pushed out. Blot away extra liquid."
+        },
+        {
+          "type": "text",
+          "text": "Stains add contrast, because most cell structures are nearly transparent. Iodine solution darkens plant nuclei and turns starch blue-black; methylene blue colours animal cell nuclei."
+        },
+        {
+          "type": "text",
+          "text": "Total magnification is eyepiece × objective: ×10 and ×40 give ×400. Focus at low power with the coarse knob, then sharpen with the fine knob. At high power use only the fine knob, so the lens can't hit the slide."
+        },
+        {
+          "type": "text",
+          "text": "An eyepiece graticule is a scale inside the eyepiece. What one division represents depends on the objective, so calibrate it against a stage micrometer (a slide with a scale of known length) for each objective."
+        },
+        {
+          "type": "text",
+          "text": "Measuring with an instrument is a quantitative observation: a number with units, as precise as the instrument allows (here, one division)."
+        },
+        {
+          "type": "example",
+          "id": "ex-graticule-guard-cell",
+          "question": "At ×400, 32 eyepiece graticule divisions line up exactly with 80 μm on a stage micrometer. A guard cell in a leaf epidermis spans 18 graticule divisions. Calculate the actual length of the guard cell.",
+          "steps": [
+            "One division at this magnification: $80 \\div 32 = 2.5$ μm.",
+            "The cell spans 18 divisions: $18 \\times 2.5 = 45$ μm.",
+            "Sense check: 18 is just over half of 32, and 45 is just over half of 80."
+          ],
+          "answer": "$\\text{actual length} = 45\\,\\mu\\text{m}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "80/32*18",
+            "unit": "μm"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A photograph taken through a microscope, with a fitted camera or a phone at the eyepiece, is a micrograph."
+        },
+        {
+          "type": "text",
+          "text": "[[magnification|Magnification]] is how many times larger an image (a micrograph or your drawing) is than the real object."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{magnification} = \\frac{\\text{image size}}{\\text{actual size}}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Put both sizes in the same unit before you divide: 1 mm = 1000 μm. The units cancel, so magnification has no unit: write ×400. Rearranged, actual size = image size ÷ magnification."
+        },
+        {
+          "type": "text",
+          "text": "A scale bar is a line labelled with the actual length it represents, such as 10 μm. To produce one, multiply a round actual length by the magnification and draw a line that long. It stays correct if the image is resized."
+        },
+        {
+          "type": "example",
+          "id": "ex-pollen-scale-bar",
+          "question": "A micrograph of a pollen grain has a scale bar labelled 20 μm that is 36 mm long. The pollen grain is 54 mm across on the micrograph. Calculate the actual diameter of the pollen grain.",
+          "steps": [
+            "Convert the scale bar to μm: 36 mm = 36 000 μm.",
+            "Magnification $= \\frac{36\\,000}{20} = 1800$, so ×1800.",
+            "Convert the image size: 54 mm = 54 000 μm.",
+            "Actual size $= \\frac{54\\,000}{1800} = 30$ μm.",
+            "Sense check: the grain is 1.5 bar-lengths, and $1.5 \\times 20 = 30$ μm."
+          ],
+          "answer": "$\\text{actual diameter} = 30\\,\\mu\\text{m}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "54*1000/(36*1000/20)",
+            "unit": "μm"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-chloroplast-length",
+          "prompt": "In an electron micrograph at ×12 000, a [[chloroplast|chloroplast]] is 66 mm long. Calculate its actual length in μm.",
+          "hint": "Convert 66 mm to μm first, then divide by the magnification.",
+          "answer": {
+            "value": 5.5,
+            "tolerance": 0
+          },
+          "explain": "66 mm = 66 000 μm, and $66\\,000 \\div 12\\,000 = 5.5$ μm.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "66*1000/12000",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-scale-bar-length",
+          "prompt": "You draw a cheek cell at a magnification of ×2500. How long, in mm, should you draw a scale bar for 10 μm?",
+          "hint": "Image size = actual size × magnification. Then convert μm to mm.",
+          "answer": {
+            "value": 25,
+            "tolerance": 0
+          },
+          "explain": "$10 \\times 2500 = 25\\,000$ μm, which is 25 mm.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "10*2500/1000",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "developments",
+      "heading": "Electron microscopes and other developments",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A light microscope can't show detail finer than about 0.2 μm, however much it magnifies. That limit is its resolution: the smallest distance at which two points still look separate."
+        },
+        {
+          "type": "text",
+          "text": "Electron microscopes use electrons, which have a much shorter wavelength than light. Their resolution is far higher, a few nanometres or better in cells, so useful magnifications reach ×100 000 or more."
+        },
+        {
+          "type": "text",
+          "text": "They show ultrastructure: [[ribosome|ribosomes]], ER membranes, the folds inside mitochondria. But specimens must be dead and in a vacuum, and images are black and white, so light microscopes still suit living cells and colour."
+        },
+        {
+          "type": "text",
+          "text": "Freeze fracture: a specimen is frozen fast and cracked. The crack often splits membranes between their two layers, and a metal replica of the surface is viewed by electron microscopy. It revealed proteins passing through membranes."
+        },
+        {
+          "type": "text",
+          "text": "Cryogenic electron microscopy (cryo-EM): a sample such as a purified protein is frozen so fast that ice crystals can't form. Nothing is fixed or stained, so molecules keep their natural shape. Thousands of images are combined into a 3-D structure, and molecules frozen mid-action show the shapes a protein takes as it works."
+        },
+        {
+          "type": "text",
+          "text": "Fluorescent stains bind particular structures and glow when lit with shorter-wavelength light, such as ultraviolet. Different colours label several structures in one cell."
+        },
+        {
+          "type": "text",
+          "text": "Immunofluorescence uses [[antibody|antibodies]] that bind one specific [[antigen|antigen]], such as one protein, tagged with a fluorescent dye. The cell glows exactly where that protein is."
+        },
+        {
+          "type": "example",
+          "id": "ex-ribosomes-resolution",
+          "question": "Explain why ribosomes can be seen in electron micrographs but not in light micrographs. [3]",
+          "steps": [
+            "Compare ribosome size with light resolution.",
+            "Say why electrons resolve more.",
+            "Link resolution to seeing ribosomes."
+          ],
+          "answer": "Ribosomes are about 20–30 nm across, much smaller than the resolution of a light microscope, about 0.2 μm. Electrons have a much shorter wavelength than light, so an electron microscope has a much higher resolution. It can separate points a few nanometres apart, so individual ribosomes appear as separate dots.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ribosomes smaller than light resolution limit; electrons shorter wavelength; higher resolution separates them",
+            "requires": [
+              [
+                "smaller than the resolution",
+                "below the resolution"
+              ],
+              "shorter wavelength",
+              "higher resolution",
+              [
+                "separate dots",
+                "separate points"
+              ]
+            ],
+            "forbids": [
+              "because of its higher magnification",
+              "only higher magnification",
+              "resolution is lower"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-find-protein",
+          "prompt": "A researcher wants to see where one particular protein is found inside a cell. Which technique should she use?",
+          "hint": "Which technique uses something that binds only one specific molecule?",
+          "options": [
+            {
+              "text": "immunofluorescence",
+              "correct": true
+            },
+            {
+              "text": "freeze fracture",
+              "correct": false
+            },
+            {
+              "text": "staining with iodine solution",
+              "correct": false
+            },
+            {
+              "text": "a light microscope at higher magnification",
+              "correct": false
+            }
+          ],
+          "explain": "Fluorescent antibodies bind only that protein, so it glows where it is. The others can't pick out one protein.",
+          "verify": {
+            "kind": "choice",
+            "truth": "immunofluorescence"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-freeze-fracture",
+          "prompt": "Freeze-fracture micrographs showed small particles on the inner faces of split membranes. What did this suggest?",
+          "hint": "The crack runs between the two layers of the membrane.",
+          "options": [
+            {
+              "text": "proteins lie within the membrane, not only on its surfaces",
+              "correct": true
+            },
+            {
+              "text": "membranes are a single layer of phospholipids",
+              "correct": false
+            },
+            {
+              "text": "proteins only coat the membrane's outer surfaces",
+              "correct": false
+            },
+            {
+              "text": "the particles are ice crystals",
+              "correct": false
+            }
+          ],
+          "explain": "The particles lay inside the split membrane, so proteins reach into or across it, not only coat it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "proteins lie within the membrane, not only on its surfaces"
+          }
+        }
+      ]
+    },
+    {
+      "id": "micrographs",
+      "heading": "Identifying, drawing and annotating micrographs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Micrograph questions ask you to identify the cell type and name structures, using only what the image shows."
+        },
+        {
+          "type": "text",
+          "text": "[[prokaryote|Prokaryote]]: small, a few μm. No [[nucleus|nucleus]]: the DNA is in a paler nucleoid region with no membrane around it. No membrane-bound organelles, but usually a cell wall, and many tiny ribosomes."
+        },
+        {
+          "type": "text",
+          "text": "Plant cell: a cell wall, a large sap vacuole and often chloroplasts; root and onion bulb cells have none. Animal cell: usually a nucleus, but no cell wall, large vacuole or chloroplasts; some have microvilli."
+        },
+        {
+          "type": "text",
+          "text": "A light micrograph shows little more than walls, nuclei, large vacuoles, chloroplasts and, in dividing cells, [[chromosome|chromosomes]]. Ribosomes, ER and Golgi need an electron microscope, so never quote them as light-micrograph evidence."
+        },
+        {
+          "type": "text",
+          "text": "Each [[organelle|organelle]] is a discrete structure with its own function. In electron micrographs of [[eukaryote|eukaryotic]] cells, learn how each structure looks, then what it does:"
+        },
+        {
+          "type": "text",
+          "text": "[[nucleus|Nucleus]]: large and round; double membrane with pores, dark chromatin and nucleolus. Holds the [[chromosome|chromosomes]], the DNA carrying the cell's genes; they show as separate dark threads only in dividing cells."
+        },
+        {
+          "type": "text",
+          "text": "[[mitochondrion|Mitochondrion]]: double membrane, the inner one folded into cristae. [[aerobic-respiration|Aerobic cell respiration]] begins in the cytoplasm and is completed here, releasing energy to make ATP."
+        },
+        {
+          "type": "text",
+          "text": "[[chloroplast|Chloroplast]]: double membrane, stacks of thylakoids (grana), often starch grains. Site of [[photosynthesis|photosynthesis]]."
+        },
+        {
+          "type": "text",
+          "text": "Rough ER: flattened sacs studded with ribosomes; its ribosomes make proteins, mainly for secretion. Smooth ER: membrane tubes without ribosomes; makes lipids."
+        },
+        {
+          "type": "text",
+          "text": "Golgi apparatus: a stack of curved, flattened sacs; modifies proteins and packs them into [[vesicle|vesicles]]. Secretory vesicles carry them to the plasma membrane for release."
+        },
+        {
+          "type": "text",
+          "text": "Ribosomes: tiny dark granules, free or on rough ER; synthesize proteins. Sap vacuole: large, single membrane; stores water and solutes, keeping the cell firm."
+        },
+        {
+          "type": "text",
+          "text": "Plasma membrane: thin outer line; controls entry and exit. Cell wall: thicker layer outside it; strength, stops bursting. Microvilli: finger-like folds of the membrane; more surface area for absorption."
+        },
+        {
+          "type": "figure",
+          "id": "1-5-organelles",
+          "alt": "Four drawings of organelles as seen in electron micrographs, not to scale. A mitochondrion: an oval with two outlines, the outer membrane and inner membrane; the inner membrane is folded inwards into finger-like cristae, and the space inside is labelled matrix. A chloroplast: an oval with a double membrane containing four stacks of flat discs labelled granum, a stack of thylakoids, joined by single membranes, with the surrounding fluid labelled stroma and a pale oval labelled starch grain. A nucleus: a circle with two outlines labelled nuclear envelope, double membrane, with gaps through both labelled nuclear pore, grey patches labelled chromatin (DNA) and a dark circle labelled nucleolus. Rough ER, Golgi apparatus and vesicles: three flattened sacs dotted with ribosomes on both surfaces, labelled rough ER; below them a stack of four curved flattened sacs labelled Golgi apparatus; and small circles labelled vesicles between the ER and Golgi and beside the Golgi.",
+          "caption": "Shading here only marks structures. In your own drawings use single clear lines, no shading, and two lines for a double membrane."
+        },
+        {
+          "type": "text",
+          "text": "To draw from an electron micrograph, draw large with single, unbroken pencil lines and no shading. Keep the proportions, and label with ruled lines that don't cross."
+        },
+        {
+          "type": "text",
+          "text": "To annotate, add a note to each label giving the function, such as \"cristae: large area for making ATP\"."
+        },
+        {
+          "type": "example",
+          "id": "ex-identify-prokaryote",
+          "question": "An electron micrograph shows a cell 2 μm long with a cell wall, a pale DNA region with no membrane around it, many tiny granules and no internal membranes. Identify the cell type, with two pieces of evidence. [2]",
+          "steps": [
+            "Is the DNA inside a nucleus?",
+            "Add a second visible feature."
+          ],
+          "answer": "It is a prokaryotic cell. There is no nucleus, because the DNA is in a nucleoid region with no membrane around it. There are no membrane-bound organelles such as mitochondria.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "prokaryote: no nucleus (nucleoid, no membrane); no membrane-bound organelles",
+            "requires": [
+              "prokaryotic",
+              [
+                "no nucleus",
+                "nucleoid"
+              ],
+              "no membrane-bound organelles"
+            ],
+            "forbids": [
+              "plant cell",
+              "animal cell",
+              "has a nucleus",
+              "80S"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-annotate-mitochondrion",
+          "question": "Annotate a drawing of a mitochondrion, from an electron micrograph, at the double membrane, cristae and matrix. [3]",
+          "steps": [
+            "One mark each: label plus function.",
+            "Write \"ATP\" or \"releases energy\", never \"produces energy\"."
+          ],
+          "answer": "Double membrane: an outer and an inner membrane that separate the reactions inside from the cytoplasm. Cristae: folds of the inner membrane that give a large surface area for making ATP in aerobic respiration. Matrix: the fluid inside the inner membrane, containing enzymes for reactions of aerobic respiration.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "double membrane separates reactions; cristae large surface area for ATP; matrix contains enzymes for aerobic respiration",
+            "requires": [
+              "double membrane",
+              [
+                "separate",
+                "separates"
+              ],
+              "cristae",
+              "surface area",
+              "ATP",
+              "matrix",
+              "enzymes"
+            ],
+            "forbids": [
+              "produce energy",
+              "produces energy",
+              "energy is produced",
+              "single membrane"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-plant-no-chloroplasts",
+          "prompt": "A light micrograph shows cells with a cell wall and a large central vacuole, but no chloroplasts. What type of cell are they?",
+          "hint": "Which features does only one of these cell types have?",
+          "options": [
+            {
+              "text": "plant cells",
+              "correct": true
+            },
+            {
+              "text": "animal cells, as there are no chloroplasts",
+              "correct": false
+            },
+            {
+              "text": "prokaryotic cells, as there is a cell wall",
+              "correct": false
+            }
+          ],
+          "explain": "A cell wall plus a large sap vacuole means plant. Many plant cells lack chloroplasts; animal cells have no wall.",
+          "verify": {
+            "kind": "choice",
+            "truth": "plant cells"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-identify-rer",
+          "prompt": "An electron micrograph shows parallel flattened membrane sacs covered in small dark granules. What is this structure?",
+          "hint": "What are the granules, and which membranes carry them?",
+          "options": [
+            {
+              "text": "rough endoplasmic reticulum",
+              "correct": true
+            },
+            {
+              "text": "smooth endoplasmic reticulum",
+              "correct": false
+            },
+            {
+              "text": "the Golgi apparatus",
+              "correct": false
+            },
+            {
+              "text": "a stack of thylakoids in a chloroplast",
+              "correct": false
+            }
+          ],
+          "explain": "The granules are ribosomes, and sacs carrying ribosomes are rough ER. Smooth ER, Golgi and thylakoids have none.",
+          "verify": {
+            "kind": "choice",
+            "truth": "rough endoplasmic reticulum"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Cell theory: all living organisms are made of one or more cells, the basic unit of life, and cells come only from pre-existing cells. Deduction predicts a new organism will be made of cells.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{magnification} = \\frac{\\text{image size}}{\\text{actual size}}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Put image size and actual size in the same unit first (1 mm = 1000 μm; 1 μm = 1000 nm). Magnification has no unit: write ×400. A scale bar's length on the image = actual length × magnification.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Temporary mount: thin specimen on a slide, water or stain, coverslip lowered at an angle. Coarse then fine focus at low power; only fine at high power. Calibrate the graticule with a stage micrometer for each objective.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Electrons' much shorter wavelength gives electron microscopes far higher resolution, showing ultrastructure in dead specimens. Freeze fracture shows membrane interiors; cryo-EM shows molecules in their natural shape; fluorescent stains and immunofluorescence show where structures and specific proteins are.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Prokaryote: no nucleus (nucleoid region), no membrane-bound organelles, usually a cell wall. Plant cell: cell wall, large sap vacuole, often chloroplasts. Animal cell: usually a nucleus, no cell wall, no chloroplasts, sometimes microvilli.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Dividing a size in mm by a size in μm. Convert both to the same unit (1 mm = 1000 μm) before calculating magnification or actual size.",
+    "Giving magnification a unit, such as \"400 μm\". It is a ratio of two lengths, so write ×400.",
+    "Saying electron microscopes show more detail because they magnify more. The reason is higher resolution, from the electrons' shorter wavelength.",
+    "Quoting evidence not in the micrograph, such as 80S ribosomes in a light micrograph. Name only features you can see.",
+    "Deciding a cell is an animal cell because it has no chloroplasts. Many plant cells have none, so look for a cell wall and a large sap vacuole."
+  ],
+  "examTips": [
+    "\"Calculate\" actual size or magnification (Paper 1B, Paper 2 Section A): measure in mm, convert to μm, show the formula, and give units (μm for a size, none for magnification).",
+    "\"Describe\" preparing a temporary mount: a mark per step (specimen on slide, water or a named stain, coverslip). Viewing the slide earns nothing.",
+    "\"Identify\" a cell type with evidence: name the type and a structure visible in that image.",
+    "\"Draw\" and \"annotate\": single clear lines, no shading, ruled label lines. Each annotation names the structure and states its function."
+  ],
+  "readingMinutes": 23
+}

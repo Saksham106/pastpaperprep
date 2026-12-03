@@ -1,0 +1,754 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "2.4",
+  "slug": "protein-structure",
+  "title": "Protein structure",
+  "level": "AHL",
+  "topic": 2,
+  "summary": "A protein's shape is built in levels. Its sequence of [[amino-acid|amino acids]], the [[primary-structure|primary structure]], decides how the chain coils into helices and sheets, then folds into a 3D shape held by bonds between R-groups. Shape decides function: compact globular proteins such as insulin bind specific molecules; long fibrous ones such as collagen give strength.",
+  "goals": [
+    {
+      "text": "Describe how R-groups differ ([[hydrophobic|hydrophobic]], or [[hydrophilic|hydrophilic]] and then polar or charged, acidic or basic) and why this gives proteins so many forms and functions.",
+      "bullets": [
+        "B1.2.6"
+      ]
+    },
+    {
+      "text": "Explain how the sequence of amino acids decides a protein's three-dimensional shape.",
+      "bullets": [
+        "B1.2.7"
+      ]
+    },
+    {
+      "text": "Describe alpha helices and beta-pleated sheets and the [[hydrogen-bond|hydrogen bonds]] that hold them.",
+      "bullets": [
+        "B1.2.8"
+      ]
+    },
+    {
+      "text": "Explain how four kinds of bond between R-groups hold [[tertiary-structure|tertiary structure]], and where polar and non-polar amino acids end up.",
+      "bullets": [
+        "B1.2.9",
+        "B1.2.10"
+      ]
+    },
+    {
+      "text": "Distinguish conjugated from non-conjugated proteins, and relate the forms of globular and fibrous proteins to their functions, using insulin, collagen and haemoglobin.",
+      "bullets": [
+        "B1.2.11",
+        "B1.2.12"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "2.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "levels of protein structure",
+    "alpha helix and beta pleated sheet",
+    "bonds in tertiary structure",
+    "globular vs fibrous proteins",
+    "conjugated protein haemoglobin",
+    "collagen and insulin structure"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-non-polar-water",
+      "prompt": "Why does a non-polar substance not dissolve in water?",
+      "hint": "What do water molecules form with each other, and with polar substances?",
+      "options": [
+        {
+          "text": "It cannot form hydrogen bonds with water molecules.",
+          "correct": true
+        },
+        {
+          "text": "Water molecules push it away with a repelling force.",
+          "correct": false
+        },
+        {
+          "text": "It forms covalent bonds with water instead.",
+          "correct": false
+        }
+      ],
+      "explain": "Water molecules bond to each other and to polar substances. A non-polar substance can't join in, so it is left out, not pushed away. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "It cannot form hydrogen bonds with water molecules."
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-variable-part",
+      "prompt": "Which part of an amino acid differs from one kind of amino acid to another?",
+      "hint": "Every amino acid has the same groups on its central carbon except one.",
+      "options": [
+        {
+          "text": "the R-group",
+          "correct": true
+        },
+        {
+          "text": "the amine group",
+          "correct": false
+        },
+        {
+          "text": "the carboxyl group",
+          "correct": false
+        }
+      ],
+      "explain": "Every amino acid has an amine group, a carboxyl group and a hydrogen on its central carbon. Only the R-group varies. Revise it in {{lesson:2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the R-group"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "primary",
+      "heading": "R-groups and primary structure",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every [[polypeptide|polypeptide]] has the same repeating backbone. What differs is the R-group on each amino acid."
+        },
+        {
+          "type": "text",
+          "text": "The twenty amino acids have chemically different R-groups. You need their classes, not named examples."
+        },
+        {
+          "type": "text",
+          "text": "1. [[hydrophobic|Hydrophobic]] R-groups are non-polar. They can't form hydrogen bonds with water."
+        },
+        {
+          "type": "text",
+          "text": "2. [[hydrophilic|Hydrophilic]] R-groups are either polar (with δ+ and δ− regions but no overall charge) or charged."
+        },
+        {
+          "type": "text",
+          "text": "3. Charged R-groups are acidic or basic. An acidic R-group has a carboxyl group, which can lose $\\ce{H+}$ and become negative ($\\ce{COO-}$). A basic R-group can gain $\\ce{H+}$ and become positive; an amine group does this ($\\ce{NH3+}$)."
+        },
+        {
+          "type": "text",
+          "text": "R-groups decide whether each part of a chain attracts water, what it bonds to and what it can bind. Twenty kinds, in any order, give an immense range of shapes, and so of functions."
+        },
+        {
+          "type": "definition",
+          "term": "primary structure",
+          "statement": "The sequence of amino acids in a polypeptide, from one end of the chain to the other.",
+          "plain": "The order of the beads on the string."
+        },
+        {
+          "type": "text",
+          "text": "Each position carries a particular R-group, and bonds form between R-groups at particular positions. So the sequence fixes how the chain folds: its three-dimensional shape, or conformation."
+        },
+        {
+          "type": "text",
+          "text": "So proteins, though complex, have precise shapes: the same sequence folds the same way every time, in the same conditions. Computer programs can now predict many shapes from the sequence alone."
+        },
+        {
+          "type": "example",
+          "id": "ex-sequence-to-shape",
+          "question": "Explain how the primary structure of a polypeptide determines the shape of the protein. [3]",
+          "steps": [
+            "Say what primary structure is.",
+            "Link the sequence to R-groups and their properties.",
+            "Link R-group bonding to folding, and so to a fixed shape."
+          ],
+          "answer": "The primary structure is the sequence of amino acids, and each position carries a particular R-group. R-groups differ: some are hydrophobic, some are polar and some are charged. Bonds and interactions form between R-groups at particular positions, so the chain folds in a particular way. The same sequence always folds into the same three-dimensional shape in the same conditions.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "primary structure = sequence; each position has a particular R-group with its own properties; bonds between R-groups at set positions fold the chain; same sequence gives the same shape",
+            "requires": [
+              "sequence of amino acids",
+              "R-group",
+              [
+                "hydrophobic",
+                "polar",
+                "charged"
+              ],
+              [
+                "bonds",
+                "interactions"
+              ],
+              [
+                "folds",
+                "folding"
+              ],
+              "same three-dimensional shape"
+            ],
+            "forbids": [
+              "random shape",
+              "peptide bonds fold"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-acidic-r-group",
+          "prompt": "An R-group contains a carboxyl group that has lost a hydrogen ion. How is this R-group classed?",
+          "hint": "Losing a positive hydrogen ion leaves a negative charge.",
+          "options": [
+            {
+              "text": "hydrophilic, charged and acidic",
+              "correct": true
+            },
+            {
+              "text": "hydrophilic, charged and basic",
+              "correct": false
+            },
+            {
+              "text": "hydrophilic, polar and uncharged",
+              "correct": false
+            },
+            {
+              "text": "hydrophobic and non-polar",
+              "correct": false
+            }
+          ],
+          "explain": "The carboxyl group is now negative, so the R-group is charged and acidic, and so hydrophilic.",
+          "verify": {
+            "kind": "choice",
+            "truth": "hydrophilic, charged and acidic"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-swap-one-amino-acid",
+          "prompt": "In a polypeptide, one amino acid with a non-polar R-group is replaced by one with a charged R-group. What is the most likely result?",
+          "hint": "Which level of structure has changed, and what does that level decide?",
+          "options": [
+            {
+              "text": "The chain may fold differently, changing the protein's shape.",
+              "correct": true
+            },
+            {
+              "text": "No change, because the number of amino acids is the same.",
+              "correct": false
+            },
+            {
+              "text": "The peptide bonds in the backbone break.",
+              "correct": false
+            }
+          ],
+          "explain": "The primary structure has changed. The new R-group bonds differently, so folding and shape may change. The peptide bonds stay intact.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The chain may fold differently, changing the protein's shape."
+          }
+        }
+      ]
+    },
+    {
+      "id": "secondary",
+      "heading": "Secondary structure: helices and sheets",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The backbone has a $\\ce{C=O}$ group and an $\\ce{N-H}$ group at almost every amino acid. The O is slightly negative and the H slightly positive, so a [[hydrogen-bond|hydrogen bond]] can form between them."
+        },
+        {
+          "type": "text",
+          "text": "These groups repeat at regular positions, so the hydrogen bonds do too. They give two regular shapes, the [[secondary-structure|secondary structure]]."
+        },
+        {
+          "type": "text",
+          "text": "Alpha helix (coiling). The chain coils like a spring. The $\\ce{C=O}$ of each amino acid forms a hydrogen bond with the $\\ce{N-H}$ four amino acids further along. Every turn is held by these bonds, and the R-groups point outwards."
+        },
+        {
+          "type": "text",
+          "text": "Beta-pleated sheet (pleating). Sections of chain lie side by side, running in the same or opposite directions. Hydrogen bonds form between $\\ce{C=O}$ groups of one section and $\\ce{N-H}$ groups of the next. The bond angles in the backbone fold the sheet into pleats."
+        },
+        {
+          "type": "figure",
+          "id": "2-4-secondary",
+          "alt": "Two diagrams side by side. Left, an alpha helix: the polypeptide backbone drawn as a coil running down the page, with dashed lines between each turn and the next, labelled hydrogen bond between C=O and N-H, four amino acids apart. Short sticks labelled R point outwards from the coil. Right, a beta-pleated sheet: three zigzag sections of chain lying side by side, the middle one running in the opposite direction to the outer two, as shown by arrows. Dashed lines between neighbouring sections are labelled hydrogen bonds between C=O and N-H.",
+          "caption": "Both shapes are held by hydrogen bonds between backbone groups, not between R-groups."
+        },
+        {
+          "type": "definition",
+          "term": "secondary structure",
+          "statement": "Regular coiling (alpha helix) or pleating (beta-pleated sheet) of a polypeptide, stabilized by hydrogen bonds between $\\ce{C=O}$ and $\\ce{N-H}$ groups of the backbone at regular positions.",
+          "plain": "Local coils and pleats."
+        },
+        {
+          "type": "example",
+          "id": "ex-helix-bonds",
+          "question": "Outline how hydrogen bonds stabilize an alpha helix. [2]",
+          "steps": [
+            "Name the two groups and where they are: the backbone.",
+            "Say how far apart, and that it repeats on every turn."
+          ],
+          "answer": "Hydrogen bonds form between the $\\ce{C=O}$ group of one amino acid and the $\\ce{N-H}$ group of the amino acid four places further along the backbone. These bonds repeat at regular positions, so they hold every turn of the coil in place.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "H-bonds between backbone C=O and N-H four amino acids apart; regular positions hold every turn",
+            "requires": [
+              "C=O",
+              "N-H",
+              "four places",
+              "regular positions",
+              "every turn"
+            ],
+            "forbids": [
+              "between R-groups",
+              "disulfide"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-helix-partners",
+          "prompt": "Which groups form the hydrogen bonds that hold an alpha helix?",
+          "hint": "The bonds repeat at regular positions. Which part of the chain is regular?",
+          "options": [
+            {
+              "text": "backbone groups of amino acids four places apart",
+              "correct": true
+            },
+            {
+              "text": "R-groups of neighbouring amino acids",
+              "correct": false
+            },
+            {
+              "text": "the R-groups of two cysteines",
+              "correct": false
+            },
+            {
+              "text": "R-groups and the surrounding water",
+              "correct": false
+            }
+          ],
+          "explain": "Only the backbone repeats regularly, so only backbone groups give regular hydrogen bonds. Bonds between R-groups belong to tertiary structure.",
+          "verify": {
+            "kind": "choice",
+            "truth": "backbone groups of amino acids four places apart"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sheet-feature",
+          "prompt": "Which description fits a beta-pleated sheet?",
+          "hint": "Pleating, not coiling.",
+          "options": [
+            {
+              "text": "sections of one chain side by side, linked by hydrogen bonds",
+              "correct": true
+            },
+            {
+              "text": "a single coil held by disulfide bonds",
+              "correct": false
+            },
+            {
+              "text": "R-groups linked by ionic bonds into a flat layer",
+              "correct": false
+            }
+          ],
+          "explain": "Neighbouring sections are held side by side by hydrogen bonds between backbone $\\ce{C=O}$ and $\\ce{N-H}$ groups.",
+          "verify": {
+            "kind": "choice",
+            "truth": "sections of one chain side by side, linked by hydrogen bonds"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tertiary",
+      "heading": "Tertiary structure: bonds between R-groups",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The whole chain then folds further, as R-groups far apart in the sequence meet. The result is the [[tertiary-structure|tertiary structure]]."
+        },
+        {
+          "type": "definition",
+          "term": "tertiary structure",
+          "statement": "The overall three-dimensional shape of a folded polypeptide, stabilized by hydrogen bonds, ionic bonds, disulfide bonds and hydrophobic interactions between R-groups.",
+          "plain": "How the whole chain folds up."
+        },
+        {
+          "type": "figure",
+          "id": "2-4-tertiary-bonds",
+          "alt": "Four panels, each showing two sections of polypeptide backbone as horizontal lines, with R-groups pointing towards each other. Panel 1, hydrogen bond: an OH on one polar R-group and an O on another, joined by a dashed line. Panel 2, ionic bond: NH3 plus on one R-group and COO minus on the other, joined by a dotted line. Panel 3, disulfide bond: an S on each of two cysteine R-groups, joined by a solid line, labelled covalent. Panel 4, hydrophobic interactions: several non-polar R-groups from both sections clustered together in a shaded core, with water labelled outside it.",
+          "caption": "The four interactions that hold tertiary structure. Only the disulfide bond is covalent."
+        },
+        {
+          "type": "text",
+          "text": "1. Hydrogen bonds form between polar R-groups. Each is weak, but there are many."
+        },
+        {
+          "type": "text",
+          "text": "2. Ionic bonds form between a positive and a negative R-group. Amine groups in R-groups become $\\ce{NH3+}$ by gaining $\\ce{H+}$; carboxyl groups become $\\ce{COO-}$ by losing it. A change in pH changes these charges, which is one way a protein's shape is lost ([[denaturation|denaturation]], {{lesson:2.3}})."
+        },
+        {
+          "type": "text",
+          "text": "3. Disulfide bonds are [[covalent-bond|covalent bonds]] between the sulfur atoms of two cysteine R-groups. They are the strongest of the four."
+        },
+        {
+          "type": "text",
+          "text": "4. Hydrophobic interactions hold non-polar R-groups together. Water molecules bond to each other and to polar groups, so non-polar R-groups end up clustered together, away from water."
+        },
+        {
+          "type": "text",
+          "text": "In a water-soluble globular protein, non-polar R-groups are packed into the core and hydrophilic ones cover the surface. The surface groups bond with water, so the protein dissolves."
+        },
+        {
+          "type": "text",
+          "text": "An [[integral-protein|integral protein]] has non-polar amino acids on the part that sits in the bilayer's hydrophobic core. That holds it embedded, while its hydrophilic parts face the water on each side."
+        },
+        {
+          "type": "example",
+          "id": "ex-soluble-core",
+          "question": "A protein dissolved in the cytoplasm of a liver cell has its non-polar amino acids inside and its polar amino acids on the surface. Explain how this arrangement arises and why it makes the protein soluble. [4]",
+          "steps": [
+            "Non-polar R-groups: why they end up together, inside.",
+            "Name the interaction this gives.",
+            "Polar R-groups: where they are and what they do with water."
+          ],
+          "answer": "Non-polar R-groups are hydrophobic and can't form hydrogen bonds with water. Water molecules bond to each other instead, so the non-polar R-groups cluster together in the core, away from water. These hydrophobic interactions help to hold the tertiary structure. Polar and charged R-groups are hydrophilic and lie on the surface. They form hydrogen bonds with water or are attracted to it, so the protein is soluble.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "non-polar = hydrophobic, no H-bonds with water, cluster in core; hydrophobic interactions hold shape; hydrophilic R-groups on surface bond with water so soluble",
+            "requires": [
+              "hydrophobic",
+              "cluster together",
+              "core",
+              "hydrophobic interactions",
+              "hydrophilic",
+              "surface",
+              "hydrogen bonds with water",
+              "soluble"
+            ],
+            "forbids": [
+              "repelled by water",
+              "covalent bonds with water"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-ionic-ph",
+          "question": "Explain how ionic bonds form between R-groups, and why a large fall in pH can break them. [4]",
+          "steps": [
+            "How each R-group becomes charged.",
+            "Opposite charges attract: the ionic bond.",
+            "Low pH means many $\\ce{H+}$: which charge is lost?"
+          ],
+          "answer": "A carboxyl group in an R-group can lose a hydrogen ion and become negatively charged. An amine group in another R-group can gain a hydrogen ion and become positively charged. The oppositely charged R-groups attract, forming an ionic bond that helps hold the tertiary structure. At low pH there are many hydrogen ions, so carboxyl groups gain a hydrogen ion and are no longer negatively charged. The ionic bond breaks, so the protein changes shape.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "carboxyl loses H+ (negative), amine gains H+ (positive); opposite charges attract = ionic bond; low pH: carboxyl regains H+, loses charge, bond breaks, shape changes",
+            "requires": [
+              "carboxyl",
+              "lose a hydrogen ion",
+              "amine",
+              "gain a hydrogen ion",
+              "oppositely charged",
+              "ionic bond",
+              "no longer negatively charged",
+              "changes shape"
+            ],
+            "forbids": [
+              "peptide bonds break",
+              "ionic bonds are covalent"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-covalent-interaction",
+          "prompt": "Which interaction in tertiary structure is a covalent bond?",
+          "hint": "Which one needs two particular amino acids?",
+          "options": [
+            {
+              "text": "disulfide bond",
+              "correct": true
+            },
+            {
+              "text": "hydrogen bond",
+              "correct": false
+            },
+            {
+              "text": "ionic bond",
+              "correct": false
+            },
+            {
+              "text": "hydrophobic interaction",
+              "correct": false
+            }
+          ],
+          "explain": "A disulfide bond is a covalent bond between the sulfur atoms of two cysteines. The other three are weaker.",
+          "verify": {
+            "kind": "choice",
+            "truth": "disulfide bond"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-membrane-region",
+          "prompt": "A protein spans a cell membrane. Which R-groups are most likely on the outside of the region that lies in the middle of the bilayer?",
+          "hint": "The middle of the bilayer is made of fatty acid tails.",
+          "options": [
+            {
+              "text": "non-polar, hydrophobic R-groups",
+              "correct": true
+            },
+            {
+              "text": "charged, hydrophilic R-groups",
+              "correct": false
+            },
+            {
+              "text": "polar R-groups that bond with water",
+              "correct": false
+            }
+          ],
+          "explain": "The bilayer's core is hydrophobic, so the region touching it has non-polar R-groups, which hold the protein in the membrane.",
+          "verify": {
+            "kind": "choice",
+            "truth": "non-polar, hydrophobic R-groups"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quaternary",
+      "heading": "Quaternary structure, globular and fibrous proteins",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some proteins are one folded polypeptide. Others combine two or more, giving [[quaternary-structure|quaternary structure]]."
+        },
+        {
+          "type": "definition",
+          "term": "quaternary structure",
+          "statement": "The way two or more polypeptides are combined in one protein. A conjugated protein has a non-polypeptide part as well as its polypeptides; a non-conjugated protein is made of polypeptides only.",
+          "plain": "Several chains fitted together."
+        },
+        {
+          "type": "figure",
+          "id": "2-4-quaternary",
+          "alt": "Three proteins. Top left, insulin: two short polypeptide chains side by side, linked by two disulfide bonds, with a third disulfide bond inside one chain; labelled globular, non-conjugated. Top right, haemoglobin: four rounded polypeptides, two alpha and two beta, packed together, each holding a small square haem group labelled contains iron; labelled globular, conjugated. Bottom, collagen: three long polypeptides wound round each other in a triple helix that runs across the whole width; labelled fibrous, non-conjugated.",
+          "caption": "Insulin and collagen are non-conjugated. Haemoglobin is conjugated: each chain carries a haem group."
+        },
+        {
+          "type": "text",
+          "text": "Insulin is non-conjugated. It has two short polypeptides linked by disulfide bonds."
+        },
+        {
+          "type": "text",
+          "text": "Collagen is non-conjugated. Three long polypeptides wind round each other in a triple helix, like a rope."
+        },
+        {
+          "type": "text",
+          "text": "Haemoglobin is conjugated. It has four polypeptides (two alpha and two beta), and each holds a haem group. Haem is not made of amino acids; it contains an iron ion that binds one oxygen molecule."
+        },
+        {
+          "type": "text",
+          "text": "Cryogenic electron microscopy (cryo-EM) shows structures far too small for our senses. Rapidly frozen samples are imaged with electrons, and computers combine thousands of images of single molecules into 3D models, even of proteins bound to other molecules."
+        },
+        {
+          "type": "text",
+          "text": "Globular proteins are rounded, compact and usually soluble. Insulin's precise shape fits the insulin receptor on target cells, so it signals only to them. Being soluble, it travels dissolved in blood plasma."
+        },
+        {
+          "type": "text",
+          "text": "Fibrous proteins are long, narrow and usually insoluble. Collagen's triple helices line up in fibres with high tensile strength, so they resist stretching. Collagen strengthens skin, tendons, ligaments, bone and blood vessel walls."
+        },
+        {
+          "type": "example",
+          "id": "ex-insulin-collagen",
+          "question": "Compare and contrast the form of insulin and collagen, and relate each form to its function. [5]",
+          "steps": [
+            "Similarity: both have quaternary structure, polypeptides only.",
+            "Insulin: globular, so precise shape and soluble; link each to its function.",
+            "Collagen: fibrous, so long and insoluble; link to strength."
+          ],
+          "answer": "Both proteins are made of more than one polypeptide, so both have quaternary structure, and neither has a non-polypeptide part. Insulin is globular: its two polypeptides, linked by disulfide bonds, fold into a compact, rounded shape. Its precise shape fits the insulin receptor on target cells, and it is soluble, so it travels dissolved in blood plasma. Collagen is fibrous: three polypeptides wind round each other in a long triple helix. These long, insoluble molecules line up in fibres with high tensile strength, so collagen strengthens skin, tendons and bone.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both quaternary, non-conjugated; insulin globular, compact, fits receptor, soluble in plasma; collagen fibrous, triple helix, insoluble, fibres with tensile strength",
+            "requires": [
+              "more than one polypeptide",
+              "globular",
+              "compact",
+              "receptor",
+              "soluble",
+              "fibrous",
+              "triple helix",
+              "insoluble",
+              "tensile strength"
+            ],
+            "forbids": [
+              "insulin is fibrous",
+              "collagen is globular",
+              "insulin is conjugated",
+              "collagen is conjugated"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-conjugated-distinguish",
+          "question": "Distinguish between conjugated and non-conjugated proteins, using one example of each. [3]",
+          "steps": [
+            "State the difference, using \"whereas\".",
+            "Give each example with the feature that places it."
+          ],
+          "answer": "A conjugated protein has a non-polypeptide part as well as its polypeptides, whereas a non-conjugated protein is made of polypeptides only. Haemoglobin is conjugated: each of its four polypeptides holds a haem group containing iron. Collagen is non-conjugated: it is three polypeptides with no other part.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "conjugated has a non-polypeptide part, non-conjugated polypeptides only; haemoglobin conjugated (haem with iron); collagen or insulin non-conjugated",
+            "requires": [
+              "non-polypeptide part",
+              "polypeptides only",
+              "whereas",
+              "Haemoglobin is conjugated",
+              "haem",
+              "iron",
+              [
+                "Collagen is non-conjugated",
+                "Insulin is non-conjugated"
+              ]
+            ],
+            "forbids": [
+              "haemoglobin is non-conjugated",
+              "collagen is conjugated",
+              "insulin is conjugated"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-classify-protein",
+          "prompt": "A protein is made of three polypeptides and has no other component. Which description fits it?",
+          "hint": "Count the chains first; then look for a non-polypeptide part.",
+          "options": [
+            {
+              "text": "quaternary structure, non-conjugated",
+              "correct": true
+            },
+            {
+              "text": "quaternary structure, conjugated",
+              "correct": false
+            },
+            {
+              "text": "tertiary structure only, non-conjugated",
+              "correct": false
+            },
+            {
+              "text": "conjugated, with no quaternary structure",
+              "correct": false
+            }
+          ],
+          "explain": "Two or more polypeptides means quaternary structure. No non-polypeptide part means non-conjugated, like collagen.",
+          "verify": {
+            "kind": "choice",
+            "truth": "quaternary structure, non-conjugated"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-collagen-role",
+          "prompt": "Which feature of collagen suits it to its role in tendons?",
+          "hint": "Tendons are pulled hard when muscles contract.",
+          "options": [
+            {
+              "text": "long molecules in fibres with high tensile strength",
+              "correct": true
+            },
+            {
+              "text": "a compact shape that fits a receptor",
+              "correct": false
+            },
+            {
+              "text": "solubility in blood plasma",
+              "correct": false
+            },
+            {
+              "text": "an iron-containing haem group",
+              "correct": false
+            }
+          ],
+          "explain": "Collagen is fibrous: long, insoluble triple helices in fibres that resist stretching. The other options describe globular proteins.",
+          "verify": {
+            "kind": "choice",
+            "truth": "long molecules in fibres with high tensile strength"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "R-groups are hydrophobic (non-polar) or hydrophilic. Hydrophilic ones are polar or charged; charged ones are acidic (carboxyl, loses $\\ce{H+}$, negative) or basic (gains $\\ce{H+}$, positive).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Primary structure, the amino acid sequence, decides how the chain folds: the same sequence gives the same 3D shape in the same conditions.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Secondary structure: alpha helices and beta-pleated sheets, held by hydrogen bonds between backbone $\\ce{C=O}$ and $\\ce{N-H}$ groups at regular positions.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Tertiary structure is held by interactions between R-groups: hydrogen bonds, ionic bonds, disulfide bonds (covalent, between two cysteines) and hydrophobic interactions.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Water-soluble globular proteins have non-polar amino acids in the core and hydrophilic ones on the surface. Integral proteins have non-polar amino acids where they sit in the bilayer.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Quaternary structure: two or more polypeptides in one protein. Non-conjugated: insulin (2 polypeptides), collagen (3). Conjugated: haemoglobin (4 polypeptides, each with an iron-containing haem group).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Globular proteins are compact and usually soluble, with precise shapes for binding (insulin). Fibrous proteins are long and usually insoluble, for strength (collagen).",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying the hydrogen bonds in helices and sheets form between R-groups. They form between $\\ce{C=O}$ and $\\ce{N-H}$ groups of the backbone; bonds between R-groups belong to tertiary structure.",
+    "Calling a disulfide bond a hydrogen bond, or saying any two amino acids can form one. It is a covalent bond between two cysteines.",
+    "Saying water repels non-polar R-groups. They cluster because water molecules form hydrogen bonds with each other and with polar groups instead.",
+    "Treating quaternary and conjugated as the same. Quaternary means two or more polypeptides; conjugated means a non-polypeptide part as well. A single polypeptide with a haem group is conjugated but has no quaternary structure.",
+    "Calling insulin fibrous because a sequence diagram draws its chains straight. Folded, insulin is a compact globular protein."
+  ],
+  "examTips": [
+    "\"Outline\" a level of structure: say what it is and what holds it. Secondary: hydrogen bonds between $\\ce{C=O}$ and $\\ce{N-H}$; tertiary: the four R-group interactions.",
+    "\"Explain\" where amino acids sit by linking each R-group to water: non-polar ones cluster away from it; hydrophilic ones bond with it on the surface.",
+    "In Paper 1A diagrams, count the polypeptides (two or more: quaternary) and look for a non-polypeptide group (conjugated) before choosing."
+  ],
+  "readingMinutes": 23
+}

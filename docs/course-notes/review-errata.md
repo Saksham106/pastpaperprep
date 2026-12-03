@@ -40,6 +40,9 @@ Add a line whenever a review finds a new class of error. Each line is the genera
 28. **A check's key must follow from what the question states.** A hotter motor or lamp does not prove it wastes more energy (cooling is unstated); state the wasted energy or the input instead (0625 1.7.3).
 29. **A reading taken from a non-zero start is a difference.** Half-life from any point on a decay curve is the later time minus the starting time, in the method, tip, mistake and takeaway lines alike (0625 5.2.4).
 
+30. **A biology rule names the group it holds for.** "Prokaryote DNA is naked" (bacteria, not archaea), "80S ribosomes" (eukaryote cytoplasm; mitochondria and chloroplasts have 70S), "all animals feed holozoically" (tapeworms absorb), "essential amino acids can't be made" (in the body; plants make all 20) (IB Biology 1.5, 1.6, 2.3, 2.17).
+31. **A genetics line carries its inheritance mode and cross.** "A recessive allele shows only in a homozygote" and "an affected child means both parents are carriers" hold for autosomal genes only; 9 : 3 : 3 : 1 is the cross of two double heterozygotes, 1 : 1 : 1 : 1 the test cross (IB Biology 4.16, 4.17, 4.19).
+
 ## Rules for the answer gate
 
 17. **Every new answer kind gets mutation tests before it ships.** Each review of a new gate found 3–4 holes: containment instead of equivalence, sample points instead of proof, a zero factor accepted, denominator exclusions dropped, `+ C` erased, an isomer accepted by composition (AA, 0580, Chemistry).

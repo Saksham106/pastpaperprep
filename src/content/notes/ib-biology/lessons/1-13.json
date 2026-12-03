@@ -1,0 +1,652 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "1.13",
+  "slug": "speciation",
+  "title": "Speciation",
+  "level": "SL",
+  "topic": 1,
+  "summary": "[[speciation|Speciation]] is how new [[species|species]] form, and it always means an existing species splitting. First a [[population|population]] becomes [[reproductive-isolation|reproductively isolated]], then natural selection usually pushes each part a different way until they can no longer produce fertile offspring together. HL adds speciation with and without a barrier, what keeps species apart, and how plants can form a new species in one step.",
+  "goals": [
+    {
+      "text": "Explain why speciation means one species splitting, and how speciation and extinction change the number of species.",
+      "bullets": [
+        "A4.1.6"
+      ]
+    },
+    {
+      "text": "Explain how reproductive isolation and differential selection lead to speciation, using bonobos and chimpanzees either side of the Congo River.",
+      "bullets": [
+        "A4.1.7"
+      ]
+    },
+    {
+      "text": "Compare [[allopatric-speciation|allopatric speciation]] and [[sympatric-speciation|sympatric speciation]], with geographical, behavioural and temporal isolation.",
+      "bullets": [
+        "A4.1.8"
+      ],
+      "level": "AHL"
+    },
+    {
+      "text": "Explain how courtship behaviour and sterile hybrids such as the mule keep the alleles of two species apart.",
+      "bullets": [
+        "A4.1.10"
+      ],
+      "level": "AHL"
+    },
+    {
+      "text": "Explain how hybridization and polyploidy can form a new plant species abruptly, and how adaptive radiation increases biodiversity.",
+      "bullets": [
+        "A4.1.11",
+        "A4.1.9"
+      ],
+      "level": "AHL"
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "1.8",
+    "1.12"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "how new species form",
+    "bonobos and chimpanzees Congo River",
+    "reproductive isolation",
+    "allopatric and sympatric speciation",
+    "polyploidy in plants",
+    "adaptive radiation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-species-frogs",
+      "prompt": "Two populations of a frog look quite different. Under the [[biological-species-concept|biological species concept]], what would show they are still one species?",
+      "hint": "The concept is about breeding, not appearance.",
+      "options": [
+        {
+          "text": "they interbreed and produce fertile offspring",
+          "correct": true
+        },
+        {
+          "text": "they mate, but all their offspring are sterile",
+          "correct": false
+        },
+        {
+          "text": "they eat the same food in the same pond",
+          "correct": false
+        },
+        {
+          "text": "their tadpoles look identical",
+          "correct": false
+        }
+      ],
+      "explain": "Members of one species can interbreed and produce fertile offspring. Sterile offspring, a shared habitat or similar looks don't show that. Revise it in {{lesson:1.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "they interbreed and produce fertile offspring"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-evolution-moth",
+      "prompt": "Which change counts as [[evolution|evolution]]?",
+      "hint": "Evolution changes heritable characteristics, over generations.",
+      "options": [
+        {
+          "text": "an inherited dark wing colour becoming more common in a moth population over many generations",
+          "correct": true
+        },
+        {
+          "text": "a weightlifter's muscles growing larger during training",
+          "correct": false
+        },
+        {
+          "text": "a tomato plant growing taller after it is given fertilizer",
+          "correct": false
+        }
+      ],
+      "explain": "Only the moth change is heritable and happens across generations. Changes acquired during one lifetime are not inherited, so they are not evolution. Revise it in {{lesson:1.12}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "an inherited dark wing colour becoming more common in a moth population over many generations"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "splitting",
+      "heading": "New species come from splitting",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Speciation is the formation of new species. Every new species has formed from a pre-existing species that split into two or more. No species has appeared any other way."
+        },
+        {
+          "type": "text",
+          "text": "Each split of one species into two adds one species to the total on Earth, and each extinction removes one. So the number of species alive depends on the balance between speciation and extinction."
+        },
+        {
+          "type": "text",
+          "text": "A species can change a lot over time without splitting. That is evolution, but not speciation: there is still one species, so the total hasn't changed."
+        },
+        {
+          "type": "figure",
+          "id": "1-13-splitting",
+          "alt": "Two diagrams with time running upwards. On the left, one line rises from species A at the bottom to a changed form of species A at the top, with no branching: gradual change, still one species, not speciation. On the right, one line rises from species A and splits into two branches separated by a barrier labelled reproductive isolation. One branch ends at species B and the other at species C: speciation, one species has become two.",
+          "caption": "Change without a split is not speciation. Speciation needs a split."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-speciation",
+          "question": "Distinguish between speciation and gradual evolutionary change in one species. [2]",
+          "steps": [
+            "Say what happens to the species in each case.",
+            "Say what happens to the number of species in each case."
+          ],
+          "answer": "Speciation is the splitting of one species into two or more, so the number of species increases. Gradual evolutionary change alters one species over time without splitting, so the number of species stays the same.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "speciation: one species splits into two or more, number rises; gradual change: no split, number unchanged",
+            "requires": [
+              [
+                "splitting",
+                "splits"
+              ],
+              "two or more",
+              "without splitting",
+              [
+                "stays the same",
+                "does not change"
+              ]
+            ],
+            "forbids": [
+              "any change in a species",
+              "speciation alters one species"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-island-species-count",
+          "prompt": "An island group had 40 bird species. Over the next million years there were 9 speciation events, each turning one species into two, and 6 extinctions. How many bird species does the island group have now?",
+          "hint": "Each split adds one species; each extinction removes one.",
+          "answer": {
+            "value": 43,
+            "tolerance": 0
+          },
+          "explain": "$40 + 9 - 6 = 43$. Speciation raises the total and extinction lowers it.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "40 + 9 - 6",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "isolation-selection",
+      "heading": "Reproductive isolation and differential selection",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For one species to split, two things must happen: its populations must stop interbreeding, and then they must evolve differently."
+        },
+        {
+          "type": "definition",
+          "term": "reproductive isolation",
+          "statement": "Any barrier that stops two populations producing fertile offspring together, so alleles no longer pass between them.",
+          "plain": "The two groups stop breeding with each other."
+        },
+        {
+          "type": "text",
+          "text": "The simplest barrier is geographical: a river, mountain range or stretch of sea divides a population. Individuals on opposite sides never meet, so they can't interbreed."
+        },
+        {
+          "type": "text",
+          "text": "Isolation alone doesn't make two species. The two sides usually differ in climate, food or predators, so [[natural-selection|natural selection]] favours different traits in each population. This is differential selection."
+        },
+        {
+          "type": "text",
+          "text": "Over many generations, the [[allele-frequency|allele frequencies]] of the two populations diverge, and different mutations arise in each. Eventually they could not produce fertile offspring together even if they met. They are now two species."
+        },
+        {
+          "type": "text",
+          "text": "Bonobos (Pan paniscus) and common chimpanzees (Pan troglodytes) evolved from a [[common-ancestor|common ancestor]] in this way. Bonobos live only south of the Congo River and chimpanzees only on the other side. Neither species swims, so the wide river is a geographical barrier."
+        },
+        {
+          "type": "text",
+          "text": "One hypothesis is that some ancestral apes crossed when the river was low, then were cut off when it rose. South of the river there are no gorillas competing for food plants, and food is more evenly spread through the year."
+        },
+        {
+          "type": "text",
+          "text": "Different conditions meant differential selection. For example, bonobos forage in larger, more stable groups and are less aggressive than chimpanzees. The two populations diverged until they became separate species."
+        },
+        {
+          "type": "example",
+          "id": "ex-shrimp-isthmus",
+          "question": "About 3 million years ago, the Isthmus of Panama rose and divided a sea into the Caribbean and the Pacific. Pairs of very similar snapping shrimp species now live on either side. Explain how one ancestral shrimp species could have become two. [4]",
+          "steps": [
+            "Start with the barrier and what it stops.",
+            "Name the result: reproductive isolation.",
+            "Say why the two populations change differently.",
+            "End with the test for two species: no fertile offspring."
+          ],
+          "answer": "The rising land was a geographical barrier that split the ancestral shrimp population into two. The two populations could no longer interbreed, so they were reproductively isolated. Conditions differed in the Caribbean and the Pacific, so natural selection favoured different traits in each population. Over many generations their allele frequencies diverged until they could no longer interbreed to produce fertile offspring, so they became separate species.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "geographical barrier, reproductive isolation, different selection in each sea, allele frequencies diverge until no fertile offspring",
+            "requires": [
+              "geographical barrier",
+              [
+                "reproductively isolated",
+                "reproductive isolation"
+              ],
+              "natural selection",
+              [
+                "different traits",
+                "different selection pressures"
+              ],
+              "allele frequencies",
+              "fertile offspring"
+            ],
+            "forbids": [
+              "needed to",
+              "in order to adapt",
+              "during their lifetime"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-congo-role",
+          "prompt": "What part did the Congo River play in the speciation of bonobos and chimpanzees?",
+          "hint": "A barrier stops something happening between the two sides.",
+          "options": [
+            {
+              "text": "it kept two populations apart, so they could not interbreed",
+              "correct": true
+            },
+            {
+              "text": "it caused the mutations that made the two populations different",
+              "correct": false
+            },
+            {
+              "text": "it made individual apes change their behaviour, and the changes were inherited",
+              "correct": false
+            },
+            {
+              "text": "it made the two populations compete until the weaker one died out",
+              "correct": false
+            }
+          ],
+          "explain": "The river is a geographical barrier that gave reproductive isolation. It didn't cause mutations, and changes acquired during an ape's life aren't inherited. Differential selection then made the populations diverge.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it kept two populations apart, so they could not interbreed"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-same-conditions",
+          "prompt": "A new lake splits a beetle population in two, but conditions on both shores are the same. Why would the two populations probably take longer to become separate species than if the shores differed?",
+          "hint": "Which of the two ingredients of speciation is weak here?",
+          "options": [
+            {
+              "text": "natural selection favours the same traits on both shores, so they diverge slowly",
+              "correct": true
+            },
+            {
+              "text": "the two populations are not reproductively isolated",
+              "correct": false
+            },
+            {
+              "text": "beetles can only form new species when individuals change during their lives",
+              "correct": false
+            }
+          ],
+          "explain": "The lake isolates them, but with the same selection pressures there is little differential selection. Divergence then depends mostly on chance differences, such as different mutations, which is slow.",
+          "verify": {
+            "kind": "choice",
+            "truth": "natural selection favours the same traits on both shores, so they diverge slowly"
+          }
+        }
+      ]
+    },
+    {
+      "id": "allopatric-sympatric",
+      "heading": "Allopatric and sympatric speciation, and keeping species apart",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Reproductive isolation can be geographical, behavioural or temporal. Geographical: the populations live in different places. Behavioural: they live together but don't mate, for example because their courtship differs. Temporal: they live together but breed at different times."
+        },
+        {
+          "type": "definition",
+          "term": "allopatric speciation",
+          "statement": "Speciation in which populations become reproductively isolated by geographical separation.",
+          "plain": "A barrier divides them, then they diverge."
+        },
+        {
+          "type": "definition",
+          "term": "sympatric speciation",
+          "statement": "Speciation in which populations become reproductively isolated while living in the same area, by behavioural or temporal isolation or by polyploidy.",
+          "plain": "One species becomes two in the same place."
+        },
+        {
+          "type": "text",
+          "text": "Bonobos and chimpanzees are allopatric speciation. For a sympatric case, apple maggot flies (Rhagoletis pomonella) in North America laid their eggs on hawthorn fruit until some began using apples, which ripen earlier."
+        },
+        {
+          "type": "text",
+          "text": "The flies mate on their host fruit, so apple flies and hawthorn flies now mate at different times on the same farms. That is temporal isolation, and the two groups are diverging."
+        },
+        {
+          "type": "text",
+          "text": "The two kinds have the same core. Both need reproductive isolation, and in both, differential selection usually makes the [[gene-pool|gene pools]] diverge (polyploidy, below, is the exception: it isolates a new species in one step). They differ in where the populations live and in the type of barrier."
+        },
+        {
+          "type": "text",
+          "text": "Once two species exist, barriers stop their alleles mixing again. Many animals have species-specific courtship: displays, songs or calls that only their own species responds to. The chiffchaff (Phylloscopus collybita) and willow warbler (Phylloscopus trochilus) look almost identical, but females respond only to their own species' song, so the two rarely hybridize."
+        },
+        {
+          "type": "text",
+          "text": "If a hybrid does form, it is usually sterile. A mule is the hybrid of a female horse (64 chromosomes) and a male donkey (62), so it has $32 + 31 = 63$ chromosomes."
+        },
+        {
+          "type": "text",
+          "text": "In [[meiosis|meiosis]], each chromosome must pair with a homologous partner. Many of a mule's horse and donkey chromosomes don't match, and one has no partner at all. So the mule makes almost no viable gametes, and horse and donkey alleles don't pass on."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-allopatric-sympatric",
+          "question": "Outline two similarities and two differences between allopatric and sympatric speciation. [4]",
+          "steps": [
+            "Similarities: what both need, and what then happens to the populations.",
+            "Differences: where the populations live, and what isolates them.",
+            "Mention both kinds in every sentence, using \"both\" or \"whereas\"."
+          ],
+          "answer": "In both, a population becomes reproductively isolated, so it no longer interbreeds with the rest of the species. In both, natural selection usually makes the isolated populations diverge until they cannot produce fertile offspring together. In allopatric speciation the populations are separated geographically, whereas in sympatric speciation they live in the same area. Allopatric isolation is geographical, whereas sympatric isolation is behavioural, temporal or caused by polyploidy.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both: reproductive isolation, divergence by selection; allopatric geographical separation vs sympatric same area; behavioural, temporal or polyploidy",
+            "requires": [
+              [
+                "reproductively isolated",
+                "reproductive isolation"
+              ],
+              "natural selection",
+              "fertile offspring",
+              "separated geographically",
+              "same area",
+              "behavioural",
+              "temporal"
+            ],
+            "forbids": [
+              "sympatric speciation needs a geographical barrier",
+              "allopatric speciation happens in the same area",
+              "no reproductive isolation"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-frog-breeding-time",
+          "prompt": "Two populations of a frog live in the same marsh. One breeds in early spring and the other in early summer, so they never interbreed. Which type of reproductive isolation is this?",
+          "hint": "What differs between them: place, behaviour or timing?",
+          "options": [
+            {
+              "text": "temporal",
+              "correct": true
+            },
+            {
+              "text": "geographical",
+              "correct": false
+            },
+            {
+              "text": "behavioural",
+              "correct": false
+            },
+            {
+              "text": "hybrid sterility",
+              "correct": false
+            }
+          ],
+          "explain": "They share the marsh, so it isn't geographical; they breed at different times, so it is temporal. If speciation follows, it is sympatric.",
+          "verify": {
+            "kind": "choice",
+            "truth": "temporal"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mule-sterile",
+          "prompt": "Why is a mule almost always sterile?",
+          "hint": "Think about what chromosomes must do in meiosis.",
+          "options": [
+            {
+              "text": "its chromosomes can't all form homologous pairs in meiosis, so it makes almost no viable gametes",
+              "correct": true
+            },
+            {
+              "text": "its cells can't divide by mitosis, so it never grows reproductive organs",
+              "correct": false
+            },
+            {
+              "text": "it is a polyploid with four sets of chromosomes",
+              "correct": false
+            },
+            {
+              "text": "courtship barriers stop horses and donkeys from mating",
+              "correct": false
+            }
+          ],
+          "explain": "A mule grows normally by mitosis and has one set of chromosomes from each parent. Meiosis fails because unmatched chromosomes can't pair. Horses and donkeys do mate: that is how mules arise.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its chromosomes can't all form homologous pairs in meiosis, so it makes almost no viable gametes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "polyploidy-radiation",
+      "heading": "Abrupt speciation in plants, and adaptive radiation",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most speciation takes many generations. In plants, a new species can form in one or two generations, by hybridization and polyploidy. A polyploid has more than two sets of chromosomes."
+        },
+        {
+          "type": "text",
+          "text": "1. Two related diploid plant species cross. Their hybrid has one set of chromosomes from each parent."
+        },
+        {
+          "type": "text",
+          "text": "2. The hybrid is usually sterile: its chromosomes have no homologous partners, so they can't pair in meiosis."
+        },
+        {
+          "type": "text",
+          "text": "3. Occasionally an error in cell division doubles the chromosome number. Now every chromosome has a partner, meiosis works and the plant is fertile."
+        },
+        {
+          "type": "text",
+          "text": "4. Crossing this polyploid with either parent gives offspring with an odd number of chromosome sets, which are usually sterile. So it is reproductively isolated at once, in the same area as its parents: sympatric speciation."
+        },
+        {
+          "type": "text",
+          "text": "The knotweeds and smartweeds (genus Persicaria) show how often this happens. Many of their species are polyploid, and DNA evidence shows that several, such as redshank (Persicaria maculosa), formed by hybridization and then doubling."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-polyploid-species",
+          "question": "Explain how hybridization followed by polyploidy can produce a new plant species abruptly. [4]",
+          "steps": [
+            "Start with the cross and what the hybrid inherits.",
+            "Say why the hybrid is sterile.",
+            "Say what doubling fixes.",
+            "Finish with isolation from the parents."
+          ],
+          "answer": "Two different species cross to form a hybrid with one set of chromosomes from each parent. The hybrid is sterile because its chromosomes have no homologous partners, so they cannot pair in meiosis. If the chromosome number doubles, each chromosome has a homologous partner, so meiosis can produce gametes and the polyploid is fertile. The polyploid cannot produce fertile offspring with either parent species, so it is reproductively isolated at once and is a new species.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "hybrid of two species sterile as chromosomes unpaired in meiosis; doubling gives partners, fertile; isolated from both parents at once",
+            "requires": [
+              "hybrid",
+              "homologous",
+              [
+                "cannot pair",
+                "can't pair"
+              ],
+              [
+                "doubles",
+                "doubling"
+              ],
+              "fertile",
+              [
+                "reproductively isolated",
+                "reproductive isolation"
+              ]
+            ],
+            "forbids": [
+              "geographical barrier",
+              "gradually"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-polyploid-chromosomes",
+          "prompt": "Plant species P has 18 chromosomes in its body cells and species Q has 26. They hybridize, and in one hybrid the chromosome number doubles. How many chromosomes are in the body cells of the new polyploid species?",
+          "hint": "Each parent's gamete carries half its chromosomes. Add them, then double.",
+          "answer": {
+            "value": 44,
+            "tolerance": 0
+          },
+          "explain": "Gametes carry 9 and 13 chromosomes, so the hybrid has $9 + 13 = 22$. Doubling gives $2 \\times 22 = 44$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2*(18/2 + 26/2)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "definition",
+          "term": "adaptive radiation",
+          "statement": "The evolution of many species from one ancestral species, each adapted to a different ecological niche.",
+          "plain": "One ancestor, many species, each with its own way of life."
+        },
+        {
+          "type": "text",
+          "text": "Adaptive radiation happens where many [[ecological-niche|niches]] are vacant, such as on new islands. Natural selection favours different traits in each niche, so isolated groups become separate species."
+        },
+        {
+          "type": "text",
+          "text": "Darwin's finches on the Galápagos Islands descend from one ancestral species. Ground finches have thick beaks that crack seeds, the warbler finch has a thin beak for picking insects, and the woodpecker finch uses cactus spines to pull insects from bark."
+        },
+        {
+          "type": "text",
+          "text": "Each species uses different food, so closely related species can live on one island without competing. So adaptive radiation increases [[biodiversity|biodiversity]]: more species coexist in the ecosystem."
+        },
+        {
+          "type": "check",
+          "id": "check-cichlid-radiation",
+          "prompt": "In one lake, several closely related cichlid fish species descend from one ancestor. Some scrape algae from rocks, some crush snails and some eat other fish. How does this radiation increase the lake's biodiversity?",
+          "hint": "What happens to competition when species eat different foods?",
+          "options": [
+            {
+              "text": "each species occupies a different niche, so they coexist without competing",
+              "correct": true
+            },
+            {
+              "text": "the species interbreed freely, producing many fertile hybrids",
+              "correct": false
+            },
+            {
+              "text": "the species compete until only the strongest one survives",
+              "correct": false
+            },
+            {
+              "text": "each fish changed its diet during its life and passed the change on",
+              "correct": false
+            }
+          ],
+          "explain": "Different niches mean little competition, so many species can share the lake. Separate species don't interbreed freely, and acquired changes aren't inherited.",
+          "verify": {
+            "kind": "choice",
+            "truth": "each species occupies a different niche, so they coexist without competing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Speciation is the splitting of one species into two or more, and it is the only way new species arise. Speciation increases the number of species; extinction decreases it. Gradual change within one species is evolution, not speciation.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Speciation needs reproductive isolation (often geographical), then divergence, usually driven by differential selection: natural selection favours different traits in each population until they can't produce fertile offspring together. Example: bonobos and chimpanzees on opposite sides of the Congo River.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Allopatric speciation follows geographical isolation; sympatric speciation happens in the same area, through behavioural or temporal isolation or polyploidy. Both need reproductive isolation and divergence.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL"
+        },
+        {
+          "type": "fact",
+          "text": "Species-specific courtship prevents hybridization in many animals. Hybrids that do form, such as the mule (63 chromosomes), are usually sterile because their chromosomes can't all pair in meiosis.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL"
+        },
+        {
+          "type": "fact",
+          "text": "In plants, a sterile hybrid whose chromosome number doubles becomes a fertile polyploid, reproductively isolated from both parents at once: abrupt speciation, as in many Persicaria species.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL"
+        },
+        {
+          "type": "fact",
+          "text": "Adaptive radiation: many species evolve from one ancestor into vacant niches, then coexist without competing, which increases biodiversity.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling gradual change within one species speciation. Speciation needs a split: one species becomes two or more.",
+    "Saying the barrier makes the populations different. It only stops interbreeding; natural selection under different conditions makes them diverge.",
+    "Writing that individuals change because they need to, and pass the change on. Selection acts on heritable variation already in the population.",
+    "Ending with \"they can't interbreed\". The test for separate species is that they can't produce fertile offspring together.",
+    "HL: Saying sympatric speciation needs no reproductive isolation. Both kinds need it; only the type of barrier differs.",
+    "HL: Calling a mule a new species. It is a sterile hybrid, so it can't found a population."
+  ],
+  "examTips": [
+    "\"Explain\" how two species formed (Paper 2): give the chain in order, one point per sentence: barrier, reproductive isolation, different selection pressures, allele frequencies diverge, no fertile offspring.",
+    "HL: in Paper 1A, decide allopatric or sympatric from where the populations live, then name the isolation from what stops them mating: a barrier, behaviour or timing.",
+    "HL: \"Compare and contrast\" allopatric and sympatric speciation: give similarities and differences, mentioning both kinds in each sentence with \"both\" or \"whereas\"."
+  ],
+  "readingMinutes": 22
+}
