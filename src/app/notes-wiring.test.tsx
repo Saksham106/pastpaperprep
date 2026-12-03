@@ -76,6 +76,17 @@ describe("course notes wiring (spec section 11), gated by visibility", () => {
     expect(find(IbPage(), QualificationHub)[0].props.physicsNotesHref).toBe("/revision-notes/ib-physics");
   });
 
+  it("/ib hub links the Biology notes only when that course is visible", () => {
+    delete process.env.NOTES_PREVIEW;
+    const restore = setCoursePublishedForTests(false, "ib-biology");
+    try {
+      expect(find(IbPage(), QualificationHub)[0].props.biologyNotesHref).toBeUndefined();
+    } finally {
+      restore();
+    }
+    expect(find(IbPage(), QualificationHub)[0].props.biologyNotesHref).toBe("/revision-notes/ib-biology");
+  });
+
   it("/cambridge-igcse hub links the Physics 0625 notes only when that course is visible", () => {
     const restore = setCoursePublishedForTests(false, "igcse-physics-0625");
     try {

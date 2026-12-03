@@ -32,6 +32,7 @@ const CHATGPT_APP = "https://chatgpt.com/plugins/plugin_asdk_app_6abec4a63a28819
 const bank = (label: string, slug: string) => ({ label, href: `/banks/${slug}` });
 
 export const UPDATES: readonly Update[] = [
+  { date: "2026-12-03", tag: "Feature", tone: "biology", title: "IB Biology course notes", body: "88 lessons covering the whole IB Biology course at SL and HL, with HL content marked and each lesson linked to practice questions.", teaser: "88 lessons, each linked to practice questions.", links: [{ label: "Read the notes", href: "/revision-notes/ib-biology" }] },
   { date: "2026-12-02", tag: "Feature", title: "Track your practice", body: "Pick up where you left off from the dashboard, see what you've practised on your Progress page, keep a weekly streak, and filter to questions you haven't tried yet.", teaser: "Continue where you left off, with a weekly streak.", links: [{ label: "My progress", href: "/progress" }] },
   { date: "2026-12-02", tag: "Improvement", title: "IB Business Management explanations", body: "All 478 IB Business Management questions now have worked explanations, at HL and SL.", links: [ibBank("Business Management", "ib-business-management")] },
   { date: "2026-12-02", tag: "Improvement", title: "Steadier bank pages", body: "Bank pages show the first question sooner and no longer jump around as images load or when you come back to them." },

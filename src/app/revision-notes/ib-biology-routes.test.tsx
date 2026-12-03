@@ -1,4 +1,4 @@
-// The IB Biology course: the same thin route wrappers as IB Chemistry, hidden until published. Lessons follow the 2025
+// The IB Biology course: the same thin route wrappers as IB Chemistry, published. Lessons follow the 2025
 // guide's four themes plus a skills topic; practice is by bank subtopic, except the skills lessons (no bank label fits).
 // Data-derived: it holds with no lessons written (as at the start) and with all 88.
 import { renderToStaticMarkup } from "react-dom/server";
@@ -10,7 +10,7 @@ import { getCourse, lessonPath } from "@/lib/course-notes/course";
 import { notesCardForBank, notesLinksForBank } from "@/lib/course-notes/group-lessons";
 import { lessonPractice, topicStages } from "@/lib/course-notes/practice";
 import { courseNotesVisible } from "@/lib/course-notes/visibility";
-import { setCourseLessonsForTests } from "@/lib/course-notes/test-visibility";
+import { setCourseLessonsForTests, setCoursePublishedForTests } from "@/lib/course-notes/test-visibility";
 import { lessonFixture } from "@/lib/course-notes/__fixtures__/lesson";
 import { notesPaths } from "@/lib/revision-notes";
 import * as homeRoute from "./ib-biology/page";
@@ -27,17 +27,30 @@ beforeEach(() => { saved = process.env.NOTES_PREVIEW; delete process.env.NOTES_P
 afterEach(() => { if (saved === undefined) delete process.env.NOTES_PREVIEW; else process.env.NOTES_PREVIEW = saved; });
 
 describe("IB Biology course", () => {
-  it("ships unpublished, with 84 theme lessons and 4 skills lessons covering every guide statement once", () => {
-    expect(course.published).toBe(false);
-    expect(courseNotesVisible(course.slug)).toBe(false);
+  it("is published, with 84 theme lessons and 4 skills lessons covering every guide statement once", () => {
+    expect(course.published).toBe(true);
+    expect(courseNotesVisible(course.slug)).toBe(true);
     expect(course.items.items).toHaveLength(88);
     expect(course.topics.map((topic) => topic.label ?? topic.name)).toEqual(["Theme A", "Theme B", "Theme C", "Theme D", "Skills"]);
     const codes = course.items.items.flatMap((entry) => entry.bullets.map((bullet) => bullet.id)).filter((id) => /^[A-D]\d/.test(id));
     expect(codes).toHaveLength(553);
     expect(new Set(codes).size).toBe(553);
-    expect(notesPaths().some((path) => path.includes(course.slug))).toBe(false);
-    expect(notesLinksForBank("ib-biology-hl")).toBeUndefined();
-    expect(notesCardForBank("ib-biology-sl")).toBeUndefined();
+    const lesson = course.lessons[0]!;
+    expect(notesPaths()).toContain(lessonPath(course, lesson));
+    expect(Object.keys(notesLinksForBank("ib-biology-hl") ?? {}).length).toBeGreaterThan(0);
+  });
+
+  it("when unpublished: nothing in the sitemap and no bank links or cards", () => {
+    const restore = setCoursePublishedForTests(false, "ib-biology");
+    try {
+      expect(course.published).toBe(false);
+      expect(courseNotesVisible(course.slug)).toBe(false);
+      expect(notesPaths().some((path) => path.includes(course.slug))).toBe(false);
+      expect(notesLinksForBank("ib-biology-hl")).toBeUndefined();
+      expect(notesCardForBank("ib-biology-sl")).toBeUndefined();
+    } finally {
+      restore();
+    }
   });
 
   it("marks HL-only lessons AHL and HL-only statements inside SL lessons", () => {
