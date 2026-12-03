@@ -126,6 +126,52 @@ describe("PaymentFailedNotice", () => {
     expect(screen.queryByText(/Payment received/)).not.toBeInTheDocument();
   });
 
+  it("drops a retry answer that arrives after the account changed", async () => {
+    popupSeen("in_1", ACCOUNT_B);
+    respond(grace);
+    render(<PaymentFailedNotice placement="bank" />);
+    const slow = deferred();
+    fetchMock.mockImplementationOnce(() => slow.promise);
+    fireEvent.click(await screen.findByRole("button", { name: "Retry my card" }));
+    signIn(ACCOUNT_B);
+    act(() => authEvent(ACCOUNT_B));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Retry my card" })).toBeEnabled());
+    await act(async () => slow.resolve(new Response(JSON.stringify({ status: "paid" }), { status: 200 })));
+    expect(screen.queryByText(/Payment received/)).not.toBeInTheDocument();
+    expect(trackProductEvent).not.toHaveBeenCalledWith("payment_failed_retry_result", expect.anything());
+  });
+
+  describe("a payment still processing", () => {
+    beforeEach(() => { vi.useFakeTimers({ shouldAdvanceTime: true }); });
+    afterEach(() => { vi.useRealTimers(); });
+
+    it("re-checks the same bill and says paid once Stripe confirms it", async () => {
+      respond(grace);
+      render(<PaymentFailedNotice placement="bank" />);
+      fetchMock.mockImplementationOnce(async () => new Response(JSON.stringify({ status: "pending" }), { status: 202 }));
+      fireEvent.click(await screen.findByRole("button", { name: "Retry my card" }));
+      expect(await screen.findByRole("alert")).toHaveTextContent("Payment processing.");
+      fetchMock.mockImplementationOnce(async () => body(grace, { invoicePaid: false }));
+      fetchMock.mockImplementationOnce(async () => body(null, { invoicePaid: true }));
+      await act(async () => { await vi.advanceTimersByTimeAsync(10_000); });
+      expect(await screen.findByText("Payment received. You're all set.")).toBeInTheDocument();
+      expect(fetchMock).toHaveBeenCalledWith("/api/billing/payment-notice?invoice=in_1", { cache: "no-store" });
+    });
+
+    it("stops checking after a while and says so", async () => {
+      respond(grace, { invoicePaid: false });
+      render(<PaymentFailedNotice placement="bank" />);
+      fetchMock.mockImplementationOnce(async () => new Response(JSON.stringify({ status: "pending" }), { status: 202 }));
+      fireEvent.click(await screen.findByRole("button", { name: "Retry my card" }));
+      await act(async () => { await vi.advanceTimersByTimeAsync(40_000); });
+      expect(screen.getByRole("alert")).toHaveTextContent("Still processing. Check back in a few minutes.");
+      const checks = fetchMock.mock.calls.filter(([url]) => url === "/api/billing/payment-notice?invoice=in_1").length;
+      expect(checks).toBe(6);
+      await act(async () => { await vi.advanceTimersByTimeAsync(60_000); });
+      expect(fetchMock.mock.calls.filter(([url]) => url === "/api/billing/payment-notice?invoice=in_1")).toHaveLength(6);
+    });
+  });
+
   it("offers no retry when the card itself is the problem, and asks to confirm when the bank needs it", async () => {
     respond({ ...grace, reason: "expired_card", canRetry: false });
     const expired = render(<PaymentFailedNotice placement="dashboard" />);

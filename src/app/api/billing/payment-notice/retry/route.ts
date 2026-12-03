@@ -12,6 +12,8 @@ const INVOICE_ID = /^in_[A-Za-z0-9]{8,64}$/;
 const MAX_PAGES = 5;
 /** One real charge attempt per bill per window: repeat clicks inside it replay Stripe's first answer. */
 const RETRY_WINDOW_SECONDS = 120;
+/** Errors after which the charge may or may not have happened. */
+const UNCLEAR_ERRORS = new Set(["StripeConnectionError", "StripeAPIError"]);
 
 function json(body: Record<string, unknown>, status = 200) {
   return NextResponse.json(body, { status, headers: NO_STORE });
@@ -22,7 +24,7 @@ function json(body: Record<string, unknown>, status = 200) {
  *
  * The browser only names the bill it is showing. The server re-derives everything else from the
  * signed-in account: the mapped Stripe customer, the failed renewal it would show (same pick and
- * ownership rules as the notice), a saved method, and a failure reason a retry can fix. A different
+ * ownership rules as the notice), its saved card, and a failure reason a retry can fix. A different
  * or stale bill gets 409 with no charge. "paid" is only returned after reading the invoice back from Stripe.
  */
 async function handlePOST(request: Request) {
@@ -51,27 +53,42 @@ async function handlePOST(request: Request) {
     // Only the bill this account would be shown right now; anything else is stale or not theirs.
     if (!renewal || renewal.notice.invoiceId !== invoiceId) return json({ status: "stale" }, 409);
     const reason = await readPaymentFailureReason(stripe, invoiceId);
-    if (!retryAllowed(reason, renewal.hasSavedMethod)) return json({ status: "not_retryable", reason }, 409);
+    const paymentMethod = renewal.paymentMethodId;
+    if (!paymentMethod || !retryAllowed(reason, renewal.hasSavedMethod)) return json({ status: "not_retryable", reason }, 409);
 
     let declinedReason: ReturnType<typeof paymentFailureReason> = null;
     let declined = false;
+    // A timeout or Stripe-side error may still have charged: settle it from the invoice below, never as "failed".
+    let unclear = false;
     try {
-      await stripe.invoices.pay(invoiceId, { off_session: true }, {
-        idempotencyKey: `pastpaperprep-renewal-retry-${invoiceId}-${Math.floor(nowSeconds / RETRY_WINDOW_SECONDS)}`,
+      // Bound to the subscription's saved card, the one Stripe's own retries use; never another card on file.
+      await stripe.invoices.pay(invoiceId, { off_session: true, payment_method: paymentMethod }, {
+        idempotencyKey: `pastpaperprep-renewal-retry-${invoiceId}-${paymentMethod}-${Math.floor(nowSeconds / RETRY_WINDOW_SECONDS)}`,
         timeout: 30_000,
       });
     } catch (cause) {
-      const stripeError = cause as { type?: unknown; code?: unknown; decline_code?: unknown; payment_method?: { type?: unknown } | null };
+      const stripeError = cause as { type?: unknown; code?: unknown; statusCode?: unknown; decline_code?: unknown; payment_method?: { type?: unknown } | null };
       if (stripeError?.type === "StripeCardError") {
         declined = true;
         declinedReason = paymentFailureReason(stripeError) ?? "declined";
-      } else if (stripeError?.code !== "invoice_already_paid") {
+      } else if (stripeError?.code === "invoice_already_paid") {
+        // Paid meanwhile: the read-back below confirms it.
+      } else if (UNCLEAR_ERRORS.has(String(stripeError?.type)) || (typeof stripeError?.statusCode === "number" && stripeError.statusCode >= 500)) {
+        unclear = true;
+      } else {
         throw cause;
       }
     }
 
     // Whatever the call said, Stripe's invoice is the truth.
-    const invoice = await stripe.invoices.retrieve(invoiceId);
+    let invoice: Awaited<ReturnType<typeof stripe.invoices.retrieve>>;
+    try {
+      invoice = await stripe.invoices.retrieve(invoiceId, {}, { timeout: 10_000 });
+    } catch (cause) {
+      // The charge may be going through; the browser re-checks this exact bill rather than offering another try.
+      if (unclear) return json({ status: "pending" }, 202);
+      throw cause;
+    }
     const invoiceCustomer = typeof invoice.customer === "string" ? invoice.customer : invoice.customer?.id;
     if (invoice.id === invoiceId && invoiceCustomer === customerId && invoice.status === "paid") return json({ status: "paid" });
     if (declined) return json({ status: "declined", reason: declinedReason });

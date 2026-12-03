@@ -66,9 +66,19 @@ describe("POST /api/billing/payment-notice/retry", () => {
     expect(invoicesPay).toHaveBeenCalledTimes(1);
     const [id, params, options] = invoicesPay.mock.calls[0];
     expect(id).toBe(INVOICE);
-    expect(params).toEqual({ off_session: true });
-    expect(options.idempotencyKey).toMatch(new RegExp(`^pastpaperprep-renewal-retry-${INVOICE}-\\d+$`));
-    expect(invoicesRetrieve).toHaveBeenCalledWith(INVOICE);
+    expect(params).toEqual({ off_session: true, payment_method: "pm_1" });
+    expect(options.idempotencyKey).toMatch(new RegExp(`^pastpaperprep-renewal-retry-${INVOICE}-pm_1-\\d+$`));
+    expect(invoicesRetrieve).toHaveBeenCalledWith(INVOICE, {}, expect.any(Object));
+  });
+
+  it("won't retry when the invoice names a different card than the subscription", async () => {
+    ready();
+    subscriptionsList.mockResolvedValue({ data: [{ ...pastDue, latest_invoice: { ...pastDue.latest_invoice, default_payment_method: "pm_other" } }], has_more: false });
+    expect(await (await POST(post({ invoiceId: INVOICE }))).json()).toMatchObject({ status: "not_retryable" });
+    expect(invoicesPay).not.toHaveBeenCalled();
+    // The same card on both is fine.
+    subscriptionsList.mockResolvedValue({ data: [{ ...pastDue, latest_invoice: { ...pastDue.latest_invoice, default_payment_method: { id: "pm_1" } } }], has_more: false });
+    expect(await (await POST(post({ invoiceId: INVOICE }))).json()).toEqual({ status: "paid" });
   });
 
   it("never charges a bill this account wouldn't be shown", async () => {
@@ -122,13 +132,31 @@ describe("POST /api/billing/payment-notice/retry", () => {
     expect(await (await POST(post({ invoiceId: INVOICE }))).json()).toEqual({ status: "pending" });
   });
 
-  it("turns other Stripe errors into a 503 without leaking details", async () => {
+  it("settles a timeout or Stripe-side error from the invoice, never as a failure", async () => {
     ready();
-    invoicesPay.mockRejectedValue(Object.assign(new Error("secret detail"), { type: "StripeAPIError" }));
+    const timeout = Object.assign(new Error("timed out"), { type: "StripeConnectionError" });
+    invoicesPay.mockRejectedValue(timeout);
+    // It went through after all.
+    expect(await (await POST(post({ invoiceId: INVOICE }))).json()).toEqual({ status: "paid" });
+    // Not paid yet: pending, so the browser re-checks this bill.
+    invoicesRetrieve.mockResolvedValue({ id: INVOICE, customer: "cus_a", status: "open" });
+    expect((await POST(post({ invoiceId: INVOICE }))).status).toBe(202);
+    invoicesPay.mockRejectedValue(Object.assign(new Error("boom"), { type: "StripeAPIError", statusCode: 500 }));
+    expect(await (await POST(post({ invoiceId: INVOICE }))).json()).toEqual({ status: "pending" });
+    // The read-back fails too: still pending, not an error that invites another charge.
+    invoicesPay.mockRejectedValue(timeout);
+    invoicesRetrieve.mockRejectedValue(timeout);
+    expect(await (await POST(post({ invoiceId: INVOICE }))).json()).toEqual({ status: "pending" });
+  });
+
+  it("turns clear Stripe errors into a 503 without leaking details", async () => {
+    ready();
+    invoicesPay.mockRejectedValue(Object.assign(new Error("secret detail"), { type: "StripeInvalidRequestError", statusCode: 400 }));
     vi.spyOn(console, "error").mockImplementation(() => {});
     const response = await POST(post({ invoiceId: INVOICE }));
     expect(response.status).toBe(503);
     expect(JSON.stringify(await response.json())).not.toContain("secret detail");
+    expect(invoicesRetrieve).not.toHaveBeenCalled();
   });
 
   it("is unavailable while billing is off", async () => {

@@ -109,6 +109,7 @@ export async function readPaymentFailureReason(stripe: InvoicePaymentsReader, in
 type InvoiceLike = {
   id?: unknown; object?: unknown; status?: unknown; customer?: unknown; amount_remaining?: unknown; currency?: unknown;
   attempt_count?: unknown; next_payment_attempt?: unknown; hosted_invoice_url?: unknown; billing_reason?: unknown; created?: unknown;
+  default_payment_method?: unknown;
 };
 export type SubscriptionLike = {
   id: string;
@@ -165,7 +166,12 @@ export function hasLapsedSubscription(subscriptions: readonly SubscriptionLike[]
 }
 
 /** The failed renewal on show plus the server-only facts the retry route needs. Never sent to the browser. */
-export type FailedRenewal = { notice: PaymentFailedNotice; subscriptionId: string; hasSavedMethod: boolean };
+/**
+ * `paymentMethodId` is the saved card "Retry my card" charges: the subscription's default, and only when
+ * the invoice doesn't name a different card of its own (an invoice-level default would win in Stripe).
+ * `hasSavedMethod` is false when there's no such card, so no retry is offered.
+ */
+export type FailedRenewal = { notice: PaymentFailedNotice; subscriptionId: string; hasSavedMethod: boolean; paymentMethodId: string | null };
 
 type Candidate = FailedRenewal & { renewal: boolean; created: number };
 
@@ -217,13 +223,18 @@ export function findFailedRenewal(
     }
     const retry = unixSeconds(invoice.next_payment_attempt);
     // Stripe retries with the subscription's saved method first; Checkout always sets one on our subscriptions.
-    const hasSavedMethod = customerIdOf(subscription.default_payment_method) !== null;
+    // An invoice that names another card would be charged with that one instead, so then no retry.
+    const savedMethod = customerIdOf(subscription.default_payment_method);
+    const invoiceMethod = customerIdOf(invoice.default_payment_method);
+    const paymentMethodId = savedMethod && (!invoiceMethod || invoiceMethod === savedMethod) ? savedMethod : null;
+    const hasSavedMethod = paymentMethodId !== null;
 
     candidates.push({
       renewal: invoice.billing_reason === "subscription_cycle",
       created: unixSeconds(invoice.created) ?? 0,
       subscriptionId: subscription.id,
       hasSavedMethod,
+      paymentMethodId,
       notice: {
         invoiceId: invoice.id,
         amountCents: amount,
@@ -243,7 +254,7 @@ export function findFailedRenewal(
     Number(Boolean(b.notice.payUrl)) - Number(Boolean(a.notice.payUrl)) ||
     b.created - a.created);
   const best = candidates[0];
-  return best ? { notice: best.notice, subscriptionId: best.subscriptionId, hasSavedMethod: best.hasSavedMethod } : null;
+  return best ? { notice: best.notice, subscriptionId: best.subscriptionId, hasSavedMethod: best.hasSavedMethod, paymentMethodId: best.paymentMethodId } : null;
 }
 
 /** Adds the failure reason to a notice and settles whether a retry is offered. */

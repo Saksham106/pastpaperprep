@@ -148,11 +148,17 @@ function retryFeedback(status: unknown, reason: PaymentFailureReason | null): Re
   }
   if (status === "not_retryable") return { kind: "message", text: "This card can't be charged again. Try another card.", hideRetry: true };
   if (status === "pending") return { kind: "message", text: "Payment processing. This can take a minute.", hideRetry: true };
+  if (status === "slow") return { kind: "message", text: "Still processing. Check back in a few minutes.", hideRetry: true };
   return { kind: "message", text: "Couldn't retry just now. Try another card, or email hello@pastpaperprep.com.", hideRetry: false };
 }
 
 const REASONS = new Set<string>(PAYMENT_FAILURE_REASONS);
 const readReason = (value: unknown): PaymentFailureReason | null => typeof value === "string" && REASONS.has(value) ? value as PaymentFailureReason : null;
+
+/** How long "Retry my card" keeps checking a payment that is still processing: 6 × 5 s. */
+const PENDING_CHECKS = 6;
+const PENDING_CHECK_MS = 5_000;
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Charges the shown bill again with the saved card. The server re-derives the bill and verifies "paid". */
 async function retrySavedCard(invoiceId: string): Promise<{ status: unknown; reason: PaymentFailureReason | null }> {
@@ -277,6 +283,8 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
   const viewed = useRef<string | null>(null);
   const awaitingPayment = useRef(false);
   const shownInvoice = useRef<string | null>(null);
+  /** Bumped when the account or bill changes: an older retry's answer is then dropped. */
+  const retryGeneration = useRef(0);
   const [popup, setPopup] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -300,7 +308,7 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
     if (next || endingLive) write("sessionStorage", CLEAR_KEY, null);
     const visible = next && read("localStorage", DISMISS_KEY) !== dismissalKey(accountId, next.invoiceId) ? next : null;
     // A different bill (or none) starts fresh; the same bill keeps the student's retry feedback.
-    if (shownInvoice.current !== (visible?.invoiceId ?? null)) { setRetry(null); setRetryHidden(false); }
+    if (shownInvoice.current !== (visible?.invoiceId ?? null)) { retryGeneration.current += 1; setRetry(null); setRetryHidden(false); }
     shownInvoice.current = visible?.invoiceId ?? null;
     const openPopup = visible ? claimPopup(accountId, visible.invoiceId) : false;
     setPopup((current) => openPopup ? visible!.invoiceId : current && current === visible?.invoiceId ? current : null);
@@ -310,6 +318,7 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
 
   const reset = useCallback(() => {
     request.current += 1; // Drops any answer still in flight for the previous account.
+    retryGeneration.current += 1;
     awaitingPayment.current = false;
     setShown(null);
     setEnding(null);
@@ -388,19 +397,33 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
 
   async function retryCard(surface: "banner" | "popup") {
     clicked("retry", surface);
+    // The answer only counts for the account, bill and click that asked.
+    const generation = ++retryGeneration.current;
+    const invoiceId = notice.invoiceId;
+    const current = () => generation === retryGeneration.current && currentAccount() === accountId && shownInvoice.current === invoiceId;
     setRetry({ kind: "pending" });
-    const result = await retrySavedCard(notice.invoiceId);
+    const result = await retrySavedCard(invoiceId);
+    if (!current()) return;
     trackProductEvent("payment_failed_retry_result", { placement, surface, result: typeof result.status === "string" ? result.status : "error", reason: result.reason ?? notice.reason ?? "unknown" });
-    if (result.status === "paid") {
-      awaitingPayment.current = false;
-      setRetry({ kind: "paid" });
-      return;
-    }
+    const paid = () => { awaitingPayment.current = false; setRetry({ kind: "paid" }); };
+    if (result.status === "paid") return paid();
     const feedback = retryFeedback(result.status, result.reason);
     if (feedback.kind === "message" && feedback.hideRetry) setRetryHidden(true);
     setRetry(feedback);
     // The bill moved on (paid elsewhere, or a newer one): show what the server says now.
-    if (result.status === "stale" || result.status === "pending") void check();
+    if (result.status === "stale") return void check();
+    if (result.status !== "pending") return;
+    // Processing: re-check this exact bill for a while, then stop and say so.
+    for (let attempt = 0; attempt < PENDING_CHECKS; attempt += 1) {
+      await wait(PENDING_CHECK_MS);
+      if (!current()) return;
+      const status = await fetchNotice(invoiceId);
+      if (!current()) return;
+      if (status.ok && status.invoicePaid) return paid();
+      // No longer this account's open bill (voided, or a newer one): show the server's view.
+      if (status.ok && status.notice?.invoiceId !== invoiceId) return void check();
+    }
+    setRetry(retryFeedback("slow", null));
   }
 
   function dismiss() {
