@@ -1,0 +1,671 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "1.11",
+  "slug": "cladograms-and-molecular-evidence",
+  "title": "Cladograms and molecular evidence",
+  "level": "AHL",
+  "topic": 1,
+  "summary": "Sequence differences build up gradually in every lineage, so counting them estimates how long ago two species shared a [[common-ancestor|common ancestor]]: the [[molecular-clock|molecular clock]]. The same differences are used to build [[cladogram|cladograms]]. Reading a cladogram's nodes and [[clade|clades]] shows how groups are related, and has shown some traditional classifications to be wrong.",
+  "goals": [
+    {
+      "text": "Estimate when two clades diverged from their sequence differences, and explain why the molecular clock gives only estimates.",
+      "bullets": [
+        "A3.2.5"
+      ]
+    },
+    {
+      "text": "Build a simple cladogram from base or amino acid sequences, using parsimony to choose between possible trees.",
+      "bullets": [
+        "A3.2.6"
+      ]
+    },
+    {
+      "text": "Identify the root, nodes, terminal branches and clades of a cladogram, and deduce relationships from it.",
+      "bullets": [
+        "A3.2.7"
+      ]
+    },
+    {
+      "text": "Explain how cladistics tests whether a classification matches evolutionary relationships, as in the figwort family.",
+      "bullets": [
+        "A3.2.8"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "1.9",
+    "1.10"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "molecular clock",
+    "how to read a cladogram",
+    "parsimony analysis",
+    "root node and terminal branch",
+    "building a cladogram from DNA sequences",
+    "figwort family reclassification"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-clade",
+      "prompt": "Which group of organisms is a clade?",
+      "hint": "A clade is defined by ancestry, not looks.",
+      "options": [
+        {
+          "text": "a common ancestor and all of its descendants",
+          "correct": true
+        },
+        {
+          "text": "a common ancestor and some of its descendants",
+          "correct": false
+        },
+        {
+          "text": "all the organisms that look similar",
+          "correct": false
+        }
+      ],
+      "explain": "A clade includes an ancestor and every descendant. Revise it in {{lesson:1.10}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a common ancestor and all of its descendants"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-universal-code",
+      "prompt": "Almost all organisms use the same genetic code. What does this suggest?",
+      "hint": "Why would separate lineages share exactly the same code?",
+      "options": [
+        {
+          "text": "all living organisms share a common ancestor",
+          "correct": true
+        },
+        {
+          "text": "all organisms have the same genes",
+          "correct": false
+        },
+        {
+          "text": "the code evolved separately in each group",
+          "correct": false
+        }
+      ],
+      "explain": "A shared code points to one universal common ancestor. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "all living organisms share a common ancestor"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-genome",
+      "prompt": "What is an organism's [[genome|genome]]?",
+      "hint": "It is more than one gene.",
+      "options": [
+        {
+          "text": "all of its genetic information",
+          "correct": true
+        },
+        {
+          "text": "one of its genes",
+          "correct": false
+        },
+        {
+          "text": "all of the proteins in one cell",
+          "correct": false
+        }
+      ],
+      "explain": "The genome is all of an organism's genetic information. Revise it in {{lesson:1.9}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "all of its genetic information"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "clock",
+      "heading": "Sequence differences and the molecular clock",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "After a species splits into two lineages, [[mutation|mutations]] change bases in each lineage's DNA. Over many generations, each lineage collects its own changes."
+        },
+        {
+          "type": "text",
+          "text": "So the number of differences between the two grows with the time since they diverged from their common ancestor."
+        },
+        {
+          "type": "definition",
+          "term": "molecular clock",
+          "statement": "Estimating when two species diverged from the number of differences in a base or amino acid sequence, assuming differences build up at a roughly constant rate.",
+          "plain": "More differences, longer since they split."
+        },
+        {
+          "type": "text",
+          "text": "To calibrate the clock, take two species whose split is dated, for example by fossils. Their number of differences divided by the time since they split gives a rate, in differences per million years."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{time since divergence} \\approx \\dfrac{\\text{number of differences}}{\\text{differences per million years}}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "example",
+          "id": "ex-clock-tree-frogs",
+          "question": "Fossils date the split between tree frog species A and B to 8 million years ago. A mitochondrial gene differs at 36 bases between A and B, and at 63 bases between A and C. Estimate when A and C diverged.",
+          "steps": [
+            "Rate from A and B: $36 \\div 8 = 4.5$ differences per million years.",
+            "Time for A and C: $63 \\div 4.5 = 14$ million years. It is an estimate, because the rate is assumed constant."
+          ],
+          "answer": "$\\text{time since divergence} = 14\\text{ million years}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "63/(36/8)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The clock gives only estimates, because the rate is not constant. It depends on:"
+        },
+        {
+          "type": "text",
+          "text": "1. Generation time. New mutations are passed on with each generation, so species with short generations, such as mice, gain differences faster per year than elephants."
+        },
+        {
+          "type": "text",
+          "text": "2. Population size. In small populations, chance has more effect on which mutations spread."
+        },
+        {
+          "type": "text",
+          "text": "3. Intensity of selection. In a vital gene, [[natural-selection|natural selection]] removes most changes, so differences build up slowly."
+        },
+        {
+          "type": "text",
+          "text": "4. Other factors, such as the gene itself: each gene changes at its own rate."
+        },
+        {
+          "type": "example",
+          "id": "ex-clock-estimate-only",
+          "question": "Explain why the molecular clock gives only an estimate of when two species diverged. [3]",
+          "steps": [
+            "State the assumption, then give factors that change the rate, each with its effect."
+          ],
+          "answer": "The clock assumes differences build up at a constant rate, but the rate varies. Species with a shorter generation time copy their DNA more often, so they gain differences faster per year. In small populations, chance has more effect on which mutations spread, so population size affects the rate. The intensity of selection on a gene also changes how fast differences build up.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "assumes constant rate; rate varies with generation time, population size and intensity of selection",
+            "requires": [
+              "constant rate",
+              "generation time",
+              "population size",
+              [
+                "intensity of selection",
+                "selection pressure"
+              ]
+            ],
+            "forbids": [
+              "the clock is exact",
+              "mutations happen at a fixed rate in all species"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-clock-sharks",
+          "prompt": "A protein differs by 27 amino acids between two species of shark. The calibrated rate for this protein in sharks is 1.5 differences per million years. Estimate how many million years ago the species diverged.",
+          "hint": "Time = number of differences ÷ rate.",
+          "answer": {
+            "value": 18,
+            "tolerance": 0
+          },
+          "explain": "$27 \\div 1.5 = 18$, so about 18 million years ago.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "27/1.5",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-clock-generation",
+          "prompt": "Mice breed several times a year; elephants once every few years. For the same gene, which is most likely?",
+          "hint": "New mutations are passed on with each generation.",
+          "options": [
+            {
+              "text": "Differences build up faster per year in mice.",
+              "correct": true
+            },
+            {
+              "text": "Differences build up faster per year in elephants.",
+              "correct": false
+            },
+            {
+              "text": "Differences build up at the same rate per year in both.",
+              "correct": false
+            }
+          ],
+          "explain": "Shorter generations mean more generations, and so more inherited mutations, per year.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Differences build up faster per year in mice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "building",
+      "heading": "Building a cladogram from sequences",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[cladogram|cladogram]] can be built from the base sequence of a gene, or the amino acid sequence of a protein, that all the species have. Line the sequences up and count the differences for each pair."
+        },
+        {
+          "type": "text",
+          "text": "Join the pair with the fewest differences first: they probably share the most recent common ancestor. Then add the next closest, and so on."
+        },
+        {
+          "type": "text",
+          "text": "Below are the same 12 bases of a gene in four species, P to S (invented data), and the differences for each pair."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{array}{ll} \\text{P} & \\texttt{ATGAAATGTATT} \\\\ \\text{Q} & \\texttt{ATAAAATGTATC} \\\\ \\text{R} & \\texttt{GTGCAAGGTATC} \\\\ \\text{S} & \\texttt{ACGCTAGGCAGC} \\end{array} \\qquad \\begin{array}{c|ccc} & \\text{Q} & \\text{R} & \\text{S} \\\\ \\hline \\text{P} & 2 & 4 & 7 \\\\ \\text{Q} & & 4 & 7 \\\\ \\text{R} & & & 5 \\end{array}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "P and Q differ at only 2 bases, so they join first. R differs from both at 4, so it joins next. S, at 5 to 7, branches off nearest the root."
+        },
+        {
+          "type": "figure",
+          "id": "1-11-sequence-cladogram",
+          "alt": "Cladogram built from the sample sequences of species P, Q, R and S. The root is on the left. At the first node, species S branches off on its own. At the second node, species R branches off. At the third node, nearest the tips, species P and Q split. Notes beside the nodes read: P and Q, 2 differences, joined first; R, 4 differences from P and from Q, joined second; S, 5 to 7 differences from the others, joined last.",
+          "caption": "Fewer differences, joined nearer the tips."
+        },
+        {
+          "type": "text",
+          "text": "Base sequences usually show more differences than amino acid sequences, because the genetic code has [[degeneracy|degeneracy]]: several codons code for the same amino acid. So close relatives can have identical proteins but different genes."
+        },
+        {
+          "type": "text",
+          "text": "Usually several cladograms fit the same data. Parsimony analysis selects the one that explains the differences with the fewest sequence changes, as the most probable. The same change arising separately in two lineages is unlikely."
+        },
+        {
+          "type": "text",
+          "text": "Say P and Q have A at one position, and R and S have G. Grouping P with Q needs one change there. Grouping P with R, and Q with S, needs two."
+        },
+        {
+          "type": "text",
+          "text": "Parsimony is a criterion for judgement, not a proof. Methods using other criteria can favour a different tree, so each cladogram is a hypothesis."
+        },
+        {
+          "type": "example",
+          "id": "ex-sea-anemone-proteins",
+          "question": "Part of a protein in four sea anemone species, one letter per amino acid. W: $\\texttt{MKVLAGHTEF}$, X: $\\texttt{MKILAGHSEF}$, Y: $\\texttt{MRILSGHSEY}$, Z: $\\texttt{MKILAGHSEY}$. Deduce which two species are most closely related, giving a reason. [2]",
+          "steps": [
+            "Differences per pair: W–X 2, W–Y 5, W–Z 3, X–Y 3, X–Z 1, Y–Z 2.",
+            "X and Z have the fewest, differing only at the last position."
+          ],
+          "answer": "X and Z are the most closely related. They differ at only one position, the fewest of any pair, so they diverged most recently and share the most recent common ancestor.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "X and Z; one difference, the fewest; most recent common ancestor",
+            "requires": [
+              "X and Z",
+              [
+                "one position",
+                "one difference"
+              ],
+              "fewest",
+              [
+                "most recent common ancestor",
+                "diverged most recently"
+              ]
+            ],
+            "forbids": [
+              "W and X are the most closely related",
+              "evolved from"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-parsimony-count",
+          "question": "Six bases of a gene: J $\\texttt{ACGTCA}$, K $\\texttt{ACATCA}$, L $\\texttt{GTGTCC}$, M $\\texttt{GTATGC}$. Cladogram 1 groups J with K and L with M; cladogram 2 groups J with L and K with M. Calculate the fewest base changes cladogram 1 needs, and deduce which cladogram parsimony selects.",
+          "steps": [
+            "Position 4 is the same in all: 0 changes. Position 5 differs only in M: 1 change on either cladogram.",
+            "Positions 1, 2 and 6 split J, K from L, M: 1 change each on cladogram 1, 2 each on cladogram 2.",
+            "Position 3 splits J, L from K, M: 2 changes on cladogram 1, 1 on cladogram 2.",
+            "Totals: cladogram 1, $1+1+2+0+1+1 = 6$; cladogram 2, $2+2+1+0+1+2 = 8$. Parsimony selects cladogram 1."
+          ],
+          "answer": "$\\text{changes for cladogram 1} = 6$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "1+1+2+0+1+1"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-base-vs-amino-acid",
+          "prompt": "Two close relatives have identical amino acid sequences for a protein, but their genes for it differ at three bases. Why?",
+          "hint": "How many codons can code for one amino acid?",
+          "options": [
+            {
+              "text": "Some base changes do not change the amino acid.",
+              "correct": true
+            },
+            {
+              "text": "The genetic code differs between the species.",
+              "correct": false
+            },
+            {
+              "text": "Amino acid sequences change faster than base sequences.",
+              "correct": false
+            }
+          ],
+          "explain": "The code is degenerate: several codons code for one amino acid. It is shared by almost all species.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Some base changes do not change the amino acid."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-parsimony-meaning",
+          "prompt": "Which statement about the cladogram chosen by parsimony analysis is correct?",
+          "hint": "Is the chosen tree proven, or the best-supported hypothesis?",
+          "options": [
+            {
+              "text": "It needs the fewest changes, so it is the most probable.",
+              "correct": true
+            },
+            {
+              "text": "It needs the fewest changes, so it is proven correct.",
+              "correct": false
+            },
+            {
+              "text": "It needs the most changes, so it shows the most evolution.",
+              "correct": false
+            }
+          ],
+          "explain": "Fewest changes is a criterion for the most probable tree; new data can overturn it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It needs the fewest changes, so it is the most probable."
+          }
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "heading": "Reading a cladogram",
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "1-11-vertebrate-cladogram",
+          "alt": "Cladogram of six vertebrates, root on the left and tips on the right. Read from the root: the perch branches off at node 1, the salamander at node 2, the rabbit at node 3 and the lizard at node 4. Node 5, nearest the tips, splits the crocodile from the pigeon. A leader line labels the root as the common ancestor of all six. Another labels node 3 as a node, a hypothetical common ancestor. A third labels the branch to the perch as a terminal branch. A shaded box around node 4 and everything beyond it, the lizard, the crocodile and the pigeon, is labelled a clade: one node and all of its descendants.",
+          "caption": "Nodes are numbered from the root."
+        },
+        {
+          "type": "text",
+          "text": "The root is the base: the common ancestor of every organism shown. A node is a branching point. It represents a hypothetical common ancestor, inferred rather than found."
+        },
+        {
+          "type": "text",
+          "text": "A terminal branch ends in one [[taxon|taxon]] at a tip. A [[clade|clade]] is a node plus everything that branches from it: cut one branch, and all that falls off is a clade."
+        },
+        {
+          "type": "text",
+          "text": "To compare relationships, trace two tips back to the node where they meet. The nearer that node is to the tips, the more closely related they are."
+        },
+        {
+          "type": "text",
+          "text": "Ignore the order of tips: branches can swivel at a node without changing the tree. No tip is an ancestor of another. Unless a scale is given, only the branching order carries meaning."
+        },
+        {
+          "type": "example",
+          "id": "ex-crocodile-relatives",
+          "question": "Using the cladogram of six vertebrates, deduce whether the crocodile is more closely related to the lizard or to the pigeon, giving a reason. [2]",
+          "steps": [
+            "Crocodile and pigeon meet at node 5; crocodile and lizard only at node 4, nearer the root.",
+            "Body shape misleads here: crocodiles look more like lizards."
+          ],
+          "answer": "The crocodile is more closely related to the pigeon. The crocodile and the pigeon share a more recent common ancestor, node 5, than the crocodile and the lizard, whose most recent common ancestor is node 4.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "pigeon; crocodile and pigeon share a more recent common ancestor (node 5) than crocodile and lizard (node 4)",
+            "requires": [
+              "more closely related to the pigeon",
+              "more recent common ancestor",
+              "node 5"
+            ],
+            "forbids": [
+              "more closely related to the lizard",
+              "evolved from"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cladogram-deduce",
+          "prompt": "Which statement can be deduced from the cladogram of six vertebrates?",
+          "hint": "For each pair, find the node where they meet.",
+          "options": [
+            {
+              "text": "The rabbit and the lizard share a more recent common ancestor than the rabbit and the salamander.",
+              "correct": true
+            },
+            {
+              "text": "The lizard is more closely related to the rabbit than to the crocodile.",
+              "correct": false
+            },
+            {
+              "text": "The pigeon evolved from the crocodile.",
+              "correct": false
+            },
+            {
+              "text": "The perch is the ancestor of the other five groups.",
+              "correct": false
+            }
+          ],
+          "explain": "Rabbit and lizard meet at node 3; rabbit and salamander only at node 2. Tips are never ancestors of other tips.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The rabbit and the lizard share a more recent common ancestor than the rabbit and the salamander."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-count-clades",
+          "prompt": "In the same cladogram, how many clades starting at a node contain both the salamander and the lizard?",
+          "hint": "Which nodes have both among their descendants?",
+          "options": [
+            {
+              "text": "two",
+              "correct": true
+            },
+            {
+              "text": "one",
+              "correct": false
+            },
+            {
+              "text": "three",
+              "correct": false
+            },
+            {
+              "text": "five",
+              "correct": false
+            }
+          ],
+          "explain": "Only nodes 1 and 2 have both as descendants. Node 3 and later nodes leave out the salamander.",
+          "verify": {
+            "kind": "choice",
+            "truth": "two"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reclassification",
+      "heading": "Testing classifications with cladistics",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Traditional classification grouped organisms mainly by structure. Cladistics tests each group: build a cladogram from sequences and see whether the group's members form a clade. If they don't, the classification is revised."
+        },
+        {
+          "type": "text",
+          "text": "Structure can mislead. [[convergent-evolution|Convergent evolution]] gives unrelated groups similar features, [[analogous-structure|analogous structures]] ({{lesson:1.12}}), so a group built on them can mix unrelated organisms."
+        },
+        {
+          "type": "text",
+          "text": "Case study: the figwort family, Scrophulariaceae, was once one of the largest families of flowering plants, grouped mainly by flower structure. From the 1990s, chloroplast DNA sequences showed it was not a clade."
+        },
+        {
+          "type": "text",
+          "text": "Many genera moved out: foxgloves (Digitalis) and snapdragons (Antirrhinum) to the plantain family, Plantaginaceae, and partly parasitic eyebrights (Euphrasia) to the broomrape family, Orobanchaceae. The family shrank to less than half its former size."
+        },
+        {
+          "type": "text",
+          "text": "You don't need these details. The point: the shared flower features came from convergent evolution, not common ancestry, so the classification was false. Like any knowledge claim, a classification can be falsified by new evidence."
+        },
+        {
+          "type": "example",
+          "id": "ex-reptilia-not-clade",
+          "question": "Lizards and crocodiles were traditionally classed as reptiles (Reptilia), and birds as a separate class (Aves). Using the cladogram of six vertebrates, explain why Reptilia without birds is not a clade. [3]",
+          "steps": [
+            "A clade must include all descendants of its ancestor.",
+            "Lizard and crocodile meet at node 4, and the pigeon also descends from node 4."
+          ],
+          "answer": "A clade contains a common ancestor and all of its descendants. The most recent common ancestor of the lizard and the crocodile is node 4. The pigeon, a bird, is also descended from node 4. So a group of lizards and crocodiles that leaves out birds misses some descendants of that ancestor, and is not a clade.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "clade = ancestor + all descendants; lizard and crocodile share node 4; pigeon also descends from node 4; excluding birds leaves out descendants, so not a clade",
+            "requires": [
+              "all of its descendants",
+              "node 4",
+              "also descended from node 4",
+              "not a clade"
+            ],
+            "forbids": [
+              "birds evolved from crocodiles",
+              "evolved from the crocodile"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-misleading-similarity",
+          "prompt": "Which similarity can lead a traditional classification to group unrelated organisms?",
+          "hint": "Which similarities do not come from a shared ancestor?",
+          "options": [
+            {
+              "text": "similar structures that arose by convergent evolution",
+              "correct": true
+            },
+            {
+              "text": "homologous structures inherited from a common ancestor",
+              "correct": false
+            },
+            {
+              "text": "similar base sequences in the same gene",
+              "correct": false
+            }
+          ],
+          "explain": "Convergent evolution gives unrelated groups analogous structures. Homologous structures and similar sequences reflect common ancestry.",
+          "verify": {
+            "kind": "choice",
+            "truth": "similar structures that arose by convergent evolution"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-figwort-nos",
+          "prompt": "DNA evidence showed the figwort family was not a clade, and many genera were moved. What does this show about scientific knowledge?",
+          "hint": "Was the old classification proved, or a claim that could be tested?",
+          "options": [
+            {
+              "text": "Classifications are knowledge claims that new evidence can falsify.",
+              "correct": true
+            },
+            {
+              "text": "Once a classification is published, it cannot change.",
+              "correct": false
+            },
+            {
+              "text": "Structure is of no use in classifying organisms.",
+              "correct": false
+            }
+          ],
+          "explain": "The old grouping was a reasonable claim from the evidence of its time; sequence data tested it and showed it was false.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Classifications are knowledge claims that new evidence can falsify."
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Sequence differences build up gradually after two lineages split, so more differences suggests an earlier divergence: the molecular clock. It gives only estimates, because the rate varies with generation time, population size, intensity of selection and the gene used.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Cladograms are built from a gene's base sequence or a protein's amino acid sequence: the pair with the fewest differences joins first. Base sequences usually show more differences, as the code is degenerate.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Parsimony analysis selects the cladogram needing the fewest sequence changes: the most probable hypothesis, not a proven one.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Root: the common ancestor of all organisms shown. Node: a hypothetical common ancestor where a lineage splits. Terminal branch: ends in one taxon. Clade: a node and all its descendants.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Cladistics can falsify classifications based on structure: groups that looked alike through convergent evolution, such as the old figwort family, were split up.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Judging relatedness by which tips sit side by side. Trace both back to the node where they meet; the more recent the node, the closer the relationship.",
+    "Saying one tip evolved from another, such as birds from crocodiles. Ancestors sit only at nodes.",
+    "Giving \"they share a common ancestor\" as the reason two species are closely related. All species do; say they share a more recent common ancestor.",
+    "Saying base sequences differ more than amino acid sequences because the code is universal. The reason is that the code is degenerate."
+  ],
+  "examTips": [
+    "\"Deduce\" from a cladogram: name the pair, then give the reason, a more recent common ancestor (a node nearer the tips). \"Same clade\" alone is too vague.",
+    "\"Outline\" root and node: the root is the common ancestor of all organisms shown; a node is a hypothetical common ancestor where a lineage splits.",
+    "When a data question (Paper 1B, Paper 2 Section A) gives sequences, write each pair's number of differences before deducing. Either the common or the scientific name of an organism earns the mark."
+  ],
+  "readingMinutes": 22
+}

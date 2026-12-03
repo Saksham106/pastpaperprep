@@ -1,0 +1,804 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "1.7",
+  "slug": "viruses",
+  "title": "Viruses",
+  "level": "AHL",
+  "topic": 1,
+  "summary": "A [[virus|virus]] is a tiny particle of DNA or RNA inside a protein coat, with no metabolism of its own, so it multiplies only inside a host cell. Bacteriophage lambda either bursts its host at once (the [[lytic-cycle|lytic cycle]]) or hides in the host chromosome (the [[lysogenic-cycle|lysogenic cycle]]). Viruses probably arose several times, and some, such as influenza and HIV, evolve fast enough to outpace vaccines and drugs.",
+  "goals": [
+    {
+      "text": "List the features every virus shares, and say why viruses are not counted as living organisms.",
+      "bullets": [
+        "A2.3.1"
+      ]
+    },
+    {
+      "text": "Describe how viruses differ in structure, using bacteriophage lambda, coronaviruses and HIV.",
+      "bullets": [
+        "A2.3.2"
+      ]
+    },
+    {
+      "text": "Outline the phases of the lytic cycle of lambda, and what the host cell supplies.",
+      "bullets": [
+        "A2.3.3"
+      ]
+    },
+    {
+      "text": "Explain the lysogenic cycle of lambda and distinguish it from the lytic cycle.",
+      "bullets": [
+        "A2.3.4"
+      ]
+    },
+    {
+      "text": "Discuss the evidence that viruses arose several times from other organisms.",
+      "bullets": [
+        "A2.3.5"
+      ]
+    },
+    {
+      "text": "Explain why influenza and HIV evolve rapidly, and what this means for treating them.",
+      "bullets": [
+        "A2.3.6"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "1.6"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "are viruses alive",
+    "lytic vs lysogenic cycle",
+    "bacteriophage lambda",
+    "origin of viruses",
+    "why the flu vaccine changes every year",
+    "HIV drug resistance"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-prokaryote-parts",
+      "prompt": "Which structures does every [[prokaryote|prokaryote]] cell contain?",
+      "hint": "Think of what a bacterium needs to make its own proteins.",
+      "options": [
+        {
+          "text": "a plasma membrane, cytoplasm, ribosomes and DNA",
+          "correct": true
+        },
+        {
+          "text": "a nucleus, ribosomes and mitochondria",
+          "correct": false
+        },
+        {
+          "text": "a nucleus, cytoplasm and DNA but no ribosomes",
+          "correct": false
+        }
+      ],
+      "explain": "Prokaryotes have no nucleus or mitochondria, but every cell has a plasma membrane, cytoplasm, 70S ribosomes and DNA. Revise it in {{lesson:1.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a plasma membrane, cytoplasm, ribosomes and DNA"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-shared-code",
+      "prompt": "In bacteria, the mRNA codon GCU codes for alanine. What does GCU code for in a human cell?",
+      "hint": "Is the [[genetic-code|genetic code]] different in different organisms?",
+      "options": [
+        {
+          "text": "alanine, because almost all organisms share the same code",
+          "correct": true
+        },
+        {
+          "text": "a different amino acid, because humans have their own code",
+          "correct": false
+        },
+        {
+          "text": "it depends on which tissue the cell comes from",
+          "correct": false
+        }
+      ],
+      "explain": "The genetic code is almost universal: the same codon gives the same amino acid in bacteria, plants and animals. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "alanine, because almost all organisms share the same code"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "structure",
+      "heading": "What viruses share, and how they differ",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A virus is not a cell. It is genetic material inside a protein coat, and it can be copied only inside a living host cell. Every virus has five features:"
+        },
+        {
+          "type": "text",
+          "text": "1. Small, fixed size: most are 20–300 nm across, far smaller than a bacterium. A virus particle is assembled at its final size and never grows."
+        },
+        {
+          "type": "text",
+          "text": "2. Nucleic acid, DNA or RNA, as its genetic material, usually with only a few genes."
+        },
+        {
+          "type": "text",
+          "text": "3. A capsid: a protein coat that encloses the nucleic acid."
+        },
+        {
+          "type": "text",
+          "text": "4. No cytoplasm, so it cannot make proteins or release energy by itself."
+        },
+        {
+          "type": "text",
+          "text": "5. Few or no enzymes of its own. HIV, for example, carries reverse transcriptase."
+        },
+        {
+          "type": "text",
+          "text": "With no metabolism of its own, a virus is an obligate parasite. That is why most biologists do not class viruses as living organisms."
+        },
+        {
+          "type": "text",
+          "text": "Beyond those features, viruses vary a lot. The genetic material may be DNA or RNA, single- or double-stranded. Capsids may be many-sided, rod-shaped or a head with a tail."
+        },
+        {
+          "type": "text",
+          "text": "Some viruses are enveloped: as new particles bud out through a host cell membrane, they take a layer of it with them. Others have no envelope."
+        },
+        {
+          "type": "figure",
+          "id": "1-7-virus-structures",
+          "alt": "Three viruses side by side, not to scale. Bacteriophage lambda has a six-sided protein capsid head holding double-stranded DNA, a long thin tail and a tail fibre at its tip, and no envelope. A coronavirus is round: single-stranded RNA coiled with capsid protein lies inside an envelope of host membrane, with spike proteins sticking out all round. HIV is round: an envelope of host membrane, with surface proteins sticking out, surrounds a cone-shaped capsid holding two strands of single-stranded RNA and the enzyme reverse transcriptase.",
+          "caption": "Lambda has DNA and no envelope; coronaviruses and HIV have RNA inside an envelope."
+        },
+        {
+          "type": "text",
+          "text": "Bacteriophage lambda (a phage is a virus that infects bacteria) infects Escherichia coli (E. coli). It has double-stranded DNA in a many-sided head, a tail, and no envelope."
+        },
+        {
+          "type": "text",
+          "text": "Coronaviruses, such as the cause of COVID-19, have single-stranded RNA inside an envelope studded with spike proteins."
+        },
+        {
+          "type": "text",
+          "text": "HIV (human immunodeficiency virus) has two single-stranded RNA molecules and reverse transcriptase in a cone-shaped capsid, inside an envelope. Reverse transcriptase copies the RNA into DNA."
+        },
+        {
+          "type": "example",
+          "id": "ex-virus-diversity",
+          "question": "Using named examples, outline how viruses differ in structure. [4]",
+          "steps": [
+            "Four marks: make four separate contrasts, each backed by a named virus.",
+            "Cover the genetic material, the envelope, the capsid shape and enzymes."
+          ],
+          "answer": "Viruses differ in their genetic material: bacteriophage lambda has double-stranded DNA, while coronaviruses and HIV have single-stranded RNA. Coronaviruses and HIV are enveloped in membrane from the host cell, but lambda is not enveloped. Capsid shapes vary: lambda has a many-sided head with a tail, while HIV has a cone-shaped capsid. Some viruses carry enzymes, such as reverse transcriptase in HIV, while others carry none.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "lambda dsDNA vs coronavirus/HIV ssRNA; enveloped vs not enveloped; capsid shapes differ; some carry enzymes such as reverse transcriptase",
+            "requires": [
+              [
+                "double-stranded DNA"
+              ],
+              [
+                "single-stranded RNA"
+              ],
+              [
+                "enveloped"
+              ],
+              [
+                "not enveloped"
+              ],
+              [
+                "capsid"
+              ],
+              [
+                "reverse transcriptase"
+              ]
+            ],
+            "forbids": [
+              "viruses are cells",
+              "have cytoplasm",
+              "have ribosomes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-must-have-capsid",
+          "prompt": "A newly discovered virus is found to contain DNA. Which other feature must it have?",
+          "hint": "Which of these is in every virus, whatever its genetic material?",
+          "options": [
+            {
+              "text": "a protein capsid",
+              "correct": true
+            },
+            {
+              "text": "an envelope of host membrane",
+              "correct": false
+            },
+            {
+              "text": "ribosomes to make its proteins",
+              "correct": false
+            },
+            {
+              "text": "double-stranded nucleic acid",
+              "correct": false
+            }
+          ],
+          "explain": "Every virus has a capsid. Envelopes and double strands are found in only some viruses, and no virus has ribosomes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a protein capsid"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-not-living",
+          "prompt": "A student argues that viruses must be alive because they reproduce and evolve. What is the best reply?",
+          "hint": "What can a cell do on its own that a virus can't?",
+          "options": [
+            {
+              "text": "they have no metabolism of their own and are copied only inside host cells",
+              "correct": true
+            },
+            {
+              "text": "they are not made of cells, so they cannot carry genes",
+              "correct": false
+            },
+            {
+              "text": "they are smaller than any bacterium, and living things must be larger",
+              "correct": false
+            }
+          ],
+          "explain": "Viruses do have genes and do evolve, and size is not the test. They have no metabolism and depend completely on a host cell to be copied.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they have no metabolism of their own and are copied only inside host cells"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cycles",
+      "heading": "Lambda's lytic and lysogenic cycles",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Lambda brings little more than its DNA. To make new particles, it uses the host cell's ATP, nucleotides, amino acids, ribosomes and enzymes."
+        },
+        {
+          "type": "text",
+          "text": "In E. coli, lambda can follow either of two cycles. In the [[lytic-cycle|lytic cycle]], new phages are made at once:"
+        },
+        {
+          "type": "text",
+          "text": "1. Attachment. Lambda's tail fibre binds a receptor protein (maltoporin) on the outer membrane of E. coli."
+        },
+        {
+          "type": "text",
+          "text": "2. Injection. Lambda DNA passes down the tail into the cell; the empty capsid stays outside."
+        },
+        {
+          "type": "text",
+          "text": "3. Synthesis. Host resources are used to copy lambda DNA many times and make lambda proteins."
+        },
+        {
+          "type": "text",
+          "text": "4. Assembly. Heads are filled with lambda DNA and tails attached."
+        },
+        {
+          "type": "text",
+          "text": "5. Lysis. Lambda enzymes break down the cell wall. The cell bursts, releasing about 100 new phages."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-lytic",
+          "question": "Outline the lytic cycle of bacteriophage lambda. [4]",
+          "steps": [
+            "Four marks for the phases in order: attachment, injection, synthesis and assembly, lysis.",
+            "Say what happens at each phase. \"Attachment\" alone rarely scores; \"attaches to a receptor\" does."
+          ],
+          "answer": "Lambda attaches by its tail fibre to a receptor protein on the surface of an E. coli cell. It injects its DNA into the cell, leaving the capsid outside. The host cell's ribosomes, enzymes, nucleotides and ATP are used to replicate the lambda DNA and make capsid proteins, and new phages are assembled. Lambda enzymes break down the cell wall, so the cell lyses and the new phages are released.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "attaches to receptor; injects DNA; host machinery replicates DNA and makes proteins; assembly; cell lyses and releases phages",
+            "requires": [
+              [
+                "attaches"
+              ],
+              [
+                "receptor"
+              ],
+              [
+                "injects"
+              ],
+              [
+                "replicate"
+              ],
+              [
+                "assembled"
+              ],
+              [
+                "lyses",
+                "bursts"
+              ],
+              [
+                "released"
+              ]
+            ],
+            "forbids": [
+              "integrated",
+              "capsid enters",
+              "whole virus enters"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "In the [[lysogenic-cycle|lysogenic cycle]], lambda waits in the host instead:"
+        },
+        {
+          "type": "text",
+          "text": "1. After attachment and injection, the lambda DNA is integrated into the host chromosome by a lambda enzyme. It is now called a prophage."
+        },
+        {
+          "type": "text",
+          "text": "2. A repressor protein coded by the prophage keeps the lytic genes switched off, so the cell is not harmed."
+        },
+        {
+          "type": "text",
+          "text": "3. Each time the bacterium divides by binary fission, the prophage is replicated with the chromosome, so every daughter cell carries it."
+        },
+        {
+          "type": "text",
+          "text": "4. A trigger, such as DNA damage by UV light, causes the prophage to be cut out. The lytic cycle follows."
+        },
+        {
+          "type": "figure",
+          "id": "1-7-lambda-cycles",
+          "alt": "Flow chart of the two cycles of bacteriophage lambda in E. coli. Both start with attachment, where the tail fibre binds a receptor protein on the cell, then injection, where lambda DNA enters and the empty capsid stays outside. The chart then splits. Lytic cycle, on the left: lambda DNA is copied and host ribosomes make capsid and tail proteins; new phages are assembled; lambda enzymes break the cell wall and the cell bursts, releasing about 100 phages. Lysogenic cycle, on the right: lambda DNA is integrated into the host chromosome as a prophage; the cell divides by binary fission and the prophage is copied each time; a trigger such as DNA damage cuts the prophage out, and an arrow leads to the synthesis step of the lytic cycle.",
+          "caption": "After injection, lambda either bursts the cell straight away or waits in its chromosome as a prophage."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-lysogenic",
+          "question": "Explain how bacteriophage lambda can multiply without killing its host cell. [3]",
+          "steps": [
+            "\"Without killing\" points to the lysogenic cycle.",
+            "Three marks: integration, the lytic genes kept off, and copying at each cell division."
+          ],
+          "answer": "In the lysogenic cycle, lambda DNA is integrated into the chromosome of the host bacterium, where it is called a prophage. The genes for the lytic cycle are kept switched off, so no new phages are made and the cell is not lysed. When the bacterium divides by binary fission, the prophage is replicated with the host DNA, so all the daughter cells contain lambda DNA.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "lambda DNA integrated into host chromosome as prophage; lytic genes off so cell not lysed; replicated with host DNA at binary fission so daughter cells carry it",
+            "requires": [
+              [
+                "integrated"
+              ],
+              [
+                "prophage"
+              ],
+              [
+                "not lysed",
+                "no new phages"
+              ],
+              [
+                "binary fission"
+              ],
+              [
+                "replicated"
+              ],
+              [
+                "daughter cells"
+              ]
+            ],
+            "forbids": [
+              "mitosis",
+              "the cell bursts"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lysogenic-only",
+          "prompt": "Which statement is true of the lysogenic cycle of lambda but not of its lytic cycle?",
+          "hint": "Which cycle leaves the host alive?",
+          "options": [
+            {
+              "text": "the host cell keeps dividing while carrying lambda DNA",
+              "correct": true
+            },
+            {
+              "text": "lambda DNA is injected into the host cell",
+              "correct": false
+            },
+            {
+              "text": "host ribosomes make proteins from lambda genes",
+              "correct": false
+            },
+            {
+              "text": "the cell bursts to release new phages",
+              "correct": false
+            }
+          ],
+          "explain": "Injection and the use of host ribosomes happen in both cycles; bursting is lytic only. Only a lysogenic cell divides with lambda DNA in its chromosome.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the host cell keeps dividing while carrying lambda DNA"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-host-supplies",
+          "prompt": "During the lytic cycle, which of these does the host cell supply?",
+          "hint": "The phage brings genes. What does it need to turn genes into proteins?",
+          "options": [
+            {
+              "text": "ribosomes and amino acids to make capsid proteins",
+              "correct": true
+            },
+            {
+              "text": "the genes that code for the capsid proteins",
+              "correct": false
+            },
+            {
+              "text": "the tail fibre that binds the receptor",
+              "correct": false
+            }
+          ],
+          "explain": "The capsid genes and the tail fibre belong to the phage. The host supplies the ribosomes, amino acids, nucleotides, enzymes and ATP.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ribosomes and amino acids to make capsid proteins"
+          }
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "heading": "Where viruses came from",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Nobody saw viruses arise, so their origins are inferred from three observations."
+        },
+        {
+          "type": "text",
+          "text": "1. Viruses are obligate parasites. They multiply only inside cells, so they probably evolved after cells."
+        },
+        {
+          "type": "text",
+          "text": "2. Viral genes are translated by host ribosomes using the same [[genetic-code|genetic code]] as cells. This suggests viruses came from cellular organisms."
+        },
+        {
+          "type": "text",
+          "text": "3. Viruses are very diverse in their genetic material and structure. This suggests several separate origins, not one ancestral virus."
+        },
+        {
+          "type": "text",
+          "text": "Why, then, do all viruses share a capsid, a small size and few or no enzymes? Obligate parasitism favours the same features in every group, because anything the host supplies can be lost. Similar features evolving separately in unrelated groups is [[convergent-evolution|convergent evolution]]."
+        },
+        {
+          "type": "text",
+          "text": "One group may come from a parasitic cell that lost almost everything; another from a piece of a cell's genetic material that escaped and gained a capsid. The evidence supports these hypotheses but doesn't prove them."
+        },
+        {
+          "type": "example",
+          "id": "ex-several-origins",
+          "question": "Suggest why biologists think viruses evolved from other organisms on several separate occasions. [4]",
+          "steps": [
+            "Two ideas to support: \"from other organisms\" and \"several times\". Give evidence for each.",
+            "Then account for the features all viruses share."
+          ],
+          "answer": "Viruses are obligate parasites that can only multiply inside cells, so they probably evolved after cells existed. They use the same genetic code as living organisms, which suggests they evolved from them. Viruses are very diverse, with DNA or RNA that may be single- or double-stranded, which suggests several separate origins. Their shared features, such as a protein capsid and few or no enzymes, could be the result of convergent evolution in a parasitic way of life.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "obligate parasites so evolved after cells; shared genetic code suggests derived from organisms; diversity suggests several origins; shared features by convergent evolution",
+            "requires": [
+              [
+                "obligate parasites",
+                "obligate parasite"
+              ],
+              [
+                "after cells"
+              ],
+              [
+                "genetic code"
+              ],
+              [
+                "diverse"
+              ],
+              [
+                "several separate origins",
+                "several origins"
+              ],
+              [
+                "convergent evolution"
+              ]
+            ],
+            "forbids": [
+              "evolved before cells",
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-capsid-convergent",
+          "prompt": "Every virus has a protein capsid. Why doesn't this show that all viruses share one common ancestor?",
+          "hint": "Can the same feature evolve more than once?",
+          "options": [
+            {
+              "text": "capsids could have evolved separately in each group, by convergent evolution",
+              "correct": true
+            },
+            {
+              "text": "the capsid is made of host proteins, so it is not inherited",
+              "correct": false
+            },
+            {
+              "text": "capsids are made of DNA, which changes too fast to compare",
+              "correct": false
+            }
+          ],
+          "explain": "Capsid proteins are coded by viral genes, but the same obligate parasitic way of life could have favoured a capsid in unrelated groups.",
+          "verify": {
+            "kind": "choice",
+            "truth": "capsids could have evolved separately in each group, by convergent evolution"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rapid-evolution",
+      "heading": "Why some viruses evolve fast",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Viruses evolve by [[natural-selection|natural selection]]. Some, especially RNA viruses, evolve very fast because of:"
+        },
+        {
+          "type": "text",
+          "text": "1. Huge numbers: one host may carry billions of particles."
+        },
+        {
+          "type": "text",
+          "text": "2. Short generations: one cycle can take hours."
+        },
+        {
+          "type": "text",
+          "text": "3. Frequent [[mutation|mutations]]: many RNA viruses, including influenza and HIV, copy their genomes with enzymes that don't proofread."
+        },
+        {
+          "type": "text",
+          "text": "4. Recombination: two strains in one cell can swap genetic material."
+        },
+        {
+          "type": "text",
+          "text": "5. Strong selection: antibodies, vaccines and drugs remove most particles, so any variant that escapes them multiplies."
+        },
+        {
+          "type": "text",
+          "text": "Influenza A viruses have their RNA in eight pieces, inside an envelope carrying two main surface proteins, haemagglutinin (H) and neuraminidase (N). These are the main [[antigen|antigens]] that [[antibody|antibodies]] recognize."
+        },
+        {
+          "type": "text",
+          "text": "Mutations change H and N a little every year (antigenic drift), so earlier antibodies bind less well. The flu [[vaccine|vaccine]] is updated each year to match the strains expected."
+        },
+        {
+          "type": "text",
+          "text": "If two strains infect one cell, their RNA pieces can be swapped (antigenic shift). A strain with an H or N type almost nobody is immune to can start a pandemic."
+        },
+        {
+          "type": "text",
+          "text": "HIV's reverse transcriptase makes many errors, and a patient makes billions of particles a day. Some variants are likely to resist any single antiviral drug."
+        },
+        {
+          "type": "text",
+          "text": "So patients take several antiretroviral drugs at once: a variant would need resistance to all of them, which is very unlikely. HIV's surface proteins also vary a lot, which is one reason there is still no effective vaccine against it."
+        },
+        {
+          "type": "text",
+          "text": "[[antibiotic|Antibiotics]] are useless against any virus: they target processes in bacteria, such as cell wall synthesis, that viruses don't have."
+        },
+        {
+          "type": "example",
+          "id": "ex-hiv-several-drugs",
+          "question": "Explain why HIV evolves rapidly, and why patients are given several drugs at once. [4]",
+          "steps": [
+            "Two parts: reasons for the rapid evolution, then the link to treatment.",
+            "Put natural selection in: resistant variants are already present and survive; the drug does not create them."
+          ],
+          "answer": "Reverse transcriptase does not proofread, so HIV has a high mutation rate. Huge numbers of new particles are made each day with a short generation time, so many variants arise within one patient. A variant that is resistant to an antiviral drug survives and multiplies by natural selection, while other variants are stopped from replicating. Using several drugs together means a variant would need to be resistant to all of them at once, which is very unlikely.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "no proofreading so high mutation rate; huge numbers and short generations give many variants; resistant variant selected; combination needs resistance to all drugs at once",
+            "requires": [
+              [
+                "proofread"
+              ],
+              [
+                "mutation rate"
+              ],
+              [
+                "huge numbers",
+                "generation time"
+              ],
+              [
+                "natural selection"
+              ],
+              [
+                "resistant"
+              ],
+              [
+                "all of them"
+              ]
+            ],
+            "forbids": [
+              "antibiotic",
+              "develops resistance",
+              "in order to resist"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-flu-reinfection",
+          "question": "Explain why someone who had influenza two years ago can catch it again, and why the vaccine is changed most years. [3]",
+          "steps": [
+            "Link the mutation to the antigens, then to immunity, then to the vaccine: one mark each."
+          ],
+          "answer": "Mutations in the genes for the surface proteins haemagglutinin and neuraminidase change the shape of these antigens. Antibodies and memory cells from the earlier infection no longer recognize the changed antigens, so the person is not immune to the new strain. The vaccine is updated to contain the antigens of the strains now spreading.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "mutations change surface protein antigens H and N; antibodies and memory cells no longer recognize them; vaccine updated to current strains",
+            "requires": [
+              [
+                "mutations",
+                "mutation"
+              ],
+              [
+                "haemagglutinin",
+                "neuraminidase",
+                "surface proteins"
+              ],
+              [
+                "antigens"
+              ],
+              [
+                "no longer recognize"
+              ],
+              [
+                "updated"
+              ]
+            ],
+            "forbids": [
+              "antibiotic",
+              "virus becomes immune"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rna-errors",
+          "prompt": "Why do many RNA viruses, such as influenza, gain mutations faster than cellular organisms do?",
+          "hint": "What happens to copying errors when a cell copies its DNA?",
+          "options": [
+            {
+              "text": "their copying enzymes don't proofread the new genomes",
+              "correct": true
+            },
+            {
+              "text": "they mutate on purpose when antibodies attack them",
+              "correct": false
+            },
+            {
+              "text": "their capsid lets more radiation reach the genome",
+              "correct": false
+            }
+          ],
+          "explain": "Cells proofread new DNA and correct most errors. Many RNA viruses' enzymes don't, so errors stay. Mutations are random, never on purpose.",
+          "verify": {
+            "kind": "choice",
+            "truth": "their copying enzymes don't proofread the new genomes"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-flu-shift",
+          "prompt": "Two influenza strains infect one cell and swap RNA pieces, giving a strain with a new type of H protein. Why can this cause a pandemic?",
+          "hint": "What do antibodies recognize on the virus?",
+          "options": [
+            {
+              "text": "few people have antibodies that recognize the new H antigen",
+              "correct": true
+            },
+            {
+              "text": "antibiotics stop working against the new strain",
+              "correct": false
+            },
+            {
+              "text": "the new strain has no capsid, so it spreads faster",
+              "correct": false
+            }
+          ],
+          "explain": "A new H antigen is one almost nobody's immune system has met, so it spreads widely. Antibiotics never worked against flu.",
+          "verify": {
+            "kind": "choice",
+            "truth": "few people have antibodies that recognize the new H antigen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Every virus: small, fixed size; DNA or RNA as genetic material; a protein capsid; no cytoplasm; few or no enzymes. It can multiply only inside a host cell (an obligate parasite).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Viruses vary: DNA or RNA, single- or double-stranded; enveloped in host membrane (coronaviruses, HIV) or not (lambda); capsid shapes differ.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Lytic cycle of lambda: attachment to a receptor, injection of DNA, synthesis of lambda DNA and proteins using the host's ATP, nucleotides, amino acids, enzymes and ribosomes, assembly, then lysis to release new phages.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Lysogenic cycle of lambda: lambda DNA is integrated into the host chromosome as a prophage and copied each time the cell divides, until a trigger switches it to the lytic cycle.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Several origins: viruses need cells (so evolved after them), share the genetic code with cells (so came from them), and are very diverse (so arose several times). Their shared features may be convergent evolution.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Influenza and HIV evolve fast: copying without proofreading, huge numbers, short generations, recombination and strong selection. Flu vaccines are updated each year; HIV is treated with several drugs at once.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying all viruses contain DNA. Coronaviruses and HIV have RNA; what every virus has is nucleic acid inside a protein capsid.",
+    "Treating a viral infection with antibiotics. Antibiotics act on processes in bacteria, and viruses have no metabolism or cell wall to target.",
+    "Putting integration into the lytic cycle. Lambda DNA joins the host chromosome only in the lysogenic cycle; the lytic cycle ends in lysis.",
+    "Writing that the host carries out \"replication of the virus\". Name what it supplies: ATP, nucleotides, amino acids, ribosomes and enzymes.",
+    "Saying a virus mutates in order to resist a drug. Mutations are random; resistant variants that already exist survive and multiply by natural selection."
+  ],
+  "examTips": [
+    "\"Distinguish\" the lytic and lysogenic cycles: state the difference for both sides, such as whether lambda DNA is integrated and whether the cell lyses.",
+    "\"Discuss\" the origins of viruses (Paper 2 Section A): give each piece of evidence (obligate parasitism, the shared genetic code, diversity) and say what it suggests, not what it proves.",
+    "\"Explain\" rapid evolution: link each reason to more variation or to selection. If a high mutation rate is ruled out, use numbers, generation time, recombination and selection pressure."
+  ],
+  "readingMinutes": 24
+}

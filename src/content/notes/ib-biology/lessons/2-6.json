@@ -1,0 +1,658 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "2.6",
+  "slug": "osmosis-channels-and-pumps",
+  "title": "Osmosis, channels and pumps",
+  "level": "SL",
+  "topic": 2,
+  "summary": "Water crosses membranes by [[osmosis|osmosis]], often through aquaporins. Ions and large polar molecules need proteins: [[channel-protein|channel proteins]] let specific ions diffuse through when they are open, and pump proteins use ATP to move specific particles against their [[concentration-gradient|concentration gradient]]. These proteins are what make a membrane selective.",
+  "goals": [
+    {
+      "text": "Explain osmosis using the random movement of water, a membrane the solute can't cross and a difference in solute concentration, and say what aquaporins do.",
+      "bullets": [
+        "B2.1.5"
+      ]
+    },
+    {
+      "text": "Explain how the structure of a channel protein lets specific ions diffuse through, and only while the channel is open.",
+      "bullets": [
+        "B2.1.6"
+      ]
+    },
+    {
+      "text": "Explain how pump proteins use energy from ATP to move specific particles against their concentration gradient.",
+      "bullets": [
+        "B2.1.7"
+      ]
+    },
+    {
+      "text": "Compare [[simple-diffusion|simple diffusion]], [[facilitated-diffusion|facilitated diffusion]] and [[active-transport|active transport]], and say which of them are selective.",
+      "bullets": [
+        "B2.1.8"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "2.2",
+    "2.5"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "what is osmosis",
+    "what do aquaporins do",
+    "facilitated diffusion vs active transport",
+    "channel proteins and pump proteins",
+    "selectively permeable membrane"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-simple-diffusion",
+      "prompt": "Which of these crosses a [[phospholipid-bilayer|phospholipid bilayer]] easily by [[simple-diffusion|simple diffusion]]?",
+      "hint": "Small particles with no charge slip between the phospholipids.",
+      "options": [
+        {
+          "text": "oxygen",
+          "correct": true
+        },
+        {
+          "text": "sodium ions",
+          "correct": false
+        },
+        {
+          "text": "glucose",
+          "correct": false
+        }
+      ],
+      "explain": "Oxygen molecules are small and nonpolar, so they pass between the phospholipids. Ions are charged and glucose is large and polar. Revise it in {{lesson:2.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "oxygen"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-hydrophobic-core",
+      "prompt": "Why does the core of a membrane stop ions crossing?",
+      "hint": "What are the fatty acid tails attracted to, and what do they repel?",
+      "options": [
+        {
+          "text": "the hydrocarbon tails form a hydrophobic layer that charged particles can't pass",
+          "correct": true
+        },
+        {
+          "text": "the phosphate heads form a hydrophobic layer that repels ions",
+          "correct": false
+        },
+        {
+          "text": "the tails are covalently bonded together, leaving no gaps",
+          "correct": false
+        }
+      ],
+      "explain": "The tails make a [[hydrophobic|hydrophobic]] core; ions and polar molecules are [[hydrophilic|hydrophilic]], so they hardly cross it. Revise it in {{lesson:2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the hydrocarbon tails form a hydrophobic layer that charged particles can't pass"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "osmosis",
+      "heading": "Osmosis and aquaporins",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a liquid, water molecules move randomly all the time. They keep hitting the membrane, and some pass through it. A membrane that lets water through but not solutes such as sugars and ions is partially permeable."
+        },
+        {
+          "type": "text",
+          "text": "Picture a partially permeable membrane with a dilute sugar solution on one side and a concentrated one on the other."
+        },
+        {
+          "type": "text",
+          "text": "1. Water molecules cross in both directions, by random movement."
+        },
+        {
+          "type": "text",
+          "text": "2. Sugar molecules form hydrogen bonds with water molecules and hold them. The concentrated side has more sugar, so fewer of its water molecules are free to move through the membrane."
+        },
+        {
+          "type": "text",
+          "text": "3. So more water molecules cross from the dilute side than come back: there is a net movement of water towards the higher solute concentration."
+        },
+        {
+          "type": "text",
+          "text": "4. The membrane is impermeable to sugar, so the sugar can't spread out to even up the concentrations. Only water moves."
+        },
+        {
+          "type": "definition",
+          "term": "Osmosis",
+          "statement": "The net movement of water across a partially permeable membrane from a lower solute concentration to a higher solute concentration.",
+          "plain": "Water drifts towards the side with more dissolved solute, because the solute can't cross to meet it."
+        },
+        {
+          "type": "text",
+          "text": "[[osmosis|Osmosis]] is passive: random movement drives it, and no ATP is used."
+        },
+        {
+          "type": "text",
+          "text": "Water molecules are small, so a few slip through the bilayer, but slowly, because they are polar. Aquaporins are [[integral-protein|integral proteins]] with a narrow channel right through the membrane. Water molecules pass along it in single file, so aquaporins make a membrane far more permeable to water. The channel is too narrow for most solutes, and its lining stops ions, so the membrane stays impermeable to them. Cells that move a lot of water, such as root cells and kidney cells, have many aquaporins."
+        },
+        {
+          "type": "figure",
+          "id": "2-6-osmosis",
+          "alt": "A partially permeable membrane runs down the middle, with an aquaporin channel through it. On the left is a dilute solution: many water molecules and a few large solute particles. On the right is a concentrated solution: many more solute particles, each with water molecules held around it, so fewer water molecules are free. Arrows through the aquaporin show water crossing both ways, with a larger arrow from left to right: the net movement of water, towards the higher solute concentration. A solute particle is shown unable to cross the membrane.",
+          "caption": "Water crosses both ways; the net movement is towards the higher solute concentration."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-osmosis",
+          "question": "A partially permeable membrane separates a dilute salt solution (side X) from a concentrated salt solution (side Y). Explain the movement of water across the membrane. [4]",
+          "steps": [
+            "\"Explain\" needs the reasons, not just the direction.",
+            "Give one point each for random movement, the membrane and the solute, the solute concentrations, and the net direction."
+          ],
+          "answer": "Water molecules move randomly and cross the membrane in both directions. The membrane is impermeable to salt, so the salt ions cannot cross to even out the concentrations. Side Y has a higher solute concentration, and the ions hold more water molecules, so fewer water molecules on side Y are free to cross. Therefore there is a net movement of water from X to Y, from the lower to the higher solute concentration, by osmosis, without using ATP.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "random movement both ways; membrane impermeable to solute; fewer free water molecules on concentrated side; net movement from lower to higher solute concentration; passive",
+            "requires": [
+              [
+                "move randomly",
+                "random movement"
+              ],
+              [
+                "impermeable to salt",
+                "cannot cross"
+              ],
+              [
+                "higher solute concentration"
+              ],
+              [
+                "fewer water molecules"
+              ],
+              [
+                "net movement of water from X to Y"
+              ]
+            ],
+            "forbids": [
+              "salt moves",
+              "solute moves by osmosis",
+              "from high to low concentration"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-osmosis-definition",
+          "prompt": "Which statement describes osmosis?",
+          "hint": "What moves, and towards which solute concentration?",
+          "options": [
+            {
+              "text": "net movement of water across a partially permeable membrane towards the higher solute concentration",
+              "correct": true
+            },
+            {
+              "text": "net movement of solute across a partially permeable membrane towards the lower solute concentration",
+              "correct": false
+            },
+            {
+              "text": "movement of water through aquaporins against its concentration gradient using ATP",
+              "correct": false
+            },
+            {
+              "text": "net movement of water towards the lower solute concentration",
+              "correct": false
+            }
+          ],
+          "explain": "Only water moves, and it moves towards the side with more solute. It is passive, even through aquaporins.",
+          "verify": {
+            "kind": "choice",
+            "truth": "net movement of water across a partially permeable membrane towards the higher solute concentration"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-aquaporin-role",
+          "prompt": "A cell makes more aquaporins. What changes?",
+          "hint": "Aquaporins are channels, not pumps.",
+          "options": [
+            {
+              "text": "water crosses its membrane faster by osmosis, while ions still can't pass",
+              "correct": true
+            },
+            {
+              "text": "water is pumped into the cell against its concentration gradient",
+              "correct": false
+            },
+            {
+              "text": "ions and sugars cross the membrane along with the water",
+              "correct": false
+            }
+          ],
+          "explain": "Aquaporins raise the membrane's permeability to water only. The direction is still set by the solute concentrations, and no ATP is used.",
+          "verify": {
+            "kind": "choice",
+            "truth": "water crosses its membrane faster by osmosis, while ions still can't pass"
+          }
+        },
+        {
+          "type": "text",
+          "text": "What osmosis does to whole cells and tissues comes in {{lesson:4.11}}."
+        }
+      ]
+    },
+    {
+      "id": "channels",
+      "heading": "Channel proteins: facilitated diffusion",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ions such as $\\ce{K+}$, $\\ce{Na+}$ and $\\ce{Cl-}$ are charged, so the hydrophobic core of the bilayer stops them. They can cross by [[facilitated-diffusion|facilitated diffusion]]: diffusion through a membrane protein, down their [[concentration-gradient|concentration gradient]]. Like all diffusion it is passive, and no ATP is used."
+        },
+        {
+          "type": "text",
+          "text": "How a [[channel-protein|channel protein]] is built for this:"
+        },
+        {
+          "type": "text",
+          "text": "1. It is an integral protein that spans the membrane, with a pore through its centre."
+        },
+        {
+          "type": "text",
+          "text": "2. The pore is lined with hydrophilic amino acids, so ions pass through without touching the hydrophobic core."
+        },
+        {
+          "type": "text",
+          "text": "3. The pore's width and the charges in its lining fit specific ions, often just one kind. A potassium channel lets $\\ce{K+}$ through but not $\\ce{Na+}$."
+        },
+        {
+          "type": "text",
+          "text": "4. Many channels are gated: the protein changes shape to open or close. Ions diffuse through only while it is open. When it closes, that ion can no longer diffuse through it."
+        },
+        {
+          "type": "text",
+          "text": "So channels make a membrane selectively permeable: the cell controls which ions cross, and when, by the channels it makes and opens. Some larger molecules, such as glucose, cross by facilitated diffusion through other transport proteins in the same passive way."
+        },
+        {
+          "type": "text",
+          "text": "A membrane has only so many channels. As the concentration gradient rises, the rate of facilitated diffusion rises, then levels off once every channel is in use."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-channel",
+          "question": "Explain how chloride channels make a membrane selectively permeable to chloride ions. [4]",
+          "steps": [
+            "Link each feature of the channel's structure to what it lets through, or stops.",
+            "Finish with the type of transport and its direction."
+          ],
+          "answer": "A chloride channel is an integral protein with a pore through the membrane. The pore is lined with hydrophilic amino acids, so the ions avoid the hydrophobic core. The width and charge of the pore allow only chloride ions through, not other ions. The channel is gated, so chloride ions pass only when it is open, not when it is closed. The ions move by facilitated diffusion down their concentration gradient, without ATP.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "integral protein with pore; hydrophilic lining avoids hydrophobic core; size and charge allow only chloride; gated, open or closed; facilitated diffusion down concentration gradient",
+            "requires": [
+              [
+                "pore"
+              ],
+              [
+                "hydrophilic"
+              ],
+              [
+                "only chloride ions"
+              ],
+              [
+                "gated",
+                "open"
+              ],
+              [
+                "down their concentration gradient"
+              ]
+            ],
+            "forbids": [
+              "uses ATP to",
+              "against their concentration gradient",
+              "pumps the ions"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-closed-channel",
+          "prompt": "All the potassium channels in a membrane close. What happens to the diffusion of $\\ce{K+}$ ions across it?",
+          "hint": "Can ions cross the bilayer itself?",
+          "options": [
+            {
+              "text": "it stops",
+              "correct": true
+            },
+            {
+              "text": "it continues between the phospholipids",
+              "correct": false
+            },
+            {
+              "text": "it continues through the sodium channels",
+              "correct": false
+            },
+            {
+              "text": "it continues, because channels are always open",
+              "correct": false
+            }
+          ],
+          "explain": "Charged ions can't cross the hydrophobic core, and each channel fits specific ions, so closing the potassium channels stops $\\ce{K+}$ diffusing across.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it stops"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-channel-saturation",
+          "prompt": "As the concentration gradient of an ion increases, its rate of facilitated diffusion rises, then levels off. Why does it level off?",
+          "hint": "There is a fixed number of channel proteins.",
+          "options": [
+            {
+              "text": "all the channel proteins are already in use",
+              "correct": true
+            },
+            {
+              "text": "the cell runs out of ATP",
+              "correct": false
+            },
+            {
+              "text": "the ions start to move against their concentration gradient",
+              "correct": false
+            }
+          ],
+          "explain": "No ATP is involved. Once every channel is carrying ions, a steeper concentration gradient can't speed things up.",
+          "verify": {
+            "kind": "choice",
+            "truth": "all the channel proteins are already in use"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you meet channels opened by a change in voltage or by a neurotransmitter, in neurons.",
+          "lesson": "2.7"
+        }
+      ]
+    },
+    {
+      "id": "pumps",
+      "heading": "Pump proteins: active transport",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Root hair cells take in nitrate ions ($\\ce{NO3-}$) from soil water, even though the cells already hold far more nitrate than the soil. Diffusion would move nitrate out, not in. This needs [[active-transport|active transport]]: moving specific particles against their concentration gradient, using pump proteins and energy from [[atp|ATP]]."
+        },
+        {
+          "type": "text",
+          "text": "1. The particle binds to a specific site on the pump, on one side of the membrane. Only the right particle fits."
+        },
+        {
+          "type": "text",
+          "text": "2. ATP is split into ADP and phosphate. The energy released changes the shape of the pump."
+        },
+        {
+          "type": "text",
+          "text": "3. The new shape opens the pump to the other side, where the particle is released."
+        },
+        {
+          "type": "text",
+          "text": "4. The pump returns to its first shape, ready for the next particle. It works in one direction only."
+        },
+        {
+          "type": "figure",
+          "id": "2-6-channel-pump",
+          "alt": "Three proteins in a membrane, with the outside of the cell above and the inside below. First, a closed channel protein: ions are concentrated outside, and none pass through. Second, the same channel open: ions diffuse through its pore from the high concentration outside to the low concentration inside, labelled facilitated diffusion, no ATP. Third, a pump protein: particles are few outside and many inside; the pump carries a particle inwards, from low to high concentration, using ATP, which is split into ADP and phosphate. Labelled active transport.",
+          "caption": "A channel lets ions diffuse down their concentration gradient when open; a pump uses ATP to move particles against it."
+        },
+        {
+          "type": "text",
+          "text": "The ATP comes from cell respiration. Anything that stops aerobic cell respiration, such as removing oxygen or adding a poison like cyanide, cuts the ATP supply, so active transport slows or stops, while diffusion carries on. Data from such experiments tell the two apart."
+        },
+        {
+          "type": "example",
+          "id": "ex-accumulation-ratio",
+          "question": "The cytoplasm of a pond alga holds 63 mmol dm⁻³ of potassium ions. The pond water holds 0.35 mmol dm⁻³. Calculate how many times more concentrated potassium is inside the cells, and deduce how it was taken up.",
+          "steps": [
+            "Ratio: $\\frac{63}{0.35} = 180$. Both are in mmol dm⁻³, so the ratio has no unit.",
+            "Potassium is 180 times more concentrated inside, so it entered against its concentration gradient: by active transport, with pump proteins and ATP."
+          ],
+          "answer": "$\\text{ratio} = 180$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "63/0.35"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-inhibitor",
+          "question": "Slices of carrot root took up phosphate ions from a solution bubbled with air. When nitrogen gas replaced the air, phosphate uptake fell by 87%. Explain these results. [3]",
+          "steps": [
+            "Ask what nitrogen gas removes, and what that does to ATP.",
+            "Link ATP to the pumps, then conclude."
+          ],
+          "answer": "Nitrogen gas replaces the oxygen, so aerobic cell respiration stops. Much less ATP is made. Phosphate ions are taken up by pump proteins, which need energy from ATP, so active transport slows. This shows that most phosphate uptake is by active transport.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "no oxygen so aerobic respiration stops; less ATP; pumps need ATP so active transport slows; uptake is mainly active transport",
+            "requires": [
+              [
+                "oxygen"
+              ],
+              [
+                "aerobic cell respiration",
+                "respiration"
+              ],
+              [
+                "less ATP"
+              ],
+              [
+                "pump proteins",
+                "pumps"
+              ],
+              [
+                "active transport"
+              ]
+            ],
+            "forbids": [
+              "energy is produced",
+              "produces energy",
+              "energy is made"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-only-active",
+          "prompt": "Which is true of active transport but not of facilitated diffusion?",
+          "hint": "Both use membrane proteins, and both are specific.",
+          "options": [
+            {
+              "text": "it moves particles against their concentration gradient",
+              "correct": true
+            },
+            {
+              "text": "it needs a protein in the membrane",
+              "correct": false
+            },
+            {
+              "text": "it moves only particular kinds of particle",
+              "correct": false
+            },
+            {
+              "text": "it moves particles down their concentration gradient",
+              "correct": false
+            }
+          ],
+          "explain": "Only pumps, powered by ATP, can move particles against their concentration gradient.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it moves particles against their concentration gradient"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you study the sodium–potassium pump and how it builds the membrane potential in neurons.",
+          "lesson": "2.7"
+        }
+      ]
+    },
+    {
+      "id": "selectivity",
+      "heading": "Which particles get through?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Simple diffusion through the bilayer is not selective. Whether a particle crosses depends only on its size and whether it is hydrophilic or hydrophobic. Small nonpolar molecules such as oxygen and carbon dioxide, and hydrophobic ones such as steroids, pass easily; ions and large polar molecules hardly cross. The bilayer can't let one small nonpolar molecule through and keep another out."
+        },
+        {
+          "type": "text",
+          "text": "Facilitated diffusion and active transport are selective, because each channel or pump moves only its own particle. A cell controls what crosses its membranes through the proteins it puts in them."
+        },
+        {
+          "type": "text",
+          "text": "Simple diffusion: through the bilayer, down the concentration gradient, no ATP, not selective."
+        },
+        {
+          "type": "text",
+          "text": "Facilitated diffusion: through channel proteins, down the concentration gradient, no ATP, selective."
+        },
+        {
+          "type": "text",
+          "text": "Active transport: through pump proteins, against the concentration gradient, uses ATP, selective."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-transport",
+          "question": "Compare and contrast facilitated diffusion and active transport. [4]",
+          "steps": [
+            "Give at least one similarity, then pair the differences with \"whereas\"."
+          ],
+          "answer": "Both use proteins in the membrane, and both are selective, moving only specific particles. Facilitated diffusion moves particles down their concentration gradient, whereas active transport moves them against it. Facilitated diffusion is passive, whereas active transport uses energy from ATP. Facilitated diffusion uses channel proteins, whereas active transport uses pump proteins.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both use membrane proteins and are selective; down vs against concentration gradient; passive vs ATP; channels vs pumps",
+            "requires": [
+              [
+                "both use proteins"
+              ],
+              [
+                "selective"
+              ],
+              [
+                "down their concentration gradient"
+              ],
+              [
+                "against it",
+                "against their concentration gradient"
+              ],
+              [
+                "energy from ATP"
+              ],
+              [
+                "channel proteins"
+              ],
+              [
+                "pump proteins"
+              ]
+            ],
+            "forbids": [
+              "facilitated diffusion uses ATP",
+              "facilitated diffusion is active"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-no-proteins",
+          "prompt": "An artificial membrane is made of phospholipids only, with no proteins. Which pair could cross it?",
+          "hint": "Without proteins, only size and polarity matter.",
+          "options": [
+            {
+              "text": "oxygen and carbon dioxide",
+              "correct": true
+            },
+            {
+              "text": "glucose and potassium ions",
+              "correct": false
+            },
+            {
+              "text": "chloride ions and sodium ions",
+              "correct": false
+            },
+            {
+              "text": "oxygen and sodium ions",
+              "correct": false
+            }
+          ],
+          "explain": "Oxygen and carbon dioxide are small and nonpolar, so they cross by simple diffusion. Ions and glucose need channels, transport proteins or pumps.",
+          "verify": {
+            "kind": "choice",
+            "truth": "oxygen and carbon dioxide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Osmosis: net movement of water across a partially permeable membrane from lower to higher solute concentration. Water moves randomly both ways; the membrane holds back the solute. It is passive.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Aquaporins are channels for water: water passes in single file, much faster than through the bilayer, while ions are kept out.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Channel proteins: a hydrophilic pore whose width and charge fit specific ions, often one kind; gated channels let ions diffuse only while open. Facilitated diffusion is passive, down the concentration gradient.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Pump proteins bind a specific particle and use energy from ATP to change shape, moving it against its concentration gradient (active transport). It stops if cell respiration stops.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Simple diffusion is not selective: it depends only on size and whether a particle is hydrophilic or hydrophobic. Facilitated diffusion and active transport are selective.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that water moves \"from high to low concentration\" in osmosis. Say what is concentrated: water moves from lower to higher solute concentration.",
+    "Calling the movement of solutes osmosis. Osmosis is water only; the membrane is impermeable to the solute.",
+    "Saying aquaporins pump water or use ATP. Water moves through them passively, by osmosis.",
+    "Saying facilitated diffusion uses ATP because it uses a protein. It is passive and goes down the concentration gradient.",
+    "Writing \"gradient\" alone. Write \"concentration gradient\", with down or against."
+  ],
+  "examTips": [
+    "\"Explain\" osmosis: give random movement of water, a membrane impermeable to the solute, and net movement from lower to higher solute concentration. The direction alone is a description, not an explanation.",
+    "\"Compare and contrast\" or \"Distinguish\" transport methods (Paper 2): for each, give the protein, the direction relative to the concentration gradient and whether ATP is used, joined by \"whereas\".",
+    "Paper 1B data: a particle that builds up against its concentration gradient, or uptake that stops without oxygen or with a respiratory poison, points to active transport."
+  ],
+  "readingMinutes": 20
+}

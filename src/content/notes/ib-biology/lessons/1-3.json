@@ -1,0 +1,705 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "1.3",
+  "slug": "base-pairing-genetic-code-evidence-for-dna",
+  "title": "Base pairing, the genetic code and evidence for DNA",
+  "level": "SL",
+  "topic": 1,
+  "summary": "The two strands of [[dna|DNA]] fit together base by base: A with T, C with G, held by hydrogen bonds. So each strand fixes the other's sequence, which is how DNA is copied and read. Bases can follow each other in any order, so DNA stores vast amounts of information, written in a [[genetic-code|genetic code]] that almost all life shares.",
+  "goals": [
+    {
+      "text": "Explain how pairing of complementary bases by hydrogen bonds lets DNA be copied and its information be used to make polypeptides.",
+      "bullets": [
+        "A1.2.8"
+      ]
+    },
+    {
+      "text": "Use base pairing to deduce the percentages of bases in double-stranded DNA.",
+      "bullets": [
+        "A1.2.8"
+      ]
+    },
+    {
+      "text": "Calculate how many base sequences are possible, and explain why DNA can store so much information in so little space.",
+      "bullets": [
+        "A1.2.9"
+      ]
+    },
+    {
+      "text": "Explain why a genetic code shared by almost all organisms is evidence that all life has one [[common-ancestor|common ancestor]].",
+      "bullets": [
+        "A1.2.10"
+      ]
+    },
+    {
+      "text": "Explain how the Hershey–Chase results show that DNA, not protein, is the genetic material, and why radioisotopes made the experiment possible.",
+      "bullets": [
+        "A1.2.14"
+      ],
+      "level": "AHL"
+    },
+    {
+      "text": "Use Chargaff's base data to show how one contradicting result falsified the tetranucleotide hypothesis.",
+      "bullets": [
+        "A1.2.15"
+      ],
+      "level": "AHL"
+    }
+  ],
+  "prerequisites": [
+    "1.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "complementary base pairing",
+    "universal genetic code",
+    "Hershey and Chase experiment",
+    "Chargaff's rules",
+    "DNA information storage",
+    "evidence that DNA is the genetic material"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-adenine-partner",
+      "prompt": "In a DNA double helix, which base pairs with adenine?",
+      "hint": "Uracil is the base found only in RNA.",
+      "options": [
+        {
+          "text": "thymine",
+          "correct": true
+        },
+        {
+          "text": "uracil",
+          "correct": false
+        },
+        {
+          "text": "guanine",
+          "correct": false
+        },
+        {
+          "text": "cytosine",
+          "correct": false
+        }
+      ],
+      "explain": "In DNA, adenine pairs with thymine and cytosine with guanine. Uracil replaces thymine only in RNA. Revise it in {{lesson:1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "thymine"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-dna-nucleotide",
+      "prompt": "Which three parts make up one DNA [[nucleotide|nucleotide]]?",
+      "hint": "The sugar in DNA gives the molecule its name.",
+      "options": [
+        {
+          "text": "a phosphate, deoxyribose and a nitrogenous base",
+          "correct": true
+        },
+        {
+          "text": "a phosphate, ribose and a nitrogenous base",
+          "correct": false
+        },
+        {
+          "text": "an amino acid, deoxyribose and a nitrogenous base",
+          "correct": false
+        }
+      ],
+      "explain": "A DNA nucleotide is a phosphate, the sugar deoxyribose and one of four bases. Ribose is the sugar in RNA. Revise it in {{lesson:1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a phosphate, deoxyribose and a nitrogenous base"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "base-pairing",
+      "heading": "Complementary base pairing: copying and reading DNA",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a DNA double helix, adenine (A) pairs only with thymine (T), and cytosine (C) only with guanine (G). This is [[complementary-base-pairing|complementary base pairing]]."
+        },
+        {
+          "type": "text",
+          "text": "Each pair is held by hydrogen bonds: two between A and T, three between C and G. These pairs fit neatly across the helix with δ+ and δ− atoms lined up opposite each other. Other combinations don't."
+        },
+        {
+          "type": "text",
+          "text": "So the base sequence of one strand fixes the other. Opposite a strand reading ATTGC, the partner strand reads TAACG."
+        },
+        {
+          "type": "text",
+          "text": "Hydrogen bonds are weak, so enzymes can separate the strands easily. Strong covalent bonds between the [[nucleotide|nucleotides]] keep each strand intact."
+        },
+        {
+          "type": "text",
+          "text": "Replication: the strands separate and each acts as a template. Free DNA nucleotides pair with the exposed bases, so each new molecule has the original base sequence. Details are in {{lesson:4.1}}."
+        },
+        {
+          "type": "text",
+          "text": "Expression: in [[transcription|transcription]], one DNA strand is the template for [[mrna|mRNA]]. RNA nucleotides pair by the same rules, except that uracil (U) pairs with A."
+        },
+        {
+          "type": "text",
+          "text": "In [[translation|translation]], each three-base [[codon|codon]] of the mRNA pairs with the complementary [[anticodon|anticodon]] of a tRNA carrying one amino acid. So the base sequence decides the amino acid sequence. Details are in {{lesson:4.3}}."
+        },
+        {
+          "type": "text",
+          "text": "In double-stranded DNA every A faces a T, so there are as many A as T, and as many C as G. This holds only for double-stranded DNA: not for RNA, or the single-stranded DNA of some viruses."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-replication-pairing",
+          "question": "Explain how complementary base pairing allows DNA to be copied accurately. [4]",
+          "steps": [
+            "Start with what holds the strands together and how they come apart.",
+            "Say what each old strand does.",
+            "Give the pairing rules: these earn a mark only when both pairs are named.",
+            "End with the result: the copies match the original."
+          ],
+          "answer": "The two strands separate as the hydrogen bonds between the paired bases break. Each strand then acts as a template for a new strand. Free nucleotides pair with the exposed bases, adenine with thymine and cytosine with guanine, and are held by hydrogen bonds. So each new strand is complementary to its template, and both new molecules have the same base sequence as the original.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "hydrogen bonds break, strands separate; each strand a template; A with T, C with G; new molecules identical in base sequence",
+            "requires": [
+              "hydrogen bonds",
+              "template",
+              [
+                "adenine with thymine",
+                "A with T"
+              ],
+              [
+                "cytosine with guanine",
+                "C with G"
+              ],
+              "same base sequence"
+            ],
+            "forbids": [
+              "adenine with uracil",
+              "covalent bonds between the bases",
+              "adenine with cytosine"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-moss-adenine",
+          "question": "DNA extracted from a moss is double-stranded, and 21% of its bases are guanine. Calculate the percentage of its bases that are adenine.",
+          "steps": [
+            "Guanine pairs with cytosine, so cytosine is also 21%.",
+            "Together: $\\text{G} + \\text{C} = 21 + 21 = 42\\%$.",
+            "The rest are A and T: $100 - 42 = 58\\%$.",
+            "A pairs with T, so they are equal: $58 \\div 2 = 29\\%$.",
+            "Check: $29 + 29 + 21 + 21 = 100\\%$."
+          ],
+          "answer": "$\\text{adenine} = 29\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(100 - 2*21)/2"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bacterium-cytosine",
+          "prompt": "Double-stranded DNA from a bacterium is 34% thymine. What percentage of its bases are cytosine?",
+          "hint": "Find A first, then share what is left between C and G.",
+          "answer": {
+            "value": 16,
+            "tolerance": 0
+          },
+          "explain": "A = T = 34%, so A + T = 68%. That leaves $100 - 68 = 32\\%$ for C and G together, so cytosine is $32 \\div 2 = 16\\%$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(100 - 2*34)/2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-uracil-pairing",
+          "prompt": "During transcription, which base in the new RNA pairs with adenine on the DNA template strand?",
+          "hint": "Which base does RNA have instead of thymine?",
+          "options": [
+            {
+              "text": "uracil",
+              "correct": true
+            },
+            {
+              "text": "thymine",
+              "correct": false
+            },
+            {
+              "text": "guanine",
+              "correct": false
+            },
+            {
+              "text": "adenine",
+              "correct": false
+            }
+          ],
+          "explain": "RNA has uracil, not thymine, so U is placed opposite each A on the template. Thymine pairs with A only in DNA.",
+          "verify": {
+            "kind": "choice",
+            "truth": "uracil"
+          }
+        }
+      ]
+    },
+    {
+      "id": "information",
+      "heading": "Storing information: base sequences and the genetic code",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Base pairing fixes which bases face each other, but not their order along a strand. Any base can follow any other, and DNA can be any length."
+        },
+        {
+          "type": "text",
+          "text": "So the number of possible sequences grows very fast. Each position has 4 choices, so a strand $n$ bases long can have any of $4^n$ sequences."
+        },
+        {
+          "type": "text",
+          "text": "Just 10 bases give $4^{10}$, over a million sequences. A gene 1000 bases long has $4^{1000}$ possible sequences, far more than the number of atoms in the observable universe."
+        },
+        {
+          "type": "text",
+          "text": "DNA also stores this information with great economy. The double helix is only about 2 nm wide, so, tightly coiled, about 2 m of DNA (some 6 billion base pairs) fits inside each human nucleus, only a few micrometres across."
+        },
+        {
+          "type": "example",
+          "id": "ex-eight-base-sequences",
+          "question": "Calculate how many different base sequences are possible for a single DNA strand 8 nucleotides long.",
+          "steps": [
+            "Each nucleotide can carry any of the 4 bases: A, T, C or G.",
+            "The choice at each position is independent, so multiply: $4 \\times 4 \\times \\dots \\times 4$, eight times.",
+            "That is $4^8 = 65536$.",
+            "Check: each extra base multiplies the total by 4, so $4^9$ would be 262144."
+          ],
+          "answer": "$\\text{number of sequences} = 65536$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "4**8"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "genetic code",
+          "statement": "The rules by which each codon, a sequence of three bases in mRNA, specifies one amino acid or a stop signal.",
+          "plain": "The dictionary that turns three-letter base words into amino acids."
+        },
+        {
+          "type": "text",
+          "text": "Three bases make $4^3 = 64$ possible codons for 20 amino acids. So most amino acids have more than one codon, and three codons mean stop."
+        },
+        {
+          "type": "text",
+          "text": "The code is almost universal. The same codon codes for the same amino acid in bacteria, archaea, plants, fungi and animals, and viruses use it too. The few variants differ in only a handful of codons."
+        },
+        {
+          "type": "text",
+          "text": "Why is that evidence of shared ancestry? Nothing in chemistry forces UUU to mean phenylalanine: many other codes would have worked. Life with separate origins would most likely have different codes."
+        },
+        {
+          "type": "text",
+          "text": "The simplest explanation is that all organisms inherited the code from one [[common-ancestor|common ancestor]]. Once life depended on it, any change would have altered many proteins at once, so the code has stayed almost unchanged."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-universal-code",
+          "question": "Explain how a universal genetic code supports the idea that all life descends from one common ancestor. [4]",
+          "steps": [
+            "Say what \"universal\" means, then why it is surprising: the code is arbitrary.",
+            "Infer one ancestor, and say why the code was kept."
+          ],
+          "answer": "In almost all organisms, the same codon codes for the same amino acid. Which codon codes for which amino acid is arbitrary, so organisms that arose separately would be expected to have different codes. A shared code is best explained by all organisms inheriting it from one common ancestor. Changing the code would alter many proteins at once, so it has stayed almost unchanged as life diversified.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "same codon, same amino acid in almost all organisms; assignment arbitrary; inherited from one common ancestor; change would alter many proteins",
+            "requires": [
+              [
+                "same codon codes for the same amino acid",
+                "same amino acid"
+              ],
+              "arbitrary",
+              "common ancestor",
+              [
+                "inheriting",
+                "inherited"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "same genes",
+              "same base sequence"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-five-base-sequences",
+          "prompt": "How many different base sequences are possible for a DNA strand 5 nucleotides long?",
+          "hint": "Four choices at each of the five positions.",
+          "answer": {
+            "value": 1024,
+            "tolerance": 0
+          },
+          "explain": "Each position has 4 choices, so there are $4^5 = 4 \\times 4 \\times 4 \\times 4 \\times 4 = 1024$ sequences.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4**5",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-jellyfish-gene",
+          "prompt": "When a gene from a jellyfish is transferred into a bacterium, the bacterium can make the jellyfish protein. What does this show?",
+          "hint": "What must the bacterium do with the jellyfish gene's codons?",
+          "options": [
+            {
+              "text": "the bacterium reads codons with the same genetic code as the jellyfish",
+              "correct": true
+            },
+            {
+              "text": "the bacterium and the jellyfish have the same base sequences in their genes",
+              "correct": false
+            },
+            {
+              "text": "bacteria evolved from jellyfish",
+              "correct": false
+            }
+          ],
+          "explain": "The bacterium reads each codon as the same amino acid the jellyfish does. They share the code, not their genes' sequences.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the bacterium reads codons with the same genetic code as the jellyfish"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hershey-chase",
+      "heading": "Hershey and Chase: DNA is the genetic material",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "By the 1940s, biologists knew genes are on chromosomes, made of DNA and protein. Many thought protein was the genetic material, as proteins are so varied."
+        },
+        {
+          "type": "text",
+          "text": "In 1952, Alfred Hershey and Martha Chase tested this with a bacteriophage, a [[virus|virus]] that infects bacteria. Their phage, T2, is DNA inside a protein coat. It makes the bacterium Escherichia coli produce new phages, so its genetic material must get into the cell."
+        },
+        {
+          "type": "text",
+          "text": "They needed to tell DNA and protein apart. Proteins contain sulfur but DNA has none. DNA contains phosphorus, in its phosphate groups, but proteins have almost none."
+        },
+        {
+          "type": "text",
+          "text": "So they grew one batch of phages with radioactive sulfur, $\\ce{^{35}S}$, to label the protein coats, and another with radioactive phosphorus, $\\ce{^{32}P}$, to label the DNA."
+        },
+        {
+          "type": "text",
+          "text": "Each batch infected separate bacteria. A blender then shook the phage coats off the bacteria, and a centrifuge spun the heavier bacteria into a pellet. The lighter coats stayed in the liquid above, the supernatant."
+        },
+        {
+          "type": "text",
+          "text": "Results: most $\\ce{^{35}S}$ stayed in the supernatant, so the protein stayed outside the bacteria. Most $\\ce{^{32}P}$ was in the pellet, so the DNA had entered the bacteria. New phages released later contained some $\\ce{^{32}P}$ but almost no $\\ce{^{35}S}$."
+        },
+        {
+          "type": "text",
+          "text": "Only the DNA entered the cells, and the cells then made new phages. So DNA, not protein, carries the instructions: DNA is the genetic material."
+        },
+        {
+          "type": "text",
+          "text": "The experiment was possible only once radioisotopes became available as research tools in the 1940s: new technology opens up new experiments."
+        },
+        {
+          "type": "example",
+          "id": "ex-phage-labels",
+          "question": "In a repeat of the Hershey–Chase experiment, infected bacteria were blended and centrifuged, and the bacteria later released new phages. With $\\ce{^{35}S}$-labelled phages, 78% of the radioactivity was in the supernatant and 22% in the pellet. With $\\ce{^{32}P}$-labelled phages, 26% was in the supernatant and 74% in the pellet. Explain how these results show that DNA, not protein, is the genetic material. [4]",
+          "steps": [
+            "Link each isotope to its molecule.",
+            "Say where most of each label went, quoting the data, and what that means entered the bacteria.",
+            "Conclude, using the new phages."
+          ],
+          "answer": "Sulfur is found in protein but not in DNA, and phosphorus is found in DNA but hardly at all in protein. Most of the $\\ce{^{35}S}$ (78%) stayed in the supernatant with the phage coats, so the protein did not enter the bacteria. Most of the $\\ce{^{32}P}$ (74%) was in the pellet with the bacteria, so the DNA entered the bacteria. The bacteria then made new phages, so DNA, the material that entered them, is the genetic material.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "S labels protein, P labels DNA; 35S mostly in supernatant so protein stayed out; 32P mostly in pellet so DNA entered; DNA directs new phages so is the genetic material",
+            "requires": [
+              "sulfur",
+              "phosphorus",
+              "supernatant",
+              "pellet",
+              [
+                "DNA entered the bacteria",
+                "DNA entered"
+              ],
+              "genetic material"
+            ],
+            "forbids": [
+              "protein entered the bacteria",
+              "sulfur is found in DNA"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-why-sulfur",
+          "prompt": "Why did Hershey and Chase use radioactive sulfur to label the phage protein?",
+          "hint": "Which element is in one molecule but not the other?",
+          "options": [
+            {
+              "text": "proteins contain sulfur but DNA does not",
+              "correct": true
+            },
+            {
+              "text": "DNA contains sulfur but proteins do not",
+              "correct": false
+            },
+            {
+              "text": "proteins and DNA both contain sulfur",
+              "correct": false
+            },
+            {
+              "text": "sulfur collects in the pellet after centrifuging",
+              "correct": false
+            }
+          ],
+          "explain": "Sulfur is in some amino acids but not in DNA, so a sulfur label marks only protein. Phosphorus does the same job for DNA.",
+          "verify": {
+            "kind": "choice",
+            "truth": "proteins contain sulfur but DNA does not"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-enabling-technology",
+          "prompt": "Which development made the Hershey–Chase experiment possible?",
+          "hint": "They had to trace two molecules separately.",
+          "options": [
+            {
+              "text": "radioisotopes becoming available as research tools",
+              "correct": true
+            },
+            {
+              "text": "the discovery of the double helix structure of DNA",
+              "correct": false
+            },
+            {
+              "text": "sequencing the phage's DNA",
+              "correct": false
+            },
+            {
+              "text": "the discovery of complementary base pairing",
+              "correct": false
+            }
+          ],
+          "explain": "Radioisotopes let them trace protein and DNA separately. The double helix and its base pairing were described in 1953, after the experiment.",
+          "verify": {
+            "kind": "choice",
+            "truth": "radioisotopes becoming available as research tools"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chargaff",
+      "heading": "Chargaff's data and falsification",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The tetranucleotide hypothesis said DNA was one unit of the four bases, repeated over and over. If so, every species' DNA would hold 25% each of A, T, C and G, and DNA would be too repetitive to carry genetic information."
+        },
+        {
+          "type": "text",
+          "text": "Erwin Chargaff measured the bases in DNA from many organisms, from bacteria to mammals. The four bases were not equal, and their proportions differed between species."
+        },
+        {
+          "type": "text",
+          "text": "He also found A ≈ T and C ≈ G in every species he tested, so purines (A and G) equal pyrimidines (C and T). The double helix later explained this: each pair is a purine with a pyrimidine."
+        },
+        {
+          "type": "text",
+          "text": "No number of agreeing results can prove a general claim, because the next result might disagree. This is the problem of induction."
+        },
+        {
+          "type": "text",
+          "text": "But one reliable result that contradicts a hypothesis's prediction shows the hypothesis is false: the certainty of falsification. Chargaff's unequal base amounts falsified the tetranucleotide hypothesis."
+        },
+        {
+          "type": "text",
+          "text": "The same applies to his own rule: A = T in every species tested supports it but cannot prove it, and single-stranded DNA viruses break it."
+        },
+        {
+          "type": "example",
+          "id": "ex-falsify-tetranucleotide",
+          "question": "The table shows the base composition of DNA from three organisms. $\\begin{array}{l|cccc} \\text{Organism} & \\text{A} / \\% & \\text{G} / \\% & \\text{C} / \\% & \\text{T} / \\% \\\\ \\hline \\text{grasshopper} & 29.1 & 20.6 & 20.9 & 29.4 \\\\ \\text{mushroom} & 22.4 & 27.3 & 27.8 & 22.5 \\\\ \\text{bacterium} & 14.6 & 35.3 & 35.5 & 14.6 \\end{array}$ Explain how these data falsify the tetranucleotide hypothesis. [4]",
+          "steps": [
+            "State the hypothesis's prediction in numbers.",
+            "Quote data that contradict it.",
+            "Add the second contradiction: variation between species.",
+            "Say why one contradiction is enough."
+          ],
+          "answer": "The tetranucleotide hypothesis predicts equal amounts of the four bases, 25% each, in every species. The bases are not equal: the bacterium has 14.6% adenine but 35.5% cytosine. The proportions also differ between species, so DNA cannot be the same repeating unit everywhere. A reliable result that contradicts a hypothesis's prediction is enough to show that the hypothesis is false.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "predicts 25% each; bases unequal (quote); proportions differ between species; one contradiction falsifies",
+            "requires": [
+              "25%",
+              [
+                "not equal",
+                "unequal"
+              ],
+              [
+                "differ between species",
+                "vary between species"
+              ],
+              [
+                "false",
+                "falsified",
+                "falsifies"
+              ]
+            ],
+            "forbids": [
+              "proves the hypothesis",
+              "proves that DNA"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-induction",
+          "prompt": "Chargaff found A ≈ T in DNA from every species he tested. What can you conclude?",
+          "hint": "Could a species he did not test break the rule?",
+          "options": [
+            {
+              "text": "the data support the rule, but a new species could still contradict it",
+              "correct": true
+            },
+            {
+              "text": "the data prove that A equals T in all DNA",
+              "correct": false
+            },
+            {
+              "text": "the data falsify the tetranucleotide hypothesis",
+              "correct": false
+            },
+            {
+              "text": "adenine and thymine are the same base",
+              "correct": false
+            }
+          ],
+          "explain": "Agreeing results support a rule but cannot prove it. A ≈ T alone fits the tetranucleotide hypothesis too: it was the unequal amounts that falsified it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the data support the rule, but a new species could still contradict it"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-supporting-result",
+          "prompt": "Which result would have fitted the tetranucleotide hypothesis?",
+          "hint": "What does a repeating unit of all four bases predict?",
+          "options": [
+            {
+              "text": "about 25% of each base in DNA from every species",
+              "correct": true
+            },
+            {
+              "text": "A equal to T and C equal to G, with proportions varying between species",
+              "correct": false
+            },
+            {
+              "text": "more A and T than C and G in some species",
+              "correct": false
+            },
+            {
+              "text": "different base proportions in each species",
+              "correct": false
+            }
+          ],
+          "explain": "A repeating unit of the four bases gives equal amounts of each, in every species. Every other result here contradicts that.",
+          "verify": {
+            "kind": "choice",
+            "truth": "about 25% of each base in DNA from every species"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Complementary base pairing: A with T (two hydrogen bonds) and C with G (three); in RNA, U pairs with A. One strand's sequence fixes the other's, so each strand is a template in replication, and DNA is the template for mRNA in transcription.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "In double-stranded DNA, %A = %T and %C = %G, so %A + %C = 50%. This does not apply to RNA or single-stranded DNA.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Any base can follow any other and DNA can be any length, so a strand of $n$ bases has $4^n$ possible sequences: a practically limitless store of information in very little space.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "The genetic code (codons to amino acids) is the same in almost all organisms. The code is arbitrary, so this is evidence that all life inherited it from one common ancestor.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Hershey–Chase: $\\ce{^{35}S}$ labelled phage protein and stayed outside the bacteria; $\\ce{^{32}P}$ labelled phage DNA and entered them. So DNA is the genetic material. Radioisotopes made the experiment possible.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL"
+        },
+        {
+          "type": "fact",
+          "text": "Chargaff: base proportions differ between species, but A ≈ T and C ≈ G, so purines ≈ pyrimidines. Unequal amounts falsified the tetranucleotide hypothesis: agreeing data can't prove a rule, but one reliable contradiction can falsify it.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying paired bases are joined by covalent bonds. They are held by hydrogen bonds; covalent bonds join the nucleotides along each strand.",
+    "Assuming each base is 25%, or that A equals G. In double-stranded DNA only A = T and C = G, and the proportions differ between species.",
+    "Pairing adenine with uracil in DNA. Uracil is found only in RNA; in DNA, adenine pairs with thymine.",
+    "Writing that a universal code means all organisms have the same genes. It means each codon codes for the same amino acid in almost all organisms.",
+    "HL: Mixing up the labels. Radioactive sulfur marks protein and radioactive phosphorus marks DNA; the label found in the pellet shows what entered the bacteria.",
+    "HL: Saying more supporting data proves a hypothesis. Agreeing results only support it; one reliable contradicting result can falsify it."
+  ],
+  "examTips": [
+    "\"Explain\" copying by base pairing as a chain: strands separate, each is a template, free nucleotides pair A–T and C–G, so the copies match. Each link can earn a mark.",
+    "\"Calculate\" or \"Deduce\" a base percentage in double-stranded DNA: write A = T and C = G first, then subtract the known pair's total from 100% and halve. Always give the % sign.",
+    "HL: For Hershey–Chase data in Paper 1B, link each isotope to its molecule (S to protein, P to DNA), quote where most of it ended up, then state what entered the bacteria and conclude."
+  ],
+  "readingMinutes": 25
+}

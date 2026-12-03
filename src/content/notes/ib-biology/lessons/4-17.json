@@ -1,0 +1,753 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "4.17",
+  "slug": "multiple-alleles-codominance-and-sex-linkage",
+  "title": "Multiple alleles, codominance and sex linkage",
+  "level": "SL",
+  "topic": 4,
+  "summary": "A [[gene|gene]] can have many [[allele|alleles]] in a population, but you inherit only two. Some alleles are codominant or incompletely dominant. Genes on the X chromosome are inherited differently by males and females, and [[pedigree-chart|pedigree charts]] show how a disorder is inherited.",
+  "goals": [
+    {
+      "text": "Explain how SNPs give many alleles of a gene in a [[gene-pool|gene pool]], while each individual inherits no more than two.",
+      "bullets": [
+        "D3.2.8"
+      ]
+    },
+    {
+      "text": "Work out ABO blood groups from [[genotype|genotypes]] written with $I^{\\mathrm{A}}$, $I^{\\mathrm{B}}$ and $i$.",
+      "bullets": [
+        "D3.2.9"
+      ]
+    },
+    {
+      "text": "Distinguish [[codominance|codominance]] from incomplete dominance, with blood group AB and the four o'clock flower.",
+      "bullets": [
+        "D3.2.10"
+      ]
+    },
+    {
+      "text": "Explain how sex is determined in humans, and predict the inheritance of haemophilia as an example of [[sex-linkage|sex linkage]].",
+      "bullets": [
+        "D3.2.11",
+        "D3.2.12"
+      ]
+    },
+    {
+      "text": "Deduce patterns of inheritance and genotypes from a [[pedigree-chart|pedigree chart]], and tell [[inductive-reasoning|inductive reasoning]] from deductive reasoning.",
+      "bullets": [
+        "D3.2.13"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.9",
+    "3.18",
+    "4.5",
+    "4.16"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "multiple alleles",
+    "ABO blood groups",
+    "codominance and incomplete dominance",
+    "sex-linked inheritance",
+    "haemophilia",
+    "X-linked recessive",
+    "pedigree chart",
+    "inductive and deductive reasoning"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-heterozygote",
+      "prompt": "In pea plants, purple flowers are dominant to white. What colour are the flowers of a [[heterozygous|heterozygous]] plant?",
+      "hint": "How many copies of a [[dominant-allele|dominant allele]] does it take to show?",
+      "options": [
+        {
+          "text": "purple",
+          "correct": true
+        },
+        {
+          "text": "white",
+          "correct": false
+        },
+        {
+          "text": "pale purple",
+          "correct": false
+        },
+        {
+          "text": "purple and white patches",
+          "correct": false
+        }
+      ],
+      "explain": "One dominant allele is enough, so the heterozygote is purple, just like a [[homozygous|homozygous]] dominant plant. Revise it in {{lesson:4.16}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "purple"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-antigen",
+      "prompt": "What is an [[antigen|antigen]]?",
+      "hint": "Think of what lymphocytes recognize on a cell surface.",
+      "options": [
+        {
+          "text": "a molecule that the immune system recognizes",
+          "correct": true
+        },
+        {
+          "text": "a protein made by plasma cells to bind a pathogen",
+          "correct": false
+        },
+        {
+          "text": "a white blood cell that engulfs pathogens",
+          "correct": false
+        },
+        {
+          "text": "a drug that kills bacteria",
+          "correct": false
+        }
+      ],
+      "explain": "Antigens are molecules, often glycoproteins on cell surfaces, that lymphocytes recognize. Antibodies are the proteins that bind them. Revise it in {{lesson:3.18}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a molecule that the immune system recognizes"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "multiple-alleles",
+      "heading": "Multiple alleles and ABO blood groups",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[single-nucleotide-polymorphism|single-nucleotide polymorphism]] (SNP) is a position in a gene where individuals can differ by one base. Each one began as a [[base-substitution|base substitution]]."
+        },
+        {
+          "type": "text",
+          "text": "A gene can carry SNPs at many positions, and each combination of bases is a different allele. So a population can build up any number of alleles of one gene: hundreds of variants of the human ABO gene are known."
+        },
+        {
+          "type": "definition",
+          "term": "gene pool",
+          "statement": "All the genes, and all the different alleles of each gene, present in a population.",
+          "plain": "Every allele carried by every member of the population, taken together."
+        },
+        {
+          "type": "text",
+          "text": "Yet a diploid individual carries only two alleles of each autosomal gene: one on each chromosome of a homologous pair, one from each parent. The two may be the same allele or different ones."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-many-alleles",
+          "question": "Explain how a gene can have many alleles in a population, although each person carries no more than two. [3]",
+          "steps": [
+            "New alleles come from mutation; the limit of two comes from diploidy."
+          ],
+          "answer": "New alleles arise by base substitution mutations, which create SNPs in the gene's base sequence. Different SNPs, and combinations of them, give many alleles, which build up in the gene pool of the population. Each person is diploid, with one copy of the gene on each of a pair of homologous chromosomes, one from each parent, so they carry two alleles at most.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "mutations create SNPs; many alleles accumulate in the gene pool; diploid, one copy from each parent, so two at most",
+            "requires": [
+              [
+                "base substitution",
+                "mutation"
+              ],
+              [
+                "SNP",
+                "SNPs"
+              ],
+              "gene pool",
+              "diploid",
+              "one from each parent",
+              [
+                "two alleles at most",
+                "no more than two"
+              ]
+            ],
+            "forbids": [
+              "three alleles in each cell",
+              "every allele in the gene pool"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Human ABO blood groups are the IB's example. The gene codes for an enzyme that adds a sugar to a glycoprotein on the surface of red blood cells; the sugar added decides which antigen the cell carries. The gene pool holds three main alleles."
+        },
+        {
+          "type": "text",
+          "text": "$I^{\\mathrm{A}}$ adds one sugar, making antigen A. $I^{\\mathrm{B}}$ adds a different sugar, making antigen B. $i$ codes for an enzyme that doesn't work, so the glycoprotein is left unchanged."
+        },
+        {
+          "type": "text",
+          "text": "$I^{\\mathrm{A}}$ and $I^{\\mathrm{B}}$ are both dominant to $i$. Group A is $I^{\\mathrm{A}}I^{\\mathrm{A}}$ or $I^{\\mathrm{A}}i$. Group B is $I^{\\mathrm{B}}I^{\\mathrm{B}}$ or $I^{\\mathrm{B}}i$. Group O is $ii$, with neither antigen. Group AB is $I^{\\mathrm{A}}I^{\\mathrm{B}}$, with both antigens: the next section explains why."
+        },
+        {
+          "type": "example",
+          "id": "ex-abo-probability",
+          "question": "A man with blood group A and a woman with blood group B have a child with blood group O. Determine the probability that their next child has blood group AB.",
+          "steps": [
+            "A group O child is $ii$: one $i$ came from each parent.",
+            "So the man is $I^{\\mathrm{A}}i$ and the woman $I^{\\mathrm{B}}i$.",
+            "[[punnett-grid|Punnett grid]]: $\\begin{array}{c|cc} & I^{\\mathrm{B}} & i \\\\ \\hline I^{\\mathrm{A}} & I^{\\mathrm{A}}I^{\\mathrm{B}} & I^{\\mathrm{A}}i \\\\ i & I^{\\mathrm{B}}i & ii \\end{array}$",
+            "One box in four is $I^{\\mathrm{A}}I^{\\mathrm{B}}$. Each child is a new fertilization, so the first child doesn't change the odds."
+          ],
+          "answer": "$\\mathrm{P}(\\text{AB}) = \\frac{1}{4}$",
+          "video": null,
+          "verify": {
+            "kind": "fraction",
+            "truth": "Rational(1, 4)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-max-alleles",
+          "prompt": "A gene of the honeybee has 14 known alleles in one population. How many alleles of this gene can a diploid female bee carry at most?",
+          "hint": "How many copies of each chromosome does a diploid cell have?",
+          "options": [
+            {
+              "text": "two",
+              "correct": true
+            },
+            {
+              "text": "one",
+              "correct": false
+            },
+            {
+              "text": "seven",
+              "correct": false
+            },
+            {
+              "text": "fourteen",
+              "correct": false
+            }
+          ],
+          "explain": "The gene pool can hold any number of alleles, but a diploid cell has two copies of the gene, one from each parent.",
+          "verify": {
+            "kind": "choice",
+            "truth": "two"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ab-times-o",
+          "prompt": "A parent with blood group AB has children with a parent with blood group O. Which blood groups can the children have?",
+          "hint": "Write the gametes: the AB parent gives $I^{\\mathrm{A}}$ or $I^{\\mathrm{B}}$; the O parent only $i$.",
+          "options": [
+            {
+              "text": "A or B only",
+              "correct": true
+            },
+            {
+              "text": "AB or O only",
+              "correct": false
+            },
+            {
+              "text": "A, B, AB or O",
+              "correct": false
+            },
+            {
+              "text": "AB only",
+              "correct": false
+            }
+          ],
+          "explain": "The children are $I^{\\mathrm{A}}i$ (group A) or $I^{\\mathrm{B}}i$ (group B). None can be AB or O.",
+          "verify": {
+            "kind": "choice",
+            "truth": "A or B only"
+          }
+        }
+      ]
+    },
+    {
+      "id": "codominance",
+      "heading": "Codominance and incomplete dominance",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "With full dominance, a heterozygote looks like the [[homozygous|homozygous]] dominant. Two other patterns give the [[heterozygous|heterozygous]] organism a [[phenotype|phenotype]] of its own."
+        },
+        {
+          "type": "definition",
+          "term": "codominance",
+          "statement": "A pattern of inheritance in which both alleles are expressed in a heterozygote, so it has a dual phenotype, showing the traits of both alleles.",
+          "plain": "Neither allele hides the other: both show, side by side."
+        },
+        {
+          "type": "text",
+          "text": "Blood group AB is the IB's example: an $I^{\\mathrm{A}}I^{\\mathrm{B}}$ person's red blood cells carry antigen A and antigen B."
+        },
+        {
+          "type": "text",
+          "text": "In incomplete dominance, the heterozygote has an intermediate phenotype, between those of the two homozygotes. In Mirabilis jalapa (four o'clock flower, also called marvel of Peru), red crossed with white gives all pink flowers."
+        },
+        {
+          "type": "text",
+          "text": "For both patterns, write the alleles as one capital letter with superscripts: $C^{\\mathrm{R}}$ for red and $C^{\\mathrm{W}}$ for white. Neither is lower case, because neither is recessive."
+        },
+        {
+          "type": "text",
+          "text": "When a cross involves only these two alleles, every genotype has its own phenotype, so the phenotype ratio equals the genotype ratio."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-patterns",
+          "question": "Distinguish between codominance and incomplete dominance, giving an example of each. [4]",
+          "steps": [
+            "Make each difference in a pair of sentences: one pattern, then the other."
+          ],
+          "answer": "In codominance, both alleles are fully expressed in a heterozygote, which has a dual phenotype showing both traits. For example, a person with genotype $I^{\\mathrm{A}}I^{\\mathrm{B}}$ has blood group AB, with both antigen A and antigen B on their red blood cells. In incomplete dominance, the heterozygote has an intermediate phenotype, between those of the two homozygotes. For example, in the four o'clock flower (Mirabilis jalapa), heterozygotes from red and white parents have pink flowers.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "codominance: both alleles expressed, dual phenotype, blood group AB; incomplete dominance: intermediate phenotype, pink four o'clock flowers",
+            "requires": [
+              "both alleles",
+              "dual phenotype",
+              [
+                "blood group AB",
+                "AB"
+              ],
+              "intermediate phenotype",
+              [
+                "Mirabilis jalapa",
+                "four o'clock"
+              ],
+              "pink"
+            ],
+            "forbids": [
+              "AB is incomplete dominance",
+              "pink is codominance",
+              "alleles blend",
+              "alleles mix"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-snapdragon-cross",
+          "question": "In snapdragons (Antirrhinum majus), flower colour shows incomplete dominance: red and white homozygotes give pink heterozygotes. Two pink plants are crossed. Deduce the expected ratio of flower colours in the offspring.",
+          "steps": [
+            "Pink is the heterozygote, so the cross is $C^{\\mathrm{R}}C^{\\mathrm{W}} \\times C^{\\mathrm{R}}C^{\\mathrm{W}}$.",
+            "Punnett grid: $\\begin{array}{c|cc} & C^{\\mathrm{R}} & C^{\\mathrm{W}} \\\\ \\hline C^{\\mathrm{R}} & C^{\\mathrm{R}}C^{\\mathrm{R}} & C^{\\mathrm{R}}C^{\\mathrm{W}} \\\\ C^{\\mathrm{W}} & C^{\\mathrm{R}}C^{\\mathrm{W}} & C^{\\mathrm{W}}C^{\\mathrm{W}} \\end{array}$",
+            "One box red, two pink, one white. Each genotype has its own colour, so no boxes merge."
+          ],
+          "answer": "$\\text{red} : \\text{pink} : \\text{white} = 1 : 2 : 1$",
+          "video": null,
+          "verify": {
+            "kind": "ratio",
+            "truth": "[1, 1 + 1, 1]"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pink-times-red",
+          "prompt": "A pink-flowered four o'clock plant is crossed with a red-flowered one. Which flower colours can the offspring have?",
+          "hint": "The pink parent is heterozygous; the red parent gives only one kind of gamete.",
+          "options": [
+            {
+              "text": "red and pink only",
+              "correct": true
+            },
+            {
+              "text": "pink only",
+              "correct": false
+            },
+            {
+              "text": "red, pink and white",
+              "correct": false
+            },
+            {
+              "text": "red only",
+              "correct": false
+            }
+          ],
+          "explain": "$C^{\\mathrm{R}}C^{\\mathrm{W}} \\times C^{\\mathrm{R}}C^{\\mathrm{R}}$ gives $C^{\\mathrm{R}}C^{\\mathrm{R}}$ (red) and $C^{\\mathrm{R}}C^{\\mathrm{W}}$ (pink), about half each. White needs a $C^{\\mathrm{W}}$ from both parents.",
+          "verify": {
+            "kind": "choice",
+            "truth": "red and pink only"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sex-linkage",
+      "heading": "Sex determination and haemophilia",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Human body cells have 22 pairs of autosomes and one pair of sex chromosomes: XX in a typical female, XY in a typical male."
+        },
+        {
+          "type": "text",
+          "text": "Meiosis separates the pair, so every egg carries an X, while half of all sperm carry an X and half a Y. The sperm therefore determines the sex chromosomes of the zygote."
+        },
+        {
+          "type": "text",
+          "text": "A gene on the Y chromosome, SRY, makes the embryo develop testes, and their hormones lead to male-typical characteristics. Without SRY, as in a typical XX embryo, it develops female-typical characteristics."
+        },
+        {
+          "type": "text",
+          "text": "The X is much larger than the Y. It carries about 800 genes that code for proteins, the Y fewer than 100, and most X genes have no partner on the Y. A male has one copy of these genes and a female two."
+        },
+        {
+          "type": "definition",
+          "term": "sex linkage",
+          "statement": "The inheritance of a gene carried on a sex chromosome, usually the X, so that the pattern differs between males and females.",
+          "plain": "Genes on the X: males get one copy, from their mother."
+        },
+        {
+          "type": "text",
+          "text": "Show a sex-linked allele as a superscript on an X: $\\mathrm{X^H}$ and $\\mathrm{X^h}$. The Y has no letter, because it doesn't carry the gene."
+        },
+        {
+          "type": "text",
+          "text": "Haemophilia is a sex-linked disorder. Its gene, on the X, codes for a protein needed for blood clotting. The [[recessive-allele|recessive allele]] $\\mathrm{X^h}$ gives a protein that doesn't work, so blood clots slowly and bleeding lasts much longer."
+        },
+        {
+          "type": "text",
+          "text": "Males are $\\mathrm{X^HY}$ (unaffected) or $\\mathrm{X^hY}$ (haemophilia). Females are $\\mathrm{X^HX^H}$ (unaffected), $\\mathrm{X^HX^h}$ (an unaffected carrier) or, rarely, $\\mathrm{X^hX^h}$ (haemophilia)."
+        },
+        {
+          "type": "text",
+          "text": "A son gets his X from his mother and his Y from his father. So a father never passes haemophilia to his sons, but all his daughters get his X."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-males",
+          "question": "Explain why far more males than females have haemophilia. [4]",
+          "steps": [
+            "Locate the gene and the allele, then compare one X with two."
+          ],
+          "answer": "The allele for haemophilia is recessive and is carried on the X chromosome. The Y chromosome does not carry this gene. A male has only one X chromosome, so a single recessive allele ($\\mathrm{X^hY}$) gives him haemophilia. A female has two X chromosomes, so she is affected only if both carry the allele; with one ($\\mathrm{X^HX^h}$) she is an unaffected carrier. The allele is rare, so inheriting two copies is much less likely than inheriting one.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "recessive allele on X; Y lacks the gene; males have one X so one allele causes it; females need two, else carriers; two rare alleles unlikely",
+            "requires": [
+              "recessive",
+              "X chromosome",
+              [
+                "Y chromosome does not carry",
+                "no copy on the Y"
+              ],
+              [
+                "only one X",
+                "one X chromosome"
+              ],
+              [
+                "two X chromosomes",
+                "both carry"
+              ],
+              "carrier",
+              "rare"
+            ],
+            "forbids": [
+              "males can be carriers",
+              "Y chromosome carries the allele",
+              "inherited from the father"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-haemophilia-cross",
+          "question": "A woman who is a carrier of haemophilia has children with a man who has haemophilia. Using a Punnett grid, determine the probability that a child of theirs has haemophilia.",
+          "steps": [
+            "Parents: $\\mathrm{X^HX^h} \\times \\mathrm{X^hY}$.",
+            "Her eggs are $\\mathrm{X^H}$ or $\\mathrm{X^h}$; his sperm are $\\mathrm{X^h}$ or $\\mathrm{Y}$.",
+            "Punnett grid: $\\begin{array}{c|cc} & \\mathrm{X^h} & \\mathrm{Y} \\\\ \\hline \\mathrm{X^H} & \\mathrm{X^HX^h} & \\mathrm{X^HY} \\\\ \\mathrm{X^h} & \\mathrm{X^hX^h} & \\mathrm{X^hY} \\end{array}$",
+            "Affected: $\\mathrm{X^hX^h}$ and $\\mathrm{X^hY}$, two boxes of four. Here half the daughters and half the sons are affected."
+          ],
+          "answer": "$\\mathrm{P}(\\text{haemophilia}) = \\frac{1}{2}$",
+          "video": null,
+          "verify": {
+            "kind": "fraction",
+            "truth": "Rational(2, 4)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sex-decider",
+          "prompt": "Which cell determines whether a human zygote is XX or XY?",
+          "hint": "Which gamete can carry either sex chromosome?",
+          "options": [
+            {
+              "text": "the sperm",
+              "correct": true
+            },
+            {
+              "text": "the egg",
+              "correct": false
+            },
+            {
+              "text": "the zygote itself",
+              "correct": false
+            },
+            {
+              "text": "both gametes equally",
+              "correct": false
+            }
+          ],
+          "explain": "Every egg carries an X. A sperm carries an X or a Y, so the sperm decides.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the sperm"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-father-sons",
+          "prompt": "A man with haemophilia and a woman with genotype $\\mathrm{X^HX^H}$ have several sons. How many of the sons would you expect to have haemophilia?",
+          "hint": "Which chromosome does a father give each son?",
+          "options": [
+            {
+              "text": "none",
+              "correct": true
+            },
+            {
+              "text": "half",
+              "correct": false
+            },
+            {
+              "text": "all",
+              "correct": false
+            },
+            {
+              "text": "one in four",
+              "correct": false
+            }
+          ],
+          "explain": "Sons get their father's Y and their mother's $\\mathrm{X^H}$, so all are $\\mathrm{X^HY}$. The daughters are all carriers, $\\mathrm{X^HX^h}$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "none"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pedigrees",
+      "heading": "Pedigree charts",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "pedigree chart",
+          "statement": "A diagram of a family over several generations showing which members have a trait, used to deduce how it is inherited and the genotypes of individuals.",
+          "plain": "A family tree for one trait."
+        },
+        {
+          "type": "text",
+          "text": "Squares are males and circles are females; shaded means affected. A horizontal line joins parents, and a vertical line leads down to their children. Roman numerals number the generations, and each person has a number within one."
+        },
+        {
+          "type": "figure",
+          "id": "4-17-pedigree",
+          "alt": "A pedigree chart over three generations. Generation I: an unaffected male, I-1, and an unaffected female, I-2. Their children in generation II, left to right: II-1, an affected female; II-2, an unaffected male; II-3, an unaffected female. II-3 has children with II-4, an unaffected male from outside the family. Their children in generation III: III-1, an affected male, and III-2, an unaffected female. Squares are males, circles are females, shaded symbols are affected.",
+          "caption": "A family with a rare genetic condition."
+        },
+        {
+          "type": "text",
+          "text": "Look for two clues. Two unaffected parents with an affected child means the allele is recessive. For an X-linked recessive allele, an affected daughter must have an affected father, and every son of an affected mother is affected."
+        },
+        {
+          "type": "example",
+          "id": "ex-deduce-pattern",
+          "question": "Deduce, with reasons, the pattern of inheritance of the condition shown in the pedigree chart. [3]",
+          "steps": [
+            "Decide dominant or recessive, then autosomal or sex-linked, quoting individuals."
+          ],
+          "answer": "The condition is recessive, because II-1 is affected although her parents, I-1 and I-2, are unaffected, so both parents must carry the recessive allele. It is not sex-linked: if it were X-linked recessive, II-1 would have inherited an X carrying the allele from her father, I-1, who would then be affected, but he is unaffected. So the condition is autosomal recessive.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "recessive: II-1 affected, parents unaffected carriers; not sex-linked: her father I-1 is unaffected; autosomal recessive",
+            "requires": [
+              "recessive",
+              "II-1",
+              "unaffected",
+              [
+                "carry",
+                "carrier"
+              ],
+              "not sex-linked",
+              "father",
+              "autosomal recessive"
+            ],
+            "forbids": [
+              "dominant condition",
+              "is sex-linked recessive"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Now deduce genotypes, with $A$ normal and $a$ for the condition. II-1 and III-1 are $aa$. I-1 and I-2 are both $Aa$, and so are II-3 and II-4, because their son is $aa$. II-2 is $AA$ or $Aa$: the chart can't tell."
+        },
+        {
+          "type": "definition",
+          "term": "inductive reasoning",
+          "statement": "Drawing a general conclusion, or theory, from observations of some but not all cases. Deductive reasoning works the other way, applying a general theory to reach conclusions about particular cases.",
+          "plain": "Inductive: from cases to a rule. Deductive: from a rule to cases."
+        },
+        {
+          "type": "text",
+          "text": "Concluding from part of the chart (II-1 and her parents) that the condition is autosomal recessive is inductive: more families could still overturn it. Using that theory to work out II-3's genotype is deductive: if the theory holds, the genotype follows."
+        },
+        {
+          "type": "text",
+          "text": "Many societies forbid marriage between close relatives. Relatives share alleles inherited from common ancestors. If one ancestor carried a rare recessive allele, both partners may carry it, so their children are much more likely to be homozygous recessive and have the disorder."
+        },
+        {
+          "type": "check",
+          "id": "check-inductive",
+          "prompt": "Which is an example of inductive reasoning?",
+          "hint": "Inductive reasoning moves from particular cases to a general rule.",
+          "options": [
+            {
+              "text": "concluding from 30 family trees that a disorder is recessive",
+              "correct": true
+            },
+            {
+              "text": "using a known recessive pattern to find one person's genotype",
+              "correct": false
+            },
+            {
+              "text": "predicting offspring ratios from a Punnett grid",
+              "correct": false
+            },
+            {
+              "text": "applying Mendel's laws to a new cross",
+              "correct": false
+            }
+          ],
+          "explain": "Observations of many families lead to a general theory: inductive. The other three apply a general rule to a particular case: deductive.",
+          "verify": {
+            "kind": "choice",
+            "truth": "concluding from 30 family trees that a disorder is recessive"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cousins",
+          "prompt": "Why are children of first cousins more likely than other children to have a rare recessive disorder?",
+          "hint": "Where could both parents have got the same allele?",
+          "options": [
+            {
+              "text": "both parents may carry the same allele from a shared ancestor",
+              "correct": true
+            },
+            {
+              "text": "marriage between relatives causes new mutations",
+              "correct": false
+            },
+            {
+              "text": "relatives' alleles are more often dominant",
+              "correct": false
+            },
+            {
+              "text": "the disorder is sex-linked in related families",
+              "correct": false
+            }
+          ],
+          "explain": "Cousins share a pair of grandparents. A rare recessive allele from one of them may be carried by both cousins, making a homozygous recessive child more likely.",
+          "verify": {
+            "kind": "choice",
+            "truth": "both parents may carry the same allele from a shared ancestor"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-affected-mother",
+          "prompt": "In another family, a woman with an X-linked recessive disorder has children with an unaffected man. Which of their children will have the disorder?",
+          "hint": "She is $\\mathrm{X^aX^a}$. What does each son get from her?",
+          "options": [
+            {
+              "text": "all of the sons and none of the daughters",
+              "correct": true
+            },
+            {
+              "text": "half of the sons and half of the daughters",
+              "correct": false
+            },
+            {
+              "text": "all of the children",
+              "correct": false
+            },
+            {
+              "text": "none of the children",
+              "correct": false
+            }
+          ],
+          "explain": "Every son gets an $\\mathrm{X^a}$ from her and a Y from his father: affected. Every daughter also gets her father's $\\mathrm{X^A}$, so is an unaffected carrier.",
+          "verify": {
+            "kind": "choice",
+            "truth": "all of the sons and none of the daughters"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "SNPs give a gene many alleles in the gene pool, but a diploid individual carries at most two: one from each parent for an autosomal gene."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "ABO: $I^{\\mathrm{A}}$ and $I^{\\mathrm{B}}$ are codominant, both dominant to $i$. A: $I^{\\mathrm{A}}I^{\\mathrm{A}}$ or $I^{\\mathrm{A}}i$. B: $I^{\\mathrm{B}}I^{\\mathrm{B}}$ or $I^{\\mathrm{B}}i$. AB: $I^{\\mathrm{A}}I^{\\mathrm{B}}$. O: $ii$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Codominance: the heterozygote has a dual phenotype (blood group AB). Incomplete dominance: an intermediate phenotype (pink Mirabilis jalapa). With only two codominant or incompletely dominant alleles, phenotype ratio = genotype ratio (not when $i$ is involved in ABO)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Eggs all carry an X; sperm carry an X or a Y, so the sperm determines sex. The X carries far more genes than the Y."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Haemophilia is X-linked recessive: males $\\mathrm{X^hY}$ are affected; females $\\mathrm{X^HX^h}$ are carriers and $\\mathrm{X^hX^h}$ (rare) are affected. Sons get their X from their mother."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Pedigrees: unaffected parents with an affected child means recessive; an affected daughter with an unaffected father rules out X-linked recessive."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing the ABO alleles as A, B and O. Use $I^{\\mathrm{A}}$, $I^{\\mathrm{B}}$ and $i$; O is a blood group, not an allele.",
+    "Calling blood group AB incomplete dominance. AB shows both antigens, a dual phenotype: codominance. Pink flowers are intermediate: incomplete dominance.",
+    "Saying a male can be a carrier of haemophilia. With one X, he either has the allele and is affected, or doesn't have it.",
+    "Writing sex-linked genotypes as $Hh$. Show the chromosomes: $\\mathrm{X^HX^h}$, $\\mathrm{X^hY}$."
+  ],
+  "examTips": [
+    "For a sex-linked cross, write both parents' genotypes with X and Y, label the gametes on the grid, and say whether a probability is for all children or only for sons.",
+    "To \"deduce\" a pattern of inheritance from a pedigree, quote individuals by number as evidence for each step: dominant or recessive, then autosomal or sex-linked.",
+    "To \"describe\" the ABO blood groups, give each group's antigens on the red blood cells and its possible genotypes."
+  ],
+  "readingMinutes": 25
+}

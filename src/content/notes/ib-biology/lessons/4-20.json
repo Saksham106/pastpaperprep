@@ -1,0 +1,708 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "4.20",
+  "slug": "homeostasis-blood-glucose-and-body-temperature",
+  "title": "Homeostasis: blood glucose and body temperature",
+  "level": "SL",
+  "topic": 4,
+  "summary": "[[homeostasis|Homeostasis]] keeps your internal environment steady: body temperature, blood glucose and other variables stay close to a [[set-point|set point]]. [[negative-feedback|Negative feedback]] reverses every change, using [[hormone|hormones]] such as [[insulin|insulin]] and glucagon for glucose, and the [[hypothalamus|hypothalamus]] for [[thermoregulation|temperature]]. Diabetes is what happens when glucose control fails.",
+  "goals": [
+    {
+      "text": "Describe homeostasis as keeping body temperature, blood pH, blood glucose and blood osmotic concentration within limits around a set point.",
+      "bullets": [
+        "D3.3.1"
+      ]
+    },
+    {
+      "text": "Explain why homeostasis uses negative rather than positive feedback, and how it corrects changes above and below the set point.",
+      "bullets": [
+        "D3.3.2"
+      ]
+    },
+    {
+      "text": "Explain how insulin and glucagon from the pancreas are carried in the blood and act on [[target-cell|target cells]] to control blood glucose.",
+      "bullets": [
+        "D3.3.3"
+      ]
+    },
+    {
+      "text": "Distinguish [[type-1-diabetes|type 1]] from [[type-2-diabetes|type 2 diabetes]]: what goes wrong, risk factors, prevention and treatment.",
+      "bullets": [
+        "D3.3.4"
+      ]
+    },
+    {
+      "text": "Explain thermoregulation in humans: thermoreceptors, the hypothalamus, the [[pituitary-gland|pituitary gland]], thyroxin, and the [[effector|effectors]] that warm or cool the body.",
+      "bullets": [
+        "D3.3.5",
+        "D3.3.6"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.6",
+    "3.11",
+    "3.14",
+    "3.15"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "blood sugar control",
+    "insulin and glucagon",
+    "negative feedback in homeostasis",
+    "type 1 vs type 2 diabetes",
+    "temperature control in humans",
+    "vasodilation and vasoconstriction"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-homeostasis",
+      "prompt": "What does homeostasis mean?",
+      "hint": "Is it the inside or the outside of the organism that is kept steady?",
+      "options": [
+        {
+          "text": "keeping the internal environment within narrow limits",
+          "correct": true
+        },
+        {
+          "text": "keeping the organism's surroundings constant",
+          "correct": false
+        },
+        {
+          "text": "making a change in the body bigger and faster",
+          "correct": false
+        }
+      ],
+      "explain": "Homeostasis keeps conditions inside the body steady while the surroundings change. Making a change bigger is positive feedback. Revise it in {{lesson:1.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "keeping the internal environment within narrow limits"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-negative-feedback",
+      "prompt": "In negative feedback, what does the response do to the change that triggered it?",
+      "hint": "Think of a thermostat switching a heater off once the room is warm.",
+      "options": [
+        {
+          "text": "it reverses the change",
+          "correct": true
+        },
+        {
+          "text": "it makes the change larger",
+          "correct": false
+        },
+        {
+          "text": "it has no effect on the change",
+          "correct": false
+        }
+      ],
+      "explain": "Negative feedback opposes the change, bringing the variable back towards its set point. Revise it in {{lesson:3.15}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it reverses the change"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-effector",
+      "prompt": "What is an effector?",
+      "hint": "[[receptor|Receptors]] detect; something else has to act.",
+      "options": [
+        {
+          "text": "a muscle or gland that carries out a response",
+          "correct": true
+        },
+        {
+          "text": "a cell that detects a stimulus",
+          "correct": false
+        },
+        {
+          "text": "a neuron that carries impulses to the brain",
+          "correct": false
+        }
+      ],
+      "explain": "Effectors are muscles and glands: they act. Cells that detect a stimulus are receptors, and sensory neurons carry their impulses inwards. Revise it in {{lesson:3.14}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a muscle or gland that carries out a response"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "feedback",
+      "heading": "Homeostasis and negative feedback",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cells work best in steady conditions. Enzymes have an optimum temperature and pH, and cells gain or lose water by osmosis if the blood plasma gets more or less concentrated."
+        },
+        {
+          "type": "text",
+          "text": "[[homeostasis|Homeostasis]] keeps the internal environment within narrow limits while the surroundings change. Four variables it controls in humans are blood glucose, body temperature, blood pH and the osmotic (solute) concentration of the blood."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you also study how the kidney controls the blood's osmotic concentration.",
+          "lesson": "4.21"
+        },
+        {
+          "type": "definition",
+          "term": "set point",
+          "statement": "The target value of a homeostatic variable, around which the body keeps it within narrow limits.",
+          "plain": "The value the body aims for, such as about 37 °C for core body temperature."
+        },
+        {
+          "type": "text",
+          "text": "A variable drifts a little up and down around its [[set-point|set point]], and the body keeps pulling it back. So it is kept \"within limits\", not perfectly constant."
+        },
+        {
+          "type": "text",
+          "text": "The pulling back is [[negative-feedback|negative feedback]]. A [[receptor|receptor]] detects a change, a control centre compares it with the set point, and [[effector|effectors]] make a response that reverses the change."
+        },
+        {
+          "type": "result",
+          "statement": "Negative feedback works in both directions: a rise above the set point triggers responses that lower the variable, and a fall below it triggers responses that raise it.",
+          "why": "The response always opposes the change, whichever way the change went."
+        },
+        {
+          "type": "text",
+          "text": "As the variable returns to the set point, the stimulus fades and the response is turned down, so the correction does not overshoot far."
+        },
+        {
+          "type": "text",
+          "text": "Positive feedback does the opposite: the response makes the change bigger. That suits a process that must run to completion, such as contractions in childbirth, but it would drive a homeostatic variable further and further from its set point."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-negative-not-positive",
+          "question": "Explain why homeostasis uses negative feedback rather than positive feedback. [3]",
+          "steps": [
+            "Say what negative feedback does to a change, in either direction.",
+            "Link that to keeping conditions suitable for cells.",
+            "Say what positive feedback would do instead."
+          ],
+          "answer": "Negative feedback reverses a change, so the variable is returned to the set point whether it has risen or fallen. This keeps the variable within narrow limits, so conditions stay suitable for enzymes and cells. Positive feedback amplifies a change and moves the variable further from the set point, so it would not keep conditions stable.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "negative feedback reverses changes above or below the set point and keeps variables within narrow limits; positive feedback amplifies change away from the set point",
+            "requires": [
+              [
+                "reverses",
+                "opposes"
+              ],
+              "set point",
+              [
+                "narrow limits",
+                "within limits"
+              ],
+              [
+                "amplifies",
+                "makes the change bigger"
+              ],
+              "further from"
+            ],
+            "forbids": [
+              "positive feedback returns",
+              "positive feedback keeps"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ph-rises",
+          "prompt": "A person's blood pH rises slightly above its set point. What does homeostasis do next?",
+          "hint": "Negative feedback opposes the change.",
+          "options": [
+            {
+              "text": "it triggers responses that lower the pH",
+              "correct": true
+            },
+            {
+              "text": "it triggers responses that raise the pH further",
+              "correct": false
+            },
+            {
+              "text": "it raises the set point to match the new pH",
+              "correct": false
+            }
+          ],
+          "explain": "The pH went up, so negative feedback brings it down, back towards the set point. Raising it further would be positive feedback, and the set point itself does not move to follow the change.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it triggers responses that lower the pH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "glucose",
+      "heading": "Blood glucose: insulin and glucagon",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cells need glucose for cell respiration, yet it floods into the blood after a meal and is used up between meals."
+        },
+        {
+          "type": "text",
+          "text": "Two [[hormone|hormones]] from the pancreas control it. Groups of endocrine cells in the pancreas, the islets, contain alpha cells and beta cells, which detect the glucose concentration of the blood flowing past."
+        },
+        {
+          "type": "text",
+          "text": "When blood glucose rises above the [[set-point|set point]], beta cells secrete more [[insulin|insulin]]. When it falls below, alpha cells secrete more glucagon and beta cells secrete less insulin."
+        },
+        {
+          "type": "text",
+          "text": "Both hormones travel in the blood plasma all round the body, but only cells with a [[receptor|receptor]] for a hormone respond to it."
+        },
+        {
+          "type": "definition",
+          "term": "target cell",
+          "statement": "A cell with receptors that bind a particular hormone, so the cell responds to that hormone.",
+          "plain": "The cells a hormone is meant for: the ones that can detect it."
+        },
+        {
+          "type": "text",
+          "text": "Insulin's [[target-cell|target cells]] include liver, muscle and adipose (fat) cells. Insulin makes them absorb more glucose from the blood. Liver and muscle cells convert the glucose to glycogen and store it."
+        },
+        {
+          "type": "text",
+          "text": "Glucagon's main target cells are liver cells. Glucagon makes them hydrolyse glycogen to glucose and release it into the blood."
+        },
+        {
+          "type": "figure",
+          "id": "4-20-glucose-feedback",
+          "alt": "Flow diagram with the set point for blood glucose in the centre. Top loop: blood glucose rises after a meal, beta cells in the pancreas secrete more insulin, liver and muscle cells take up glucose and store it as glycogen, and glucose falls back to the set point. Bottom loop: blood glucose falls during fasting or exercise, alpha cells in the pancreas secrete more glucagon, liver cells hydrolyse glycogen to glucose and release it into the blood, and glucose rises back to the set point.",
+          "caption": "Two hormones, two directions: each loop is [[negative-feedback|negative feedback]]."
+        },
+        {
+          "type": "text",
+          "text": "As glucose returns to the set point, the pancreas cuts back the hormone it was secreting, so the response stops."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-glucose-after-lunch",
+          "question": "A student's blood glucose concentration is 5.1 mmol dm⁻³ before lunch. It is 8.2 mmol dm⁻³ forty-five minutes after the meal, and 5.3 mmol dm⁻³ two hours after it. Explain these changes. [5]",
+          "steps": [
+            "Say why glucose rises after the meal.",
+            "Name the cells that detect the rise and the hormone they secrete.",
+            "Follow the hormone through the blood to its target cells and their response.",
+            "Say what happens to the glucose concentration, and name the type of control."
+          ],
+          "answer": "Glucose from the digested meal is absorbed into the blood, so the concentration rises to 8.2 mmol dm⁻³. Beta cells in the pancreas detect the rise and secrete insulin. Insulin is carried in the blood to target cells such as liver and muscle cells, which absorb glucose. Liver and muscle cells convert the glucose to glycogen and store it. So the concentration falls back to near the set point, 5.3 mmol dm⁻³, which is negative feedback.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "absorbed glucose raises blood glucose; beta cells secrete insulin; insulin carried in blood to liver and muscle target cells; glucose taken up and stored as glycogen; level returns to set point by negative feedback",
+            "requires": [
+              "absorbed",
+              "beta cells",
+              "insulin",
+              "target cells",
+              "glycogen",
+              "negative feedback"
+            ],
+            "forbids": [
+              "glucagon converts glucose",
+              "alpha cells secrete insulin",
+              "positive feedback"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-glucose-long-run",
+          "question": "During a long cycle ride, a cyclist's muscles use glucose quickly. Explain how the cyclist's blood glucose concentration is stopped from falling too low. [4]",
+          "steps": [
+            "Say what the fall triggers in the pancreas.",
+            "Follow glucagon to its target cells.",
+            "Say what those cells do and what that does to blood glucose."
+          ],
+          "answer": "As the muscles use glucose for cell respiration, blood glucose falls below the set point. Alpha cells in the pancreas detect the fall and secrete glucagon. Glucagon is carried in the blood to liver cells, its target cells. Liver cells hydrolyse glycogen to glucose and release it into the blood, so blood glucose rises back towards the set point.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "fall detected by alpha cells which secrete glucagon; glucagon carried in blood to liver; liver hydrolyses glycogen to glucose and releases it into the blood",
+            "requires": [
+              "alpha cells",
+              "glucagon",
+              "liver",
+              [
+                "hydrolyse",
+                "convert"
+              ],
+              "glycogen to glucose",
+              "into the blood"
+            ],
+            "forbids": [
+              "muscles release glucose into the blood",
+              "glucagon is stored",
+              "insulin raises"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-glucagon-target",
+          "prompt": "Which cells respond to glucagon by releasing glucose into the blood?",
+          "hint": "Which organ stores glycogen for the whole body?",
+          "options": [
+            {
+              "text": "liver cells",
+              "correct": true
+            },
+            {
+              "text": "muscle cells",
+              "correct": false
+            },
+            {
+              "text": "beta cells of the pancreas",
+              "correct": false
+            },
+            {
+              "text": "alpha cells of the pancreas",
+              "correct": false
+            }
+          ],
+          "explain": "Liver cells are glucagon's main target cells: they hydrolyse glycogen and release glucose into the blood. Muscle cells keep their glycogen for their own respiration. Alpha cells secrete glucagon; they are not its targets.",
+          "verify": {
+            "kind": "choice",
+            "truth": "liver cells"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-glucose-percent",
+          "prompt": "A person's blood glucose concentration rises from 4.6 mmol dm⁻³ to 7.4 mmol dm⁻³ after a sugary drink. Calculate the percentage increase, to 2 significant figures.",
+          "hint": "Percentage change = change ÷ starting value × 100.",
+          "answer": {
+            "value": 61,
+            "tolerance": 0.5
+          },
+          "explain": "Change $= 7.4 - 4.6 = 2.8$ mmol dm⁻³. Percentage increase $= \\frac{2.8}{4.6} \\times 100 = 60.9 \\approx 61\\%$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(7.4-4.6)/4.6*100",
+            "sf": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "diabetes",
+      "heading": "Type 1 and type 2 diabetes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In diabetes, blood glucose stays well above the [[set-point|set point]] because control by [[insulin|insulin]] fails. Over years, the high glucose damages blood vessels, nerves, eyes and kidneys."
+        },
+        {
+          "type": "definition",
+          "term": "type 1 diabetes",
+          "statement": "Diabetes in which the immune system destroys the beta cells of the pancreas, so little or no insulin is secreted.",
+          "plain": "No beta cells left, so no insulin."
+        },
+        {
+          "type": "text",
+          "text": "[[type-1-diabetes|Type 1 diabetes]] often starts in childhood or adolescence, though it can start at any age. Risk factors are mainly genetic, such as a family history; an environmental trigger, possibly a viral infection, may start the immune attack. There is no known way to prevent it."
+        },
+        {
+          "type": "text",
+          "text": "Treatment replaces the missing hormone: insulin injections or a pump, guided by regular blood glucose tests."
+        },
+        {
+          "type": "definition",
+          "term": "type 2 diabetes",
+          "statement": "Diabetes in which [[target-cell|target cells]] respond less to insulin (insulin resistance), so they take up too little glucose from the blood.",
+          "plain": "Insulin is there, but the cells stop responding to it."
+        },
+        {
+          "type": "text",
+          "text": "In [[type-2-diabetes|type 2 diabetes]] the pancreas still secretes insulin, at least at first. It usually develops in adults. Risk factors are obesity (especially fat around the waist), physical inactivity, a diet high in sugar and refined carbohydrates, older age and a family history."
+        },
+        {
+          "type": "text",
+          "text": "Keeping a healthy body mass, exercising regularly and eating less sugar and more fibre prevent or delay many cases. Treatment starts with the same changes, then drugs that lower blood glucose, then insulin if needed."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-diabetes",
+          "question": "Distinguish between type 1 and type 2 diabetes. [4]",
+          "steps": [
+            "Pair the cause: what happens to insulin or its target cells in each type.",
+            "Pair the usual age of onset.",
+            "Pair the risk factors.",
+            "Pair the treatment."
+          ],
+          "answer": "In type 1 diabetes the beta cells are destroyed by the immune system, so little or no insulin is secreted; in type 2 diabetes insulin is secreted but target cells respond less to it. Type 1 often starts in childhood; type 2 usually develops in adults. Type 1 is not caused by lifestyle, whereas obesity, inactivity and a high-sugar diet are risk factors for type 2. Type 1 is treated with insulin injections; type 2 is treated first by changes to diet and exercise, then with drugs.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "type 1: autoimmune destruction of beta cells, no insulin, childhood onset, insulin injections; type 2: target cells less responsive, adult onset, lifestyle risk factors, diet and exercise then drugs",
+            "requires": [
+              "beta cells",
+              [
+                "immune system",
+                "autoimmune"
+              ],
+              [
+                "respond less",
+                "insulin resistance",
+                "insensitive"
+              ],
+              "childhood",
+              "obesity",
+              "insulin injections",
+              [
+                "diet and exercise",
+                "diet",
+                "exercise"
+              ]
+            ],
+            "forbids": [
+              "type 2 diabetes is caused by no insulin",
+              "type 1 diabetes can be prevented",
+              "too much insulin"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-diabetes-type",
+          "prompt": "A 55-year-old man with obesity has high blood glucose, but his blood contains a normal concentration of insulin. Which condition is most likely?",
+          "hint": "Is the problem making insulin, or responding to it?",
+          "options": [
+            {
+              "text": "type 2 diabetes",
+              "correct": true
+            },
+            {
+              "text": "type 1 diabetes",
+              "correct": false
+            },
+            {
+              "text": "low blood glucose caused by too much insulin",
+              "correct": false
+            }
+          ],
+          "explain": "Insulin is present, so his beta cells are working; his target cells are not responding to it. That, with obesity as a risk factor, points to type 2. In type 1 there would be little or no insulin.",
+          "verify": {
+            "kind": "choice",
+            "truth": "type 2 diabetes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "temperature",
+      "heading": "Thermoregulation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Birds and mammals keep a high, fairly steady body temperature. They use physiological responses and behaviour, such as moving into shade or huddling together. You need the details only for humans."
+        },
+        {
+          "type": "definition",
+          "term": "thermoregulation",
+          "statement": "The control of body temperature within narrow limits around a set point, by negative feedback.",
+          "plain": "The body's thermostat at work."
+        },
+        {
+          "type": "text",
+          "text": "In [[thermoregulation|thermoregulation]], peripheral thermoreceptors in the skin detect skin temperature and send nerve impulses to the [[hypothalamus|hypothalamus]]. The hypothalamus also senses the temperature of the blood flowing through it, and compares both with the [[set-point|set point]] of about 37 °C."
+        },
+        {
+          "type": "text",
+          "text": "Nerve impulses from the hypothalamus act on [[effector|effectors]] within seconds. More slowly, it also works through the [[pituitary-gland|pituitary gland]]: in the cold, the pituitary secretes more thyroid-stimulating hormone (TSH), so the thyroid gland secretes more thyroxin."
+        },
+        {
+          "type": "text",
+          "text": "Thyroxin raises the metabolic rate of most body cells, so they carry out more cell respiration and release more heat."
+        },
+        {
+          "type": "text",
+          "text": "When body temperature falls below the set point, these effectors respond:"
+        },
+        {
+          "type": "text",
+          "text": "1. Vasoconstriction: smooth muscle in the walls of arterioles supplying the skin contracts, narrowing them. Less blood flows near the skin surface, so less heat is lost."
+        },
+        {
+          "type": "text",
+          "text": "2. Shivering: skeletal muscles contract and relax rapidly. The extra cell respiration releases heat."
+        },
+        {
+          "type": "text",
+          "text": "3. Uncoupled respiration in brown adipose tissue: in these fat cells, energy from respiration is released as heat instead of being used to make ATP. Newborn babies have the most for their size."
+        },
+        {
+          "type": "text",
+          "text": "4. Hair erection: tiny muscles at the base of each hair contract, so hairs stand up and trap insulating air. Humans have little body hair, so the effect is small."
+        },
+        {
+          "type": "text",
+          "text": "When body temperature rises above the set point, the body loses more heat:"
+        },
+        {
+          "type": "text",
+          "text": "1. Vasodilation: arterioles supplying the skin widen, so more blood flows near the surface and more heat is lost to the surroundings."
+        },
+        {
+          "type": "text",
+          "text": "2. Sweating: sweat glands secrete sweat onto the skin. As its water evaporates, it takes heat from the skin."
+        },
+        {
+          "type": "text",
+          "text": "3. The warming responses stop: no shivering, hairs lie flat, and brown adipose tissue releases less heat."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-cold-wind",
+          "question": "A swimmer leaves a cold lake and stands in a cold wind. Explain how the swimmer's body stops its core temperature falling. [6]",
+          "steps": [
+            "Start with detection: the receptors and where they send impulses.",
+            "Name the control centre and the type of control.",
+            "Give each effector, what it does and how that keeps heat in or releases heat."
+          ],
+          "answer": "Peripheral thermoreceptors in the skin detect the fall in temperature and send nerve impulses to the hypothalamus. The hypothalamus compares this with the set point and triggers responses that raise body temperature, by negative feedback. Arterioles supplying the skin undergo vasoconstriction, so less blood flows near the surface and less heat is lost. Skeletal muscles start shivering, and the extra respiration releases heat. Brown adipose tissue carries out uncoupled respiration, releasing energy as heat instead of making ATP. Hair erector muscles contract so the hairs stand up and trap insulating air.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "thermoreceptors to hypothalamus; negative feedback; vasoconstriction reduces heat loss; shivering releases heat; uncoupled respiration in brown adipose tissue; hair erection traps air",
+            "requires": [
+              "thermoreceptors",
+              "hypothalamus",
+              "negative feedback",
+              "vasoconstriction",
+              "shivering",
+              "brown adipose",
+              "heat"
+            ],
+            "forbids": [
+              "vasodilation",
+              "capillaries constrict",
+              "blood vessels move"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-too-hot",
+          "prompt": "Which response happens when body temperature rises above the set point?",
+          "hint": "The body needs to lose heat, not make or keep it.",
+          "options": [
+            {
+              "text": "arterioles supplying the skin dilate",
+              "correct": true
+            },
+            {
+              "text": "skin capillaries move closer to the surface",
+              "correct": false
+            },
+            {
+              "text": "uncoupled respiration in brown adipose tissue increases",
+              "correct": false
+            },
+            {
+              "text": "hair erector muscles contract",
+              "correct": false
+            }
+          ],
+          "explain": "Vasodilation sends more blood near the skin, so more heat is lost. Blood vessels never move. Uncoupled respiration and hair erection are warming responses, used in the cold.",
+          "verify": {
+            "kind": "choice",
+            "truth": "arterioles supplying the skin dilate"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-behavioural",
+          "prompt": "Which of these is a behavioural way of regulating body temperature?",
+          "hint": "Behaviour is something the whole animal does, not a change inside its body.",
+          "options": [
+            {
+              "text": "penguins huddling together in a blizzard",
+              "correct": true
+            },
+            {
+              "text": "a dog shivering after a cold bath",
+              "correct": false
+            },
+            {
+              "text": "vasoconstriction in a duck's feet on ice",
+              "correct": false
+            }
+          ],
+          "explain": "Huddling is an action of the whole animal that cuts heat loss. Shivering and vasoconstriction are physiological responses inside the body.",
+          "verify": {
+            "kind": "choice",
+            "truth": "penguins huddling together in a blizzard"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Homeostasis keeps blood glucose, body temperature, blood pH and the blood's osmotic concentration within narrow limits around a set point, despite changes outside the body.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Negative feedback reverses a change in either direction, back towards the set point. Positive feedback amplifies a change, so it cannot keep a variable stable.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Blood glucose too high: beta cells in the pancreas secrete insulin; liver, muscle and fat cells absorb glucose, and liver and muscle cells store it as glycogen.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Blood glucose too low: alpha cells in the pancreas secrete glucagon; liver cells hydrolyse glycogen to glucose and release it into the blood.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Type 1 diabetes: the immune system destroys beta cells, so little or no insulin; treated with insulin. Type 2: target cells respond less to insulin; obesity, inactivity and a high-sugar diet raise the risk; risk lowered by a healthy body mass, exercise and diet; treated by diet and exercise first, then drugs (and insulin if needed).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Thermoregulation: skin thermoreceptors and the hypothalamus detect changes. In the cold: vasoconstriction, shivering, uncoupled respiration in brown adipose tissue, hair erection, and more thyroxin via the pituitary. In the heat: vasodilation and sweating.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Mixing up glucagon (the hormone from alpha cells) with glycogen (the polysaccharide stored in liver and muscle).",
+    "Writing that insulin turns into glycogen. Insulin is a signal: it makes target cells absorb glucose and store it as glycogen.",
+    "Saying type 2 diabetes means no insulin is made. In type 2, target cells respond less to insulin; in type 1, the beta cells are destroyed.",
+    "Writing that blood vessels move towards or away from the skin. Skin arterioles widen (vasodilation) or narrow (vasoconstriction).",
+    "Writing \"the brain\" as the temperature control centre. Name the hypothalamus."
+  ],
+  "examTips": [
+    "\"Explain\" blood glucose control (Paper 2 Section B): name the pancreatic cells, the hormone, its transport in the blood, the target cells and their response, and say it is negative feedback. Each linked step usually earns a mark.",
+    "\"Distinguish\" type 1 and type 2 diabetes with paired points (cause, onset, risk factors, treatment), each covering both types.",
+    "In Paper 1A, decide first whether the body is too hot or too cold, then rule out responses that go the wrong way."
+  ],
+  "readingMinutes": 24
+}

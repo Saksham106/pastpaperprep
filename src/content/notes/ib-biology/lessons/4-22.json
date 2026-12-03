@@ -1,0 +1,733 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "4.22",
+  "slug": "natural-selection",
+  "title": "Natural selection",
+  "level": "SL",
+  "topic": 4,
+  "summary": "[[natural-selection|Natural selection]] is how [[population|populations]] evolve. Individuals vary, more are born than can survive, and those best suited to their surroundings tend to leave the most offspring, so their [[allele|alleles]] become more common. Only inherited traits count, and winning a mate matters as much as staying alive.",
+  "goals": [
+    {
+      "text": "Explain how [[mutation|mutation]] and [[sexual-reproduction|sexual reproduction]] generate the [[variation|variation]] that natural selection acts on.",
+      "bullets": [
+        "D4.1.2"
+      ]
+    },
+    {
+      "text": "Explain natural selection as the mechanism of [[evolution|evolution]], from overproduction and competition to differences in survival, reproduction and [[fitness|fitness]].",
+      "bullets": [
+        "D4.1.1",
+        "D4.1.3",
+        "D4.1.5"
+      ]
+    },
+    {
+      "text": "Give examples of resources that limit population size, and of abiotic [[selection-pressure|selection pressures]] such as extreme temperatures.",
+      "bullets": [
+        "D4.1.3",
+        "D4.1.4"
+      ]
+    },
+    {
+      "text": "Explain why only heritable traits evolve, and why Darwin's [[theory|theory]] replacing Lamarckism was a [[paradigm-shift|paradigm shift]].",
+      "bullets": [
+        "D4.1.6",
+        "D4.1.1"
+      ]
+    },
+    {
+      "text": "Explain [[sexual-selection|sexual selection]] using birds of paradise, and interpret data from Endler's guppy experiments.",
+      "bullets": [
+        "D4.1.7",
+        "D4.1.8"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.8",
+    "1.12",
+    "2.16",
+    "3.21",
+    "4.3",
+    "4.8",
+    "4.13",
+    "4.16"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "survival of the fittest",
+    "Darwin and Lamarck",
+    "sources of variation",
+    "sexual selection",
+    "Endler guppies",
+    "selection pressure"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-mutation",
+      "prompt": "What is a gene mutation?",
+      "hint": "Think about what physically changes in the DNA.",
+      "options": [
+        {
+          "text": "a change in the base sequence of a gene",
+          "correct": true
+        },
+        {
+          "text": "a change to an organism's body during its life",
+          "correct": false
+        },
+        {
+          "text": "a new mix of alleles made by meiosis",
+          "correct": false
+        }
+      ],
+      "explain": "A mutation changes the base sequence of DNA. Changes to the body during life are not mutations, and meiosis only reshuffles existing alleles. Revise it in {{lesson:4.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a change in the base sequence of a gene"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-carrying-capacity",
+      "prompt": "A population of deer grows until it reaches the [[carrying-capacity|carrying capacity]] of its forest, then stops growing. Why?",
+      "hint": "What does the forest hold only a limited amount of?",
+      "options": [
+        {
+          "text": "food and other resources run short, so not all the deer can survive and breed",
+          "correct": true
+        },
+        {
+          "text": "the deer decide to stop breeding when the forest is full",
+          "correct": false
+        },
+        {
+          "text": "deer stop mutating once the population is large",
+          "correct": false
+        }
+      ],
+      "explain": "Limited resources such as food and space cap the population, so deaths balance births. Revise it in {{lesson:3.21}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "food and other resources run short, so not all the deer can survive and breed"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "variation",
+      "heading": "Where variation comes from",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "No two members of a [[population|population]] are exactly alike. Natural selection only works because of this [[variation|variation]]: it can only favour some individuals if they differ."
+        },
+        {
+          "type": "text",
+          "text": "Some differences come from the environment, such as a plant stunted by poor soil. Only inherited differences, in alleles, are passed on, so only they let natural selection change a population. Two processes produce them."
+        },
+        {
+          "type": "text",
+          "text": "1. [[mutation|Mutation]] is a random change in the base sequence of a gene. It is the only source of new [[allele|alleles]]. Most mutations are neutral or harmful; a few happen to help in a particular environment."
+        },
+        {
+          "type": "text",
+          "text": "In sexual reproduction, a mutation reaches offspring only if it happens in a cell that gives rise to [[gamete|gametes]]. A mutation in a skin cell is lost when the individual dies."
+        },
+        {
+          "type": "text",
+          "text": "2. [[sexual-reproduction|Sexual reproduction]] makes new combinations of existing alleles. [[crossing-over|Crossing over]] and [[random-orientation|random orientation]] in [[meiosis|meiosis]] give each gamete a different mix, and random [[fertilization|fertilization]] joins alleles from two parents."
+        },
+        {
+          "type": "result",
+          "statement": "Mutation generates new alleles. Sexual reproduction generates new combinations of alleles.",
+          "why": "Meiosis and fertilization reshuffle alleles that already exist; only a change in the base sequence makes a new one."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-variation-sunflowers",
+          "question": "Explain how mutation and sexual reproduction each add to the variation in a population of sunflowers. [4]",
+          "steps": [
+            "Say what mutation is and what it makes.",
+            "Add when a mutation can be inherited.",
+            "Say what sexual reproduction does, and what it does not do.",
+            "Name the steps that shuffle alleles."
+          ],
+          "answer": "Mutation is a random change in the base sequence of a gene, and it is the only way new alleles arise. A mutation is inherited only if it happens in a cell that gives rise to gametes. Sexual reproduction does not make new alleles but produces new combinations of existing alleles. Crossing over and random orientation in meiosis give each gamete a different combination, and random fertilization combines alleles from two parents.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "mutation changes base sequence and is the only source of new alleles; inherited only in gamete-forming cells; sexual reproduction makes new combinations via crossing over, random orientation and fertilization",
+            "requires": [
+              "base sequence",
+              "new alleles",
+              "gametes",
+              "new combinations",
+              [
+                "crossing over",
+                "random orientation"
+              ],
+              "fertilization"
+            ],
+            "forbids": [
+              "sexual reproduction makes new alleles",
+              "sexual reproduction creates new alleles",
+              "meiosis creates new alleles"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-new-wing-allele",
+          "prompt": "A beetle hatches carrying an allele for wing colour that neither of its parents had. What produced the new allele?",
+          "hint": "Which process changes the base sequence, rather than reshuffling what the parents already had?",
+          "options": [
+            {
+              "text": "a mutation",
+              "correct": true
+            },
+            {
+              "text": "random fertilization",
+              "correct": false
+            },
+            {
+              "text": "random orientation in meiosis",
+              "correct": false
+            },
+            {
+              "text": "the beetle's environment",
+              "correct": false
+            }
+          ],
+          "explain": "Only a mutation makes an allele that did not exist before. Fertilization and meiosis combine the parents' existing alleles in new ways, and the environment can't write a new allele into the genes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a mutation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "selection",
+      "heading": "How natural selection works",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most species produce far more offspring than can survive. A single cod releases millions of eggs. If all of them lived, the population would grow without limit."
+        },
+        {
+          "type": "text",
+          "text": "It can't, because resources are limited. Food, water, light for plants, nesting sites and space set the [[carrying-capacity|carrying capacity]]. So individuals of the same species compete for them: [[intraspecific-competition|intraspecific competition]]."
+        },
+        {
+          "type": "text",
+          "text": "Because individuals vary, some are better suited to the conditions. They are more likely to get the resources, survive and reproduce: this difference is the basis of natural selection."
+        },
+        {
+          "type": "definition",
+          "term": "fitness",
+          "statement": "How well a genotype helps an organism survive and reproduce, judged by how many of its alleles reach the next generation.",
+          "plain": "Fit means good at leaving offspring, not strong or fast."
+        },
+        {
+          "type": "definition",
+          "term": "selection pressure",
+          "statement": "A factor in the environment that makes some variants more likely than others to survive and reproduce.",
+          "plain": "Whatever is doing the sorting: a predator, a food shortage, a cold winter."
+        },
+        {
+          "type": "text",
+          "text": "A [[selection-pressure|selection pressure]] can be biotic, such as predators, disease or competition for food. [[abiotic-factor|Abiotic factors]] act too. A hard frost, a heatwave or a drought kills individuals whatever the population's size, so these are called density-independent factors."
+        },
+        {
+          "type": "definition",
+          "term": "natural selection",
+          "statement": "The process by which individuals with heritable traits that suit them to their environment survive and reproduce more than others, so the alleles for those traits become more common over generations.",
+          "plain": "The variants that leave the most offspring take over."
+        },
+        {
+          "type": "text",
+          "text": "Put it together as a chain:"
+        },
+        {
+          "type": "text",
+          "text": "1. Individuals vary, and some of the variation is heritable."
+        },
+        {
+          "type": "text",
+          "text": "2. More offspring are produced than the environment can support, so they compete."
+        },
+        {
+          "type": "text",
+          "text": "3. Under a selection pressure, those with better [[adaptation|adaptations]] are more likely to survive and reproduce."
+        },
+        {
+          "type": "text",
+          "text": "4. They pass their alleles to their offspring. Over many generations those alleles become more common: the population evolves."
+        },
+        {
+          "type": "text",
+          "text": "Natural selection never stops. It acts on every population all the time, and over billions of years it has produced the biodiversity of life on Earth."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-snail-shells",
+          "question": "Crabs that crush thin shells colonize a rocky shore where a population of snails lives. Explain how natural selection could increase the mean shell thickness of the snail population. [6]",
+          "steps": [
+            "Start with heritable variation.",
+            "Add overproduction and competition.",
+            "Name the selection pressure and who survives.",
+            "Finish with inheritance and the change over generations."
+          ],
+          "answer": "The snails vary in shell thickness, and some of this variation is caused by different alleles. The snails produce more offspring than the shore can support, so they compete for food and space. The crabs are a selection pressure, because they crush thin-shelled snails more easily. Snails with thicker shells are better adapted, so they are more likely to survive and reproduce. They pass the alleles for thick shells on to their offspring. Over many generations these alleles become more common, so the mean shell thickness of the population increases.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "heritable variation; overproduction and competition; crabs as selection pressure; thick shells survive and reproduce; alleles passed on; more common over generations",
+            "requires": [
+              "vary",
+              "alleles",
+              [
+                "more offspring",
+                "overproduction"
+              ],
+              "compete",
+              "selection pressure",
+              "more likely to survive and reproduce",
+              "offspring",
+              "many generations",
+              [
+                "more common",
+                "more frequent"
+              ]
+            ],
+            "forbids": [
+              "need to",
+              "in order to survive",
+              "grow thicker shells during",
+              "individual snails evolve"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-cold-winters",
+          "question": "A series of very cold winters hits a population of wrens, small songbirds. Explain how the cold acts as a selection pressure on the population. [3]",
+          "steps": [
+            "Name the kind of factor the cold is.",
+            "Link a heritable difference to survival.",
+            "Finish with breeding and inheritance."
+          ],
+          "answer": "The cold is an abiotic factor that kills wrens whatever the population size. Wrens vary in heritable traits such as feather density, so some lose heat more slowly. These wrens are more likely to survive the winters and breed. Their alleles are passed on and become more common in later generations.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "cold is a density-independent abiotic factor; heritable variation in heat loss; better-insulated birds survive and breed; their alleles become more common",
+            "requires": [
+              "abiotic",
+              "heritable",
+              "more likely to survive",
+              [
+                "breed",
+                "reproduce"
+              ],
+              [
+                "passed on",
+                "inherited"
+              ]
+            ],
+            "forbids": [
+              "grow more feathers because",
+              "need to",
+              "density-dependent"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fittest-hare",
+          "prompt": "In a population of hares, which individual has the greatest fitness?",
+          "hint": "Fitness is about passing alleles on.",
+          "options": [
+            {
+              "text": "the one that leaves the most surviving offspring",
+              "correct": true
+            },
+            {
+              "text": "the fastest runner",
+              "correct": false
+            },
+            {
+              "text": "the largest and strongest",
+              "correct": false
+            },
+            {
+              "text": "the one that lives longest",
+              "correct": false
+            }
+          ],
+          "explain": "Fitness is measured by the alleles that reach the next generation. Speed, strength or a long life only raise fitness if they lead to more offspring.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the one that leaves the most surviving offspring"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-abiotic-pressure",
+          "prompt": "Which is an abiotic selection pressure on a population of rabbits?",
+          "hint": "Abiotic means non-living.",
+          "options": [
+            {
+              "text": "a late frost that kills young rabbits",
+              "correct": true
+            },
+            {
+              "text": "foxes that catch slow rabbits",
+              "correct": false
+            },
+            {
+              "text": "competition between rabbits for burrows",
+              "correct": false
+            },
+            {
+              "text": "a virus spreading through the warren",
+              "correct": false
+            }
+          ],
+          "explain": "Frost is a non-living factor. Foxes, other rabbits and viruses are biotic selection pressures.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a late frost that kills young rabbits"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you also study gene pools, allele frequencies and the patterns that selection can produce in a population.",
+          "lesson": "4.23"
+        }
+      ]
+    },
+    {
+      "id": "heritability",
+      "heading": "Only heritable traits evolve",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A population can only evolve in a trait if the trait is passed on: it must be heritable. A heritable trait is coded in the base sequence of genes, which gametes carry to the next generation."
+        },
+        {
+          "type": "text",
+          "text": "Characteristics acquired during life are not heritable. Tanned skin or muscles built in a gym come from the environment or from use. They don't change the base sequence of genes in gametes, so offspring don't inherit them."
+        },
+        {
+          "type": "text",
+          "text": "In Darwin's time many naturalists accepted that species change, but no one had a convincing mechanism. Jean-Baptiste Lamarck proposed that changes made by using or not using body parts are passed on: the inheritance of acquired characteristics."
+        },
+        {
+          "type": "text",
+          "text": "In 1859 Charles Darwin set out natural selection as the mechanism (Alfred Russel Wallace reached it independently). It needed no inheritance of acquired characteristics, and it replaced Lamarckism as the accepted [[theory|theory]]."
+        },
+        {
+          "type": "definition",
+          "term": "paradigm shift",
+          "statement": "A switch from one accepted way of explaining a field's observations to a new one, as when natural selection replaced Lamarckism.",
+          "plain": "Not a small correction: the whole way of thinking about the problem changes."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-runner-children",
+          "question": "A woman trains for years as a long-distance runner, and her leg muscles grow larger. Explain why her children will not inherit larger leg muscles from this training. [3]",
+          "steps": [
+            "Name the kind of characteristic.",
+            "Say what it does not change.",
+            "Say what can be passed on."
+          ],
+          "answer": "Larger muscles from training are an acquired characteristic, caused by use during her life. Training does not change the base sequence of the genes in her egg cells. Only heritable traits coded in genes pass to offspring, so her children do not inherit the effect of her training.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "acquired characteristic; no change to the base sequence of genes in gametes; only heritable, gene-coded traits are passed on",
+            "requires": [
+              "acquired",
+              "base sequence",
+              [
+                "egg cells",
+                "gametes"
+              ],
+              "heritable"
+            ],
+            "forbids": [
+              "will inherit larger",
+              "passes on her muscles",
+              "changes her genes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lamarckian-statement",
+          "prompt": "Which statement about giraffes is Lamarckian rather than Darwinian?",
+          "hint": "Lamarck's idea relies on a change made during an individual's life being passed on.",
+          "options": [
+            {
+              "text": "giraffes stretched their necks to reach leaves, and their young were born with longer necks",
+              "correct": true
+            },
+            {
+              "text": "giraffes with longer necks reached more food and left more offspring",
+              "correct": false
+            },
+            {
+              "text": "some of the variation in neck length among giraffes is caused by different alleles",
+              "correct": false
+            }
+          ],
+          "explain": "Passing on a change made during life is Lamarck's mechanism. The other two describe heritable variation and differences in reproduction: natural selection.",
+          "verify": {
+            "kind": "choice",
+            "truth": "giraffes stretched their necks to reach leaves, and their young were born with longer necks"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-paradigm-shift",
+          "prompt": "Which is the best example of a paradigm shift?",
+          "hint": "A paradigm shift replaces the whole framework, not a detail inside it.",
+          "options": [
+            {
+              "text": "natural selection replacing the inheritance of acquired characteristics as the accepted mechanism of evolution",
+              "correct": true
+            },
+            {
+              "text": "measuring the beak length of finches more precisely with a new instrument",
+              "correct": false
+            },
+            {
+              "text": "adding a newly discovered species to a known genus",
+              "correct": false
+            }
+          ],
+          "explain": "Darwin's mechanism replaced Lamarck's, so the framework itself changed. Better measurements and new species fit inside an existing framework.",
+          "verify": {
+            "kind": "choice",
+            "truth": "natural selection replacing the inheritance of acquired characteristics as the accepted mechanism of evolution"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sexual-selection",
+      "heading": "Sexual selection and Endler's guppies",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Surviving is only half of fitness: an animal must also mate. Where females choose among males, traits that win mates spread too."
+        },
+        {
+          "type": "definition",
+          "term": "sexual selection",
+          "statement": "Selection that favours traits raising an animal's success in attracting a mate and reproducing, so those traits become more common in the population.",
+          "plain": "Being chosen as a mate counts as much as staying alive."
+        },
+        {
+          "type": "text",
+          "text": "Male birds of paradise in New Guinea grow long, brightly coloured plumage and perform elaborate courtship dances. Females mate with the males whose display impresses them most. Those males father more offspring, so alleles for showy plumage become more common."
+        },
+        {
+          "type": "text",
+          "text": "The plumage costs energy and attracts predators. It persists because the extra matings outweigh the cost. Only a healthy, well-fed male can grow and keep it, so it signals overall fitness."
+        },
+        {
+          "type": "text",
+          "text": "Selection pressures can pull in opposite directions. John Endler studied this in guppies (Poecilia reticulata) from streams in Trinidad. Male guppies have coloured spots. Females prefer males with more spots, but spotted males are easier for predators to see."
+        },
+        {
+          "type": "text",
+          "text": "In the wild, males living with a strong predator, the pike cichlid, had fewer spots than males living with only a weak predator, the killifish Rivulus."
+        },
+        {
+          "type": "text",
+          "text": "To test whether predation caused this, Endler controlled the selection pressure. He split one varied population between ponds with a strong predator, a weak predator or none, kept everything else the same, and counted the males' spots after several generations."
+        },
+        {
+          "type": "text",
+          "text": "Spots increased with no predator or only the weak one, as sexual selection won, and decreased with the strong predator, which removed the most visible males. Because only the predator differed, the change could be put down to it."
+        },
+        {
+          "type": "text",
+          "text": "This is how an experiment models natural and sexual selection: the experimenter sets the selection pressure and watches the population evolve."
+        },
+        {
+          "type": "example",
+          "id": "ex-guppy-percentage-change",
+          "question": "In an experiment based on Endler's, the mean number of spots per male guppy was recorded at the start and after 15 months. $\\begin{array}{l|c} \\text{ponds} & \\text{mean spots per male} \\\\ \\hline \\text{all ponds at start} & 10.4 \\\\ \\text{no predator, 15 months} & 12.2 \\\\ \\text{weak predator, 15 months} & 12.6 \\\\ \\text{strong predator, 15 months} & 7.9 \\end{array}$ Calculate the percentage change in the mean number of spots in the strong-predator ponds.",
+          "steps": [
+            "Percentage change $= \\frac{\\text{final} - \\text{initial}}{\\text{initial}} \\times 100$.",
+            "Substitute: $\\frac{7.9 - 10.4}{10.4} \\times 100 = \\frac{-2.5}{10.4} \\times 100$.",
+            "Calculate: $-24.038...$, so $-24.0\\%$ to 3 significant figures. The minus sign shows a decrease."
+          ],
+          "answer": "$\\text{percentage change} \\approx -24.0\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(7.9 - 10.4)/10.4*100",
+            "sf": 3,
+            "unit": "%"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-guppy-trends",
+          "question": "Using the data in the table above, explain the different changes in spot number in the no-predator ponds and the strong-predator ponds. [4]",
+          "steps": [
+            "Quote the change in the no-predator ponds and explain it.",
+            "Link it to more offspring inheriting the trait.",
+            "Quote the change in the strong-predator ponds and explain it."
+          ],
+          "answer": "In the no-predator ponds the mean number of spots rose from 10.4 to 12.2 per male. Females mate more often with males that have more spots, so sexual selection favours spots. These males have more offspring, which inherit the alleles for more spots. In the strong-predator ponds the mean fell from 10.4 to 7.9, because males with more spots are more easily seen and eaten before they reproduce, so predation selects against spots.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "no predator: 10.4 to 12.2, females mate with spotted males, sexual selection, offspring inherit alleles; strong predator: 10.4 to 7.9, spotted males eaten, predation selects against spots",
+            "requires": [
+              "12.2",
+              "7.9",
+              [
+                "mate more often",
+                "mate with"
+              ],
+              "sexual selection",
+              "inherit",
+              [
+                "eaten",
+                "caught"
+              ]
+            ],
+            "forbids": [
+              "choose to have fewer spots",
+              "amount of spots",
+              "need fewer spots"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-endler-control",
+          "prompt": "Why did Endler keep every condition except the predator the same in all the ponds?",
+          "hint": "Think about what a controlled experiment lets you conclude.",
+          "options": [
+            {
+              "text": "so that differences in spot number could be put down to the predator",
+              "correct": true
+            },
+            {
+              "text": "so that females would mate only with spotted males",
+              "correct": false
+            },
+            {
+              "text": "so that no mutations could happen in the guppies",
+              "correct": false
+            }
+          ],
+          "explain": "With only one factor varied, a difference between ponds can be linked to it. Equal conditions don't control female choice or stop mutations.",
+          "verify": {
+            "kind": "choice",
+            "truth": "so that differences in spot number could be put down to the predator"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-costly-plumage",
+          "prompt": "The plumage of male birds of paradise makes them easier for predators to find. Why has it still spread?",
+          "hint": "Survival is only one part of fitness.",
+          "options": [
+            {
+              "text": "males with the most striking plumage mate more often and leave more offspring",
+              "correct": true
+            },
+            {
+              "text": "males grow brighter plumage during their lives because females need it",
+              "correct": false
+            },
+            {
+              "text": "the plumage helps males compete with other species for food",
+              "correct": false
+            }
+          ],
+          "explain": "Striking males are chosen as mates more often, so their alleles spread despite the risk. Growing a trait because it is needed is a Lamarckian idea.",
+          "verify": {
+            "kind": "choice",
+            "truth": "males with the most striking plumage mate more often and leave more offspring"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Mutation is the only source of new alleles; in sexual reproduction only mutations in gamete-forming cells are inherited. Sexual reproduction (meiosis, then random fertilization) makes new combinations of existing alleles.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Natural selection: heritable variation; more offspring than resources can support, so competition; individuals better adapted to a selection pressure survive and reproduce more, so while the pressure lasts their alleles become more common over generations.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Fitness is a genotype's success in surviving and reproducing, judged by the alleles it passes on, not by strength.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Selection pressures are biotic (predators, disease, competition) or abiotic. Extreme heat, cold or drought kill individuals whatever the population size.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Only heritable traits evolve: acquired characteristics don't change the base sequence of genes in gametes. Darwin's theory replacing Lamarckism was a paradigm shift.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Sexual selection favours traits that win mates, such as bird-of-paradise plumage, even when costly, because they can signal overall fitness.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Endler's guppies: with only the predator varied, male spots increased with no predator or a weak one (sexual selection) and decreased with a strong one (predation).",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that organisms change because they need to, or that individuals evolve. The population changes over generations as better-adapted individuals leave more offspring.",
+    "Saying acquired characteristics are inherited. Changes made during life don't alter the base sequence of genes in gametes; that idea is Lamarckism.",
+    "Saying sexual reproduction makes new alleles. It makes new combinations of alleles; only mutation makes new ones.",
+    "Reading \"survival of the fittest\" as \"the strongest survive\". Fitness is reproductive success: an animal that never breeds passes on no alleles.",
+    "Saying spotted males \"attract\" females and stopping there. For sexual selection, go on to mating, more offspring and the alleles being passed on."
+  ],
+  "examTips": [
+    "\"Explain\" natural selection (Paper 2 Section B can give it 7 marks): one sentence per link, from heritable variation and overproduction, through competition and a named selection pressure, to survival, reproduction and alleles becoming more common over generations.",
+    "In Paper 1B data on Endler's guppies, quote values with the comparison, then name the pressure behind each trend: sexual selection where spots increase, predation where they decrease. Write \"number of spots\", not \"amount\".",
+    "\"Identify\" a source of genetic variation: one is enough, such as mutation, crossing over, random orientation or random fertilization."
+  ],
+  "readingMinutes": 25
+}

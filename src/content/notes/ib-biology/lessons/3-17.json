@@ -1,0 +1,626 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "3.17",
+  "slug": "pathogens-and-innate-defences",
+  "title": "Pathogens and innate defences",
+  "level": "SL",
+  "topic": 3,
+  "summary": "A [[pathogen|pathogen]] is an organism or [[virus|virus]] that causes infectious disease, usually a virus, bacterium, fungus or protist. Skin and mucous membranes keep most pathogens out, and blood clots seal cuts. Pathogens that still get in meet [[phagocyte|phagocytes]], white blood cells of the [[innate-immune-system|innate immune system]] that engulf and digest them.",
+  "goals": [
+    {
+      "text": "Name the groups of pathogens that cause infectious disease, and give examples of careful observation that helped control disease.",
+      "bullets": [
+        "C3.2.1"
+      ]
+    },
+    {
+      "text": "Outline how skin and mucous membranes act as physical and chemical barriers to pathogens.",
+      "bullets": [
+        "C3.2.2"
+      ]
+    },
+    {
+      "text": "Explain how a blood clot forms and seals a cut, from platelets to fibrin.",
+      "bullets": [
+        "C3.2.3"
+      ]
+    },
+    {
+      "text": "Distinguish between the innate and the [[adaptive-immune-system|adaptive immune system]].",
+      "bullets": [
+        "C3.2.4"
+      ]
+    },
+    {
+      "text": "Describe how phagocytes reach an infection, then take in pathogens by [[endocytosis|endocytosis]] and digest them.",
+      "bullets": [
+        "C3.2.5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.8",
+    "2.12"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "types of pathogen",
+    "primary defences against infection",
+    "blood clotting cascade",
+    "innate vs adaptive immunity",
+    "how phagocytes work",
+    "Semmelweis and John Snow"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-lysosome",
+      "prompt": "Which organelle holds the digestive enzymes a cell uses to break down large molecules?",
+      "hint": "It is a small sac bounded by a membrane, which keeps its enzymes away from the rest of the cell.",
+      "options": [
+        {
+          "text": "lysosome",
+          "correct": true
+        },
+        {
+          "text": "ribosome",
+          "correct": false
+        },
+        {
+          "text": "Golgi apparatus",
+          "correct": false
+        },
+        {
+          "text": "nucleus",
+          "correct": false
+        }
+      ],
+      "explain": "Lysosomes are vesicles full of digestive enzymes. Ribosomes make proteins, the Golgi apparatus processes and packages them, and the nucleus holds the DNA. Revise it in {{lesson:2.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "lysosome"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-capillary",
+      "prompt": "Why can materials pass easily between the blood in a capillary and the tissue around it?",
+      "hint": "Think about the thickness of the capillary wall.",
+      "options": [
+        {
+          "text": "the capillary wall is only one cell thick",
+          "correct": true
+        },
+        {
+          "text": "the capillary wall has thick layers of muscle",
+          "correct": false
+        },
+        {
+          "text": "capillaries have valves that open into the tissue",
+          "correct": false
+        }
+      ],
+      "explain": "A capillary wall is a single layer of thin cells, often with small gaps between them, so the distance is short. Arteries, not capillaries, have thick muscle, and valves are found in veins. Revise it in {{lesson:2.12}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the capillary wall is only one cell thick"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "pathogens",
+      "heading": "Pathogens and infectious disease",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Influenza, tuberculosis and malaria are infectious diseases. Each is caused by something that gets into the body and multiplies there."
+        },
+        {
+          "type": "definition",
+          "term": "pathogen",
+          "statement": "An organism or virus that causes disease.",
+          "plain": "A germ that makes you ill."
+        },
+        {
+          "type": "text",
+          "text": "The word [[pathogen|pathogen]] is usually kept for four groups: viruses (influenza), bacteria (tuberculosis), fungi (athlete's foot) and protists (Plasmodium, which causes malaria)."
+        },
+        {
+          "type": "text",
+          "text": "Bacteria are [[prokaryote|prokaryotes]]. Fungi and protists are [[eukaryote|eukaryotes]]. No archaea are known to cause disease in humans, although some live harmlessly in our gut."
+        },
+        {
+          "type": "text",
+          "text": "A [[virus|virus]] is not a living organism. It is genetic material, DNA or RNA, inside a protein coat. It has no metabolism of its own, so it can reproduce only inside a host cell."
+        },
+        {
+          "type": "check",
+          "id": "check-no-pathogens",
+          "prompt": "Which group contains no known pathogens of humans?",
+          "hint": "Three of these groups are the usual pathogen groups.",
+          "options": [
+            {
+              "text": "archaea",
+              "correct": true
+            },
+            {
+              "text": "protists",
+              "correct": false
+            },
+            {
+              "text": "fungi",
+              "correct": false
+            },
+            {
+              "text": "bacteria",
+              "correct": false
+            }
+          ],
+          "explain": "Bacteria, fungi and protists all include pathogens, as do viruses. No archaea are known to cause human disease.",
+          "verify": {
+            "kind": "choice",
+            "truth": "archaea"
+          }
+        },
+        {
+          "type": "text",
+          "text": "People controlled infectious disease before anyone had shown that microorganisms cause it. Careful observation showed them where disease came from."
+        },
+        {
+          "type": "text",
+          "text": "In Vienna in the 1840s, Ignaz Semmelweis noticed that far more mothers died of childbed fever (an infection after giving birth) on a ward run by doctors than on one run by midwives. The doctors often came straight from dissecting dead bodies."
+        },
+        {
+          "type": "text",
+          "text": "In London in 1854, John Snow marked cholera deaths on a street map. They clustered around one water pump, in Broad Street. His map was strong evidence that cholera spreads through contaminated water, not through bad air. At his urging, the pump's handle was removed."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-semmelweis",
+          "question": "Explain how careful observation allowed Semmelweis to reduce deaths from childbed fever. [3]",
+          "steps": [
+            "Start with what he observed: the difference between the two wards.",
+            "Link it to a cause: what the doctors did before delivering babies.",
+            "Give the change he made and its result."
+          ],
+          "answer": "Semmelweis observed that the death rate from childbed fever was much higher on the ward where doctors delivered babies than on the midwives' ward. He linked this to the doctors coming from dissecting bodies, and suggested they carried the cause of the disease to the mothers on their hands. He made the doctors wash their hands in a disinfecting solution of chlorinated lime, and the death rate fell sharply.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "death rate higher on the doctors' ward; doctors came from dissecting bodies and carried the cause on their hands; hand washing with chlorinated lime; death rate fell",
+            "requires": [
+              "higher",
+              [
+                "dissecting",
+                "autopsies"
+              ],
+              "hands",
+              [
+                "wash their hands",
+                "hand washing",
+                "handwashing"
+              ],
+              [
+                "fell",
+                "dropped",
+                "decreased"
+              ]
+            ],
+            "forbids": [
+              "antibiotic",
+              "vaccin"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "barriers",
+      "heading": "Skin, mucous membranes and blood clotting",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most pathogens never get inside you. Skin and mucous membranes form the primary defence: barriers that work against all pathogens alike."
+        },
+        {
+          "type": "text",
+          "text": "Skin is a physical barrier. Its outer layer is made of tough, dead cells packed with the protein keratin. Pathogens can't cross it while it is unbroken, and the dead cells are shed all the time, taking microbes with them."
+        },
+        {
+          "type": "text",
+          "text": "Skin is also a chemical barrier. Glands release sweat and an oily secretion, sebum. These keep the skin surface slightly acidic and contain chemicals that slow the growth of bacteria and fungi."
+        },
+        {
+          "type": "text",
+          "text": "Mucous membranes line the airways, the gut, and the urinary and reproductive tracts. They are thin and moist, so they are weaker physical barriers than skin. They also secrete mucus."
+        },
+        {
+          "type": "text",
+          "text": "Mucus is sticky, so it traps pathogens and dust. It contains lysozyme, an [[enzyme|enzyme]] that breaks down the cell walls of many bacteria. In the airways, cilia sweep the mucus up to the throat, where it is swallowed and stomach acid kills many of the trapped pathogens."
+        },
+        {
+          "type": "check",
+          "id": "check-skin-chemical",
+          "prompt": "Which feature makes skin a chemical barrier, not only a physical one?",
+          "hint": "A chemical barrier works through substances, not through a solid layer.",
+          "options": [
+            {
+              "text": "secretions that keep its surface slightly acidic",
+              "correct": true
+            },
+            {
+              "text": "a tough outer layer of dead cells",
+              "correct": false
+            },
+            {
+              "text": "cilia that sweep pathogens away",
+              "correct": false
+            },
+            {
+              "text": "sticky mucus that traps pathogens",
+              "correct": false
+            }
+          ],
+          "explain": "Sweat and sebum make the surface acidic and slow microbial growth: that is the chemical barrier. The dead-cell layer is the physical barrier. Cilia and mucus belong to mucous membranes, not skin.",
+          "verify": {
+            "kind": "choice",
+            "truth": "secretions that keep its surface slightly acidic"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-airways",
+          "question": "Outline how the lining of the airways stops pathogens reaching the lungs. [3]",
+          "steps": [
+            "Name the lining and say it is a barrier.",
+            "Say what it secretes and what that does.",
+            "Say how the trapped pathogens are removed."
+          ],
+          "answer": "The airways are lined by a mucous membrane, which acts as a barrier to pathogens. It secretes mucus, which is sticky and traps pathogens. Cilia sweep the mucus up to the throat, where it is swallowed, so the trapped pathogens are carried away from the lungs.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "mucous membrane is a barrier; secretes sticky mucus that traps pathogens; cilia sweep mucus to the throat to be swallowed",
+            "requires": [
+              "mucous membrane",
+              "barrier",
+              "sticky",
+              [
+                "traps",
+                "trap"
+              ],
+              "cilia"
+            ],
+            "forbids": [
+              "antibodies",
+              "cilia trap"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "A cut breaks the skin barrier. Blood clotting seals it quickly, which stops blood loss and blocks the way in for pathogens."
+        },
+        {
+          "type": "text",
+          "text": "1. Platelets, small cell fragments in the blood, release clotting factors at the damaged blood vessel."
+        },
+        {
+          "type": "text",
+          "text": "2. The clotting factors start a cascade: each reaction activates the next, so the response builds up very fast. The cascade ends by activating the enzyme thrombin."
+        },
+        {
+          "type": "text",
+          "text": "3. Thrombin converts fibrinogen, a soluble protein in blood plasma, into fibrin, which forms insoluble fibres."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{fibrinogen (soluble)} \\xrightarrow{\\text{thrombin}} \\text{fibrin (insoluble)}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "4. The fibrin fibres form a mesh that traps erythrocytes (red blood cells). This is the clot. It seals the cut and later dries into a scab."
+        },
+        {
+          "type": "check",
+          "id": "check-fibre-protein",
+          "prompt": "Which substance forms the fibres that trap red blood cells in a clot?",
+          "hint": "The soluble plasma protein is converted into it by an enzyme.",
+          "options": [
+            {
+              "text": "fibrin",
+              "correct": true
+            },
+            {
+              "text": "fibrinogen",
+              "correct": false
+            },
+            {
+              "text": "thrombin",
+              "correct": false
+            },
+            {
+              "text": "clotting factors",
+              "correct": false
+            }
+          ],
+          "explain": "Fibrinogen is soluble; thrombin converts it into insoluble fibrin, which forms the mesh. Thrombin is the enzyme, and the clotting factors start the cascade that activates it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "fibrin"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-clot",
+          "question": "A gardener scratches a hand on a thorn. Explain how a clot forms at the scratch and how it protects against infection. [4]",
+          "steps": [
+            "Start with the platelets and what they release.",
+            "Name the enzyme the cascade activates and what it converts.",
+            "Say what the fibres do.",
+            "Link the clot to keeping pathogens out."
+          ],
+          "answer": "Platelets at the scratch release clotting factors. These start a cascade of reactions that activates the enzyme thrombin. Thrombin converts soluble fibrinogen into insoluble fibrin fibres, which form a mesh that traps red blood cells to make a clot. The clot seals the scratch, so pathogens such as bacteria cannot enter the body through it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "platelets release clotting factors; cascade activates thrombin; thrombin converts fibrinogen to fibrin; fibrin traps red blood cells; clot seals the wound against pathogens",
+            "requires": [
+              "platelets",
+              "clotting factors",
+              "thrombin",
+              [
+                "fibrinogen into insoluble fibrin",
+                "fibrinogen into fibrin",
+                "fibrinogen to fibrin"
+              ],
+              [
+                "traps red blood cells",
+                "traps erythrocytes"
+              ],
+              "seals",
+              "pathogens"
+            ],
+            "forbids": [
+              "platelets turn into fibrin",
+              "fibrin into fibrinogen"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "immunity",
+      "heading": "Innate and adaptive immunity, and phagocytes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Pathogens that get past the barriers meet the immune system. It has two parts that work together."
+        },
+        {
+          "type": "definition",
+          "term": "innate immune system",
+          "statement": "The part of the immune system that responds in the same, non-specific way to whole groups of pathogens, and stays the same throughout life.",
+          "plain": "A general defence you are born with."
+        },
+        {
+          "type": "definition",
+          "term": "adaptive immune system",
+          "statement": "The part of the immune system in which lymphocytes respond specifically to one particular pathogen and keep a memory of it.",
+          "plain": "A targeted defence that learns from each infection."
+        },
+        {
+          "type": "text",
+          "text": "Because the [[adaptive-immune-system|adaptive immune system]] remembers, its response to a pathogen it has met before is faster and stronger. The [[innate-immune-system|innate immune system]] reacts the same way every time. [[lymphocyte|Lymphocytes]] and antibodies are taught in {{lesson:3.18}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-immunity",
+          "question": "Distinguish between the innate and the adaptive immune systems. [2]",
+          "steps": [
+            "\"Distinguish\" needs a difference stated for both systems, joined by \"whereas\".",
+            "Point 1: how specific each response is.",
+            "Point 2: whether each changes during life."
+          ],
+          "answer": "The innate immune system is non-specific and responds to broad groups of pathogens, whereas the adaptive immune system responds specifically to one particular pathogen. The innate system's response does not change during life, whereas the adaptive system keeps a memory of pathogens it has met, so its later responses are faster and stronger.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "innate non-specific, broad groups, whereas adaptive specific to one pathogen; innate unchanged through life, whereas adaptive builds a memory so later responses are faster",
+            "requires": [
+              "non-specific",
+              "specifically",
+              "whereas",
+              [
+                "does not change",
+                "stays the same"
+              ],
+              "memory"
+            ],
+            "forbids": [
+              "innate immune system is specific",
+              "innate system keeps a memory",
+              "adaptive immune system is non-specific"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-innate-feature",
+          "prompt": "Which is a feature of the innate immune system but not of the adaptive immune system?",
+          "hint": "Which system learns from each infection?",
+          "options": [
+            {
+              "text": "it responds in the same way throughout life",
+              "correct": true
+            },
+            {
+              "text": "it keeps a memory of pathogens it has met",
+              "correct": false
+            },
+            {
+              "text": "it targets one particular pathogen",
+              "correct": false
+            },
+            {
+              "text": "it uses lymphocytes to make antibodies",
+              "correct": false
+            }
+          ],
+          "explain": "The innate system's response never changes. Memory, specificity and antibodies from lymphocytes are all features of the adaptive system.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it responds in the same way throughout life"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The one part of the innate system you need is the [[phagocyte|phagocyte]], a white blood cell that destroys pathogens. Phagocytes travel in the blood, but most infections are in the tissues, so they must get there first."
+        },
+        {
+          "type": "text",
+          "text": "1. Amoeboid movement. A phagocyte changes shape and pushes out extensions of its cytoplasm, like an amoeba. This lets it squeeze between the cells of a [[capillary|capillary]] wall and crawl through the tissue to the infection."
+        },
+        {
+          "type": "text",
+          "text": "2. Recognition. It recognizes a pathogen by molecules on the pathogen's surface that the body's own cells don't have."
+        },
+        {
+          "type": "text",
+          "text": "3. Engulfing. Its plasma membrane folds around the pathogen and pinches off, enclosing it in a [[vesicle|vesicle]]. This is [[endocytosis|endocytosis]]."
+        },
+        {
+          "type": "text",
+          "text": "4. Digestion. Lysosomes fuse with the vesicle and release their enzymes into it. The enzymes digest the pathogen by [[hydrolysis|hydrolysis]], while the rest of the cell is untouched."
+        },
+        {
+          "type": "figure",
+          "id": "3-17-phagocyte-action",
+          "alt": "Three stages, left to right. First, a phagocyte squeezes through a gap between two cells of a capillary wall, half of it still in the blood above and half in the tissue below, labelled amoeboid movement. Second, in the tissue, the phagocyte's membrane folds up around a rod-shaped bacterium, labelled endocytosis; the bacterium is labelled as recognized by its surface molecules. Third, the bacterium is enclosed in a round vesicle and a smaller lysosome full of enzymes moves towards it to fuse, labelled lysosome enzymes digest the bacterium.",
+          "caption": "A phagocyte leaves the blood, engulfs a pathogen by [[endocytosis|endocytosis]] and digests it."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-phagocytes",
+          "question": "Describe how phagocytes deal with bacteria that enter a graze on the skin. [4]",
+          "steps": [
+            "How the phagocytes get from the blood to the graze.",
+            "How they identify the bacteria.",
+            "How they take the bacteria in.",
+            "How the bacteria are destroyed."
+          ],
+          "answer": "Phagocytes leave the blood by squeezing through capillary walls using amoeboid movement, and move to the site of infection. They recognize the bacteria by molecules on the bacterial surface. Each phagocyte engulfs bacteria by endocytosis, enclosing them in a vesicle. Lysosomes fuse with the vesicle, and their enzymes digest the bacteria.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "amoeboid movement out of capillaries to the infection; recognize surface molecules; engulf by endocytosis into a vesicle; lysosome enzymes digest the bacteria",
+            "requires": [
+              "amoeboid",
+              "capillary",
+              "recognize",
+              "endocytosis",
+              "lysosomes",
+              "digest"
+            ],
+            "forbids": [
+              "antibodies",
+              "kills the bacteria with antibiotics"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-phagocyte-route",
+          "prompt": "How does a phagocyte get from the blood to bacteria in the tissue of a wound?",
+          "hint": "Think about how the cell moves and how thin a capillary wall is.",
+          "options": [
+            {
+              "text": "it squeezes through the capillary wall by amoeboid movement",
+              "correct": true
+            },
+            {
+              "text": "it swims through the tissue using a flagellum",
+              "correct": false
+            },
+            {
+              "text": "it is taken out of the blood by endocytosis into skin cells",
+              "correct": false
+            },
+            {
+              "text": "it stays in the blood and waits for the bacteria to reach it",
+              "correct": false
+            }
+          ],
+          "explain": "Phagocytes change shape and squeeze between the cells of capillary walls, then crawl to the infection. They have no flagellum, and they go to the pathogens rather than waiting for them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it squeezes through the capillary wall by amoeboid movement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "A pathogen is an organism or virus that causes disease; the word usually means viruses, bacteria, fungi and protists. No archaea are known to cause human disease, and viruses are not living.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Careful observation helped control disease before microorganisms were shown to cause it: Semmelweis cut childbed fever deaths in Vienna with hand washing, and John Snow linked cholera in London to a contaminated water pump.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Skin is a physical barrier (tough layer of dead cells) and a chemical barrier (acidic secretions). Mucous membranes secrete sticky mucus that traps pathogens; in the airways, cilia sweep it away.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Clotting: platelets release clotting factors $\\rightarrow$ cascade activates thrombin $\\rightarrow$ thrombin converts soluble fibrinogen to insoluble fibrin $\\rightarrow$ fibrin mesh traps erythrocytes. The clot seals the cut against blood loss and pathogens.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Innate immune system: non-specific, responds to broad groups of pathogens, unchanged through life. Adaptive immune system: specific to one pathogen, keeps a memory so later responses are faster and stronger.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Phagocytes move by amoeboid movement out of capillaries to the infection, recognize the pathogen, engulf it by endocytosis and digest it with enzymes from lysosomes.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling a virus a living cell. It is a non-living particle of DNA or RNA in a protein coat, and it reproduces only inside a host cell.",
+    "Writing that platelets or thrombin turn into fibrin. Thrombin is an enzyme: it converts the plasma protein fibrinogen into fibrin.",
+    "Saying a clot only stops bleeding. In a question about defence, add that it seals the cut so pathogens can't enter.",
+    "Giving skin cilia or mucus. Those belong to mucous membranes; skin's barriers are its dead outer layer and acidic secretions.",
+    "Calling the innate system specific, or saying it has memory. Only the adaptive system is specific and builds a memory.",
+    "Saying phagocytes make antibodies. Phagocytes engulf and digest pathogens; antibodies come from lymphocytes in the adaptive system."
+  ],
+  "examTips": [
+    "\"Distinguish\" innate from adaptive immunity: state each difference for both systems, joined by \"whereas\" (non-specific whereas specific; unchanging whereas builds memory).",
+    "\"Outline\" the role of skin or mucous membranes: give each barrier and how it stops pathogens, one point per mark (dead outer layer, acidic secretions, sticky mucus, cilia).",
+    "\"Explain\" how a cut is sealed: give the steps in order (platelets, clotting factors, thrombin, fibrinogen to fibrin, trapped erythrocytes), then link the clot to keeping pathogens out.",
+    "In Paper 1A, check which system an immune cell belongs to: phagocytes are innate, lymphocytes are adaptive."
+  ],
+  "readingMinutes": 20
+}

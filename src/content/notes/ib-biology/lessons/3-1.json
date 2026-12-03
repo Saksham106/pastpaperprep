@@ -1,0 +1,743 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "3.1",
+  "slug": "enzymes-and-metabolism",
+  "title": "Enzymes and metabolism",
+  "level": "SL",
+  "topic": 3,
+  "summary": "An [[enzyme|enzyme]] is a [[globular-protein|globular protein]] that speeds up one specific reaction without being used up. Thousands of different enzymes run [[metabolism|metabolism]], building molecules up in [[anabolism|anabolism]] and breaking them down in [[catabolism|catabolism]]. The substrate binds to the [[active-site|active site]] by [[induced-fit|induced fit]], and the enzyme lowers the [[activation-energy|activation energy]]. Temperature, pH and substrate concentration change the rate through collisions and [[denaturation|denaturation]].",
+  "goals": [
+    {
+      "text": "Explain why cells need enzymes to speed up reactions, and why enzyme specificity means many different enzymes are needed to run and control metabolism.",
+      "bullets": [
+        "C1.1.1",
+        "C1.1.2"
+      ]
+    },
+    {
+      "text": "Distinguish anabolic from catabolic reactions, with examples of each.",
+      "bullets": [
+        "C1.1.3"
+      ]
+    },
+    {
+      "text": "Describe an enzyme as a globular protein whose active site, though made of a few [[amino-acid|amino acids]], depends on the whole 3D structure.",
+      "bullets": [
+        "C1.1.4"
+      ]
+    },
+    {
+      "text": "Explain induced fit, specificity and denaturation in terms of the shape of the active site.",
+      "bullets": [
+        "C1.1.5",
+        "C1.1.7"
+      ]
+    },
+    {
+      "text": "Explain how temperature, pH and substrate concentration affect the rate, using collisions and denaturation, and describe and interpret graphs of these effects.",
+      "bullets": [
+        "C1.1.6",
+        "C1.1.8"
+      ]
+    },
+    {
+      "text": "Determine reaction rates from experimental results and secondary data.",
+      "bullets": [
+        "C1.1.9"
+      ]
+    },
+    {
+      "text": "Explain how enzymes lower activation energy, and interpret energy graphs of catalysed and uncatalysed reactions.",
+      "bullets": [
+        "C1.1.10"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.6",
+    "2.1",
+    "2.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "how enzymes work",
+    "lock and key and induced fit",
+    "enzyme denaturation",
+    "effect of temperature on enzymes",
+    "effect of pH on enzymes",
+    "anabolism and catabolism",
+    "enzyme activation energy graph"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-denatured-protein",
+      "prompt": "What happens to a protein when it is denatured?",
+      "hint": "Think about the protein's shape, not its sequence.",
+      "options": [
+        {
+          "text": "its 3D shape changes, so it can no longer do its job",
+          "correct": true
+        },
+        {
+          "text": "its amino acid sequence changes",
+          "correct": false
+        },
+        {
+          "text": "it is broken down into amino acids",
+          "correct": false
+        }
+      ],
+      "explain": "Denaturation changes the 3D shape; the sequence of amino acids stays the same. Revise it in {{lesson:2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "its 3D shape changes, so it can no longer do its job"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-condensation",
+      "prompt": "Which kind of reaction joins two monomers and releases a water molecule?",
+      "hint": "The reverse reaction uses water to split a bond.",
+      "options": [
+        {
+          "text": "condensation",
+          "correct": true
+        },
+        {
+          "text": "hydrolysis",
+          "correct": false
+        },
+        {
+          "text": "oxidation",
+          "correct": false
+        }
+      ],
+      "explain": "Condensation joins monomers and releases water; [[hydrolysis|hydrolysis]] uses water to split them. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "condensation"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "metabolism",
+      "heading": "Enzymes and metabolism",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A catalyst speeds up a reaction without being used up. An [[enzyme|enzyme]] is a biological catalyst, so one enzyme molecule can catalyse the same reaction many times."
+        },
+        {
+          "type": "definition",
+          "term": "enzyme",
+          "statement": "A globular protein that acts as a biological catalyst: it increases the rate of a specific reaction and is not used up.",
+          "plain": "A reusable protein that makes one reaction happen much faster."
+        },
+        {
+          "type": "text",
+          "text": "Why cells need them: at the temperatures inside cells, most reactions would be far too slow to keep a cell alive. Heating would speed them up but would denature the cell's proteins. Enzymes make reactions fast enough at the organism's own temperature."
+        },
+        {
+          "type": "text",
+          "text": "[[metabolism|Metabolism]] is all the chemical reactions in an organism. They form a web: the product of one reaction is the substrate of the next, so changing one reaction affects others."
+        },
+        {
+          "type": "text",
+          "text": "Each enzyme is specific: it catalyses one reaction, or one type of reaction. So an organism needs many different enzymes. This also gives control: a cell can speed up or stop a reaction by changing the amount or activity of its enzyme."
+        },
+        {
+          "type": "text",
+          "text": "[[anabolism|Anabolism]] builds complex molecules from simpler ones, such as macromolecules from monomers, and needs an energy input. Examples are protein synthesis ([[amino-acid|amino acids]] joined into polypeptides), glycogen formation (glucose joined into the [[polysaccharide|polysaccharide]] glycogen), both by [[condensation-reaction|condensation reactions]], and photosynthesis (glucose built from $\\ce{CO2}$ and $\\ce{H2O}$)."
+        },
+        {
+          "type": "text",
+          "text": "[[catabolism|Catabolism]] breaks large molecules into smaller ones and releases energy. Examples are the [[hydrolysis|hydrolysis]] of macromolecules into monomers in digestion (proteins into amino acids, starch into sugars), and the oxidation of substrates such as glucose in cell respiration."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-many-enzymes",
+          "question": "Explain why an organism needs many different enzymes. [3]",
+          "steps": [
+            "Start with specificity.",
+            "Link it to the number of reactions in metabolism.",
+            "Add the control point for a further mark."
+          ],
+          "answer": "Each enzyme is specific, because only its own substrate fits its active site. So each enzyme catalyses only one reaction or one type of reaction. Metabolism consists of thousands of different reactions, so many different enzymes are needed. A separate enzyme for each reaction also lets the cell control each reaction by controlling its enzyme.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "enzymes specific (substrate fits active site); one reaction each; metabolism has many reactions so many enzymes; control via enzymes",
+            "requires": [
+              "specific",
+              "active site",
+              [
+                "one reaction",
+                "one type of reaction"
+              ],
+              [
+                "thousands of different reactions",
+                "many different reactions"
+              ],
+              "control"
+            ],
+            "forbids": [
+              "used up",
+              "killed"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-catabolic",
+          "prompt": "Which of these reactions is catabolic?",
+          "hint": "Catabolic reactions break large molecules down.",
+          "options": [
+            {
+              "text": "hydrolysis of starch in the small intestine",
+              "correct": true
+            },
+            {
+              "text": "joining amino acids at a ribosome",
+              "correct": false
+            },
+            {
+              "text": "forming glycogen in a muscle cell",
+              "correct": false
+            },
+            {
+              "text": "making glucose in a chloroplast",
+              "correct": false
+            }
+          ],
+          "explain": "Digesting starch by hydrolysis breaks a macromolecule into smaller molecules. The other three build larger molecules, so they are anabolic.",
+          "verify": {
+            "kind": "choice",
+            "truth": "hydrolysis of starch in the small intestine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "active-site",
+      "heading": "Active site, induced fit and specificity",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Enzymes are [[globular-protein|globular proteins]]: the polypeptide is folded into a compact, rounded shape, usually soluble in water."
+        },
+        {
+          "type": "text",
+          "text": "The [[active-site|active site]] is made of only a few [[amino-acid|amino acids]], brought together from different parts of the folded chain. Bonds between R groups across the whole molecule, such as [[hydrogen-bond|hydrogen bonds]] and ionic bonds, hold them in exactly the right positions. So the active site's shape and chemical properties depend on the whole enzyme."
+        },
+        {
+          "type": "definition",
+          "term": "active site",
+          "statement": "The region of an enzyme where the substrate binds and catalysis happens. It is formed by a few amino acids, but its shape and properties depend on the enzyme's whole 3D structure.",
+          "plain": "The pocket on the enzyme that the substrate fits into."
+        },
+        {
+          "type": "text",
+          "text": "Specificity: the active site's shape and chemical properties are complementary to one substrate, so only that substrate (or a few very similar ones) binds."
+        },
+        {
+          "type": "text",
+          "text": "[[induced-fit|Induced fit]]: when the substrate binds, both the active site and the substrate change shape slightly, giving a closer fit. This stresses bonds in the substrate, or holds two substrates together, so the reaction happens more easily. The products leave and the active site returns to its original shape."
+        },
+        {
+          "type": "figure",
+          "id": "3-1-induced-fit",
+          "alt": "Three stages of induced fit. Stage 1: a substrate moves towards the active site, a pocket in the enzyme; the shapes are close but not an exact match. Stage 2: the enzyme–substrate complex, in which both the active site and the substrate have changed shape to fit closely. Stage 3: two products move away from the active site, and the enzyme is back in its original shape, ready to be reused.",
+          "caption": "Both shapes change on binding. The enzyme is unchanged at the end."
+        },
+        {
+          "type": "text",
+          "text": "[[denaturation|Denaturation]]: a high temperature, or a pH far from the optimum, breaks the bonds that hold the enzyme's 3D structure. The active site changes shape, so the substrate no longer fits and the reaction is no longer catalysed. Denaturation is usually permanent."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-denaturation",
+          "question": "A protease from a mammal's pancreas is kept at 80 °C for 10 minutes, then cooled to 25 °C. It no longer digests protein. Explain why. [4]",
+          "steps": [
+            "Cause: heat breaks the bonds holding the 3D structure.",
+            "Effect on the active site: its shape changes.",
+            "Effect on the substrate: it no longer binds.",
+            "Why cooling doesn't help: the change is permanent."
+          ],
+          "answer": "At 80 °C, bonds that hold the enzyme's 3D structure, such as hydrogen bonds, break. The enzyme is denatured, so the shape of its active site changes. The protein substrate no longer fits the active site, so no enzyme–substrate complexes form. Denaturation is permanent, so activity does not return when the enzyme is cooled.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "heat breaks bonds holding 3D structure; denatured; active site shape changes; substrate no longer fits; permanent so cooling doesn't restore",
+            "requires": [
+              [
+                "hydrogen bonds",
+                "bonds"
+              ],
+              "denatured",
+              "shape of its active site changes",
+              [
+                "no longer fits",
+                "no longer binds"
+              ],
+              [
+                "permanent",
+                "irreversible"
+              ]
+            ],
+            "forbids": [
+              "killed",
+              "dies",
+              "used up"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-induced-fit",
+          "prompt": "Which statement describes induced fit?",
+          "hint": "Which molecules change shape, and when?",
+          "options": [
+            {
+              "text": "Both the active site and the substrate change shape when they bind.",
+              "correct": true
+            },
+            {
+              "text": "The active site has exactly the same shape as the substrate before binding.",
+              "correct": false
+            },
+            {
+              "text": "Only the substrate changes shape; the enzyme is rigid.",
+              "correct": false
+            },
+            {
+              "text": "The substrate permanently changes the shape of the enzyme.",
+              "correct": false
+            }
+          ],
+          "explain": "In induced fit both change shape on binding. After the products leave, the enzyme returns to its original shape.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Both the active site and the substrate change shape when they bind."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-distant-mutation",
+          "prompt": "A mutation changes one amino acid far from an enzyme's active site, and the enzyme stops working. What is the most likely reason?",
+          "hint": "What holds the active site's amino acids in place?",
+          "options": [
+            {
+              "text": "The folding changes, so the shape of the active site changes.",
+              "correct": true
+            },
+            {
+              "text": "The substrate now binds to the changed amino acid instead.",
+              "correct": false
+            },
+            {
+              "text": "The enzyme is now used up in each reaction.",
+              "correct": false
+            }
+          ],
+          "explain": "Bonds across the whole molecule hold the active site in shape, so a change far away can still alter it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The folding changes, so the shape of the active site changes."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rate-factors",
+      "heading": "Collisions, temperature, pH and substrate concentration",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A reaction happens only when a substrate molecule collides with an active site, with the right orientation and enough energy. Molecules in solution move randomly, so these collisions happen by chance."
+        },
+        {
+          "type": "text",
+          "text": "Sometimes only one partner moves. A large substrate can be fixed in place, such as cellulose in a plant cell wall, and enzymes move to it. Some enzymes are fixed in membranes, such as maltase in the membranes of cells lining the small intestine, and the substrate moves to them."
+        },
+        {
+          "type": "figure",
+          "id": "3-1-rate-graphs",
+          "alt": "Three sketch graphs of rate of enzyme activity. Against temperature, the rate rises gradually to a peak at the optimum and then falls steeply to zero. Against pH, the rate peaks at the optimum pH and falls on both sides. Against substrate concentration, the rate rises steeply at first and then levels off to a plateau.",
+          "caption": "Sketch graphs: models of the general shape, not data from one enzyme."
+        },
+        {
+          "type": "text",
+          "text": "Temperature: as it rises, molecules move faster, so collisions are more frequent and more have enough energy to react. Above the optimum, bonds in the enzyme break and more molecules are denatured, so the rate falls steeply. Cold doesn't denature enzymes; it only slows them. Optima differ: many human enzymes work best near 37 °C."
+        },
+        {
+          "type": "text",
+          "text": "pH: away from the optimum pH, charges on R groups in the active site change, so the substrate binds less well. Far from it, the enzyme is denatured. Optima differ: pepsin in the stomach works best near pH 2, many small-intestine enzymes near pH 7–8."
+        },
+        {
+          "type": "text",
+          "text": "Substrate concentration: with a fixed amount of enzyme, more substrate means more frequent collisions with active sites. At high concentration almost every active site is occupied (the enzyme is saturated), so the rate levels off. Enzyme concentration now limits the rate."
+        },
+        {
+          "type": "text",
+          "text": "Sketch graphs like these are models: they show a general relationship, and results from enzyme experiments test them. To describe a graph, state how the rate changes as the variable increases, part by part, quoting values."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-explain-temperature",
+          "question": "The relative activity of an amylase from a fungus was measured at different temperatures: 10 °C, 12; 20 °C, 25; 30 °C, 46; 40 °C, 71; 50 °C, 34; 60 °C, 3. Describe and explain the results. [5]",
+          "steps": [
+            "Describe: the rise, the peak and the fall, with values.",
+            "Explain the rise: kinetic energy and collisions.",
+            "Explain the fall: denaturation and the active site."
+          ],
+          "answer": "Activity increases from 12 at 10 °C to 71 at 40 °C, so the optimum is near 40 °C. Above 40 °C activity falls steeply, to 3 at 60 °C. As temperature rises, molecules have more kinetic energy, so substrate molecules and active sites collide more often. Above the optimum the enzyme is denatured, so the active site changes shape. The substrate no longer fits, so fewer enzyme–substrate complexes form.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "rises 10->40 °C (12->71), optimum near 40 °C, falls steeply to 3 at 60 °C; more kinetic energy, more collisions; denatured, active site changes shape, substrate no longer fits",
+            "requires": [
+              "increases",
+              "optimum",
+              [
+                "falls",
+                "decreases"
+              ],
+              "kinetic energy",
+              [
+                "collide more often",
+                "more frequent collisions"
+              ],
+              "denatured",
+              "active site changes shape"
+            ],
+            "forbids": [
+              "killed",
+              "dies",
+              "cold denatures"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cold-enzyme",
+          "prompt": "An enzyme solution is kept at 4 °C for a day, then warmed to its optimum temperature. What happens to its activity?",
+          "hint": "Does cold break the bonds that hold the enzyme's shape?",
+          "options": [
+            {
+              "text": "It works at its normal rate, because it was not denatured.",
+              "correct": true
+            },
+            {
+              "text": "It stays inactive, because the cold denatured it.",
+              "correct": false
+            },
+            {
+              "text": "It works more slowly, because some enzyme was used up in the cold.",
+              "correct": false
+            }
+          ],
+          "explain": "Low temperature only slows molecules down. The active site keeps its shape, so activity returns on warming.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It works at its normal rate, because it was not denatured."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fixed-maltase",
+          "prompt": "Maltase is fixed in the plasma membranes of cells lining the small intestine. How do maltase and its substrate come together?",
+          "hint": "Which of the two is free to move?",
+          "options": [
+            {
+              "text": "Maltose molecules move to the fixed enzyme by random motion.",
+              "correct": true
+            },
+            {
+              "text": "The enzyme moves through the membrane to find maltose.",
+              "correct": false
+            },
+            {
+              "text": "No collision is needed when an enzyme is fixed in a membrane.",
+              "correct": false
+            }
+          ],
+          "explain": "The enzyme can't move far, so the substrate's random motion brings it to the active site.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Maltose molecules move to the fixed enzyme by random motion."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-raise-plateau",
+          "prompt": "A reaction's rate has levelled off at high substrate concentration. What would raise the rate further?",
+          "hint": "What is limiting the rate on the plateau?",
+          "options": [
+            {
+              "text": "adding more enzyme",
+              "correct": true
+            },
+            {
+              "text": "adding more substrate",
+              "correct": false
+            },
+            {
+              "text": "heating far above the optimum temperature",
+              "correct": false
+            }
+          ],
+          "explain": "On the plateau the active sites are saturated, so more enzyme means more active sites. Heating far above the optimum denatures the enzyme.",
+          "verify": {
+            "kind": "choice",
+            "truth": "adding more enzyme"
+          }
+        }
+      ]
+    },
+    {
+      "id": "measuring-rates",
+      "heading": "Measuring reaction rates",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{rate} = \\dfrac{\\text{amount of product formed (or substrate used)}}{\\text{time taken}}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "In experiments you measure something you can collect or see, such as the volume of $\\ce{O2}$ released as catalase breaks down $\\ce{H2O2}$. Keep other factors constant: concentrations, temperature, pH and volumes."
+        },
+        {
+          "type": "text",
+          "text": "From a graph of product against time, the rate is the gradient. Use the initial rate, because the rate falls as substrate is used up: draw a tangent at time zero and find its gradient."
+        },
+        {
+          "type": "text",
+          "text": "If you time how long a reaction takes to reach an end point, such as starch no longer turning iodine blue-black, rate is proportional to $\\dfrac{1}{\\text{time}}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-initial-rate-tangent",
+          "question": "Catalase in turnip extract breaks down hydrogen peroxide, releasing oxygen. A student plots the volume of oxygen collected against time. A tangent to the curve at time zero passes through (0 s, 0 cm³) and (20 s, 7.4 cm³). Calculate the initial rate of oxygen release.",
+          "steps": [
+            "Initial rate = gradient of the tangent = change in volume ÷ change in time.",
+            "$\\dfrac{7.4 - 0}{20 - 0} = 0.37$, in cm³ s⁻¹."
+          ],
+          "answer": "$\\text{initial rate} = 0.37\\text{ cm}^{3}\\text{ s}^{-1}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(7.4-0)/(20-0)",
+            "sf": 2,
+            "unit": "cm^3 s^-1"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-percent-rate-end-point",
+          "question": "Amylase and starch are mixed at two temperatures, and the time for the blue-black colour with iodine to disappear is recorded: 144 s at 25 °C and 60 s at 35 °C. Using rate = 1/time, calculate the percentage increase in rate from 25 °C to 35 °C.",
+          "steps": [
+            "Rates: $\\dfrac{1}{144}\\text{ s}^{-1}$ at 25 °C and $\\dfrac{1}{60}\\text{ s}^{-1}$ at 35 °C.",
+            "Percentage increase $= \\dfrac{\\frac{1}{60} - \\frac{1}{144}}{\\frac{1}{144}} \\times 100 = (2.4 - 1) \\times 100 = 140$.",
+            "Check: the time fell, so the rate rose. Using the times directly gives the change in time, not in rate."
+          ],
+          "answer": "$\\text{percentage increase} = 140\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(1/60 - 1/144)/(1/144)*100",
+            "unit": "%"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mean-rate",
+          "prompt": "In an enzyme reaction, the product concentration rises from 0.8 to 3.2 mmol dm⁻³ in 4 minutes. Calculate the mean rate of product formation, in mmol dm⁻³ min⁻¹, to 1 decimal place.",
+          "hint": "Rate = change in concentration ÷ time.",
+          "answer": {
+            "value": 0.6,
+            "tolerance": 0.05
+          },
+          "explain": "$(3.2 - 0.8) \\div 4 = 0.6\\text{ mmol dm}^{-3}\\text{ min}^{-1}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(3.2-0.8)/4",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "activation-energy",
+      "heading": "Activation energy",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Energy is needed to break bonds in the substrate before a reaction can happen: the [[activation-energy|activation energy]]. Energy is released when bonds form in the products. In catabolic reactions such as respiration, bond making releases more energy than bond breaking needs, so there is a net release; anabolic reactions need a net input."
+        },
+        {
+          "type": "definition",
+          "term": "activation energy",
+          "statement": "The energy needed to break bonds in the substrate so that a reaction can start.",
+          "plain": "The energy hill a reaction must get over."
+        },
+        {
+          "type": "text",
+          "text": "An enzyme lowers the activation energy: binding stresses bonds in the substrate, so less energy is needed to break them. More collisions have enough energy, so the reaction is faster at the same temperature."
+        },
+        {
+          "type": "figure",
+          "id": "3-1-activation-energy",
+          "alt": "Graph of energy against progress of a reaction that releases energy. The reactants start at a higher energy level than the products. A solid curve, without the enzyme, rises to a high peak before falling to the products. A dashed curve, with the enzyme, rises to a lower peak. Arrow A, from the reactant level to the high peak, is the activation energy without the enzyme. Arrow B, from the reactant level to the lower peak, is the activation energy with the enzyme. Arrow C, from the reactant level down to the product level, is the energy released, the same with or without the enzyme.",
+          "caption": "The enzyme lowers the peak (A to B) but not the levels of reactants or products, so C is unchanged."
+        },
+        {
+          "type": "text",
+          "text": "Measure activation energy from the reactants' level up to the peak, not from zero. The enzyme doesn't change the gap between reactants and products."
+        },
+        {
+          "type": "example",
+          "id": "ex-activation-energy-percent",
+          "question": "On an energy graph for a reaction, the reactants are at 210 kJ mol⁻¹, the peak without the enzyme is at 295 kJ mol⁻¹ and the peak with the enzyme is at 245 kJ mol⁻¹. Calculate the percentage reduction in activation energy caused by the enzyme, to 3 significant figures.",
+          "steps": [
+            "Activation energy without the enzyme: $295 - 210 = 85\\text{ kJ mol}^{-1}$.",
+            "With the enzyme: $245 - 210 = 35\\text{ kJ mol}^{-1}$.",
+            "Reduction: $\\dfrac{85 - 35}{85} \\times 100 = 58.82$, so 58.8%."
+          ],
+          "answer": "$\\text{reduction} \\approx 58.8\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "((295-210)-(245-210))/(295-210)*100",
+            "sf": 3,
+            "unit": "%"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-energy-released",
+          "prompt": "An enzyme catalyses a reaction that releases energy. Compared with the uncatalysed reaction, how much energy is released overall?",
+          "hint": "Does the enzyme change the reactants or the products?",
+          "options": [
+            {
+              "text": "the same amount",
+              "correct": true
+            },
+            {
+              "text": "more",
+              "correct": false
+            },
+            {
+              "text": "less",
+              "correct": false
+            }
+          ],
+          "explain": "The enzyme lowers only the activation energy. Reactants and products are the same, so the overall energy change is the same.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the same amount"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-anabolic-graph",
+          "prompt": "On an energy graph of an anabolic reaction, where is the products' energy level?",
+          "hint": "Anabolic reactions need a net energy input.",
+          "options": [
+            {
+              "text": "above the reactants' level",
+              "correct": true
+            },
+            {
+              "text": "below the reactants' level",
+              "correct": false
+            },
+            {
+              "text": "at the same level as the reactants",
+              "correct": false
+            }
+          ],
+          "explain": "Anabolic reactions need a net input of energy, so the products hold more energy than the reactants.",
+          "verify": {
+            "kind": "choice",
+            "truth": "above the reactants' level"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "An enzyme is a globular protein that catalyses a specific reaction and is not used up.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Metabolism is a network of interacting reactions. Specificity means many enzymes are needed; controlling enzymes controls metabolism.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Anabolism builds complex molecules from simpler ones and needs energy: protein synthesis, glycogen formation, photosynthesis. Catabolism breaks them down and releases energy: hydrolysis in digestion, oxidation in respiration.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "The active site is a few amino acids, shaped by the whole 3D structure. In induced fit, active site and substrate both change shape.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Heat or extreme pH denatures an enzyme, usually permanently: the active site changes shape and the substrate no longer fits.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Rate rises with temperature to an optimum, then falls steeply (denaturation); peaks at the optimum pH; with a fixed amount of enzyme, levels off at high substrate concentration (active sites saturated).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Initial rate = gradient of the tangent at time zero. For the time to reach a fixed end point, rate is proportional to 1/time.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Enzymes lower activation energy but don't change the overall energy change.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying heat \"kills\" an enzyme. Enzymes aren't alive: they are denatured.",
+    "Saying cold denatures enzymes. It only slows them; activity returns on warming.",
+    "Saying the active site is an exact match for its substrate. In induced fit both change shape on binding.",
+    "Saying the rate levels off at high substrate concentration because the enzyme is denatured or used up. Its active sites are all occupied.",
+    "Measuring activation energy from zero on the energy axis. Measure from the reactants' level to the peak."
+  ],
+  "examTips": [
+    "\"Explain\" the effect of temperature in two parts: below the optimum, more kinetic energy and more frequent collisions; above it, denaturation, so the active site changes shape and the substrate no longer fits.",
+    "\"Describe\" a graph (Paper 1B, Paper 2 Section A): give the trend in each part and where it changes, quoting values with units. Don't explain unless asked.",
+    "Paper 1A often asks for the type of reaction: condensation building polymers, and photosynthesis, are anabolic; hydrolysis in digestion and oxidation in respiration are catabolic."
+  ],
+  "readingMinutes": 24
+}

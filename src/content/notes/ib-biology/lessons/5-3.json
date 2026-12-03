@@ -1,0 +1,682 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "5.3",
+  "slug": "graphs-uncertainty-and-statistical-significance",
+  "title": "Graphs, uncertainty and statistical significance",
+  "level": "SL",
+  "topic": 5,
+  "summary": "Data questions test a few core skills: units and [[uncertainty|uncertainty]], [[error-bar|error bars]], graphs, $r$ and $R^2$, and significance tests. They also ask you to build a [[dichotomous-key|dichotomous key]], a [[food-web|food web]], an [[energy-pyramid|energy pyramid]] or a [[pedigree-chart|pedigree chart]].",
+  "goals": [
+    {
+      "text": "Use SI prefixes and units, and give each value and its [[uncertainty|uncertainty]] to matching decimal places.",
+      "bullets": [
+        "T3.7"
+      ]
+    },
+    {
+      "text": "Record uncertainties as ± ranges, draw a range, [[standard-deviation|standard deviation]] or [[standard-error|standard error]] as error bars, and say what they suggest.",
+      "bullets": [
+        "T3.8"
+      ]
+    },
+    {
+      "text": "Use $R^2$ to judge the fit of a trend line, interpret $r$, and state a significance test result in terms of the [[null-hypothesis|null hypothesis]].",
+      "bullets": [
+        "T3.9"
+      ]
+    },
+    {
+      "text": "Plot and sketch graphs, draw a [[line-of-best-fit|line of best fit]], and read gradients, intercepts, interpolated and extrapolated values.",
+      "bullets": [
+        "T3.10"
+      ]
+    },
+    {
+      "text": "Construct a dichotomous key, and draw [[food-chain|food chains]], food webs, pyramids of energy and pedigree charts.",
+      "bullets": [
+        "T3.11"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "5.2",
+    "3.11",
+    "3.22",
+    "3.23",
+    "4.17"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "error bars",
+    "uncertainty in measurements",
+    "line of best fit",
+    "interpolation and extrapolation",
+    "correlation coefficient r",
+    "coefficient of determination R squared",
+    "dichotomous key",
+    "pedigree chart symbols"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-reject",
+      "prompt": "A calculated chi-squared value is larger than the critical value at $p = 0.05$. What should you conclude?",
+      "hint": "A large statistic means the data are far from what the null hypothesis predicts.",
+      "options": [
+        {
+          "text": "reject the null hypothesis",
+          "correct": true
+        },
+        {
+          "text": "do not reject the null hypothesis",
+          "correct": false
+        },
+        {
+          "text": "the hypothesis has been proved",
+          "correct": false
+        }
+      ],
+      "explain": "A statistic above the critical value is significant, so reject the null hypothesis. A test never proves anything. Revise it in {{lesson:5.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "reject the null hypothesis"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "uncertainty",
+      "heading": "Units, uncertainty and error bars",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "SI prefixes step by 1000: 1 mm = 1000 μm and 1 μm = 1000 nm; 1 dm³ = 1000 cm³. Put the unit in the column heading or axis label after a slash (\"length / mm\"), so the numbers need no unit."
+        },
+        {
+          "type": "definition",
+          "term": "uncertainty",
+          "statement": "The range, written as ±, within which the true value of a measurement is expected to lie.",
+          "plain": "How far either way the reading could be out."
+        },
+        {
+          "type": "text",
+          "text": "Every reading has an [[uncertainty|uncertainty]]. On an analogue scale it is usually half the smallest division (a mm ruler gives ±0.5 mm); on a digital display it is one unit of the last digit (3.42 g gives ±0.01 g)."
+        },
+        {
+          "type": "result",
+          "statement": "Give a value and its uncertainty to the same decimal places: 12.5 ± 0.5 mm, not 12.50 ± 0.5 mm. Give a mean to the decimal places of the raw data, or one more at most.",
+          "why": "The uncertainty shows which decimal place is already doubtful."
+        },
+        {
+          "type": "check",
+          "id": "check-convert-um",
+          "prompt": "A human hair is 0.085 mm wide. What is its width in μm?",
+          "hint": "1 mm = 1000 μm, so the number gets bigger.",
+          "answer": {
+            "value": 85,
+            "tolerance": 0
+          },
+          "explain": "$0.085 \\times 1000 = 85$ μm.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "0.085*1000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Repeats vary. Show this with [[error-bar|error bars]] through each mean: the range, ±1 [[standard-deviation|standard deviation]] (SD, spread of the data) or ±1 [[standard-error|standard error]] (SE, [[precision|precision]] of the mean). Say which in the key."
+        },
+        {
+          "type": "text",
+          "text": "Long SD or range bars mean the repeats varied a lot; short ones mean they agreed. SE bars also shrink as more repeats are taken. With no error bars or SD, reliability can't be judged."
+        },
+        {
+          "type": "result",
+          "statement": "Overlapping error bars suggest a difference may not be significant; bars well apart suggest it may be. Only a statistical test decides.",
+          "why": "A test weighs the difference between means against the variation and the sample size."
+        },
+        {
+          "type": "example",
+          "id": "ex-worm-sd",
+          "question": "An earthworm takes 48, 55, 51, 60 and 46 s to burrow out of sight in five trials. Calculate the mean and standard deviation, and the top and bottom of a ±1 SD error bar.",
+          "steps": [
+            "Mean: $260 \\div 5 = 52$ s.",
+            "Calculator: sample SD $= 5.612...$ s.",
+            "Raw data are whole seconds, so allow one decimal place at most: mean 52.0 s, SD 5.6 s.",
+            "Bar: $52.0 + 5.6 = 57.6$ s and $52.0 - 5.6 = 46.4$ s."
+          ],
+          "answer": "$\\text{mean} = 52.0, \\; \\text{SD} \\approx 5.6, \\; \\text{top} \\approx 57.6, \\; \\text{bottom} \\approx 46.4$",
+          "video": null,
+          "verify": {
+            "kind": "list",
+            "truth": "[avg([48, 55, 51, 60, 46]), sdsample([48, 55, 51, 60, 46]), avg([48, 55, 51, 60, 46]) + sdsample([48, 55, 51, 60, 46]), avg([48, 55, 51, 60, 46]) - sdsample([48, 55, 51, 60, 46])]",
+            "dp": 1
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-error-bars",
+          "question": "Mean lengths of dandelion leaves (±1 SD) were 6.1 ± 0.4 cm on a mown lawn and 7.9 ± 1.6 cm in long grass. A student concludes that long grass causes dandelions to grow longer leaves. Evaluate this conclusion. [3]",
+          "steps": [
+            "Say what supports it.",
+            "Do the mean ± SD ranges overlap?",
+            "Say what a claim about cause needs."
+          ],
+          "answer": "The mean in long grass is 1.8 cm greater, which supports the conclusion. However, the SD error bars overlap (up to 6.5 cm and down to 6.3 cm), so the difference may not be significant. A t-test is needed to judge significance, and even a significant result does not prove that long grass is the cause, because other factors may differ between the sites.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "higher mean supports it; SD bars overlap so the difference may not be significant; a t-test is needed; significance would still not prove cause",
+            "requires": [
+              "supports",
+              "overlap",
+              "may not be significant",
+              "t-test",
+              [
+                "not prove",
+                "does not prove"
+              ],
+              "other factors"
+            ],
+            "forbids": [
+              "proves that long grass",
+              "no difference between",
+              "error bars prove"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-se-bars",
+          "prompt": "A graph should show how precisely each plotted mean is known. Which error bars should it use?",
+          "hint": "One of these measures gets smaller as more repeats are taken.",
+          "options": [
+            {
+              "text": "±1 standard error",
+              "correct": true
+            },
+            {
+              "text": "±1 standard deviation",
+              "correct": false
+            },
+            {
+              "text": "the range of the repeats",
+              "correct": false
+            }
+          ],
+          "explain": "SE describes the uncertainty in a mean. SD and range describe the spread of the individual values.",
+          "verify": {
+            "kind": "choice",
+            "truth": "±1 standard error"
+          }
+        }
+      ]
+    },
+    {
+      "id": "graphs",
+      "heading": "Drawing and reading graphs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Match the chart to the data. Bar chart: separate categories, bars apart. Histogram: one continuous variable in classes, bars touching. Scatter graph: two variables on the same individuals, to look for a [[correlation|correlation]]. Line graph: change with a variable you controlled, such as time. Pie chart: parts of a whole."
+        },
+        {
+          "type": "text",
+          "text": "[[box-and-whisker-plot|Box-and-whisker plots]] are in {{lesson:4.18}} and log scales in {{lesson:3.21}}."
+        },
+        {
+          "type": "text",
+          "text": "Put the independent variable on the $x$-axis. Label each axis with quantity and unit, use even scales that fill the grid, and plot means with error bars. A sketch has labelled axes but no scale: it shows only the shape of a trend."
+        },
+        {
+          "type": "definition",
+          "term": "line of best fit",
+          "statement": "A straight line or smooth curve drawn through plotted points to show the overall trend, with the points scattered evenly on either side.",
+          "plain": "The trend, not a dot-to-dot."
+        },
+        {
+          "type": "text",
+          "text": "Draw a straight [[line-of-best-fit|line of best fit]] with a ruler, or a smooth curve freehand. Don't join the dots, or force the line through the origin unless (0, 0) is a real result."
+        },
+        {
+          "type": "figure",
+          "id": "5-3-root-growth-graph",
+          "alt": "Line graph of mean root length in millimetres against time in days, from day 0 to day 7. Five means, at days 1 to 5, each have a vertical error bar showing plus or minus one standard deviation; the bars get longer as the roots grow. A straight line of best fit runs from 4 millimetres at day 1 to 24 millimetres at day 5, with points either side of it. Dotted lines read off 16.5 millimetres at 3.5 days: interpolation. A dashed continuation of the line beyond day 5 reaches 34 millimetres at day 7: extrapolation, which is less reliable.",
+          "caption": "Mean root length of bean seedlings, with ±1 SD error bars. Reading inside the data is interpolation; extending the line beyond it is extrapolation."
+        },
+        {
+          "type": "text",
+          "text": "Describe features in the variables' words. The gradient is the rate (on a curve, use a tangent); a change in gradient means the rate speeds up or slows; an intercept is where the line meets an axis; a maximum is a peak, such as an enzyme's optimum, and a minimum is a trough."
+        },
+        {
+          "type": "text",
+          "text": "Interpolation reads a value inside the range measured. Extrapolation extends the line beyond it, and is less reliable because the trend may change where nothing was measured."
+        },
+        {
+          "type": "example",
+          "id": "ex-root-gradient",
+          "question": "In the figure, the line of best fit passes through 4 mm at day 1 and 24 mm at day 5. Calculate the growth rate, and estimate the root length at 3.5 days.",
+          "steps": [
+            "Gradient $= \\frac{24 - 4}{5 - 1} = 5.0$ mm per day.",
+            "Day 1 to day 3.5 is 2.5 days: $5.0 \\times 2.5 = 12.5$ mm.",
+            "Length $= 4 + 12.5 = 16.5$ mm, by interpolation."
+          ],
+          "answer": "$\\text{rate} = 5.0, \\; \\text{length} = 16.5$",
+          "video": null,
+          "verify": {
+            "kind": "list",
+            "truth": "[(24 - 4)/(5 - 1), 4 + (24 - 4)/(5 - 1)*(3.5 - 1)]",
+            "dp": 1
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-extrapolation",
+          "question": "The student extends the line in the figure to predict a root length of 74 mm at day 15. Explain why this prediction is unreliable. [2]",
+          "steps": [
+            "Name the method.",
+            "Give a biological reason the trend may change."
+          ],
+          "answer": "The prediction is an extrapolation, far beyond the range of days measured. The trend may not stay linear: root growth may slow down, for example as the seed's food store runs out, so the true length could be much less.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "extrapolation beyond the data range; trend may change, growth may slow",
+            "requires": [
+              "extrapolation",
+              [
+                "beyond the range",
+                "outside the range"
+              ],
+              [
+                "may not stay linear",
+                "trend may change"
+              ],
+              [
+                "slow",
+                "level off"
+              ]
+            ],
+            "forbids": [
+              "interpolation",
+              "definitely"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bird-chart",
+          "prompt": "A student counts how many birds of each of four species visit a feeder in a week. Which chart suits these data?",
+          "hint": "Are the categories separate, or a continuous scale?",
+          "options": [
+            {
+              "text": "a bar chart",
+              "correct": true
+            },
+            {
+              "text": "a histogram",
+              "correct": false
+            },
+            {
+              "text": "a scatter graph",
+              "correct": false
+            },
+            {
+              "text": "a line graph",
+              "correct": false
+            }
+          ],
+          "explain": "Species are separate categories, so use a bar chart. A histogram needs a continuous variable; scatter and line graphs need two numerical variables.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a bar chart"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-extrapolation",
+          "prompt": "Mean root lengths were measured once a day for five days. Which estimate is an extrapolation?",
+          "hint": "Extrapolation goes outside the range of the data.",
+          "options": [
+            {
+              "text": "the length three days after the last measurement",
+              "correct": true
+            },
+            {
+              "text": "the length halfway between two measured days",
+              "correct": false
+            },
+            {
+              "text": "the rate of growth between the second and third days",
+              "correct": false
+            }
+          ],
+          "explain": "Only the first lies beyond the measured range.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the length three days after the last measurement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "significance",
+      "heading": "Correlation, R² and significance",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The correlation coefficient, $r$, runs from −1 to +1 and measures how closely points fit a straight line. The sign gives the direction (positive: both rise together); the size gives the strength (near ±1 strong, near 0 no linear correlation)."
+        },
+        {
+          "type": "text",
+          "text": "The [[coefficient-of-determination|coefficient of determination]], $R^2$ (0 to 1), is the proportion of the variation in the dependent variable that a trend line accounts for; for a straight line, $R^2 = r^2$. $R^2 = 0.70$ means 70%, with other factors or random error accounting for the rest."
+        },
+        {
+          "type": "result",
+          "statement": "A strong correlation is not necessarily significant, and neither shows cause.",
+          "why": "With few points a high $r$ can arise by chance, and a third factor may drive both variables."
+        },
+        {
+          "type": "example",
+          "id": "ex-pond-r",
+          "question": "Five ponds have nitrate concentrations of 2, 4, 6, 8 and 10 mg dm⁻³ and algal cover of 15, 19, 34, 29 and 47%. Find $r$ and $R^2$ to 2 decimal places, and identify the correlation.",
+          "steps": [
+            "Run a linear regression with nitrate as $x$, algal cover as $y$.",
+            "$r = 0.9216...$, so 0.92.",
+            "$R^2 = r^2 = 0.8493...$, so 0.85: the line accounts for 85% of the variation.",
+            "Strong positive correlation; with five ponds, a test is still needed for significance."
+          ],
+          "answer": "$r \\approx 0.92, \\; R^2 \\approx 0.85$",
+          "video": null,
+          "verify": {
+            "kind": "list",
+            "truth": "[pearson([2, 4, 6, 8, 10], [15, 19, 34, 29, 47]), pearson([2, 4, 6, 8, 10], [15, 19, 34, 29, 47])**2]",
+            "dp": 2
+          }
+        },
+        {
+          "type": "text",
+          "text": "A [[statistical-significance|statistical significance]] test, such as chi-squared or the t-test ({{lesson:5.2}}), starts from a [[null-hypothesis|null hypothesis]] of no difference or no association. Compare the statistic with the critical value at $p = 0.05$."
+        },
+        {
+          "type": "result",
+          "statement": "If the statistic is greater than the critical value, reject the null hypothesis: the result is significant. If it is smaller, do not reject the null hypothesis: the result could be due to chance.",
+          "why": "At $p = 0.05$, a result this extreme would arise by chance less than 5% of the time if the null hypothesis were true."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-bluebells",
+          "question": "In 12 woodland plots, $r = -0.88$ between tree canopy cover and the number of bluebell flowers. A student concludes that shade from trees reduces bluebell flowering. Evaluate this conclusion. [3]",
+          "steps": [
+            "Interpret the size and sign of $r$.",
+            "Why does correlation not show cause?",
+            "What else is needed?"
+          ],
+          "answer": "An $r$ of −0.88 is close to −1, so there is a strong negative correlation: plots with more canopy cover tend to have fewer bluebell flowers. A correlation does not show that shade causes the decrease, because another factor, such as soil moisture, may vary with canopy cover. A significance test would show whether the correlation is unlikely to be due to chance, and an experiment that changes only the shading would test the cause.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "r close to -1: strong negative correlation; correlation does not show cause, another factor may vary; significance test and controlled experiment needed",
+            "requires": [
+              "strong",
+              "negative correlation",
+              [
+                "does not show",
+                "does not prove"
+              ],
+              [
+                "another factor",
+                "third factor"
+              ],
+              [
+                "significance test",
+                "statistical test"
+              ],
+              "chance"
+            ],
+            "forbids": [
+              "positive correlation",
+              "proves that shade",
+              "weak"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-chi-conclusion",
+          "prompt": "A chi-squared test of whether two moss species tend to grow together gives $\\chi^2 = 2.3$. The critical value at $p = 0.05$ is 3.84. What should the student conclude?",
+          "hint": "Compare the two values. Which one is bigger?",
+          "options": [
+            {
+              "text": "do not reject the null hypothesis: the association is not significant",
+              "correct": true
+            },
+            {
+              "text": "reject the null hypothesis: the species are significantly associated",
+              "correct": false
+            },
+            {
+              "text": "the null hypothesis has been proved true",
+              "correct": false
+            }
+          ],
+          "explain": "2.3 < 3.84, so the association could be due to chance. Not rejecting the null hypothesis is not proving it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "do not reject the null hypothesis: the association is not significant"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-r-squared-meaning",
+          "prompt": "A trend line through some growth data has $R^2 = 0.36$. What does this show?",
+          "hint": "$R^2$ is a proportion of the variation.",
+          "options": [
+            {
+              "text": "the line accounts for about a third of the variation in the dependent variable",
+              "correct": true
+            },
+            {
+              "text": "the line fits the points closely",
+              "correct": false
+            },
+            {
+              "text": "the independent variable causes about a third of the growth",
+              "correct": false
+            },
+            {
+              "text": "the result is significant",
+              "correct": false
+            }
+          ],
+          "explain": "The line accounts for 36% of the variation, a poor fit. $R^2$ says nothing about cause or significance.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the line accounts for about a third of the variation in the dependent variable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keys-diagrams",
+      "heading": "Keys, food webs and pedigree charts",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "dichotomous key",
+          "statement": "An identification key made of numbered pairs of contrasting descriptions; choosing one description at each step leads to the name of an organism.",
+          "plain": "Answer one either-or question at a time until you reach a name."
+        },
+        {
+          "type": "text",
+          "text": "To construct a [[dichotomous-key|dichotomous key]], use features you can check on one specimen that don't change with age or season, such as leg number or leaf shape. Avoid relative words like \"large\"."
+        },
+        {
+          "type": "text",
+          "text": "Each step splits a group in two with a pair of opposite statements, each ending in a name or \"go to\" a later step. A key for $n$ organisms has $n - 1$ pairs."
+        },
+        {
+          "type": "example",
+          "id": "ex-pond-key",
+          "question": "Construct a dichotomous key for four pond animals. Leech: no legs. Water louse: 14 legs. Mayfly nymph: 6 legs, no wings. Water boatman: 6 legs, wings. [3]",
+          "steps": [
+            "Only the leech has no legs.",
+            "Leg number splits off the water louse.",
+            "Wings separate the last two: three pairs for four animals."
+          ],
+          "answer": "1a Legs present: go to 2. 1b Legs absent: leech. 2a Six legs: go to 3. 2b More than six legs: water louse. 3a Wings present: water boatman. 3b Wings absent: mayfly nymph.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "three pairs: legs present/absent (leech); six legs / more than six (water louse); wings present (water boatman) / absent (mayfly nymph)",
+            "requires": [
+              "go to 2",
+              "go to 3",
+              "Legs absent: leech",
+              "More than six legs: water louse",
+              "Wings present: water boatman",
+              "Wings absent: mayfly nymph"
+            ],
+            "forbids": [
+              "large",
+              "dark"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-key-pairs",
+          "prompt": "A dichotomous key separates nine species of conifer, and each pair of statements splits one group into two. How many pairs of statements does it need?",
+          "hint": "Each pair adds one more separate group.",
+          "answer": {
+            "value": 8,
+            "tolerance": 0
+          },
+          "explain": "$n - 1$ pairs: $9 - 1 = 8$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "9 - 1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "A [[food-chain|food chain]] starts with a producer, and arrows point the way energy flows, from eaten to eater: oak → caterpillar → blue tit. A [[food-web|food web]] links the food chains of a community, so a consumer can feed at more than one trophic level."
+        },
+        {
+          "type": "text",
+          "text": "A pyramid of energy ([[energy-pyramid|energy pyramid]]) draws each trophic level as a bar, producers at the bottom, its length proportional to energy flow in kJ m⁻² year⁻¹. Energy is lost at each level, mainly as heat from cell respiration, so bars always shrink upwards."
+        },
+        {
+          "type": "text",
+          "text": "In a [[pedigree-chart|pedigree chart]], squares are males, circles females, and shaded symbols affected. A horizontal line joins parents; a vertical line leads to their children. Generations are I, II, III ({{lesson:4.17}})."
+        },
+        {
+          "type": "check",
+          "id": "check-arrow-meaning",
+          "prompt": "In the food chain kelp → sea urchin → sea otter, what do the arrows show?",
+          "hint": "Follow what passes from one organism to the next.",
+          "options": [
+            {
+              "text": "the direction in which energy flows",
+              "correct": true
+            },
+            {
+              "text": "which organism eats the one the arrow points to",
+              "correct": false
+            },
+            {
+              "text": "the order in which the species evolved",
+              "correct": false
+            }
+          ],
+          "explain": "Arrows point from food to feeder: kelp is eaten by urchins, urchins by otters.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the direction in which energy flows"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pyramid-inverted",
+          "prompt": "Why is a pyramid of energy never inverted?",
+          "hint": "Think about what happens to energy at each trophic level.",
+          "options": [
+            {
+              "text": "each trophic level passes on less energy than it receives",
+              "correct": true
+            },
+            {
+              "text": "there are always fewer organisms at higher trophic levels",
+              "correct": false
+            },
+            {
+              "text": "energy is recycled back to the producers",
+              "correct": false
+            }
+          ],
+          "explain": "Energy is lost at every level, mostly as heat, so each bar is smaller. Pyramids of numbers can be inverted, and energy flows rather than recycles.",
+          "verify": {
+            "kind": "choice",
+            "truth": "each trophic level passes on less energy than it receives"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "SI prefixes step by 1000 (mm, μm, nm). A value and its uncertainty share decimal places: ± half the smallest division (analogue) or ± one unit of the last digit (digital).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Error bars show a range, ±SD (spread) or ±SE (precision of the mean). Overlap suggests a difference may not be significant; only a test decides.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Line of best fit: one line or smooth curve, points either side. Gradient = rate. Interpolation is inside the data; extrapolation beyond it is less reliable.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "$r$: −1 to +1 (sign = direction, size = strength). $R^2$: proportion of variation a trend line accounts for. Statistic > critical value at $p = 0.05$: reject the null hypothesis. Neither proves cause.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Dichotomous key: pairs of opposite, checkable statements ($n - 1$ pairs). Food chain arrows follow energy. Energy pyramids are never inverted. Pedigrees: square male, circle female, shaded affected.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Giving a value and its uncertainty to different decimal places, such as 12.50 ± 0.5 mm.",
+    "Saying overlapping error bars prove there is no difference. A test decides.",
+    "Judging reliability when no error bars or SD are given: the variation between repeats is unknown.",
+    "Writing \"significant\" to mean \"strong\". $r$ gives strength; only a test gives significance.",
+    "Writing \"directly proportional\" for any rising trend. Say \"positive correlation\" unless the points lie on a straight line through the origin.",
+    "Drawing food chain arrows from eater to eaten. Arrows follow energy, from food to feeder."
+  ],
+  "examTips": [
+    "\"Identify\" a relationship: \"positive correlation\" or \"negative correlation\" earns the mark. \"Describe\" needs the trend in the variables' words, with values from the graph.",
+    "\"Comment\" on $r$: give its strength and direction, and say significance needs a statistical test.",
+    "\"Calculate\" a rate in Paper 1B: read two points far apart on the line of best fit, and give the unit (such as mm per day)."
+  ],
+  "readingMinutes": 24
+}

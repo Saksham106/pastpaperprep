@@ -1,0 +1,729 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "4.11",
+  "slug": "osmosis-and-water-movement",
+  "title": "Osmosis and water movement",
+  "level": "SL",
+  "topic": 4,
+  "summary": "Water moves into or out of a cell by [[osmosis|osmosis]], towards whichever side has the higher solute concentration. Too much water in or out damages cells, so cells without a wall need ways to control it, plant cells rely on their wall, and hospitals use solutions that match the body's own.",
+  "goals": [
+    {
+      "text": "Explain how water dissolves ions and polar molecules.",
+      "bullets": [
+        "D2.3.1"
+      ]
+    },
+    {
+      "text": "Compare solutions as [[hypertonic|hypertonic]], [[hypotonic|hypotonic]] or [[isotonic|isotonic]], and predict the net movement of water into or out of a cell.",
+      "bullets": [
+        "D2.3.2",
+        "D2.3.3"
+      ]
+    },
+    {
+      "text": "Describe what water movement does to cells without a wall and to cells with one, including turgor and [[plasmolysis|plasmolysis]].",
+      "bullets": [
+        "D2.3.5",
+        "D2.3.6"
+      ]
+    },
+    {
+      "text": "Analyse mass or length changes of plant tissue to deduce its isotonic concentration, using [[standard-error|standard error]] and [[error-bar|error bars]].",
+      "bullets": [
+        "D2.3.4"
+      ]
+    },
+    {
+      "text": "Explain why intravenous fluids and solutions for donor organs are isotonic.",
+      "bullets": [
+        "D2.3.7"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "2.6",
+    "3.20"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "hypertonic hypotonic isotonic",
+    "plasmolysis and turgor",
+    "osmosis practical percentage mass change",
+    "crenation of red blood cells",
+    "contractile vacuole",
+    "isotonic intravenous fluid"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-osmosis",
+      "prompt": "Which statement describes osmosis?",
+      "hint": "Which particles move, and towards what?",
+      "options": [
+        {
+          "text": "net movement of water across a partially permeable membrane towards higher solute concentration",
+          "correct": true
+        },
+        {
+          "text": "net movement of solute particles from a higher to a lower solute concentration",
+          "correct": false
+        },
+        {
+          "text": "movement of water across a membrane using energy from ATP",
+          "correct": false
+        }
+      ],
+      "explain": "Only water moves, passively; the membrane holds back the solute. Revise it in {{lesson:2.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "net movement of water across a partially permeable membrane towards higher solute concentration"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-sd",
+      "prompt": "Two sets of repeat measurements have the same mean. Set A has the larger [[standard-deviation|standard deviation]]. What does this show?",
+      "hint": "Standard deviation measures spread, not size.",
+      "options": [
+        {
+          "text": "the values in set A are more spread out around the mean",
+          "correct": true
+        },
+        {
+          "text": "the values in set A are larger",
+          "correct": false
+        },
+        {
+          "text": "set A has more measurements",
+          "correct": false
+        }
+      ],
+      "explain": "Standard deviation measures spread around the mean. Revise it in {{lesson:3.20}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the values in set A are more spread out around the mean"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "solutions",
+      "heading": "Solutions and the direction of osmosis",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cytoplasm, blood plasma and tissue fluid are solutions with water as the solvent. When a substance dissolves, water molecules cluster around each of its particles: solvation."
+        },
+        {
+          "type": "text",
+          "text": "Water is polar: its oxygen is slightly negative (δ−) and its hydrogens slightly positive (δ+). A positive ion such as $\\ce{Na+}$ attracts the δ− oxygen ends of water molecules, and a negative ion such as $\\ce{Cl-}$ attracts the δ+ hydrogen ends, so each ion sits in a shell of water."
+        },
+        {
+          "type": "text",
+          "text": "Polar molecules such as sugars dissolve by forming [[hydrogen-bond|hydrogen bonds]] with water. Both kinds of solute are [[hydrophilic|hydrophilic]]."
+        },
+        {
+          "type": "figure",
+          "id": "4-11-solvation",
+          "alt": "A sodium ion and a chloride ion, each surrounded by six water molecules. Around the positive sodium ion, the slightly negative oxygen of every water molecule faces the ion. Around the negative chloride ion, a slightly positive hydrogen of every water molecule faces the ion.",
+          "caption": "Water molecules turn their oppositely charged ends towards each ion."
+        },
+        {
+          "type": "text",
+          "text": "Water held around solute particles is less free to move, so osmosis carries water towards more solute. Always give the direction in terms of solute concentration, comparing solutions with three terms."
+        },
+        {
+          "type": "definition",
+          "term": "hypertonic",
+          "statement": "Having a higher solute concentration than the solution it is compared with.",
+          "plain": "The more concentrated side."
+        },
+        {
+          "type": "definition",
+          "term": "hypotonic",
+          "statement": "Having a lower solute concentration than the solution it is compared with.",
+          "plain": "The more dilute side."
+        },
+        {
+          "type": "definition",
+          "term": "isotonic",
+          "statement": "Having the same solute concentration as the solution it is compared with.",
+          "plain": "Neither side is more concentrated."
+        },
+        {
+          "type": "result",
+          "statement": "The net movement of water by osmosis is from the hypotonic solution to the hypertonic one: from lower to higher solute concentration.",
+          "why": "More water molecules are free to cross from the dilute side."
+        },
+        {
+          "type": "text",
+          "text": "So in a hypotonic surrounding solution there is net movement of water into a cell; in a hypertonic one, net movement out."
+        },
+        {
+          "type": "text",
+          "text": "In an isotonic solution water still crosses both ways at equal rates: dynamic equilibrium, with no net movement."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-solvation",
+          "question": "Explain how potassium chloride and sucrose dissolve in water. [4]",
+          "steps": [
+            "Start from water's polarity, then deal with each ion and with sucrose."
+          ],
+          "answer": "Water molecules are polar, with slightly negative oxygen ends and slightly positive hydrogen ends. Each $\\ce{K+}$ ion attracts the oxygen ends of water molecules and each $\\ce{Cl-}$ ion attracts the hydrogen ends. So every ion becomes surrounded by a shell of water molecules and spreads through the water. Sucrose is a polar molecule whose hydroxyl groups form hydrogen bonds with water molecules, so it dissolves too.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "water polar; cation attracts oxygen ends, anion attracts hydrogen ends; ions surrounded by water; sucrose hydrogen-bonds with water",
+            "requires": [
+              "polar",
+              "oxygen ends",
+              "hydrogen ends",
+              [
+                "surrounded",
+                "shell"
+              ],
+              "hydrogen bonds"
+            ],
+            "forbids": [
+              "covalent bonds with water",
+              "K+ attracts the hydrogen",
+              "repel"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-isotonic",
+          "question": "Red blood cells are put in a salt solution isotonic to their cytoplasm. A student writes that no water enters or leaves the cells. Explain why this is incorrect. [3]",
+          "steps": [
+            "Water never stops moving: compare the rates in and out, then name the state."
+          ],
+          "answer": "Water molecules move randomly, so they keep crossing the plasma membrane in both directions. The cytoplasm and the solution have the same solute concentration, so water enters and leaves at equal rates. This is dynamic equilibrium: there is no net movement of water, so the cells keep their volume.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "water crosses both ways; equal rates because same solute concentration; dynamic equilibrium, no net movement",
+            "requires": [
+              [
+                "both directions",
+                "both ways"
+              ],
+              [
+                "same solute concentration",
+                "equal solute concentration"
+              ],
+              "equal rates",
+              "dynamic equilibrium",
+              "no net movement"
+            ],
+            "forbids": [
+              "no water moves",
+              "water stops moving",
+              "higher water concentration"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-predict-direction",
+          "prompt": "A cell's cytoplasm has a solute concentration of 0.30 mol dm⁻³. It is placed in a 0.12 mol dm⁻³ solution. Which is correct?",
+          "hint": "Compare the solution with the cytoplasm. Water moves towards more solute.",
+          "options": [
+            {
+              "text": "hypotonic, with net movement of water into the cell",
+              "correct": true
+            },
+            {
+              "text": "hypertonic, with net movement of water into the cell",
+              "correct": false
+            },
+            {
+              "text": "hypotonic, with net movement of water out of the cell",
+              "correct": false
+            },
+            {
+              "text": "hypertonic, with net movement of water out of the cell",
+              "correct": false
+            }
+          ],
+          "explain": "The solution has less solute than the cytoplasm, so it is hypotonic, and water moves into the cell.",
+          "verify": {
+            "kind": "choice",
+            "truth": "hypotonic, with net movement of water into the cell"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-magnesium-ion",
+          "prompt": "A magnesium ion, $\\ce{Mg^2+}$, dissolves in water. Which part of each surrounding water molecule faces the ion?",
+          "hint": "Opposite charges attract.",
+          "options": [
+            {
+              "text": "the slightly negative oxygen atom",
+              "correct": true
+            },
+            {
+              "text": "the slightly positive hydrogen atoms",
+              "correct": false
+            },
+            {
+              "text": "neither, because ions repel water",
+              "correct": false
+            }
+          ],
+          "explain": "The ion is positive, so it attracts the δ− oxygen ends of water molecules.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the slightly negative oxygen atom"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cells",
+      "heading": "Cells with and without a cell wall",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An animal cell has only its plasma membrane around it. In a hypotonic solution it takes in water by osmosis and swells, and with no wall to resist, it can burst."
+        },
+        {
+          "type": "text",
+          "text": "In a hypertonic solution it loses water and shrinks. Shrunken red blood cells have a spiky outline: crenation."
+        },
+        {
+          "type": "figure",
+          "id": "4-11-cells-in-solutions",
+          "alt": "Red blood cells and plant cells in hypotonic, isotonic and hypertonic solutions. In the hypotonic solution the red blood cell is swollen and may burst, and the plant cell is turgid, its membrane pressed against the wall. In the isotonic solution the red blood cell has its normal disc shape and the plant cell is flaccid. In the hypertonic solution the red blood cell has shrunk with a crenated, spiky outline, and the plant cell is plasmolysed: its membrane has pulled away from the wall, and the gap is filled with the external solution.",
+          "caption": "The same three solutions: a cell wall changes the outcome."
+        },
+        {
+          "type": "text",
+          "text": "Freshwater unicellular organisms, such as Paramecium, have cytoplasm hypertonic to the water around them, so water enters all the time. Contractile vacuoles collect the excess and expel it, using energy from ATP; without them the cell would burst."
+        },
+        {
+          "type": "text",
+          "text": "Multicellular animals keep their tissue fluid isotonic with their cells, mainly by controlling the solute concentration of the blood, so cells neither swell nor shrink."
+        },
+        {
+          "type": "text",
+          "text": "Plant cells have a cellulose cell wall: strong, and freely permeable to water and solutes."
+        },
+        {
+          "type": "text",
+          "text": "In a hypotonic solution, water enters and the cell contents expand, pushing the membrane against the wall. The wall resists, so turgor pressure builds until it stops further net entry of water. The cell is turgid, not burst, and turgid cells keep leaves and young stems firm."
+        },
+        {
+          "type": "text",
+          "text": "In a hypertonic solution, water leaves, turgor pressure is lost and the tissue wilts."
+        },
+        {
+          "type": "definition",
+          "term": "plasmolysis",
+          "statement": "The plasma membrane of a plant cell pulling away from the cell wall, as the cytoplasm and vacuole lose water in a hypertonic solution.",
+          "plain": "The cell's contents shrink away from the wall."
+        },
+        {
+          "type": "text",
+          "text": "The outside solution flows through the wall into the gap."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-wall",
+          "question": "A red blood cell and a leaf mesophyll cell are each placed in distilled water. Explain why the red blood cell bursts but the mesophyll cell does not. [4]",
+          "steps": [
+            "Name the solution and the process, then contrast with and without a wall."
+          ],
+          "answer": "Distilled water is hypotonic to the cytoplasm of both cells, so water enters each cell by osmosis. The red blood cell has no cell wall, so it swells until its plasma membrane breaks and it bursts. The mesophyll cell has a cellulose cell wall that resists expansion. Turgor pressure builds up against the wall and stops further net entry of water, so the cell becomes turgid instead.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "distilled water hypotonic; water enters by osmosis; no wall so red cell bursts; wall resists, turgor pressure, turgid",
+            "requires": [
+              "hypotonic",
+              "osmosis",
+              "no cell wall",
+              "bursts",
+              "resists",
+              "turgor pressure",
+              "turgid"
+            ],
+            "forbids": [
+              "wall is impermeable",
+              "water leaves",
+              "solutes enter",
+              "hypertonic to the cytoplasm"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-predict-amoeba",
+          "question": "Amoeba proteus is a unicellular organism that lives in ponds. A poison that stops ATP production is added to its pond water. Predict, with reasons, what will happen to the amoeba. [3]",
+          "steps": [
+            "Say which way water moves, then link ATP to the contractile vacuole."
+          ],
+          "answer": "Pond water is hypotonic to the amoeba's cytoplasm, so water keeps entering the cell by osmosis. A contractile vacuole normally collects this water and expels it, using energy from ATP. Without ATP the contractile vacuole stops removing water, so the amoeba swells and eventually bursts.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "pond water hypotonic, water enters by osmosis; contractile vacuoles expel water using ATP; without ATP the cell swells and bursts",
+            "requires": [
+              "hypotonic",
+              "osmosis",
+              "contractile vacuole",
+              [
+                "expels",
+                "removes",
+                "removing"
+              ],
+              "ATP",
+              "bursts"
+            ],
+            "forbids": [
+              "turgor",
+              "plasmolysis",
+              "shrinks"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-plasmolysis-gap",
+          "prompt": "Onion epidermis cells in a concentrated sucrose solution become plasmolysed. What fills the space between each cell wall and membrane?",
+          "hint": "What can pass through a cellulose wall?",
+          "options": [
+            {
+              "text": "the sucrose solution",
+              "correct": true
+            },
+            {
+              "text": "air",
+              "correct": false
+            },
+            {
+              "text": "sap from the vacuole",
+              "correct": false
+            },
+            {
+              "text": "nothing, it is a vacuum",
+              "correct": false
+            }
+          ],
+          "explain": "The wall is freely permeable, so the outside solution flows in.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the sucrose solution"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tissue-fluid",
+          "prompt": "Why must tissue fluid be kept isotonic with the cytoplasm of body cells?",
+          "hint": "What happens to a cell without a wall in the other two kinds of solution?",
+          "options": [
+            {
+              "text": "so that cells neither swell nor shrink",
+              "correct": true
+            },
+            {
+              "text": "so that no water crosses cell membranes",
+              "correct": false
+            },
+            {
+              "text": "so that turgor pressure develops in the cells",
+              "correct": false
+            },
+            {
+              "text": "so that cells take up water by active transport",
+              "correct": false
+            }
+          ],
+          "explain": "Water still crosses, but with no net movement, so the cells keep their volume. Animal cells have no wall, so no turgor.",
+          "verify": {
+            "kind": "choice",
+            "truth": "so that cells neither swell nor shrink"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you explain these changes with water potential, solute potential and pressure potential.",
+          "lesson": "4.12"
+        }
+      ]
+    },
+    {
+      "id": "tissue-data",
+      "heading": "Measuring osmosis in plant tissue",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To find the solute concentration of plant tissue such as potato, put pieces of it in a range of solutions and see where it gains or loses water."
+        },
+        {
+          "type": "text",
+          "text": "1. Cut equal pieces, blot them dry and record each mass (or length)."
+        },
+        {
+          "type": "text",
+          "text": "2. Leave repeat pieces in each of a range of sucrose solutions, for the same time at the same temperature."
+        },
+        {
+          "type": "text",
+          "text": "3. Blot, measure again and calculate the percentage change, so pieces of different starting mass can be compared."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{percentage change} = \\frac{\\text{final value} - \\text{initial value}}{\\text{initial value}} \\times 100",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Tissue gains mass and length in solutions hypotonic to it and loses them in solutions hypertonic to it. On a graph of mean percentage change against concentration, the line crosses 0% at the isotonic concentration: the tissue's own solute concentration."
+        },
+        {
+          "type": "text",
+          "text": "The [[standard-deviation|standard deviation]] (SD) shows how spread out the repeats are. The standard error shows how far the mean itself may be from the true value."
+        },
+        {
+          "type": "definition",
+          "term": "standard error",
+          "statement": "An estimate of how far a sample mean is likely to be from the true mean: the standard deviation divided by the square root of the number of repeats.",
+          "plain": "How trustworthy the mean is. More repeats give a smaller standard error."
+        },
+        {
+          "type": "text",
+          "text": "$\\text{SE} = \\frac{\\text{SD}}{\\sqrt{n}}$. You don't need to memorize it."
+        },
+        {
+          "type": "definition",
+          "term": "error bar",
+          "statement": "A line through a plotted value showing its variability or uncertainty, for example ±1 SD or ±1 SE.",
+          "plain": "How far each point might really be from where it is plotted."
+        },
+        {
+          "type": "text",
+          "text": "Overlapping SE bars suggest the difference between two means may not be significant; only a statistical test decides."
+        },
+        {
+          "type": "text",
+          "text": "SD and SE also show which measurement, mass or length, varies less relative to its mean, and so is more reliable."
+        },
+        {
+          "type": "example",
+          "id": "ex-turnip-se",
+          "question": "Five turnip discs were left in 0.35 mol dm⁻³ sucrose solution. Their percentage mass changes were −6.2, −7.9, −5.4, −8.1 and −6.9. Calculate the standard error of the mean (SE = SD ÷ √n), to 2 significant figures.",
+          "steps": [
+            "Mean: $(-6.2 - 7.9 - 5.4 - 8.1 - 6.9) \\div 5 = -6.9\\%$.",
+            "Enter the five values in your calculator: sample SD $= 1.138...$",
+            "$\\text{SE} = 1.138 \\div \\sqrt{5} = 0.509...$",
+            "So the mean is $-6.9\\%$, with a standard error of about $0.51\\%$."
+          ],
+          "answer": "$\\text{SE} \\approx 0.51\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "sdsample([-6.2, -7.9, -5.4, -8.1, -6.9])/sqrt(5)",
+            "sf": 2,
+            "unit": "%"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-isotonic-turnip",
+          "question": "Mean percentage mass changes of turnip discs: 0.05 mol dm⁻³ sucrose, +9.2; 0.15, +4.1; 0.25, −1.9; 0.35, −6.9; 0.45, −11.5. Assuming a straight line between neighbouring points, estimate the solute concentration of the turnip tissue, to 2 significant figures.",
+          "steps": [
+            "The isotonic concentration is where the change is 0%: between 0.15 (gain) and 0.25 mol dm⁻³ (loss).",
+            "From +4.1 to −1.9 is a fall of 6.0 percentage points over 0.10 mol dm⁻³.",
+            "Zero is 4.1 of those 6.0 points below +4.1: $0.15 + 0.10 \\times \\frac{4.1}{6.0} = 0.218...$",
+            "No net movement of water at this concentration means it matches the tissue's own solute concentration."
+          ],
+          "answer": "$\\text{concentration} \\approx \\pu{0.22 mol dm-3}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "0.15 + (0.25 - 0.15)*4.1/(4.1 - (-1.9))",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-beetroot-change",
+          "prompt": "A beetroot cylinder had a mass of 2.50 g. After an hour in a salt solution its mass was 2.18 g. Calculate the percentage change in mass, to 1 decimal place. Include the sign.",
+          "hint": "(final − initial) ÷ initial × 100. A loss is negative.",
+          "answer": {
+            "value": -12.8,
+            "tolerance": 0
+          },
+          "explain": "$(2.18 - 2.50) \\div 2.50 \\times 100 = -12.8\\%$. The tissue lost water: the solution was hypertonic to it.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(2.18 - 2.50)/2.50*100",
+            "dp": 1,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-error-bars",
+          "prompt": "Mean length changes of radish strips in two sucrose solutions have widely overlapping SE error bars. What can be concluded?",
+          "hint": "What can error bars suggest, and what can only a test show?",
+          "options": [
+            {
+              "text": "the difference between the means may not be significant",
+              "correct": true
+            },
+            {
+              "text": "the difference between the means is significant",
+              "correct": false
+            },
+            {
+              "text": "the two means are proved to be equal",
+              "correct": false
+            }
+          ],
+          "explain": "Overlap suggests the difference could be due to variation between repeats. Only a statistical test decides.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the difference between the means may not be significant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "medicine",
+      "heading": "Isotonic solutions in medicine",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Patients who have lost fluid or blood are given intravenous (IV) fluids isotonic with blood plasma, such as normal saline (0.9% sodium chloride). A hypotonic fluid would make blood cells swell and burst; a hypertonic one would shrink them."
+        },
+        {
+          "type": "text",
+          "text": "Organs for transplant, such as kidneys, are stored cold in an isotonic solution, so their cells neither gain nor lose water."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-kidney",
+          "question": "A kidney from a donor is stored in an isotonic solution before transplant. Explain why the solution must be isotonic. [3]",
+          "steps": [
+            "Say what isotonic means for the cells, then what the other two kinds of solution would do."
+          ],
+          "answer": "An isotonic solution has the same solute concentration as the cytoplasm of the kidney cells, so there is no net movement of water into or out of them by osmosis. In a hypotonic solution water would enter the cells, which would swell and could burst. In a hypertonic solution water would leave and the cells would shrink, so either would damage the kidney.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "same solute concentration, no net movement; hypotonic: swell and burst; hypertonic: shrink; damage",
+            "requires": [
+              "same solute concentration",
+              "no net movement",
+              [
+                "swell",
+                "burst"
+              ],
+              "shrink",
+              "damage"
+            ],
+            "forbids": [
+              "no water moves",
+              "water concentration",
+              "plasmolysis"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-iv-fluid",
+          "prompt": "A patient who has lost blood needs fluid through a drip into a vein. Which should be used?",
+          "hint": "The fluid mixes with plasma and reaches the red blood cells.",
+          "options": [
+            {
+              "text": "a solution isotonic with blood plasma",
+              "correct": true
+            },
+            {
+              "text": "pure water, to replace the water lost",
+              "correct": false
+            },
+            {
+              "text": "a solution hypotonic to blood plasma, so cells gain water",
+              "correct": false
+            }
+          ],
+          "explain": "Pure water or a hypotonic solution would make red blood cells take in water, swell and possibly burst.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a solution isotonic with blood plasma"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Solvation: water surrounds dissolved particles. Positive ions attract its δ− oxygen ends, negative ions its δ+ hydrogen ends; polar molecules form hydrogen bonds with it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Net movement of water by osmosis is from the hypotonic to the hypertonic solution (lower to higher solute concentration). Isotonic: dynamic equilibrium, equal movement both ways."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Without a wall, cells swell and may burst in a hypotonic solution and shrink (red blood cells crenate) in a hypertonic one. Freshwater protists expel water with contractile vacuoles; animals keep tissue fluid isotonic."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Plant cells in a hypotonic solution become turgid as turgor pressure builds against the wall; in a hypertonic solution they lose water and plasmolysis occurs."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{percentage change} = \\frac{\\text{final value} - \\text{initial value}}{\\text{initial value}} \\times 100",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Isotonic concentration of a tissue: where percentage change is 0%. SD shows the spread of repeats; SE (SD ÷ √n) how reliable the mean is, often as error bars."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "IV fluids and solutions for storing donor organs are isotonic, so cells neither gain nor lose water."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that water moves \"from high to low concentration\" without saying what is concentrated. Say it moves from lower to higher solute concentration.",
+    "Saying no water moves in an isotonic solution. It moves both ways at equal rates: dynamic equilibrium.",
+    "Saying solutes move by osmosis. Only water moves; the membrane holds back the solute.",
+    "Saying plant cells burst in water. The wall resists, so turgor pressure builds instead.",
+    "Treating overlapping error bars as proof that two means are equal. They only suggest the difference may not be significant."
+  ],
+  "examTips": [
+    "To \"explain\" a mass change, give the change and its cause: the tissue lost mass because water left by osmosis, as the solution was hypertonic to it.",
+    "To \"deduce\" the isotonic concentration, read where the line crosses 0% change, and give the unit (mol dm⁻³).",
+    "In Paper 1A, read cell pictures: crenated red blood cells mean a hypertonic solution; a membrane pulled from the wall means plasmolysis."
+  ],
+  "readingMinutes": 24
+}

@@ -1,0 +1,669 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "3.8",
+  "slug": "the-calvin-cycle",
+  "title": "The Calvin cycle",
+  "level": "AHL",
+  "topic": 3,
+  "summary": "The [[calvin-cycle|Calvin cycle]] is the light-independent stage of [[photosynthesis|photosynthesis]], in the stroma of the [[chloroplast|chloroplast]]. [[rubisco|Rubisco]] fixes carbon dioxide onto RuBP, making glycerate 3-phosphate (GP). GP is reduced to triose phosphate (TP) using [[atp|ATP]] and reduced [[nadp|NADP]] from the [[light-dependent-reactions|light-dependent reactions]]. Five TP in every six regenerate RuBP; the rest is the raw material for every other carbon compound the plant makes.",
+  "goals": [
+    {
+      "text": "Describe carbon fixation by Rubisco, naming its substrates RuBP and carbon dioxide and its product GP, and explain why chloroplasts need so much Rubisco.",
+      "bullets": [
+        "C1.3.15"
+      ]
+    },
+    {
+      "text": "Outline how ATP and reduced NADP convert GP into triose phosphate.",
+      "bullets": [
+        "C1.3.16"
+      ]
+    },
+    {
+      "text": "Explain why five TP must be converted into three RuBP, and calculate how much TP is recycled or leaves the cycle.",
+      "bullets": [
+        "C1.3.17"
+      ]
+    },
+    {
+      "text": "Explain how carbohydrates, amino acids and other compounds are made from Calvin cycle products and mineral nutrients.",
+      "bullets": [
+        "C1.3.18"
+      ]
+    },
+    {
+      "text": "Explain how a lack of light stops the Calvin cycle and how a lack of carbon dioxide stops photosystem II.",
+      "bullets": [
+        "C1.3.19"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.3",
+    "3.7"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "light-independent reactions",
+    "Rubisco and carbon fixation",
+    "RuBP GP TP",
+    "regeneration of RuBP",
+    "Calvin cycle calculations",
+    "interdependence of light-dependent and light-independent reactions"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-ldr-site",
+      "prompt": "Where in a chloroplast do the light-dependent reactions take place?",
+      "hint": "Photosystems are always in membranes.",
+      "options": [
+        {
+          "text": "thylakoid membranes",
+          "correct": true
+        },
+        {
+          "text": "stroma",
+          "correct": false
+        },
+        {
+          "text": "outer membrane of the chloroplast",
+          "correct": false
+        }
+      ],
+      "explain": "Photosystems, electron carriers and ATP synthase sit in the thylakoid membranes. The stroma around them is where this lesson's reactions happen. Revise it in {{lesson:3.7}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "thylakoid membranes"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-nadp-reduced",
+      "prompt": "What happens to NADP at photosystem I?",
+      "hint": "Excited electrons leave photosystem I and need an acceptor.",
+      "options": [
+        {
+          "text": "it accepts electrons and a hydrogen ion, so it is reduced",
+          "correct": true
+        },
+        {
+          "text": "it gives up electrons, so it is oxidized",
+          "correct": false
+        },
+        {
+          "text": "it is split to release oxygen",
+          "correct": false
+        }
+      ],
+      "explain": "NADP accepts two electrons from photosystem I and a hydrogen ion from the stroma, becoming reduced NADP. Oxygen comes from photolysis of water at photosystem II. Revise it in {{lesson:3.7}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it accepts electrons and a hydrogen ion, so it is reduced"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "fixation",
+      "heading": "Carbon fixation by Rubisco",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The [[light-dependent-reactions|light-dependent reactions]] ({{lesson:3.7}}) make [[atp|ATP]] and reduced [[nadp|NADP]] in the thylakoids. The [[calvin-cycle|Calvin cycle]] uses them to build sugar from carbon dioxide. It runs in the stroma, the fluid around the thylakoids inside the [[chloroplast|chloroplast]]."
+        },
+        {
+          "type": "definition",
+          "term": "Calvin cycle",
+          "statement": "The light-independent reactions of photosynthesis, in the stroma: carbon dioxide is fixed onto RuBP, the GP formed is reduced to triose phosphate using ATP and reduced NADP, and most triose phosphate is used to regenerate RuBP.",
+          "plain": "A loop of reactions that turns carbon dioxide into sugar and rebuilds its own starting molecule."
+        },
+        {
+          "type": "text",
+          "text": "\"Light-independent\" means no step uses light directly. It does not mean the cycle runs in the dark: it needs a steady supply of ATP and reduced NADP, so it runs while the light-dependent reactions run, and stops soon after dark."
+        },
+        {
+          "type": "figure",
+          "id": "3-8-calvin-cycle",
+          "alt": "Cycle diagram labelled Calvin cycle, in the stroma. At the top is RuBP, 5 carbons. An arrow runs clockwise to glycerate 3-phosphate, GP, 3 carbons; carbon dioxide joins this arrow, labelled 1, carbon fixation, enzyme Rubisco, 1 carbon dioxide gives 2 GP. The next arrow runs from GP down to triose phosphate, TP, 3 carbons, labelled 2, reduction, ATP to ADP, reduced NADP to NADP. An arrow curves from TP back up to RuBP, labelled 3, regeneration of RuBP, ATP to ADP, 5 TP to 3 RuBP. A final arrow leads down from TP: 1 TP in 6 leaves the cycle to make glucose, starch, amino acids and other compounds.",
+          "caption": "Three stages: fixation, reduction, regeneration. ATP is used twice; reduced NADP once."
+        },
+        {
+          "type": "text",
+          "text": "The first stage is carbon fixation: carbon from carbon dioxide becomes part of an organic molecule. The acceptor is ribulose bisphosphate (RuBP), a 5-carbon sugar with two phosphate groups."
+        },
+        {
+          "type": "text",
+          "text": "The enzyme [[rubisco|Rubisco]] joins RuBP and $\\ce{CO2}$, its two substrates. The 6-carbon product is unstable and at once splits into two molecules of glycerate 3-phosphate (GP), each with 3 carbons."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{RuBP (5C)} + \\ce{CO2} \\xrightarrow{\\text{Rubisco}} 2\\,\\text{GP (3C)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "definition",
+          "term": "Rubisco",
+          "statement": "The enzyme in the stroma that fixes carbon dioxide by joining it to RuBP, forming two GP. It is the most abundant enzyme on Earth.",
+          "plain": "The enzyme that pulls carbon out of the air and into living things."
+        },
+        {
+          "type": "text",
+          "text": "Chloroplasts hold a very high concentration of Rubisco for two reasons. Each molecule works slowly, fixing only a few $\\ce{CO2}$ per second, while many enzymes catalyse thousands of reactions per second. And it is not effective when the carbon dioxide concentration is low. Only a large amount of Rubisco keeps the overall rate of fixation high."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-rubisco",
+          "question": "Explain why the stroma of a chloroplast contains a very high concentration of Rubisco. [3]",
+          "steps": [
+            "Say what Rubisco does.",
+            "Give both of its weaknesses: slow, and poor at low carbon dioxide.",
+            "Link them to the need for a lot of enzyme."
+          ],
+          "answer": "Rubisco catalyses carbon fixation, joining carbon dioxide to RuBP to form GP. Each Rubisco molecule works relatively slowly, fixing only a few molecules per second. It is also not effective when the carbon dioxide concentration is low. A high concentration of Rubisco is therefore needed to keep the overall rate of carbon fixation high.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Rubisco fixes CO2 onto RuBP; works slowly; not effective at low CO2; so high concentration needed for a high overall rate",
+            "requires": [
+              "carbon fixation",
+              "carbon dioxide to RuBP",
+              "slowly",
+              "not effective",
+              "carbon dioxide concentration is low",
+              "high concentration of Rubisco"
+            ],
+            "forbids": [
+              "Rubisco is used up",
+              "Rubisco absorbs light",
+              "energy is produced"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fixation-product",
+          "prompt": "Rubisco catalyses a reaction between one RuBP and one carbon dioxide molecule. What does it end up producing?",
+          "hint": "Count carbons: 5 + 1 = 6, and the 6-carbon product is unstable.",
+          "options": [
+            {
+              "text": "two molecules of glycerate 3-phosphate",
+              "correct": true
+            },
+            {
+              "text": "two molecules of triose phosphate",
+              "correct": false
+            },
+            {
+              "text": "one molecule of glucose",
+              "correct": false
+            },
+            {
+              "text": "one molecule of RuBP",
+              "correct": false
+            }
+          ],
+          "explain": "The unstable 6-carbon compound splits into two GP. Triose phosphate forms only later, when GP is reduced.",
+          "verify": {
+            "kind": "choice",
+            "truth": "two molecules of glycerate 3-phosphate"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rubisco-amount",
+          "prompt": "Why do chloroplasts need such a high concentration of Rubisco?",
+          "hint": "Think about how fast each Rubisco molecule works.",
+          "options": [
+            {
+              "text": "each molecule works slowly and is not effective at low carbon dioxide concentrations",
+              "correct": true
+            },
+            {
+              "text": "each molecule is used up after fixing one carbon dioxide",
+              "correct": false
+            },
+            {
+              "text": "it absorbs the light energy that drives carbon fixation",
+              "correct": false
+            },
+            {
+              "text": "it also reduces NADP in the stroma",
+              "correct": false
+            }
+          ],
+          "explain": "Like any enzyme, Rubisco is not used up, but each molecule is slow and works poorly at low carbon dioxide, so many molecules are needed. Light is absorbed by photosystems, not Rubisco.",
+          "verify": {
+            "kind": "choice",
+            "truth": "each molecule works slowly and is not effective at low carbon dioxide concentrations"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reduction-regeneration",
+      "heading": "Making triose phosphate and regenerating RuBP",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "GP is then reduced to triose phosphate (TP), a 3-carbon sugar phosphate. Both products of the light-dependent reactions are used. ATP supplies energy. Reduced NADP supplies the hydrogen, with its electrons, that reduces GP. Each GP uses one ATP and one reduced NADP."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{GP} \\xrightarrow{\\text{ATP and reduced NADP}} \\text{TP}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "The ADP, phosphate and NADP left over go back to the thylakoids, where they are turned into ATP and reduced NADP again."
+        },
+        {
+          "type": "text",
+          "text": "If every TP left the cycle, RuBP would run out and fixation would stop. So most TP is used to regenerate RuBP, in reactions that also use ATP. You don't need those reactions, only the carbon count: five TP (15 carbons) are rearranged into three RuBP (15 carbons)."
+        },
+        {
+          "type": "text",
+          "text": "Follow three turns. Three RuBP fix three $\\ce{CO2}$, giving 6 GP, which are reduced to 6 TP. Five of the TP regenerate the three RuBP. The sixth TP, holding the three fixed carbons, is the net gain."
+        },
+        {
+          "type": "result",
+          "statement": "One glucose (6 carbons) needs six turns: 6 $\\ce{CO2}$ fixed, 12 GP, 12 TP. Ten TP, five-sixths of the total, regenerate 6 RuBP; the other 2 TP form glucose.",
+          "why": "Each turn fixes one carbon, and only one TP in six is a net gain of three carbons."
+        },
+        {
+          "type": "example",
+          "id": "ex-tp-recycled",
+          "question": "The chloroplasts of a leaf cell fix 4,200 carbon dioxide molecules per second, with the Calvin cycle running steadily. Calculate the number of triose phosphate molecules used each second to regenerate RuBP.",
+          "steps": [
+            "Each $\\ce{CO2}$ fixed gives 2 GP, and each GP becomes one TP: $2 \\times 4200 = 8400$ TP per second.",
+            "Five-sixths regenerate RuBP: $8400 \\times \\dfrac{5}{6} = 7000$.",
+            "Check: 7000 TP make $7000 \\times \\dfrac{3}{5} = 4200$ RuBP, one for each $\\ce{CO2}$ fixed."
+          ],
+          "answer": "$\\text{TP used to regenerate RuBP} = 7000 \\text{ per second}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "4200*2*5/6"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-cycle",
+          "question": "Explain how carbon dioxide is converted to triose phosphate in the Calvin cycle and how the cycle is able to continue. [5]",
+          "steps": [
+            "Fixation: where, which enzyme, substrates and product.",
+            "Reduction: what is used, and what for.",
+            "Regeneration: the carbon count, and why it matters."
+          ],
+          "answer": "In the stroma, Rubisco fixes carbon dioxide by joining it to RuBP. The unstable 6-carbon product splits into two molecules of glycerate 3-phosphate (GP). GP is reduced to triose phosphate using hydrogen from reduced NADP. ATP from the light-dependent reactions supplies the energy for this reduction. Five out of every six TP are used to regenerate RuBP, a process that also uses ATP. Five TP form three RuBP, so carbon dioxide can keep being fixed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "stroma; Rubisco fixes CO2 onto RuBP; two GP; GP reduced to TP by reduced NADP and ATP; 5 TP regenerate 3 RuBP using ATP; cycle continues",
+            "requires": [
+              "stroma",
+              "Rubisco",
+              "RuBP",
+              "glycerate 3-phosphate",
+              "reduced NADP",
+              "ATP",
+              "regenerate RuBP",
+              [
+                "Five TP form three RuBP",
+                "five out of every six"
+              ]
+            ],
+            "forbids": [
+              "dark reaction",
+              "energy is produced",
+              "NADP is reduced in the Calvin cycle"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gp-to-tp",
+          "prompt": "Which two products of the light-dependent reactions are used to convert GP into triose phosphate?",
+          "hint": "One supplies energy; the other supplies hydrogen.",
+          "options": [
+            {
+              "text": "ATP and reduced NADP",
+              "correct": true
+            },
+            {
+              "text": "ATP and oxygen",
+              "correct": false
+            },
+            {
+              "text": "reduced NADP and oxygen",
+              "correct": false
+            },
+            {
+              "text": "NADP and ADP",
+              "correct": false
+            }
+          ],
+          "explain": "ATP gives energy and reduced NADP gives hydrogen to reduce GP. Oxygen is a waste product of photolysis, and NADP and ADP are what the cycle sends back to the thylakoids.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ATP and reduced NADP"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-regeneration",
+          "prompt": "Which statement about the regeneration of RuBP is correct?",
+          "hint": "Count carbons: TP has 3 and RuBP has 5.",
+          "options": [
+            {
+              "text": "Five triose phosphates are converted into three RuBP, using ATP.",
+              "correct": true
+            },
+            {
+              "text": "Three triose phosphates are converted into five RuBP, using ATP.",
+              "correct": false
+            },
+            {
+              "text": "Five triose phosphates are converted into three RuBP, using reduced NADP but no ATP.",
+              "correct": false
+            },
+            {
+              "text": "RuBP is regenerated by breaking down glucose.",
+              "correct": false
+            }
+          ],
+          "explain": "Five TP hold 15 carbons, the same as three RuBP. ATP is used; reduced NADP is used only in reducing GP.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Five triose phosphates are converted into three RuBP, using ATP."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tp-leaving",
+          "prompt": "Running steadily, the Calvin cycle in a chloroplast makes 9,600 triose phosphate molecules in one minute. How many of them are available to make other compounds?",
+          "hint": "What fraction of TP is not needed to regenerate RuBP?",
+          "answer": {
+            "value": 1600,
+            "tolerance": 0.5
+          },
+          "explain": "Five-sixths regenerate RuBP, so one-sixth leaves: $9600 \\div 6 = 1600$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "9600/6",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "products",
+      "heading": "From triose phosphate to every carbon compound",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a photosynthesizing organism, all the carbon in its compounds was fixed by Rubisco in the Calvin cycle. Its other carbon compounds are made by pathways that start from TP or another intermediate of the cycle. You don't need these pathways, only where they start and what else they need."
+        },
+        {
+          "type": "text",
+          "text": "Carbohydrates contain only carbon, hydrogen and oxygen, so TP is enough. Two TP combine to form a hexose sugar phosphate, which becomes glucose. Hexoses are then linked into sucrose for transport in phloem, starch for storage and cellulose for cell walls. Glycerol and fatty acids for lipids are also made from TP."
+        },
+        {
+          "type": "text",
+          "text": "Other compounds also need mineral nutrients, absorbed from the soil by roots (or from the water by algae). [[amino-acid|Amino acids]] need nitrogen, taken up as nitrate ($\\ce{NO3-}$) or ammonium ($\\ce{NH4+}$), and a few also need sulfur. Nucleotides need nitrogen and phosphate ($\\ce{PO4^3-}$)."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-nitrate",
+          "question": "A crop grows in soil with very little nitrate. Its leaves photosynthesize and store starch normally, but the plant makes very little new protein. Explain this. [3]",
+          "steps": [
+            "Starch: what it contains and where it comes from.",
+            "Protein: what extra element it needs, and from where.",
+            "Link the shortage to the result."
+          ],
+          "answer": "Starch is made from triose phosphate produced by the Calvin cycle and contains only carbon, hydrogen and oxygen. Proteins are made of amino acids, which contain nitrogen as well as carbon. The carbon in amino acids comes from Calvin cycle intermediates, but the nitrogen must come from nitrate absorbed from the soil. With little nitrate, few amino acids can be made, so little protein is synthesized.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "starch from TP, only C H O; amino acids contain N; carbon from Calvin cycle but N from absorbed nitrate; little nitrate so few amino acids and little protein",
+            "requires": [
+              "triose phosphate",
+              "only carbon, hydrogen and oxygen",
+              "amino acids",
+              "contain nitrogen",
+              "nitrate absorbed from the soil",
+              "few amino acids"
+            ],
+            "forbids": [
+              "nitrogen from the air",
+              "starch contains nitrogen",
+              "carbon from the soil"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-carbon-origin",
+          "prompt": "Where did the carbon atoms in the amino acids of a leaf protein originally come from?",
+          "hint": "Which molecule's carbon do plants fix?",
+          "options": [
+            {
+              "text": "carbon dioxide fixed in the Calvin cycle",
+              "correct": true
+            },
+            {
+              "text": "nitrate absorbed from the soil",
+              "correct": false
+            },
+            {
+              "text": "organic compounds absorbed by the roots",
+              "correct": false
+            },
+            {
+              "text": "oxygen released by photolysis",
+              "correct": false
+            }
+          ],
+          "explain": "All the plant's carbon was fixed by Rubisco from carbon dioxide. Nitrate supplies the nitrogen of amino acids, not their carbon.",
+          "verify": {
+            "kind": "choice",
+            "truth": "carbon dioxide fixed in the Calvin cycle"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-phosphate-needed",
+          "prompt": "Which of these compounds can a plant make only if it also absorbs phosphate?",
+          "hint": "Which one is built from nucleotides?",
+          "options": [
+            {
+              "text": "DNA",
+              "correct": true
+            },
+            {
+              "text": "starch",
+              "correct": false
+            },
+            {
+              "text": "cellulose",
+              "correct": false
+            },
+            {
+              "text": "sucrose",
+              "correct": false
+            }
+          ],
+          "explain": "Nucleotides contain phosphate (and nitrogen), so DNA needs both. Starch, cellulose and sucrose are carbohydrates: carbon, hydrogen and oxygen only.",
+          "verify": {
+            "kind": "choice",
+            "truth": "DNA"
+          }
+        }
+      ]
+    },
+    {
+      "id": "interdependence",
+      "heading": "Why each stage needs the other",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The two stages depend on what they pass between them. The light-dependent reactions send ATP and reduced NADP to the stroma. The Calvin cycle sends back ADP, phosphate and NADP. Stop either stage and the other soon stops too."
+        },
+        {
+          "type": "text",
+          "text": "Lack of light. The [[photosystem|photosystems]] absorb no light, so no electrons are excited and no ATP or reduced NADP is made. GP can no longer be reduced to TP, so GP builds up. Without TP, RuBP is not regenerated, so RuBP runs out and carbon fixation stops."
+        },
+        {
+          "type": "text",
+          "text": "Lack of carbon dioxide. Rubisco fixes nothing, so no GP forms and reduced NADP and ATP are no longer used. Soon all the NADP is reduced. Photosystem I then has no NADP to accept its excited electrons, so electrons back up along the chain of carriers. Photosystem II can no longer pass on its excited electrons, so it stops working, and [[photolysis|photolysis]] and oxygen release stop with it."
+        },
+        {
+          "type": "text",
+          "text": "In that case RuBP is still regenerated from the TP left over for a short time, so RuBP builds up while GP falls: the opposite pattern to darkness."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-psii",
+          "question": "A chloroplast in bright light is suddenly given no carbon dioxide. Explain why photosystem II soon stops working. [4]",
+          "steps": [
+            "Start in the stroma: no fixation, so reduced NADP is not used.",
+            "Move to photosystem I: no electron acceptor.",
+            "Follow the electrons back to photosystem II."
+          ],
+          "answer": "Without carbon dioxide, Rubisco fixes no carbon, so no GP is made. Reduced NADP is no longer used to reduce GP, so NADP is not regenerated. Once all the NADP is reduced, photosystem I has no electron acceptor. Electrons back up along the chain of carriers between the photosystems. Photosystem II cannot pass on its excited electrons, so it stops functioning.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "no CO2 so no fixation/GP; reduced NADP not used so NADP not regenerated; PSI has no electron acceptor; electrons back up in carriers; PSII cannot pass on excited electrons",
+            "requires": [
+              "Rubisco",
+              "no GP",
+              "NADP is not regenerated",
+              "no electron acceptor",
+              "back up",
+              "cannot pass on its excited electrons"
+            ],
+            "forbids": [
+              "photosystem II needs carbon dioxide",
+              "light is not absorbed",
+              "energy is produced"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dark-pattern",
+          "prompt": "Algae photosynthesizing steadily are suddenly put in the dark. What happens to GP and RuBP in their chloroplasts over the next minute?",
+          "hint": "Which step needs ATP and reduced NADP, and which molecule piles up in front of it?",
+          "options": [
+            {
+              "text": "GP rises and RuBP falls",
+              "correct": true
+            },
+            {
+              "text": "GP falls and RuBP rises",
+              "correct": false
+            },
+            {
+              "text": "both fall",
+              "correct": false
+            },
+            {
+              "text": "both stay the same, because the Calvin cycle needs no light",
+              "correct": false
+            }
+          ],
+          "explain": "Without ATP and reduced NADP, GP is not reduced, so it builds up. No TP means no RuBP is regenerated, while Rubisco keeps using up what RuBP is left.",
+          "verify": {
+            "kind": "choice",
+            "truth": "GP rises and RuBP falls"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-no-co2-oxygen",
+          "prompt": "A leaf in bright light is kept in air with no carbon dioxide. Why does its release of oxygen soon stop?",
+          "hint": "Oxygen comes from photolysis at photosystem II. What does photosystem II need to keep working?",
+          "options": [
+            {
+              "text": "NADP is not regenerated, so electrons back up and photosystem II stops",
+              "correct": true
+            },
+            {
+              "text": "the oxygen released comes from carbon dioxide",
+              "correct": false
+            },
+            {
+              "text": "Rubisco is needed to split water",
+              "correct": false
+            },
+            {
+              "text": "chlorophyll stops absorbing light",
+              "correct": false
+            }
+          ],
+          "explain": "The oxygen comes from water, not carbon dioxide. With no carbon dioxide, reduced NADP is not used, NADP runs out, and electrons back up until photosystem II stops, ending photolysis.",
+          "verify": {
+            "kind": "choice",
+            "truth": "NADP is not regenerated, so electrons back up and photosystem II stops"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "The Calvin cycle (light-independent reactions) runs in the stroma. It uses no light directly but needs ATP and reduced NADP from the light-dependent reactions.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Carbon fixation: Rubisco joins RuBP (5C) and $\\ce{CO2}$, giving two glycerate 3-phosphate (GP, 3C). It is needed in high concentration, making it the most abundant enzyme on Earth, because it is slow and not effective at low $\\ce{CO2}$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "GP is reduced to triose phosphate (TP) using ATP and reduced NADP. Five TP are converted into three RuBP using ATP, so in a steadily running cycle five-sixths of TP is recycled; per glucose, 12 TP are made and 10 regenerate 6 RuBP.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "All carbon in a photosynthesizer's compounds is fixed in the Calvin cycle. Carbohydrates and lipids are made from TP; amino acids also need nitrogen (and some sulfur), nucleotides nitrogen and phosphate, from mineral nutrients.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "No light: no ATP or reduced NADP, so GP builds up, RuBP runs out and the cycle stops. No $\\ce{CO2}$: NADP is not regenerated, electrons back up from photosystem I, and photosystem II stops.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling the Calvin cycle the \"dark reactions\" or saying it happens at night. It needs ATP and reduced NADP from the light-dependent reactions, so it stops soon after dark.",
+    "Saying Rubisco makes triose phosphate or glucose. Its product is glycerate 3-phosphate, two per carbon dioxide; TP forms only when GP is reduced.",
+    "Saying NADP is reduced in the Calvin cycle. Reduced NADP is oxidized there as it reduces GP; NADP is reduced at photosystem I.",
+    "Saying all the triose phosphate becomes glucose. Five TP in every six regenerate RuBP; only one in six is a net gain.",
+    "Placing the Calvin cycle in the thylakoids. It runs in the stroma; the thylakoids carry out the light-dependent reactions."
+  ],
+  "examTips": [
+    "\"Explain\" the Calvin cycle (Paper 2 Section B): use the names RuBP, Rubisco, glycerate 3-phosphate and triose phosphate rather than \"a 5-carbon compound\", say where ATP and reduced NADP are used, and finish with five TP regenerating three RuBP.",
+    "Counting questions (Paper 1A): work per carbon dioxide. Each $\\ce{CO2}$ fixed gives 2 GP and 2 TP; one glucose needs 6 $\\ce{CO2}$, so 12 GP, 12 TP, and 10 TP back to 6 RuBP.",
+    "Data on GP and RuBP after a change (Paper 1B, Paper 2 Section A): find the step that stopped. Darkness stops GP being reduced, so GP rises and RuBP falls; no carbon dioxide stops fixation, so RuBP rises and GP falls."
+  ],
+  "readingMinutes": 23
+}

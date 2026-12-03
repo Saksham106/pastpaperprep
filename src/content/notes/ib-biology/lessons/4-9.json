@@ -1,0 +1,683 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "4.9",
+  "slug": "the-cell-cycle-and-cancer",
+  "title": "The cell cycle and cancer",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "Cells multiply by going round the [[cell-cycle|cell cycle]]: interphase (G1, S and G2), then [[mitosis|mitosis]] and [[cytokinesis|cytokinesis]]. Rising and falling levels of [[cyclin|cyclins]] decide when a cell may pass each checkpoint. [[mutation|Mutations]] in the genes that control the cycle can cause uncontrolled division and a [[tumour|tumour]]; malignant tumours, which invade and spread, are [[cancer|cancer]].",
+  "goals": [
+    {
+      "text": "Describe cell proliferation for growth in plant meristems and early embryos, and for replacement and wound repair in skin.",
+      "bullets": [
+        "D2.1.12"
+      ]
+    },
+    {
+      "text": "Put the stages of the cell cycle in order, and outline the growth and DNA replication that happen in interphase.",
+      "bullets": [
+        "D2.1.13",
+        "D2.1.14"
+      ]
+    },
+    {
+      "text": "Explain how rising and falling cyclin concentrations control when a cell passes each checkpoint.",
+      "bullets": [
+        "D2.1.15"
+      ]
+    },
+    {
+      "text": "Explain how [[oncogene|oncogenes]], made by mutating proto-oncogenes, and inactivated tumour suppressor genes cause uncontrolled cell division.",
+      "bullets": [
+        "D2.1.16"
+      ]
+    },
+    {
+      "text": "Distinguish benign from malignant tumours and primary from secondary tumours.",
+      "bullets": [
+        "D2.1.17"
+      ]
+    },
+    {
+      "text": "Calculate the mitotic index from cell counts and say what it shows about the rate of cell division.",
+      "bullets": [
+        "D2.1.17"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.9",
+    "4.5",
+    "4.7"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "phases of the cell cycle",
+    "G1 S G2 interphase",
+    "cyclins and checkpoints",
+    "oncogenes and tumour suppressor genes",
+    "benign vs malignant tumours",
+    "how to calculate mitotic index"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-mitosis-products",
+      "prompt": "What does mitosis of one diploid nucleus produce?",
+      "hint": "Mitosis keeps the chromosome number the same.",
+      "options": [
+        {
+          "text": "two genetically identical diploid nuclei",
+          "correct": true
+        },
+        {
+          "text": "four genetically different haploid nuclei",
+          "correct": false
+        },
+        {
+          "text": "two genetically different haploid nuclei",
+          "correct": false
+        }
+      ],
+      "explain": "Mitosis gives two nuclei with the same chromosomes as the parent nucleus. Revise it in {{lesson:4.7}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "two genetically identical diploid nuclei"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-somatic-mutation",
+      "prompt": "A mutation happens in one lung cell of an adult. Which statement is correct?",
+      "hint": "Is a lung cell a germ cell or a somatic cell?",
+      "options": [
+        {
+          "text": "It cannot be passed to the person's children, but it could contribute to cancer.",
+          "correct": true
+        },
+        {
+          "text": "It will be passed to all of the person's children.",
+          "correct": false
+        },
+        {
+          "text": "It cannot have any effect, because lung cells do not divide.",
+          "correct": false
+        }
+      ],
+      "explain": "Lung cells are somatic, so the mutation is not inherited, but it could contribute to cancer. Revise it in {{lesson:4.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "It cannot be passed to the person's children, but it could contribute to cancer."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "proliferation",
+      "heading": "Cell proliferation and the cell cycle",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cell proliferation means cells dividing again and again, so their number rises. Organisms use it for growth, for replacing worn-out cells and for repairing damaged tissue."
+        },
+        {
+          "type": "text",
+          "text": "Growth. Plants divide cells mainly in meristems, such as root and shoot tips; the new cells then enlarge and specialize. In an early animal embryo, the zygote divides over and over, quickly forming a ball of cells."
+        },
+        {
+          "type": "text",
+          "text": "Replacement and repair. Skin cells are worn away from the surface all the time, and [[stem-cell|stem cells]] in a lower layer divide to replace them. In a cut, cells at the wound edges divide faster and the new cells close the gap."
+        },
+        {
+          "type": "definition",
+          "term": "cell cycle",
+          "statement": "The repeating sequence of interphase (G1, S and G2), mitosis and cytokinesis by which a cell grows and divides into two cells.",
+          "plain": "Grow, copy the DNA, grow some more, then split in two."
+        },
+        {
+          "type": "figure",
+          "id": "4-9-cell-cycle",
+          "alt": "The cell cycle drawn as a ring, read clockwise from the top. Interphase takes most of the ring and is made of G1, then S, then G2. G1 is the longest part; S, where DNA is replicated, comes next; G2 is shorter. After G2 comes mitosis, then a short cytokinesis segment, which leads back to G1. Thick bars across the ring mark three checkpoints: at the end of G1, at the end of G2, and partway through mitosis. A dashed arc inside the ring spans G1, S and G2 and is labelled interphase.",
+          "caption": "Interphase is most of the cycle. The bars are checkpoints (next section)."
+        },
+        {
+          "type": "text",
+          "text": "Interphase is not a rest. The cell respires, synthesizes proteins and other components, and grows."
+        },
+        {
+          "type": "text",
+          "text": "G1: the cell grows and makes proteins. Mitochondria, and chloroplasts in plants, grow and divide, so their numbers rise; a cell can't build them from scratch."
+        },
+        {
+          "type": "text",
+          "text": "S: the DNA is replicated, so each chromosome has two sister chromatids and the DNA content doubles. G2: more growth, and proteins for division are made. Then mitosis divides the nucleus and cytokinesis the cytoplasm."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-interphase",
+          "question": "Describe the events of interphase that prepare a cell for division. [4]",
+          "steps": [
+            "Take the stages in order: G1, S, G2.",
+            "Give one or two events for each, and say why interphase is active."
+          ],
+          "answer": "Interphase is a metabolically active stage made up of G1, S and G2. In G1 the cell grows and synthesizes proteins. Mitochondria, and chloroplasts in plants, grow and divide, so their number increases. In S phase the DNA is replicated, so each chromosome consists of two sister chromatids. In G2 the cell grows further and makes proteins needed for mitosis.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "G1 growth and protein synthesis; organelles grow and divide; S DNA replicated, two sister chromatids; G2 further growth and proteins for mitosis; interphase active",
+            "requires": [
+              "metabolically active",
+              "G1",
+              [
+                "synthesizes proteins",
+                "protein synthesis"
+              ],
+              [
+                "grow and divide",
+                "divide"
+              ],
+              [
+                "DNA is replicated",
+                "DNA replication"
+              ],
+              "sister chromatids",
+              "G2"
+            ],
+            "forbids": [
+              "resting",
+              "replicated in G1",
+              "replicated in G2"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-repair-example",
+          "prompt": "Which is an example of cell proliferation for tissue repair?",
+          "hint": "Repair means replacing cells after damage.",
+          "options": [
+            {
+              "text": "skin cells at the edge of a cut dividing to close it",
+              "correct": true
+            },
+            {
+              "text": "cells in a shoot tip dividing as the stem lengthens",
+              "correct": false
+            },
+            {
+              "text": "a zygote dividing to form an embryo",
+              "correct": false
+            }
+          ],
+          "explain": "The shoot tip and the embryo are proliferation for growth.",
+          "verify": {
+            "kind": "choice",
+            "truth": "skin cells at the edge of a cut dividing to close it"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cycle-order",
+          "prompt": "Which is the correct order of the cell cycle, starting just after a division?",
+          "hint": "The DNA must be copied before the nucleus divides.",
+          "options": [
+            {
+              "text": "G1, S, G2, mitosis, cytokinesis",
+              "correct": true
+            },
+            {
+              "text": "S, G1, G2, mitosis, cytokinesis",
+              "correct": false
+            },
+            {
+              "text": "G1, G2, S, mitosis, cytokinesis",
+              "correct": false
+            },
+            {
+              "text": "G1, S, G2, cytokinesis, mitosis",
+              "correct": false
+            }
+          ],
+          "explain": "Growth (G1), DNA replication (S), more growth (G2), then the nucleus divides and then the cytoplasm.",
+          "verify": {
+            "kind": "choice",
+            "truth": "G1, S, G2, mitosis, cytokinesis"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dna-in-g2",
+          "prompt": "A cell in a plant meristem holds 18.4 arbitrary units of nuclear DNA in G1. How much DNA does it hold in G2?",
+          "hint": "What happens to the DNA in S phase?",
+          "answer": {
+            "value": 36.8,
+            "tolerance": 0.05
+          },
+          "explain": "S phase replicates all the DNA once, so it doubles: $2 \\times 18.4 = 36.8$ arbitrary units.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2*18.4",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "cyclins",
+      "heading": "Control of the cycle by cyclins",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A cell must not divide before its DNA is copied. So the cycle has checkpoints, where the cell moves on only when a signal says so."
+        },
+        {
+          "type": "definition",
+          "term": "cyclin",
+          "statement": "One of a group of proteins whose concentrations rise and fall during the cell cycle; a cell passes a checkpoint only when a specific cyclin reaches its threshold concentration.",
+          "plain": "Each cyclin is a key that must build up before the cell can move on."
+        },
+        {
+          "type": "figure",
+          "id": "4-9-cyclins",
+          "alt": "Graph of cyclin concentration against time through one cell cycle. The time axis is divided into G1, S, G2 and M. Three coloured curves each rise to a peak and then fall. Cyclin 1 rises during G1 and peaks at the G1 checkpoint, then falls during S. Cyclin 2 rises through S and G2 and peaks at the G2 checkpoint, then falls. Cyclin 3 rises late in G2 and peaks partway through mitosis, then falls sharply. Each curve has its own dashed threshold line. Dotted vertical lines mark the three checkpoints: cyclin 1 reaches its threshold at the end of G1, cyclin 2 at the end of G2 and cyclin 3 partway through mitosis.",
+          "caption": "Each checkpoint is passed when its own cyclin reaches its threshold."
+        },
+        {
+          "type": "text",
+          "text": "The cell makes each [[cyclin|cyclin]] at one part of the cycle and breaks it down later. While a specific cyclin is below its threshold, the cell waits at that checkpoint. Once it reaches the threshold, the cell can move on, and the cyclin's level then falls."
+        },
+        {
+          "type": "text",
+          "text": "Cyclins work by activating enzymes that start the next stage. You don't need the roles of particular cyclins."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-cyclins",
+          "question": "Explain how cyclins control the progress of a cell through the cell cycle. [3]",
+          "steps": [
+            "Say what happens to cyclin levels.",
+            "Link a threshold of one specific cyclin to one checkpoint, and say what happens below it."
+          ],
+          "answer": "The concentrations of different cyclins rise and fall during the cell cycle. A cell can pass a checkpoint only when the concentration of a specific cyclin reaches a threshold. Different cyclins are needed at different checkpoints. If the cyclin stays below its threshold, the cell does not move on to the next stage.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "cyclin concentrations rise and fall; specific cyclin must reach threshold to pass checkpoint; different cyclins at different checkpoints; below threshold the cell does not progress",
+            "requires": [
+              "rise and fall",
+              [
+                "specific cyclin",
+                "particular cyclin"
+              ],
+              "threshold",
+              "checkpoint",
+              "different checkpoints"
+            ],
+            "forbids": [
+              "cyclins are enzymes",
+              "constant concentration"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cyclin-pattern",
+          "prompt": "Which describes the concentration of one cyclin during the cell cycle?",
+          "hint": "Look at any one curve on the graph.",
+          "options": [
+            {
+              "text": "It rises to a peak and then falls, once in each cycle.",
+              "correct": true
+            },
+            {
+              "text": "It stays constant throughout the cycle.",
+              "correct": false
+            },
+            {
+              "text": "It rises steadily and never falls.",
+              "correct": false
+            }
+          ],
+          "explain": "Each cyclin is made, peaks around one checkpoint, and is then broken down.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It rises to a peak and then falls, once in each cycle."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cyclin-below",
+          "prompt": "A drug stops a cell making the cyclin needed at the checkpoint at the end of G2. What happens to the cell?",
+          "hint": "What comes after G2?",
+          "options": [
+            {
+              "text": "It stays in G2 and does not enter mitosis.",
+              "correct": true
+            },
+            {
+              "text": "It skips mitosis and goes straight to cytokinesis.",
+              "correct": false
+            },
+            {
+              "text": "It divides faster.",
+              "correct": false
+            },
+            {
+              "text": "It passes the checkpoint using a different cyclin.",
+              "correct": false
+            }
+          ],
+          "explain": "Without that cyclin, its level can't reach the threshold, so the cell can't pass the G2 checkpoint.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It stays in G2 and does not enter mitosis."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tumours",
+      "heading": "Mutations, tumours and cancer",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two kinds of gene control the cycle. Think of a car's accelerator and brake."
+        },
+        {
+          "type": "text",
+          "text": "Proto-oncogenes are the accelerator: normal genes whose proteins stimulate the cycle when new cells are needed. A [[mutation|mutation]] can turn one into an oncogene, whose protein stimulates division even with no signal. The accelerator is stuck down."
+        },
+        {
+          "type": "definition",
+          "term": "oncogene",
+          "statement": "A mutated form of a proto-oncogene that stimulates cell division when it should not.",
+          "plain": "A cell-division gene stuck in the 'on' position."
+        },
+        {
+          "type": "text",
+          "text": "Tumour suppressor genes are the brake. Their proteins slow or stop the cycle, for example holding a cell at a checkpoint while damaged DNA is repaired. A mutation that inactivates one removes the brake."
+        },
+        {
+          "type": "text",
+          "text": "Usually several such mutations, often caused by [[mutagen|mutagens]], build up in one cell line before division becomes uncontrolled. The cells then form a tumour."
+        },
+        {
+          "type": "definition",
+          "term": "tumour",
+          "statement": "A mass of cells formed by uncontrolled cell division.",
+          "plain": "A lump of cells that keep dividing when they shouldn't."
+        },
+        {
+          "type": "text",
+          "text": "Benign tumours usually grow slowly and stay where they formed. They do not invade nearby tissue or spread, so they are not cancer, though they can press on organs."
+        },
+        {
+          "type": "text",
+          "text": "Malignant tumours usually divide and grow faster, and they invade neighbouring tissue. Cells can break away, travel in the blood or lymph and start new tumours elsewhere: metastasis. Malignant tumours are [[cancer|cancer]]."
+        },
+        {
+          "type": "text",
+          "text": "The tumour where it started is the primary tumour. One formed elsewhere by metastasis is a secondary tumour."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-uncontrolled",
+          "question": "Explain how mutations can make cells divide uncontrollably and form a tumour. [4]",
+          "steps": [
+            "Proto-oncogene: normal role, then what the mutation does.",
+            "Tumour suppressor gene: the same.",
+            "End with uncontrolled division forming a tumour."
+          ],
+          "answer": "Proto-oncogenes code for proteins that stimulate the cell cycle. A mutation can convert a proto-oncogene into an oncogene, which stimulates cell division even when no new cells are needed. Tumour suppressor genes code for proteins that slow or stop the cell cycle. A mutation can inactivate a tumour suppressor gene, so division is no longer held back. Several such mutations in one cell cause uncontrolled cell division, forming a mass of cells called a tumour.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "proto-oncogenes stimulate cycle; mutation converts to oncogene, stimulates division; tumour suppressors slow/stop cycle; mutation inactivates them; uncontrolled division forms tumour",
+            "requires": [
+              "proto-oncogene",
+              "oncogene",
+              "stimulates cell division",
+              "tumour suppressor gene",
+              [
+                "inactivate",
+                "inactivates"
+              ],
+              "uncontrolled cell division",
+              "tumour"
+            ],
+            "forbids": [
+              "oncogenes are normal genes",
+              "all tumours are cancer"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-tumours",
+          "question": "Distinguish between benign and malignant tumours. [3]",
+          "steps": [
+            "Make each point about both kinds, joined by \"whereas\": growth rate, invasion, metastasis, cancer or not."
+          ],
+          "answer": "Benign tumours usually grow slowly, whereas malignant tumours usually divide and grow faster. Benign tumours do not invade neighbouring tissue, whereas malignant tumours invade it. Benign tumours do not metastasize, whereas cells from malignant tumours can metastasize and form secondary tumours. Malignant tumours are cancer, whereas benign tumours are not.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "invasion (malignant only); metastasis forming secondary tumours (malignant only); malignant = cancer",
+            "requires": [
+              "invade neighbouring tissue",
+              "metastasize",
+              "secondary tumours",
+              "malignant tumours are cancer",
+              "whereas"
+            ],
+            "forbids": [
+              "benign tumours are cancer",
+              "benign tumours metastasize"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-oncogene-origin",
+          "prompt": "What is an oncogene?",
+          "hint": "There is a normal version of the gene and a mutated one.",
+          "options": [
+            {
+              "text": "a mutated proto-oncogene that over-stimulates cell division",
+              "correct": true
+            },
+            {
+              "text": "a normal gene that stops cells dividing",
+              "correct": false
+            },
+            {
+              "text": "a mutated tumour suppressor gene",
+              "correct": false
+            }
+          ],
+          "explain": "Only a mutated, overactive proto-oncogene is an oncogene. Genes that stop division are tumour suppressor genes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a mutated proto-oncogene that over-stimulates cell division"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-secondary-tumour",
+          "prompt": "A patient has a tumour in the bowel and another in the liver made of bowel cells. What is the liver tumour?",
+          "hint": "Where did its cells come from?",
+          "options": [
+            {
+              "text": "a secondary tumour formed by metastasis",
+              "correct": true
+            },
+            {
+              "text": "a primary tumour of the liver",
+              "correct": false
+            },
+            {
+              "text": "a benign tumour",
+              "correct": false
+            }
+          ],
+          "explain": "Cells from the primary bowel tumour spread to the liver. Spreading means the tumour is malignant.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a secondary tumour formed by metastasis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mitotic-index",
+      "heading": "Measuring division: the mitotic index",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To estimate how fast a tissue's cells divide, stain a sample so the chromosomes show. Under the microscope, count all the cells and those in mitosis (prophase to telophase)."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{mitotic index} = \\frac{\\text{number of cells in mitosis}}{\\text{total number of cells}}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "The total includes cells in interphase. The index has no unit and may be given as a decimal or a percentage. The higher it is, the faster the cells are dividing."
+        },
+        {
+          "type": "text",
+          "text": "Count several fields of view: dividing cells are unevenly spread, so a bigger sample is more reliable. In a root, the index is highest in the meristem near the tip, and in a tumour it is usually higher than in the normal tissue around it."
+        },
+        {
+          "type": "example",
+          "id": "ex-mitotic-index-bean",
+          "question": "In a stained root tip squash of broad bean, Vicia faba, a student counts 312 cells. Of these, 21 are in prophase, 9 in metaphase, 6 in anaphase and 11 in telophase. Calculate the mitotic index, to 3 significant figures.",
+          "steps": [
+            "Cells in mitosis: $21 + 9 + 6 + 11 = 47$.",
+            "Mitotic index $= \\dfrac{47}{312} = 0.15064\\ldots$, so 0.151 (about 15% of the cells)."
+          ],
+          "answer": "$\\text{mitotic index} \\approx 0.151$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(21+9+6+11)/312",
+            "sf": 3
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-mitotic-index-biopsy",
+          "question": "In a biopsy of a breast lump, 81 of 470 cells are in mitosis; in normal tissue beside it, 18 of 560 cells are. Calculate how many times greater the lump's mitotic index is, to 3 significant figures.",
+          "steps": [
+            "Lump: $\\dfrac{81}{470} = 0.1723\\ldots$ Normal tissue: $\\dfrac{18}{560} = 0.03214\\ldots$",
+            "Ratio: $\\dfrac{0.1723}{0.03214} = 5.36$ to 3 significant figures.",
+            "So the lump's cells divide far faster: a tumour. The index can't show invasion, so it doesn't prove the tumour is malignant."
+          ],
+          "answer": "$\\text{ratio} \\approx 5.36$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(81/470)/(18/560)",
+            "sf": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cells-in-mitosis",
+          "prompt": "A sample of 480 cells has a mitotic index of 0.075. How many of the cells are in mitosis?",
+          "hint": "Cells in mitosis = mitotic index × total.",
+          "answer": {
+            "value": 36,
+            "tolerance": 0.5
+          },
+          "explain": "$0.075 \\times 480 = 36$ cells.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "0.075*480",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-index-meaning",
+          "prompt": "Tissue P has a mitotic index of 0.04 and tissue Q of 0.12. What does this suggest?",
+          "hint": "What does a higher index tell you?",
+          "options": [
+            {
+              "text": "Cells in Q are dividing faster than cells in P.",
+              "correct": true
+            },
+            {
+              "text": "Q is certainly a malignant tumour.",
+              "correct": false
+            },
+            {
+              "text": "Cells in Q spend longer in interphase.",
+              "correct": false
+            }
+          ],
+          "explain": "A higher index means a larger share of cells in mitosis, so faster division. It can't show invasion, so it can't prove cancer.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Cells in Q are dividing faster than cells in P."
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Cell proliferation is for growth (plant meristems, early embryos), cell replacement (skin) and tissue repair (wound healing).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Cell cycle: interphase (G1, S, G2), then mitosis, then cytokinesis. Interphase is metabolically active: growth, protein synthesis, mitochondria (and chloroplasts) dividing, and DNA replication in S.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Cyclin concentrations rise and fall during the cycle. A cell passes a checkpoint only when a specific cyclin reaches its threshold.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Mutation can turn a proto-oncogene into an oncogene (stimulates division) or inactivate a tumour suppressor gene (no longer slows it). Several such mutations cause uncontrolled division.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Benign tumours stay in place and are not cancer. Malignant tumours usually grow faster, invade neighbouring tissue and can metastasize from the primary tumour to form secondary tumours; they are cancer.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling interphase a resting stage. The cell grows, makes proteins and organelles, and replicates its DNA.",
+    "Placing DNA replication in G1, G2 or prophase. It happens only in S phase.",
+    "Calling the normal gene an oncogene. The normal gene is a proto-oncogene; only the mutated, overactive form is an oncogene.",
+    "Treating every tumour as cancer. Only malignant tumours invade and metastasize.",
+    "Dividing cells in mitosis by cells not in mitosis. The mitotic index divides by the total number of cells counted."
+  ],
+  "examTips": [
+    "\"Distinguish\" benign and malignant tumours: make each point about both, joined by \"whereas\".",
+    "\"Explain\" how a mutation causes a tumour: name the gene type, say what the mutation does to it, then the effect on division.",
+    "In Paper 1B or Paper 2 Section A, \"calculate\" the mitotic index as cells in mitosis ÷ total cells counted. Show the sum of the phases, and give no unit."
+  ],
+  "readingMinutes": 21
+}

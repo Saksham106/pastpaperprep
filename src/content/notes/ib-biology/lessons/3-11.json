@@ -1,0 +1,754 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "3.11",
+  "slug": "neurons-nerve-impulses-and-synapses",
+  "title": "Neurons, nerve impulses and synapses",
+  "level": "SL",
+  "topic": 3,
+  "summary": "A [[neuron|neuron]] carries electrical impulses along its fibres. Pumps powered by [[atp|ATP]] keep a [[resting-potential|resting potential]] of about −70 mV across its membrane, and an impulse is an [[action-potential|action potential]]: a brief reversal caused by positive ions crossing the membrane. At a [[synapse|synapse]], calcium entering the presynaptic neuron triggers release of a [[neurotransmitter|neurotransmitter]], which crosses a narrow gap and binds to [[receptor|receptors]] on the next cell.",
+  "goals": [
+    {
+      "text": "Describe a neuron's cell body, dendrites and axon, and the direction impulses travel along them.",
+      "bullets": [
+        "C2.2.1"
+      ]
+    },
+    {
+      "text": "Explain how sodium–potassium pumps using ATP set up the resting potential, and why it is negative inside.",
+      "bullets": [
+        "C2.2.2"
+      ]
+    },
+    {
+      "text": "Outline a nerve impulse as an action potential that travels along a fibre and is electrical because positive ions move.",
+      "bullets": [
+        "C2.2.3"
+      ]
+    },
+    {
+      "text": "Compare impulse speeds in squid giant axons, thin non-myelinated fibres and myelinated fibres, and use r and R² to judge a [[correlation|correlation]].",
+      "bullets": [
+        "C2.2.4"
+      ]
+    },
+    {
+      "text": "Explain how calcium entry triggers neurotransmitter release, and why a signal crosses a synapse in one direction only.",
+      "bullets": [
+        "C2.2.5",
+        "C2.2.6"
+      ]
+    },
+    {
+      "text": "Explain how acetylcholine generates an excitatory postsynaptic potential, including at a neuromuscular junction.",
+      "bullets": [
+        "C2.2.7"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.5",
+    "2.5",
+    "2.6",
+    "3.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "structure of a neuron",
+    "sodium potassium pump resting potential",
+    "how nerve impulses travel",
+    "myelin and speed of nerve impulses",
+    "synaptic transmission acetylcholine",
+    "correlation coefficient and R squared"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-active-transport",
+      "prompt": "Which process moves ions across a membrane against their [[concentration-gradient|concentration gradient]]?",
+      "hint": "Moving against a gradient needs an energy supply.",
+      "options": [
+        {
+          "text": "active transport using ATP",
+          "correct": true
+        },
+        {
+          "text": "facilitated diffusion through channels",
+          "correct": false
+        },
+        {
+          "text": "simple diffusion",
+          "correct": false
+        },
+        {
+          "text": "osmosis",
+          "correct": false
+        }
+      ],
+      "explain": "Only [[active-transport|active transport]], using energy from ATP, moves ions from lower to higher concentration. Revise it in {{lesson:2.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "active transport using ATP"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-channel-direction",
+      "prompt": "Ions diffuse through [[channel-protein|channel proteins]] in a membrane. In which direction do they move?",
+      "hint": "Diffusion is passive.",
+      "options": [
+        {
+          "text": "from higher to lower concentration",
+          "correct": true
+        },
+        {
+          "text": "from lower to higher concentration",
+          "correct": false
+        },
+        {
+          "text": "only into the cell",
+          "correct": false
+        }
+      ],
+      "explain": "[[facilitated-diffusion|Facilitated diffusion]] is passive: ions move down their concentration gradient, into or out of the cell. Revise it in {{lesson:2.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "from higher to lower concentration"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-vesicle-release",
+      "prompt": "How does a cell release the contents of a [[vesicle|vesicle]] to the outside?",
+      "hint": "Think about what happens to the vesicle's membrane.",
+      "options": [
+        {
+          "text": "the vesicle fuses with the plasma membrane",
+          "correct": true
+        },
+        {
+          "text": "the contents diffuse out through the vesicle membrane",
+          "correct": false
+        },
+        {
+          "text": "the vesicle is pumped through the plasma membrane",
+          "correct": false
+        }
+      ],
+      "explain": "The vesicle membrane fuses with the plasma membrane and the contents spill out. This is exocytosis. Revise it in {{lesson:1.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the vesicle fuses with the plasma membrane"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "neurons",
+      "heading": "Neurons and the resting potential",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Your nervous system is built from cells called [[neuron|neurons]], which carry electrical impulses around the body."
+        },
+        {
+          "type": "text",
+          "text": "A neuron has a cell body, which holds the nucleus and cytoplasm. Thin nerve fibres project from it, each part of the same cell."
+        },
+        {
+          "type": "text",
+          "text": "Dendrites are several short, branched fibres that usually carry impulses towards the cell body. The axon is one long fibre, which carries impulses away from the cell body to the next cell. Fibres vary in length: an axon from your spinal cord to your foot is about a metre long."
+        },
+        {
+          "type": "figure",
+          "id": "3-11-neuron",
+          "alt": "A neuron, not to scale. A rounded cell body containing a nucleus has several short branched dendrites. A single long axon runs from the cell body to the right. Most of the axon is covered by a myelin sheath in separate sections with small gaps between them. At the far end the axon branches into axon terminals. An arrow shows the impulse travelling along the axon away from the cell body.",
+          "caption": "Impulses travel along the axon, away from the cell body."
+        },
+        {
+          "type": "text",
+          "text": "Many axons are wrapped in a [[myelin-sheath|myelin sheath]]: layers of membrane laid down by Schwann cells (outside the brain and spinal cord), in sections with small gaps between them."
+        },
+        {
+          "type": "text",
+          "text": "A membrane potential is a difference in charge, measured as a voltage, across a membrane. A membrane with one side more positive than the other is polarized."
+        },
+        {
+          "type": "text",
+          "text": "In a neuron not carrying an impulse, the inside is about 70 mV more negative than the outside. This is the [[resting-potential|resting potential]], written as −70 mV."
+        },
+        {
+          "type": "text",
+          "text": "Sodium–potassium pumps in the plasma membrane set it up by [[active-transport|active transport]]. Each pumping cycle uses one [[atp|ATP]] and moves three $\\ce{Na+}$ out of the neuron and two $\\ce{K+}$ in."
+        },
+        {
+          "type": "text",
+          "text": "So $\\ce{Na+}$ becomes more concentrated outside and $\\ce{K+}$ more concentrated inside. The pumps keep running, so these [[concentration-gradient|concentration gradients]] are maintained."
+        },
+        {
+          "type": "text",
+          "text": "Three things make the inside negative:"
+        },
+        {
+          "type": "text",
+          "text": "1. Each cycle moves three positive charges out but only two in."
+        },
+        {
+          "type": "text",
+          "text": "2. The membrane is much more permeable to $\\ce{K+}$ than to $\\ce{Na+}$. So $\\ce{K+}$ leaks back out through [[channel-protein|channel proteins]] faster than $\\ce{Na+}$ leaks in, taking positive charge out."
+        },
+        {
+          "type": "text",
+          "text": "3. The cytoplasm holds many negatively charged proteins that can't cross the membrane."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-resting-potential",
+          "question": "Describe how a resting potential is generated and maintained in a neuron. [4]",
+          "steps": [
+            "Name the pump and how it works: active transport, using ATP.",
+            "Give the numbers and directions of the ions.",
+            "Say why the inside ends up negative, and give the value."
+          ],
+          "answer": "Sodium–potassium pumps in the membrane move ions by active transport, using energy from ATP. Each cycle pumps three sodium ions out and two potassium ions in. This builds up and maintains concentration gradients, with more sodium outside and more potassium inside. More positive charge is moved out than in, and potassium ions also leak out because the membrane is more permeable to potassium. So the inside is negative, at about −70 mV.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Na/K pumps; active transport using ATP; 3 Na+ out, 2 K+ in; concentration gradients maintained; K+ leaks out; inside negative, about -70 mV",
+            "requires": [
+              [
+                "sodium–potassium pumps",
+                "sodium-potassium pumps"
+              ],
+              "active transport",
+              "ATP",
+              "three sodium ions out",
+              "two potassium ions in",
+              "concentration gradients",
+              [
+                "potassium ions also leak out",
+                "more permeable to potassium"
+              ],
+              "inside is negative",
+              "−70 mV"
+            ],
+            "forbids": [
+              "sodium ions in",
+              "potassium ions out by active transport",
+              "by diffusion using ATP"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-neuron-axon",
+          "prompt": "Which part of a neuron is a single long fibre that carries impulses away from the cell body?",
+          "hint": "Dendrites are short and there are several of them.",
+          "options": [
+            {
+              "text": "axon",
+              "correct": true
+            },
+            {
+              "text": "dendrite",
+              "correct": false
+            },
+            {
+              "text": "myelin sheath",
+              "correct": false
+            },
+            {
+              "text": "nucleus",
+              "correct": false
+            }
+          ],
+          "explain": "The axon is the one long fibre. Dendrites are short, and myelin is a covering around some axons.",
+          "verify": {
+            "kind": "choice",
+            "truth": "axon"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-resting-negative",
+          "prompt": "Which statement helps explain why the inside of a resting neuron is negative?",
+          "hint": "Count the positive charges the pump moves each way.",
+          "options": [
+            {
+              "text": "The pump moves more positive ions out than in.",
+              "correct": true
+            },
+            {
+              "text": "Sodium ions leak in faster than potassium ions leak out.",
+              "correct": false
+            },
+            {
+              "text": "The pump moves negative ions into the neuron.",
+              "correct": false
+            },
+            {
+              "text": "Potassium ions are pumped out of the neuron.",
+              "correct": false
+            }
+          ],
+          "explain": "Three sodium ions go out for every two potassium ions in: a net loss of positive charge. Potassium is pumped in, then leaks out faster than sodium leaks in.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The pump moves more positive ions out than in."
+          }
+        }
+      ]
+    },
+    {
+      "id": "impulses",
+      "heading": "Nerve impulses and their speed",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A nerve impulse is an [[action-potential|action potential]]: a brief reversal of the membrane potential at one point on a fibre, which then passes along the fibre."
+        },
+        {
+          "type": "text",
+          "text": "First, $\\ce{Na+}$ ions diffuse into the fibre, down their concentration gradient, by [[facilitated-diffusion|facilitated diffusion]] through channels. The inside becomes positive: the membrane is depolarized."
+        },
+        {
+          "type": "text",
+          "text": "Then $\\ce{K+}$ ions diffuse out, and the inside becomes negative again: the membrane is repolarized. This takes a few milliseconds."
+        },
+        {
+          "type": "text",
+          "text": "The impulse is electrical because charged particles move: positive ions cross the membrane. It is not a flow of electrons along the fibre, as in a wire."
+        },
+        {
+          "type": "text",
+          "text": "Depolarization at one point triggers depolarization of the next part, so the action potential is propagated along the fibre."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL: the ion channels involved, local currents, oscilloscope traces, and saltatory conduction in myelinated fibres.",
+          "lesson": "3.12"
+        },
+        {
+          "type": "check",
+          "id": "check-impulse-electrical",
+          "prompt": "Why is a nerve impulse described as electrical?",
+          "hint": "What actually moves when an action potential happens?",
+          "options": [
+            {
+              "text": "Positively charged ions move across the membrane.",
+              "correct": true
+            },
+            {
+              "text": "Electrons flow along the axon like current in a wire.",
+              "correct": false
+            },
+            {
+              "text": "ATP releases an electric current inside the axon.",
+              "correct": false
+            },
+            {
+              "text": "The myelin sheath conducts electricity along the fibre.",
+              "correct": false
+            }
+          ],
+          "explain": "Ions move: $\\ce{Na+}$ in, then $\\ce{K+}$ out. Myelin insulates; it doesn't conduct.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Positively charged ions move across the membrane."
+          }
+        },
+        {
+          "type": "text",
+          "text": "Impulse speed depends mainly on the axon's diameter and on whether it is myelinated."
+        },
+        {
+          "type": "text",
+          "text": "Squid giant axons, about 0.5 mm across with no myelin, conduct at about 25 m s⁻¹. Thin non-myelinated fibres, around 1 µm across, manage only about 1 m s⁻¹. Without myelin, wider means faster."
+        },
+        {
+          "type": "text",
+          "text": "Myelin gives speed without width. Human myelinated motor axons, only 10–20 µm across, conduct at up to about 100 m s⁻¹. So vertebrates pack many fast fibres into a thin nerve."
+        },
+        {
+          "type": "example",
+          "id": "ex-conduction-speed",
+          "question": "A nerve in a cat's leg is stimulated at one point. The impulse is recorded 72 mm further along the nerve 1.2 ms later. Calculate the conduction speed in m s⁻¹.",
+          "steps": [
+            "Convert to metres and seconds: 72 mm = 0.072 m and 1.2 ms = 0.0012 s.",
+            "Speed = distance ÷ time $= \\dfrac{0.072}{0.0012} = 60$.",
+            "Check: 60 m s⁻¹ fits a myelinated fibre, well above the 1 m s⁻¹ of a thin non-myelinated one."
+          ],
+          "answer": "$\\text{speed} = 60\\text{ m s}^{-1}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(72/1000)/(1.2/1000)",
+            "unit": "m s-1"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-myelin-speed",
+          "prompt": "A myelinated axon 15 µm across is compared with a squid giant axon 500 µm across, which has no myelin. Which conducts impulses faster?",
+          "hint": "Diameter is not the only factor.",
+          "options": [
+            {
+              "text": "the myelinated axon",
+              "correct": true
+            },
+            {
+              "text": "the squid giant axon, because it is wider",
+              "correct": false
+            },
+            {
+              "text": "neither: speed is the same in all axons",
+              "correct": false
+            }
+          ],
+          "explain": "Wider is faster only among fibres without myelin. Myelin raises speed so much that a 15 µm myelinated axon beats the far wider squid giant axon.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the myelinated axon"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A [[correlation|correlation]] is a relationship between two variables: positive if one tends to rise as the other rises, negative if one tends to fall as the other rises."
+        },
+        {
+          "type": "text",
+          "text": "For example, impulse speed is positively correlated with axon diameter. Some comparisons between animals show it negatively correlated with body size."
+        },
+        {
+          "type": "text",
+          "text": "The correlation coefficient, $r$, shows how closely points fit a straight line. It runs from −1 (perfect negative) through 0 (none) to +1 (perfect positive); the closer to ±1, the stronger."
+        },
+        {
+          "type": "text",
+          "text": "The [[coefficient-of-determination|coefficient of determination]], $R^2$, is the proportion (0 to 1) of the variation in the dependent variable explained by variation in the independent variable. For a straight-line fit, $R^2 = r^2$."
+        },
+        {
+          "type": "text",
+          "text": "A correlation, however strong, does not prove cause; that needs a controlled experiment."
+        },
+        {
+          "type": "example",
+          "id": "ex-r-squared",
+          "question": "In a study of non-myelinated axons from one invertebrate, the correlation coefficient between axon diameter and conduction speed is $r = 0.86$. Calculate $R^2$ to 2 significant figures, and state what it shows.",
+          "steps": [
+            "$R^2 = r^2 = 0.86^2 = 0.7396$, so 0.74 to 2 significant figures.",
+            "So 74% of the variation in speed is explained by variation in diameter; other factors explain the rest.",
+            "This is a strong positive correlation, but it does not prove that diameter causes the change in speed."
+          ],
+          "answer": "$R^2 \\approx 0.74$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "0.86**2",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-r-negative",
+          "prompt": "Impulse speed is plotted against body length for a group of animals, giving $r = -0.79$. What does this show?",
+          "hint": "The sign gives the direction; the size gives the strength.",
+          "options": [
+            {
+              "text": "a fairly strong negative correlation",
+              "correct": true
+            },
+            {
+              "text": "a weak negative correlation",
+              "correct": false
+            },
+            {
+              "text": "a strong positive correlation",
+              "correct": false
+            },
+            {
+              "text": "proof that longer bodies cause slower impulses",
+              "correct": false
+            }
+          ],
+          "explain": "The minus sign means speed tends to fall as length rises; 0.79 is fairly close to 1. A correlation never proves cause.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a fairly strong negative correlation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "synapses",
+      "heading": "Synapses",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[synapse|synapse]] is a junction between two neurons, or between a neuron and an effector cell such as a muscle fibre. A narrow gap, the synaptic cleft, separates the two cells."
+        },
+        {
+          "type": "text",
+          "text": "Here we deal with chemical synapses: a chemical, a [[neurotransmitter|neurotransmitter]], carries the signal across the cleft. Its release takes four steps."
+        },
+        {
+          "type": "figure",
+          "id": "3-11-synapse",
+          "alt": "A chemical synapse, not to scale. The swollen end of the presynaptic neuron, at the top, contains vesicles filled with neurotransmitter. Calcium ions diffuse in through channels in its membrane. One vesicle has fused with the presynaptic membrane and is releasing neurotransmitter into the synaptic cleft, a narrow gap. Below the cleft, the postsynaptic membrane carries receptor proteins, one with a neurotransmitter molecule bound. An arrow on the left points downwards, from the presynaptic side to the postsynaptic side.",
+          "caption": "The neurotransmitter is released on one side of the cleft and detected on the other."
+        },
+        {
+          "type": "text",
+          "text": "1. An action potential arrives at the end of the presynaptic neuron and depolarizes its membrane."
+        },
+        {
+          "type": "text",
+          "text": "2. The depolarization opens calcium channels. $\\ce{Ca^2+}$ ions are more concentrated outside, so they diffuse into the neuron."
+        },
+        {
+          "type": "text",
+          "text": "3. Inside the neuron, calcium acts as a signalling chemical. It makes [[vesicle|vesicles]] full of neurotransmitter move to the presynaptic membrane and fuse with it."
+        },
+        {
+          "type": "text",
+          "text": "4. The vesicles release the neurotransmitter into the cleft by exocytosis."
+        },
+        {
+          "type": "text",
+          "text": "The neurotransmitter diffuses across the cleft and binds to [[receptor|receptors]] in the postsynaptic membrane. These are transmembrane proteins, each with a binding site that fits only its own neurotransmitter."
+        },
+        {
+          "type": "text",
+          "text": "Acetylcholine is one neurotransmitter. At neuromuscular junctions and many other synapses, its receptor is also an ion channel: when acetylcholine binds, the channel opens, $\\ce{Na+}$ diffuses in, and the postsynaptic membrane is depolarized. This is an excitatory postsynaptic potential."
+        },
+        {
+          "type": "text",
+          "text": "If this depolarization reaches a threshold, an action potential starts in the postsynaptic neuron. An enzyme in the cleft soon breaks acetylcholine down, so each signal is brief."
+        },
+        {
+          "type": "text",
+          "text": "Acetylcholine works at many types of synapse, including neuromuscular junctions, where a motor neuron meets a muscle fibre and makes it contract."
+        },
+        {
+          "type": "text",
+          "text": "A signal crosses a synapse in one direction only, from presynaptic to postsynaptic. Only the presynaptic neuron has vesicles of neurotransmitter, and only the postsynaptic membrane has receptors for it."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL: inhibitory neurotransmitters, summation of signals, and how drugs and pesticides affect synapses.",
+          "lesson": "3.13"
+        },
+        {
+          "type": "example",
+          "id": "ex-calcium-role",
+          "question": "Explain the role of calcium ions in the release of neurotransmitter at a synapse. [3]",
+          "steps": [
+            "Start with the trigger: depolarization of the presynaptic membrane.",
+            "Calcium moves in, and acts as a signal inside the neuron.",
+            "End with what calcium causes: vesicles fuse and release neurotransmitter."
+          ],
+          "answer": "When an action potential depolarizes the presynaptic membrane, calcium channels open. Calcium ions diffuse into the presynaptic neuron. Inside, calcium acts as a signalling chemical that makes vesicles move to the presynaptic membrane. The vesicles fuse with the membrane and release neurotransmitter into the synaptic cleft by exocytosis.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "depolarization opens Ca channels; Ca2+ diffuses in; acts as signalling chemical; vesicles move to and fuse with membrane; neurotransmitter released by exocytosis",
+            "requires": [
+              "depolarizes the presynaptic membrane",
+              [
+                "calcium ions diffuse into",
+                "calcium ions move into"
+              ],
+              "signalling chemical",
+              "vesicles",
+              "fuse with the membrane",
+              "exocytosis"
+            ],
+            "forbids": [
+              "calcium is released",
+              "calcium ions diffuse out",
+              "calcium binds to receptors on the postsynaptic"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-acetylcholine-epsp",
+          "question": "Outline how acetylcholine released at a neuromuscular junction leads to depolarization of the muscle fibre membrane. [4]",
+          "steps": [
+            "Acetylcholine must first cross the cleft: say how.",
+            "Then it binds: say where and to what.",
+            "Then say what opens and which ions move, and name the result."
+          ],
+          "answer": "Acetylcholine diffuses across the synaptic cleft. It binds to transmembrane receptors on the postsynaptic membrane of the muscle fibre. Binding opens channels in the receptors, so sodium ions diffuse into the muscle fibre. This depolarizes the membrane, producing an excitatory postsynaptic potential.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ACh diffuses across cleft; binds transmembrane receptors on postsynaptic membrane; channels open; Na+ diffuses in; depolarization = excitatory postsynaptic potential",
+            "requires": [
+              "diffuses across the synaptic cleft",
+              [
+                "binds to transmembrane receptors",
+                "binds to receptors"
+              ],
+              "postsynaptic membrane",
+              "sodium ions diffuse into",
+              "depolarizes",
+              "excitatory postsynaptic potential"
+            ],
+            "forbids": [
+              "pumped across the cleft",
+              "acetylcholine enters the muscle fibre",
+              "potassium ions diffuse into"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-calcium-trigger",
+          "prompt": "What happens at the presynaptic membrane straight after it is depolarized?",
+          "hint": "Which ion acts as the signal inside the presynaptic neuron?",
+          "options": [
+            {
+              "text": "Calcium ions diffuse into the presynaptic neuron.",
+              "correct": true
+            },
+            {
+              "text": "Calcium ions are released into the synaptic cleft.",
+              "correct": false
+            },
+            {
+              "text": "Sodium ions are released from vesicles.",
+              "correct": false
+            },
+            {
+              "text": "Neurotransmitter is taken back up into vesicles.",
+              "correct": false
+            }
+          ],
+          "explain": "Depolarization opens calcium channels and calcium diffuses in. This makes vesicles release neurotransmitter, not calcium.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Calcium ions diffuse into the presynaptic neuron."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-one-direction",
+          "prompt": "Why can a signal cross a typical synapse in one direction only?",
+          "hint": "Where is the neurotransmitter stored, and where is it detected?",
+          "options": [
+            {
+              "text": "Only the presynaptic side releases neurotransmitter, and only the postsynaptic side has receptors.",
+              "correct": true
+            },
+            {
+              "text": "The neurotransmitter is pumped across the cleft in one direction.",
+              "correct": false
+            },
+            {
+              "text": "Only the postsynaptic neuron has a resting potential.",
+              "correct": false
+            },
+            {
+              "text": "The myelin sheath blocks signals travelling backwards.",
+              "correct": false
+            }
+          ],
+          "explain": "Vesicles are presynaptic and receptors postsynaptic, so the signal goes one way. Neurotransmitter crosses by diffusion.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Only the presynaptic side releases neurotransmitter, and only the postsynaptic side has receptors."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-acetylcholine-ion",
+          "prompt": "Acetylcholine binds to its receptors on a muscle fibre. Which ion movement depolarizes the muscle fibre membrane?",
+          "hint": "Depolarization makes the inside less negative.",
+          "options": [
+            {
+              "text": "sodium ions diffusing in",
+              "correct": true
+            },
+            {
+              "text": "potassium ions diffusing in",
+              "correct": false
+            },
+            {
+              "text": "sodium ions pumped out",
+              "correct": false
+            },
+            {
+              "text": "acetylcholine entering the fibre",
+              "correct": false
+            }
+          ],
+          "explain": "Binding opens the receptor's channel, and positively charged sodium ions diffuse in, making the inside less negative. Acetylcholine stays outside the cell.",
+          "verify": {
+            "kind": "choice",
+            "truth": "sodium ions diffusing in"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "A neuron has a cell body (nucleus and cytoplasm), several short dendrites and one long axon. Impulses are conducted along these fibres.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Resting potential, about −70 mV: sodium–potassium pumps use ATP to move 3 $\\ce{Na+}$ out and 2 $\\ce{K+}$ in. The inside is negative because more positive charge leaves, $\\ce{K+}$ leaks out, and negative proteins stay inside.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A nerve impulse is an action potential propagated along a fibre: $\\ce{Na+}$ diffuses in (depolarization), then $\\ce{K+}$ diffuses out (repolarization). It is electrical because positive ions move.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Speed: without myelin, wider axons are faster (squid giant axon about 25 m s⁻¹, thin fibres about 1 m s⁻¹). The fastest axons are myelinated: up to about 100 m s⁻¹, though far narrower than a squid giant axon.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "$r$ runs from −1 to +1: the sign gives direction, the size gives strength. $R^2$ is the proportion of variation in the dependent variable explained by the independent variable. Correlation is not proof of cause.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "At a synapse: depolarization lets $\\ce{Ca^2+}$ diffuse in, vesicles fuse and release neurotransmitter, it diffuses across the cleft and binds receptors. Acetylcholine (e.g. at a neuromuscular junction) opens receptor channels so $\\ce{Na+}$ enters: an excitatory postsynaptic potential. Signals pass one way only.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying the sodium–potassium pump works by diffusion. It is active transport using ATP, moving ions against their concentration gradients.",
+    "Reversing the pump: it moves three sodium ions out and two potassium ions in per ATP, not the other way round.",
+    "Describing an impulse as electrons flowing along the axon. It is electrical because positive ions cross the membrane.",
+    "Writing that speed is \"directly proportional\" to axon diameter. Data show a positive correlation: speed tends to rise with diameter.",
+    "Saying calcium is released at the synapse. Calcium ions diffuse into the presynaptic neuron; the neurotransmitter is what is released.",
+    "Writing that neurotransmitter is pumped across the cleft, or that the impulse jumps the gap. Neurotransmitter diffuses across the cleft."
+  ],
+  "examTips": [
+    "\"Describe\" how a resting potential is generated: each of these is a marking point: sodium–potassium pump, active transport using ATP, 3 $\\ce{Na+}$ out and 2 $\\ce{K+}$ in, concentration gradients, $\\ce{K+}$ leaking out, about −70 mV.",
+    "\"Comment\" on an $R^2$ value (Paper 1B, Paper 2 Section A): name it as the coefficient of determination, turn it into a percentage of variation explained, say whether that is high or low, and name both variables.",
+    "\"Explain\" synaptic transmission as a chain, one link per sentence: depolarization, calcium diffuses in, vesicles fuse, exocytosis, diffusion across the cleft, binding to receptors, depolarization of the postsynaptic membrane."
+  ],
+  "readingMinutes": 23
+}

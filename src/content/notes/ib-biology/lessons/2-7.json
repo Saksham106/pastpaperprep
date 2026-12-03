@@ -1,0 +1,688 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "2.7",
+  "slug": "membrane-fluidity-and-specialized-transport",
+  "title": "Membrane fluidity and specialized transport",
+  "level": "AHL",
+  "topic": 2,
+  "summary": "Fatty acids and cholesterol set how fluid a membrane is, and fluidity lets [[vesicle|vesicles]] form and fuse. Specialized proteins control what crosses: gated channels in neurons, sodium–potassium pumps that build ion gradients, and glucose cotransporters that use them. [[cell-adhesion-molecule|Cell-adhesion molecules]] hold cells together in tissues.",
+  "goals": [
+    {
+      "text": "Explain how unsaturated and [[saturated-fatty-acid|saturated fatty acids]] affect membrane fluidity, with an example of membranes adapted to habitat temperature.",
+      "bullets": [
+        "B2.1.11"
+      ]
+    },
+    {
+      "text": "Describe where cholesterol sits in a membrane and how it adjusts fluidity at high and low temperatures.",
+      "bullets": [
+        "B2.1.12"
+      ]
+    },
+    {
+      "text": "Outline endocytosis and [[exocytosis|exocytosis]], with examples, and why they need a fluid membrane.",
+      "bullets": [
+        "B2.1.13"
+      ]
+    },
+    {
+      "text": "Distinguish neurotransmitter-gated from voltage-gated ion channels, and explain how sodium–potassium pumps generate membrane potentials.",
+      "bullets": [
+        "B2.1.14",
+        "B2.1.15"
+      ]
+    },
+    {
+      "text": "Explain how sodium-dependent glucose cotransporters absorb glucose in the small intestine and reabsorb it in the nephron.",
+      "bullets": [
+        "B2.1.16"
+      ]
+    },
+    {
+      "text": "Outline how cell-adhesion molecules hold cells together in tissues.",
+      "bullets": [
+        "B2.1.17"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.5",
+    "2.2",
+    "2.5",
+    "2.6"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "membrane fluidity and temperature",
+    "cholesterol in cell membranes",
+    "endocytosis and exocytosis",
+    "sodium potassium pump",
+    "sodium glucose cotransport",
+    "cell adhesion molecules"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-saturated-tails",
+      "prompt": "Why can the tails of saturated fatty acids pack closely together?",
+      "hint": "Think about the bonds between the carbon atoms in the chain.",
+      "options": [
+        {
+          "text": "their chains are straight, with no carbon to carbon double bonds",
+          "correct": true
+        },
+        {
+          "text": "their chains bend at every carbon to carbon double bond",
+          "correct": false
+        },
+        {
+          "text": "their tails are hydrophilic, so they attract each other",
+          "correct": false
+        }
+      ],
+      "explain": "With only single bonds, the chains are straight and fit closely side by side. Revise it in {{lesson:2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "their chains are straight, with no carbon to carbon double bonds"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-pump-or-channel",
+      "prompt": "Which statement about membrane proteins is correct?",
+      "hint": "Which kind of protein can move particles against a concentration gradient?",
+      "options": [
+        {
+          "text": "pumps use ATP to move particles against a concentration gradient; channels only allow diffusion",
+          "correct": true
+        },
+        {
+          "text": "channels use ATP to move ions against a concentration gradient; pumps only allow diffusion",
+          "correct": false
+        },
+        {
+          "text": "both pumps and channels move particles only down a concentration gradient",
+          "correct": false
+        }
+      ],
+      "explain": "Pumps carry out [[active-transport|active transport]] using ATP. Channels let specific particles diffuse down their concentration gradient. Revise it in {{lesson:2.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "pumps use ATP to move particles against a concentration gradient; channels only allow diffusion"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "fluidity",
+      "heading": "Membrane fluidity and vesicles",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In the [[fluid-mosaic-model|fluid mosaic model]], the [[phospholipid|phospholipids]] and proteins of a [[phospholipid-bilayer|phospholipid bilayer]] move sideways. A membrane must be fluid enough to bend, but not so fluid that it leaks or breaks up."
+        },
+        {
+          "type": "text",
+          "text": "Fluidity depends on the fatty acid tails. A [[saturated-fatty-acid|saturated fatty acid]] has a straight chain, so the tails pack closely and attract each other strongly. Its melting point is higher, so it keeps a membrane strong at higher temperatures, but stiff when cold."
+        },
+        {
+          "type": "text",
+          "text": "An unsaturated fatty acid has at least one $\\ce{C=C}$ double bond, which puts a kink in its chain. Kinked tails can't pack closely, so the melting point is lower. The membrane stays fluid and flexible at low temperatures."
+        },
+        {
+          "type": "text",
+          "text": "Organisms adjust this mix to their habitat. Most fish have the same body temperature as the water around them. Common carp (Cyprinus carpio) moved to cold water raise the proportion of unsaturated fatty acids in their membranes, and lower it again in warm water. Bacteria in hot springs have a high proportion of saturated fatty acids."
+        },
+        {
+          "type": "figure",
+          "id": "2-7-membrane-fluidity",
+          "alt": "A short stretch of phospholipid bilayer with cholesterol. Each layer is a row of round phosphate heads with fatty acid tails pointing into the middle of the membrane. Most tails are straight: these are saturated fatty acids, which pack closely. Some phospholipids have one tail with a kink, where a carbon to carbon double bond makes the unsaturated fatty acid bend; the kink keeps neighbouring tails apart. Two cholesterol molecules sit in each layer, between phospholipids. Each has a small hydroxyl group level with the phosphate heads, and its steroid rings and short hydrocarbon tail lie among the fatty acid tails.",
+          "caption": "Kinked unsaturated tails and cholesterol both stop fatty acid tails packing tightly."
+        },
+        {
+          "type": "text",
+          "text": "Animal cell membranes also contain cholesterol, a [[steroid|steroid]]. Its molecules sit between the phospholipids in both layers. Its small hydroxyl (OH) group is hydrophilic, so it lies level with the phosphate heads. Its rigid rings and short tail are hydrophobic and lie among the fatty acid tails."
+        },
+        {
+          "type": "text",
+          "text": "Cholesterol is a modulator: it evens out the effect of temperature on fluidity. At higher temperatures, its rigid rings restrict the movement of the tails, so the membrane is less fluid and more stable. At lower temperatures, it holds the tails apart, so they can't pack closely and the membrane doesn't stiffen."
+        },
+        {
+          "type": "example",
+          "id": "ex-cold-membranes",
+          "question": "A fish species lives all year in Arctic seawater at about 0 °C. Outline how its cell membranes can be adapted to stay fluid at this temperature. [3]",
+          "steps": [
+            "Name each component, say which way it changes, and give its effect on fluidity."
+          ],
+          "answer": "The membrane phospholipids contain a higher proportion of unsaturated fatty acids. The kinks at their double bonds stop the tails packing closely, so the membrane has a lower melting point and stays fluid at low temperatures. Cholesterol between the phospholipids holds the tails apart, which prevents stiffening at low temperatures.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "more unsaturated fatty acids with kinks, lower melting point, stays fluid; cholesterol holds tails apart and prevents stiffening",
+            "requires": [
+              [
+                "higher proportion of unsaturated fatty acids"
+              ],
+              [
+                "kinks"
+              ],
+              [
+                "lower melting point"
+              ],
+              [
+                "stays fluid"
+              ],
+              [
+                "prevents stiffening"
+              ]
+            ],
+            "forbids": [
+              "higher proportion of saturated fatty acids",
+              "makes the membrane more rigid in the cold"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-unsaturated-change",
+          "prompt": "Unsaturated fatty acids made up 42% of the membrane fatty acids of a bacterium grown at 37 °C, and 57% when it was grown at 15 °C. Calculate the percentage change in this proportion, to 3 significant figures.",
+          "hint": "Final value minus initial value, divided by the initial value, times 100.",
+          "answer": {
+            "value": 35.7,
+            "tolerance": 0.05
+          },
+          "explain": "$\\frac{57 - 42}{42} \\times 100 = 35.71...$, so about $35.7\\%$: a rise in the colder conditions.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(57 - 42)/42*100",
+            "sf": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cholesterol-hot",
+          "prompt": "What is the effect of cholesterol on an animal cell membrane at a high temperature, such as 40 °C?",
+          "hint": "At high temperatures, the danger is a membrane that is too fluid.",
+          "options": [
+            {
+              "text": "it restricts the movement of the fatty acid tails, so the membrane is less fluid",
+              "correct": true
+            },
+            {
+              "text": "it holds the fatty acid tails apart, so the membrane is more fluid",
+              "correct": false
+            },
+            {
+              "text": "it has no effect, because it only acts at low temperatures",
+              "correct": false
+            }
+          ],
+          "explain": "Cholesterol's rigid rings restrict the tails when they move a lot. Holding the tails apart is its effect at low temperatures.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it restricts the movement of the fatty acid tails, so the membrane is less fluid"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Fluidity also lets membranes break and reseal without leaking. A patch of membrane can pinch off as a [[vesicle|vesicle]], and a vesicle can fuse with another membrane."
+        },
+        {
+          "type": "text",
+          "text": "In [[endocytosis|endocytosis]], the plasma membrane folds inwards around material outside the cell. The edges fuse, and a vesicle pinches off into the cytoplasm. White blood cells called phagocytes engulf bacteria this way, and Amoeba proteus takes in smaller organisms as food."
+        },
+        {
+          "type": "text",
+          "text": "In [[exocytosis|exocytosis]], a vesicle moves to the plasma membrane and fuses with it, releasing its contents outside the cell. Gland cells in the pancreas secrete digestive enzymes this way, and neurons release [[neurotransmitter|neurotransmitters]]. Both processes use energy from ATP."
+        },
+        {
+          "type": "example",
+          "id": "ex-phagocyte-endocytosis",
+          "question": "Explain how the fluidity of the plasma membrane allows a phagocyte to take in a bacterium. [3]",
+          "steps": [
+            "Name the process, then follow the membrane: it surrounds, fuses, pinches off."
+          ],
+          "answer": "The plasma membrane is fluid, so it can change shape and flow around the bacterium until it surrounds it. This is endocytosis. The edges of the membrane fuse, so a vesicle containing the bacterium pinches off into the cytoplasm. Because the bilayer is fluid, it reseals as it fuses, so the cell does not leak.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "fluid membrane flows around and surrounds the bacterium (endocytosis); edges fuse and a vesicle pinches off; bilayer reseals",
+            "requires": [
+              [
+                "fluid"
+              ],
+              [
+                "endocytosis"
+              ],
+              [
+                "surrounds"
+              ],
+              [
+                "fuse"
+              ],
+              [
+                "vesicle"
+              ],
+              [
+                "reseals"
+              ]
+            ],
+            "forbids": [
+              "exocytosis",
+              "cell wall"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-exocytosis-example",
+          "prompt": "Which of these is an example of exocytosis?",
+          "hint": "In exocytosis, something leaves the cell inside a vesicle.",
+          "options": [
+            {
+              "text": "a pancreas cell releasing digestive enzymes",
+              "correct": true
+            },
+            {
+              "text": "a phagocyte engulfing a bacterium",
+              "correct": false
+            },
+            {
+              "text": "potassium ions leaving a neuron through a channel",
+              "correct": false
+            }
+          ],
+          "explain": "Enzymes leave in vesicles that fuse with the plasma membrane. Engulfing is endocytosis, and ions in channels don't use vesicles.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a pancreas cell releasing digestive enzymes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "neurons",
+      "heading": "Gated channels and sodium–potassium pumps",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An ion channel is a [[channel-protein|channel protein]] that lets specific ions diffuse through it, down their concentration gradient. A gated channel opens only in response to a stimulus, so the cell controls when the ions cross. [[neuron|Neurons]] use two kinds of gate."
+        },
+        {
+          "type": "text",
+          "text": "Neurotransmitter-gated channels open when a neurotransmitter binds. One example is the nicotinic acetylcholine receptor in the membrane on the far side of a [[synapse|synapse]]. When acetylcholine binds, the channel opens and positive ions, mainly $\\ce{Na+}$, diffuse into the cell. The inside becomes less negative: the membrane depolarizes."
+        },
+        {
+          "type": "text",
+          "text": "Voltage-gated channels open and close as the membrane potential changes. When a neuron's membrane depolarizes to a [[threshold-potential|threshold]], voltage-gated $\\ce{Na+}$ channels open and $\\ce{Na+}$ diffuses in. Once the inside is positive, these close and voltage-gated $\\ce{K+}$ channels open. $\\ce{K+}$ diffuses out, which repolarizes the membrane. The whole nerve impulse is in {{lesson:3.11}}."
+        },
+        {
+          "type": "check",
+          "id": "check-nicotinic-gate",
+          "prompt": "What makes a nicotinic acetylcholine receptor open?",
+          "hint": "Its name tells you what kind of gate it has.",
+          "options": [
+            {
+              "text": "acetylcholine binding to it",
+              "correct": true
+            },
+            {
+              "text": "a change in the membrane potential",
+              "correct": false
+            },
+            {
+              "text": "hydrolysis of ATP",
+              "correct": false
+            }
+          ],
+          "explain": "It is a neurotransmitter-gated channel, opened when acetylcholine binds. Voltage-gated $\\ce{Na+}$ and $\\ce{K+}$ channels respond to the membrane potential.",
+          "verify": {
+            "kind": "choice",
+            "truth": "acetylcholine binding to it"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Ions can only flow through channels if concentration gradients exist, so something must build them. The sodium–potassium pump is an exchange transporter: each cycle moves two kinds of ion in opposite directions and uses one ATP."
+        },
+        {
+          "type": "text",
+          "text": "1. Open to the inside of the cell, the pump binds three $\\ce{Na+}$ ions."
+        },
+        {
+          "type": "text",
+          "text": "2. ATP transfers a phosphate group to the pump. The pump changes shape, opens to the outside and releases the three $\\ce{Na+}$."
+        },
+        {
+          "type": "text",
+          "text": "3. Two $\\ce{K+}$ ions from outside bind. The phosphate is released, so the pump returns to its first shape and releases the two $\\ce{K+}$ inside."
+        },
+        {
+          "type": "text",
+          "text": "Both ions move against their concentration gradients, so this is [[active-transport|active transport]]. $\\ce{Na+}$ becomes concentrated outside and $\\ce{K+}$ inside. Each cycle also moves one more positive charge out than in."
+        },
+        {
+          "type": "text",
+          "text": "$\\ce{K+}$ also leaks back out through channels that stay open. Together, these make the inside of the cell negative compared with the outside: a membrane potential. In a neuron that is not sending an impulse, this is the [[resting-potential|resting potential]], about $-70\\text{ mV}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-pump-ion-count",
+          "question": "In one second, the sodium–potassium pumps in a short length of axon move $1.8 \\times 10^{6}$ sodium ions out of the cell. Calculate the number of potassium ions they move in.",
+          "steps": [
+            "Each cycle uses one ATP, moves three $\\ce{Na+}$ out and moves two $\\ce{K+}$ in.",
+            "Cycles (one ATP each): $\\frac{1.8 \\times 10^{6}}{3} = 6.0 \\times 10^{5}$.",
+            "$\\ce{K+}$ moved in: $2 \\times 6.0 \\times 10^{5} = 1.2 \\times 10^{6}$."
+          ],
+          "answer": "$\\text{potassium ions} = 1.2 \\times 10^{6}$",
+          "video": null,
+          "verify": {
+            "kind": "standard-form",
+            "truth": "2*(1.8e6/3)",
+            "sf": 2
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-pump-membrane-potential",
+          "question": "Explain how sodium–potassium pumps generate a membrane potential across the plasma membrane of a neuron. [4]",
+          "steps": [
+            "Four marks: active transport, the 3:2 exchange, the gradients, then why the inside ends up negative."
+          ],
+          "answer": "The pump uses energy from ATP to move ions against their concentration gradients, so it is active transport. In each cycle it moves three sodium ions out of the cell and two potassium ions in. This builds a high concentration of sodium ions outside and of potassium ions inside. More positive charges leave than enter, and potassium ions also leak back out through open channels. So the inside becomes negative compared with the outside, giving a resting potential of about −70 mV.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ATP-driven active transport; 3 Na+ out, 2 K+ in per cycle; Na+ high outside, K+ high inside; net positive charge out plus K+ leak makes inside negative",
+            "requires": [
+              [
+                "ATP"
+              ],
+              [
+                "against their concentration gradients"
+              ],
+              [
+                "three sodium ions out"
+              ],
+              [
+                "two potassium ions in"
+              ],
+              [
+                "more positive charges leave"
+              ],
+              [
+                "inside becomes negative"
+              ]
+            ],
+            "forbids": [
+              "three potassium ions",
+              "two sodium ions",
+              "energy is produced"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pump-sodium",
+          "prompt": "Sodium–potassium pumps move 4500 potassium ions into a cell. How many sodium ions do they move out?",
+          "hint": "Each cycle moves three sodium ions for every two potassium ions.",
+          "answer": {
+            "value": 6750,
+            "tolerance": 0
+          },
+          "explain": "$4500 \\div 2 = 2250$ cycles, and $2250 \\times 3 = 6750$ sodium ions.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4500*3/2",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "cotransport",
+      "heading": "Sodium-dependent glucose cotransport",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cells sometimes take in glucose when there is already more inside than outside. They use [[cotransport|cotransport]], a kind of indirect active transport: ATP supplies the energy, but the protein that moves the glucose doesn't use ATP itself."
+        },
+        {
+          "type": "text",
+          "text": "1. Sodium–potassium pumps in the membrane facing the blood use ATP to pump $\\ce{Na+}$ out of the cell. This keeps the $\\ce{Na+}$ concentration inside low."
+        },
+        {
+          "type": "text",
+          "text": "2. A sodium-dependent glucose cotransporter in the membrane facing the lumen binds $\\ce{Na+}$ ions and a glucose molecule together."
+        },
+        {
+          "type": "text",
+          "text": "3. $\\ce{Na+}$ diffuses into the cell down its concentration gradient. This carries the glucose in with it, against the glucose concentration gradient."
+        },
+        {
+          "type": "text",
+          "text": "4. Glucose builds up in the cell, then leaves into the blood by facilitated diffusion through a different transport protein."
+        },
+        {
+          "type": "figure",
+          "id": "2-7-glucose-cotransport",
+          "alt": "One epithelium cell lining the small intestine, with the lumen of the intestine on the left and the side towards the blood on the right. In the membrane facing the blood, a sodium–potassium pump uses ATP to move three sodium ions out of the cell and two potassium ions in, keeping the sodium concentration inside the cell low. In the membrane facing the lumen, a sodium–glucose cotransporter carries sodium ions and a glucose molecule into the cell together: the sodium moves down its concentration gradient and the glucose moves up its concentration gradient. Lower down in the membrane facing the blood, glucose leaves the cell by facilitated diffusion through a glucose transport protein.",
+          "caption": "The pump uses ATP; the cotransporter uses the sodium gradient the pump builds."
+        },
+        {
+          "type": "text",
+          "text": "In the small intestine, epithelium cells lining the villi absorb glucose from digested food this way. In the kidney, cells lining the nephron (in its proximal convoluted tubule) use the same kind of cotransporter to [[selective-reabsorption|reabsorb]] glucose from the filtrate, so normally no glucose is lost in urine."
+        },
+        {
+          "type": "example",
+          "id": "ex-indirect-active-transport",
+          "question": "Explain why the absorption of glucose by epithelium cells in the small intestine is described as indirect active transport. [4]",
+          "steps": [
+            "Follow the energy: ATP to the pump, the pump to the $\\ce{Na+}$ gradient, the gradient to glucose."
+          ],
+          "answer": "Sodium–potassium pumps use ATP to pump sodium ions out of the epithelium cell, so the sodium concentration inside stays low. This creates a concentration gradient of sodium ions from the lumen into the cell. The cotransporter lets sodium ions diffuse into the cell down this gradient, carrying glucose with them. Glucose moves against its concentration gradient, but the cotransporter itself does not use ATP, so the active transport is indirect.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "pumps use ATP to keep Na+ low inside; Na+ gradient into the cell; Na+ diffuses in through the cotransporter carrying glucose against its gradient; cotransporter uses no ATP, so indirect",
+            "requires": [
+              [
+                "pumps use ATP"
+              ],
+              [
+                "sodium concentration inside stays low"
+              ],
+              [
+                "down this gradient"
+              ],
+              [
+                "carrying glucose"
+              ],
+              [
+                "against its concentration gradient"
+              ],
+              [
+                "does not use ATP"
+              ]
+            ],
+            "forbids": [
+              "cotransporter uses ATP",
+              "cotransporter hydrolyses ATP",
+              "glucose diffuses into the cell"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pump-poison",
+          "prompt": "A poison stops ATP production in intestinal epithelium cells. Soon afterwards, the cells stop taking in glucose from the lumen. Why?",
+          "hint": "Which protein in the process uses ATP directly?",
+          "options": [
+            {
+              "text": "the pumps stop, so the sodium gradient into the cell runs down",
+              "correct": true
+            },
+            {
+              "text": "the cotransporter needs ATP to change shape for each glucose",
+              "correct": false
+            },
+            {
+              "text": "glucose can no longer diffuse through the phospholipid bilayer",
+              "correct": false
+            }
+          ],
+          "explain": "Without ATP the pumps stop, sodium leaks in, and the gradient that drives the cotransporter disappears. The cotransporter never uses ATP itself.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the pumps stop, so the sodium gradient into the cell runs down"
+          }
+        }
+      ]
+    },
+    {
+      "id": "adhesion",
+      "heading": "Cell adhesion in tissues",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The cells of a tissue must stick together. [[cell-adhesion-molecule|Cell-adhesion molecules]] (CAMs) are proteins in the plasma membrane that bind to matching molecules on a neighbouring cell."
+        },
+        {
+          "type": "text",
+          "text": "Each form of CAM builds its own type of junction between cells. Some make strong junctions that stop skin or heart muscle tearing apart when stretched. Others seal the gaps between epithelium cells, so substances must pass through the cells, not between them. You don't need the names of particular CAMs or junctions."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-cams",
+          "question": "Outline the role of cell-adhesion molecules in forming tissues. [2]",
+          "steps": [
+            "Two marks: what CAMs are and do, then the link between CAM form and junction type."
+          ],
+          "answer": "Cell-adhesion molecules are proteins in the plasma membrane that bind to CAMs on neighbouring cells, holding the cells together in a tissue. Different forms of CAM make different types of junction between cells, such as junctions that seal gaps or that resist stretching.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "membrane proteins that bind to CAMs on neighbouring cells, holding cells together; different forms of CAM make different junctions",
+            "requires": [
+              [
+                "proteins"
+              ],
+              [
+                "plasma membrane"
+              ],
+              [
+                "bind"
+              ],
+              [
+                "neighbouring cells"
+              ],
+              [
+                "different forms of CAM"
+              ],
+              [
+                "junction"
+              ]
+            ],
+            "forbids": [
+              "cell wall"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cam-junctions",
+          "prompt": "Which statement about cell-adhesion molecules is correct?",
+          "hint": "Think about how many kinds of junction cells form.",
+          "options": [
+            {
+              "text": "different forms of CAM make different types of junction between cells",
+              "correct": true
+            },
+            {
+              "text": "every junction between animal cells is made by the same CAM",
+              "correct": false
+            },
+            {
+              "text": "CAMs are phospholipids that fuse the membranes of touching cells",
+              "correct": false
+            }
+          ],
+          "explain": "CAMs are membrane proteins, and their different forms build different junctions, such as sealing ones and anchoring ones.",
+          "verify": {
+            "kind": "choice",
+            "truth": "different forms of CAM make different types of junction between cells"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Unsaturated fatty acids have kinked tails that can't pack closely: lower melting points, so membranes stay fluid and flexible in the cold. Saturated fatty acids have straight tails and higher melting points, so membranes stay strong at higher temperatures.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Membranes adapt to habitat temperature: more unsaturated fatty acids in the cold (carp in cold water), more saturated fatty acids in the heat (bacteria in hot springs).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Cholesterol sits between phospholipids in animal cell membranes, OH group level with the heads. It modulates fluidity: less fluid at higher temperatures, no stiffening at lower temperatures.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Fluid membranes let vesicles form and fuse. Endocytosis: the membrane folds in and a vesicle pinches off (phagocytes engulfing bacteria). Exocytosis: a vesicle fuses with the plasma membrane and releases its contents (enzyme secretion).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Nicotinic acetylcholine receptors are neurotransmitter-gated: they open when acetylcholine binds. Voltage-gated $\\ce{Na+}$ and $\\ce{K+}$ channels open and close as the membrane potential changes.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "The sodium–potassium pump exchanges three $\\ce{Na+}$ out for two $\\ce{K+}$ in per ATP, both against their concentration gradients. This generates membrane potentials, such as the resting potential.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Sodium-dependent glucose cotransport is indirect active transport: $\\ce{Na+}$ diffusing in down the gradient the pumps build carries glucose in against its gradient. It absorbs glucose in the small intestine and reabsorbs it in the nephron.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "CAMs are membrane proteins that bind cells together into tissues; different forms of CAM make different types of junction.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying cholesterol always makes a membrane more rigid. It reduces fluidity at higher temperatures but stops stiffening at lower temperatures.",
+    "Writing that the glucose cotransporter uses ATP. The pump uses ATP; the cotransporter uses the $\\ce{Na+}$ gradient the pump builds.",
+    "Reversing the pump's ions. Per ATP it moves three $\\ce{Na+}$ out and two $\\ce{K+}$ in.",
+    "Saying ions are pumped through gated channels. Ions only diffuse through channels, down their concentration gradients; pumps move them against."
+  ],
+  "examTips": [
+    "\"Outline\" membrane adaptations to temperature (Paper 2): name each component (unsaturated fatty acids, saturated fatty acids, cholesterol), say whether it increases or decreases, and give its effect on fluidity.",
+    "\"State\" a type of gated channel by its full name: neurotransmitter-gated (the nicotinic acetylcholine receptor) or voltage-gated ($\\ce{Na+}$ or $\\ce{K+}$ channels). \"Gated channel\" alone is too vague."
+  ],
+  "readingMinutes": 23
+}

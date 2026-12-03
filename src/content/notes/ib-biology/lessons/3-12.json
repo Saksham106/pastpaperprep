@@ -1,0 +1,638 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "3.12",
+  "slug": "action-potentials-in-detail",
+  "title": "Action potentials in detail",
+  "level": "AHL",
+  "topic": 3,
+  "summary": "An [[action-potential|action potential]] starts when a [[neuron|neuron]]'s membrane moves from its [[resting-potential|resting potential]] up to the [[threshold-potential|threshold potential]]. Voltage-gated sodium channels then open and sodium ions rush in (depolarization), and voltage-gated potassium channels let potassium ions out again (repolarization). Local currents carry it along the fibre, and in fibres with a [[myelin-sheath|myelin sheath]] it jumps from node to node, which is faster than in an unmyelinated fibre of the same diameter.",
+  "goals": [
+    {
+      "text": "Explain how voltage-gated sodium and potassium channels cause depolarization and repolarization, and why the threshold potential must be reached first.",
+      "bullets": [
+        "C2.2.8"
+      ]
+    },
+    {
+      "text": "Explain how sodium ions diffusing inside and outside the axon form local currents that bring the next region to threshold.",
+      "bullets": [
+        "C2.2.9"
+      ]
+    },
+    {
+      "text": "Interpret an oscilloscope trace in terms of channels and ion movements, and calculate the number of impulses per second.",
+      "bullets": [
+        "C2.2.10"
+      ]
+    },
+    {
+      "text": "Explain how clustering channels and pumps at nodes of Ranvier gives faster, [[saltatory-conduction|saltatory conduction]] in myelinated fibres.",
+      "bullets": [
+        "C2.2.11"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.11"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "voltage-gated sodium channels",
+    "depolarization and repolarization",
+    "threshold potential",
+    "local currents in an axon",
+    "oscilloscope trace of an action potential",
+    "saltatory conduction nodes of Ranvier"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-resting-charge",
+      "prompt": "In a neuron at rest, how does the inside of the axon membrane compare with the outside?",
+      "hint": "The resting potential is given as a negative number of millivolts.",
+      "options": [
+        {
+          "text": "The inside is negative relative to the outside.",
+          "correct": true
+        },
+        {
+          "text": "The inside is positive relative to the outside.",
+          "correct": false
+        },
+        {
+          "text": "Both sides carry the same charge.",
+          "correct": false
+        }
+      ],
+      "explain": "At rest the inside is negative relative to the outside: the membrane is polarized. Revise it in {{lesson:3.11}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "The inside is negative relative to the outside."
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-pump-direction",
+      "prompt": "What does the sodium–potassium pump do in the membrane of a resting neuron?",
+      "hint": "It is active transport, and the two ions go opposite ways.",
+      "options": [
+        {
+          "text": "It uses ATP to move sodium ions out and potassium ions in.",
+          "correct": true
+        },
+        {
+          "text": "It uses ATP to move sodium ions in and potassium ions out.",
+          "correct": false
+        },
+        {
+          "text": "It lets sodium ions diffuse out and potassium ions diffuse in, using no ATP.",
+          "correct": false
+        }
+      ],
+      "explain": "The pump uses ATP to move three sodium ions out for every two potassium ions in, keeping both concentration gradients. Revise it in {{lesson:3.11}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "It uses ATP to move sodium ions out and potassium ions in."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "channels",
+      "heading": "Depolarization and repolarization",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At rest, the sodium–potassium pump has built up a high concentration of $\\ce{Na+}$ outside the axon and a high concentration of $\\ce{K+}$ inside. These [[concentration-gradient|concentration gradients]] are the stored driving force. An action potential uses them by opening ion channels, so the ions move by diffusion, not pumping."
+        },
+        {
+          "type": "definition",
+          "term": "voltage-gated channel",
+          "statement": "A [[channel-protein|channel protein]] for one type of ion that opens or closes in response to a change in membrane potential.",
+          "plain": "A gate that is opened by a change in voltage, not by a chemical."
+        },
+        {
+          "type": "definition",
+          "term": "threshold potential",
+          "statement": "The membrane potential, about −50 mV, that must be reached for voltage-gated sodium channels to open. Below it no action potential starts; once it is reached, a full-sized action potential always follows.",
+          "plain": "The trigger point: reach it and the neuron fires completely; miss it and nothing happens."
+        },
+        {
+          "type": "text",
+          "text": "1. Depolarization. When the membrane reaches the [[threshold-potential|threshold potential]], voltage-gated sodium channels open. $\\ce{Na+}$ diffuses in, down its concentration gradient. Positive charge entering makes the inside less negative, which opens more sodium channels, until the inside is positive, about +30 mV."
+        },
+        {
+          "type": "text",
+          "text": "2. Repolarization. The sodium channels then close, and voltage-gated potassium channels open. $\\ce{K+}$ diffuses out, down its concentration gradient. Losing positive charge makes the inside negative again."
+        },
+        {
+          "type": "text",
+          "text": "3. Recovery. The potassium channels close a little late, so the potential briefly dips below the resting value. The membrane then returns to the resting potential. Only a tiny fraction of the ions move in each action potential, and the pump keeps the gradients restored."
+        },
+        {
+          "type": "text",
+          "text": "This is why action potentials are all-or-nothing. Every action potential in a neuron reaches the same peak; a stronger stimulus gives more action potentials per second, not bigger ones."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-depol-repol",
+          "question": "Explain how voltage-gated ion channels cause the depolarization and repolarization of an axon membrane during an action potential. [5]",
+          "steps": [
+            "Start with the trigger: the threshold potential.",
+            "Depolarization: which channel opens, which ion moves, which way, and the effect on the potential.",
+            "Repolarization: the same four things for potassium.",
+            "One marking point per sentence."
+          ],
+          "answer": "When the membrane potential reaches the threshold potential, voltage-gated sodium channels open. Sodium ions diffuse into the axon down their concentration gradient. The inside becomes positive relative to the outside, which is depolarization. The sodium channels then close and voltage-gated potassium channels open. Potassium ions diffuse out of the axon, so the inside becomes negative again, which is repolarization.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "threshold reached; voltage-gated Na+ channels open; Na+ diffuses in down concentration gradient; inside positive = depolarization; Na+ channels close, K+ channels open; K+ diffuses out; inside negative again = repolarization",
+            "requires": [
+              "threshold potential",
+              "sodium channels open",
+              [
+                "sodium ions diffuse into",
+                "sodium ions diffuse in"
+              ],
+              "inside becomes positive",
+              "sodium channels then close",
+              "potassium channels open",
+              [
+                "potassium ions diffuse out",
+                "diffuse out of the axon"
+              ],
+              "repolarization"
+            ],
+            "forbids": [
+              "sodium ions are pumped in",
+              "potassium ions diffuse into",
+              "potassium ions enter"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-below-threshold",
+          "prompt": "A weak stimulus raises a resting axon's membrane potential, but not as far as the threshold potential. What happens?",
+          "hint": "What has to happen for the sodium channels to open?",
+          "options": [
+            {
+              "text": "No action potential forms, and the membrane returns to its resting potential.",
+              "correct": true
+            },
+            {
+              "text": "A smaller action potential forms.",
+              "correct": false
+            },
+            {
+              "text": "A full action potential forms, but more slowly.",
+              "correct": false
+            },
+            {
+              "text": "Potassium channels open and potassium ions diffuse in.",
+              "correct": false
+            }
+          ],
+          "explain": "Below threshold the voltage-gated sodium channels stay shut, so there is no action potential at all. Action potentials are all-or-nothing: never a smaller one.",
+          "verify": {
+            "kind": "choice",
+            "truth": "No action potential forms, and the membrane returns to its resting potential."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-repolarization-ions",
+          "prompt": "Which ion movement causes repolarization?",
+          "hint": "Repolarization makes the inside negative again. Which positive ion leaves?",
+          "options": [
+            {
+              "text": "potassium ions diffusing out through voltage-gated channels",
+              "correct": true
+            },
+            {
+              "text": "sodium ions diffusing out through voltage-gated channels",
+              "correct": false
+            },
+            {
+              "text": "potassium ions diffusing in through voltage-gated channels",
+              "correct": false
+            },
+            {
+              "text": "sodium ions pumped out by the sodium–potassium pump",
+              "correct": false
+            }
+          ],
+          "explain": "Potassium channels open and $\\ce{K+}$ diffuses out, removing positive charge from inside. The pump is too slow to repolarize the membrane; it restores the gradients over time.",
+          "verify": {
+            "kind": "choice",
+            "truth": "potassium ions diffusing out through voltage-gated channels"
+          }
+        }
+      ]
+    },
+    {
+      "id": "local-currents",
+      "heading": "Propagation by local currents",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An action potential at one point must trigger one at the next point along the axon. Sodium ions do this by diffusing sideways, both inside and outside the membrane."
+        },
+        {
+          "type": "figure",
+          "id": "3-12-local-currents",
+          "alt": "A length of axon drawn as a tube, with the impulse travelling from left to right. In the middle region an action potential is happening: sodium ions have diffused in, so the inside is positive and the outside negative. In the region ahead the membrane is still at resting potential: negative inside, positive outside. Inside the axon, sodium ions diffuse from the depolarized region towards the region ahead. Outside, sodium ions diffuse from the region ahead towards the depolarized region. Both make the region ahead less negative inside until it reaches the threshold potential. The region behind is repolarizing as potassium ions diffuse out.",
+          "caption": "Sodium ions move in opposite directions inside and outside: together these are the local currents."
+        },
+        {
+          "type": "text",
+          "text": "Inside, the depolarized region has a high concentration of $\\ce{Na+}$ that has just entered. These ions diffuse along the axon to the neighbouring region, which is still at rest. This makes the inside there less negative."
+        },
+        {
+          "type": "text",
+          "text": "Outside, the depolarized region has lost $\\ce{Na+}$, so $\\ce{Na+}$ diffuses towards it from the neighbouring region. The outside of the neighbouring region becomes less positive."
+        },
+        {
+          "type": "text",
+          "text": "Both changes reduce the potential difference across the neighbouring membrane. When it reaches the threshold potential, its sodium channels open and a new action potential forms there. This repeats along the fibre, so the impulse is propagated."
+        },
+        {
+          "type": "text",
+          "text": "The region just behind is repolarizing, and its sodium channels can't reopen straight away. So the impulse moves forward only, away from where it started."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-local-currents",
+          "question": "Explain how an action potential in one region of an axon causes an action potential in the next region. [4]",
+          "steps": [
+            "Inside: sodium ions that entered diffuse forwards.",
+            "Outside: sodium ions diffuse back towards the depolarized region.",
+            "Effect: the next region reaches threshold, and its sodium channels open."
+          ],
+          "answer": "Sodium ions that have entered the depolarized region diffuse along the inside of the axon to the next region. Outside the membrane, sodium ions diffuse from the next region towards the depolarized region. These local currents make the membrane potential of the next region less negative. When it reaches the threshold potential, voltage-gated sodium channels open there and a new action potential forms.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Na+ diffuses along inside to next region; Na+ outside diffuses towards depolarized region; local currents; next region less negative; reaches threshold; Na+ channels open there",
+            "requires": [
+              "diffuse along the inside",
+              "outside the membrane",
+              "local currents",
+              "less negative",
+              "threshold potential",
+              "sodium channels open"
+            ],
+            "forbids": [
+              "electricity flows",
+              "sodium ions are pumped"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-local-current-inside",
+          "prompt": "Inside the axon, which movement helps bring the region ahead of an action potential to threshold?",
+          "hint": "Which ion has just entered the depolarized region?",
+          "options": [
+            {
+              "text": "sodium ions diffusing from the depolarized region into the region ahead",
+              "correct": true
+            },
+            {
+              "text": "potassium ions diffusing from the region ahead into the depolarized region",
+              "correct": false
+            },
+            {
+              "text": "sodium ions pumped into the region ahead using ATP",
+              "correct": false
+            }
+          ],
+          "explain": "$\\ce{Na+}$ that entered through the open channels diffuses forwards along the inside, carrying positive charge to the region ahead. No pumping is involved.",
+          "verify": {
+            "kind": "choice",
+            "truth": "sodium ions diffusing from the depolarized region into the region ahead"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-one-direction",
+          "prompt": "Why does an action potential travelling along an axon not trigger a new action potential in the region it has just passed?",
+          "hint": "What state are the channels behind it in?",
+          "options": [
+            {
+              "text": "That region is repolarizing and its sodium channels can't reopen straight away.",
+              "correct": true
+            },
+            {
+              "text": "Local currents flow in one direction only.",
+              "correct": false
+            },
+            {
+              "text": "That region has no voltage-gated sodium channels.",
+              "correct": false
+            }
+          ],
+          "explain": "Sodium ions diffuse both ways inside, but the membrane behind has just fired. Its sodium channels stay closed for a moment, so only the region ahead can reach threshold and respond.",
+          "verify": {
+            "kind": "choice",
+            "truth": "That region is repolarizing and its sodium channels can't reopen straight away."
+          }
+        }
+      ]
+    },
+    {
+      "id": "traces",
+      "heading": "Reading oscilloscope traces",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An oscilloscope records the potential difference between an electrode inside an axon and one outside. It plots membrane potential (mV) against time (ms), so you see each event as a shape on the line."
+        },
+        {
+          "type": "figure",
+          "id": "3-12-action-potential-trace",
+          "alt": "Oscilloscope trace of one action potential: membrane potential in millivolts against time in milliseconds. The line is flat at the resting potential, about minus 70 millivolts, then rises to the threshold potential, about minus 50 millivolts, shown as a dashed line. It then rises steeply to a peak of about plus 30 millivolts as sodium channels open and sodium ions diffuse in. At the peak the sodium channels close. The line falls steeply as potassium channels open and potassium ions diffuse out, dips briefly below the resting potential, then returns to the resting potential as the potassium channels close.",
+          "caption": "Link each part of the trace to what the channels are doing."
+        },
+        {
+          "type": "text",
+          "text": "Read a trace part by part. Flat at about −70 mV: resting, both voltage-gated channels closed. Steep rise from threshold: sodium channels open. Peak: sodium channels close and potassium channels open. Steep fall: potassium ions diffusing out. Dip below resting: potassium channels still open."
+        },
+        {
+          "type": "text",
+          "text": "A trace over a longer time shows a train of identical spikes. Counting them gives the number of impulses per second, the frequency. Convert milliseconds to seconds first."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{impulses per second} = \\frac{\\text{number of action potentials}}{\\text{time in seconds}}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "example",
+          "id": "ex-impulse-frequency",
+          "question": "A trace from a touch-receptor neuron in a frog's skin shows 14 action potentials in 80 ms. Calculate the number of impulses per second.",
+          "steps": [
+            "Convert the time: $80\\text{ ms} = 0.080\\text{ s}$.",
+            "Impulses per second $= \\dfrac{14}{0.080} = 175$.",
+            "Check: 175 per second is 14 in 0.080 s, since $175 \\times 0.080 = 14$."
+          ],
+          "answer": "$\\text{impulses per second} = 175$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "14/(80/1000)"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-falling-phase",
+          "question": "On a trace of one action potential, the potential falls from +30 mV to −75 mV and then rises to −70 mV. Explain the cellular events that cause these changes. [3]",
+          "steps": [
+            "The fall: which channels, which ion, which way.",
+            "The dip below −70 mV: why it overshoots.",
+            "The return to −70 mV: the resting potential."
+          ],
+          "answer": "Voltage-gated potassium channels open and potassium ions diffuse out of the axon, so the inside becomes negative again: repolarization. The potassium channels close slowly, so extra potassium ions leave and the potential briefly falls below the resting potential. When the potassium channels close, the membrane returns to the resting potential of −70 mV.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "K+ channels open, K+ diffuses out, repolarization; K+ channels close slowly so potential falls below resting; channels close, back to resting potential",
+            "requires": [
+              "potassium channels open",
+              "potassium ions diffuse out",
+              "repolarization",
+              [
+                "close slowly",
+                "close late"
+              ],
+              "below the resting potential",
+              "returns to the resting potential"
+            ],
+            "forbids": [
+              "sodium channels open",
+              "potassium ions diffuse in"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-trace-peak",
+          "prompt": "On an oscilloscope trace, what happens to the voltage-gated channels at the peak of the action potential?",
+          "hint": "The line stops rising and starts to fall.",
+          "options": [
+            {
+              "text": "Sodium channels close and potassium channels open.",
+              "correct": true
+            },
+            {
+              "text": "Sodium channels open and potassium channels close.",
+              "correct": false
+            },
+            {
+              "text": "Both sodium and potassium channels close.",
+              "correct": false
+            },
+            {
+              "text": "The sodium–potassium pump starts to pump sodium ions out.",
+              "correct": false
+            }
+          ],
+          "explain": "The rise stops because sodium channels close, and the fall starts because potassium channels open and $\\ce{K+}$ diffuses out.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Sodium channels close and potassium channels open."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-frequency-interval",
+          "prompt": "On a trace, the peaks of successive action potentials are 8 ms apart. Calculate the number of impulses per second.",
+          "hint": "How many 8 ms intervals fit into 1000 ms?",
+          "answer": {
+            "value": 125,
+            "tolerance": 0
+          },
+          "explain": "One impulse every $0.008\\text{ s}$, so $1 \\div 0.008 = 125$ impulses per second.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1000/8",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "saltatory",
+      "heading": "Saltatory conduction in myelinated fibres",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Many vertebrate nerve fibres have a [[myelin-sheath|myelin sheath]]: layers of membrane that insulate the axon, with short gaps called nodes of Ranvier about every millimetre."
+        },
+        {
+          "type": "text",
+          "text": "Ions can't cross the membrane under the myelin. Instead, the nodes are where the voltage-gated channels for both ions, and the sodium–potassium pumps, are clustered. Action potentials form only there."
+        },
+        {
+          "type": "text",
+          "text": "Local currents flow along the inside of the axon from one node to the next and bring it to threshold. Each new action potential forms at the next node along, skipping the myelinated stretch in between."
+        },
+        {
+          "type": "definition",
+          "term": "saltatory conduction",
+          "statement": "Propagation of an impulse along a myelinated fibre in which action potentials form only at the nodes of Ranvier, so the impulse jumps from node to node.",
+          "plain": "From the Latin for \"to leap\": the impulse hops along instead of crawling."
+        },
+        {
+          "type": "figure",
+          "id": "3-12-saltatory",
+          "alt": "A myelinated axon. Sections of myelin sheath cover the axon, separated by short gaps called nodes of Ranvier. Voltage-gated sodium and potassium channels and sodium-potassium pumps are clustered at the nodes. Curved arrows jump from one node to the next, showing that the action potential forms only at the nodes and is propagated from node to node in the direction of the impulse."
+        },
+        {
+          "type": "text",
+          "text": "[[saltatory-conduction|Saltatory conduction]] is faster than conduction along an unmyelinated fibre of the same diameter because a new action potential forms only at each node, not at every point along the membrane, and the local current covers the gap between nodes very quickly. An unmyelinated fibre must depolarize every point in turn."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-saltatory",
+          "question": "Explain why nerve impulses travel faster along myelinated fibres than along unmyelinated fibres of the same diameter. [3]",
+          "steps": [
+            "Myelin insulates, so no ion movement there.",
+            "Channels and pumps are only at the nodes.",
+            "So the impulse jumps node to node: fewer action potentials, faster."
+          ],
+          "answer": "The myelin sheath insulates the axon, so ions cannot cross the membrane under it. Voltage-gated channels and pumps are clustered at the nodes of Ranvier, so action potentials form only at the nodes. Local currents flow from one node to the next, so the impulse jumps from node to node, which is saltatory conduction. Fewer action potentials are needed along the fibre, so the impulse is faster.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "myelin insulates; channels/pumps clustered at nodes; action potentials only at nodes; jumps node to node (saltatory); fewer action potentials so faster",
+            "requires": [
+              "insulates",
+              "nodes of Ranvier",
+              "only at the nodes",
+              [
+                "node to node",
+                "jumps"
+              ],
+              "saltatory conduction",
+              "faster"
+            ],
+            "forbids": [
+              "under the myelin sheath depolarizes",
+              "myelin conducts"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-myelin-depol-site",
+          "prompt": "Where does depolarization happen along a myelinated axon?",
+          "hint": "Where are the voltage-gated channels clustered?",
+          "options": [
+            {
+              "text": "only at the nodes of Ranvier",
+              "correct": true
+            },
+            {
+              "text": "only under the myelin sheath",
+              "correct": false
+            },
+            {
+              "text": "at every point along the membrane",
+              "correct": false
+            },
+            {
+              "text": "only at the cell body",
+              "correct": false
+            }
+          ],
+          "explain": "The myelin stops ions crossing, and the channels are clustered at the nodes, so only the nodes depolarize.",
+          "verify": {
+            "kind": "choice",
+            "truth": "only at the nodes of Ranvier"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-why-faster",
+          "prompt": "Which statement explains why saltatory conduction is faster than conduction in an unmyelinated fibre of the same diameter?",
+          "hint": "Compare how many places along the fibre must depolarize.",
+          "options": [
+            {
+              "text": "Action potentials form only at the nodes, so fewer are needed along the fibre.",
+              "correct": true
+            },
+            {
+              "text": "Each action potential at a node is larger than in an unmyelinated fibre.",
+              "correct": false
+            },
+            {
+              "text": "Myelin pumps sodium ions along the axon.",
+              "correct": false
+            }
+          ],
+          "explain": "Size is not the reason. Speed comes from skipping the myelinated stretches, where no action potentials form.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Action potentials form only at the nodes, so fewer are needed along the fibre."
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Depolarization: at the threshold potential (about −50 mV), voltage-gated sodium channels open and $\\ce{Na+}$ diffuses in, making the inside positive.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Repolarization: sodium channels close, voltage-gated potassium channels open and $\\ce{K+}$ diffuses out, making the inside negative again.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Action potentials are all-or-nothing: below threshold, none forms; once it is reached, every one in a neuron is the same size. Stimulus strength changes the number per second.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Local currents: $\\ce{Na+}$ diffuses forwards inside the axon and back towards the depolarized region outside, bringing the next region to threshold.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Saltatory conduction: in myelinated fibres, channels and pumps are clustered at the nodes of Ranvier, so the action potential jumps from node to node and travels faster than in an unmyelinated fibre of the same diameter.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying sodium ions are pumped in during depolarization. They diffuse in through open voltage-gated channels; the pump is not what changes the potential during an action potential.",
+    "Saying potassium ions enter the axon during repolarization. Potassium ions diffuse out, which makes the inside negative again.",
+    "Thinking a stronger stimulus gives a bigger action potential. Action potentials are all-or-nothing; a stronger stimulus gives more impulses per second.",
+    "Saying the membrane depolarizes under the myelin. Ions can't cross there: depolarization happens only at the nodes of Ranvier.",
+    "Forgetting to convert milliseconds to seconds when counting impulses per second, which gives an answer 1000 times too small."
+  ],
+  "examTips": [
+    "\"Explain\" depolarization and repolarization (Paper 2): for each phase name the voltage-gated channel, the ion, its direction (in or out) and the effect on the inside. Say the ions diffuse, and mention the threshold potential.",
+    "On a trace in Paper 1A, match the rising line to sodium channels open and $\\ce{Na+}$ in, and the falling line to potassium channels open and $\\ce{K+}$ out. Distractors swap the ions or bring in the pump.",
+    "\"Calculate\" impulses per second: count the action potentials in a measured time, convert the time to seconds, then divide. Give the answer as a number per second."
+  ],
+  "readingMinutes": 21
+}

@@ -1,0 +1,722 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "4.10",
+  "slug": "gene-expression-and-epigenetics",
+  "title": "Gene expression and epigenetics",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "Almost every cell in your body carries the same [[genome|genome]], yet a nerve cell and a liver cell look and work nothing alike. The difference is which [[gene|genes]] each cell expresses. Cells control this with proteins that bind to DNA, with how long [[mrna|mRNA]] lasts, and with [[epigenetic-tag|epigenetic tags]]: chemical marks that switch genes off or on without changing the base sequence, and that the environment can alter.",
+  "goals": [
+    {
+      "text": "Describe how [[gene-expression|gene expression]] links a gene to the phenotype, and explain how [[promoter|promoters]], enhancers and [[transcription-factor|transcription factors]] regulate [[transcription|transcription]].",
+      "bullets": [
+        "D2.2.1",
+        "D2.2.2"
+      ]
+    },
+    {
+      "text": "Explain how the time mRNA lasts before nucleases break it down regulates [[translation|translation]].",
+      "bullets": [
+        "D2.2.3"
+      ]
+    },
+    {
+      "text": "Explain epigenesis, and distinguish between the genome, transcriptome and [[proteome|proteome]] of different cells.",
+      "bullets": [
+        "D2.2.4",
+        "D2.2.5"
+      ]
+    },
+    {
+      "text": "Explain how methylation of promoter DNA and of [[histone|histones]] acts as an epigenetic tag, and how tags pass on through mitosis and meiosis.",
+      "bullets": [
+        "D2.2.6",
+        "D2.2.7"
+      ]
+    },
+    {
+      "text": "Outline how tags left on the sperm and egg make ligers and tigons different sizes.",
+      "bullets": [
+        "D2.2.9"
+      ]
+    },
+    {
+      "text": "Describe how air pollution, a hormone and lactose change gene expression, and how twin studies reveal the effect of the environment.",
+      "bullets": [
+        "D2.2.8",
+        "D2.2.10",
+        "D2.2.11"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2",
+    "1.6",
+    "1.9",
+    "2.9",
+    "4.3",
+    "4.4"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "epigenetics IB biology",
+    "DNA methylation and histones",
+    "genome transcriptome proteome",
+    "ligers and tigons epigenetics",
+    "identical twin studies gene expression",
+    "lac operon lactose E. coli"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-tf-promoter",
+      "prompt": "Where do transcription factors bind to start the transcription of a gene?",
+      "hint": "RNA polymerase attaches here too, just before the gene.",
+      "options": [
+        {
+          "text": "the promoter in the DNA",
+          "correct": true
+        },
+        {
+          "text": "the start codon of the mRNA",
+          "correct": false
+        },
+        {
+          "text": "the small subunit of the ribosome",
+          "correct": false
+        }
+      ],
+      "explain": "Transcription factors bind to the promoter, a DNA sequence before the gene, and help RNA polymerase attach. Codons and ribosomes belong to translation. Revise it in {{lesson:4.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the promoter in the DNA"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-nucleosome",
+      "prompt": "What is a [[nucleosome|nucleosome]]?",
+      "hint": "It is how eukaryotic DNA is packed.",
+      "options": [
+        {
+          "text": "DNA wound around a core of histone proteins",
+          "correct": true
+        },
+        {
+          "text": "a ribosome attached to a strand of mRNA",
+          "correct": false
+        },
+        {
+          "text": "a pair of sister chromatids joined at the centromere",
+          "correct": false
+        }
+      ],
+      "explain": "A nucleosome is a short length of DNA wrapped around eight histone proteins. Revise it in {{lesson:1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "DNA wound around a core of histone proteins"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "regulation",
+      "heading": "From gene to phenotype: controlling expression",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[gene|gene]] affects the phenotype only when it is expressed. [[gene-expression|Gene expression]] usually has three stages: [[transcription|transcription]] makes [[mrna|mRNA]], [[translation|translation]] makes a polypeptide, and the protein does its job."
+        },
+        {
+          "type": "text",
+          "text": "That protein is often an enzyme. The gene for tyrosinase colours skin and hair only if it is transcribed and translated and the enzyme makes the pigment melanin."
+        },
+        {
+          "type": "text",
+          "text": "No cell expresses all its genes all the time. The main control point is transcription. Regulatory proteins switch it on or off by binding to particular base sequences in the DNA."
+        },
+        {
+          "type": "text",
+          "text": "The [[promoter|promoter]] is the sequence just before a gene where RNA polymerase binds. [[transcription-factor|Transcription factors]] bind at the promoter and let RNA polymerase attach. Without them, the gene is not transcribed."
+        },
+        {
+          "type": "text",
+          "text": "Enhancers are DNA sequences that may lie far from the gene. Activator proteins (also transcription factors) bind to an enhancer, and the DNA loops so they reach the promoter. This raises the rate of transcription."
+        },
+        {
+          "type": "text",
+          "text": "Each protein binds only to a base sequence that fits its shape, so each controls its own set of genes."
+        },
+        {
+          "type": "text",
+          "text": "Control continues after transcription. In the cytoplasm, an mRNA is translated again and again until nucleases hydrolyse it. In human cells, an mRNA may last from minutes to days."
+        },
+        {
+          "type": "text",
+          "text": "Long-lived mRNA gives a lot of protein per transcript. Short-lived mRNA lets a cell stop making a protein soon after transcription stops."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-transcription-control",
+          "question": "Explain how proteins that bind to DNA control whether a gene is transcribed. [5]",
+          "steps": [
+            "Name the proteins and what they bind to.",
+            "Promoter: transcription factors let RNA polymerase bind.",
+            "Enhancer: activators raise the rate.",
+            "End with what happens when the factors are missing."
+          ],
+          "answer": "Transcription factors are proteins, and each binds to its own base sequence in the DNA. Some bind to the promoter, the sequence just before the gene. This allows RNA polymerase to bind to the promoter and start transcription. Activator proteins bind to enhancers, which may be far from the gene, and increase the rate of transcription. If the right transcription factors are absent, RNA polymerase cannot bind, so the gene is not transcribed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "transcription factors bind specific base sequences; at promoter; RNA polymerase binds; activators at enhancers increase rate; no factors, gene not transcribed",
+            "requires": [
+              [
+                "its own base sequence",
+                "specific base sequence"
+              ],
+              "promoter",
+              "RNA polymerase",
+              "enhancers",
+              "increase the rate",
+              "not transcribed"
+            ],
+            "forbids": [
+              "bind to the mRNA",
+              "nucleases",
+              "change the base sequence"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-mrna-decrease",
+          "question": "Transcription is blocked in a culture of liver cells. Over the next 8 hours, the mRNA for protein P falls from 650 to 91 arbitrary units, and the mRNA for protein Q falls from 430 to 387 units. Calculate the percentage change in the mRNA for P, to 3 significant figures.",
+          "steps": [
+            "Change $= 91 - 650 = -559$ units.",
+            "Percentage change $= \\dfrac{-559}{650} \\times 100 = -86.0\\%$.",
+            "Q fell by only 10%: its mRNA lasts far longer, so each Q transcript is translated for longer."
+          ],
+          "answer": "$\\text{percentage change} \\approx -86.0\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(91-650)/650*100",
+            "sf": 3,
+            "unit": "%"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-nuclease",
+          "prompt": "Nucleases in the cytoplasm break down the mRNA for an enzyme. What is the direct effect?",
+          "hint": "Where are nucleases acting, and which stage uses mRNA there?",
+          "options": [
+            {
+              "text": "That mRNA can no longer be translated.",
+              "correct": true
+            },
+            {
+              "text": "Transcription of the gene stops.",
+              "correct": false
+            },
+            {
+              "text": "The gene is cut out of the DNA.",
+              "correct": false
+            },
+            {
+              "text": "Enzyme molecules already made are broken down.",
+              "correct": false
+            }
+          ],
+          "explain": "Nucleases hydrolyse the mRNA, so no more enzyme is made from it. The gene itself is untouched, and enzyme already made is not affected.",
+          "verify": {
+            "kind": "choice",
+            "truth": "That mRNA can no longer be translated."
+          }
+        }
+      ]
+    },
+    {
+      "id": "differentiation",
+      "heading": "Epigenesis: one genome, many cell types",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You began as one cell, a zygote. Its descendants became about 200 cell types, yet nearly all carry the same DNA."
+        },
+        {
+          "type": "text",
+          "text": "Cells become different by expressing different genes. Epigenesis is the development of these patterns of gene expression, and so of [[differentiation|differentiation]], in a multicellular organism."
+        },
+        {
+          "type": "definition",
+          "term": "epigenetics",
+          "statement": "The study of heritable changes in gene expression that happen without any change to the DNA base sequence.",
+          "plain": "Same genes, different settings: the phenotype changes, the genotype doesn't."
+        },
+        {
+          "type": "text",
+          "text": "Three words describe a cell's contents. The [[genome|genome]] is all its genetic material. The transcriptome is all the RNA transcripts in it at a given time. The [[proteome|proteome]] is all the proteins it has at that time."
+        },
+        {
+          "type": "text",
+          "text": "Nearly all body cells of one person share a genome, because they came from the zygote by mitosis. Their transcriptomes and proteomes differ between cell types and change with conditions."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-omes",
+          "question": "Distinguish between the genome, transcriptome and proteome of a beta cell in the pancreas and a rod cell in the retina of the same person. [3]",
+          "steps": [
+            "Genome: same or different, and why.",
+            "Transcriptome and proteome: different, with a named product for each cell."
+          ],
+          "answer": "The two cells have the same genome, because both came from one zygote by mitosis. Their transcriptomes differ, because each cell transcribes its own set of genes, so only the beta cell has insulin mRNA. Their proteomes differ: the beta cell makes insulin and the rod cell makes rhodopsin, though both cells carry both genes.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "same genome (same zygote, mitosis); transcriptomes differ (different genes transcribed); proteomes differ (insulin vs rhodopsin)",
+            "requires": [
+              "same genome",
+              "transcriptomes differ",
+              "proteomes differ",
+              "insulin",
+              "rhodopsin"
+            ],
+            "forbids": [
+              "different genomes",
+              "genome differs",
+              "only has the insulin gene"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-what-differs",
+          "prompt": "A liver cell and a skin cell from the same person are compared. Which differ between them?",
+          "hint": "Both cells came from the same zygote.",
+          "options": [
+            {
+              "text": "the transcriptome and proteome only",
+              "correct": true
+            },
+            {
+              "text": "the genome, transcriptome and proteome",
+              "correct": false
+            },
+            {
+              "text": "the genome only",
+              "correct": false
+            },
+            {
+              "text": "the proteome only",
+              "correct": false
+            }
+          ],
+          "explain": "The genome is the same. Different genes are transcribed, so the transcriptome and proteome differ.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the transcriptome and proteome only"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-epigenetic-change",
+          "prompt": "What does an epigenetic change alter?",
+          "hint": "Think genotype versus phenotype.",
+          "options": [
+            {
+              "text": "gene expression and phenotype, but not the base sequence",
+              "correct": true
+            },
+            {
+              "text": "the base sequence of a gene",
+              "correct": false
+            },
+            {
+              "text": "the genotype but not the phenotype",
+              "correct": false
+            },
+            {
+              "text": "the number of chromosomes in the cell",
+              "correct": false
+            }
+          ],
+          "explain": "Epigenetic changes switch genes on or off. The base sequence, and so the genotype, stays the same.",
+          "verify": {
+            "kind": "choice",
+            "truth": "gene expression and phenotype, but not the base sequence"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tags",
+      "heading": "Epigenetic tags and how they are inherited",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In [[eukaryote|eukaryotes]], DNA is wound around [[histone|histone]] proteins to form [[nucleosome|nucleosomes]]. Chemical marks can be added to the DNA itself or to the histones."
+        },
+        {
+          "type": "definition",
+          "term": "epigenetic tag",
+          "statement": "A chemical group attached to DNA or to a histone that changes how much a gene is transcribed, without changing the base sequence.",
+          "plain": "A removable label that says \"read me\" or \"don't read me\"."
+        },
+        {
+          "type": "text",
+          "text": "DNA methylation adds a methyl group ($\\ce{CH3}$) to cytosine bases. When cytosines in a gene's [[promoter|promoter]] are methylated, transcription of the gene downstream is repressed. The gene is switched off."
+        },
+        {
+          "type": "text",
+          "text": "Histone methylation adds methyl groups to amino acids in histones. Depending on which amino acid is tagged, this can repress or activate transcription."
+        },
+        {
+          "type": "figure",
+          "id": "4-10-epigenetic-tags",
+          "alt": "Two panels. Left, histone methylation: DNA wound around two histone cores (nucleosomes); tails from the histones carry methyl groups, labelled Me, and the label reads can repress or activate transcription. Right, promoter methylation: double-stranded DNA with a shaded promoter before the gene; three methyl groups sit on cytosines in the promoter. RNA polymerase is drawn above the gene with a cross between it and the DNA, and the label reads RNA polymerase can't bind, so transcription is repressed.",
+          "caption": "Methyl tags on histones can work either way; methyl tags on promoter cytosines switch the gene off."
+        },
+        {
+          "type": "text",
+          "text": "When a differentiated cell divides by mitosis, most tags stay in place on both copies of the DNA. So a skin cell gives rise to skin cells."
+        },
+        {
+          "type": "text",
+          "text": "If tags stay in place through meiosis, a change in gene expression can even pass to offspring. This is epigenetic inheritance: a phenotype is inherited with no change in the nucleotide sequence."
+        },
+        {
+          "type": "text",
+          "text": "Most tags are removed when sperm and eggs form and just after fertilization, so the zygote can give rise to any cell type. A few are kept, so some genes are expressed according to which parent they came from."
+        },
+        {
+          "type": "text",
+          "text": "Lions (Panthera leo) and tigers (Panthera tigris) show the result. A lion father and tiger mother produce a liger, far larger than either parent. A tiger father and lion mother produce a tigon, no bigger than its parents."
+        },
+        {
+          "type": "text",
+          "text": "The likely reason: lion fathers pass on tags that strongly boost growth, and lion mothers tags that strongly hold it back. In tigers both effects are weaker."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-promoter-methylation",
+          "question": "A gene for an enzyme is expressed in kidney cells but not in muscle cells of the same mouse. Its base sequence is identical in both. Explain how DNA methylation could cause this difference. [3]",
+          "steps": [
+            "Say where the methyl tags are: cytosines in the promoter, in muscle cells.",
+            "Link the tag to transcription, then to the enzyme.",
+            "State what stays the same."
+          ],
+          "answer": "In the muscle cells, cytosine bases in the promoter of the gene are methylated. Methylation of the promoter represses transcription, so no mRNA for the enzyme is made and the enzyme is not produced. In the kidney cells the promoter is not methylated, so the gene is transcribed. The base sequence is unchanged, so the cells differ in phenotype, not genotype.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "promoter cytosines methylated in muscle; represses transcription so no mRNA/enzyme; kidney promoter unmethylated so transcribed; base sequence unchanged",
+            "requires": [
+              "cytosine",
+              "promoter",
+              "represses transcription",
+              "no mRNA",
+              "base sequence is unchanged"
+            ],
+            "forbids": [
+              "mutation",
+              "activates transcription",
+              "base sequence is changed"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-ligers",
+          "question": "Ligers and tigons both have one lion parent and one tiger parent. Outline the epigenetic reason why ligers grow much larger than tigons. [3]",
+          "steps": [
+            "Start with the tags left on the gametes.",
+            "Say which parent's tags boost growth and which limit it.",
+            "Apply it to each hybrid."
+          ],
+          "answer": "Most epigenetic tags are removed from the sperm and egg, but a few remain on growth genes. Lion fathers pass on tags that strongly promote growth, and lion mothers tags that strongly limit it; tiger tags are weaker. A liger gets strong promoting tags from its lion father and weak limiting tags from its tiger mother, so it grows very large. A tigon gets weak promoting tags and strong limiting tags, so it stays small.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "most tags removed from gametes, a few remain on growth genes; lion paternal tags promote growth strongly, lion maternal limit strongly, tiger weaker; liger large, tigon small",
+            "requires": [
+              "most epigenetic tags are removed",
+              "a few remain",
+              "lion father",
+              "tiger mother",
+              "grows very large"
+            ],
+            "forbids": [
+              "dominant allele",
+              "mutation",
+              "outcompete"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tag-facts",
+          "prompt": "Which statement about epigenetic tags is correct?",
+          "hint": "Only one kind of methylation is described as working both ways.",
+          "options": [
+            {
+              "text": "Methylation of histones can either repress or activate transcription.",
+              "correct": true
+            },
+            {
+              "text": "Methylation of cytosines in a promoter activates transcription.",
+              "correct": false
+            },
+            {
+              "text": "Epigenetic tags change the base sequence of DNA.",
+              "correct": false
+            },
+            {
+              "text": "Every tag is removed from sperm and eggs.",
+              "correct": false
+            }
+          ],
+          "explain": "Promoter methylation represses transcription; histone methylation can do either. Tags never change the base sequence, and a few survive in gametes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Methylation of histones can either repress or activate transcription."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mitosis-tags",
+          "prompt": "A liver cell with a particular pattern of DNA methylation divides by mitosis. What happens to the pattern?",
+          "hint": "Liver cells give rise to liver cells.",
+          "options": [
+            {
+              "text": "Most of it stays in place in both daughter cells.",
+              "correct": true
+            },
+            {
+              "text": "It is all removed, so the daughter cells are unspecialized.",
+              "correct": false
+            },
+            {
+              "text": "It changes the base sequence of the daughter cells' DNA.",
+              "correct": false
+            }
+          ],
+          "explain": "Most tags stay through mitosis, so the daughter cells remain liver cells. Wholesale removal happens in gamete formation.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Most of it stays in place in both daughter cells."
+          }
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "heading": "The environment and gene expression",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Epigenetic tags are not fixed. Factors in the environment can add or remove them, changing gene expression in cells and whole organisms."
+        },
+        {
+          "type": "text",
+          "text": "Air pollution is one example. People who breathe heavily polluted air, such as traffic fumes, show altered methyl tags on their DNA, including on genes for inflammation."
+        },
+        {
+          "type": "text",
+          "text": "Monozygotic (identical) twins come from one zygote, so they have the same genotype. Differences in their gene expression must come from the environment, or chance, not from their genes."
+        },
+        {
+          "type": "text",
+          "text": "Young twins have very similar methylation patterns. The patterns drift apart with age, more so in twins with different lifestyles. Genotype is kept the same, so the effect of the environment shows."
+        },
+        {
+          "type": "text",
+          "text": "Signals from outside a cell also change which genes it transcribes. One example is a hormone. Oestradiol, a form of oestrogen, passes through the plasma membrane and binds to a receptor protein inside the cell."
+        },
+        {
+          "type": "text",
+          "text": "The hormone–receptor complex acts as a transcription factor: it binds to specific DNA sequences and switches on target genes. In the uterus lining, this makes cells divide, so the lining thickens."
+        },
+        {
+          "type": "text",
+          "text": "Another is lactose in the bacterium Escherichia coli. Without lactose, a repressor protein binds to a DNA sequence next to the promoter of the genes for lactose uptake and digestion. RNA polymerase is blocked, so the genes are not transcribed."
+        },
+        {
+          "type": "text",
+          "text": "When lactose is present, it binds to the repressor and changes its shape. The repressor falls off the DNA, and the genes are transcribed. When the lactose is used up, the repressor binds again."
+        },
+        {
+          "type": "example",
+          "id": "ex-twin-methylation",
+          "question": "Researchers compared DNA methylation in pairs of identical twins. In pairs aged 5, a mean of 36 sites differed between the two twins. In pairs aged 60, a mean of 207 sites differed. Calculate the percentage increase in differing sites, to 3 significant figures, and suggest a reason for it.",
+          "steps": [
+            "Increase $= 207 - 36 = 171$ sites.",
+            "Percentage increase $= \\dfrac{171}{36} \\times 100 = 475\\%$.",
+            "Reason: the twins share a genotype, so the extra differences come from environments that diverged over decades, such as diet or smoking."
+          ],
+          "answer": "$\\text{percentage increase} = 475\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(207-36)/36*100",
+            "sf": 3,
+            "unit": "%"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-lactose",
+          "question": "Explain how the presence of lactose switches on the genes for lactose digestion in Escherichia coli. [4]",
+          "steps": [
+            "Start with the off state: the repressor on the DNA.",
+            "Then lactose binding to the repressor, and what that does to it.",
+            "End with transcription and the enzymes made."
+          ],
+          "answer": "Without lactose, a repressor protein binds to a DNA sequence next to the promoter. This stops RNA polymerase from transcribing the genes. When lactose is present, it binds to the repressor and changes its shape, so the repressor can no longer bind to the DNA. RNA polymerase can then transcribe the genes, so the enzymes that take in and digest lactose are made.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "repressor binds DNA near promoter, blocks RNA polymerase; lactose binds repressor, changes shape, repressor leaves DNA; genes transcribed, enzymes made",
+            "requires": [
+              "repressor",
+              "RNA polymerase",
+              "binds to the repressor",
+              "changes its shape",
+              "transcribe the genes",
+              "enzymes"
+            ],
+            "forbids": [
+              "lactose binds to the DNA",
+              "lactose binds to RNA polymerase",
+              "mutation"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-twins",
+          "prompt": "Why are monozygotic twins useful for studying how the environment affects gene expression?",
+          "hint": "What do identical twins share from conception?",
+          "options": [
+            {
+              "text": "They have the same genotype, so differences come from the environment.",
+              "correct": true
+            },
+            {
+              "text": "Their methylation patterns stay identical throughout life.",
+              "correct": false
+            },
+            {
+              "text": "They have different genotypes but share an environment.",
+              "correct": false
+            },
+            {
+              "text": "Their phenotypes are always identical.",
+              "correct": false
+            }
+          ],
+          "explain": "Identical twins share a genotype, so differences in gene expression point to the environment. Their methylation patterns drift apart with age.",
+          "verify": {
+            "kind": "choice",
+            "truth": "They have the same genotype, so differences come from the environment."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hormone",
+          "prompt": "How does oestradiol change gene expression in a target cell?",
+          "hint": "It is a steroid, so it can enter the cell.",
+          "options": [
+            {
+              "text": "It binds to a receptor inside the cell, and the complex acts as a transcription factor.",
+              "correct": true
+            },
+            {
+              "text": "It changes the base sequence of its target genes.",
+              "correct": false
+            },
+            {
+              "text": "It breaks down the mRNA of its target genes.",
+              "correct": false
+            },
+            {
+              "text": "It is translated into a transcription factor.",
+              "correct": false
+            }
+          ],
+          "explain": "The hormone–receptor complex binds to DNA and switches target genes on. Oestradiol is a steroid, so it is not translated, and it never changes the base sequence.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It binds to a receptor inside the cell, and the complex acts as a transcription factor."
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Gene expression links genes to phenotype: transcription, translation, then the protein (often an enzyme) acts.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Transcription factors bind to specific base sequences: at the promoter they let RNA polymerase bind; activators at enhancers raise the rate of transcription.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "mRNA lasts minutes to days in human cells before nucleases break it down; the longer it lasts, the more protein can be translated from it.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Nearly all body cells of an organism share one genome; the transcriptome and proteome differ between cells. Epigenetic changes alter phenotype, not genotype.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Epigenetic tags: methylated cytosines in a promoter repress transcription; methylated histones can repress or activate it. Tags that stay in place through mitosis or meiosis pass to daughter cells or offspring.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Most tags are removed from sperm and eggs, but a few stay: this is why ligers (lion father) are larger than tigons (tiger father).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Environment and gene expression: air pollution alters DNA methylation; identical twins' patterns diverge with age; oestradiol's receptor acts as a transcription factor; lactose removes a repressor in E. coli.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying epigenetic changes alter the base sequence or are mutations. They change gene expression and so the phenotype; the genotype stays the same.",
+    "Writing that different cell types have different genomes. Nearly all body cells of one organism share a genome; their transcriptomes and proteomes differ.",
+    "Saying nucleases stop transcription. They break down mRNA in the cytoplasm, so that mRNA can no longer be translated.",
+    "Saying all methylation switches genes off. Methylating promoter cytosines represses transcription, but methylating histones can repress or activate it.",
+    "Explaining ligers and tigons with a dominant allele from the lion. The size difference comes from epigenetic tags left on growth genes in the sperm and egg."
+  ],
+  "examTips": [
+    "\"Explain\" how transcription is regulated (Paper 2 Section B): link each step to the next. A transcription factor binds a specific base sequence (promoter or enhancer), so RNA polymerase binds, so the gene is transcribed.",
+    "\"Distinguish\" genome, transcriptome and proteome by saying, for each, whether it is the same or different between two cells, and why.",
+    "In twin data (Paper 1B or Paper 2 Section A), say the twins share a genotype, so differences show the environment's effect. Quote figures from the data, and remember a correlation alone does not show cause."
+  ],
+  "readingMinutes": 26
+}

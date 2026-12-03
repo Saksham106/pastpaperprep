@@ -1,0 +1,665 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "4.21",
+  "slug": "kidney-and-osmoregulation",
+  "title": "The kidney and osmoregulation",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "The kidneys excrete metabolic waste and control the osmotic concentration of the blood. Blood is filtered under pressure into each nephron, useful substances are taken back, and the [[hormone|hormone]] ADH sets how much water the collecting ducts return to the blood. Blood flow to the kidneys, gut, muscles and brain also shifts between sleep, rest and exercise.",
+  "goals": [
+    {
+      "text": "Distinguish between excretion and [[osmoregulation|osmoregulation]], and give osmotic concentration in osmol L⁻¹.",
+      "bullets": [
+        "D3.3.7"
+      ]
+    },
+    {
+      "text": "Explain how [[ultrafiltration|ultrafiltration]] in the glomerulus and Bowman's capsule, then [[selective-reabsorption|selective reabsorption]] in the proximal convoluted tubule, leave wastes in the filtrate.",
+      "bullets": [
+        "D3.3.8"
+      ]
+    },
+    {
+      "text": "Explain how the loop of Henle's ascending limb pumps out sodium ions to keep the osmotic concentration of the medulla high.",
+      "bullets": [
+        "D3.3.9"
+      ]
+    },
+    {
+      "text": "Explain how osmoreceptors, ADH and the movement of aquaporins control water reabsorption in the collecting ducts by [[negative-feedback|negative feedback]].",
+      "bullets": [
+        "D3.3.10"
+      ]
+    },
+    {
+      "text": "Describe and explain the blood supply to skeletal muscles, gut, brain and kidneys in sleep, wakeful rest and vigorous exercise.",
+      "bullets": [
+        "D3.3.11"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.6",
+    "2.6",
+    "2.7",
+    "2.12",
+    "2.13",
+    "3.14",
+    "3.15",
+    "4.11",
+    "4.12",
+    "4.20"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "nephron structure and function",
+    "ultrafiltration and selective reabsorption",
+    "loop of Henle",
+    "ADH and aquaporins",
+    "excretion vs osmoregulation",
+    "blood flow during exercise"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-osmosis",
+      "prompt": "A cell is placed in a solution with a higher solute concentration than its cytoplasm. Which way does water move by [[osmosis|osmosis]]?",
+      "hint": "Water moves towards the side with more dissolved solute.",
+      "options": [
+        {
+          "text": "out of the cell",
+          "correct": true
+        },
+        {
+          "text": "into the cell",
+          "correct": false
+        },
+        {
+          "text": "no net movement either way",
+          "correct": false
+        }
+      ],
+      "explain": "Water moves by osmosis from the lower to the higher solute concentration, so it leaves the cell. Revise it in {{lesson:2.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "out of the cell"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-active-transport",
+      "prompt": "Which process moves ions against their concentration gradient using energy from ATP?",
+      "hint": "Only one of these needs ATP.",
+      "options": [
+        {
+          "text": "active transport",
+          "correct": true
+        },
+        {
+          "text": "simple diffusion",
+          "correct": false
+        },
+        {
+          "text": "facilitated diffusion",
+          "correct": false
+        },
+        {
+          "text": "osmosis",
+          "correct": false
+        }
+      ],
+      "explain": "[[active-transport|Active transport]] uses ATP to pump ions against their concentration gradient. Revise it in {{lesson:2.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "active transport"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-negative-feedback",
+      "prompt": "A variable controlled by negative feedback rises above its [[set-point|set point]]. What does the response do?",
+      "hint": "Negative feedback reverses a change.",
+      "options": [
+        {
+          "text": "brings the variable back down towards the set point",
+          "correct": true
+        },
+        {
+          "text": "raises the variable further",
+          "correct": false
+        },
+        {
+          "text": "moves the set point up to the new value",
+          "correct": false
+        }
+      ],
+      "explain": "Negative feedback reverses the change, returning the variable to the set point. Revise it in {{lesson:3.15}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "brings the variable back down towards the set point"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "filtering",
+      "heading": "Excretion, osmoregulation and filtering the blood",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The kidneys do two different jobs. Excretion is the removal of the waste products of metabolism, such as urea, which the liver makes from excess amino acids. Osmoregulation is part of [[homeostasis|homeostasis]]: it keeps the blood from becoming too concentrated or too dilute."
+        },
+        {
+          "type": "definition",
+          "term": "osmoregulation",
+          "statement": "Regulation of the osmotic concentration of the blood and other body fluids, by controlling how much water and solute the body keeps or loses.",
+          "plain": "Keeping the blood neither too concentrated nor too dilute."
+        },
+        {
+          "type": "text",
+          "text": "Osmotic concentration counts all the dissolved particles that cause osmosis, in osmoles per litre (osmol L⁻¹). Blood plasma is kept close to 0.3 osmol L⁻¹; urine can be far more dilute or several times more concentrated."
+        },
+        {
+          "type": "check",
+          "id": "check-excretion-vs-osmo",
+          "prompt": "Which of these is excretion rather than osmoregulation?",
+          "hint": "Excretion removes waste made by the body's own metabolism.",
+          "options": [
+            {
+              "text": "removing urea made from excess amino acids",
+              "correct": true
+            },
+            {
+              "text": "reabsorbing more water when the blood is too concentrated",
+              "correct": false
+            },
+            {
+              "text": "producing a lot of dilute urine after drinking a large volume",
+              "correct": false
+            },
+            {
+              "text": "removing undigested food in faeces",
+              "correct": false
+            }
+          ],
+          "explain": "Urea is a product of metabolism, so removing it is excretion. Adjusting water loss is osmoregulation. Undigested food was never absorbed into cells, so removing it is egestion, not excretion.",
+          "verify": {
+            "kind": "choice",
+            "truth": "removing urea made from excess amino acids"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Each kidney holds about a million nephrons, the tubules where urine is made. The figure shows one."
+        },
+        {
+          "type": "figure",
+          "id": "4-21-nephron",
+          "alt": "Schematic of one nephron. The top part lies in the cortex and the lower part in the medulla, separated by a dashed line. Top left, a wide afferent arteriole brings blood into the glomerulus, a knot of capillaries inside a cup called Bowman's capsule, and a narrower efferent arteriole carries blood away. Ultrafiltration happens here. From the capsule, the proximal convoluted tubule winds to the right through the cortex; arrows from it point upwards, labelled useful substances reabsorbed. The tubule then forms the loop of Henle: a descending limb runs down into the medulla, bends, and an ascending limb runs back up. Arrows from the ascending limb point out into the medulla, labelled sodium ions actively pumped out. The medulla is labelled as having a high osmotic concentration. In the cortex, the distal convoluted tubule winds to the right and joins a collecting duct, which runs straight down through the medulla to the ureter. Arrows from the collecting duct in the medulla point outwards, labelled water leaves by osmosis through aquaporins, controlled by ADH.",
+          "caption": "Blood vessels around the tubule are left out. Reabsorbed substances enter them."
+        },
+        {
+          "type": "text",
+          "text": "Ultrafiltration. Blood enters the glomerulus, a knot of capillaries, through the afferent arteriole and leaves through the narrower efferent arteriole. This keeps blood pressure in the glomerulus high, and the pressure forces plasma out into Bowman's capsule, the cup around the glomerulus. This is ultrafiltration."
+        },
+        {
+          "type": "text",
+          "text": "The filter is the [[capillary|capillary]] wall, with pores, plus a fine basement membrane and the capsule's inner cells. Water and small solutes such as glucose, amino acids, ions and urea pass through. Blood cells and almost all plasma proteins are too large, so they stay in the blood."
+        },
+        {
+          "type": "text",
+          "text": "Selective reabsorption. The filtrate holds useful substances as well as waste. In the proximal convoluted tubule (PCT), selective reabsorption returns the useful ones to the blood in the capillaries around the tubule. Sodium ions are pumped out of the tubule cells into the [[tissue-fluid|tissue fluid]] by active transport. Glucose and amino acids then enter the cells from the filtrate by [[cotransport|cotransport]] with sodium ions. Water follows the solutes by osmosis."
+        },
+        {
+          "type": "text",
+          "text": "In a healthy person, all the glucose and amino acids and about two-thirds of the water and sodium ions are reabsorbed here; PCT cells have microvilli and many mitochondria for this. Urea is only partly reabsorbed, and most toxins not at all, so they stay in the filtrate and are excreted in urine."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-filtration",
+          "question": "Explain how a nephron, from the glomerulus to the end of the proximal convoluted tubule, removes urea from the blood but keeps glucose. [5]",
+          "steps": [
+            "Ultrafiltration: why the pressure is high, and what passes the filter.",
+            "Selective reabsorption: how glucose returns to the blood.",
+            "Finish with what happens to the urea."
+          ],
+          "answer": "The efferent arteriole is narrower than the afferent arteriole, so blood pressure in the glomerulus is high. This forces plasma out of the glomerulus into Bowman's capsule by ultrafiltration. Small molecules such as glucose, urea and ions pass into the filtrate, but blood cells and proteins stay in the blood. In the proximal convoluted tubule, glucose is reabsorbed into the blood by cotransport with sodium ions, which are actively transported out of the tubule cells. Urea is only partly reabsorbed, so much of it stays in the filtrate and is excreted in urine.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "narrow efferent arteriole gives high pressure; ultrafiltration into Bowman's capsule; small solutes pass, cells and proteins stay; glucose reabsorbed in PCT by cotransport with Na+; urea left in filtrate, excreted in urine",
+            "requires": [
+              [
+                "efferent arteriole is narrower",
+                "narrower efferent arteriole"
+              ],
+              "high",
+              "ultrafiltration",
+              [
+                "proteins stay in the blood",
+                "blood cells and proteins stay"
+              ],
+              "proximal convoluted tubule",
+              "glucose is reabsorbed",
+              "cotransport",
+              "excreted in urine"
+            ],
+            "forbids": [
+              "glucose is used up",
+              "proteins pass into the filtrate",
+              "energy is produced"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-percent-reabsorbed",
+          "question": "In 24 hours, a man's kidneys form 162 dm³ of filtrate and he passes 1.8 dm³ of urine. Calculate the percentage of the filtrate volume that is reabsorbed, to 3 significant figures.",
+          "steps": [
+            "Volume reabsorbed: $162 - 1.8 = 160.2\\text{ dm}^{3}$.",
+            "Percentage: $\\dfrac{160.2}{162} \\times 100 = 98.888\\ldots$, so 98.9%.",
+            "Check: nearly all of it must return to the blood, or he would lose 162 dm³ of water a day."
+          ],
+          "answer": "$\\text{percentage reabsorbed} \\approx 98.9\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(162-1.8)/162*100",
+            "sf": 3,
+            "unit": "%"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-filtrate-content",
+          "prompt": "Which substance is in blood plasma but almost absent from the filtrate in Bowman's capsule?",
+          "hint": "Which of these is too large to pass the basement membrane?",
+          "options": [
+            {
+              "text": "plasma proteins",
+              "correct": true
+            },
+            {
+              "text": "glucose",
+              "correct": false
+            },
+            {
+              "text": "urea",
+              "correct": false
+            },
+            {
+              "text": "sodium ions",
+              "correct": false
+            }
+          ],
+          "explain": "Proteins are too large to be filtered. Glucose, urea and sodium ions are small, so they pass into the filtrate.",
+          "verify": {
+            "kind": "choice",
+            "truth": "plasma proteins"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-urine-ratio",
+          "prompt": "A urine sample has an osmotic concentration of 0.87 osmol L⁻¹. The person's blood plasma is 0.29 osmol L⁻¹. How many times more concentrated than the plasma is the urine?",
+          "hint": "Divide the urine value by the plasma value.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0.05
+          },
+          "explain": "$0.87 \\div 0.29 = 3.0$. The units cancel, so the answer has none.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "0.87/0.29",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "water-balance",
+      "heading": "The loop of Henle, ADH and the collecting ducts",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Fine control of water balance happens in the collecting ducts. It needs a high osmotic concentration in the medulla, set up by the loop of Henle, and the hormone ADH."
+        },
+        {
+          "type": "text",
+          "text": "The loop of Henle dips from the cortex into the medulla and back. In the ascending limb, cells pump sodium ions out of the filtrate into the tissue fluid of the medulla by active transport, using ATP. The wall of the ascending limb is impermeable to water, so water can't follow the sodium out."
+        },
+        {
+          "type": "text",
+          "text": "The sodium ions build up, so the medulla's tissue fluid has a high osmotic concentration, up to about four times that of plasma in humans. The collecting ducts run down through this [[hypertonic|hypertonic]] medulla. Where their walls let water through, water leaves the filtrate by osmosis, from higher to lower [[water-potential|water potential]], and is carried away in the blood."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-loop",
+          "question": "Explain how the loop of Henle helps the kidney produce urine that is more concentrated than blood plasma. [4]",
+          "steps": [
+            "What the ascending limb does, and why water can't follow.",
+            "The result in the medulla.",
+            "How that concentrates the urine."
+          ],
+          "answer": "Cells of the ascending limb pump sodium ions out of the filtrate by active transport. The ascending limb is impermeable to water, so water cannot follow the sodium ions. The sodium ions build up in the medulla, giving it a high osmotic concentration. As filtrate passes down the collecting duct through the medulla, water leaves it by osmosis, so the urine becomes concentrated.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ascending limb actively transports Na+ out; impermeable to water; medulla high osmotic concentration; water leaves collecting duct by osmosis",
+            "requires": [
+              "ascending limb",
+              "active transport",
+              "sodium ions",
+              "impermeable to water",
+              [
+                "high osmotic concentration",
+                "hypertonic"
+              ],
+              "collecting duct",
+              "by osmosis"
+            ],
+            "forbids": [
+              "water is actively transported",
+              "water is pumped",
+              "sodium ions diffuse out"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ascending-limb",
+          "prompt": "What do cells of the ascending limb do that keeps the medulla's osmotic concentration high?",
+          "hint": "Which substance is moved, and does it need ATP?",
+          "options": [
+            {
+              "text": "actively transport sodium ions out of the filtrate",
+              "correct": true
+            },
+            {
+              "text": "actively transport water out of the filtrate",
+              "correct": false
+            },
+            {
+              "text": "let sodium ions diffuse into the filtrate",
+              "correct": false
+            },
+            {
+              "text": "secrete ADH into the medulla",
+              "correct": false
+            }
+          ],
+          "explain": "They pump sodium ions out by active transport. Water is never actively transported, and ADH comes from the [[pituitary-gland|pituitary gland]].",
+          "verify": {
+            "kind": "choice",
+            "truth": "actively transport sodium ions out of the filtrate"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Osmoreceptors in the [[hypothalamus|hypothalamus]] monitor the osmotic concentration of the blood. They control how fast the pituitary gland secretes [[antidiuretic-hormone|antidiuretic hormone]] (ADH) into the blood. ADH is a hormone; its target cells include those of the collecting ducts."
+        },
+        {
+          "type": "text",
+          "text": "Collecting duct cells keep aquaporins, water channel proteins, in two places: in the plasma membrane facing the filtrate, where they let water through, and in the membranes of vesicles inside the cell, where they can't. ADH switches them between the two."
+        },
+        {
+          "type": "text",
+          "text": "Blood too concentrated, for example after heavy sweating: osmoreceptors detect the rise, and the pituitary secretes more ADH. ADH binds to collecting duct cells, and vesicles carrying aquaporins fuse with the plasma membrane. More water is reabsorbed by osmosis, a small volume of concentrated urine is made, and blood osmotic concentration falls back towards the set point."
+        },
+        {
+          "type": "text",
+          "text": "Blood too dilute, after drinking a lot: the pituitary secretes less ADH. Aquaporins are taken back into vesicles by endocytosis, so the duct wall becomes much less permeable to water. Less water is reabsorbed, and a large volume of dilute urine removes the excess."
+        },
+        {
+          "type": "text",
+          "text": "Each response reverses the change that caused it, so this is negative feedback. Strictly, ADH is made in the hypothalamus and released from the pituitary; \"secreted by the pituitary\" is what answers say."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-adh",
+          "question": "After a long run on a hot day, a runner's blood has a higher osmotic concentration than normal. Explain how her kidneys respond. [6]",
+          "steps": [
+            "Detection: which receptors, where.",
+            "Hormone: which gland, more or less ADH.",
+            "Target: aquaporins, permeability, osmosis.",
+            "Outcome, and name the control."
+          ],
+          "answer": "Osmoreceptors in the hypothalamus detect the rise in blood osmotic concentration. The pituitary gland secretes more ADH into the blood. ADH causes vesicles containing aquaporins to fuse with the plasma membrane of collecting duct cells. The collecting duct becomes more permeable to water. More water is reabsorbed by osmosis into the hypertonic medulla and then the blood. A small volume of concentrated urine is produced, and blood osmotic concentration returns towards the set point by negative feedback.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "hypothalamic osmoreceptors detect; pituitary secretes more ADH; aquaporins from vesicles into plasma membrane; more permeable; water reabsorbed by osmosis; small volume of concentrated urine; negative feedback",
+            "requires": [
+              "osmoreceptors",
+              "hypothalamus",
+              "more ADH",
+              "aquaporins",
+              "plasma membrane",
+              "more permeable to water",
+              "by osmosis",
+              "concentrated urine",
+              "negative feedback"
+            ],
+            "forbids": [
+              "actively transported",
+              "kidney secretes ADH",
+              "positive feedback",
+              "dilute urine"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-adh-low",
+          "prompt": "A person drinks two litres of water quickly. What happens in the cells of their collecting ducts?",
+          "hint": "Is ADH secretion raised or lowered when the blood is too dilute?",
+          "options": [
+            {
+              "text": "aquaporins are moved from the plasma membrane into vesicles",
+              "correct": true
+            },
+            {
+              "text": "aquaporins are moved from vesicles into the plasma membrane",
+              "correct": false
+            },
+            {
+              "text": "aquaporins start to actively transport water",
+              "correct": false
+            },
+            {
+              "text": "the cells secrete more ADH",
+              "correct": false
+            }
+          ],
+          "explain": "Dilute blood means less ADH, so aquaporins are taken back into vesicles. Less water is reabsorbed and a lot of dilute urine is made.",
+          "verify": {
+            "kind": "choice",
+            "truth": "aquaporins are moved from the plasma membrane into vesicles"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blood-supply",
+      "heading": "Blood supply in sleep, rest and exercise",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The volume of blood the heart pumps per minute (cardiac output) changes with activity, and so does how it is shared between organs. Smooth muscle in the walls of arterioles sets the share. When it contracts, the arteriole narrows (vasoconstriction) and less blood reaches that organ; when it relaxes, the arteriole widens (vasodilation) and more blood flows."
+        },
+        {
+          "type": "text",
+          "text": "Blood flow to four organs in one adult, in cm³ min⁻¹:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|ccc} & \\text{sleep} & \\text{wakeful rest} & \\text{vigorous exercise} \\\\ \\hline \\text{skeletal muscles} & 800 & 1150 & 17\\,600 \\\\ \\text{gut} & 1300 & 1400 & 450 \\\\ \\text{brain} & 740 & 750 & 760 \\\\ \\text{kidneys} & 1050 & 1100 & 550 \\\\ \\hline \\text{cardiac output (all organs)} & 5100 & 5600 & 22\\,000 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Vigorous exercise: cardiac output rises about fourfold. Arterioles to the skeletal muscles dilate, so they get most of the extra blood: more oxygen and glucose for aerobic respiration, and faster removal of carbon dioxide and heat. Arterioles to the gut and kidneys constrict, so their flow falls; digestion and urine production can wait."
+        },
+        {
+          "type": "text",
+          "text": "The brain gets about the same volume of blood in every state, because its neurons need a steady supply of oxygen and glucose. Its share of the total still falls in exercise, only because the total rises."
+        },
+        {
+          "type": "text",
+          "text": "Sleep is close to wakeful rest: cardiac output is a little lower, relaxed muscles get little blood, and the gut and kidneys keep a large share."
+        },
+        {
+          "type": "example",
+          "id": "ex-brain-share",
+          "question": "Using the table, calculate the percentage of cardiac output that goes to the brain during vigorous exercise, to 3 significant figures.",
+          "steps": [
+            "Exercise: $\\dfrac{760}{22\\,000} \\times 100 = 3.4545\\ldots$, so 3.45%.",
+            "Compare wakeful rest: $\\dfrac{750}{5600} \\times 100 = 13.4\\%$. The share falls, though the volume barely changes."
+          ],
+          "answer": "$\\text{brain's share} \\approx 3.45\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "760/22000*100",
+            "sf": 3,
+            "unit": "%"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-exercise",
+          "question": "Explain the changes in blood flow to the skeletal muscles and the gut between wakeful rest and vigorous exercise shown in the table. [4]",
+          "steps": [
+            "Muscles: quote the change, give the cause (arterioles) and the reason.",
+            "Gut: the same three things."
+          ],
+          "answer": "Blood flow to the skeletal muscles rises from 1150 to 17 600 cm³ min⁻¹ because their arterioles dilate. The muscles need more oxygen and glucose for aerobic respiration to release energy for contraction, and carbon dioxide and heat must be removed faster. Blood flow to the gut falls from 1400 to 450 cm³ min⁻¹ because its arterioles constrict. Blood is diverted to the muscles, since digestion can be delayed until after exercise.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "muscle flow rises, arterioles dilate; more O2 and glucose for aerobic respiration, remove CO2 and heat; gut flow falls, arterioles constrict; blood diverted to muscles",
+            "requires": [
+              "arterioles dilate",
+              "oxygen",
+              "aerobic respiration",
+              "arterioles constrict",
+              "falls",
+              [
+                "diverted",
+                "diverts"
+              ]
+            ],
+            "forbids": [
+              "energy is produced",
+              "produce energy",
+              "gut flow increases"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-kidney-change",
+          "prompt": "Using the table, calculate the percentage change in blood flow to the kidneys from wakeful rest to vigorous exercise.",
+          "hint": "Percentage change = (new − original) ÷ original × 100. A fall gives a negative answer.",
+          "answer": {
+            "value": -50,
+            "tolerance": 0.5
+          },
+          "explain": "$\\dfrac{550 - 1100}{1100} \\times 100 = -50\\%$: the flow halves.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(550-1100)/1100*100",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-constant-organ",
+          "prompt": "Which organ receives about the same volume of blood per minute in sleep, wakeful rest and vigorous exercise?",
+          "hint": "Which organ can never go short of oxygen and glucose?",
+          "options": [
+            {
+              "text": "brain",
+              "correct": true
+            },
+            {
+              "text": "skeletal muscles",
+              "correct": false
+            },
+            {
+              "text": "gut",
+              "correct": false
+            },
+            {
+              "text": "kidneys",
+              "correct": false
+            }
+          ],
+          "explain": "The brain's supply stays almost constant. Muscle flow rises greatly in exercise, and gut and kidney flow fall.",
+          "verify": {
+            "kind": "choice",
+            "truth": "brain"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Excretion removes the waste products of metabolism, such as urea. Osmoregulation keeps the osmotic concentration of body fluids (osmol L⁻¹) within limits. The kidney does both.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Ultrafiltration: the efferent arteriole is narrower than the afferent, so pressure in the glomerulus is high and forces water and small solutes into Bowman's capsule. Blood cells and proteins stay in the blood.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Proximal convoluted tubule: in health, selective reabsorption of all the glucose and amino acids (by cotransport with Na⁺) and most of the water and Na⁺. Urea and toxins left in the filtrate are excreted in urine.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Loop of Henle: the ascending limb actively transports Na⁺ out and is impermeable to water, so the medulla stays at a high osmotic concentration.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Blood too concentrated: hypothalamus osmoreceptors, then more ADH from the pituitary, then aquaporins move from vesicles into the collecting duct cells' plasma membranes, then more water reabsorbed by osmosis: less, more concentrated urine. Less ADH does the reverse. This is negative feedback.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Vigorous exercise: much more blood to skeletal muscles, less to the gut and kidneys, about the same to the brain. In sleep and wakeful rest, the gut and kidneys get large shares.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Treating excretion and osmoregulation as the same thing. Excretion removes waste products of metabolism; osmoregulation controls the osmotic concentration of body fluids.",
+    "Saying water is actively transported in the kidney. Water always moves by osmosis; the ions that create the gradient, such as Na⁺, are what is actively transported.",
+    "Getting ADH backwards. More ADH is secreted when the blood is too concentrated, so more water is kept; less is secreted when it is too dilute.",
+    "Saying glucose is missing from urine because it is never filtered. It is filtered, then in a healthy person all of it is reabsorbed in the proximal convoluted tubule.",
+    "Saying the brain's blood supply falls during exercise. Its volume per minute stays about the same; only its percentage of cardiac output falls."
+  ],
+  "examTips": [
+    "\"Distinguish\" excretion from osmoregulation in one contrasting sentence: excretion removes metabolic waste, whereas osmoregulation controls osmotic concentration.",
+    "\"Explain\" ADH control (Paper 2 Section B): give the whole chain, linked with \"so\": osmoreceptors in the hypothalamus, pituitary gland, more or less ADH, aquaporins moving, osmosis, urine volume. Name it negative feedback.",
+    "In blood-flow data (Paper 1B, Paper 2 Section A), keep volume per minute apart from percentage of cardiac output, and quote values with units (cm³ min⁻¹)."
+  ],
+  "readingMinutes": 24
+}

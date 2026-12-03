@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "4.19",
+  "slug": "dihybrid-crosses-and-gene-linkage",
+  "title": "Dihybrid crosses and gene linkage",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "A [[dihybrid-cross|dihybrid cross]] follows two [[gene|genes]] at once. Genes on different chromosomes are sorted into gametes independently in [[meiosis|meiosis]], giving the ratios 9 : 3 : 3 : 1 and 1 : 1 : 1 : 1 when each gene shows full dominance. Genes close together on one chromosome show [[gene-linkage|gene linkage]]: they are usually inherited together, and a [[chi-squared-test|chi-squared test]] shows whether results fit the ratio you expected.",
+  "goals": [
+    {
+      "text": "Explain how chromosome movements in meiosis cause segregation and [[independent-assortment|independent assortment]] of unlinked genes.",
+      "bullets": [
+        "D3.2.16"
+      ]
+    },
+    {
+      "text": "Use [[punnett-grid|Punnett grids]] to derive the 9 : 3 : 3 : 1 and 1 : 1 : 1 : 1 ratios, and say when Mendel's second law does not hold.",
+      "bullets": [
+        "D3.2.17"
+      ]
+    },
+    {
+      "text": "Use a gene database to find human genes and their polypeptides, on different chromosomes or close together on one.",
+      "bullets": [
+        "D3.2.18"
+      ]
+    },
+    {
+      "text": "Write linked genes beside vertical lines for [[homologous-chromosomes|homologous chromosomes]], and explain why their [[allele|alleles]] fail to assort independently.",
+      "bullets": [
+        "D3.2.19"
+      ]
+    },
+    {
+      "text": "Predict a cross between a double heterozygote and a double [[homozygous|homozygous]] recessive, and identify [[recombinant|recombinants]] in its gametes, [[genotype|genotypes]] and [[phenotype|phenotypes]].",
+      "bullets": [
+        "D3.2.20"
+      ]
+    },
+    {
+      "text": "Use a [[chi-squared-test|chi-squared test]] to decide whether the results of a dihybrid cross fit the expected ratio.",
+      "bullets": [
+        "D3.2.21"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.9",
+    "3.22",
+    "4.7",
+    "4.8",
+    "4.16"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "dihybrid cross 9:3:3:1",
+    "independent assortment",
+    "linked genes",
+    "recombinants and crossing over",
+    "chi-squared test genetics",
+    "Mendel's second law"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-crossing-over",
+      "prompt": "During meiosis, between which chromatids does [[crossing-over|crossing over]] happen?",
+      "hint": "It needs two chromatids carrying different alleles of the same genes.",
+      "options": [
+        {
+          "text": "non-sister chromatids of homologous chromosomes",
+          "correct": true
+        },
+        {
+          "text": "sister chromatids of one chromosome",
+          "correct": false
+        },
+        {
+          "text": "chromatids of chromosomes from different pairs",
+          "correct": false
+        },
+        {
+          "text": "any chromatids, during anaphase II",
+          "correct": false
+        }
+      ],
+      "explain": "In prophase I, [[homologous-chromosomes|homologous chromosomes]] pair up and non-sister chromatids exchange sections at chiasmata. Revise it in {{lesson:4.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "non-sister chromatids of homologous chromosomes"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-test-cross",
+      "prompt": "In sunflowers, a tall plant [[heterozygous|heterozygous]] for height ($Tt$) is crossed with a dwarf plant ($tt$). What percentage of the offspring do you expect to be dwarf?",
+      "hint": "The $Tt$ parent makes $T$ and $t$ gametes in equal numbers; the $tt$ parent only $t$.",
+      "answer": {
+        "value": 50,
+        "tolerance": 0
+      },
+      "explain": "Half the offspring get $t$ from the heterozygous parent, so half are $tt$: 50%. Revise it in {{lesson:4.16}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "100*Rational(1, 2)",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "unlinked",
+      "heading": "Unlinked genes and independent assortment",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "dihybrid cross",
+          "statement": "A cross that follows the inheritance of two genes at the same time.",
+          "plain": "Two characteristics, such as coat colour and coat texture, tracked together."
+        },
+        {
+          "type": "text",
+          "text": "Start with unlinked genes: genes on different chromosomes. In guinea pigs (Cavia porcellus), black coat ($B$) is [[dominant-allele|dominant]] to brown ($b$), and rough coat ($R$) is dominant to smooth ($r$). A guinea pig [[heterozygous|heterozygous]] for both genes is $BbRr$."
+        },
+        {
+          "type": "text",
+          "text": "Meiosis sorts these [[allele|alleles]] in two ways. First, in meiosis I the two [[homologous-chromosomes|homologous chromosomes]] of each pair separate into different cells. So each gamete gets one allele of each gene: this is segregation."
+        },
+        {
+          "type": "text",
+          "text": "Second, each pair lines up in metaphase I with [[random-orientation|random orientation]], whatever the other pair does. So $B$ is as likely to reach a gamete with $R$ as with $r$."
+        },
+        {
+          "type": "definition",
+          "term": "independent assortment",
+          "statement": "The distribution of the alleles of one gene into gametes independently of the alleles of another gene. It applies to unlinked genes, because each pair of homologous chromosomes orients randomly in meiosis I.",
+          "plain": "Which allele of one gene a gamete gets doesn't affect which allele of the other gene it gets."
+        },
+        {
+          "type": "result",
+          "statement": "A $BbRr$ parent with unlinked genes makes four types of gamete, $BR$, $Br$, $bR$ and $br$, in equal proportions.",
+          "why": "Each gamete has a $\\frac{1}{2}$ chance of each allele of each gene, so each combination has a chance of $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-assortment",
+          "question": "Explain how meiosis in a guinea pig with genotype $BbRr$ produces four types of gamete in equal proportions. The two genes are unlinked. [4]",
+          "steps": [
+            "Make four linked points: where the genes are, segregation, random orientation, the outcome."
+          ],
+          "answer": "The two genes are unlinked, so they are on different pairs of homologous chromosomes. In meiosis I the homologous chromosomes of each pair separate, so each gamete receives one allele of each gene. Each pair orients randomly on the equator in metaphase I, independently of the other pair. So $B$ is equally likely to go into a gamete with $R$ or with $r$, giving $BR$, $Br$, $bR$ and $br$ gametes in equal proportions.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "different chromosome pairs; homologues separate in meiosis I, one allele of each gene per gamete; random orientation of each pair independently; four gametes in equal proportions",
+            "requires": [
+              [
+                "different pairs of homologous chromosomes",
+                "different chromosomes"
+              ],
+              [
+                "separate",
+                "segregation"
+              ],
+              "one allele of each gene",
+              [
+                "orients randomly",
+                "random orientation"
+              ],
+              "independently",
+              "equal proportions"
+            ],
+            "forbids": [
+              "crossing over causes independent assortment",
+              "sister chromatids separate in meiosis I",
+              "two alleles of each gene"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Now cross two such guinea pigs, $BbRr \\times BbRr$. Each parent makes four types of gamete, so the [[punnett-grid|Punnett grid]] has $4 \\times 4 = 16$ equally likely boxes."
+        },
+        {
+          "type": "example",
+          "id": "ex-guinea-pig-f2",
+          "question": "In guinea pigs, black coat ($B$) is dominant to brown coat ($b$), and rough coat ($R$) is dominant to smooth coat ($r$). The genes are unlinked. Two guinea pigs heterozygous for both genes are crossed. Deduce the expected ratio of phenotypes in their offspring.",
+          "steps": [
+            "Each parent is $BbRr$, so each makes $BR$, $Br$, $bR$ and $br$ gametes, one quarter each.",
+            "Punnett grid: $\\begin{array}{c|cccc} & BR & Br & bR & br \\\\ \\hline BR & BBRR & BBRr & BbRR & BbRr \\\\ Br & BBRr & BBrr & BbRr & Bbrr \\\\ bR & BbRR & BbRr & bbRR & bbRr \\\\ br & BbRr & Bbrr & bbRr & bbrr \\end{array}$",
+            "Count the boxes. At least one $B$ and one $R$ (black, rough): 9. At least one $B$ with $rr$ (black, smooth): 3. $bb$ with at least one $R$ (brown, rough): 3. $bbrr$ (brown, smooth): 1.",
+            "Quick check: each gene alone gives $3 : 1$, and $\\frac{3}{4} \\times \\frac{3}{4} = \\frac{9}{16}$ are black and rough."
+          ],
+          "answer": "$\\text{black rough} : \\text{black smooth} : \\text{brown rough} : \\text{brown smooth} = 9 : 3 : 3 : 1$",
+          "video": null,
+          "verify": {
+            "kind": "ratio",
+            "truth": "[3*3, 3*1, 1*3, 1*1]"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A test cross crosses $BbRr$ with a double [[homozygous|homozygous]] [[recessive-allele|recessive]], $bbrr$, which gives only $br$ gametes. So each offspring's [[phenotype|phenotype]] shows which of the four equally likely gametes it got from $BbRr$: the genotypes $BbRr$, $Bbrr$, $bbRr$ and $bbrr$, and the four phenotypes, are expected in the ratio $1 : 1 : 1 : 1$."
+        },
+        {
+          "type": "text",
+          "text": "Biologists have called the basis of these ratios Mendel's second law, the law of independent assortment. Like other laws in biology, it has exceptions: it holds only for genes on different chromosomes, or so far apart on one that crossing over between them makes half of all gametes recombinant."
+        },
+        {
+          "type": "check",
+          "id": "check-gametes-unlinked",
+          "prompt": "Which gametes can a guinea pig with [[genotype|genotype]] $BbRr$ make, if the two genes are unlinked?",
+          "hint": "A gamete gets one allele of each gene.",
+          "options": [
+            {
+              "text": "BR, Br, bR and br, a quarter each",
+              "correct": true
+            },
+            {
+              "text": "Bb and Rr, half each",
+              "correct": false
+            },
+            {
+              "text": "BR and br only, half each",
+              "correct": false
+            },
+            {
+              "text": "B, b, R and r, a quarter each",
+              "correct": false
+            }
+          ],
+          "explain": "Each gamete has one allele of each gene, and independent assortment makes all four combinations equally likely.",
+          "verify": {
+            "kind": "choice",
+            "truth": "BR, Br, bR and br, a quarter each"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-test-cross-count",
+          "prompt": "In a plant, purple stems ($A$) are dominant to green ($a$), and hairy leaves ($H$) to smooth ($h$). The genes are unlinked. An $AaHh$ plant is crossed with an $aahh$ plant, and 360 seeds grow. How many plants do you expect to have green stems and hairy leaves?",
+          "hint": "Which gamete from the $AaHh$ parent gives a green, hairy plant? What fraction of its gametes is that?",
+          "answer": {
+            "value": 90,
+            "tolerance": 0
+          },
+          "explain": "Green and hairy plants are $aaHh$: they got an $aH$ gamete, one quarter of the gametes. So expect $\\frac{1}{4} \\times 360 = 90$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "360*Rational(1, 2)*Rational(1, 2)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "linkage",
+      "heading": "Linked genes and recombinants",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Online databases such as NCBI Gene and Ensembl give each human gene's [[locus|locus]] and the polypeptide it codes for. Some pairs are on different chromosomes: HBB (beta-globin, a polypeptide of haemoglobin) is on chromosome 11, and CFTR (a chloride channel protein) on chromosome 7."
+        },
+        {
+          "type": "text",
+          "text": "Other pairs are close together on one chromosome. On chromosome 11, HBB lies right beside HBD (delta-globin). On chromosome 9, ABO (an enzyme that sets the ABO blood group) lies near LMX1B, a transcription factor needed for nail and kneecap development."
+        },
+        {
+          "type": "definition",
+          "term": "gene linkage",
+          "statement": "The tendency of genes at loci close together on the same chromosome to be inherited together, so that their alleles do not assort independently.",
+          "plain": "Neighbouring genes usually travel together into gametes."
+        },
+        {
+          "type": "text",
+          "text": "Show linked genes as alleles beside vertical lines, one line for each homologous chromosome. In sweet peas (Lathyrus odoratus), purple flowers ($P$) are dominant to red ($p$), and long pollen grains ($L$) to round ($l$). The two genes are linked."
+        },
+        {
+          "type": "text",
+          "text": "A plant with $P$ and $L$ on one chromosome, and $p$ and $l$ on its homologue, is written $\\begin{array}{c|c|c} P & \\; & p \\\\ L & & l \\end{array}$."
+        },
+        {
+          "type": "text",
+          "text": "Why don't these alleles assort independently? Both loci are on one chromosome, which moves as a unit when homologous chromosomes separate in meiosis I. Random orientation can't split them."
+        },
+        {
+          "type": "text",
+          "text": "Crossing over in prophase I can. A chiasma between the two loci swaps sections of non-sister chromatids, giving chromatids with $P$ and $l$, or $p$ and $L$. The closer together the loci, the less often this happens."
+        },
+        {
+          "type": "figure",
+          "id": "4-19-linked-gametes",
+          "alt": "A sweet pea plant heterozygous for two linked genes is drawn as two vertical lines, one for each homologous chromosome. One chromosome carries P and L, the other p and l. An arrow labelled meiosis leads to four kinds of gamete. Parental gametes P L and p l are the most common. Recombinant gametes P l and p L are few, made by crossing over between the two loci.",
+          "caption": "Most gametes keep the parent's allele combinations; crossing over makes a few new ones."
+        },
+        {
+          "type": "definition",
+          "term": "recombinant",
+          "statement": "A gamete with a combination of alleles different from both combinations the parent inherited (one from each of its own parents), or an offspring formed from such a gamete.",
+          "plain": "A new mix of alleles that the parent didn't carry together."
+        },
+        {
+          "type": "text",
+          "text": "To find recombinants in a cross with a double homozygous recessive: 1. Gametes. The heterozygote's parental gametes are $PL$ and $pl$, and its recombinant gametes $Pl$ and $pL$. The recessive parent gives only $pl$."
+        },
+        {
+          "type": "text",
+          "text": "2. Genotypes. Each offspring gets a $pl$ chromosome plus one from the heterozygote, so the recombinant offspring are $\\begin{array}{c|c|c} P & \\; & p \\\\ l & & l \\end{array}$ and $\\begin{array}{c|c|c} p & \\; & p \\\\ L & & l \\end{array}$."
+        },
+        {
+          "type": "text",
+          "text": "3. Phenotypes. The recombinant offspring are purple with round pollen and red with long pollen."
+        },
+        {
+          "type": "result",
+          "statement": "In a test cross of a double heterozygote, recombinants are expected to be half the offspring if the genes are unlinked, and fewer than half if they are linked.",
+          "why": "Independent assortment makes all four gametes equally likely; linkage makes the parental gametes more common, as crossing over between the loci is rare."
+        },
+        {
+          "type": "example",
+          "id": "ex-recombinant-percentage",
+          "question": "The sweet pea plant $\\begin{array}{c|c|c} P & \\; & p \\\\ L & & l \\end{array}$ is crossed with a red-flowered plant with round pollen. The offspring are 187 purple long, 23 purple round, 19 red long and 171 red round. Calculate the percentage of offspring that are recombinants.",
+          "steps": [
+            "The heterozygote's chromosomes carry $P$ with $L$, and $p$ with $l$. So purple long and red round are parental phenotypes.",
+            "Recombinants are purple round and red long: $23 + 19 = 42$.",
+            "Total offspring: $187 + 23 + 19 + 171 = 400$.",
+            "Percentage: $\\frac{42}{400} \\times 100$. This is far below the 50% expected for unlinked genes."
+          ],
+          "answer": "$\\text{recombinants} = 10.5\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "100*(23 + 19)/(187 + 23 + 19 + 171)"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-linkage",
+          "question": "For unlinked genes, the sweet pea test cross above would give a $1 : 1 : 1 : 1$ ratio. Explain why the observed results differ from this ratio. [4]",
+          "steps": [
+            "Say what the expected ratio assumes, then why the parental classes are large and why the recombinant classes are small."
+          ],
+          "answer": "The 1 : 1 : 1 : 1 ratio assumes independent assortment of genes on different chromosomes. The flower colour and pollen shape genes are linked, on the same chromosome. So $P$ and $L$, and $p$ and $l$, are usually inherited together, and the parental phenotypes, purple long and red round, are the most numerous. Crossing over between the two loci in prophase I produces a few recombinant gametes, $Pl$ and $pL$. So the recombinant phenotypes, purple round and red long, appear in small numbers.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "expected ratio assumes independent assortment; genes linked on one chromosome; parental combinations inherited together and most numerous; crossing over makes few recombinants",
+            "requires": [
+              "independent assortment",
+              [
+                "linked",
+                "same chromosome"
+              ],
+              "inherited together",
+              [
+                "parental phenotypes",
+                "parental"
+              ],
+              "crossing over",
+              "recombinant"
+            ],
+            "forbids": [
+              "sex-linked",
+              "mutation",
+              "recombinants are the most numerous",
+              "sister chromatids"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-recombinant-tomato",
+          "prompt": "In tomatoes, tall ($D$) is dominant to dwarf ($d$), and smooth fruit skin ($P$) to downy ($p$). The genes are linked. A plant $\\begin{array}{c|c|c} D & \\; & d \\\\ p & & P \\end{array}$ is crossed with a dwarf, downy plant. Which offspring are recombinants?",
+          "hint": "Read the combinations on each of the heterozygote's chromosomes first. Those are the parental ones.",
+          "options": [
+            {
+              "text": "tall with smooth fruit, and dwarf with downy fruit",
+              "correct": true
+            },
+            {
+              "text": "tall with downy fruit, and dwarf with smooth fruit",
+              "correct": false
+            },
+            {
+              "text": "all four phenotypes, in equal numbers",
+              "correct": false
+            },
+            {
+              "text": "none, because linked genes are never separated",
+              "correct": false
+            }
+          ],
+          "explain": "This parent's chromosomes carry $D$ with $p$, and $d$ with $P$. So tall downy and dwarf smooth are parental. Crossing over makes $DP$ and $dp$ gametes: tall smooth and dwarf downy offspring.",
+          "verify": {
+            "kind": "choice",
+            "truth": "tall with smooth fruit, and dwarf with downy fruit"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chi-squared",
+      "heading": "Testing a cross with chi-squared",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Real counts rarely match a predicted ratio exactly. Is the difference due to chance, or is the prediction wrong, perhaps because of linkage? A [[chi-squared-test|chi-squared test]] decides."
+        },
+        {
+          "type": "text",
+          "text": "The offspring you count, often an F2 generation, are a sample representing every offspring the cross could produce. Chance affects which ones you happen to get."
+        },
+        {
+          "type": "text",
+          "text": "1. State the [[null-hypothesis|null hypothesis]] ($H_0$): there is no significant difference between the observed and expected numbers. The alternative hypothesis ($H_1$): there is a significant difference."
+        },
+        {
+          "type": "text",
+          "text": "2. Find the expected numbers by sharing the total in the expected ratio. 3. Calculate $\\chi^2$. 4. Degrees of freedom = number of phenotype classes $-$ 1, so 3 for four classes. 5. Compare $\\chi^2$ with the critical value at $p = 0.05$, which the question gives (7.81 for 3 degrees of freedom)."
+        },
+        {
+          "type": "formula",
+          "tex": "\\chi^2 = \\sum \\frac{(O - E)^2}{E}",
+          "tag": "learn"
+        },
+        {
+          "type": "result",
+          "statement": "If $\\chi^2$ is greater than the critical value, reject the null hypothesis: the difference is [[statistical-significance|statistically significant]]. If it is smaller, do not reject the null hypothesis.",
+          "why": "At $p = 0.05$, a difference that large would arise by chance alone less than 5% of the time."
+        },
+        {
+          "type": "example",
+          "id": "ex-chi-barley",
+          "question": "In barley (Hordeum vulgare), hulled grain is dominant to naked grain, and two-row ears are dominant to six-row ears. An F2 generation from two double heterozygotes had 171 hulled two-row, 68 hulled six-row, 61 naked two-row and 20 naked six-row plants. Use a chi-squared test to decide whether the results fit a $9 : 3 : 3 : 1$ ratio. The critical value at $p = 0.05$ with 3 degrees of freedom is 7.81.",
+          "steps": [
+            "$H_0$: no significant difference between observed numbers and a $9 : 3 : 3 : 1$ ratio.",
+            "Total: $171 + 68 + 61 + 20 = 320$. Expected: $\\frac{9}{16} \\times 320 = 180$, then 60, 60 and 20.",
+            "Each $\\frac{(O - E)^2}{E}$: $\\frac{(171 - 180)^2}{180} = 0.450$, $\\frac{(68 - 60)^2}{60} = 1.07$, $\\frac{(61 - 60)^2}{60} = 0.0167$, $\\frac{(20 - 20)^2}{20} = 0$.",
+            "Add them: $\\chi^2 = 1.53$ (3 s.f.).",
+            "$1.53 < 7.81$, so do not reject $H_0$. The results fit $9 : 3 : 3 : 1$, consistent with independent assortment; this does not prove the genes are unlinked."
+          ],
+          "answer": "$\\chi^2 \\approx 1.53$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "chi2gof([171, 68, 61, 20], [320*9/16, 320*3/16, 320*3/16, 320*1/16])",
+            "sf": 3
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-chi-sweet-pea",
+          "question": "Test whether the sweet pea test cross (187 purple long, 23 purple round, 19 red long, 171 red round) fits a $1 : 1 : 1 : 1$ ratio. The critical value at $p = 0.05$ with 3 degrees of freedom is 7.81.",
+          "steps": [
+            "$H_0$: no significant difference between observed numbers and a $1 : 1 : 1 : 1$ ratio.",
+            "Expected: $\\frac{400}{4} = 100$ in each class.",
+            "$\\chi^2 = \\frac{87^2 + 77^2 + 81^2 + 71^2}{100}$.",
+            "The value is far above 7.81, so reject $H_0$. The difference is significant: the genes do not assort independently, which supports linkage."
+          ],
+          "answer": "$\\chi^2 = 251$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "chi2gof([187, 23, 19, 171], [100, 100, 100, 100])"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-chi-df",
+          "prompt": "A test cross of a double heterozygote gives four phenotype classes. How many degrees of freedom does the chi-squared test have?",
+          "hint": "Degrees of freedom = number of classes minus one.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "Four classes, so $4 - 1 = 3$ degrees of freedom.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4 - 1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-chi-conclusion",
+          "prompt": "An F2 count gives $\\chi^2 = 9.4$. The critical value at $p = 0.05$ with 3 degrees of freedom is 7.81. What do you conclude?",
+          "hint": "Is $\\chi^2$ above or below the critical value?",
+          "options": [
+            {
+              "text": "reject the null hypothesis: the difference from the expected ratio is significant",
+              "correct": true
+            },
+            {
+              "text": "do not reject the null hypothesis: the genes assort independently",
+              "correct": false
+            },
+            {
+              "text": "the genes are proved to be linked",
+              "correct": false
+            },
+            {
+              "text": "reject the null hypothesis: the difference is due to chance",
+              "correct": false
+            }
+          ],
+          "explain": "$9.4 > 7.81$, so a difference this large is unlikely to be chance alone: reject $H_0$. It is evidence, perhaps of linkage, but not proof.",
+          "verify": {
+            "kind": "choice",
+            "truth": "reject the null hypothesis: the difference from the expected ratio is significant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Unlinked genes are on different chromosomes. In meiosis I, homologous pairs separate (segregation) and each pair orients randomly, so $AaBb$ makes $AB$, $Ab$, $aB$ and $ab$ gametes in equal proportions."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Unlinked autosomal genes, full dominance: $AaBb \\times AaBb$ gives phenotypes $9 : 3 : 3 : 1$; $AaBb \\times aabb$ gives $1 : 1 : 1 : 1$. These are probabilities, not exact counts."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Mendel's second law (independent assortment) holds only for genes on different chromosomes, or so far apart on one that half of all gametes are recombinant."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Linked genes are close together on one chromosome, so their alleles are usually inherited together. Write the alleles beside vertical lines for the two homologous chromosomes."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Recombinants carry allele combinations different from those the parent inherited from its own parents. In a test cross they are expected to be half the offspring for unlinked genes, and fewer than half for linked genes."
+        },
+        {
+          "type": "formula",
+          "tex": "\\chi^2 = \\sum \\frac{(O - E)^2}{E}, \\quad \\text{degrees of freedom} = \\text{classes} - 1",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "If $\\chi^2$ is greater than the critical value at $p = 0.05$, reject the null hypothesis: the difference is significant. Otherwise do not reject it. Neither result proves a hypothesis."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing a gamete with two alleles of one gene, such as $Bb$. Each gamete has one allele of each gene: $BR$, $Br$, $bR$ or $br$.",
+    "Expecting $9 : 3 : 3 : 1$ from every dihybrid cross. It needs two double heterozygotes, unlinked autosomal genes and full dominance; a test cross gives $1 : 1 : 1 : 1$.",
+    "Saying linked genes are never separated. Crossing over between their loci makes some recombinants; the closer the loci, the fewer.",
+    "Confusing gene linkage with sex linkage. Linked genes share a chromosome, usually an autosome; sex-linked genes are on the X or Y.",
+    "Saying a chi-squared test proves genes are linked or unlinked. It only shows whether the difference from the expected ratio is significant."
+  ],
+  "examTips": [
+    "To \"explain\" a ratio that isn't $1 : 1 : 1 : 1$ or $9 : 3 : 3 : 1$, link the steps: the expected ratio assumes independent assortment; the genes are linked; parental combinations are most common; crossing over makes a few recombinants.",
+    "To \"construct\" a dihybrid Punnett grid, put each parent's four gametes on the edges, one allele of each gene per gamete, then state the phenotype ratio with each number named.",
+    "In a chi-squared answer on Paper 1B or Paper 2, compare your value with the critical value, then say \"reject\" or \"do not reject the null hypothesis\" and whether the difference is significant."
+  ],
+  "readingMinutes": 24
+}

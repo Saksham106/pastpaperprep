@@ -1,0 +1,714 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "4.13",
+  "slug": "sexual-reproduction-in-humans",
+  "title": "Sexual reproduction in humans",
+  "level": "SL",
+  "topic": 4,
+  "summary": "[[sexual-reproduction|Sexual reproduction]] mixes alleles from two parents, so the offspring vary; asexual reproduction copies one parent. In humans, four [[hormone|hormones]] run the [[menstrual-cycle|menstrual cycle]] through negative and [[positive-feedback|positive feedback]], and IVF uses hormone treatment to collect several eggs at once.",
+  "goals": [
+    {
+      "text": "Compare sexual and asexual reproduction, and say when each gives offspring an advantage.",
+      "bullets": [
+        "D3.1.1"
+      ]
+    },
+    {
+      "text": "Explain how [[meiosis|meiosis]] and [[fertilization|fertilization]] together keep the chromosome number constant and create new combinations of alleles.",
+      "bullets": [
+        "D3.1.2"
+      ]
+    },
+    {
+      "text": "Explain how male and female [[gamete|gametes]] differ, and draw and annotate the male and female reproductive systems.",
+      "bullets": [
+        "D3.1.3",
+        "D3.1.4"
+      ]
+    },
+    {
+      "text": "Describe the ovarian and uterine cycles and the roles of FSH, LH, oestradiol and progesterone, with negative and [[positive-feedback|positive feedback]].",
+      "bullets": [
+        "D3.1.5"
+      ]
+    },
+    {
+      "text": "Describe fertilization in humans, and explain how hormones are used in IVF.",
+      "bullets": [
+        "D3.1.6",
+        "D3.1.7"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.8",
+    "2.2",
+    "3.14",
+    "3.15",
+    "4.7",
+    "4.8"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "menstrual cycle hormones",
+    "FSH LH oestrogen progesterone",
+    "human reproductive system diagram",
+    "sexual vs asexual reproduction",
+    "fertilization in humans",
+    "IVF hormones superovulation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-meiosis-number",
+      "prompt": "A human body cell has 46 chromosomes. How many chromosomes does a cell made from it by meiosis have?",
+      "hint": "Meiosis takes one chromosome from each homologous pair.",
+      "answer": {
+        "value": 23,
+        "tolerance": 0
+      },
+      "explain": "Meiosis halves the chromosome number: $46 \\div 2 = 23$. Revise it in {{lesson:4.8}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "46/2",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-negative-feedback",
+      "prompt": "In [[negative-feedback|negative feedback]], what does a change in a variable trigger?",
+      "hint": "Think of body temperature after it rises.",
+      "options": [
+        {
+          "text": "a response that reverses the change",
+          "correct": true
+        },
+        {
+          "text": "a response that makes the change bigger",
+          "correct": false
+        },
+        {
+          "text": "no response until the change ends",
+          "correct": false
+        }
+      ],
+      "explain": "Negative feedback returns the variable towards its set point. Revise it in {{lesson:3.15}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a response that reverses the change"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "sexual-asexual",
+      "heading": "Sexual and asexual reproduction",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In asexual reproduction, one parent produces offspring by [[mitosis|mitosis]] (bacteria by binary fission). Unless a mutation happens, they are genetically identical to the parent and to each other."
+        },
+        {
+          "type": "definition",
+          "term": "sexual reproduction",
+          "statement": "Reproduction in which a male and a female gamete fuse, producing offspring with new combinations of alleles.",
+          "plain": "Two gametes, usually from two parents, each give half the alleles, so every offspring is a new mix."
+        },
+        {
+          "type": "text",
+          "text": "Each has its advantage. A parent that has survived is adapted to its current environment. Asexual offspring inherit exactly those adaptations, and no mate is needed."
+        },
+        {
+          "type": "text",
+          "text": "But environments change: a new disease, a warmer climate. Sexual reproduction creates [[variation|variation]], so some offspring are more likely to suit the changed conditions. Natural selection acts on that variation."
+        },
+        {
+          "type": "text",
+          "text": "A sexual life cycle needs two processes. Meiosis halves the chromosome number, making [[haploid|haploid]] gametes. Fertilization, the fusion of two gametes, restores the [[diploid|diploid]] number. Without meiosis, the number would double every generation."
+        },
+        {
+          "type": "text",
+          "text": "Both processes also mix alleles. Meiosis breaks up the parent's combinations: random orientation and crossing over make gametes with different combinations ({{lesson:4.8}}). Fertilization then joins alleles from two different parents into a new combination."
+        },
+        {
+          "type": "example",
+          "id": "ex-suggest-aphids",
+          "question": "Pea aphids (Acyrthosiphon pisum) reproduce asexually all summer, while their food plants are plentiful. In autumn they switch to sexual reproduction, and their eggs survive the winter. Suggest an advantage of each type of reproduction to the aphids. [4]",
+          "steps": [
+            "Two points for each type: what the offspring are like, then why that helps at that time of year."
+          ],
+          "answer": "Aphids alive in summer are adapted to the current conditions. Asexual reproduction gives genetically identical offspring that share these adaptations, and no mate is needed, so numbers rise quickly. Over winter the conditions will change, and next spring may differ again. Sexual reproduction gives offspring with new combinations of alleles, and this variation makes it more likely that some are adapted to the changed environment.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "asexual: identical offspring share the parent's adaptations, no mate needed; sexual: new allele combinations give variation for a changed environment",
+            "requires": [
+              "genetically identical",
+              "adapted to the current conditions",
+              "new combinations of alleles",
+              "variation",
+              [
+                "changed environment",
+                "conditions will change"
+              ]
+            ],
+            "forbids": [
+              "aphids choose",
+              "aphids decide",
+              "in order to evolve"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-diploid-restored",
+          "prompt": "In a sexual life cycle, which process restores the diploid chromosome number?",
+          "hint": "Meiosis halves the number. What brings two haploid sets together?",
+          "options": [
+            {
+              "text": "fusion of gametes",
+              "correct": true
+            },
+            {
+              "text": "meiosis",
+              "correct": false
+            },
+            {
+              "text": "mitosis",
+              "correct": false
+            },
+            {
+              "text": "ovulation",
+              "correct": false
+            }
+          ],
+          "explain": "Two haploid gametes fuse at fertilization, so the zygote has two sets of chromosomes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "fusion of gametes"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-strawberry-runners",
+          "prompt": "A strawberry plant thrives in a field where conditions stay the same for years. It spreads by runners, which grow into genetically identical plants. Why is this an advantage here?",
+          "hint": "What do identical offspring inherit from a parent that is doing well?",
+          "options": [
+            {
+              "text": "the offspring share the parent's adaptations to these conditions",
+              "correct": true
+            },
+            {
+              "text": "the offspring show more variation",
+              "correct": false
+            },
+            {
+              "text": "the offspring have new combinations of alleles",
+              "correct": false
+            },
+            {
+              "text": "the offspring are haploid",
+              "correct": false
+            }
+          ],
+          "explain": "Asexual offspring are clones of a parent that is adapted to this field, and the field isn't changing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the offspring share the parent's adaptations to these conditions"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sexes-anatomy",
+      "heading": "Male and female: gametes and anatomy",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The key difference between the sexes is which gamete moves. The male gamete must reach the female one, so a sperm is small and mobile, with almost no food reserves. The egg doesn't swim, so it can be large and stocked with food for the early embryo."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you also learn the detailed adaptations of sperm and egg cells.",
+          "lesson": "2.9"
+        },
+        {
+          "type": "text",
+          "text": "Other differences follow. A small sperm costs little to make, so males make vast numbers: millions per ejaculation. A woman usually releases one egg a month. In many species, males compete to fertilize as many eggs as possible, while females invest more in each offspring and are choosier about mates."
+        },
+        {
+          "type": "figure",
+          "id": "4-13-female-system",
+          "alt": "The female reproductive system in front view. The uterus is a hollow, pear-shaped organ in the middle with a thick muscular wall. Its cavity is lined by a thick layer, the endometrium. An oviduct leaves each upper corner of the uterus and curves outwards and down, ending in a fringed funnel next to an ovary on each side. Below, the uterus narrows into the cervix, which opens into the vagina, a tube leading down to the outside of the body.",
+          "caption": "The female system, front view."
+        },
+        {
+          "type": "text",
+          "text": "Female structures and functions: ovaries develop eggs and secrete oestradiol and progesterone. Each oviduct carries an egg towards the uterus; fertilization usually happens here. The uterus protects and nourishes a developing embryo in its lining, the endometrium. The cervix, the neck of the uterus, stays closed in pregnancy and widens at birth. The vagina receives the penis and is the birth canal."
+        },
+        {
+          "type": "figure",
+          "id": "4-13-male-system",
+          "alt": "The male reproductive system in front view, simplified. The bladder sits at the top centre. Below it the urethra runs down through the prostate gland and then through the penis to its tip. On each side, a testis hangs in the scrotum, with the epididymis coiled against its upper outer side. From each epididymis a sperm duct runs up beside the bladder and joins the urethra at the prostate gland. A small seminal vesicle sits on each sperm duct where it meets the prostate gland.",
+          "caption": "The male system, front view, simplified."
+        },
+        {
+          "type": "text",
+          "text": "Male structures and functions: testes make sperm and secrete testosterone. The scrotum holds them outside the body, where it is slightly cooler, as sperm production needs. Sperm are stored and become able to swim in the epididymis. In ejaculation, each sperm duct carries sperm to the urethra."
+        },
+        {
+          "type": "text",
+          "text": "The seminal vesicles and prostate gland add fluids, forming semen, which is alkaline and contains fructose that sperm use in respiration. The urethra carries semen (or urine) out through the penis, which becomes erect to deliver semen into the vagina."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-gamete-differences",
+          "question": "Explain how the differences between human sperm and eggs relate to the roles of the two gametes. [4]",
+          "steps": [
+            "Start from the job of each gamete, then link each feature to it."
+          ],
+          "answer": "The sperm has to swim to the egg, so it is small and streamlined, with a flagellum to move. It carries almost no food reserves, which keeps it light. The egg does not swim, so it can be large, with food reserves in its cytoplasm for the early embryo. Each sperm costs little to make, so sperm are produced in far greater numbers than eggs.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "sperm swims to the egg so small with flagellum and little food; egg stationary so large with food reserves; sperm cheap so many more",
+            "requires": [
+              [
+                "swim",
+                "travels",
+                "moves"
+              ],
+              "small",
+              [
+                "flagellum",
+                "tail"
+              ],
+              "food reserves",
+              "large",
+              "greater numbers"
+            ],
+            "forbids": [
+              "egg swims",
+              "egg moves to the sperm",
+              "sperm carries food for the embryo"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-epididymis",
+          "prompt": "In which structure are sperm stored and become able to swim?",
+          "hint": "It is coiled against the testis.",
+          "options": [
+            {
+              "text": "epididymis",
+              "correct": true
+            },
+            {
+              "text": "prostate gland",
+              "correct": false
+            },
+            {
+              "text": "seminal vesicle",
+              "correct": false
+            },
+            {
+              "text": "urethra",
+              "correct": false
+            }
+          ],
+          "explain": "Sperm made in the testis mature in the epididymis. The glands add fluid; the urethra only carries semen out.",
+          "verify": {
+            "kind": "choice",
+            "truth": "epididymis"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fertilization-site",
+          "prompt": "Where does fertilization usually happen in humans?",
+          "hint": "Where does the egg meet sperm on its way from the ovary?",
+          "options": [
+            {
+              "text": "oviduct",
+              "correct": true
+            },
+            {
+              "text": "uterus",
+              "correct": false
+            },
+            {
+              "text": "ovary",
+              "correct": false
+            },
+            {
+              "text": "vagina",
+              "correct": false
+            }
+          ],
+          "explain": "Sperm swim up through the uterus into the oviducts, where they meet the egg. The embryo then moves on to the uterus.",
+          "verify": {
+            "kind": "choice",
+            "truth": "oviduct"
+          }
+        }
+      ]
+    },
+    {
+      "id": "menstrual-cycle",
+      "heading": "The menstrual cycle and its hormones",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The menstrual cycle lasts about 28 days and has two linked parts. In the ovarian cycle, a follicle (an egg with its surrounding cells) matures and releases its egg. In the uterine cycle, the endometrium thickens, ready for an embryo, and breaks down if none arrives."
+        },
+        {
+          "type": "text",
+          "text": "Four [[hormone|hormones]] control both. The [[pituitary-gland|pituitary gland]] secretes luteinizing hormone (LH) and follicle-stimulating hormone (FSH). The ovary secretes oestradiol and progesterone, both [[steroid|steroids]]."
+        },
+        {
+          "type": "figure",
+          "id": "4-13-hormone-levels",
+          "alt": "Graph of the levels of four hormones in the blood over a 28-day menstrual cycle, each drawn to its own scale. Menstruation is shaded over days 0 to 5, and a dashed line marks ovulation on day 14. FSH rises slightly in the first days, falls, has a small peak at day 14, stays low after ovulation and rises again at the end of the cycle. LH stays low until a sharp, tall surge peaking at day 14, then returns to a low level. Oestradiol rises steadily from about day 5 to a peak just before day 14, falls after ovulation, rises again to a smaller peak around day 21 and falls to a low level by day 28. Progesterone stays low until ovulation, rises to a peak around day 21, then falls to a low level by day 28.",
+          "caption": "Hormone levels in a typical 28-day cycle. Each curve has its own scale."
+        },
+        {
+          "type": "text",
+          "text": "1. Days 1–5: the endometrium is shed (menstruation). FSH rises and stimulates follicles to develop. The growing follicle secretes oestradiol."
+        },
+        {
+          "type": "text",
+          "text": "2. Oestradiol makes the endometrium thicken again. It also inhibits FSH secretion: [[negative-feedback|negative feedback]]."
+        },
+        {
+          "type": "definition",
+          "term": "positive feedback",
+          "statement": "Control in which a change triggers a response that makes the change bigger, until some other event ends it.",
+          "plain": "The change feeds itself, like the rising LH and oestradiol before ovulation."
+        },
+        {
+          "type": "text",
+          "text": "3. Around day 12, oestradiol is high. Now it stimulates the pituitary to secrete LH (and a little FSH: the small FSH peak), and LH stimulates the follicle to secrete more oestradiol. Each rise drives the other: positive feedback, which produces the LH surge."
+        },
+        {
+          "type": "text",
+          "text": "4. The LH surge triggers ovulation, about day 14: the follicle bursts and releases its egg. LH then turns the empty follicle into the corpus luteum."
+        },
+        {
+          "type": "text",
+          "text": "5. The corpus luteum secretes progesterone (and some oestradiol). Progesterone keeps the endometrium thick, ready for an embryo. It also inhibits FSH and LH secretion, so no new follicles develop: negative feedback."
+        },
+        {
+          "type": "text",
+          "text": "6. If no embryo implants, the corpus luteum breaks down after about 12 days. Progesterone falls, so the endometrium is shed. FSH is no longer inhibited, and a new cycle begins."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you also learn how hormones maintain the endometrium in pregnancy and control childbirth.",
+          "lesson": "4.15"
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-lh-surge",
+          "question": "Explain how positive feedback leads to ovulation. [4]",
+          "steps": [
+            "Name the hormones in the loop, say how each affects the other, then say what the result triggers."
+          ],
+          "answer": "As a follicle develops, it secretes more and more oestradiol. When the oestradiol level is high, it stimulates the pituitary gland to secrete more LH. LH stimulates the follicle to secrete even more oestradiol, so each hormone raises the other. This positive feedback produces a surge of LH, which triggers ovulation: the follicle releases its egg.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "follicle secretes oestradiol; high oestradiol stimulates pituitary LH; LH stimulates more oestradiol; positive feedback gives LH surge; surge triggers ovulation",
+            "requires": [
+              "oestradiol",
+              "pituitary",
+              "more LH",
+              "positive feedback",
+              "surge",
+              "ovulation"
+            ],
+            "forbids": [
+              "negative feedback produces",
+              "FSH triggers ovulation",
+              "progesterone triggers ovulation"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-oestradiol",
+          "question": "Outline the roles of oestradiol in the menstrual cycle. [4]",
+          "steps": [
+            "Give its source, then one effect per sentence, naming the feedback where there is one."
+          ],
+          "answer": "Oestradiol is secreted by the developing follicle in the ovary. It stimulates the endometrium to thicken again after menstruation. Rising oestradiol inhibits FSH secretion by the pituitary gland, which is negative feedback. At a high level it stimulates LH secretion, a positive feedback that leads to the LH surge and ovulation.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "secreted by follicle; thickens endometrium; inhibits FSH (negative feedback); high level stimulates LH (positive feedback) causing surge and ovulation",
+            "requires": [
+              "follicle",
+              "endometrium",
+              "inhibits FSH",
+              "negative feedback",
+              "stimulates LH",
+              "positive feedback"
+            ],
+            "forbids": [
+              "secreted by the pituitary",
+              "oestradiol triggers menstruation"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-negative-feedback-cycle",
+          "prompt": "Which of these is negative feedback in the menstrual cycle?",
+          "hint": "Negative feedback reduces the secretion of the hormone that started the change.",
+          "options": [
+            {
+              "text": "progesterone inhibiting LH secretion",
+              "correct": true
+            },
+            {
+              "text": "high oestradiol stimulating LH secretion",
+              "correct": false
+            },
+            {
+              "text": "LH turning the follicle into the corpus luteum",
+              "correct": false
+            },
+            {
+              "text": "FSH stimulating follicles to develop",
+              "correct": false
+            }
+          ],
+          "explain": "LH leads to the corpus luteum and its progesterone, and progesterone then lowers LH. Oestradiol raising LH is positive feedback; the other two are simply effects of a hormone.",
+          "verify": {
+            "kind": "choice",
+            "truth": "progesterone inhibiting LH secretion"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-menstruation-trigger",
+          "prompt": "What causes the endometrium to be shed at the end of a cycle with no pregnancy?",
+          "hint": "Which hormone keeps the endometrium thick?",
+          "options": [
+            {
+              "text": "a fall in progesterone",
+              "correct": true
+            },
+            {
+              "text": "a rise in progesterone",
+              "correct": false
+            },
+            {
+              "text": "a surge of LH",
+              "correct": false
+            },
+            {
+              "text": "a rise in FSH",
+              "correct": false
+            }
+          ],
+          "explain": "The corpus luteum breaks down, so progesterone falls and can no longer maintain the endometrium. The rise in FSH comes as a result.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a fall in progesterone"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fertilization-ivf",
+      "heading": "Fertilization and IVF",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sperm swim through the uterus to the egg in the oviduct, and one sperm gets through the layers around the egg."
+        },
+        {
+          "type": "text",
+          "text": "1. The plasma membrane of the sperm fuses with the plasma membrane of the egg. 2. The sperm nucleus enters the egg. The tail and the sperm's mitochondria are destroyed, so all the zygote's mitochondria come from the egg."
+        },
+        {
+          "type": "text",
+          "text": "3. The two nuclei don't simply merge. The nuclear membranes of both break down. 4. The condensed chromosomes from both gametes take part in one shared mitosis. It produces two diploid nuclei, each with one set of chromosomes from each parent: a two-cell embryo."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you learn how the egg stops more than one sperm from entering.",
+          "lesson": "4.15"
+        },
+        {
+          "type": "text",
+          "text": "In vitro fertilization (IVF) means fertilization outside the body (in vitro, \"in glass\"). It helps couples who can't conceive naturally. Hormones are used in two steps."
+        },
+        {
+          "type": "text",
+          "text": "First, a drug suspends the woman's normal hormone secretion: her pituitary stops releasing FSH and LH. Her own cycle can no longer release an egg at the wrong moment, so the clinic controls the timing."
+        },
+        {
+          "type": "text",
+          "text": "Then daily injections of FSH, at far higher doses than the body makes, stimulate many follicles to develop at once: superovulation. A final hormone injection matures the eggs, and they are collected with a fine needle just before they would be released."
+        },
+        {
+          "type": "text",
+          "text": "The eggs are mixed with sperm in a dish. After a few days, one or two embryos are placed in the uterus."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-ivf-hormones",
+          "question": "Explain how hormones are used to obtain eggs in IVF treatment. [4]",
+          "steps": [
+            "Two stages: stop the natural cycle, then stimulate many follicles. Give the reason for each."
+          ],
+          "answer": "First, a drug stops the pituitary gland from secreting FSH and LH, so the woman's normal hormone secretion is suspended. This means no egg is released before the clinic is ready. She then receives injections of FSH at far higher doses than her body would secrete. Many follicles develop at once, which is called superovulation, so several eggs can be collected in one treatment.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "drug suspends normal FSH/LH secretion so timing is controlled; high-dose FSH injections make many follicles develop (superovulation); several eggs collected",
+            "requires": [
+              "suspended",
+              "FSH",
+              "higher doses",
+              "many follicles",
+              "superovulation",
+              "collected"
+            ],
+            "forbids": [
+              "only one follicle",
+              "fertilized inside the body"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sperm-mitochondria",
+          "prompt": "What happens to the sperm's mitochondria after it enters the egg?",
+          "hint": "Only one part of the sperm survives to contribute to the embryo's divisions.",
+          "options": [
+            {
+              "text": "they are destroyed",
+              "correct": true
+            },
+            {
+              "text": "they supply energy for the zygote's first divisions",
+              "correct": false
+            },
+            {
+              "text": "they replace the egg's mitochondria",
+              "correct": false
+            },
+            {
+              "text": "they enter the sperm nucleus",
+              "correct": false
+            }
+          ],
+          "explain": "The sperm's tail and mitochondria are destroyed, so the zygote's mitochondria all come from the egg.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they are destroyed"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ivf-fsh",
+          "prompt": "Why is a woman given large doses of FSH during IVF?",
+          "hint": "What does FSH stimulate in the ovary?",
+          "options": [
+            {
+              "text": "to make many follicles develop at once",
+              "correct": true
+            },
+            {
+              "text": "to stop her own hormone secretion",
+              "correct": false
+            },
+            {
+              "text": "to keep the endometrium thick",
+              "correct": false
+            },
+            {
+              "text": "to fertilize the eggs",
+              "correct": false
+            }
+          ],
+          "explain": "FSH stimulates follicles to develop; a high dose makes many develop together, which is superovulation. A different drug stops her own secretion first.",
+          "verify": {
+            "kind": "choice",
+            "truth": "to make many follicles develop at once"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Asexual: genetically identical offspring, best when the parent is adapted and the environment stays the same. Sexual: new combinations of alleles, giving variation for a changed environment."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Meiosis halves the chromosome number and breaks up the parent's allele combinations; fertilization restores the diploid number and joins alleles from two parents."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The male gamete moves to the female gamete: sperm are small, mobile, with little food, and made in vast numbers; eggs are large, non-motile, with food reserves, and few."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Pituitary: FSH (follicles develop) and LH (surge triggers ovulation, forms the corpus luteum). Ovary: oestradiol (rebuilds endometrium) and progesterone (maintains it)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Negative feedback: rising oestradiol inhibits FSH; progesterone inhibits FSH and LH. Positive feedback: high oestradiol and LH raise each other, giving the LH surge."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Fertilization: membranes fuse, sperm nucleus enters, tail and mitochondria destroyed, both nuclear membranes break down, one joint mitosis gives two diploid nuclei."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "IVF: a drug suspends normal FSH and LH secretion, then high-dose FSH causes superovulation."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying the ovary secretes FSH and LH. The pituitary gland secretes them; the ovary secretes oestradiol and progesterone.",
+    "Calling the LH surge negative feedback. High oestradiol and LH raising each other is positive feedback; progesterone lowering FSH and LH is negative feedback.",
+    "Writing that the sperm and egg nuclei fuse. Both nuclear membranes break down, and the chromosomes join one mitosis that makes two diploid nuclei.",
+    "Saying the zygote's mitochondria come from both parents. The sperm's mitochondria are destroyed, so they all come from the egg.",
+    "Calling asexual reproduction simply worse. It is the better strategy when the parent is well adapted and the environment stays the same."
+  ],
+  "examTips": [
+    "To \"draw\" a reproductive system, use clear outlines and straight label lines. To \"annotate\", add each structure's function beside its label.",
+    "To \"outline the roles\" of a hormone, give where it is secreted, then one effect per sentence, saying which effects are negative or positive feedback.",
+    "On a Paper 1B hormone graph, the LH peak marks ovulation, and high progesterone marks the time after it, when the corpus luteum is active.",
+    "To \"explain\" the advantage of sexual reproduction, link new combinations of alleles to variation, and variation to survival in a changed environment."
+  ],
+  "readingMinutes": 22
+}

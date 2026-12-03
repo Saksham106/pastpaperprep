@@ -1,0 +1,660 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "3.24",
+  "slug": "trophic-levels-energy-pyramids-and-production",
+  "title": "Trophic levels, energy pyramids and production",
+  "level": "SL",
+  "topic": 3,
+  "summary": "Each feeding step in a [[food-chain|food chain]] is a [[trophic-level|trophic level]]. Only a small fraction of the energy at one level reaches the next, because most is lost, mainly as heat from [[cell-respiration|cell respiration]]. That is why [[energy-pyramid|energy pyramids]] narrow upwards, why food chains are short, and why consumers add less [[biomass|biomass]] than producers.",
+  "goals": [
+    {
+      "text": "Classify organisms as producers or primary, secondary or tertiary consumers, and explain why one organism can occupy different trophic levels.",
+      "bullets": [
+        "C4.2.10"
+      ]
+    },
+    {
+      "text": "Construct an energy pyramid from ecosystem data and calculate the percentage of energy passed from one trophic level to the next.",
+      "bullets": [
+        "C4.2.11"
+      ]
+    },
+    {
+      "text": "Explain why energy availability falls at each stage of a food chain, including heat released in cell respiration in [[autotroph|autotrophs]] and [[heterotroph|heterotrophs]].",
+      "bullets": [
+        "C4.2.12",
+        "C4.2.13"
+      ]
+    },
+    {
+      "text": "Explain why energy losses limit the number of trophic levels in an ecosystem.",
+      "bullets": [
+        "C4.2.14"
+      ]
+    },
+    {
+      "text": "Define [[primary-production|primary production]] and secondary production, give their units, and explain why secondary production is lower.",
+      "bullets": [
+        "C4.2.15",
+        "C4.2.16"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.16",
+    "2.17",
+    "3.3",
+    "3.23"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "trophic levels",
+    "pyramid of energy",
+    "energy efficiency between trophic levels",
+    "why food chains are short",
+    "primary and secondary production",
+    "energy loss in food chains"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-chain-arrow",
+      "prompt": "In the food chain seaweed → periwinkle → shore crab, what does each arrow show?",
+      "hint": "Arrows in a food chain follow the energy.",
+      "options": [
+        {
+          "text": "energy passing from the food to the organism that eats it",
+          "correct": true
+        },
+        {
+          "text": "the organism at the tail of the arrow eats the one at the head",
+          "correct": false
+        },
+        {
+          "text": "energy being recycled back to the seaweed",
+          "correct": false
+        }
+      ],
+      "explain": "Each arrow points from the food to the feeder, the way chemical energy and biomass pass. Energy is never recycled. Revise it in {{lesson:3.23}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "energy passing from the food to the organism that eats it"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-respiration-heat",
+      "prompt": "A cell respires glucose. What happens to the chemical energy released?",
+      "hint": "No energy transfer in a cell is perfect.",
+      "options": [
+        {
+          "text": "part is transferred to ATP and the rest is released as heat",
+          "correct": true
+        },
+        {
+          "text": "all of it is transferred to ATP",
+          "correct": false
+        },
+        {
+          "text": "it is produced from oxygen",
+          "correct": false
+        }
+      ],
+      "explain": "Cell respiration transfers only part of the energy to [[atp|ATP]]; the rest is released as heat. Energy is released, never produced. Revise it in {{lesson:3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "part is transferred to ATP and the rest is released as heat"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "trophic-levels",
+      "heading": "Trophic levels",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In the food chain algae → mayfly larvae → brown trout → osprey, each organism feeds at a different step. Each step is a [[trophic-level|trophic level]]."
+        },
+        {
+          "type": "definition",
+          "term": "trophic level",
+          "statement": "The position an organism occupies in a food chain, according to how many feeding steps separate it from the producer.",
+          "plain": "Where an organism feeds in the chain."
+        },
+        {
+          "type": "text",
+          "text": "Use these names. A producer is the [[autotroph|autotroph]] at the start. A primary consumer eats producers. A secondary consumer eats primary consumers, and a tertiary consumer eats secondary consumers. In the chain above, the osprey is the tertiary consumer."
+        },
+        {
+          "type": "text",
+          "text": "Many animals have a varied diet that includes foods from different trophic levels, so they sit at different trophic levels in different food chains. In a [[food-web|food web]], one species can appear at two or three levels."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-fox-levels",
+          "question": "Red foxes eat blackberries in autumn. They also hunt rabbits, which feed on grass. Explain why a red fox cannot be given a single trophic level. [2]",
+          "steps": [
+            "Place the fox in each food chain separately.",
+            "Then give the general reason."
+          ],
+          "answer": "When a fox eats blackberries it feeds on a producer, so it is a primary consumer in that food chain. When it eats rabbits, which are primary consumers, it is a secondary consumer. The fox has a varied diet, so it occupies different trophic levels in different food chains.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "blackberries: primary consumer; rabbits: secondary consumer; varied diet means different levels in different chains",
+            "requires": [
+              "primary consumer",
+              "secondary consumer",
+              "varied diet",
+              [
+                "different trophic levels",
+                "different food chains"
+              ]
+            ],
+            "forbids": [
+              "tertiary consumer",
+              "herbivore"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-puffin-level",
+          "prompt": "In the chain phytoplankton → copepods → sand eels → Atlantic puffin, what is the trophic level of the puffin?",
+          "hint": "Count the consumers: the first animal is the primary consumer.",
+          "options": [
+            {
+              "text": "tertiary consumer",
+              "correct": true
+            },
+            {
+              "text": "secondary consumer",
+              "correct": false
+            },
+            {
+              "text": "quaternary consumer",
+              "correct": false
+            },
+            {
+              "text": "producer",
+              "correct": false
+            }
+          ],
+          "explain": "Phytoplankton are the producers, copepods the primary consumers and sand eels the secondary consumers, so the puffin is the tertiary consumer. Counting the phytoplankton as the first consumer gives \"quaternary\" by mistake.",
+          "verify": {
+            "kind": "choice",
+            "truth": "tertiary consumer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pyramids",
+      "heading": "Energy pyramids",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To compare trophic levels, ecologists measure the energy that flows through each level in a given area over a year. The units are kJ m⁻² yr⁻¹. Plotting these values gives an [[energy-pyramid|energy pyramid]]."
+        },
+        {
+          "type": "definition",
+          "term": "energy pyramid",
+          "statement": "A diagram of stacked horizontal bars, one per trophic level with producers at the bottom, whose widths show the energy flowing through each level per unit area per year.",
+          "plain": "A bar chart of energy at each feeding level, stacked up the food chain."
+        },
+        {
+          "type": "text",
+          "text": "1. Draw one horizontal bar per trophic level, producers at the bottom and each consumer level stacked above."
+        },
+        {
+          "type": "text",
+          "text": "2. Make each bar's width proportional to its energy value. If the range is too wide to draw to scale, keep the bars in order of size and label the diagram \"not to scale\"."
+        },
+        {
+          "type": "text",
+          "text": "3. Label every bar with its trophic level and value, and give the units."
+        },
+        {
+          "type": "figure",
+          "id": "3-24-energy-pyramid",
+          "alt": "Energy pyramid for Silver Springs, Florida, not drawn to scale. Four horizontal bars are stacked with the widest at the bottom. From the bottom: producers 87 000, primary consumers 14 000, secondary consumers 1 600 and tertiary consumers 88, all in kilojoules per square metre per year. An arrow beside each step shows energy lost as heat and to decomposers.",
+          "caption": "Energy flow in Silver Springs, a spring-fed river in Florida, from a classic 1950s study (converted to kJ and rounded)."
+        },
+        {
+          "type": "text",
+          "text": "Every energy pyramid narrows upwards. A trophic level can only pass on part of the energy it received, so an energy pyramid is never inverted."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{percentage of energy transferred} = \\frac{\\text{energy at the higher level}}{\\text{energy at the lower level}} \\times 100",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-silver-springs-efficiency",
+          "question": "Use the Silver Springs data in the figure. Calculate the percentage of energy passed from the primary consumers to the secondary consumers, to 2 significant figures.",
+          "steps": [
+            "Higher level (secondary consumers): 1 600 kJ m⁻² yr⁻¹. Lower level (primary consumers): 14 000 kJ m⁻² yr⁻¹.",
+            "$\\frac{1600}{14000} \\times 100 = 11.428...$, or 11% to 2 significant figures, the precision of the data.",
+            "So about 11% passes on; the other 89% is lost between these two levels."
+          ],
+          "answer": "$\\text{percentage transferred} \\approx 11\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "1600/14000*100",
+            "sf": 2,
+            "unit": "%"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Real values vary between ecosystems and levels, but around 10% is a common rough figure. With 10% per step, energy shrinks very quickly up a chain."
+        },
+        {
+          "type": "example",
+          "id": "ex-ten-percent-chain",
+          "question": "The energy flowing through the producers in a meadow is 25 000 kJ m⁻² yr⁻¹. Assume 10% of the energy at each trophic level passes to the next. Calculate the energy reaching the tertiary consumers.",
+          "steps": [
+            "Primary consumers: $25\\,000 \\times 0.1 = 2500$ kJ m⁻² yr⁻¹.",
+            "Secondary consumers: $2500 \\times 0.1 = 250$ kJ m⁻² yr⁻¹.",
+            "Tertiary consumers: $250 \\times 0.1 = 25$ kJ m⁻² yr⁻¹, which is 0.1% of the energy at the producer level."
+          ],
+          "answer": "$\\text{energy reaching tertiary consumers} = 25\\text{ kJ m}^{-2}\\text{ yr}^{-1}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "25000*(10/100)**3"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pond-efficiency",
+          "prompt": "In a pond, primary consumers receive 3 150 kJ m⁻² yr⁻¹ and secondary consumers receive 270 kJ m⁻² yr⁻¹. Calculate the percentage of energy transferred, to 3 significant figures.",
+          "hint": "Higher level divided by lower level, times 100.",
+          "answer": {
+            "value": 8.57,
+            "tolerance": 0.005
+          },
+          "explain": "$\\frac{270}{3150} \\times 100 = 8.571...$, so 8.57%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "270/3150*100",
+            "sf": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "losses",
+      "heading": "Why energy is lost between levels",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Energy is lost between trophic levels in three main ways."
+        },
+        {
+          "type": "text",
+          "text": "1. Not everything is eaten. Some organisms die uneaten, and parts such as roots, bones and fur are often left."
+        },
+        {
+          "type": "text",
+          "text": "2. Not everything eaten is digested and absorbed. The rest is egested as faeces."
+        },
+        {
+          "type": "text",
+          "text": "3. Much of what is absorbed is used in [[cell-respiration|cell respiration]], and that energy ends up as heat. Only energy built into new biomass is available to the next level."
+        },
+        {
+          "type": "text",
+          "text": "Heat is released at two stages. Energy transfers are never 100% efficient, so heat is released when [[atp|ATP]] is made in respiration, and again when ATP is used, for example in muscle contraction or active transport."
+        },
+        {
+          "type": "result",
+          "statement": "Autotrophs and heterotrophs both lose heat to the environment, because both respire. Organisms cannot convert heat back into chemical energy, so it is lost from the food chain.",
+          "why": "Respiration and ATP use convert chemical energy partly to heat, and no organism can use heat as an energy source."
+        },
+        {
+          "type": "text",
+          "text": "Dead organisms, uneaten parts and faeces still hold chemical energy. [[decomposer|Decomposers]] and detritus feeders, such as earthworms, take it in. They are not usually drawn in food chains, but they still transform this energy: their respiration releases it as heat too."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-energy-reduction",
+          "question": "Explain why the energy available to secondary consumers is much less than the energy available to primary consumers. [4]",
+          "steps": [
+            "Give each cause of loss as a separate point.",
+            "End with what reaches the next level."
+          ],
+          "answer": "Not all primary consumers are eaten by secondary consumers, and parts such as bones and fur are not eaten. Of the food that is eaten, not all is digested, and the rest is egested in faeces. Energy in dead organisms and faeces passes to decomposers instead. Much of the energy absorbed is released in cell respiration and lost as heat. So only a small fraction, often around 10%, is built into the biomass of the secondary consumers.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "not all eaten; not all digested, egested as faeces; energy to decomposers; respiration releases heat; about 10% passes on",
+            "requires": [
+              "not eaten",
+              [
+                "faeces",
+                "egested"
+              ],
+              "decomposers",
+              "cell respiration",
+              "heat"
+            ],
+            "forbids": [
+              "recycled",
+              "energy is produced",
+              "breathing"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-atp-use-heat",
+          "prompt": "A muscle cell uses ATP to contract. What happens to some of the energy transferred?",
+          "hint": "No energy transfer in a cell is 100% efficient.",
+          "options": [
+            {
+              "text": "it is released as heat to the surroundings",
+              "correct": true
+            },
+            {
+              "text": "it is stored again as ATP",
+              "correct": false
+            },
+            {
+              "text": "it is recycled to the producers",
+              "correct": false
+            },
+            {
+              "text": "it is destroyed",
+              "correct": false
+            }
+          ],
+          "explain": "Using ATP, like making it, releases some energy as heat, which is lost to the environment. Energy is never destroyed or recycled.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it is released as heat to the surroundings"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Because so much energy is lost at each step, each level up has less energy to live on. There are fewer organisms, or smaller organisms, at each successive level, so the [[biomass|biomass]] each level can build up and sustain is usually smaller."
+        },
+        {
+          "type": "definition",
+          "term": "biomass",
+          "statement": "The total mass of the carbon compounds in a group of organisms, such as all the organisms at one trophic level.",
+          "plain": "How much living material there is."
+        },
+        {
+          "type": "text",
+          "text": "The energy in each gram of biomass is not reduced. A gram of osprey holds about as much energy as a gram of trout. There is simply far less osprey. A pyramid of biomass can occasionally be inverted, for example when fast-dividing phytoplankton are eaten as fast as they grow, but an energy pyramid never is."
+        },
+        {
+          "type": "text",
+          "text": "After a few steps, so little energy is left that it cannot support a population of a further consumer. This restricts most food chains to four or five trophic levels."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-few-levels",
+          "question": "Explain why food chains rarely have more than five trophic levels. [3]",
+          "steps": [
+            "Start from the energy lost at each step.",
+            "Link it to biomass and population size at the top."
+          ],
+          "answer": "At each trophic level a large proportion of the energy is lost, mostly as heat from cell respiration. So the energy available falls at every successive level, and each level usually holds less biomass, as fewer or smaller organisms. After about five levels there is too little energy left to support a population of another consumer.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "energy lost at each level, mainly as heat; less biomass at each level; too little energy to support another level",
+            "requires": [
+              "lost",
+              "heat",
+              "less biomass",
+              [
+                "too little energy",
+                "not enough energy"
+              ]
+            ],
+            "forbids": [
+              "less energy per gram",
+              "recycled"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-top-level-biomass",
+          "prompt": "Tertiary consumers in a lake have far less biomass than the producers. Which statement explains this?",
+          "hint": "Think about the total energy reaching the level, not the energy in each gram.",
+          "options": [
+            {
+              "text": "less energy reaches them, so fewer or smaller organisms can be supported",
+              "correct": true
+            },
+            {
+              "text": "each gram of their tissue contains less energy",
+              "correct": false
+            },
+            {
+              "text": "they do not carry out cell respiration",
+              "correct": false
+            },
+            {
+              "text": "energy is recycled back to the producers",
+              "correct": false
+            }
+          ],
+          "explain": "Energy is lost at every step, so little reaches the tertiary consumers and their total biomass is small. Energy per gram is not lower, every organism respires, and energy is never recycled.",
+          "verify": {
+            "kind": "choice",
+            "truth": "less energy reaches them, so fewer or smaller organisms can be supported"
+          }
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "heading": "Primary and secondary production",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Biomass builds up when organisms grow or reproduce. Ecologists measure how fast this happens as production."
+        },
+        {
+          "type": "definition",
+          "term": "primary production",
+          "statement": "The build-up of new carbon compounds as biomass in autotrophs, usually given as grams of carbon per square metre per year: g m⁻² yr⁻¹.",
+          "plain": "How fast producers add new living material to an area."
+        },
+        {
+          "type": "definition",
+          "term": "secondary production",
+          "statement": "The build-up of new carbon compounds as biomass in heterotrophs, in the same units.",
+          "plain": "How fast consumers add new living material to an area."
+        },
+        {
+          "type": "text",
+          "text": "[[biome|Biomes]] differ in how much biomass they can accumulate. A tropical rainforest, warm and wet all year, has very high [[primary-production|primary production]]. Hot deserts and tundra, short of water or warmth, have low primary production."
+        },
+        {
+          "type": "example",
+          "id": "ex-reed-bed-production",
+          "question": "Over one year, the dry mass of plants in a 2.0 m² plot of reed bed increases by 1.6 kg. Carbon makes up 45% of the dry mass. Calculate the primary production in g m⁻² yr⁻¹.",
+          "steps": [
+            "Convert to grams: $1.6\\text{ kg} = 1600$ g of dry mass.",
+            "Mass of carbon: $1600 \\times 0.45 = 720$ g.",
+            "Per square metre per year: $720 \\div 2.0 = 360$ g m⁻² yr⁻¹."
+          ],
+          "answer": "$\\text{primary production} = 360\\text{ g m}^{-2}\\text{ yr}^{-1}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "1.6*1000*45/100/2.0"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Within an ecosystem, secondary production is lower than primary production. [[heterotroph|Heterotrophs]] get all their carbon compounds from producers, directly or through other consumers, and not all producer biomass is eaten."
+        },
+        {
+          "type": "text",
+          "text": "Heterotrophs also use much of what they absorb as their energy source. Cell respiration converts those carbon compounds to carbon dioxide and water, which leave the body, so that carbon is never added to biomass."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-secondary-lower",
+          "question": "Explain why secondary production in an ecosystem is lower than primary production. [3]",
+          "steps": [
+            "Say where heterotrophs get their carbon compounds.",
+            "Say what happens to much of it in their cells."
+          ],
+          "answer": "Heterotrophs obtain their carbon compounds by feeding on autotrophs, directly or through other consumers, and not all of the autotrophs' biomass is eaten. Heterotrophs use much of the carbon compounds they absorb in cell respiration. Respiration converts them to carbon dioxide and water, which are lost from the body, so this carbon is not added to biomass.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "heterotrophs feed on autotrophs; not all eaten; carbon compounds used in respiration become CO2 and water, lost from biomass",
+            "requires": [
+              [
+                "feeding",
+                "feed"
+              ],
+              "cell respiration",
+              "carbon dioxide and water",
+              [
+                "not added to biomass",
+                "lost from biomass"
+              ]
+            ],
+            "forbids": [
+              "energy is produced",
+              "autotrophs do not respire"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-production-units",
+          "prompt": "Which units are suitable for primary production?",
+          "hint": "Production is a rate, for a given area.",
+          "options": [
+            {
+              "text": "grams of carbon per square metre per year",
+              "correct": true
+            },
+            {
+              "text": "grams of carbon per square metre",
+              "correct": false
+            },
+            {
+              "text": "grams of carbon per year",
+              "correct": false
+            },
+            {
+              "text": "kilojoules per gram",
+              "correct": false
+            }
+          ],
+          "explain": "Production is a rate for an area: grams of carbon per square metre per year. Grams per square metre is a standing biomass, grams per year ignores area, and kilojoules per gram is energy content.",
+          "verify": {
+            "kind": "choice",
+            "truth": "grams of carbon per square metre per year"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-biome-production",
+          "prompt": "Which biome would you expect to have the highest primary production?",
+          "hint": "Which one has plenty of water and warmth all year?",
+          "options": [
+            {
+              "text": "tropical rainforest",
+              "correct": true
+            },
+            {
+              "text": "hot desert",
+              "correct": false
+            },
+            {
+              "text": "tundra",
+              "correct": false
+            }
+          ],
+          "explain": "Tropical rainforest is warm and wet all year, so photosynthesis and growth continue all year. Deserts are short of water and tundra is cold, which limits growth.",
+          "verify": {
+            "kind": "choice",
+            "truth": "tropical rainforest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Trophic levels: producer, then primary, secondary and tertiary consumers. An organism whose diet spans several levels occupies different levels in different food chains.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Energy pyramid: one horizontal bar per trophic level, producers at the bottom, widths showing energy in kJ m⁻² yr⁻¹. It always narrows upwards.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{percentage of energy transferred} = \\frac{\\text{energy at the higher level}}{\\text{energy at the lower level}} \\times 100",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Energy is lost between levels because not all is eaten, not all is digested (faeces), and much of the absorbed energy is released as heat in respiration. Dead matter and faeces pass energy to decomposers.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Autotrophs and heterotrophs both release heat when ATP is made and when it is used. Organisms cannot turn heat back into chemical energy.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Energy losses mean each level up has fewer or smaller organisms and usually less biomass, but about the same energy per gram. After four or five levels too little energy is left to support another population of consumers.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Primary production (autotrophs) and secondary production (heterotrophs): carbon compounds added to biomass, in g m⁻² yr⁻¹. In an ecosystem, secondary production is lower because heterotrophs respire carbon compounds to carbon dioxide and water. Biomes differ in primary production.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Answering \"herbivore\" or \"trophic level 2\" when asked for a trophic level. Name it: producer, or primary, secondary or tertiary consumer.",
+    "Saying energy lost between levels is recycled. It leaves as heat, which no organism can turn back into chemical energy.",
+    "Writing \"breathing\" as the cause of heat loss. Heat comes from cell respiration in cells, and from using ATP.",
+    "Thinking higher trophic levels hold less energy per gram. Energy per gram is about the same; there is usually less biomass.",
+    "Giving production in g or g m⁻². Production is a rate: g m⁻² yr⁻¹."
+  ],
+  "examTips": [
+    "\"Explain\" the drop in energy between trophic levels: give each cause as its own point (not eaten, not digested, heat from respiration, energy to decomposers). Each one usually earns a mark.",
+    "\"Calculate\" the energy transferred: divide the higher level by the lower level and multiply by 100. Show the division, then give the percentage.",
+    "\"Construct\" an energy pyramid: stacked horizontal bars, producers at the bottom, every bar labelled with its level, value and units, and \"not to scale\" if it isn't.",
+    "In Paper 1A, the reason secondary production is lower than primary production is respiration in heterotrophs, which turns carbon compounds into carbon dioxide and water."
+  ],
+  "readingMinutes": 24
+}

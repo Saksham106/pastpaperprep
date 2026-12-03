@@ -1,0 +1,616 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "1.12",
+  "slug": "evidence-for-evolution",
+  "title": "Evidence for evolution",
+  "level": "SL",
+  "topic": 1,
+  "summary": "[[evolution|Evolution]] is a change, over generations, in the heritable characteristics of a [[population|population]]. Evidence comes from DNA, RNA and protein sequences, [[selective-breeding|selective breeding]] and [[homologous-structure|homologous structures]] such as the pentadactyl limb. [[analogous-structure|Analogous structures]] share a function but not an origin: they come from [[convergent-evolution|convergent evolution]].",
+  "goals": [
+    {
+      "text": "Define evolution, explain why acquired characteristics don't count, and say why evolution by natural selection is called a [[theory|theory]].",
+      "bullets": [
+        "A4.1.1"
+      ]
+    },
+    {
+      "text": "Use base and amino acid sequence data to judge how closely species are related.",
+      "bullets": [
+        "A4.1.2"
+      ]
+    },
+    {
+      "text": "Explain how domesticated breeds and crop varieties show that evolution can be rapid.",
+      "bullets": [
+        "A4.1.3"
+      ]
+    },
+    {
+      "text": "Use the pentadactyl limb as evidence of common ancestry, and distinguish homologous from analogous structures.",
+      "bullets": [
+        "A4.1.4",
+        "A4.1.5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "1.8"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "evidence of evolution",
+    "Darwin vs Lamarck",
+    "homologous vs analogous structures",
+    "pentadactyl limb",
+    "convergent evolution examples",
+    "molecular evidence for evolution"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-sequence",
+      "prompt": "What decides the amino acid sequence of a protein?",
+      "hint": "Think about what a gene codes for.",
+      "options": [
+        {
+          "text": "the base sequence of its gene",
+          "correct": true
+        },
+        {
+          "text": "the number of ribosomes in the cell",
+          "correct": false
+        },
+        {
+          "text": "the food the organism has eaten",
+          "correct": false
+        }
+      ],
+      "explain": "Each codon of three bases codes for one amino acid, so the gene's base sequence sets the protein's amino acid sequence. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the base sequence of its gene"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-population",
+      "prompt": "Which group is a population?",
+      "hint": "Same species, same place, same time.",
+      "options": [
+        {
+          "text": "all the brown trout living in one lake",
+          "correct": true
+        },
+        {
+          "text": "all the fish species living in one lake",
+          "correct": false
+        },
+        {
+          "text": "one brown trout and all its offspring in rivers worldwide",
+          "correct": false
+        }
+      ],
+      "explain": "A population is a group of one species living in the same area and able to interbreed. Revise it in {{lesson:1.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "all the brown trout living in one lake"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-evolution-is",
+      "heading": "What counts as evolution",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "evolution",
+          "statement": "Change, over generations, in the heritable characteristics of a population.",
+          "plain": "The mix of alleles in a population changes, so later generations differ from earlier ones."
+        },
+        {
+          "type": "text",
+          "text": "Heritable means passed from parent to offspring in DNA; in sexually reproducing organisms, through the gametes. Evolution happens to populations, never to one individual in its lifetime."
+        },
+        {
+          "type": "text",
+          "text": "Lamarck proposed that characteristics an organism gains in its life, such as muscles built by use, pass to its offspring. These acquired characteristics are not genetic in origin, so they are not inherited and are not evolution. Darwin's view, evolution by [[natural-selection|natural selection]], works on heritable variation only."
+        },
+        {
+          "type": "text",
+          "text": "Evolution by natural selection is a scientific [[theory|theory]]: it explains and predicts a huge range of observations, and none has falsified it. Still, no amount of evidence can formally prove a theory true. Scientists accept it because it works, not because it is proved."
+        },
+        {
+          "type": "example",
+          "id": "ex-swimmer-muscles",
+          "question": "A competitive swimmer develops large shoulder muscles through years of training. Explain why her children will not inherit large shoulder muscles from this training, and why the change is not evolution. [3]",
+          "steps": [
+            "Say what kind of characteristic the muscles are.",
+            "Link that to what is passed on: DNA in gametes.",
+            "Use the definition: heritable, and a population."
+          ],
+          "answer": "The large muscles are an acquired characteristic, gained during her lifetime, and are not genetic in origin. Training does not change the DNA in her gametes, so the characteristic is not passed to her children. Evolution means the heritable characteristics of a whole population change, so a non-heritable change in one individual is not evolution.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "acquired, not genetic; gametes' DNA unchanged so not inherited; evolution = heritable change in a population",
+            "requires": [
+              "acquired",
+              [
+                "not genetic",
+                "does not change the DNA"
+              ],
+              "gametes",
+              "heritable",
+              "population"
+            ],
+            "forbids": [
+              "will inherit",
+              "she evolved",
+              "is passed to her children"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-is-evolution",
+          "prompt": "Which change is evolution?",
+          "hint": "It must be heritable and happen in a population.",
+          "options": [
+            {
+              "text": "the proportion of clover plants with a cyanide-producing allele rises over many generations",
+              "correct": true
+            },
+            {
+              "text": "a hare's coat turns white each winter",
+              "correct": false
+            },
+            {
+              "text": "a tree grows taller after a neighbouring tree falls",
+              "correct": false
+            },
+            {
+              "text": "a dog learns to open a door and its puppies are born knowing how",
+              "correct": false
+            }
+          ],
+          "explain": "Only the clover change alters an allele's frequency in a population. The others happen within one lifetime, and learned behaviour isn't inherited.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the proportion of clover plants with a cyanide-producing allele rises over many generations"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-why-theory",
+          "prompt": "Why is evolution by natural selection called a theory, despite all the evidence for it?",
+          "hint": "What can evidence do, and what can it never do?",
+          "options": [
+            {
+              "text": "it explains and predicts many observations, but no theory can be formally proved true",
+              "correct": true
+            },
+            {
+              "text": "it is a guess that has little evidence so far",
+              "correct": false
+            },
+            {
+              "text": "it has been falsified, so it can't be called a law",
+              "correct": false
+            },
+            {
+              "text": "experiments have proved it true beyond doubt",
+              "correct": false
+            }
+          ],
+          "explain": "In science, a theory is a well-tested explanation. Evidence supports it but cannot prove it; one strong counter-observation could falsify it, and none has been found.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it explains and predicts many observations, but no theory can be formally proved true"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sequences",
+      "heading": "Evidence from DNA, RNA and protein sequences",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Related species inherited their genes from a [[common-ancestor|common ancestor]]. After two lineages split, [[mutation|mutations]] build up separately in each, slowly and roughly steadily."
+        },
+        {
+          "type": "text",
+          "text": "So compare the same gene (or its RNA, or the protein it codes for) in different species: fewer differences in the base or amino acid sequence mean a more recent common ancestor, so a closer relationship."
+        },
+        {
+          "type": "text",
+          "text": "Sequence data are strong evidence. Shared sequences across very different species are far too similar to be chance, and almost all organisms use the same genetic code."
+        },
+        {
+          "type": "example",
+          "id": "ex-base-differences",
+          "question": "The same 20-base stretch of a gene was sequenced in two moth species. Species P: ATGGCTTACGGAAGTCCTGA. Species Q: ATGGCATACGGTAGTCCAGA. Calculate the percentage of bases that differ.",
+          "steps": [
+            "Line the sequences up and compare them base by base: they differ at positions 6 (T/A), 12 (A/T) and 18 (T/A).",
+            "Three differences in 20 bases: $\\frac{3}{20} \\times 100 = 15\\%$."
+          ],
+          "answer": "$15\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "3/20*100",
+            "unit": "%"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-sequences",
+          "question": "Explain how comparing the amino acid sequence of one protein in several species gives evidence for evolution. [3]",
+          "steps": [
+            "Start with where the shared protein came from.",
+            "Say how differences arise and build up.",
+            "Link the number of differences to relationship."
+          ],
+          "answer": "Species that share the protein inherited its gene from a common ancestor. After species split, mutations change the base sequence of the gene, some of them changing the amino acid sequence too, and these differences accumulate gradually over time. Species with fewer differences in the amino acid sequence share a more recent common ancestor, so they are more closely related.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "gene from common ancestor; mutations accumulate over time after splitting; fewer differences = more recent common ancestor, closer relationship",
+            "requires": [
+              "common ancestor",
+              "mutations",
+              [
+                "accumulate",
+                "build up"
+              ],
+              [
+                "fewer differences",
+                "more similar"
+              ],
+              [
+                "more closely related",
+                "more recent common ancestor"
+              ]
+            ],
+            "forbids": [
+              "more differences mean more closely related",
+              "evolved from each other"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-closest-species",
+          "prompt": "The number of amino acid differences in one 110-amino-acid protein, compared with the same protein in a rhesus monkey, is: species W 2, species X 13, species Y 27. Which species is most closely related to the rhesus monkey?",
+          "hint": "Differences build up with time since the common ancestor.",
+          "options": [
+            {
+              "text": "species W",
+              "correct": true
+            },
+            {
+              "text": "species X",
+              "correct": false
+            },
+            {
+              "text": "species Y",
+              "correct": false
+            }
+          ],
+          "explain": "W has the fewest differences, so it shares the most recent common ancestor with the rhesus monkey.",
+          "verify": {
+            "kind": "choice",
+            "truth": "species W"
+          }
+        }
+      ]
+    },
+    {
+      "id": "selective-breeding",
+      "heading": "Evidence from selective breeding",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "selective breeding",
+          "statement": "Humans choosing individuals with the characteristics they want as parents, generation after generation; also called artificial selection.",
+          "plain": "Breed from the best, again and again."
+        },
+        {
+          "type": "text",
+          "text": "Domesticated breeds and crop varieties differ hugely from each other and from their wild ancestor: most crops arose within the last 10,000 years or so, dogs from wolves within roughly the last 15,000–30,000 years, and many dog breeds in the last few centuries. Wild cabbage (Brassica oleracea) was bred into cabbage, kale, broccoli, cauliflower and Brussels sprouts. Maize came from a wild grass, teosinte, with tiny cobs."
+        },
+        {
+          "type": "text",
+          "text": "These differences are heritable: they breed true. So they show that a population's heritable characteristics can change a lot, and quickly, when selection acts. Natural selection works the same way, except that differences in survival and reproduction in the wild do the selecting, not humans."
+        },
+        {
+          "type": "example",
+          "id": "ex-brassica",
+          "question": "Explain how the many vegetable varieties of Brassica oleracea provide evidence for evolution. [3]",
+          "steps": [
+            "Say what the varieties came from and how.",
+            "Say what kind of change this is.",
+            "Say what it shows about the rate of evolution."
+          ],
+          "answer": "Cabbage, kale, broccoli and cauliflower were all bred from one wild species by selective breeding, with humans choosing which plants reproduced. The varieties now differ greatly from each other and from the wild plant in heritable characteristics. This happened within a few thousand years, so it shows that heritable characteristics of a population can change rapidly when there is selection.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "one wild species, selective breeding; heritable differences; within a few thousand years, so change can be rapid",
+            "requires": [
+              [
+                "one wild species",
+                "wild ancestor"
+              ],
+              "selective breeding",
+              "heritable",
+              [
+                "rapidly",
+                "quickly"
+              ]
+            ],
+            "forbids": [
+              "natural selection produced the varieties",
+              "acquired characteristics"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-breeding-evidence",
+          "prompt": "Why do dog breeds, all descended from wolves, count as evidence for evolution?",
+          "hint": "What has changed, and how fast?",
+          "options": [
+            {
+              "text": "they show heritable characteristics of a population changing greatly in a short time",
+              "correct": true
+            },
+            {
+              "text": "they show that characteristics gained by training are passed on",
+              "correct": false
+            },
+            {
+              "text": "they show that breeders can make the exact mutations they want",
+              "correct": false
+            },
+            {
+              "text": "they show that each breed is now a separate species",
+              "correct": false
+            }
+          ],
+          "explain": "Breeders select from variation that already exists; they don't make mutations, and training isn't inherited. Dog breeds can still interbreed, so they are one species.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they show heritable characteristics of a population changing greatly in a short time"
+          }
+        }
+      ]
+    },
+    {
+      "id": "homologous-analogous",
+      "heading": "Homologous and analogous structures",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "homologous structure",
+          "statement": "A structure that shares the same basic plan in different species because they inherited it from a common ancestor, even if it now has different functions.",
+          "plain": "Same plan, same origin, maybe different job."
+        },
+        {
+          "type": "text",
+          "text": "The pentadactyl limb is the classic example. Amphibians, reptiles, birds and mammals have limbs built on one basic plan, though many groups have since lost or fused some bones: one upper bone, two lower bones, a group of wrist or ankle bones, then five digits, each a long palm or sole bone (metacarpal or metatarsal) followed by phalanges."
+        },
+        {
+          "type": "figure",
+          "id": "1-12-pentadactyl-limbs",
+          "alt": "Three forelimbs side by side, not to scale: a human arm, a bat wing and a whale flipper. Each has the same parts in the same order, shown in matching colours: one humerus, then the radius and ulna, then small carpals, then five digits each made of a metacarpal and phalanges. The human digits are short for grasping. The bat's second to fifth digits are very long and hold up a skin membrane for flying; its thumb is short. The whale's bones are short and flat inside a paddle for swimming.",
+          "caption": "One bone plan, three functions: the pattern of a homologous structure."
+        },
+        {
+          "type": "text",
+          "text": "In the forelimb, the bones are the humerus, radius and ulna, carpals, metacarpals and phalanges. Their shapes differ with function: grasping, flying, swimming, digging or running. A horse, for example, now runs on a single digit."
+        },
+        {
+          "type": "text",
+          "text": "A flipper and a wing don't need the same bones to work. They share them because they were inherited from a common ancestor, then modified by natural selection as the groups diverged."
+        },
+        {
+          "type": "definition",
+          "term": "analogous structure",
+          "statement": "Structures in different species with the same function but different evolutionary origins.",
+          "plain": "Same job, different origin."
+        },
+        {
+          "type": "definition",
+          "term": "convergent evolution",
+          "statement": "The independent evolution of similar features in different lineages, because similar selection pressures favoured them.",
+          "plain": "Different lineages end up looking alike."
+        },
+        {
+          "type": "text",
+          "text": "Insect wings and bird wings both give flight, but insect wings are outgrowths of the body wall with no bones at all. Distantly related groups faced the same demand, and natural selection favoured a similar solution."
+        },
+        {
+          "type": "text",
+          "text": "Bird and bat wings are both: homologous as forelimbs, analogous as wings, because flight evolved separately in each group."
+        },
+        {
+          "type": "example",
+          "id": "ex-mole-horse",
+          "question": "A mole uses its forelimbs to dig and a horse uses its forelimbs to run, yet both limbs are built on the same basic bone plan. Explain how this is evidence for evolution. [3]",
+          "steps": [
+            "Name the structure and the type of evidence.",
+            "Say why the shared plan points to ancestry, not function.",
+            "Say how the differences arose."
+          ],
+          "answer": "Both are pentadactyl limbs, which are homologous structures. They share the same basic bone plan despite different functions, which is best explained by inheritance from a common ancestor. The limbs were then modified differently by natural selection, as moles adapted to digging and horses to running.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "pentadactyl, homologous; same plan, different functions, from a common ancestor; modified by natural selection",
+            "requires": [
+              "pentadactyl",
+              "homologous",
+              [
+                "different functions",
+                "despite different"
+              ],
+              "common ancestor",
+              [
+                "natural selection",
+                "adapted"
+              ]
+            ],
+            "forbids": [
+              "analogous",
+              "convergent"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-mole-cricket",
+          "question": "The European mole (Talpa europaea), a mammal, and the mole cricket (Gryllotalpa gryllotalpa), an insect, both have broad, spade-like forelimbs for digging. Explain how these forelimbs evolved. [3]",
+          "steps": [
+            "Classify the structures and the process.",
+            "Use the fact that a mammal and an insect are only distantly related.",
+            "Give the cause: similar selection pressures."
+          ],
+          "answer": "The forelimbs are analogous structures, produced by convergent evolution. The mole's limb has a bony skeleton inside, while the insect's leg is jointed exoskeleton, so the limbs have different evolutionary origins and did not come from a shared digging ancestor. Both live by burrowing in soil, so similar selection pressures favoured broad, spade-like forelimbs in each group independently.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "analogous, convergent evolution; distantly related, different origins; similar selection pressures favoured similar limbs independently",
+            "requires": [
+              "analogous",
+              "convergent evolution",
+              "different evolutionary origins",
+              [
+                "similar selection pressures",
+                "same selection pressures"
+              ],
+              "independently"
+            ],
+            "forbids": [
+              "homologous structures",
+              "common ancestor that dug"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-penguin-lizard",
+          "prompt": "A penguin's flipper and a lizard's front leg both contain a humerus, radius, ulna and digit bones. How are these structures described?",
+          "hint": "Same bone plan, different job.",
+          "options": [
+            {
+              "text": "homologous structures",
+              "correct": true
+            },
+            {
+              "text": "analogous structures",
+              "correct": false
+            },
+            {
+              "text": "the result of convergent evolution",
+              "correct": false
+            },
+            {
+              "text": "changes each animal acquired during its lifetime",
+              "correct": false
+            }
+          ],
+          "explain": "The shared bone plan was inherited from a common ancestor, although the functions differ.",
+          "verify": {
+            "kind": "choice",
+            "truth": "homologous structures"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cactus-euphorbia",
+          "prompt": "American cacti and some African euphorbias are only distantly related, but both have thick, spiny stems that store water in deserts. What explains this similarity?",
+          "hint": "Distantly related groups, similar environments.",
+          "options": [
+            {
+              "text": "convergent evolution, so these desert features are analogous",
+              "correct": true
+            },
+            {
+              "text": "a shared desert ancestor, so these features are homologous",
+              "correct": false
+            },
+            {
+              "text": "divergent evolution, so these features are analogous",
+              "correct": false
+            },
+            {
+              "text": "each plant changing its stem during its lifetime to survive",
+              "correct": false
+            }
+          ],
+          "explain": "Similar dry habitats gave similar selection pressures, so thick, spiny, water-storing stems evolved independently in each group. Divergence produces homologous structures, and individuals don't evolve.",
+          "verify": {
+            "kind": "choice",
+            "truth": "convergent evolution, so these desert features are analogous"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Evolution is a change, over generations, in the heritable characteristics of a population. Characteristics acquired during life that are not genetic in origin, such as muscles built by training, are not inherited and are not evolution (the error in Lamarckism).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Evolution by natural selection is a theory: it explains and predicts a wide range of observations and has not been falsified, but no theory can be proved true.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Comparing the same gene or protein across species: fewer differences in its base or amino acid sequence mean a more recent common ancestor and a closer relationship.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Domesticated breeds and crop varieties differ greatly from each other and their wild ancestor after only thousands of years of selective breeding (many dog breeds in a few centuries): evolution can be rapid.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Homologous structures share a plan inherited from a common ancestor but may differ in function (pentadactyl limb). Analogous structures share a function but differ in origin, from convergent evolution (insect and bird wings).",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying an individual evolves, or that non-genetic changes gained during life, such as trained muscles, are passed on. Only heritable changes in a population count.",
+    "Calling a theory \"just a guess\" or \"proved\". It is supported by a wide range of evidence but can never be formally proved.",
+    "Reading more sequence differences as a closer relationship. Fewer differences mean a more recent common ancestor.",
+    "Defining homologous structures by their function. Homologous means same origin (the functions may differ); analogous means same function, different origin.",
+    "Writing that analogous structures share a common ancestor. They evolved separately, by convergent evolution."
+  ],
+  "examTips": [
+    "\"Outline\" or \"Explain\" evidence for evolution: name the type of evidence, give a specific example, then say what it shows (common ancestry, or rapid change).",
+    "For homologous structures, name the pentadactyl limb and say \"same basic structure, can have different functions\"; for analogous, say \"same function, different evolutionary origins\".",
+    "Paper 1B sequence data: count differences carefully, then link fewer differences to a more recent common ancestor."
+  ],
+  "readingMinutes": 21
+}

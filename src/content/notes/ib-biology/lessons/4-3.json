@@ -1,0 +1,807 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "4.3",
+  "slug": "transcription-and-translation",
+  "title": "Transcription and translation",
+  "level": "SL",
+  "topic": 4,
+  "summary": "[[transcription|Transcription]] copies a [[gene|gene]] into [[mrna|mRNA]]. [[translation|Translation]] at a [[ribosome|ribosome]] turns that base sequence into a [[polypeptide|polypeptide]], one [[codon|codon]] at a time. Together they are [[gene-expression|gene expression]]. You also learn to read the [[genetic-code|genetic code]], and how one [[mutation|mutation]] can change a protein.",
+  "goals": [
+    {
+      "text": "Describe how [[rna|RNA]] polymerase makes RNA from a [[dna|DNA]] template by [[complementary-base-pairing|complementary base pairing]], with A on the template pairing with U.",
+      "bullets": [
+        "D1.2.1",
+        "D1.2.2"
+      ]
+    },
+    {
+      "text": "Explain why transcription leaves the DNA template unchanged, and why that matters in cells that no longer divide.",
+      "bullets": [
+        "D1.2.3"
+      ]
+    },
+    {
+      "text": "Outline why transcription is a key point for switching gene expression on and off.",
+      "bullets": [
+        "D1.2.4"
+      ]
+    },
+    {
+      "text": "Explain the roles of mRNA, ribosomes and [[trna|tRNA]], and of codon–[[anticodon|anticodon]] pairing, as a polypeptide grows one [[amino-acid|amino acid]] at a time.",
+      "bullets": [
+        "D1.2.5",
+        "D1.2.6",
+        "D1.2.7",
+        "D1.2.10"
+      ]
+    },
+    {
+      "text": "Explain why the code is a triplet code, and use the terms [[degeneracy|degeneracy]] and universality.",
+      "bullets": [
+        "D1.2.8"
+      ]
+    },
+    {
+      "text": "Deduce the amino acid sequence coded by mRNA, or by a DNA template strand, from a table of codons.",
+      "bullets": [
+        "D1.2.9"
+      ]
+    },
+    {
+      "text": "Explain how the base substitution behind sickle cell anaemia changes the structure of haemoglobin.",
+      "bullets": [
+        "D1.2.11"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.5",
+    "1.9",
+    "2.3",
+    "3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "protein synthesis",
+    "transcription and translation",
+    "codon and anticodon",
+    "how to read the genetic code table",
+    "RNA polymerase",
+    "sickle cell anaemia mutation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-uracil",
+      "prompt": "Which base is found in [[rna|RNA]] but not in [[dna|DNA]]?",
+      "hint": "Think of the one base that differs between the two nucleic acids.",
+      "options": [
+        {
+          "text": "uracil",
+          "correct": true
+        },
+        {
+          "text": "thymine",
+          "correct": false
+        },
+        {
+          "text": "adenine",
+          "correct": false
+        },
+        {
+          "text": "guanine",
+          "correct": false
+        }
+      ],
+      "explain": "RNA has uracil (U) where DNA has thymine (T). The other three bases are in both. Revise it in {{lesson:1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "uracil"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-pairing",
+      "prompt": "In double-stranded DNA, which base pairs with cytosine?",
+      "hint": "Pairs always join one two-ring base with one one-ring base.",
+      "options": [
+        {
+          "text": "guanine",
+          "correct": true
+        },
+        {
+          "text": "thymine",
+          "correct": false
+        },
+        {
+          "text": "adenine",
+          "correct": false
+        },
+        {
+          "text": "cytosine",
+          "correct": false
+        }
+      ],
+      "explain": "[[complementary-base-pairing|Complementary base pairing]]: cytosine with guanine, adenine with thymine. Revise it in {{lesson:1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "guanine"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "transcription",
+      "heading": "Transcription: copying a gene into RNA",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A gene's base sequence codes for a polypeptide. In a eukaryotic cell the DNA stays in the nucleus, but polypeptides are made at ribosomes in the cytoplasm. So the cell first copies the gene into RNA."
+        },
+        {
+          "type": "definition",
+          "term": "transcription",
+          "statement": "The synthesis of RNA using one strand of DNA as a template, catalysed by RNA polymerase.",
+          "plain": "Copying a gene's base sequence into an RNA molecule."
+        },
+        {
+          "type": "text",
+          "text": "The [[enzyme|enzyme]] RNA polymerase carries out every step. 1. It binds to the DNA at the start of a gene. 2. It separates the two strands by breaking the [[hydrogen-bond|hydrogen bonds]] between their bases, exposing the template strand. 3. Free RNA [[nucleotide|nucleotides]] pair with the exposed bases by complementary base pairing, held by hydrogen bonds. 4. RNA polymerase links each new nucleotide to the growing RNA strand by a covalent bond, in a [[condensation-reaction|condensation reaction]]. 5. It moves along the gene; the RNA peels away, and the DNA strands re-pair and rewind."
+        },
+        {
+          "type": "text",
+          "text": "RNA has uracil instead of thymine, so adenine on the template pairs with uracil (U). Thymine pairs with adenine, and cytosine with guanine."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{ll} \\text{DNA template strand} & \\texttt{TACGGATTC} \\\\ \\text{RNA transcribed} & \\texttt{AUGCCUAAG} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "RNA made from a gene that codes for a polypeptide is messenger RNA (mRNA). It has the same base sequence as the other DNA strand, the one not transcribed, but with U in place of T."
+        },
+        {
+          "type": "text",
+          "text": "Transcription reads the template without changing it. No bases are removed or swapped, and the hydrogen bonds re-form once RNA polymerase has passed. So the same gene can be transcribed again and again."
+        },
+        {
+          "type": "text",
+          "text": "DNA is also stable: its bases are tucked inside the double helix, and its backbones are held by strong covalent bonds. This matters in body cells that no longer divide, such as most neurons. They can't get a fresh copy of their DNA, so its base sequences must be conserved for the life of the cell, often decades."
+        },
+        {
+          "type": "definition",
+          "term": "gene expression",
+          "statement": "The process by which a gene's information has an effect on a cell or organism, mainly by transcription and translation.",
+          "plain": "A gene being used to make its product."
+        },
+        {
+          "type": "text",
+          "text": "Nearly all your body cells carry the same genes, but each expresses only some of them, and which ones can change over time. Beta cells in the pancreas transcribe the insulin gene; skin cells have it but don't."
+        },
+        {
+          "type": "text",
+          "text": "Transcription is the first stage of gene expression, so it is a key point of control. A gene that is not transcribed makes no mRNA and so no polypeptide. Cells switch transcription of a gene on and off as their needs change."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-rna-polymerase",
+          "question": "Outline the roles of RNA polymerase in transcription. [4]",
+          "steps": [
+            "Follow the enzyme along the gene: bind, separate, pair, link.",
+            "Name the pairing rule for adenine, the one examiners look for."
+          ],
+          "answer": "RNA polymerase binds to DNA at the start of a gene. It separates the two DNA strands by breaking the hydrogen bonds between bases. Free RNA nucleotides pair with the exposed bases of the template strand by complementary base pairing, with uracil pairing with adenine on the template. RNA polymerase links the nucleotides with covalent bonds in condensation reactions to form a strand of mRNA.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "binds at start of gene; separates strands by breaking hydrogen bonds; nucleotides pair with template, U with A; links nucleotides by condensation",
+            "requires": [
+              "binds",
+              [
+                "separates the two DNA strands",
+                "breaking the hydrogen bonds"
+              ],
+              "template strand",
+              "complementary base pairing",
+              [
+                "uracil pairing with adenine",
+                "U with A"
+              ],
+              [
+                "condensation",
+                "covalent bonds"
+              ]
+            ],
+            "forbids": [
+              "DNA polymerase",
+              "thymine pairing with adenine on the template",
+              "ribosome",
+              "peptide bond"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stable-template",
+          "prompt": "A neuron transcribes the same gene thousands of times over many years. Why does the gene's base sequence stay the same?",
+          "hint": "What does RNA polymerase do to the template's bases?",
+          "options": [
+            {
+              "text": "transcription reads the template without changing its bases",
+              "correct": true
+            },
+            {
+              "text": "each mRNA is copied back into the DNA",
+              "correct": false
+            },
+            {
+              "text": "the cell replaces the gene each time it divides",
+              "correct": false
+            },
+            {
+              "text": "RNA polymerase removes the bases it reads",
+              "correct": false
+            }
+          ],
+          "explain": "The template's bases are only read by base pairing, then the strands re-pair. Neurons don't divide, so the gene must last the life of the cell.",
+          "verify": {
+            "kind": "choice",
+            "truth": "transcription reads the template without changing its bases"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-transcribe-sequence",
+          "prompt": "A DNA template strand has the base sequence GCATTA. Which RNA sequence is transcribed from it?",
+          "hint": "Pair each template base in turn, and remember which base RNA uses instead of thymine.",
+          "options": [
+            {
+              "text": "CGUAAU",
+              "correct": true
+            },
+            {
+              "text": "CGTAAT",
+              "correct": false
+            },
+            {
+              "text": "GCAUUA",
+              "correct": false
+            },
+            {
+              "text": "GCATTA",
+              "correct": false
+            }
+          ],
+          "explain": "G pairs with C, C with G, A with U, and T with A, giving CGUAAU. RNA never contains T.",
+          "verify": {
+            "kind": "choice",
+            "truth": "CGUAAU"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-amylase-expression",
+          "prompt": "Salivary gland cells make the enzyme amylase; muscle cells, with the same genes, don't. Why?",
+          "hint": "Both cells have the gene. What differs?",
+          "options": [
+            {
+              "text": "the gene is transcribed only in salivary gland cells",
+              "correct": true
+            },
+            {
+              "text": "muscle cells have lost the gene",
+              "correct": false
+            },
+            {
+              "text": "the gene has mutated in muscle cells",
+              "correct": false
+            },
+            {
+              "text": "muscle cells have no ribosomes",
+              "correct": false
+            }
+          ],
+          "explain": "Both cells carry the gene. Only salivary gland cells transcribe it, so only they make amylase.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the gene is transcribed only in salivary gland cells"
+          }
+        }
+      ]
+    },
+    {
+      "id": "translation",
+      "heading": "Translation at the ribosome",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "translation",
+          "statement": "The synthesis of a polypeptide at a ribosome, with the order of amino acids set by the base sequence of mRNA.",
+          "plain": "Turning mRNA's base sequence into a chain of amino acids."
+        },
+        {
+          "type": "text",
+          "text": "In a eukaryotic cell the mRNA leaves the nucleus through a nuclear pore. In the cytoplasm it attaches to the ribosome's small subunit. Three kinds of molecule then work together."
+        },
+        {
+          "type": "text",
+          "text": "The mRNA carries the gene's message as codons. A codon is a sequence of three bases on the mRNA that codes for one amino acid, or tells the ribosome to stop."
+        },
+        {
+          "type": "text",
+          "text": "Each transfer RNA (tRNA) molecule carries one specific [[amino-acid|amino acid]]. At one end it has three unpaired bases, its anticodon. The anticodon pairs with a complementary codon on the mRNA, held by hydrogen bonds. A tRNA with the anticodon UAC can pair only with the codon AUG."
+        },
+        {
+          "type": "text",
+          "text": "The ribosome holds the mRNA and the tRNAs in place. Its large subunit has room for two tRNAs at a time, side by side on neighbouring codons, and it catalyses the bond that joins their amino acids."
+        },
+        {
+          "type": "figure",
+          "id": "4-3-translation",
+          "alt": "A ribosome translating mRNA. The mRNA lies across the small subunit, with the codons GCA, UUC, CAG, UGG, AAA and CUG. Two tRNAs sit side by side in the large subunit. The left tRNA has the anticodon GUC paired with the codon CAG and holds the growing polypeptide, alanine, phenylalanine, glutamine. The right tRNA has the anticodon ACC paired with the codon UGG and carries tryptophan. A peptide bond forms between glutamine and tryptophan. A used tRNA, with anticodon AAG and no amino acid, leaves on the left. An arrow shows the ribosome moving to the right along the mRNA, one codon at a time.",
+          "caption": "Elongation: two tRNAs in the large subunit, each paired with a codon."
+        },
+        {
+          "type": "text",
+          "text": "The polypeptide grows by repeating four steps. 1. A tRNA with the anticodon complementary to the next codon binds, bringing its amino acid. 2. A [[peptide-bond|peptide bond]], made by condensation, joins the growing chain to this new amino acid. 3. The ribosome moves one codon, three bases, along the mRNA. 4. The empty tRNA leaves, free to collect another of its amino acid."
+        },
+        {
+          "type": "text",
+          "text": "Each turn of the cycle adds one amino acid, so the order of codons on the mRNA sets the order of amino acids in the polypeptide. When the ribosome reaches a stop codon, the finished polypeptide is released."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you also learn how transcription and translation start, and the direction in which RNA polymerase and ribosomes move.",
+          "lesson": "4.4"
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-translation",
+          "question": "Explain how the base sequence of an mRNA molecule determines the amino acid sequence of a polypeptide. [4]",
+          "steps": [
+            "Start where the mRNA attaches, then pair codons with anticodons.",
+            "Finish with the peptide bond and the ribosome's movement, which set the order."
+          ],
+          "answer": "The mRNA attaches to the small subunit of a ribosome. Each codon of three bases on the mRNA pairs with the anticodon of a tRNA by complementary base pairing. Each tRNA carries the specific amino acid for its anticodon, so each codon brings in one particular amino acid. The ribosome joins each amino acid to the growing polypeptide with a peptide bond and moves along the mRNA one codon at a time, so the order of codons sets the order of amino acids.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "mRNA on small subunit; codon pairs with anticodon; tRNA carries specific amino acid; peptide bonds, ribosome moves codon by codon so codon order sets amino acid order",
+            "requires": [
+              "small subunit",
+              "codon",
+              "anticodon",
+              "complementary base pairing",
+              "specific amino acid",
+              "peptide bond",
+              [
+                "one codon at a time",
+                "moves along the mRNA"
+              ],
+              "order of codons"
+            ],
+            "forbids": [
+              "RNA polymerase",
+              "anticodon on the mRNA",
+              "codon on the tRNA",
+              "hydrogen bonds between amino acids"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-small-subunit",
+          "prompt": "During translation, which molecule is held by the small ribosomal subunit?",
+          "hint": "Which molecule is read codon by codon?",
+          "options": [
+            {
+              "text": "mRNA",
+              "correct": true
+            },
+            {
+              "text": "DNA",
+              "correct": false
+            },
+            {
+              "text": "RNA polymerase",
+              "correct": false
+            },
+            {
+              "text": "a free amino acid",
+              "correct": false
+            }
+          ],
+          "explain": "mRNA binds to the small subunit, which holds it while its codons are read. Amino acids arrive carried by tRNAs; DNA and RNA polymerase take part in transcription, not translation.",
+          "verify": {
+            "kind": "choice",
+            "truth": "mRNA"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-anticodon",
+          "prompt": "An mRNA codon is CGA. What is the anticodon of the tRNA that pairs with it?",
+          "hint": "Pair each base in turn, and remember tRNA is RNA.",
+          "options": [
+            {
+              "text": "GCU",
+              "correct": true
+            },
+            {
+              "text": "GCT",
+              "correct": false
+            },
+            {
+              "text": "CGA",
+              "correct": false
+            },
+            {
+              "text": "CGU",
+              "correct": false
+            }
+          ],
+          "explain": "C pairs with G, G with C and A with U: GCU. T would be wrong, because tRNA has uracil, not thymine.",
+          "verify": {
+            "kind": "choice",
+            "truth": "GCU"
+          }
+        }
+      ]
+    },
+    {
+      "id": "genetic-code",
+      "heading": "Reading the genetic code",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The [[genetic-code|genetic code]] is the set of rules saying which codon codes for which amino acid. Living things use 20 amino acids in their proteins, but RNA has only four bases. So how long must a codon be?"
+        },
+        {
+          "type": "text",
+          "text": "One base per amino acid gives only $4^1 = 4$ codes. Two bases give $4^2 = 16$, still fewer than 20. Three bases give $4^3 = 64$ codons, enough for every amino acid. So the code is a triplet code: three is the smallest number of bases that works."
+        },
+        {
+          "type": "figure",
+          "id": "4-3-genetic-code",
+          "alt": "The genetic code as a table of the 64 mRNA codons. The first base of the codon picks a block of rows, the second base picks a column, and the third base picks a row within the block. Each cell gives the amino acid the codon codes for, as a three-letter abbreviation. AUG codes for methionine and is the start codon; UAA, UAG and UGA are stop codons.",
+          "caption": "The genetic code: first base on the left, second along the top, third on the right."
+        },
+        {
+          "type": "text",
+          "text": "To read a codon, find its first base on the left, its second base along the top, then its third base on the right. AUG codes for methionine and also starts translation. UAA, UAG and UGA are stop codons: they code for no amino acid."
+        },
+        {
+          "type": "definition",
+          "term": "degeneracy",
+          "statement": "More than one codon can code for the same amino acid.",
+          "plain": "Several codons can mean one amino acid."
+        },
+        {
+          "type": "text",
+          "text": "The code is degenerate because 61 codons code for only 20 amino acids. Most amino acids have more than one codon, and leucine has six. Often the codons differ only in their third base."
+        },
+        {
+          "type": "text",
+          "text": "The code is also nearly universal: in almost all organisms, and in viruses, each codon means the same amino acid; there are a few small variants, such as in mitochondria. So bacteria given the coding sequence of a human gene, such as the one for insulin, can make the human polypeptide. Universality is evidence of a common ancestor ({{lesson:1.3}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-deduce-from-template",
+          "question": "The template strand of part of a gene has the base sequence TAC AAG CCT GTA ACC ATC. Use the genetic code to deduce the amino acid sequence it codes for. [2]",
+          "steps": [
+            "Write the mRNA by complementary base pairing, with U opposite A.",
+            "Look up each codon in turn; UAG is a stop codon."
+          ],
+          "answer": "The mRNA is AUG UUC GGA CAU UGG UAG. The amino acid sequence is Met-Phe-Gly-His-Trp, and UAG is a stop codon, so translation ends there.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "mRNA AUG UUC GGA CAU UGG UAG; Met-Phe-Gly-His-Trp; then stop",
+            "requires": [
+              "AUG UUC GGA CAU UGG UAG",
+              "Met-Phe-Gly-His-Trp",
+              "stop"
+            ],
+            "forbids": [
+              "Tyr",
+              "Lys-Pro",
+              "AUG UUC GGA CAT"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-alanine-codons",
+          "prompt": "The codons GCU, GCC, GCA and GCG all code for alanine. Which feature of the genetic code does this show?",
+          "hint": "Count the codons and the amino acids.",
+          "options": [
+            {
+              "text": "degeneracy",
+              "correct": true
+            },
+            {
+              "text": "universality",
+              "correct": false
+            },
+            {
+              "text": "a triplet code",
+              "correct": false
+            },
+            {
+              "text": "complementary base pairing",
+              "correct": false
+            }
+          ],
+          "explain": "Four codons code for one amino acid: the code is degenerate. Universality means the same codon has the same meaning in almost all organisms.",
+          "verify": {
+            "kind": "choice",
+            "truth": "degeneracy"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-read-code",
+          "prompt": "Use the genetic code table. Which amino acid sequence does the mRNA CAG AUU UGC GAA code for?",
+          "hint": "Find the first base on the left, the second along the top, the third on the right.",
+          "options": [
+            {
+              "text": "Gln-Ile-Cys-Glu",
+              "correct": true
+            },
+            {
+              "text": "His-Ile-Cys-Glu",
+              "correct": false
+            },
+            {
+              "text": "Gln-Ile-Cys-Asp",
+              "correct": false
+            },
+            {
+              "text": "Gln-Ile-Trp-Glu",
+              "correct": false
+            }
+          ],
+          "explain": "CAG is Gln, AUU is Ile, UGC is Cys and GAA is Glu. The wrong options misread one third base.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Gln-Ile-Cys-Glu"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-doublet-six-bases",
+          "prompt": "Imagine life with six different bases in its nucleic acids. How many different codons could a doublet code, with two bases per codon, make?",
+          "hint": "Six choices for the first base, six for the second.",
+          "answer": {
+            "value": 36,
+            "tolerance": 0
+          },
+          "explain": "Each of the two positions has 6 choices: $6^2 = 36$ codons, compared with only $4^2 = 16$ for our four bases.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "6**2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-count-bases",
+          "prompt": "A polypeptide is 145 amino acids long. How many bases of its mRNA code for these amino acids? Don't count the stop codon.",
+          "hint": "Each amino acid needs one codon.",
+          "answer": {
+            "value": 435,
+            "tolerance": 0
+          },
+          "explain": "Each amino acid has one codon of three bases: $145 \\times 3 = 435$ bases.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3*145",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "mutations",
+      "heading": "Mutations that change protein structure",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "mutation",
+          "statement": "A random change to the base sequence of DNA. A gene mutation changes the base sequence of one gene.",
+          "plain": "A change in the DNA's sequence."
+        },
+        {
+          "type": "text",
+          "text": "A point mutation changes a single base. In a base substitution, one base is replaced by another. If the base is in the part of the gene that codes for amino acids, every mRNA transcribed from it carries one changed codon, which may code for a different amino acid."
+        },
+        {
+          "type": "text",
+          "text": "Because the code is degenerate, some substitutions change nothing: GCU and GCC both code for alanine. Others put a different amino acid into the polypeptide. If its R group has different properties, the protein may fold into a different shape and work differently."
+        },
+        {
+          "type": "text",
+          "text": "Sickle cell anaemia is the classic example. Haemoglobin, the protein that carries oxygen in red blood cells, contains polypeptides called beta-globin. In the sickle cell [[allele|allele]], one base of the beta-globin gene is substituted: the DNA triplet GAG becomes GTG, on the strand that is not the template."
+        },
+        {
+          "type": "text",
+          "text": "So the mRNA codon GAG becomes GUG, and the sixth amino acid of beta-globin is valine instead of glutamic acid. Glutamic acid has a charged, hydrophilic R group; valine's R group is non-polar and hydrophobic."
+        },
+        {
+          "type": "text",
+          "text": "When the oxygen concentration is low, haemoglobin molecules with valine stick together into long fibres. These distort red blood cells into a rigid sickle shape. Sickle cells carry less oxygen and can block capillaries."
+        },
+        {
+          "type": "text",
+          "text": "Insertions, deletions, and the causes and consequences of mutation are in {{lesson:4.5}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-sickle",
+          "question": "Explain how a single base substitution changes the structure and function of haemoglobin in sickle cell anaemia. [5]",
+          "steps": [
+            "Trace the change from DNA to mRNA to amino acid.",
+            "Then link the new amino acid to the shape of the protein and the cell."
+          ],
+          "answer": "In the beta-globin gene, one base is substituted, so the DNA triplet GAG becomes GTG. The mRNA codon transcribed from it changes from GAG to GUG. During translation, GUG codes for valine, so valine replaces glutamic acid as the sixth amino acid of the polypeptide. Valine is non-polar, unlike charged glutamic acid, so at low oxygen concentration the haemoglobin molecules stick together into long fibres. The fibres distort red blood cells into a sickle shape, so they carry less oxygen and can block capillaries.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "GAG to GTG in DNA; codon GAG to GUG; valine replaces glutamic acid; non-polar, haemoglobin forms fibres at low oxygen; sickle cells carry less oxygen, block capillaries",
+            "requires": [
+              [
+                "GAG becomes GTG",
+                "GAG to GTG"
+              ],
+              [
+                "GAG to GUG",
+                "GUG"
+              ],
+              [
+                "valine replaces glutamic acid",
+                "valine instead of glutamic acid"
+              ],
+              [
+                "non-polar",
+                "hydrophobic"
+              ],
+              "fibres",
+              "sickle shape",
+              [
+                "carry less oxygen",
+                "block capillaries"
+              ]
+            ],
+            "forbids": [
+              "glutamic acid replaces valine",
+              "insertion",
+              "deletion",
+              "frameshift"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-silent-substitution",
+          "prompt": "A base substitution changes an mRNA codon from CUU to CUC. What happens to the polypeptide?",
+          "hint": "Look both codons up in the table.",
+          "options": [
+            {
+              "text": "no change",
+              "correct": true
+            },
+            {
+              "text": "a different amino acid at that position",
+              "correct": false
+            },
+            {
+              "text": "it ends at this codon",
+              "correct": false
+            },
+            {
+              "text": "every later amino acid changes",
+              "correct": false
+            }
+          ],
+          "explain": "CUU and CUC both code for leucine, so the polypeptide is unchanged: degeneracy at work.",
+          "verify": {
+            "kind": "choice",
+            "truth": "no change"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sickle-change",
+          "prompt": "Which change in the beta-globin polypeptide causes sickle cell anaemia?",
+          "hint": "The mutation is a substitution, not a loss of a base.",
+          "options": [
+            {
+              "text": "valine replaces glutamic acid",
+              "correct": true
+            },
+            {
+              "text": "glutamic acid replaces valine",
+              "correct": false
+            },
+            {
+              "text": "one amino acid is removed",
+              "correct": false
+            },
+            {
+              "text": "the polypeptide ends early at a stop codon",
+              "correct": false
+            }
+          ],
+          "explain": "The codon GAG (glutamic acid) becomes GUG (valine). One amino acid changes; the length of the polypeptide does not.",
+          "verify": {
+            "kind": "choice",
+            "truth": "valine replaces glutamic acid"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Transcription: RNA polymerase separates the DNA strands, pairs free RNA nucleotides with the template strand (A with U, T with A, C with G, G with C) and links them by condensation."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Transcription reads the DNA template without changing it, so a gene can be transcribed again and again; cells that no longer divide must conserve their DNA base sequences for life."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Not all genes are expressed at once. Transcription, the first stage of gene expression, is where a gene is often switched on or off."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Translation: mRNA attaches to the small subunit; tRNA anticodons pair with mRNA codons; two tRNAs fit in the large subunit; peptide bonds join the amino acids as the ribosome moves one codon at a time."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The code is a triplet code ($4^3 = 64$ codons for 20 amino acids), degenerate (several codons per amino acid) and universal (almost all organisms read it the same way)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Sickle cell anaemia: a base substitution turns codon GAG into GUG, so valine replaces glutamic acid in beta-globin and haemoglobin forms fibres at low oxygen."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing T in an RNA sequence. RNA has uracil, so adenine on the DNA template pairs with U.",
+    "Putting codons on tRNA or anticodons on mRNA. Codons are on mRNA; anticodons are on tRNA.",
+    "Giving RNA polymerase a role in translation. It makes RNA in transcription; ribosomes make polypeptides.",
+    "Saying degeneracy means one codon codes for several amino acids. It is the other way round: several codons, one amino acid.",
+    "Assuming every base substitution changes the protein. Because of degeneracy, some leave the amino acid unchanged."
+  ],
+  "examTips": [
+    "To \"deduce\" amino acids from a DNA template, write the mRNA first, split it into codons from the first base, and stop at a stop codon.",
+    "To \"outline\" or \"describe\" transcription, make RNA polymerase the subject of each step: it binds, separates the strands, and links nucleotides paired with the template.",
+    "Label diagrams with \"mRNA\" or \"tRNA\", never just \"RNA\": plain RNA scores no mark.",
+    "In Paper 1A, check each option for swapped terms: codon and anticodon, transcription and translation, T and U."
+  ],
+  "readingMinutes": 23
+}

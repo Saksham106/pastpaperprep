@@ -1,0 +1,609 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "4.1",
+  "slug": "dna-replication-pcr-and-gel-electrophoresis",
+  "title": "DNA replication, PCR and gel electrophoresis",
+  "level": "SL",
+  "topic": 4,
+  "summary": "Before a cell divides, it copies its [[dna|DNA]] so that each new cell gets the same base sequence. [[semi-conservative-replication|Semi-conservative replication]] and [[complementary-base-pairing|complementary base pairing]] make the copies accurate. In the lab, the [[polymerase-chain-reaction|polymerase chain reaction]] makes millions of copies of a chosen section of DNA, and [[gel-electrophoresis|gel electrophoresis]] sorts the copies by size: together they produce DNA profiles.",
+  "goals": [
+    {
+      "text": "Explain why organisms copy their DNA exactly, for reproduction, growth and tissue replacement.",
+      "bullets": [
+        "D1.1.1"
+      ]
+    },
+    {
+      "text": "Explain how semi-conservative replication and [[complementary-base-pairing|complementary base pairing]] give two identical DNA molecules.",
+      "bullets": [
+        "D1.1.2"
+      ]
+    },
+    {
+      "text": "Outline the roles of [[helicase|helicase]] and [[dna-polymerase|DNA polymerase]] in replication.",
+      "bullets": [
+        "D1.1.3"
+      ]
+    },
+    {
+      "text": "Describe how PCR uses primers, temperature changes and Taq polymerase to amplify DNA, and how gel electrophoresis separates fragments by size.",
+      "bullets": [
+        "D1.1.4"
+      ]
+    },
+    {
+      "text": "Use DNA profiles in paternity and forensic cases, and explain why more markers make a profile more reliable.",
+      "bullets": [
+        "D1.1.5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.2",
+    "3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "DNA replication",
+    "semi-conservative replication",
+    "PCR polymerase chain reaction",
+    "gel electrophoresis",
+    "DNA profiling paternity forensic",
+    "helicase and DNA polymerase"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-base-pairs",
+      "prompt": "One strand of a DNA molecule has the bases G A C T. What are the bases opposite them on the other strand, in the same order?",
+      "hint": "Adenine pairs with thymine, and cytosine with guanine.",
+      "options": [
+        {
+          "text": "C T G A",
+          "correct": true
+        },
+        {
+          "text": "G A C T",
+          "correct": false
+        },
+        {
+          "text": "C U G A",
+          "correct": false
+        },
+        {
+          "text": "T C A G",
+          "correct": false
+        }
+      ],
+      "explain": "G pairs with C, A with T, C with G and T with A, so the partner bases are C T G A. U is found only in RNA. Revise it in {{lesson:1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "C T G A"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-denatured",
+      "prompt": "What happens to most human [[enzyme|enzymes]] when they are heated to 90 °C?",
+      "hint": "Think about the shape of the active site.",
+      "options": [
+        {
+          "text": "they are denatured and stop working",
+          "correct": true
+        },
+        {
+          "text": "they work faster than at any lower temperature",
+          "correct": false
+        },
+        {
+          "text": "they are unchanged, because enzymes are not used up",
+          "correct": false
+        },
+        {
+          "text": "they break down into nucleotides",
+          "correct": false
+        }
+      ],
+      "explain": "High temperature changes the shape of the active site, so the substrate no longer fits: the enzyme is denatured. Enzymes are proteins, made of amino acids, not [[nucleotide|nucleotides]]. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "they are denatured and stop working"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "replication",
+      "heading": "How DNA is copied",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A new cell needs a full copy of its parent cell's DNA. So before a cell divides, it replicates its DNA: it makes exact copies with identical base sequences."
+        },
+        {
+          "type": "text",
+          "text": "Replication is needed for reproduction, because offspring inherit DNA. In multicellular organisms it is also needed for growth and for replacing worn-out tissue, such as skin and the lining of the gut."
+        },
+        {
+          "type": "text",
+          "text": "Two enzymes do the main work. [[helicase|Helicase]] unwinds the double helix and separates the two strands. It does this by breaking the [[hydrogen-bond|hydrogen bonds]] between complementary bases."
+        },
+        {
+          "type": "text",
+          "text": "Each separated strand is now a template. [[dna-polymerase|DNA polymerase]] moves along it and adds free [[nucleotide|nucleotides]] one at a time, each with the base that pairs with the template base. It links them by covalent bonds between sugar and phosphate into a new strand."
+        },
+        {
+          "type": "text",
+          "text": "[[complementary-base-pairing|Complementary base pairing]] fixes the order: adenine (A) pairs only with thymine (T), and cytosine (C) only with guanine (G). So the template's sequence decides the new strand's sequence, and copying is very accurate."
+        },
+        {
+          "type": "definition",
+          "term": "semi-conservative replication",
+          "statement": "DNA replication in which each new DNA molecule consists of one strand from the original molecule and one newly made strand.",
+          "plain": "Each copy keeps half the old molecule: one old strand, one new."
+        },
+        {
+          "type": "figure",
+          "id": "4-1-semi-conservative",
+          "alt": "An original DNA molecule with six base pairs, A T G C C A paired with T A C G G T, is replicated into two new molecules. Each new molecule has one solid original strand and one dashed new strand, and both have the same six base pairs as the original.",
+          "caption": "Each new molecule keeps one original strand. The new strand is built by base pairing, so both copies match the original."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-identical-copies",
+          "question": "Explain how DNA replication produces two DNA molecules with the same base sequence as the original molecule. [4]",
+          "steps": [
+            "Start with how the strands come apart.",
+            "Say what each original strand is used for, and which enzyme builds the new strand.",
+            "Give the base-pairing rules, then link them to the identical sequence."
+          ],
+          "answer": "Helicase unwinds the DNA and separates the two strands by breaking hydrogen bonds between the bases. Each original strand acts as a template for a new strand. DNA polymerase adds free nucleotides whose bases are complementary to the template, A with T and C with G. Replication is semi-conservative, so each new molecule has one original strand and one new strand. Because base pairing decides the sequence of each new strand, both molecules have the same base sequence as the original.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "helicase separates strands by breaking hydrogen bonds; each strand a template; DNA polymerase adds complementary nucleotides A-T, C-G; semi-conservative; same sequence",
+            "requires": [
+              "helicase",
+              "hydrogen bonds",
+              "template",
+              "DNA polymerase",
+              [
+                "complementary",
+                "base pairing"
+              ],
+              [
+                "A with T",
+                "adenine with thymine"
+              ],
+              "semi-conservative"
+            ],
+            "forbids": [
+              "helicase joins",
+              "DNA polymerase breaks",
+              "A with U",
+              "A with C",
+              "both new strands"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-helicase-role",
+          "prompt": "What does helicase do during DNA replication?",
+          "hint": "It acts before any new strand can be built.",
+          "options": [
+            {
+              "text": "breaks hydrogen bonds between complementary bases",
+              "correct": true
+            },
+            {
+              "text": "links free nucleotides into a new strand",
+              "correct": false
+            },
+            {
+              "text": "breaks the bonds between sugar and phosphate in each strand",
+              "correct": false
+            },
+            {
+              "text": "checks that each new strand matches its template",
+              "correct": false
+            }
+          ],
+          "explain": "Helicase separates the strands by breaking the hydrogen bonds between bases. The sugar–phosphate backbone stays whole. DNA polymerase builds the new strands.",
+          "verify": {
+            "kind": "choice",
+            "truth": "breaks hydrogen bonds between complementary bases"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-two-rounds",
+          "prompt": "A DNA molecule is replicated, and then both new molecules are replicated again. How many of the four molecules contain a strand from the very first molecule?",
+          "hint": "The first molecule had only two strands. Each one stays whole and ends up in one molecule.",
+          "options": [
+            {
+              "text": "two",
+              "correct": true
+            },
+            {
+              "text": "four",
+              "correct": false
+            },
+            {
+              "text": "one",
+              "correct": false
+            },
+            {
+              "text": "none",
+              "correct": false
+            }
+          ],
+          "explain": "Each original strand stays whole, so the two first strands end up in two different molecules. The other two molecules are made of new strands only.",
+          "verify": {
+            "kind": "choice",
+            "truth": "two"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you learn which direction DNA polymerase builds a strand, why the two template strands are copied differently, the other enzymes involved and how errors are corrected.",
+          "lesson": "4.2"
+        }
+      ]
+    },
+    {
+      "id": "pcr",
+      "heading": "PCR: copying DNA in a tube",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A crime scene or a medical swab may hold only a few cells' worth of DNA: too little to analyse. The [[polymerase-chain-reaction|polymerase chain reaction]] (PCR) amplifies it, making millions of copies of one chosen section."
+        },
+        {
+          "type": "text",
+          "text": "The tube holds the DNA sample, free nucleotides, primers and Taq polymerase. A machine called a thermal cycler changes the temperature in a repeating cycle."
+        },
+        {
+          "type": "text",
+          "text": "Primers are short, single strands of DNA made to be complementary to the two ends of the section you want. They bind there and mark where copying starts, so only that section is copied."
+        },
+        {
+          "type": "text",
+          "text": "Taq polymerase is a DNA polymerase from Thermus aquaticus, a bacterium that lives in hot springs. It is heat-stable: it is not denatured at the high temperature used to separate the strands, so it lasts through every cycle."
+        },
+        {
+          "type": "text",
+          "text": "1. Heat to about 95 °C. The hydrogen bonds between bases break, and the two strands separate."
+        },
+        {
+          "type": "text",
+          "text": "2. Cool to about 55 °C. Primers bind to the single strands by complementary base pairing."
+        },
+        {
+          "type": "text",
+          "text": "3. Warm to about 72 °C, the optimum temperature of Taq polymerase. It adds nucleotides to each primer, building a strand complementary to the template."
+        },
+        {
+          "type": "text",
+          "text": "One cycle takes a few minutes and, ideally, doubles the number of copies. About 30 cycles turn one molecule into over a billion copies."
+        },
+        {
+          "type": "example",
+          "id": "ex-pcr-copies",
+          "question": "A sample contains 5 copies of a DNA section. Assuming every cycle doubles the number of copies, calculate the number of copies after 10 cycles of PCR.",
+          "steps": [
+            "Each cycle multiplies the number by 2, so 10 cycles multiply it by $2^{10} = 1024$.",
+            "$5 \\times 1024 = 5120$."
+          ],
+          "answer": "$\\text{copies} = 5120$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "5*2**10"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-pcr",
+          "question": "Describe how the polymerase chain reaction amplifies a section of DNA. [4]",
+          "steps": [
+            "Give the three temperatures in order, with what happens at each.",
+            "Name the enzyme and say why it survives the heating.",
+            "Finish with the repeated cycles."
+          ],
+          "answer": "The DNA is heated to about 95 °C, which breaks the hydrogen bonds and separates the strands. It is cooled to about 55 °C so that primers bind to complementary sequences at each end of the target section. At about 72 °C, Taq polymerase adds free nucleotides to the primers, making new complementary strands. Taq polymerase is heat-stable, so it is not denatured at 95 °C. The cycle is repeated many times, and each cycle doubles the amount of DNA.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "heat to separate strands; cool so primers bind; Taq polymerase extends at about 72 °C; heat-stable; cycles repeated, DNA doubles",
+            "requires": [
+              [
+                "separates the strands",
+                "breaks the hydrogen bonds"
+              ],
+              "primers bind",
+              "Taq polymerase",
+              [
+                "heat-stable",
+                "not denatured"
+              ],
+              [
+                "repeated",
+                "cycle"
+              ],
+              "doubles"
+            ],
+            "forbids": [
+              "breaks covalent bonds",
+              "primers separate",
+              "Taq polymerase is denatured",
+              "killed"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pcr-cooling",
+          "prompt": "In a PCR cycle, the mixture is cooled from about 95 °C to about 55 °C. What happens at 55 °C?",
+          "hint": "The strands have just been separated. What must happen before Taq polymerase can start?",
+          "options": [
+            {
+              "text": "primers bind to the single strands",
+              "correct": true
+            },
+            {
+              "text": "the two strands separate",
+              "correct": false
+            },
+            {
+              "text": "Taq polymerase builds new strands at its optimum temperature",
+              "correct": false
+            },
+            {
+              "text": "Taq polymerase is denatured",
+              "correct": false
+            }
+          ],
+          "explain": "Cooling lets primers bind to complementary bases on the single strands. The strands separate at 95 °C, and Taq polymerase works best at about 72 °C.",
+          "verify": {
+            "kind": "choice",
+            "truth": "primers bind to the single strands"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-why-primers",
+          "prompt": "A scientist wants to copy only one gene from a sample of human DNA. Which part of the PCR mixture decides which section is copied?",
+          "hint": "Which ingredient is made to match a particular base sequence?",
+          "options": [
+            {
+              "text": "the primers",
+              "correct": true
+            },
+            {
+              "text": "Taq polymerase",
+              "correct": false
+            },
+            {
+              "text": "the free nucleotides",
+              "correct": false
+            },
+            {
+              "text": "the highest temperature",
+              "correct": false
+            }
+          ],
+          "explain": "Primers are complementary to the two ends of the target section, so copying starts only there. Taq polymerase and the nucleotides copy whatever the primers mark.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the primers"
+          }
+        }
+      ]
+    },
+    {
+      "id": "profiling",
+      "heading": "Gel electrophoresis and DNA profiles",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[[gel-electrophoresis|Gel electrophoresis]] separates DNA fragments by length. The samples are placed in wells at one end of a gel, and an electric current is passed through it."
+        },
+        {
+          "type": "text",
+          "text": "DNA is negatively charged, because of its phosphate groups. So the fragments move towards the positive electrode."
+        },
+        {
+          "type": "text",
+          "text": "The gel is a mesh of fibres. Short fragments slip through it more easily, so in the same time they move further than long ones. Fragments of the same length end up together as a band."
+        },
+        {
+          "type": "text",
+          "text": "The bands are stained to make them visible. A lane of fragments of known lengths, run alongside, lets you estimate the length of each band."
+        },
+        {
+          "type": "mistake",
+          "text": "Saying small fragments move further because they carry more charge. Charge grows with length, so every fragment has about the same charge per unit length. Size decides: short fragments pass through the gel more easily."
+        },
+        {
+          "type": "text",
+          "text": "DNA profiling uses both tools. Some regions of DNA contain a short base sequence repeated many times in a row. The number of repeats varies between people, so these regions work as markers."
+        },
+        {
+          "type": "text",
+          "text": "PCR copies each marker, and the copies are separated on a gel. More repeats make a longer fragment, so each person's bands form a pattern. You have two copies of each marker, one from each parent, so a marker gives one or two bands."
+        },
+        {
+          "type": "text",
+          "text": "In a paternity test, every band in a child must come from the mother or the father. In a forensic case, DNA from blood, hair roots or skin cells at a crime scene is compared with DNA from suspects."
+        },
+        {
+          "type": "text",
+          "text": "PCR and gel electrophoresis are used far beyond profiling, for example to test for viruses in a swab, to screen for alleles that cause genetic diseases, and to identify species in food or in wildlife trade."
+        },
+        {
+          "type": "figure",
+          "id": "4-1-gel-profile",
+          "alt": "A gel with four lanes: mother, chick, male P and male Q. The wells are at the negative electrode at the top, and DNA moves down towards the positive electrode. Each lane has four bands. The chick's first and third bands, counting from the wells, match two of the mother's bands. The chick's second and fourth bands match two of male P's bands. Male Q matches the chick's second band only.",
+          "caption": "DNA profiles of a kākāpō chick, its mother and two possible fathers, for two markers: up to two bands per marker."
+        },
+        {
+          "type": "example",
+          "id": "ex-deduce-father",
+          "question": "Conservation workers profiled a kākāpō (Strigops habroptilus) chick, its mother and two males, shown in the figure. Deduce which male is more likely to be the chick's father, giving a reason. [2]",
+          "steps": [
+            "Match the chick's bands with the mother's: the first and third bands from the wells.",
+            "The other two bands must come from the father. Find the lane that has both."
+          ],
+          "answer": "Male P is more likely to be the father. Both of the chick's bands that do not match the mother also appear in male P's profile, but male Q has only one of them.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "male P; both of the chick's non-maternal bands appear in P's profile, Q has only one",
+            "requires": [
+              "male P",
+              [
+                "do not match the mother",
+                "not from the mother"
+              ],
+              [
+                "only one",
+                "Q does not"
+              ]
+            ],
+            "forbids": [
+              "male Q is more likely",
+              "genes",
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "A single marker can match an unrelated person by chance: in the figure, both males share the chick's second band. Each extra marker makes a chance match on every marker less likely, so testing more markers makes a profile more reliable."
+        },
+        {
+          "type": "example",
+          "id": "ex-chance-match",
+          "question": "A forensic lab tests three markers. For a random unrelated person, the chance of matching a crime-scene sample is 1 in 8 for the first marker, 1 in 5 for the second and 1 in 12 for the third. Assuming the markers are inherited independently, calculate the probability that a random person matches all three.",
+          "steps": [
+            "For independent markers, multiply the probabilities.",
+            "$\\frac{1}{8} \\times \\frac{1}{5} \\times \\frac{1}{12} = \\frac{1}{480}$.",
+            "One marker alone gives a chance match for 1 person in 5 to 1 in 12. Three markers together cut it to 1 in 480; real profiles use many more."
+          ],
+          "answer": "$\\mathrm{P}(\\text{match on all three}) = \\frac{1}{480}$",
+          "video": null,
+          "verify": {
+            "kind": "fraction",
+            "truth": "Rational(1, 8)*Rational(1, 5)*Rational(1, 12)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-band-size",
+          "prompt": "On a gel, which band contains the longest DNA fragments?",
+          "hint": "Which fragments find it hardest to move through the gel?",
+          "options": [
+            {
+              "text": "the band nearest the wells",
+              "correct": true
+            },
+            {
+              "text": "the band nearest the positive electrode",
+              "correct": false
+            },
+            {
+              "text": "the darkest band",
+              "correct": false
+            },
+            {
+              "text": "the band in the middle of the lane",
+              "correct": false
+            }
+          ],
+          "explain": "Long fragments move most slowly through the gel, so they stay nearest the wells. A band's darkness depends on how much DNA it holds, not on fragment length.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the band nearest the wells"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fourth-marker",
+          "prompt": "The lab adds a fourth marker that a random person matches 1 time in 10. A random person matched all three markers 1 time in 480. With all four markers, 1 in how many random people would match?",
+          "hint": "Multiply the four probabilities, or multiply 480 by 10.",
+          "answer": {
+            "value": 4800,
+            "tolerance": 0
+          },
+          "explain": "$\\frac{1}{480} \\times \\frac{1}{10} = \\frac{1}{4800}$, so 1 person in 4800. Each marker makes a false match less likely.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "480*10",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "DNA replication makes exact copies with identical base sequences. Organisms need it to reproduce; multicellular organisms also need it to grow and to replace worn-out tissue."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Replication is semi-conservative: each new molecule has one original strand and one new strand. Complementary base pairing (A–T, C–G) makes the copy accurate."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Helicase unwinds DNA and separates the strands by breaking hydrogen bonds between bases. DNA polymerase adds nucleotides complementary to the template strand."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "PCR cycle: about 95 °C, strands separate; about 55 °C, primers bind; about 72 °C, heat-stable Taq polymerase extends the primers. Each cycle ideally doubles the DNA."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Gel electrophoresis: negatively charged DNA moves towards the positive electrode; shorter fragments move further in the same time."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "DNA profiles compare bands from markers of repeated sequences. A child's bands all come from its two parents. More markers make a chance match less likely."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying helicase breaks the DNA strands. It breaks the hydrogen bonds between bases; each strand's sugar–phosphate backbone stays whole.",
+    "Thinking semi-conservative means each strand is half old and half new. Each new molecule has one whole original strand and one whole new strand.",
+    "Saying DNA moves towards the negative electrode. Its phosphate groups make it negative, so it moves towards the positive electrode.",
+    "Saying Taq polymerase is used because it \"likes\" heat. Say it is heat-stable: it is not denatured at about 95 °C, so it works through every cycle.",
+    "Calling the bands in a DNA profile genes. They are fragments of markers: regions of repeated sequences."
+  ],
+  "examTips": [
+    "To \"describe\" PCR for 4 marks, give each temperature step with what it does, name Taq polymerase and say it is heat-stable, then say the cycle repeats and doubles the DNA.",
+    "To \"deduce\" a father from DNA profiles (Paper 1B), first cross off the child's bands that match the mother. Then name the male whose profile has all the remaining bands, and give that as your reason.",
+    "To \"explain\" why many markers are used, say that unrelated people can share a band by chance, and that more markers make a false match less likely, so the result is more reliable."
+  ],
+  "readingMinutes": 21
+}

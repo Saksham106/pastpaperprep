@@ -1,0 +1,682 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "3.10",
+  "slug": "signal-transduction-pathways",
+  "title": "Signal transduction pathways",
+  "level": "AHL",
+  "topic": 3,
+  "summary": "A signal starts a response only when it binds a receptor. Acetylcholine opens an ion channel and changes the membrane potential. Epinephrine acts through a [[g-protein-coupled-receptor|G protein-coupled receptor]] and cAMP. Insulin's receptor is itself an enzyme that phosphorylates tyrosine. [[steroid|Steroid]] hormones such as oestradiol and progesterone cross the membrane and change which genes are transcribed. Feedback, negative or positive, regulates these pathways.",
+  "goals": [
+    {
+      "text": "Explain how acetylcholine binding to its receptor opens an ion channel and changes the membrane potential.",
+      "bullets": [
+        "C2.1.8"
+      ]
+    },
+    {
+      "text": "Outline how a G protein-coupled receptor passes a signal into a cell, and recognize that humans have many such receptors.",
+      "bullets": [
+        "C2.1.9"
+      ]
+    },
+    {
+      "text": "Explain how epinephrine acts on a target cell through a G protein and cAMP as a second messenger.",
+      "bullets": [
+        "C2.1.10"
+      ]
+    },
+    {
+      "text": "Outline how insulin binding to its receptor leads to tyrosine phosphorylation and to glucose transporters moving to the plasma membrane.",
+      "bullets": [
+        "C2.1.11"
+      ]
+    },
+    {
+      "text": "Explain how steroid hormones bind intracellular receptors that then promote transcription of particular genes.",
+      "bullets": [
+        "C2.1.12"
+      ]
+    },
+    {
+      "text": "Describe the effects of oestradiol on GnRH-secreting cells of the hypothalamus and of progesterone on the endometrium.",
+      "bullets": [
+        "C2.1.13"
+      ]
+    },
+    {
+      "text": "Distinguish between negative and positive feedback, with one example of each.",
+      "bullets": [
+        "C2.1.14"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.2",
+    "3.9"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "acetylcholine receptor ion channel",
+    "G protein-coupled receptors",
+    "epinephrine cAMP second messenger",
+    "adrenaline mechanism of action",
+    "insulin receptor tyrosine kinase",
+    "steroid hormone receptors",
+    "positive and negative feedback in signalling"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-ligand",
+      "prompt": "In cell signalling, what is a [[ligand|ligand]]?",
+      "hint": "Think of the key, not the lock.",
+      "options": [
+        {
+          "text": "a signalling chemical that binds to a specific receptor",
+          "correct": true
+        },
+        {
+          "text": "the receptor protein that a signal binds to",
+          "correct": false
+        },
+        {
+          "text": "an enzyme that breaks the signal down",
+          "correct": false
+        }
+      ],
+      "explain": "The ligand is the signalling chemical; the receptor is the protein it binds to. Revise it in {{lesson:3.9}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a signalling chemical that binds to a specific receptor"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-receptor-site",
+      "prompt": "Which signalling chemicals can bind to receptors inside a cell?",
+      "hint": "To reach the cytoplasm, the chemical must cross the phospholipid bilayer.",
+      "options": [
+        {
+          "text": "small hydrophobic ones that diffuse through the membrane",
+          "correct": true
+        },
+        {
+          "text": "large hydrophilic proteins",
+          "correct": false
+        },
+        {
+          "text": "small charged molecules such as acetylcholine",
+          "correct": false
+        }
+      ],
+      "explain": "Only hydrophobic signals, such as steroids, pass through the bilayer. The rest bind transmembrane receptors. Revise it in {{lesson:3.9}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "small hydrophobic ones that diffuse through the membrane"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "ion-channel-receptors",
+      "heading": "Acetylcholine: a receptor that opens an ion channel",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every [[signal-transduction-pathway|signal transduction pathway]] begins when a ligand binds to its receptor. This lesson covers four kinds of receptor, each with the guide's example."
+        },
+        {
+          "type": "text",
+          "text": "Acetylcholine is a [[neurotransmitter|neurotransmitter]] released at many [[synapse|synapses]], including those between motor neurons and muscle fibres. At these synapses its receptor is a transmembrane protein in the postsynaptic membrane. The receptor is also an ion channel: five protein subunits surround a central pore."
+        },
+        {
+          "type": "text",
+          "text": "When acetylcholine binds, the receptor changes shape and the pore opens. Positively charged ions, mainly sodium ions ($\\ce{Na+}$), diffuse into the cell down their concentration gradient."
+        },
+        {
+          "type": "text",
+          "text": "At rest the inside of the membrane is negative, about −70 mV in a neuron. Positive charge flowing in makes it less negative: the membrane is depolarized. If the depolarization is large enough, it can trigger an [[action-potential|action potential]] in a postsynaptic neuron, or an action potential and then contraction in a muscle fibre."
+        },
+        {
+          "type": "text",
+          "text": "The channel stays open only while acetylcholine is bound. Acetylcholine is quickly broken down in the synaptic cleft, so the channel closes and the signal ends."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-ach",
+          "question": "Explain how the binding of acetylcholine to its receptor changes the membrane potential of a postsynaptic cell. [3]",
+          "steps": [
+            "Binding: the receptor is an ion channel, so it opens.",
+            "Movement: which ions, and which way.",
+            "Effect: what happens to the voltage."
+          ],
+          "answer": "Acetylcholine binds to a receptor in the postsynaptic membrane. The receptor is an ion channel, so binding causes the channel to open. Positively charged ions, mainly sodium ions, diffuse into the cell. The inside of the membrane becomes less negative, so the membrane is depolarized.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ACh binds receptor; receptor is an ion channel that opens; positive ions (Na+) diffuse in; inside less negative, depolarized",
+            "requires": [
+              "binds to a receptor",
+              "ion channel",
+              [
+                "channel to open",
+                "channel opens"
+              ],
+              [
+                "positively charged ions",
+                "sodium ions"
+              ],
+              "diffuse into the cell",
+              [
+                "less negative",
+                "depolarized"
+              ]
+            ],
+            "forbids": [
+              "acetylcholine enters the cell",
+              "ions diffuse out",
+              "negatively charged ions"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ach-ions",
+          "prompt": "Acetylcholine binds to its receptor on a muscle fibre. Which event changes the membrane potential?",
+          "hint": "The receptor itself is the channel.",
+          "options": [
+            {
+              "text": "Positive ions diffuse into the fibre through the receptor.",
+              "correct": true
+            },
+            {
+              "text": "The receptor pumps positive ions out of the fibre.",
+              "correct": false
+            },
+            {
+              "text": "Acetylcholine enters the fibre and carries a positive charge in.",
+              "correct": false
+            },
+            {
+              "text": "Negative ions diffuse into the fibre through the receptor.",
+              "correct": false
+            }
+          ],
+          "explain": "The opened channel lets positive ions, mainly sodium ions, diffuse in, so the inside becomes less negative. Acetylcholine stays outside, and diffusion through a channel is not pumping.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Positive ions diffuse into the fibre through the receptor."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-potential-change",
+          "prompt": "The membrane potential of a muscle fibre is −83 mV. After acetylcholine binds, it is −56 mV. By how many millivolts has the membrane potential changed?",
+          "hint": "Subtract the starting value from the new value. Watch the minus signs.",
+          "answer": {
+            "value": 27,
+            "tolerance": 0.5
+          },
+          "explain": "$-56 - (-83) = 27\\text{ mV}$. The inside has become 27 mV less negative: it has depolarized.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "-56-(-83)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "g-proteins-epinephrine",
+      "heading": "G protein-coupled receptors and epinephrine",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[g-protein-coupled-receptor|G protein-coupled receptor]] (GPCR) is one polypeptide that crosses the plasma membrane seven times. Its ligand binds outside; inside, it is coupled to a G protein."
+        },
+        {
+          "type": "definition",
+          "term": "G protein-coupled receptor",
+          "statement": "A transmembrane receptor that changes shape when its ligand binds outside the cell, and so activates a G protein on the inner side of the membrane.",
+          "plain": "It hands the signal to a G protein inside the cell."
+        },
+        {
+          "type": "text",
+          "text": "The ligand never enters the cell. Binding changes the receptor's shape, and the receptor activates the G protein, which swaps GDP for GTP. The active G protein switches on a target, usually an enzyme or an ion channel. It soon converts its GTP back to GDP and switches off, so the signal fades unless more ligand binds."
+        },
+        {
+          "type": "text",
+          "text": "Humans have hundreds of different GPCRs, coded by roughly 800 genes. They detect hormones, neurotransmitters, odours and light, and about a third of prescription drugs act on them."
+        },
+        {
+          "type": "text",
+          "text": "Epinephrine (adrenaline) is a hormone secreted by the adrenal glands during stress or exercise. It is hydrophilic, so it can't cross the membrane: it acts through a GPCR. In a liver cell:"
+        },
+        {
+          "type": "text",
+          "text": "1. Epinephrine binds to its receptor, a GPCR, on the outer surface of the plasma membrane.\n2. The receptor changes shape and activates a G protein.\n3. The G protein activates adenylyl cyclase, an enzyme in the membrane.\n4. Adenylyl cyclase converts ATP to cyclic AMP (cAMP). cAMP is the second messenger: it carries the signal through the cytoplasm. Epinephrine is the first messenger.\n5. cAMP activates protein kinases, enzymes that phosphorylate other proteins, switching some enzymes on and others off. In the liver, the enzymes that break glycogen down to glucose are switched on, and glucose is released into the blood."
+        },
+        {
+          "type": "figure",
+          "id": "3-10-epinephrine-pathway",
+          "alt": "A plasma membrane, outside of the cell above, cytoplasm below. 1: epinephrine binds a receptor labelled GPCR. 2: the receptor activates a G protein on its inner side. 3: the G protein activates adenylyl cyclase, an enzyme in the membrane. 4: adenylyl cyclase converts ATP to cAMP, the second messenger. 5: cAMP activates protein kinases; response, glycogen to glucose.",
+          "caption": "Epinephrine stays outside the cell. cAMP carries the signal inside."
+        },
+        {
+          "type": "text",
+          "text": "Several steps multiply the signal: one receptor activates many G proteins, and each adenylyl cyclase makes many cAMP molecules. A few hormone molecules can switch on thousands of enzyme molecules."
+        },
+        {
+          "type": "text",
+          "text": "Why two names? Both refer to the kidney, because the adrenal glands sit on the kidneys: \"adrenaline\" was built from Latin (at the kidney) and \"epinephrine\" from Greek (above the kidney), by different researchers. Both are still used in different parts of the world, so IB papers write \"epinephrine (adrenaline)\". Shared naming conventions let scientists in different countries use each other's work."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-epinephrine",
+          "question": "Explain how epinephrine causes a liver cell to release glucose, even though epinephrine does not enter the cell. [4]",
+          "steps": [
+            "Start outside: the ligand and its receptor.",
+            "Inside the membrane: G protein, then adenylyl cyclase.",
+            "Name cAMP as the second messenger.",
+            "Finish with the response."
+          ],
+          "answer": "Epinephrine is the ligand and binds to a G protein-coupled receptor in the plasma membrane. Binding changes the shape of the receptor, which activates a G protein on the inner side of the membrane. The G protein activates adenylyl cyclase, which converts ATP to cAMP. cAMP acts as a second messenger inside the cell. It activates protein kinases, which switch on the enzymes that break glycogen down to glucose.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "epinephrine binds GPCR; receptor activates G protein; G protein activates adenylyl cyclase, ATP to cAMP; cAMP second messenger; kinases, glycogen to glucose",
+            "requires": [
+              [
+                "binds to a G protein-coupled receptor",
+                "binds to a GPCR"
+              ],
+              "activates a G protein",
+              "adenylyl cyclase",
+              "cAMP",
+              "second messenger",
+              "glycogen"
+            ],
+            "forbids": [
+              "epinephrine enters",
+              "G protein produces ATP",
+              "cAMP is the first messenger"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-second-messenger",
+          "prompt": "In the epinephrine pathway, which molecule is the second messenger?",
+          "hint": "The first messenger is the hormone that arrives at the cell.",
+          "options": [
+            {
+              "text": "cyclic AMP",
+              "correct": true
+            },
+            {
+              "text": "epinephrine",
+              "correct": false
+            },
+            {
+              "text": "the G protein",
+              "correct": false
+            },
+            {
+              "text": "adenylyl cyclase",
+              "correct": false
+            }
+          ],
+          "explain": "Epinephrine is the first messenger. Adenylyl cyclase, switched on by the G protein, makes cAMP, which carries the signal on inside the cell.",
+          "verify": {
+            "kind": "choice",
+            "truth": "cyclic AMP"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gpcr-sequence",
+          "prompt": "Which describes what happens after epinephrine binds to its receptor?",
+          "hint": "Follow the signal from the outside of the membrane inwards.",
+          "options": [
+            {
+              "text": "The receptor activates a G protein, which activates the enzyme that makes cAMP.",
+              "correct": true
+            },
+            {
+              "text": "Epinephrine passes into the cell and is converted to cAMP.",
+              "correct": false
+            },
+            {
+              "text": "The G protein uses the energy from epinephrine to make ATP.",
+              "correct": false
+            },
+            {
+              "text": "cAMP binds to the receptor and then activates the G protein.",
+              "correct": false
+            }
+          ],
+          "explain": "Receptor, then G protein, then adenylyl cyclase, then cAMP. Epinephrine stays outside, and cAMP is made from ATP, not the other way round.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The receptor activates a G protein, which activates the enzyme that makes cAMP."
+          }
+        }
+      ]
+    },
+    {
+      "id": "insulin-tyrosine-kinase",
+      "heading": "Insulin: a receptor with tyrosine kinase activity",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[[insulin|Insulin]] is a protein hormone secreted by the pancreas when blood glucose concentration rises. Like epinephrine, it is too large and hydrophilic to cross the membrane, so it binds a transmembrane receptor. This time the receptor is itself an enzyme."
+        },
+        {
+          "type": "text",
+          "text": "A kinase is an enzyme that adds a phosphate group from ATP to another molecule (phosphorylation). The inner part of the insulin receptor is a tyrosine kinase: it phosphorylates the amino acid tyrosine within proteins."
+        },
+        {
+          "type": "text",
+          "text": "1. Insulin binds to the receptor's binding site outside the cell, for example on a muscle or fat cell.\n2. The receptor changes shape, which activates its tyrosine kinase region inside the cell.\n3. Tyrosines on the inner part of the receptor are phosphorylated.\n4. Proteins in the cytoplasm recognize the phosphorylated tyrosines and bind to them, starting a sequence of reactions.\n5. The last step: [[vesicle|vesicles]] carrying glucose transporters move to the plasma membrane and fuse with it. With more transporters in the membrane, glucose enters the cell faster by [[facilitated-diffusion|facilitated diffusion]], and blood glucose falls."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-receptors",
+          "question": "Compare and contrast the receptors for epinephrine and insulin. [4]",
+          "steps": [
+            "Similarities: where the receptor is, where the hormone binds.",
+            "Differences: G protein versus enzyme, cAMP versus tyrosine phosphorylation, the final response.",
+            "Make each difference about both hormones."
+          ],
+          "answer": "Both are transmembrane receptors, and in both the hormone binds outside the cell without entering. The epinephrine receptor activates a separate G protein, whereas the insulin receptor is itself an enzyme with tyrosine kinase activity. In the epinephrine pathway cAMP acts as a second messenger, whereas in the insulin pathway tyrosine is phosphorylated. Epinephrine leads to glycogen breakdown in liver cells, whereas insulin leads to glucose transporters moving to the plasma membrane.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both transmembrane, hormone stays outside; GPCR + G protein vs receptor tyrosine kinase; cAMP vs tyrosine phosphorylation; glycogen breakdown vs glucose transporters to membrane",
+            "requires": [
+              "both are transmembrane receptors",
+              "without entering",
+              "G protein",
+              "tyrosine kinase",
+              "tyrosine is phosphorylated",
+              "cAMP",
+              "glucose transporters"
+            ],
+            "forbids": [
+              "insulin enters the cell",
+              "insulin is a steroid",
+              "insulin binds to a receptor inside"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tyrosine",
+          "prompt": "When insulin binds to its receptor, where is tyrosine phosphorylated?",
+          "hint": "The kinase region of the receptor faces the cytoplasm.",
+          "options": [
+            {
+              "text": "on the inner part of the receptor, inside the cell",
+              "correct": true
+            },
+            {
+              "text": "on the insulin molecule, outside the cell",
+              "correct": false
+            },
+            {
+              "text": "on glucose as it enters the cell",
+              "correct": false
+            },
+            {
+              "text": "on DNA in the nucleus",
+              "correct": false
+            }
+          ],
+          "explain": "Binding outside activates the kinase region inside, and tyrosines on the receptor's inner part are phosphorylated. Tyrosine is an amino acid in proteins, not part of glucose or DNA.",
+          "verify": {
+            "kind": "choice",
+            "truth": "on the inner part of the receptor, inside the cell"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-insulin-end",
+          "prompt": "What is the final step of the insulin signalling pathway in a muscle cell?",
+          "hint": "How does the cell take up more glucose?",
+          "options": [
+            {
+              "text": "Vesicles with glucose transporters fuse with the plasma membrane.",
+              "correct": true
+            },
+            {
+              "text": "Insulin enters the cell and breaks down glucose.",
+              "correct": false
+            },
+            {
+              "text": "cAMP switches on the enzymes that break down glycogen.",
+              "correct": false
+            },
+            {
+              "text": "Glucose transporters are removed from the membrane into vesicles.",
+              "correct": false
+            }
+          ],
+          "explain": "More transporters in the membrane means faster glucose uptake. Glycogen breakdown by cAMP is the epinephrine pathway, and has the opposite effect on blood glucose.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Vesicles with glucose transporters fuse with the plasma membrane."
+          }
+        }
+      ]
+    },
+    {
+      "id": "steroid-hormones-feedback",
+      "heading": "Steroid hormones, and feedback",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[[steroid|Steroid]] hormones are lipids. They are hydrophobic, so they diffuse straight through the phospholipid bilayer, and their receptors are inside the cell, in the cytoplasm or the nucleus. Oestradiol and progesterone (from the ovaries) and testosterone (from the testes) all work this way:"
+        },
+        {
+          "type": "text",
+          "text": "1. The hormone diffuses into the target cell.\n2. It binds to a binding site on its receptor, which activates the receptor.\n3. The hormone–receptor complex, in the nucleus, attaches to particular base sequences in the DNA, next to the genes it controls.\n4. This promotes [[transcription|transcription]] of those genes, so the cell makes more of their proteins. The hormone has changed [[gene-expression|gene expression]]."
+        },
+        {
+          "type": "text",
+          "text": "Because new proteins must be made, the response is slow but long-lasting. Testosterone, for example, increases synthesis of muscle proteins in skeletal muscle cells."
+        },
+        {
+          "type": "text",
+          "text": "Oestradiol and the hypothalamus. Oestradiol from a developing follicle reaches the cells of the [[hypothalamus|hypothalamus]] that secrete gonadotropin-releasing hormone (GnRH). At the high levels just before ovulation, it increases GnRH secretion, so the [[pituitary-gland|pituitary gland]] secretes more FSH and LH. (At lower levels earlier in the cycle, it has the opposite effect.)"
+        },
+        {
+          "type": "text",
+          "text": "Progesterone and the endometrium. After ovulation, the corpus luteum secretes progesterone. In cells of the endometrium (the uterus lining) it changes gene expression so the endometrium stays thick, with a rich blood supply, ready for an embryo to implant. When progesterone falls, the endometrium breaks down: menstruation."
+        },
+        {
+          "type": "text",
+          "text": "Signalling pathways are regulated by feedback. In [[negative-feedback|negative feedback]], the response reduces the stimulus that caused it, so a variable returns towards its set point. In [[positive-feedback|positive feedback]], the response increases the stimulus, so the change grows until some event ends it."
+        },
+        {
+          "type": "text",
+          "text": "Negative: high blood glucose causes insulin secretion; cells take up glucose; blood glucose falls, so less insulin is secreted.\nPositive: before ovulation, oestradiol increases GnRH secretion; more FSH and LH make the follicle secrete even more oestradiol. The loop ends in a surge of LH, which triggers ovulation."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-steroid",
+          "question": "Explain how testosterone changes the activity of a target cell. [4]",
+          "steps": [
+            "Why it can enter: it is a steroid.",
+            "Where its receptor is, and what binding does.",
+            "What the activated receptor does to DNA and genes."
+          ],
+          "answer": "Testosterone is a steroid, so it is hydrophobic and diffuses through the phospholipid bilayer. It binds to an intracellular receptor in the cytoplasm or nucleus, activating the receptor. The hormone–receptor complex attaches to particular base sequences in the DNA. This promotes transcription of the genes next to those sequences. More of the proteins coded by those genes are made, which changes the activity of the cell.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "steroid, hydrophobic, diffuses through bilayer; binds intracellular receptor, activating it; complex binds specific DNA sequences; promotes transcription; more protein made",
+            "requires": [
+              "diffuses through the phospholipid bilayer",
+              "intracellular receptor",
+              "base sequences in the DNA",
+              "promotes transcription",
+              "proteins"
+            ],
+            "forbids": [
+              "receptor in the plasma membrane",
+              "second messenger",
+              "testosterone is a protein"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-feedback",
+          "question": "Distinguish between negative and positive feedback in the regulation of signalling, using one example of each. [4]",
+          "steps": [
+            "One clear difference, stated for both types.",
+            "One outlined example of each, saying which is which."
+          ],
+          "answer": "In negative feedback the response reduces the stimulus that caused it, so the variable returns towards its set point, whereas in positive feedback the response increases the stimulus, so the change gets bigger. For example, insulin causes cells to take up glucose, and the fall in blood glucose reduces insulin secretion, which is negative feedback. Before ovulation, rising oestradiol increases GnRH secretion, so more FSH and LH are released and the follicle secretes even more oestradiol, which is positive feedback. The positive feedback continues until ovulation ends it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "negative reduces stimulus, returns to set point; positive increases stimulus; insulin and blood glucose; oestradiol, GnRH, FSH/LH, more oestradiol",
+            "requires": [
+              "reduces the stimulus",
+              "increases the stimulus",
+              "insulin",
+              "oestradiol",
+              [
+                "GnRH",
+                "gonadotropin-releasing hormone"
+              ]
+            ],
+            "forbids": [
+              "negative feedback increases",
+              "positive feedback returns",
+              "positive feedback reduces"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-nuclear-receptor",
+          "prompt": "A hormone's receptors are found in the nucleus of its target cells. What is most likely true of the hormone?",
+          "hint": "To reach the nucleus, it must first get through the plasma membrane.",
+          "options": [
+            {
+              "text": "It is hydrophobic and diffuses through the plasma membrane.",
+              "correct": true
+            },
+            {
+              "text": "It is a protein too large to cross the plasma membrane.",
+              "correct": false
+            },
+            {
+              "text": "It acts through cAMP as a second messenger.",
+              "correct": false
+            },
+            {
+              "text": "It opens an ion channel in the plasma membrane.",
+              "correct": false
+            }
+          ],
+          "explain": "Only a hydrophobic hormone, such as a steroid, can diffuse through the bilayer to reach an intracellular receptor. Proteins, cAMP pathways and ion channels belong to transmembrane receptors.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It is hydrophobic and diffuses through the plasma membrane."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-progesterone",
+          "prompt": "What is the effect of progesterone on cells of the endometrium?",
+          "hint": "Progesterone is high after ovulation, while an embryo might arrive.",
+          "options": [
+            {
+              "text": "It keeps the endometrium thick and ready for implantation.",
+              "correct": true
+            },
+            {
+              "text": "It causes the endometrium to break down.",
+              "correct": false
+            },
+            {
+              "text": "It makes the endometrium secrete GnRH.",
+              "correct": false
+            },
+            {
+              "text": "It triggers ovulation from the endometrium.",
+              "correct": false
+            }
+          ],
+          "explain": "Progesterone maintains the endometrium. It is the fall in progesterone that lets the endometrium break down. GnRH comes from the hypothalamus, and ovulation happens in the ovary.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It keeps the endometrium thick and ready for implantation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Acetylcholine receptor: binding opens an ion channel in the receptor; positive ions (mainly $\\ce{Na+}$) diffuse in, so the membrane depolarizes, which may trigger an action potential or muscle contraction.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "G protein-coupled receptor: the ligand binds outside; the receptor changes shape and activates a G protein inside. Humans have hundreds of kinds.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Epinephrine: binds a GPCR → G protein → adenylyl cyclase converts ATP to cAMP (second messenger) → protein kinases → response, e.g. glycogen to glucose in liver cells. The signal is amplified along the way.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Insulin: binds a receptor with tyrosine kinase activity → tyrosine phosphorylated inside the cell → a sequence of reactions → vesicles with glucose transporters fuse with the plasma membrane.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Steroids (oestradiol, progesterone, testosterone) cross the membrane and bind intracellular receptors; the complex binds DNA and promotes transcription. At the high levels just before ovulation, oestradiol raises GnRH secretion by the hypothalamus; progesterone maintains the endometrium.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Negative feedback: the response reduces the stimulus (insulin and blood glucose). Positive feedback: the response increases the stimulus (oestradiol, GnRH and the LH surge).",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying epinephrine or insulin enters the target cell. Both bind transmembrane receptors on the outside; only the signal passes in.",
+    "Calling cAMP the first messenger, or saying the G protein makes cAMP. Epinephrine is the first messenger; adenylyl cyclase, activated by the G protein, makes cAMP from ATP.",
+    "Saying the acetylcholine receptor lets ions out, or lets negative ions in. Positive ions, mainly sodium ions, diffuse in, so the membrane depolarizes.",
+    "Putting steroid hormone receptors in the plasma membrane. Steroids diffuse through the membrane and bind receptors in the cytoplasm or nucleus.",
+    "Saying the insulin receptor phosphorylates glucose. It phosphorylates tyrosine in proteins inside the cell; glucose transporters then reach the membrane in vesicles."
+  ],
+  "examTips": [
+    "\"Explain\" how epinephrine works: ligand binds a GPCR, G protein activated, adenylyl cyclase makes cAMP from ATP, cAMP is the second messenger, a named response. Each link is a marking point.",
+    "\"Distinguish\" between positive and negative feedback: state the difference for both in one sentence (\"whereas\"), then outline one example of each and say which is which.",
+    "In Paper 1A diagrams, a receptor in the cytoplasm or nucleus that binds DNA points to a steroid such as oestradiol; a membrane receptor with a G protein is a GPCR, as used by epinephrine."
+  ],
+  "readingMinutes": 24
+}

@@ -1,0 +1,858 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "2.15",
+  "slug": "muscle-skeletons-and-movement",
+  "title": "Muscle, skeletons and movement",
+  "level": "AHL",
+  "topic": 2,
+  "summary": "Muscles move animals by contracting. In each [[sarcomere|sarcomere]], myosin pulls actin filaments towards the centre, so the muscle shortens. A muscle can only pull, so muscles work in [[antagonistic-muscles|antagonistic]] pairs, attached to a skeleton whose bones act as levers at joints such as the hip.",
+  "goals": [
+    {
+      "text": "Describe movement in a motile and a sessile species, and outline the reasons for locomotion with an example of each.",
+      "bullets": [
+        "B3.3.1",
+        "B3.3.9"
+      ]
+    },
+    {
+      "text": "Explain how actin and myosin filaments slide past each other to shorten a sarcomere.",
+      "bullets": [
+        "B3.3.2"
+      ]
+    },
+    {
+      "text": "Describe a motor unit: a motor neuron, its muscle fibres and the neuromuscular junctions between them.",
+      "bullets": [
+        "B3.3.4"
+      ]
+    },
+    {
+      "text": "Explain how titin and antagonistic muscles, including the intercostal muscles, return a muscle to its length.",
+      "bullets": [
+        "B3.3.3",
+        "B3.3.8"
+      ]
+    },
+    {
+      "text": "Outline the roles of skeletons and of the structures at the hip joint, and measure and compare a joint's range of motion.",
+      "bullets": [
+        "B3.3.5",
+        "B3.3.6",
+        "B3.3.7"
+      ]
+    },
+    {
+      "text": "Describe how marine mammals are adapted for swimming.",
+      "bullets": [
+        "B3.3.10"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.10",
+    "3.11"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "sliding filament theory",
+    "sarcomere contraction",
+    "what does titin do",
+    "antagonistic muscle pairs",
+    "hip joint structure",
+    "goniometer range of motion"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-inhalation-muscles",
+      "prompt": "Which muscles contract when you breathe in?",
+      "hint": "Breathing in makes the chest cavity larger.",
+      "options": [
+        {
+          "text": "the diaphragm and the external intercostal muscles",
+          "correct": true
+        },
+        {
+          "text": "the diaphragm and the internal intercostal muscles",
+          "correct": false
+        },
+        {
+          "text": "the abdominal muscles and the internal intercostal muscles",
+          "correct": false
+        }
+      ],
+      "explain": "The diaphragm flattens and the external intercostals raise the ribcage, so the volume of the chest rises. Revise it in {{lesson:2.10}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the diaphragm and the external intercostal muscles"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-synapse",
+      "prompt": "At a synapse, how does a signal cross from one cell to the next?",
+      "hint": "Is there a physical connection between the two cells?",
+      "options": [
+        {
+          "text": "a neurotransmitter is released, diffuses across the gap and binds to receptors",
+          "correct": true
+        },
+        {
+          "text": "an electrical current flows straight across the gap",
+          "correct": false
+        },
+        {
+          "text": "the two cell membranes fuse and the impulse passes through",
+          "correct": false
+        }
+      ],
+      "explain": "The impulse makes the presynaptic cell release a neurotransmitter, which diffuses across the synaptic gap and binds to receptors on the next cell. Revise it in {{lesson:3.11}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a neurotransmitter is released, diffuses across the gap and binds to receptors"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "movement",
+      "heading": "Why living things move",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "All living organisms move in some way. Motile species can move the whole body from place to place, which is called locomotion. Sessile species stay fixed in one place as adults, but they still move parts of the body."
+        },
+        {
+          "type": "text",
+          "text": "Motile example: the Arctic tern, Sterna paradisaea, flies between Arctic breeding grounds and Antarctic waters every year. Its flight muscles pull on the bones of its wings."
+        },
+        {
+          "type": "text",
+          "text": "Sessile example: the acorn barnacle, Semibalanus balanoides, is cemented to a rock as an adult. Under water it opens its shell plates and sweeps its feathery legs through the water to catch plankton."
+        },
+        {
+          "type": "text",
+          "text": "Animals travel for four main reasons: to find food (foraging), to escape danger, to find a mate, and to migrate."
+        },
+        {
+          "type": "example",
+          "id": "ex-reasons-locomotion",
+          "question": "Outline four reasons for locomotion in animals, with a named example of each. [4]",
+          "steps": [
+            "One mark per reason, and each needs its own example.",
+            "Say what the animal moves to or from, not only the reason's name."
+          ],
+          "answer": "Animals move to forage for food: a honeybee, Apis mellifera, flies from its hive to flowers to collect nectar and pollen. They move to escape from danger: a Thomson's gazelle sprints and zigzags away from a chasing cheetah. They move to search for a mate: a male emperor moth, Saturnia pavonia, flies upwind following the scent of a female. They migrate: the Arctic tern flies between the Arctic and the Antarctic each year, feeding where food is plentiful in each season.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "foraging for food, escaping danger, searching for a mate and migration, each with a named example",
+            "requires": [
+              [
+                "forage",
+                "food"
+              ],
+              [
+                "danger",
+                "predator"
+              ],
+              [
+                "mate"
+              ],
+              [
+                "migrate",
+                "migration"
+              ]
+            ],
+            "forbids": [
+              "sessile animals cannot move"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sessile-movement",
+          "prompt": "A Venus flytrap, Dionaea muscipula, grows rooted in one place, but it snaps a leaf shut on an insect in under a second. Which description is correct?",
+          "hint": "Does it move its whole body from place to place?",
+          "options": [
+            {
+              "text": "it is sessile, but it still moves parts of its body",
+              "correct": true
+            },
+            {
+              "text": "it is motile, because its leaves move",
+              "correct": false
+            },
+            {
+              "text": "it does not move, because it is a plant",
+              "correct": false
+            }
+          ],
+          "explain": "Sessile means fixed in one place, not unable to move. The flytrap moves its leaves but never travels, so it is sessile.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it is sessile, but it still moves parts of its body"
+          }
+        }
+      ]
+    },
+    {
+      "id": "contraction",
+      "heading": "How a muscle contracts",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Skeletal muscle is made of muscle fibres: long cells with many nuclei, packed with myofibrils. Each myofibril is a chain of repeating units called [[sarcomere|sarcomeres]]."
+        },
+        {
+          "type": "text",
+          "text": "A sarcomere runs from one Z-line to the next. Thin actin filaments are attached to each Z-line and point towards the centre. Thick myosin filaments lie in the centre, overlapping the actin. Each myosin filament has many heads that reach out towards the actin."
+        },
+        {
+          "type": "text",
+          "text": "This arrangement gives the stripes you see in a micrograph. The dark band is where the myosin is; the light bands contain actin only."
+        },
+        {
+          "type": "figure",
+          "id": "2-15-sarcomere",
+          "alt": "Two sarcomeres side by side for comparison, relaxed above and contracted below, not to scale. Each runs between two Z-lines. Thin actin filaments are attached to each Z-line and point towards the centre. Thick myosin filaments with many small heads sit in the centre, overlapping the ends of the actin. The springy part of the protein titin runs from each Z-line to the end of the myosin. The dark band is the width of the myosin; the light bands at each end contain actin only. In the contracted sarcomere the Z-lines are closer, the actin filaments overlap the myosin more and almost meet in the centre, the light bands are narrower and the titin is shorter, but the dark band is the same width.",
+          "caption": "In contraction the filaments slide: the sarcomere and light bands shorten, but the dark band stays the same width."
+        },
+        {
+          "type": "text",
+          "text": "The [[sliding-filament-model|sliding filament model]] explains contraction. When the fibre is stimulated, each myosin head works in a repeating cycle:"
+        },
+        {
+          "type": "text",
+          "text": "1. The head binds to a site on an actin filament, forming a cross-bridge."
+        },
+        {
+          "type": "text",
+          "text": "2. The head swivels, pulling the actin a short way towards the centre of the sarcomere."
+        },
+        {
+          "type": "text",
+          "text": "3. An [[atp|ATP]] molecule binds to the head, so the head detaches from the actin."
+        },
+        {
+          "type": "text",
+          "text": "4. Hydrolysis of the ATP releases energy that resets the head, ready to bind further along the actin."
+        },
+        {
+          "type": "text",
+          "text": "Many heads cycle out of step, so some always hold on while others reset. The actin slides inwards and the Z-lines move closer, so the sarcomere shortens. The filaments keep their length, so the dark band keeps its width."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-sliding-filaments",
+          "question": "Explain how actin and myosin filaments shorten a sarcomere. [4]",
+          "steps": [
+            "Start with where each filament is, then give the cycle in order.",
+            "End with the result: sliding, not shortening filaments."
+          ],
+          "answer": "Actin filaments are attached to the Z-lines, and myosin filaments lie in the centre of the sarcomere. Myosin heads bind to actin, forming cross-bridges. The heads swivel and pull the actin filaments towards the centre of the sarcomere. ATP binds to each head so that it detaches, and hydrolysis of the ATP resets the head to bind again further along. The filaments slide past each other, so the Z-lines move closer and the sarcomere shortens, while the filaments stay the same length.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "myosin heads bind actin forming cross-bridges, swivel and pull actin towards the centre, ATP detaches and resets the heads, filaments slide so the sarcomere shortens",
+            "requires": [
+              [
+                "cross-bridges"
+              ],
+              [
+                "swivel"
+              ],
+              [
+                "towards the centre"
+              ],
+              [
+                "ATP"
+              ],
+              [
+                "detaches"
+              ],
+              [
+                "slide"
+              ],
+              [
+                "Z-lines move closer",
+                "sarcomere shortens"
+              ]
+            ],
+            "forbids": [
+              "filaments shorten",
+              "filaments contract",
+              "actin shortens",
+              "myosin shortens"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-sarcomere-percentage",
+          "question": "In an electron micrograph, a sarcomere from a relaxed muscle measures 2.46 μm. After contraction it measures 1.87 μm. Calculate the percentage change in its length, to 3 significant figures.",
+          "steps": [
+            "Percentage change $= \\frac{\\text{final} - \\text{initial}}{\\text{initial}} \\times 100$.",
+            "$\\frac{1.87 - 2.46}{2.46} \\times 100 = -23.983...$",
+            "The answer is negative because the sarcomere got shorter."
+          ],
+          "answer": "$\\text{percentage change} \\approx -24.0\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(1.87-2.46)/2.46*100",
+            "sf": 3,
+            "unit": "%"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Each fibre is stimulated by a [[motor-neuron|motor neuron]]. A motor unit is one motor neuron together with all the muscle fibres it stimulates."
+        },
+        {
+          "type": "text",
+          "text": "The neuron's axon branches, and each branch ends at a neuromuscular junction on one fibre. This junction is a [[synapse|synapse]]. An [[action-potential|action potential]] arriving there releases the [[neurotransmitter|neurotransmitter]] acetylcholine, which binds to receptors on the fibre's membrane and triggers an impulse in the fibre, so it contracts."
+        },
+        {
+          "type": "text",
+          "text": "When a motor neuron fires, every fibre in its unit contracts together. A stronger contraction uses more motor units at once."
+        },
+        {
+          "type": "check",
+          "id": "check-motor-unit",
+          "prompt": "What does one motor unit consist of?",
+          "hint": "Count the neurons: how many are in one unit?",
+          "options": [
+            {
+              "text": "one motor neuron and all the muscle fibres it stimulates",
+              "correct": true
+            },
+            {
+              "text": "one muscle fibre and all the motor neurons that stimulate it",
+              "correct": false
+            },
+            {
+              "text": "one sarcomere and the myosin heads inside it",
+              "correct": false
+            },
+            {
+              "text": "one muscle and the tendon that attaches it to bone",
+              "correct": false
+            }
+          ],
+          "explain": "A motor unit has one motor neuron. Its axon branches to many fibres, each joined to it at a neuromuscular junction.",
+          "verify": {
+            "kind": "choice",
+            "truth": "one motor neuron and all the muscle fibres it stimulates"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-band-unchanged",
+          "prompt": "As a sarcomere contracts, which of these stays the same length?",
+          "hint": "Which band is made by the myosin filaments?",
+          "options": [
+            {
+              "text": "the dark band",
+              "correct": true
+            },
+            {
+              "text": "the light band",
+              "correct": false
+            },
+            {
+              "text": "the sarcomere",
+              "correct": false
+            },
+            {
+              "text": "the distance between the ends of opposite actin filaments",
+              "correct": false
+            }
+          ],
+          "explain": "The dark band is the length of the myosin filaments, which do not shorten. The light bands, the sarcomere and the gap between the actin ends all get shorter.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the dark band"
+          }
+        }
+      ]
+    },
+    {
+      "id": "relaxation",
+      "heading": "Titin and antagonistic muscles",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The myosin heads can only pull the actin inwards; they cannot push it back out. So muscle exerts force only when it contracts, and two things return it to its length."
+        },
+        {
+          "type": "text",
+          "text": "Titin is an immense protein, the largest in the human body. In each sarcomere it runs from the Z-line to the centre, alongside the myosin."
+        },
+        {
+          "type": "text",
+          "text": "Part of titin is folded like a spring. When the sarcomere is stretched, titin stretches and stores potential energy, then recoils to help the sarcomere back to its resting length. It also resists further stretching, which prevents overstretching that would pull the actin and myosin apart."
+        },
+        {
+          "type": "text",
+          "text": "The stretching force comes from [[antagonistic-muscles|antagonistic muscles]]: pairs that cause opposite movements. When one contracts, it moves the bone and stretches the other, relaxed muscle. At the elbow, the biceps contracts to bend the arm and stretches the triceps; the triceps contracts to straighten it and stretches the biceps."
+        },
+        {
+          "type": "text",
+          "text": "The intercostal muscles between the ribs are antagonistic muscles that move a structure inside the body: the ribcage. They form two layers, internal and external, whose fibres run in different directions. So the two layers move the ribcage in opposite directions."
+        },
+        {
+          "type": "text",
+          "text": "1. The external intercostals contract and move the ribcage up and out, helping inhalation. This stretches the internal intercostals and stores potential energy in their titin."
+        },
+        {
+          "type": "text",
+          "text": "2. The internal intercostals contract in forced exhalation and move the ribcage down and in. This stretches the external intercostals and stores energy in their titin. Both actions are part of [[ventilation|ventilation]], from {{lesson:2.10}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-intercostals",
+          "question": "Explain how the internal and external intercostal muscles act as an antagonistic pair. [4]",
+          "steps": [
+            "Antagonistic means opposite movements: give both directions.",
+            "Link each contraction to the stretching of the other layer, and say where the energy is stored."
+          ],
+          "answer": "Muscles exert force only when they contract, so each layer needs another to stretch it back. The fibres of the internal and external intercostal muscles run in different directions, so the two layers move the ribcage in opposite directions. When the external intercostals contract, the ribcage moves up and out during inhalation, and the internal intercostals are stretched. The stretching stores potential energy in titin in the sarcomeres of the stretched muscle. When the internal intercostals contract during forced exhalation, the ribcage moves down and in, and the external intercostals are stretched.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "fibres in different directions move the ribcage in opposite directions; contraction of one layer stretches the other, storing potential energy in titin",
+            "requires": [
+              [
+                "only when they contract",
+                "only pull"
+              ],
+              [
+                "different directions"
+              ],
+              [
+                "up and out"
+              ],
+              [
+                "down and in"
+              ],
+              [
+                "stretched"
+              ],
+              [
+                "titin"
+              ]
+            ],
+            "forbids": [
+              "muscles push",
+              "internal intercostals contract during inhalation"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-titin-role",
+          "prompt": "What is a role of titin in a skeletal muscle fibre?",
+          "hint": "Titin behaves like a spring.",
+          "options": [
+            {
+              "text": "it recoils after a sarcomere is stretched, helping it return to its resting length",
+              "correct": true
+            },
+            {
+              "text": "it binds myosin heads to actin to form cross-bridges",
+              "correct": false
+            },
+            {
+              "text": "it attaches the muscle to a bone",
+              "correct": false
+            },
+            {
+              "text": "it hydrolyses ATP to power the myosin heads",
+              "correct": false
+            }
+          ],
+          "explain": "Titin stores potential energy when stretched and recoils. It also stops the sarcomere being overstretched. Myosin forms the cross-bridges, and tendons attach muscle to bone.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it recoils after a sarcomere is stretched, helping it return to its resting length"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-why-antagonists",
+          "prompt": "Why do skeletal muscles work in antagonistic pairs?",
+          "hint": "Can a muscle push?",
+          "options": [
+            {
+              "text": "a muscle exerts force only when it contracts, so another muscle must stretch it back",
+              "correct": true
+            },
+            {
+              "text": "a muscle pushes a bone when it relaxes, so a second muscle is needed to pull it",
+              "correct": false
+            },
+            {
+              "text": "both muscles of a pair contract together to move a bone faster",
+              "correct": false
+            }
+          ],
+          "explain": "Muscles can only pull. When one muscle of the pair contracts, it stretches the relaxed one; their roles swap to reverse the movement.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a muscle exerts force only when it contracts, so another muscle must stretch it back"
+          }
+        }
+      ]
+    },
+    {
+      "id": "skeletons-joints",
+      "heading": "Skeletons, joints and range of motion",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Skeletons have two roles in movement. They anchor muscles, giving firm points to pull against. And their rigid parts act as levers (bones in a vertebrate, sections of the exoskeleton in an arthropod): the joint is the pivot and the muscle supplies the force. In most limbs, a short contraction moves the end of the limb a long way."
+        },
+        {
+          "type": "text",
+          "text": "Arthropods, such as insects and crabs, have an exoskeleton: a hard outer case with the muscles attached to its inner surface. Vertebrates have an endoskeleton of bone (cartilage in sharks and rays) inside the body, with muscles attached to its outside by tendons."
+        },
+        {
+          "type": "text",
+          "text": "At a synovial joint, bones meet and move freely. The hip is a ball-and-socket joint: the rounded head of the femur (thigh bone) fits into a socket in the pelvis."
+        },
+        {
+          "type": "figure",
+          "id": "2-15-hip-joint",
+          "alt": "Simplified front view of the human hip joint, not to scale. The rounded head of the femur, the ball, fits into a cup-shaped socket in the pelvis. A layer of cartilage covers the head of the femur and lines the socket, with a thin layer of synovial fluid between the two cartilage layers. Ligaments run from the rim of the socket on the pelvis to the neck of the femur on each side. A muscle attached to the pelvis runs down the outside of the joint and joins the femur by a tendon.",
+          "caption": "You need to name the femur and pelvis, but not the individual muscles or ligaments."
+        },
+        {
+          "type": "text",
+          "text": "1. Bones. The femur and pelvis give muscles places to attach, and the femur acts as a lever."
+        },
+        {
+          "type": "text",
+          "text": "2. Cartilage. A smooth layer covers the ends of the bones, reducing friction and absorbing shocks."
+        },
+        {
+          "type": "text",
+          "text": "3. Synovial fluid. It fills the space between the cartilage surfaces and lubricates them, so they slide with little friction. A capsule around the joint holds it in."
+        },
+        {
+          "type": "text",
+          "text": "4. Ligaments. Tough bands join bone to bone. They hold the joint together and limit its movement, preventing dislocation."
+        },
+        {
+          "type": "text",
+          "text": "5. Muscles and tendons. Muscles contract to move the femur, in antagonistic pairs. Tendons are tough cords that join muscle to bone and transmit the force of contraction to the bone."
+        },
+        {
+          "type": "example",
+          "id": "ex-hip-roles",
+          "question": "Outline the roles of cartilage, synovial fluid and ligaments at the hip joint. [3]",
+          "steps": [
+            "Three structures, three marks: name each one and say what it does."
+          ],
+          "answer": "Cartilage covers the ends of the femur and the socket of the pelvis, giving smooth surfaces that reduce friction and absorb shocks. Synovial fluid lubricates the joint, so the cartilage surfaces slide over each other with little friction. Ligaments join the femur to the pelvis, holding the joint together and preventing dislocation.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "cartilage reduces friction and absorbs shocks; synovial fluid lubricates; ligaments join bone to bone and prevent dislocation",
+            "requires": [
+              [
+                "cartilage"
+              ],
+              [
+                "friction"
+              ],
+              [
+                "absorb shocks"
+              ],
+              [
+                "lubricates"
+              ],
+              [
+                "femur to the pelvis",
+                "bone to bone"
+              ],
+              [
+                "dislocation"
+              ]
+            ],
+            "forbids": [
+              "ligaments join muscle",
+              "ligaments attach muscle",
+              "tendons join bone to bone"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "The range of motion of a joint is the angle through which it can move, in degrees. Compare it in each dimension separately. The hip, a ball-and-socket joint, moves in three: forwards and backwards (flexion and extension), out to the side and back (abduction and adduction), and rotation. The knee moves mainly in one: bending and straightening."
+        },
+        {
+          "type": "text",
+          "text": "To measure a joint angle with a goniometer, put its pivot on the centre of the joint. Line one arm up along the bone that stays still and the other along the bone that moves, then read the angle. Or photograph the joint and measure the angle with image-analysis software. Repeat each measurement and use the mean."
+        },
+        {
+          "type": "example",
+          "id": "ex-abduction-percentage",
+          "question": "With a goniometer, a student finds that a dancer can move her leg 68° out to the side at the hip. An untrained student of the same age manages 43°. Calculate how much greater the dancer's range of abduction is, as a percentage of the untrained student's range. Give your answer to 3 significant figures.",
+          "steps": [
+            "Use the untrained student's range as the reference value.",
+            "$\\frac{68 - 43}{43} \\times 100 = 58.139...$"
+          ],
+          "answer": "$\\text{percentage difference} \\approx 58.1\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(68-43)/43*100",
+            "sf": 3,
+            "unit": "%"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tendon-ligament",
+          "prompt": "Which statement about the hip joint is correct?",
+          "hint": "One joins two bones; the other joins a muscle to a bone.",
+          "options": [
+            {
+              "text": "a tendon joins muscle to bone, and a ligament joins bone to bone",
+              "correct": true
+            },
+            {
+              "text": "a tendon joins bone to bone, and a ligament joins muscle to bone",
+              "correct": false
+            },
+            {
+              "text": "tendons and ligaments both join muscle to bone",
+              "correct": false
+            }
+          ],
+          "explain": "Tendons transmit a muscle's pull to a bone. Ligaments hold the femur and pelvis together.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a tendon joins muscle to bone, and a ligament joins bone to bone"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dependent-variable",
+          "prompt": "A student uses image-analysis software to measure how far the shoulder rotates in swimmers and in non-swimmers. What is the dependent variable?",
+          "hint": "It is the quantity they measure, not its unit.",
+          "options": [
+            {
+              "text": "the angle of shoulder rotation",
+              "correct": true
+            },
+            {
+              "text": "degrees",
+              "correct": false
+            },
+            {
+              "text": "whether each person swims",
+              "correct": false
+            },
+            {
+              "text": "the image-analysis software",
+              "correct": false
+            }
+          ],
+          "explain": "The student measures the angle of rotation, so that is the dependent variable. Degrees are only its unit, and swimming or not is the independent variable.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the angle of shoulder rotation"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-exoskeleton",
+          "prompt": "Where are the muscles that move a beetle's leg attached?",
+          "hint": "Arthropods have no bones.",
+          "options": [
+            {
+              "text": "to the inner surface of its exoskeleton",
+              "correct": true
+            },
+            {
+              "text": "to the outside of bones inside the leg",
+              "correct": false
+            },
+            {
+              "text": "to the outer surface of its exoskeleton",
+              "correct": false
+            }
+          ],
+          "explain": "Arthropods have an exoskeleton, and their muscles pull on its inner surface. Vertebrates attach muscles to the outside of an internal skeleton.",
+          "verify": {
+            "kind": "choice",
+            "truth": "to the inner surface of its exoskeleton"
+          }
+        }
+      ]
+    },
+    {
+      "id": "marine-mammals",
+      "heading": "Swimming in marine mammals",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Whales and dolphins descend from land mammals but live their whole lives in water. The bottlenose dolphin, Tursiops truncatus, shows their swimming adaptations."
+        },
+        {
+          "type": "text",
+          "text": "1. Streamlining. The body is smooth and torpedo-shaped, with almost no hair and no external ears. This reduces drag as it moves through water."
+        },
+        {
+          "type": "text",
+          "text": "2. Flippers. The forelimbs form stiff, flat flippers used for steering and balance. They still contain the bones of a five-fingered limb. The hind limbs are not visible."
+        },
+        {
+          "type": "text",
+          "text": "3. Fluke. The tail ends in a horizontal fluke. Muscles of the back and tail beat it up and down, pushing the animal forwards. A fish's tail, by contrast, beats from side to side."
+        },
+        {
+          "type": "text",
+          "text": "4. Airways. The nostril is a blowhole on top of the head, so the animal breathes while barely breaking the surface. A muscular flap seals the blowhole during a dive. At the surface it breathes out and in rapidly, replacing most of the air in its lungs, then dives again."
+        },
+        {
+          "type": "example",
+          "id": "ex-whale-adaptations",
+          "question": "Describe how the body of a whale is adapted for swimming. [4]",
+          "steps": [
+            "Four marks: four adaptations, each linked to its effect.",
+            "Use the precise words: streamlined, flippers, fluke, blowhole."
+          ],
+          "answer": "The body is streamlined, with a smooth, almost hairless surface, which reduces drag. The forelimbs form flippers, used for steering. The tail forms a horizontal fluke, which is beaten up and down to push the whale forwards. The blowhole on top of the head lets the whale breathe quickly at the surface between dives, and it is closed during each dive.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "streamlined body reduces drag; forelimbs form flippers for steering; fluke beaten up and down; blowhole allows breathing at surface between dives",
+            "requires": [
+              [
+                "streamlined"
+              ],
+              [
+                "drag"
+              ],
+              [
+                "flippers"
+              ],
+              [
+                "fluke"
+              ],
+              [
+                "up and down"
+              ],
+              [
+                "blowhole"
+              ]
+            ],
+            "forbids": [
+              "side to side"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fluke-movement",
+          "prompt": "How does a dolphin's tail move it forwards?",
+          "hint": "Compare it with a fish.",
+          "options": [
+            {
+              "text": "a horizontal fluke beats up and down",
+              "correct": true
+            },
+            {
+              "text": "a vertical tail fin beats from side to side",
+              "correct": false
+            },
+            {
+              "text": "the fluke spins like a propeller",
+              "correct": false
+            }
+          ],
+          "explain": "Marine mammals beat a horizontal fluke up and down. Fish beat a vertical tail fin from side to side.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a horizontal fluke beats up and down"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "All organisms move. Motile species move from place to place (locomotion); sessile species are fixed as adults but still move parts of the body. Animals move to forage for food, escape danger, search for a mate and migrate.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Sliding filament model: myosin heads bind to actin (cross-bridges), swivel and pull the actin towards the centre of the sarcomere; ATP detaches and resets each head. The sarcomere shortens; the filaments do not.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A motor unit is one motor neuron and all the muscle fibres it stimulates, joined by neuromuscular junctions. All its fibres contract together.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Muscle exerts force only when it contracts, so antagonistic muscles stretch each other back. Titin stores energy when a sarcomere is stretched, recoils and prevents overstretching.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Internal and external intercostal muscles have fibres in different directions, so they move the ribcage in opposite directions; each stretches the other.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Skeletons anchor muscles, and their rigid parts (bones, or sections of an exoskeleton) act as levers at joints. Arthropods have an exoskeleton, with muscles inside it; vertebrates have an endoskeleton, with muscles outside it.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Hip joint: the femur's head fits into a socket in the pelvis. Cartilage and synovial fluid reduce friction; ligaments join bone to bone; tendons join muscle to bone.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Marine mammals: streamlined body, forelimbs as flippers, a horizontal fluke beaten up and down, and a blowhole that closes during dives.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying the actin or myosin filaments shorten. They slide past each other; the sarcomere shortens, but each filament keeps its length.",
+    "Mixing up tendons and ligaments. Tendons join muscle to bone; ligaments join bone to bone.",
+    "Saying a muscle pushes, or that relaxing a muscle moves a bone. Muscles only pull when they contract; the antagonist moves the bone back.",
+    "Giving titin the job of myosin, such as forming cross-bridges. Titin is an elastic protein that recoils after stretching and prevents overstretching.",
+    "Describing a whale's tail as beating from side to side. The fluke is horizontal and beats up and down.",
+    "Giving \"degrees\" as the dependent variable in a range-of-motion study. The variable is the joint angle; degrees are its unit."
+  ],
+  "examTips": [
+    "\"Explain\" the sliding filament model (Paper 2): place the filaments, then give the cycle in order (cross-bridges form, heads swivel, actin pulled to the centre, ATP detaches and resets the heads) and end with the sarcomere shortening.",
+    "\"Outline\" the roles at a joint: name each structure and give its job in one phrase, such as \"synovial fluid lubricates, reducing friction\".",
+    "In Paper 1B range-of-motion data, compare like with like: the same joint, movement and units. Describe a method with the goniometer centred on the joint, its arms along the bones, and repeated readings."
+  ],
+  "readingMinutes": 29
+}

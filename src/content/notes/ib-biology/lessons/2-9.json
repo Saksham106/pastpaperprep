@@ -1,0 +1,811 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "2.9",
+  "slug": "stem-cells-and-cell-specialization",
+  "title": "Stem cells and cell specialization",
+  "level": "SL",
+  "topic": 2,
+  "summary": "Every cell in your body comes from one fertilized egg. Its descendants become specialized by [[differentiation|differentiation]], and [[stem-cell|stem cells]] keep that ability into adult life. Size matters too: as a cell grows, its [[surface-area-to-volume-ratio|surface area-to-volume ratio]] falls, which limits how big most cells can be.",
+  "goals": [
+    {
+      "text": "Explain how the unspecialized cells of an early embryo differentiate, including how morphogen gradients change gene expression.",
+      "bullets": [
+        "B2.3.1"
+      ]
+    },
+    {
+      "text": "State the two properties of stem cells, and outline how niches in bone marrow and hair follicles maintain them or make them divide and differentiate.",
+      "bullets": [
+        "B2.3.2",
+        "B2.3.3"
+      ]
+    },
+    {
+      "text": "Distinguish [[totipotent|totipotent]], [[pluripotent|pluripotent]] and [[multipotent|multipotent]] stem cells, and say where each is found.",
+      "bullets": [
+        "B2.3.4"
+      ]
+    },
+    {
+      "text": "Compare the sizes of human cells, calculate surface area-to-volume ratios of cube models, and explain why the ratio limits cell size.",
+      "bullets": [
+        "B2.3.5",
+        "B2.3.6"
+      ]
+    },
+    {
+      "text": "Explain how flattening, microvilli and invagination raise the ratio, and how type I and type II pneumocytes are adapted.",
+      "bullets": [
+        "B2.3.7",
+        "B2.3.8"
+      ],
+      "level": "AHL"
+    },
+    {
+      "text": "Compare striated muscle fibres with cardiac muscle cells, and describe the adaptations of human sperm and egg cells.",
+      "bullets": [
+        "B2.3.9",
+        "B2.3.10"
+      ],
+      "level": "AHL"
+    }
+  ],
+  "prerequisites": [],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "stem cells",
+    "totipotent pluripotent multipotent",
+    "cell differentiation",
+    "morphogen gradient",
+    "surface area to volume ratio",
+    "specialized cells"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-mitosis",
+      "prompt": "A body cell divides by mitosis. How do the two new cells compare with the original cell?",
+      "hint": "Mitosis is the division used for growth and repair.",
+      "options": [
+        {
+          "text": "they are genetically identical to it",
+          "correct": true
+        },
+        {
+          "text": "each has half of its chromosomes",
+          "correct": false
+        },
+        {
+          "text": "each has a new mix of its alleles",
+          "correct": false
+        }
+      ],
+      "explain": "Mitosis copies every chromosome exactly, so both new cells have the same genes as the original. Halving the chromosome number and mixing alleles happen in meiosis.",
+      "verify": {
+        "kind": "choice",
+        "truth": "they are genetically identical to it"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-cube-volume",
+      "prompt": "A cube has edges 5 mm long. What is its volume in mm³?",
+      "hint": "Volume of a cube: edge × edge × edge.",
+      "answer": {
+        "value": 125,
+        "tolerance": 0
+      },
+      "explain": "$5 \\times 5 \\times 5 = 125$ mm³. Each of its six faces has area $5 \\times 5 = 25$ mm².",
+      "verify": {
+        "kind": "numeric",
+        "truth": "5**3",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "differentiation",
+      "heading": "From zygote to specialized cells",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At fertilization, a sperm and an egg fuse to form one cell, the zygote. The zygote divides by [[mitosis|mitosis]] again and again, giving an embryo of unspecialized cells."
+        },
+        {
+          "type": "text",
+          "text": "Mitosis copies the DNA exactly, so all these cells have the same genes. Yet they go on to become muscle, nerve, blood and hundreds of other cell types."
+        },
+        {
+          "type": "definition",
+          "term": "differentiation",
+          "statement": "The development of an unspecialized cell into a specialized cell with a particular structure and function, caused by a change in which of its genes are expressed.",
+          "plain": "Same genes, but a different set switched on."
+        },
+        {
+          "type": "text",
+          "text": "A specialized cell keeps all its genes (red blood cells, which lose their nucleus, are an exception). It expresses (switches on) only some of them, so it makes its own set of proteins. Those proteins give it its structure and function."
+        },
+        {
+          "type": "text",
+          "text": "So what decides which genes a cell in the embryo expresses? Its position. Some cells release signalling chemicals called morphogens, which diffuse away from them."
+        },
+        {
+          "type": "text",
+          "text": "This sets up a concentration gradient: high near the source, lower farther away. Each cell responds to the concentration where it sits. Above a threshold, one set of genes is switched on; below it, a different set."
+        },
+        {
+          "type": "figure",
+          "id": "2-9-morphogen-gradient",
+          "alt": "A graph above a row of embryo cells. Signalling cells at the left end of the row release a morphogen. The curve of morphogen concentration is highest next to them and falls with distance. Two dashed threshold lines cross the curve. The two cells nearest the source receive a concentration above the upper threshold and become cell type A. The next four receive a concentration between the thresholds and become type B. The six farthest cells receive a concentration below the lower threshold and become type C.",
+          "caption": "One gradient, two thresholds, three cell types. Position decides gene expression."
+        },
+        {
+          "type": "example",
+          "id": "ex-embryo-gradient",
+          "question": "All the cells of an early embryo contain the same genes. Explain how they develop into different types of specialized cell. [4]",
+          "steps": [
+            "Start with why the genes are the same: mitosis.",
+            "Then the gradient: what is released, how it spreads, and what each cell receives.",
+            "Finish with gene expression and its result."
+          ],
+          "answer": "The zygote divides by mitosis, so all the cells of the embryo have the same genes. Some cells release signalling chemicals (morphogens), which diffuse away and form a concentration gradient across the embryo. Cells in different positions receive different concentrations of the morphogen. The concentration a cell receives determines which of its genes are expressed, so cells in different positions make different proteins and differentiate into different cell types.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "same genes from mitosis; morphogens diffuse to form a concentration gradient; different positions get different concentrations; different genes expressed, so differentiation",
+            "requires": [
+              "mitosis",
+              [
+                "concentration gradient",
+                "gradient"
+              ],
+              [
+                "different positions",
+                "different concentrations"
+              ],
+              [
+                "genes are expressed",
+                "gene expression",
+                "switched on"
+              ],
+              [
+                "differentiate",
+                "differentiation"
+              ]
+            ],
+            "forbids": [
+              "lose genes",
+              "lost genes",
+              "different genes in each cell"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-same-genes",
+          "prompt": "Two cells from the same embryo become a neuron and a muscle cell. What is the main difference between them?",
+          "hint": "Both came from the zygote by mitosis.",
+          "options": [
+            {
+              "text": "they express different genes",
+              "correct": true
+            },
+            {
+              "text": "each has lost the genes it does not need",
+              "correct": false
+            },
+            {
+              "text": "they have different numbers of chromosomes",
+              "correct": false
+            },
+            {
+              "text": "one was made by mitosis and the other by meiosis",
+              "correct": false
+            }
+          ],
+          "explain": "Both cells keep the full set of genes and chromosomes. They differ in which genes are switched on, so they make different proteins.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they express different genes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stem-cells",
+      "heading": "Stem cells, niches and potency",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "stem cell",
+          "statement": "An unspecialized cell that can keep dividing without limit and can differentiate into more than one type of specialized cell.",
+          "plain": "A cell that can make more of itself, or turn into other cells."
+        },
+        {
+          "type": "text",
+          "text": "Both properties matter. Dividing keeps up the supply of stem cells. Differentiating replaces specialized cells that wear out or are damaged; many fully specialized cells, such as neurons, no longer divide."
+        },
+        {
+          "type": "text",
+          "text": "In adults, stem cells are kept in particular places in tissues called stem cell niches. The surrounding cells and the chemicals they release control the stem cells."
+        },
+        {
+          "type": "text",
+          "text": "A niche has two jobs. It can keep its stem cells unspecialized, dividing only slowly. Or, when new cells are needed, it can signal them to proliferate (divide rapidly) and differentiate."
+        },
+        {
+          "type": "text",
+          "text": "Bone marrow, inside large bones, is a niche for stem cells that make red blood cells, white blood cells and platelets. Most blood cells last only days to months, so they are replaced all the time."
+        },
+        {
+          "type": "text",
+          "text": "Each hair follicle has a niche, a region of its wall called the bulge. Its stem cells regrow the hair in each growth cycle and help repair the skin after a wound."
+        },
+        {
+          "type": "text",
+          "text": "Stem cells differ in potency: the range of cell types they can become."
+        },
+        {
+          "type": "text",
+          "text": "[[totipotent|Totipotent]] cells can become any cell type, including the cells of the placenta, so one could form a whole organism. The zygote and the cells of its first few divisions are totipotent."
+        },
+        {
+          "type": "text",
+          "text": "[[pluripotent|Pluripotent]] cells can become any type of body cell, but not the placenta. Within days, an embryo's cells lose totipotency and become pluripotent: these are embryonic stem cells."
+        },
+        {
+          "type": "text",
+          "text": "[[multipotent|Multipotent]] cells can become only a few related cell types. Adult stem cells are multipotent: blood-forming stem cells in bone marrow make blood cells, but not neurons or muscle."
+        },
+        {
+          "type": "example",
+          "id": "ex-bone-marrow-niche",
+          "question": "Outline how the stem cell niche in bone marrow keeps the body supplied with blood cells. [3]",
+          "steps": [
+            "Name the cells the niche holds, and their potency.",
+            "Give both things a niche can do: maintain, or promote division and differentiation.",
+            "Name the cells produced."
+          ],
+          "answer": "Bone marrow is a niche that holds multipotent stem cells. The niche can keep the stem cells unspecialized and dividing slowly, so the supply of stem cells is maintained. When more blood cells are needed, signals from the niche make the stem cells proliferate and differentiate into red blood cells, white blood cells and platelets.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "marrow niche holds multipotent stem cells; maintains them unspecialized; signals proliferation and differentiation into blood cells",
+            "requires": [
+              "niche",
+              "multipotent",
+              [
+                "unspecialized",
+                "maintained"
+              ],
+              [
+                "proliferate",
+                "divide"
+              ],
+              "differentiate",
+              [
+                "red blood cells",
+                "white blood cells"
+              ]
+            ],
+            "forbids": [
+              "pluripotent",
+              "totipotent"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-potency",
+          "question": "Distinguish between totipotent, pluripotent and multipotent stem cells, stating where each type is found. [3]",
+          "steps": [
+            "One sentence per term: the range of cell types it can become, then where it is found.",
+            "Make the differences explicit: placenta or not, any body cell or only a few."
+          ],
+          "answer": "Totipotent stem cells can become any cell type, including placenta cells, and are found in the zygote and very early embryo. Pluripotent stem cells can become any type of body cell but not placenta cells, and are found in the embryo after its first few days. Multipotent stem cells can become only a few related cell types, and are found in adult tissues such as bone marrow.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "totipotent: any cell type incl. placenta, very early embryo; pluripotent: any body cell, later embryo; multipotent: few related types, adult tissues such as bone marrow",
+            "requires": [
+              "any cell type",
+              [
+                "very early embryo",
+                "zygote"
+              ],
+              "any type of body cell",
+              "few related cell types",
+              [
+                "adult tissues",
+                "bone marrow"
+              ]
+            ],
+            "forbids": [
+              "multipotent stem cells can become any",
+              "adult stem cells are pluripotent"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-follicle-potency",
+          "prompt": "Stem cells in a hair follicle can form hair and some skin cells, but not blood cells or neurons. How would you describe their potency?",
+          "hint": "How wide is the range of cell types they can form?",
+          "options": [
+            {
+              "text": "multipotent",
+              "correct": true
+            },
+            {
+              "text": "pluripotent",
+              "correct": false
+            },
+            {
+              "text": "totipotent",
+              "correct": false
+            },
+            {
+              "text": "fully differentiated",
+              "correct": false
+            }
+          ],
+          "explain": "They form only a few related cell types, so they are multipotent, like other adult stem cells. Pluripotent cells could form any body cell.",
+          "verify": {
+            "kind": "choice",
+            "truth": "multipotent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "heading": "Cell size and surface area-to-volume ratio",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Specialized human cells vary hugely in size, and each size suits the cell's function."
+        },
+        {
+          "type": "text",
+          "text": "Gametes are the extremes. The egg is about 0.1 mm across, one of the largest human cells, because its cytoplasm holds stores for the early embryo. A sperm has almost no cytoplasm: its head is only about 5 μm long."
+        },
+        {
+          "type": "text",
+          "text": "Red blood cells are about 7–8 μm across, small enough to squeeze through capillaries. Most white blood cells are larger, about 10–15 μm."
+        },
+        {
+          "type": "text",
+          "text": "Some cells are very long. A [[neuron|neuron]] that reaches from the spinal cord to the foot has an axon over 1 m long. Striated muscle fibres can be several centimetres long, so one fibre shortens along much of a muscle."
+        },
+        {
+          "type": "text",
+          "text": "Most cells, though, are small. The reason is the ratio of their surface to their volume."
+        },
+        {
+          "type": "definition",
+          "term": "surface area-to-volume ratio",
+          "statement": "A cell's surface area divided by its volume (SA:V). For cells of the same shape, it falls as size increases.",
+          "plain": "How much membrane there is for each unit of cytoplasm."
+        },
+        {
+          "type": "text",
+          "text": "Materials such as oxygen and glucose enter across the plasma membrane, and wastes such as $\\ce{CO2}$ leave across it. So the rate of exchange depends on surface area."
+        },
+        {
+          "type": "text",
+          "text": "The need for exchange depends on volume: more cytoplasm carries out more metabolism, so it uses more materials and makes more waste."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{SA:V of a cube of side } L = \\frac{6L^{2}}{L^{3}} = \\frac{6}{L}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Double the side and the area grows 4 times ($2^2$), but the volume grows 8 times ($2^3$), so SA:V halves. As a cell grows, volume rises faster than surface area."
+        },
+        {
+          "type": "figure",
+          "id": "2-9-sav-cubes",
+          "alt": "Three cubes used to model cells, with sides of 1, 2 and 3 units. The cube of side 1 has surface area 6 and volume 1, so SA:V is 6 to 1. The cube of side 2 has surface area 24 and volume 8, so SA:V is 3 to 1. The cube of side 3 has surface area 54 and volume 27, so SA:V is 2 to 1. As the side gets longer, the ratio falls.",
+          "caption": "Bigger cube, smaller ratio: less membrane for each unit of volume."
+        },
+        {
+          "type": "text",
+          "text": "So in a large cell, exchange across the surface can't keep up with the needs of the volume, and the centre is far from the membrane. So most cells stay small, dividing before they grow too big; some have shapes that keep SA:V high."
+        },
+        {
+          "type": "text",
+          "text": "Cells aren't cubes: the cube is a model, a simplified version of a real system. It still works, because scaling is the same for any shape. Double every length of any object and its area grows 4 times, its volume 8 times."
+        },
+        {
+          "type": "example",
+          "id": "ex-sav-cube",
+          "question": "A cell is modelled as a cube with sides of 30 μm. Calculate its surface area-to-volume ratio in its simplest form.",
+          "steps": [
+            "Surface area: six square faces, each 30 × 30 = 900 μm², so 6 × 900 = 5400 μm².",
+            "Volume: 30 × 30 × 30 = 27 000 μm³.",
+            "Ratio: divide both by 5400. For comparison, a 10 μm cube has 600 : 1000 = 3 : 5. Tripling the side cut the ratio to a third."
+          ],
+          "answer": "$5400 : 27000 = 1 : 5$",
+          "video": null,
+          "verify": {
+            "kind": "ratio",
+            "truth": "[6*30**2, 30**3]"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-size-limit",
+          "question": "Explain how the surface area-to-volume ratio limits the size of cells. [4]",
+          "steps": [
+            "Say what happens to volume and area as the cell grows, and so to the ratio.",
+            "Link exchange to area and need to volume, in separate sentences.",
+            "End with the consequence for a large cell."
+          ],
+          "answer": "As a cell grows, its volume increases faster than its surface area, so its surface area-to-volume ratio decreases. The rate at which materials such as oxygen are exchanged depends on the surface area of the plasma membrane. The cell's need for materials, and the rate at which it makes waste, depend on its volume. So above a certain size, exchange across the surface is too slow to meet the cell's needs, and the cell must divide or stop growing.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "volume grows faster than area so SA:V falls; exchange depends on area; need depends on volume; large cells exchange too slowly",
+            "requires": [
+              [
+                "volume increases faster",
+                "volume grows faster"
+              ],
+              [
+                "ratio decreases",
+                "ratio falls"
+              ],
+              "depends on the surface area",
+              "depend on its volume",
+              [
+                "too slow",
+                "not fast enough"
+              ]
+            ],
+            "forbids": [
+              "surface area decreases",
+              "smaller surface area"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sav-value",
+          "prompt": "A cell is modelled as a cube with sides of 4 μm. Calculate its surface area ÷ volume, in μm⁻¹.",
+          "hint": "Area: six faces of 4 × 4. Volume: 4 × 4 × 4.",
+          "answer": {
+            "value": 1.5,
+            "tolerance": 0.05
+          },
+          "explain": "Area $= 6 \\times 16 = 96$ μm²; volume $= 64$ μm³; $96 \\div 64 = 1.5$ μm⁻¹. The shortcut $6 \\div L$ gives the same.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "6*4**2/4**3",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-egg-size",
+          "prompt": "Why is a human egg cell so much larger than a sperm cell?",
+          "hint": "Think about what happens just after fertilization.",
+          "options": [
+            {
+              "text": "its cytoplasm holds stores for the early embryo",
+              "correct": true
+            },
+            {
+              "text": "it carries twice as many chromosomes as a sperm",
+              "correct": false
+            },
+            {
+              "text": "a larger cell has a higher ratio of surface to volume",
+              "correct": false
+            },
+            {
+              "text": "it must swim farther than a sperm",
+              "correct": false
+            }
+          ],
+          "explain": "The egg supplies the embryo's first stores. Both gametes are haploid, a larger cell has a lower ratio, and the egg doesn't swim.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its cytoplasm holds stores for the early embryo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "exchange-adaptations",
+      "heading": "Raising the ratio, and the pneumocytes",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cells that exchange materials fast have adaptations that raise SA:V: flattening, microvilli and invagination."
+        },
+        {
+          "type": "text",
+          "text": "Flattening: an erythrocyte (red blood cell) is a thin biconcave disc, not a sphere. That gives more surface for its volume, and no haemoglobin is far from the membrane, so oxygen diffuses in and out quickly."
+        },
+        {
+          "type": "text",
+          "text": "Microvilli: cells of the proximal convoluted tubule in the nephron reabsorb useful substances, such as glucose, from the filtrate. The side facing the tubule's lumen carries many tiny finger-like projections, microvilli, which greatly increase the area for absorption."
+        },
+        {
+          "type": "text",
+          "text": "Invagination: the opposite side of the same cells, next to the blood, is folded inwards. The extra membrane holds more pump proteins for active transport, with mitochondria packed between the folds to supply ATP."
+        },
+        {
+          "type": "text",
+          "text": "The alveolar epithelium, the lining of an alveolus, has two cell types. The tissue needs two different adaptations, so no single cell type could do both jobs."
+        },
+        {
+          "type": "text",
+          "text": "Type I pneumocytes cover most of the alveolar surface. They are extremely thin and flattened, so oxygen and $\\ce{CO2}$ diffuse only a very short distance between air and blood."
+        },
+        {
+          "type": "text",
+          "text": "Type II pneumocytes are thicker, with many secretory vesicles (lamellar bodies) in their cytoplasm. These release surfactant into the alveolus by exocytosis. Surfactant lowers the surface tension of the moisture lining the alveoli, so their walls don't stick together and collapse."
+        },
+        {
+          "type": "example",
+          "id": "ex-pneumocytes",
+          "question": "Explain how type I and type II pneumocytes are each adapted to their roles in the alveolus. [4]",
+          "steps": [
+            "Type I: the feature, then why it helps gas exchange.",
+            "Type II: the feature, what it releases, then why that matters."
+          ],
+          "answer": "Type I pneumocytes are extremely thin and flattened. This makes the diffusion distance for oxygen and carbon dioxide between the air and the blood very short. Type II pneumocytes contain many secretory vesicles called lamellar bodies, which discharge surfactant into the lumen of the alveolus. Surfactant reduces surface tension, which stops the alveolar walls sticking together and collapsing.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "type I extremely thin, short diffusion distance; type II lamellar bodies secrete surfactant, lowers surface tension, prevents collapse",
+            "requires": [
+              [
+                "extremely thin",
+                "very thin"
+              ],
+              "diffusion distance",
+              "lamellar bodies",
+              "surfactant",
+              "surface tension"
+            ],
+            "forbids": [
+              "type I pneumocytes secrete",
+              "type I pneumocytes contain many secretory vesicles"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pct-microvilli",
+          "prompt": "Which feature of proximal convoluted tubule cells increases the area for absorbing substances from the filtrate?",
+          "hint": "The filtrate is in the lumen of the tubule.",
+          "options": [
+            {
+              "text": "microvilli on the side facing the lumen",
+              "correct": true
+            },
+            {
+              "text": "infoldings of the membrane on the side next to the blood",
+              "correct": false
+            },
+            {
+              "text": "a thin biconcave disc shape",
+              "correct": false
+            },
+            {
+              "text": "many lamellar bodies in the cytoplasm",
+              "correct": false
+            }
+          ],
+          "explain": "Microvilli face the filtrate. The infoldings also raise the area, but on the blood side, for pumping. The disc shape belongs to erythrocytes and lamellar bodies to type II pneumocytes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "microvilli on the side facing the lumen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "muscle-gametes",
+      "heading": "Muscle cells and gametes",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Striated muscle fibres (in skeletal muscle) and cardiac muscle cells both contain myofibrils: bundles of contractile proteins that shorten the cell. Their repeating light and dark bands make both look striped."
+        },
+        {
+          "type": "text",
+          "text": "They differ in three ways. Striated fibres are unbranched; cardiac cells are branched and joined end to end. Striated fibres can be several centimetres long; cardiac cells are about 0.1 mm. Striated fibres have many nuclei; cardiac cells usually have one."
+        },
+        {
+          "type": "text",
+          "text": "These are hypotheses for the differences. A long, unbranched fibre pulls along the length of a muscle as one unit, and nuclei spread along it can each control nearby cytoplasm. Branched cardiac cells form a network, so a signal spreads quickly and the heart wall contracts together."
+        },
+        {
+          "type": "text",
+          "text": "Is a striated muscle fibre a cell? It forms when many cells fuse, so it has many nuclei and is far longer than a typical cell. But one plasma membrane surrounds it, and it works as a unit. Most biologists call it an atypical cell; the answer depends on how you define a cell."
+        },
+        {
+          "type": "text",
+          "text": "Human gametes have opposite jobs: the sperm must reach the egg, and the egg must support the early embryo."
+        },
+        {
+          "type": "text",
+          "text": "Sperm: a haploid nucleus; an acrosome with enzymes that digest a path through the layers around the egg; a midpiece packed with mitochondria, which release energy for the flagellum; and a flagellum that beats to swim. With little cytoplasm, it is small and streamlined."
+        },
+        {
+          "type": "text",
+          "text": "Egg: a haploid nucleus; a large cytoplasm with lipid droplets and many mitochondria for the embryo; a zona pellucida, a glycoprotein layer that sperm bind to; and cortical granules, which harden the zona pellucida once one sperm enters, so no others can."
+        },
+        {
+          "type": "figure",
+          "id": "2-9-gametes",
+          "alt": "A human sperm cell and egg cell, not to scale. The sperm has a head containing a haploid nucleus, capped at the front by the acrosome, which holds enzymes. Behind the head, the midpiece is packed with mitochondria. A long flagellum forms the tail. The egg is far larger. Its haploid nucleus sits in a large cytoplasm containing lipid droplets. Small cortical granules lie just inside the plasma membrane. Outside the membrane is a thick glycoprotein layer, the zona pellucida, and around that a layer of follicle cells.",
+          "caption": "Link each labelled part to its job. The follicle cells surround the egg but are not part of it."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-muscle",
+          "question": "Compare and contrast striated muscle fibres and cardiac muscle cells. [4]",
+          "steps": [
+            "One similarity first: the contractile structures.",
+            "Then one sentence per difference, with \"whereas\": branching, length, nuclei."
+          ],
+          "answer": "Both striated muscle fibres and cardiac muscle cells contain contractile myofibrils, so both are striated. Striated muscle fibres are unbranched, whereas cardiac muscle cells are branched. Striated muscle fibres are much longer than cardiac muscle cells. Striated muscle fibres have many nuclei, whereas cardiac muscle cells usually have one nucleus.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both have myofibrils; striated unbranched vs cardiac branched; striated longer; striated many nuclei vs cardiac one",
+            "requires": [
+              "myofibrils",
+              "unbranched",
+              "cardiac muscle cells are branched",
+              "much longer",
+              "many nuclei",
+              "one nucleus"
+            ],
+            "forbids": [
+              "cardiac muscle cells are unbranched",
+              "cardiac muscle cells have many nuclei",
+              "cardiac muscle cells are multinucleate"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-midpiece",
+          "prompt": "Why is the midpiece of a sperm packed with mitochondria?",
+          "hint": "Which part of the sperm needs a constant supply of ATP?",
+          "options": [
+            {
+              "text": "they release energy for the beating flagellum",
+              "correct": true
+            },
+            {
+              "text": "they digest a path through the layers around the egg",
+              "correct": false
+            },
+            {
+              "text": "they supply the embryo's energy after fertilization",
+              "correct": false
+            },
+            {
+              "text": "they store the sperm's genes",
+              "correct": false
+            }
+          ],
+          "explain": "Aerobic respiration in the mitochondria releases energy, used to make the ATP that powers the flagellum. The acrosome's enzymes digest the path, the egg supplies the embryo, and the nucleus carries the genes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they release energy for the beating flagellum"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fibre-atypical",
+          "prompt": "Which feature makes a striated muscle fibre an atypical cell?",
+          "hint": "Most cells have just one of this structure.",
+          "options": [
+            {
+              "text": "it has many nuclei",
+              "correct": true
+            },
+            {
+              "text": "it contains myofibrils",
+              "correct": false
+            },
+            {
+              "text": "it is branched",
+              "correct": false
+            },
+            {
+              "text": "it is surrounded by a plasma membrane",
+              "correct": false
+            }
+          ],
+          "explain": "The fibre forms by fusion of many cells, so it has many nuclei. Cardiac cells also have myofibrils, striated fibres are unbranched, and every cell has a plasma membrane.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it has many nuclei"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "The zygote divides by mitosis into unspecialized cells with the same genes. Morphogen gradients give cells in different positions different gene expression, so they differentiate into different cell types.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Stem cells can keep dividing without limit and can differentiate into several cell types. Niches in bone marrow and hair follicles keep them unspecialized, or make them proliferate and differentiate when new cells are needed.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Totipotent (zygote, very early embryo): any cell type, including the placenta. Pluripotent (embryonic stem cells, a few days later): any body cell type. Multipotent (adult stem cells, such as bone marrow): a few related types.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Human cells range from red blood cells and sperm heads (a few μm) to eggs (about 0.1 mm), neurons with axons over 1 m long and striated muscle fibres several centimetres long.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "For a cube of side $L$, SA:V $= 6/L$: as a cell grows without changing shape, volume rises faster than area, so SA:V falls. Exchange depends on area but the need for it on volume, so cell size is limited.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Flattening (erythrocytes), microvilli and invagination (proximal convoluted tubule cells) raise SA:V. Type I pneumocytes are extremely thin for a short diffusion distance; type II secrete surfactant from lamellar bodies.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL"
+        },
+        {
+          "type": "fact",
+          "text": "Both muscle types contain myofibrils; striated fibres are long, unbranched and have many nuclei, cardiac cells are shorter, branched and usually have one. Sperm: acrosome, midpiece of mitochondria, flagellum. Egg: stores in the cytoplasm, zona pellucida, cortical granules.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying specialized cells lose the genes they don't need. They keep every gene (red blood cells, which lose their nucleus, are an exception) and differ in which genes are expressed.",
+    "Calling adult stem cells pluripotent. Bone marrow and hair follicle stem cells are multipotent; only embryonic stem cells are pluripotent, and only the zygote and very early embryo are totipotent.",
+    "Writing that a bigger cell has less surface area. It has more surface area, but less per unit of volume: its SA:V is lower.",
+    "Linking exchange to volume. The rate of exchange depends on surface area; the need for exchange depends on volume.",
+    "HL: swapping the pneumocytes. Type I are the thin cells for diffusion; type II secrete surfactant.",
+    "HL: calling cardiac muscle cells multinucleate or unbranched. Both describe striated fibres; cardiac cells are branched and usually have one nucleus."
+  ],
+  "examTips": [
+    "\"Distinguish\" the potency terms: for each, give the range of cell types and where it is found, as in the worked example.",
+    "\"Calculate\" SA:V: write the surface area and volume with units first, then give the ratio in its simplest form, such as 1 : 5.",
+    "\"Explain\" the limit on cell size as a chain: volume grows faster than area, SA:V falls, exchange depends on area but need on volume, so exchange becomes too slow.",
+    "HL: when you \"describe\" an adaptation of a cell, pair each feature with what it does, such as \"many mitochondria in the midpiece release energy for the flagellum\"."
+  ],
+  "readingMinutes": 29
+}

@@ -1,0 +1,751 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "3.7",
+  "slug": "the-light-dependent-reactions",
+  "title": "The light-dependent reactions",
+  "level": "AHL",
+  "topic": 3,
+  "summary": "The [[light-dependent-reactions|light-dependent reactions]] turn light energy into chemical energy on the thylakoid membranes of a [[chloroplast|chloroplast]]. [[photosystem|Photosystems]] use light to emit excited electrons, and splitting water replaces those lost from photosystem II, releasing oxygen as a waste product. The electrons' energy drives [[atp|ATP]] synthesis by [[chemiosmosis|chemiosmosis]], and photosystem I hands them to [[nadp|NADP]]. ATP and reduced NADP then power the Calvin cycle.",
+  "goals": [
+    {
+      "text": "Describe a photosystem as an array of chlorophyll and accessory pigments in a membrane, with a reaction centre that emits an excited electron.",
+      "bullets": [
+        "C1.3.9"
+      ]
+    },
+    {
+      "text": "Explain why a single pigment molecule can't carry out any part of [[photosynthesis|photosynthesis]], but a structured array can.",
+      "bullets": [
+        "C1.3.10"
+      ]
+    },
+    {
+      "text": "Explain how [[photolysis|photolysis]] of water at photosystem II replaces lost electrons, supplies protons and releases oxygen as a waste product.",
+      "bullets": [
+        "C1.3.11"
+      ]
+    },
+    {
+      "text": "Explain how electron carriers, a proton gradient and ATP synthase make ATP, in both cyclic and non-cyclic photophosphorylation.",
+      "bullets": [
+        "C1.3.12"
+      ]
+    },
+    {
+      "text": "Outline how NADP is reduced using electrons from photosystem I and a proton from the stroma.",
+      "bullets": [
+        "C1.3.13"
+      ]
+    },
+    {
+      "text": "Locate photolysis, ATP synthesis and NADP reduction on a thylakoid.",
+      "bullets": [
+        "C1.3.14"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.5",
+    "2.8",
+    "2.17",
+    "3.3",
+    "3.5",
+    "3.6"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "photosystem I and photosystem II",
+    "cyclic and non-cyclic photophosphorylation",
+    "photolysis of water",
+    "chemiosmosis in chloroplasts",
+    "reduction of NADP",
+    "light reactions of photosynthesis"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-atp-energy",
+      "prompt": "What does a cell need in order to make ATP from ADP and phosphate?",
+      "hint": "Breaking ATP down releases energy. What about the reverse?",
+      "options": [
+        {
+          "text": "an input of energy",
+          "correct": true
+        },
+        {
+          "text": "nothing: the reaction releases energy",
+          "correct": false
+        },
+        {
+          "text": "oxygen as an energy source",
+          "correct": false
+        }
+      ],
+      "explain": "Making ATP needs energy; in the light-dependent reactions that energy comes from light. Revise it in {{lesson:3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "an input of energy"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-atp-synthase",
+      "prompt": "In a mitochondrion, what drives ATP synthase to make ATP?",
+      "hint": "Think about which way the protons move through it.",
+      "options": [
+        {
+          "text": "protons diffusing through it, down their concentration gradient",
+          "correct": true
+        },
+        {
+          "text": "protons pumped through it, against their concentration gradient",
+          "correct": false
+        },
+        {
+          "text": "oxygen binding to it",
+          "correct": false
+        }
+      ],
+      "explain": "The [[electron-transport-chain|electron transport chain]] pumps protons; they flow back through ATP synthase by diffusion, and that flow makes ATP. Revise it in {{lesson:3.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "protons diffusing through it, down their concentration gradient"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-oxygen-source",
+      "prompt": "Which substance is the source of the oxygen released in photosynthesis?",
+      "hint": "Which raw material is split using light energy?",
+      "options": [
+        {
+          "text": "water",
+          "correct": true
+        },
+        {
+          "text": "carbon dioxide",
+          "correct": false
+        },
+        {
+          "text": "glucose",
+          "correct": false
+        }
+      ],
+      "explain": "Oxygen comes from water, split by photolysis. Revise it in {{lesson:3.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "water"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "photosystems",
+      "heading": "Photosystems: pigments working as a team",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The light-dependent reactions are the first stage of [[photosynthesis|photosynthesis]]. They happen on the thylakoids, the flattened membrane sacs inside a chloroplast. Their products, ATP and reduced NADP, are used in the Calvin cycle ({{lesson:3.8}})."
+        },
+        {
+          "type": "text",
+          "text": "In {{lesson:3.6}} you met the [[photosynthetic-pigment|photosynthetic pigments]]. In a chloroplast they don't work alone: they are packed into photosystems."
+        },
+        {
+          "type": "definition",
+          "term": "photosystem",
+          "statement": "An array of chlorophyll and accessory pigment molecules, held by proteins in a membrane, that passes absorbed light energy to a special chlorophyll at its reaction centre, which then emits an excited electron.",
+          "plain": "A light-collecting dish that funnels energy to one molecule, which fires off an electron."
+        },
+        {
+          "type": "text",
+          "text": "Photosystems are always in membranes. In plants and algae, they sit in the thylakoid membranes of chloroplasts. Cyanobacteria (photosynthetic bacteria) have no chloroplasts, so their photosystems sit in membranes inside the cell."
+        },
+        {
+          "type": "text",
+          "text": "Most of the pigment is chlorophyll. Accessory pigments, such as carotenoids, absorb other wavelengths. When a pigment absorbs light, one of its electrons is raised to a higher energy level. The pigment then passes the energy, not the electron, to a neighbour."
+        },
+        {
+          "type": "text",
+          "text": "The energy moves from pigment to pigment until it reaches the reaction centre. There, a special chlorophyll uses it to emit an excited electron. An electron acceptor beside it catches the electron."
+        },
+        {
+          "type": "figure",
+          "id": "3-7-photosystem",
+          "alt": "A photosystem drawn as an oval inside a membrane. Around the edge of the oval is a ring of small circles, some labelled chlorophyll and some labelled accessory pigments. Light arrows hit pigments at the edge. Dashed arrows run from the outer pigments inwards to a larger circle at the centre, labelled reaction centre: special chlorophyll. From the reaction centre, a curved arrow labelled excited electron emitted runs to a box labelled electron acceptor, beside the photosystem in the same membrane.",
+          "caption": "Many pigments collect light; only the reaction centre emits an electron."
+        },
+        {
+          "type": "text",
+          "text": "There are two types, photosystem II (PSII) and photosystem I (PSI). They are numbered in the order they were discovered, not the order they work in: electrons pass through PSII first, then PSI."
+        },
+        {
+          "type": "text",
+          "text": "Why an array? Chlorophyll extracted into a solvent still absorbs light, but it can't do any part of photosynthesis. Its excited electron just drops back, and the energy is lost as heat or light."
+        },
+        {
+          "type": "text",
+          "text": "1. More light collected. A single molecule absorbs light only now and then. A few hundred pigments funnel their energy to one reaction centre, so it is excited many times a second."
+        },
+        {
+          "type": "text",
+          "text": "2. More wavelengths used. Different pigments absorb different colours, so more of the light spectrum is harvested."
+        },
+        {
+          "type": "text",
+          "text": "3. The electron is caught. Proteins hold the reaction centre right next to an electron acceptor, so the excited electron is passed on instead of being lost."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-pigment-array",
+          "question": "Explain the advantages of pigment molecules being arranged in a photosystem, rather than existing as separate molecules. [4]",
+          "steps": [
+            "Link each feature of the array to what it achieves.",
+            "Many pigments: more light. Several pigment types: more wavelengths.",
+            "Energy funnelled to the reaction centre; electron acceptor beside it.",
+            "Contrast with a lone pigment molecule."
+          ],
+          "answer": "Many pigment molecules absorb light over a larger area, so more light energy is collected. Accessory pigments absorb a wider range of wavelengths than chlorophyll alone. Absorbed energy is passed from pigment to pigment to the reaction centre, so the reaction centre is excited often. The reaction centre is held next to an electron acceptor, so the excited electron it emits is captured. A separate pigment molecule would lose the absorbed energy as heat or light.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "more light collected; wider range of wavelengths; energy passed pigment to pigment to the reaction centre; electron acceptor beside reaction centre captures the electron; lone pigment loses energy as heat or light",
+            "requires": [
+              [
+                "more light energy is collected",
+                "absorb more light"
+              ],
+              "wider range of wavelengths",
+              [
+                "passed from pigment to pigment",
+                "energy is passed"
+              ],
+              "reaction centre",
+              "electron acceptor"
+            ],
+            "forbids": [
+              "electrons are passed from pigment to pigment",
+              "energy is produced"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reaction-centre",
+          "prompt": "Which molecule in a photosystem emits the excited electron?",
+          "hint": "Most pigments only pass energy on.",
+          "options": [
+            {
+              "text": "the special chlorophyll at the reaction centre",
+              "correct": true
+            },
+            {
+              "text": "any chlorophyll molecule that absorbs light",
+              "correct": false
+            },
+            {
+              "text": "an accessory pigment such as a carotenoid",
+              "correct": false
+            },
+            {
+              "text": "a water molecule",
+              "correct": false
+            }
+          ],
+          "explain": "Every pigment can absorb light, but only the reaction centre chlorophyll emits an electron to the acceptor. Water supplies replacement electrons later.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the special chlorophyll at the reaction centre"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-extracted-chlorophyll",
+          "prompt": "Chlorophyll dissolved in a solvent absorbs light but makes no ATP. Why?",
+          "hint": "What does an isolated molecule lack that a photosystem provides?",
+          "options": [
+            {
+              "text": "No electron acceptor is held beside it, so the energy is lost as heat or light.",
+              "correct": true
+            },
+            {
+              "text": "Extracted chlorophyll can no longer absorb red or blue light.",
+              "correct": false
+            },
+            {
+              "text": "Chlorophyll only absorbs light when accessory pigments are present.",
+              "correct": false
+            },
+            {
+              "text": "The solvent denatures the chlorophyll, as heat denatures an enzyme.",
+              "correct": false
+            }
+          ],
+          "explain": "The molecule still absorbs light, but with no acceptor and no proteins around it, the excited electron falls back and the energy is lost.",
+          "verify": {
+            "kind": "choice",
+            "truth": "No electron acceptor is held beside it, so the energy is lost as heat or light."
+          }
+        }
+      ]
+    },
+    {
+      "id": "photolysis-nadp",
+      "heading": "Photolysis, electron flow and reducing NADP",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Once the reaction centre of PSII emits an electron, it is one electron short. It can't fire again until that electron is replaced."
+        },
+        {
+          "type": "text",
+          "text": "The replacement comes from water. An enzyme complex on PSII, facing the thylakoid space, splits water using the energy from light. This is [[photolysis|photolysis]]."
+        },
+        {
+          "type": "formula",
+          "tex": "\\ce{2H2O -> O2 + 4H+ + 4e-}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "The electrons refill the PSII reaction centre. The protons ($\\ce{H+}$) stay in the thylakoid space and add to the proton gradient that makes ATP. Photosynthesis uses the protons and electrons, but not the oxygen: oxygen is a waste product. It diffuses out of the leaf, apart from some used in the plant's own respiration."
+        },
+        {
+          "type": "text",
+          "text": "Oxygen from photolysis changed the planet. Cyanobacteria were the first organisms to split water. From about 2.4 billion years ago, oxygen built up in the oceans and the atmosphere."
+        },
+        {
+          "type": "text",
+          "text": "Dissolved iron was oxidized and settled out as layers of iron oxide rock. Many anaerobic organisms died out. An ozone layer formed, and aerobic respiration, which releases far more energy per glucose, became possible."
+        },
+        {
+          "type": "text",
+          "text": "From PSII, the excited electrons pass along an [[electron-transport-chain|electron transport chain]] of carriers in the thylakoid membrane to PSI. They lose energy as they go; the next section shows how that energy makes ATP."
+        },
+        {
+          "type": "text",
+          "text": "PSI absorbs light too. Its reaction centre emits electrons at high energy again, and the electrons arriving from the chain replace them."
+        },
+        {
+          "type": "definition",
+          "term": "NADP",
+          "statement": "A hydrogen carrier in photosynthesis. At PSI it gains two electrons and a proton, becoming reduced NADP, which carries that reducing power to the Calvin cycle.",
+          "plain": "A shuttle that loads up with electrons at PSI and unloads them in the Calvin cycle."
+        },
+        {
+          "type": "text",
+          "text": "On the stroma side of PSI, each NADP takes two electrons emitted by PSI. It also takes one proton from the stroma."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{NADP} + 2e^{-} + \\ce{H+} \\rightarrow \\text{reduced NADP}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "Keep the names paired: \"NADP and reduced NADP\", or \"$\\ce{NADP+}$ and NADPH\". Don't mix them, as in \"NADP and NADPH\"."
+        },
+        {
+          "type": "result",
+          "statement": "In non-cyclic electron flow, electrons travel one way: water → PSII → electron carriers → PSI → NADP.",
+          "why": "PSII's lost electrons are replaced from water, and PSI's from the chain, so every electron that ends up in reduced NADP started in water."
+        },
+        {
+          "type": "example",
+          "id": "ex-oxygen-per-nadp",
+          "question": "Isolated chloroplasts in bright light reduce 860 molecules of NADP by non-cyclic electron flow. Calculate how many oxygen molecules are released.",
+          "steps": [
+            "Each NADP takes 2 electrons: $860 \\times 2 = 1720$ electrons.",
+            "Photolysis releases 4 electrons for each $\\ce{O2}$ formed.",
+            "Oxygen molecules $= \\dfrac{1720}{4} = 430$.",
+            "Check: that is one $\\ce{O2}$ for every 2 reduced NADP, and $860 \\div 2 = 430$."
+          ],
+          "answer": "$\\text{oxygen molecules} = 430$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "860*2/4"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-photolysis",
+          "question": "Explain the role of photolysis in the light-dependent reactions. [4]",
+          "steps": [
+            "Start with the problem: PSII loses electrons.",
+            "Photolysis gives three products; say what happens to each."
+          ],
+          "answer": "Light excites the reaction centre of photosystem II, which emits electrons. Photolysis splits water molecules, releasing electrons, protons and oxygen. The electrons replace those lost from the reaction centre of photosystem II, so it can keep emitting electrons. The protons are released into the thylakoid space, adding to the proton gradient used to make ATP. Oxygen is a waste product and diffuses out.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "PSII emits electrons; photolysis splits water into electrons, protons, oxygen; electrons replace those lost by PSII; protons add to the gradient in the thylakoid space; oxygen is a waste product",
+            "requires": [
+              "photosystem II",
+              [
+                "splits water",
+                "water is split"
+              ],
+              [
+                "replace those lost",
+                "replace the electrons"
+              ],
+              "thylakoid space",
+              "proton gradient",
+              "waste product"
+            ],
+            "forbids": [
+              "oxygen comes from carbon dioxide",
+              "energy is produced",
+              "photosystem I splits water"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-nadp-electron-source",
+          "prompt": "Where do the two electrons that reduce NADP come from directly?",
+          "hint": "NADP is reduced at the end of the chain.",
+          "options": [
+            {
+              "text": "photosystem I",
+              "correct": true
+            },
+            {
+              "text": "photosystem II",
+              "correct": false
+            },
+            {
+              "text": "ATP",
+              "correct": false
+            },
+            {
+              "text": "the stroma",
+              "correct": false
+            }
+          ],
+          "explain": "PSI emits the two electrons; only the proton comes from the stroma. The electrons first came from water, via PSII and the chain.",
+          "verify": {
+            "kind": "choice",
+            "truth": "photosystem I"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-water-for-nadp",
+          "prompt": "How many water molecules must be split to supply the electrons that reduce 150 NADP?",
+          "hint": "From the equation, how many electrons does one water molecule give?",
+          "options": [
+            {
+              "text": "$150$",
+              "correct": true
+            },
+            {
+              "text": "$75$",
+              "correct": false
+            },
+            {
+              "text": "$300$",
+              "correct": false
+            }
+          ],
+          "explain": "Two water molecules give 4 electrons, so each water gives 2. Each NADP needs 2, so $150 \\times 2 \\div 2 = 150$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "150*2/2"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-oxygen-fate",
+          "prompt": "What happens to the oxygen made by photolysis?",
+          "hint": "Which products of photolysis does photosynthesis actually use?",
+          "options": [
+            {
+              "text": "Most diffuses out as a waste product.",
+              "correct": true
+            },
+            {
+              "text": "It accepts electrons at the end of the chain.",
+              "correct": false
+            },
+            {
+              "text": "It is used to reduce NADP.",
+              "correct": false
+            },
+            {
+              "text": "It is fixed in the Calvin cycle.",
+              "correct": false
+            }
+          ],
+          "explain": "Photosynthesis uses the protons and electrons from water. The oxygen is a waste product; NADP, not oxygen, is the final electron acceptor.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Most diffuses out as a waste product."
+          }
+        }
+      ]
+    },
+    {
+      "id": "chemiosmosis",
+      "heading": "Making ATP by chemiosmosis in the thylakoid",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Thylakoids make ATP the same way mitochondria do: by chemiosmosis ({{lesson:3.5}}). Making ATP using light energy is called photophosphorylation."
+        },
+        {
+          "type": "text",
+          "text": "1. Proton pumping. As excited electrons pass along the chain of carriers, they release energy. Carriers use it to pump protons from the stroma into the thylakoid space."
+        },
+        {
+          "type": "text",
+          "text": "2. A proton gradient. Photolysis adds more protons to the thylakoid space, and reducing NADP removes protons from the stroma. The membrane is impermeable to protons, so they can't leak back."
+        },
+        {
+          "type": "text",
+          "text": "3. ATP synthase. Protons diffuse back into the stroma, down their concentration gradient, through a channel in ATP synthase. This flow drives ATP synthase to join ADP and phosphate, so ATP forms in the stroma."
+        },
+        {
+          "type": "figure",
+          "id": "3-7-thylakoid-membrane",
+          "alt": "A thylakoid membrane drawn as a horizontal band, with the stroma above (low proton concentration) and the thylakoid space below (high proton concentration). From left to right the membrane holds PSII, electron carriers, PSI and ATP synthase. Light arrows hit PSII and PSI. Below PSII, photolysis: 2 water gives oxygen, 4 protons and 4 electrons, with an arrow of electrons up into PSII. Electron arrows run from PSII to the carriers and from the carriers to PSI, then up from PSI to NADP plus a proton forming reduced NADP in the stroma. A dashed arrow labelled cyclic runs from PSI back to the carriers. A proton arrow passes down through the carriers, labelled protons pumped in. A proton arrow passes up through ATP synthase, labelled protons diffuse out, with ADP plus phosphate forming ATP in the stroma.",
+          "caption": "Each job has its place: photolysis on the thylakoid-space side, NADP reduction and ATP formation on the stroma side."
+        },
+        {
+          "type": "text",
+          "text": "The electrons for the chain can come from either photosystem."
+        },
+        {
+          "type": "text",
+          "text": "Non-cyclic photophosphorylation: electrons come from PSII (and so from water). They pump protons in the chain, then pass to PSI and on to NADP. Products: ATP, reduced NADP and oxygen."
+        },
+        {
+          "type": "text",
+          "text": "Cyclic photophosphorylation: only PSI is used. Its excited electrons return to the chain, pump protons, and come back to PSI. No water is split and no NADP is reduced, so ATP is the only product."
+        },
+        {
+          "type": "text",
+          "text": "Why both? The Calvin cycle uses more ATP than reduced NADP. Cyclic flow tops up the ATP without making extra reduced NADP."
+        },
+        {
+          "type": "text",
+          "text": "The thylakoid works as a system. Photolysis happens at PSII, facing the thylakoid space. Carriers pump protons into that space. ATP synthase and NADP reduction at PSI both face the stroma, so ATP and reduced NADP are released right where the Calvin cycle uses them."
+        },
+        {
+          "type": "text",
+          "text": "The thylakoid space is a small, separate compartment, an example of [[compartmentalization|compartmentalization]]. Its proton concentration rises quickly, so a steep gradient forms. Stacks of thylakoids (grana) give a large membrane area for many photosystems and ATP synthases."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-chemiosmosis",
+          "question": "Explain how ATP is produced by chemiosmosis in a thylakoid. [5]",
+          "steps": [
+            "Follow the chain of causes: electron flow, proton pumping, gradient, diffusion, ATP.",
+            "Say where the protons go each time: into the thylakoid space, then back to the stroma."
+          ],
+          "answer": "Excited electrons from a photosystem pass along a chain of electron carriers in the thylakoid membrane. Energy released by the electrons is used to pump protons from the stroma into the thylakoid space. A proton gradient builds up, with a higher proton concentration in the thylakoid space than in the stroma. Protons diffuse back into the stroma through ATP synthase, down their concentration gradient. ATP synthase uses the energy of this flow to join ADP and phosphate, forming ATP.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "electrons pass along carriers; energy pumps protons into thylakoid space; proton gradient; protons diffuse back through ATP synthase; ADP + phosphate gives ATP",
+            "requires": [
+              "electron carriers",
+              [
+                "pump protons",
+                "protons are pumped"
+              ],
+              "thylakoid space",
+              [
+                "proton gradient",
+                "concentration gradient"
+              ],
+              "ATP synthase",
+              [
+                "ADP and phosphate",
+                "phosphorylate ADP"
+              ]
+            ],
+            "forbids": [
+              "energy is produced",
+              "uses ATP to pump"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-photophosphorylation",
+          "question": "Compare and contrast cyclic and non-cyclic photophosphorylation. [4]",
+          "steps": [
+            "Similarities: both make ATP by chemiosmosis; both use PSI.",
+            "Differences: source of electrons, photolysis and oxygen, reduced NADP.",
+            "Make each point about both."
+          ],
+          "answer": "Both make ATP by chemiosmosis, using a chain of electron carriers and ATP synthase. Both need light to excite electrons in photosystem I. In non-cyclic photophosphorylation the electrons come from photosystem II, whereas in the cyclic form they come from photosystem I and return to it. Only the non-cyclic form involves photolysis, so only it releases oxygen. Only the non-cyclic form reduces NADP; the cyclic form makes ATP alone.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both make ATP by chemiosmosis and use PSI; non-cyclic electrons from PSII, cyclic from PSI and back; only non-cyclic has photolysis and releases oxygen; only non-cyclic reduces NADP",
+            "requires": [
+              "both make ATP",
+              "ATP synthase",
+              "come from photosystem II",
+              "return to it",
+              "involves photolysis",
+              "reduces NADP"
+            ],
+            "forbids": [
+              "energy is produced",
+              "photosystem I splits water"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cyclic-products",
+          "prompt": "What does cyclic photophosphorylation produce?",
+          "hint": "Which photosystem is used, and is water split?",
+          "options": [
+            {
+              "text": "ATP only",
+              "correct": true
+            },
+            {
+              "text": "ATP and reduced NADP",
+              "correct": false
+            },
+            {
+              "text": "ATP, reduced NADP and oxygen",
+              "correct": false
+            },
+            {
+              "text": "reduced NADP only",
+              "correct": false
+            }
+          ],
+          "explain": "Electrons from PSI return to PSI, so none reach NADP, and no water is split, so no oxygen is released.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ATP only"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-leaky-membrane",
+          "prompt": "A chemical makes thylakoid membranes leaky to protons. Light still drives electron flow. What happens to ATP production?",
+          "hint": "What does ATP synthase need in order to work?",
+          "options": [
+            {
+              "text": "It falls, because no proton gradient can build up.",
+              "correct": true
+            },
+            {
+              "text": "It rises, because protons reach ATP synthase faster.",
+              "correct": false
+            },
+            {
+              "text": "It is unchanged, because electrons still flow.",
+              "correct": false
+            }
+          ],
+          "explain": "Protons leak back without passing through ATP synthase, so the gradient that drives it disappears.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It falls, because no proton gradient can build up."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-nadp-site",
+          "prompt": "Where is NADP reduced?",
+          "hint": "Reduced NADP is used by the Calvin cycle, in the stroma.",
+          "options": [
+            {
+              "text": "at PSI, on the stroma side",
+              "correct": true
+            },
+            {
+              "text": "at PSI, on the thylakoid-space side",
+              "correct": false
+            },
+            {
+              "text": "at PSII, on the stroma side",
+              "correct": false
+            },
+            {
+              "text": "at PSII, on the thylakoid-space side",
+              "correct": false
+            }
+          ],
+          "explain": "PSI passes electrons to NADP on the stroma side. Photolysis is the job on the thylakoid-space side, at PSII.",
+          "verify": {
+            "kind": "choice",
+            "truth": "at PSI, on the stroma side"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "A photosystem is an array of chlorophyll and accessory pigments in a membrane, in cyanobacteria and in chloroplasts. Absorbed energy passes to the special chlorophyll at the reaction centre, which emits an excited electron.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A single pigment molecule can't do any part of photosynthesis. The array collects more light over more wavelengths and holds the reaction centre beside an electron acceptor.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Photolysis at PSII: water gives electrons (to replace those PSII lost), protons (into the thylakoid space) and oxygen (a waste product).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Chemiosmosis: electron carriers pump protons into the thylakoid space; protons diffuse back to the stroma through ATP synthase, which makes ATP.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Non-cyclic: water → PSII → carriers → PSI → NADP, making ATP, reduced NADP and oxygen. Cyclic: PSI → carriers → PSI, making ATP only.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "NADP is reduced at PSI, on the stroma side, by two electrons from PSI and a proton from the stroma. ATP and reduced NADP go to the Calvin cycle.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying the oxygen from photosynthesis comes from carbon dioxide. It comes from water, split by photolysis at PSII.",
+    "Saying the pigments in a photosystem pass electrons to each other. They pass energy; only the reaction centre emits an electron.",
+    "Getting the protons' direction wrong. Carriers pump them into the thylakoid space; they diffuse back to the stroma through ATP synthase.",
+    "Saying cyclic photophosphorylation makes reduced NADP or oxygen. It uses PSI alone, splits no water and makes only ATP.",
+    "Mixing the names, as in \"NADP and NADPH\". Pair NADP with reduced NADP, or $\\ce{NADP+}$ with NADPH.",
+    "Saying energy is \"produced\". Light energy is absorbed and transferred to ATP and reduced NADP."
+  ],
+  "examTips": [
+    "When asked how a photosystem's structure suits its function, link each part to its job: many pigments collect more light, accessory pigments add wavelengths, and an acceptor beside the reaction centre catches the electron.",
+    "On a thylakoid diagram (Paper 1A, Paper 2 Section A), put photolysis and the high proton concentration on the thylakoid-space side, and NADP reduction and ATP formation on the stroma side.",
+    "\"Explain\" chemiosmosis as a chain of causes: electron flow, proton pumping, a gradient, diffusion through ATP synthase, then ATP. Name ATP synthase and say which way the protons move."
+  ],
+  "readingMinutes": 23
+}

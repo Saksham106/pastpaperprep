@@ -1,0 +1,694 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "1.10",
+  "slug": "classification-and-clades",
+  "title": "Classification and clades",
+  "level": "AHL",
+  "topic": 1,
+  "summary": "Classification sorts the huge diversity of life into named groups. The traditional ranks, from kingdom down to species, are arbitrary and don't always match how evolution branched, so biologists now prefer [[clade|clades]]: a [[common-ancestor|common ancestor]] and all of its descendants, identified mainly from gene and protein sequences. Comparing rRNA base sequences split all life into three domains: Bacteria, Archaea and Eukarya.",
+  "goals": [
+    {
+      "text": "Explain why organisms need to be classified, and what a finished classification makes possible.",
+      "bullets": [
+        "A3.2.1"
+      ]
+    },
+    {
+      "text": "List the traditional ranks in order, and explain why fixed ranks don't always match the way evolution branched.",
+      "bullets": [
+        "A3.2.2"
+      ]
+    },
+    {
+      "text": "Define a clade, and decide whether a group of organisms is one.",
+      "bullets": [
+        "A3.2.4"
+      ]
+    },
+    {
+      "text": "Explain the advantages of classifying by evolutionary relationships, and why sequence data are the most objective evidence for a clade.",
+      "bullets": [
+        "A3.2.3",
+        "A3.2.4"
+      ]
+    },
+    {
+      "text": "Outline how rRNA base sequences led to the classification of all organisms into three domains.",
+      "bullets": [
+        "A3.2.9"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "1.4",
+    "1.8"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "kingdom phylum class order family genus species",
+    "taxonomic hierarchy",
+    "what is a clade",
+    "cladistics vs traditional classification",
+    "three domains of life",
+    "Woese rRNA classification"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-genus-name",
+      "prompt": "The English oak's scientific name is Quercus robur. What does the word Quercus name?",
+      "hint": "The first word is written with a capital letter.",
+      "options": [
+        {
+          "text": "its genus",
+          "correct": true
+        },
+        {
+          "text": "its family",
+          "correct": false
+        },
+        {
+          "text": "its species",
+          "correct": false
+        },
+        {
+          "text": "its kingdom",
+          "correct": false
+        }
+      ],
+      "explain": "The first word is the genus. Both words together name the species. Revise it in {{lesson:1.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "its genus"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-common-ancestor",
+      "prompt": "Two species share a common ancestor. What does this mean?",
+      "hint": "Think of two branches growing from one stem.",
+      "options": [
+        {
+          "text": "Both evolved from the same earlier species.",
+          "correct": true
+        },
+        {
+          "text": "One of them evolved from the other.",
+          "correct": false
+        },
+        {
+          "text": "They can interbreed and produce fertile offspring.",
+          "correct": false
+        }
+      ],
+      "explain": "Both descend from one ancestral species. Neither living species is the ancestor of the other. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Both evolved from the same earlier species."
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-luca-evidence",
+      "prompt": "Which feature shared by all living organisms is evidence that they descend from one [[last-universal-common-ancestor|last universal common ancestor]]?",
+      "hint": "Look for something every cell has, from bacteria to humans.",
+      "options": [
+        {
+          "text": "the same genetic code",
+          "correct": true
+        },
+        {
+          "text": "a nucleus",
+          "correct": false
+        },
+        {
+          "text": "a cell wall",
+          "correct": false
+        },
+        {
+          "text": "chloroplasts",
+          "correct": false
+        }
+      ],
+      "explain": "Almost all organisms use the same genetic code, which is best explained by descent from one ancestor. Prokaryotes have no nucleus, and animal cells have no cell wall or chloroplasts. Revise it in {{lesson:1.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the same genetic code"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "ranks",
+      "heading": "Why classify, and the traditional ranks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Biologists have named about two million [[species|species]], and many more are still undescribed. Nobody can study that many one at a time. Classification sorts them into groups, so each organism is placed among its relatives."
+        },
+        {
+          "type": "text",
+          "text": "Once organisms are classified, much more research becomes possible. You can find a species' close relatives, compare them, look up what is known about the whole group, and survey the diversity of a habitat."
+        },
+        {
+          "type": "text",
+          "text": "Each named group in a classification is a [[taxon|taxon]] (plural taxa). In the traditional system every taxon has a rank. From broadest to narrowest the ranks are kingdom, phylum, class, order, family, genus, then species."
+        },
+        {
+          "type": "definition",
+          "term": "taxon",
+          "statement": "Any named group of organisms in a classification, at any level, such as a species, a genus or a kingdom.",
+          "plain": "One box in the classification, whatever its size."
+        },
+        {
+          "type": "text",
+          "text": "The western honey bee, Apis mellifera, is in kingdom Animalia, phylum Arthropoda, class Insecta, order Hymenoptera, family Apidae and genus Apis. Its species name is the genus plus a second word, as in [[binomial-nomenclature|binomial nomenclature]]."
+        },
+        {
+          "type": "result",
+          "statement": "Taxa nest inside each other. Two organisms in the same taxon are also in every broader taxon above it, but not necessarily in the narrower ones below it.",
+          "why": "Each kingdom holds several phyla, each phylum several classes, and so on down to species."
+        },
+        {
+          "type": "text",
+          "text": "The ranks have a problem. Evolution is gradual: populations diverge a little at a time, and lineages branch again and again. So variation forms a smooth gradation, with no natural break where a genus ends and a family begins."
+        },
+        {
+          "type": "text",
+          "text": "That makes fixed ranks arbitrary. No rule says how different two groups must be to count as separate families rather than separate genera. A family of beetles and a family of mammals need not be equally old or equally varied."
+        },
+        {
+          "type": "text",
+          "text": "Ranks can also cut across the branching pattern. Birds and crocodiles share a more recent [[common-ancestor|common ancestor]] than crocodiles share with lizards. Yet the traditional class Reptilia holds crocodiles and lizards, and birds get a class of their own, Aves."
+        },
+        {
+          "type": "text",
+          "text": "Cladistics offers another approach. It groups organisms into clades by common ancestry, with no fixed ranks. Moving from ranked taxa to unranked clades is an example of a [[paradigm-shift|paradigm shift]]: a change in the whole framework scientists work within, not just one new fact."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-ranks",
+          "question": "Explain why the traditional ranks of classification often fail to match the way lineages have branched during evolution. [3]",
+          "steps": [
+            "Start from evolution: divergence is gradual, so there are no sharp breaks.",
+            "So the boundaries between ranks are arbitrary.",
+            "Add a consequence: taxa of the same rank aren't equivalent, or a taxon can leave out part of a branch."
+          ],
+          "answer": "Evolution produces gradual divergence, so variation between groups is a continuous gradation. There is no objective point at which a group becomes a separate genus, family or order, so fixed ranks are arbitrary. Taxa of the same rank, such as two families, need not be equivalent in age or diversity. A ranked taxon may also leave out some descendants of its common ancestor, as the class of reptiles leaves out birds.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "gradual divergence gives continuous gradation; no objective boundaries so ranks arbitrary; same-rank taxa not equivalent; taxon may omit descendants of its common ancestor",
+            "requires": [
+              "gradual",
+              [
+                "continuous gradation",
+                "gradation"
+              ],
+              "arbitrary",
+              [
+                "not equivalent",
+                "need not be equivalent",
+                "not comparable"
+              ],
+              "descendants of its common ancestor"
+            ],
+            "forbids": [
+              "ranks match evolution",
+              "birds evolved from crocodiles"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rank-order",
+          "prompt": "Which list gives the traditional ranks from broadest to narrowest?",
+          "hint": "Class comes before order; family comes before genus.",
+          "options": [
+            {
+              "text": "kingdom, phylum, class, order, family, genus, species",
+              "correct": true
+            },
+            {
+              "text": "kingdom, class, phylum, order, family, genus, species",
+              "correct": false
+            },
+            {
+              "text": "kingdom, phylum, order, class, family, genus, species",
+              "correct": false
+            },
+            {
+              "text": "kingdom, phylum, class, order, genus, family, species",
+              "correct": false
+            }
+          ],
+          "explain": "Kingdom, phylum, class, order, family, genus, species. A memory aid such as \"King Philip came over for good soup\" helps.",
+          "verify": {
+            "kind": "choice",
+            "truth": "kingdom, phylum, class, order, family, genus, species"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rank-nesting",
+          "prompt": "Two moth species are classified in the same order. Which must also be true?",
+          "hint": "A shared rank carries every broader rank with it, never a narrower one.",
+          "options": [
+            {
+              "text": "They are in the same class.",
+              "correct": true
+            },
+            {
+              "text": "They are in the same family.",
+              "correct": false
+            },
+            {
+              "text": "They are in the same genus.",
+              "correct": false
+            },
+            {
+              "text": "They can interbreed and produce fertile offspring.",
+              "correct": false
+            }
+          ],
+          "explain": "An order sits inside one class, so both moths are in the same class, phylum and kingdom. An order holds many families, so they may be in different families.",
+          "verify": {
+            "kind": "choice",
+            "truth": "They are in the same class."
+          }
+        }
+      ]
+    },
+    {
+      "id": "clades",
+      "heading": "Clades: classifying by common ancestry",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The ideal classification follows evolutionary relationships. Every group in it would hold organisms that all evolved from one common ancestor. Such a group is a [[clade|clade]]."
+        },
+        {
+          "type": "definition",
+          "term": "clade",
+          "statement": "A group made up of a common ancestor and all of the organisms descended from it. Its members share characteristics inherited from that ancestor.",
+          "plain": "One whole branch of the tree of life, cut off at its base."
+        },
+        {
+          "type": "text",
+          "text": "Clades sit inside larger clades, like branches on branches. Any branching point on the tree, with everything that grew from it, is a clade. A clade can be a few species or all of life."
+        },
+        {
+          "type": "figure",
+          "id": "1-10-clade-groups",
+          "alt": "A branching tree of five species, T, P, Q, R and S, with the root at the bottom. The root splits into T and a branch that splits into P and a further branch. That branch splits into Q and a final branch that splits into R and S. A shaded box surrounds Q, R and S and the branching point where they meet: a clade, their common ancestor plus all of its descendants. A dashed box surrounds only T and P: not a clade, because their most recent common ancestor is the root, and the group leaves out its other descendants Q, R and S.",
+          "caption": "A group is a clade only if it includes every descendant of its common ancestor."
+        },
+        {
+          "type": "text",
+          "text": "By this test, birds belong in one clade with crocodiles. A \"reptile\" group that leaves out birds is not a clade, which is why cladistics treats the traditional class Reptilia as a problem."
+        },
+        {
+          "type": "text",
+          "text": "Classifying by clades has two advantages. First, every group reflects real evolutionary history, so the classification shows how organisms are related."
+        },
+        {
+          "type": "text",
+          "text": "Second, it lets you predict. Members of a clade inherited characteristics from the same ancestor, so a feature found in some members is likely in the others. If one plant makes a useful drug, its close relatives in the same clade are the best places to look for similar compounds."
+        },
+        {
+          "type": "text",
+          "text": "How do you tell which organisms share an ancestor? The most objective evidence is molecular: the base sequences of genes, or the amino acid sequences of proteins, compared between species."
+        },
+        {
+          "type": "text",
+          "text": "Sequences change by [[mutation|mutation]], and differences build up gradually over time. Species with fewer differences in the same gene usually share a more recent common ancestor. Every base is a character that can be counted, so the comparison doesn't rely on opinion. You will build trees from sequences in {{lesson:1.11}}."
+        },
+        {
+          "type": "text",
+          "text": "Morphological traits, the structures of the body, can also place organisms in clades. Birds and many extinct dinosaurs share feathers because they inherited them from a common ancestor."
+        },
+        {
+          "type": "text",
+          "text": "But similar structures can also arise by [[convergent-evolution|convergent evolution]] in distantly related groups, such as the wings of birds and insects. These [[analogous-structure|analogous structures]] would put organisms in the wrong clade, so only traits inherited from a common ancestor count."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-clade-advantages",
+          "question": "Explain the advantages of a classification in which every group is a clade. [3]",
+          "steps": [
+            "Say what a clade contains, and what that means for the classification.",
+            "Link shared ancestry to shared characteristics.",
+            "Finish with prediction, and an example."
+          ],
+          "answer": "Each group contains a common ancestor and all of its descendants, so the classification reflects evolutionary relationships. Members of a clade share characteristics inherited from their common ancestor. So the characteristics of a newly studied member can be predicted from other members of its clade. For example, close relatives of a plant that makes a useful drug are likely to make similar compounds.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "clade = common ancestor + all descendants so reflects evolutionary relationships; members share inherited characteristics; characteristics can be predicted",
+            "requires": [
+              "common ancestor",
+              "all of its descendants",
+              "evolutionary relationships",
+              "inherited",
+              [
+                "predicted",
+                "predict"
+              ]
+            ],
+            "forbids": [
+              "because they look similar",
+              "evolved from each other"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-sequence-evidence",
+          "question": "Explain why base sequences of genes give more objective evidence than morphology for placing species in clades. [3]",
+          "steps": [
+            "Sequences: differences can be counted.",
+            "Why they show ancestry: differences accumulate by mutation over time.",
+            "Why morphology can mislead: convergent evolution."
+          ],
+          "answer": "Base sequences of the same gene are compared base by base, so the number of differences can be counted rather than judged. Differences accumulate gradually by mutation, so species with fewer differences share a more recent common ancestor. Similar morphology can arise by convergent evolution in distantly related species, so it can suggest relationships that do not exist.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "differences counted; accumulate by mutation so fewer differences = more recent common ancestor; morphology misleads through convergent evolution",
+            "requires": [
+              [
+                "counted",
+                "quantified"
+              ],
+              "mutation",
+              "more recent common ancestor",
+              "convergent evolution"
+            ],
+            "forbids": [
+              "morphology cannot be used",
+              "more differences means more closely related"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-clade",
+          "prompt": "Use the tree in the figure. Which group is a clade?",
+          "hint": "Find the group's most recent common ancestor. Are all of its descendants in the group?",
+          "options": [
+            {
+              "text": "P, Q, R and S",
+              "correct": true
+            },
+            {
+              "text": "P and Q",
+              "correct": false
+            },
+            {
+              "text": "Q and S",
+              "correct": false
+            },
+            {
+              "text": "T, P and Q",
+              "correct": false
+            }
+          ],
+          "explain": "P, Q, R and S share the branching point just above the root, and they are all of its descendants. P and Q leave out R and S; Q and S leave out R; T, P and Q leave out R and S.",
+          "verify": {
+            "kind": "choice",
+            "truth": "P, Q, R and S"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-predict-in-clade",
+          "prompt": "DNA evidence places a newly found fungus in a clade where every species studied so far makes an antibiotic. What is the best prediction?",
+          "hint": "What do members of a clade share, and why?",
+          "options": [
+            {
+              "text": "It probably makes an antibiotic too, as the trait is shared within the clade.",
+              "correct": true
+            },
+            {
+              "text": "It must make exactly the same antibiotic as every other member.",
+              "correct": false
+            },
+            {
+              "text": "Nothing can be predicted until it is tested.",
+              "correct": false
+            },
+            {
+              "text": "It will look identical to the other members of the clade.",
+              "correct": false
+            }
+          ],
+          "explain": "Clade members inherited characteristics from a common ancestor, so a shared trait is a good prediction. It is a prediction, not a certainty, so it still needs testing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It probably makes an antibiotic too, as the trait is shared within the clade."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-objective-evidence",
+          "prompt": "Which evidence is the most objective for placing two species in the same clade?",
+          "hint": "Which one can be counted, unit by unit?",
+          "options": [
+            {
+              "text": "the amino acid sequence of the same protein",
+              "correct": true
+            },
+            {
+              "text": "a similar body shape",
+              "correct": false
+            },
+            {
+              "text": "living in the same habitat",
+              "correct": false
+            },
+            {
+              "text": "both having wings",
+              "correct": false
+            }
+          ],
+          "explain": "Amino acid differences can be counted. Body shape and wings can be similar through convergent evolution, and habitat says nothing about ancestry.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the amino acid sequence of the same protein"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domains",
+      "heading": "Three domains from rRNA",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Until the 1970s, all [[prokaryote|prokaryotes]] were usually placed together in one kingdom, apart from the kingdoms of [[eukaryote|eukaryotes]]. Most prokaryotes look alike under a microscope, so there was little to tell them apart."
+        },
+        {
+          "type": "text",
+          "text": "In 1977 Carl Woese and George Fox compared the base sequences of ribosomal RNA (rRNA) from many organisms. rRNA is the RNA that forms part of every [[ribosome|ribosome]]."
+        },
+        {
+          "type": "text",
+          "text": "rRNA suits this job for two reasons. Every cell makes ribosomes, so every organism has rRNA to compare. And rRNA is essential, so its sequence changes very slowly: even distantly related organisms still have sequences that can be lined up and compared."
+        },
+        {
+          "type": "text",
+          "text": "The prokaryotes split into two groups whose rRNA differed from each other about as much as from eukaryotes. So Woese proposed a new level above the kingdoms. In 1990 the three groups were named [[domain|domains]]: Bacteria, Archaea and Eukarya."
+        },
+        {
+          "type": "figure",
+          "id": "1-10-three-domains",
+          "alt": "A tree growing from left to right. At the root on the left is LUCA, the last universal common ancestor. The first branch leads to the domain Bacteria. The second branch splits again into the domain Archaea and the domain Eukarya. Bacteria and Archaea are labelled prokaryotes; Eukarya is labelled eukaryotes, including animals, plants, fungi and many single-celled groups. A dashed bracket beside Bacteria and Archaea notes that before rRNA evidence, all prokaryotes were placed in one kingdom.",
+          "caption": "All three domains trace back to the [[last-universal-common-ancestor|last universal common ancestor]] (LUCA)."
+        },
+        {
+          "type": "text",
+          "text": "Bacteria and Archaea are both prokaryotes, but their rRNA and much of their biochemistry are very different. Eukarya holds every organism with eukaryotic cells: animals, plants, fungi and many single-celled groups."
+        },
+        {
+          "type": "text",
+          "text": "This was a revolutionary reclassification. It added a level above the kingdoms, and it rested on molecular evidence rather than on how organisms look."
+        },
+        {
+          "type": "text",
+          "text": "Two side notes prevent common slips. Archaea are often linked with extreme places such as hot springs, but many live in soil, oceans and animal guts. Viruses have no ribosomes, so no rRNA, and they are not placed in any domain."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-rrna-domains",
+          "question": "Explain how evidence from rRNA led to the classification of all organisms into three domains. [4]",
+          "steps": [
+            "Why rRNA: every organism has it, and it changes slowly.",
+            "What was done: base sequences compared.",
+            "What was found, and the result: two prokaryote groups, so a new level with three domains."
+          ],
+          "answer": "All organisms have ribosomes, so rRNA can be compared across every living group. rRNA changes slowly, so even distantly related organisms can be compared. The base sequences of rRNA were compared between many species. The prokaryotes formed two groups whose rRNA was as different from each other as from eukaryotes. So a new level above kingdoms was added, with three domains: Bacteria, Archaea and Eukarya.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "all organisms have ribosomes/rRNA; changes slowly; base sequences compared; prokaryotes split into two groups; new level above kingdoms: Bacteria, Archaea, Eukarya",
+            "requires": [
+              "ribosomes",
+              [
+                "changes slowly",
+                "conserved"
+              ],
+              "base sequences",
+              "two groups",
+              "above kingdoms",
+              "Bacteria",
+              "Archaea",
+              [
+                "Eukarya",
+                "Eukaryota"
+              ]
+            ],
+            "forbids": [
+              "mRNA",
+              "Archaea are eukaryotes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-why-rrna",
+          "prompt": "Why was rRNA a good molecule for comparing all living organisms?",
+          "hint": "Think about which cells have ribosomes, and how fast an essential molecule can change.",
+          "options": [
+            {
+              "text": "Every organism has it, and its base sequence changes slowly.",
+              "correct": true
+            },
+            {
+              "text": "It is found only in prokaryotes, so they are easy to compare.",
+              "correct": false
+            },
+            {
+              "text": "Its base sequence changes quickly, so every species is unique.",
+              "correct": false
+            },
+            {
+              "text": "Viruses have it too, so they can be included.",
+              "correct": false
+            }
+          ],
+          "explain": "All cells have ribosomes, and rRNA's slow change keeps even distant groups comparable. Viruses have no ribosomes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Every organism has it, and its base sequence changes slowly."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-domain-facts",
+          "prompt": "Which statement about the three domains is correct?",
+          "hint": "Two of the domains have prokaryotic cells.",
+          "options": [
+            {
+              "text": "Bacteria and Archaea are both prokaryotes, but they are in different domains.",
+              "correct": true
+            },
+            {
+              "text": "Archaea are eukaryotes that live only in extreme environments.",
+              "correct": false
+            },
+            {
+              "text": "Fungi form a domain of their own.",
+              "correct": false
+            },
+            {
+              "text": "Viruses form a fourth domain.",
+              "correct": false
+            }
+          ],
+          "explain": "Archaea are prokaryotes and live in many habitats. Fungi are one group within Eukarya, and viruses are in no domain.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Bacteria and Archaea are both prokaryotes, but they are in different domains."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rrna-identity",
+          "prompt": "Stretches of rRNA 1,520 bases long from two bacteria are lined up. They differ at 137 positions. Calculate the percentage of positions that are identical, to 1 decimal place.",
+          "hint": "Identical positions = total − different. Then divide by the total and multiply by 100.",
+          "answer": {
+            "value": 91,
+            "tolerance": 0.05
+          },
+          "explain": "$\\frac{1520 - 137}{1520} \\times 100 = \\frac{1383}{1520} \\times 100 \\approx 91.0\\%$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(1520-137)/1520*100",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Classification is needed because there are so many species. Once organisms are classified, related species can be found, compared and studied.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Traditional ranks, broadest first: kingdom, phylum, class, order, family, genus, species. Domains sit above kingdoms. A shared rank means every broader rank is shared too.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Fixed ranks are arbitrary: evolution causes gradual divergence, so variation has no natural breaks, and a ranked taxon may leave out some descendants of its common ancestor. Cladistics uses unranked clades instead.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A clade is a common ancestor and all of its descendants. Members share inherited characteristics, so features of one member can be predicted from the others.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Base sequences of genes and amino acid sequences of proteins are the most objective evidence for clades. Morphology can be used too, but convergent evolution can mislead.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Comparing rRNA base sequences (Woese, 1977) split all organisms into three domains: Bacteria, Archaea and Eukarya. Bacteria and Archaea are both prokaryotes.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Assuming two species in the same family must share a genus. Ranks nest the other way: the same genus means the same family, order, class, phylum and kingdom, but not the reverse.",
+    "Calling any group of similar organisms a clade. A clade must contain a common ancestor and all of its descendants.",
+    "Using analogous structures, such as the wings of birds and insects, as evidence for a clade. They come from convergent evolution, not common ancestry.",
+    "Saying the three domains came from mRNA or protein sequences. They came from comparing the base sequences of rRNA.",
+    "Treating all prokaryotes as one group, or calling archaea eukaryotes. Bacteria and Archaea are both prokaryotes but form separate domains."
+  ],
+  "examTips": [
+    "\"Outline\" the need for classification: give the reason (the immense number of species) and what classification allows (finding and studying related species).",
+    "Paper 1A questions ask what two organisms in the same taxon must share. Work upwards: a shared rank means every broader rank is shared, never a narrower one.",
+    "When you \"explain\" or \"identify\" relationships (Paper 1B, Paper 2), name the most recent common ancestor or say \"all of its descendants\". \"They share a common ancestor\" alone is too vague: every organism does.",
+    "For the three domains, name the evidence exactly, base sequences of rRNA, then name all three: Bacteria, Archaea and Eukarya."
+  ],
+  "readingMinutes": 22
+}

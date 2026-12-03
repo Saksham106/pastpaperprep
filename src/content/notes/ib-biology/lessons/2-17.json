@@ -1,0 +1,688 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "2.17",
+  "slug": "niches-and-modes-of-nutrition",
+  "title": "Niches and modes of nutrition",
+  "level": "SL",
+  "topic": 2,
+  "summary": "A species' [[ecological-niche|ecological niche]] is its role in an [[ecosystem|ecosystem]]: everything it interacts with, living and non-living, including how it gets food and whether it can live with oxygen. [[autotroph|Autotrophs]] make their own carbon compounds, mostly by [[photosynthesis|photosynthesis]]; [[heterotroph|heterotrophs]] get them from other organisms, for example by eating them (animals) or by digesting dead matter outside the body ([[saprotroph|saprotrophs]]). Some protists do both, and different archaea get energy for ATP from three kinds of source.",
+  "goals": [
+    {
+      "text": "Describe a species' ecological niche through its biotic and abiotic interactions, including how it gets food.",
+      "bullets": [
+        "B4.2.1"
+      ]
+    },
+    {
+      "text": "Distinguish [[obligate-anaerobe|obligate anaerobes]], facultative anaerobes and obligate aerobes by how they tolerate oxygen.",
+      "bullets": [
+        "B4.2.2"
+      ]
+    },
+    {
+      "text": "Name the groups that photosynthesize, and outline the stages of holozoic nutrition in animals.",
+      "bullets": [
+        "B4.2.3",
+        "B4.2.4"
+      ]
+    },
+    {
+      "text": "Describe mixotrophic nutrition, using Euglena, and saprotrophic nutrition in fungi and bacteria.",
+      "bullets": [
+        "B4.2.5",
+        "B4.2.6"
+      ]
+    },
+    {
+      "text": "Outline the three energy sources that different archaea use to make ATP.",
+      "bullets": [
+        "B4.2.7"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.6",
+    "1.14",
+    "2.16"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "what is an ecological niche",
+    "obligate vs facultative anaerobe",
+    "autotroph vs heterotroph",
+    "holozoic nutrition stages",
+    "mixotroph Euglena",
+    "saprotrophs and decomposers"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-prokaryote",
+      "prompt": "Which structure do prokaryotic cells lack?",
+      "hint": "Where is a [[prokaryote|prokaryote]]'s DNA?",
+      "options": [
+        {
+          "text": "a nucleus",
+          "correct": true
+        },
+        {
+          "text": "ribosomes",
+          "correct": false
+        },
+        {
+          "text": "DNA",
+          "correct": false
+        },
+        {
+          "text": "a plasma membrane",
+          "correct": false
+        }
+      ],
+      "explain": "Prokaryotes have DNA, ribosomes (70S) and a plasma membrane, but their DNA lies free in the cytoplasm with no nucleus. Revise it in {{lesson:1.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a nucleus"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-abiotic",
+      "prompt": "Which of these is an [[abiotic-factor|abiotic factor]] for trout in a lake?",
+      "hint": "Abiotic means non-living.",
+      "options": [
+        {
+          "text": "the water temperature",
+          "correct": true
+        },
+        {
+          "text": "competition from perch",
+          "correct": false
+        },
+        {
+          "text": "parasites in the gills",
+          "correct": false
+        }
+      ],
+      "explain": "Temperature is a physical, non-living factor. Competitors and parasites are living, so they are biotic factors. Revise it in {{lesson:2.16}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the water temperature"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "niche",
+      "heading": "Niches and oxygen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[habitat|habitat]] is where a species lives. Its niche is what it does there, and what the place does to it."
+        },
+        {
+          "type": "definition",
+          "term": "ecological niche",
+          "statement": "The part a species plays in an ecosystem: the full set of its interactions with the living and non-living parts of its surroundings that affect whether it grows, survives and reproduces, including the way it gets its food.",
+          "plain": "The habitat is a species' address; the niche is its job."
+        },
+        {
+          "type": "text",
+          "text": "Biotic interactions: what it eats, what eats it, its competitors, parasites and pathogens, and partners it benefits from. Abiotic interactions: the range of temperature, water, pH, light and salinity it tolerates, and whether it can live with or without oxygen gas."
+        },
+        {
+          "type": "example",
+          "id": "ex-honeybee-niche",
+          "question": "Outline the ecological niche of the western honeybee (Apis mellifera). [3]",
+          "steps": [
+            "Say how it gets food.",
+            "Add other biotic interactions: partners, enemies, competitors.",
+            "Add an abiotic factor that affects it."
+          ],
+          "answer": "Honeybees feed on nectar and pollen collected from flowers. While feeding they pollinate the flowers, so the relationship benefits both, and they compete with other pollinating insects for flowers; they are eaten by some birds and attacked by parasitic mites. They can only forage in daylight when it is warm and dry enough to fly.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "food: nectar and pollen; biotic: pollinate flowers, compete with other pollinators, predators/parasites; abiotic: temperature/weather",
+            "requires": [
+              [
+                "nectar",
+                "pollen"
+              ],
+              "pollinate",
+              [
+                "compete",
+                "eaten by",
+                "parasitic"
+              ],
+              [
+                "warm",
+                "temperature",
+                "daylight"
+              ]
+            ],
+            "forbids": [
+              "the niche is the hive",
+              "a niche is a place"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-niche-habitat",
+          "prompt": "A student writes: \"The niche of the wood mouse is deciduous woodland.\" What is wrong?",
+          "hint": "Place or role?",
+          "options": [
+            {
+              "text": "woodland is its habitat; its niche is its role, such as what it eats and what eats it",
+              "correct": true
+            },
+            {
+              "text": "a niche is the number of mice living in one area",
+              "correct": false
+            },
+            {
+              "text": "a niche includes only abiotic factors, not the habitat",
+              "correct": false
+            },
+            {
+              "text": "a niche includes only what the species eats",
+              "correct": false
+            }
+          ],
+          "explain": "The habitat is the place. The niche covers all of the mouse's interactions there, biotic and abiotic, including how it feeds.",
+          "verify": {
+            "kind": "choice",
+            "truth": "woodland is its habitat; its niche is its role, such as what it eats and what eats it"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Organisms also differ in how they tolerate oxygen gas, an abiotic factor. Three groups are recognized."
+        },
+        {
+          "type": "definition",
+          "term": "obligate anaerobe",
+          "statement": "An organism that cannot survive where oxygen gas is present, because oxygen is toxic to it; it lives only in oxygen-free places.",
+          "plain": "Oxygen is poison to it."
+        },
+        {
+          "type": "text",
+          "text": "Examples are Clostridium bacteria in deep soil and in the gut, and the methane-producing archaea of waterlogged mud."
+        },
+        {
+          "type": "text",
+          "text": "A facultative anaerobe can live with or without oxygen. It uses [[aerobic-respiration|aerobic respiration]] when oxygen is present and switches to [[anaerobic-respiration|anaerobic respiration]] when it is not. Baker's yeast (Saccharomyces cerevisiae) is one."
+        },
+        {
+          "type": "text",
+          "text": "An obligate aerobe needs oxygen: it depends on aerobic respiration for its ATP and dies without oxygen. Most animals and plants are obligate aerobes."
+        },
+        {
+          "type": "figure",
+          "id": "2-17-oxygen-tubes",
+          "alt": "Three test tubes of nutrient jelly, A, B and C. An arrow beside them shows oxygen high at the surface of the jelly, falling to no oxygen at the bottom. In tube A, an obligate aerobe, the bacteria grow only in a band at the top. In tube B, an obligate anaerobe, they grow only near the bottom. In tube C, a facultative anaerobe, they grow all the way down, most densely at the top.",
+          "caption": "Oxygen diffuses in from the surface, so where bacteria grow in a tube of jelly shows their oxygen tolerance."
+        },
+        {
+          "type": "example",
+          "id": "ex-tube-facultative",
+          "question": "Bacteria of species S are grown in a deep tube of nutrient jelly. They grow at every depth, but most densely just below the surface. Explain this pattern. [4]",
+          "steps": [
+            "Name the group from \"grows at every depth\".",
+            "Say where the oxygen is.",
+            "Match the type of respiration to each depth.",
+            "Explain why growth is densest at the top."
+          ],
+          "answer": "Species S is a facultative anaerobe, able to survive with or without oxygen. Oxygen diffuses in from the surface, so there is oxygen near the top and none deeper down. Near the top S uses aerobic respiration, and deeper down it uses anaerobic respiration. Aerobic respiration releases much more energy per glucose, giving more ATP, so the bacteria grow fastest near the surface.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "facultative anaerobe; oxygen only near surface; aerobic at top, anaerobic below; aerobic releases more energy/ATP so most growth at top",
+            "requires": [
+              "facultative anaerobe",
+              [
+                "with or without oxygen",
+                "presence or absence of oxygen"
+              ],
+              "aerobic respiration",
+              "anaerobic respiration",
+              [
+                "more energy",
+                "more ATP"
+              ]
+            ],
+            "forbids": [
+              "obligate anaerobe",
+              "produces more energy",
+              "prefers no oxygen"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-oxygen-group",
+          "prompt": "A bacterium grows only in the bottom of a tube of nutrient jelly, where there is no oxygen. Which group does it belong to?",
+          "hint": "It avoids the oxygen completely.",
+          "options": [
+            {
+              "text": "obligate anaerobe",
+              "correct": true
+            },
+            {
+              "text": "facultative anaerobe",
+              "correct": false
+            },
+            {
+              "text": "obligate aerobe",
+              "correct": false
+            },
+            {
+              "text": "mixotroph",
+              "correct": false
+            }
+          ],
+          "explain": "Oxygen is toxic to an obligate anaerobe, so it grows only where there is none. A facultative anaerobe would grow at the top as well.",
+          "verify": {
+            "kind": "choice",
+            "truth": "obligate anaerobe"
+          }
+        }
+      ]
+    },
+    {
+      "id": "autotrophs-heterotrophs",
+      "heading": "Photosynthesis and holozoic nutrition",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every organism needs carbon compounds, to build its body and to release energy from. There are two basic ways to get them."
+        },
+        {
+          "type": "definition",
+          "term": "autotroph",
+          "statement": "An organism that makes its own carbon compounds from carbon dioxide and other simple inorganic substances, using an external energy source such as light.",
+          "plain": "It makes its own food."
+        },
+        {
+          "type": "definition",
+          "term": "heterotroph",
+          "statement": "An organism that obtains carbon compounds from other organisms, living or dead, and uses them to make the carbon compounds it needs.",
+          "plain": "It gets its food from other living things or their remains."
+        },
+        {
+          "type": "definition",
+          "term": "photosynthesis",
+          "statement": "Using light energy to make carbon compounds, such as glucose, from carbon dioxide. In plants, algae and cyanobacteria, water is split and oxygen gas is released.",
+          "plain": "Light, carbon dioxide and water in; sugar and oxygen out."
+        },
+        {
+          "type": "text",
+          "text": "Photosynthesis is the mode of nutrition of plants, algae (seaweeds and single-celled algae) and several groups of [[prokaryote|prokaryotes]], such as cyanobacteria. Plants and algae are [[eukaryote|eukaryotes]] that photosynthesize in [[chloroplast|chloroplasts]]. Cyanobacteria have no chloroplasts: their pigments sit on membranes in the cytoplasm."
+        },
+        {
+          "type": "text",
+          "text": "All animals are heterotrophs. Most feed by holozoic nutrition: food is taken into the body and digested inside it, in four stages."
+        },
+        {
+          "type": "text",
+          "text": "1. Ingestion: food is taken into the gut. 2. Digestion: enzymes in the gut [[hydrolysis|hydrolyse]] large molecules into small, soluble ones. 3. Absorption: these small molecules pass through the gut wall into the body, usually into the blood. 4. Assimilation: body cells use them, for example to build the animal's own proteins and tissues."
+        },
+        {
+          "type": "text",
+          "text": "Material that can't be digested leaves the gut as faeces (egestion)."
+        },
+        {
+          "type": "example",
+          "id": "ex-fox-holozoic",
+          "question": "A red fox (Vulpes vulpes) eats a rabbit. Outline how the fox obtains carbon compounds from the rabbit by holozoic nutrition. [4]",
+          "steps": [
+            "Ingestion: where the food goes.",
+            "Digestion: what enzymes do, and where.",
+            "Absorption: where the products go.",
+            "Assimilation: what the fox's cells do with them."
+          ],
+          "answer": "The fox ingests pieces of the rabbit, taking them into its gut. In the gut, enzymes digest the large molecules, such as proteins, by hydrolysis into small soluble molecules, such as amino acids. These are absorbed across the wall of the small intestine into the blood. The fox's cells then assimilate them, for example using the amino acids to build its own proteins.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ingested into gut; enzymes digest/hydrolyse large to small soluble molecules; absorbed across intestine wall into blood; assimilated into fox's own molecules",
+            "requires": [
+              "ingests",
+              [
+                "digest",
+                "hydrolysis"
+              ],
+              "absorbed",
+              "assimilate"
+            ],
+            "forbids": [
+              "outside its body",
+              "photosynthesis"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cyanobacteria",
+          "prompt": "Which photosynthetic organisms have no chloroplasts?",
+          "hint": "Chloroplasts are found only in eukaryotic cells.",
+          "options": [
+            {
+              "text": "cyanobacteria",
+              "correct": true
+            },
+            {
+              "text": "single-celled algae",
+              "correct": false
+            },
+            {
+              "text": "seaweeds",
+              "correct": false
+            },
+            {
+              "text": "mosses",
+              "correct": false
+            }
+          ],
+          "explain": "Cyanobacteria are prokaryotes, so they have no membrane-bound organelles; their photosynthetic pigments are on internal membranes. Algae and mosses are eukaryotes with chloroplasts.",
+          "verify": {
+            "kind": "choice",
+            "truth": "cyanobacteria"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-holozoic-order",
+          "prompt": "What is the order of the stages of holozoic nutrition?",
+          "hint": "Food has to be broken down before it can cross the gut wall.",
+          "options": [
+            {
+              "text": "ingestion, digestion, absorption, assimilation",
+              "correct": true
+            },
+            {
+              "text": "digestion, ingestion, absorption, assimilation",
+              "correct": false
+            },
+            {
+              "text": "ingestion, absorption, digestion, assimilation",
+              "correct": false
+            },
+            {
+              "text": "ingestion, digestion, assimilation, absorption",
+              "correct": false
+            }
+          ],
+          "explain": "Food is taken in, broken into small soluble molecules, absorbed into the blood, and only then used by the body's cells.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ingestion, digestion, absorption, assimilation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixotrophs-saprotrophs",
+      "heading": "Mixotrophs and saprotrophs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A mixotroph uses both modes: it is autotrophic and heterotrophic. Many single-celled protists in ocean plankton photosynthesize and also catch and eat bacteria or other small cells."
+        },
+        {
+          "type": "text",
+          "text": "Euglena (Euglena gracilis) is a single-celled protist of ponds and other fresh water. It has chloroplasts and photosynthesizes in the light, and it also takes in carbon compounds from the water around it, so it can keep growing in the dark."
+        },
+        {
+          "type": "text",
+          "text": "Mixotrophs differ in how much they rely on each mode. An obligate mixotroph needs both: it cannot grow on either mode alone. A facultative mixotroph can live on either mode alone, and uses both when it can. Euglena is facultative."
+        },
+        {
+          "type": "check",
+          "id": "check-obligate-mixotroph",
+          "prompt": "A marine protist photosynthesizes and also engulfs bacteria. In the lab it dies in the light when no bacteria are given, and dies in the dark even when bacteria are given. How is it classified?",
+          "hint": "Can it live on one mode alone?",
+          "options": [
+            {
+              "text": "an obligate mixotroph",
+              "correct": true
+            },
+            {
+              "text": "a facultative mixotroph",
+              "correct": false
+            },
+            {
+              "text": "an autotroph",
+              "correct": false
+            },
+            {
+              "text": "a saprotroph",
+              "correct": false
+            }
+          ],
+          "explain": "It fails on photosynthesis alone and on eating bacteria alone, so it needs both modes: an obligate mixotroph.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an obligate mixotroph"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "saprotroph",
+          "statement": "A heterotroph that secretes digestive enzymes onto dead organic matter, digesting it outside its body, and then absorbs the soluble products.",
+          "plain": "It digests its food outside itself, then soaks it up."
+        },
+        {
+          "type": "text",
+          "text": "Many fungi and bacteria are saprotrophs. Bread mould and the bracket fungi on fallen logs grow thread-like hyphae through their food, releasing enzymes as they go. Unlike holozoic nutrition, nothing is ingested: digestion is external."
+        },
+        {
+          "type": "definition",
+          "term": "decomposer",
+          "statement": "A saprotrophic fungus or bacterium that breaks down dead organic matter, such as dead leaves, bodies and faeces, releasing inorganic nutrients that other organisms can reuse.",
+          "plain": "Nature's recyclers."
+        },
+        {
+          "type": "text",
+          "text": "Without decomposers, elements such as nitrogen and phosphorus would stay locked in dead matter, and plants would run short of mineral nutrients."
+        },
+        {
+          "type": "example",
+          "id": "ex-earthworm-fungus",
+          "question": "An earthworm (Lumbricus terrestris) and a fungus both feed on the same fallen leaves. Distinguish between the ways they obtain carbon compounds from the leaves. [3]",
+          "steps": [
+            "Name each mode of nutrition.",
+            "Say where digestion happens in each.",
+            "Say how the products are taken in."
+          ],
+          "answer": "Both are heterotrophs, but the earthworm uses holozoic nutrition and the fungus is a saprotroph. The earthworm ingests pieces of leaf, so digestion is internal, inside its gut. The fungus secretes enzymes from its hyphae onto the leaf, so digestion is external, and it then absorbs the soluble products.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "earthworm holozoic, fungus saprotroph; earthworm ingests and digests internally in gut; fungus secretes enzymes, digests externally, absorbs products",
+            "requires": [
+              "holozoic",
+              "saprotroph",
+              "ingests",
+              "internal",
+              [
+                "secretes enzymes",
+                "secretes digestive enzymes"
+              ],
+              "external",
+              "absorbs"
+            ],
+            "forbids": [
+              "the fungus ingests",
+              "the fungus photosynthesizes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-saprotroph",
+          "prompt": "Which describes saprotrophic nutrition?",
+          "hint": "Where are the enzymes, and what is the food?",
+          "options": [
+            {
+              "text": "enzymes are secreted onto dead organic matter and the products are absorbed",
+              "correct": true
+            },
+            {
+              "text": "food is ingested and digested inside a gut",
+              "correct": false
+            },
+            {
+              "text": "carbon compounds are made from carbon dioxide using light",
+              "correct": false
+            },
+            {
+              "text": "carbon compounds are taken from a living host, harming it",
+              "correct": false
+            }
+          ],
+          "explain": "Saprotrophs digest dead matter outside the body. The others describe holozoic nutrition, photosynthesis and parasitism.",
+          "verify": {
+            "kind": "choice",
+            "truth": "enzymes are secreted onto dead organic matter and the products are absorbed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "archaea",
+      "heading": "Nutrition in archaea",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Archaea form one of life's three [[domain|domains]], alongside Bacteria and Eukarya. They are prokaryotes. Many were first found in hot springs, very salty lakes and oxygen-free mud, but they also live in soil, the oceans and animal guts."
+        },
+        {
+          "type": "text",
+          "text": "Archaea are metabolically very diverse. Every species needs ATP, but different species get the energy to make it from three kinds of source:"
+        },
+        {
+          "type": "text",
+          "text": "1. Light: some absorb light energy, using pigments other than chlorophyll. 2. Inorganic chemicals: some oxidize substances such as hydrogen, hydrogen sulfide or ammonia; many of these are [[chemoautotroph|chemoautotrophs]]. 3. Carbon compounds: some oxidize organic compounds taken from their surroundings, as heterotrophs do."
+        },
+        {
+          "type": "example",
+          "id": "ex-archaea-energy",
+          "question": "Outline the diversity of nutrition in archaea. [3]",
+          "steps": [
+            "Say what archaea are.",
+            "Give the three sources of energy for ATP production."
+          ],
+          "answer": "Archaea are a domain of prokaryotes that are metabolically very diverse. Some species use light energy to make ATP. Others release energy for ATP production by oxidizing inorganic chemicals, such as hydrogen sulfide, and others by oxidizing carbon compounds.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "domain of prokaryotes, metabolically diverse; light; oxidation of inorganic chemicals; oxidation of carbon compounds; all for ATP",
+            "requires": [
+              "diverse",
+              "light",
+              "inorganic",
+              "carbon compounds",
+              "ATP"
+            ],
+            "forbids": [
+              "chlorophyll",
+              "archaea are bacteria",
+              "only in extreme"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-vent-archaea",
+          "prompt": "Archaea living around a deep-sea vent receive no light, and almost no carbon compounds reach them. How do they most likely get energy for ATP production?",
+          "hint": "Vents release dissolved hydrogen sulfide.",
+          "options": [
+            {
+              "text": "by oxidizing inorganic chemicals",
+              "correct": true
+            },
+            {
+              "text": "by photosynthesis",
+              "correct": false
+            },
+            {
+              "text": "by oxidizing carbon compounds from other organisms",
+              "correct": false
+            },
+            {
+              "text": "they need no ATP",
+              "correct": false
+            }
+          ],
+          "explain": "With no light and almost no food from other organisms, the only remaining source is oxidizing inorganic chemicals such as hydrogen sulfide. All cells need ATP.",
+          "verify": {
+            "kind": "choice",
+            "truth": "by oxidizing inorganic chemicals"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Ecological niche: the part a species plays in an ecosystem, made up of all its biotic and abiotic interactions, including how it gets food. The habitat is only the place.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Obligate anaerobes can't survive where oxygen is present; facultative anaerobes live with or without it (aerobic or anaerobic respiration); obligate aerobes need it.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Autotrophs make carbon compounds from inorganic ones; heterotrophs get them from other organisms. Plants, algae and some prokaryotes (such as cyanobacteria) photosynthesize.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Holozoic nutrition (most animals; all animals are heterotrophs): ingestion, digestion inside the gut, absorption, assimilation.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Mixotrophs, such as Euglena, are both autotrophic and heterotrophic; obligate ones need both modes, facultative ones can live on either. Saprotrophs (decomposers: some fungi and bacteria) secrete enzymes onto dead matter and absorb the products.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Archaea, one of three domains, are metabolically diverse: to make ATP, different species use light energy, or oxidize either inorganic chemicals or carbon compounds.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using niche and habitat as if they mean the same. The habitat is where a species lives; the niche is its role there, with all its biotic and abiotic interactions.",
+    "Thinking a facultative anaerobe needs or prefers no oxygen. It survives with or without oxygen, and grows best with it.",
+    "Describing mixotrophic nutrition with only one mode. Name both: photosynthesis (autotrophic) and taking in carbon compounds or food (heterotrophic).",
+    "Writing that fungi ingest their food. Saprotrophs secrete enzymes onto dead matter and absorb the products; digestion is external.",
+    "Assuming every photosynthetic organism has chloroplasts. Cyanobacteria are prokaryotes with none.",
+    "Saying archaea are a kind of bacteria, or live only in extreme places. They are a separate domain and live in many ordinary habitats too."
+  ],
+  "examTips": [
+    "\"Describe mixotrophic nutrition\": one mark needs both halves, for example \"photosynthesizes using chloroplasts AND takes in food\".",
+    "\"Outline\" holozoic nutrition: give the four stages in order and say digestion happens inside the body.",
+    "Paper 1A oxygen questions: \"with or without oxygen\" means facultative anaerobe; \"killed by oxygen\" means obligate anaerobe.",
+    "\"Distinguish\" saprotrophic and holozoic nutrition by where digestion happens: outside the body versus inside the gut."
+  ],
+  "readingMinutes": 21
+}
