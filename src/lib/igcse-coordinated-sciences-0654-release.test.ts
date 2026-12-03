@@ -11,7 +11,7 @@ import { hasBankAccess, isPreviewQuestion } from "@/lib/access";
 import { normalizeEntitlements } from "@/lib/entitlements";
 import { getBillingPlan, getStripeConfig, isStripePriceAllowedForProduct, validateStripeConfig } from "@/lib/stripe-config";
 import { getPrivateBankObjectPrefix } from "@/lib/private-runtime-mapping";
-import { assert0654TaxonomyRepair, withoutPrintedMarks } from "@/lib/igcse-runtime";
+import { assert0654TaxonomyRepair, baseline0654Release, withoutPrintedMarks } from "@/lib/igcse-runtime";
 import { getControlledSubtopics, getSubtopicGroups, getTopicOptions } from "@/lib/taxonomy-router";
 import { normalizeBankQuestions } from "@/lib/questions";
 import official2025 from "@/data/igcse-coordinated-sciences-0654-official-2025.json";
@@ -46,7 +46,9 @@ type Runtime = {
   runtimeArtifact: Record<string, unknown>;
 };
 
-const production = runtime as unknown as Runtime;
+// The committed runtime carries the 2026 lane (igcse-coordinated-sciences-0654-2026-release.test.ts); every check
+// here runs on the byte-exact 2020-2025 release it rebuilds to.
+const production = baseline0654Release(runtime as unknown as Parameters<typeof baseline0654Release>[0]) as unknown as Runtime;
 const taxonomyDocument = taxonomy as unknown as {
   topics: Array<{ id: string; order: number; title: string; subject: string }>;
   subtopics: Array<{ id: string; title: string; ownerTopicId: string }>;
@@ -75,8 +77,8 @@ describe("IGCSE Co-ordinated Sciences 0654 production release", () => {
     expect(bank.release).toBe("gated");
     expect(bank.delivery).toBe("hosted");
     expect(bank.access).toBe("paid-bank");
-    expect(bank.questionCount).toBe(4721);
-    expect(bank.paperCount).toBe(238);
+    expect(bank.questionCount).toBe(5184);
+    expect(bank.paperCount).toBe(262);
     expect(bank.route).toBe(`/banks/${BANK}`);
     expect(isIGCSEReleaseBank(BANK)).toBe(true);
   });
@@ -244,7 +246,7 @@ describe("IGCSE Co-ordinated Sciences 0654 production release", () => {
 
   it("exposes a metadata-only private index with no answers, text, or asset paths", () => {
     expect(privateIndex.bank).toBe(BANK);
-    expect(privateIndex.questions).toHaveLength(4721);
+    expect(privateIndex.questions).toHaveLength(5184);
     const serialized = JSON.stringify(privateIndex);
     for (const key of ["summary", "accessibleText", "solution", "answer", "questionImages", "markschemeImages", "questionAssetPaths", "markschemeAssetPaths", "sourceQuestionUrl", "classificationProvenance"]) {
       expect(serialized).not.toContain(`"${key}"`);
