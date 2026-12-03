@@ -8,14 +8,14 @@ import { REFERRAL_COOKIE } from "@/lib/referral";
 import { captureConversionOutcome } from "@/lib/server-conversion-analytics";
 import { parseSignupSource, SIGNUP_SOURCE_COOKIE } from "@/lib/signup-source";
 
-// A first Google sign-in creates an already-confirmed account; count it like an email signup confirmation.
+// A first Google or Microsoft sign-in creates an already-confirmed account; count it like an email signup confirmation.
 function isFirstOAuthSignIn(user: { app_metadata?: { provider?: string }; user_metadata?: Record<string, unknown>; created_at?: string; last_sign_in_at?: string }) {
   if (!user.app_metadata?.provider || user.app_metadata.provider === "email" || !user.created_at || !user.last_sign_in_at) return false;
   return Math.abs(Date.parse(user.last_sign_in_at) - Date.parse(user.created_at)) < 120_000;
 }
 
-/** The source carried by signInWithGoogle, accepted only for the flow that set it. */
-function googleSignupSource(cookie: string | undefined, flowId: string | undefined) {
+/** The source carried by the OAuth sign-in action, accepted only for the flow that set it. */
+function oauthSignupSource(cookie: string | undefined, flowId: string | undefined) {
   if (!cookie || !flowId) return null;
   try {
     const value = JSON.parse(cookie) as { flow?: unknown; source?: unknown };
@@ -32,10 +32,11 @@ export async function GET(request: NextRequest) {
 
   const flowIds = url.searchParams.getAll("sb_flow_id");
   const flowId = flowIds[0];
-  const google = url.searchParams.get("provider") === "google" || flowIds.length > 0;
+  const provider = url.searchParams.get("provider");
+  const oauthError = provider === "microsoft" ? "microsoft" : provider === "google" || flowIds.length > 0 ? "google" : null;
   const failureUrl = new URL("/login", url.origin);
-  failureUrl.searchParams.set("error", google ? "google" : "callback");
-  if (google) failureUrl.searchParams.set("next", next);
+  failureUrl.searchParams.set("error", oauthError ?? "callback");
+  if (oauthError) failureUrl.searchParams.set("next", next);
   // Every callback, success or failure, clears the attempt's sign-up source cookie.
   const withoutSignupSource = (response: NextResponse) => {
     if (request.cookies.has(SIGNUP_SOURCE_COOKIE)) response.cookies.set(SIGNUP_SOURCE_COOKIE, "", { path: "/auth/callback", maxAge: 0 });
@@ -63,8 +64,8 @@ export async function GET(request: NextRequest) {
         await captureConversionOutcome({ outcome: "signup_confirmed", eventKey: `signup:${user.id}`, userId: user.id, occurredAt: user.created_at });
       }
     } catch { /* best effort */ }
-    // A first Google sign-in records how the visitor found us, only from the cookie this exact flow set (signInWithGoogle).
-    const signupSource = googleSignupSource(request.cookies.get(SIGNUP_SOURCE_COOKIE)?.value, flowId);
+    // A first OAuth sign-in records how the visitor found us, only from the cookie this exact flow set.
+    const signupSource = oauthSignupSource(request.cookies.get(SIGNUP_SOURCE_COOKIE)?.value, flowId);
     try {
       if (signupSource && isFirstOAuthSignIn(user) && !user.user_metadata?.signup_source) {
         await supabase.auth.updateUser({ data: { signup_source: signupSource } });

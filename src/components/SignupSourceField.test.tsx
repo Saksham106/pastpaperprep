@@ -11,7 +11,7 @@ vi.mock("@/app/auth/actions", () => ({
 
 import { MagicLinkForm } from "@/components/MagicLinkForm";
 import { PasswordSignUpForm } from "@/components/PasswordSignUpForm";
-import { GoogleSignInButton } from "@/components/GoogleSignInButton";
+import { GoogleSignInButton } from "@/components/OAuthSignInButtons";
 
 // A cold, direct landing on a sign-in page: nothing captured yet when the form first renders.
 describe("sign-up forms post the first touch on a cold landing", () => {

@@ -5,7 +5,7 @@ import { AuthEntry } from "@/components/AuthEntry";
 
 vi.mock("@/components/SignInMethods", () => ({ SignInMethods: () => <div>Existing sign-in methods</div> }));
 vi.mock("@/components/PasswordSignUpForm", () => ({ PasswordSignUpForm: () => <div>New account form</div> }));
-vi.mock("@/app/auth/actions", () => ({ signInWithGoogle: vi.fn() }));
+vi.mock("@/app/auth/actions", () => ({ signInWithGoogle: vi.fn(), signInWithMicrosoft: vi.fn() }));
 const track = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/product-analytics", async (importOriginal) => ({ ...(await importOriginal<object>()), trackProductEvent: track }));
 
@@ -34,6 +34,8 @@ describe("AuthEntry", () => {
     expect(track).toHaveBeenCalledWith("auth_page_view", { mode: "sign-up", from: "bank", bank: "ib-hl" });
     fireEvent.submit(screen.getByRole("button", { name: /continue with google/i }).closest("form")!);
     expect(track).toHaveBeenCalledWith("google_auth_click", { mode: "sign-up" });
+    fireEvent.submit(screen.getByRole("button", { name: /continue with microsoft/i }).closest("form")!);
+    expect(track).toHaveBeenCalledWith("microsoft_auth_click", { mode: "sign-up" });
     fireEvent.click(screen.getByRole("button", { name: /sign in instead/i }));
     expect(track).toHaveBeenCalledWith("auth_page_view", { mode: "sign-in", from: "bank", bank: "ib-hl" });
     expect(track.mock.calls.filter(([name]) => name === "auth_page_view")).toHaveLength(2);
@@ -73,11 +75,17 @@ describe("AuthEntry", () => {
   });
 
   it("offers Google first in both modes and explains an unfinished Google sign-in", () => {
-    render(<AuthEntry next="/dashboard" hasGoogleError />);
+    render(<AuthEntry next="/dashboard" oauthError="google" />);
     expect(screen.getByRole("button", { name: "Continue with Google" }).closest("form")!.querySelector("input[name=next]")).toHaveValue("/dashboard");
     expect(screen.getByRole("alert")).toHaveTextContent(/google sign-in didn’t finish/i);
     expect(screen.queryByText(/sign-in link is invalid/i)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /create a free account/i }));
     expect(screen.getByRole("button", { name: "Continue with Google" })).toBeInTheDocument();
+  });
+
+  it("offers Microsoft alongside Google and explains an unfinished Microsoft sign-in", () => {
+    render(<AuthEntry next="/dashboard" oauthError="microsoft" />);
+    expect(screen.getByRole("button", { name: "Continue with Microsoft" }).closest("form")!.querySelector("input[name=next]")).toHaveValue("/dashboard");
+    expect(screen.getByRole("alert")).toHaveTextContent(/microsoft sign-in didn’t finish/i);
   });
 });

@@ -1,4 +1,4 @@
-# Email-code and Google auth rollout
+# Email-code, Google and Microsoft auth rollout
 
 ## Provider readiness
 
@@ -22,3 +22,16 @@ Do not count a Google chooser or enabled-provider toggle as a completed login. A
 - Log only opaque attempt IDs, fixed phases/outcomes and allowlisted provider codes. New phases must be accepted by the downstream exception sink too.
 - Typed-code signup conversion uses the provider's confirmation-token verification boundary rather than a client form label. Supabase supports token-family aliases: invite confirmation codes can satisfy signup verification, and recovery codes can satisfy the combined email fallback. Do not describe these as strictly isolated provider flows. The existing Google first-signup classifier remains a two-minute provider-timestamp heuristic with stable event-key deduplication, not a new authoritative event ledger.
 - Explicit Google flows carry their own PKCE flow ID. Legacy callbacks and recovery starts retain their existing latest-verifier behavior; this is not a claim that all concurrent recovery starts are isolated.
+
+## Microsoft sign-in
+
+"Continue with Microsoft" uses Supabase's `azure` provider with the `email` scope, the same PKCE callback as Google (`provider=microsoft` on `/auth/callback`), and `/login?error=microsoft` on failure. The button calls Supabase directly, so **enable the provider before the code reaches production**; until then a click returns to `/login` with "Microsoft sign-in didn't finish."
+
+Setup (Microsoft Entra admin center → App registrations):
+
+1. New registration, name `PastPaperPrep`, account type **any organizational directory and personal Microsoft accounts** (Supabase's default `common` tenant). Redirect URI: Web, `https://wrigscheuwsooyvayclz.supabase.co/auth/v1/callback`.
+2. Manifest: `optionalClaims.idToken` = `email` + `xms_edov`, `optionalClaims.accessToken` = `xms_edov` (lets Supabase tell verified emails apart).
+3. Certificates & secrets → new client secret (24 months; diary the rotation, an expired secret breaks sign-in). Copy the **Value**, not the Secret ID.
+4. Supabase → Authentication → Sign In / Providers → Azure: enable, paste the Application (client) ID and the secret Value, leave Azure Tenant URL empty.
+
+School accounts: tenants that only allow consent to apps from verified publishers will block the app until it has Microsoft publisher verification (needs a Microsoft AI Cloud Partner Program ID and a verified domain). Students on those tenants still have email sign-in.

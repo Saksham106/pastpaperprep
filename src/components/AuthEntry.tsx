@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { GoogleSignInButton } from "@/components/GoogleSignInButton";
+import { GoogleSignInButton, MicrosoftSignInButton } from "@/components/OAuthSignInButtons";
 import { PasswordSignUpForm } from "@/components/PasswordSignUpForm";
 import { SignInMethods } from "@/components/SignInMethods";
 import { authDestination } from "@/lib/auth-funnel";
@@ -9,7 +9,7 @@ import { trackProductEvent } from "@/lib/product-analytics";
 
 type AuthMode = "sign-in" | "sign-up";
 
-export function AuthEntry({ next, hasLinkError = false, hasGoogleError = false, initialMode = "sign-in" }: { next: string; hasLinkError?: boolean; hasGoogleError?: boolean; initialMode?: AuthMode }) {
+export function AuthEntry({ next, hasLinkError = false, oauthError = null, initialMode = "sign-in" }: { next: string; hasLinkError?: boolean; oauthError?: "google" | "microsoft" | null; initialMode?: AuthMode }) {
   const [mode, setMode] = useState<AuthMode>(initialMode);
   const signingIn = mode === "sign-in";
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -40,9 +40,12 @@ export function AuthEntry({ next, hasLinkError = false, hasGoogleError = false, 
         </p>
       )}
 
-      {hasGoogleError && <p className="form-message error auth-link-error" role="alert">Google sign-in didn’t finish. Try again.</p>}
+      {oauthError && <p className="form-message error auth-link-error" role="alert">{oauthError === "microsoft" ? "Microsoft" : "Google"} sign-in didn’t finish. Try again.</p>}
 
-      <GoogleSignInButton next={next} mode={mode} />
+      <div className="oauth-buttons">
+        <GoogleSignInButton next={next} mode={mode} />
+        <MicrosoftSignInButton next={next} mode={mode} />
+      </div>
       <div className="auth-divider"><span>or use email</span></div>
 
       {signingIn ? <SignInMethods next={next} initialMethod={hasLinkError ? "email" : "password"} /> : <PasswordSignUpForm next={next} />}

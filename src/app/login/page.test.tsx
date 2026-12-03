@@ -29,4 +29,11 @@ describe("LoginPage", () => {
     expect(alert).toHaveTextContent(/sign-in link is invalid or expired/i);
     expect(alert).toHaveClass("auth-link-error");
   });
+
+  it("treats a Microsoft error as an unfinished OAuth sign-in, not a bad link", async () => {
+    render(await LoginPage({ searchParams: Promise.resolve({ error: "microsoft" }) }));
+
+    expect(screen.getByRole("alert")).toHaveTextContent(/microsoft sign-in didn’t finish/i);
+    expect(screen.getByRole("tab", { name: /password/i })).toHaveAttribute("aria-selected", "true");
+  });
 });

@@ -5,7 +5,7 @@ vi.mock("@/app/auth/actions", () => actions);
 import { EmailCodeForm } from "./CheckEmailHelp";
 import { MagicLinkForm } from "./MagicLinkForm";
 import { PasswordSignUpForm } from "./PasswordSignUpForm";
-import { GoogleSignInButton } from "./GoogleSignInButton";
+import { GoogleSignInButton } from "./OAuthSignInButtons";
 beforeEach(() => {
   vi.useFakeTimers(); vi.resetAllMocks();
   actions.requestMagicLink.mockResolvedValue({ status: "success", message: "accepted" });
