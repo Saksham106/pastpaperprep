@@ -33,7 +33,7 @@ describe("Pepper's account note", () => {
   });
 
   it("leads with a failed payment and where to pay it", () => {
-    const notice: PaymentFailedNotice = { invoiceId: "in_1", amountCents: 999, currency: "usd", accessEndsAt: "2026-12-09T00:00:00Z", accessEnded: false, nextRetryAt: "2026-12-05T00:00:00Z", payUrl: null };
+    const notice: PaymentFailedNotice = { invoiceId: "in_1", amountCents: 999, currency: "usd", accessEndsAt: "2026-12-09T00:00:00Z", accessEnded: false, nextRetryAt: "2026-12-05T00:00:00Z", payUrl: null, reason: null, canRetry: false };
     const lines = billingLines([{ id: "sub_1", status: "past_due", customer: "cus_1" }], notice);
     expect(lines[0]).toBe("A payment of 9.99 USD is unpaid. Paid access continues until 9 December 2026 unless it is paid. The card will be tried again on 5 December 2026.");
     expect(lines[1]).toContain("/account/billing");
