@@ -52,20 +52,41 @@ function dismissalKey(accountId: string | undefined, invoiceId: string) {
 }
 
 /**
- * The pop-up opens once per account per failed bill, ever, on this browser; after that only the banner shows.
- * Every bill it was shown for is remembered (not just the latest), so another account or an older bill can't
- * make it reopen. If storage is blocked we can't remember it, so it never opens at all.
+ * The pop-up opens at most three times per account per failed bill, each at a moment that matters:
+ * - "first": the first visit after the payment fails;
+ * - "final": the first visit in the last 3 days before access ends;
+ * - "ended": the first visit after access ends.
+ * A stage missed (no visit in that window) is skipped, never shown late: someone who returns after access
+ * ended sees only "ended". Every bill and stage shown is remembered (not just the latest), so another account
+ * or an older bill can't make it reopen. If storage is blocked we can't remember it, so it never opens at all.
  */
+export type PopupStage = "first" | "final" | "ended";
+const STAGE_RANK: Record<PopupStage, number> = { first: 1, final: 2, ended: 3 };
+const FINAL_WINDOW_MS = 3 * 24 * 60 * 60 * 1000;
 const POPUP_MEMORY = 50;
-function claimPopup(accountId: string | undefined, invoiceId: string) {
-  const key = `${accountId ?? ""}|${invoiceId}`;
+
+export function popupStage(notice: Notice, nowMs: number): PopupStage {
+  if (notice.accessEnded) return "ended";
+  const ends = notice.accessEndsAt ? Date.parse(notice.accessEndsAt) : Number.NaN;
+  return Number.isFinite(ends) && ends - nowMs <= FINAL_WINDOW_MS ? "final" : "first";
+}
+
+/** "first" keeps the key format from before stages existed, so a bill already shown doesn't pop up again. */
+function popupKey(accountId: string | undefined, invoiceId: string, stage: PopupStage) {
+  const bill = `${accountId ?? ""}|${invoiceId}`;
+  return stage === "first" ? bill : `${bill}|${stage}`;
+}
+
+function claimPopup(accountId: string | undefined, invoiceId: string, stage: PopupStage) {
   let seen: string[] = [];
   try {
     const parsed: unknown = JSON.parse(read("localStorage", POPUP_KEY) ?? "[]");
     seen = Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === "string") : [];
   } catch { seen = []; }
-  if (seen.includes(key)) return false;
-  const next = [...seen, key].slice(-POPUP_MEMORY);
+  // A later stage already shown (say "ended") means an earlier one never needs to show.
+  const shownBefore = (Object.keys(STAGE_RANK) as PopupStage[]).some((earlier) => STAGE_RANK[earlier] >= STAGE_RANK[stage] && seen.includes(popupKey(accountId, invoiceId, earlier)));
+  if (shownBefore) return false;
+  const next = [...seen, popupKey(accountId, invoiceId, stage)].slice(-POPUP_MEMORY);
   write("localStorage", POPUP_KEY, JSON.stringify(next));
   return read("localStorage", POPUP_KEY) === JSON.stringify(next);
 }
@@ -127,6 +148,31 @@ export function noticeNext(notice: Notice, placement: PaymentNoticePlacement) {
   }
   if (placement === "pricing") parts.push("Pay it to change plan.");
   return parts.join(" ");
+}
+
+/** "today", "tomorrow" or the weekday, in the student's own time zone. */
+function endsDay(iso: string, nowMs: number) {
+  const ends = new Date(iso);
+  if (!Number.isFinite(ends.getTime())) return null;
+  const startOfDay = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+  const days = Math.round((startOfDay(ends) - startOfDay(new Date(nowMs))) / 86_400_000);
+  if (days <= 0) return "today";
+  if (days === 1) return "tomorrow";
+  return new Intl.DateTimeFormat("en-US", { weekday: "long" }).format(ends);
+}
+
+/** The pop-up's words for each stage. Later stages lead with what changes for the student. */
+export function popupCopy(notice: Notice, stage: PopupStage, placement: PaymentNoticePlacement, nowMs: number) {
+  const why = reasonCopy(notice.reason);
+  const tip = reasonTip(notice.reason);
+  const reason = [why, tip].filter(Boolean).join(" ") || null;
+  if (stage === "first") return { title: noticeTitle(notice), text: reason, next: noticeNext(notice, placement) };
+  const amount = money(notice.amountCents, notice.currency);
+  const unpaid = amount ? `Your ${amount} renewal is still unpaid.` : "Your renewal is still unpaid.";
+  const text = [unpaid, reason].filter(Boolean).join(" ");
+  if (stage === "ended") return { title: "Your access is paused.", text, next: "Pay it to unlock your banks right away." };
+  const day = notice.accessEndsAt ? endsDay(notice.accessEndsAt, nowMs) : null;
+  return { title: day ? `Your access ends ${day}.` : "Your access ends soon.", text, next: "Pay it to keep studying without a break." };
 }
 
 /** Banner second line: why, then what's next. */
@@ -285,7 +331,7 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
   const shownInvoice = useRef<string | null>(null);
   /** Bumped when the account or bill changes: an older retry's answer is then dropped. */
   const retryGeneration = useRef(0);
-  const [popup, setPopup] = useState<string | null>(null);
+  const [popup, setPopup] = useState<{ invoiceId: string; stage: PopupStage; at: number } | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const check = useCallback(async () => {
@@ -310,8 +356,10 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
     // A different bill (or none) starts fresh; the same bill keeps the student's retry feedback.
     if (shownInvoice.current !== (visible?.invoiceId ?? null)) { retryGeneration.current += 1; setRetry(null); setRetryHidden(false); }
     shownInvoice.current = visible?.invoiceId ?? null;
-    const openPopup = visible ? claimPopup(accountId, visible.invoiceId) : false;
-    setPopup((current) => openPopup ? visible!.invoiceId : current && current === visible?.invoiceId ? current : null);
+    const at = Date.now();
+    const stage = visible ? popupStage(visible, at) : null;
+    const openPopup = visible && stage ? claimPopup(accountId, visible.invoiceId, stage) : false;
+    setPopup((current) => openPopup && visible && stage ? { invoiceId: visible.invoiceId, stage, at } : current && current.invoiceId === visible?.invoiceId ? current : null);
     setShown(visible ? { notice: visible, accountId } : null);
     setEnding(!next && endingLive && ENDING_PLACEMENTS.has(placement) ? { ending: endingLive, accountId } : null);
   }, [placement]);
@@ -355,14 +403,15 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
     trackProductEvent("access_ending_notice_view", { placement, interval: ending.ending.interval });
   }, [ending, placement]);
 
-  const popupOpen = Boolean(popup && shown?.notice.invoiceId === popup);
+  const popupOpen = Boolean(popup && shown?.notice.invoiceId === popup.invoiceId);
+  const popupStageOpen = popupOpen ? popup!.stage : null;
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (!popupOpen || !dialog || dialog.open) return;
+    if (!popupStageOpen || !dialog || dialog.open) return;
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
-    trackProductEvent("payment_failed_popup_view", { placement });
-  }, [popupOpen, placement]);
+    trackProductEvent("payment_failed_popup_view", { placement, stage: popupStageOpen });
+  }, [popupStageOpen, placement]);
 
   if (!shown && ending) {
     const { ending: plan, accountId } = ending;
@@ -438,7 +487,7 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
       if (typeof dialog.close === "function") dialog.close();
       else dialog.removeAttribute("open");
     }
-    if (popup) trackProductEvent("payment_failed_popup_close", { placement });
+    if (popup) trackProductEvent("payment_failed_popup_close", { placement, stage: popup.stage });
     setPopup(null);
   }
 
@@ -455,10 +504,9 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
       ? <button className={`button secondary ${styles.action}`} type="button" disabled={retry?.kind === "pending"} onClick={() => retryCard(surface)}>{retry?.kind === "pending" ? "Retrying…" : "Retry my card"}</button>
       : null}
   </>;
-  const why = reasonCopy(notice.reason);
-  const tip = reasonTip(notice.reason);
+  const copy = popup && popupOpen ? popupCopy(notice, popup.stage, placement, popup.at) : null;
 
-  const dialog = popupOpen ? (
+  const dialog = copy ? (
     // Closes on the X, Escape, or a click on the dimmed backdrop (the dialog element itself, outside the panel).
     <dialog ref={dialogRef} className={styles.dialog} aria-labelledby="payment-popup-title" onClose={closePopup} onClick={(event) => { if (event.target === event.currentTarget) closePopup(); }}>
       <div className={styles.dialogPanel}>
@@ -468,9 +516,9 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
           <p className={styles.dialogText}>You&apos;re all set.</p>
           <div className={styles.dialogActions}><button className={`button primary ${styles.action}`} type="button" onClick={closePopup}>Done</button></div>
         </> : <>
-          <h2 id="payment-popup-title" className={styles.dialogTitle}>{noticeTitle(notice)}</h2>
-          {why ? <p className={styles.dialogText}>{why}{tip ? ` ${tip}` : ""}</p> : null}
-          <p className={styles.dialogNext}>{noticeNext(notice, placement)}</p>
+          <h2 id="payment-popup-title" className={styles.dialogTitle}>{copy.title}</h2>
+          {copy.text ? <p className={styles.dialogText}>{copy.text}</p> : null}
+          {copy.next ? <p className={styles.dialogNext}>{copy.next}</p> : null}
           {feedback}
           <div className={styles.dialogActions}>{buttons("popup")}</div>
         </>}
