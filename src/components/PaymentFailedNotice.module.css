@@ -128,3 +128,106 @@
   background: var(--success-soft);
   border-color: color-mix(in srgb, var(--success) 28%, transparent);
 }
+
+/* One-time pop-up for a newly failed bill. Closing it leaves the banner. */
+.dialog {
+  position: fixed;
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 30px 28px 22px;
+  overflow: auto;
+  color: var(--ink);
+  background: var(--surface-raised);
+  border: 1px solid var(--line-strong);
+  border-top: 4px solid var(--danger);
+  border-radius: 16px;
+  box-shadow: 0 30px 90px rgb(25 34 54 / .28);
+}
+
+.dialog::backdrop {
+  background: rgb(25 34 54 / .48);
+  backdrop-filter: blur(4px);
+}
+
+.dialog[open] {
+  animation: payment-popup-rise 220ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
+@keyframes payment-popup-rise {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.dialogClose {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.dialogClose:hover,
+.dialogClose:focus-visible {
+  color: var(--ink);
+  background: var(--danger-soft);
+}
+
+.dialogTitle {
+  margin: 0 36px 10px 0;
+  font: 700 1.45rem/1.2 var(--font-display);
+  letter-spacing: -.01em;
+}
+
+.dialogText {
+  margin: 0 0 6px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.dialogNext {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.dialogActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.dialogActions .action {
+  width: 100%;
+}
+
+.notNow {
+  display: block;
+  margin: 12px auto 0;
+  padding: 6px 10px;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.notNow:hover,
+.notNow:focus-visible {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open] { animation: none; }
+}

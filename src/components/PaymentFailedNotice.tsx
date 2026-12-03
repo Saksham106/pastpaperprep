@@ -16,6 +16,7 @@ type EventPlacement = PaymentNoticePlacement | "checkout";
 const DISMISS_KEY = "ppp:payment-notice-dismissed";
 const CLEAR_KEY = "ppp:payment-notice-clear";
 const CLEAR_TTL_MS = 15 * 60 * 1000;
+const POPUP_KEY = "ppp:payment-notice-popup";
 
 function today() {
   const now = new Date();
@@ -50,6 +51,17 @@ function dismissalKey(accountId: string | undefined, invoiceId: string) {
   return `${accountId ?? ""}|${invoiceId}|${today()}`;
 }
 
+/**
+ * The pop-up opens once per account per failed bill, then the banner carries on alone.
+ * If storage is blocked we can't remember it was shown, so it doesn't open at all.
+ */
+function claimPopup(accountId: string | undefined, invoiceId: string) {
+  const key = `${accountId ?? ""}|${invoiceId}`;
+  if (read("localStorage", POPUP_KEY) === key) return false;
+  write("localStorage", POPUP_KEY, key);
+  return read("localStorage", POPUP_KEY) === key;
+}
+
 function money(cents: number, currency: string) {
   try { return new Intl.NumberFormat("en-US", { style: "currency", currency: currency.toUpperCase() }).format(cents / 100); } catch { return null; }
 }
@@ -64,41 +76,54 @@ export function noticeState(notice: Notice): "grace" | "ended" | "no_date" {
 }
 
 const REASON_COPY: Record<PaymentFailureReason, string> = {
-  insufficient_funds: "Your card didn't have enough funds.",
-  declined: "Your bank declined it. Some banks block online or international payments until you allow them.",
-  link_declined: "The payment through Link was declined.",
-  expired_card: "Your saved card has expired.",
-  incorrect_details: "Your saved card details were rejected.",
-  card_unusable: "Your bank won't accept payments on this card.",
-  authentication_required: "Your bank needs you to confirm this payment.",
+  insufficient_funds: "Not enough funds on your card.",
+  declined: "Your bank declined it.",
+  link_declined: "Your Link payment was declined.",
+  expired_card: "Your card has expired.",
+  incorrect_details: "Your card details were rejected.",
+  card_unusable: "Your bank blocked this card.",
+  authentication_required: "Your bank needs you to confirm it.",
+};
+
+/** One extra hint, shown only in the pop-up where there's room for it. */
+const REASON_TIP: Partial<Record<PaymentFailureReason, string>> = {
+  declined: "Some banks block online payments until you allow them in your banking app.",
+  authentication_required: "Confirm it on the payment page, then you're done.",
 };
 
 export function reasonCopy(reason: PaymentFailureReason | null) {
   return reason ? REASON_COPY[reason] ?? null : null;
 }
 
-/** First line: what happened, in plain words. */
-export function noticeTitle(notice: Notice) {
-  const amount = money(notice.amountCents, notice.currency);
-  return amount ? `Your ${amount} renewal payment didn't go through.` : "Your renewal payment didn't go through.";
+export function reasonTip(reason: PaymentFailureReason | null) {
+  return reason ? REASON_TIP[reason] ?? null : null;
 }
 
-/** Second line: why, what Stripe does next, and what it means for access. */
-export function noticeDetail(notice: Notice, placement: PaymentNoticePlacement) {
+/** First line: what happened. */
+export function noticeTitle(notice: Notice) {
+  const amount = money(notice.amountCents, notice.currency);
+  return amount ? `Your ${amount} renewal didn't go through.` : "Your renewal didn't go through.";
+}
+
+/** What Stripe does next and what it means for access, in one short line. */
+export function noticeNext(notice: Notice, placement: PaymentNoticePlacement) {
   const parts: string[] = [];
-  const why = reasonCopy(notice.reason);
-  if (why) parts.push(why);
   const retry = notice.nextRetryAt ? shortDate(notice.nextRetryAt) : null;
-  // Stripe only re-runs a retry with the same card when the card itself isn't the problem.
+  // Stripe's retry reuses the same card, so it's only worth mentioning when the card itself isn't the problem.
   const autoRetry = retry && retryAllowed(notice.reason, true) ? retry : null;
   const ends = notice.accessEndsAt ? shortDate(notice.accessEndsAt) : null;
-  if (notice.accessEnded) parts.push("Your access is paused until it's paid.");
-  else if (autoRetry && ends) parts.push(`We'll try again automatically on ${autoRetry}. You keep access until ${ends}.`);
-  else if (ends) parts.push(`You keep access until ${ends}.`);
-  else if (autoRetry) parts.push(`We'll try again automatically on ${autoRetry}.`);
-  // On pricing the student came to buy: paying is also the way to change plan.
-  if (placement === "pricing") parts.push("Pay it to change your plan.");
+  if (notice.accessEnded) parts.push("Access paused until it's paid.");
+  else {
+    if (autoRetry) parts.push(`We'll retry ${autoRetry}.`);
+    if (ends) parts.push(`Access until ${ends}.`);
+  }
+  if (placement === "pricing") parts.push("Pay it to change plan.");
   return parts.join(" ");
+}
+
+/** Banner second line: why, then what's next. */
+export function noticeDetail(notice: Notice, placement: PaymentNoticePlacement) {
+  return [reasonCopy(notice.reason), noticeNext(notice, placement)].filter(Boolean).join(" ");
 }
 
 type RetryFeedback =
@@ -108,14 +133,14 @@ type RetryFeedback =
 
 function retryFeedback(status: unknown, reason: PaymentFailureReason | null): RetryFeedback {
   if (status === "declined") {
-    if (reason === "insufficient_funds") return { kind: "message", text: "Still not enough funds on that card. Try a different card, or retry once you've topped up.", hideRetry: false };
+    if (reason === "insufficient_funds") return { kind: "message", text: "Still not enough funds. Try another card, or retry after topping up.", hideRetry: false };
     const why = reasonCopy(reason);
     const blocked = reason !== null && !retryAllowed(reason, true);
-    return { kind: "message", text: `Declined again.${why && blocked ? ` ${why}` : ""} Try a different card.`, hideRetry: blocked };
+    return { kind: "message", text: `Declined again.${why && blocked ? ` ${why}` : ""} Try another card.`, hideRetry: blocked };
   }
-  if (status === "not_retryable") return { kind: "message", text: "This card can't be charged again. Use a different card.", hideRetry: true };
-  if (status === "pending") return { kind: "message", text: "Your payment is processing. This can take a minute.", hideRetry: true };
-  return { kind: "message", text: "We couldn't retry just now. Try a different card, or email hello@pastpaperprep.com.", hideRetry: false };
+  if (status === "not_retryable") return { kind: "message", text: "This card can't be charged again. Try another card.", hideRetry: true };
+  if (status === "pending") return { kind: "message", text: "Payment processing. This can take a minute.", hideRetry: true };
+  return { kind: "message", text: "Couldn't retry just now. Try another card, or email hello@pastpaperprep.com.", hideRetry: false };
 }
 
 const REASONS = new Set<string>(PAYMENT_FAILURE_REASONS);
@@ -189,9 +214,10 @@ async function fetchNotice(invoiceId?: string): Promise<NoticeResponse> {
 
 type NoticeAction = "pay" | "different_card" | "confirm" | "portal" | "retry";
 
-function track(name: "payment_failed_notice_view" | "payment_failed_notice_click", placement: EventPlacement, notice: Notice | null, action?: NoticeAction) {
+function track(name: "payment_failed_notice_view" | "payment_failed_notice_click", placement: EventPlacement, notice: Notice | null, action?: NoticeAction, surface?: "banner" | "popup") {
   trackProductEvent(name, {
     placement, state: notice ? noticeState(notice) : "no_date", action: action ?? (notice?.payUrl ? "pay" : "portal"),
+    ...(surface ? { surface } : {}),
     ...(placement === "checkout" ? {} : { reason: notice?.reason ?? "unknown", can_retry: notice?.canRetry ?? false }),
   });
 }
@@ -243,6 +269,8 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
   const viewed = useRef<string | null>(null);
   const awaitingPayment = useRef(false);
   const shownInvoice = useRef<string | null>(null);
+  const [popup, setPopup] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   const check = useCallback(async () => {
     // Latest request wins, and only for the account that asked: a slow answer never restores a stale bill.
@@ -251,6 +279,7 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
     if (!documentHasSupabaseAuthCookie(document.cookie) || recentlyClear(accountId)) {
       shownInvoice.current = null;
       setShown(null);
+      setPopup(null);
       setEnding(null);
       return;
     }
@@ -265,6 +294,8 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
     // A different bill (or none) starts fresh; the same bill keeps the student's retry feedback.
     if (shownInvoice.current !== (visible?.invoiceId ?? null)) { setRetry(null); setRetryHidden(false); }
     shownInvoice.current = visible?.invoiceId ?? null;
+    const openPopup = visible ? claimPopup(accountId, visible.invoiceId) : false;
+    setPopup((current) => openPopup ? visible!.invoiceId : current && current === visible?.invoiceId ? current : null);
     setShown(visible ? { notice: visible, accountId } : null);
     setEnding(!next && endingLive && ENDING_PLACEMENTS.has(placement) ? { ending: endingLive, accountId } : null);
   }, [placement]);
@@ -277,6 +308,7 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
     setPortalError(false);
     setRetry(null);
     setRetryHidden(false);
+    setPopup(null);
     shownInvoice.current = null;
     void check();
   }, [check]);
@@ -306,6 +338,15 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
     trackProductEvent("access_ending_notice_view", { placement, interval: ending.ending.interval });
   }, [ending, placement]);
 
+  const popupOpen = Boolean(popup && shown?.notice.invoiceId === popup);
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!popupOpen || !dialog || dialog.open) return;
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    trackProductEvent("payment_failed_popup_view", { placement });
+  }, [popupOpen, placement]);
+
   if (!shown && ending) {
     const { ending: plan, accountId } = ending;
     return (
@@ -324,24 +365,24 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
   const confirm = notice.reason === "authentication_required";
   const showRetry = notice.canRetry && !retryHidden && retry?.kind !== "paid";
 
-  function clicked(action: NoticeAction) {
+  function clicked(action: NoticeAction, surface: "banner" | "popup") {
     awaitingPayment.current = true;
-    track("payment_failed_notice_click", placement, notice, action);
+    track("payment_failed_notice_click", placement, notice, action, surface);
   }
 
-  async function openPortal() {
-    clicked("portal");
+  async function openPortal(surface: "banner" | "popup") {
+    clicked("portal", surface);
     setPortalPending(true);
     setPortalError(false);
     if (!await openBillingPortal(navigate)) setPortalError(true);
     setPortalPending(false);
   }
 
-  async function retryCard() {
-    clicked("retry");
+  async function retryCard(surface: "banner" | "popup") {
+    clicked("retry", surface);
     setRetry({ kind: "pending" });
     const result = await retrySavedCard(notice.invoiceId);
-    trackProductEvent("payment_failed_retry_result", { placement, result: typeof result.status === "string" ? result.status : "error", reason: result.reason ?? notice.reason ?? "unknown" });
+    trackProductEvent("payment_failed_retry_result", { placement, surface, result: typeof result.status === "string" ? result.status : "error", reason: result.reason ?? notice.reason ?? "unknown" });
     if (result.status === "paid") {
       awaitingPayment.current = false;
       setRetry({ kind: "paid" });
@@ -359,13 +400,59 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
     setShown(null);
   }
 
-  if (retry?.kind === "paid") {
+  /** Closing the pop-up leaves the banner in place. */
+  function closePopup() {
+    const dialog = dialogRef.current;
+    if (dialog?.open) {
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
+    }
+    if (popup) trackProductEvent("payment_failed_popup_close", { placement });
+    setPopup(null);
+  }
+
+  const paid = retry?.kind === "paid";
+  const feedback = <>
+    {retry?.kind === "message" ? <p className={styles.feedback} role="alert">{retry.text}</p> : null}
+    {portalError ? <p className={styles.error} role="alert">The billing portal didn&apos;t open. Try again or email hello@pastpaperprep.com.</p> : null}
+  </>;
+  const buttons = (surface: "banner" | "popup") => <>
+    {notice.payUrl
+      ? <a className={`button primary ${styles.action}`} href={notice.payUrl} target="_blank" rel="noopener noreferrer" onClick={() => { clicked(confirm ? "confirm" : "different_card", surface); if (surface === "popup") closePopup(); }}>{confirm ? "Confirm payment" : "Use another card"}</a>
+      : <button className={`button primary ${styles.action}`} type="button" disabled={portalPending} onClick={() => openPortal(surface)}>Update card</button>}
+    {showRetry
+      ? <button className={`button secondary ${styles.action}`} type="button" disabled={retry?.kind === "pending"} onClick={() => retryCard(surface)}>{retry?.kind === "pending" ? "Retrying…" : "Retry my card"}</button>
+      : null}
+  </>;
+  const why = reasonCopy(notice.reason);
+  const tip = reasonTip(notice.reason);
+
+  const dialog = popupOpen ? (
+    <dialog ref={dialogRef} className={styles.dialog} aria-labelledby="payment-popup-title" onClose={closePopup}>
+      <button className={styles.dialogClose} type="button" aria-label="Close" onClick={closePopup}><X weight="bold" aria-hidden="true" /></button>
+      {paid ? <>
+        <h2 id="payment-popup-title" className={styles.dialogTitle}>Payment received</h2>
+        <p className={styles.dialogText}>You&apos;re all set.</p>
+        <div className={styles.dialogActions}><button className={`button primary ${styles.action}`} type="button" onClick={closePopup}>Done</button></div>
+      </> : <>
+        <h2 id="payment-popup-title" className={styles.dialogTitle}>{noticeTitle(notice)}</h2>
+        {why ? <p className={styles.dialogText}>{why}{tip ? ` ${tip}` : ""}</p> : null}
+        <p className={styles.dialogNext}>{noticeNext(notice, placement)}</p>
+        {feedback}
+        <div className={styles.dialogActions}>{buttons("popup")}</div>
+        <button className={styles.notNow} type="button" onClick={closePopup}>Not now</button>
+      </>}
+    </dialog>
+  ) : null;
+
+  if (paid) {
     return (
       <div className={[styles.slot, className].filter(Boolean).join(" ")} data-placement={placement}>
         <div className={styles.notice} role="status" data-state="paid">
           <p className={styles.message}><strong className={styles.title}>Payment received. You&apos;re all set.</strong></p>
           <button className={styles.dismiss} type="button" aria-label="Close" onClick={() => setShown(null)}><X weight="bold" aria-hidden="true" /></button>
         </div>
+        {dialog}
       </div>
     );
   }
@@ -376,19 +463,12 @@ export function PaymentFailedNotice({ placement, className, navigate = defaultNa
         <div className={styles.message}>
           <p className={styles.title}>{noticeTitle(notice)}</p>
           <p className={styles.detail}>{noticeDetail(notice, placement)}</p>
-          {retry?.kind === "message" ? <p className={styles.feedback} role="alert">{retry.text}</p> : null}
-          {portalError ? <p className={styles.error} role="alert">The billing portal didn&apos;t open. Try again or email hello@pastpaperprep.com.</p> : null}
+          {popupOpen ? null : feedback}
         </div>
-        <div className={styles.actions}>
-          {notice.payUrl
-            ? <a className={`button primary ${styles.action}`} href={notice.payUrl} target="_blank" rel="noopener noreferrer" onClick={() => clicked(confirm ? "confirm" : "different_card")}>{confirm ? "Confirm payment" : "Use a different card"}</a>
-            : <button className={`button primary ${styles.action}`} type="button" disabled={portalPending} onClick={openPortal}>Update card</button>}
-          {showRetry
-            ? <button className={`button secondary ${styles.action}`} type="button" disabled={retry?.kind === "pending"} onClick={retryCard}>{retry?.kind === "pending" ? "Retrying…" : "Retry my card"}</button>
-            : null}
-        </div>
+        <div className={styles.actions}>{buttons("banner")}</div>
         <button className={styles.dismiss} type="button" aria-label="Hide for today" onClick={dismiss}><X weight="bold" aria-hidden="true" /></button>
       </div>
+      {dialog}
     </div>
   );
 }
