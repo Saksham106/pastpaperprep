@@ -25,16 +25,15 @@ const pct = (done: number, total: number) => total > 0 ? Math.max(done > 0 ? 1.5
 /** Practice per day from revealed answers only, with a range switch; a few all-time numbers sit beside it. */
 function HeatMap({ summary }: { summary: PracticeSummary }) {
   const days = Object.entries(summary.perDay);
-  const [bestDay, bestCount] = days.reduce<[string | null, number]>((best, [day, count]) => count > best[1] ? [day, count] : best, [null, 0]);
   const month = summary.today.slice(0, 7);
   const thisMonth = days.reduce((sum, [day, count]) => day.startsWith(month) ? sum + count : sum, 0);
   return (
     <div className={styles.heat}>
       <PracticeHeatMap perDay={summary.perDay} weekStarts={summary.weeks.map((week) => week.start)} today={summary.today} />
       <dl className={styles.heatStats}>
-        <div><dt>Active days</dt><dd>{days.length}</dd></div>
+        <div><dt>Active days</dt><dd>{summary.activeDays}</dd></div>
         <div><dt>This month</dt><dd>{thisMonth}</dd></div>
-        {bestDay ? <div><dt>Best day</dt><dd>{bestCount}<small> on {shortDate(bestDay)}</small></dd></div> : null}
+        {summary.bestDay ? <div><dt>Best day</dt><dd>{summary.bestDay.count}<small> on {shortDate(summary.bestDay.day)}</small></dd></div> : null}
       </dl>
     </div>
   );

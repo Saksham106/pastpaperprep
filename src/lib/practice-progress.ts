@@ -23,6 +23,9 @@ export type PracticeSummary = {
   total: number;
   /** Questions practised per local day ("YYYY-MM-DD"), for the heat map window only. */
   perDay: Record<string, number>;
+  /** All time: days with any practice, and the busiest day (earliest on a tie). */
+  activeDays: number;
+  bestDay: { day: string; count: number } | null;
   /** Oldest first; the last entry is the current week. */
   weeks: { start: string; count: number }[];
   /** Consecutive counted weeks ending last week, plus this week once it counts. */
@@ -81,6 +84,7 @@ export function summarizePractice(rows: readonly PracticeRow[], { now = new Date
   const sorted = [...rows].sort((a, b) => a.at.getTime() - b.at.getTime());
 
   const perDay: Record<string, number> = {};
+  const allDays = new Map<string, number>();
   const perWeek = new Map<string, number>();
   const banks = new Map<string, { bank: string; count: number; lastDay: string; lastAt: number; questionIds: string[] }>();
   const reachedTotals: Record<number, string> = {};
@@ -91,6 +95,7 @@ export function summarizePractice(rows: readonly PracticeRow[], { now = new Date
     if (day > today) continue;
     total += 1;
     if (day >= firstWeek) perDay[day] = (perDay[day] ?? 0) + 1;
+    allDays.set(day, (allDays.get(day) ?? 0) + 1);
     const week = weekStart(day);
     perWeek.set(week, (perWeek.get(week) ?? 0) + 1);
     const entry = banks.get(row.bank) ?? { bank: row.bank, count: 0, lastDay: day, lastAt: 0, questionIds: [] };
@@ -132,9 +137,13 @@ export function summarizePractice(rows: readonly PracticeRow[], { now = new Date
     const start = addDays(firstWeek, 7 * i);
     return { start, count: perWeek.get(start) ?? 0 };
   });
+  let bestDay: PracticeSummary["bestDay"] = null;
+  for (const [day, count] of allDays) if (!bestDay || count > bestDay.count) bestDay = { day, count };
   return {
     total,
     perDay,
+    activeDays: allDays.size,
+    bestDay,
     weeks,
     streak,
     best,

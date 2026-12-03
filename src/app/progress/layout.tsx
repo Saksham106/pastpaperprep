@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { PRIVATE_ROBOTS } from "@/lib/seo";
 import { createClient } from "@/lib/supabase/server";
 import { AccountSettingsNav } from "@/components/AccountSettingsNav";
+import { PaymentFailedNotice } from "@/components/PaymentFailedNotice";
 
 export const metadata: Metadata = { title: "Your progress", robots: PRIVATE_ROBOTS };
 
@@ -14,7 +15,7 @@ export default async function ProgressLayout({ children }: Readonly<{ children: 
   return (
     <div className="account-settings-layout">
       <AccountSettingsNav email={typeof data.claims.email === "string" ? data.claims.email : null} />
-      <div className="account-settings-content">{children}</div>
+      <div className="account-settings-content"><PaymentFailedNotice placement="account" />{children}</div>
     </div>
   );
 }
