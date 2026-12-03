@@ -5,7 +5,7 @@ export default function PrivacyPage() {
     <article className="legal-page shell">
       <p className="eyebrow">Legal</p>
       <h1>Privacy policy</h1>
-      <p className="legal-updated">Updated 1 December 2026</p>
+      <p className="legal-updated">Updated 2 December 2026</p>
       <p>This policy explains what information PastPaperPrep collects, why, and the choices you have. We collect only what we need to run the service and make it better, and we don&apos;t sell your personal information.</p>
       <h2>What we collect</h2>
       <ul>
@@ -21,7 +21,7 @@ export default function PrivacyPage() {
       <h2>Referrals</h2>
       <p>If you arrive through a referral link, we remember it for a limited time and may connect it to your account if you sign up, so we can credit the person or partner who referred you.</p>
       <h2>The study helper</h2>
-      <p>When you use the study helper, what you send (including any photo of your working) is passed to our AI provider to produce a reply. We don&apos;t keep these conversations or photos on our servers. Please leave personal details such as your name or candidate number out of photos.</p>
+      <p>When you use the study helper, what you send is processed by our AI provider to produce a reply. We may keep some of it to improve the helper and PastPaperPrep. Please leave personal details out of what you send.</p>
       <h2>Who we share it with</h2>
       <p>We work with trusted service providers for hosting, data storage, payments, analytics, email and AI features. They receive only what they need to provide their service to us. Payment card details are handled by our payment processor and never stored by PastPaperPrep. Some pages load features from other companies, such as Google, under their own privacy terms. We may also share information where the law requires it.</p>
       <h2>How long we keep it</h2>

@@ -4,6 +4,7 @@ import type { HelperRoundStats } from "@/lib/helper/llm-analytics";
 import { HELPER_SITE_MAX_ROUNDS } from "@/lib/helper/site-config";
 import type { SiteHelperEvent } from "@/lib/helper/site-events";
 import { PEPPER_SYSTEM_PROMPT } from "@/lib/helper/pepper-prompt";
+import { PEPPER_SITE_KNOWLEDGE } from "@/lib/helper/site-knowledge";
 import { buildPracticeSetTool, runSiteTool, siteToolStep, SITE_TOOLS, type SiteData, type ToolContext } from "@/lib/helper/site-tools";
 
 /** Per model call: room for a full worked explanation or a marking breakdown. Only what is written is billed. */
@@ -11,6 +12,9 @@ const MAX_TOKENS = 8000;
 export const HELPER_SITE_CUT_OFF = "\n\n_Sorry, that answer was cut off. Try again._";
 
 export type Send = (event: SiteHelperEvent) => void;
+
+/** The shared cached prefix: Pepper's rules, then the help notes (server-only, so the browser never loads them). */
+const PEPPER_SYSTEM = `${PEPPER_SYSTEM_PROMPT}\n\n${PEPPER_SITE_KNOWLEDGE}`;
 
 /**
  * The agent loop: stream a reply, run any tool calls, send their results back, repeat. Text streams to the student as
@@ -43,7 +47,7 @@ export async function runSiteAgent(options: {
     const stream = api.stream({
       model,
       max_tokens: MAX_TOKENS,
-      system: [{ type: "text", text: PEPPER_SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
+      system: [{ type: "text", text: PEPPER_SYSTEM, cache_control: { type: "ephemeral" } }],
       // Also cache the conversation so far: each tool round re-sends it, and the next round reads it from cache.
       cache_control: { type: "ephemeral" },
       tools: SITE_TOOLS,

@@ -1,10 +1,14 @@
 // Browser-safe: which pages the site helper may open. The server checks every path it sends and the browser checks it
 // again before navigating, so a path can never come from the model's own text.
 
-/** First path segments the helper may open. Account, billing, auth and API routes are deliberately absent. */
+/**
+ * First path segments the helper may open. Account pages are plain pages (every change on them is the student's own
+ * click), so opening one is safe; auth callbacks and API routes stay absent.
+ */
 export const HELPER_OPENABLE_SECTIONS = [
   "banks", "past-papers", "revision-notes", "worksheets", "dashboard", "pricing", "syllabus", "grade-thresholds",
   "articles", "cambridge-igcse", "cambridge-a-level", "ib", "faq", "updates",
+  "cbse", "progress", "account", "login", "refund-policy", "terms", "privacy", "ambassador", "teachers",
 ] as const;
 
 const SECTIONS = new Set<string>(HELPER_OPENABLE_SECTIONS);

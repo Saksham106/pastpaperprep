@@ -4,7 +4,7 @@ const mocks = vi.hoisted(() => ({ consent: vi.fn() }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/server-conversion-analytics", () => ({ hasCurrentConsent: mocks.consent }));
 
-import { buildGenerationProperties, captureHelperGenerations, type HelperRoundStats } from "@/lib/helper/llm-analytics";
+import { buildGenerationProperties, captureHelperGenerations, conversationProperties, type HelperRoundStats } from "@/lib/helper/llm-analytics";
 
 const round: HelperRoundStats = { round: 0, model: "claude-sonnet-5-5", stopReason: "end_turn", inputTokens: 10, outputTokens: 20, cacheReadTokens: 5, cacheWriteTokens: 2, latencyMs: 1234, error: false };
 const meta = { surface: "question" as const, mode: "hint", photo: true, bank: "igcse", refused: false, navigated: false, creditsReserved: 20, creditsSpent: 20, tier: "free" };
@@ -86,5 +86,31 @@ describe("helper LLM analytics", () => {
     vi.stubEnv("POSTHOG_PROJECT_TOKEN", "phc_test");
     fetchMock.mockRejectedValue(new Error("down"));
     await expect(captureHelperGenerations({ userId: "u1", browserConsent: true, rounds: [round], meta })).resolves.toBeUndefined();
+  });
+
+  it("logs the exchange's text on the last round only, with photos reduced to a marker", async () => {
+    await captureHelperGenerations({
+      userId: null,
+      browserConsent: false,
+      rounds: [round, { ...round, round: 1 }],
+      meta: { surface: "site", guest: true },
+      conversation: { input: [{ role: "user", text: "what's free? data:image/png;base64,AAAA" }], output: "Past papers." },
+    });
+    const { batch } = sent();
+    expect(batch[0].properties.$ai_input).toBeUndefined();
+    expect(batch[1].properties.$ai_input).toEqual([{ role: "user", content: "what's free? [photo]" }]);
+    expect(batch[1].properties.$ai_output_choices).toEqual([{ role: "assistant", content: "Past papers." }]);
+    expect(batch[1].properties.guest).toBe(true);
+    expect(batch[1].properties.user_id).toBeUndefined();
+  });
+
+  it("keeps the logged text bounded, and logs none when switched off", () => {
+    const long = { input: Array.from({ length: 20 }, (_, i) => ({ role: "user" as const, text: `${i} ${"x".repeat(5000)}` })), output: "ok" };
+    const props = conversationProperties(long, true) as { $ai_input: Array<{ content: string }> };
+    expect(props.$ai_input).toHaveLength(12);
+    expect(props.$ai_input[0].content.startsWith("8 ")).toBe(true);
+    expect(props.$ai_input[0].content.length).toBeLessThanOrEqual(4001);
+    expect(conversationProperties(long, false)).toEqual({});
+    expect(conversationProperties(undefined, true)).toEqual({});
   });
 });

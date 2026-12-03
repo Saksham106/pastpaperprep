@@ -2,8 +2,9 @@ import { NextResponse } from "next/server";
 import { findAccessEndingNotice, otherAccessOutlasts, planEditableWith, reminderMode, type ReminderSubscription } from "@/lib/access-end-reminder";
 import { LAPSED_SUBSCRIPTION_STATUSES } from "@/lib/checkout-errors";
 import { withFailureReporting } from "@/lib/route-failure-reporting";
-import { findFailedRenewal, hasLapsedSubscription, listSubscriptionsWithLatestInvoice, readPaymentFailureReason, withFailureReason } from "@/lib/payment-failed-notice";
+import { findFailedRenewal, hasLapsedSubscription, readPaymentFailureReason, withFailureReason } from "@/lib/payment-failed-notice";
 import { createStripeClient } from "@/lib/stripe";
+import { listCustomerSubscriptions } from "@/lib/stripe-customer-subscriptions";
 import { getStripeConfig, isStripeBillingEnabled } from "@/lib/stripe-config";
 import { hasOpenBilling } from "@/lib/subscription-lifecycle";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -12,7 +13,6 @@ import { createClient } from "@/lib/supabase/server";
 export const runtime = "nodejs";
 const NO_STORE = { "Cache-Control": "private, no-store, max-age=0" };
 const INVOICE_ID = /^in_[A-Za-z0-9]{8,64}$/;
-const MAX_PAGES = 5;
 
 /**
  * Read-only: is the signed-in account's latest renewal unpaid, and would checkout still refuse a
@@ -40,7 +40,8 @@ async function handleGET(request: Request) {
 
     const stripeConfig = getStripeConfig();
     const stripe = createStripeClient(stripeConfig.secretKey);
-    const subscriptions = await listSubscriptionsWithLatestInvoice(stripe, customerId, MAX_PAGES);
+    // Shared with Pepper's account note (stripe-customer-subscriptions.ts): every status, latest invoice expanded.
+    const subscriptions = await listCustomerSubscriptions(stripe, customerId);
 
     let invoicePaid: boolean | undefined;
     if (invoiceParam) {
