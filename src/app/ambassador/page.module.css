@@ -1,0 +1,52 @@
+/* Ambassador page: navy band that matches the invite email, pastel perks, three steps, apply card. */
+.page { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: 40px 0 96px; color: var(--ink); }
+
+.band { overflow: hidden; padding: clamp(36px, 6vw, 72px) clamp(24px, 5vw, 64px); color: #fff; background: #18233b; background-image: radial-gradient(120% 140% at 50% 120%, #3b5bdb 0%, #18233b 62%); border-radius: 26px; }
+.pill { display: inline-flex; align-items: center; padding: 6px 12px; color: #18233b; background: #ffd66b; border-radius: 999px; font: 700 .72rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.band h1 { max-width: 760px; margin: 18px 0 14px; color: #fff; font: 400 clamp(2.5rem, 5vw, 4.3rem)/.98 var(--font-serif); letter-spacing: -.045em; text-wrap: balance; }
+.band h1 em { color: #ffd66b; font-style: normal; }
+.lede { max-width: 520px; margin: 0; color: #d7def0; font-size: 1.12rem; line-height: 1.55; }
+.actions { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.actions small { color: #b9c3dc; font-size: .9rem; }
+.bandButton { min-height: 52px; padding: 0 24px; display: inline-flex; align-items: center; gap: 10px; color: #18233b; background: #ffd66b; border-radius: 12px; font-weight: 800; text-decoration: none; transition: transform 160ms ease, box-shadow 160ms ease; }
+.bandButton:hover { transform: translateY(-1px); box-shadow: 0 14px 30px -14px #ffd66b; }
+.bandButton:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.perks { margin: 48px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.perk { display: grid; gap: 10px; align-content: start; }
+.perkIcon { width: 56px; height: 56px; display: grid; place-items: center; background: var(--course-pastel); border-radius: 16px; }
+.perkIcon svg { width: 30px; height: 30px; color: var(--course-accent); }
+.perk h2 { margin: 4px 0 0; font: 400 1.22rem/1.1 var(--font-serif); letter-spacing: -.02em; }
+.perk p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+
+.section { margin-top: 88px; }
+.h2 { margin: 0 0 22px; font: 400 clamp(1.8rem, 3vw, 2.4rem)/1.05 var(--font-serif); letter-spacing: -.035em; }
+.steps { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; counter-reset: step; }
+.steps li { position: relative; padding: 22px 22px 22px 70px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; counter-increment: step; }
+.steps li::before { content: counter(step); position: absolute; left: 22px; top: 20px; width: 32px; height: 32px; display: grid; place-items: center; color: var(--accent-contrast); background: var(--cobalt); border-radius: 50%; font: 700 .9rem/1 var(--font-body); }
+.steps strong { display: block; margin-bottom: 4px; }
+.steps span { color: var(--muted); font-size: .95rem; line-height: 1.45; }
+
+.applyCard { max-width: 680px; margin: 0 auto; padding: clamp(24px, 4vw, 40px); scroll-margin-top: 96px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 30px 60px -48px rgb(24 35 59 / .6); }
+.applyCard .h2 { margin-bottom: 6px; }
+.applyNote { margin: 0 0 20px; color: var(--muted); }
+.signIn h3 { margin: 0 0 8px; font: 400 1.4rem/1.1 var(--font-serif); letter-spacing: -.02em; }
+.signIn p { margin: 0; color: var(--muted); line-height: 1.55; }
+.signInActions { margin-top: 20px !important; display: flex; flex-wrap: wrap; gap: 10px; }
+.fine { margin: 22px 0 0; color: var(--muted); font-size: .9rem; }
+.fine a { margin-top: 0; display: inline; }
+
+:global(:root[data-theme="dark"]) .applyCard { box-shadow: none; }
+
+@media (max-width: 900px) {
+  .perks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .page { width: calc(100% - 32px); padding-top: 24px; }
+  .perks { grid-template-columns: 1fr; gap: 20px; }
+  .perk { grid-template-columns: 56px minmax(0, 1fr); column-gap: 16px; }
+  .perkIcon { grid-row: span 2; }
+  .perk h2 { margin: 6px 0 0; }
+  .section { margin-top: 64px; }
+}
