@@ -1,0 +1,833 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "3.4",
+  "slug": "glycolysis-and-anaerobic-respiration",
+  "title": "Glycolysis and anaerobic respiration",
+  "level": "AHL",
+  "topic": 3,
+  "summary": "[[glycolysis|Glycolysis]] is the first stage of [[cell-respiration|cell respiration]]: in the cytoplasm, one glucose is split into two pyruvate, giving a net 2 [[atp|ATP]] and 2 reduced [[nad|NAD]]. In [[anaerobic-respiration|anaerobic respiration]], the cell must turn reduced NAD back into NAD to keep glycolysis going. Human cells make lactate to do this; yeast makes ethanol and carbon dioxide, which is why it is used in brewing and baking.",
+  "goals": [
+    {
+      "text": "Explain why removing hydrogen from a substrate oxidizes it, and why the NAD that accepts it is reduced.",
+      "bullets": [
+        "C1.2.7"
+      ]
+    },
+    {
+      "text": "Outline glycolysis as phosphorylation, lysis, oxidation and ATP formation, each step catalysed by its own enzyme.",
+      "bullets": [
+        "C1.2.8"
+      ]
+    },
+    {
+      "text": "Calculate the ATP used and formed, and the net yields of ATP and reduced NAD, from glycolysis.",
+      "bullets": [
+        "C1.2.8"
+      ]
+    },
+    {
+      "text": "Explain how converting pyruvate to lactate regenerates NAD, so glycolysis continues with a net 2 ATP per glucose.",
+      "bullets": [
+        "C1.2.9"
+      ]
+    },
+    {
+      "text": "Compare anaerobic respiration in humans and yeast, and explain its use in brewing and baking.",
+      "bullets": [
+        "C1.2.10"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "glycolysis stages",
+    "NAD and NADH in respiration",
+    "net ATP from glycolysis",
+    "lactic acid fermentation",
+    "alcoholic fermentation in yeast",
+    "redox reactions in respiration"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-atp-hydrolysis",
+      "prompt": "What happens when ATP is converted to ADP and phosphate in a cell?",
+      "hint": "Think about why cells use ATP at all.",
+      "options": [
+        {
+          "text": "energy is released that the cell can use",
+          "correct": true
+        },
+        {
+          "text": "energy must be supplied to drive the reaction",
+          "correct": false
+        },
+        {
+          "text": "no energy is transferred",
+          "correct": false
+        }
+      ],
+      "explain": "Converting ATP to ADP and phosphate releases energy; making ATP needs energy. Revise it in {{lesson:3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "energy is released that the cell can use"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-anaerobic-product",
+      "prompt": "Apart from a small amount of ATP, what does anaerobic respiration in human muscle make from glucose?",
+      "hint": "No oxygen is used, and no carbon dioxide is released.",
+      "options": [
+        {
+          "text": "lactate",
+          "correct": true
+        },
+        {
+          "text": "carbon dioxide and water",
+          "correct": false
+        },
+        {
+          "text": "lactate and carbon dioxide",
+          "correct": false
+        },
+        {
+          "text": "ethanol and carbon dioxide",
+          "correct": false
+        }
+      ],
+      "explain": "Human cells make lactate only. Ethanol and carbon dioxide come from yeast. Revise it in {{lesson:3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "lactate"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-anaerobic-site",
+      "prompt": "Where in a human cell does anaerobic respiration take place?",
+      "hint": "Mitochondria are needed only when oxygen is used.",
+      "options": [
+        {
+          "text": "cytoplasm",
+          "correct": true
+        },
+        {
+          "text": "mitochondria",
+          "correct": false
+        },
+        {
+          "text": "nucleus",
+          "correct": false
+        }
+      ],
+      "explain": "Anaerobic respiration happens entirely in the cytoplasm. Revise it in {{lesson:3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "cytoplasm"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "redox",
+      "heading": "Oxidation, reduction and NAD",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[[cell-respiration|Cell respiration]] releases energy from glucose in many small steps. Many of those steps remove hydrogen from the fuel molecule."
+        },
+        {
+          "type": "definition",
+          "term": "redox reaction",
+          "statement": "A reaction in which one substance is oxidized (loses electrons) while another is reduced (gains electrons). Oxidation and reduction always happen together.",
+          "plain": "OIL RIG: Oxidation Is Loss, Reduction Is Gain, of electrons."
+        },
+        {
+          "type": "text",
+          "text": "A hydrogen atom is one proton and one electron. So when hydrogen is removed from a molecule, electrons leave with it. Removing hydrogen is called dehydrogenation, and the molecule that loses it has been [[oxidation|oxidized]]."
+        },
+        {
+          "type": "text",
+          "text": "The hydrogen must go somewhere. In respiration it is taken by a carrier, [[nad|NAD]] (nicotinamide adenine dinucleotide). NAD gains the electrons, so NAD is reduced."
+        },
+        {
+          "type": "definition",
+          "term": "NAD",
+          "statement": "A coenzyme that carries hydrogen in cell respiration. It accepts hydrogen removed from a substrate and becomes reduced NAD, then passes the hydrogen on and becomes NAD again.",
+          "plain": "A shuttle that picks hydrogen up in one reaction and drops it off in another."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{substrate-}\\ce{H2} + \\text{NAD} \\rightarrow \\text{substrate} + \\text{reduced NAD}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "You will also see NAD written $\\ce{NAD+}$ and reduced NAD written NADH. NAD accepts two electrons and one proton, and the other proton goes into solution: $\\ce{NAD+ + 2H -> NADH + H+}$. Mark schemes accept \"reduced NAD\" or \"NADH\"."
+        },
+        {
+          "type": "text",
+          "text": "A cell holds only a small amount of NAD, so each molecule is reduced, hands its hydrogen on and is oxidized back to NAD for reuse. In aerobic respiration the hydrogen goes to the electron transport chain ({{lesson:3.5}}). Without oxygen, the cell needs another way."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-dehydrogenation",
+          "question": "In one reaction of cell respiration, an enzyme takes two hydrogen atoms from a substrate molecule and transfers them to NAD. Explain why this reaction is a redox reaction. [3]",
+          "steps": [
+            "Hydrogen atoms carry electrons, so the substrate loses electrons: oxidized.",
+            "NAD gains them: reduced.",
+            "Both at once makes it a redox reaction."
+          ],
+          "answer": "Each hydrogen atom removed carries an electron, so the substrate loses electrons. Loss of electrons is oxidation, so the substrate is oxidized. NAD accepts the hydrogen and so gains electrons, which means NAD is reduced. One substance is oxidized while the other is reduced, so the reaction is a redox reaction.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "hydrogen carries electrons; substrate loses electrons so is oxidized; NAD gains them so is reduced; both together = redox",
+            "requires": [
+              [
+                "loses electrons",
+                "loss of electrons"
+              ],
+              "substrate is oxidized",
+              [
+                "gains electrons",
+                "gain of electrons"
+              ],
+              "NAD is reduced"
+            ],
+            "forbids": [
+              "NAD is oxidized",
+              "substrate is reduced",
+              "gains oxygen"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-redox-direction",
+          "prompt": "In a step of respiration, a substrate loses hydrogen to NAD. Which statement is correct?",
+          "hint": "Each hydrogen atom takes an electron with it. Who loses electrons, and who gains them?",
+          "options": [
+            {
+              "text": "The substrate is oxidized and NAD is reduced.",
+              "correct": true
+            },
+            {
+              "text": "The substrate is reduced and NAD is oxidized.",
+              "correct": false
+            },
+            {
+              "text": "Both the substrate and NAD are oxidized.",
+              "correct": false
+            },
+            {
+              "text": "The substrate is oxidized because it gains oxygen.",
+              "correct": false
+            }
+          ],
+          "explain": "The substrate loses hydrogen, and so electrons: it is oxidized. NAD gains them: it is reduced. No oxygen is involved in this step.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The substrate is oxidized and NAD is reduced."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-nad-reuse",
+          "prompt": "Why must reduced NAD be oxidized back to NAD for respiration to continue?",
+          "hint": "How much NAD does a cell have?",
+          "options": [
+            {
+              "text": "A cell has only a small amount of NAD, so each molecule must be reused.",
+              "correct": true
+            },
+            {
+              "text": "NAD is broken down as a fuel, so it must be replaced.",
+              "correct": false
+            },
+            {
+              "text": "Oxidizing reduced NAD is the step that makes all the ATP in glycolysis.",
+              "correct": false
+            }
+          ],
+          "explain": "NAD is a carrier, not a fuel. Once all of it is reduced, the reactions that need NAD stop.",
+          "verify": {
+            "kind": "choice",
+            "truth": "A cell has only a small amount of NAD, so each molecule must be reused."
+          }
+        }
+      ]
+    },
+    {
+      "id": "glycolysis",
+      "heading": "Glycolysis: glucose to pyruvate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[[glycolysis|Glycolysis]] means \"sugar splitting\". It is the first stage of both aerobic and anaerobic respiration. It happens in the cytoplasm and does not need oxygen."
+        },
+        {
+          "type": "text",
+          "text": "It is a metabolic pathway of about ten reactions, each catalysed by a different [[enzyme|enzyme]]. You don't need the intermediates' names, only the four kinds of change, in order."
+        },
+        {
+          "type": "definition",
+          "term": "glycolysis",
+          "statement": "The pathway in the cytoplasm that converts one glucose into two pyruvate by phosphorylation, lysis, oxidation and ATP formation, giving a net 2 ATP and 2 reduced NAD.",
+          "plain": "Glucose is split in half and partly oxidized, giving a little ATP."
+        },
+        {
+          "type": "figure",
+          "id": "3-4-glycolysis",
+          "alt": "Flow diagram of glycolysis from top to bottom. Glucose, 6 carbons, goes to hexose bisphosphate, 6 carbons, in step 1, phosphorylation, which uses 2 ATP and gives 2 ADP. In step 2, lysis, hexose bisphosphate splits into two triose phosphates of 3 carbons each. Each triose phosphate then goes through step 3, oxidation, where NAD becomes reduced NAD, giving a 3-carbon compound with two phosphate groups. Each of these goes through step 4, ATP formation, where 2 ADP become 2 ATP, giving pyruvate, 3 carbons. A summary line reads: per glucose, 4 ATP formed minus 2 ATP used equals net 2 ATP, also 2 reduced NAD and 2 pyruvate, all in the cytoplasm.",
+          "caption": "Steps 3 and 4 happen twice per glucose, once for each 3-carbon sugar."
+        },
+        {
+          "type": "text",
+          "text": "1. Phosphorylation. Two ATP each give a phosphate group to the sugar, making a 6-carbon sugar with two phosphates (hexose bisphosphate). This makes the sugar less stable, ready to split."
+        },
+        {
+          "type": "text",
+          "text": "2. Lysis. The 6-carbon sugar splits into two 3-carbon sugars, each with one phosphate (triose phosphate)."
+        },
+        {
+          "type": "text",
+          "text": "3. Oxidation. Hydrogen is removed from each triose phosphate and accepted by NAD, so 2 reduced NAD form. Each 3-carbon molecule also takes up a phosphate ion from the cytoplasm, so it now has two phosphate groups."
+        },
+        {
+          "type": "text",
+          "text": "4. ATP formation. Each 3-carbon molecule passes its two phosphate groups to ADP, forming 2 ATP, and becomes pyruvate. Two 3-carbon molecules give 4 ATP in all."
+        },
+        {
+          "type": "result",
+          "statement": "Per glucose, glycolysis gives 2 pyruvate, 2 reduced NAD and a net gain of 2 ATP.",
+          "why": "Two ATP are used in phosphorylation and four are formed at the end, so the net gain is $4 - 2 = 2$."
+        },
+        {
+          "type": "example",
+          "id": "ex-net-atp-red-cell",
+          "question": "Mature human red blood cells have no mitochondria, so they make ATP only by glycolysis. One cell converts 3,600 glucose molecules to pyruvate in a second. Calculate the net number of ATP molecules gained.",
+          "steps": [
+            "ATP used in phosphorylation: $2 \\times 3600 = 7200$.",
+            "ATP formed in the ATP formation stage: $4 \\times 3600 = 14\\,400$.",
+            "Net gain: $14\\,400 - 7200 = 7200$, which is 2 per glucose.",
+            "Check: don't report 14,400; that is the gross number formed."
+          ],
+          "answer": "$\\text{net ATP gained} = 7200$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "3600*(4-2)"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-glycolysis",
+          "question": "Outline the stages by which glycolysis turns one glucose molecule into pyruvate. [4]",
+          "steps": [
+            "Say where: the cytoplasm.",
+            "Name the four stages in order, with the numbers: 2 ATP used, 2 reduced NAD, 4 ATP formed.",
+            "End with the net yield."
+          ],
+          "answer": "Glycolysis takes place in the cytoplasm and does not need oxygen. Glucose is phosphorylated using 2 ATP. The phosphorylated 6-carbon sugar undergoes lysis into two 3-carbon triose phosphates. Each triose phosphate is oxidized by removal of hydrogen, which reduces NAD. ATP is formed as phosphate groups are transferred to ADP, giving 4 ATP and 2 pyruvate. The net yield per glucose is 2 ATP and 2 reduced NAD.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "cytoplasm; phosphorylation using 2 ATP; lysis into two 3C sugars; oxidation by hydrogen removal reduces NAD; ATP formation gives 4 ATP and pyruvate; net 2 ATP and 2 reduced NAD",
+            "requires": [
+              "cytoplasm",
+              [
+                "phosphorylated",
+                "phosphorylation"
+              ],
+              "lysis",
+              [
+                "two 3-carbon",
+                "two triose phosphates"
+              ],
+              [
+                "oxidized",
+                "oxidation"
+              ],
+              [
+                "removal of hydrogen",
+                "hydrogen is removed"
+              ],
+              [
+                "reduces NAD",
+                "NAD is reduced"
+              ],
+              "ADP",
+              "pyruvate",
+              [
+                "net yield",
+                "net gain"
+              ]
+            ],
+            "forbids": [
+              "needs oxygen",
+              "in the mitochondria",
+              "energy is produced"
+            ]
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "On a pathway diagram, phosphorylation is the step from glucose where ATP is used, and oxidation is the step where NAD becomes reduced NAD. Put each label on the step (the arrow), not on a molecule."
+        },
+        {
+          "type": "check",
+          "id": "check-nad-stage",
+          "prompt": "At which stage of glycolysis is NAD reduced?",
+          "hint": "NAD accepts hydrogen. Which stage removes hydrogen?",
+          "options": [
+            {
+              "text": "oxidation of the 3-carbon sugar phosphates",
+              "correct": true
+            },
+            {
+              "text": "phosphorylation of glucose",
+              "correct": false
+            },
+            {
+              "text": "lysis of the 6-carbon sugar",
+              "correct": false
+            },
+            {
+              "text": "conversion of pyruvate to lactate",
+              "correct": false
+            }
+          ],
+          "explain": "Hydrogen is removed when the 3-carbon sugar phosphates are oxidized, and NAD accepts it. Pyruvate to lactate is the opposite: there reduced NAD is oxidized back to NAD.",
+          "verify": {
+            "kind": "choice",
+            "truth": "oxidation of the 3-carbon sugar phosphates"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-glycolysis-enzymes",
+          "prompt": "Which statement about the enzymes of glycolysis is correct?",
+          "hint": "Glycolysis is a pathway of many small steps.",
+          "options": [
+            {
+              "text": "Each step is catalysed by a different enzyme.",
+              "correct": true
+            },
+            {
+              "text": "One enzyme catalyses the whole pathway.",
+              "correct": false
+            },
+            {
+              "text": "The enzymes work inside the mitochondria.",
+              "correct": false
+            }
+          ],
+          "explain": "Each reaction has its own enzyme, and all are in the cytoplasm.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Each step is catalysed by a different enzyme."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reduced-nad-count",
+          "prompt": "A sample of yeast cells breaks down 17 glucose molecules by glycolysis. How many molecules of reduced NAD form?",
+          "hint": "Each glucose gives two 3-carbon sugars, and each is oxidized once.",
+          "options": [
+            {
+              "text": "$34$",
+              "correct": true
+            },
+            {
+              "text": "$17$",
+              "correct": false
+            },
+            {
+              "text": "$68$",
+              "correct": false
+            }
+          ],
+          "explain": "2 reduced NAD per glucose, so $2 \\times 17 = 34$. 68 is the number of ATP formed.",
+          "verify": {
+            "kind": "exact",
+            "truth": "17*2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lactate",
+      "heading": "Anaerobic respiration in humans: making lactate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In [[aerobic-respiration|aerobic respiration]], reduced NAD passes its hydrogen to the electron transport chain in the [[mitochondrion|mitochondria]], with oxygen as the final acceptor ({{lesson:3.5}}). That turns reduced NAD back into NAD."
+        },
+        {
+          "type": "text",
+          "text": "Without enough oxygen, that route stops. Reduced NAD builds up and NAD runs out. Stage 3 of glycolysis needs NAD, so glycolysis would stop too, and with it the ATP supply."
+        },
+        {
+          "type": "text",
+          "text": "Human cells solve this with pyruvate. Pyruvate accepts hydrogen from reduced NAD and is reduced to lactate. Reduced NAD is oxidized back to NAD, which returns to glycolysis."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{pyruvate} + \\text{reduced NAD} \\rightarrow \\text{lactate} + \\text{NAD}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "Making lactate releases no extra ATP. Its job is to regenerate NAD, so glycolysis keeps running and keeps giving its net 2 ATP per glucose. That is the whole ATP yield of [[anaerobic-respiration|anaerobic respiration]]."
+        },
+        {
+          "type": "text",
+          "text": "That is far less ATP per glucose than aerobic respiration gives, but it is fast and needs no oxygen. Muscles use it in short, intense activity such as a sprint, when oxygen supply can't keep up."
+        },
+        {
+          "type": "example",
+          "id": "ex-glucose-for-sprint",
+          "question": "During a sprint, a muscle fibre needs 8,460 ATP molecules from anaerobic respiration alone. Calculate the number of glucose molecules it must break down.",
+          "steps": [
+            "Anaerobic respiration gives a net 2 ATP per glucose, all from glycolysis. Lactate formation adds none.",
+            "Glucose needed $= \\dfrac{8460}{2} = 4230$.",
+            "Check: $4230 \\times 2 = 8460$."
+          ],
+          "answer": "$\\text{glucose molecules} = 4230$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "8460/2"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-lactate",
+          "question": "Explain how converting pyruvate to lactate allows a muscle fibre to keep producing ATP without oxygen. [4]",
+          "steps": [
+            "The problem: no oxygen, so NAD runs out.",
+            "The fix: pyruvate is reduced to lactate, regenerating NAD.",
+            "The result: glycolysis, and its ATP, continue."
+          ],
+          "answer": "Without oxygen, reduced NAD cannot be oxidized by the electron transport chain, so NAD would run out. Pyruvate accepts hydrogen from reduced NAD and is reduced to lactate. This oxidizes reduced NAD, so NAD is regenerated. NAD can accept hydrogen in glycolysis again, so glycolysis continues. Glycolysis gives a net yield of 2 ATP per glucose.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "no oxygen so NAD runs out; pyruvate accepts hydrogen from reduced NAD, reduced to lactate; NAD regenerated; glycolysis continues; net 2 ATP",
+            "requires": [
+              [
+                "NAD would run out",
+                "NAD runs out"
+              ],
+              "accepts hydrogen",
+              "reduced to lactate",
+              [
+                "NAD is regenerated",
+                "regenerates NAD"
+              ],
+              "glycolysis continues",
+              "2 ATP"
+            ],
+            "forbids": [
+              "energy is produced",
+              "lactate releases energy",
+              "lactate produces ATP"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lactate-reduced",
+          "prompt": "When lactate forms in a muscle fibre, which substance is reduced?",
+          "hint": "Which molecule accepts the hydrogen?",
+          "options": [
+            {
+              "text": "pyruvate",
+              "correct": true
+            },
+            {
+              "text": "NAD",
+              "correct": false
+            },
+            {
+              "text": "glucose",
+              "correct": false
+            },
+            {
+              "text": "oxygen",
+              "correct": false
+            }
+          ],
+          "explain": "Pyruvate accepts hydrogen from reduced NAD, so pyruvate is reduced (to lactate) and reduced NAD is oxidized. No oxygen is involved.",
+          "verify": {
+            "kind": "choice",
+            "truth": "pyruvate"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-blocked-lactate",
+          "prompt": "A muscle fibre has no oxygen, and a drug stops it converting pyruvate to lactate. What happens to the ATP it makes by glycolysis?",
+          "hint": "What does glycolysis need that lactate formation supplies?",
+          "options": [
+            {
+              "text": "It stops once the cell's NAD is all reduced.",
+              "correct": true
+            },
+            {
+              "text": "It increases, because more pyruvate is left over.",
+              "correct": false
+            },
+            {
+              "text": "It is unchanged, because lactate formation makes no ATP.",
+              "correct": false
+            },
+            {
+              "text": "It continues, because the fibre switches to making ethanol.",
+              "correct": false
+            }
+          ],
+          "explain": "Without lactate formation, reduced NAD is not oxidized back to NAD. Once NAD runs out, glycolysis stops at the oxidation stage, so no more ATP forms. Human cells can't make ethanol.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It stops once the cell's NAD is all reduced."
+          }
+        }
+      ]
+    },
+    {
+      "id": "yeast",
+      "heading": "Anaerobic respiration in yeast: brewing and baking",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Baker's and brewer's yeast, Saccharomyces cerevisiae, is a single-celled fungus. It respires aerobically when oxygen is available and anaerobically when oxygen is short."
+        },
+        {
+          "type": "text",
+          "text": "Its anaerobic pathway is the same as in humans as far as pyruvate: glycolysis, with a net 2 ATP and 2 reduced NAD per glucose. Only the way pyruvate is used to regenerate NAD differs, so the final products differ."
+        },
+        {
+          "type": "text",
+          "text": "In yeast, pyruvate first loses a carbon dioxide molecule, leaving a 2-carbon compound. That compound accepts hydrogen from reduced NAD and is reduced to ethanol. NAD is regenerated, and glycolysis continues."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{pyruvate} + \\text{reduced NAD} \\rightarrow \\text{ethanol} + \\ce{CO2} + \\text{NAD}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "figure",
+          "id": "3-4-nad-regeneration",
+          "alt": "Two rows, humans on top and yeast below. In each row a box labelled glycolysis, glucose to 2 pyruvate, net 2 ATP, sends an arrow labelled pyruvate plus reduced NAD to a second box. In the human row the second box reads: pyruvate is reduced, to lactate. In the yeast row it reads: pyruvate loses carbon dioxide, the 2-carbon compound is reduced, to ethanol plus carbon dioxide. In both rows a dashed arrow labelled NAD regenerated runs from the second box back to glycolysis.",
+          "caption": "Same glycolysis, same 2 ATP. Only the way NAD is regenerated, and so the final product, differs."
+        },
+        {
+          "type": "text",
+          "text": "Brewing. Yeast is added to a sugary liquid, such as malted barley extract (beer) or grape juice (wine), in a fermentation vessel. Once the oxygen is used up, it respires anaerobically and ethanol builds up. The carbon dioxide escapes as bubbles or is kept to make the drink fizzy."
+        },
+        {
+          "type": "text",
+          "text": "The yeast stops respiring when the sugar runs out or the ethanol concentration rises high enough to kill it."
+        },
+        {
+          "type": "text",
+          "text": "Baking. Yeast in bread dough respires the sugars. Its carbon dioxide forms bubbles trapped in the stretchy dough, so the dough rises. Respiration is aerobic at first, then anaerobic as oxygen runs out; both release carbon dioxide. Oven heat kills the yeast and evaporates the little ethanol made."
+        },
+        {
+          "type": "example",
+          "id": "ex-dough-rate",
+          "question": "Bread dough with yeast is kept at 28 °C. Its volume rises from 236 cm³ to 419 cm³ in 45 minutes. Calculate the mean rate of increase in volume, to 3 significant figures.",
+          "steps": [
+            "Increase in volume: $419 - 236 = 183\\text{ cm}^{3}$.",
+            "Rate $= \\dfrac{183}{45} = 4.0666\\ldots$, so 4.07 to 3 significant figures, in cm³ per minute."
+          ],
+          "answer": "$\\text{rate} \\approx 4.07\\text{ cm}^{3}\\text{ min}^{-1}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(419-236)/45",
+            "sf": 3,
+            "unit": "cm^3 min^-1"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-human-yeast",
+          "question": "Compare and contrast anaerobic respiration in human muscle and in yeast. [4]",
+          "steps": [
+            "Similarities: glycolysis, ATP yield, why NAD is regenerated.",
+            "Difference: what pyruvate becomes.",
+            "Make each point about both organisms."
+          ],
+          "answer": "Both begin with glycolysis in the cytoplasm, converting glucose to pyruvate. Both give a net yield of 2 ATP per glucose. In both, pyruvate or a compound made from it accepts hydrogen from reduced NAD, so NAD is regenerated. In humans pyruvate is reduced to lactate, whereas in yeast pyruvate is converted to ethanol and carbon dioxide. Only yeast releases carbon dioxide in anaerobic respiration.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both glycolysis, both net 2 ATP, both regenerate NAD from reduced NAD; humans lactate, yeast ethanol + CO2; only yeast releases CO2",
+            "requires": [
+              [
+                "both begin with glycolysis",
+                "both use glycolysis"
+              ],
+              "2 ATP",
+              [
+                "NAD is regenerated",
+                "regenerates NAD",
+                "regenerate NAD"
+              ],
+              "lactate",
+              "ethanol and carbon dioxide",
+              "only yeast releases carbon dioxide"
+            ],
+            "forbids": [
+              "lactate and carbon dioxide",
+              "humans produce ethanol",
+              "yeast produces lactate"
+            ]
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "In \"compare and contrast\", make every point about both: \"both … \", or \"in humans … whereas in yeast …\". A list about humans followed by a list about yeast earns fewer marks."
+        },
+        {
+          "type": "check",
+          "id": "check-yeast-products",
+          "prompt": "Apart from ATP, what are the products of anaerobic respiration in yeast?",
+          "hint": "Pyruvate loses one carbon before it is reduced.",
+          "options": [
+            {
+              "text": "ethanol and carbon dioxide",
+              "correct": true
+            },
+            {
+              "text": "lactate and carbon dioxide",
+              "correct": false
+            },
+            {
+              "text": "ethanol only",
+              "correct": false
+            },
+            {
+              "text": "carbon dioxide and water",
+              "correct": false
+            }
+          ],
+          "explain": "Pyruvate loses carbon dioxide, and the 2-carbon compound left is reduced to ethanol. Carbon dioxide and water are the products of aerobic respiration.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ethanol and carbon dioxide"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dough-rise",
+          "prompt": "Why does bread dough containing yeast rise before it is baked?",
+          "hint": "Which product of yeast respiration is a gas at room temperature?",
+          "options": [
+            {
+              "text": "Carbon dioxide from yeast respiration is trapped in the dough.",
+              "correct": true
+            },
+            {
+              "text": "Ethanol from yeast respiration expands the dough.",
+              "correct": false
+            },
+            {
+              "text": "Yeast releases oxygen into the dough.",
+              "correct": false
+            },
+            {
+              "text": "Lactate made by the yeast makes the dough swell.",
+              "correct": false
+            }
+          ],
+          "explain": "Carbon dioxide forms gas bubbles that the dough traps. Yeast makes only a little ethanol, which evaporates in the oven.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Carbon dioxide from yeast respiration is trapped in the dough."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-brew-co2-rate",
+          "prompt": "A fermenting brew gives off 96 cm³ of carbon dioxide in 15 minutes. Calculate the mean rate of carbon dioxide release, in cm³ min⁻¹, to 1 decimal place.",
+          "hint": "Rate = volume ÷ time.",
+          "answer": {
+            "value": 6.4,
+            "tolerance": 0.05
+          },
+          "explain": "$96 \\div 15 = 6.4\\text{ cm}^{3}\\text{ min}^{-1}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "96/15",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Oxidation is loss of electrons; reduction is gain. Removing hydrogen from a substrate (dehydrogenation) oxidizes it, and the NAD that accepts the hydrogen is reduced.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Glycolysis, in the cytoplasm, needs no oxygen: phosphorylation (2 ATP used), lysis into two 3-carbon sugars, oxidation (2 NAD reduced), ATP formation (4 ATP). Each step has its own enzyme.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Net yield of glycolysis per glucose: 2 pyruvate, 2 reduced NAD and 2 ATP.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Anaerobic respiration in humans: pyruvate is reduced to lactate, regenerating NAD so glycolysis continues. The net yield is 2 ATP per glucose, all from glycolysis.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Anaerobic respiration in yeast: the same glycolysis, but pyruvate becomes ethanol and carbon dioxide as NAD is regenerated; net 2 ATP per glucose. Brewing uses the ethanol; baking uses the carbon dioxide.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Putting glycolysis in the mitochondria. It happens in the cytoplasm, in aerobic and anaerobic respiration alike.",
+    "Giving 4 ATP as the yield of glycolysis. Two of the four were used in phosphorylation, so the net yield is 2 ATP per glucose.",
+    "Saying NAD is oxidized when it accepts hydrogen. Accepting hydrogen, and so electrons, reduces NAD.",
+    "Writing that humans make carbon dioxide or ethanol in anaerobic respiration. Human cells make lactate only.",
+    "Saying lactate or ethanol formation makes ATP. Those steps only regenerate NAD; the ATP comes from glycolysis.",
+    "Saying energy is \"produced\". Energy is released from glucose, and some is transferred to ATP."
+  ],
+  "examTips": [
+    "\"Outline\" glycolysis: name the four stages in order (phosphorylation, lysis, oxidation, ATP formation) and give the numbers: 2 ATP used, 4 formed, a net 2 ATP and 2 reduced NAD.",
+    "\"Explain\" how NAD is regenerated: link each step to the next. Pyruvate accepts hydrogen from reduced NAD, so NAD is regenerated, so glycolysis continues and keeps making ATP.",
+    "In yeast data questions (Paper 1B, Paper 2 Section A), gas volume or dough rise measures carbon dioxide release, so it indicates the rate of respiration. Give rates with units, such as cm³ min⁻¹."
+  ],
+  "readingMinutes": 25
+}

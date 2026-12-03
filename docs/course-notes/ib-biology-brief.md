@@ -17,7 +17,7 @@ This brief covers one lesson per item of the IB Biology course (guide first asse
 | Your item, e.g. `3.4` (dashed `3-4`) | the task message |
 | Source pack | `../../../research/course-notes-biology/packs/<dashed>.json` from this worktree. *Never copy question text, set-ups or the guide's wording from it.* |
 | What the pack holds | the guide statements with the guide's guidance (what to include, required examples, NOS), past questions with mark schemes (2025 syllabus first), mark-scheme "do not accept" lines, glossary terms you own and use, prerequisites, assessment |
-| Official guide (PDF) | `../../../research/course-notes-biology/sources/bio-guide-2025.pdf`. The pack gives each statement's page. Read the page (Read tool, `pages`) when the guidance is unclear. |
+| Official guide (PDF) | `../../../research/course-notes-biology/sources/bio-guide-2025.pdf`. The pack gives each statement's page. When the guidance is unclear, read the page text with pdfplumber (`../../../research/aa-course-notes/.venv/bin/python`); the Read tool can't render PDF pages here. |
 | Items and levels | `src/content/notes/ib-biology/items.json` |
 | Format and rules | `src/lib/course-notes/types.ts`, `validate.ts` and `inline.ts`; `scripts/notes/verify_kinds.py` (the `KINDS` table and each checker's docstring) and the statistics helpers in `scripts/notes/stats_data.py` |
 
@@ -68,6 +68,8 @@ Each example and check carries `"verify": { "kind": …, "truth": …, …option
 
 - **Calculations:** `rounded`, `numeric`, `exact` and `standard-form`, with `unit` where it matters.
 - **Word answers in multiple choice:** `choice`, with options as words or short phrases. Write distractors from real misconceptions: the pack's mark-scheme "do not accept" lines and the verifier list below.
+  - `choice` is for words only; the gate rejects options that are numbers or maths. A numeric answer uses a numeric kind (`exact`, `rounded`, `numeric`); write a count in a word option as a word ("twelve").
+- **Genetics:** Punnett grids go in the example steps as KaTeX `array`s; no figure needed.
 - **Prose answers in worked examples** ("Explain…", "Outline…", "Describe…", "Compare and contrast…", "Evaluate…"): `explanation`.
   - `requires` lists the marking points as phrases the answer must contain. An entry can be a list of alternatives.
   - `forbids` lists misconception phrases the answer must avoid.
@@ -83,10 +85,11 @@ Each example and check carries `"verify": { "kind": …, "truth": …, …option
 - **Sections, examples and reading time.** Earlier courses' pilots ran long. Keep lessons focused:
   - **Group related statements into few teaching sections:** 1–3 statements → 2–3 sections; 4–7 → 3–4; 8+ → 4–6. A section per statement is too many.
   - **Worked examples:** two in a section that teaches a calculation or a question type the papers ask often (data analysis, explain a mechanism); one in a short descriptive section. Every section has at least one check. At least one explanation example per lesson; a calculation wherever the statements include one.
-  - **Length:** run `validate-lesson.mjs --fix` (it sets `readingMinutes`). Aim for 15–25 minutes up to 7 statements and 20–30 for 8+. In an SL lesson with HL content, the SL path (what an SL student sees) stays under 25 minutes. Never more than 35 minutes. Cut repetition and wordy prose before examples, and record any overrun in writer notes.
+  - **Length:** run `validate-lesson.mjs --fix` (it sets `readingMinutes`). Aim for 15–25 minutes up to 7 statements and 20–30 for 8+. The pilot's first drafts ran 28–36 minutes and had to be cut: write lean from the start. Don't repeat the end lists inline (a mistake or tip block in a section that the `mistakes` / `examTips` lists say again), don't add a definition block for a term another lesson owns (link it), and keep examples' steps to what earns the marks. In an SL lesson with HL content, the SL path (what an SL student sees) stays under 25 minutes. Never more than 35 minutes. Cut repetition and wordy prose before examples, and record any overrun in writer notes.
 - **Interactives:** none for this course.
 - **Mistakes and exam tips:**
-  - Ground mistakes in the pack's mark-scheme lines and in the misconceptions below, rewritten.
+  - Ground mistakes in the pack's mark-scheme lines and in the misconceptions below, rewritten. Many of a pack's "do not accept" lines come from neighbouring lessons or the 2016 syllabus: use only those that fit this lesson.
+  - Mistakes and exam tips have no `level` field: in an SL lesson, start an HL-only one with "HL: ".
   - Exam tips use the IB command terms (`command-terms.json`) and say what earns the marks.
   - Name the paper style where it helps: Paper 1A multiple choice, Paper 1B data-based, Paper 2 Section A (data and short answer) or Section B (extended response).
 

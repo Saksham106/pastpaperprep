@@ -1,0 +1,640 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-biology-2025",
+  "item": "3.20",
+  "slug": "populations-and-sampling",
+  "title": "Populations and sampling",
+  "level": "SL",
+  "topic": 3,
+  "summary": "A [[population|population]] is a group of one [[species|species]] living and breeding together in one area. You can rarely count every individual, so you estimate the size from a [[random-sampling|random sample]]: [[quadrat|quadrats]] for organisms that stay put, and capture–mark–release–recapture with the [[lincoln-index|Lincoln index]] for animals that move.",
+  "goals": [
+    {
+      "text": "Define a population and use [[reproductive-isolation|reproductive isolation]] to tell one population of a species from another.",
+      "bullets": [
+        "C4.1.1"
+      ]
+    },
+    {
+      "text": "Explain why population size is estimated rather than counted, why sampling must be random, and what sampling error is.",
+      "bullets": [
+        "C4.1.2"
+      ]
+    },
+    {
+      "text": "Estimate the size of a sessile population from random quadrat counts, and say what the [[standard-deviation|standard deviation]] of the counts shows.",
+      "bullets": [
+        "C4.1.3"
+      ]
+    },
+    {
+      "text": "Calculate a Lincoln index estimate for a motile population, and explain how breaking its assumptions changes the estimate.",
+      "bullets": [
+        "C4.1.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.8",
+    "1.13"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "estimating population size",
+    "quadrat sampling",
+    "capture mark recapture",
+    "Lincoln index calculation",
+    "sampling error",
+    "standard deviation of quadrat counts"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-species",
+      "prompt": "Under the biological species concept, what makes two organisms members of the same species?",
+      "hint": "Think about what their offspring can do.",
+      "options": [
+        {
+          "text": "they can interbreed to produce fertile offspring",
+          "correct": true
+        },
+        {
+          "text": "they look alike",
+          "correct": false
+        },
+        {
+          "text": "they live in the same habitat",
+          "correct": false
+        },
+        {
+          "text": "they can mate, even if the offspring are sterile",
+          "correct": false
+        }
+      ],
+      "explain": "Members of a species can interbreed and their offspring are fertile. Looking alike or sharing a habitat is not enough, and a sterile hybrid (such as a mule) shows the parents are different species. Revise it in {{lesson:1.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "they can interbreed to produce fertile offspring"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-isolation",
+      "prompt": "Two groups of the same species of frog live in ponds on opposite sides of a motorway. The frogs cannot cross it. What is this an example of?",
+      "hint": "Is anything stopping the two groups from breeding with each other?",
+      "options": [
+        {
+          "text": "reproductive isolation",
+          "correct": true
+        },
+        {
+          "text": "speciation that is already complete",
+          "correct": false
+        },
+        {
+          "text": "competition between the two groups",
+          "correct": false
+        }
+      ],
+      "explain": "A barrier stops the two groups interbreeding, so they are reproductively isolated. They are still one species unless they become unable to interbreed. Revise it in {{lesson:1.13}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "reproductive isolation"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "populations",
+      "heading": "Populations and random sampling",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture the rabbits living in one valley. They feed on the same grass, compete for burrows and mates, and breed with each other. Together they form one population."
+        },
+        {
+          "type": "definition",
+          "term": "population",
+          "statement": "All the individuals of one species that live in the same area at the same time and interact with each other.",
+          "plain": "One species, one place, and members that normally breed with each other."
+        },
+        {
+          "type": "text",
+          "text": "Members of a [[population|population]] normally breed with one another. That is what holds the group together over generations."
+        },
+        {
+          "type": "text",
+          "text": "A [[species|species]] can be split into several populations. Rabbits in a valley cut off by a wide river rarely meet the rabbits on the other side. The two groups don't interbreed, so they are separate populations of one species."
+        },
+        {
+          "type": "result",
+          "statement": "Reproductive isolation separates populations: if two groups of one species do not interbreed, they are two populations.",
+          "why": "Members of one population normally breed together; a barrier that stops interbreeding splits the group in two."
+        },
+        {
+          "type": "check",
+          "id": "check-one-population",
+          "prompt": "Which of these is a single population?",
+          "hint": "A population is one species, in one area, whose members can breed with each other.",
+          "options": [
+            {
+              "text": "all the brown trout in one lake",
+              "correct": true
+            },
+            {
+              "text": "all the fish in one lake",
+              "correct": false
+            },
+            {
+              "text": "the brown trout in two lakes with no stream between them",
+              "correct": false
+            },
+            {
+              "text": "every brown trout in the world",
+              "correct": false
+            }
+          ],
+          "explain": "The trout in one lake are one species in one area, and they breed together. All the fish in a lake are several species (a community). Trout in two unconnected lakes cannot interbreed, so they are two populations. Every trout in the world is the whole species.",
+          "verify": {
+            "kind": "choice",
+            "truth": "all the brown trout in one lake"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Ecologists often need to know how big a population is, for example to see whether it is shrinking. Counting every individual is rarely possible. The area may be huge, the organisms may hide, and counting would take too long, cost too much or trample the habitat."
+        },
+        {
+          "type": "text",
+          "text": "So you count a sample and scale up. The estimate is only useful if the sample is representative of the whole area."
+        },
+        {
+          "type": "definition",
+          "term": "random sampling",
+          "statement": "Choosing the individuals or positions to sample so that every one has an equal chance of being selected.",
+          "plain": "Let chance, not you, decide where to look."
+        },
+        {
+          "type": "text",
+          "text": "[[random-sampling|Random sampling]] removes bias. If you choose where to sample, you tend to pick places that look busy or are easy to reach, and the estimate is skewed."
+        },
+        {
+          "type": "text",
+          "text": "Even a random sample is not a perfect copy of the whole population. The difference between the estimate and the true population size is the sampling error. Every estimate from a sample carries some, which is why it is called an estimate."
+        },
+        {
+          "type": "examTip",
+          "text": "Sampling error can't be removed, but taking more random samples usually makes it smaller."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-random-daisies",
+          "question": "A student estimates the number of daisies on a lawn by placing sampling frames only where daisies look most crowded. Explain why this estimate is unreliable and how the method should be changed. [4]",
+          "steps": [
+            "Say what kind of error the student's choice causes.",
+            "Say which way it pushes the estimate.",
+            "Give the fix, and say why it works.",
+            "Add that some error remains even then."
+          ],
+          "answer": "Choosing the crowded patches makes the sample biased. The sampled patches hold more daisies than an average part of the lawn, so the estimate will be too high. The positions should be chosen at random, for example from random coordinates, so that every part of the lawn has an equal chance of selection and the sample is representative. Even then the estimate will differ from the true number by some sampling error, which more samples help to reduce.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "non-random choice causes bias and an overestimate; random coordinates give every position an equal chance so the sample is representative; sampling error remains",
+            "requires": [
+              [
+                "biased",
+                "bias"
+              ],
+              [
+                "too high",
+                "overestimate"
+              ],
+              [
+                "at random",
+                "random coordinates"
+              ],
+              "equal chance",
+              "representative",
+              "sampling error"
+            ],
+            "forbids": [
+              "too low",
+              "no sampling error",
+              "exact number"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sampling-error-beans",
+          "prompt": "To model sampling, a class scatters exactly 400 dried beans over a floor marked into 100 equal squares. Ten squares picked with random numbers hold 46 beans in total. The estimate is the mean per square times 100. By how many beans does the estimate differ from the true number?",
+          "hint": "Find the mean per square, scale it up to 100 squares, then compare with 400.",
+          "answer": {
+            "value": 60,
+            "tolerance": 0
+          },
+          "explain": "Mean $= 46 \\div 10 = 4.6$ beans per square, so the estimate is $4.6 \\times 100 = 460$. The sampling error is $460 - 400 = 60$ beans. A model like this is useful because, unlike in the wild, you know the true number.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "46/10*100 - 400",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "quadrats",
+      "heading": "Quadrat sampling for sessile organisms",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sessile organisms stay in one place: plants, and animals such as barnacles or corals that are fixed to a surface. Because they don't move, you can count them in a small area and trust the count."
+        },
+        {
+          "type": "definition",
+          "term": "quadrat",
+          "statement": "A square frame of known area, placed at random positions to count the organisms inside it.",
+          "plain": "A square you lay on the ground to count what is inside."
+        },
+        {
+          "type": "text",
+          "text": "1. Measure the area. Lay two tape measures at right angles along two edges, to act as $x$ and $y$ axes."
+        },
+        {
+          "type": "text",
+          "text": "2. Use a random number generator to pick a pair of coordinates. Place a corner of the [[quadrat|quadrat]] there."
+        },
+        {
+          "type": "text",
+          "text": "3. Count the individuals of your species inside. Decide in advance how to count those on the edge, for example only those touching the top and left sides."
+        },
+        {
+          "type": "text",
+          "text": "4. Repeat for many quadrats. Find the mean number per quadrat, then scale it up to the whole area."
+        },
+        {
+          "type": "figure",
+          "id": "3-20-random-quadrats",
+          "alt": "Plan of a sampling area 10 metres by 8 metres, drawn as a grid of 1 metre squares. Tape measures along the bottom and left edges act as the x and y axes. Five 1 metre square quadrats are placed at random coordinates, one of them with its corner at (6, 6). Dandelions, shown as dots, grow in two dense clumps with only a few plants between them, so the counts in different quadrats vary a lot.",
+          "caption": "Random coordinates decide where each quadrat goes. Here the dandelions are clumped, so the counts vary a lot."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{population estimate} = \\text{mean number per quadrat} \\times \\frac{\\text{total area}}{\\text{area of one quadrat}}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Quadrats suit organisms you can count one by one, such as dandelions or barnacles. They don't suit motile animals, which move in and out of the quadrat or run away while you count."
+        },
+        {
+          "type": "example",
+          "id": "ex-dandelion-estimate",
+          "question": "A student samples dandelions on a school field 20 m long and 15 m wide. Ten quadrats, each 0.25 m² (50 cm × 50 cm), are placed at random. The counts are 2, 5, 0, 3, 6, 4, 1, 3, 5, 2. Estimate the number of dandelions on the field.",
+          "steps": [
+            "Add the counts: $2 + 5 + 0 + 3 + 6 + 4 + 1 + 3 + 5 + 2 = 31$.",
+            "Mean per quadrat: $31 \\div 10 = 3.1$. Keep the zero: it is real data.",
+            "Field area: $20 \\times 15 = 300$ m². Number of quadrat areas in the field: $300 \\div 0.25 = 1200$.",
+            "Scale up: $3.1 \\times 1200 = 3720$.",
+            "Sense check: about 12 dandelions per m² over 300 m² is a few thousand. Say \"about 3700\" in words, as it is an estimate."
+          ],
+          "answer": "$\\text{population estimate} = 3720$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "avg([2, 5, 0, 3, 6, 4, 1, 3, 5, 2]) * (20*15)/0.25"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Multiplying the mean by the total area when the quadrat is not 1 m². Divide the total area by the area of one quadrat first."
+        },
+        {
+          "type": "text",
+          "text": "The mean tells you how many individuals there are on average. The [[standard-deviation|standard deviation]] (SD) tells you how much the counts vary around that mean."
+        },
+        {
+          "type": "definition",
+          "term": "standard deviation",
+          "statement": "A measure of how spread out a set of values is around its mean.",
+          "plain": "Small SD: the counts are all close to the mean. Large SD: they vary a lot."
+        },
+        {
+          "type": "text",
+          "text": "You don't need to learn the formula. Enter the counts into your calculator and read off the sample standard deviation."
+        },
+        {
+          "type": "result",
+          "statement": "For quadrat counts, a small standard deviation means the organism is spread fairly evenly. A large standard deviation means its spread is uneven, for example clumped.",
+          "why": "With an even spread every quadrat catches about the same number; with clumps some quadrats catch many and others none."
+        },
+        {
+          "type": "example",
+          "id": "ex-barnacle-sd",
+          "question": "A student counts barnacles in eight random quadrats on each of two rocks. Rock A: 4, 5, 3, 4, 5, 3, 4, 4 (mean 4.0, standard deviation 0.76). Rock B: 0, 9, 1, 8, 0, 10, 2, 2. Calculate the standard deviation for rock B, to 2 significant figures, and state what the two standard deviations show.",
+          "steps": [
+            "Mean for rock B: $32 \\div 8 = 4.0$ barnacles per quadrat, the same as rock A.",
+            "Enter the eight counts for rock B in your calculator: sample SD $= 4.2426...$",
+            "Round to 2 significant figures: 4.2 barnacles per quadrat.",
+            "Compare: rock B's SD (4.2) is far larger than rock A's (0.76), although the means are equal.",
+            "So the barnacles are spread evenly on rock A, but unevenly (clumped) on rock B."
+          ],
+          "answer": "$s \\approx 4.2$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "sdsample([0, 9, 1, 8, 0, 10, 2, 2])",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sd-meaning",
+          "prompt": "Two meadows give the same mean of 6.2 buttercups per quadrat. Meadow P has a standard deviation of 0.9 and meadow Q has one of 5.8. What does this show?",
+          "hint": "The SD says nothing about how many plants there are, only how much the counts vary.",
+          "options": [
+            {
+              "text": "buttercups are spread more evenly in meadow P",
+              "correct": true
+            },
+            {
+              "text": "buttercups are spread more evenly in meadow Q",
+              "correct": false
+            },
+            {
+              "text": "meadow Q has more buttercups per quadrat",
+              "correct": false
+            },
+            {
+              "text": "the mean for meadow P was calculated wrongly",
+              "correct": false
+            }
+          ],
+          "explain": "The means are equal, so neither meadow has more buttercups per quadrat. P's small SD means its counts sit close to the mean, so the plants are spread evenly; Q's large SD means some quadrats had many and others few.",
+          "verify": {
+            "kind": "choice",
+            "truth": "buttercups are spread more evenly in meadow P"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-salt-marsh-estimate",
+          "prompt": "Twelve 1 m² quadrats placed at random in a salt marsh of 250 m² hold 54 sea lavender plants in total. Estimate the number of sea lavender plants in the marsh.",
+          "hint": "Find the mean per quadrat first. Each quadrat is 1 m², so there are 250 quadrat areas.",
+          "answer": {
+            "value": 1125,
+            "tolerance": 0
+          },
+          "explain": "Mean $= 54 \\div 12 = 4.5$ plants per m². Estimate $= 4.5 \\times 250 = 1125$, about 1100 plants.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "54/12 * 250/1",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lincoln",
+      "heading": "Capture–mark–release–recapture",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Beetles, voles and fish move, so a quadrat count tells you little. Instead you catch some, mark them, let them go, and catch again. The share of marked animals in the second catch tells you how big the population is."
+        },
+        {
+          "type": "text",
+          "text": "1. Capture a sample, for example with pitfall traps for beetles or nets for fish. Count them: this is $M$."
+        },
+        {
+          "type": "text",
+          "text": "2. Mark each one in a way that does no harm and lasts, such as a small dot of non-toxic paint. Release them where they were caught."
+        },
+        {
+          "type": "text",
+          "text": "3. Wait long enough for them to mix back into the population, then capture a second sample with the same effort. Count all of them ($N$) and the marked ones among them ($R$)."
+        },
+        {
+          "type": "text",
+          "text": "Suppose 1 in 5 of the second sample is marked. If the sample is fair, about 1 in 5 of the whole population is marked too. You marked $M$ animals, so the population is about $5 \\times M$."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{population size estimate} = M \\times \\frac{N}{R}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "This is the [[lincoln-index|Lincoln index]]. $M$ is the number caught and marked first, $N$ the total caught the second time, and $R$ the number of marked individuals in that second catch."
+        },
+        {
+          "type": "example",
+          "id": "ex-lincoln-beetles",
+          "question": "Pitfall traps in a wood catch 48 ground beetles, which are marked and released. Two days later the traps catch 55 ground beetles, of which 12 are marked. Use the Lincoln index to estimate the size of the population.",
+          "steps": [
+            "Name the values: $M = 48$, $N = 55$, $R = 12$.",
+            "Substitute: $48 \\times \\frac{55}{12} = \\frac{2640}{12}$.",
+            "Calculate: $2640 \\div 12 = 220$ beetles.",
+            "Sense check: 12 out of 55 is about 1 in 4.6 marked, and $48 \\times 4.6 \\approx 220$."
+          ],
+          "answer": "$\\text{population size estimate} = 220$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "48 * 55/12"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lincoln-voles",
+          "prompt": "In a grassland, 27 field voles are caught, marked and released. A week later 32 voles are caught, and 6 of them are marked. Estimate the vole population.",
+          "hint": "$M$ is the first catch, $N$ the second catch and $R$ the marked ones in the second catch.",
+          "answer": {
+            "value": 144,
+            "tolerance": 0
+          },
+          "explain": "Population estimate $= M \\times \\frac{N}{R} = 27 \\times \\frac{32}{6} = 144$ voles.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "27 * 32/6",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "The method only works if the marked fraction in the second sample matches the marked fraction in the whole population. That rests on several assumptions:"
+        },
+        {
+          "type": "text",
+          "text": "1. The population is closed: no births, deaths, immigration or emigration between the two samples (or too few to matter)."
+        },
+        {
+          "type": "text",
+          "text": "2. Marks don't wear off, and they don't change an animal's survival, for example by making it easier for predators to see."
+        },
+        {
+          "type": "text",
+          "text": "3. Marked animals mix randomly back into the population, and marked and unmarked animals are equally likely to be caught."
+        },
+        {
+          "type": "examTip",
+          "text": "To judge an error's effect, ask what it does to $R$. $R$ divides, so for the same $M$ and $N$, fewer marked recaptures give too high an estimate, and more give too low an estimate."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-paint-predators",
+          "question": "A student marks grasshoppers with bright paint that makes them easy for birds to see. Explain how this would affect the population size estimated with the Lincoln index. [3]",
+          "steps": [
+            "Say what happens to the marked grasshoppers.",
+            "Follow that through to $R$ in the second sample.",
+            "Use the formula to say which way the estimate moves."
+          ],
+          "answer": "Marked grasshoppers are more likely to be eaten by birds than unmarked ones. So fewer marked grasshoppers are left in the population, and fewer marked ones are recaptured in the second sample. The estimate is calculated by dividing by the number of marked individuals recaptured, so a smaller number gives a larger result and the population size is overestimated.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "marked animals eaten more; fewer marked recaptured so R falls; dividing by a smaller R overestimates the population",
+            "requires": [
+              [
+                "more likely to be eaten",
+                "more likely to be killed"
+              ],
+              [
+                "fewer marked",
+                "fewer of the marked"
+              ],
+              [
+                "dividing by",
+                "divided by"
+              ],
+              [
+                "overestimated",
+                "overestimate",
+                "too high"
+              ]
+            ],
+            "forbids": [
+              "underestimated",
+              "underestimate",
+              "too low"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lincoln-bias",
+          "prompt": "Which of these would make a Lincoln index estimate too high?",
+          "hint": "Which change means fewer marked animals turn up in the second sample?",
+          "options": [
+            {
+              "text": "some paint marks wash off before the second sample",
+              "correct": true
+            },
+            {
+              "text": "marked animals learn that the traps hold food and return to them",
+              "correct": false
+            },
+            {
+              "text": "the second sample is taken with exactly the same traps as the first",
+              "correct": false
+            }
+          ],
+          "explain": "Lost marks hide some marked animals, so $R$ is too small and the estimate too large. Animals returning to baited traps raise $R$, giving too low an estimate. Using the same traps is good practice and causes no bias.",
+          "verify": {
+            "kind": "choice",
+            "truth": "some paint marks wash off before the second sample"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-method",
+          "prompt": "For which population would capture–mark–release–recapture be a better method than quadrat sampling?",
+          "hint": "Quadrats suit organisms that stay in one place.",
+          "options": [
+            {
+              "text": "the woodlice under logs in a wood",
+              "correct": true
+            },
+            {
+              "text": "the bluebells in a wood",
+              "correct": false
+            },
+            {
+              "text": "the barnacles on a harbour wall",
+              "correct": false
+            },
+            {
+              "text": "the number of fern species in a wood",
+              "correct": false
+            }
+          ],
+          "explain": "Woodlice move about, so they need capture–mark–release–recapture. Bluebells and barnacles are sessile, so quadrats suit them. Counting species measures diversity, not the size of one population.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the woodlice under logs in a wood"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "A population is a group of one species living and interacting in the same area, whose members normally breed with each other. Groups of a species that don't interbreed (reproductive isolation) are separate populations.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Population size is usually estimated from a random sample, because counting every individual is impractical. Random sampling avoids bias, but every estimate still has sampling error: its difference from the true size.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{population estimate} = \\text{mean number per quadrat} \\times \\frac{\\text{total area}}{\\text{area of one quadrat}}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Use random quadrats for sessile organisms you can count one by one. A small standard deviation of the counts means an even spread; a large one means an uneven (clumped) spread.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{population size estimate} = M \\times \\frac{N}{R}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Lincoln index (motile animals): $M$ marked in the first sample, $N$ caught in the second, $R$ marked in the second. It assumes no births, deaths or migration between samples, marks that last and don't affect survival, and random mixing with equal chances of capture.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Placing quadrats where the organisms are, or where it is easy to stand. Use random coordinates, or the sample is biased.",
+    "Swapping $N$ and $R$ in the Lincoln index. The marked recaptures, $R$, go on the bottom: $M \\times \\frac{N}{R}$.",
+    "Scaling up the mean per quadrat by the total area when the quadrat is not 1 m². Divide the total area by one quadrat's area first.",
+    "Reading a large standard deviation as \"more organisms\". It means the counts vary a lot, so the spread is uneven.",
+    "Using quadrats for animals that move. Motile animals need capture–mark–release–recapture.",
+    "Calling an estimate the true population size. Every sample-based estimate carries sampling error."
+  ],
+  "examTips": [
+    "\"Calculate\" a Lincoln index estimate: write $M \\times \\frac{N}{R}$ with the numbers in, then the answer as a whole number of individuals.",
+    "\"Outline\" the assumptions of the Lincoln index: give separate points (closed population, marks harmless and lasting, random mixing), as each one usually earns a mark.",
+    "\"Explain\" the effect of a flaw on an estimate: link the flaw to the number of marked recaptures, then say whether the estimate is too high or too low.",
+    "In Paper 1B or Paper 2 Section A data questions, a standard deviation compares spread, not size: say what it shows about how evenly the organism is distributed."
+  ],
+  "readingMinutes": 24
+}
