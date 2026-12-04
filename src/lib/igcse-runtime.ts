@@ -757,13 +757,10 @@ const EXTENSION_0654_2026 = {
   sourceReceiptSha256: "9bf92f49fa7cd4496a3f1cd0e86c6bb80ca0da89f8acb9fe815abb226aa38bb4",
   sourceManifestSha256: "623f5b1fd2f19e8235e568b347a1b71a52e46fe4d7dc3f5fba7d200cc4ca7f2c",
   heldQuestionIds: ["0654-2026-summer-21-q11"],
-  /**
-   * Switch-on: filled from `generate-igcse-release.mjs --finalize` after the 1,238 objects are uploaded and read
-   * back. Until then a finalized 0654 runtime with the 2026 lane fails closed.
-   */
-  finalizedContentSha256: "",
-  assetManifestSha256: "",
-  storageReceiptSha256: "",
+  /** From `generate-igcse-release.mjs --finalize` after the 1,238 objects were uploaded and read back (2026-12-03). */
+  finalizedContentSha256: "bd85c6996f179d53cf0301bb77eedc9af76ea6fe2aa43890e8ef069a3467cf01",
+  assetManifestSha256: "4192490ea78b42a73facc12086a89c287825a101458868b722d43002b8fd84a2",
+  storageReceiptSha256: "1ac874d750dfa09ed819e1066f284bf4210ee3332b04f1d3dc99b1a8cb9b635f",
 } as const;
 
 const TOP_FIELDS_0654 = ["releaseStatus", "years", "paperCount", "questionCount", "publicationStatus", "assetVerification"] as const;

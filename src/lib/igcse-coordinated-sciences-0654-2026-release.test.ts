@@ -9,7 +9,6 @@ import archivePlan from "../../docs/igcse-coordinated-sciences-0654-2026-archive
 import { isPreviewQuestion } from "@/lib/access";
 import { assert0654Extension2026, assert0654TaxonomyRepair, baseline0654Release, getIGCSERuntimeArtifact, withoutPrintedMarks } from "@/lib/igcse-runtime";
 import { getPrivateBankObjectPrefix } from "@/lib/private-runtime-mapping";
-import { finalizeQuestionStates } from "../../scripts/generate-igcse-release.mjs";
 
 const BANK = "igcse-coordinated-sciences-0654";
 type Question = {
@@ -42,22 +41,25 @@ describe("IGCSE Co-ordinated Sciences 0654: 2026 lane (Feb/March + May/June) on 
     expect(added.some((q) => q.id === "0654-2026-summer-21-q11")).toBe(false);
   });
 
-  it("holds the 2026 rows unserved: pending candidates, no storage seals, and the release gate keeps the bank closed", () => {
-    expect(r.runtimeArtifact.assetVerification).toBe("pending_upload");
-    expect([r.runtimeArtifact.assetManifestSha256, r.runtimeArtifact.storageReceiptSha256, r.runtimeArtifact.finalizedContentSha256]).toEqual([null, null, null]);
-    expect(added.every((q) => q.publicationStatus === "authorized_production_candidate" && q.classificationReviewStatus === "candidate_not_approved")).toBe(true);
-    expect(() => getIGCSERuntimeArtifact(BANK, RELEASE_ENVIRONMENT)).toThrow(/not backed by verified storage/);
+  it("serves the 2026 rows: finalized, storage-sealed, and open behind the release gate", () => {
+    expect(r.runtimeArtifact.assetVerification).toBe("verified_readback");
+    expect([r.runtimeArtifact.assetManifestSha256, r.runtimeArtifact.storageReceiptSha256, r.runtimeArtifact.finalizedContentSha256]).toEqual([
+      "4192490ea78b42a73facc12086a89c287825a101458868b722d43002b8fd84a2",
+      "1ac874d750dfa09ed819e1066f284bf4210ee3332b04f1d3dc99b1a8cb9b635f",
+      "bd85c6996f179d53cf0301bb77eedc9af76ea6fe2aa43890e8ef069a3467cf01",
+    ]);
+    expect(r.runtimeArtifact.originalCandidateRuntimeSha256).toBe(addition.merged.originalCandidateRuntimeSha256);
+    expect(added.every((q) => q.publicationStatus === "production" && q.classificationReviewStatus === "classified")).toBe(true);
+    expect(getIGCSERuntimeArtifact(BANK, RELEASE_ENVIRONMENT).questions).toHaveLength(5184);
     expect(added.some((q) => isPreviewQuestion(BANK, q.id))).toBe(false);
   });
 
-  it("finalizes only the 2026 lane: the preserved base and its 4 unresolved rows are untouched", () => {
-    const copy = JSON.parse(JSON.stringify(r)) as Runtime;
-    finalizeQuestionStates(copy, BANK);
-    expect(copy.questions.slice(4721).every((q) => q.publicationStatus === "production" && q.classificationReviewStatus === "classified")).toBe(true);
-    expect(JSON.stringify(copy.questions.slice(0, 4721))).toBe(JSON.stringify(r.questions.slice(0, 4721)));
+  it("finalized only the 2026 lane: the preserved base rows equal the candidate's", () => {
+    const base = baseline0654Release(r as unknown as Artifact);
+    expect(JSON.stringify(base.questions)).toBe(JSON.stringify(r.questions.slice(0, 4721)));
     const tampered = JSON.parse(JSON.stringify(r)) as Runtime;
-    tampered.questions[4721].classificationReviewStatus = "classified";
-    expect(() => finalizeQuestionStates(tampered, BANK)).toThrow(/2026 lane/);
+    tampered.questions[4721].publicationStatus = "authorized_production_candidate";
+    expect(() => assert0654Extension2026(tampered as unknown as Artifact)).toThrow();
   });
 
   it("reconciles every paper to its printed maximum, except the paper with the held question", () => {
@@ -85,15 +87,16 @@ describe("IGCSE Co-ordinated Sciences 0654: 2026 lane (Feb/March + May/June) on 
     expect(added.every((q) => new Set(q.secondaryTopics).size === q.secondaryTopics.length)).toBe(true);
   });
 
-  it("plans exactly the 1,238 new private objects beside the verified 15,620, under the release prefix", () => {
+  it("uploaded exactly the 1,238 new private objects beside the verified 15,620, under the release prefix", () => {
     expect(getPrivateBankObjectPrefix(BANK)).toBe(PREFIX);
     const refs = new Set(added.flatMap((q) => [...q.questionImages, ...q.markschemeImages]));
     const keys = plan.objects.map((o) => o.key);
-    expect(plan.status).toMatch(/^NOT UPLOADED/);
+    expect(plan.status).toMatch(/^UPLOADED 2026-12-03/);
     expect([plan.objectCount, plan.questionObjects, plan.markschemeObjects]).toEqual([1238, 676, 562]);
     expect(new Set(keys)).toEqual(new Set([...refs].map((ref) => `${PREFIX}${ref}`)));
     const verified = new Set(receipt.completed as string[]);
-    expect(keys.some((key) => verified.has(key))).toBe(false);
+    expect(keys.every((key) => verified.has(key))).toBe(true);
+    expect(verified.size).toBe(15620 + 1238);
     expect(plan.totalBytes).toBe(plan.objects.reduce((sum, o) => sum + o.bytes, 0));
     expect(plan.objects.every((o) => /^[0-9a-f]{64}$/.test(o.sha256) && /^[0-9a-f]{32}$/.test(o.md5) && o.contentType === "image/webp")).toBe(true);
     expect(plan.fullReleaseManifest.assetCount).toBe(15620 + 1238);
@@ -102,7 +105,7 @@ describe("IGCSE Co-ordinated Sciences 0654: 2026 lane (Feb/March + May/June) on 
   it("records the addition receipt and the private index append", () => {
     expect(addition.rows.map((row) => row.id)).toEqual(added.map((q) => q.id));
     expect(addition.lane2026.held).toEqual(["0654-2026-summer-21-q11"]);
-    expect(addition.merged.runtimeSha256).toBe(r.runtimeArtifact.runtimeSha256);
+    expect(addition.merged.predictedReleaseManifestSha256).toBe(r.runtimeArtifact.assetManifestSha256);
     expect(privateIndex.questions).toHaveLength(5184);
     expect(privateIndex.questions.slice(4721).map((q) => q.id)).toEqual(added.map((q) => q.id));
   });
