@@ -29,4 +29,20 @@ describe("LoginPage", () => {
     expect(alert).toHaveTextContent(/sign-in link is invalid or expired/i);
     expect(alert).toHaveClass("auth-link-error");
   });
+
+  it("shows the plan and price when sign-in interrupted a checkout", async () => {
+    render(await LoginPage({ searchParams: Promise.resolve({ next: "/pricing?interval=annual&banks=ib-hl,ib-physics-hl&continue=1" }) }));
+
+    expect(screen.getByRole("heading", { name: "Sign in to continue." })).toBeInTheDocument();
+    expect(screen.getByText("2 banks")).toBeInTheDocument();
+    expect(screen.getByText(/\$7\/mo/)).toBeInTheDocument();
+    expect(screen.getByText("billed yearly")).toBeInTheDocument();
+    expect(screen.getByText(/Checkout opens right after/)).toBeInTheDocument();
+  });
+
+  it("keeps the usual copy for other sign-ins and unknown plans", async () => {
+    render(await LoginPage({ searchParams: Promise.resolve({ next: "/pricing?product=bank_evil&continue=1" }) }));
+
+    expect(screen.getByRole("heading", { name: /sign in to pastpaperprep/i })).toBeInTheDocument();
+  });
 });

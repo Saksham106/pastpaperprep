@@ -15,6 +15,8 @@ export type PricingIntent = {
   addOnIntent: boolean;
   source?: UpgradePlacement;
   checkoutStatus?: "cancelled";
+  /** Set by the sign-in link on a checkout button: once signed in, go straight on to Stripe. */
+  autoContinue: boolean;
 };
 
 export const PURCHASABLE_PRODUCTS: readonly ProductId[] = [
@@ -45,6 +47,7 @@ export function parsePricingIntent(params: { get(name: string): string | null },
     addOnIntent: Boolean(initialProductId || initialBankIds?.length),
     source: isUpgradePlacement(from) ? from : undefined,
     checkoutStatus: params.get("checkout") === "cancelled" ? "cancelled" : undefined,
+    autoContinue: params.get("continue") === "1",
   };
 }
 

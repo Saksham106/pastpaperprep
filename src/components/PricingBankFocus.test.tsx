@@ -16,7 +16,7 @@ describe("pricing for someone who came from a bank's upgrade prompt", () => {
     expect(within(panel).queryByRole("list", { name: /plan includes/ })).not.toBeInTheDocument();
     expect(within(panel).queryByText("Billed monthly")).not.toBeInTheDocument();
     expect([...panel.querySelectorAll(".upgrade-years li.is-paid")].map((chip) => chip.firstChild?.textContent)).toEqual(["2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"]);
-    expect(within(panel).getByRole("link", { name: "Unlock Mathematics 0580" })).toHaveAttribute("href", `/login?next=${encodeURIComponent("/pricing?interval=monthly&product=bank_igcse")}`);
+    expect(within(panel).getByRole("link", { name: "Unlock Mathematics 0580" })).toHaveAttribute("href", `/login?next=${encodeURIComponent("/pricing?interval=monthly&product=bank_igcse&continue=1")}`);
     expect(within(panel).getByText("Taking another subject too?")).toBeInTheDocument();
     expect(within(panel).getByText("Add one for just $4/month.")).toBeInTheDocument();
     expect(within(panel).getByRole("link", { name: "+ Additional Mathematics 0606" })).toHaveAttribute("href", "/pricing?banks=igcse%2Cigcse-additional");
@@ -32,7 +32,7 @@ describe("pricing for someone who came from a bank's upgrade prompt", () => {
     fireEvent.click(screen.getByRole("button", { name: /^Annual/ }));
     expect(focus().querySelector(".plan-price")).toHaveTextContent(/^\$4\s*\/ month$/);
     expect(within(focus()).getByText("Billed $48 once a year")).toBeInTheDocument();
-    expect(within(focus()).getByRole("link", { name: "Unlock Mathematics 0580" })).toHaveAttribute("href", `/login?next=${encodeURIComponent("/pricing?interval=annual&product=bank_igcse")}`);
+    expect(within(focus()).getByRole("link", { name: "Unlock Mathematics 0580" })).toHaveAttribute("href", `/login?next=${encodeURIComponent("/pricing?interval=annual&product=bank_igcse&continue=1")}`);
   });
 
   it("uses the regular checkout for signed-in visitors", () => {
