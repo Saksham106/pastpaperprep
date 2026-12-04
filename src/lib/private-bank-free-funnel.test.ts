@@ -46,7 +46,7 @@ const PRIVATE_FREE = {
   "igcse-economics-0455": { total: 1862, free: 745, years: IGCSE_FREE_YEARS, unfinalized: true },
   "igcse-chemistry-0620": { total: 5129, free: 1905, years: IGCSE_FREE_YEARS },
   "igcse-physics-0625": { total: 5789, free: 2298, years: IGCSE_FREE_YEARS },
-  "igcse-computer-science-0478": { total: 847, free: 286, years: IGCSE_FREE_YEARS },
+  "igcse-computer-science-0478": { total: 851, free: 290, years: IGCSE_FREE_YEARS },
   "ib-computer-science-hl": { total: 506, free: 94, years: [2019, 2020] },
   "ib-computer-science-sl": { total: 391, free: 71, years: [2019, 2020] },
   "ib-economics-hl": { total: 128, free: 26, years: [2021] },

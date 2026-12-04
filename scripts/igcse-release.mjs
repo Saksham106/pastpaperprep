@@ -41,7 +41,7 @@ export const RELEASE_BANKS = {
     sourceRootEnv: 'PASTPAPERPREP_IGCSE_COMPUTER_SCIENCE_SOURCE_ROOT',
     // The candidate pin is recomputed from content, not just compared as a stored field.
     candidateSeal: 'blanked-v1',
-    originalCandidateRuntimeSha256: 'f3e6b8015de192d9c723d7b825a4f29e58c88568b608bf5c6abaafcd493c546b',
+    originalCandidateRuntimeSha256: '662f40e708ed0c1649beadea9bd9d86d863f41c4326acb8cf2607b93a3a1025c',
   },
   // IB Computer Science rides the same release lane (the "igcse" name is historical). Prefixes carry the row
   // count and the first 12 hex of the candidate seal.
