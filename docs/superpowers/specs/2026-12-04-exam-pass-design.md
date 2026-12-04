@@ -12,11 +12,20 @@ Status: draft for owner approval, 2026-12-04. Mockups: `docs/superpowers/mockups
 
 Pay once, access until shortly after the exam session you pick. No renewals.
 
-| Pass | Price | vs monthly | Why |
-|---|---|---|---|
-| One bank | **$29** | ≈ 4.8 months of $6 | Under annual ($48); clear "one subject, one session" buy |
-| Up to 5 banks (2–5) | **$59** | ≈ 5.9 months of 2 banks ($10), 4.2 of 3 ($14) | Most builder subscribers take 2–3 banks |
-| All Access | **$99** | ≈ 4 months of $25 | Stays under $100 (≈ ₹8,900 with Adaptive Pricing); a clear step up from $59; Lifetime at $299 never sold |
+Price per bank count, like the subscription builder: **$29 for one bank, +$20 for each extra bank, All Access $129.** That is about 5 months of the monthly price at every size.
+
+| Banks | Pass | 5 × monthly |
+|---|---|---|
+| 1 | **$29** | $30 |
+| 2 | **$49** | $50 |
+| 3 | **$69** | $70 |
+| 4 | **$89** | $90 |
+| 5 | **$109** | $110 |
+| All Access (6+ picks auto-promote) | **$129** | $125 |
+
+Revised 2026-12-04 after owner feedback: a flat "$59 for up to 5 banks" was too generous (a 5-bank pass was under 3 months of monthly) and didn't match the per-bank builder students already see.
+
+Competitor one-off prices: Revision Village $249 per IB course / $499 all, for the whole DP; Papafy Pro $99/year one-time (all Cambridge); IB Math Revision exam pass €25 (IB Maths only); Save My Exams has no pass (3-month Premium US $96).
 
 Monthly subscribers churn fast (≈ 46% gone by month 2), so a paid-up-front $29–$99 beats what most monthly buyers actually pay. Annual stays the better deal for anyone studying more than one session.
 
@@ -33,7 +42,7 @@ Monthly subscribers churn fast (≈ 46% gone by month 2), so a paid-up-front $29
 
 ## Pricing page (Option A, recommended)
 
-The "Lifetime" toggle becomes **"Exam pass"**. It shows one line ("Pay once. Access until 30 June 2027."), session chips when two are on sale, and three cards that mirror the subscription cards (same bank pickers): One Bank $29, Up to 5 banks $59 (Most popular), All Access $99. Footer: "Prices in US dollars · Card, UPI and more · Secure checkout". Option B (one panel with a size switch) is cleaner but hides the comparison.
+The "Lifetime" toggle becomes **"Exam pass"**. It shows one line ("Pay once. Access until 30 June 2027."), session chips when two are on sale, and three cards that mirror the subscription cards (same bank pickers): One Bank $29, Build your pass (2–5 banks, live price $49–$109, Most popular), All Access $129. Footer: "Prices in US dollars · Card, UPI and more · Secure checkout". Option B (one panel with a size switch) is cleaner but hides the comparison.
 
 ## Rules
 
@@ -46,7 +55,7 @@ The "Lifetime" toggle becomes **"Exam pass"**. It shows one line ("Pay once. Acc
 ## Build outline
 
 - **Checkout:** a new `POST /api/billing/pass/checkout` takes `{ tier, session, bankIds }`. The server resolves the price, end date and banks, and uses the same reservation fence and customer claim as today. It creates a `mode=payment` Checkout with no `payment_method_types`, so Dashboard methods (card, UPI, Link, wallets) apply.
-- **Prices:** live uses three one-time Stripe Prices (`exam_pass_single` / `exam_pass_builder` / `exam_pass_all`), and the webhook checks the price id and amount. Test mode uses the same shape.
+- **Prices:** live uses one-time Stripe Prices per size (1–5 banks and All Access), and the webhook checks the price id, quantity and amount. Test mode uses the same shape.
 - **Fulfilment:** the webhook branch `purchase_type=exam_pass` handles `completed` and `async_payment_succeeded` (UPI). It verifies line item, amount, currency, PaymentIntent and customer mapping, then calls a new RPC `fulfill_exam_pass` that writes `exam_pass_purchases` and the entitlement (`exam_pass_all`, or `exam_pass_banks` + `selected_bank_ids`, `expires_at` = session end). Refunds and lost disputes revoke it.
 - **Lifetime:** the purchase entry points and copy go. Access checks still honour `lifetime_all_access`, and the webhook keeps its Lifetime branch for one release, in case a Checkout opened before the deploy is paid after it.
 - **Copy:** pricing, account and billing hub, FAQ, refund/terms, articles, llms.txt, Pepper site knowledge, updates. The ChatGPT plugin/MCP has no Lifetime or price copy (checked), so nothing changes there.
