@@ -17,7 +17,8 @@ export type SubtopicStat = {
   typicalPerPaper: number;
 };
 
-export type PaperProfile = { paperIds: string[]; questionCounts: number[]; subtopics: SubtopicStat[] };
+/** topics: share of complete papers with at least one question on the topic (a subtopic counts under its usual topic). */
+export type PaperProfile = { paperIds: string[]; questionCounts: number[]; subtopics: SubtopicStat[]; topics: { topic: string; share: number }[] };
 
 export const CORE_SHARE = 0.8;
 const MONTH: Record<string, number> = { march: 1, june: 2, november: 3 };
@@ -67,7 +68,11 @@ export function profilePapers(rows: BankRow[], paper: number, minYear: number, m
     maxPerPaper: s.max,
     typicalPerPaper: Math.max(1, Math.round(s.questions / s.papers)),
   })).sort((x, y) => y.share - x.share || y.meanMarks - x.meanMarks || x.subtopic.localeCompare(y.subtopic));
-  return { paperIds, questionCounts: paperIds.map(id => complete.get(id)!.length), subtopics };
+  const usualTopic = new Map(subtopics.map(s => [s.subtopic, s.topic]));
+  const topicPapers = new Map<string, number>();
+  for (const qs of complete.values()) for (const topic of new Set(qs.map(q => usualTopic.get(q.subtopic)!))) topicPapers.set(topic, (topicPapers.get(topic) ?? 0) + 1);
+  const topics = [...topicPapers].map(([topic, n]) => ({ topic, share: n / paperIds.length })).sort((x, y) => y.share - x.share || x.topic.localeCompare(y.topic));
+  return { paperIds, questionCounts: paperIds.map(id => complete.get(id)!.length), subtopics, topics };
 }
 
 const SET_INDEX: Record<PaperSet, number> = { A: 0, B: 1, C: 2 };
@@ -107,6 +112,16 @@ export function planSet(rows: BankRow[], profile: PaperProfile, set: PaperSet, p
     const stat = best(fresh.length ? fresh : fallback, s => score(s, position));
     if (!stat) throw new Error(`No subtopic left for position ${position}`);
     place(stat, position);
+  }
+  // Repair: a topic real papers almost always set (e.g. probability, spread over subtopics that are each rarer) replaces the
+  // weakest non-core slot of a topic the plan has more than once. Plans that already cover every such topic are unchanged.
+  for (const { topic } of profile.topics.filter(t => t.share >= CORE_SHARE)) {
+    if ([...assigned.values()].some(stat => stat.topic === topic)) continue;
+    const topicCount = (t: string) => [...assigned.values()].filter(stat => stat.topic === t).length;
+    const swappable = [...assigned].filter(([, stat]) => stat.share < CORE_SHARE && topicCount(stat.topic) > 1).map(([position]) => position);
+    const pairs = profile.subtopics.filter(stat => stat.topic === topic).flatMap(stat => swappable.map(position => ({ stat, position })));
+    const pick = best(pairs, ({ stat, position }) => score(stat, position) / score(assigned.get(position)!, position));
+    if (pick) { const old = assigned.get(pick.position)!; uses.set(old.subtopic, uses.get(old.subtopic)! - 1); place(pick.stat, pick.position); }
   }
   return template.map(q => {
     const stat = assigned.get(q.number)!;

@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { bankSource } from './bank-source';
+import { bankSource, type BankRow } from './bank-source';
 import { planSet, profilePapers, type Slot } from './blueprint';
 
 const source = bankSource('igcse-maths-0580');
@@ -52,5 +52,36 @@ describe.skipIf(!existsSync(source.dataFile))('0580 Paper 2 blueprint', () => {
 
   test('deterministic', () => {
     expect(planSet(rows, profile, 'A', [])).toEqual(a);
+  });
+});
+
+describe.skipIf(!existsSync(source.dataFile))('0580 Paper 4 topic coverage', () => {
+  const rows = source.rows();
+  const profile = profilePapers(rows, 4, 2025, 100);
+  const a = planSet(rows, profile, 'A', []);
+  const b = planSet(rows, profile, 'B', [a]);
+
+  test('every topic set in most real papers is covered, even when its subtopics are each rarer', () => {
+    const core = profile.topics.filter(t => t.share >= 0.8).map(t => t.topic);
+    for (const set of [a, b]) for (const topic of core) expect(set.map(s => s.topic), topic).toContain(topic);
+    expect(a.reduce((s, slot) => s + slot.marks, 0)).toBe(100);
+  });
+});
+
+describe('topic coverage rule', () => {
+  const row = (paper: number, number: number, subtopic: string, marks: number): BankRow => ({
+    id: `0580-2025-june-4${paper}-q${number}`, paperId: `0580-2025-june-4${paper}`, paper: 4, component: `4${paper}`, year: 2025, number, marks,
+    topic: subtopic.startsWith('P') ? 'Probability' : 'Algebra', subtopic, text: '', questionImages: [], markschemeImages: [],
+  });
+  // The template paper (…-41) has no probability; the other four split it over two subtopics, each in only 40% of papers.
+  const layout = [['A3', 'A4'], ['A3', 'P1'], ['A3', 'P1'], ['A4', 'P2'], ['A4', 'P2']];
+  const rows = layout.flatMap(([c, d], i) => [row(i + 1, 1, 'A1', 4), row(i + 1, 2, 'A2', 2), row(i + 1, 3, c, 2), row(i + 1, 4, d, 2)]);
+
+  test('a topic in 80%+ of papers gets a slot even when the template paper lacks it', () => {
+    const profile = profilePapers(rows, 4, 2025, 10);
+    expect(profile.topics.find(t => t.topic === 'Probability')!.share).toBe(0.8);
+    const slots = planSet(rows, profile, 'A', []);
+    expect(slots.map(s => s.topic)).toContain('Probability');
+    expect(slots.reduce((s, x) => s + x.marks, 0)).toBe(10);
   });
 });

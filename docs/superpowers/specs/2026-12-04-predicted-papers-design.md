@@ -68,6 +68,26 @@ All in a new script folder `scripts/predicted-papers/` plus a run folder outside
 9. **Paper check (script).** Total equals the syllabus maximum; question count within the real range; duration and calculator rule from the table; topic coverage report. The paper's JSON records the blueprint seed, models and check results (a receipt).
 10. **Owner review.** The first sample paper goes to the owner before the other 23 are generated.
 
+### Study how each paper is written first (owner, 2026-12-04)
+
+Before any paper number is generated, `scripts/predicted-papers/blueprint-report.mts` writes an owner-readable blueprint from the tagged bank (`src/lib/predicted-papers/paper-report.ts`). First one: `docs/superpowers/predicted-papers-sample/0580-paper-4-blueprint.md`.
+
+| Owner asked for | Where it is |
+|---|---|
+| Question count, marks per question, total from the syllabus | Report "How the real papers are written"; total and duration from `assessment-structure.json` |
+| Topic mix, frequency, which topics are "due" | Report topic table: share of papers since 2017 and in the current syllabus, last seen, "due" (in ≥50% of papers, missing from the latest series) |
+| Part structure, difficulty curve | Parts per question; mean marks and parts by position band. Slot marks follow a real paper position by position, so the curve is kept |
+| Command words, diagram/graph frequency | Command-word shares; share of questions with a diagram, grid, graph or table, overall and by band |
+| Mark-scheme conventions | Board codes in the report; the audit opens at least 3 official scheme images per question |
+| Only current-syllabus topics | Slots come only from current-syllabus papers (0580 2025+); older papers count only for subtopics still set |
+| Real past questions per slot as style examples | 10+ per slot (owner asked for at least 10, above the 3–5 first suggested), with official mark-scheme crops |
+| One new question per slot, new numbers and contexts | Writer brief; the originality check rejects reused wording or number sets |
+| Originality, blind solve, syllabus and difficulty checks | Gate: originality + blind solve + audit (automated). Syllabus: slot subtopic must be in the current-syllabus list. Difficulty: the audit checks fit to position and marks. Both of those become explicit gate fields in plan 2 |
+| Whole-paper examiner review against real papers | After assembly, one reviewer reads the whole paper beside its template paper: coverage, curve, repetition, length. Done by hand for the 0580 P2 sample; an agent step in plan 2 |
+| Score predictions after the 2027 papers | Plan 2 follow-up: tag the May/June 2027 papers, compare with our slots (subtopic hit rate per paper), adjust weights |
+
+Planner rule added after the first blueprint: a topic set in at least 80% of papers always gets a slot, even when it is spread over subtopics that are each rarer. It swaps out the weakest repeated non-core slot. Plans that already cover every such topic are unchanged (the 0580 P2 Set A sample is unchanged).
+
 Pacing: ~24 papers × ~20 questions ≈ 500 questions, each with write, solve and audit. Run one subject at a time to stay inside the usage cap.
 
 ## Data
