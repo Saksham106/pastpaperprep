@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { getCatalogBank } from './catalog';
-import { breadcrumbJsonLd, collectionJsonLd, faqJsonLd, fitTitle, hubCopy, hubFaq, pageTitle, paperCodes, paperCopy, paperJsonLd, paperNumberCopy, subjectCopy, subjectFaq, subjectSearchName, yearCopy } from './past-paper-seo';
+import { breadcrumbJsonLd, PAST_PAPER_HUBS_UPDATED, PAST_PAPER_PAGES_UPDATED, pastPaperLastModified, collectionJsonLd, faqJsonLd, fitTitle, hubCopy, hubFaq, pageTitle, paperCodes, paperCopy, paperJsonLd, paperNumberCopy, subjectCopy, subjectFaq, subjectSearchName, yearCopy } from './past-paper-seo';
 import type { WholePaperSummary } from './whole-paper-types';
 
 const ext: WholePaperSummary = { id: '0580-2024-june-42', bankSlug: 'igcse', title: 'Mathematics 0580 · May/June 2024 · Paper 42', qualification: 'Cambridge IGCSE', subject: 'Mathematics', syllabusCode: '0580', year: 2024, session: 'May/June', sessionCode: 's', component: '42', paper: '4', variant: '2', route: 'Extended', durationMinutes: 150, maxMarks: 130, questionCount: 20, reportAvailable: true, metadataVerified: true };
@@ -144,6 +144,14 @@ describe('structured data', () => {
     expect(collectionJsonLd(copy, '/past-papers/igcse-maths-0580', [], '2026-11-07')).toMatchObject({ dateModified: '2026-11-07' });
     expect(collectionJsonLd(copy, '/past-papers/igcse-maths-0580', [])).not.toHaveProperty('dateModified');
     expect(faqJsonLd([{ q: 'Q?', a: 'A.' }])).toMatchObject({ '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: 'Q?', acceptedAnswer: { '@type': 'Answer', text: 'A.' } }] });
+  });
+
+  it('dates hubs and subject pages by their own last change, not the paper pages', () => {
+    expect(pastPaperLastModified('/past-papers')).toBe(PAST_PAPER_HUBS_UPDATED);
+    expect(pastPaperLastModified('/past-papers/ib')).toBe(PAST_PAPER_HUBS_UPDATED);
+    expect(pastPaperLastModified('/past-papers/igcse-maths-0580')).toBe(PAST_PAPER_HUBS_UPDATED);
+    expect(pastPaperLastModified('/past-papers/igcse-maths-0580/2025')).toBe(PAST_PAPER_PAGES_UPDATED);
+    expect(PAST_PAPER_PAGES_UPDATED <= PAST_PAPER_HUBS_UPDATED).toBe(true);
   });
 });
 

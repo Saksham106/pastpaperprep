@@ -6,9 +6,14 @@ import type { WholePaperSummary } from './whole-paper-types';
 
 /** Copy and structured data for the free past-paper pages. Every fact comes from the papers passed in. */
 export const SITE_URL = 'https://pastpaperprep.com';
-/** Last change to the past-paper page templates or copy; the sitemap's lastmod for every library page.
- * Bump it with any change to what these pages say, so search engines re-crawl them. */
-export const PAST_PAPER_PAGES_UPDATED = '2026-12-04';
+/** Last change to the copy of single paper, year and paper-number pages; their sitemap lastmod.
+ * Bump it only when what those pages say changes, so lastmod stays honest. */
+export const PAST_PAPER_PAGES_UPDATED = '2026-11-07';
+/** Last change to the hub and subject pages (/past-papers, /past-papers/{board or subject}): new titles 2026-12-04. */
+export const PAST_PAPER_HUBS_UPDATED = '2026-12-04';
+/** Sitemap lastmod for a /past-papers path: hubs and subject pages, or the deeper paper pages. */
+export const pastPaperLastModified = (path: string): string =>
+  path.split('/').filter(Boolean).length <= 2 ? PAST_PAPER_HUBS_UPDATED : PAST_PAPER_PAGES_UPDATED;
 /** Titles longer than this drop the " | PastPaperPrep" suffix, so search results show the whole title. */
 const TITLE_LIMIT = 60;
 export type PageCopy = { title: string; description: string; h1: string; answer: string };
