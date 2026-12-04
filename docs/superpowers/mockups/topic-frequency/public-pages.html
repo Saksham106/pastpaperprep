@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public topic and syllabus pages</title>
+<style>
+/* Mockup-only styles approximating the live bank workspace (globals.css tokens). Not product code. */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Young+Serif&display=swap");
+:root { --ink:#191917; --ink-soft:#34332f; --muted:#66645f; --paper:#f1f2ef; --surface:#fafaf7; --raised:#fdfdfa; --line:#d8d8d1; --line-strong:#bcbcb3; --cobalt:#2f5bea; --cobalt-soft:#e3eaff; --cobalt-faint:#edf1ff; --burgundy:#7f293a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.45 Geist, system-ui, sans-serif; }
+.frame { max-width: 1240px; margin: 0 auto; padding: 22px 28px 60px; }
+.note { background: #fff8e1; border: 1px solid #ecd9a0; border-radius: 10px; padding: 12px 16px; margin-bottom: 22px; font-size: 13.5px; }
+.note h1 { font: 400 20px "Young Serif", serif; margin: 0 0 4px; }
+.note p { margin: 4px 0; }
+.note b { font-weight: 600; }
+.mono { font-family: "IBM Plex Mono", monospace; }
+.eyebrow { font: 500 11px "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--cobalt); }
+.title { font: 700 30px/1.1 Geist, sans-serif; letter-spacing: -.02em; margin: 4px 0 6px; }
+.facts { color: var(--muted); font-size: 13px; display: flex; gap: 14px; }
+.toolbar { display: flex; gap: 10px; align-items: stretch; margin: 18px 0 10px; }
+.search { flex: 1; border: 1px solid var(--line); background: var(--raised); border-radius: 8px; padding: 10px 12px; color: var(--muted); }
+.route { display: flex; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); padding: 3px; gap: 3px; }
+.route span { padding: 4px 12px; border-radius: 6px; font-size: 12.5px; line-height: 1.2; }
+.route span small { display: block; color: var(--muted); font-size: 10.5px; }
+.route .on { background: var(--cobalt-soft); border: 1px solid #b9c8ff; color: var(--cobalt); }
+.btn { border: 1px solid var(--line); background: var(--raised); border-radius: 8px; padding: 9px 14px; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+.btn.primary { background: var(--cobalt); color: #fff; border-color: var(--cobalt); font-weight: 600; }
+.btn.on { border-color: var(--cobalt); color: var(--cobalt); background: var(--cobalt-faint); }
+.work { display: grid; grid-template-columns: 250px 1fr; gap: 22px; align-items: start; }
+.filters { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.filters h3 { font-size: 15px; margin: 0 0 10px; }
+.fgroup { margin-top: 14px; }
+.fgroup > .label { font: 500 10.5px "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+.check { display: flex; align-items: center; gap: 8px; padding: 3.5px 0; font-size: 13px; }
+.check i { width: 13px; height: 13px; border: 1px solid var(--line-strong); border-radius: 3px; background: #fff; flex: none; }
+.check.on i { background: var(--cobalt); border-color: var(--cobalt); }
+.check.on { font-weight: 500; }
+.results-head { display: flex; justify-content: space-between; align-items: baseline; }
+.results-head strong { font-size: 15px; }
+.chips { display: flex; gap: 6px; margin: 8px 0 12px; }
+.chip { border: 1px solid var(--line); background: var(--raised); border-radius: 999px; padding: 2px 9px; font-size: 12px; }
+.link { color: var(--cobalt); font-weight: 500; text-decoration: none; }
+.card { background: var(--raised); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
+.card .meta { font: 12px "IBM Plex Mono", monospace; color: var(--muted); }
+.card .tags { font-size: 12.5px; margin: 4px 0 10px; }
+.card .ghost { height: 80px; border-radius: 6px; background: repeating-linear-gradient(0deg, #f4f4ef 0 14px, #fafaf6 14px 28px); }
+.label-row { display: flex; gap: 8px; align-items: center; }
+.mock-tag { font: 500 10px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--burgundy); border: 1px dashed var(--burgundy); border-radius: 4px; padding: 1px 5px; }
+.state { margin-top: 34px; }
+.state > h2 { font: 400 17px "Young Serif", serif; margin: 0 0 10px; }
+.muted { color: var(--muted); }
+</style>
+<style>
+  .page { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px; margin-bottom: 26px; }
+  .page h1 { font: 400 30px/1.15 "Young Serif", serif; margin: 6px 0 8px; }
+  .page h2 { font: 400 20px "Young Serif", serif; margin: 0 0 4px; }
+  .lead { color: var(--ink-soft); max-width: 62ch; }
+  .often { margin-top: 16px; padding: 12px 16px; border-left: 3px solid var(--cobalt); background: var(--raised); border-radius: 0 8px 8px 0; max-width: 620px; }
+  .often p { margin: 0 0 6px; font-weight: 600; }
+  .often ul { margin: 0; padding: 0; list-style: none; }
+  .often li { padding: 2px 0; font-size: 14px; }
+  .often li b { font-weight: 600; }
+  .often small { color: var(--muted); font-size: 12px; }
+  table { border-collapse: collapse; width: 100%; max-width: 760px; margin-top: 10px; font-size: 13.5px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+  thead th { font: 500 11px "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  td { font-variant-numeric: tabular-nums; }
+  td.lo { color: var(--muted); }
+  .url { font: 12px "IBM Plex Mono", monospace; color: var(--muted); }
+</style></head>
+<body><div class="frame">
+<div class="note"><h1>Public pages (same data, whichever bank option you pick)</h1>
+<p><b>Topic pages</b> get a short "How often it comes up" block under the header: one line per paper. It's also added as a sentence to the Quick facts list, which feeds the FAQ-style text search engines and AI answers quote.</p>
+<p><b>Syllabus pages</b>: the current "How often topics appear in the archive" bars (raw tag counts over 10 years) become a topic × paper table of "X of the last 12". Same place, more honest, and it's the line Pastopic ranks for.</p>
+<p class="muted">Only papers with a complete question list count (the existing <span class="mono">completeInventory</span> rule). Banks or papers with fewer than 4 complete papers show nothing.</p></div>
+
+<div class="url">/banks/igcse/topics/trigonometry</div>
+<div class="page">
+  <div class="eyebrow">IGCSE Maths 0580 · Topic practice</div>
+  <h1>Trigonometry past paper questions</h1>
+  <p class="lead">Right-angled triangles, the sine and cosine rules, bearings and 3D problems, sorted from real Cambridge papers.</p>
+  <div class="often"><p>How often it comes up</p><ul>
+    <li>Paper 4 (Extended): <b>every one of the last 12</b>, usually 10–20 marks</li>
+    <li>Paper 2 (Extended): <b>11 of the last 12</b>, usually 4–9 marks</li>
+    <li>Paper 3 (Core): <b>9 of the last 12</b>, usually 6–7 marks</li>
+    <li>Paper 1 (Core): <b>4 of the last 12</b>, usually 3–7 marks</li></ul>
+    <small>Papers from November 2024 to June 2026.</small></div>
+</div>
+
+<div class="url">/syllabus/igcse</div>
+<div class="page">
+  <div class="eyebrow">Topic frequency</div>
+  <h2>How often each topic comes up</h2>
+  <p class="lead" style="font-size:13.5px">In the last 12 papers of each number, November 2024 to June 2026.</p>
+  <table><thead><tr><th>Topic</th><th>Paper 1</th><th>Paper 2</th><th>Paper 3</th><th>Paper 4</th></tr></thead><tbody>
+    <tr><th>Number</th><td>12 of 12</td><td>12 of 12</td><td>12 of 12</td><td>12 of 12</td></tr>
+    <tr><th>Algebra and graphs</th><td>12 of 12</td><td>12 of 12</td><td>12 of 12</td><td>12 of 12</td></tr>
+    <tr><th>Statistics</th><td>12 of 12</td><td>12 of 12</td><td>11 of 12</td><td>11 of 12</td></tr>
+    <tr><th>Mensuration</th><td>12 of 12</td><td>12 of 12</td><td>11 of 12</td><td>10 of 12</td></tr>
+    <tr><th>Geometry</th><td>12 of 12</td><td>12 of 12</td><td>10 of 12</td><td>9 of 12</td></tr>
+    <tr><th>Trigonometry</th><td class="lo">4 of 12</td><td>11 of 12</td><td>9 of 12</td><td>12 of 12</td></tr>
+    <tr><th>Transformations and vectors</th><td>8 of 12</td><td>10 of 12</td><td class="lo">5 of 12</td><td>10 of 12</td></tr>
+    <tr><th>Probability</th><td>9 of 12</td><td>11 of 12</td><td class="lo">5 of 12</td><td>8 of 12</td></tr>
+    <tr><th>Coordinate geometry</th><td class="lo">5 of 12</td><td>8 of 12</td><td class="lo">6 of 12</td><td class="lo">4 of 12</td></tr>
+  </tbody></table>
+</div>
+</div></body></html>
