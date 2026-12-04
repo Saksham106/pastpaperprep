@@ -17,6 +17,7 @@ export function canonical(raw: string): string {
   let s = raw.trim().replace(/\$/g, '').replace(/−/g, '-').replace(/\\left|\\right|\\,|\\!|\\;/g, '');
   s = s.replace(/(\d)([½¼¾⅓⅔])/g, (_, d, f) => `(${d}+${VULGAR[f]})`).replace(/[½¼¾⅓⅔]/g, f => VULGAR[f]);
   s = s.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, run => `^${[...run].map(c => SUPERSCRIPT[c]).join('')}`);
+  s = s.replace(/\\begin\{[pb]matrix\}([\s\S]*?)\\end\{[pb]matrix\}/g, (_, body: string) => `(${body.split(/\\\\/).map(x => x.trim()).join(',')})`);
   s = s.replace(/\\(?:mathbf|boldsymbol|bm|vec|overrightarrow|underline)\{([^{}]*)\}/g, '$1').replace(/\\pm|±/g, '±');
   s = s.replace(/√\s*(\d+(?:\.\d+)?|\([^()]*\)|[a-z])/g, (_, r) => `sqrt(${r.replace(/^\((.*)\)$/, '$1')})`);
   for (let i = 0; i < 3; i++) s = s.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)').replace(/\\sqrt\{([^{}]*)\}/g, 'sqrt($1)');

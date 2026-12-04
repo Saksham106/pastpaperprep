@@ -97,6 +97,13 @@ describe('answersAgree', () => {
     expect(answersAgree({ kind: 'expression', value: '3*x + 7' }, 'y = 3x + 7', 'cambridge-igcse')).toBe('needs-sympy');
   });
 
+  test('column vectors match the same components written in a row', () => {
+    const spec = { kind: 'exact' as const, value: '\\begin{pmatrix} 17 \\\\ -12 \\end{pmatrix}' };
+    expect(answersAgree(spec, '(17, -12)', 'cambridge-igcse')).toBe('agree');
+    expect(answersAgree(spec, '\\begin{pmatrix}17\\\\-12\\end{pmatrix}', 'cambridge-igcse')).toBe('agree');
+    expect(answersAgree(spec, '(-12, 17)', 'cambridge-igcse')).toBe('disagree');
+  });
+
   test('a solver that reports a problem never agrees', () => {
     expect(answersAgree({ kind: 'number', value: 3 }, 'PROBLEM: diagram contradicts text', 'cambridge-igcse')).toBe('disagree');
   });
