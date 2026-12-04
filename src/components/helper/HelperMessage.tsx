@@ -6,9 +6,37 @@ import { ExplanationMath } from "@/components/ExplanationMath";
 import { parseMarkLine } from "@/lib/helper/marking";
 import styles from "./helper.module.css";
 
+const PRICE_NUMBER = /^(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?/;
+
+/**
+ * Escapes the dollars that are prices, so "$6 a month or $48 a year" stays text. Everything else is left to the inline
+ * maths splitter exactly as before (`$x = 2 $` and `$ 2x+3=7 $` still typeset).
+ * A price is `$` then a number, then the end, a word ("$6 a month"), "/word" ("$6/month"), a range ("$6–$48") or
+ * punctuation that isn't a decimal ("$5." "$5,"). A number followed by maths ("$2x$", "$2 + 3$", "$15\,450$") isn't one.
+ */
+export function escapePriceDollars(text: string): string {
+  let out = "";
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index];
+    if (char === "\\" && index + 1 < text.length) { out += text.slice(index, index + 2); index += 1; continue; }
+    if (char !== "$" || text[index + 1] === "$" || text[index - 1] === "$") { out += char; continue; }
+    const number = PRICE_NUMBER.exec(text.slice(index + 1));
+    if (!number) { out += char; continue; }
+    const after = text.slice(index + 1 + number[0].length);
+    const spaced = after.trimStart();
+    const price = after === ""
+      || /^[.,;:!?)\]](?!\d)/.test(after)
+      || /^\/[A-Za-z]/.test(after)
+      || /^\s*(?:[–—]|-\s*\$)/.test(after)
+      || (spaced !== after && (spaced === "" || /^[A-Za-z]/.test(spaced)));
+    out += price ? "\\$" : char;
+  }
+  return out;
+}
+
 /** One line of text: **bold** spans, the rest with inline $maths$. */
 function Inline({ text }: { text: string }) {
-  const pieces = text.split(/\*\*(.+?)\*\*/g);
+  const pieces = escapePriceDollars(text).split(/\*\*(.+?)\*\*/g);
   return <>{pieces.map((piece, index) => piece
     ? index % 2 ? <strong key={index}><ExplanationMath text={piece} /></strong> : <ExplanationMath key={index} text={piece} />
     : null)}</>;
