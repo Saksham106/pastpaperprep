@@ -110,9 +110,9 @@ describe("IGCSE Co-ordinated Sciences 0654: 2026 lane (Feb/March + May/June) on 
     expect(privateIndex.questions.slice(4721).map((q) => q.id)).toEqual(added.map((q) => q.id));
   });
 
-  it("plans the free whole-paper archive addition without publishing it", () => {
-    expect(archivePlan.mode).toBe("plan-only");
-    expect(archivePlan.status).toMatch(/^NOT PUBLISHED/);
+  it("published the free whole-paper archive addition", () => {
+    expect(archivePlan.mode).toBe("executed-publish");
+    expect(archivePlan.status).toMatch(/^PUBLISHED 2026-12-03/);
     expect([archivePlan.paperCount, archivePlan.documentCount, archivePlan.reportsAvailable]).toEqual([24, 48, 23]);
     expect(archivePlan.documents.every((d) => d.freeKey === `papers/v1/${d.sha256}.pdf` && /^0654_[ms]26_(qp|ms)_\d\d\.pdf$/.test(d.downloadName))).toBe(true);
     expect(archivePlan.papers.filter((p) => !p.reportAvailable).map((p) => p.id)).toEqual(["0654-2026-summer-21"]);
