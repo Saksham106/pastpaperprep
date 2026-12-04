@@ -17,6 +17,7 @@ export function canonical(raw: string): string {
   let s = raw.trim().replace(/\$/g, '').replace(/−/g, '-').replace(/\\left|\\right|\\,|\\!|\\;/g, '');
   s = s.replace(/(\d)([½¼¾⅓⅔])/g, (_, d, f) => `(${d}+${VULGAR[f]})`).replace(/[½¼¾⅓⅔]/g, f => VULGAR[f]);
   s = s.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, run => `^${[...run].map(c => SUPERSCRIPT[c]).join('')}`);
+  s = s.replace(/\\(?:mathbf|boldsymbol|bm|vec|overrightarrow|underline)\{([^{}]*)\}/g, '$1').replace(/\\pm|±/g, '±');
   s = s.replace(/√\s*(\d+(?:\.\d+)?|\([^()]*\)|[a-z])/g, (_, r) => `sqrt(${r.replace(/^\((.*)\)$/, '$1')})`);
   for (let i = 0; i < 3; i++) s = s.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)').replace(/\\sqrt\{([^{}]*)\}/g, 'sqrt($1)');
   s = s.replace(/\\times|\\cdot|×|·/g, '*').replace(/\\pi|π/g, 'pi').replace(/\\%/g, '%').replace(/\\degree|\^\\circ|\^\{\\circ\}|\\circ/g, '°');
@@ -84,6 +85,20 @@ function itemsAgree(expected: string, got: string): boolean {
   return e !== null && PLAIN_NUMBER.test(eText) && numbersAgree(e, gText);
 }
 
+/** Splits a list answer on commas, semicolons, "or", "and" and new lines, keeping coordinate pairs like (1, 2) whole. */
+function splitItems(text: string): string[] {
+  const items: string[] = [];
+  let depth = 0;
+  let current = '';
+  for (const piece of text.split(/(\(|\)|,|;|\bor\b|\band\b|\n)/i)) {
+    if (piece === '(') depth += 1;
+    if (piece === ')') depth = Math.max(0, depth - 1);
+    if (depth === 0 && /^(,|;|or|and|\n)$/i.test(piece)) { items.push(current); current = ''; } else current += piece;
+  }
+  items.push(current);
+  return items.map(s => s.trim()).filter(Boolean);
+}
+
 /** Whether the blind solver's final answer matches the mark scheme's answer for one part. */
 export function answersAgree(expected: AnswerSpec, got: string, _board: Board): Agreement {
   if (expected.kind === 'show' || expected.kind === 'drawing') return 'not-checkable';
@@ -97,7 +112,7 @@ export function answersAgree(expected: AnswerSpec, got: string, _board: Board): 
     case 'expression':
       return splitAssignment(canonical(expected.value))[1] === splitAssignment(g)[1] ? 'agree' : 'needs-sympy';
     case 'set': {
-      const items = got.split(/,|;|\bor\b|\band\b|\n/i).map(s => s.trim()).filter(Boolean);
+      const items = splitItems(got);
       if (items.length !== expected.values.length) return 'disagree';
       const left = [...items];
       for (const value of expected.values) {

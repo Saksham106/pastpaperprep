@@ -37,6 +37,13 @@ describe.skipIf(!existsSync(source.dataFile))('originality against the 0580 bank
     expect(originality(asQuestion(edited, real.subtopic), rows).reasons).toContain('near-copy');
   });
 
+  test('standard exam phrasing alone is not a near-copy', () => {
+    const fraction = originality(asQuestion('**Without using a calculator**, work out $3\\frac{1}{3} \\div 1\\frac{3}{5}$.\n\nYou must show all your working and give your answer as a mixed number in its simplest form.', 'Fractions, decimals and percentages'), rows);
+    expect(fraction.reasons).not.toContain('near-copy');
+    const circle = originality(asQuestion('$A$, $B$ and $C$ are points on the circle, centre $O$.\nAngle $ACB = 62°$.\n\nFind angle $OAB$.', 'Circle theorems'), rows);
+    expect(circle.reasons).not.toContain('near-copy');
+  });
+
   test('an original question passes', () => {
     const result = originality(asQuestion('A box contains red, blue and green pens in the ratio red : blue : green = 3 : 5 : 4.\nThere are 18 more blue pens than red pens.\nFind the number of green pens.'), rows);
     expect(result.score).toBeLessThan(ORIGINALITY_THRESHOLD);

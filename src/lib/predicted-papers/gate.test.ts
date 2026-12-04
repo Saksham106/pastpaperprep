@@ -62,4 +62,13 @@ describe('runGate', () => {
     expect(runGate(dir, rows, () => true).questions[0].agreed).toBe(true);
     expect(runGate(dir, rows, () => false).questions[0].agreed).toBe(false);
   });
+
+  test('a recorded manual verdict settles a worded answer, and the report says so', () => {
+    const dir = fixture();
+    write(dir, 'solve/q02.manual.json', [{ label: '', verdict: 'agree', note: 'same value, worded differently' }]);
+    const report = runGate(dir, rows, () => false);
+    expect(report.questions[1]).toMatchObject({ agreed: true, passed: true, manual: [''] });
+    write(dir, 'solve/q02.manual.json', [{ label: 'z', verdict: 'agree', note: 'no such part' }]);
+    expect(runGate(dir, rows, () => false).questions[1].agreed).toBe(false);
+  });
 });

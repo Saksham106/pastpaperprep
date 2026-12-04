@@ -7,6 +7,9 @@ import type { PredictedQuestion } from './types';
 export const ORIGINALITY_THRESHOLD = 0.5;
 /** Short questions ("Write 0.000 407 in standard form.") are mostly boilerplate; below this many 5-grams only the numbers check applies. */
 export const MIN_GRAMS = 10;
+/** A 5-gram found in this many real questions is standard exam phrasing ("you must show all your working",
+ * "are points on the circle"), not evidence of copying; it is left out of both sides. 0580: ~1,200 of ~300k grams. */
+export const COMMON_GRAM_ROWS = 10;
 const N = 5;
 
 export type OriginalityResult = { score: number; closestId: string; reasons: string[] };
@@ -26,31 +29,40 @@ function grams(tokens: string[]): Set<string> {
 const numberKey = (tokens: string[]) => tokens.filter(t => /^\d/.test(t)).sort().join(',');
 
 type Indexed = { row: BankRow; grams: Set<string>; numbers: string; count: number };
-const cache = new WeakMap<BankRow[], Indexed[]>();
-function index(rows: BankRow[]): Indexed[] {
-  let indexed = cache.get(rows);
-  if (!indexed) {
-    indexed = rows.map(row => { const t = words(row.text); return { row, grams: grams(t), numbers: numberKey(t), count: t.filter(x => /^\d/.test(x)).length }; });
-    cache.set(rows, indexed);
+type Index = { rows: Indexed[]; common: Set<string> };
+const cache = new WeakMap<BankRow[], Index>();
+function index(rows: BankRow[]): Index {
+  let built = cache.get(rows);
+  if (!built) {
+    const df = new Map<string, number>();
+    const indexed = rows.map(row => {
+      const t = words(row.text);
+      const g = grams(t);
+      for (const x of g) df.set(x, (df.get(x) ?? 0) + 1);
+      return { row, grams: g, numbers: numberKey(t), count: t.filter(x => /^\d/.test(x)).length };
+    });
+    built = { rows: indexed, common: new Set([...df].filter(([, n]) => n >= COMMON_GRAM_ROWS).map(([g]) => g)) };
+    cache.set(rows, built);
   }
-  return indexed;
+  return built;
 }
 
 export function questionText(q: PredictedQuestion): string {
   return [q.stem, ...q.parts.map(p => p.text)].join('\n');
 }
 
-/** How close a predicted question is to any real question: 5-gram containment, plus a flag when it reuses a real
+/** How close a predicted question is to any real question: containment of its uncommon 5-grams, plus a flag when it reuses a real
  * question's full set of numbers (3 or more) in the same subtopic. */
 export function originality(q: PredictedQuestion, rows: BankRow[]): OriginalityResult {
   const tokens = words(questionText(q));
-  const mine = grams(tokens);
+  const { rows: indexed, common } = index(rows);
+  const mine = new Set([...grams(tokens)].filter(g => !common.has(g)));
   const myNumbers = numberKey(tokens);
   const myCount = tokens.filter(t => /^\d/.test(t)).length;
   let score = 0;
   let closestId = '';
   const reasons: string[] = [];
-  for (const { row, grams: theirs, numbers, count } of index(rows)) {
+  for (const { row, grams: theirs, numbers, count } of indexed) {
     if (mine.size) {
       let shared = 0;
       for (const g of mine) if (theirs.has(g)) shared += 1;

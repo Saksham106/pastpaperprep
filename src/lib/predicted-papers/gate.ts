@@ -11,6 +11,8 @@ export type QuestionReport = {
   passed: boolean;
   agreed: boolean;
   disagreements: Disagreement[];
+  /** Parts settled by a reviewer's recorded verdict (solve/qNN.manual.json) because the answer is worded, not computed. */
+  manual: string[];
   solveRounds: number;
   audit: 'pass' | 'fix' | 'missing';
   auditRounds: number;
@@ -30,7 +32,7 @@ export function runGate(runDir: string, rows: BankRow[], sympyEqual: (expected: 
   const questions = slots.map((slot): QuestionReport => {
     const nn = `q${String(slot.position).padStart(2, '0')}`;
     const problems: string[] = [];
-    const report: QuestionReport = { number: slot.position, passed: false, agreed: false, disagreements: [], solveRounds: 0, audit: 'missing', auditRounds: 0, originality: { score: 0, closestId: '', reasons: [] }, problems };
+    const report: QuestionReport = { number: slot.position, passed: false, agreed: false, disagreements: [], manual: [], solveRounds: 0, audit: 'missing', auditRounds: 0, originality: { score: 0, closestId: '', reasons: [] }, problems };
     const qFile = path.join(runDir, 'slots', `${nn}.json`);
     if (!existsSync(qFile)) { problems.push(`missing slots/${nn}.json`); return report; }
     const q = readJson<PredictedQuestion>(qFile);
@@ -42,7 +44,10 @@ export function runGate(runDir: string, rows: BankRow[], sympyEqual: (expected: 
     else {
       report.solveRounds = rounds(path.join(runDir, 'solve'), nn, 'answers');
       const answers = readJson<SolverAnswer[]>(aFile);
+      const mFile = path.join(runDir, 'solve', `${nn}.manual.json`);
+      const manual = existsSync(mFile) ? readJson<{ label: string; verdict: 'agree' | 'disagree'; note: string }[]>(mFile) : [];
       for (const part of q.parts) {
+        if (manual.some(m => m.label === part.label && m.verdict === 'agree')) { report.manual.push(part.label); continue; }
         const got = answers.find(a => a.label === part.label)?.answer;
         const verdict = got === undefined ? 'disagree' : answersAgree(part.answer, got, meta.board);
         const ok = verdict === 'agree' || verdict === 'not-checkable' || (verdict === 'needs-sympy' && part.answer.kind === 'expression' && sympyEqual(part.answer.value, got!));
