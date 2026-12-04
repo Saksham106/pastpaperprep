@@ -25,6 +25,12 @@ export function stripContinueParam() {
  */
 export function CheckoutAutoContinue({ selection, navigate = defaultNavigate }: { selection: CheckoutSelection | null; navigate?: (url: string) => void }) {
   const started = useRef(false);
+  // A late answer must not pull a student who already left this page off to Stripe.
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
   const [state, setState] = useState<{ kind: "pending" } | { kind: "idle" } | { kind: "error"; copy: CheckoutErrorCopy }>(() => selection ? { kind: "pending" } : { kind: "idle" });
 
   useEffect(() => {
@@ -33,6 +39,7 @@ export function CheckoutAutoContinue({ selection, navigate = defaultNavigate }: 
     stripContinueParam();
     if (!selection) return;
     void requestCheckout({ ...selection, source: "auto_continue" }).then((result) => {
+      if (!mounted.current) return;
       if (result.kind === "redirect") return navigate(result.url);
       if (result.kind === "manage") return navigate("/account/subscription");
       setState(result.kind === "error" ? { kind: "error", copy: result.copy } : { kind: "idle" });

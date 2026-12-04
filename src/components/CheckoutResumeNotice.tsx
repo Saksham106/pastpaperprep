@@ -121,6 +121,9 @@ export function CheckoutResumeNotice({ placement, className, navigate = defaultN
   const [pending, setPending] = useState<"continue" | "monthly" | null>(null);
   const [error, setError] = useState<CheckoutErrorCopy | null>(null);
   const viewed = useRef<string | null>(null);
+  // Each click gets a number; "Not now" or leaving the page voids it, so a late answer can't redirect.
+  const attempt = useRef(0);
+  useEffect(() => () => { attempt.current += 1; }, []);
 
   const check = useCallback(async () => {
     const accountId = accountIdFromCookieHeader(document.cookie);
@@ -159,12 +162,14 @@ export function CheckoutResumeNotice({ placement, className, navigate = defaultN
     finishResume(accountId, offer.sessionId, true);
     setPending(action);
     setError(null);
+    const current = ++attempt.current;
     const result = await requestCheckout({
       interval: action === "monthly" ? "monthly" : offer.interval,
       productId: offer.productId,
       ...(offer.selectedBankIds ? { selectedBankIds: offer.selectedBankIds } : {}),
       source: "resume",
     });
+    if (attempt.current !== current) return;
     setPending(null);
     if (result.kind === "redirect") navigate(result.url);
     else if (result.kind === "manage") navigate("/account/subscription");
@@ -173,6 +178,7 @@ export function CheckoutResumeNotice({ placement, className, navigate = defaultN
   }
 
   function dismiss() {
+    attempt.current += 1;
     trackProductEvent("checkout_resume_dismiss", { placement, interval: offer.interval, productId: offer.productId });
     finishResume(accountId, offer.sessionId);
     setShown(null);

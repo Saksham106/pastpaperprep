@@ -27,6 +27,18 @@ describe("CheckoutAutoContinue", () => {
     expect(trackProductEvent).toHaveBeenCalledWith("checkout_start", expect.objectContaining({ source: "auto_continue" }));
   });
 
+  it("doesn't open Stripe if the student left the page before checkout answered", async () => {
+    let answer!: (response: Response) => void;
+    fetchMock.mockReturnValue(new Promise<Response>((resolve) => { answer = resolve; }));
+    const navigate = vi.fn();
+    const { unmount } = render(<CheckoutAutoContinue selection={{ interval: "monthly", productId: "bundle_all" }} navigate={navigate} />);
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    unmount();
+    answer(new Response(JSON.stringify({ url: "https://checkout.stripe.com/c/pay/cs_live_x" }), { status: 200 }));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
   it("only drops the flag when there is nothing to open", () => {
     render(<CheckoutAutoContinue selection={null} />);
     expect(window.location.search).toBe("?interval=monthly&product=bundle_all");
