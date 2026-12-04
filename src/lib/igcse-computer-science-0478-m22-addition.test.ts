@@ -10,14 +10,15 @@ import { isPreviewQuestion } from "@/lib/access";
 const BANK = "igcse-computer-science-0478";
 const PAPER = "0478-2021-m-22";
 
-describe("0478 February/March 2021 Paper 22 addition (staged, not served)", () => {
-  it("leaves the live finalized runtime untouched: 847 rows, no row of the new paper", () => {
-    expect(runtime.questions).toHaveLength(847);
-    expect(runtime.questions.some((q) => q.id.startsWith(`${PAPER}-`))).toBe(false);
-    expect(runtime.runtimeArtifact.assetVerification).toBe("verified_readback");
+describe("0478 February/March 2021 Paper 22 addition (switched on)", () => {
+  it("serves the finalized 851-row runtime: the 847 baseline rows plus questions 2-5 of the new paper", () => {
     expect(receipt.baseline.questionCount).toBe(847);
-    expect(receipt.baseline.runtimeSha256).toBe(runtime.runtimeArtifact.runtimeSha256);
-    expect(receipt.baseline.assetManifestSha256).toBe(runtime.runtimeArtifact.assetManifestSha256);
+    expect(runtime.questions).toHaveLength(851);
+    expect(runtime.questions.filter((q) => q.id.startsWith(`${PAPER}-`)).map((q) => q.id)).toEqual(receipt.rows.map((r) => r.id));
+    expect(runtime.runtimeArtifact.assetVerification).toBe("verified_readback");
+    expect(runtime.runtimeArtifact.originalCandidateRuntimeSha256).toBe(receipt.candidate.originalCandidateRuntimeSha256);
+    expect(runtime.runtimeArtifact.assetManifestSha256).toBe(plan.fullReleaseManifest.manifestSha256IfWritten);
+    expect(receipt.baseline.runtimeSha256).not.toBe(runtime.runtimeArtifact.runtimeSha256);
   });
 
   it("adds exactly questions 2-5 (30 marks of 50); Q1 is the excluded pre-release Section A", () => {
@@ -28,20 +29,18 @@ describe("0478 February/March 2021 Paper 22 addition (staged, not served)", () =
     expect(receipt.rows.map((r) => r.primaryTopic)).toEqual(["Algorithm design and problem-solving", "Algorithm design and problem-solving", "Algorithm design and problem-solving", "Databases"]);
   });
 
-  it("is a dry-run plan of 10 create-only private crops under the existing prefix, none already in the verified manifest", () => {
-    expect(plan.mode).toBe("dry-run-plan-only");
-    expect(plan.status).toBe("NOT UPLOADED");
+  it("uploaded exactly the 10 planned create-only private crops under the existing prefix", () => {
     expect(plan.objectPrefix).toBe(manifest.objectPrefix);
-    const existing = new Set(manifest.assets.map((a) => a.objectKey));
+    const verified = new Map(manifest.assets.map((a) => [a.objectKey, a.sha256]));
+    expect(manifest.assets).toHaveLength(plan.fullReleaseManifest.assetCount);
     const objects = plan.privateCrops.objects;
     expect(objects).toHaveLength(10);
     expect(plan.privateCrops).toMatchObject({ questionObjects: 6, markschemeObjects: 4, totalBytes: objects.reduce((s, o) => s + o.bytes, 0) });
-    expect(plan.fullReleaseManifest).toMatchObject({ assetCount: manifest.assets.length + 10, alreadyVerified: manifest.assets.length, new: 10 });
+    expect(plan.fullReleaseManifest).toMatchObject({ alreadyVerified: manifest.assets.length - 10, new: 10 });
     for (const o of objects) {
-      expect(existing.has(o.key)).toBe(false);
+      expect(verified.get(o.key)).toBe(o.sha256);
       expect(o.key.startsWith(manifest.objectPrefix)).toBe(true);
       expect(o.key).toMatch(new RegExp(`/(questions|markschemes)/${PAPER}/q[2-5]-\\d+-\\d+\\.webp$`));
-      expect(o.sha256).toMatch(/^[0-9a-f]{64}$/);
       expect(o.sourcePath.startsWith(`data/segmentation/extension-2019-2022/assets/${PAPER}/`)).toBe(true);
     }
     const rowHashes = receipt.rows.flatMap((r) => [...r.questionImages, ...r.markschemeImages]).map((i) => i.sha256).sort();

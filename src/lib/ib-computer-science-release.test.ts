@@ -384,7 +384,7 @@ describe("IB Computer Science shared tree and the two banks together", () => {
   });
 
   it("keeps the 0478 runtime and catalog entries unchanged", () => {
-    expect(getCatalogBank("igcse-computer-science-0478")).toMatchObject({ questionCount: 847, paperCount: 105, bundleProductId: "bundle_igcse" });
+    expect(getCatalogBank("igcse-computer-science-0478")).toMatchObject({ questionCount: 851, paperCount: 106, bundleProductId: "bundle_igcse" });
     expect("pendingStorage" in getCatalogBank("igcse-computer-science-0478")!).toBe(false);
   });
 });
