@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { QuestionExplorer } from "@/components/QuestionExplorer";
 import { loadBankQuestions } from "@/lib/question-fixtures";
 import { isPreviewQuestion } from "@/lib/access";
+import { toPublicQuestionMetadata } from "@/lib/question-index";
 import { clearMemberCaches } from "@/lib/member-session-cache";
 import { setSessionHint } from "@/lib/supabase/auth-cookie";
 
@@ -72,5 +73,25 @@ describe("QuestionExplorer practised list loading", () => {
     render(<QuestionExplorer questions={questions} bankSlug="igcse" access={paid} bootstrapUrl="/member" indexUrl="/index.json" />);
     await screen.findByRole("button", { name: "Retry question index" });
     expect(screen.queryByTitle(/practised$/)).toBeNull();
+  });
+
+  it("shows no topic progress while a retried index is still loading, so the first questions can't read as a finished topic", async () => {
+    const all = loadBankQuestions("igcse");
+    const topic = questions[0].primaryTopic;
+    const inTopic = all.filter((q) => q.primaryTopic === topic);
+    expect(inTopic.length).toBeGreaterThan(1);
+    const retried = deferred();
+    let indexCalls = 0;
+    vi.stubGlobal("fetch", vi.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+      if (String(url) === "/member") return response({ access: paid, studyState: { savedIds: [], attemptedIds: [questions[0].id] } });
+      if (String(url).includes("/index")) { indexCalls += 1; return indexCalls === 1 ? response({}, 503) : retried.promise; }
+      return signed(init);
+    }));
+    render(<QuestionExplorer questions={[questions[0]]} bankSlug="igcse" access={paid} bootstrapUrl="/member" indexUrl="/index.json" />);
+    fireEvent.click(await screen.findByRole("button", { name: "Retry question index" }));
+    await waitFor(() => expect(indexCalls).toBe(2));
+    expect(screen.queryByTitle(/practised$/)).toBeNull();
+    await act(async () => retried.resolve(response({ version: 1, bank: "igcse", questions: inTopic.map(toPublicQuestionMetadata) })));
+    await waitFor(() => expect(screen.getByTitle(`1 of ${inTopic.length} practised`)).toBeTruthy());
   });
 });

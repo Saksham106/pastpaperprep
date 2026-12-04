@@ -26,13 +26,20 @@ describe("QuestionExplorer practice progress", () => {
     screen.getByRole("button", { name: "Remove not practised yet filter" }).click();
   });
 
-  it("shows practised / total beside each topic for a signed-in student who has practised", () => {
+  it("shows a progress ring beside started topics only for a signed-in student who has practised", () => {
     const list = questions();
     const topic = list[0].primaryTopic;
     render(<QuestionExplorer questions={list} bankSlug="ib-sl" access={fullAccess} studyState={{ savedIds: [], attemptedIds: [list[0].id] }} />);
     const group = screen.getByRole("group", { name: "Topics" });
     const total = list.filter((question) => question.primaryTopic === topic).length;
-    expect(within(group).getByTitle(`1 of ${total} practised`)).toHaveTextContent(`1/${total}`);
+    expect(within(group).getByTitle(`1 of ${total} practised`)).toHaveAttribute("aria-hidden", "true");
+    expect(within(group).getAllByTitle(/practised$/)).toHaveLength(1);
+    // Keyboard and screen-reader users hear the count on the checkbox itself.
+    const checkboxes = within(group).getAllByRole("checkbox");
+    const described = checkboxes.filter((box) => box.hasAttribute("aria-describedby"));
+    expect(described).toHaveLength(1);
+    expect(described[0]).toHaveAccessibleDescription(`1 of ${total} practised`);
+    expect(described[0]).toHaveAccessibleName(expect.stringContaining(topic));
   });
 
   it("shows no counts or unseen filter when signed out", () => {
