@@ -5,6 +5,7 @@ import { archivePaperKey, fullPaperHrefs, fullPaperQuestionHref, paperTopicSumma
 import type { WholePaperManifest } from './whole-paper-types';
 
 const archiveDir = join(process.cwd(), 'src/data/paper-archives');
+const reprintReviews = JSON.parse(readFileSync(join(process.cwd(), 'data/paper-archives/reprint-reviews.json'), 'utf8')) as { reviews: { bankSlug: string; paperId: string; canonicalPaperId: string }[] };
 const manifests = readdirSync(archiveDir).filter(f => f.endsWith('.json')).map(f => JSON.parse(readFileSync(join(archiveDir, f), 'utf8')) as WholePaperManifest);
 
 describe('paper question links', () => {
@@ -22,10 +23,12 @@ describe('paper question links', () => {
     let checked = 0, reprinted = 0;
     // A Level reprints a variant's questions in another variant of the same series; the bank keeps them once, under
     // the canonical variant's ids (build-whole-paper-archives reprintQuestionIds), so those rows keep that key.
+    // Other banks reprint only where data/paper-archives/reprint-reviews.json records a reviewed reprint (0620 P53 of P51).
+    const reviewedReprint = new Set(reprintReviews.reviews.map((r) => `${r.bankSlug} ${r.paperId} ${archivePaperKey(r.bankSlug, r.canonicalPaperId)}`));
     const series = (key: string) => /^(\d{4}-\d{4}-[msw]-\d)\d$/.exec(key)?.[1];
     for (const m of manifests) for (const p of m.papers) for (const q of p.questions) {
       const own = archivePaperKey(m.bankSlug, p.summary.id), key = questionPaperKey(q.id);
-      if (key !== own && m.bankSlug.startsWith('a-level-') && series(key) !== undefined && series(key) === series(own)) reprinted++;
+      if (key !== own && (m.bankSlug.startsWith('a-level-') || reviewedReprint.has(`${m.bankSlug} ${p.summary.id} ${key}`)) && series(key) !== undefined && series(key) === series(own)) reprinted++;
       else expect(key, `${m.bankSlug} ${p.summary.id}`).toBe(own);
       checked++;
     }

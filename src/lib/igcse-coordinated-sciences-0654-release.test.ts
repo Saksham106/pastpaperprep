@@ -150,13 +150,14 @@ describe("IGCSE Co-ordinated Sciences 0654 production release", () => {
     expect(production.questions.every((question) => question.questionImages.length > 0 && question.markschemeImages.length > 0)).toBe(true);
     const storageManifest = JSON.parse(readFileSync(join(ROOT, "data/storage/igcse-coordinated-sciences-0654.manifest.json"), "utf8"));
     expect(storageManifest.storageState).toBe("pending_upload");
-    expect(storageManifest.assets).toHaveLength(15620);
-    expect(new Set(storageManifest.assets.map((asset: { objectKey: string }) => asset.objectKey)).size).toBe(15620);
+    // 15,620 audited 2020-2025 assets plus the 1,238 of the 2026 lane (igcse-coordinated-sciences-0654-2026-release.test.ts).
+    expect(storageManifest.assets).toHaveLength(15620 + 1238);
+    expect(new Set(storageManifest.assets.map((asset: { objectKey: string }) => asset.objectKey)).size).toBe(15620 + 1238);
     expect(storageManifest.assets.every((asset: { objectKey: string; sha256: string; size: number }) => asset.objectKey.startsWith(`${BANK}/`) && /^[a-f0-9]{64}$/.test(asset.sha256) && asset.size > 0)).toBe(true);
     const storageReceipt = JSON.parse(readFileSync(join(ROOT, "data/storage/igcse-coordinated-sciences-0654.receipt.json"), "utf8"));
     expect(storageReceipt.storageState).toBe("verified_readback");
-    expect(storageReceipt.completed).toHaveLength(15620);
-    expect(new Set(storageReceipt.completed).size).toBe(15620);
+    expect(storageReceipt.completed).toHaveLength(15620 + 1238);
+    expect(new Set(storageReceipt.completed).size).toBe(15620 + 1238);
     expect(storageReceipt.failed).toEqual([]);
     expect(storageReceipt.assetManifestSha256).toBe(sha(storageManifest));
   });
