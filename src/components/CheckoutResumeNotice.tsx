@@ -103,6 +103,7 @@ function readOffer(value: unknown): CheckoutResumeOffer | null {
     ...(banks ? { selectedBankIds: banks as BankSlug[] } : {}),
     label: offer.label,
     price: offer.price,
+    ...(typeof offer.banks === "string" ? { banks: offer.banks } : {}),
     ...(typeof offer.monthlyPrice === "string" ? { monthlyPrice: offer.monthlyPrice } : {}),
   };
 }
@@ -182,13 +183,13 @@ export function CheckoutResumeNotice({ placement, className, navigate = defaultN
       <div className={styles.notice} role="status">
         <div className={styles.message}>
           <p className={styles.title}>Finish setting up your plan?</p>
-          <p className={styles.detail}>{offer.label} · {offer.price}</p>
+          <p className={styles.detail}>{offer.banks ?? offer.label} <span className={styles.price}>· {offer.price}</span></p>
           {error ? <p className={styles.error} role="alert">{error.message}{action?.kind === "link" ? <> <Link href={action.href}>{action.label}</Link></> : null}</p> : null}
         </div>
         <div className={styles.actions}>
           <button className={`button primary ${styles.action}`} type="button" disabled={pending !== null} onClick={() => resume("continue")}>{pending === "continue" ? "Opening checkout…" : "Continue to checkout"}</button>
           {offer.interval === "annual" && offer.monthlyPrice
-            ? <button className={`button secondary ${styles.action}`} type="button" disabled={pending !== null} onClick={() => resume("monthly")}>{pending === "monthly" ? "Opening checkout…" : `Monthly instead · ${offer.monthlyPrice}`}</button>
+            ? <button className={styles.monthly} type="button" disabled={pending !== null} onClick={() => resume("monthly")}>{pending === "monthly" ? "Opening checkout…" : `Monthly instead · ${offer.monthlyPrice}`}</button>
             : null}
         </div>
         <button className={styles.dismiss} type="button" aria-label="Not now" onClick={dismiss}><X weight="bold" aria-hidden="true" /></button>

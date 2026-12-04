@@ -39,7 +39,7 @@ describe("CheckoutResumeNotice", () => {
     const navigate = vi.fn();
     render(<CheckoutResumeNotice placement="bank" navigate={navigate} />);
     expect(await screen.findByText("Finish setting up your plan?")).toBeTruthy();
-    expect(screen.getByText("2 banks · $84/year")).toBeTruthy();
+    expect(screen.getByText((_, element) => element?.tagName === "P" && element.textContent === "2 banks · $84/year")).toBeTruthy();
     expect(trackProductEvent).toHaveBeenCalledWith("checkout_resume_view", { placement: "bank", interval: "annual", productId: "bundle_custom", day: 1 });
     fireEvent.click(screen.getByRole("button", { name: "Continue to checkout" }));
     await waitFor(() => expect(navigate).toHaveBeenCalledWith("https://checkout.stripe.com/c/pay/cs_live_new"));

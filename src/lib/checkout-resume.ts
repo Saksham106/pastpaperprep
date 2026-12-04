@@ -9,7 +9,7 @@ export type CheckoutSelection = { interval: BillingInterval; productId: ProductI
 export type ResumableCheckout = CheckoutSelection & { sessionId: string; startedAt: string };
 
 /** What /api/billing/checkout-resume sends: the checkout plus its label and today's price. */
-export type CheckoutResumeOffer = ResumableCheckout & { label: string; price: string; monthlyPrice?: string };
+export type CheckoutResumeOffer = ResumableCheckout & CheckoutPlanSummary & { monthlyPrice?: string };
 
 /** How long after leaving checkout the prompt is still offered (most who come back on their own pay within days). */
 export const RESUME_WINDOW_SECONDS = 7 * 24 * 60 * 60;
@@ -97,8 +97,17 @@ export function selectionFromIntent(intent: { initialInterval: BillingInterval; 
   return null;
 }
 
-/** "IB Physics HL", "3 banks" or "All Access", with today's site price ("$10/month"). */
-export function checkoutPlanSummary(selection: CheckoutSelection, banks: readonly Pick<Bank, "slug" | "shortName">[]): { label: string; price: string } | null {
+export type CheckoutPlanSummary = { label: string; price: string; banks?: string };
+
+/** The bank names in a builder plan, up to three, then "+N more". */
+function bankNames(ids: readonly string[], banks: readonly Pick<Bank, "slug" | "shortName">[]): string | undefined {
+  const names = ids.map((id) => banks.find((bank) => bank.slug === id)?.shortName);
+  if (names.some((name) => !name)) return undefined;
+  return `${names.slice(0, 3).join(", ")}${names.length > 3 ? ` +${names.length - 3} more` : ""}`;
+}
+
+/** "Physics HL", "2 banks" (with their names) or "All Access", with today's site price ("$10/month"). */
+export function checkoutPlanSummary(selection: CheckoutSelection, banks: readonly Pick<Bank, "slug" | "shortName">[]): CheckoutPlanSummary | null {
   const per = selection.interval === "monthly" ? "/month" : "/year";
   let count: number;
   let label: string;
@@ -116,5 +125,7 @@ export function checkoutPlanSummary(selection: CheckoutSelection, banks: readonl
     count = 1;
     label = bank.shortName;
   }
-  return { label, price: `${formatPrice(priceForBankCount(selection.interval, count))}${per}` };
+  const price = `${formatPrice(priceForBankCount(selection.interval, count))}${per}`;
+  const names = selection.productId === "bundle_custom" && count < 6 ? bankNames(selection.selectedBankIds ?? [], banks) : undefined;
+  return { label, price, ...(names ? { banks: names } : {}) };
 }

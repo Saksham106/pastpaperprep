@@ -10,7 +10,7 @@ import { trackProductEvent } from "@/lib/product-analytics";
 type AuthMode = "sign-in" | "sign-up";
 
 /** Set when sign-in interrupted a checkout: the plan they picked and today's price. */
-export type AuthCheckoutContext = { label: string; price: string };
+export type AuthCheckoutContext = { label: string; price: string; banks?: string };
 
 export function AuthEntry({ next, hasLinkError = false, hasGoogleError = false, initialMode = "sign-in", checkout }: { next: string; hasLinkError?: boolean; hasGoogleError?: boolean; initialMode?: AuthMode; checkout?: AuthCheckoutContext }) {
   const [mode, setMode] = useState<AuthMode>(initialMode);
@@ -34,9 +34,12 @@ export function AuthEntry({ next, hasLinkError = false, hasGoogleError = false, 
     <>
       {checkout ? <>
         <p className="eyebrow">One step to checkout</p>
-        <h1 ref={headingRef} tabIndex={-1}>{signingIn ? "Sign in to continue." : "Create your account to continue."}</h1>
-        <p className="auth-checkout-plan"><strong>{checkout.label}</strong> · {checkout.price}</p>
-        <p>We link the plan to your account. Checkout opens right after.</p>
+        <h1 ref={headingRef} tabIndex={-1}>{signingIn ? "Sign in to continue." : "Create an account."}</h1>
+        <div className="auth-checkout-plan">
+          <p><strong>{checkout.label}</strong>{checkout.banks ? <span>{checkout.banks}</span> : null}</p>
+          <p className="auth-checkout-price">{checkout.price}</p>
+        </div>
+        <p>{signingIn ? "Checkout opens right after you sign in." : "Checkout opens right after."}</p>
       </> : <>
         <p className="eyebrow">{signingIn ? "Your study space" : "Start studying"}</p>
         <h1 ref={headingRef} tabIndex={-1}>{signingIn ? "Sign in to PastPaperPrep." : "Create your account."}</h1>
