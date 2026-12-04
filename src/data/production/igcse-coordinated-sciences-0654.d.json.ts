@@ -129,6 +129,48 @@ declare const data: {
       changes: Array<Array<string | number>>;
       method: string;
     };
+    extension2026: {
+      scope: string;
+      baselineGitCommit: string;
+      baselineRuntimeSha256: string;
+      baselineOriginalCandidateRuntimeSha256: string;
+      baselineFinalizedContentSha256: string;
+      baselineAssetManifestSha256: string;
+      baselineStorageReceiptSha256: string;
+      baselineQuestionCount: number;
+      baselinePaperCount: number;
+      baselineHeader: {
+        releaseStatus: string;
+        years: string;
+        paperCount: number;
+        questionCount: number;
+        publicationStatus: string;
+        assetVerification: string;
+        runtimeArtifact: {
+          sourceCandidateSha256: string;
+          publicationStatus: string;
+          assetVerification: string;
+          assetManifestSha256: string;
+          storageReceiptSha256: string;
+          contentSha256: string;
+          originalCandidateRuntimeSha256: string;
+          runtimeSha256: string;
+          finalizedContentSha256: string;
+          hasStorageState: boolean;
+        };
+      };
+      questionCount: number;
+      paperCount: number;
+      questionAssetCount: number;
+      markschemeAssetCount: number;
+      assetCount: number;
+      idsSha256: string;
+      heldQuestionIds: Array<string>;
+      sourceAssemblySha256: string;
+      sourceReceiptSha256: string;
+      sourceManifestSha256: string;
+    };
+    storageState: string;
   };
 };
 export default data;

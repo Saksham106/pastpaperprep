@@ -33,6 +33,7 @@ import { EXPLORER_PAGE_SIZE, parseExplorerState, serializeExplorerState, preserv
 import { encodeSharedSet, parseSharedSet } from "@/lib/shared-question-set";
 import { currentQuestionIds } from "@/lib/question-id-aliases";
 import { topicProgress, type TopicProgress } from "@/lib/practice-progress";
+import { TopicRing } from "@/components/TopicRing";
 import type { QuestionFilters, QuestionSort, UnifiedQuestion } from "@/lib/questions";
 import type { AssetRequest } from "@/lib/asset-access";
 import type { BankSlug } from "@/lib/banks";
@@ -529,7 +530,7 @@ access: ExplorerAccess;
     officialCodeRefs: unique(catalogQuestions, (q) => q.officialCodeRefs ?? []),
     retrievalFacets: unique(catalogQuestions, (q) => q.retrievalFacets ?? []),
   }), [catalogQuestions, routeScopedQuestions, topicSourceQuestions, bank, effectiveCourseRoute, routeChapters]);
-  // "12/120" beside each topic once a signed-in student has practised here: counted like the default topic filter.
+  // A progress ring beside each started topic once a signed-in student has practised here: counted like the default topic filter.
   const topicCounts = useMemo(() => {
     // Only from complete reads: a failed index leaves a partial list, a failed practised list an empty one.
     if (!resolvedAccess.authenticated || !studyKnown || !attemptedIds.size || !indexLoaded || indexError) return undefined;
@@ -1696,7 +1697,7 @@ access: ExplorerAccess;
       {shareStatus && <p className={`toolbar-status${shareStatus.startsWith("Couldn't") ? " is-error" : " is-success"}`} role="status">{shareStatus}</p>}
 
 
-      {indexError && <div className="access-notice" role="alert"><span>{indexError}</span><button className="text-button" type="button" onClick={() => { setIndexError(""); setIndexAttempt((attempt) => attempt + 1); }}>Retry question index</button></div>}
+      {indexError && <div className="access-notice" role="alert"><span>{indexError}</span><button className="text-button" type="button" onClick={() => { setIndexError(""); setIndexLoaded(false); setIndexAttempt((attempt) => attempt + 1); }}>Retry question index</button></div>}
       {assetError && <div className="access-notice" role="alert"><span>{assetError}</span><button className="text-button" type="button" onClick={retryQuestionAssets}>Retry images</button></div>}
       {studyError && <div className="access-notice" role="alert">{studyError}</div>}
       {unseenOnly && !studyKnown && (studyFailed
@@ -1827,9 +1828,10 @@ access: ExplorerAccess;
 }
 
 function FilterGroup({ label, filterKey, values, selected, onToggle, bank, progress }: { label: string; filterKey: MultiKey; values: string[]; selected: string[]; onToggle: (key: MultiKey, value: string) => void; bank?: string; /** Practised / total per value (topics, signed in). */ progress?: Readonly<Record<string, TopicProgress>> }) {
+  const progressId = useId();
   if (!values.length) return null;
   const headingId = label === "Earlier syllabus" ? `filter-${filterKey}-earlier` : `filter-${filterKey}`;
-  return <div className="filter-group" role="group" aria-labelledby={headingId}><h3 id={headingId}>{label}</h3><div className="filter-options">{values.map((value) => { const publicLabel = formatPublicLabel(bank === "igcse" || bank === "igcse-additional" ? formatMathsPickerLabel(bank, value) : value); return <label key={value}><input aria-label={`${label}: ${publicLabel}`} type="checkbox" checked={selected.includes(value)} onChange={() => onToggle(filterKey, value)} /><span>{publicLabel}</span>{progress?.[value] && <small className={`filter-progress${progress[value].done ? "" : " is-none"}`} title={`${progress[value].done} of ${progress[value].total} practised`}>{progress[value].done}/{progress[value].total}</small>}</label>; })}</div></div>;
+  return <div className="filter-group" role="group" aria-labelledby={headingId}><h3 id={headingId}>{label}</h3><div className="filter-options">{values.map((value, index) => { const publicLabel = formatPublicLabel(bank === "igcse" || bank === "igcse-additional" ? formatMathsPickerLabel(bank, value) : value); const row = progress?.[value]; const ringId = row && row.done > 0 && row.total > 0 ? `${progressId}-${index}` : undefined; return <label key={value}><input aria-label={`${label}: ${publicLabel}`} aria-describedby={ringId} type="checkbox" checked={selected.includes(value)} onChange={() => onToggle(filterKey, value)} /><span>{publicLabel}</span>{row && ringId && <TopicRing done={row.done} total={row.total} id={ringId} />}</label>; })}</div></div>;
 }
 
 /** Resolves once every image is decoded (failures included), or after `timeoutMs`. */

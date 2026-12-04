@@ -41,6 +41,13 @@ describe("GET /auth/callback", () => {
     expect(bindReferral).not.toHaveBeenCalled();
   });
 
+  it("fails a Microsoft callback with a Microsoft error and safe next", async () => {
+    exchangeCodeForSession.mockResolvedValue({ error: { code: "bad_code" } });
+    const query = new URLSearchParams({ provider: "microsoft", next: "/banks/ib-hl", code: "abc", sb_flow_id: "valid-flow-123" });
+    const response = await GET(request(query.toString()));
+    expect(response.headers.get("location")).toBe("https://pastpaperprep.com/login?error=microsoft&next=%2Fbanks%2Fib-hl");
+  });
+
   it.each(["referral", "conversion"])("keeps the established session destination when %s side effects throw", async (failure) => {
     getUser.mockResolvedValue({ data: { user: { id: "u1", created_at: "2026-10-12T10:00:00Z", last_sign_in_at: "2026-10-12T10:00:01Z", app_metadata: { provider: "google" } } } });
     if (failure === "referral") bindReferral.mockRejectedValueOnce(new Error("private failure"));

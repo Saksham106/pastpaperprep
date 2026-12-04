@@ -88,7 +88,7 @@ export function LessonSearch({ items }: { items: HomeItem[] }) {
           type="search"
           role="combobox"
           value={query}
-          placeholder="What are you learning in class? Try “2.5” or “by parts”"
+          placeholder="Search lessons, e.g. 2.5"
           aria-label="Search lessons"
           aria-autocomplete="list"
           aria-expanded={open && hits.length > 0}

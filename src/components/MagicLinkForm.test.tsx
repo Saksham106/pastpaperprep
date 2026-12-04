@@ -79,8 +79,8 @@ describe("email-link next step", () => {
     render(<MagicLinkForm next="/account" />);
     await submitEmail("teacher@school.example");
     expect(screen.getByLabelText("Enter the code")).toHaveAttribute("autocomplete", "one-time-code");
-    expect(screen.getByRole("note")).toHaveTextContent(/school email/i);
-    fireEvent.click(screen.getByRole("button", { name: "Use a personal email" }));
+    expect(screen.getByRole("note")).toHaveTextContent(/school inboxes sometimes/i);
+    fireEvent.click(screen.getByRole("button", { name: "Use another email" }));
     expect(screen.getByLabelText("Email address")).toHaveValue("");
   });
 });

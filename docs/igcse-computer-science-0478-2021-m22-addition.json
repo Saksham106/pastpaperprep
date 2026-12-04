@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "addition": "0478-2021-m22",
+  "status": "authorized_production_candidate; not applied to the live runtime; storage upload, free copy, archive publish and --finalize pending (operator-gated)",
+  "method": "pure insertion: the 847 live rows are unchanged (apart from the finalize-written states) and four rows are inserted after 0478-2021-m-12-q8. Proof: node scripts/build-0478-2021-m22-addition-receipt.mjs --check and src/lib/igcse-computer-science-0478-m22-addition.test.ts",
+  "source": {
+    "repository": "igcse-computer-science-0478-topic-practice",
+    "branch": "feat/m21-p22",
+    "questionPaper": {
+      "url": "https://d.exam-easy.com/pdf/0478_m21_qp_22.pdf",
+      "sha256": "05a3cfb6c944d246e13ba7911639c9dc1ddd3c982250f6d35312aa0957f0956c",
+      "bytes": 1046640,
+      "pages": 16,
+      "producer": "Adobe PDF Library 15.0",
+      "hostException": "exact URL, pair-bound; bestexamhelp, xtremepapers, pmt and ustad360 serve the 2-page pre-release booklet under this name"
+    },
+    "markScheme": {
+      "url": "https://bestexamhelp.com/exam/cambridge-igcse/computer-science-0478/2021/0478_m21_ms_22.pdf",
+      "sha256": "67b49a8e97a25d0919e3033bebe1b2736e5c5de31b92e19acac02ecc867ee671",
+      "bytes": 216257,
+      "pages": 8,
+      "producer": "Acrobat Distiller 21.0 (Windows)"
+    },
+    "sourceSha256": {
+      "segmentation": "1219c79acf515ae8361c1f668a8476ca8063d91ad3e60249acf86d6d32636b2c",
+      "labels": "00eaad5c0167afac47f20f8e187ce481b9e6752a193a7e8c1b02011105b6dcb8",
+      "taxonomy": "a122a85f3950a3da479069f97f85655344b5d95b8cf66350dfa420330546ceb3",
+      "sourceManifest": "668bce70ce3eb2e6d49d3c8e0ef0eb9130bc6b791108bcab9437800836c29c68",
+      "extensionSegmentation": "45a61d00556507246ec3dfe058054390781ffefeec3b39d6ec6d1d4939926510",
+      "extensionLabels": "caa4820e49af702236d063a1a04cb74dc1758e54c23d21647ae7f9a8c7ba010d",
+      "extensionSourceManifest": "36898ca08bc09bd814e73aabdcff1cdc932531bfb839fa2ebe307728966a2a13",
+      "extensionCleanSources": "a4bcbb57aa4636037cb1feb24285324c745614fa873e377aa17c174567424099"
+    }
+  },
+  "baseline": {
+    "questionCount": 847,
+    "paperCount": 105,
+    "runtimeFileSha256": "6f234929563373130c1df5fdeeb35e1831b8c609d06c77238e6fcbb46b5f6e62",
+    "runtimeSha256": "cea905d6b08a59858442c0e20fe6977f02b8b53d54e5183d9f5a46d89deaf442",
+    "originalCandidateRuntimeSha256": "f3e6b8015de192d9c723d7b825a4f29e58c88568b608bf5c6abaafcd493c546b",
+    "finalizedContentSha256": "d650264d2d3ec9306b3c5d54159cb3db26ab6b093a09faa250bf9e1e14431a45",
+    "assetManifestSha256": "443535ed3ca6988e47e31334a9f5aff21aa6f2b94831dcaaefc56facbc89a4d8",
+    "storageReceiptSha256": "770fd9e5a75a43fdc17fcaea0920c31201097cd8594bc572a174478fd52a6d99",
+    "assetCount": 2525
+  },
+  "candidate": {
+    "questionCount": 851,
+    "paperCount": 106,
+    "years": "2019-2026",
+    "runtimeSha256": "a256b464e73433c70cb7053ce925ec80b91d581aa9dadbf5467dd1d71dc741a1",
+    "originalCandidateRuntimeSha256": "662f40e708ed0c1649beadea9bd9d86d863f41c4326acb8cf2607b93a3a1025c",
+    "contentSha256": "fa3a9c0b242e8a09e45a3db145c327b95fc7a6e89d99cdd5239ae910a3e36b43",
+    "taxonomySha256": "08457e3007c0b14036b53e09021fa4951fcc1d96b750d894ec793ed7359a7202",
+    "excludedPrerelease": 28,
+    "assetCount": 2535,
+    "newAssets": 10
+  },
+  "paper": {
+    "id": "0478-2021-m-22",
+    "printedTotal": 50,
+    "questionsPrinted": 5,
+    "practiceQuestions": 4,
+    "practiceMarks": 30,
+    "excluded": "Q1 is the pre-release Section A (20 marks), excluded like the other 27 old Paper 2s",
+    "year": 2021,
+    "free": true
+  },
+  "switchOn": [
+    "node scripts/generate-igcse-computer-science-0478-runtime.mjs (overwrites the live runtime with the pending 851-row candidate; the bank is closed until finalize)",
+    "node scripts/igcse-release.mjs --upload igcse-computer-science-0478 (owner approval), then node scripts/generate-igcse-release.mjs --finalize igcse-computer-science-0478",
+    "scripts/igcse-release.mjs RELEASE_BANKS['igcse-computer-science-0478'].originalCandidateRuntimeSha256: f3e6b8015de192d9c723d7b825a4f29e58c88568b608bf5c6abaafcd493c546b -> 662f40e708ed0c1649beadea9bd9d86d863f41c4326acb8cf2607b93a3a1025c",
+    "src/lib/igcse-runtime.ts: EXPECTED_CANDIDATE_SHA256 and EXPECTED_SOURCE_SHA256 for igcse-computer-science-0478 (same value) and IGCSE_RUNTIME_COUNTS [847, 105] -> [851, 106]",
+    "src/lib/catalog.ts questionCount 847 -> 851 and paperCount 105 -> 106; src/lib/updates.ts is dated history and stays",
+    "npm run generate:bank-index (new src/lib/bank-index-manifest.ts filename), scripts/generate-image-sizes.mts for src/data/image-sizes and image-shapes",
+    "private-index and taxonomy regenerate with the generator (taxonomy unchanged)",
+    "free copy of the 10 crops (scripts/free-copy), then the whole-paper library: new archive entry (build-whole-paper-archives), publish the 2 PDFs, regenerate src/data/paper-archives and paper-archive-readback.json",
+    "tests: 847 -> 851, 105 -> 106, prerelease 27 -> 28 in igcse-computer-science-0478-release.test.ts and ib-computer-science-release.test.ts; private-bank-free-funnel.test.ts total 847 -> 851 and free 286 -> 290"
+  ],
+  "rows": [
+    {
+      "id": "0478-2021-m-22-q2",
+      "marks": 11,
+      "primaryTopic": "Algorithm design and problem-solving",
+      "subtopics": [
+        "Standard methods (searching, sorting, totalling, counting)",
+        "Test data",
+        "Programming concepts"
+      ],
+      "labelSource": "adjudicated",
+      "questionImages": [
+        {
+          "reference": "questions/0478-2021-m-22/q2-8-1.webp",
+          "sha256": "9c50b6b1ea6a934fa79e12b0611aa1cf202d3aff28ead81d283ea9910ed3e436"
+        },
+        {
+          "reference": "questions/0478-2021-m-22/q2-9-2.webp",
+          "sha256": "a3b746eb3c5b56a0ceb2e577a73142c68b5b5fcb14690aae5c97b4cd63bb8c91"
+        }
+      ],
+      "markschemeImages": [
+        {
+          "reference": "markschemes/0478-2021-m-22/q2-6-1.webp",
+          "sha256": "c56ad1a2ae46264361ba4e07837df1f9c048d29f0fcad1e667bd6c39cc974906"
+        }
+      ]
+    },
+    {
+      "id": "0478-2021-m-22-q3",
+      "marks": 4,
+      "primaryTopic": "Algorithm design and problem-solving",
+      "subtopics": [
+        "Writing and explaining algorithms"
+      ],
+      "labelSource": "blind",
+      "questionImages": [
+        {
+          "reference": "questions/0478-2021-m-22/q3-9-1.webp",
+          "sha256": "fb19cbda8181d6d20e364a440ea32024b171e85320b84c446ab34fa8030ac2d9"
+        }
+      ],
+      "markschemeImages": [
+        {
+          "reference": "markschemes/0478-2021-m-22/q3-6-1.webp",
+          "sha256": "0029b6a1900c58727cbe832025d2cd47023c019c06deaddbe044ed39c9fba006"
+        }
+      ]
+    },
+    {
+      "id": "0478-2021-m-22-q4",
+      "marks": 9,
+      "primaryTopic": "Algorithm design and problem-solving",
+      "subtopics": [
+        "Trace tables",
+        "Finding and correcting errors"
+      ],
+      "labelSource": "blind",
+      "questionImages": [
+        {
+          "reference": "questions/0478-2021-m-22/q4-10-1.webp",
+          "sha256": "99cad8dd00d588e09b2c025652144bcc168600701fbfab49a9ba4841b60997d1"
+        },
+        {
+          "reference": "questions/0478-2021-m-22/q4-11-2.webp",
+          "sha256": "cf0124aaaf2808fcaabe315758ff9c8239f13d0c6efedbfcefed5ca18f3d16e4"
+        }
+      ],
+      "markschemeImages": [
+        {
+          "reference": "markschemes/0478-2021-m-22/q4-7-1.webp",
+          "sha256": "f693df9dc69e11f65589c0598fe9e9b76c65bed55f10b5663cb837bef5289657"
+        }
+      ]
+    },
+    {
+      "id": "0478-2021-m-22-q5",
+      "marks": 6,
+      "primaryTopic": "Databases",
+      "subtopics": [
+        "Databases"
+      ],
+      "labelSource": "blind",
+      "questionImages": [
+        {
+          "reference": "questions/0478-2021-m-22/q5-12-1.webp",
+          "sha256": "89717c722886087db3b106308e18da584faf2141e5dbb3b200f3d267f490d232"
+        }
+      ],
+      "markschemeImages": [
+        {
+          "reference": "markschemes/0478-2021-m-22/q5-8-1.webp",
+          "sha256": "57abe1c82d8c449418baf3871cd1d7fc14f5e68ae4a50c2e75292d0a27a33966"
+        }
+      ]
+    }
+  ]
+}

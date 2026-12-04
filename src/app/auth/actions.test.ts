@@ -21,7 +21,7 @@ vi.mock("@/lib/referral-account", () => ({ bindReferralToAuthenticatedUser: bind
 vi.mock("@/lib/server-conversion-analytics", () => ({ captureConversionOutcome }));
 vi.mock("@/lib/supabase/server", () => ({ createClient }));
 
-import { createAccountWithPassword, resendSignupConfirmation, requestMagicLink, requestPasswordReset, signInWithPassword, updatePassword, verifyEmailCode, signInWithGoogle } from "./actions";
+import { createAccountWithPassword, resendSignupConfirmation, requestMagicLink, requestPasswordReset, signInWithPassword, updatePassword, verifyEmailCode, signInWithGoogle, signInWithMicrosoft } from "./actions";
 import { initialMagicLinkState } from "@/lib/auth";
 
 function form(values: Record<string, string>) {
@@ -381,6 +381,14 @@ describe("signInWithGoogle", () => {
     await expect(signInWithGoogle(form({ next: "//evil.example" }))).rejects.toThrow("NEXT_REDIRECT");
     expect(signInWithOAuth).toHaveBeenCalledWith({ provider: "google", options: { redirectTo: "https://pastpaperprep.com/auth/callback?next=%2Fpricing" } });
     expect(redirect).toHaveBeenCalledWith("https://accounts.google.com/o/oauth2/v2/auth?x=1");
+  });
+
+  it("asks Supabase's azure provider for Microsoft with the email scope and a safe next path", async () => {
+    const signInWithOAuth = vi.fn().mockResolvedValue({ data: { url: "https://login.microsoftonline.com/common/oauth2/v2.0/authorize?x=1" }, error: null });
+    createClient.mockResolvedValue({ auth: { signInWithOAuth } });
+    await expect(signInWithMicrosoft(form({ next: "/banks/ib-hl" }))).rejects.toThrow("NEXT_REDIRECT");
+    expect(signInWithOAuth).toHaveBeenCalledWith({ provider: "azure", options: { redirectTo: "https://pastpaperprep.com/auth/callback?next=%2Fbanks%2Fib-hl", scopes: "email" } });
+    expect(redirect).toHaveBeenCalledWith("https://login.microsoftonline.com/common/oauth2/v2.0/authorize?x=1");
   });
 
   it("binds the sign-up source cookie to this OAuth flow and expires it on a source-less retry or a failure", async () => {

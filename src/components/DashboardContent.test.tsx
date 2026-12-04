@@ -13,7 +13,7 @@ describe("DashboardContent", () => {
   it("puts included banks first, tags them, and keeps account tools in one disclosure", async () => {
     const { container } = render(<DashboardContent authenticated accessibleBanks={["ib-ai-hl"]} />);
 
-    expect(screen.getByRole("heading", { name: /your study desk/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Dashboard", level: 1 })).toBeInTheDocument();
     expect(screen.getByText(/account & settings/i)).toBeInTheDocument();
     const worksheetsLink = screen.getByRole("link", { name: /my worksheets/i });
     expect(worksheetsLink).toHaveAttribute("href", "/worksheets");

@@ -15,8 +15,8 @@ describe("invited account password setup", () => {
     const node = await PasswordPage({ searchParams: Promise.resolve({ invited: "1" }) });
     const markup = renderToStaticMarkup(node);
 
-    expect(markup).toContain("Finish creating your account.");
-    expect(markup).toContain("Create a password for this invited email address");
+    expect(markup).toContain("Finish your account");
+    expect(markup).toContain("Create a password to sign in with next time");
     expect(markup).toContain("password form");
   });
 });

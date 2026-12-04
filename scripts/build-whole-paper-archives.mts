@@ -75,6 +75,43 @@ export async function loadMcqKeyReviews(root:string) {
   }
   return reviews;
 }
+/**
+ * Reviewed reprints (data/paper-archives/reprint-reviews.json): a paper whose printed questions are identical to another
+ * variant's, for a bank whose runtime does not carry `aliasIds` (Chemistry 0620 Paper 53 reprints Paper 51). The bank keeps
+ * one copy of each question, so the reprint reuses the canonical rows exactly as a runtime alias would (same printed number
+ * check, same inventory rules). A review is bound to the reprint's and the canonical paper's PDF hashes; it names every
+ * reprinted question; a review that matches no built paper, or whose hashes differ, fails the build.
+ */
+export const REPRINT_REVIEWS_FILE='data/paper-archives/reprint-reviews.json';
+export type ReprintReview={bankSlug:string;paperId:string;canonicalPaperId:string;questionSha256:string;markschemeSha256:string;canonicalQuestionSha256:string;canonicalMarkschemeSha256:string;reprints:{questionId:string;number:number}[];reason:string;review:{date:string;evidence:string}};
+export async function loadReprintReviews(root:string) {
+  const payload=await readOptionalJson<{schema?:string;reviews?:ReprintReview[]}>(path.join(root,REPRINT_REVIEWS_FILE),{schema:'whole-paper-reprint-reviews-v1',reviews:[]});
+  if(payload.schema!=='whole-paper-reprint-reviews-v1'||!Array.isArray(payload.reviews))throw new Error('Invalid reprint reviews file');
+  const reviews=new Map<string,ReprintReview>();
+  for(const review of payload.reviews) {
+    const hashes=[review.questionSha256,review.markschemeSha256,review.canonicalQuestionSha256,review.canonicalMarkschemeSha256];
+    if(!getCatalogBank(review.bankSlug)||![review.paperId,review.canonicalPaperId].every(id=>/^[a-z0-9][a-z0-9-]{0,159}$/.test(id))||review.paperId===review.canonicalPaperId||!hashes.every(h=>/^[a-f0-9]{64}$/.test(h)))throw new Error('Invalid reprint review binding');
+    if(!Array.isArray(review.reprints)||!review.reprints.length||!review.reprints.every(r=>typeof r.questionId==='string'&&r.questionId.startsWith(`${review.canonicalPaperId}-q`)&&Number.isSafeInteger(r.number)&&r.number>0)||new Set(review.reprints.map(r=>r.questionId)).size!==review.reprints.length)throw new Error(`Reprint review needs canonical question ids and printed numbers: ${review.paperId}`);
+    if(typeof review.reason!=='string'||!review.reason.trim()||!review.review||!/^\d{4}-\d{2}-\d{2}$/.test(review.review.date)||typeof review.review.evidence!=='string'||!review.review.evidence.trim())throw new Error(`Reprint review needs a reason, date and evidence: ${review.paperId}`);
+    const key=JSON.stringify([review.bankSlug,review.paperId]);
+    if(reviews.has(key))throw new Error('Duplicate reprint review');
+    reviews.set(key,review);
+  }
+  return reviews;
+}
+/** Adds each reviewed reprint to its canonical row's aliases, as the runtime's own aliasIds would. */
+export function applyReprintReviews(bankSlug:string,aliasesById:Map<string,string[]>,reviews:ReadonlyMap<string,ReprintReview>) {
+  for(const review of reviews.values()) {
+    if(review.bankSlug!==bankSlug)continue;
+    for(const {questionId,number} of review.reprints) {
+      const aliases=aliasesById.get(questionId);
+      if(!aliases)throw new Error(`Reprint review ${review.paperId} names a row the runtime lacks: ${questionId}`);
+      const alias=`${review.paperId}-q${number}`;
+      if(aliases.includes(alias))throw new Error(`Runtime already aliases ${alias}; drop the reprint review`);
+      aliases.push(alias);
+    }
+  }
+}
 /** Reviewed runtime answer letters for one paper, by question number (src/data/reviewed-mcq-answer-letters.json). */
 export async function loadReviewedRuntimeLetters(root:string,bankSlug:string,runtimePaperId:string|null) {
   const payload=JSON.parse(await fs.readFile(path.join(root,'src/data/reviewed-mcq-answer-letters.json'),'utf8')) as {banks:Record<string,Record<string,{answers:string[]}>>};
@@ -115,6 +152,7 @@ export async function buildWholePaperArchives(options:BuildOptions) {
   const identityReviews=await loadIdentityReviews(options.identityReviewFiles??[],root);
   const reportHolds=await loadReportHolds(root);
   const mcqKeyReviews=await loadMcqKeyReviews(root);
+  const reprintReviews=await loadReprintReviews(root);
   // The committed syllabus table lives with the code; a portable build root (tests) may not carry a copy.
   const assessment=loadAssessmentStructure(existsSync(path.join(root,ASSESSMENT_STRUCTURE_FILE))?root:path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'));
   const selected=inventory.banks.filter(bank=>!options.bank||options.bank===bank.slug).sort((a,b)=>a.slug.localeCompare(b.slug));
@@ -138,6 +176,7 @@ export async function buildWholePaperArchives(options:BuildOptions) {
     const normalized=normalizeBankQuestions(bank.slug,runtime.questions,{economicsAssetMode:'private',applyReviewedBlankPages:bank.slug.startsWith('igcse')});
     const byId=new Map(normalized.map(q=>[q.id,q]));
     const aliasesById=new Map<string,string[]>(runtime.questions.map((q:{id:string;aliasIds?:unknown})=>[q.id,Array.isArray(q.aliasIds)?q.aliasIds.filter((a):a is string=>typeof a==='string'):[]]));
+    applyReprintReviews(bank.slug,aliasesById,reprintReviews);
     const papers:WholePaperEntry[]=[],details:unknown[]=[],sourceDocuments:unknown[]=[],failures:{id:string;error:string}[]=[];
     let attempted=0;
     const bankBindings:WholePaperLocalBindings['documents']=[];
@@ -157,6 +196,8 @@ export async function buildWholePaperArchives(options:BuildOptions) {
       const actualIds=[...ownIds,...reprintIds.keys()].sort();
       if(JSON.stringify(actualIds)!==JSON.stringify([...pair.runtimeQuestionIds].sort()))throw new Error(`Inventory qids differ from exact runtime paper ${pair.runtimePaperId}`);
       const rows=pair.runtimeQuestionIds.map(id=>{const q=byId.get(id);if(!q)throw new Error(`Missing exact runtime qid ${id}`);if(reprintIds.has(id)&&reprintIds.get(id)!==q.number)throw new Error(`Reprint ${pair.id} renumbers ${id}`);return q;});
+      const reprintReview=reprintReviews.get(JSON.stringify([bank.slug,pair.id]));
+      if(reprintReview&&(qp.sha256!==reprintReview.questionSha256||ms.sha256!==reprintReview.markschemeSha256))throw new Error(`Reprint review for ${pair.id} is bound to different PDFs`);
       const assembled=assemblePaper(bank.slug,pair,rows,qp,ms,identityReviews.get(JSON.stringify([bank.slug,pair.id])),reportHolds.get(JSON.stringify([bank.slug,pair.id])),mcqKeyReviews.get(JSON.stringify([bank.slug,pair.id])),mcqKeyReviews.has(JSON.stringify([bank.slug,pair.id]))?await loadReviewedRuntimeLetters(root,bank.slug,pair.runtimePaperId):undefined,assessment,insert);
       details.push({id:pair.id,runtimePaperId:pair.runtimePaperId,sourceMetadata:pair.metadata??null,inventoryRecord:pair,questionPath:pair.questionPath,markschemePath:pair.markschemePath,documents:assembled.entry.documents,reportReason:assembled.entry.summary.reportReason??null,corrections:assembled.corrections,evidence:assembled.evidence});
       if(!assembled.evidence.identityValid)throw new Error(`${assembled.entry.summary.reportReason} Not promoted to public manifest.`);
@@ -177,8 +218,16 @@ export async function buildWholePaperArchives(options:BuildOptions) {
       }
     }
     if(papers.length+failures.length!==bank.pairs.length||bankBindings.length!==papers.length*2+papers.filter(p=>p.documents.insert).length)throw new Error(`Paired count mismatch: ${bank.slug}`);
-    const unusedHolds=[...reportHolds.values()].filter(hold=>hold.bankSlug===bank.slug&&!papers.some(p=>p.summary.id===hold.paperId));
+    // As for reprint reviews: a partial inventory (a pilot) that does not list a held paper is not a full build; a listed held paper must build.
+    const unusedHolds=[...reportHolds.values()].filter(hold=>hold.bankSlug===bank.slug&&bank.pairs.some(pair=>pair.id===hold.paperId)&&!papers.some(p=>p.summary.id===hold.paperId));
     if(unusedHolds.length)throw new Error(`Report holds match no built paper: ${unusedHolds.map(h=>h.paperId).join(', ')}`);
+    for(const review of reprintReviews.values()) {
+      // A partial inventory (a pilot) that does not list the reprint is not a full build; a listed reprint must build.
+      if(review.bankSlug!==bank.slug||!bank.pairs.some(pair=>pair.id===review.paperId))continue;
+      const built=papers.find(p=>p.summary.id===review.paperId),canonical=papers.find(p=>p.summary.id===review.canonicalPaperId);
+      if(!built)throw new Error(`Reprint review matches no built paper: ${review.paperId}`);
+      if(!canonical||canonical.documents.question.sha256!==review.canonicalQuestionSha256||canonical.documents.markscheme.sha256!==review.canonicalMarkschemeSha256)throw new Error(`Reprint review canonical paper ${review.canonicalPaperId} is missing or bound to different PDFs`);
+    }
     const unusedKeyReviews=[...mcqKeyReviews.values()].filter(review=>review.bankSlug===bank.slug&&!papers.some(p=>p.summary.id===review.paperId));
     if(unusedKeyReviews.length)throw new Error(`MCQ key reviews match no built paper: ${unusedKeyReviews.map(r=>r.paperId).join(', ')}`);
     const reports=papers.filter(p=>p.summary.reportAvailable).length;

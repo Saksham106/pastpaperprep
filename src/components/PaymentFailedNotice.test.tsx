@@ -8,7 +8,7 @@ const authListeners = new Set<AuthListener>();
 vi.mock("@/lib/supabase/browser", () => ({
   createClient: () => ({ auth: { onAuthStateChange: (listener: AuthListener) => { authListeners.add(listener); return { data: { subscription: { unsubscribe: () => authListeners.delete(listener) } } }; } } }),
 }));
-import { PayFailedRenewalButton, PaymentFailedNotice, noticeDetail, noticeTitle } from "@/components/PaymentFailedNotice";
+import { PayFailedRenewalButton, PaymentFailedNotice, endsAt, noticeDetail, noticeTitle, popupCopy, popupStage } from "@/components/PaymentFailedNotice";
 import type { PaymentFailedNotice as Notice } from "@/lib/payment-failed-notice";
 
 const grace: Notice = {
@@ -42,7 +42,13 @@ function popupSeen(invoiceId = "in_1", account = ACCOUNT_A) {
 }
 function blockNavigation(event: MouseEvent) { if ((event.target as Element | null)?.closest("a")) event.preventDefault(); }
 
+/** A fixed "now" 13 days before `grace` access ends, so the pop-up stage never depends on the real date. */
+const NOW = new Date("2026-11-27T12:00:00.000Z");
+/** `grace` access end as the student's browser shows it, e.g. "Dec 10 at 7 AM". */
+const GRACE_ENDS = endsAt(grace.accessEndsAt!);
+
 beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date"], now: NOW });
   vi.stubGlobal("fetch", fetchMock);
   fetchMock.mockReset();
   trackProductEvent.mockReset();
@@ -53,7 +59,7 @@ beforeEach(() => {
   signIn();
   document.addEventListener("click", blockNavigation);
 });
-afterEach(() => { signOut(); document.removeEventListener("click", blockNavigation); vi.unstubAllGlobals(); });
+afterEach(() => { signOut(); document.removeEventListener("click", blockNavigation); vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 describe("PaymentFailedNotice", () => {
   it("never asks the server for signed-out visitors", async () => {
@@ -142,7 +148,7 @@ describe("PaymentFailedNotice", () => {
   });
 
   describe("a payment still processing", () => {
-    beforeEach(() => { vi.useFakeTimers({ shouldAdvanceTime: true }); });
+    beforeEach(() => { vi.useFakeTimers({ shouldAdvanceTime: true, now: NOW }); });
     afterEach(() => { vi.useRealTimers(); });
 
     it("re-checks the same bill and says paid once Stripe confirms it", async () => {
@@ -335,12 +341,12 @@ describe("PaymentFailedNotice: one-time pop-up", () => {
     expect(dialog).toHaveTextContent("We'll retry Nov 28. Access until Dec 10.");
     expect(within(dialog).getByRole("link", { name: "Use another card" })).toHaveAttribute("href", grace.payUrl);
     expect(within(dialog).getByRole("button", { name: "Retry my card" })).toBeEnabled();
-    await waitFor(() => expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_popup_view", { placement: "dashboard" }));
+    await waitFor(() => expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_popup_view", { placement: "dashboard", stage: "first" }));
     expect(within(dialog).queryByRole("button", { name: "Not now" })).not.toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole("button", { name: "Close" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("Your $10.00 renewal didn't go through.");
-    expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_popup_close", { placement: "dashboard" });
+    expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_popup_close", { placement: "dashboard", stage: "first" });
     first.unmount();
 
     // Another page, same bill: banner only.
@@ -411,6 +417,90 @@ describe("PaymentFailedNotice: one-time pop-up", () => {
     expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_retry_result", { placement: "dashboard", surface: "popup", result: "paid", reason: "insufficient_funds" });
     fireEvent.click(within(dialog).getByRole("button", { name: "Done" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("comes back once in the last 3 days, once when access ends, and never more", async () => {
+    // `beforeEach` marked the first pop-up as seen. Two days before access ends:
+    vi.setSystemTime(new Date("2026-12-08T12:00:00.000Z"));
+    respond(grace);
+    const final = render(<PaymentFailedNotice placement="bank" />);
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByRole("heading")).toHaveTextContent(`Access to this plan ends ${GRACE_ENDS}.`);
+    expect(dialog).toHaveTextContent("Your $10.00 renewal is still unpaid. Not enough funds on your card.");
+    expect(within(dialog).getByRole("button", { name: "Retry my card" })).toBeEnabled();
+    await waitFor(() => expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_popup_view", { placement: "bank", stage: "final" }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "Close" }));
+    expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_popup_close", { placement: "bank", stage: "final" });
+    final.unmount();
+    const again = render(<PaymentFailedNotice placement="dashboard" />);
+    expect(await screen.findByRole("status")).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    again.unmount();
+
+    // Access has ended.
+    vi.setSystemTime(new Date("2026-12-11T12:00:00.000Z"));
+    respond({ ...grace, accessEnded: true, accessEndsAt: null });
+    const ended = render(<PaymentFailedNotice placement="bank" />);
+    const paused = await screen.findByRole("dialog");
+    expect(within(paused).getByRole("heading")).toHaveTextContent("Access to this plan is paused.");
+    expect(paused).toHaveTextContent("Pay it to get access back.");
+    fireEvent.click(within(paused).getByRole("button", { name: "Close" }));
+    ended.unmount();
+    render(<PaymentFailedNotice placement="dashboard" />);
+    expect(await screen.findByRole("status")).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("skips a stage that was missed instead of showing it late", async () => {
+    localStorage.removeItem("ppp:payment-notice-popup");
+    // First visit is already after access ended: only the "ended" pop-up.
+    respond({ ...grace, accessEnded: true, accessEndsAt: null });
+    const ended = render(<PaymentFailedNotice placement="bank" />);
+    expect(within(await screen.findByRole("dialog")).getByRole("heading")).toHaveTextContent("Access to this plan is paused.");
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    ended.unmount();
+    // Even if a later answer still puts the bill in an earlier stage, nothing earlier opens.
+    respond(grace);
+    render(<PaymentFailedNotice placement="bank" />);
+    expect(await screen.findByRole("status")).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("counts a first visit inside the last 3 days as the reminder, so it doesn't open twice", async () => {
+    localStorage.removeItem("ppp:payment-notice-popup");
+    vi.setSystemTime(new Date("2026-12-09T12:00:00.000Z"));
+    respond(grace);
+    const first = render(<PaymentFailedNotice placement="bank" />);
+    expect(within(await screen.findByRole("dialog")).getByRole("heading")).toHaveTextContent(`Access to this plan ends ${GRACE_ENDS}.`);
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    first.unmount();
+    vi.setSystemTime(new Date("2026-12-10T08:00:00.000Z"));
+    render(<PaymentFailedNotice placement="bank" />);
+    expect(await screen.findByRole("status")).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("moves an open reminder on to 'paused' when the student comes back after the cutoff, counting both views", async () => {
+    vi.setSystemTime(new Date("2026-12-09T12:00:00.000Z"));
+    respond(grace);
+    render(<PaymentFailedNotice placement="bank" />);
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByRole("heading")).toHaveTextContent(`Access to this plan ends ${GRACE_ENDS}.`);
+    await waitFor(() => expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_popup_view", { placement: "bank", stage: "final" }));
+    const calls = fetchMock.mock.calls.length;
+
+    // A return to the tab that crosses nothing asks the server nothing.
+    await act(async () => { window.dispatchEvent(new Event("focus")); });
+    expect(fetchMock.mock.calls.length).toBe(calls);
+
+    // Back after the access date: re-checked without any click, and the open pop-up now says so.
+    vi.setSystemTime(new Date("2026-12-10T13:00:00.000Z"));
+    respond({ ...grace, accessEnded: true, accessEndsAt: null });
+    await act(async () => { window.dispatchEvent(new Event("focus")); });
+    await waitFor(() => expect(within(screen.getByRole("dialog")).getByRole("heading")).toHaveTextContent("Access to this plan is paused."));
+    await waitFor(() => expect(trackProductEvent).toHaveBeenCalledWith("payment_failed_popup_view", { placement: "bank", stage: "ended" }));
+    expect(trackProductEvent.mock.calls.filter(([name]) => name === "payment_failed_popup_view")).toHaveLength(2);
+    expect(screen.getByRole("status")).toHaveTextContent("Access paused until it's paid.");
   });
 
   it("stays shut when storage is blocked, so it can't reopen on every page", async () => {
@@ -595,5 +685,36 @@ describe("PayFailedRenewalButton (checkout step)", () => {
     expect(await screen.findByRole("button", { name: "Update payment method" })).toBeEnabled();
     expect(screen.queryByRole("link", { name: "Pay now" })).not.toBeInTheDocument();
     expect(fetchMock).toHaveBeenLastCalledWith("/api/billing/payment-notice", { cache: "no-store" });
+  });
+});
+
+describe("pop-up stages", () => {
+  const at = (iso: string) => new Date(iso).getTime();
+
+  it("picks the stage from the access date", () => {
+    expect(popupStage(grace, at("2026-11-27T12:00:00Z"))).toBe("first");
+    expect(popupStage(grace, at("2026-12-07T11:00:00Z"))).toBe("first");
+    expect(popupStage(grace, at("2026-12-07T12:00:00Z"))).toBe("final");
+    expect(popupStage(grace, at("2026-12-11T12:00:00Z"))).toBe("final"); // the server hasn't said "ended" yet
+    expect(popupStage({ ...grace, accessEnded: true, accessEndsAt: null }, at("2026-12-11T12:00:00Z"))).toBe("ended");
+    // No access date (a pause or a scheduled change): only the first pop-up.
+    expect(popupStage({ ...grace, accessEndsAt: null }, at("2026-12-09T12:00:00Z"))).toBe("first");
+  });
+
+  it("names the date and time access ends, in the student's own time zone", () => {
+    const ends = new Date(grace.accessEndsAt!);
+    const time = new Intl.DateTimeFormat("en-US", { hour: "numeric" }).format(ends);
+    expect(endsAt(grace.accessEndsAt!)).toBe(`Dec ${ends.getDate()} at ${time}`);
+    const half = new Date(ends.getTime() + 30 * 60_000).toISOString();
+    expect(endsAt(half)).toBe(`Dec ${new Date(half).getDate()} at ${new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" }).format(new Date(half))}`);
+    expect(endsAt("not a date")).toBeNull();
+    expect(popupCopy(grace, "final", "bank").title).toBe(`Access to this plan ends ${GRACE_ENDS}.`);
+    expect(popupCopy({ ...grace, accessEndsAt: null }, "final", "bank").title).toBe("Access to this plan ends soon.");
+    expect(popupCopy({ ...grace, reason: null }, "final", "bank").text).toBe("Your $10.00 renewal is still unpaid.");
+    expect(popupCopy({ ...grace, reason: "declined" }, "ended", "bank")).toEqual({
+      title: "Access to this plan is paused.",
+      text: "Your $10.00 renewal is still unpaid. Your bank declined it. Some banks block online payments until you allow them in your banking app.",
+      next: "Pay it to get access back.",
+    });
   });
 });

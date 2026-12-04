@@ -123,7 +123,7 @@ async function handlePOST(request: Request) {
           userId,
           browserConsent: !ANALYTICS_CONSENT_REQUIRED || parseAnalyticsConsent(requestCookie(request, ANALYTICS_CONSENT_COOKIE)) === true,
           rounds: [{ round: 0, model: "rules", stopReason: "end_turn", inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, latencyMs: 0, error: false }],
-          meta: { surface: "site", mode: parsed.mode, navigated: true, creditsReserved: 0, creditsSpent: 0, rules: true, guest: !userId, ...(userId ? {} : { tier: "guest" }) },
+          meta: { surface: "site", mode: parsed.mode, navigated: true, creditsReserved: 0, creditsSpent: 0, rules: true, guest: !userId, ...(userId ? {} : { tier: "guest" }), ...(parsed.chat ? { chat: parsed.chat } : {}) },
           conversation: { input: parsed.messages, output: reply },
         }));
       } catch {
@@ -188,7 +188,7 @@ async function handlePOST(request: Request) {
       userId,
       browserConsent,
       rounds,
-      meta: { surface, mode: parsed.mode, photo: Boolean(parsed.image), ...(question ? { bank: question.bank } : {}), refused: outcome.refused, navigated: outcome.navigated, creditsReserved: userId ? cost : 0, creditsSpent: outcome.creditsSpent, tier, guest: !userId },
+      meta: { surface, mode: parsed.mode, photo: Boolean(parsed.image), ...(question ? { bank: question.bank } : {}), refused: outcome.refused, navigated: outcome.navigated, creditsReserved: userId ? cost : 0, creditsSpent: outcome.creditsSpent, tier, guest: !userId, ...(parsed.chat ? { chat: parsed.chat } : {}) },
       conversation,
     })));
   } catch {
