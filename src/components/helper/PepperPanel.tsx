@@ -9,7 +9,7 @@ import { HelperFace } from "@/components/helper/HelperFace";
 import { HelperMessage } from "@/components/helper/HelperMessage";
 import { creditsLeft, OutOfCredits } from "@/components/helper/PepperCredits";
 import type { PepperLayout } from "@/components/helper/usePepperLayout";
-import { forgetGuestChat, forgetSiteChat, PHOTO_SENT, recallGuestChat, rememberGuestChat, questionThread, recallSiteChat, rememberSiteChat, siteThread, type SiteOpened, type SiteTurn } from "@/components/helper/site-chat-memory";
+import { chatSessionId, forgetGuestChat, forgetSiteChat, PHOTO_SENT, recallGuestChat, rememberGuestChat, questionThread, recallSiteChat, rememberSiteChat, siteThread, type SiteOpened, type SiteTurn } from "@/components/helper/site-chat-memory";
 import { getCatalogBank } from "@/lib/catalog";
 import { HelperRequestError, photoToDataUrl } from "@/lib/helper/client";
 import { HELPER_CREDIT_COST, HELPER_FREE_WEEKLY_MESSAGES, helperCreditCost, type HelperCredits } from "@/lib/helper/credits";
@@ -237,6 +237,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
         mode,
         ...(question ? { question: { bank: question.bank, questionId: question.questionId } } : {}),
         ...(image ? { image } : {}),
+        chat: chatSessionId(userRef.current, thread),
       }, (event) => {
         if (!current()) return;
         if (event.type === "text") { reply += event.text; update(); }

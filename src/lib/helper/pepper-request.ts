@@ -12,10 +12,14 @@ export type PepperRequest = {
   question?: { bank: string; questionId: string };
   mode: HelperMode;
   image?: HelperImage;
+  /** A random id for this chat (one per thread until Clear chat): groups its messages into one PostHog session. */
+  chat?: string;
 };
 
 const PAGE = /^\/[A-Za-z0-9\-._~%/?&=+]{0,599}$/;
 const ID = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$/;
+/** A browser-made UUID, nothing else: anything malformed is dropped, never a 400. */
+export const CHAT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const DATA_URL = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$/;
 
 const isRecord = (value: unknown): value is Record<string, unknown> => Boolean(value) && typeof value === "object" && !Array.isArray(value);
@@ -23,7 +27,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> => Boolean(v
 /** Validates the browser's request body. Returns null for anything malformed; the route answers 400. */
 export function parsePepperRequest(body: unknown): PepperRequest | null {
   if (!isRecord(body)) return null;
-  const { messages, page, question, mode = "chat", image } = body;
+  const { messages, page, question, mode = "chat", image, chat } = body;
   if (typeof page !== "string" || !PAGE.test(page)) return null;
   if (typeof mode !== "string" || !(HELPER_MODES as readonly string[]).includes(mode)) return null;
 
@@ -66,5 +70,10 @@ export function parsePepperRequest(body: unknown): PepperRequest | null {
   const latest = turns[turns.length - 1].text;
   if (!parsedImage && !latest) return null;
   if (mode === "mark" && !parsedImage && !latest) return null;
-  return { messages: turns, page, mode: mode as HelperMode, ...(attached ? { question: attached } : {}), ...(parsedImage ? { image: parsedImage } : {}) };
+  return {
+    messages: turns, page, mode: mode as HelperMode,
+    ...(attached ? { question: attached } : {}),
+    ...(parsedImage ? { image: parsedImage } : {}),
+    ...(typeof chat === "string" && CHAT_ID.test(chat) ? { chat } : {}),
+  };
 }

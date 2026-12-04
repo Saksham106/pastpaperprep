@@ -54,4 +54,59 @@ describe("Pepper chat history", () => {
     expect(stored()).toEqual([]);
     expect(memory.recallSiteChat("u1")).toEqual([]);
   });
+
+  it("keeps one chat id per chat, across a reload, and a new one after Clear chat", async () => {
+    let memory = await reload();
+    const first = memory.chatSessionId("u1");
+    expect(first).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    memory.rememberSiteChat("u1", [{ role: "user", text: "hi" }]);
+    expect(memory.chatSessionId("u1")).toBe(first);
+    expect(memory.chatSessionId("u1", "q:igcse:q1")).not.toBe(first);
+    vi.runAllTimers();
+    memory = await reload();
+    expect(memory.chatSessionId("u1")).toBe(first);
+
+    memory.rememberSiteChat("u1", []);
+    expect(memory.chatSessionId("u1")).not.toBe(first);
+  });
+
+  it("evicts a chat's id with the chat, and keeps it for a chat that is still kept", async () => {
+    const memory = await reload();
+    const thread = (n: number) => `q:igcse:q${n}`;
+    const ids = new Map<number, string>();
+    for (let n = 1; n <= 9; n += 1) {
+      ids.set(n, memory.chatSessionId("u1", thread(n)));
+      memory.rememberSiteChat("u1", [{ role: "user", text: `q${n}` }], thread(n));
+      // Revisit chat 2 often: it stays among the newest.
+      memory.rememberSiteChat("u1", [{ role: "user", text: "q2" }, { role: "assistant", text: "ok" }], thread(2));
+    }
+    expect(memory.recallSiteChat("u1", thread(1))).toEqual([]);
+    expect(memory.chatSessionId("u1", thread(1))).not.toBe(ids.get(1));
+    expect(memory.chatSessionId("u1", thread(2))).toBe(ids.get(2));
+  });
+
+  it("gives an account a new chat id after another account used this device", async () => {
+    const memory = await reload();
+    const a = memory.chatSessionId("a");
+    memory.rememberSiteChat("a", [{ role: "user", text: "hi" }]);
+    vi.runAllTimers();
+    const b = memory.chatSessionId("b");
+    expect(b).not.toBe(a);
+    expect(memory.chatSessionId("a")).not.toBe(a);
+  });
+
+  it("keeps a guest's chat id in memory only, and drops ids on sign-out", async () => {
+    let memory = await reload();
+    const guest = memory.chatSessionId(null);
+    expect(memory.chatSessionId(null)).toBe(guest);
+    expect(stored()).toEqual([]);
+    memory.forgetGuestChat();
+    expect(memory.chatSessionId(null)).not.toBe(guest);
+
+    const account = memory.chatSessionId("u1");
+    memory.forgetSiteChat();
+    expect(stored()).toEqual([]);
+    memory = await reload();
+    expect(memory.chatSessionId("u1")).not.toBe(account);
+  });
 });

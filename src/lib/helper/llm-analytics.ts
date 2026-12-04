@@ -1,6 +1,7 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { stableAnalyticsDistinctId } from "@/lib/analytics-consent";
+import { CHAT_ID } from "@/lib/helper/pepper-request";
 import { hasCurrentConsent } from "@/lib/server-conversion-analytics";
 
 /**
@@ -47,6 +48,8 @@ export type HelperTraceMeta = {
   guest?: boolean;
   /** Answered by the rules, with no model call. */
   rules?: boolean;
+  /** The browser's random chat id: PostHog's `$ai_session_id`, so one chat's messages group into a session. */
+  chat?: string;
 };
 
 /** The text of one message exchange: the history sent (photos already reduced to a marker) and the reply. */
@@ -114,6 +117,7 @@ export function buildGenerationProperties(
   if (typeof meta.tier === "string" && SAFE_WORD.test(meta.tier)) properties.tier = meta.tier;
   if (meta.guest === true) properties.guest = true;
   if (meta.rules === true) properties.rules = true;
+  if (typeof meta.chat === "string" && CHAT_ID.test(meta.chat)) properties.$ai_session_id = meta.chat;
   return properties;
 }
 

@@ -344,4 +344,12 @@ describe("site request history", () => {
     await expect(runSiteAgent({ api: failing, model: "m", data: DATA, messages: [{ role: "user", content: "x" }], send: () => {}, onRound: (r) => failed.push(r) })).rejects.toThrow("boom");
     expect(failed).toEqual([expect.objectContaining({ round: 0, error: true, httpStatus: 429 })]);
   });
+
+  it("keeps a well-formed chat id and drops a malformed one without rejecting the message", () => {
+    const body = { messages: [{ role: "user", text: "Where are the IGCSE banks?" }], page: "/" };
+    expect(parsePepperRequest({ ...body, chat: "0f8fad5b-d9cb-469f-a165-70867728950e" })?.chat).toBe("0f8fad5b-d9cb-469f-a165-70867728950e");
+    const malformed = parsePepperRequest({ ...body, chat: "x".repeat(500) });
+    expect(malformed).not.toBeNull();
+    expect(malformed).not.toHaveProperty("chat");
+  });
 });
