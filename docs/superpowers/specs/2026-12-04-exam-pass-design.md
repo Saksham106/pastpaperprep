@@ -27,7 +27,7 @@ Revised 2026-12-04 after owner feedback: a flat "$59 for up to 5 banks" was too 
 
 Competitor one-off prices: Revision Village $249 per IB course / $499 all, for the whole DP; Papafy Pro $99/year one-time (all Cambridge); IB Math Revision exam pass €25 (IB Maths only); Save My Exams has no pass (3-month Premium US $96).
 
-Monthly subscribers churn fast (≈ 46% gone by month 2), so a paid-up-front $29–$99 beats what most monthly buyers actually pay. Annual stays the better deal for anyone studying more than one session.
+Monthly subscribers churn fast (≈ 46% gone by month 2), so a paid-up-front $29–$129 beats what most monthly buyers actually pay. Annual stays the better deal for anyone studying more than one session.
 
 ## Sessions (one end date per session, all boards)
 
