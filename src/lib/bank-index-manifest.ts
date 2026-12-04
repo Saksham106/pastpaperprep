@@ -18,7 +18,7 @@ export const PUBLIC_BANK_INDEX_FILES = {
   "igcse-economics-0455": "igcse-economics-0455.v1-a5e1bfcf5a62.json",
   "igcse-chemistry-0620": "igcse-chemistry-0620.v1-dde1b2cf71a1.json",
   "igcse-physics-0625": "igcse-physics-0625.v1-9dbfa3a42bec.json",
-  "igcse-coordinated-sciences-0654": "igcse-coordinated-sciences-0654.v1-c9d78658c8f8.json",
+  "igcse-coordinated-sciences-0654": "igcse-coordinated-sciences-0654.v1-653b0e855aeb.json",
   "igcse-computer-science-0478": "igcse-computer-science-0478.v1-b19c18679f19.json",
   "ib-computer-science-hl": "ib-computer-science-hl.v1-fad8486206f5.json",
   "ib-computer-science-sl": "ib-computer-science-sl.v1-093369d66dc2.json",

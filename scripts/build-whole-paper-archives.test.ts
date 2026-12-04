@@ -200,11 +200,14 @@ it('reads report holds on every build and rejects malformed, duplicate or unused
     await write([{...hold,reason:''}]);await expect(loadReportHolds(dir)).rejects.toThrow('needs a reason');
     await write([{...hold,review:undefined}]);await expect(loadReportHolds(dir)).rejects.toThrow('needs a reason');
     await write([{...hold,markschemeSha256:'nope'}]);await expect(loadReportHolds(dir)).rejects.toThrow('Invalid report hold binding');
-    // A hold for a bank being built must match one of its papers, so a stale hold can't linger silently.
+    // A hold for a paper the inventory lists must match a built paper, so a stale hold can't linger silently. A partial
+    // inventory (a pilot) that doesn't list the held paper builds without it, as reprint reviews do.
     await write([hold]);
     const runtime=path.join(dir,runtimeRelativeFile(bank.slug));await fs.mkdir(path.dirname(runtime),{recursive:true});await fs.writeFile(runtime,JSON.stringify({questions:[]}));
     await fs.mkdir(path.join(dir,'src/lib'),{recursive:true});await fs.writeFile(path.join(dir,'src/lib/question-loader.ts'),`join(process.cwd(), "src/data/production/${bank.slug}.json")`);
     const inventoryFile=path.join(dir,'inventory.json');await fs.writeFile(inventoryFile,JSON.stringify({banks:[{...bank,runtimeFile:runtime,pairs:[]}]}));
+    await expect(buildWholePaperArchives({root:dir,inventoryFiles:[inventoryFile]})).resolves.toBeDefined();
+    await fs.writeFile(inventoryFile,JSON.stringify({banks:[{...bank,runtimeFile:runtime,pairs:[pair]}]}));
     await expect(buildWholePaperArchives({root:dir,inventoryFiles:[inventoryFile]})).rejects.toThrow(`Report holds match no built paper: ${pair.id}`);
   } finally {await fs.rm(dir,{recursive:true,force:true});}
 });

@@ -218,7 +218,8 @@ export async function buildWholePaperArchives(options:BuildOptions) {
       }
     }
     if(papers.length+failures.length!==bank.pairs.length||bankBindings.length!==papers.length*2+papers.filter(p=>p.documents.insert).length)throw new Error(`Paired count mismatch: ${bank.slug}`);
-    const unusedHolds=[...reportHolds.values()].filter(hold=>hold.bankSlug===bank.slug&&!papers.some(p=>p.summary.id===hold.paperId));
+    // As for reprint reviews: a partial inventory (a pilot) that does not list a held paper is not a full build; a listed held paper must build.
+    const unusedHolds=[...reportHolds.values()].filter(hold=>hold.bankSlug===bank.slug&&bank.pairs.some(pair=>pair.id===hold.paperId)&&!papers.some(p=>p.summary.id===hold.paperId));
     if(unusedHolds.length)throw new Error(`Report holds match no built paper: ${unusedHolds.map(h=>h.paperId).join(', ')}`);
     for(const review of reprintReviews.values()) {
       // A partial inventory (a pilot) that does not list the reprint is not a full build; a listed reprint must build.
