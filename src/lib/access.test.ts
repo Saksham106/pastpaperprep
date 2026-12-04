@@ -51,6 +51,16 @@ describe("bank access", () => {
     expect(hasBankAccess("ib-sl", [entitlement("lifetime_all_access", { status: "revoked", expiresAt: null })], now)).toBe(false);
   });
 
+  it("grants an exam pass until its session end date", () => {
+    const all = entitlement("exam_pass_all", { expiresAt: "2026-09-01T00:00:00.000Z" });
+    expect(hasBankAccess("ib-physics-sl", [all], now)).toBe(true);
+    expect(hasBankAccess("ib-physics-sl", [all], new Date("2026-09-01T00:00:01.000Z"))).toBe(false);
+    const banks = entitlement("exam_pass_banks", { selectedBankIds: ["ib-sl", "igcse"] });
+    expect(hasBankAccess("ib-sl", [banks], now)).toBe(true);
+    expect(hasBankAccess("ib-hl", [banks], now)).toBe(false);
+    expect(hasBankAccess("ib-sl", [entitlement("exam_pass_banks", { selectedBankIds: ["ib-sl"], status: "revoked" })], now)).toBe(false);
+  });
+
   it("grants only the canonical banks stored on a custom bundle", () => {
     const custom = entitlement("bundle_custom", { selectedBankIds: ["ib-sl", "igcse"] });
 
