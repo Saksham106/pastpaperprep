@@ -82,6 +82,21 @@ describe('answersAgree', () => {
     expect(answersAgree({ kind: 'drawing' }, '', 'cambridge-igcse')).toBe('not-checkable');
   });
 
+  test('round-number keys are not matched by nearby wrong answers (review I1)', () => {
+    expect(answersAgree({ kind: 'number', value: 1250 }, '1254', 'cambridge-igcse')).toBe('disagree');
+    expect(answersAgree({ kind: 'number', value: 142 }, '142.3', 'cambridge-igcse')).toBe('disagree');
+    expect(answersAgree({ kind: 'exact', value: '1000' }, '1004', 'cambridge-igcse')).toBe('disagree');
+    expect(answersAgree({ kind: 'number', value: 142 }, '142.0', 'cambridge-igcse')).toBe('agree');
+    expect(answersAgree({ kind: 'number', value: 2 / 3 }, '0.667', 'cambridge-igcse')).toBe('agree');
+    expect(answersAgree({ kind: 'number', value: 6.0828 }, '6.08', 'cambridge-igcse')).toBe('agree');
+  });
+
+  test('expression answers: a list or a different variable never agrees (review I2)', () => {
+    expect(answersAgree({ kind: 'expression', value: '3' }, 'x = 3 or x = -2', 'cambridge-igcse')).toBe('disagree');
+    expect(answersAgree({ kind: 'expression', value: 'y = 2*x + 3' }, 'x = 2x + 3', 'cambridge-igcse')).toBe('disagree');
+    expect(answersAgree({ kind: 'expression', value: '3*x + 7' }, 'y = 3x + 7', 'cambridge-igcse')).toBe('needs-sympy');
+  });
+
   test('a solver that reports a problem never agrees', () => {
     expect(answersAgree({ kind: 'number', value: 3 }, 'PROBLEM: diagram contradicts text', 'cambridge-igcse')).toBe('disagree');
   });

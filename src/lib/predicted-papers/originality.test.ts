@@ -44,6 +44,11 @@ describe.skipIf(!existsSync(source.dataFile))('originality against the 0580 bank
     expect(circle.reasons).not.toContain('near-copy');
   });
 
+  test('a short real question copied word for word is flagged even when most of its phrasing is common (review I3)', () => {
+    const copy = rows.find(r => r.id === '0580-2026-june-23-q11')!;
+    expect(originality(asQuestion(copy.text, copy.subtopic), rows).reasons).toContain('near-copy');
+  });
+
   test('an original question passes', () => {
     const result = originality(asQuestion('A box contains red, blue and green pens in the ratio red : blue : green = 3 : 5 : 4.\nThere are 18 more blue pens than red pens.\nFind the number of green pens.'), rows);
     expect(result.score).toBeLessThan(ORIGINALITY_THRESHOLD);

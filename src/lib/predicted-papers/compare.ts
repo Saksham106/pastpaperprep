@@ -1,7 +1,7 @@
 import type { AnswerSpec, Board, PredictedQuestion } from './types';
 
 /** What the blind solver sees: the question only. No answers, scheme or worked solution. */
-export type SolverPacket = { number: number; stem: string; diagramPng: string | null; parts: { label: string; text: string; marks: number }[]; calculator: boolean };
+export type SolverPacket = { number: number; stem: string; diagramPng: string | null; parts: { label: string; text: string; marks: number }[]; calculator: boolean; packetId?: string };
 export type SolverAnswer = { label: string; answer: string };
 export type Agreement = 'agree' | 'disagree' | 'needs-sympy' | 'not-checkable';
 
@@ -62,13 +62,14 @@ function sigFigs(text: string): number {
 }
 const close = (a: number, b: number) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
 
-/** Default accuracy when a question doesn't state one: Cambridge and IB accept 3 significant figures. */
+/** Default accuracy when a question doesn't state one: Cambridge and IB accept 3 significant figures of a longer value. */
 function numbersAgree(expected: number, gotText: string, sf?: number, dp?: number): boolean {
   const got = numericValue(gotText);
   if (got === null) return false;
   if (sf !== undefined) return roundSf(got, sf) === roundSf(expected, sf);
   if (dp !== undefined) return roundDp(got, dp) === roundDp(expected, dp);
-  return close(got, expected) || (sigFigs(gotText) >= 3 && roundSf(got, 3) === roundSf(expected, 3));
+  // The 3 s.f. allowance only applies when the key itself is longer than 3 s.f.; a round key (142, 1250) must be matched exactly.
+  return close(got, expected) || (roundSf(expected, 3) !== expected && sigFigs(gotText) >= 3 && roundSf(got, 3) === roundSf(expected, 3));
 }
 
 /** Units a solver may append to an exact answer ("4√5 cm", "36π − 72 cm²"). */
@@ -109,8 +110,14 @@ export function answersAgree(expected: AnswerSpec, got: string, _board: Board): 
       return numbersAgree(expected.value, g, expected.sf, expected.dp) ? 'agree' : 'disagree';
     case 'exact':
       return [expected.value, ...(expected.accept ?? [])].some(v => itemsAgree(v, got)) ? 'agree' : 'disagree';
-    case 'expression':
-      return splitAssignment(canonical(expected.value))[1] === splitAssignment(g)[1] ? 'agree' : 'needs-sympy';
+    case 'expression': {
+      // One expression only: a list ("x = 3 or x = -2") or a different variable on the left never agrees.
+      if (splitItems(got).length > 1 || (g.match(/=/g) ?? []).length > 1) return 'disagree';
+      const [ev, eText] = splitAssignment(canonical(expected.value));
+      const [gv, gText] = splitAssignment(g);
+      if (ev && gv && ev !== gv) return 'disagree';
+      return eText === gText ? 'agree' : 'needs-sympy';
+    }
     case 'set': {
       const items = splitItems(got);
       if (items.length !== expected.values.length) return 'disagree';

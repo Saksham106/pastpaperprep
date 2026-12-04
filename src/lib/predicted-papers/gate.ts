@@ -3,6 +3,7 @@ import path from 'node:path';
 import type { BankRow } from './bank-source';
 import { answersAgree, type SolverAnswer } from './compare';
 import { originality } from './originality';
+import { questionStamp, slotStamp } from './stamps';
 import type { AnswerSpec, Board, PredictedQuestion } from './types';
 
 export type Disagreement = { label: string; expected: string; got: string };
@@ -21,6 +22,10 @@ export type QuestionReport = {
 };
 export type GateReport = { pass: boolean; questions: QuestionReport[] };
 
+/** solve/qNN.answers.json: the solver copies packetId from its packet, tying the answers to the question it saw. */
+type SolvedFile = { packetId: string; answers: SolverAnswer[] };
+/** solve/qNN.manual.json: a reviewer's verdict on a worded answer, valid only for the packet it was made on. */
+type ManualVerdict = { label: string; verdict: 'agree' | 'disagree'; note: string; packetId: string };
 const readJson = <T>(file: string): T => JSON.parse(readFileSync(file, 'utf8')) as T;
 const expectedText = (a: AnswerSpec) => (a.kind === 'number' ? String(a.value) : a.kind === 'set' ? a.values.join(', ') : 'value' in a ? a.value : a.kind);
 /** Earlier rounds are kept as qNN.<kind>.r1.json, r2…; the round count is those plus the current file. */
@@ -35,17 +40,22 @@ export function runGate(runDir: string, rows: BankRow[], sympyEqual: (expected: 
     const report: QuestionReport = { number: slot.position, passed: false, agreed: false, disagreements: [], manual: [], solveRounds: 0, audit: 'missing', auditRounds: 0, originality: { score: 0, closestId: '', reasons: [] }, problems };
     const qFile = path.join(runDir, 'slots', `${nn}.json`);
     if (!existsSync(qFile)) { problems.push(`missing slots/${nn}.json`); return report; }
-    const q = readJson<PredictedQuestion>(qFile);
+    const slotText = readFileSync(qFile, 'utf8');
+    const q = JSON.parse(slotText) as PredictedQuestion;
     if (q.marks !== slot.marks) problems.push(`marks ${q.marks} != slot ${slot.marks}`);
     if (q.parts.reduce((s, p) => s + p.marks, 0) !== q.marks) problems.push('part marks do not add up');
+    const png = path.join(runDir, 'diagrams', `${nn}.png`);
+    const packetId = questionStamp(q, existsSync(png) ? readFileSync(png) : null);
 
     const aFile = path.join(runDir, 'solve', `${nn}.answers.json`);
     if (!existsSync(aFile)) problems.push(`missing solve/${nn}.answers.json`);
     else {
       report.solveRounds = rounds(path.join(runDir, 'solve'), nn, 'answers');
-      const answers = readJson<SolverAnswer[]>(aFile);
+      const solved = readJson<SolvedFile | SolverAnswer[]>(aFile);
+      if (Array.isArray(solved) || solved.packetId !== packetId) problems.push('stale solve: the question or diagram changed after this solve (or it has no packetId)');
+      const answers = Array.isArray(solved) ? solved : solved.answers;
       const mFile = path.join(runDir, 'solve', `${nn}.manual.json`);
-      const manual = existsSync(mFile) ? readJson<{ label: string; verdict: 'agree' | 'disagree'; note: string }[]>(mFile) : [];
+      const manual = existsSync(mFile) ? readJson<ManualVerdict[]>(mFile).filter(m => m.packetId === packetId) : [];
       for (const part of q.parts) {
         if (manual.some(m => m.label === part.label && m.verdict === 'agree')) { report.manual.push(part.label); continue; }
         const got = answers.find(a => a.label === part.label)?.answer;
@@ -59,8 +69,10 @@ export function runGate(runDir: string, rows: BankRow[], sympyEqual: (expected: 
     const auditFile = path.join(runDir, 'audit', `${nn}.json`);
     if (!existsSync(auditFile)) problems.push(`missing audit/${nn}.json`);
     else {
-      report.audit = readJson<{ verdict: 'pass' | 'fix' }>(auditFile).verdict;
+      const audited = readJson<{ verdict: 'pass' | 'fix'; slotId?: string }>(auditFile);
+      report.audit = audited.verdict;
       report.auditRounds = rounds(path.join(runDir, 'audit'), nn, 'audit');
+      if (audited.slotId !== slotStamp(slotText)) problems.push('stale audit: the slot changed after this audit (or it has no slotId)');
     }
 
     report.originality = originality(q, rows);

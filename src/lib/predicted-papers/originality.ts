@@ -10,6 +10,9 @@ export const MIN_GRAMS = 10;
 /** A 5-gram found in this many real questions is standard exam phrasing ("you must show all your working",
  * "are points on the circle"), not evidence of copying; it is left out of both sides. 0580: ~1,200 of ~300k grams. */
 export const COMMON_GRAM_ROWS = 10;
+/** Share of all 5-grams (common phrases included) shared with one real question that counts as copied outright.
+ * Above the 0.69 that standard wording alone reached on the 0580 P2 sample (q10). */
+export const VERBATIM_THRESHOLD = 0.8;
 const N = 5;
 
 export type OriginalityResult = { score: number; closestId: string; reasons: string[] };
@@ -56,13 +59,21 @@ export function questionText(q: PredictedQuestion): string {
 export function originality(q: PredictedQuestion, rows: BankRow[]): OriginalityResult {
   const tokens = words(questionText(q));
   const { rows: indexed, common } = index(rows);
-  const mine = new Set([...grams(tokens)].filter(g => !common.has(g)));
+  const all = grams(tokens);
+  const mine = new Set([...all].filter(g => !common.has(g)));
   const myNumbers = numberKey(tokens);
   const myCount = tokens.filter(t => /^\d/.test(t)).length;
   let score = 0;
   let closestId = '';
+  let verbatim = 0;
+  let verbatimId = '';
   const reasons: string[] = [];
   for (const { row, grams: theirs, numbers, count } of indexed) {
+    if (all.size) {
+      let same = 0;
+      for (const g of all) if (theirs.has(g)) same += 1;
+      if (same / all.size > verbatim) { verbatim = same / all.size; verbatimId = row.id; }
+    }
     if (mine.size) {
       let shared = 0;
       for (const g of mine) if (theirs.has(g)) shared += 1;
@@ -74,6 +85,11 @@ export function originality(q: PredictedQuestion, rows: BankRow[]): OriginalityR
       if (!closestId) closestId = row.id;
     }
   }
-  if (score >= ORIGINALITY_THRESHOLD && mine.size >= MIN_GRAMS) reasons.unshift('near-copy');
+  // Length is judged on all of the question's 5-grams; a question that is almost entirely one real question's wording
+  // (common phrases included) is a copy however much of that wording is standard.
+  if (all.size >= MIN_GRAMS && (score >= ORIGINALITY_THRESHOLD || verbatim >= VERBATIM_THRESHOLD)) {
+    reasons.unshift('near-copy');
+    if (score < ORIGINALITY_THRESHOLD) { score = verbatim; closestId = verbatimId; }
+  }
   return { score: Math.round(score * 1000) / 1000, closestId, reasons };
 }

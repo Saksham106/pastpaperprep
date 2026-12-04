@@ -15,16 +15,16 @@ Check, and only flag real problems:
 5. **Question quality:** clear and unambiguous; the diagram agrees with the text; for a non-calculator paper, nothing needs a calculator; difficulty fits its position and marks.
 6. **Worked solution:** follows the scheme's method, step by step, and reaches the scheme's answer.
 
-Write `audit/qNN.json`:
+Write `audit/qNN.json`, copying `slotId` exactly from `audit/qNN.request.json` (it ties your audit to the slot as you read it):
 
 ```json
-{ "verdict": "pass", "notes": [] }
+{ "verdict": "pass", "notes": [], "slotId": "<from audit/qNN.request.json>" }
 ```
 
 or
 
 ```json
-{ "verdict": "fix", "notes": ["(b) guidance gives M1 M1 B1 but no mark for the final equation; real 0580 schemes award the last mark for the answer: change to M1 for gradient 12, M1 for substituting (3, 6), A1 for y = 12x − 30."] }
+{ "verdict": "fix", "slotId": "<from audit/qNN.request.json>", "notes": ["(b) guidance gives M1 M1 B1 but no mark for the final equation; real 0580 schemes award the last mark for the answer: change to M1 for gradient 12, M1 for substituting (3, 6), A1 for y = 12x − 30."] }
 ```
 
 `fix` notes must say exactly what to change. Do not edit `slots/` files yourself. Reply with one line per question: `qNN: pass` or `qNN: fix — <short reason>`.

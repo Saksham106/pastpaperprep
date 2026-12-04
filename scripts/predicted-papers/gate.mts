@@ -2,17 +2,14 @@
  * Gate a run: blind solve agrees with the scheme, audit passed, question original, marks fit the slot. Writes gate.json; exits 1 on any failure.
  * Usage: npx tsx scripts/predicted-papers/gate.mts <runDir> <bankKey>
  */
-import { spawnSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { bankSource } from '../../src/lib/predicted-papers/bank-source';
 import { runGate } from '../../src/lib/predicted-papers/gate';
+import { sympyEqual } from './sympy.mjs';
 
 const [runDir, bankKey] = process.argv.slice(2);
 if (!runDir || !bankKey) throw new Error('Usage: gate.mts <runDir> <bankKey>');
-const PYTHON = process.env.PP_PYTHON ?? '/tmp/venv-pp/bin/python';
-const script = path.join(import.meta.dirname, 'sympy_equal.py');
-const sympyEqual = (a: string, b: string) => spawnSync(PYTHON, ['-I', script, a, b], { encoding: 'utf8' }).stdout.trim() === 'true';
 
 const report = runGate(runDir, bankSource(bankKey).rows(), sympyEqual);
 writeFileSync(path.join(runDir, 'gate.json'), `${JSON.stringify(report, null, 2)}\n`);

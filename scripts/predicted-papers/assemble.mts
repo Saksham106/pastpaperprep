@@ -1,20 +1,23 @@
 /**
- * Build the final paper JSON from a gated run. Refuses unless the gate passed and validatePaper finds nothing.
+ * Build the final paper JSON from a run. Re-runs the gate on the files as they are now (so nothing edited after gating
+ * slips through) and refuses unless it passes and validatePaper finds nothing.
  * Copies diagrams next to the JSON (paper-2-set-a.json → paper-2-set-a/qNN.svg).
- * Usage: npx tsx scripts/predicted-papers/assemble.mts <runDir> <outFile> <writerModel> <solverModel> <auditModel>
+ * Usage: npx tsx scripts/predicted-papers/assemble.mts <runDir> <bankKey> <outFile> [writerModel solverModel auditModel]
  */
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import type { GateReport } from '../../src/lib/predicted-papers/gate';
+import { bankSource } from '../../src/lib/predicted-papers/bank-source';
+import { runGate } from '../../src/lib/predicted-papers/gate';
+import { sympyEqual } from './sympy.mjs';
 import type { PaperMeta, PredictedPaper, PredictedQuestion, QuestionGate } from '../../src/lib/predicted-papers/types';
 import { validatePaper } from '../../src/lib/predicted-papers/validate';
 
-const [runDir, outFile, writer = 'opus', solver = 'fable', audit = 'sonnet'] = process.argv.slice(2);
-if (!runDir || !outFile) throw new Error('Usage: assemble.mts <runDir> <outFile> [writer solver audit]');
+const [runDir, bankKey, outFile, writer = 'opus', solver = 'fable', audit = 'sonnet'] = process.argv.slice(2);
+if (!runDir || !bankKey || !outFile) throw new Error('Usage: assemble.mts <runDir> <bankKey> <outFile> [writer solver audit]');
 const read = <T,>(file: string) => JSON.parse(readFileSync(path.join(runDir, file), 'utf8')) as T;
 const { seed, meta, slots } = read<{ seed: string; meta: PaperMeta; slots: { position: number }[] }>('blueprint.json');
-const gate = read<GateReport>('gate.json');
-if (!gate.pass) throw new Error('Gate has not passed; run gate.mts first');
+const gate = runGate(runDir, bankSource(bankKey).rows(), sympyEqual);
+if (!gate.pass) throw new Error(`Gate fails on the current files: ${gate.questions.filter(q => !q.passed).map(q => q.number).join(', ')}; run gate.mts for details`);
 
 const questions = slots.map(({ position }) => {
   const { diagramSpec: _spec, ...q } = read<PredictedQuestion & { diagramSpec?: unknown }>(`slots/q${String(position).padStart(2, '0')}.json`);
