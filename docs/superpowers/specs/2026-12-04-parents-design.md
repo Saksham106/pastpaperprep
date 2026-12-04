@@ -42,7 +42,11 @@ Mockups: `docs/superpowers/mockups/parents/` (1 student side, 2 parent side, 3 w
 
 **Sending.** A weekly Vercel schedule (Mon 07:13 UTC). A per-(update, week) claim row stops double sends; Resend idempotency key per claim; capped batch per run; dry-run mode. Through the existing `sendTransactionalEmail`, with headers added. Turning it on for real users needs the owner's go-ahead (an env flag, off by default).
 
-**Data contract** (with practice-results): practised counts and streak exist today (`attempts`, `summarizePractice`). Self-grades, Pepper scores and weak topics come from practice-results' new fields. The email shows only what exists, so it can ship before those fields do.
+**Data contract** (agreed with practice-results; names planned, pending its own approval):
+- Practised counts: `public.attempts` (first reveal). Streak: `summarizePractice(rows, { now, timeZone }).streak`, shown only when `practice_preferences.streaks_enabled` isn't false.
+- Grades and Pepper marks: `public.practice_results` (append-only; source self|pepper; grade got|partly|missed; marks_earned/marks_available; topic).
+- Summary: `summarizePracticeWeek(results, attempts, { weekStart, timeZone })` from `src/lib/practice-results.ts` gives per bank: practised, graded, got/partly/missed, Pepper earned/available, weakTopics (top 3, min 2 graded, under 70%). Loader: `loadPracticeResults` in `src/lib/practice-results-server.ts`.
+- The email shows only what exists, so it can ship before those fields do. If practice-results isn't merged when the pay link is ready, the email follows in a second step.
 
 ## Privacy and terms
 
