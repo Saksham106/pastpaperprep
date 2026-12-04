@@ -67,6 +67,22 @@ describe("CheckoutResumeNotice", () => {
     expect(navigate).not.toHaveBeenCalled();
   });
 
+  it("'Not now' while checkout is opening cancels the redirect", async () => {
+    let answer!: (response: Response) => void;
+    fetchMock.mockImplementation(async (url: string) => url === "/api/billing/checkout"
+      ? new Promise<Response>((resolve) => { answer = resolve; })
+      : new Response(JSON.stringify({ resume: offer }), { status: 200 }));
+    const navigate = vi.fn();
+    render(<CheckoutResumeNotice placement="bank" navigate={navigate} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Continue to checkout" }));
+    await waitFor(() => expect(fetchMock.mock.calls.some(([url]) => url === "/api/billing/checkout")).toBe(true));
+    fireEvent.click(screen.getByRole("button", { name: "Not now" }));
+    answer(new Response(JSON.stringify({ url: "https://checkout.stripe.com/c/pay/cs_live_new" }), { status: 200 }));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(navigate).not.toHaveBeenCalled();
+    expect(screen.queryByText("Finish setting up your plan?")).toBeNull();
+  });
+
   it("stays quiet for a week after the student used it, even for a newer abandoned checkout", async () => {
     respond(offer);
     const navigate = vi.fn();

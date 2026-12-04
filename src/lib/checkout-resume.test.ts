@@ -3,7 +3,9 @@ import { checkoutPlanSummary, findResumableCheckout, RESUME_MIN_AGE_SECONDS, RES
 
 const USER = "11111111-1111-4111-8111-111111111111";
 const NOW = 1_800_000_000;
-const KNOWN = new Set(["igcse", "ib-hl", "ib-physics-hl", "ib-chemistry-hl"]);
+const KNOWN = new Set(["igcse", "ib-hl", "ib-physics-hl", "ib-chemistry-hl", "ib-sl", "ib-ai-hl", "ib-biology-hl"]);
+const SIX = ["ib-ai-hl", "ib-chemistry-hl", "ib-hl", "ib-physics-hl", "ib-sl", "igcse"];
+const cancelUrl = (banks: string[], interval = "annual") => `https://pastpaperprep.com/pricing?interval=${interval}&product=bundle_custom&banks=${banks.join("%2C")}&checkout=cancelled`;
 const BANKS = [{ slug: "igcse", shortName: "Mathematics 0580" }, { slug: "ib-physics-hl", shortName: "Physics HL" }] as const;
 
 const session = (overrides: Record<string, unknown> = {}, metadata: Record<string, string> = {}) => ({
@@ -32,6 +34,18 @@ describe("findResumableCheckout", () => {
 
   it("offers nothing once a newer checkout completed", () => {
     expect(find([session(), session({ id: "cs_live_newer000001", status: "complete", created: NOW - 600 })])).toBeNull();
+  });
+
+  it("keeps the exact picks of a six-bank builder plan that billed as All Access", () => {
+    const promoted = session({ cancel_url: cancelUrl(SIX) }, { product_id: "bundle_all", billing_interval: "annual" });
+    expect(find([promoted])).toMatchObject({ productId: "bundle_custom", interval: "annual", selectedBankIds: SIX });
+  });
+
+  it("treats a plain All Access checkout, or a return link it can't trust, as All Access", () => {
+    const allAccess = { product_id: "bundle_all", billing_interval: "annual" };
+    expect(find([session({ cancel_url: "https://pastpaperprep.com/pricing?interval=annual&product=bundle_all&checkout=cancelled" }, allAccess)])).toMatchObject({ productId: "bundle_all" });
+    expect(find([session({ cancel_url: cancelUrl([...SIX.slice(0, 5), "unknown-bank"]) }, allAccess)])?.selectedBankIds).toBeUndefined();
+    expect(find([session({ cancel_url: cancelUrl(SIX, "monthly") }, allAccess)])?.productId).toBe("bundle_all");
   });
 
   it("uses the newest abandoned checkout when there are several", () => {

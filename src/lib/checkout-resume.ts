@@ -24,6 +24,7 @@ type SessionLike = {
   status?: unknown;
   mode?: unknown;
   created?: unknown;
+  cancel_url?: unknown;
   metadata?: Record<string, string> | null;
 };
 
@@ -43,13 +44,36 @@ function parseBankIds(value: string | undefined, known: ReadonlySet<string>): Ba
   }
 }
 
-/** The plan a subscription Checkout Session was for, or null when it isn't one we'd send a student back to. */
+/** Six or more builder picks bill as All Access, so only the return link keeps them. */
+const MIN_PROMOTED_BANKS = 6;
+
+function promotedBuilderBanks(cancelUrl: unknown, interval: BillingInterval, known: ReadonlySet<string>): BankSlug[] | null {
+  if (typeof cancelUrl !== "string") return null;
+  try {
+    const params = new URL(cancelUrl).searchParams;
+    if (params.get("product") !== "bundle_custom" || params.get("interval") !== interval) return null;
+    const ids = (params.get("banks") ?? "").split(",");
+    if (ids.length < MIN_PROMOTED_BANKS || new Set(ids).size !== ids.length || !ids.every((id) => known.has(id))) return null;
+    return [...ids].sort() as BankSlug[];
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The plan a subscription Checkout Session was for, or null when it isn't one we'd send a student back to.
+ * Resuming sends the same request as the first time, so checkout can reuse a still-open session and
+ * Back from Stripe lands on the same picks.
+ */
 export function selectionFromSession(session: SessionLike, knownBankIds: ReadonlySet<string>): CheckoutSelection | null {
   const metadata = session.metadata ?? {};
   const interval = metadata.billing_interval;
   const productId = metadata.product_id;
   if (!isInterval(interval) || typeof productId !== "string") return null;
-  if (productId === "bundle_all") return { interval, productId };
+  if (productId === "bundle_all") {
+    const selectedBankIds = promotedBuilderBanks(session.cancel_url, interval, knownBankIds);
+    return selectedBankIds ? { interval, productId: "bundle_custom", selectedBankIds } : { interval, productId };
+  }
   if (bankProducts.has(productId)) return { interval, productId: productId as ProductId };
   if (productId === "bundle_custom") {
     const selectedBankIds = parseBankIds(metadata.selected_bank_ids, knownBankIds);
