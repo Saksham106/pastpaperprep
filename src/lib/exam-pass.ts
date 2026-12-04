@@ -137,3 +137,9 @@ export function examPassMetadata(pass: ResolvedExamPass, userId: string, intentI
     billing_intent_id: intentId,
   };
 }
+
+/** One line for FAQ, llms.txt and Pepper: "$29 for one bank, +$20 per extra bank, $129 for All Access". */
+export function examPassPriceSummary(): string {
+  const usd = (cents: number) => `$${cents / 100}`;
+  return `${usd(EXAM_PASS_PRICES.firstBankCents)} for one bank, +${usd(EXAM_PASS_PRICES.extraBankCents)} per extra bank, ${usd(EXAM_PASS_PRICES.allAccessCents)} for All Access`;
+}

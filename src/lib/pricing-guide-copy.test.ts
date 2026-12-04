@@ -1,23 +1,29 @@
 import { describe, expect, it } from "vitest";
 import { getArticle } from "@/lib/articles";
-import { LIFETIME_OFFER } from "@/lib/lifetime-offer";
-import { formatPrice, PRICING_MODEL, priceForBankCount } from "@/lib/pricing-model";
+import { examPassPriceCents } from "@/lib/exam-pass";
+import { formatPrice, priceForBankCount } from "@/lib/pricing-model";
 
-describe("pricing guide Lifetime comparison", () => {
-  const text = getArticle("pastpaperprep-pricing-which-plan")!.sections.flatMap(({ paragraphs }) => paragraphs).join(" ");
-  const twoYears = (banks: number) => 2 * priceForBankCount("annual", banks);
+describe("pricing guide exam pass comparison", () => {
+  const article = getArticle("pastpaperprep-pricing-which-plan")!;
+  const text = [article.answer, ...article.sections.flatMap(({ paragraphs }) => paragraphs), ...article.faqs.map(({ answer }) => answer)].join(" ");
+  const counts = [1, 2, 3, 4, 5, 6] as const;
+  const pass = (banks: number) => examPassPriceCents(banks >= 6 ? "all" : banks);
 
-  it("quotes two annual terms for every bundle size from the price model", () => {
-    const quoted = [1, 2, 3, 4, 5].map((banks) => formatPrice(twoYears(banks)));
-    for (const price of [...quoted, formatPrice(twoYears(PRICING_MODEL.allAccess.minBanks))]) expect(text).toContain(price);
+  it("quotes every pass price from the price model", () => {
+    for (const banks of counts) expect(text).toContain(formatPrice(pass(banks)));
   });
 
-  it("says Lifetime wins only where the arithmetic says it does", () => {
-    const lifetime = LIFETIME_OFFER.amountCents;
-    expect(twoYears(3)).toBeLessThan(lifetime);
-    expect(twoYears(4)).toBeGreaterThan(lifetime);
-    expect(3 * priceForBankCount("annual", 3)).toBeGreaterThan(lifetime);
-    expect(12 * priceForBankCount("monthly", PRICING_MODEL.allAccess.minBanks)).toBeGreaterThan(lifetime);
-    expect(text).toContain("Lifetime saves money only once the yearly plan you need would total more than $299");
+  it("only claims what the arithmetic supports", () => {
+    // "Costs less than a year of annual billing at every bank count."
+    for (const banks of counts) expect(pass(banks)).toBeLessThan(priceForBankCount("annual", banks));
+    // "Cheaper than monthly billing once you would pay for about five months."
+    for (const banks of counts) {
+      const monthly = priceForBankCount("monthly", banks);
+      expect(4 * monthly).toBeLessThan(pass(banks));
+      expect(6 * monthly).toBeGreaterThan(pass(banks));
+    }
+    // The December example: seven months of one bank monthly, a year of one bank annual.
+    expect(text).toContain(`${formatPrice(7 * priceForBankCount("monthly", 1))} monthly or ${formatPrice(priceForBankCount("annual", 1))} for a year`);
+    expect(text).not.toContain("$299");
   });
 });

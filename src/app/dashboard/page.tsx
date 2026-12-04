@@ -47,16 +47,16 @@ export default async function DashboardPage() {
 
   const banks = getAvailableBanks();
   const now = new Date();
-  // All Access, Lifetime and complimentary all-bank grants already include every new bank.
+  // All Access, Lifetime, an All Access exam pass and complimentary all-bank grants already include every new bank.
   const allAccess = banks.length > 0 && accessibleBanks.length === banks.length;
   const grants = (row: AccessEntitlement) => banks.some(({ slug }) => hasBankAccess(slug, [row], now));
-  // Only a current Stripe subscription can be monthly; Lifetime has nothing to switch.
-  const lifetime = entitlements.some((row) => row.productId === "lifetime_all_access" && grants(row));
+  // Only a current Stripe subscription can be monthly; Lifetime and exam passes have nothing to switch.
+  const oneTime = entitlements.some((row) => (row.productId === "lifetime_all_access" || row.productId === "exam_pass_banks" || row.productId === "exam_pass_all") && grants(row));
   const announcements = typeof userId === "string" ? {
     userId,
     candidates: announcementCandidates({ banks, accessible: accessibleBanks, allAccess, now, pepper: helperConfigured() }),
     boards: allAccess ? [] : [...new Set(accessibleBanks.map(qualificationIdOfSlug))],
-    annualCheck: !lifetime && entitlements.some((row) => row.source === "stripe" && grants(row)),
+    annualCheck: !oneTime && entitlements.some((row) => row.source === "stripe" && grants(row)),
   } : undefined;
   return <DashboardContent authenticated={typeof userId === "string"} accessibleBanks={accessibleBanks} availableBanks={banks} newBanks={newBankSlugs({ banks, now })} announcements={announcements} practice={typeof userId === "string" && hasPractice ? dashboardPractice(userId, accessibleBanks) : undefined} />;
 }

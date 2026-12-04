@@ -83,12 +83,12 @@ export const TUTORS_PRICING_IGCSE_MATHS: readonly Article[] = [
     draft: false,
     slug: "pastpaperprep-pricing-which-plan",
     title: "PastPaperPrep Pricing: Which Plan Is Right for You?",
-    description: "Compare PastPaperPrep one-bank, Build Your Plan, All Access and Lifetime pricing by the number of subjects you actually need.",
+    description: "Compare PastPaperPrep one-bank, Build Your Plan, All Access and exam pass pricing by the number of subjects you actually need.",
     eyebrow: "Pricing guide",
-    answer: "Choose the cheapest PastPaperPrep plan that covers the banks you will use. One bank costs $6 per month or $48 per year, Build Your Plan covers two to five banks at $10 per month for two plus $4 per extra bank, and All Access covers six or more banks at $25 per month or $216 per year. Lifetime All Access is a single $299 payment. Full past papers and each bank's free years cost nothing, and old subscriptions remain grandfathered.",
+    answer: "Choose the cheapest PastPaperPrep plan that covers the banks you will use. One bank costs $6 per month or $48 per year, Build Your Plan covers two to five banks at $10 per month for two plus $4 per extra bank, and All Access covers six or more banks at $25 per month or $216 per year. An exam pass is paid once and lasts until your exam session ends: $29 for one bank, $20 per extra bank, or $129 for every bank. Full past papers and each bank's free years cost nothing, and old subscriptions remain grandfathered.",
     answerLink: { href: "/pricing", label: "Build Your Plan" },
     publishedAt: "2026-09-15",
-    updatedAt: "2026-10-21",
+    updatedAt: "2026-12-04",
     readingMinutes: 6,
     sections: [
       {
@@ -120,10 +120,10 @@ export const TUTORS_PRICING_IGCSE_MATHS: readonly Article[] = [
         ],
       },
       {
-        heading: "Lifetime: every bank for one payment",
+        heading: "Exam pass: pay once for one exam session",
         paragraphs: [
-          "Lifetime All Access costs $299 once. It opens every current and future question bank and never renews. It was added on 7 October 2026.",
-          "Compare it with the smallest plan that covers you, for as long as you will actually pay. Over two annual terms, the usual length of the IB Diploma, one bank costs $96, two cost $168, three $240, four $312, five $384, and All Access $432. Lifetime saves money only once the yearly plan you need would total more than $299, for example four banks over two years or three banks over three years. Paying monthly, All Access passes $299 after 12 months.",
+          "An exam pass is a single payment that keeps your banks open until shortly after the exam session you pick, then stops. It never renews. One bank is $29, each extra bank adds $20 ($49 for two, $69 for three, $89 for four, $109 for five), and All Access is $129. A May/June 2027 pass runs until 30 June 2027, which covers IB May, Cambridge May/June and CBSE 2027 exams.",
+          "Compare it with how long you would otherwise pay. Bought in December for May/June exams, that is about seven months: one bank would cost $42 monthly or $48 for a year, against $29 for the pass. As a rule, the pass is cheaper than monthly billing once you would pay for about five months, and it costs less than a year of annual billing at every bank count. If you will keep studying after the exams, a subscription may suit you better.",
         ],
       },
       {
@@ -152,7 +152,7 @@ export const TUTORS_PRICING_IGCSE_MATHS: readonly Article[] = [
       { question: "What is the cheapest PastPaperPrep option for one bank?", answer: "The one-bank plan is $6 per month or $48 per year, with the annual price shown as $4 per month." },
       { question: "How much does Build Your Plan cost?", answer: "It is $10 per month for two banks, plus $4 per month for each extra bank. Annual pricing is $84 for two banks, plus $36 per extra bank." },
       { question: "When is All Access worth it?", answer: "All Access is for six or more banks and costs $25 per month or $216 per year, shown as $18 per month. Choose it only when you need that breadth." },
-      { question: "How much is Lifetime All Access?", answer: "Lifetime All Access is $299 once, with no renewal. It covers every current and future question bank." },
+      { question: "How much is an exam pass?", answer: "One bank is $29, each extra bank adds $20, and All Access is $129. You pay once, access lasts until your exam session ends, and nothing renews." },
       { question: "How do I choose which banks a plan covers?", answer: "There is no cart. On the pricing page you choose a plan, tick the exact banks it covers, and pay at checkout." },
       { question: "What happens to an older subscription?", answer: "Old subscriptions are grandfathered. Current pricing does not erase the terms of an existing older subscription." },
     ],

@@ -25,6 +25,13 @@ export function planLine(entitlements: readonly AccessEntitlement[], now = new D
   const lifetime = entitlements.some((row) => row.productId === "lifetime_all_access" && (row.status === "active" || row.status === "trialing"));
   const open = banks.filter((bank) => hasBankAccess(bank.slug as never, entitlements, now));
   if (lifetime && open.length) return "Plan: Lifetime All Access (every bank, no renewals).";
+  const passEnd = entitlements
+    .filter((row) => (row.productId === "exam_pass_banks" || row.productId === "exam_pass_all") && row.expiresAt && banks.some((bank) => hasBankAccess(bank.slug as never, [row], now)))
+    .map((row) => row.expiresAt as string).sort().at(-1);
+  if (passEnd && open.length) {
+    const scope = open.length === banks.length ? "every bank" : `${open.length} ${open.length === 1 ? "bank" : "banks"}: ${open.slice(0, 8).map((bank) => bank.title).join(", ")}${open.length > 8 ? ", and more" : ""}`;
+    return `Plan: exam pass (${scope}), paid once, no renewals; access ends ${day(passEnd)}.`;
+  }
   if (!open.length) return "Plan: free account (free questions in every bank; no paid banks).";
   if (open.length === banks.length) return "Plan: All Access (every bank).";
   const names = open.slice(0, 8).map((bank) => bank.title).join(", ");

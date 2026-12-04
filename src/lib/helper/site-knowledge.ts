@@ -2,7 +2,7 @@ import "server-only";
 import { FAQS } from "@/components/FaqContent";
 import { HELPER_CREDIT_COST, HELPER_FREE_WEEKLY_MESSAGES, HELPER_GUEST_WEEKLY_MESSAGES, HELPER_PACKS, HELPER_TIER_LABELS, HELPER_WEEKLY_CREDITS, HELPER_TIERS } from "@/lib/helper/credits";
 import { HELPER_NAME } from "@/lib/helper/config";
-import { LIFETIME_OFFER } from "@/lib/lifetime-offer";
+import { examPassPriceSummary } from "@/lib/exam-pass";
 import { formatPrice, PRICING_MODEL, priceForBankCount } from "@/lib/pricing-model";
 import { RETENTION_DISCOUNT_PERCENT } from "@/lib/retention-offer";
 import { PAUSE_MONTH_OPTIONS } from "@/lib/subscription-pause";
@@ -18,7 +18,7 @@ const packs = HELPER_PACKS.map((pack) => `${pack.credits.toLocaleString("en-US")
 const builderFrom = formatPrice(priceForBankCount("monthly", PRICING_MODEL.builder.minBanks));
 
 const FACTS = [
-  `Plans (US dollars): one bank ${formatPrice(PRICING_MODEL.oneBank.monthlyCents)} a month or ${formatPrice(PRICING_MODEL.oneBank.annualCents)} a year; ${PRICING_MODEL.builder.minBanks} to ${PRICING_MODEL.builder.maxBanks} banks from ${builderFrom} a month; every bank (All Access) ${formatPrice(PRICING_MODEL.allAccess.monthlyCents)} a month or ${formatPrice(PRICING_MODEL.allAccess.annualCents)} a year; Lifetime All Access ${formatPrice(LIFETIME_OFFER.amountCents)} once. Exact prices for a chosen set of banks are on /pricing. Sales or coupons may change what someone pays: don't quote a discount unless the page shows it.`,
+  `Plans (US dollars): one bank ${formatPrice(PRICING_MODEL.oneBank.monthlyCents)} a month or ${formatPrice(PRICING_MODEL.oneBank.annualCents)} a year; ${PRICING_MODEL.builder.minBanks} to ${PRICING_MODEL.builder.maxBanks} banks from ${builderFrom} a month; every bank (All Access) ${formatPrice(PRICING_MODEL.allAccess.monthlyCents)} a month or ${formatPrice(PRICING_MODEL.allAccess.annualCents)} a year; or an exam pass, paid once with no renewal, that lasts until the exam session the student picks ends (${examPassPriceSummary()}; May/June 2027 passes run to 30 June 2027). Lifetime is no longer sold; anyone who bought it keeps it. Exact prices for a chosen set of banks are on /pricing. Sales or coupons may change what someone pays: don't quote a discount unless the page shows it.`,
   "Free without an account: every full past paper with its mark scheme (/past-papers), revision notes, and a set of free questions in each topic bank. A free account opens all the free exam years in each bank and saves progress. A plan opens every year of its banks, newer questions, practice sets and PDF worksheets.",
   "Accounts: sign in or create one at /login with an email code, Google, or a password. If an email code doesn't arrive, check spam and wait a minute before asking for another. If someone keeps being signed out, a wrong clock on their device is a common cause: set it to update automatically.",
   `${HELPER_NAME} credits: each account gets credits every week, reset Monday 00:00 UTC. A message costs ${HELPER_CREDIT_COST.message} credits and a message with a photo ${HELPER_CREDIT_COST.photo}; pages opened by a simple exact request cost nothing. Weekly credits by plan: ${credits}. Credit packs, ${packs}, are one-off purchases from the account page, last 12 months and are used after the week's credits. Signed-out visitors get ${HELPER_GUEST_WEEKLY_MESSAGES} messages a week; a free account gets ${HELPER_FREE_WEEKLY_MESSAGES}.`,

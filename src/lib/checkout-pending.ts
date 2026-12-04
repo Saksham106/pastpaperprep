@@ -13,7 +13,8 @@ export const CHECKOUT_PENDING_MAX_AGE_SECONDS = 30 * 60;
 /** How long the account page keeps refreshing itself before saying setup is slow. */
 export const CHECKOUT_PENDING_POLL_MS = 2 * 60 * 1000;
 
-export type CheckoutPendingStatus = "success" | "lifetime-pending";
+/** `lifetime-pending` stays readable for one release: Lifetime is no longer sold but a return may still be in flight. */
+export type CheckoutPendingStatus = "success" | "pass-pending" | "lifetime-pending";
 export type CheckoutPending = { status: CheckoutPendingStatus; startedAt: number; sessionId?: string };
 /** The product (and, for a custom bundle, the banks) one verified Checkout Session bought. */
 export type ExpectedPurchase = { productId: string; bankIds?: readonly string[] };
@@ -21,7 +22,7 @@ export type ExpectedPurchase = { productId: string; bankIds?: readonly string[] 
 const SESSION_ID = /^cs_(?:test|live)_[A-Za-z0-9]{1,200}$/;
 
 export function isCheckoutPendingStatus(value: unknown): value is CheckoutPendingStatus {
-  return value === "success" || value === "lifetime-pending";
+  return value === "success" || value === "pass-pending" || value === "lifetime-pending";
 }
 
 export function isCheckoutSessionId(value: unknown): value is string {
@@ -33,7 +34,7 @@ export function serializeCheckoutPending(pending: CheckoutPending): string {
 }
 
 export function parseCheckoutPending(value: string | undefined, now = Date.now()): CheckoutPending | null {
-  const match = value ? /^(success|lifetime-pending)\.(\d{13})(?:\.(cs_(?:test|live)_[A-Za-z0-9]{1,200}))?$/.exec(value) : null;
+  const match = value ? /^(success|pass-pending|lifetime-pending)\.(\d{13})(?:\.(cs_(?:test|live)_[A-Za-z0-9]{1,200}))?$/.exec(value) : null;
   if (!match) return null;
   const startedAt = Number(match[2]);
   const age = now - startedAt;

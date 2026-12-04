@@ -86,7 +86,7 @@ export function selectionFromSession(session: SessionLike, knownBankIds: Readonl
 /**
  * The student's latest subscription checkout, when they left it without paying 15 minutes to 7 days
  * ago. Only the newest session counts: if they paid or started again since, there is nothing to resume.
- * Lifetime and Pepper credit-pack sessions are ignored (they carry `purchase_type`).
+ * Lifetime, exam pass and Pepper credit-pack sessions are ignored (they carry `purchase_type`).
  */
 export function findResumableCheckout(
   sessions: readonly SessionLike[],
