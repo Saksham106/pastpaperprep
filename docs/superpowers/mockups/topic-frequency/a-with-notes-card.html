@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option A next to the existing "Revise this topic" card</title>
+<style>
+/* Mockup-only styles approximating the live bank workspace (globals.css tokens). Not product code. */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Young+Serif&display=swap");
+:root { --ink:#191917; --ink-soft:#34332f; --muted:#66645f; --paper:#f1f2ef; --surface:#fafaf7; --raised:#fdfdfa; --line:#d8d8d1; --line-strong:#bcbcb3; --cobalt:#2f5bea; --cobalt-soft:#e3eaff; --cobalt-faint:#edf1ff; --burgundy:#7f293a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.45 Geist, system-ui, sans-serif; }
+.frame { max-width: 1240px; margin: 0 auto; padding: 22px 28px 60px; }
+.note { background: #fff8e1; border: 1px solid #ecd9a0; border-radius: 10px; padding: 12px 16px; margin-bottom: 22px; font-size: 13.5px; }
+.note h1 { font: 400 20px "Young Serif", serif; margin: 0 0 4px; }
+.note p { margin: 4px 0; }
+.note b { font-weight: 600; }
+.mono { font-family: "IBM Plex Mono", monospace; }
+.eyebrow { font: 500 11px "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--cobalt); }
+.title { font: 700 30px/1.1 Geist, sans-serif; letter-spacing: -.02em; margin: 4px 0 6px; }
+.facts { color: var(--muted); font-size: 13px; display: flex; gap: 14px; }
+.toolbar { display: flex; gap: 10px; align-items: stretch; margin: 18px 0 10px; }
+.search { flex: 1; border: 1px solid var(--line); background: var(--raised); border-radius: 8px; padding: 10px 12px; color: var(--muted); }
+.route { display: flex; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); padding: 3px; gap: 3px; }
+.route span { padding: 4px 12px; border-radius: 6px; font-size: 12.5px; line-height: 1.2; }
+.route span small { display: block; color: var(--muted); font-size: 10.5px; }
+.route .on { background: var(--cobalt-soft); border: 1px solid #b9c8ff; color: var(--cobalt); }
+.btn { border: 1px solid var(--line); background: var(--raised); border-radius: 8px; padding: 9px 14px; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+.btn.primary { background: var(--cobalt); color: #fff; border-color: var(--cobalt); font-weight: 600; }
+.btn.on { border-color: var(--cobalt); color: var(--cobalt); background: var(--cobalt-faint); }
+.work { display: grid; grid-template-columns: 250px 1fr; gap: 22px; align-items: start; }
+.filters { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.filters h3 { font-size: 15px; margin: 0 0 10px; }
+.fgroup { margin-top: 14px; }
+.fgroup > .label { font: 500 10.5px "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+.check { display: flex; align-items: center; gap: 8px; padding: 3.5px 0; font-size: 13px; }
+.check i { width: 13px; height: 13px; border: 1px solid var(--line-strong); border-radius: 3px; background: #fff; flex: none; }
+.check.on i { background: var(--cobalt); border-color: var(--cobalt); }
+.check.on { font-weight: 500; }
+.results-head { display: flex; justify-content: space-between; align-items: baseline; }
+.results-head strong { font-size: 15px; }
+.chips { display: flex; gap: 6px; margin: 8px 0 12px; }
+.chip { border: 1px solid var(--line); background: var(--raised); border-radius: 999px; padding: 2px 9px; font-size: 12px; }
+.link { color: var(--cobalt); font-weight: 500; text-decoration: none; }
+.card { background: var(--raised); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
+.card .meta { font: 12px "IBM Plex Mono", monospace; color: var(--muted); }
+.card .tags { font-size: 12.5px; margin: 4px 0 10px; }
+.card .ghost { height: 80px; border-radius: 6px; background: repeating-linear-gradient(0deg, #f4f4ef 0 14px, #fafaf6 14px 28px); }
+.label-row { display: flex; gap: 8px; align-items: center; }
+.mock-tag { font: 500 10px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--burgundy); border: 1px dashed var(--burgundy); border-radius: 4px; padding: 1px 5px; }
+.state { margin-top: 34px; }
+.state > h2 { font: 400 17px "Young Serif", serif; margin: 0 0 10px; }
+.muted { color: var(--muted); }
+
+.ncard { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: start; margin: 0 0 14px; padding: 14px 18px; background: #e8eefc; border: 1px solid #c9d6f6; border-radius: 14px; }
+.nicon { width: 38px; height: 38px; display: grid; place-items: center; background: #d5e0fb; color: var(--cobalt); border-radius: 10px; font-size: 18px; }
+.nkick { margin: 0 0 6px; color: var(--cobalt); font: 700 10.5px "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; }
+.nrow { font-size: 14px; padding: 1px 0; }
+.nrow .it { font: 12px "IBM Plex Mono", monospace; color: var(--muted); margin-right: 8px; }
+.nrow .mt { color: var(--muted); font-size: 12.5px; margin-left: 8px; }
+.nmore { color: var(--cobalt); font-size: 13px; font-weight: 500; margin-top: 4px; display: inline-block; }
+.nx { color: var(--muted); }
+.nfreq { margin: 0 0 8px; font-size: 13.5px; color: var(--ink-soft); }
+.nfreq b { color: var(--ink); font-weight: 600; }
+.results-head { gap: 16px; align-items: flex-start; } .results-head .link { white-space: nowrap; }
+.sub { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); font-weight: 400; }
+.sub b { color: var(--ink-soft); font-weight: 600; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.cols > section > h2 { font: 400 18px "Young Serif", serif; margin: 0 0 4px; }
+.cols > section > p.d { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+.results { background: transparent; }
+.phone { width: 390px; border: 1px solid var(--line); border-radius: 18px; padding: 14px; background: var(--paper); }
+</style></head>
+<body><div class="frame">
+<div class="note"><h1>Option A beside the existing "Revise this topic" card</h1>
+<p>Picking a topic already shows the tinted <b>Revise this topic</b> card (lessons from the notes). A second tinted banner on top of it would be too much, so there are two ways to place the frequency line without adding a banner:</p>
+<p><b>A1 · inside the card.</b> One card does two jobs: how much the topic matters, then the lessons to revise it. But it only exists for banks with notes, and closing it would hide the frequency too.</p>
+<p><b>A2 · plain text under the result count</b> <span class="mock-tag">Recommended</span>. There's no box: it reads as part of the count ("47 questions, and this is how often it comes up"). The notes card stays as it is. It works the same on banks without notes and after the card is closed.</p>
+<p class="muted">Real numbers: 0580 Trigonometry, Extended route, last 12 papers of each number (Nov 2024 – Jun 2026).</p></div>
+
+<div class="cols">
+<section><h2>A1 · inside the notes card</h2><p class="d">Adds one line to the card. No new element.</p>
+  <div class="results-head"><strong>47 free questions</strong><a class="link" href="#">Clear filters</a></div>
+  <div class="chips"><span class="chip">Free only ×</span><span class="chip">Trigonometry ×</span></div>
+  <div class="ncard"><span class="nicon">▤</span><div>
+    <p class="nkick">Revise this topic</p>
+    <p class="nfreq">Comes up in <b>11 of the last 12</b> Paper 2s (usually 4–9 marks) and <b>all 12</b> Paper 4s (10–20 marks).</p>
+    <div class="nrow"><span class="it">6.1</span><b>Pythagoras' theorem</b><span class="mt">17 min · worked examples and checks</span></div>
+    <div class="nrow"><span class="it">6.2</span><b>Right-angled triangles</b><span class="mt">24 min · worked examples and checks</span></div>
+    <div class="nrow"><span class="it">6.3</span><b>Exact trigonometric values</b><span class="mt">17 min · worked examples and checks</span></div>
+    <span class="nmore">All topic notes →</span></div><span class="nx">✕</span></div>
+  <div class="card"><div class="meta">2018 October/November · Paper 2 · Question 6 · 2 marks</div><div class="tags"><b>Trigonometry</b> · Scale drawings</div><div class="ghost"></div></div>
+</section>
+
+<section><h2>A2 · under the result count</h2><p class="d">Muted text with no box. The card is unchanged.</p>
+  <div class="results-head"><strong>47 free questions<span class="sub">Comes up in <b>11 of the last 12</b> Paper 2s (usually 4–9 marks) and <b>all 12</b> Paper 4s (10–20 marks).</span></strong><a class="link" href="#">Clear filters</a></div>
+  <div class="chips"><span class="chip">Free only ×</span><span class="chip">Trigonometry ×</span></div>
+  <div class="ncard"><span class="nicon">▤</span><div>
+    <p class="nkick">Revise this topic</p>
+    <div class="nrow"><span class="it">6.1</span><b>Pythagoras' theorem</b><span class="mt">17 min · worked examples and checks</span></div>
+    <div class="nrow"><span class="it">6.2</span><b>Right-angled triangles</b><span class="mt">24 min · worked examples and checks</span></div>
+    <div class="nrow"><span class="it">6.3</span><b>Exact trigonometric values</b><span class="mt">17 min · worked examples and checks</span></div>
+    <span class="nmore">All topic notes →</span></div><span class="nx">✕</span></div>
+  <div class="card"><div class="meta">2018 October/November · Paper 2 · Question 6 · 2 marks</div><div class="tags"><b>Trigonometry</b> · Scale drawings</div><div class="ghost"></div></div>
+</section>
+</div>
+
+<section class="state"><h2>A2 with Paper 4 ticked, on a phone</h2>
+  <div class="phone">
+    <div class="results-head"><strong>21 free questions<span class="sub">Comes up in <b>all 12</b> of the last 12 Paper 4s, usually 10–20 marks.</span></strong><a class="link" href="#">Clear</a></div>
+    <div class="chips"><span class="chip">Paper 4 ×</span><span class="chip">Trigonometry ×</span></div>
+    <div class="ncard" style="padding:12px 14px"><span class="nicon">▤</span><div><p class="nkick">Revise this topic</p><div class="nrow"><b>Pythagoras' theorem</b></div><div class="nrow"><b>Right-angled triangles</b></div><span class="nmore">All topic notes →</span></div><span class="nx">✕</span></div>
+  </div>
+</section>
+
+</div></body></html>
