@@ -1,0 +1,32 @@
+/* Parent-facing pages (pay link, confirm, unsubscribe) and the student's parent tools. */
+.page { min-height: 70vh; display: grid; place-items: start center; padding: 48px 16px 80px; background: var(--paper-warm); }
+.box { width: 100%; max-width: 440px; background: var(--surface-raised); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
+.box h1 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: 1.7rem; line-height: 1.2; color: var(--ink); }
+.lede { margin: 8px 0 0; color: var(--muted); font-size: .95rem; }
+.sum { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 20px 0; padding: 14px 0; border-block: 1px solid var(--line); }
+.sum strong { font-size: 1.35rem; }
+.fine { margin: 14px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+.done { text-align: center; }
+.tick { width: 44px; height: 44px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; background: var(--success-soft); color: var(--success); font-size: 1.3rem; }
+.error { margin: 12px 0 0; color: var(--danger); font-size: .9rem; }
+.full { width: 100%; }
+
+/* Student side */
+.ask { display: block; margin: 12px auto 0; padding: 0; border: 0; background: none; color: var(--ink-soft); font: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.dialog { width: min(440px, calc(100vw - 32px)); padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface-raised); color: var(--ink); }
+.dialog::backdrop { background: rgb(20 20 18 / .4); }
+.dialog h2 { margin: 0 0 4px; font-family: var(--font-serif); font-weight: 400; font-size: 1.5rem; }
+.planRow { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 16px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; }
+.planRow span { display: block; color: var(--muted); font-size: .85rem; }
+.field { display: grid; gap: 6px; margin-top: 10px; font-size: .85rem; font-weight: 600; }
+.field input { width: 100%; padding: 11px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 400; font-size: 1rem; }
+.actions { display: grid; gap: 10px; margin-top: 14px; }
+.banner { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--cobalt-soft); font-size: .9rem; }
+.row { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 14px; color: var(--muted); font-size: .85rem; }
+.row button { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: underline; cursor: pointer; }
+.close { float: right; margin: -6px -6px 0 0; padding: 6px; border: 0; background: none; color: var(--muted); font-size: 1.2rem; cursor: pointer; }
+
+/* Weekly updates card on /progress */
+.card { margin-top: 28px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-raised); }
+.card h2 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: 1.25rem; }
+.pill { display: inline-block; margin-right: 8px; padding: 2px 10px; border-radius: 999px; background: var(--success-soft); color: var(--success); font-size: .75rem; font-weight: 600; }

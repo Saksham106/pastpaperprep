@@ -7,6 +7,7 @@ import { AccessReadRecovery } from "@/components/AccessReadRecovery";
 import { isFutureIssuedJwtError } from "@/lib/access-recovery";
 import { captureServerException } from "@/lib/server-error-tracking";
 import { fetchAccessEntitlements } from "@/lib/custom-bundle-access";
+import { readPass } from "@/lib/parent-access-pass";
 import type { AccessEntitlement } from "@/lib/access";
 import { createClient } from "@/lib/supabase/server";
 import { announcementCandidates, newBankSlugs } from "@/lib/announcements";
@@ -26,9 +27,10 @@ export default async function DashboardPage() {
 
   if (typeof userId === "string") {
     // One row is enough to know whether the strip opens on "Continue": only then does it wait for the practice read.
-    const [result, practice] = await Promise.all([
+    const [result, practice, pass] = await Promise.all([
       fetchAccessEntitlements(supabase as never, userId),
       hasAnyPractice(supabase, userId),
+      readPass(supabase, userId),
     ]);
     hasPractice = practice;
     if (result.error) {
@@ -42,7 +44,9 @@ export default async function DashboardPage() {
       throw result.error;
     }
     entitlements = result.rows as typeof entitlements;
-    accessibleBanks = getAvailableBanks().filter(({ slug }) => hasBankAccess(slug, entitlements)).map(({ slug }) => slug);
+    // A parent-pay practice pass opens banks here too; offers and plan cards below read only real entitlements.
+    const viewing = pass ? [...entitlements, pass] : entitlements;
+    accessibleBanks = getAvailableBanks().filter(({ slug }) => hasBankAccess(slug, viewing)).map(({ slug }) => slug);
   }
 
   const banks = getAvailableBanks();

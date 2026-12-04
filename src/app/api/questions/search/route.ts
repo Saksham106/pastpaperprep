@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { AccessEntitlement } from "@/lib/access";
 import { getBank, isLocalEconomicsBank, isLocalEconomicsPreviewEnabled, type BankSlug } from "@/lib/banks";
-import { fetchAccessEntitlements } from "@/lib/custom-bundle-access";
+import { fetchPracticeAccess } from "@/lib/parent-access-pass";
 import { searchCorpusIds, searchQuestionIds } from "@/lib/question-search";
 import { loadBankSearchCorpus } from "@/lib/question-search-corpus";
 import { createClient } from "@/lib/supabase/server";
@@ -40,7 +40,7 @@ async function handleGET(request: Request) {
   let entitlements: AccessEntitlement[] = [];
 
   if (userId) {
-    const result = await fetchAccessEntitlements(supabase as never, userId);
+    const result = await fetchPracticeAccess(supabase, userId);
     if (result.error) return response({ error: "Could not verify access" }, 503);
     entitlements = result.rows as AccessEntitlement[];
   }

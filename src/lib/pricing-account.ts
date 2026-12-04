@@ -11,6 +11,8 @@ export type PricingAccount = {
   currentPlanProductIds: ProductId[];
   complimentaryAccess: boolean;
   manualAccess: boolean;
+  /** "Ask a parent to pay" is switched on (PARENT_PAY_LINK_ENABLED); display only. */
+  parentPay?: boolean;
 };
 
 export const SIGNED_OUT_PRICING_ACCOUNT: PricingAccount = {
@@ -64,5 +66,6 @@ export function parsePricingAccount(value: unknown): PricingAccount | null {
     currentPlanProductIds: currentPlanProductIds as ProductId[],
     complimentaryAccess: body.complimentaryAccess as boolean,
     manualAccess: body.manualAccess as boolean,
+    parentPay: body.parentPay === true,
   };
 }

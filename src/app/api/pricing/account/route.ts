@@ -4,6 +4,7 @@ import { getBillingBanks, getEntitlementBanks } from "@/lib/banks";
 import { fetchAccessEntitlements } from "@/lib/custom-bundle-access";
 import { isFutureIssuedJwtError } from "@/lib/access-recovery";
 import { captureServerException } from "@/lib/server-error-tracking";
+import { parentPayLinkEnabled } from "@/lib/parent-pay";
 import { resolvePricingAccount, SIGNED_OUT_PRICING_ACCOUNT, type PricingEntitlementRow } from "@/lib/pricing-account";
 import { hasSupabaseAuthCookie } from "@/lib/supabase/proxy";
 import { createClient } from "@/lib/supabase/server";
@@ -35,7 +36,7 @@ async function handleGET(request: NextRequest) {
     }
     throw result.error;
   }
-  return NextResponse.json(resolvePricingAccount(result.rows as PricingEntitlementRow[], getBillingBanks(), getEntitlementBanks()), { headers: NO_STORE });
+  return NextResponse.json({ ...resolvePricingAccount(result.rows as PricingEntitlementRow[], getBillingBanks(), getEntitlementBanks()), ...(parentPayLinkEnabled() ? { parentPay: true } : {}) }, { headers: NO_STORE });
 }
 
 export const GET = withFailureReporting("/api/pricing/account", handleGET);

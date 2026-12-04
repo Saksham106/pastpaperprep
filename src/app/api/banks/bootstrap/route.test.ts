@@ -60,6 +60,25 @@ describe("bank member bootstrap", () => {
     expect(JSON.stringify(body)).not.toContain("user-secret-id");
   });
 
+  it("a parent-pay practice pass opens the bank on screen but never PDF export", async () => {
+    hasSupabaseAuthCookie.mockReturnValue(true);
+    const pass = { product_id: "bundle_all", selected_bank_ids: [], starts_at: new Date(Date.now() - 3_600_000).toISOString(), expires_at: new Date(Date.now() + 3_600_000).toISOString(), revoked_at: null };
+    const tables: Record<string, unknown> = {
+      entitlements: table([]),
+      saved_questions: table([]),
+      attempts: table([]),
+      parent_access_passes: { select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: pass, error: null }) }) }) },
+    };
+    createClient.mockResolvedValue({
+      auth: { getClaims: vi.fn(async () => ({ data: { claims: { sub: "user-secret-id" } } })) },
+      from: vi.fn((name: string) => tables[name]),
+      rpc: vi.fn(async () => ({ data: [], error: null })),
+    });
+
+    const body = await (await GET(new NextRequest("https://pastpaperprep.com/api/banks/bootstrap?bank=ib-sl"))).json();
+    expect(body.access).toEqual({ authenticated: true, bankAccess: true, canExportPdf: false });
+  });
+
   it("preserves verified access but reports unavailable study state", async () => {
     hasSupabaseAuthCookie.mockReturnValue(true);
     const tables = {

@@ -5,7 +5,7 @@ export default function PrivacyPage() {
     <article className="legal-page shell">
       <p className="eyebrow">Legal</p>
       <h1>Privacy policy</h1>
-      <p className="legal-updated">Updated 2 December 2026</p>
+      <p className="legal-updated">Updated 4 December 2026</p>
       <p>This policy explains what information PastPaperPrep collects, why, and the choices you have. We collect only what we need to run the service and make it better, and we don&apos;t sell your personal information.</p>
       <h2>What we collect</h2>
       <ul>
@@ -20,6 +20,8 @@ export default function PrivacyPage() {
       <p>We use cookies and similar technologies to keep you signed in, remember your preferences, and understand how PastPaperPrep is used and how it performs. This includes analytics, which may be linked to your account when you&apos;re signed in. If you&apos;d rather we didn&apos;t use your information for analytics, email us and we&apos;ll stop.</p>
       <h2>Referrals</h2>
       <p>If you arrive through a referral link, we remember it for a limited time and may connect it to your account if you sign up, so we can credit the person or partner who referred you.</p>
+      <h2>Parents</h2>
+      <p>If you ask us to, we email a parent or guardian a link to pay for your plan, or a short weekly summary of your practice once they confirm they want it. We use their email address only for that. They can unsubscribe at any time, and you can stop the summary from your progress page.</p>
       <h2>The study helper</h2>
       <p>When you use the study helper, what you send is processed by our AI provider to produce a reply. We may keep some of it to improve the helper and PastPaperPrep. Please leave personal details out of what you send.</p>
       <h2>Who we share it with</h2>

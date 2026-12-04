@@ -1,0 +1,147 @@
+import type { ParentPlanSnapshot } from "@/lib/parent-pay";
+
+/**
+ * The parent's "Continue to secure checkout". Unauthenticated: the 256-bit token is the only key, and
+ * everything else (the student, the plan, the price) comes from our records. All I/O is injected.
+ *
+ * Order: link still open → reuse its live session → student still has no plan → shared checkout
+ * reservation → customer → no conflicting Stripe billing → confirm under the reservation → create the
+ * session on the student's own customer → remember it on the link → release the reservation.
+ */
+
+export type ParentLinkRow = {
+  id: string;
+  user_id: string;
+  product_id: string;
+  billing_interval: string;
+  selected_bank_ids: string[] | null;
+  status: "open" | "paid" | "cancelled" | "expired";
+  expires_at: string;
+  checkout_session_id: string | null;
+};
+
+export type CheckoutSessionLike = {
+  id: string;
+  status: "open" | "complete" | "expired" | null;
+  url: string | null;
+  expires_at: number;
+  metadata?: Record<string, string> | null;
+};
+
+export type ParentCheckoutDeps = {
+  findLink(tokenHash: string): Promise<ParentLinkRow | null>;
+  /** Compare-and-swap on the link's status; true when the row changed. */
+  closeLink(linkId: string, status: "paid" | "expired"): Promise<boolean>;
+  attachSession(linkId: string, sessionId: string): Promise<boolean>;
+  retrieveSession(sessionId: string): Promise<CheckoutSessionLike>;
+  student(userId: string): Promise<{ email: string } | null>;
+  /** Paid access the student already has (passes excluded). Throws when it can't be read. */
+  studentHasPaidAccess(userId: string): Promise<boolean>;
+  reserve(userId: string, intentId: string): Promise<boolean>;
+  confirm(userId: string, intentId: string): Promise<boolean>;
+  release(userId: string, intentId: string): Promise<void>;
+  customerFor(userId: string, email: string): Promise<string>;
+  /** Any subscription that isn't canceled or incomplete_expired, or an unsettled Lifetime payment. */
+  hasConflictingBilling(customerId: string, userId: string): Promise<boolean>;
+  expireOpenSessions(customerId: string): Promise<void>;
+  referralCode(userId: string): Promise<string | null>;
+  price(snapshot: ParentPlanSnapshot): { priceId: string; quantity: number };
+  createSession(params: Record<string, unknown>, idempotencyKey: string): Promise<{ id: string; url: string | null }>;
+  newIntentId(): string;
+  now(): number;
+};
+
+export type ParentCheckoutResult =
+  | { kind: "redirect"; url: string }
+  | { kind: "paid" }
+  | { kind: "closed"; reason: "not_found" | "expired" | "cancelled" | "paid" }
+  | { kind: "unavailable"; reason: "has_plan" | "busy" | "billing" | "no_student" };
+
+const BANK_PRODUCT = /^bank_[a-z0-9_]{1,60}$/;
+
+export function snapshotOf(link: ParentLinkRow): ParentPlanSnapshot | null {
+  const interval = link.billing_interval === "monthly" || link.billing_interval === "annual" ? link.billing_interval : null;
+  const productId = link.product_id === "bundle_all" || link.product_id === "bundle_custom" || BANK_PRODUCT.test(link.product_id) ? link.product_id as ParentPlanSnapshot["productId"] : null;
+  if (!interval || !productId) return null;
+  return { productId, interval, selectedBankIds: [...(link.selected_bank_ids ?? [])] };
+}
+
+export async function startParentCheckout(deps: ParentCheckoutDeps, input: { tokenHash: string; token: string; siteUrl: string }): Promise<ParentCheckoutResult> {
+  const link = await deps.findLink(input.tokenHash);
+  if (!link) return { kind: "closed", reason: "not_found" };
+  if (link.status !== "open") return { kind: "closed", reason: link.status };
+  const nowSeconds = Math.floor(deps.now() / 1000);
+
+  // A session this link already started: reuse it while it's usable; a paid one closes the link.
+  if (link.checkout_session_id) {
+    const existing = await deps.retrieveSession(link.checkout_session_id);
+    if (existing.metadata?.parent_link_id !== link.id || existing.metadata?.user_id !== link.user_id) return { kind: "unavailable", reason: "billing" };
+    if (existing.status === "complete") {
+      await deps.closeLink(link.id, "paid");
+      return { kind: "paid" };
+    }
+    if (existing.status === "open" && existing.url && existing.expires_at > nowSeconds + 120 && Date.parse(link.expires_at) > deps.now()) {
+      return { kind: "redirect", url: existing.url };
+    }
+  }
+  if (Date.parse(link.expires_at) <= deps.now()) {
+    await deps.closeLink(link.id, "expired");
+    return { kind: "closed", reason: "expired" };
+  }
+
+  const snapshot = snapshotOf(link);
+  if (!snapshot) return { kind: "unavailable", reason: "billing" };
+  const student = await deps.student(link.user_id);
+  if (!student) return { kind: "unavailable", reason: "no_student" };
+  if (await deps.studentHasPaidAccess(link.user_id)) return { kind: "unavailable", reason: "has_plan" };
+
+  const intentId = deps.newIntentId();
+  if (!await deps.reserve(link.user_id, intentId)) return { kind: "unavailable", reason: "busy" };
+  // Kept (not released) when Stripe may have created a session we didn't hear back about; it lapses on its own.
+  let keepLease = false;
+  try {
+    const customerId = await deps.customerFor(link.user_id, student.email);
+    if (await deps.hasConflictingBilling(customerId, link.user_id)) return { kind: "unavailable", reason: "billing" };
+    await deps.expireOpenSessions(customerId);
+    if (!await deps.confirm(link.user_id, intentId)) return { kind: "unavailable", reason: "has_plan" };
+
+    const { priceId, quantity } = deps.price(snapshot);
+    const referralCode = await deps.referralCode(link.user_id);
+    const selected = snapshot.productId === "bundle_custom" ? JSON.stringify(snapshot.selectedBankIds) : undefined;
+    // The same metadata the normal checkout writes, so the webhook grants exactly as it does today.
+    const subscriptionMetadata: Record<string, string> = snapshot.productId === "bundle_custom"
+      ? { user_id: link.user_id, product_id: snapshot.productId, selected_bank_ids: selected!, billing_interval: snapshot.interval, price_id: priceId }
+      : { user_id: link.user_id, product_id: snapshot.productId };
+    if (referralCode) subscriptionMetadata.referral_code = referralCode;
+    subscriptionMetadata.parent_link_id = link.id;
+    const metadata: Record<string, string> = {
+      user_id: link.user_id,
+      product_id: snapshot.productId,
+      ...(selected ? { selected_bank_ids: selected } : {}),
+      billing_interval: snapshot.interval,
+      price_id: priceId,
+      ...(referralCode ? { referral_code: referralCode } : {}),
+      parent_link_id: link.id,
+    };
+    const payUrl = `${input.siteUrl}/pay/${input.token}`;
+    keepLease = true;
+    const session = await deps.createSession({
+      mode: "subscription",
+      customer: customerId,
+      client_reference_id: link.user_id,
+      line_items: [{ price: priceId, quantity }],
+      success_url: `${payUrl}?paid=1`,
+      cancel_url: payUrl,
+      allow_promotion_codes: true,
+      subscription_data: { metadata: subscriptionMetadata },
+      metadata,
+    }, `pastpaperprep-parent-checkout-${intentId}`);
+    keepLease = false;
+    if (!session.url) throw new Error("Stripe did not return a checkout URL");
+    await deps.attachSession(link.id, session.id);
+    return { kind: "redirect", url: session.url };
+  } finally {
+    // Like the normal checkout, the lease covers only the checks and the create, not the open session.
+    if (!keepLease) await deps.release(link.user_id, intentId);
+  }
+}
