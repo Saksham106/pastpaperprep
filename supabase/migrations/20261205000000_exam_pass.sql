@@ -229,7 +229,8 @@ begin
 end;
 $$;
 
--- A refunded (any amount) or disputed pass payment: the pass ends now, and the payment can never grant one later.
+-- A fully refunded or disputed pass payment (the webhook decides; partial refunds never reach this): the pass ends
+-- now, and the payment can never grant one later.
 create or replace function public.revoke_exam_pass(p_payment_intent_id text, p_reason text)
 returns text
 language plpgsql security definer set search_path = '' as $$

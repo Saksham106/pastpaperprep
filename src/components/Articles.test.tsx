@@ -71,7 +71,7 @@ describe("article library", () => {
       ["revision-village-vs-save-my-exams", "2026-09-15", "2026-11-08", false],
       ["exam-mate-vs-save-my-exams", "2026-09-15", "2026-11-08", false],
       ["pastpaperprep-for-tutors-printable-practice-sets", "2026-09-15", "2026-09-15", false],
-      ["pastpaperprep-pricing-which-plan", "2026-09-15", "2026-10-21", false],
+      ["pastpaperprep-pricing-which-plan", "2026-09-15", "2026-12-04", false],
       ["best-igcse-maths-past-paper-websites", "2026-09-15", "2026-11-08", false],
       ["best-igcse-science-question-banks", "2026-09-15", "2026-09-15", true],
       ["best-igcse-chemistry-0620-question-banks", "2026-09-15", "2026-11-08", false],
@@ -462,7 +462,7 @@ describe("article library", () => {
     expect(getArticle("pastpaperprep-vs-exam-mate")).toMatchObject({
       title: "Exam-Mate Subscription Price: Free and Paid Plans (2026)",
       description: "Exam-Mate Topical Past Papers costs $12 for one month or $120 for 12 months. Compare free limits, Build Exam access and PastPaperPrep’s practice plans.",
-      updatedAt: "2026-11-08",
+      updatedAt: "2026-12-04",
     });
   });
 

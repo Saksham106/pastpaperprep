@@ -45,6 +45,7 @@ import { assessmentGuideFor } from "@/lib/assessment-guides";
 import { buildBankAssetManifest } from "@/lib/asset-manifest-build";
 import { listFreePublicAssets } from "@/lib/free-public-assets";
 import removedPartMarks from "@/data/reviewed-science-removed-part-marks.json";
+import { missingCarryForward } from "@/lib/migration-carry-forward";
 
 const ROOT = process.cwd();
 const slug = A_LEVEL_FURTHER_MATHS_9231;
@@ -175,12 +176,10 @@ describe("A Level Further Mathematics 9231 billing", () => {
     const migrations = readdirSync(join(ROOT, "supabase/migrations")).filter((file) => file.endsWith(".sql")).sort();
     expect(new Set(migrations.map((file) => file.slice(0, 14))).size).toBe(migrations.length);
     expect(migrations.indexOf(name)).toBeGreaterThan(migrations.indexOf("20261121000000_a_level_computer_science_9618_release.sql"));
-    // A later bank release may redefine these objects only by carrying 9231 forward in every list.
+    // A later migration may redefine any of these lists only by carrying 9231 forward in every list.
     for (const later of migrations.filter((file) => file > name)) {
       const body = readFileSync(join(ROOT, "supabase/migrations", later), "utf8");
-      if (!/products_known_id|function public\.confirm_billing_checkout/.test(body)) continue;
-      expect(body.match(/'bank_a_level_further_maths_9231'/g)?.length, `${later} drops bank_a_level_further_maths_9231`).toBe(6);
-      expect(body.match(/'a-level-further-maths-9231'/g)?.length, `${later} drops a-level-further-maths-9231`).toBe(3);
+      expect(missingCarryForward(body, { products: ["bank_a_level_further_maths_9231"], slugs: ["a-level-further-maths-9231"] }), later).toEqual([]);
     }
     const migration = readFileSync(join(ROOT, "supabase/migrations", name), "utf8");
     expect(migration.startsWith("begin;")).toBe(true);

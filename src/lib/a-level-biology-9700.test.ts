@@ -39,6 +39,7 @@ import { metadataFromRaw, publishedBankSources } from "../../scripts/generate-ba
 import { PUBLIC_BANK_INDEX_FILES } from "@/lib/bank-index-manifest";
 import { BOARD_SUBJECT_ORDER } from "@/lib/qualifications";
 import removedPartMarks from "@/data/reviewed-science-removed-part-marks.json";
+import { missingCarryForward } from "@/lib/migration-carry-forward";
 
 const ROOT = process.cwd();
 const slug = A_LEVEL_BIOLOGY_9700;
@@ -141,12 +142,10 @@ describe("A Level Biology 9700 billing", () => {
     const name = "20261119000000_a_level_biology_9700_release.sql";
     const migrations = readdirSync(join(ROOT, "supabase/migrations")).filter((file) => file.endsWith(".sql")).sort();
     expect(new Set(migrations.map((file) => file.slice(0, 14))).size).toBe(migrations.length);
-    // A later bank release may redefine these objects only by carrying 9700 forward in every list.
+    // A later migration may redefine any of these lists only by carrying 9700 forward in every list.
     for (const later of migrations.filter((file) => file > name)) {
       const body = readFileSync(join(ROOT, "supabase/migrations", later), "utf8");
-      if (!/products_known_id|function public\.confirm_billing_checkout/.test(body)) continue;
-      expect(body.match(/'bank_a_level_biology_9700'/g)?.length, `${later} drops bank_a_level_biology_9700`).toBe(6);
-      expect(body.match(/'a-level-biology-9700'/g)?.length, `${later} drops a-level-biology-9700`).toBe(3);
+      expect(missingCarryForward(body, { products: ["bank_a_level_biology_9700"], slugs: ["a-level-biology-9700"] }), later).toEqual([]);
     }
     const migration = readFileSync(join(ROOT, "supabase/migrations", name), "utf8");
     expect(migration.startsWith("begin;")).toBe(true);
