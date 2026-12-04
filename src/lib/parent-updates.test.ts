@@ -18,6 +18,8 @@ describe("weekly parent update rules", () => {
     expect(dueWeek(morning, "Asia/Kolkata")).toEqual({ due: true, weekStart: "2026-11-30", weekEnd: "2026-12-06" });
     expect(dueWeek(morning, "America/Los_Angeles").due).toBe(false);
     expect(dueWeek(new Date("2026-12-07T19:13:00Z"), "America/Los_Angeles")).toEqual({ due: true, weekStart: "2026-11-30", weekEnd: "2026-12-06" });
+    expect(dueWeek(new Date("2026-12-07T19:13:00Z"), "Asia/Tokyo"), "Tuesday morning in Tokyo can still retry").toEqual({ due: true, weekStart: "2026-11-30", weekEnd: "2026-12-06" });
+    expect(dueWeek(new Date("2026-12-09T07:13:00Z"), "Asia/Tokyo").due).toBe(false);
     expect(dueWeek(morning, "Not/AZone")).toEqual({ due: true, weekStart: "2026-11-30", weekEnd: "2026-12-06" });
   });
 

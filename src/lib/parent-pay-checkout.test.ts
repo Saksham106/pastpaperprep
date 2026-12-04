@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { startParentCheckout, type ParentCheckoutDeps, type ParentLinkRow } from "@/lib/parent-pay-checkout";
+import { sessionExpiry, startParentCheckout, type ParentCheckoutDeps, type ParentLinkRow } from "@/lib/parent-pay-checkout";
 
 const USER = "11111111-1111-4111-8111-111111111111";
 const NOW = Date.parse("2026-12-05T10:00:00Z");
@@ -27,6 +27,7 @@ function deps(overrides: Partial<ParentCheckoutDeps> = {}): ParentCheckoutDeps {
     referralCode: vi.fn(async () => null),
     price: vi.fn(() => ({ priceId: "price_all_monthly", quantity: 1 })),
     createSession: vi.fn(async () => ({ id: "cs_test_new", url: "https://checkout.stripe.com/c/pay/cs_test_new" })),
+    expireSession: vi.fn(async () => undefined),
     newIntentId: () => "intent-1",
     now: () => NOW,
     ...overrides,
@@ -47,6 +48,7 @@ describe("startParentCheckout", () => {
       success_url: `https://pastpaperprep.com/pay/${input.token}?paid=1`, cancel_url: `https://pastpaperprep.com/pay/${input.token}`,
       subscription_data: { metadata: { user_id: USER, product_id: "bundle_all", referral_code: "REF1", parent_link_id: "link-1" } },
       metadata: { user_id: USER, product_id: "bundle_all", billing_interval: "monthly", price_id: "price_all_monthly", parent_link_id: "link-1" },
+      expires_at: NOW / 1000 + 23 * 3600 + 55 * 60,
     });
     expect(d.attachSession).toHaveBeenCalledWith("link-1", "cs_test_new");
     expect(d.release).toHaveBeenCalledWith(USER, "intent-1");
@@ -120,6 +122,37 @@ describe("startParentCheckout", () => {
     expect(await startParentCheckout(raced, input)).toEqual({ kind: "unavailable", reason: "has_plan" });
     expect(raced.createSession).not.toHaveBeenCalled();
     expect(raced.release).toHaveBeenCalled();
+  });
+
+  it("the session never outlives the link, within Stripe's 30 min to 24 h window", () => {
+    expect(sessionExpiry("2026-12-11T10:00:00Z", NOW)).toBe(NOW / 1000 + 23 * 3600 + 55 * 60);
+    expect(sessionExpiry("2026-12-05T15:00:00Z", NOW)).toBe(NOW / 1000 + 5 * 3600);
+    expect(sessionExpiry("2026-12-05T10:05:00Z", NOW)).toBe(NOW / 1000 + 31 * 60);
+  });
+
+  it("a link cancelled during checkout gets no payable session", async () => {
+    const cancelledMidway = deps({ findLink: vi.fn().mockResolvedValueOnce(openLink()).mockResolvedValueOnce(openLink({ status: "cancelled" })) });
+    expect(await startParentCheckout(cancelledMidway, input)).toEqual({ kind: "closed", reason: "cancelled" });
+    expect(cancelledMidway.createSession).not.toHaveBeenCalled();
+    expect(cancelledMidway.release).toHaveBeenCalled();
+
+    const replacedMidway = deps({ findLink: vi.fn().mockResolvedValueOnce(openLink()).mockResolvedValueOnce(null) });
+    expect(await startParentCheckout(replacedMidway, input)).toEqual({ kind: "closed", reason: "cancelled" });
+
+    const cancelledDuringCreate = deps({ attachSession: vi.fn(async () => false) });
+    expect(await startParentCheckout(cancelledDuringCreate, input)).toEqual({ kind: "closed", reason: "cancelled" });
+    expect(cancelledDuringCreate.expireSession).toHaveBeenCalledWith("cs_test_new");
+    expect(cancelledDuringCreate.release).toHaveBeenCalled();
+  });
+
+  it("does not reuse an open session once the student has a plan", async () => {
+    const d = deps({
+      findLink: vi.fn(async () => openLink({ checkout_session_id: "cs_test_old" })),
+      retrieveSession: vi.fn(async () => ({ id: "cs_test_old", status: "open" as const, url: "https://checkout.stripe.com/old", expires_at: NOW / 1000 + 3600, metadata: { parent_link_id: "link-1", user_id: USER } })),
+      studentHasPaidAccess: vi.fn(async () => true),
+    });
+    expect(await startParentCheckout(d, input)).toEqual({ kind: "unavailable", reason: "has_plan" });
+    expect(d.expireSession).toHaveBeenCalledWith("cs_test_old");
   });
 
   it("keeps the reservation when Stripe may have created a session it didn't return", async () => {

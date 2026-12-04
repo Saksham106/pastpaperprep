@@ -66,6 +66,6 @@ export function parsePricingAccount(value: unknown): PricingAccount | null {
     currentPlanProductIds: currentPlanProductIds as ProductId[],
     complimentaryAccess: body.complimentaryAccess as boolean,
     manualAccess: body.manualAccess as boolean,
-    parentPay: body.parentPay === true,
+    ...(body.parentPay === true ? { parentPay: true } : {}),
   };
 }

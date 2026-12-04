@@ -294,6 +294,15 @@ describe("PostHog product analytics", () => {
     });
   });
 
+  it("never sends parent pay or parent-update tokens from paths", async () => {
+    const { sanitizeAnalyticsEvent } = await import("@/lib/product-analytics");
+    const token = "A".repeat(43);
+    for (const [prefix, page] of [["/pay", "/pay/:code"], ["/parent-updates/confirm", "/parent-updates/confirm/:code"], ["/parent-updates/stop", "/parent-updates/stop/:code"]]) {
+      const result = sanitizeAnalyticsEvent({ event: "$pageview", properties: { $current_url: `https://pastpaperprep.com${prefix}/${token}?paid=1`, $pathname: `${prefix}/${token}`, path: `${prefix}/${token}` } });
+      expect(result?.properties).toEqual({ $current_url: `https://pastpaperprep.com${page}`, $pathname: page, path: page });
+    }
+  });
+
   it("keys heatmap batches by origin and path only, merging pages that differ by query", async () => {
     const { sanitizeAnalyticsEvent } = await import("@/lib/product-analytics");
     const point = { x: 10, y: 20, target_fixed: false, type: "click" };

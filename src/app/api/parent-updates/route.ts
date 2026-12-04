@@ -63,6 +63,7 @@ async function handlePOST(request: Request) {
   });
   if (error) throw error;
   if (outcome === "limit") return json({ error: "You've sent 3 confirmation emails this week. Try again later.", code: "LIMIT" }, 429);
+  if (outcome === "parent_stopped") return json({ error: "That parent turned these emails off, so we won't ask them again.", code: "PARENT_STOPPED" }, 409);
   if (outcome === "already_active") return json({ update: { status: "active", parentEmail: maskParentEmail(parentEmail), name } });
   if (outcome !== "ok") throw new Error("Unexpected parent update outcome");
 

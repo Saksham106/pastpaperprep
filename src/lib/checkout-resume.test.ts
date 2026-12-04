@@ -57,6 +57,7 @@ describe("findResumableCheckout", () => {
     expect(find([session({}, { user_id: "someone-else" })])).toBeNull();
     expect(find([session({ mode: "payment" }, { purchase_type: "lifetime" })])).toBeNull();
     expect(find([session({}, { purchase_type: "helper_credits" })])).toBeNull();
+    expect(find([session({}, { parent_link_id: "link-1" })])).toBeNull();
   });
 
   it("keeps a builder selection and drops unknown or malformed banks", () => {

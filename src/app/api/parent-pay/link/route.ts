@@ -5,7 +5,7 @@ import {
   PARENT_PASS_DAILY_CAP, parentPayLinkEnabled, resolveParentPlan, sameAddress,
 } from "@/lib/parent-pay";
 import { snapshotOf } from "@/lib/parent-pay-checkout";
-import { hasPaidAccess, LINK_COLUMNS, settleLinkFromStripe, type ParentLinkView } from "@/lib/parent-pay-server";
+import { expireParentSession, hasPaidAccess, LINK_COLUMNS, settleLinkFromStripe, type ParentLinkView } from "@/lib/parent-pay-server";
 import { createStripeClient } from "@/lib/stripe";
 import { getStripeConfig, isStripeBillingEnabled } from "@/lib/stripe-config";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -51,9 +51,10 @@ async function handleGET() {
   if (links.error || pass.error) return json({ error: "Status unavailable" }, 503);
   const latest = (links.data?.[0] ?? null) as ParentLinkView | null;
   let link = null;
-  if (latest && (latest.status === "open" || latest.status === "paid")) {
+  if (latest) {
     let status: ParentLinkView["status"] = latest.status;
-    if (status === "open" && isStripeBillingEnabled()) {
+    // A cancelled or replaced link can still have been paid by a parent who was already at checkout.
+    if (status !== "paid" && (status === "open" || latest.checkout_session_id) && isStripeBillingEnabled()) {
       try { status = await settleLinkFromStripe(admin, createStripeClient(getStripeConfig().secretKey), latest); } catch { /* show it as open */ }
     }
     if (status === "open" || status === "paid") link = linkView(latest, status);
@@ -104,8 +105,9 @@ async function handlePOST(request: Request) {
     p_daily_pass_cap: PARENT_PASS_DAILY_CAP,
   });
   if (error) throw error;
-  const row = Array.isArray(data) ? data[0] as { link_id: string; link_expires_at: string; pass_expires_at: string | null } | undefined : undefined;
+  const row = Array.isArray(data) ? data[0] as { link_id: string; link_expires_at: string; pass_expires_at: string | null; replaced_session_id: string | null } | undefined : undefined;
   if (!row?.link_id) throw new Error("Parent pay link was not created");
+  if (row.replaced_session_id) await expireParentSession(createStripeClient(config.secretKey), row.replaced_session_id);
 
   const url = `${config.siteUrl}/pay/${token}`;
   const plan = describeParentPlan(snapshot);
@@ -137,7 +139,9 @@ async function handleDELETE() {
   if (!user) return json({ error: "Authentication required" }, 401);
   const { data, error } = await createAdminClient().rpc("cancel_parent_pay_link", { p_user_id: user.id });
   if (error) throw error;
-  return json({ cancelled: data === true });
+  const row = Array.isArray(data) ? data[0] as { cancelled: boolean; checkout_session_id: string | null } | undefined : undefined;
+  if (row?.checkout_session_id && isStripeBillingEnabled()) await expireParentSession(createStripeClient(getStripeConfig().secretKey), row.checkout_session_id);
+  return json({ cancelled: row?.cancelled === true });
 }
 
 export const GET = withFailureReporting("/api/parent-pay/link", handleGET);

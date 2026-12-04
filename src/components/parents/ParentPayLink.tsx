@@ -6,6 +6,7 @@ import { trackProductEvent } from "@/lib/product-analytics";
 
 type Selection = { productId: string; interval: "monthly" | "annual"; selectedBankIds?: readonly string[] } | null;
 type Plan = { title: string; priceLabel: string };
+type Existing = { link: { status: "open" | "paid"; plan: Plan | null; parentEmail: string | null; expiresAt: string } | null; pass: { expiresAt: string } | null };
 type Created = { url: string; plan: Plan; pass: { expiresAt: string } | null; emailed: "sent" | "limit" | "failed" | null; parentEmail: string | null };
 
 const passEnd = (iso: string) => new Date(iso).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -22,10 +23,18 @@ export function ParentPayLink({ selection, planLabel }: { selection: Selection; 
   const [error, setError] = useState<string | null>(null);
   const [created, setCreated] = useState<Created | null>(null);
   const [copied, setCopied] = useState(false);
+  const [existing, setExisting] = useState<Existing | null>(null);
 
   function open() {
     setError(null);
     dialog.current?.showModal();
+    // A link made earlier (another visit): show it instead of silently replacing it.
+    if (!created) {
+      fetch("/api/parent-pay/link", { cache: "no-store" })
+        .then((response) => response.ok ? response.json() : null)
+        .then((body: (Existing & { enabled?: boolean }) | null) => setExisting(body?.enabled && (body.link || body.pass) ? { link: body.link, pass: body.pass } : null))
+        .catch(() => undefined);
+    }
     trackProductEvent("parent_pay_open", { plan: selection?.productId ?? "none" });
   }
 
@@ -61,6 +70,7 @@ export function ParentPayLink({ selection, planLabel }: { selection: Selection; 
     await fetch("/api/parent-pay/link", { method: "DELETE" }).catch(() => null);
     setBusy(false);
     setCreated(null);
+    setExisting(null);
     setCopied(false);
     dialog.current?.close();
   }
@@ -79,6 +89,14 @@ export function ParentPayLink({ selection, planLabel }: { selection: Selection; 
         {!copied && created.emailed !== "sent" ? <label className={styles.field}>Pay link<input readOnly value={created.url} onFocus={(event) => event.currentTarget.select()} /></label> : null}
         {created.pass ? <div className={styles.banner}><span><strong>3 days of practice unlocked</strong><br /><span className={styles.lede}>Ends {passEnd(created.pass.expiresAt)}</span></span><a className="button primary" href="/dashboard">Practise</a></div> : null}
         <div className={styles.row}><span>Works for 7 days</span><button type="button" onClick={() => copy(created.url)}>{copied ? "Copied" : "Copy link"}</button><button type="button" onClick={cancel} disabled={busy}>Cancel link</button></div>
+      </> : existing?.link ? <>
+        <h2 id="parent-pay-title">{existing.link.status === "paid" ? "Paid" : "Waiting for payment"}</h2>
+        <p className={styles.lede}>
+          {existing.link.status === "paid" ? `${existing.link.plan?.title ?? "Your plan"} is paid. It can take a minute to appear.`
+            : `${existing.link.plan?.title ?? "Your plan"}${existing.link.parentEmail ? `, sent to ${existing.link.parentEmail}` : ""}. The link works until ${new Date(existing.link.expiresAt).toLocaleDateString(undefined, { day: "numeric", month: "short" })}.`}
+        </p>
+        {existing.pass ? <div className={styles.banner}><span><strong>Practice unlocked</strong><br /><span className={styles.lede}>Ends {passEnd(existing.pass.expiresAt)}</span></span><a className="button primary" href="/dashboard">Practise</a></div> : null}
+        {existing.link.status === "open" ? <div className={styles.row}><button type="button" onClick={() => setExisting(null)}>Send a new link</button><button type="button" onClick={cancel} disabled={busy}>Cancel link</button></div> : null}
       </> : <>
         <h2 id="parent-pay-title">Ask a parent to pay</h2>
         <p className={styles.lede}>They pay with their card. No account needed.</p>
@@ -91,7 +109,7 @@ export function ParentPayLink({ selection, planLabel }: { selection: Selection; 
             <button type="button" className="button secondary" onClick={() => create(false)} disabled={busy}>Copy link</button>
           </div>
           {error ? <p className={styles.error} role="alert">{error}</p> : null}
-          <p className={styles.fine}>The link works for 7 days. New accounts also get 3 days of practice while they wait, once.</p>
+          <p className={styles.fine}>The link works for 7 days. Checkout shows your account email, and receipts go there. New accounts also get 3 days of practice while they wait, once.</p>
         </> : <p className={styles.fine}>Choose your banks above first.</p>}
       </>}
     </dialog>

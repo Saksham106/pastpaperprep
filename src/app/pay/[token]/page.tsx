@@ -29,7 +29,7 @@ export default async function ParentPayPage({ params, searchParams }: { params: 
   const link = await findLinkByHash(admin, hashParentToken(token));
   if (!link) return <Closed title="Link not found" line="Check the link, or ask for a new one." />;
   let status = link.status;
-  if (status === "open" && isStripeBillingEnabled()) {
+  if (status !== "paid" && (status === "open" || link.checkout_session_id) && isStripeBillingEnabled()) {
     try { status = await settleLinkFromStripe(admin, createStripeClient(getStripeConfig().secretKey), link); } catch { /* treat as open */ }
   }
   const who = link.display_name ?? "Your child";
@@ -57,7 +57,7 @@ export default async function ParentPayPage({ params, searchParams }: { params: 
         <p className={styles.lede}>{plan.detail}</p>
         <div className={styles.sum}><span>{plan.intervalLabel}</span><strong>{plan.priceLabel}</strong></div>
         <ParentPayButton token={token} />
-        <p className={styles.fine}>Paid through Stripe. Renews {snapshot.interval === "monthly" ? "monthly" : "yearly"} with this card until cancelled. {link.display_name ?? "They"} can cancel from their account, or reply to the receipt and we will.</p>
+        <p className={styles.fine}>Paid through Stripe. Renews {snapshot.interval === "monthly" ? "monthly" : "yearly"} with this card until cancelled. Checkout shows {link.display_name ? `${link.display_name}'s` : "their"} account email, where receipts go. {link.display_name ?? "They"} can cancel from their account, or reply to the receipt and we will.</p>
       </section>
     </div>
   );

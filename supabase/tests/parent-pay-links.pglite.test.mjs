@@ -81,13 +81,19 @@ test('link emails are capped at 3 per student per 7 days, only on open links', a
   } finally { await db.close(); }
 });
 
-test('cancelling ends the pass the link started', async () => {
+test('cancelling ends the pass, even after a replacement link, and returns sessions to expire', async () => {
   const db = await setup();
   try {
     await as(db, 'service_role');
-    await createLink(db, student, 1);
-    assert.equal((await db.query('select public.cancel_parent_pay_link($1) as ok', [student])).rows[0].ok, true);
-    assert.equal((await db.query('select public.cancel_parent_pay_link($1) as ok', [student])).rows[0].ok, false);
+    const first = await createLink(db, student, 1);
+    await db.query("update public.parent_pay_links set checkout_session_id = 'cs_test_first' where id = $1", [first.link_id]);
+    const second = await createLink(db, student, 2);
+    assert.equal(second.replaced_session_id, 'cs_test_first', 'the replaced link hands back its session');
+    assert.equal((await db.query('select link_id from public.parent_access_passes where user_id = $1', [student])).rows[0].link_id, second.link_id, 'the pass follows the newest link');
+    await db.query("update public.parent_pay_links set checkout_session_id = 'cs_test_second' where id = $1", [second.link_id]);
+    const cancel = async () => (await db.query('select * from public.cancel_parent_pay_link($1)', [student])).rows[0];
+    assert.deepEqual(await cancel(), { cancelled: true, checkout_session_id: 'cs_test_second' });
+    assert.deepEqual(await cancel(), { cancelled: false, checkout_session_id: null });
     const pass = (await db.query('select revoked_at from public.parent_access_passes where user_id = $1', [student])).rows[0];
     assert.ok(pass.revoked_at);
   } finally { await db.close(); }
@@ -138,5 +144,9 @@ test('parent updates: request, limit, confirm once, expired requests confirm not
     assert.equal(await request(6, 'other@example.com'), 'ok');
     await db.query("update public.parent_updates set requested_at = now() - interval '8 days'");
     assert.equal(await confirm(6), false, 'expired request');
+
+    await db.query("update public.parent_updates set status = 'stopped', stopped_by = 'parent', confirm_window_start = now() - interval '8 days'");
+    assert.equal(await request(7, 'OTHER@example.com'), 'parent_stopped', 'a parent who unsubscribed is not asked again');
+    assert.equal(await request(8, 'third@example.com'), 'ok', 'a different address can still be asked');
   } finally { await db.close(); }
 });

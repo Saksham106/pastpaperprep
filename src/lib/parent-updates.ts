@@ -19,11 +19,13 @@ export const EMPTY_WEEKS_BEFORE_PAUSE = 3;
 /**
  * The run goes out on Monday in the student's own time zone and covers the Monday–Sunday just ended.
  * The schedule fires twice on Mondays (UTC morning and evening) so every zone gets a local-Monday run.
+ * A local Tuesday still counts, so the evening run can retry a send the morning run left unfinished in
+ * zones east of UTC+5 (already Tuesday there). The (student, week) claim stops a second send.
  */
 export function dueWeek(now: Date, timeZone: string): { due: boolean; weekStart: string; weekEnd: string } {
   const today = localDay(now, validTimeZone(timeZone));
   const start = addDays(weekStart(today), -7);
-  return { due: weekdayOf(today) === 0, weekStart: start, weekEnd: addDays(start, 6) };
+  return { due: weekdayOf(today) <= 1, weekStart: start, weekEnd: addDays(start, 6) };
 }
 
 /** From the practice-results session (self-grades and Pepper marks). Absent until that data exists. */

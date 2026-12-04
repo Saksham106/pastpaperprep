@@ -104,7 +104,7 @@ create or replace function public.create_parent_pay_link(
   p_parent_email_masked text,
   p_daily_pass_cap integer
 )
-returns table (link_id uuid, link_expires_at timestamptz, pass_expires_at timestamptz)
+returns table (link_id uuid, link_expires_at timestamptz, pass_expires_at timestamptz, replaced_session_id text)
 language plpgsql
 security definer
 set search_path = ''
@@ -112,6 +112,7 @@ as $$
 declare
   v_link public.parent_pay_links;
   v_pass_expires timestamptz;
+  v_replaced_session text;
 begin
   if coalesce(auth.role(), '') <> 'service_role' then raise exception 'server-only function' using errcode = '42501'; end if;
   if p_user_id is null or p_daily_pass_cap is null or p_daily_pass_cap < 0 or p_daily_pass_cap > 500 then
@@ -119,8 +120,10 @@ begin
   end if;
   perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(p_user_id::text, 0));
 
+  -- The replaced link's Checkout Session is returned so the caller can expire it in Stripe.
   update public.parent_pay_links set status = 'cancelled', closed_at = now()
-    where user_id = p_user_id and status = 'open';
+    where user_id = p_user_id and status = 'open'
+    returning checkout_session_id into v_replaced_session;
 
   insert into public.parent_pay_links (user_id, token_hash, product_id, billing_interval, selected_bank_ids, display_name, parent_email_masked, expires_at)
     values (p_user_id, p_token_hash, p_product_id, p_interval, coalesce(p_bank_ids, '{}'), nullif(btrim(p_display_name), ''), p_parent_email_masked, now() + interval '7 days')
@@ -140,7 +143,10 @@ begin
     end if;
   end if;
 
-  return query select v_link.id, v_link.expires_at, v_pass_expires;
+  -- A running pass follows the newest link, so cancelling that link still ends it.
+  update public.parent_access_passes set link_id = v_link.id where user_id = p_user_id and revoked_at is null;
+
+  return query select v_link.id, v_link.expires_at, v_pass_expires, v_replaced_session;
 end;
 $$;
 
@@ -168,31 +174,34 @@ begin
 end;
 $$;
 
--- The student cancels their open link; the pass it started ends with it.
+-- The student cancels their open link; their pass ends with it. Returns the link's Checkout Session
+-- (if any) so the caller can expire it in Stripe.
 create or replace function public.cancel_parent_pay_link(p_user_id uuid)
-returns boolean
+returns table (cancelled boolean, checkout_session_id text)
 language plpgsql
 security definer
 set search_path = ''
 as $$
 declare
   v_link_id uuid;
+  v_session text;
 begin
   if coalesce(auth.role(), '') <> 'service_role' then raise exception 'server-only function' using errcode = '42501'; end if;
   if p_user_id is null then raise exception 'invalid parent pay link' using errcode = '22023'; end if;
   perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(p_user_id::text, 0));
   update public.parent_pay_links set status = 'cancelled', closed_at = now()
     where user_id = p_user_id and status = 'open'
-    returning id into v_link_id;
-  if v_link_id is null then return false; end if;
+    returning id, parent_pay_links.checkout_session_id into v_link_id, v_session;
+  if v_link_id is null then return query select false, null::text; return; end if;
   update public.parent_access_passes set revoked_at = now()
-    where user_id = p_user_id and link_id = v_link_id and revoked_at is null;
-  return true;
+    where user_id = p_user_id and revoked_at is null;
+  return query select true, v_session;
 end;
 $$;
 
 -- Starts (or restarts, for a new address) a pending request and counts one confirmation email.
--- Returns 'ok', 'limit' (3 confirmation emails in 7 days) or 'already_active' (same address, already on).
+-- Returns 'ok', 'limit' (3 confirmation emails in 7 days), 'already_active' (same address, already on)
+-- or 'parent_stopped' (that parent unsubscribed; only a different address can be asked).
 create or replace function public.request_parent_updates(
   p_user_id uuid,
   p_parent_email text,
@@ -219,6 +228,7 @@ begin
   select * into v_row from public.parent_updates where user_id = p_user_id for update;
   if found then
     if v_row.status = 'active' and lower(v_row.parent_email) = lower(p_parent_email) then return 'already_active'; end if;
+    if v_row.status = 'stopped' and v_row.stopped_by = 'parent' and lower(v_row.parent_email) = lower(p_parent_email) then return 'parent_stopped'; end if;
     if v_row.confirm_window_start is not null and v_row.confirm_window_start > now() - interval '7 days' then
       v_sends := v_row.confirm_sends;
       v_window := v_row.confirm_window_start;

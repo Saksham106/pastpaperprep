@@ -30,21 +30,39 @@ export async function hasPaidAccess(client: Admin | unknown, userId: string): Pr
   return getEntitlementBanks().some(({ slug }) => hasBankAccess(slug, rows));
 }
 
-/** Read the session a link started; a paid one closes the link. Used by the student's status and the parent page. */
+/**
+ * Read the session a link started; a paid one marks the link paid, even when the student cancelled or replaced
+ * it while the parent was already paying. Used by the student's status and the parent page.
+ */
 export async function settleLinkFromStripe(admin: Admin, stripe: Stripe, link: ParentLinkRow): Promise<ParentLinkRow["status"]> {
-  if (link.status !== "open") return link.status;
+  if (link.status === "paid") return "paid";
   if (link.checkout_session_id) {
     const session = await stripe.checkout.sessions.retrieve(link.checkout_session_id);
     if (session.status === "complete" && session.metadata?.parent_link_id === link.id) {
-      await admin.from("parent_pay_links").update({ status: "paid", closed_at: new Date().toISOString() }).eq("id", link.id).eq("status", "open");
+      await admin.from("parent_pay_links").update({ status: "paid", closed_at: new Date().toISOString() }).eq("id", link.id).neq("status", "paid");
       return "paid";
     }
   }
+  if (link.status !== "open") return link.status;
   if (Date.parse(link.expires_at) <= Date.now()) {
     await admin.from("parent_pay_links").update({ status: "expired", closed_at: new Date().toISOString() }).eq("id", link.id).eq("status", "open");
     return "expired";
   }
   return "open";
+}
+
+/**
+ * Ends the Checkout Session of a link the student cancelled or replaced, so the parent can't pay for it.
+ * Best effort: a session that already completed or expired can't be expired, and a paid one is honoured.
+ */
+export async function expireParentSession(stripe: Stripe, sessionId: string | null | undefined): Promise<void> {
+  if (!sessionId) return;
+  try {
+    const session = await stripe.checkout.sessions.retrieve(sessionId);
+    if (session.status === "open") await expireOpenCheckoutSession(stripe, sessionId);
+  } catch (error) {
+    console.error("Parent checkout session could not be expired", { code: (error as { code?: string })?.code ?? "unknown" });
+  }
 }
 
 export function liveParentCheckoutDeps(admin: Admin, stripe: Stripe, config: StripeConfig): ParentCheckoutDeps {
@@ -117,6 +135,7 @@ export function liveParentCheckoutDeps(admin: Admin, stripe: Stripe, config: Str
       if (plan.productId !== snapshot.productId) throw new Error("Plan changed since the link was made");
       return { priceId: plan.priceId, quantity: "quantity" in plan && typeof plan.quantity === "number" ? plan.quantity : 1 };
     },
+    expireSession: (sessionId) => expireParentSession(stripe, sessionId),
     async createSession(params, idempotencyKey) {
       const session = await stripe.checkout.sessions.create(params as Stripe.Checkout.SessionCreateParams, { idempotencyKey, timeout: 30_000 });
       return { id: session.id, url: session.url };

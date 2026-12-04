@@ -1,16 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
-const getUser = vi.fn(); const adminRpc = vi.fn(); const hasPaid = vi.fn(); const send = vi.fn();
+const getUser = vi.fn(); const adminRpc = vi.fn(); const hasPaid = vi.fn(); const send = vi.fn(); const expireSession = vi.fn();
 vi.mock("@/lib/supabase/server", () => ({ createClient: vi.fn(async () => ({ auth: { getUser } })) }));
 vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: vi.fn(() => ({ rpc: adminRpc })) }));
-vi.mock("@/lib/parent-pay-server", () => ({ hasPaidAccess: (...args: unknown[]) => hasPaid(...args), LINK_COLUMNS: "", settleLinkFromStripe: vi.fn() }));
+vi.mock("@/lib/parent-pay-server", () => ({ hasPaidAccess: (...args: unknown[]) => hasPaid(...args), LINK_COLUMNS: "", settleLinkFromStripe: vi.fn(), expireParentSession: (...args: unknown[]) => expireSession(...args) }));
 vi.mock("@/lib/stripe-config", async (original) => ({
   ...await original<typeof import("@/lib/stripe-config")>(),
   isStripeBillingEnabled: () => true,
-  getStripeConfig: () => ({ siteUrl: "https://pastpaperprep.com", allMonthlyPriceId: "price_all_m", allAnnualPriceId: "price_all_a", singleMonthlyPriceId: "price_s_m", singleAnnualPriceId: "price_s_a", customMonthlyPriceId: "price_c_m", customAnnualPriceId: "price_c_a" }),
+  getStripeConfig: () => ({ secretKey: "sk_test_x", siteUrl: "https://pastpaperprep.com", allMonthlyPriceId: "price_all_m", allAnnualPriceId: "price_all_a", singleMonthlyPriceId: "price_s_m", singleAnnualPriceId: "price_s_a", customMonthlyPriceId: "price_c_m", customAnnualPriceId: "price_c_a" }),
 }));
+vi.mock("@/lib/stripe", () => ({ createStripeClient: vi.fn(() => ({ stripe: true })) }));
 vi.mock("@/lib/transactional-email", () => ({ transactionalEmailConfig: () => ({ apiKey: "re_x", from: "hello@pastpaperprep.com" }), sendTransactionalEmail: (...args: unknown[]) => send(...args) }));
-import { POST } from "@/app/api/parent-pay/link/route";
+import { DELETE, POST } from "@/app/api/parent-pay/link/route";
 
 const USER = { id: "11111111-1111-4111-8111-111111111111", email: "kid@example.com" };
 const post = (body: unknown) => POST(new Request("https://pastpaperprep.com/api/parent-pay/link", { method: "POST", body: typeof body === "string" ? body : JSON.stringify(body) }));
@@ -71,5 +72,32 @@ describe("POST /api/parent-pay/link", () => {
     const body = await (await post({ productId: "bundle_all", interval: "monthly", parentEmail: "mum@example.com" })).json();
     expect(body).toMatchObject({ emailed: "limit", pass: null });
     expect(send).not.toHaveBeenCalled();
+  });
+
+  it("expires the Checkout Session of a link it replaces", async () => {
+    adminRpc.mockImplementation(async (name: string) => name === "create_parent_pay_link"
+      ? { data: [{ link_id: "link-2", link_expires_at: "2026-12-11T10:00:00Z", pass_expires_at: null, replaced_session_id: "cs_test_old" }], error: null }
+      : { data: true, error: null });
+    expect((await post({ productId: "bundle_all", interval: "monthly" })).status).toBe(200);
+    expect(expireSession).toHaveBeenCalledWith(expect.anything(), "cs_test_old");
+  });
+});
+
+describe("DELETE /api/parent-pay/link", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    process.env.PARENT_PAY_LINK_ENABLED = "true";
+    getUser.mockResolvedValue({ data: { user: USER } });
+  });
+
+  it("cancels the link and expires its Checkout Session so the parent can't pay", async () => {
+    adminRpc.mockResolvedValue({ data: [{ cancelled: true, checkout_session_id: "cs_test_open" }], error: null });
+    expect(await (await DELETE()).json()).toEqual({ cancelled: true });
+    expect(adminRpc).toHaveBeenCalledWith("cancel_parent_pay_link", { p_user_id: USER.id });
+    expect(expireSession).toHaveBeenCalledWith(expect.anything(), "cs_test_open");
+
+    adminRpc.mockResolvedValue({ data: [{ cancelled: false, checkout_session_id: null }], error: null });
+    expect(await (await DELETE()).json()).toEqual({ cancelled: false });
+    expect(expireSession).toHaveBeenCalledTimes(1);
   });
 });

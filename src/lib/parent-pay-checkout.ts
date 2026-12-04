@@ -7,6 +7,7 @@ import type { ParentPlanSnapshot } from "@/lib/parent-pay";
  * Order: link still open → reuse its live session → student still has no plan → shared checkout
  * reservation → customer → no conflicting Stripe billing → confirm under the reservation → create the
  * session on the student's own customer → remember it on the link → release the reservation.
+ * The session never outlives the link, and one created while the link was being cancelled is expired.
  */
 
 export type ParentLinkRow = {
@@ -47,6 +48,8 @@ export type ParentCheckoutDeps = {
   referralCode(userId: string): Promise<string | null>;
   price(snapshot: ParentPlanSnapshot): { priceId: string; quantity: number };
   createSession(params: Record<string, unknown>, idempotencyKey: string): Promise<{ id: string; url: string | null }>;
+  /** Best effort; never throws. */
+  expireSession(sessionId: string): Promise<void>;
   newIntentId(): string;
   now(): number;
 };
@@ -58,6 +61,16 @@ export type ParentCheckoutResult =
   | { kind: "unavailable"; reason: "has_plan" | "busy" | "billing" | "no_student" };
 
 const BANK_PRODUCT = /^bank_[a-z0-9_]{1,60}$/;
+// Stripe accepts a Checkout expiry between 30 minutes and 24 hours from now.
+const MIN_SESSION_SECONDS = 31 * 60;
+const MAX_SESSION_SECONDS = 23 * 60 * 60 + 55 * 60;
+
+/** The session ends with the link (within Stripe's 30 min–24 h window). */
+export function sessionExpiry(linkExpiresAt: string, nowMs: number): number {
+  const now = Math.floor(nowMs / 1000);
+  const link = Math.floor(Date.parse(linkExpiresAt) / 1000);
+  return Math.max(now + MIN_SESSION_SECONDS, Math.min(link, now + MAX_SESSION_SECONDS));
+}
 
 export function snapshotOf(link: ParentLinkRow): ParentPlanSnapshot | null {
   const interval = link.billing_interval === "monthly" || link.billing_interval === "annual" ? link.billing_interval : null;
@@ -81,6 +94,11 @@ export async function startParentCheckout(deps: ParentCheckoutDeps, input: { tok
       return { kind: "paid" };
     }
     if (existing.status === "open" && existing.url && existing.expires_at > nowSeconds + 120 && Date.parse(link.expires_at) > deps.now()) {
+      // Access can change while a session is open (a complimentary grant, say): never send a parent to pay twice.
+      if (await deps.studentHasPaidAccess(link.user_id)) {
+        await deps.expireSession(existing.id);
+        return { kind: "unavailable", reason: "has_plan" };
+      }
       return { kind: "redirect", url: existing.url };
     }
   }
@@ -104,6 +122,9 @@ export async function startParentCheckout(deps: ParentCheckoutDeps, input: { tok
     if (await deps.hasConflictingBilling(customerId, link.user_id)) return { kind: "unavailable", reason: "billing" };
     await deps.expireOpenSessions(customerId);
     if (!await deps.confirm(link.user_id, intentId)) return { kind: "unavailable", reason: "has_plan" };
+    // The student may have cancelled or replaced the link since we first read it.
+    const current = await deps.findLink(input.tokenHash);
+    if (!current || current.id !== link.id || current.status !== "open") return { kind: "closed", reason: current?.status === "paid" ? "paid" : "cancelled" };
 
     const { priceId, quantity } = deps.price(snapshot);
     const referralCode = await deps.referralCode(link.user_id);
@@ -133,12 +154,17 @@ export async function startParentCheckout(deps: ParentCheckoutDeps, input: { tok
       success_url: `${payUrl}?paid=1`,
       cancel_url: payUrl,
       allow_promotion_codes: true,
+      expires_at: sessionExpiry(link.expires_at, deps.now()),
       subscription_data: { metadata: subscriptionMetadata },
       metadata,
     }, `pastpaperprep-parent-checkout-${intentId}`);
     keepLease = false;
     if (!session.url) throw new Error("Stripe did not return a checkout URL");
-    await deps.attachSession(link.id, session.id);
+    if (!await deps.attachSession(link.id, session.id)) {
+      // Cancelled while we were creating it: the parent must not be able to pay.
+      await deps.expireSession(session.id);
+      return { kind: "closed", reason: "cancelled" };
+    }
     return { kind: "redirect", url: session.url };
   } finally {
     // Like the normal checkout, the lease covers only the checks and the create, not the open session.
