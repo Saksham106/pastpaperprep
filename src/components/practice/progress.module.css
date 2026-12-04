@@ -6,7 +6,7 @@
 .label { color: var(--muted); font: 600 .72rem/1.2 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
 
 .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-@media (min-width: 1100px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .stats { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); } }
 .stats > div { display: grid; align-content: start; gap: 5px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-raised); }
 .stats strong { font: 400 1.6rem/1.15 var(--font-serif); }
 .stats small { color: var(--muted); font-size: 1rem; }
@@ -127,3 +127,15 @@
   .heatGrid i { border-radius: 2px; }
   .heatStats { padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--line); grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Results: topics to work on and recent practice, as plain rows. */
+.resultList { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-raised); }
+.resultList li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 16px; padding: 10px 16px; border-top: 1px solid var(--line); font-size: .92rem; }
+.resultList li:first-child { border-top: 0; }
+.resultList small { color: var(--muted); font-size: .82rem; }
+.resultList a { color: var(--cobalt-strong); font-weight: 700; font-size: .88rem; text-decoration: none; }
+.resultList a:hover { text-decoration: underline; }
+.resultScore { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.recent li { grid-template-columns: minmax(0, 1fr) auto; }
+.recent a { color: var(--ink); font-weight: 400; font-size: .92rem; }
+@media (max-width: 560px) { .resultList li { grid-template-columns: minmax(0, 1fr) auto; } .resultScore { display: none; } }

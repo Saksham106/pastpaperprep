@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { createClient, getClaims, from, savedUpsert, attemptUpsert, deleteEq } = vi.hoisted(() => ({
+const { createClient, getClaims, from, savedUpsert, attemptUpsert, deleteEq, recordPracticeResult } = vi.hoisted(() => ({
+  recordPracticeResult: vi.fn(),
   createClient: vi.fn(),
   getClaims: vi.fn(),
   from: vi.fn(),
@@ -10,6 +11,7 @@ const { createClient, getClaims, from, savedUpsert, attemptUpsert, deleteEq } = 
 }));
 
 vi.mock("@/lib/supabase/server", () => ({ createClient }));
+vi.mock("@/lib/practice-results-server", () => ({ recordPracticeResult }));
 
 import { POST } from "@/app/api/study-state/route";
 
@@ -26,6 +28,7 @@ describe("POST /api/study-state", () => {
     savedUpsert.mockResolvedValue({ error: null });
     attemptUpsert.mockResolvedValue({ error: null });
     deleteEq.mockResolvedValue({ error: null });
+    recordPracticeResult.mockResolvedValue(true);
     from.mockImplementation((table: string) => {
       if (table === "saved_questions") {
         const deletion = { eq: vi.fn(() => deletion) };
@@ -46,6 +49,22 @@ describe("POST /api/study-state", () => {
     expect(unauthenticated.status).toBe(401);
     expect(invalid.status).toBe(400);
     expect(savedUpsert).not.toHaveBeenCalled();
+  });
+
+  it("records a self-grade as practised plus a result written by the server", async () => {
+    const response = await POST(request({ bank: "ib-sl", questionId: "2026-may-p1-tz1-q1", action: "grade", grade: "partly" }));
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ saved: false, attempted: true, result: { grade: "partly", source: "self" } });
+    expect(attemptUpsert).toHaveBeenCalledWith({ user_id: "user-id", bank_slug: "ib-sl", question_id: "2026-may-p1-tz1-q1" }, expect.anything());
+    expect(recordPracticeResult).toHaveBeenCalledWith({ userId: "user-id", bank: "ib-sl", questionId: "2026-may-p1-tz1-q1", source: "self", grade: "partly" });
+  });
+
+  it("rejects a missing or unknown grade, and reports a result that couldn't be saved", async () => {
+    expect((await POST(request({ bank: "ib-sl", questionId: "2026-may-p1-tz1-q1", action: "grade" }))).status).toBe(400);
+    expect((await POST(request({ bank: "ib-sl", questionId: "2026-may-p1-tz1-q1", action: "grade", grade: "perfect" }))).status).toBe(400);
+    recordPracticeResult.mockResolvedValueOnce(false);
+    expect((await POST(request({ bank: "ib-sl", questionId: "2026-may-p1-tz1-q1", action: "grade", grade: "got" }))).status).toBe(503);
   });
 
   it("rejects unknown questions before authentication", async () => {

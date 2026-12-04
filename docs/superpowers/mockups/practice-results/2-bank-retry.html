@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Practice results: retry in the bank</title><link rel="stylesheet" href="shared.css">
+<style>
+.layout { display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: start; }
+.filters { background: var(--raised); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 14px; font-size: .88rem; }
+.filters h3 { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.filters label { display: flex; gap: 8px; align-items: center; padding: 3px 0; }
+.filters .count { margin-left: auto; color: var(--muted); font-size: .78rem; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.chip { border: 1px solid var(--cobalt); color: var(--cobalt); background: var(--cobalt-faint); border-radius: 999px; padding: 3px 10px; font-size: .8rem; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: .85rem; color: var(--muted); }
+.mini { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; font-size: .85rem; }
+.cards { display: grid; gap: 12px; }
+</style></head>
+<body><main>
+<header><h1>2 · "Retry what I got wrong"</h1><p class="note">A third box in the bank's existing Study filter group. Signed-in only, like "Not practised yet".</p></header>
+
+<div class="layout">
+  <aside class="filters">
+    <div><h3>Topic</h3><label><input type="checkbox" checked> Vectors <span class="count">12/48</span></label><label><input type="checkbox"> Algebra <span class="count">30/120</span></label></div>
+    <div><h3>Study</h3>
+      <label><input type="checkbox"> Saved questions only</label>
+      <label><input type="checkbox"> Not practised yet</label>
+      <label><input type="checkbox" checked> To retry <span class="count">5</span></label>
+    </div>
+  </aside>
+  <section>
+    <div class="chips"><span class="chip">Vectors ✕</span><span class="chip">To retry ✕</span></div>
+    <div class="toolbar"><span>5 questions</span><span>Newest first</span></div>
+    <div class="cards">
+      <article class="card"><div class="mini"><span>2024 May/June · Paper 4 · Question 7</span><span class="badge missed">✗ Missed</span></div></article>
+      <article class="card"><div class="mini"><span>2023 Oct/Nov · Paper 2 · Question 12</span><span class="badge partly">3 / 5 · Pepper</span></div></article>
+      <article class="card"><div class="mini"><span>2023 May/June · Paper 4 · Question 9</span><span class="badge partly">◐ Partly</span></div></article>
+    </div>
+  </section>
+</div>
+<p class="note">"To retry" = the latest result is Partly or Missed (self-grade or Pepper, whichever is newer). Retrying and picking Got it removes it from the list on the next visit, not mid-session (same rule as "Not practised yet", so the card doesn't vanish under the student's finger). Deep link: <code>/banks/&lt;bank&gt;?retry=1&amp;topic=Vectors</code>, used by /progress.</p>
+</main></body></html>

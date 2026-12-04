@@ -21,7 +21,8 @@ describe("ProgressContent", () => {
   it("shows the streak, this week, the exam month, a year heat map, topic bars and milestones", () => {
     render(<ProgressContent summary={summary} preferences={prefs()} detailed={[aa]} others={[]} />);
     expect(screen.getByText("4 weeks")).toBeInTheDocument();
-    expect(screen.getByText(/Best: 4 · 5 a week keeps it/)).toBeInTheDocument();
+    // Four counted weeks in a row earn a streak freeze.
+    expect(screen.getByText("❄ 1 freeze · Best: 4")).toBeInTheDocument();
     expect(screen.getByText("May 2027")).toBeInTheDocument();
     expect(screen.getByText(/22 weeks to go/)).toBeInTheDocument();
     const heat = screen.getByRole("img", { name: "24 questions practised on 4 days" });
@@ -58,5 +59,39 @@ describe("ProgressContent", () => {
   it("never claims mastery or grades", () => {
     const { container } = render(<ProgressContent summary={summary} preferences={prefs()} detailed={[aa]} others={[]} />);
     expect(container.textContent).not.toMatch(/master|grade|weak/i);
+  });
+
+  it("says when a freeze covered last week", () => {
+    const frozen = summarizePractice(rows.filter((row) => !row.questionId.startsWith("2026-11-25")).map((row) => ({ ...row, at: new Date(row.at.getTime() - 7 * 86_400_000) })).concat(
+      Array.from({ length: 6 }, (_, i) => ({ bank: "ib-hl", questionId: `x${i}`, at: new Date("2026-11-17T12:00:00Z") }))), { now: new Date("2026-12-01T10:00:00Z") });
+    render(<ProgressContent summary={frozen} preferences={prefs()} detailed={[]} others={[]} />);
+    expect(screen.getByText(/Freeze used last week/)).toBeInTheDocument();
+  });
+
+  it("shows right this week, topics to work on with a retry link, and recent practice", () => {
+    const results = {
+      rightThisWeek: { rate: 0.64, graded: 22 },
+      weak: [{ bank: "ib-hl", bankName: "IB Math AA HL", topic: "Vectors", graded: 6, right: 2, score: 0.4, retry: 4, href: "/banks/ib-hl?topic=Vectors&retry=1" }],
+      recent: [
+        { bank: "ib-hl", questionId: "q1", label: "2024 May · P1 Q7", topic: "Vectors", day: "2026-12-01", href: "/banks/ib-hl?set=q1", result: { grade: "missed" as const, source: "self" as const } },
+        { bank: "ib-hl", questionId: "q2", label: "2024 May · P1 Q8", topic: null, day: "2026-11-30", href: "/banks/ib-hl?set=q2" },
+      ],
+    };
+    const { container } = render(<ProgressContent summary={summary} preferences={prefs()} detailed={[aa]} others={[]} results={results} />);
+    expect(screen.getByText("64%")).toBeInTheDocument();
+    expect(screen.getByText("of 22 marked")).toBeInTheDocument();
+    expect(screen.getByText("2 of 6 right")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Retry 4" })).toHaveAttribute("href", "/banks/ib-hl?topic=Vectors&retry=1");
+    const recent = screen.getByRole("heading", { name: "Recent practice" }).closest("section")!;
+    expect(within(recent).getByText("Wrong")).toBeInTheDocument();
+    expect(within(recent).getByRole("link", { name: /Vectors · 2024 May · P1 Q7 · today/ })).toHaveAttribute("href", "/banks/ib-hl?set=q1");
+    expect(within(recent).getByText(/yesterday/)).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/master|grade|weak/i);
+  });
+
+  it("leaves results sections out when nothing has been marked", () => {
+    render(<ProgressContent summary={summary} preferences={prefs()} detailed={[aa]} others={[]} results={{ rightThisWeek: null, weak: [], recent: [] }} />);
+    expect(screen.queryByText("Right this week")).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Topics to work on" })).not.toBeInTheDocument();
   });
 });

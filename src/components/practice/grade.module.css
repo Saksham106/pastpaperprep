@@ -1,0 +1,17 @@
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--cobalt) 18%, var(--line)); }
+.ask { margin-right: 4px; color: var(--ink-soft); font-size: .86rem; line-height: 1.4; }
+.pill { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 13px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface-raised); color: var(--ink-soft); font: inherit; font-size: .84rem; font-weight: 500; line-height: 1; cursor: pointer; }
+.pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--grade); }
+.pill:hover { border-color: var(--grade); }
+.pill:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.pill:disabled { cursor: progress; opacity: .7; }
+.pill.on { border-color: var(--grade); background: var(--grade-soft); color: var(--grade); }
+
+.badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; background: var(--grade-soft); color: var(--grade); font-size: .75rem; font-weight: 600; white-space: nowrap; }
+
+.got { --grade: #1f7a4d; --grade-soft: #e2f3ea; }
+.partly { --grade: #94650a; --grade-soft: #fbf0d6; }
+.missed { --grade: #b3364a; --grade-soft: #fbe5e8; }
+:global(:root[data-theme="dark"]) .got { --grade: #7ed3a5; --grade-soft: #1d3a2b; }
+:global(:root[data-theme="dark"]) .partly { --grade: #f0c46a; --grade-soft: #3d3218; }
+:global(:root[data-theme="dark"]) .missed { --grade: #f2a0ad; --grade-soft: #47222a; }

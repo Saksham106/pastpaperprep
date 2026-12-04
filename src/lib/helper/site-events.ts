@@ -4,6 +4,7 @@ import type { HelperMode } from "@/lib/helper/config";
 import { parseHelperCredits, parseHelperGuest, type HelperCredits, type HelperGuestAllowance } from "@/lib/helper/credits";
 import type { HelperTurn } from "@/lib/helper/request";
 import { safeHelperPath } from "@/lib/helper/site-paths";
+import { isGrade, type QuestionResult } from "@/lib/practice-results";
 
 export type SiteNavigationEvent = { type: "navigate"; kind: "bank" | "page" | "build"; path: string; label: string; bank?: string };
 export type SiteHelperEvent =
@@ -13,6 +14,8 @@ export type SiteHelperEvent =
   | SiteNavigationEvent
   /** credits is absent when the rules answered without AI, so nothing was spent; guest is a signed-out visitor's allowance. */
   | { type: "done"; credits?: HelperCredits; cost?: number; rules?: boolean; guest?: HelperGuestAllowance }
+  /** A marking reply saved as a practice result (signed-in, full mark scheme, total matching the question). */
+  | { type: "score"; bank: string; questionId: string; result: QuestionResult }
   | { type: "error"; message: string; status: number };
 
 /** One line of the stream, or null for anything malformed or unsafe (a navigation to a path we don't allow). */
@@ -44,6 +47,14 @@ export function parseSiteEvent(line: string): SiteHelperEvent | null {
         ...(event.rules === true ? { rules: true } : {}),
         ...(parseHelperGuest(event.guest) ? { guest: parseHelperGuest(event.guest)! } : {}),
       };
+    case "score": {
+      const result = event.result as Record<string, unknown> | null;
+      if (typeof event.bank !== "string" || typeof event.questionId !== "string" || !result || typeof result !== "object" || !isGrade(result.grade)) return null;
+      const earned = Number(result.earned);
+      const available = Number(result.available);
+      if (!Number.isFinite(earned) || !Number.isFinite(available) || available <= 0) return null;
+      return { type: "score", bank: event.bank, questionId: event.questionId, result: { grade: result.grade, source: "pepper", earned, available } };
+    }
     case "error":
       return typeof event.message === "string" ? { type: "error", message: event.message, status: typeof event.status === "number" ? event.status : 0 } : null;
     default:

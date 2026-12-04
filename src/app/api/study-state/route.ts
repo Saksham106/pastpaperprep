@@ -4,10 +4,12 @@ import { getBank, type BankSlug } from "@/lib/banks";
 import { loadBankAssetManifest } from "@/lib/asset-manifest";
 import { createClient } from "@/lib/supabase/server";
 import { currentQuestionId, retiredQuestionIds } from "@/lib/question-id-aliases";
+import { isGrade } from "@/lib/practice-results";
+import { recordPracticeResult } from "@/lib/practice-results-server";
 
-type StudyAction = "save" | "unsave" | "attempt";
-type StudyRequest = { bank?: unknown; questionId?: unknown; action?: unknown };
-const ACTIONS = new Set<StudyAction>(["save", "unsave", "attempt"]);
+type StudyAction = "save" | "unsave" | "attempt" | "grade";
+type StudyRequest = { bank?: unknown; questionId?: unknown; action?: unknown; grade?: unknown };
+const ACTIONS = new Set<StudyAction>(["save", "unsave", "attempt", "grade"]);
 
 async function handlePOST(request: Request) {
   let body: StudyRequest;
@@ -25,7 +27,8 @@ async function handlePOST(request: Request) {
     !getBank(body.bank) ||
     typeof body.questionId !== "string" ||
     typeof body.action !== "string" ||
-    !ACTIONS.has(body.action as StudyAction)
+    !ACTIONS.has(body.action as StudyAction) ||
+    (body.action === "grade" && !isGrade(body.grade))
   ) {
     return NextResponse.json({ error: "Invalid study update" }, { status: 400 });
   }
@@ -59,14 +62,23 @@ async function handlePOST(request: Request) {
       .eq("bank_slug", bank)
       .in("question_id", [questionId, ...retiredQuestionIds(bank, questionId)]));
   } else {
+    // A grade is given after a reveal, so it also counts as practised (the reveal's own write may still be in flight).
     ({ error } = await supabase.from("attempts").upsert(record, {
       onConflict: "user_id,bank_slug,question_id",
       ignoreDuplicates: true,
     }));
+    if (!error && isGrade(body.grade)) {
+      const saved = await recordPracticeResult({ userId, bank, questionId, source: "self", grade: body.grade });
+      if (!saved) error = { message: "result" };
+    }
   }
 
   if (error) return NextResponse.json({ error: "Study progress could not be updated" }, { status: 503 });
-  return NextResponse.json({ saved: body.action === "save", attempted: body.action === "attempt" });
+  return NextResponse.json({
+    saved: body.action === "save",
+    attempted: body.action === "attempt" || body.action === "grade",
+    ...(body.action === "grade" ? { result: { grade: body.grade, source: "self" } } : {}),
+  });
 }
 
 export const POST = withFailureReporting("/api/study-state", handlePOST);

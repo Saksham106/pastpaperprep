@@ -37,7 +37,8 @@ const nextConfig: NextConfig = {
     "/api/exam-style/worksheets/[course]/[slug]": ["./private/exam-style/**/*.pdf"],
     "/api/assets/sign": ["./generated/asset-manifest/**"],
     "/api/assets/free": ["./generated/asset-manifest/**"],
-    "/api/study-state": ["./generated/asset-manifest/**"],
+    // A practice result also stores the question's main topic, read from the public bank index.
+    "/api/study-state": ["./generated/asset-manifest/**", "./public/bank-index/*.json"],
     "/api/questions/search": ["./generated/question-search/**"],
     // Question-image shapes for the first page of cards (src/lib/question-image-shapes.ts).
     "/banks/**": ["./src/data/image-shapes/*.json"],

@@ -23,6 +23,7 @@ import { helperPageContext, helperPageKind } from "@/lib/helper/site-paths";
 import { trackProductEvent } from "@/lib/product-analytics";
 import { createClient } from "@/lib/supabase/browser";
 import styles from "./helper.module.css";
+import { RESULT_SAVED_EVENT, type ResultSavedDetail } from "@/lib/practice-results";
 
 // One Pepper on every surface. Opened from a question, it has that question (and its mark scheme) attached and offers
 // hints, explanations and marking; opened from the floating button, it has none. Either way it can find, open and build.
@@ -100,6 +101,8 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
   const [hop, setHop] = useState(0);
   // The reply (by turn index) that just earned full marks on a marking request; only it celebrates.
   const [celebrate, setCelebrate] = useState<number | null>(null);
+  // Marking replies (by turn index) whose score was saved to the student's progress.
+  const [savedScores, setSavedScores] = useState<ReadonlySet<number>>(new Set());
   // What Pepper is doing for the reply in progress (not kept in the chat).
   const [steps, setSteps] = useState<string[]>([]);
   // A page to open by clicking its card, so the site's own navigation guards (unsaved worksheets) apply.
@@ -253,6 +256,9 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
         } else if (event.type === "done") {
           if (event.credits) setCredits(event.credits);
           rules = Boolean(event.rules);
+        } else if (event.type === "score") {
+          setSavedScores((existing) => new Set(existing).add(replyIndex));
+          window.dispatchEvent(new CustomEvent<ResultSavedDetail>(RESULT_SAVED_EVENT, { detail: { bank: event.bank, questionId: event.questionId, result: event.result } }));
         } else if (event.type === "error") outcome.failure = { message: event.message, status: event.status };
       }, controller.signal);
       if (!current()) return;
@@ -335,6 +341,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
     setTurns([]);
     setError("");
     setCelebrate(null);
+    setSavedScores(new Set());
     trackProductEvent("helper_clear", analytics);
     inputRef.current?.focus();
   };
@@ -474,6 +481,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
                 : <Image unoptimized width={0} height={0} src={turn.photo} alt="Your working" className={styles.thumb} />)}{turn.text && <p>{turn.text}</p>}</div>
               : <div key={index} className={`${styles.assistant} ${styles.enter}`}>
                 {turn.text && <HelperMessage text={turn.text} complete={!(busy && index === turns.length - 1)} celebrate={celebrate === index} />}
+                {savedScores.has(index) && <p className={styles.savedScore}>Saved to your progress</p>}
                 {turn.opened?.map((page) => (
                   <Link key={page.path} className={styles.opened} href={page.path} data-helper-open={page.path}>
                     <ArrowSquareOut weight="bold" aria-hidden="true" />

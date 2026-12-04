@@ -10,7 +10,9 @@ import { AnswerReviseLink, NotesTopicCard } from "@/components/NotesTopicCard";
 import type { CourseTone } from "@/components/CourseIcon";
 import type { NotesCard, NotesCardLesson } from "@/lib/course-notes/group-lessons";
 import { notesCardLesson, notesCardView } from "@/lib/notes-card";
-import { BookmarkSimple, BookOpenText, CaretDown, Check, CheckCircle, DownloadSimple, FilePlus, FileText, Funnel, MagnifyingGlass, ShareNetwork, X } from "@phosphor-icons/react";
+import { BookmarkSimple, BookOpenText, CaretDown, Check, DownloadSimple, FilePlus, FileText, Funnel, MagnifyingGlass, ShareNetwork, X } from "@phosphor-icons/react";
+import { GradeControl, ResultBadge, useResultSaved } from "@/components/practice/GradeControl";
+import { isGrade, needsRetry, type Grade, type QuestionResult } from "@/lib/practice-results";
 import type { PdfAnswerPlacement, PdfContent } from "@/lib/pdf-export";
 import { AnswerPlacementPrompt } from "@/components/AnswerPlacementPrompt";
 import { LargeExportConfirm } from "@/components/LargeExportConfirm";
@@ -200,7 +202,8 @@ function unique(questions: UnifiedQuestion[], value: (question: UnifiedQuestion)
 }
 
 export type ExplorerAccess = { authenticated: boolean; bankAccess: boolean; canExportPdf: boolean };
-export type ExplorerStudyState = { savedIds: string[]; attemptedIds: string[] };
+/** results: the latest "Did you get it right?" / Pepper result per question; null when it couldn't be read. */
+export type ExplorerStudyState = { savedIds: string[]; attemptedIds: string[]; results?: Record<string, QuestionResult> | null };
 
 const DEFAULT_EXPLORER_STATE: ExplorerState = { search: "", sort: DEFAULT_SORT, filters: {}, freeOnly: false, savedOnly: false, courseRoute: "all", visible: EXPLORER_PAGE_SIZE };
 const EMPTY_STUDY_STATE: ExplorerStudyState = { savedIds: [], attemptedIds: [] };
@@ -359,6 +362,7 @@ access: ExplorerAccess;
   const [freeOnly, setFreeOnly] = useState(initialState.freeOnly);
   const [savedOnly, setSavedOnly] = useState(initialState.savedOnly);
   const [unseenOnly, setUnseenOnly] = useState(Boolean(initialState.unseenOnly));
+  const [retryOnly, setRetryOnly] = useState(Boolean(initialState.retryOnly));
   // A topic page lists everything tagged with its topic; the bank page keeps to main topics.
   const topicPage = Boolean(routePreset?.topic);
   const [partialTopics, setPartialTopics] = useState(Boolean(initialState.partialTopics));
@@ -401,7 +405,7 @@ access: ExplorerAccess;
   const [pdfOpen, setPdfOpen] = useState(false);
   const [pdfUpgradeOpen, setPdfUpgradeOpen] = useState(false);
   /** Signed-out visitors see study tools; using one asks them to sign in (and remembers a question to save). */
-  const [signinPrompt, setSigninPrompt] = useState<null | { reason: "save"; questionId: string } | { reason: "saved-filter" }>(null);
+  const [signinPrompt, setSigninPrompt] = useState<null | { reason: "save"; questionId: string } | { reason: "saved-filter" } | { reason: "grade"; questionId: string; grade: Grade }>(null);
   const [pdfContent, setPdfContent] = useState<PdfContent>("both");
   // Questions-and-answers downloads ask where answers go once Download is pressed.
   const [placementPromptOpen, setPlacementPromptOpen] = useState(false);
@@ -426,6 +430,14 @@ access: ExplorerAccess;
   // "Not practised yet" lists what was unseen when the page opened (or the filter was switched on), so a question
   // doesn't vanish from the list the moment its answer is revealed.
   const [seenAtLoad, setSeenAtLoad] = useState(new Set(studyState.attemptedIds));
+  // Latest result per question; null until the account's results load (or when they can't be read: grading hides).
+  const [results, setResults] = useState<Record<string, QuestionResult> | null>(studyState.results ?? null);
+  // "To retry" lists what needed a retry when it was switched on, so a card regraded "Yes" doesn't vanish mid-session.
+  const [retryAtLoad, setRetryAtLoad] = useState<ReadonlySet<string>>(() => new Set(Object.entries(studyState.results ?? {}).filter(([, result]) => needsRetry(result)).map(([id]) => id)));
+  const [gradingIds, setGradingIds] = useState<ReadonlySet<string>>(new Set());
+  // Grades given on this page, so a member-state response that started earlier can't undo them.
+  const gradedRef = useRef(new Map<string, QuestionResult>());
+  const pendingGradeRef = useRef<{ questionId: string; grade: Grade } | null>(null);
   // The practised list failed to load (or the server couldn't read it): counts and "Not practised yet" wait for a retry.
   const [studyFailed, setStudyFailed] = useState(false);
   const [studyAttempt, setStudyAttempt] = useState(0);
@@ -560,9 +572,10 @@ access: ExplorerAccess;
     const accessible = effectiveFreeOnly ? matched.filter((question) => isPreviewQuestion(question.bankSlug, question.id)) : matched;
     const studied = savedOnly ? accessible.filter((question) => savedIds.has(question.id)) : accessible;
     // Until the practised list has loaded, "Not practised yet" lists nothing rather than treating every row as new.
-    if (unseenOnly && !studyKnown) return { matched, shown: [] };
-    return { matched, shown: unseenOnly ? studied.filter((question) => !seenAtLoad.has(question.id)) : studied };
-  }, [bankSlug, catalogQuestions, listFilters, indexLoaded, partialTopics, listSearch, searchResult, sort, effectiveFreeOnly, savedOnly, savedIds, unseenOnly, seenAtLoad, studyKnown]);
+    if ((unseenOnly && !studyKnown) || (retryOnly && !results)) return { matched, shown: [] };
+    const unseen = unseenOnly ? studied.filter((question) => !seenAtLoad.has(question.id)) : studied;
+    return { matched, shown: retryOnly ? unseen.filter((question) => retryAtLoad.has(question.id)) : unseen };
+  }, [bankSlug, catalogQuestions, listFilters, indexLoaded, partialTopics, listSearch, searchResult, sort, effectiveFreeOnly, savedOnly, savedIds, unseenOnly, seenAtLoad, studyKnown, retryOnly, results, retryAtLoad]);
   const { matched: matching, shown: filtered } = useMemo(() => listFor(effectiveCourseRoute), [listFor, effectiveCourseRoute]);
   const savedWorksheetView = Boolean(worksheetId) && !addingQuestions;
   // A chapter no question is mainly about (Accountancy's "Use of Spreadsheet in Business Applications" is only ever a
@@ -578,9 +591,9 @@ access: ExplorerAccess;
     const current = routeConfig.options.find((option) => option.id === effectiveCourseRoute);
     const other = routeConfig.options.find((option) => option.id !== effectiveCourseRoute && listFor(option.id).shown.length > 0);
     if (!current || !other) return null;
-    const narrowed = Object.values(listFilters).some((picked) => Array.isArray(picked) && picked.length) || Boolean(listSearch.trim()) || savedOnly || unseenOnly;
+    const narrowed = Object.values(listFilters).some((picked) => Array.isArray(picked) && picked.length) || Boolean(listSearch.trim()) || savedOnly || unseenOnly || retryOnly;
     return { id: other.id, from: current.label, to: other.label, count: listFor(other.id).shown.length, narrowed };
-  }, [filtered.length, routeConfig, effectiveCourseRoute, listFor, listFilters, listSearch, savedOnly, unseenOnly]);
+  }, [filtered.length, routeConfig, effectiveCourseRoute, listFor, listFilters, listSearch, savedOnly, unseenOnly, retryOnly]);
   const sharedSetView = !worksheetId && (sharedIds !== null || Boolean(sharedError));
   const sharedSetQuestions = useMemo(() => {
     if (!sharedIds || (indexUrl && !indexLoaded) || indexError || bootstrapPending) return [];
@@ -663,7 +676,9 @@ access: ExplorerAccess;
   const promptReturnPath = (() => {
     if (!signinPrompt || !hydrated) return returnPath;
     const params = new URLSearchParams(window.location.search);
-    if (signinPrompt.reason === "save") params.set("save", signinPrompt.questionId); else params.set("saved", "1");
+    if (signinPrompt.reason === "save") params.set("save", signinPrompt.questionId);
+    else if (signinPrompt.reason === "grade") params.set("grade", `${signinPrompt.grade}:${signinPrompt.questionId}`);
+    else params.set("saved", "1");
     return `${window.location.pathname}?${params}`;
   })();
   const openSigninPrompt = (prompt: NonNullable<typeof signinPrompt>) => {
@@ -785,7 +800,7 @@ access: ExplorerAccess;
     lockedViewSentRef.current = true;
     trackUpgrade("view", nudgeBank, "locked_card");
   }, [showsLockedCard, nudgeBank]);
-  const activeCount = Object.values(filters).reduce((count, values) => count + (values?.length ?? 0), (effectiveFreeOnly ? 1 : 0) + (savedOnly ? 1 : 0) + (unseenOnly ? 1 : 0));
+  const activeCount = Object.values(filters).reduce((count, values) => count + (values?.length ?? 0), (effectiveFreeOnly ? 1 : 0) + (savedOnly ? 1 : 0) + (unseenOnly ? 1 : 0) + (retryOnly ? 1 : 0));
   // Free-year questions sign through the cookie-less, CDN-cached route as soon as the URL state
   // is known; only locked questions wait for the member bootstrap.
   const freeAssetRequests = useMemo(() => !locationHydrated || localPreview || listPending ? [] : shownQuestions
@@ -826,6 +841,7 @@ access: ExplorerAccess;
       setFreeOnly(next.freeOnly);
       setSavedOnly(next.savedOnly);
       setUnseenOnly(Boolean(next.unseenOnly));
+      setRetryOnly(Boolean(next.retryOnly));
       setPartialTopics(Boolean(next.partialTopics));
       setCourseRoute(supportsCourseRoute(bank) ? next.courseRoute : defaultRouteSelection(bank));
       setShowMoreFilters(SECONDARY_FILTER_KEYS.some((key) => Boolean(next.filters[key]?.length)));
@@ -884,6 +900,12 @@ access: ExplorerAccess;
         for (const questionId of revealedRef.current) practised.add(questionId);
         setAttemptedIds(practised);
         setStudyFailed(Boolean(payload.studyStateUnavailable));
+        const loadedResults = payload.studyState.results && typeof payload.studyState.results === "object" && !Array.isArray(payload.studyState.results) ? { ...payload.studyState.results } : null;
+        if (loadedResults) {
+          setRetryAtLoad(new Set(Object.keys(loadedResults).filter((id) => needsRetry(loadedResults[id]))));
+          for (const [questionId, result] of gradedRef.current) loadedResults[questionId] = result;
+        }
+        setResults(loadedResults);
         if (payload.studyStateUnavailable) {
           setStudyError("Saved and attempted question state could not load. Your bank access is unaffected.");
         }
@@ -1099,17 +1121,20 @@ access: ExplorerAccess;
   useEffect(() => {
     const questionId = new URLSearchParams(window.location.search).get("save");
     if (questionId && /^[A-Za-z0-9._:-]{1,120}$/.test(questionId)) pendingSaveRef.current = questionId;
+    // Back from signing in to grade a question ("grade=got:<id>"): recorded once results load.
+    const graded = /^(got|partly|missed):([A-Za-z0-9._:-]{1,120})$/.exec(new URLSearchParams(window.location.search).get("grade") ?? "");
+    if (graded && isGrade(graded[1])) pendingGradeRef.current = { grade: graded[1], questionId: graded[2] };
   }, []);
 
 
   useEffect(() => {
     if (!locationHydrated || bootstrapPending) return;
-    const query = sharedSetView ? new URLSearchParams(window.location.search) : serializeExplorerState({ search, sort, filters, freeOnly: effectiveFreeOnly, savedOnly, unseenOnly, courseRoute: effectiveCourseRoute, visible, partialTopics }, { persistFreeChoice: !resolvedAccess.bankAccess, defaultPartialTopics: topicPage, bank });
+    const query = sharedSetView ? new URLSearchParams(window.location.search) : serializeExplorerState({ search, sort, filters, freeOnly: effectiveFreeOnly, savedOnly, unseenOnly, retryOnly, courseRoute: effectiveCourseRoute, visible, partialTopics }, { persistFreeChoice: !resolvedAccess.bankAccess, defaultPartialTopics: topicPage, bank });
     const params = routePreset && !sharedSetView && !worksheetId ? stripRoutePreset(preserveClearedRoutePreset(new URLSearchParams(query), routePreset), routePreset) : new URLSearchParams(query);
     if (worksheetId) { params.set("worksheet", worksheetId); if (worksheetMode === "edit") params.set("mode", "edit"); }
     const nextUrl = `${window.location.pathname}${params.size ? `?${params}` : ""}${window.location.hash}`;
     window.history.replaceState(window.history.state, "", nextUrl);
-  }, [bootstrapPending, effectiveCourseRoute, effectiveFreeOnly, filters, locationHydrated, partialTopics, resolvedAccess.bankAccess, routePreset, savedOnly, unseenOnly, search, sharedSetView, sort, topicPage, visible, worksheetId, worksheetMode, bank]);
+  }, [bootstrapPending, effectiveCourseRoute, effectiveFreeOnly, filters, locationHydrated, partialTopics, resolvedAccess.bankAccess, routePreset, savedOnly, unseenOnly, retryOnly, search, sharedSetView, sort, topicPage, visible, worksheetId, worksheetMode, bank]);
 
   const applySignedAssets = (assets: Map<string, SignedAsset>, owner: string | null) => {
     if (!scopeIsCurrent() || !assets.size) return;
@@ -1530,6 +1555,52 @@ access: ExplorerAccess;
     }
   };
 
+  const setResult = (questionId: string, result: QuestionResult) => {
+    gradedRef.current.set(questionId, result);
+    setResults((current) => current ? { ...current, [questionId]: result } : current);
+  };
+  useResultSaved(bank, (questionId, result) => {
+    if (!scopeIsCurrent()) return;
+    setResult(questionId, result);
+    revealedRef.current.add(questionId);
+    setAttemptedIds((current) => new Set(current).add(questionId));
+  });
+
+  const gradeQuestion = async (questionId: string, grade: Grade) => {
+    if (!scopeIsCurrent() || !bank) return;
+    if (!resolvedAccess.authenticated) { openSigninPrompt({ reason: "grade", questionId, grade }); return; }
+    if (gradingIds.has(questionId)) return;
+    const previous = results?.[questionId];
+    setResult(questionId, { grade, source: "self" });
+    setGradingIds((current) => new Set(current).add(questionId));
+    try {
+      const response = await fetch("/api/study-state", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ bank, questionId, action: "grade", grade }) });
+      if (!response.ok) throw new Error("Grade not saved");
+      if (!scopeIsCurrent()) return;
+      revealedRef.current.add(questionId);
+      setAttemptedIds((current) => new Set(current).add(questionId));
+      trackProductEvent("practice_grade", { bank, grade, freePreview: isPreviewQuestion(bank, questionId) });
+    } catch {
+      if (!scopeIsCurrent()) return;
+      if (previous) setResult(questionId, previous); else {
+        gradedRef.current.delete(questionId);
+        setResults((current) => { if (!current) return current; const next = { ...current }; delete next[questionId]; return next; });
+      }
+      setStudyError("Your answer is still open, but that result couldn't be saved. Try again.");
+    } finally {
+      if (scopeIsCurrent()) setGradingIds((current) => { const next = new Set(current); next.delete(questionId); return next; });
+    }
+  };
+
+  // Back from signing in to grade a question: record it once the account's results have loaded.
+  useEffect(() => {
+    const pending = pendingGradeRef.current;
+    if (!pending || !results || !resolvedAccess.authenticated) return;
+    pendingGradeRef.current = null;
+    void gradeQuestion(pending.questionId, pending.grade);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once, when the signed-in results first load
+  }, [results, resolvedAccess.authenticated]);
+
   const toggleQuestion = (id: string) => {
     setSelectionIsExplicit(true);
     setSelectedIds((current) => {
@@ -1717,7 +1788,7 @@ access: ExplorerAccess;
           <FilterSearch bank={bank} topics={options.topics} subtopics={searchSubtopics} earlier={searchEarlierSubtopics} years={options.years} selected={searchSelected} onToggle={toggle} questions={topicSourceQuestions}>
           {!resolvedAccess.bankAccess && bankHasFreeTier && <div className="filter-group" role="group" aria-labelledby="filter-access"><h3 id="filter-access">Access</h3><div className="filter-options"><label><input aria-label="Free questions only" type="checkbox" checked={effectiveFreeOnly} onChange={() => { setFreeOnly((current) => !current); restartResults(); }} /><span>Free questions only</span></label></div></div>}
           {/* Always in the sidebar, so it never pops in under the reader; it waits for the account before it answers a click. */}
-          <div className="filter-group" role="group" aria-labelledby="filter-study"><h3 id="filter-study">Study</h3><div className="filter-options"><label><input aria-label="Saved questions only" type="checkbox" checked={savedOnly} disabled={bootstrapPending && !resolvedAccess.authenticated} onChange={() => { if (!resolvedAccess.authenticated) { openSigninPrompt({ reason: "saved-filter" }); return; } setSavedOnly((current) => !current); restartResults(); }} /><span>Saved questions only</span></label>{resolvedAccess.authenticated && <label><input aria-label="Not practised yet" type="checkbox" checked={unseenOnly} onChange={() => { if (!unseenOnly) setSeenAtLoad(new Set(attemptedIds)); setUnseenOnly((current) => !current); restartResults(); }} /><span>Not practised yet</span></label>}</div></div>
+          <div className="filter-group" role="group" aria-labelledby="filter-study"><h3 id="filter-study">Study</h3><div className="filter-options"><label><input aria-label="Saved questions only" type="checkbox" checked={savedOnly} disabled={bootstrapPending && !resolvedAccess.authenticated} onChange={() => { if (!resolvedAccess.authenticated) { openSigninPrompt({ reason: "saved-filter" }); return; } setSavedOnly((current) => !current); restartResults(); }} /><span>Saved questions only</span></label>{resolvedAccess.authenticated && <label><input aria-label="Not practised yet" type="checkbox" checked={unseenOnly} onChange={() => { if (!unseenOnly) setSeenAtLoad(new Set(attemptedIds)); setUnseenOnly((current) => !current); restartResults(); }} /><span>Not practised yet</span></label>}{resolvedAccess.authenticated && results && <label><input aria-label="To retry" type="checkbox" checked={retryOnly} onChange={() => { if (!retryOnly) setRetryAtLoad(new Set(Object.keys(results).filter((id) => needsRetry(results[id])))); setRetryOnly((current) => !current); restartResults(); }} /><span>To retry</span></label>}</div></div>
           <FilterGroup label="Topics" filterKey="topics" values={options.topics} selected={filters.topics ?? []} onToggle={toggle} progress={topicCounts} />
           {!!filters.topics?.length && <div className="filter-group filter-partial"><div className="filter-options"><label><input type="checkbox" checked={partialTopics} onChange={() => { setPartialTopics((current) => !current); restartResults(); }} /><span>Include questions that partly cover a topic</span></label></div></div>}
           <FilterGroup label="Subtopics" filterKey="subtopics" values={visibleSubtopics} selected={filters.subtopics ?? []} onToggle={toggle} bank={bank} />
@@ -1757,6 +1828,7 @@ access: ExplorerAccess;
             {effectiveFreeOnly && <button aria-label="Remove free questions only filter" onClick={() => setFreeOnly(false)}>Free only <X /></button>}
             {savedOnly && <button aria-label="Remove saved questions only filter" onClick={() => setSavedOnly(false)}>Saved only <X /></button>}
             {unseenOnly && <button aria-label="Remove not practised yet filter" onClick={() => setUnseenOnly(false)}>Not practised yet <X /></button>}
+            {retryOnly && <button aria-label="Remove to retry filter" onClick={() => setRetryOnly(false)}>To retry <X /></button>}
             {Object.entries(filters).flatMap(([key, values]) => (values ?? []).map((value) => <button key={`${key}-${value}`} onClick={() => toggle(key as MultiKey, value)}>{key === "officialItems" ? `Syllabus ${value}` : formatPublicLabel(bank === "igcse" || bank === "igcse-additional" ? formatMathsPickerLabel(bank, value) : value)} <X /></button>))}
           </div>}
           {!savedWorksheetView && !sharedSetView && topicNotes && notesCard && resultQuestions.length > 0 && <NotesTopicCard key={topicNotes.key} bank={bank ?? ""} tone={notesTone} view={topicNotes} courseHref={notesCard.courseHref} sentViews={sentUpgradeViews} onClosed={() => resultsHeadingRef.current?.focus()} />}
@@ -1769,7 +1841,7 @@ access: ExplorerAccess;
                 if (!scopeIsCurrent()) return;
                 setSignedAssets((current) => new Map(current).set(signedAssetKey(question.id, "answer"), asset));
                 if (asset.details) setCatalogQuestions((current) => current.map((item) => item.id === question.id ? mergeQuestionRichDetails(item, asset.details!) : item));
-              }} selected={selectedIds.has(question.id)} selectable={!savedWorksheetView && !sharedSetView} onSelect={() => toggleQuestion(question.id)} saved={savedIds.has(question.id)} attempted={attemptedIds.has(question.id)} onToggleSaved={() => { if (bootstrapPending) return; if (resolvedAccess.authenticated) void toggleSaved(question.id); else openSigninPrompt({ reason: "save", questionId: question.id }); }} onAttempt={() => recordAttempt(question.id)} onReveal={() => recordReveal(question.id)} locked={nudgesActive ? { title: `${question.year} paper · on any plan`, body: indexLoaded ? `Unlock ${paidCount.toLocaleString("en-US")} more ${bankShortName} questions with mark schemes and PDFs.` : `Unlock every ${bankShortName} question with mark schemes and PDFs.`, href: upgradeLink("locked_card"), onClick: () => trackUpgrade("click", nudgeBank, "locked_card") } : undefined} />{nudgesActive && milestoneQuestionId === question.id && <PracticeMilestone bank={nudgeBank} facts={yearFacts} href={upgradeLink("practice_milestone")} onDismiss={() => setMilestoneQuestionId("")} />}{renderFeedSlot(index + 1, index === shownQuestions.length - 1)}</Fragment>;
+              }} selected={selectedIds.has(question.id)} selectable={!savedWorksheetView && !sharedSetView} onSelect={() => toggleQuestion(question.id)} saved={savedIds.has(question.id)} attempted={attemptedIds.has(question.id)} result={results?.[question.id]} grading={gradingIds.has(question.id)} onGrade={results || !resolvedAccess.authenticated ? (grade) => void gradeQuestion(question.id, grade) : undefined} onToggleSaved={() => { if (bootstrapPending) return; if (resolvedAccess.authenticated) void toggleSaved(question.id); else openSigninPrompt({ reason: "save", questionId: question.id }); }} onAttempt={() => recordAttempt(question.id)} onReveal={() => recordReveal(question.id)} locked={nudgesActive ? { title: `${question.year} paper · on any plan`, body: indexLoaded ? `Unlock ${paidCount.toLocaleString("en-US")} more ${bankShortName} questions with mark schemes and PDFs.` : `Unlock every ${bankShortName} question with mark schemes and PDFs.`, href: upgradeLink("locked_card"), onClick: () => trackUpgrade("click", nudgeBank, "locked_card") } : undefined} />{nudgesActive && milestoneQuestionId === question.id && <PracticeMilestone bank={nudgeBank} facts={yearFacts} href={upgradeLink("practice_milestone")} onDismiss={() => setMilestoneQuestionId("")} />}{renderFeedSlot(index + 1, index === shownQuestions.length - 1)}</Fragment>;
             })}
           </div>
           {!savedWorksheetView && !sharedSetView && filtered.length === 0 && (otherTierFallback
@@ -1818,7 +1890,7 @@ access: ExplorerAccess;
           {worksheetStatus && <p role={worksheetStatus.endsWith("…") ? "status" : "alert"}>{worksheetStatus}</p>}
         </>}
       </section></div>}
-      {signinPrompt && <div className="pdf-backdrop" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) setSigninPrompt(null); }}><section ref={signinPromptRef} className="pdf-dialog access-upgrade-dialog" role="dialog" aria-modal="true" aria-labelledby="signin-prompt-title"><button className="pdf-close" aria-label="Close" onClick={() => setSigninPrompt(null)}><X /></button><span className="access-upgrade-icon"><BookmarkSimple aria-hidden="true" weight="bold" /></span><h2 id="signin-prompt-title">{signinPrompt.reason === "save" ? "Save this question" : "Your saved questions"}</h2><p>Create a free account to save questions and come back to them anytime.</p><IntentPrefetchLink className="button primary" href={`/login?mode=sign-up&next=${encodeURIComponent(promptReturnPath)}`} onClick={() => trackProductEvent("study_signin_prompt_click", { bank: bank ?? "unknown", reason: signinPrompt.reason, action: "sign_up" })}>Create free account</IntentPrefetchLink><p className="signin-prompt-alt">Have an account? <IntentPrefetchLink href={`/login?next=${encodeURIComponent(promptReturnPath)}`} onClick={() => trackProductEvent("study_signin_prompt_click", { bank: bank ?? "unknown", reason: signinPrompt.reason, action: "sign_in" })}>Sign in</IntentPrefetchLink></p></section></div>}
+      {signinPrompt && <div className="pdf-backdrop" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) setSigninPrompt(null); }}><section ref={signinPromptRef} className="pdf-dialog access-upgrade-dialog" role="dialog" aria-modal="true" aria-labelledby="signin-prompt-title"><button className="pdf-close" aria-label="Close" onClick={() => setSigninPrompt(null)}><X /></button><span className="access-upgrade-icon"><BookmarkSimple aria-hidden="true" weight="bold" /></span><h2 id="signin-prompt-title">{signinPrompt.reason === "save" ? "Save this question" : signinPrompt.reason === "grade" ? "Track your results" : "Your saved questions"}</h2><p>{signinPrompt.reason === "grade" ? "Create a free account to see what you got right and retry the rest." : "Create a free account to save questions and come back to them anytime."}</p><IntentPrefetchLink className="button primary" href={`/login?mode=sign-up&next=${encodeURIComponent(promptReturnPath)}`} onClick={() => trackProductEvent("study_signin_prompt_click", { bank: bank ?? "unknown", reason: signinPrompt.reason, action: "sign_up" })}>Create free account</IntentPrefetchLink><p className="signin-prompt-alt">Have an account? <IntentPrefetchLink href={`/login?next=${encodeURIComponent(promptReturnPath)}`} onClick={() => trackProductEvent("study_signin_prompt_click", { bank: bank ?? "unknown", reason: signinPrompt.reason, action: "sign_in" })}>Sign in</IntentPrefetchLink></p></section></div>}
       {pdfUpgradeOpen && <div className="pdf-backdrop" role="presentation"><section ref={pdfUpgradeDialogRef} className="pdf-dialog access-upgrade-dialog" role="dialog" aria-modal="true" aria-labelledby="pdf-upgrade-title"><button className="pdf-close" aria-label="Close PDF access message" onClick={() => setPdfUpgradeOpen(false)}><X /></button><span className="access-upgrade-icon"><DownloadSimple aria-hidden="true" weight="bold" /></span><h2 id="pdf-upgrade-title">Saving PDFs needs paid access</h2><p>Save and download PDFs with paid access to this question bank.</p>{pdfQuote && <Testimonial testimonial={pdfQuote} variant="inline" signedOutOnly />}<IntentPrefetchLink className="button primary" href={upgradeLink("pdf_dialog")} onClick={() => { if (bank) trackUpgrade("click", bank, "pdf_dialog"); }}>{PLANS_LABEL}</IntentPrefetchLink></section></div>}
       {hasPeriodicTable(bank) && <PeriodicTableButton variant="floating" source="bank" />}
       {/* The sheet follows the eras of the questions listed: 2020-21 only, 2022+ only, or both, labelled. */}
@@ -1859,7 +1931,7 @@ function notesLinkFor(links: Record<string, { href: string; label: string }> | u
   return undefined;
 }
 
-function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, fullPaperHref, unlocked, authenticated, localPreview, scopeIsCurrent, freeAnswer, priority = false, questionAsset, answerAsset, onQuestionAssetError, onAnswerAssetError, onAnswerAsset, selected, selectable, onSelect, saved, attempted, onToggleSaved, onAttempt, onReveal, locked }: {
+function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, fullPaperHref, unlocked, authenticated, localPreview, scopeIsCurrent, freeAnswer, priority = false, questionAsset, answerAsset, onQuestionAssetError, onAnswerAssetError, onAnswerAsset, selected, selectable, onSelect, saved, attempted, result, grading, onGrade, onToggleSaved, onAttempt, onReveal, locked }: {
   question: UnifiedQuestion;
   notesLink?: { href: string; label: string };
   notesLesson?: NotesCardLesson;
@@ -1882,6 +1954,10 @@ function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, 
   onSelect: () => void;
   saved: boolean;
   attempted: boolean;
+  /** The latest result; onGrade is absent when results can't be read (grading then hides). */
+  result?: QuestionResult;
+  grading?: boolean;
+  onGrade?: (grade: Grade) => void;
   onToggleSaved: () => void;
   onAttempt: () => void;
   onReveal: () => void;
@@ -2018,10 +2094,10 @@ function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, 
       {unlocked ? <div className="question-images">{questionAsset ? questionAsset.urls.map((source, index) => <SourceCropImage key={source} bankSlug={question.bankSlug} questionId={question.id} src={source} priority={priority && index === 0} crop={questionAsset.displayCrops?.[index]} size={questionAsset.sizesPx?.[index] ?? question.imageSizes?.[index]} alt={`Original question ${question.number}${questionAsset.urls.length > 1 ? ` page ${index + 1}` : ""}`} onError={onQuestionAssetError} />) : <><AssetPlaceholder size={visiblePlaceholderSize(question.bankSlug, question.id, question.imageSizes?.[0])} label="Loading original question" />{Array.from({ length: Math.max(0, question.questionImageCount - 1) }, (_, index) => <AssetPlaceholder key={index} size={question.imageSizes?.[index + 1]} />)}</>}{question.accessibleText ? <p className="sr-only question-transcript">{question.accessibleText}</p> : null}</div> : <div className="question-locked"><strong>{locked?.title ?? "Paid plan required"}</strong><span>{locked?.body ?? "Unlock this bank’s full question set, answers, and PDF export."}</span><IntentPrefetchLink className={locked ? "button primary question-locked-upgrade" : "question-locked-action"} href={locked?.href ?? plansHrefFor(authenticated)} onClick={locked?.onClick}>{locked ? `Unlock from ${UPGRADE_PRICE_LABEL}` : PLANS_LABEL}</IntentPrefetchLink></div>}
       <div className="question-actions">
         <div className="question-action-buttons">{unlocked ? ((question.solution || question.markschemeImageCount > 0) ? <button className="answer-toggle" disabled={answerLoading} aria-expanded={answerOpen} onClick={toggleAnswer} onPointerEnter={prefetchAnswer} onFocus={prefetchAnswer} onTouchStart={prefetchAnswer}>{answerLoading ? "Loading answer..." : answerOpen ? "Hide answer" : "Show answer"}</button> : <span className="muted">Answer coming soon</span>) : null}{showExplanationButton && <button className="answer-toggle" disabled={explanationLoading} aria-expanded={explanationOpen} onClick={toggleExplanation}>{explanationLoading ? "Loading explanation..." : explanationOpen ? "Hide explanation" : "Explanation"}</button>}{unlocked && !localPreview && helperEnabledForBank(question.bankSlug) && <HelperLauncher bank={question.bankSlug} questionId={question.id} questionLabel={`${question.year} ${question.session} · Paper ${question.paper} · Question ${question.number}`} authenticated={authenticated} freePreview={freeAnswer} />}{answerError && <span className="muted" role="alert">{answerError}</span>}{explanationError && <span className="muted" role="alert">{explanationError}</span>}</div>
-        <div className="source-links">{attempted && <span className="study-state" title="Practised"><CheckCircle weight="fill" aria-hidden="true" /><span className="action-label">Practised</span></span>}{notesLink && <IntentPrefetchLink className="notes-link" href={notesLink.href} title={notesLink.label} onClick={() => trackProductEvent("question_notes_click", { bank: question.bankSlug })}><BookOpenText aria-hidden="true" weight="bold" /><span className="action-label">Learn this topic</span></IntentPrefetchLink>}{unlocked && fullPaperHref && <IntentPrefetchLink className="full-paper-button" href={fullPaperHref} title="Open the whole paper at this question, with its mark scheme" onClick={() => trackProductEvent("question_full_paper_click", { bank: question.bankSlug })}><FileText aria-hidden="true" weight="bold" /><span className="action-label">Full paper</span></IntentPrefetchLink>}{unlocked && <button className={`study-icon-button ${saved ? "is-saved" : ""}`} title={saved ? "Remove from saved" : "Save question"} aria-label={saved ? `Remove question from saved ${question.id}` : `Save question ${question.id}`} onClick={onToggleSaved}><BookmarkSimple weight={saved ? "fill" : "regular"} aria-hidden="true" /></button>}{unlocked && <QuestionReport bank={question.bankSlug} questionId={question.id} hasExplanation={Boolean(question.hasExplanation)} freePreview={isPreviewQuestion(question.bankSlug, question.id)} />}</div>
+        <div className="source-links"><ResultBadge result={result} attempted={attempted} />{notesLink && <IntentPrefetchLink className="notes-link" href={notesLink.href} title={notesLink.label} onClick={() => trackProductEvent("question_notes_click", { bank: question.bankSlug })}><BookOpenText aria-hidden="true" weight="bold" /><span className="action-label">Learn this topic</span></IntentPrefetchLink>}{unlocked && fullPaperHref && <IntentPrefetchLink className="full-paper-button" href={fullPaperHref} title="Open the whole paper at this question, with its mark scheme" onClick={() => trackProductEvent("question_full_paper_click", { bank: question.bankSlug })}><FileText aria-hidden="true" weight="bold" /><span className="action-label">Full paper</span></IntentPrefetchLink>}{unlocked && <button className={`study-icon-button ${saved ? "is-saved" : ""}`} title={saved ? "Remove from saved" : "Save question"} aria-label={saved ? `Remove question from saved ${question.id}` : `Save question ${question.id}`} onClick={onToggleSaved}><BookmarkSimple weight={saved ? "fill" : "regular"} aria-hidden="true" /></button>}{unlocked && <QuestionReport bank={question.bankSlug} questionId={question.id} hasExplanation={Boolean(question.hasExplanation)} freePreview={isPreviewQuestion(question.bankSlug, question.id)} />}</div>
       </div>
-      {answerOpen && <div className="answer-panel">{answerAsset?.mcqAnswer ? <McqAnswerView answer={answerAsset.mcqAnswer} /> : <>{answerAsset?.urls.length ? <p className="answer-panel-label">Mark scheme</p> : null}{answerAsset?.urls.map((source, index) => <MarkSchemeImage key={source} src={source} size={answerAsset.sizesPx?.[index]} alt={`Official mark scheme page ${index + 1}`} onError={answerAssetFailed} />)}</>}{question.solution && (answerAsset?.urls.length || answerAsset?.mcqAnswer ? <div className="solution-wrap"><button className="text-button" aria-expanded={solutionOpen} onClick={() => setSolutionOpen((open) => !open)}>{solutionOpen ? "Hide worked text" : "Show worked text"}</button>{solutionOpen && <p>{question.solution}</p>}</div> : <p>{question.solution}</p>)}{notesLink && <AnswerReviseLink bank={question.bankSlug} tone={notesTone} href={notesLink.href} label={notesLink.label} lesson={notesLesson} questionId={question.id} sentViews={sentViews} />}</div>}
-      {explanationOpen && explanation && <div className="answer-panel explanation-panel"><p className="answer-panel-label">Explanation</p><ExplanationPanel explanation={explanation} revise={notesLink} /></div>}
+      {answerOpen && <div className="answer-panel">{answerAsset?.mcqAnswer ? <McqAnswerView answer={answerAsset.mcqAnswer} /> : <>{answerAsset?.urls.length ? <p className="answer-panel-label">Mark scheme</p> : null}{answerAsset?.urls.map((source, index) => <MarkSchemeImage key={source} src={source} size={answerAsset.sizesPx?.[index]} alt={`Official mark scheme page ${index + 1}`} onError={answerAssetFailed} />)}</>}{question.solution && (answerAsset?.urls.length || answerAsset?.mcqAnswer ? <div className="solution-wrap"><button className="text-button" aria-expanded={solutionOpen} onClick={() => setSolutionOpen((open) => !open)}>{solutionOpen ? "Hide worked text" : "Show worked text"}</button>{solutionOpen && <p>{question.solution}</p>}</div> : <p>{question.solution}</p>)}{notesLink && <AnswerReviseLink bank={question.bankSlug} tone={notesTone} href={notesLink.href} label={notesLink.label} lesson={notesLesson} questionId={question.id} sentViews={sentViews} />}{onGrade && <GradeControl result={result} pending={grading} onGrade={onGrade} />}</div>}
+      {explanationOpen && explanation && <div className="answer-panel explanation-panel"><p className="answer-panel-label">Explanation</p><ExplanationPanel explanation={explanation} revise={notesLink} />{onGrade && !answerOpen && <GradeControl result={result} pending={grading} onGrade={onGrade} />}</div>}
     </article>
   );
 }

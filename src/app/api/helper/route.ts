@@ -12,6 +12,7 @@ import { HelperAccessError, loadHelperContext, type HelperContext } from "@/lib/
 import { ANALYTICS_CONSENT_COOKIE, ANALYTICS_CONSENT_REQUIRED, parseAnalyticsConsent } from "@/lib/analytics-consent";
 import { captureHelperGenerations, type HelperConversation, type HelperRoundStats } from "@/lib/helper/llm-analytics";
 import { HELPER_OPENED_NOTE } from "@/lib/helper/pepper-prompt";
+import { savePepperMark } from "@/lib/helper/pepper-mark";
 import { buildPepperMessages } from "@/lib/helper/pepper-prompt";
 import { parsePepperRequest } from "@/lib/helper/pepper-request";
 import { HELPER_SITE_CUT_OFF, runSiteAgent, type Send } from "@/lib/helper/site-agent";
@@ -226,6 +227,10 @@ async function handlePOST(request: Request) {
           outcome.creditsSpent = 0;
           send({ type: "error", message: REFUSED, status: 422 });
         } else {
+          if (userId && question && context && parsed.mode === "mark") {
+            const result = await savePepperMark(userId, question, context, conversation.output);
+            if (result) send({ type: "score", bank: question.bank, questionId: question.questionId, result });
+          }
           send(credits ? { type: "done", credits, cost } : { type: "done", guest: { left: guestLeft, limit: HELPER_GUEST_WEEKLY_MESSAGES } });
         }
       } catch (error) {
