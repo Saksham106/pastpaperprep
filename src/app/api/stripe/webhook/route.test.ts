@@ -682,6 +682,32 @@ describe("POST /api/stripe/webhook", () => {
     expect(rpc).not.toHaveBeenCalledWith("revoke_lifetime_purchase", expect.anything());
   });
 
+  it("hands a paid exam pass Checkout to pass fulfilment, not Lifetime", async () => {
+    const passMeta = { user_id: userId, purchase_type: "exam_pass", product_id: "exam_pass_all", pass_session: "may-jun-2027", billing_intent_id: "intent_pass_1" };
+    listLineItems.mockResolvedValueOnce({ data: [{ quantity: 1, amount_subtotal: 12900, currency: "usd", price: { unit_amount: 12900, currency: "usd", recurring: null, product: { id: "prod_pass", metadata: { purchase_type: "exam_pass", product_id: "exam_pass_all", pass_session: "may-jun-2027" } } } }], has_more: false });
+    retrievePaymentIntent.mockResolvedValueOnce({ id: "pi_pass", status: "succeeded", customer: "cus_1", amount_received: 12900, currency: "usd", metadata: passMeta });
+    constructEvent.mockReturnValue({ id: "evt_pass_paid", created: 1_800_000_000, type: "checkout.session.async_payment_succeeded", data: { object: { id: "cs_pass", mode: "payment", client_reference_id: userId, customer: "cus_1", payment_intent: "pi_pass", amount_total: 12900, currency: "usd", payment_status: "paid", created: 1_800_000_000, metadata: passMeta } } });
+    expect((await POST(request())).status).toBe(200);
+    expect(rpc).toHaveBeenCalledWith("fulfill_exam_pass", expect.objectContaining({ p_user_id: userId, p_session_id: "cs_pass", p_payment_intent_id: "pi_pass", p_product_id: "exam_pass_all", p_access_until: "2027-06-30T23:59:59.000Z" }));
+    expect(rpc).not.toHaveBeenCalledWith("fulfill_lifetime_purchase", expect.anything());
+  });
+
+  it("ends an exam pass on a full refund or a new dispute, but not on a partial refund", async () => {
+    const passIntent = { id: "pi_pass", status: "succeeded", customer: "cus_1", amount_received: 6900, currency: "usd", metadata: { purchase_type: "exam_pass" } };
+    retrievePaymentIntent.mockResolvedValue(passIntent);
+    constructEvent.mockReturnValue({ id: "evt_pass_partial", created: 1_800_000_010, type: "charge.refunded", data: { object: { id: "ch_pass", payment_intent: "pi_pass", amount: 6900, amount_refunded: 1000 } } });
+    expect((await POST(request())).status).toBe(200);
+    expect(rpc).not.toHaveBeenCalledWith("revoke_exam_pass", expect.anything());
+    constructEvent.mockReturnValue({ id: "evt_pass_refund", created: 1_800_000_011, type: "charge.refunded", data: { object: { id: "ch_pass", payment_intent: "pi_pass", amount: 6900, amount_refunded: 6900 } } });
+    expect((await POST(request())).status).toBe(200);
+    expect(rpc).toHaveBeenCalledWith("revoke_exam_pass", { p_payment_intent_id: "pi_pass", p_reason: "refunded" });
+    retrieveDispute.mockResolvedValueOnce({ id: "dp_pass", payment_intent: "pi_pass", status: "needs_response" });
+    constructEvent.mockReturnValue({ id: "evt_pass_dispute", created: 1_800_000_012, type: "charge.dispute.created", data: { object: { id: "dp_pass", charge: "ch_pass", payment_intent: "pi_pass", status: "needs_response" } } });
+    expect((await POST(request())).status).toBe(200);
+    expect(rpc).toHaveBeenCalledWith("revoke_exam_pass", { p_payment_intent_id: "pi_pass", p_reason: "disputed" });
+    retrievePaymentIntent.mockReset().mockResolvedValue({ id: "pi_lifetime", status: "succeeded", customer: "cus_1", amount_received: 29900, currency: "usd", metadata: { user_id: userId, product_id: "lifetime_all_access", purchase_type: "lifetime", billing_intent_id: "intent_lifetime_1" } });
+  });
+
   it("does not process subscription checkout as lifetime", async () => {
     constructEvent.mockReturnValue({ id: "evt_regular_checkout", created: 1_800_000_000, type: "checkout.session.completed", data: { object: { metadata: { product_id: "bundle_all" } } } });
     expect((await POST(request())).status).toBe(200);

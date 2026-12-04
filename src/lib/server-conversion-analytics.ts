@@ -7,7 +7,7 @@ import { BANK_CATALOG } from "@/lib/catalog";
 import { validateCustomBankIds } from "@/lib/custom-bundles";
 import type { BankSlug } from "@/lib/banks";
 
-type ConversionOutcome = "signup_confirmed" | "payment_initial_paid" | "payment_renewal_paid" | "lifetime_paid";
+type ConversionOutcome = "signup_confirmed" | "payment_initial_paid" | "payment_renewal_paid" | "lifetime_paid" | "exam_pass_paid";
 type ConversionInput = {
   /** Canonical app account ID resolved by the authenticated/server billing path. */
   userId: string;
@@ -17,7 +17,7 @@ type ConversionInput = {
   occurredAt: string;
   product?: string | null;
   interval?: string | null;
-  /** Custom bundles only: the banks the buyer picked (Stripe subscription `selected_bank_ids`). */
+  /** Custom bundles and bank passes only: the banks the buyer picked (Checkout or subscription `selected_bank_ids`). */
   selectedBankIds?: unknown;
   /** Paid invoices only: a coupon or promotion code reduced this invoice (e.g. the annual sale). */
   discounted?: boolean;
@@ -31,7 +31,7 @@ const PRODUCTS = new Set([
   "bank_ib_chemistry_hl", "bank_ib_chemistry_sl", "bank_ib_physics_hl", "bank_ib_physics_sl", "bank_ib_biology_hl", "bank_ib_biology_sl", "bank_ib_economics_hl", "bank_ib_economics_sl",
   "bank_igcse_biology_0610", "bank_igcse_economics_0455", "bank_igcse_chemistry_0620", "bank_igcse_physics_0625", "bank_igcse_coordinated_sciences_0654", "bank_igcse_computer_science_0478", "bank_ib_computer_science_hl", "bank_ib_computer_science_sl", "bank_ib_business_management_hl", "bank_ib_business_management_sl", "bank_a_level_maths_9709", "bank_a_level_physics_9702", "bank_a_level_chemistry_9701", "bank_a_level_biology_9700", "bank_a_level_economics_9708", "bank_a_level_computer_science_9618", "bank_a_level_further_maths_9231", "bank_cbse_10_maths", "bank_cbse_10_science", "bank_cbse_12_physics", "bank_cbse_12_chemistry", "bank_cbse_12_maths", "bank_cbse_12_biology", "bank_cbse_12_economics", "bank_cbse_12_accountancy",
   "bundle_igcse", "bundle_ib_aa", "bundle_ib_ai", "bundle_ib_chemistry", "bundle_ib_physics", "bundle_ib_biology", "bundle_ib_economics", "bundle_all", "bundle_custom",
-  "lifetime_all_access",
+  "lifetime_all_access", "exam_pass_banks", "exam_pass_all",
 ]);
 const INTERVALS = new Set(["monthly", "annual"]);
 
@@ -42,9 +42,9 @@ const INTERVALS = new Set(["monthly", "annual"]);
  */
 export function purchasedBanks(product: string | null | undefined, selectedBankIds?: unknown): { banks: BankSlug[]; scope: "all" | "banks" } | null {
   if (!product || !PRODUCTS.has(product)) return null;
-  if (product === "bundle_all" || product === "lifetime_all_access") return { banks: [], scope: "all" };
+  if (product === "bundle_all" || product === "lifetime_all_access" || product === "exam_pass_all") return { banks: [], scope: "all" };
   let selected: BankSlug[] | undefined;
-  if (product === "bundle_custom") {
+  if (product === "bundle_custom" || product === "exam_pass_banks") {
     try { selected = validateCustomBankIds(typeof selectedBankIds === "string" ? JSON.parse(selectedBankIds) : selectedBankIds); } catch { return null; }
   }
   const entitlement = { productId: product as ProductId, selectedBankIds: selected, status: "active" as const, startsAt: "2000-01-01T00:00:00Z", expiresAt: null };
