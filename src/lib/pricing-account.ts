@@ -11,10 +11,12 @@ export type PricingAccount = {
   currentPlanProductIds: ProductId[];
   complimentaryAccess: boolean;
   manualAccess: boolean;
+  /** End of the current exam pass (ISO), or null. */
+  examPassUntil: string | null;
 };
 
 export const SIGNED_OUT_PRICING_ACCOUNT: PricingAccount = {
-  authenticated: false, hasPaidAccess: false, ownedBankIds: [], currentPlanNames: [], currentPlanProductIds: [], complimentaryAccess: false, manualAccess: false,
+  authenticated: false, hasPaidAccess: false, ownedBankIds: [], currentPlanNames: [], currentPlanProductIds: [], complimentaryAccess: false, manualAccess: false, examPassUntil: null,
 };
 
 export type PricingEntitlementRow = AccessEntitlement & { source?: string; products?: { name?: string } | { name?: string }[] | null };
@@ -32,6 +34,10 @@ export function resolvePricingAccount(entitlements: readonly PricingEntitlementR
     const product = Array.isArray(row.products) ? row.products[0] : row.products;
     return product?.name ? [product.name] : [];
   })));
+  const passEnds = currentEntitlements
+    .filter((row) => (row.productId === "exam_pass_banks" || row.productId === "exam_pass_all") && row.expiresAt)
+    .map((row) => row.expiresAt as string)
+    .sort();
   return {
     authenticated: true,
     hasPaidAccess,
@@ -40,6 +46,7 @@ export function resolvePricingAccount(entitlements: readonly PricingEntitlementR
     currentPlanProductIds: currentEntitlements.map(({ productId }) => productId),
     complimentaryAccess,
     manualAccess: !activeStripeAccess && manualAccess,
+    examPassUntil: passEnds.at(-1) ?? null,
   };
 }
 
@@ -55,6 +62,9 @@ export function parsePricingAccount(value: unknown): PricingAccount | null {
   const currentPlanNames = strings(body.currentPlanNames);
   const currentPlanProductIds = strings(body.currentPlanProductIds, PRODUCT_ID);
   const flags = [body.authenticated, body.hasPaidAccess, body.complimentaryAccess, body.manualAccess];
+  const examPassUntil = body.examPassUntil === undefined || body.examPassUntil === null ? null
+    : typeof body.examPassUntil === "string" && Number.isFinite(Date.parse(body.examPassUntil)) ? body.examPassUntil : undefined;
+  if (examPassUntil === undefined) return null;
   if (!ownedBankIds || !currentPlanNames || !currentPlanProductIds || flags.some((flag) => typeof flag !== "boolean")) return null;
   return {
     authenticated: body.authenticated as boolean,
@@ -64,5 +74,6 @@ export function parsePricingAccount(value: unknown): PricingAccount | null {
     currentPlanProductIds: currentPlanProductIds as ProductId[],
     complimentaryAccess: body.complimentaryAccess as boolean,
     manualAccess: body.manualAccess as boolean,
+    examPassUntil,
   };
 }

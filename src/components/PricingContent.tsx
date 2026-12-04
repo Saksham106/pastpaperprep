@@ -3,14 +3,16 @@
 import Image from "next/image";
 
 import Link from "next/link";
-import { BookOpen, CrownSimple, ShieldCheck, SlidersHorizontal } from "@phosphor-icons/react";
+import { BookOpen, CrownSimple, SlidersHorizontal } from "@phosphor-icons/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CustomBundleCheckout, LifetimeCheckout, PlanCheckout } from "@/components/BillingActions";
+import { CustomBundleCheckout, PlanCheckout } from "@/components/BillingActions";
+import { ExamPassOffer, type ExamPassBlock } from "@/components/ExamPassOffer";
 import { AccountBillingDetails, CurrentSubscriptionSummary } from "@/components/AccountBillingDetails";
 import { AccountSubscriptionEditor } from "@/components/AccountSubscriptionEditor";
 import { CourseIcon, courseToneForBank } from "@/components/CourseIcon";
 import type { ProductId } from "@/lib/access";
 import { bankEntryHref, hasFreeTier } from "@/lib/access";
+import { formatExamPassDate } from "@/lib/exam-pass";
 import { freeTierScope } from "@/lib/free-tier-scope";
 import { type Bank, type BankSlug } from "@/lib/banks";
 import { getGraduatedBundlePrice } from "@/lib/custom-bundles";
@@ -85,52 +87,24 @@ function BankTable({ banks }: { banks: readonly Bank[] }) {
   return <div className="pricing-bank-table-wrap"><table className="pricing-bank-table" aria-label="Question bank coverage"><thead><tr><th scope="col">Question bank</th><th scope="col">Questions</th><th scope="col">Papers</th><th scope="col">Coverage</th><th scope="col"><span className="sr-only">Preview</span></th></tr></thead><tbody>{banks.map((bank) => { const tone = courseToneForBank(bank); const free = hasFreeTier(bank.slug); return <tr className={`course-tone-${tone}`} data-pricing-bank={bank.slug} data-has-free-tier={free ? "true" : undefined} key={bank.slug}><th scope="row"><div className="pricing-bank-name"><CourseIcon tone={tone} /><div><span>{bank.qualification}</span><strong>{bank.shortName}</strong></div></div></th><td data-label="Questions">{bank.questionCount.toLocaleString("en-US")}</td><td data-label="Papers">{bank.paperCount}</td><td data-label="Coverage">{bank.years}</td><td className="pricing-bank-preview">{free ? <Link href={bankEntryHref(bank.slug)} aria-label={`Preview ${bank.shortName}`}>Preview</Link> : <span className="pricing-bank-no-preview" aria-hidden="true">-</span>}</td></tr>; })}</tbody></table></div>;
 }
 
-export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames = [], currentPlanProductIds = [], complimentaryAccess = false, manualAccess = false, previewOnly = false, previewStacked = false, addOnIntent = false, ownedBankIds = [], initialInterval = "monthly", initialLifetimeSelected = false, initialProductId, initialBankIds, availableBanks = getCatalogRuntimeBanks(), source, checkoutStatus, updated, staticFallback = false }: { authenticated: boolean; hasPaidAccess: boolean; currentPlanNames?: string[]; currentPlanProductIds?: readonly ProductId[]; complimentaryAccess?: boolean; manualAccess?: boolean; previewOnly?: boolean; previewStacked?: boolean; addOnIntent?: boolean; ownedBankIds?: readonly BankSlug[]; initialInterval?: BillingInterval; initialLifetimeSelected?: boolean; initialProductId?: ProductId; initialBankIds?: readonly BankSlug[]; availableBanks?: readonly Bank[]; source?: UpgradePlacement; checkoutStatus?: "cancelled"; updated?: { date: string; label: string }; /** The CDN's signed-out HTML, replaced in the browser before it is interactive. */ staticFallback?: boolean }) {
+export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames = [], currentPlanProductIds = [], complimentaryAccess = false, manualAccess = false, previewOnly = false, previewStacked = false, addOnIntent = false, ownedBankIds = [], initialInterval = "monthly", initialPassSelected = false, initialPassSessionId, initialPassTier, examPassUntil = null, initialProductId, initialBankIds, availableBanks = getCatalogRuntimeBanks(), source, checkoutStatus, updated, staticFallback = false }: { authenticated: boolean; hasPaidAccess: boolean; currentPlanNames?: string[]; currentPlanProductIds?: readonly ProductId[]; complimentaryAccess?: boolean; manualAccess?: boolean; previewOnly?: boolean; previewStacked?: boolean; addOnIntent?: boolean; ownedBankIds?: readonly BankSlug[]; initialInterval?: BillingInterval; initialPassSelected?: boolean; initialPassSessionId?: string; initialPassTier?: "all"; examPassUntil?: string | null; initialProductId?: ProductId; initialBankIds?: readonly BankSlug[]; availableBanks?: readonly Bank[]; source?: UpgradePlacement; checkoutStatus?: "cancelled"; updated?: { date: string; label: string }; /** The CDN's signed-out HTML, replaced in the browser before it is interactive. */ staticFallback?: boolean }) {
   const [interval, setInterval] = useState<BillingInterval>(initialInterval);
-  const [lifetimeSelected, setLifetimeSelected] = useState(initialLifetimeSelected ?? false);
+  const [passSelected, setPassSelected] = useState(initialPassSelected ?? false);
   const annualSaleLive = useAnnualSaleLive();
-  const annualSaleShown = annualSaleLive && interval === "annual" && !lifetimeSelected;
+  const annualSaleShown = annualSaleLive && interval === "annual" && !passSelected;
   // Client navigation (e.g. the "add another subject" chips) changes these props without
   // remounting. When the URL intent changes, re-adopt its billing choice; manual edits
   // stand across unrelated rerenders.
-  const urlIntent = [initialInterval, initialLifetimeSelected ? "lifetime" : "", initialProductId ?? "", (initialBankIds ?? []).join(",")].join("|");
+  const urlIntent = [initialInterval, initialPassSelected ? `pass:${initialPassSessionId ?? ""}:${initialPassTier ?? ""}` : "", initialProductId ?? "", (initialBankIds ?? []).join(",")].join("|");
   const [appliedUrlIntent, setAppliedUrlIntent] = useState(urlIntent);
   // One Bank's "add a second bank" hand-off; any new URL selection replaces it.
   const [builderSeed, setBuilderSeed] = useState<{ bankIds: BankSlug[]; version: number } | null>(null);
   if (appliedUrlIntent !== urlIntent) {
     setAppliedUrlIntent(urlIntent);
     setInterval(initialInterval);
-    setLifetimeSelected(initialLifetimeSelected ?? false);
+    setPassSelected(initialPassSelected ?? false);
     setBuilderSeed(null);
   }
-  const pricingPageRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const page = pricingPageRef.current;
-    const scene = page?.querySelector<HTMLElement>(".lifetime-scenic");
-    if (!page || !scene || !lifetimeSelected) {
-      page?.style.removeProperty("--lifetime-scene-height");
-      return;
-    }
-    const measure = () => {
-      const pageTop = page.getBoundingClientRect().top;
-      const sceneBottom = scene.getBoundingClientRect().bottom;
-      page.style.setProperty("--lifetime-scene-height", `${Math.max(0, sceneBottom - pageTop)}px`);
-    };
-    measure();
-    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
-    observer?.observe(page);
-    observer?.observe(scene);
-    window.addEventListener("resize", measure);
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener("resize", measure);
-      page.style.removeProperty("--lifetime-scene-height");
-    };
-  }, [lifetimeSelected]);
-  useEffect(() => {
-    const artwork = new window.Image();
-    artwork.src = "/artwork/lifetime-philosopher-cathedral.webp";
-  }, []);
   const initialBankId = initialProductId ? bankSlugForProduct(initialProductId) : undefined;
   const initialCustomBankIds = initialBankIds ?? (initialBankId ? [initialBankId] : undefined);
   const funnelReportedRef = useRef(false);
@@ -155,7 +129,7 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
   // Subscribers keep the banks they asked for, minus banks they already own, but only when an
   // add-on can actually be sold to them and the request fits the 2–5 bank builder.
   const sellsAddOns = hasPaidAccess && addOnIntent && !manualAccess && !complimentaryAccess
-    && !currentPlanProductIds.some((id) => id === "bundle_all" || id === "lifetime_all_access");
+    && !currentPlanProductIds.some((id) => id === "bundle_all" || id === "lifetime_all_access" || id === "exam_pass_banks" || id === "exam_pass_all");
   const requestedAddOns = (initialCustomBankIds ?? []).filter((id) => !ownedBankIds.includes(id) && availableBanks.some((bank) => bank.slug === id));
   const preselectedBankIds = hasPaidAccess
     ? sellsAddOns && requestedAddOns.length <= PRICING_MODEL.builder.maxBanks ? requestedAddOns : []
@@ -176,9 +150,9 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
   const moveToBuilder = useCallback((bankId: BankSlug) => {
     setBuilderSeed((current) => ({ bankIds: builderBankIds.includes(bankId) ? [...builderBankIds] : [...builderBankIds, bankId], version: (current?.version ?? 0) + 1 }));
   }, [builderBankIds]);
-  const chooseInterval = (nextInterval: BillingInterval | "lifetime") => {
-    setLifetimeSelected(nextInterval === "lifetime");
-    if (nextInterval !== "lifetime") setInterval(nextInterval);
+  const chooseInterval = (nextInterval: BillingInterval | "pass") => {
+    setPassSelected(nextInterval === "pass");
+    if (nextInterval !== "pass") setInterval(nextInterval);
     trackProductEvent("billing_interval_change", { interval: nextInterval });
   };
   // Visitors who came from a bank's upgrade prompt see that bank first.
@@ -189,6 +163,11 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
   const individualBankSubscriptions = currentPlanProductIds.filter((id) => id.startsWith("bank_")).length;
   const ownsAllAccess = currentPlanProductIds.includes("bundle_all") || currentPlanProductIds.includes("lifetime_all_access");
   const ownsLifetimeAccess = currentPlanProductIds.includes("lifetime_all_access");
+  const ownsExamPass = currentPlanProductIds.some((id) => id === "exam_pass_banks" || id === "exam_pass_all");
+  // Lifetime (no longer sold, still honoured) and exam passes are one-time access: no plan editor or add-ons.
+  const ownsOneTimeAccess = ownsLifetimeAccess || ownsExamPass;
+  const passBlock: ExamPassBlock = ownsExamPass ? { kind: "pass", until: examPassUntil }
+    : complimentaryAccess || manualAccess || ownsLifetimeAccess ? { kind: "grant" } : hasPaidAccess ? { kind: "plan" } : null;
   const currentPlanMode = ownsAllAccess ? "all"
     : currentPlanProductIds.some((id) => id === "bundle_custom" || (id.startsWith("bundle_") && id !== "bundle_all")) ? "builder"
       : currentPlanProductIds.some((id) => id.startsWith("bank_")) ? "single" : null;
@@ -227,7 +206,8 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
 
     const current = hasPaidAccess && currentPlanMode === plan.mode;
     const currentAllAccess = ownsAllAccess || !addOnBanks.length;
-    const canAdd = hasPaidAccess && !currentAllAccess && !manualAccess;
+    // A pass holder can't add a subscription until the pass ends (the checkout route refuses it too).
+    const canAdd = hasPaidAccess && !currentAllAccess && !manualAccess && !ownsExamPass;
     const cardBanks = canAdd ? addOnBanks : availableBanks;
     return (
       <article id={hasPaidAccess ? undefined : plan.mode === "all" ? "plan-all" : plan.mode === "builder" ? "plan-builder" : undefined} className={`pricing-option${plan.popular ? " pricing-option-popular" : ""}${current ? " pricing-option-current" : ""}`} data-plan-mode={plan.mode} data-plan-tone={plan.tone} data-current-plan={current ? "true" : undefined} data-mobile-order={plan.popular ? "first" : undefined} key={plan.name}>
@@ -244,7 +224,7 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
         {!hasPaidAccess && interval === "annual" ? saleShown
           ? <AnnualSalePrice annualCents={saleAnnualCents} percentOff={salePercent} from={builderSaleFrom} />
           : <p className="plan-billing-note">{billingNote}</p> : null}
-        {!hasPaidAccess && interval === "monthly" && !lifetimeSelected ? (() => {
+        {!hasPaidAccess && interval === "monthly" && !passSelected ? (() => {
           // What this buyer would pay per month on annual: their own bank count once it's buyable.
           const annual = cardAnnualPerMonth(plan.mode, annualSaleLive, isBuilder ? builderQuantity : undefined);
           return <button type="button" className="plan-annual-switch" onClick={() => { trackProductEvent("annual_switch_line_click", { plan: plan.mode, perMonthCents: annual.cents, annualSale: annualSaleLive }); chooseInterval("annual"); }}>
@@ -287,22 +267,22 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
   };
 
   const billingToggle = <div className="billing-toggle" role="group" aria-label="Billing period">
-    <button type="button" aria-pressed={!lifetimeSelected && interval === "monthly"} onClick={() => chooseInterval("monthly")}>Monthly</button>
-    <button className="billing-toggle-annual" type="button" aria-pressed={!lifetimeSelected && interval === "annual"} onClick={() => chooseInterval("annual")}>Annual <span className="billing-savings">{annualSaleLive ? `Up to ${ANNUAL_SALE_MAX_PERCENT}% off` : `Save up to ${maximumAnnualSavingPercent()}%`}</span></button>
-    <button className="billing-toggle-lifetime" type="button" aria-pressed={lifetimeSelected} onClick={() => chooseInterval("lifetime")}>Lifetime</button>
+    <button type="button" aria-pressed={!passSelected && interval === "monthly"} onClick={() => chooseInterval("monthly")}>Monthly</button>
+    <button className="billing-toggle-annual" type="button" aria-pressed={!passSelected && interval === "annual"} onClick={() => chooseInterval("annual")}>Annual <span className="billing-savings">{annualSaleLive ? `Up to ${ANNUAL_SALE_MAX_PERCENT}% off` : `Save up to ${maximumAnnualSavingPercent()}%`}</span></button>
+    <button className="billing-toggle-pass" type="button" aria-pressed={passSelected} onClick={() => chooseInterval("pass")}>Exam pass</button>
   </div>;
 
-  const lifetimeOffer = <section className="lifetime-scenic" data-lifetime="true" aria-label="Lifetime access offer">
-    <div className="lifetime-scenic-content">
-      <h2>Lifetime full access</h2>
-      <div className="lifetime-price"><strong>$299</strong><span> once</span></div>
-      <p className="lifetime-scope">All current + future question banks</p>
-      <LifetimeCheckout authenticated={authenticated} previewOnly={previewOnly} accessCovered={complimentaryAccess || ownsLifetimeAccess} complimentary={complimentaryAccess && !ownsLifetimeAccess} />
-      <ul className="lifetime-benefits" aria-label="Lifetime plan features">
-        <li><BookOpen aria-hidden="true" />All subjects</li><li><CrownSimple aria-hidden="true" />Lifetime updates</li><li><SlidersHorizontal aria-hidden="true" />One payment</li><li><ShieldCheck aria-hidden="true" />Secure checkout</li>
-      </ul>
-    </div>
-  </section>;
+  const passOffer = <ExamPassOffer
+    // Remount when a new pass link arrives, so its session and banks are picked up.
+    key={urlIntent}
+    authenticated={authenticated}
+    availableBanks={availableBanks}
+    previewOnly={previewOnly}
+    blocked={passBlock}
+    initialSessionId={initialPassSessionId}
+    initialTier={initialPassTier}
+    initialBankIds={initialCustomBankIds}
+  />;
   const previewSubscription = previewOnly && hasPaidAccess && !complimentaryAccess ? (() => {
     const selectedBanks = availableBanks.filter((bank) => ownedBankIds.includes(bank.slug)).map(({ slug, shortName }) => ({ slug, name: shortName }));
     const bankSelection = ownsAllAccess ? { kind: "all" as const } : { kind: "selected" as const, banks: selectedBanks };
@@ -315,7 +295,7 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
 
   return (
     <div className="public-surface">
-      <section ref={pricingPageRef} className={`simple-page pricing-page shell${lifetimeSelected ? " pricing-page-lifetime" : ""}`} data-pricing-fallback={staticFallback ? "true" : undefined}>
+      <section className={`simple-page pricing-page shell${passSelected ? " pricing-page-pass" : ""}`} data-pricing-fallback={staticFallback ? "true" : undefined}>
         <header className="pricing-recurring-intro" aria-label="Pricing plans">
           <h1>Invest in your future.</h1>
           <p>Start free. A plan unlocks the latest papers and every mark scheme.</p>
@@ -323,23 +303,23 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
         <div className="pricing-toggle-sticky">
           {billingToggle}
         </div>
-        {lifetimeSelected ? <div className="pricing-toggle-anchor pricing-toggle-anchor-lifetime" data-selected-mode="lifetime">{lifetimeOffer}</div> : null}
+        {passSelected ? <div className="pricing-toggle-anchor" data-selected-mode="pass">{passOffer}</div> : null}
 
         {authenticated && !hasPaidAccess ? <section className="pricing-current-plan" aria-labelledby="current-plan-heading"><div><span className="eyebrow">Account</span><h2 id="current-plan-heading">Your current access</h2></div><div className="pricing-current-plan-details"><strong>Free</strong><span>Choose a plan below to unlock every available question.</span></div></section> : null}
-        {hasPaidAccess && !complimentaryAccess && (ownsLifetimeAccess || lifetimeSelected) ? <section className="pricing-current-plan" aria-labelledby="current-plan-heading">
+        {hasPaidAccess && !complimentaryAccess && (ownsOneTimeAccess || passSelected) ? <section className="pricing-current-plan" aria-labelledby="current-plan-heading">
           <div><span className="eyebrow">Account</span><h2 id="current-plan-heading">Your current access</h2></div>
-          <div className="pricing-current-plan-details"><strong>{ownsLifetimeAccess ? "Lifetime access" : currentPlanNames.join(", ") || "Paid access"}</strong><span>{ownsLifetimeAccess ? "Lifetime access is active. Any separately billed subscription remains listed under Billing." : previewOnly ? "Example only — price and renewal date are illustrative; no billing account is connected." : "Your account entitlement is verified above. Charges and change options appear below only after billing state is verified; public standard prices may differ from your stored rate."}</span></div>
+          <div className="pricing-current-plan-details"><strong>{ownsLifetimeAccess ? "Lifetime access" : ownsExamPass ? "Exam pass" : currentPlanNames.join(", ") || "Paid access"}</strong><span>{ownsLifetimeAccess ? "Lifetime access is active. Any separately billed subscription remains listed under Billing." : ownsExamPass ? `Paid once, no renewals.${examPassUntil ? ` Access until ${formatExamPassDate(examPassUntil)}.` : ""}` : previewOnly ? "Example only — price and renewal date are illustrative; no billing account is connected." : "Your account entitlement is verified above. Charges and change options appear below only after billing state is verified; public standard prices may differ from your stored rate."}</span></div>
           {previewOnly ? <span className="pricing-current-plan-note">Manage billing is disabled in this local example.</span> : <Link className="button secondary" href="/account/billing">Manage billing</Link>}
         </section> : null}
-        {hasPaidAccess && !complimentaryAccess && !manualAccess && !ownsLifetimeAccess && !lifetimeSelected ? <section id="change-plan" className="pricing-account-plan-editor" aria-label="Change your current subscription">
+        {hasPaidAccess && !complimentaryAccess && !manualAccess && !ownsOneTimeAccess && !passSelected ? <section id="change-plan" className="pricing-account-plan-editor" aria-label="Change your current subscription">
           {previewStacked && previewSubscription ? <><div className="pricing-preview-notice" role="status">Example only — these separate subscription prices and dates are illustrative. No billing account or change handlers are connected.</div><p className="account-billing-warning">These are separate subscriptions with separate charges and renewal dates. They are not a combined plan.</p>{previewSubscription.bankSelection.kind === "selected" ? previewSubscription.bankSelection.banks.map((bank, index) => <CurrentSubscriptionSummary key={bank.slug} subscription={{ status: "active", cancelAtPeriodEnd: false, bankSelection: { kind: "selected", banks: [bank] } }} item={{ ...previewSubscription.item, id: `preview-price-${index}`, recurringSubtotalCents: priceForBankCount("monthly", 1), currentPeriodEnd: index ? "2027-07-31T00:00:00.000Z" : "2027-06-30T00:00:00.000Z" }} />) : null}</> : previewSubscription ? <><div className="pricing-preview-notice" role="status">Example only — price and renewal date are illustrative. No billing account or change handlers are connected.</div><CurrentSubscriptionSummary subscription={previewSubscription} item={previewSubscription.item} billingManagement="preview" /><AccountSubscriptionEditor subscription={{ id: "preview-subscription", cancelAtPeriodEnd: false, bankSelection: previewSubscription.bankSelection, item: previewSubscription.item }} bankOptions={availableBanks.map(({ slug, shortName }) => ({ slug, name: shortName }))} onUpdated={() => undefined} demo billingInterval={interval} onBillingIntervalChange={setInterval} /></> : <AccountBillingDetails mode="subscription" showBillingManagement billingInterval={interval} onBillingIntervalChange={setInterval} />}
         </section> : null}
-        {hasPaidAccess && !complimentaryAccess && addOnIntent && addOnBanks.length > 0 && !lifetimeSelected ? <details className="pricing-additional-offers" open>
+        {hasPaidAccess && !complimentaryAccess && addOnIntent && addOnBanks.length > 0 && !passSelected ? <details className="pricing-additional-offers" open>
           <summary>Requested additional subscription</summary>
           <p>This is separate from your current plan and creates a separate charge and renewal. It does not replace your subscription or apply credit. For an ordinary plan change, use the reviewed editor above.</p>
           <div className="pricing-decision-grid" aria-label="Requested additional subscription" data-paid="true">{PLANS.map(renderPlan)}</div>
         </details> : null}
-        {focusBank && initialProductId && !lifetimeSelected ? <PricingBankFocus
+        {focusBank && initialProductId && !passSelected ? <PricingBankFocus
           bank={focusBank}
           productId={initialProductId}
           interval={interval}
@@ -349,10 +329,10 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
           source={source}
           allBankCount={availableBanks.length}
         /> : null}
-        {focusBank && !lifetimeSelected ? <h2 className="pricing-compare-heading">Or compare every plan</h2> : null}
-        {(!hasPaidAccess || (hasPaidAccess && (complimentaryAccess || manualAccess || ownsLifetimeAccess))) && !lifetimeSelected ? <div className="pricing-decision-grid" aria-label="PastPaperPrep plans">{PLANS.map(renderPlan)}</div> : null}
-        {!hasPaidAccess && !lifetimeSelected ? <p className="pricing-assurance">Prices in US dollars · Secure checkout · Cancel any time</p> : null}
-        {!hasPaidAccess && !lifetimeSelected ? <TestimonialGrid testimonials={PRICING_TESTIMONIALS} label="What students, parents, and tutors say" /> : null}
+        {focusBank && !passSelected ? <h2 className="pricing-compare-heading">Or compare every plan</h2> : null}
+        {(!hasPaidAccess || (hasPaidAccess && (complimentaryAccess || manualAccess || ownsOneTimeAccess))) && !passSelected ? <div className="pricing-decision-grid" aria-label="PastPaperPrep plans">{PLANS.map(renderPlan)}</div> : null}
+        {!hasPaidAccess && !passSelected ? <p className="pricing-assurance">Prices in US dollars · Secure checkout · Cancel any time</p> : null}
+        {!hasPaidAccess && !passSelected ? <TestimonialGrid testimonials={PRICING_TESTIMONIALS} label="What students, parents, and tutors say" /> : null}
         {manualAccess && !complimentaryAccess ? <section className="pricing-current-plan" aria-labelledby="current-plan-heading"><div><span className="eyebrow">Account</span><h2 id="current-plan-heading">Your current access</h2></div><div className="pricing-current-plan-details"><strong>Manual access</strong><span>Included banks are covered by an access grant, not a billed plan. Billing details for any separate subscription remain in your account.</span></div><Link className="button secondary" href="/account/subscription">View your access</Link></section> : null}
         {complimentaryAccess ? <section className="pricing-current-plan" aria-labelledby="current-plan-heading"><div><span className="eyebrow">Account</span><h2 id="current-plan-heading">Your current access</h2></div><div className="pricing-current-plan-details"><strong>Complimentary access</strong><span>This is a grant, not a billed subscription. No renewal or plan-change controls are available.</span></div><Link className="button secondary" href="/account/subscription">View your access</Link></section> : null}
 
@@ -407,7 +387,7 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
         </section>
 
         {!hasPaidAccess ? <p className="checkout-note">Secure checkout. Cancel any time. Existing subscribers remain grandfathered at their current price and access. <Link href="/refund-policy">Read the refund policy.</Link></p> : null}
-        {!hasPaidAccess && !lifetimeSelected && !previewOnly && !staticFallback ? <MobilePlanBar
+        {!hasPaidAccess && !passSelected && !previewOnly && !staticFallback ? <MobilePlanBar
           plan={lastPickedCard === "builder" && builderBankIds.length >= 2
             ? { mode: "builder", bankCount: builderBankIds.length }
             : lastPickedCard === "single" && singleBankIds.length === 1

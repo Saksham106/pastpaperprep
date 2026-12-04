@@ -51,14 +51,14 @@ describe("GET /api/pricing/account", () => {
     const response = await GET(request(SESSION_COOKIE));
     expect(response.headers.get("cache-control")).toBe("private, no-store, max-age=0");
     expect(await response.json()).toEqual({
-      authenticated: true, hasPaidAccess: false, ownedBankIds: [], currentPlanNames: [], currentPlanProductIds: [], complimentaryAccess: false, manualAccess: false,
+      authenticated: true, hasPaidAccess: false, ownedBankIds: [], currentPlanNames: [], currentPlanProductIds: [], complimentaryAccess: false, manualAccess: false, examPassUntil: null,
     });
   });
 
   it("reports a paid subscriber's owned banks and plan", async () => {
     mocks.fetchAccessEntitlements.mockResolvedValue({ rows: [row("bank_ib_sl", "stripe", "IB Mathematics AA SL")], error: null });
     expect(await (await GET(request(SESSION_COOKIE))).json()).toEqual({
-      authenticated: true, hasPaidAccess: true, ownedBankIds: ["ib-sl"], currentPlanNames: ["IB Mathematics AA SL"], currentPlanProductIds: ["bank_ib_sl"], complimentaryAccess: false, manualAccess: false,
+      authenticated: true, hasPaidAccess: true, ownedBankIds: ["ib-sl"], currentPlanNames: ["IB Mathematics AA SL"], currentPlanProductIds: ["bank_ib_sl"], complimentaryAccess: false, manualAccess: false, examPassUntil: null,
     });
   });
 
@@ -72,6 +72,12 @@ describe("GET /api/pricing/account", () => {
     mocks.fetchAccessEntitlements.mockResolvedValue({ rows: [row("bundle_all", "manual", "All Access"), row("bank_igcse", "stripe", "IGCSE Mathematics")], error: null });
     const body = await (await GET(request(SESSION_COOKIE))).json();
     expect(body).toMatchObject({ hasPaidAccess: true, complimentaryAccess: false, manualAccess: false });
+  });
+
+  it("reports when an exam pass ends", async () => {
+    mocks.fetchAccessEntitlements.mockResolvedValue({ rows: [row("exam_pass_all", "stripe", "Exam pass · All Access", "2099-06-30T23:59:59.000Z")], error: null });
+    const body = await (await GET(request(SESSION_COOKIE))).json();
+    expect(body).toMatchObject({ hasPaidAccess: true, currentPlanProductIds: ["exam_pass_all"], examPassUntil: "2099-06-30T23:59:59.000Z" });
   });
 
   it("does not count an expired entitlement as current access", async () => {

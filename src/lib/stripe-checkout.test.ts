@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { checkoutCancelUrl, lifetimeCheckoutCancelUrl, lifetimeCheckoutSuccessUrl, startCheckout } from "@/lib/stripe-checkout";
+import { checkoutCancelUrl, startCheckout } from "@/lib/stripe-checkout";
 import type { StripeConfig } from "@/lib/stripe-config";
 
 const config: StripeConfig = {
@@ -127,10 +127,8 @@ describe("Stripe checkout orchestration", () => {
     }));
   });
 
-  it("builds cancel links with sorted banks and a Lifetime return", () => {
+  it("builds cancel links with sorted banks", () => {
     expect(checkoutCancelUrl("https://pastpaperprep.com", { interval: "annual", productId: "bundle_custom", bankIds: ["igcse", "ib-hl"] }))
       .toBe("https://pastpaperprep.com/pricing?interval=annual&product=bundle_custom&banks=ib-hl%2Cigcse&checkout=cancelled");
-    expect(lifetimeCheckoutCancelUrl("https://pastpaperprep.com")).toBe("https://pastpaperprep.com/pricing?plan=lifetime&checkout=cancelled");
-    expect(lifetimeCheckoutSuccessUrl("https://pastpaperprep.com")).toBe("https://pastpaperprep.com/account?checkout=lifetime-pending&session_id={CHECKOUT_SESSION_ID}");
   });
 });

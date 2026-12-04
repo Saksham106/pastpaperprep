@@ -14,7 +14,7 @@ const VIEWS = [
   { id: "stacked", label: "Stacked subscriptions", products: ["bank_ib_sl", "bank_ib_hl"], banks: ["ib-sl", "ib-hl"], name: "Two separately billed subscriptions", complimentary: false, stacked: true },
   { id: "bundle", label: "Two-bank bundle", products: ["bundle_custom"], banks: ["ib-sl", "ib-hl"], name: "Build Your Plan (2 banks)", complimentary: false, stacked: false },
   { id: "all", label: "Complimentary All Access", products: ["bundle_all"], banks: [], name: "All Access", complimentary: true, stacked: false },
-  { id: "lifetime", label: "Lifetime owner", products: ["lifetime_all_access"], banks: [], name: "Lifetime All Access", complimentary: false, stacked: false },
+  { id: "pass", label: "Exam pass holder", products: ["exam_pass_banks"], banks: ["ib-sl", "ib-hl"], name: "Exam pass", complimentary: false, stacked: false },
 ] as const;
 
 export default async function PricingPreviewPage({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
@@ -24,7 +24,7 @@ export default async function PricingPreviewPage({ searchParams }: { searchParam
   const availableBanks = getBillingBanks();
   const ownedBankIds: BankSlug[] = selected.id === "all" ? availableBanks.map((bank) => bank.slug) : [...selected.banks];
   return <>
-    <PricingContent authenticated hasPaidAccess={selected.products.length > 0} previewOnly complimentaryAccess={selected.complimentary} previewStacked={selected.stacked} initialLifetimeSelected={selected.id === "lifetime"} currentPlanNames={[selected.name]} currentPlanProductIds={[...selected.products] as ProductId[]} ownedBankIds={ownedBankIds} availableBanks={availableBanks} />
+    <PricingContent authenticated hasPaidAccess={selected.products.length > 0} previewOnly complimentaryAccess={selected.complimentary} previewStacked={selected.stacked} initialPassSelected={selected.id === "pass"} examPassUntil={selected.id === "pass" ? "2027-06-30T23:59:59.000Z" : null} currentPlanNames={[selected.name]} currentPlanProductIds={[...selected.products] as ProductId[]} ownedBankIds={ownedBankIds} availableBanks={availableBanks} />
     <nav className="pricing-preview-nav" aria-label="Subscriber views">
       {VIEWS.map((entry) => <Link key={entry.id} href={`/pricing/preview?view=${entry.id}`} aria-current={entry.id === selected.id ? "page" : undefined}>{entry.label}</Link>)}
     </nav>

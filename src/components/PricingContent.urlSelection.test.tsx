@@ -49,12 +49,12 @@ describe("URL navigation re-adopts billing intent", () => {
     expect(screen.getByRole("button", { name: /^Annual/ })).toHaveAttribute("aria-pressed", "false");
   });
 
-  it("leaves Lifetime when navigating to a recurring bank selection", () => {
+  it("leaves the exam pass tab when navigating to a recurring bank selection", () => {
     const { container, rerender } = render(<PricingContent {...props} initialBankIds={["igcse"]} />);
-    fireEvent.click(screen.getByRole("button", { name: /Lifetime/ }));
-    expect(screen.getByRole("button", { name: /Lifetime/ })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Exam pass" }));
+    expect(screen.getByRole("button", { name: "Exam pass" })).toHaveAttribute("aria-pressed", "true");
     rerender(<PricingContent {...props} initialBankIds={["igcse", "igcse-additional"]} />);
-    expect(screen.getByRole("button", { name: /Lifetime/ })).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByRole("button", { name: "Exam pass" })).toHaveAttribute("aria-pressed", "false");
     expect(within(builderOf(container)).getAllByRole("checkbox", { checked: true })).toHaveLength(2);
   });
 });

@@ -1,0 +1,190 @@
+"use client";
+
+import Link from "next/link";
+import { BookOpen, CrownSimple, SlidersHorizontal } from "@phosphor-icons/react";
+import { useState } from "react";
+import { BankPicker, type PickerBank } from "@/components/BankPicker";
+import { CheckoutErrorNotice } from "@/components/BillingActions";
+import type { Bank, BankSlug } from "@/lib/banks";
+import { checkoutErrorCopy, NETWORK_ERROR_COPY, type CheckoutErrorCopy } from "@/lib/checkout-errors";
+import { responsePayload, trustedStripeUrl } from "@/lib/checkout-request";
+import { MAX_CUSTOM_BANKS } from "@/lib/custom-bundles";
+import { EXAM_PASS_PRICES, EXAM_PASS_SESSIONS, examPassPriceCents, formatExamPassDate, type ExamPassSession, type ExamPassSessionId } from "@/lib/exam-pass";
+import { formatPrice } from "@/lib/pricing-model";
+import { trackProductEvent } from "@/lib/product-analytics";
+import { qualificationIdOf } from "@/lib/qualifications";
+
+type Navigate = (url: string) => void;
+type Tier = "banks" | "all";
+/** Why this account can't buy a pass right now (display only; the checkout route decides). */
+export type ExamPassBlock = { kind: "pass"; until: string | null } | { kind: "plan" } | { kind: "grant" } | null;
+
+const defaultNavigate: Navigate = (url) => window.location.assign(url);
+
+function pickerBanks(banks: readonly Bank[]): PickerBank[] {
+  return banks.map((bank) => ({ slug: bank.slug, name: bank.shortName, board: qualificationIdOf(bank.qualification), subject: bank.subject }));
+}
+
+/** Sessions still being sold or coming up, in date order; a session not yet on sale shows when it opens. */
+export function visibleExamPassSessions(now = new Date()): { session: ExamPassSession; onSale: boolean }[] {
+  return EXAM_PASS_SESSIONS
+    .filter((session) => now.getTime() < Date.parse(session.onSaleUntil))
+    .map((session) => ({ session, onSale: Date.parse(session.onSaleFrom) <= now.getTime() }));
+}
+
+/** Back to this tab after sign-in. No `continue=1`: that flag resumes subscription checkouts only. */
+function passSignInHref(returnHref: string): string {
+  return `/login?next=${encodeURIComponent(returnHref)}`;
+}
+
+function passReturnHref(sessionId: string, tier: Tier, bankIds: readonly string[]): string {
+  const banks = tier === "banks" && bankIds.length ? `&banks=${encodeURIComponent([...bankIds].sort().join(","))}` : "";
+  return `/pricing?plan=pass&session=${sessionId}${tier === "all" ? "&tier=all" : banks}`;
+}
+
+export function ExamPassCheckout({ tier, sessionId, bankIds, label, authenticated, previewOnly = false, blocked = null, navigate = defaultNavigate }: {
+  tier: Tier; sessionId: ExamPassSessionId; bankIds: readonly BankSlug[]; label: string; authenticated: boolean;
+  previewOnly?: boolean; blocked?: ExamPassBlock; navigate?: Navigate;
+}) {
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<CheckoutErrorCopy | null>(null);
+  const [needsLogin, setNeedsLogin] = useState(false);
+  const returnHref = passReturnHref(sessionId, tier, bankIds);
+  if (previewOnly) return <div className="billing-actions"><button className="button primary" type="button" disabled>{label}</button><p className="custom-bundle-selection-note">Preview only — checkout is disabled.</p></div>;
+  if (blocked) return <div className="billing-actions"><button className="button primary" type="button" disabled>{label}</button></div>;
+  if (!authenticated) {
+    return <div className="billing-actions plan-cta-slot" data-plan-cta=""><Link prefetch={false} className="button primary" href={passSignInHref(returnHref)}
+      onClick={() => trackProductEvent("checkout_auth_required", { productId: tier === "all" ? "exam_pass_all" : "exam_pass_banks", bankCount: bankIds.length, passSession: sessionId })}>{label}</Link></div>;
+  }
+  async function start() {
+    if (pending) return;
+    setPending(true); setError(null); setNeedsLogin(false);
+    const productId = tier === "all" ? "exam_pass_all" : "exam_pass_banks";
+    trackProductEvent("checkout_start", { productId, bankCount: bankIds.length, passSession: sessionId });
+    let status: number | undefined;
+    try {
+      const response = await fetch("/api/billing/pass/checkout", {
+        method: "POST", credentials: "same-origin", cache: "no-store", headers: { "content-type": "application/json" },
+        body: JSON.stringify(tier === "all" ? { tier, session: sessionId } : { tier, session: sessionId, bankIds }),
+      });
+      status = response.status;
+      const payload = await responsePayload(response);
+      if (response.status === 401) { setNeedsLogin(true); return; }
+      if (!response.ok) {
+        trackProductEvent("checkout_error", { productId, status, ...(typeof payload.code === "string" ? { errorCode: payload.code } : {}) });
+        setError(checkoutErrorCopy(response.status, payload));
+        return;
+      }
+      navigate(trustedStripeUrl(payload.url, "checkout.stripe.com"));
+    } catch {
+      setError(status === undefined ? NETWORK_ERROR_COPY : checkoutErrorCopy(status, {}));
+    } finally {
+      setPending(false);
+    }
+  }
+  return <div className="billing-actions plan-cta-slot" data-plan-cta="">
+    <button className="button primary" type="button" disabled={pending} onClick={start}>{pending ? "Opening secure checkout…" : label}</button>
+    {needsLogin ? <Link prefetch={false} href={passSignInHref(returnHref)}>Sign in to continue</Link> : null}
+    {error ? <CheckoutErrorNotice error={error} navigate={navigate} /> : null}
+  </div>;
+}
+
+function blockNote(blocked: ExamPassBlock): string | null {
+  if (!blocked) return null;
+  if (blocked.kind === "pass") return blocked.until ? `Your exam pass runs until ${formatExamPassDate(blocked.until)}. You can get another once it ends.` : "Your exam pass is active. You can get another once it ends.";
+  if (blocked.kind === "grant") return "This account already has access through a grant, so it doesn't need a pass.";
+  return "You have a plan that renews. Turn off renewal in your account first, then get a pass once it ends.";
+}
+
+/**
+ * The "Exam pass" tab of /pricing: pick the exam session, then One Bank, Build your pass or All Access. Prices come
+ * from src/lib/exam-pass.ts; the checkout route recomputes everything.
+ */
+export function ExamPassOffer({ authenticated, availableBanks, previewOnly = false, blocked = null, initialSessionId, initialBankIds = [], initialTier, now }: {
+  authenticated: boolean; availableBanks: readonly Bank[]; previewOnly?: boolean; blocked?: ExamPassBlock;
+  initialSessionId?: string; initialBankIds?: readonly BankSlug[]; initialTier?: Tier; now?: Date;
+}) {
+  const [sessions] = useState(() => visibleExamPassSessions(now));
+  const onSale = sessions.filter((entry) => entry.onSale);
+  const [sessionId, setSessionId] = useState<ExamPassSessionId | undefined>(() =>
+    (onSale.find((entry) => entry.session.id === initialSessionId) ?? onSale[0])?.session.id);
+  const [singleBank, setSingleBank] = useState<BankSlug[]>(() => initialBankIds.length === 1 && initialTier !== "all" ? [...initialBankIds] : []);
+  const [builderBanks, setBuilderBanks] = useState<BankSlug[]>(() => initialBankIds.length > 1 ? [...initialBankIds] : []);
+  const session = onSale.find((entry) => entry.session.id === sessionId)?.session;
+  const banks = pickerBanks(availableBanks);
+  const note = blockNote(blocked);
+
+  if (!session) {
+    return <section className="exam-pass" aria-label="Exam pass">
+      <div className="exam-pass-session"><strong>Exam passes are between sessions.</strong><span>Monthly and annual plans are open any time.</span></div>
+    </section>;
+  }
+  const until = formatExamPassDate(session.accessUntil);
+  const builderCount = builderBanks.length;
+  const builderAll = builderCount > MAX_CUSTOM_BANKS;
+  const builderPrice = examPassPriceCents(builderCount >= 2 ? builderCount : 2);
+  const singleName = availableBanks.find((bank) => bank.slug === singleBank[0])?.shortName;
+
+  function chooseSession(id: ExamPassSessionId) {
+    setSessionId(id);
+    trackProductEvent("exam_pass_session_change", { passSession: id });
+  }
+  function toggleBuilder(slug: BankSlug) {
+    setBuilderBanks((current) => current.includes(slug) ? current.filter((id) => id !== slug) : [...current, slug]);
+  }
+
+  return <section className="exam-pass" aria-label="Exam pass">
+    <div className="exam-pass-session">
+      <strong>Pay once. Access until {until}.</strong>
+      <span>For {session.label} exams · no renewals</span>
+    </div>
+    {sessions.length > 1 ? <div className="exam-pass-sessions" role="group" aria-label="Exam session">
+      {sessions.map(({ session: option, onSale: open }) => <button key={option.id} type="button" className="exam-pass-chip" aria-pressed={option.id === session.id} disabled={!open} onClick={() => chooseSession(option.id)}>
+        {option.label}{open ? null : ` · from ${formatExamPassDate(option.onSaleFrom).replace(/ \d{4}$/, "")}`}
+      </button>)}
+    </div> : null}
+    {note ? <p className="exam-pass-blocked" role="status">{note}{blocked?.kind === "plan" ? <> <Link href="/account/billing">Manage billing</Link></> : null}</p> : null}
+
+    <div className="pricing-decision-grid exam-pass-grid" aria-label="Exam pass options">
+      <article className="pricing-option" data-plan-mode="single" data-plan-tone="starter">
+        <div className="pricing-option-heading"><div className="plan-title-block"><span className="plan-icon" aria-hidden="true"><BookOpen weight="duotone" /></span><div><h2>One Bank</h2></div></div></div>
+        <div className="plan-price"><strong>{formatPrice(EXAM_PASS_PRICES.firstBankCents)}</strong><span>once</span></div>
+        <p className="plan-billing-note">One subject until {until}</p>
+        <div className="plan-checkout custom-bundle-checkout">
+          <BankPicker banks={banks} mode="single" selected={singleBank} onPick={(slug) => setSingleBank([slug as BankSlug])} title="Choose question bank"
+            summaryValue={singleName ?? "Choose a bank"} idPrefix="pass-picker-single" inputName={() => "pass-one-bank"} disabled={Boolean(blocked)} />
+          {singleBank.length === 1
+            ? <ExamPassCheckout tier="banks" sessionId={session.id} bankIds={singleBank} label={`Get pass for ${singleName ?? "1 bank"}`} authenticated={authenticated} previewOnly={previewOnly} blocked={blocked} />
+            : <div className="billing-actions"><button className="button primary" type="button" disabled>Pick a bank</button></div>}
+        </div>
+      </article>
+
+      <article className="pricing-option pricing-option-popular" data-plan-mode="builder" data-plan-tone="builder" data-mobile-order="first">
+        <div className="pricing-option-heading">
+          <div className="plan-title-block"><span className="plan-icon" aria-hidden="true"><SlidersHorizontal weight="duotone" /></span><div><p className="plan-label">2 to {MAX_CUSTOM_BANKS} banks</p><h2>Build your pass</h2></div></div>
+          <span className="pricing-badge">Most popular</span>
+        </div>
+        <div className="plan-price"><strong aria-live="polite">{formatPrice(builderPrice)}</strong><span>once</span></div>
+        <p className="plan-billing-note">{builderAll ? "Six or more banks is All Access." : `${builderCount >= 2 ? `${builderCount} banks` : "From 2 banks"} · ${formatPrice(EXAM_PASS_PRICES.firstBankCents)} + ${formatPrice(EXAM_PASS_PRICES.extraBankCents)} per extra bank`}</p>
+        <div className="plan-checkout custom-bundle-checkout">
+          <BankPicker banks={banks} mode="builder" selected={builderBanks} onPick={(slug) => toggleBuilder(slug as BankSlug)} title="Choose your banks"
+            summaryValue={builderCount ? `${builderCount} selected` : "None selected"} idPrefix="pass-picker-builder" inputName={(slug) => `pass-bank-${slug}`} disabled={Boolean(blocked)} />
+          {builderCount >= 2
+            ? <ExamPassCheckout tier={builderAll ? "all" : "banks"} sessionId={session.id} bankIds={builderAll ? [] : [...builderBanks].sort()} label={builderAll ? "Get All Access pass" : `Get pass for ${builderCount} banks`} authenticated={authenticated} previewOnly={previewOnly} blocked={blocked} />
+            : <div className="billing-actions"><button className="button primary" type="button" disabled>{builderCount === 1 ? "Pick 1 more bank" : "Pick 2+ banks"}</button></div>}
+        </div>
+      </article>
+
+      <article className="pricing-option" data-plan-mode="all" data-plan-tone="premium">
+        <div className="pricing-option-heading"><div className="plan-title-block"><span className="plan-icon" aria-hidden="true"><CrownSimple weight="duotone" /></span><div><h2>All Access</h2></div></div></div>
+        <div className="plan-price"><strong>{formatPrice(EXAM_PASS_PRICES.allAccessCents)}</strong><span>once</span></div>
+        <p className="plan-billing-note">Every bank, including new ones</p>
+        <div className="plan-checkout">
+          <ExamPassCheckout tier="all" sessionId={session.id} bankIds={[]} label="Get All Access pass" authenticated={authenticated} previewOnly={previewOnly} blocked={blocked} />
+        </div>
+      </article>
+    </div>
+    <p className="pricing-assurance">Prices in US dollars · Card, UPI and more · Secure checkout</p>
+    <p className="exam-pass-after"><strong>What happens after {until}?</strong> Access stops. Nothing renews and you&apos;re never charged again.</p>
+  </section>;
+}

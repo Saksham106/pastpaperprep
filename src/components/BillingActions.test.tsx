@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const analytics = vi.hoisted(() => ({ trackProductEvent: vi.fn() }));
 vi.mock("@/lib/product-analytics", () => analytics);
 
-import { CheckoutButton, CheckoutButtons, CustomBundleCheckout, LifetimeCheckout, PlanCheckout, PortalButton } from "@/components/BillingActions";
+import { CheckoutButton, CheckoutButtons, CustomBundleCheckout, PlanCheckout, PortalButton } from "@/components/BillingActions";
 
 const fetchMock = vi.fn();
 
@@ -338,91 +338,5 @@ describe("PlanCheckout", () => {
     option.focus(); fireEvent.keyDown(option, { key: "Enter" });
     expect(trigger).toHaveTextContent("IB AI HL");
     expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
-  });
-
-  it("shows lifetime conversion only after server eligibility verification", async () => {
-    fetchMock.mockResolvedValue({ ok: true, json: async () => ({ state: "conversion_eligible", priceCents: 29900, currency: "usd", creditCents: 0, renewalStopsAfterPayment: true }) });
-    render(<LifetimeCheckout authenticated />);
-    expect(screen.getByRole("button", { name: /checking billing eligibility/i })).toBeDisabled();
-    expect(await screen.findByText(/after this payment is verified, your current subscription renewals stop/i)).toBeInTheDocument();
-    expect(screen.getByText(/no automatic credit or refund/i)).toBeInTheDocument();
-    expect(fetchMock).toHaveBeenCalledWith("/api/billing/lifetime/eligibility", expect.objectContaining({ method: "GET", cache: "no-store" }));
-  });
-
-  it("fails closed when lifetime eligibility cannot be verified", async () => {
-    fetchMock.mockResolvedValue({ ok: false, json: async () => ({ error: "unavailable" }) });
-    render(<LifetimeCheckout authenticated />);
-    expect(await screen.findByRole("button", { name: /lifetime checkout unavailable/i })).toBeDisabled();
-    expect(screen.queryByRole("button", { name: "Unlock lifetime access" })).not.toBeInTheDocument();
-  });
-
-  it("offers first-purchase lifetime only for a verified eligible account", async () => {
-    fetchMock.mockResolvedValue({ ok: true, json: async () => ({ state: "eligible", priceCents: 29900, currency: "usd", creditCents: 0, renewalStopsAfterPayment: false }) });
-    render(<LifetimeCheckout authenticated />);
-    expect(await screen.findByRole("button", { name: "Unlock lifetime access" })).toBeEnabled();
-    expect(screen.queryByText(/current subscription renewals stop/i)).not.toBeInTheDocument();
-  });
-
-  it("does not offer a second lifetime purchase when the server says access is covered", async () => {
-    fetchMock.mockResolvedValue({ ok: true, json: async () => ({ state: "covered", reason: "access_covered" }) });
-    render(<LifetimeCheckout authenticated />);
-    expect(await screen.findByRole("button", { name: /access is already active/i })).toBeDisabled();
-    expect(screen.queryByRole("button", { name: "Unlock lifetime access" })).not.toBeInTheDocument();
-  });
-
-  it("asks a lapsed subscriber to pay before Lifetime checkout", async () => {
-    fetchMock.mockResolvedValue({ ok: true, json: async () => ({ state: "billing_support", reason: "payment_issue" }) });
-    render(<LifetimeCheckout authenticated />);
-    expect(await screen.findByRole("alert")).toHaveTextContent("Your last payment didn’t go through. Pay it first");
-    expect(screen.queryByRole("button", { name: /lifetime/i })).not.toBeInTheDocument();
-    // No hosted invoice in this response, so the step is the billing portal.
-    expect(await screen.findByRole("button", { name: "Update payment method" })).toBeEnabled();
-  });
-
-  it("brings Lifetime checkout back once the server confirms the failed renewal is paid", async () => {
-    document.cookie = `sb-project-auth-token=${encodeURIComponent(JSON.stringify({ user: { id: "11111111-1111-4111-8111-111111111111" } }))}; path=/`;
-    let paid = false;
-    const notice = { invoiceId: "in_1", amountCents: 1000, currency: "usd", accessEndsAt: null, accessEnded: false, nextRetryAt: null, payUrl: "https://invoice.stripe.com/i/acct_1/x" };
-    fetchMock.mockImplementation(async (url: string) => {
-      if (url.startsWith("/api/billing/payment-notice")) return { ok: true, status: 200, json: async () => paid ? { notice: null, purchaseBlocked: false, invoicePaid: true } : { notice, purchaseBlocked: true } };
-      return { ok: true, status: 200, json: async () => paid
-        ? { state: "eligible", priceCents: 29900, currency: "usd", creditCents: 0, renewalStopsAfterPayment: false }
-        : { state: "billing_support", reason: "payment_issue" } };
-    });
-    try {
-      render(<LifetimeCheckout authenticated />);
-      const pay = await screen.findByRole("link", { name: "Pay now" });
-      pay.addEventListener("click", (event) => event.preventDefault());
-      fireEvent.click(pay);
-      paid = true;
-      await act(async () => { window.dispatchEvent(new Event("focus")); });
-      expect(await screen.findByRole("button", { name: "Unlock lifetime access" })).toBeEnabled();
-      expect(fetchMock).toHaveBeenCalledWith("/api/billing/payment-notice?invoice=in_1", { cache: "no-store" });
-    } finally {
-      document.cookie = "sb-project-auth-token=; Max-Age=0; path=/";
-    }
-  });
-
-  it("maps Lifetime checkout failures to short copy", async () => {
-    fetchMock
-      .mockResolvedValueOnce({ ok: true, json: async () => ({ state: "eligible", priceCents: 29900, currency: "usd", creditCents: 0, renewalStopsAfterPayment: false }) })
-      .mockResolvedValueOnce({ ok: false, status: 409, json: async () => ({ error: "Lifetime checkout is unavailable while a subscription is billed to this account. Contact support to review your billing first.", code: "BILLING_SUPPORT" }) });
-    render(<LifetimeCheckout authenticated />);
-    fireEvent.click(await screen.findByRole("button", { name: "Unlock lifetime access" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("Your billing needs a quick check before this purchase.");
-    expect(screen.getByRole("link", { name: "Email support" })).toHaveAttribute("href", "mailto:hello@pastpaperprep.com");
-  });
-
-  it("fails closed for a server-classified complex billing arrangement", async () => {
-    fetchMock.mockResolvedValue({ ok: true, json: async () => ({ state: "billing_support", reason: "billing_support" }) });
-    render(<LifetimeCheckout authenticated />);
-    expect(await screen.findByRole("button", { name: /lifetime checkout unavailable/i })).toBeDisabled();
-    expect(screen.getByText(/couldn’t safely verify this billing arrangement/i)).toBeInTheDocument();
-  });
-
-  it("keeps lifetime checkout available to anonymous visitors through sign in", () => {
-    render(<LifetimeCheckout authenticated={false} />);
-    expect(screen.getByRole("link", { name: /unlock lifetime access/i })).toHaveAttribute("href", "/login?next=%2Fpricing%3Fplan%3Dlifetime");
-    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

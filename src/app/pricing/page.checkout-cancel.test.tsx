@@ -1,6 +1,7 @@
 import { screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { checkoutCancelUrl, lifetimeCheckoutCancelUrl } from "@/lib/stripe-checkout";
+import { checkoutCancelUrl } from "@/lib/stripe-checkout";
+import { examPassCheckoutCancelUrl } from "@/lib/exam-pass-checkout";
 import { pricingTestUrl, renderPricingPage, routeAccountRequestsToHandler, setSignedIn } from "./pricing-page-harness";
 
 const mocks = vi.hoisted(() => ({ getClaims: vi.fn(), fetchAccessEntitlements: vi.fn(), trackProductEvent: vi.fn() }));
@@ -42,11 +43,11 @@ describe("pricing after a cancelled checkout", () => {
     expect(screen.getAllByRole("button", { name: "Unlock IB Math AA SL" }).length).toBeGreaterThan(0);
   });
 
-  it("reopens the Lifetime offer after a cancelled Lifetime checkout", async () => {
-    renderPricingPage(searchOf(lifetimeCheckoutCancelUrl("https://pastpaperprep.com")));
+  it("reopens the exam pass tab after a cancelled pass checkout", async () => {
+    renderPricingPage(searchOf(examPassCheckoutCancelUrl("https://pastpaperprep.com")));
 
-    expect(await screen.findByRole("button", { name: "Lifetime" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("region", { name: "Lifetime access offer" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Exam pass" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("region", { name: "Exam pass" })).toBeInTheDocument();
   });
 
   it("applies the URL's selection for anonymous visitors too", () => {

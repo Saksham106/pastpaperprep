@@ -7,13 +7,15 @@ const intent = (search: string) => parsePricingIntent(new URLSearchParams(search
 
 describe("parsePricingIntent", () => {
   it("defaults to the plain monthly grid", () => {
-    expect(intent("")).toEqual({ initialInterval: "monthly", initialLifetimeSelected: false, initialProductId: undefined, initialBankIds: undefined, addOnIntent: false, source: undefined, checkoutStatus: undefined, autoContinue: false });
+    expect(intent("")).toEqual({ initialInterval: "monthly", initialPassSelected: false, initialPassSessionId: undefined, initialPassTier: undefined, initialProductId: undefined, initialBankIds: undefined, addOnIntent: false, source: undefined, checkoutStatus: undefined, autoContinue: false });
   });
 
   it("keeps only allowlisted products, available banks and known placements", () => {
     expect(intent("?product=bank_evil&banks=igcse,nope,igcse,ib-sl&from=email&interval=weekly")).toMatchObject({ initialProductId: undefined, initialBankIds: ["igcse", "ib-sl"], addOnIntent: true, source: undefined, initialInterval: "monthly" });
     expect(intent("?product=bank_igcse&from=locked_card&interval=annual&checkout=cancelled")).toMatchObject({ initialProductId: "bank_igcse", source: "locked_card", initialInterval: "annual", checkoutStatus: "cancelled", addOnIntent: true });
-    expect(intent("?plan=lifetime")).toMatchObject({ initialLifetimeSelected: true, addOnIntent: false });
+    expect(intent("?plan=lifetime")).toMatchObject({ initialPassSelected: true, initialPassSessionId: undefined, addOnIntent: false });
+    expect(intent("?plan=pass&session=may-jun-2027&banks=igcse,ib-sl")).toMatchObject({ initialPassSelected: true, initialPassSessionId: "may-jun-2027", initialBankIds: ["igcse", "ib-sl"], addOnIntent: false });
+    expect(intent("?plan=pass&session=<script>&tier=all")).toMatchObject({ initialPassSessionId: undefined, initialPassTier: "all" });
     expect(intent("?product=bundle_all&continue=1")).toMatchObject({ initialProductId: "bundle_all", autoContinue: true });
     expect(intent("?product=bundle_all&continue=yes")).toMatchObject({ autoContinue: false });
   });
@@ -24,7 +26,7 @@ describe("PRICING_INTENT_HINT_SCRIPT", () => {
   const run = (search: string) => { window.history.replaceState(null, "", `/pricing${search}`); new Function(PRICING_INTENT_HINT_SCRIPT)(); return document.documentElement.dataset.pricingIntent; };
 
   it("flags URLs that change the first screen", () => {
-    for (const search of ["?interval=annual", "?plan=lifetime", "?product=bank_igcse", "?banks=igcse,ib-sl"]) {
+    for (const search of ["?interval=annual", "?plan=lifetime", "?plan=pass", "?product=bank_igcse", "?banks=igcse,ib-sl"]) {
       delete document.documentElement.dataset.pricingIntent;
       expect(run(search), search).toBe("1");
     }
@@ -36,7 +38,7 @@ describe("PRICING_INTENT_HINT_SCRIPT", () => {
 });
 
 describe("parsePricingAccount", () => {
-  const valid = { authenticated: true, hasPaidAccess: true, ownedBankIds: ["ib-sl"], currentPlanNames: ["IB Mathematics AA SL"], currentPlanProductIds: ["bank_ib_sl"], complimentaryAccess: false, manualAccess: false };
+  const valid = { authenticated: true, hasPaidAccess: true, ownedBankIds: ["ib-sl"], currentPlanNames: ["IB Mathematics AA SL"], currentPlanProductIds: ["bank_ib_sl"], complimentaryAccess: false, manualAccess: false, examPassUntil: null };
 
   it("accepts the API's shape", () => {
     expect(parsePricingAccount(valid)).toEqual(valid);
