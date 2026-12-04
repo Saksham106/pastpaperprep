@@ -56,8 +56,8 @@ export function CheckEmailHeader({ id, headingRef, email, what }: { id: string; 
 export function OrganizationEmailNotice({ onUsePersonal, disabled = false }: { onUsePersonal: () => void; disabled?: boolean }) {
   return (
     <div className="auth-inbox-notice" role="note">
-      <p><strong>School email?</strong> These often block new senders.</p>
-      <button type="button" disabled={disabled} onClick={onUsePersonal}>Use a personal email</button>
+      <p>School inboxes sometimes hold our emails. Check junk, or try another address.</p>
+      <button type="button" disabled={disabled} onClick={onUsePersonal}>Use another email</button>
     </div>
   );
 }

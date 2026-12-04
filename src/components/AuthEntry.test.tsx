@@ -13,18 +13,18 @@ describe("AuthEntry", () => {
   it("makes account creation explicit without changing the default sign-in flow", () => {
     render(<AuthEntry next="/dashboard" />);
 
-    expect(screen.getByRole("heading", { name: /sign in to pastpaperprep/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Welcome back" })).toBeInTheDocument();
     expect(screen.getByText("Existing sign-in methods")).toBeInTheDocument();
     expect(screen.queryByText("New account form")).not.toBeInTheDocument();
-    expect(screen.getByRole("group", { name: /account options/i })).toBeInTheDocument();
+    expect(screen.getByText(/new here\?/i)).toHaveClass("auth-mode-switch");
 
     fireEvent.click(screen.getByRole("button", { name: /create a free account/i }));
 
-    expect(screen.getByRole("heading", { name: /create your account/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Create your free account" })).toBeInTheDocument();
     expect(screen.getByText("New account form")).toBeInTheDocument();
     expect(screen.queryByText("Existing sign-in methods")).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /sign in instead/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
     expect(screen.getByText("Existing sign-in methods")).toBeInTheDocument();
   });
 
@@ -36,14 +36,14 @@ describe("AuthEntry", () => {
     expect(track).toHaveBeenCalledWith("google_auth_click", { mode: "sign-up" });
     fireEvent.submit(screen.getByRole("button", { name: /continue with microsoft/i }).closest("form")!);
     expect(track).toHaveBeenCalledWith("microsoft_auth_click", { mode: "sign-up" });
-    fireEvent.click(screen.getByRole("button", { name: /sign in instead/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
     expect(track).toHaveBeenCalledWith("auth_page_view", { mode: "sign-in", from: "bank", bank: "ib-hl" });
     expect(track.mock.calls.filter(([name]) => name === "auth_page_view")).toHaveLength(2);
   });
 
   it("opens directly in signup mode when requested", () => {
     render(<AuthEntry next="/banks/ib-hl?free=1" initialMode="sign-up" />);
-    expect(screen.getByRole("heading", { name: /create your account/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Create your free account" })).toBeInTheDocument();
     expect(screen.getByText("New account form")).toBeInTheDocument();
   });
 
@@ -55,13 +55,13 @@ describe("AuthEntry", () => {
     createAccount.focus();
     await user.keyboard("{Enter}");
 
-    expect(screen.getByRole("heading", { name: /create your account/i })).toHaveFocus();
+    expect(screen.getByRole("heading", { name: "Create your free account" })).toHaveFocus();
 
-    const signIn = screen.getByRole("button", { name: /sign in instead/i });
+    const signIn = screen.getByRole("button", { name: "Sign in" });
     signIn.focus();
     await user.keyboard(" ");
 
-    expect(screen.getByRole("heading", { name: /sign in to pastpaperprep/i })).toHaveFocus();
+    expect(screen.getByRole("heading", { name: "Welcome back" })).toHaveFocus();
   });
 
   it("preserves the invalid-link message in the sign-in flow", () => {
@@ -70,7 +70,7 @@ describe("AuthEntry", () => {
     expect(screen.getByRole("alert")).toHaveTextContent(/invalid or expired/i);
     fireEvent.click(screen.getByRole("button", { name: /create a free account/i }));
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /sign in instead/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
     expect(screen.getByRole("alert")).toHaveTextContent(/invalid or expired/i);
   });
 
@@ -81,6 +81,20 @@ describe("AuthEntry", () => {
     expect(screen.queryByText(/sign-in link is invalid/i)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /create a free account/i }));
     expect(screen.getByRole("button", { name: "Continue with Google" })).toBeInTheDocument();
+  });
+
+  it("shows one real quote on sign-up only, and the checkout plan when a checkout sent them", () => {
+    const { unmount } = render(<AuthEntry next="/dashboard" />);
+    expect(document.querySelector(".auth-quote")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /create a free account/i }));
+    expect(document.querySelector(".auth-quote figcaption")).toHaveTextContent("Ryan H.");
+    unmount();
+
+    render(<AuthEntry next="/pricing?continue=1" initialMode="sign-up" checkout={{ label: "2 banks", price: "$7/mo", billedYearly: true }} />);
+    expect(screen.getByRole("heading", { name: "Create your account" })).toBeInTheDocument();
+    expect(screen.getByText("One step to checkout")).toBeInTheDocument();
+    expect(screen.getByText("2 banks")).toBeInTheDocument();
+    expect(document.querySelector(".auth-quote figcaption")).toHaveTextContent("Lucas M.");
   });
 
   it("offers Microsoft alongside Google and explains an unfinished Microsoft sign-in", () => {

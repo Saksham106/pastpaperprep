@@ -39,7 +39,7 @@ describe("scanner-safe magic-link handoff", () => {
     expect(markup).toContain(`name="token_hash" value="${tokenHash}"`);
     expect(markup).toContain('name="type" value="email"');
     expect(markup).toContain('name="next" value="/pricing?interval=annual&amp;product=bundle_all"');
-    expect(markup).toContain("Continue to PastPaperPrep");
+    expect(markup).toContain(">Continue</button>");
   });
 
   it("renders the same explicit confirmation step for first-time signups", async () => {

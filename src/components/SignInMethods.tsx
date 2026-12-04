@@ -1,6 +1,5 @@
 "use client";
 
-import { EnvelopeSimple, Key } from "@phosphor-icons/react";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { MagicLinkForm } from "@/components/MagicLinkForm";
 import { PasswordSignInForm } from "@/components/PasswordSignInForm";
@@ -34,8 +33,8 @@ export function SignInMethods({ next, initialMethod = "password" }: { next: stri
   return (
     <div className="sign-in-methods">
       <div className="sign-in-tabs" role="tablist" aria-label="Sign-in method">
-        <button ref={passwordTab} id="password-sign-in-tab" type="button" role="tab" tabIndex={method === "password" ? 0 : -1} aria-selected={method === "password"} aria-controls="password-sign-in" onKeyDown={handleTabKey} onClick={() => selectMethod("password")}><Key aria-hidden="true" /> Password</button>
-        <button ref={emailTab} id="email-link-sign-in-tab" type="button" role="tab" tabIndex={method === "email" ? 0 : -1} aria-selected={method === "email"} aria-controls="email-link-sign-in" onKeyDown={handleTabKey} onClick={() => selectMethod("email")}><EnvelopeSimple aria-hidden="true" /> Email link</button>
+        <button ref={passwordTab} id="password-sign-in-tab" type="button" role="tab" tabIndex={method === "password" ? 0 : -1} aria-selected={method === "password"} aria-controls="password-sign-in" onKeyDown={handleTabKey} onClick={() => selectMethod("password")}>Password</button>
+        <button ref={emailTab} id="email-link-sign-in-tab" type="button" role="tab" tabIndex={method === "email" ? 0 : -1} aria-selected={method === "email"} aria-controls="email-link-sign-in" onKeyDown={handleTabKey} onClick={() => selectMethod("email")}>Email link</button>
       </div>
       <div id="password-sign-in" role="tabpanel" aria-labelledby="password-sign-in-tab" hidden={method !== "password"} inert={method !== "password" ? true : undefined}>
         {method === "password" && <PasswordSignInForm next={next} />}

@@ -12,7 +12,7 @@ describe("password recovery handoff", () => {
     expect(markup).toContain('method="post"');
     expect(markup).toContain(`name="token_hash" value="${tokenHash}"`);
     expect(markup).toContain('name="type" value="recovery"');
-    expect(markup).toContain("Continue to reset password");
+    expect(markup).toContain(">Continue</button>");
     expect(markup).not.toContain("exchangeCodeForSession");
   });
 

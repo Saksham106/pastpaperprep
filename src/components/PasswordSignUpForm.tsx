@@ -1,13 +1,13 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
-import { UserPlus } from "@phosphor-icons/react";
 import { createAccountWithPassword, resendSignupConfirmation } from "@/app/auth/actions";
 import { initialMagicLinkState, isLikelyOrganizationEmail } from "@/lib/auth";
 import { useEmailOperationLock } from "./useEmailOperationLock";
 import { CheckEmailHeader, EmailCodeForm, OrganizationEmailNotice } from "@/components/CheckEmailHelp";
 import { trackProductEvent } from "@/lib/product-analytics";
 import { SignupSourceField } from "@/components/SignupSourceField";
+import { useEmailHint } from "@/components/EmailHint";
 
 const RESEND_COOLDOWN_MS = 60_000;
 
@@ -17,6 +17,7 @@ export function PasswordSignUpForm({ next = "/pricing" }: { next?: string }) {
   const lock = useEmailOperationLock();
   const { release } = lock;
   const emailInput = useRef<HTMLInputElement>(null);
+  const emailHint = useEmailHint();
   const [editing, setEditing] = useState(false);
   const [submittedEmail, setSubmittedEmail] = useState("");
   const [showResendFeedback, setShowResendFeedback] = useState(false);
@@ -112,14 +113,14 @@ export function PasswordSignUpForm({ next = "/pricing" }: { next?: string }) {
       <input type="hidden" name="next" value={next} />
       <SignupSourceField />
       <label htmlFor="signup-email">Email address</label>
-      <input ref={emailInput} id="signup-email" name="email" type="email" autoComplete="email" defaultValue={submittedEmail} placeholder="you@example.com" aria-invalid={hasError || undefined} required />
+      <input ref={emailInput} id="signup-email" name="email" type="email" autoComplete="email" defaultValue={submittedEmail} placeholder="you@example.com" aria-invalid={hasError || undefined} onBlur={emailHint.onBlur} required />
+      {emailHint.node}
       <label htmlFor="signup-password">Password</label>
       <input id="signup-password" name="password" type="password" autoComplete="new-password" minLength={12} maxLength={72} aria-describedby="signup-password-help" aria-invalid={hasError || undefined} required />
       <small id="signup-password-help">Use 12-72 characters.</small>
       <label htmlFor="signup-password-confirmation">Confirm password</label>
       <input id="signup-password-confirmation" name="passwordConfirmation" type="password" autoComplete="new-password" minLength={12} maxLength={72} aria-invalid={hasError || undefined} required />
       <button className="button primary auth-submit" type="submit" disabled={pending}>
-        <UserPlus weight="bold" />
         {pending ? "Creating account…" : "Create account"}
       </button>
       {state.message && <p className={`form-message ${state.status}`} role={hasError ? "alert" : "status"}>{state.message}</p>}

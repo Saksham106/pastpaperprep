@@ -32,7 +32,7 @@ describe("authentication error feedback", () => {
     expect(screen.getByLabelText("Email address")).toHaveAttribute("aria-invalid", "true");
     expect(screen.getByLabelText("Password")).toHaveAttribute("aria-invalid", "true");
     expect(screen.getByRole("alert")).toHaveTextContent(errorState.message);
-    expect(screen.getByRole("button", { name: /sign in with password/i })).toHaveClass("auth-submit");
+    expect(screen.getByRole("button", { name: "Sign in" })).toHaveClass("auth-submit");
     const css = readFileSync(join(process.cwd(), "src/app/globals.css"), "utf8");
     expect(css).toMatch(/prefers-reduced-motion:\s*no-preference[\s\S]*\.auth-form\.has-error \.auth-submit\s*\{[^}]*animation:\s*auth-denied/);
   });

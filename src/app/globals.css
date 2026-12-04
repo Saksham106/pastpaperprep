@@ -2810,3 +2810,85 @@ main { min-height: 72vh; }
   .account-page-header { flex-direction: column; align-items: flex-start; }
   .account-settings-content .account-hub-empty { flex-direction: column; align-items: flex-start; }
 }
+
+/* Calm auth: an open form with nothing behind it (sign-in, sign-up, checkout sign-in, email-link, recovery, password). */
+.auth-page .auth-card.auth-calm { width: min(400px, 100%); padding: 0; text-align: left; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.auth-page .auth-card.auth-calm::after { content: none; }
+.auth-calm .eyebrow { display: none; }
+.auth-page .auth-card.auth-calm h1 { margin: 0; color: var(--public-ink); font: 400 clamp(2rem, 7vw, 2.4rem)/1.1 var(--font-serif); letter-spacing: -.01em; text-align: center; text-wrap: balance; }
+.auth-calm h1:focus { outline: none; }
+.auth-calm > p:not(.auth-fine-print), .auth-calm .auth-subline { max-width: none; margin: 10px 0 0; color: var(--muted); font-size: .98rem; line-height: 1.5; text-align: center; }
+.auth-calm .auth-step { margin: 0 0 10px; color: var(--cobalt-strong); font-size: .84rem; font-weight: 700; text-align: center; }
+.auth-calm .auth-checkout-plan { margin: 20px 0 0; padding: 13px 0; background: none; border: 0; border-block: 1px solid var(--line); border-radius: 0; }
+.auth-calm .auth-checkout-plan + .auth-subline { margin-top: 12px; font-size: .9rem; }
+.auth-calm .auth-link-error { margin-top: 18px; }
+.auth-calm .oauth-buttons { margin-top: 26px; gap: 10px; }
+.auth-calm .google-button { min-height: 48px; border-color: var(--line-strong); font-weight: 650; }
+:root[data-theme="dark"] .auth-calm .google-button { border-color: #5f6368; }
+.auth-calm .auth-divider { margin-top: 20px; font-size: .8rem; }
+.auth-calm .sign-in-methods { margin-top: 18px; }
+.auth-calm .sign-in-tabs { padding: 3px; gap: 3px; background: color-mix(in srgb, var(--ink) 5%, transparent); border: 0; border-radius: 10px; }
+.auth-calm .sign-in-tabs button { min-height: 36px; font-size: .88rem; font-weight: 650; border-radius: 8px; }
+.auth-calm .sign-in-tabs button[aria-selected="true"] { color: var(--ink); background: var(--surface); box-shadow: 0 1px 3px rgb(20 30 50 / .12); }
+.auth-calm .auth-form { margin-top: 16px; gap: 7px; }
+.auth-calm .auth-form label { margin-top: 6px; font-size: .84rem; font-weight: 650; }
+.auth-calm .auth-form input { min-height: 46px; background: var(--surface); border-color: var(--line-strong); transition: border-color .15s ease, box-shadow .15s ease; }
+.auth-calm .auth-form input:focus-visible { outline: none; border-color: var(--cobalt); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cobalt) 18%, transparent); }
+.auth-calm .auth-form .button, .auth-calm .button.primary, .auth-calm .email-code-row .button { justify-content: center; min-height: 48px; color: #fff; background: var(--cobalt); border: 0; border-radius: 10px; font-weight: 700; transition: background-color .15s ease, transform .1s ease; }
+.auth-calm .button.primary:hover:not(:disabled) { background: var(--cobalt-strong); }
+.auth-calm .button.primary:active:not(:disabled) { transform: scale(.985); }
+:root[data-theme="dark"] .auth-calm .button.primary { color: #0d1430; }
+.auth-calm .auth-form .button.secondary { color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); }
+.auth-calm .auth-form .button { margin-top: 10px; }
+.auth-calm > .auth-form:first-of-type { margin-top: 24px; }
+.auth-calm > a.button.primary { display: flex; margin-top: 24px; }
+.auth-calm .password-reset { margin-top: 14px; text-align: center; font-size: .88rem; }
+.auth-calm .password-reset summary { margin-inline: auto; color: var(--muted); font-weight: 600; cursor: pointer; list-style: none; }
+.auth-calm .password-reset summary::-webkit-details-marker { display: none; }
+.auth-calm .password-reset summary:hover { color: var(--cobalt-strong); }
+.auth-calm .password-reset[open] { text-align: left; }
+.auth-calm .password-reset[open] summary { margin-inline: 0; }
+.auth-calm .auth-mode-switch { margin: 22px 0 0; padding: 0; display: block; color: var(--muted); background: none; border: 0; border-radius: 0; font-size: .92rem; text-align: center; }
+.auth-calm .auth-mode-switch button { min-height: 0; padding: 2px 0; color: var(--cobalt-strong); background: none; border: 0; border-radius: 4px; font: inherit; font-weight: 700; cursor: pointer; }
+.auth-calm .auth-mode-switch button:hover { color: var(--cobalt-strong); background: none; text-decoration: underline; text-underline-offset: 3px; }
+.auth-calm .auth-fine-print { margin-top: 26px; text-align: center; font-size: .76rem; }
+.email-hint-slot:empty { display: none; }
+.email-hint { margin: 2px 0 0; color: var(--muted); font-size: .82rem; line-height: 1.45; }
+.email-hint svg { display: inline-block; margin-right: 4px; font-size: .95rem; vertical-align: -2px; }
+.email-hint-fix { padding: 0; color: var(--cobalt-strong); background: none; border: 0; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.auth-quote { margin: 30px auto 0; max-width: 34ch; text-align: center; }
+.auth-quote blockquote { margin: 0; color: var(--public-ink); font: 400 .98rem/1.45 var(--font-serif); }
+.auth-quote figcaption { margin-top: 6px; color: var(--muted); font-size: .76rem; }
+/* After submitting, the check-email step stands alone. */
+.auth-calm:has(.check-email) :is(.auth-calm-body > h1, .auth-subline, .auth-step, .auth-checkout-plan, .oauth-buttons, .auth-divider, .sign-in-tabs, .auth-mode-switch, .auth-quote) { display: none; }
+.auth-calm .check-email { margin-top: 0; }
+.auth-calm .check-email-head { grid-template-columns: 1fr; justify-items: center; gap: 12px; text-align: center; }
+.auth-calm .check-email-head h2 { margin: 0 0 4px; font: 400 clamp(1.8rem, 6vw, 2.1rem)/1.15 var(--font-serif); letter-spacing: -.01em; }
+.auth-calm .check-email-icon { width: 52px; height: 52px; border-radius: 14px; }
+.auth-calm .email-code-row input { background: var(--surface); }
+.auth-calm .auth-inbox-notice { padding: 0; display: block; color: var(--muted); background: none; border: 0; font-size: .86rem; text-align: center; }
+.auth-calm .auth-inbox-notice p { display: inline; }
+.auth-calm .auth-inbox-notice button { min-height: 0; margin-left: 4px; padding: 0; color: var(--cobalt-strong); background: none; border: 0; font-weight: 700; }
+.auth-calm .auth-inbox-notice button:hover { color: var(--cobalt-strong); background: none; text-decoration: underline; }
+.auth-calm .check-email-footer { justify-content: center; border-top: 0; padding-top: 4px; }
+.auth-calm .check-email-actions { margin-left: 0; }
+@media (max-width: 460px) {
+  .auth-calm .check-email-head { grid-template-columns: 1fr; }
+  .auth-calm .check-email-head > div { display: block; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .auth-calm > :not(.auth-calm-body), .auth-calm-body > *, .auth-calm .check-email > * { animation: auth-rise .5s cubic-bezier(.2, .8, .2, 1) both; }
+  .auth-calm-body > :nth-child(2), .auth-calm .check-email > :nth-child(2) { animation-delay: 50ms; }
+  .auth-calm-body > :nth-child(3), .auth-calm .check-email > :nth-child(3) { animation-delay: 100ms; }
+  .auth-calm-body > :nth-child(4), .auth-calm .check-email > :nth-child(4) { animation-delay: 150ms; }
+  .auth-calm-body > :nth-child(5), .auth-calm .check-email > :nth-child(5) { animation-delay: 200ms; }
+  .auth-calm-body > :nth-child(6) { animation-delay: 250ms; }
+  .auth-calm-body > :nth-child(7) { animation-delay: 300ms; }
+  .auth-calm-body > :nth-child(n + 8) { animation-delay: 340ms; }
+  .auth-calm > :nth-child(2) { animation-delay: 60ms; }
+  .auth-calm > :nth-child(n + 3) { animation-delay: 120ms; }
+  .auth-calm .auth-quote { animation: auth-quote-in .8s ease both; }
+  .email-hint { animation: auth-rise .3s ease both; }
+}
+@keyframes auth-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes auth-quote-in { from { opacity: 0; } to { opacity: 1; } }

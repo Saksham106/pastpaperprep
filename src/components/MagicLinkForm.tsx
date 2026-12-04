@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 import { SignupSourceField } from "@/components/SignupSourceField";
-import { PaperPlaneTilt } from "@phosphor-icons/react";
+import { useEmailHint } from "@/components/EmailHint";
 import { requestMagicLink } from "@/app/auth/actions";
 import { initialMagicLinkState, isLikelyOrganizationEmail } from "@/lib/auth";
 import { useEmailOperationLock } from "./useEmailOperationLock";
@@ -77,6 +77,7 @@ export function MagicLinkForm({ next = "/pricing" }: { next?: string }) {
   const [editing, setEditing] = useState(false);
   const submitting = useRef(false);
   const emailInput = useRef<HTMLInputElement>(null);
+  const emailHint = useEmailHint();
   const alert = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
@@ -106,9 +107,10 @@ export function MagicLinkForm({ next = "/pricing" }: { next?: string }) {
       <input type="hidden" name="next" value={next} />
       <SignupSourceField />
       <label htmlFor="email">Email address</label>
-      <input ref={emailInput} id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" defaultValue={email} aria-invalid={hasError || undefined} required />
+      <input ref={emailInput} id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" defaultValue={email} aria-invalid={hasError || undefined} onBlur={emailHint.onBlur} required />
+      {emailHint.node}
       <button className="button primary auth-submit" type="submit" disabled={pending}>
-        <PaperPlaneTilt weight="bold" />{pending ? "Sending…" : "Send sign-in link"}
+        {pending ? "Sending…" : "Send sign-in link"}
       </button>
       {hasError && <p ref={alert} tabIndex={-1} className="form-message error" role="alert">{state.message}</p>}
     </form>

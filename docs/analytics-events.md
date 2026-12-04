@@ -75,6 +75,7 @@ Page-speed data (Web Vitals: LCP, INP, CLS, FCP, TTFB) comes from the anonymous 
 | `auth_page_view` | sign-in / sign-up page, once per mode shown (switching modes counts again) | `mode` (`sign-in`, `sign-up`), `from` (`bank`, `pricing`, `worksheets`, `past_papers`, `notes`, `account`, `dashboard`, `home`, `other`), `bank?`, `checkout?` (`true` when a checkout button sent them; the page then shows the plan and price) |
 | `google_auth_click` | Continue with Google | `mode` |
 | `microsoft_auth_click` | Continue with Microsoft | `mode` |
+| `email_typo_fix` | Accepted a "Did you mean …?" email suggestion on sign-up or the email-link form | none |
 | `signup_submit` / `signup_email_sent` / `signup_error` | email sign-up form and its result. Outcome only; the message text never leaves the page | `schoolEmail` (submit only) |
 | `signup_resend` | Resend email after sign-up | none |
 | `email_code_submit` / `email_code_error` | email code form. A correct code redirects on the server and is counted as `conversion_outcome` `signup_confirmed` | `type` (`signup`, `email`) |
