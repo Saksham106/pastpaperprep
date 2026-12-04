@@ -4,9 +4,10 @@ import { ArticleContent, ArticlesIndex } from "@/components/Articles";
 import { ALL_ARTICLES, ARTICLES, getArticle, isPublicArticle } from "@/lib/articles";
 import { CBSE_GUIDES } from "@/lib/article-clusters/cbse-guides-2026-11";
 import { CBSE_EXAM_SEASON_GUIDES } from "@/lib/article-clusters/cbse-exam-season-2026-12";
+import { CBSE_REPEAT_GUIDES } from "@/lib/article-clusters/cbse-repeats-2026-12";
 import { BANK_CATALOG, getCatalogBanksForDisplay } from "@/lib/catalog";
 
-const CBSE_SLUGS = new Set([...CBSE_GUIDES, ...CBSE_EXAM_SEASON_GUIDES].map(({ slug }) => slug));
+const CBSE_SLUGS = new Set([...CBSE_GUIDES, ...CBSE_EXAM_SEASON_GUIDES, ...CBSE_REPEAT_GUIDES].map(({ slug }) => slug));
 
 describe("article library", () => {
   it("keeps Topic questions vs full past papers as the only featured guide", () => {
@@ -21,8 +22,8 @@ describe("article library", () => {
   it("keeps scheduled drafts out of public article collections", () => {
     expect(isPublicArticle({ draft: false })).toBe(true);
     expect(isPublicArticle({ draft: true })).toBe(false);
-    expect(ALL_ARTICLES).toHaveLength(98);
-    expect(ARTICLES).toHaveLength(80);
+    expect(ALL_ARTICLES).toHaveLength(104);
+    expect(ARTICLES).toHaveLength(83);
     expect(getArticle("how-to-mark-maths-past-paper-mistake-log")?.draft).toBe(false);
     expect(getArticle("topic-questions-vs-full-past-papers")?.draft).toBe(false);
     expect(getArticle("best-free-ib-maths-aa-hl-resources")?.draft).toBe(false);
@@ -89,8 +90,8 @@ describe("article library", () => {
       ["best-physics-and-maths-tutor-alternatives", "2026-11-08", "2026-11-08", false],
     ] as const;
 
-    expect(ALL_ARTICLES).toHaveLength(98);
-    expect(ARTICLES).toHaveLength(80);
+    expect(ALL_ARTICLES).toHaveLength(104);
+    expect(ARTICLES).toHaveLength(83);
     // The CBSE guides are drafts here because the CBSE release gate is off in tests (see cbse-guides.test.ts).
     expect(ALL_ARTICLES.filter(({ draft, slug }) => draft && !CBSE_SLUGS.has(slug))).toHaveLength(3);
 
@@ -217,9 +218,12 @@ describe("article library", () => {
   });
 
   it("ships an intentional public cluster with unique search-friendly URLs", () => {
-    expect(ARTICLES).toHaveLength(80);
+    expect(ARTICLES).toHaveLength(83);
     expect(new Set(ALL_ARTICLES.map(({ slug }) => slug)).size).toBe(ALL_ARTICLES.length);
     expect(ARTICLES.map(({ slug }) => slug)).toEqual([
+      "ib-may-2027-exam-schedule",
+      "ib-mock-exams-past-papers",
+      "igcse-mock-exams-past-papers",
       "cambridge-november-2026-results-date",
       "ib-november-2026-results-date",
       "igcse-grade-thresholds-how-many-marks-for-an-a-star",

@@ -15,8 +15,10 @@ import { A_LEVEL_ARTICLES } from "@/lib/article-clusters/a-level-articles-2026-1
 import { NEW_SUBJECT_ARTICLES } from "@/lib/article-clusters/new-subjects-2026-11-24";
 import { CBSE_GUIDES } from "@/lib/article-clusters/cbse-guides-2026-11";
 import { CBSE_EXAM_SEASON_GUIDES } from "@/lib/article-clusters/cbse-exam-season-2026-12";
+import { CBSE_REPEAT_GUIDES } from "@/lib/article-clusters/cbse-repeats-2026-12";
 import { RESULTS_THRESHOLDS_GUIDES } from "@/lib/article-clusters/results-thresholds-2026-12";
 import { REVISION_WEBSITE_GUIDES } from "@/lib/article-clusters/revision-websites-2026-12";
+import { MOCK_EXAM_GUIDES } from "@/lib/article-clusters/mock-exams-2026-12";
 import { getCatalogBanksForDisplay } from "@/lib/catalog";
 
 export type ArticleSection = {
@@ -102,9 +104,33 @@ export const ARTICLE_INDEX_DETAILS: Readonly<Record<string, ArticleIndexDetail>>
     { href: "/banks/cbse-12-maths", label: "CBSE Class 12 Maths" },
     { href: "/banks/cbse-12-chemistry", label: "CBSE Class 12 Chemistry" },
   ] },
+  "cbse-class-12-most-repeated-questions-2027": { difficulty: "Intermediate", exam: "CBSE", practiceLinks: [
+    { href: "/banks/cbse-12-physics?topic=Dual%20Nature%20of%20Radiation%20and%20Matter", label: "CBSE Class 12 Physics: Dual Nature of Radiation and Matter" },
+    { href: "/banks/cbse-12-maths?topic=Linear%20Programming", label: "CBSE Class 12 Maths: Linear Programming" },
+  ] },
+  "cbse-class-10-most-repeated-questions-2027": { difficulty: "Foundational", exam: "CBSE", practiceLinks: [
+    { href: "/banks/cbse-10-maths?topic=Surface%20Areas%20and%20Volumes", label: "CBSE Class 10 Maths: Surface Areas and Volumes" },
+    { href: "/banks/cbse-10-science?topic=Electricity", label: "CBSE Class 10 Science: Electricity" },
+  ] },
+  "cbse-pre-board-exam-2026-27-preparation": { difficulty: "Foundational", exam: "CBSE", practiceLinks: [
+    { href: "/banks/cbse-10-maths", label: "CBSE Class 10 Maths" },
+    { href: "/banks/cbse-12-physics", label: "CBSE Class 12 Physics" },
+  ] },
   "cbse-class-10-sample-paper-marking-scheme-2026-27": { difficulty: "Foundational", exam: "CBSE", practiceLinks: [
     { href: "/banks/cbse-10-maths", label: "CBSE Class 10 Maths" },
     { href: "/banks/cbse-10-science", label: "CBSE Class 10 Science" },
+  ] },
+  "ib-may-2027-exam-schedule": { difficulty: "Foundational", exam: "IB Diploma", practiceLinks: [
+    { href: "/banks/ib-hl", label: "IB Maths AA HL" },
+    { href: "/banks/ib-chemistry-hl", label: "IB Chemistry HL" },
+  ] },
+  "ib-mock-exams-past-papers": { difficulty: "Foundational", exam: "IB Diploma", practiceLinks: [
+    { href: "/banks/ib-hl", label: "IB Maths AA HL" },
+    { href: "/banks/ib-physics-hl", label: "IB Physics HL" },
+  ] },
+  "igcse-mock-exams-past-papers": { difficulty: "Foundational", exam: "Cambridge IGCSE", practiceLinks: [
+    { href: "/banks/igcse", label: "IGCSE Maths 0580: all topics" },
+    { href: "/banks/igcse-physics-0625", label: "IGCSE Physics 0625: all topics" },
   ] },
   "cambridge-november-2026-results-date": { difficulty: "Foundational", exam: "Cambridge IGCSE", practiceLinks: [
     { href: "/banks/igcse", label: "IGCSE Maths 0580: all topics" },
@@ -1461,8 +1487,9 @@ export const ALL_ARTICLES: readonly Article[] = [
   ...NEW_SUBJECT_ARTICLES,
   ...RESULTS_THRESHOLDS_GUIDES,
   ...REVISION_WEBSITE_GUIDES,
+  ...MOCK_EXAM_GUIDES,
   // CBSE guides follow the CBSE release gate (read at build): drafts, so off every public surface, until a CBSE bank is live.
-  ...[...CBSE_GUIDES, ...CBSE_EXAM_SEASON_GUIDES].map((article) => (cbseGuideLive(article) ? article : { ...article, draft: true })),
+  ...[...CBSE_GUIDES, ...CBSE_EXAM_SEASON_GUIDES, ...CBSE_REPEAT_GUIDES].map((article) => (cbseGuideLive(article) ? article : { ...article, draft: true })),
 ] as const;
 
 export const ARTICLES: readonly Article[] = ALL_ARTICLES

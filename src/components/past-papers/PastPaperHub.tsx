@@ -38,6 +38,13 @@ const GUIDE = {
 
 /** Board guides about using these papers, so the method articles sit on a paper page, not only on /articles. */
 const HUB_GUIDES: Partial<Record<PastPaperQualification, { href: string; label: string }[]>> = {
+  igcse: [
+    { href: '/articles/igcse-mock-exams-past-papers', label: 'IGCSE mock exams: build a mock from past papers' },
+  ],
+  ib: [
+    { href: '/articles/ib-mock-exams-past-papers', label: 'IB mock exams: build a mock from past papers' },
+    { href: '/articles/ib-may-2027-exam-schedule', label: 'IB May 2027 exam schedule' },
+  ],
   'a-level': [
     { href: '/articles/best-cambridge-a-level-past-paper-websites', label: 'Best sites for A Level topical questions' },
     { href: '/articles/cambridge-a-level-grade-boundaries', label: 'A Level grade boundaries 2026' },

@@ -25,7 +25,7 @@ describe('page copy', () => {
   it('writes titles from real counts without the layout suffix', () => {
     expect(titles).toEqual([
       'Free IGCSE, A Level & IB Past Papers with Mark Schemes',
-      'IGCSE Maths 0580 Past Papers & Mark Schemes (2016–2024)',
+      'Free IGCSE Maths 0580 Past Papers & Mark Schemes (2016–2024)',
       'IGCSE Maths 0580 Past Papers 2024 & Mark Schemes',
       'IGCSE Maths 0580 Paper 4 Past Papers (Extended)',
       '0580/42 May/June 2024: IGCSE Maths Paper 4 & Mark Scheme',
@@ -101,8 +101,8 @@ describe('page copy', () => {
   });
 
   it('labels a qualification hub', () => {
-    expect(hubCopy(1200, 'igcse')).toMatchObject({ title: 'Cambridge IGCSE Past Papers with Mark Schemes', h1: 'Cambridge IGCSE past papers' });
-    expect(hubCopy(1200, 'ib').title).toBe('IB Past Papers with Markschemes');
+    expect(hubCopy(1200, 'igcse')).toMatchObject({ title: 'Free Cambridge IGCSE Past Papers & Mark Schemes PDF', h1: 'Cambridge IGCSE past papers' });
+    expect(hubCopy(1200, 'ib').title).toBe('Free IB Past Papers & Markschemes PDF, All Subjects');
   });
 });
 

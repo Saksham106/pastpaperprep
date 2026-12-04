@@ -80,7 +80,7 @@ describe('free past-paper routes', () => {
     for (const m of all) expect(text(m.title)).not.toMatch(/PastPaperPrep/);
     // Titles that would run past 60 characters with " | PastPaperPrep" skip the suffix.
     for (const m of all) if (typeof m.title === 'string') expect(`${m.title} | PastPaperPrep`.length).toBeLessThanOrEqual(60);
-    expect(all[2]).toMatchObject({ title: { absolute: 'IGCSE Maths 0580 Past Papers & Mark Schemes (2024)' }, alternates: { canonical: '/past-papers/igcse-maths-0580' } });
+    expect(all[2]).toMatchObject({ title: { absolute: 'Free IGCSE Maths 0580 Past Papers & Mark Schemes (2024)' }, alternates: { canonical: '/past-papers/igcse-maths-0580' } });
     expect(all[3]).toMatchObject({ title: { absolute: '0580/42 May/June 2024: IGCSE Maths Paper 4 & Mark Scheme' }, alternates: { canonical: '/past-papers/igcse-maths-0580/2024-may-june-42' } });
     for (const m of all) expect(m).toMatchObject({ openGraph: { siteName: 'PastPaperPrep', type: 'website', images: [expect.objectContaining({ url: expect.any(String) })] }, twitter: { card: 'summary_large_image', title: text(m.title) } });
   });
