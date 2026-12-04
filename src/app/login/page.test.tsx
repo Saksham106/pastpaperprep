@@ -42,14 +42,14 @@ describe("LoginPage", () => {
 
     expect(screen.getByRole("heading", { name: "Sign in to check out" })).toBeInTheDocument();
     expect(screen.getByText("2 banks")).toBeInTheDocument();
-    expect(document.querySelector(".auth-checkout-price")).toHaveTextContent(/^\$\d+\/year\$7\/mo$/);
+    expect(document.querySelector(".auth-checkout-price")).toHaveTextContent("$7/mobilled yearly");
   });
 
   it("shows a monthly plan at its monthly price", async () => {
     render(await LoginPage({ searchParams: Promise.resolve({ next: "/pricing?interval=monthly&banks=ib-hl,ib-physics-hl&continue=1" }) }));
 
     expect(document.querySelector(".auth-checkout-price")).toHaveTextContent("$10/mo");
-    expect(screen.queryByText(/year/)).not.toBeInTheDocument();
+    expect(screen.queryByText("billed yearly")).not.toBeInTheDocument();
   });
 
   it("keeps the usual copy for other sign-ins and unknown plans", async () => {

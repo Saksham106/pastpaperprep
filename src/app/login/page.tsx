@@ -5,7 +5,6 @@ import { safeNextPath } from "@/lib/auth";
 import { getBillingBanks } from "@/lib/banks";
 import { checkoutPlanSummary, selectionFromIntent } from "@/lib/checkout-resume";
 import { parsePricingIntent } from "@/lib/pricing-intent";
-import { formatPrice, priceForBankCount } from "@/lib/pricing-model";
 import { PRIVATE_ROBOTS } from "@/lib/seo";
 
 export const metadata: Metadata = { title: "Sign in", robots: PRIVATE_ROBOTS };
@@ -17,12 +16,7 @@ function checkoutContext(next: string) {
     if (url.pathname !== "/pricing" || url.searchParams.get("continue") !== "1") return undefined;
     const banks = getBillingBanks();
     const selection = selectionFromIntent(parsePricingIntent(url.searchParams, banks));
-    const summary = selection ? checkoutPlanSummary(selection, banks) : null;
-    if (!selection || !summary) return undefined;
-    if (selection.interval !== "annual") return summary;
-    // Annual plans lead with the amount actually charged; the per-month figure stays as the secondary line.
-    const count = selection.productId === "bundle_all" ? 6 : selection.productId === "bundle_custom" ? Math.min(selection.selectedBankIds?.length ?? 0, 6) : 1;
-    return { ...summary, yearlyPrice: `${formatPrice(priceForBankCount("annual", count))}/year` };
+    return selection ? checkoutPlanSummary(selection, banks) ?? undefined : undefined;
   } catch {
     return undefined;
   }

@@ -11,8 +11,8 @@ import { HOME_TESTIMONIALS, PRICING_TESTIMONIALS, SIGNUP_GATE_TESTIMONIAL } from
 
 type AuthMode = "sign-in" | "sign-up";
 
-/** Set when sign-in interrupted a checkout: the plan they picked and today's price (annual plans also carry the yearly total). */
-export type AuthCheckoutContext = { label: string; price: string; banks?: string; billedYearly?: true; yearlyPrice?: string };
+/** Set when sign-in interrupted a checkout: the plan they picked and today's price per month. */
+export type AuthCheckoutContext = { label: string; price: string; banks?: string; billedYearly?: true };
 
 const SIGNUP_QUOTES = [SIGNUP_GATE_TESTIMONIAL, ...HOME_TESTIMONIALS];
 
@@ -46,9 +46,7 @@ export function AuthEntry({ next, hasLinkError = false, oauthError = null, initi
       {checkout ? (
         <div className="auth-checkout-plan">
           <p><strong>{checkout.label}</strong>{checkout.banks ? <span>{checkout.banks}</span> : null}</p>
-          {checkout.yearlyPrice
-            ? <p className="auth-checkout-price">{checkout.yearlyPrice}<span>{checkout.price}</span></p>
-            : <p className="auth-checkout-price">{checkout.price}{checkout.billedYearly ? <span>billed yearly</span> : null}</p>}
+          <p className="auth-checkout-price">{checkout.price}{checkout.billedYearly ? <span>billed yearly</span> : null}</p>
         </div>
       ) : <p className="auth-subline">{subline}</p>}
 
