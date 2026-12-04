@@ -67,7 +67,7 @@ describe("CheckoutButtons", () => {
     fireEvent.click(screen.getByRole("button", { name: /choose annual/i }));
     expect(await screen.findByRole("link", { name: /sign in to continue/i })).toHaveAttribute(
       "href",
-      "/login?next=%2Fpricing%3Finterval%3Dannual%26product%3Dbundle_custom%26banks%3Dib-sl%252Cigcse",
+      "/login?next=%2Fpricing%3Finterval%3Dannual%26product%3Dbundle_custom%26banks%3Dib-sl%252Cigcse%26continue%3D1",
     );
   });
 
@@ -134,7 +134,7 @@ describe("CheckoutButtons", () => {
     fireEvent.click(screen.getByRole("button", { name: /choose monthly/i }));
     expect(await screen.findByRole("link", { name: /sign in to continue/i })).toHaveAttribute(
       "href",
-      "/login?next=%2Fpricing%3Finterval%3Dmonthly%26product%3Dbundle_all",
+      "/login?next=%2Fpricing%3Finterval%3Dmonthly%26product%3Dbundle_all%26continue%3D1",
     );
   });
 
@@ -326,7 +326,7 @@ describe("PlanCheckout", () => {
     fireEvent.click(screen.getByRole("option", { name: "IB AI HL" }));
     expect(screen.getByRole("link", { name: /continue to checkout/i })).toHaveAttribute(
       "href",
-      "/login?next=%2Fpricing%3Finterval%3Dmonthly%26product%3Dbank_ib_ai_hl",
+      "/login?next=%2Fpricing%3Finterval%3Dmonthly%26product%3Dbank_ib_ai_hl%26continue%3D1",
     );
   });
 

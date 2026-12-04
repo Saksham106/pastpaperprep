@@ -8,11 +8,11 @@ import type { ProductId } from "@/lib/access";
 import { BANKS, type Bank, type BankSlug } from "@/lib/banks";
 import { getCatalogBank } from "@/lib/catalog";
 import { PlanUpgradeNudge } from "@/components/PlanUpgradeNudge";
-import { annualSaleLiveInBrowser } from "@/lib/annual-sale";
 import { trackProductEvent } from "@/lib/product-analytics";
 import { BankPicker, type PickerBank } from "@/components/BankPicker";
 import { qualificationIdOf } from "@/lib/qualifications";
-import { checkoutErrorCopy, copyForCheckoutError, isCheckoutErrorCode, NETWORK_ERROR_COPY, type CheckoutErrorCopy } from "@/lib/checkout-errors";
+import { checkoutErrorCopy, copyForCheckoutError, NETWORK_ERROR_COPY, type CheckoutErrorCopy } from "@/lib/checkout-errors";
+import { checkoutSignInHref, requestCheckout, responsePayload, trustedStripeUrl } from "@/lib/checkout-request";
 
 type Navigate = (url: string) => void;
 type BillingError = { error?: unknown };
@@ -21,23 +21,10 @@ function defaultNavigate(url: string) {
   window.location.assign(url);
 }
 
-function trustedStripeUrl(value: unknown, host: "checkout.stripe.com" | "billing.stripe.com"): string {
-  if (typeof value !== "string") throw new Error("Invalid billing destination");
-  const url = new URL(value);
-  if (url.protocol !== "https:" || url.hostname !== host) throw new Error("Invalid billing destination");
-  return url.toString();
-}
-
-async function responsePayload(response: Response): Promise<Record<string, unknown>> {
-  const payload = await response.json().catch(() => null);
-  if (!payload || typeof payload !== "object" || Array.isArray(payload)) return {};
-  return payload as Record<string, unknown>;
-}
-
 type BillingInterval = "monthly" | "annual";
 
 /** Short copy for a failed checkout, with the one step that fixes it. */
-function CheckoutErrorNotice({ error, navigate, onResolved }: { error: CheckoutErrorCopy; navigate: Navigate; onResolved?: () => void }) {
+export function CheckoutErrorNotice({ error, navigate, onResolved }: { error: CheckoutErrorCopy; navigate: Navigate; onResolved?: () => void }) {
   const { action } = error;
   return (
     <div className="checkout-error">
@@ -194,51 +181,15 @@ export function CheckoutButton({
 
   async function start() {
     if (pending) return;
-    trackProductEvent("checkout_start", { interval, productId, bankCount: selectedBankIds?.length ?? 0, annualSale: annualSaleLiveInBrowser() });
     setPending(true);
     setError(null);
     setNeedsLogin(false);
-    let responseStatus: number | undefined;
-    const fail = (copy: CheckoutErrorCopy, errorCode?: string) => {
-      trackProductEvent("checkout_error", {
-        interval,
-        productId,
-        ...(responseStatus !== undefined ? { status: responseStatus } : {}),
-        ...(errorCode ? { errorCode } : {}),
-        errorCategory: responseStatus !== undefined
-          ? responseStatus >= 500 ? "server_error" : responseStatus >= 400 ? "client_error" : "unexpected_response"
-          : "network_or_invalid_response",
-      });
-      setError(copy);
-    };
     try {
-      const response = await fetch("/api/billing/checkout", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ interval, productId, ...(selectedBankIds ? { selectedBankIds } : {}), ...(acknowledgeSeparateSubscription ? { acknowledgeSeparateSubscription: true } : {}) }),
-      });
-      responseStatus = response.status;
-      const payload = await responsePayload(response);
-      if (response.status === 401) {
-        trackProductEvent("checkout_auth_required", { interval, productId });
-        setNeedsLogin(true);
-        return;
-      }
-      if (response.status === 409 && payload.code === "MANAGE_EXISTING_PLAN" && payload.manageUrl === "/account/subscription") {
-        navigate("/account/subscription");
-        return;
-      }
-      if (!response.ok) {
-        // Only an allowlisted code reaches analytics, never the server's text.
-        fail(checkoutErrorCopy(response.status, payload), isCheckoutErrorCode(payload.code) ? payload.code : undefined);
-        return;
-      }
-      const checkoutUrl = trustedStripeUrl(payload.url, "checkout.stripe.com");
-      trackProductEvent("checkout_redirect", { interval, productId });
-      navigate(checkoutUrl);
-    } catch {
-      // fetch rejected (offline, "Failed to fetch") or the response was not a Stripe URL.
-      fail(responseStatus === undefined ? NETWORK_ERROR_COPY : checkoutErrorCopy(responseStatus, {}));
+      const result = await requestCheckout({ interval, productId, selectedBankIds, acknowledgeSeparateSubscription });
+      if (result.kind === "login") setNeedsLogin(true);
+      else if (result.kind === "manage") navigate("/account/subscription");
+      else if (result.kind === "error") setError(result.copy);
+      else navigate(result.url);
     } finally {
       setPending(false);
     }
@@ -250,7 +201,7 @@ export function CheckoutButton({
         {pending ? "Opening checkout…" : label ?? `Choose ${interval}`}
       </button>
       {needsLogin ? (
-        <Link prefetch={false} href={`/login?next=${encodeURIComponent(`/pricing?interval=${interval}&product=${productId}${customBankQuery}`)}`}>
+        <Link prefetch={false} href={checkoutSignInHref(`/pricing?interval=${interval}&product=${productId}${customBankQuery}`)}>
           Sign in to continue
         </Link>
       ) : null}
@@ -354,7 +305,7 @@ export function PlanCheckout({
           {hasPaidAccess ? <><p className="custom-bundle-selection-note">This starts a separate All Access subscription. Your existing subscription keeps renewing unless you cancel it in Manage billing.</p><label className="custom-bundle-selection-note"><input type="checkbox" checked={acknowledged} onChange={(event) => setAcknowledged(event.target.checked)} /> I understand my existing subscriptions keep renewing alongside this new All Access subscription.</label></> : null}
           {hasPaidAccess && !acknowledged ? null : <CheckoutButton interval={interval} productId={productId} label={hasPaidAccess ? ctaLabel : undefined} acknowledgeSeparateSubscription={hasPaidAccess && acknowledged} />}
         </>
-        : <Link prefetch={false} className="button primary" href={`/login?next=${encodeURIComponent(pricingReturn)}`} onClick={() => trackProductEvent("checkout_auth_required", { interval, productId })}>{ctaLabel}</Link>}
+        : <Link prefetch={false} className="button primary" href={checkoutSignInHref(pricingReturn)} onClick={() => trackProductEvent("checkout_auth_required", { interval, productId })}>{ctaLabel}</Link>}
     </div>
   );
 }
@@ -486,7 +437,7 @@ export function CustomBundleCheckout({
           ? mode === "single"
             ? singleProductId ? <CheckoutButton interval={interval} productId={singleProductId} label={resolvedCtaLabel} /> : null
             : <CheckoutButton interval={interval} productId="bundle_custom" selectedBankIds={bankSelection} label={resolvedCtaLabel} acknowledgeSeparateSubscription={hasPaidAccess && acknowledged} />
-          : <Link prefetch={false} className="button primary" href={`/login?next=${encodeURIComponent(pricingReturn)}`} onClick={() => trackProductEvent("checkout_auth_required", { interval, productId: mode === "single" ? singleProductId ?? "single_bank" : "bundle_custom", bankCount: bankSelection.length })}>{resolvedCtaLabel}</Link>}</div>}
+          : <Link prefetch={false} className="button primary" href={checkoutSignInHref(pricingReturn)} onClick={() => trackProductEvent("checkout_auth_required", { interval, productId: mode === "single" ? singleProductId ?? "single_bank" : "bundle_custom", bankCount: bankSelection.length })}>{resolvedCtaLabel}</Link>}</div>}
         </>}
       </> : null}
     </div>

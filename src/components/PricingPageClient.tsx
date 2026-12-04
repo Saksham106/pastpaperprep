@@ -2,9 +2,11 @@
 
 import { Suspense, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
+import { CheckoutAutoContinue } from "@/components/CheckoutAutoContinue";
 import { PricingContent } from "@/components/PricingContent";
 import type { Bank } from "@/lib/banks";
 import { parsePricingAccount, SIGNED_OUT_PRICING_ACCOUNT, type PricingAccount } from "@/lib/pricing-account";
+import { selectionFromIntent } from "@/lib/checkout-resume";
 import { parsePricingIntent } from "@/lib/pricing-intent";
 import { sessionLifecycleOwner } from "@/lib/member-session-cache";
 import { subscribeToSessionChanges } from "@/lib/supabase/auth-cookie";
@@ -80,14 +82,22 @@ function AccessProblem({ delayed, onRetry }: { delayed: boolean; onRetry: () => 
 function PricingForVisitor({ availableBanks, updated }: Props) {
   // Called first: during prerender this bails out to the static fallback below.
   const searchParams = useSearchParams();
-  const intent = useMemo(() => parsePricingIntent(searchParams, availableBanks), [searchParams, availableBanks]);
+  const parsed = useMemo(() => parsePricingIntent(searchParams, availableBanks), [searchParams, availableBanks]);
+  const { autoContinue, ...intent } = parsed;
+  // Read once: the flag leaves the address as soon as it's acted on, and that must not undo the hand-off.
+  const [continueToCheckout] = useState(autoContinue);
+  const selection = useMemo(() => continueToCheckout ? selectionFromIntent(parsed) : null, [continueToCheckout, parsed]);
   const { state, retry } = usePricingAccount();
   if (state.status === "loading") {
     return <PricingShell busy><div className="pricing-account-pending" role="status"><span className="sr-only">Loading your plan</span></div></PricingShell>;
   }
   // Never offer checkout when the access lookup could not be completed.
   if (state.status !== "ready") return <AccessProblem delayed={state.status === "delayed"} onRetry={retry} />;
-  return <PricingContent {...state.account} {...intent} availableBanks={availableBanks} updated={updated} />;
+  const page = <PricingContent {...state.account} {...intent} availableBanks={availableBanks} updated={updated} />;
+  if (!continueToCheckout) return page;
+  // Signed out (the session didn't stick) or already on a plan: just drop the flag and show the page.
+  const proceed = state.account.authenticated && !state.account.hasPaidAccess;
+  return <><CheckoutAutoContinue selection={proceed ? selection : null} />{page}</>;
 }
 
 /**
