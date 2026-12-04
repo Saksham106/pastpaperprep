@@ -17,7 +17,8 @@ import { loadHelperCredits } from "@/lib/helper/credits-client";
 import { HELPER_CHIP_PROMPTS, HELPER_CHIPS, HELPER_MAX_TEXT, HELPER_MAX_TURNS, HELPER_NAME, HELPER_PHOTO_NOTE, helperPhonePath, type HelperMode } from "@/lib/helper/config";
 import { parseMarkLine } from "@/lib/helper/marking";
 import { HELPER_OPENED_NOTE } from "@/lib/helper/pepper-prompt";
-import { HELPER_GUEST_STARTERS, HELPER_SITE_STARTERS } from "@/lib/helper/site-config";
+import { recentQuestionFor } from "@/lib/helper/recent-question";
+import { BANK_OPEN_EVENT, HELPER_GUEST_STARTERS, HELPER_SITE_STARTERS, type BankOpenDetail } from "@/lib/helper/site-config";
 import { streamPepper } from "@/lib/helper/site-events";
 import { helperPageContext, helperPageKind } from "@/lib/helper/site-paths";
 import { trackProductEvent } from "@/lib/product-analytics";
@@ -46,6 +47,29 @@ const toneFor = (bank: string) => {
 function historyText(turn: SiteTurn): string {
   const notes = (turn.opened ?? []).map((o) => HELPER_OPENED_NOTE(o.label, o.path));
   return [turn.text, turn.photo ? HELPER_PHOTO_NOTE : "", ...notes].filter(Boolean).join("\n");
+}
+
+const ATTACHED_ID = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$/;
+/** The question the site chat's rules attached most recently (it stays for follow-ups), or null. */
+export function attachedQuestion(turns: readonly SiteTurn[]): PepperQuestion | null {
+  for (let index = turns.length - 1; index >= 0; index -= 1) {
+    const attached = turns[index].attached;
+    if (!attached) continue;
+    // Read back from storage, so checked like any other input.
+    if (typeof attached.bank !== "string" || !ATTACHED_ID.test(attached.bank) || typeof attached.questionId !== "string" || !ATTACHED_ID.test(attached.questionId)) return null;
+    return { bank: attached.bank, questionId: attached.questionId, label: typeof attached.label === "string" ? attached.label.slice(0, 120) : "This question", freePreview: attached.freePreview === true };
+  }
+  return null;
+}
+
+/** Opens `path` in place when it's another view of the bank page the student is on; false when it isn't handled. */
+function openInBank(path: string): boolean {
+  const url = new URL(path, window.location.origin);
+  const match = /^\/banks\/([a-z0-9-]+)$/.exec(url.pathname);
+  if (!match || url.pathname !== window.location.pathname) return false;
+  const detail: BankOpenDetail = { bank: match[1], search: url.search };
+  window.dispatchEvent(new CustomEvent<BankOpenDetail>(BANK_OPEN_EVENT, { detail }));
+  return detail.handled === true;
 }
 
 /** Finished steps with a tick, then the current one shimmering. Shown only until the reply starts. */
@@ -203,6 +227,8 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
     const path = pendingOpenRef.current;
     pendingOpenRef.current = null;
     if (!path) return;
+    // Another view of the bank page they're on: the page applies it, since following a link there wouldn't.
+    if (openInBank(path)) return;
     const card = [...(listRef.current?.querySelectorAll<HTMLAnchorElement>("a[data-helper-open]") ?? [])].find((link) => link.dataset.helperOpen === path);
     // A real click on the card's link: the unsaved-worksheet guard and any other link guard see it like any other link.
     card?.click();
@@ -214,6 +240,9 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
     const run = ++runRef.current;
     const current = () => runRef.current === run;
     const page = helperPageContext(window.location.pathname, window.location.search);
+    // The site chat carries a question its rules attached; otherwise it says which question the student was just on.
+    const attachedNow = question ? null : attachedQuestion(turns);
+    const recent = question || attachedNow ? null : recentQuestionFor(window.location.pathname);
     const history = turns.filter((turn) => turn.text || turn.opened?.length).slice(-HELPER_MAX_TURNS).map((turn) => ({ role: turn.role, text: historyText(turn) }));
     const replyIndex = turns.length + 1;
     setTurns((existing) => [...existing, { role: "user", text, ...(image ? { photo: image } : {}) }, { role: "assistant", text: "" }]);
@@ -228,7 +257,8 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
     let reply = "";
     let rules = false;
     const opened: SiteOpened[] = [];
-    const update = () => setTurns((existing) => [...existing.slice(0, -1), { role: "assistant", text: reply, opened: [...opened] }]);
+    let attached: PepperQuestion | null = null;
+    const update = () => setTurns((existing) => [...existing.slice(0, -1), { role: "assistant", text: reply, opened: [...opened], ...(attached ? { attached } : {}) }]);
     try {
       const outcome: { failure: { message: string; status: number } | null } = { failure: null };
       await streamPepper({
@@ -236,12 +266,20 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
         page,
         mode,
         ...(question ? { question: { bank: question.bank, questionId: question.questionId } } : {}),
+        ...(attachedNow ? { question: { bank: attachedNow.bank, questionId: attachedNow.questionId }, named: true } : {}),
+        ...(recent ? { recent } : {}),
         ...(image ? { image } : {}),
         chat: chatSessionId(userRef.current, thread),
       }, (event) => {
         if (!current()) return;
         if (event.type === "text") { reply += event.text; update(); }
         else if (event.type === "step") setSteps((existing) => [...existing, event.label]);
+        else if (event.type === "attach") {
+          if (question) return;
+          attached = event.question;
+          update();
+          trackProductEvent("helper_attach", { ...analytics, bank: event.question.bank });
+        }
         else if (event.type === "navigate") {
           // One page per message: anything after the first stays unopened.
           if (opened.length) return;
@@ -368,7 +406,8 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
 
   const returnPath = typeof window === "undefined" ? "/" : helperPageContext(window.location.pathname, window.location.search);
   const empty = turns.length === 0;
-  const tone = question ? toneFor(question.bank) : null;
+  const attached = question ? null : attachedQuestion(turns);
+  const tone = question ? toneFor(question.bank) : attached ? toneFor(attached.bank) : null;
   const lastUser = [...turns].reverse().find((turn) => turn.role === "user");
 
   return (
@@ -404,7 +443,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
         <span key={hop} className={`${styles.faceWrap}${hop ? ` ${styles.faceHop}` : ""}`}><HelperFace thinking={busy} /></span>
         <div className={styles.heading}>
           <h2 id={titleId}>{HELPER_NAME}</h2>
-          <p>{question ? question.label : "Questions · papers · topics"}</p>
+          <p>{question ? question.label : attached ? attached.label : "Questions · papers · topics"}</p>
         </div>
         {canChat && !empty && <button type="button" className={styles.clear} onClick={clearChat}>Clear chat</button>}
         {variant === "sheet" && onExpandedChange && layout !== "overlay" && (
@@ -518,7 +557,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
               {question && <button type="button" className={styles.iconButton} aria-label="Attach a photo of your working" disabled={busy || identity.status !== "user"} onClick={() => choosePhoto(null)}><Camera weight="bold" /></button>}
               <button type="submit" className={styles.send} aria-label="Send" disabled={busy || (!draft.trim() && !photo) || !canChat || (guest && guestStop !== null)}><ArrowUp weight="bold" /></button>
             </div>
-            <p className={styles.footnote}>{question ? "The mark scheme has the final say." : `${HELPER_NAME} can make mistakes.`}</p>
+            <p className={styles.footnote}>{question || attached ? "The mark scheme has the final say." : `${HELPER_NAME} can make mistakes.`}</p>
           </form>
           {question && <input ref={fileRef} type="file" accept="image/*" hidden onChange={(event) => void onPhotoChosen(event.target.files?.[0])} />}
         </>

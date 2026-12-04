@@ -14,6 +14,13 @@ export type PepperRequest = {
   image?: HelperImage;
   /** A random id for this chat (one per thread until Clear chat): groups its messages into one PostHog session. */
   chat?: string;
+  /**
+   * The question the student last worked on (revealed, explained or asked about) on this bank page, sent by the site
+   * chat so "this question" or "question 3" means the one on their screen. A hint only: the server looks it up itself.
+   */
+  recent?: { bank: string; questionId: string };
+  /** The attached question came from the site chat's rules, not an Ask Pepper button: naming another one replaces it. */
+  named?: boolean;
 };
 
 const PAGE = /^\/[A-Za-z0-9\-._~%/?&=+]{0,599}$/;
@@ -27,7 +34,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> => Boolean(v
 /** Validates the browser's request body. Returns null for anything malformed; the route answers 400. */
 export function parsePepperRequest(body: unknown): PepperRequest | null {
   if (!isRecord(body)) return null;
-  const { messages, page, question, mode = "chat", image, chat } = body;
+  const { messages, page, question, mode = "chat", image, chat, recent, named } = body;
   if (typeof page !== "string" || !PAGE.test(page)) return null;
   if (typeof mode !== "string" || !(HELPER_MODES as readonly string[]).includes(mode)) return null;
 
@@ -75,5 +82,9 @@ export function parsePepperRequest(body: unknown): PepperRequest | null {
     ...(attached ? { question: attached } : {}),
     ...(parsedImage ? { image: parsedImage } : {}),
     ...(typeof chat === "string" && CHAT_ID.test(chat) ? { chat } : {}),
+    ...(attached && named === true ? { named: true } : {}),
+    // A hint, so anything malformed is dropped rather than refused.
+    ...(!attached && isRecord(recent) && typeof recent.bank === "string" && ID.test(recent.bank) && typeof recent.questionId === "string" && ID.test(recent.questionId)
+      ? { recent: { bank: recent.bank, questionId: recent.questionId } } : {}),
   };
 }

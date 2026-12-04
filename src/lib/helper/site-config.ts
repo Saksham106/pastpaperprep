@@ -41,3 +41,10 @@ export type PepperQuestion = { bank: string; questionId: string; label: string; 
 /** Opens the one Pepper (mounted in the root layout): with a question from its Ask Pepper button, or the site chat. */
 export const PEPPER_OPEN_EVENT = "pastpaperprep:pepper-open";
 export type PepperOpenDetail = { question: PepperQuestion | null; opener?: HTMLElement | null };
+
+/**
+ * Pepper opening another view of the bank page the student is on (a link to the page we're on doesn't remount it). The
+ * bank's explorer applies `search` (filters, and `focus` to scroll to one question) and sets `handled`.
+ */
+export const BANK_OPEN_EVENT = "pastpaperprep:bank-open";
+export type BankOpenDetail = { bank: string; search: string; handled?: boolean };

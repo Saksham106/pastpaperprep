@@ -2,7 +2,9 @@
 
 import { HelperLauncher } from "@/components/helper/HelperLauncher";
 import { helperEnabledForBank } from "@/lib/helper/config";
-import { Fragment, useCallback, useDeferredValue, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { rememberRecentQuestion } from "@/lib/helper/recent-question";
+import { BANK_OPEN_EVENT, type BankOpenDetail } from "@/lib/helper/site-config";
+import { Fragment, useCallback, useDeferredValue, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { CALCULATOR_FILTER_BANKS } from "@/lib/calculator-policy.mjs";
 import dynamic from "next/dynamic";
 import { IntentPrefetchLink } from "@/components/IntentPrefetchLink";
@@ -442,6 +444,8 @@ access: ExplorerAccess;
   const titleLookupRef = useRef(0);
   const nameTypedRef = useRef(false);
   const [locationHydrated, setLocationHydrated] = useState(!hydrateFromLocation);
+  /** A question to scroll to and highlight once it's listed (a `focus` link from Pepper). */
+  const [focusId, setFocusId] = useState<string | null>(null);
   const [bootstrapPending, setBootstrapPending] = useState(Boolean(bootstrapUrl));
   const [identityResolved, setIdentityResolved] = useState(!bootstrapUrl);
   // Server HTML assumes no session; the browser reads the real cookie without a hydration mismatch.
@@ -803,36 +807,69 @@ access: ExplorerAccess;
     .map((question) => ({ questionId: question.id, kind: "question" as const })),
   [bootstrapPending, locationHydrated, listPending, localPreview, resolvedAccess.bankAccess, assetEpoch, failedAssetKeys, shownQuestions, signedAssets]);
 
+  /** Applies a bank URL's filters (on load, and when Pepper opens another view of this bank), then scrolls to `focus`. */
+  const applyLocationParams = useEffectEvent((locationParams: URLSearchParams) => {
+    const raw: ExplorerSearchParams = {};
+    for (const [key, value] of locationParams) {
+      const current = raw[key];
+      raw[key] = current === undefined ? value : Array.isArray(current) ? [...current, value] : [current, value];
+    }
+    const next = parseExplorerState(routePreset && !locationParams.has("set") && !locationParams.has("worksheet") ? withRoutePreset(raw, routePreset) : raw, { defaultFreeOnly: !access.bankAccess && (bank ? hasFreeTier(bank as BankSlug) : true), defaultPartialTopics: Boolean(routePreset?.topic), bank, rememberedRoute: readRememberedRoute(bank) });
+    if (locationParams.has("set") && !locationParams.has("worksheet")) {
+      try { setSharedIds(currentQuestionIds(bank ?? "", parseSharedSet(locationParams.get("set") ?? ""))); setSharedError(""); }
+      catch { setSharedIds(null); setSharedError("This shared question link is invalid."); }
+    }
+    setSearch(next.search);
+    setSort(next.sort);
+    setFilters(next.filters);
+    setVisible(next.visible);
+    setFreeOnly(next.freeOnly);
+    setSavedOnly(next.savedOnly);
+    setUnseenOnly(Boolean(next.unseenOnly));
+    setPartialTopics(Boolean(next.partialTopics));
+    setCourseRoute(supportsCourseRoute(bank) ? next.courseRoute : defaultRouteSelection(bank));
+    setShowMoreFilters(SECONDARY_FILTER_KEYS.some((key) => Boolean(next.filters[key]?.length)));
+    const focus = locationParams.get("focus");
+    setFocusId(focus && /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$/.test(focus) ? focus : null);
+    setLocationHydrated(true);
+  });
+
   useEffect(() => {
     if (!hydrateFromLocation) return;
     let cancelled = false;
     const locationParams = new URLSearchParams(window.location.search);
     queueMicrotask(() => {
-      if (cancelled) return;
-      const raw: ExplorerSearchParams = {};
-      for (const [key, value] of locationParams) {
-        const current = raw[key];
-        raw[key] = current === undefined ? value : Array.isArray(current) ? [...current, value] : [current, value];
-      }
-      const next = parseExplorerState(routePreset && !locationParams.has("set") && !locationParams.has("worksheet") ? withRoutePreset(raw, routePreset) : raw, { defaultFreeOnly: !access.bankAccess && (bank ? hasFreeTier(bank as BankSlug) : true), defaultPartialTopics: Boolean(routePreset?.topic), bank, rememberedRoute: readRememberedRoute(bank) });
-      if (locationParams.has("set") && !locationParams.has("worksheet")) {
-        try { setSharedIds(currentQuestionIds(bank ?? "", parseSharedSet(locationParams.get("set") ?? ""))); setSharedError(""); }
-        catch { setSharedIds(null); setSharedError("This shared question link is invalid."); }
-      }
-      setSearch(next.search);
-      setSort(next.sort);
-      setFilters(next.filters);
-      setVisible(next.visible);
-      setFreeOnly(next.freeOnly);
-      setSavedOnly(next.savedOnly);
-      setUnseenOnly(Boolean(next.unseenOnly));
-      setPartialTopics(Boolean(next.partialTopics));
-      setCourseRoute(supportsCourseRoute(bank) ? next.courseRoute : defaultRouteSelection(bank));
-      setShowMoreFilters(SECONDARY_FILTER_KEYS.some((key) => Boolean(next.filters[key]?.length)));
-      setLocationHydrated(true);
+      if (!cancelled) applyLocationParams(locationParams);
     });
     return () => { cancelled = true; };
   }, [access.bankAccess, bank, hydrateFromLocation, routePreset]);
+
+  // Pepper opening this same bank with other filters: applied here, since a link to the page we're on doesn't remount it.
+  useEffect(() => {
+    if (!hydrateFromLocation || !bank) return;
+    const onOpen = (event: Event) => {
+      const detail = (event as CustomEvent<BankOpenDetail>).detail;
+      if (!detail || detail.bank !== bank || detail.handled) return;
+      detail.handled = true;
+      applyLocationParams(new URLSearchParams(detail.search));
+    };
+    window.addEventListener(BANK_OPEN_EVENT, onOpen);
+    return () => window.removeEventListener(BANK_OPEN_EVENT, onOpen);
+  }, [bank, hydrateFromLocation]);
+
+  // Pepper opened a question by name: bring its card into view once it's listed, with a brief highlight.
+  useEffect(() => {
+    if (!focusId || !shownQuestions.some((question) => question.id === focusId)) return;
+    const frame = requestAnimationFrame(() => {
+      setFocusId(null);
+      const card = document.querySelector<HTMLElement>(`[data-question-id="${CSS.escape(focusId)}"]`);
+      if (!card) return;
+      card.classList.add("is-pepper-focus");
+      card.scrollIntoView({ block: "start", behavior: "smooth" });
+      window.setTimeout(() => card.classList.remove("is-pepper-focus"), 2600);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [focusId, shownQuestions]);
 
   useEffect(() => {
     if (!bootstrapUrl) return;
@@ -1903,6 +1940,7 @@ function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, 
     if (explanationRequestRef.current || !scopeIsCurrent()) return;
     if (explanationOpen) { setExplanationOpen(false); return; }
     trackProductEvent("explanation_open", { bank: question.bankSlug, freePreview: isPreviewQuestion(question.bankSlug, question.id) });
+    rememberRecentQuestion(question.bankSlug, question.id);
     if (!explanation) {
       if (explanationError && freeAnswer) resetFreeAssetRecovery(question.bankSlug, [{ questionId: question.id, kind: "explanation" }]);
       explanationRequestRef.current = true;
@@ -1986,6 +2024,7 @@ function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, 
       answerRequestRef.current = null;
     }
     trackProductEvent("answer_reveal", { bank: question.bankSlug, freePreview: isPreviewQuestion(question.bankSlug, question.id) });
+    rememberRecentQuestion(question.bankSlug, question.id);
     if (question.markschemeImageCount > 0 && !hasFreshAnswerAsset()) {
       setAnswerLoading(true);
       setAnswerError("");

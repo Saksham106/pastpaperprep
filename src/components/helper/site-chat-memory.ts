@@ -6,11 +6,13 @@
 //
 // Each chat also carries a random id, sent with every message so PostHog groups the chat into one session. It lives on
 // the thread itself, so it is restored, evicted and cleared with the chat, and says nothing about the person.
+import type { PepperQuestion } from "@/lib/helper/site-config";
 import type { SiteNavigationEvent } from "@/lib/helper/site-events";
 
 export type SiteOpened = Pick<SiteNavigationEvent, "path" | "label"> & { kind?: SiteNavigationEvent["kind"] };
 /** `photo` is the student's photo (a data URL) in this tab, or PHOTO_SENT once reloaded from storage. */
-export type SiteTurn = { role: "user" | "assistant"; text: string; opened?: SiteOpened[]; photo?: string };
+/** attached: on a site-chat reply, the question the rules attached (named, or on screen); it stays for follow-ups. */
+export type SiteTurn = { role: "user" | "assistant"; text: string; opened?: SiteOpened[]; photo?: string; attached?: PepperQuestion };
 
 /** A photo that was sent but isn't kept: shown as a label, and resent as the photo note. */
 export const PHOTO_SENT = "sent";

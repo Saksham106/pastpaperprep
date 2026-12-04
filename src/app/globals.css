@@ -691,6 +691,8 @@ main { min-height: 72vh; }
 .question-list { display: grid; gap: 24px; }
 .question-card { overflow: hidden; background: var(--surface-raised); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-sm); transition: border-color 140ms ease, box-shadow 140ms ease; }
 .question-card.is-selected { border-color: var(--cobalt); box-shadow: 0 0 0 1px var(--cobalt), var(--shadow-sm); }
+/* Pepper opened this question by name: a short highlight once it scrolls into view. */
+.question-card.is-pepper-focus { border-color: var(--cobalt); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cobalt) 28%, transparent), var(--shadow-sm); scroll-margin-top: 96px; }
 .question-paper { position: relative; }
 .question-card-header { padding: 14px 18px 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .question-meta { display: flex; flex-wrap: wrap; align-items: center; color: var(--muted); font: 500 .74rem/1.45 var(--font-mono); }

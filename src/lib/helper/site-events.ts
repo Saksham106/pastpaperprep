@@ -6,8 +6,11 @@ import type { HelperTurn } from "@/lib/helper/request";
 import { safeHelperPath } from "@/lib/helper/site-paths";
 
 export type SiteNavigationEvent = { type: "navigate"; kind: "bank" | "page" | "build"; path: string; label: string; bank?: string };
+/** A question the rules attached to the site chat (named by the student, or the one on their screen). */
+export type SiteAttachEvent = { type: "attach"; question: { bank: string; questionId: string; label: string; freePreview: boolean } };
 export type SiteHelperEvent =
   | { type: "text"; text: string }
+  | SiteAttachEvent
   /** What Pepper is doing right now, shown while it works. */
   | { type: "step"; label: string }
   | SiteNavigationEvent
@@ -36,6 +39,13 @@ export function parseSiteEvent(line: string): SiteHelperEvent | null {
       const label = typeof event.label === "string" && event.label.trim() ? event.label.trim().slice(0, 80) : "Page";
       return { type: "navigate", kind: event.kind, path, label, ...(typeof event.bank === "string" ? { bank: event.bank } : {}) };
     }
+    case "attach": {
+      const question = event.question as Record<string, unknown> | null;
+      const id = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$/;
+      if (!question || typeof question !== "object" || typeof question.bank !== "string" || !id.test(question.bank) || typeof question.questionId !== "string" || !id.test(question.questionId)) return null;
+      const label = typeof question.label === "string" && question.label.trim() ? question.label.trim().slice(0, 120) : "This question";
+      return { type: "attach", question: { bank: question.bank, questionId: question.questionId, label, freePreview: question.freePreview === true } };
+    }
     case "done":
       return {
         type: "done",
@@ -53,7 +63,7 @@ export function parseSiteEvent(line: string): SiteHelperEvent | null {
 
 /** Sends one message and hands each event to onEvent as it arrives. Throws HelperRequestError for HTTP errors. */
 export async function streamPepper(
-  input: { messages: HelperTurn[]; page: string; question?: { bank: string; questionId: string }; mode?: HelperMode; image?: string; chat?: string },
+  input: { messages: HelperTurn[]; page: string; question?: { bank: string; questionId: string }; named?: boolean; mode?: HelperMode; image?: string; chat?: string; recent?: { bank: string; questionId: string } },
   onEvent: (event: SiteHelperEvent) => void,
   signal?: AbortSignal,
 ): Promise<void> {
