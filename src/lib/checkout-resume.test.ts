@@ -71,9 +71,9 @@ describe("selectionFromIntent", () => {
 
 describe("checkoutPlanSummary", () => {
   it("names the plan with today's site price", () => {
-    expect(checkoutPlanSummary({ interval: "monthly", productId: "bank_ib_physics_hl" }, BANKS)).toEqual({ label: "Physics HL", price: "$6/month" });
-    expect(checkoutPlanSummary({ interval: "annual", productId: "bundle_custom", selectedBankIds: ["igcse", "ib-hl", "ib-physics-hl"] }, BANKS)).toEqual({ label: "3 banks", price: "$120/year" });
-    expect(checkoutPlanSummary({ interval: "monthly", productId: "bundle_all" }, BANKS)).toEqual({ label: "All Access", price: "$25/month" });
+    expect(checkoutPlanSummary({ interval: "monthly", productId: "bank_ib_physics_hl" }, BANKS)).toEqual({ label: "Physics HL", price: "$6/mo" });
+    expect(checkoutPlanSummary({ interval: "annual", productId: "bundle_custom", selectedBankIds: ["igcse", "ib-hl", "ib-physics-hl"] }, BANKS)).toEqual({ label: "3 banks", price: "$10/mo", billedYearly: true });
+    expect(checkoutPlanSummary({ interval: "monthly", productId: "bundle_all" }, BANKS)).toEqual({ label: "All Access", price: "$25/mo" });
     expect(checkoutPlanSummary({ interval: "monthly", productId: "bank_ib_hl" }, BANKS)).toBeNull();
   });
 });

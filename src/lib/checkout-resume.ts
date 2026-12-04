@@ -97,7 +97,8 @@ export function selectionFromIntent(intent: { initialInterval: BillingInterval; 
   return null;
 }
 
-export type CheckoutPlanSummary = { label: string; price: string; banks?: string };
+/** `price` is always per month ("$7/mo"); annual plans also carry `billedYearly`. */
+export type CheckoutPlanSummary = { label: string; price: string; banks?: string; billedYearly?: true };
 
 /** The bank names in a builder plan, up to three, then "+N more". */
 function bankNames(ids: readonly string[], banks: readonly Pick<Bank, "slug" | "shortName">[]): string | undefined {
@@ -106,9 +107,8 @@ function bankNames(ids: readonly string[], banks: readonly Pick<Bank, "slug" | "
   return `${names.slice(0, 3).join(", ")}${names.length > 3 ? ` +${names.length - 3} more` : ""}`;
 }
 
-/** "Physics HL", "2 banks" (with their names) or "All Access", with today's site price ("$10/month"). */
+/** "Physics HL", "2 banks" (with their names) or "All Access", with today's site price per month ("$7/mo"). */
 export function checkoutPlanSummary(selection: CheckoutSelection, banks: readonly Pick<Bank, "slug" | "shortName">[]): CheckoutPlanSummary | null {
-  const per = selection.interval === "monthly" ? "/month" : "/year";
   let count: number;
   let label: string;
   if (selection.productId === "bundle_all") {
@@ -125,7 +125,9 @@ export function checkoutPlanSummary(selection: CheckoutSelection, banks: readonl
     count = 1;
     label = bank.shortName;
   }
-  const price = `${formatPrice(priceForBankCount(selection.interval, count))}${per}`;
+  const cents = priceForBankCount(selection.interval, count);
+  const annual = selection.interval === "annual";
+  const price = `${formatPrice(annual ? cents / 12 : cents)}/mo`;
   const names = selection.productId === "bundle_custom" && count < 6 ? bankNames(selection.selectedBankIds ?? [], banks) : undefined;
-  return { label, price, ...(names ? { banks: names } : {}) };
+  return { label, price, ...(names ? { banks: names } : {}), ...(annual ? { billedYearly: true as const } : {}) };
 }

@@ -5,7 +5,7 @@ vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: (...args: unknown
 import { claimResumeView, CheckoutResumeNotice } from "@/components/CheckoutResumeNotice";
 
 const ACCOUNT = "11111111-1111-4111-8111-111111111111";
-const offer = { sessionId: "cs_live_a1b2c3d4e5f6", startedAt: "2026-12-03T10:00:00.000Z", interval: "annual", productId: "bundle_custom", selectedBankIds: ["ib-hl", "ib-physics-hl"], label: "2 banks", price: "$84/year", monthlyPrice: "$10/month" };
+const offer = { sessionId: "cs_live_a1b2c3d4e5f6", startedAt: "2026-12-03T10:00:00.000Z", interval: "annual", productId: "bundle_custom", selectedBankIds: ["ib-hl", "ib-physics-hl"], label: "2 banks", price: "$7/mo", billedYearly: true, monthlyPrice: "$10/mo" };
 const fetchMock = vi.fn();
 
 function signIn(id = ACCOUNT) { document.cookie = `sb-project-auth-token=${encodeURIComponent(JSON.stringify({ user: { id } }))}; path=/`; }
@@ -39,7 +39,7 @@ describe("CheckoutResumeNotice", () => {
     const navigate = vi.fn();
     render(<CheckoutResumeNotice placement="bank" navigate={navigate} />);
     expect(await screen.findByText("Finish setting up your plan?")).toBeTruthy();
-    expect(screen.getByText((_, element) => element?.tagName === "P" && element.textContent === "2 banks · $84/year")).toBeTruthy();
+    expect(screen.getByText((_, element) => element?.tagName === "P" && element.textContent === "2 banks · $7/mo, billed yearly")).toBeTruthy();
     expect(trackProductEvent).toHaveBeenCalledWith("checkout_resume_view", { placement: "bank", interval: "annual", productId: "bundle_custom", day: 1 });
     fireEvent.click(screen.getByRole("button", { name: "Continue to checkout" }));
     await waitFor(() => expect(navigate).toHaveBeenCalledWith("https://checkout.stripe.com/c/pay/cs_live_new"));
@@ -52,7 +52,7 @@ describe("CheckoutResumeNotice", () => {
     respond(offer);
     const navigate = vi.fn();
     render(<CheckoutResumeNotice placement="dashboard" navigate={navigate} />);
-    fireEvent.click(await screen.findByRole("button", { name: "Monthly instead · $10/month" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Monthly instead · $10/mo" }));
     await waitFor(() => expect(navigate).toHaveBeenCalled());
     const [, init] = fetchMock.mock.calls.find(([url]) => url === "/api/billing/checkout")!;
     expect(JSON.parse(init.body)).toMatchObject({ interval: "monthly", productId: "bundle_custom" });

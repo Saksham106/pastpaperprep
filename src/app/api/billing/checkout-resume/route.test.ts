@@ -40,7 +40,7 @@ describe("GET /api/billing/checkout-resume", () => {
     expect(response.headers.get("cache-control")).toContain("no-store");
     expect(sessionsList).toHaveBeenCalledWith({ customer: "cus_a", created: { gte: expect.any(Number) }, limit: 100 });
     const body = await response.json();
-    expect(body).toEqual({ resume: expect.objectContaining({ sessionId: "cs_live_a1b2c3d4e5f6", productId: "bundle_custom", interval: "annual", selectedBankIds: ["ib-hl", "ib-physics-hl"], label: "2 banks", price: "$84/year", monthlyPrice: "$10/month" }) });
+    expect(body).toEqual({ resume: expect.objectContaining({ sessionId: "cs_live_a1b2c3d4e5f6", productId: "bundle_custom", interval: "annual", selectedBankIds: ["ib-hl", "ib-physics-hl"], label: "2 banks", price: "$7/mo", billedYearly: true, monthlyPrice: "$10/mo" }) });
     expect(JSON.stringify(body)).not.toContain("cus_a");
   });
 

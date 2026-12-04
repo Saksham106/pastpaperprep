@@ -104,6 +104,7 @@ function readOffer(value: unknown): CheckoutResumeOffer | null {
     label: offer.label,
     price: offer.price,
     ...(typeof offer.banks === "string" ? { banks: offer.banks } : {}),
+    ...(offer.billedYearly === true ? { billedYearly: true as const } : {}),
     ...(typeof offer.monthlyPrice === "string" ? { monthlyPrice: offer.monthlyPrice } : {}),
   };
 }
@@ -183,7 +184,7 @@ export function CheckoutResumeNotice({ placement, className, navigate = defaultN
       <div className={styles.notice} role="status">
         <div className={styles.message}>
           <p className={styles.title}>Finish setting up your plan?</p>
-          <p className={styles.detail}>{offer.banks ?? offer.label} <span className={styles.price}>· {offer.price}</span></p>
+          <p className={styles.detail}>{offer.banks ?? offer.label} <span className={styles.price}><span className={styles.dot}>· </span>{offer.price}{offer.billedYearly ? ", billed yearly" : ""}</span></p>
           {error ? <p className={styles.error} role="alert">{error.message}{action?.kind === "link" ? <> <Link href={action.href}>{action.label}</Link></> : null}</p> : null}
         </div>
         <div className={styles.actions}>

@@ -35,7 +35,8 @@ describe("LoginPage", () => {
 
     expect(screen.getByRole("heading", { name: "Sign in to continue." })).toBeInTheDocument();
     expect(screen.getByText("2 banks")).toBeInTheDocument();
-    expect(screen.getByText(/\$84\/year/)).toBeInTheDocument();
+    expect(screen.getByText(/\$7\/mo/)).toBeInTheDocument();
+    expect(screen.getByText("billed yearly")).toBeInTheDocument();
     expect(screen.getByText(/Checkout opens right after/)).toBeInTheDocument();
   });
 
