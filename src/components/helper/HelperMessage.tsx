@@ -6,38 +6,37 @@ import { ExplanationMath } from "@/components/ExplanationMath";
 import { parseMarkLine } from "@/lib/helper/marking";
 import styles from "./helper.module.css";
 
+const PRICE_NUMBER = /^(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?/;
+
 /**
- * Escapes dollars that don't open or close inline maths, so "$6 a month or $48 a year" stays text.
- * Pandoc's rule: an opening `$` has no space after it; its closing `$` has no space before it and no digit after it.
- * A `$` with a space before it starts a new span, so an earlier unclosed one stays a price.
+ * Escapes the dollars that are prices, so "$6 a month or $48 a year" stays text. Everything else is left to the inline
+ * maths splitter exactly as before (`$x = 2 $` and `$ 2x+3=7 $` still typeset).
+ * A price is `$` then a number, then the end, a word ("$6 a month"), "/word" ("$6/month"), a range ("$6–$48") or
+ * punctuation that isn't a decimal ("$5." "$5,"). A number followed by maths ("$2x$", "$2 + 3$", "$15\,450$") isn't one.
  */
-export function escapeLoneDollars(text: string): string {
+export function escapePriceDollars(text: string): string {
   let out = "";
-  let index = 0;
-  while (index < text.length) {
+  for (let index = 0; index < text.length; index += 1) {
     const char = text[index];
-    if (char === "\\" && index + 1 < text.length) { out += text.slice(index, index + 2); index += 2; continue; }
-    if (char !== "$") { out += char; index += 1; continue; }
-    const next = text[index + 1];
-    let close = -1;
-    if (next && !/\s|\$/.test(next)) {
-      for (let at = index + 2; at < text.length; at += 1) {
-        if (text[at] === "\\") { at += 1; continue; }
-        if (text[at] !== "$") continue;
-        if (/\s/.test(text[at - 1])) break; // a new opener: this dollar never closed
-        if (!/\d/.test(text[at + 1] ?? "")) { close = at; break; }
-      }
-    }
-    if (close === -1) { out += "\\$"; index += 1; continue; }
-    out += text.slice(index, close + 1);
-    index = close + 1;
+    if (char === "\\" && index + 1 < text.length) { out += text.slice(index, index + 2); index += 1; continue; }
+    if (char !== "$" || text[index + 1] === "$" || text[index - 1] === "$") { out += char; continue; }
+    const number = PRICE_NUMBER.exec(text.slice(index + 1));
+    if (!number) { out += char; continue; }
+    const after = text.slice(index + 1 + number[0].length);
+    const spaced = after.trimStart();
+    const price = after === ""
+      || /^[.,;:!?)\]](?!\d)/.test(after)
+      || /^\/[A-Za-z]/.test(after)
+      || /^\s*(?:[–—]|-\s*\$)/.test(after)
+      || (spaced !== after && (spaced === "" || /^[A-Za-z]/.test(spaced)));
+    out += price ? "\\$" : char;
   }
   return out;
 }
 
 /** One line of text: **bold** spans, the rest with inline $maths$. */
 function Inline({ text }: { text: string }) {
-  const pieces = escapeLoneDollars(text).split(/\*\*(.+?)\*\*/g);
+  const pieces = escapePriceDollars(text).split(/\*\*(.+?)\*\*/g);
   return <>{pieces.map((piece, index) => piece
     ? index % 2 ? <strong key={index}><ExplanationMath text={piece} /></strong> : <ExplanationMath key={index} text={piece} />
     : null)}</>;
