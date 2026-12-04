@@ -1,6 +1,6 @@
 # 2027 predicted papers: design
 
-Date: 2026-12-04. Status: draft for owner approval. Mockups: `docs/superpowers/mockups/predicted-papers/subject.html` and `paper.html`. Terms check: `2026-12-04-ib-ai-terms-check.md`.
+Date: 2026-12-04. Status: **approved by the owner 2026-12-04** (design + both mockups). Mockups: `docs/superpowers/mockups/predicted-papers/subject.html` and `paper.html`. Terms check: `2026-12-04-ib-ai-terms-check.md`.
 
 ## Why
 
@@ -75,7 +75,7 @@ Pacing: ~24 papers × ~20 questions ≈ 500 questions, each with write, solve an
 - One JSON per paper: `src/data/predicted-papers/<subject>/<paper>-set-<x>.json` with `meta` (subject, paper, set, session "May/June 2027", duration, max marks, calculator, source citation id), `questions[]` (number, parts with LaTeX-in-text, marks, answer type, diagram SVG path, `markScheme[]`, `workedSolution`, `topic`, `subtopic`), and `receipt` (seed, models, gate results).
 - Diagrams as SVG files next to the JSON.
 - PDFs (question paper + mark scheme) generated from the same JSON by script.
-- **Open (owner):** the repo is public, so committed paid papers are readable on GitHub. See the question at the end.
+- **Storage (owner, 2026-12-04):** free samples are committed in the repo. The 20 paid papers (JSON + SVG + PDFs) live in **private R2** and are loaded on the server only after the access check. The upload at release needs the owner's OK.
 
 ## Site
 
@@ -106,6 +106,3 @@ Pacing: ~24 papers × ~20 questions ≈ 500 questions, each with write, solve an
 - The diagram renderer's spec format.
 - Originality thresholds (calibrate on a few real-vs-real comparisons).
 
-## Open questions for the owner
-
-1. Where paid paper content lives (repo is public). See the approval message.
