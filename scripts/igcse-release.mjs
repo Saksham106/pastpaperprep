@@ -28,9 +28,11 @@ export const RELEASE_BANKS = {
     originalCandidateRuntimeSha256: 'd95657a79bfcf5d80b9c7e9660c1d7795ea2026435610bb3e96ba2203e3d8cf7',
   },
   'igcse-coordinated-sciences-0654': {
+    // Named for the first candidate; the 2026 lane adds new keys beside the verified 2020-2025 crops.
     prefix: 'igcse-coordinated-sciences-0654/releases/full4721-v1-6b161eb9e580',
     sourceRootEnv: 'PASTPAPERPREP_IGCSE_COORDINATED_SOURCE_ROOT',
-    originalCandidateRuntimeSha256: '8b0f2a37110a7a56a647cfbf17ecd156eaca1c507fdc3e82711d4c356cacd82a',
+    // The 2020-2025 release plus the pending 2026 lane (scripts/generate-coordinated-sciences-0654-2026-candidate.mjs).
+    originalCandidateRuntimeSha256: '27bde0291ead5b664b2ccdb38726852c76e8056ce34141f2c666320088b23510',
   },
   'igcse-computer-science-0478': {
     // Named for the first candidate. The 2026-10-19 SSL label overlay changed labels only, and the
@@ -358,6 +360,7 @@ function sourceRelativePath(bank, reference, coordinatedLane) {
   if (bank === 'ib-computer-science-hl' || bank === 'ib-computer-science-sl' || bank === 'a-level-maths-9709' || bank === 'a-level-physics-9702' || bank === 'a-level-chemistry-9701' || bank === 'a-level-biology-9700' || bank === 'a-level-economics-9708' || bank === 'a-level-computer-science-9618' || bank === 'a-level-further-maths-9231' || bank === 'cbse-12-chemistry' || bank === 'cbse-10-science' || bank === 'cbse-12-physics' || bank === 'cbse-12-biology' || bank === 'cbse-10-maths' || bank === 'cbse-12-maths' || bank === 'cbse-12-economics' || bank === 'cbse-12-accountancy') return `data/segmentation/full/assets/${paper}/${kind}/${file}`;
   if (bank === 'igcse-coordinated-sciences-0654') {
     if (!coordinatedLane) throw new Error(`Missing authoritative Co-ordinated Sciences source lane: ${paper}`);
+    if (coordinatedLane === 'full-extension-2026') return `data/segmentation/full-extension-2026/assets/${paper}/${kind === 'questions' ? 'question' : 'markscheme'}/${file}`;
     return `data/segmentation/repair-ms-closure-v1/build-a/${coordinatedLane}/assets/${paper}/${kind === 'questions' ? 'question' : 'markscheme'}/${file}`;
   }
   if (kind === 'questions') {
@@ -481,6 +484,14 @@ export async function buildReleaseManifest({ bank, runtimePath, sourceRoot }) {
     for (const lane of ['base', 'extension-2020']) {
       const laneManifest = JSON.parse(await readFile(resolve(canonicalRoot, `data/segmentation/repair-ms-closure-v1/build-a/${lane}/full-manifest.json`), 'utf8'));
       for (const paperId of Object.keys(laneManifest.papers ?? {})) coordinatedLanes.set(paperId, lane);
+    }
+    // The 2026 lane (feat/2026-acquisition) cuts row-owned crops in its own segmentation folder.
+    if (runtime.runtimeArtifact?.extension2026) {
+      const laneManifest = JSON.parse(await readFile(resolve(canonicalRoot, 'data/segmentation/full-extension-2026/full-manifest.json'), 'utf8'));
+      for (const paperId of Object.keys(laneManifest.papers ?? {})) {
+        if (coordinatedLanes.has(paperId)) throw new Error(`Co-ordinated Sciences paper in two source lanes: ${paperId}`);
+        coordinatedLanes.set(paperId, 'full-extension-2026');
+      }
     }
   }
   const files = new Map();

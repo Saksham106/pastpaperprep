@@ -23,7 +23,9 @@ describe('exact active science MCQ row projection',()=>{
   for(const [bank,count,held] of [['igcse-chemistry-0620',3838,200],['igcse-physics-0625',4200,39],['igcse-coordinated-sciences-0654',3240,39]] as const){
     it(`${bank}: changes only ${count} exact answer paths and preserves the full sealed cohort`,()=>{
       const bytes=readFileSync(`src/data/production/${bank}.json`);
-      const raw=JSON.parse(bytes.toString()) as {questions:Array<Record<string,unknown>>;runtimeArtifact?:{printedMarksRepair?:{baselineGitCommit:string}}};
+      const raw=JSON.parse(bytes.toString()) as {questions:Array<Record<string,unknown>>;runtimeArtifact?:{printedMarksRepair?:{baselineGitCommit:string};extension2026?:{baselineQuestionCount:number}}};
+      // 0654 2026 lane: appended rows carry no repairs; the sealed cohort is the byte-identical prefix.
+      if(raw.runtimeArtifact?.extension2026)raw.questions=raw.questions.slice(0,raw.runtimeArtifact.extension2026.baselineQuestionCount);
       const marksRepair=raw.runtimeArtifact?.printedMarksRepair;
       if(marksRepair){
         // A later marks-only reseal: the sealed runtime is its baseline, and only marks/maxMarks may differ.

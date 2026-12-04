@@ -29,6 +29,26 @@ import cbse12EconomicsTaxonomy from "@/data/cbse-12-economics-taxonomy.json";
 import cbse12AccountancyTaxonomy from "@/data/cbse-12-accountancy-taxonomy.json";
 import { isIGCSEReleaseEnabled, type IGCSEReleaseBankSlug } from "@/lib/banks";
 
+type Extension0654Record = {
+  baselineGitCommit?: string;
+  baselineRuntimeSha256?: string;
+  baselineOriginalCandidateRuntimeSha256?: string;
+  baselineFinalizedContentSha256?: string;
+  baselineAssetManifestSha256?: string;
+  baselineStorageReceiptSha256?: string;
+  baselineQuestionCount?: number;
+  baselinePaperCount?: number;
+  baselineHeader?: Record<string, unknown> & { runtimeArtifact: Record<string, unknown> & { hasStorageState?: boolean } };
+  questionCount?: number;
+  paperCount?: number;
+  assetCount?: number;
+  idsSha256?: string;
+  heldQuestionIds?: string[];
+  sourceAssemblySha256?: string;
+  sourceReceiptSha256?: string;
+  sourceManifestSha256?: string;
+};
+
 type IGCSEArtifact = {
   questions: readonly Record<string, unknown>[];
   paperCount: number;
@@ -101,7 +121,7 @@ type IGCSEArtifact = {
       idSeal?: string;
       sourceReconciliationReceiptSha256?: string;
       excludedFromPractice?: { id: string; reason: string }[];
-    };
+    } & Extension0654Record;
     secondaryTopicsRepair?: {
       baselineGitCommit?: string;
       baselineRuntimeSha256?: string;
@@ -162,7 +182,7 @@ export const IGCSE_RUNTIME_COUNTS = {
   "igcse-economics-0455": [1862, 106],
   "igcse-chemistry-0620": [5129, 314],
   "igcse-physics-0625": [5789, 317],
-  "igcse-coordinated-sciences-0654": [4721, 238],
+  "igcse-coordinated-sciences-0654": [5184, 262],
   "igcse-computer-science-0478": [847, 105],
   "ib-computer-science-hl": [506, 32],
   "ib-computer-science-sl": [391, 32],
@@ -246,7 +266,7 @@ const EXPECTED_CANDIDATE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
   "igcse-economics-0455": "c54a9b4caa427d542b8c9f16f003f6de09fd08a82e3d082c918a67af4c205a66",
   "igcse-chemistry-0620": "81c706903aa94c6865336cf40027c26b33e0ba514082f4d8da2c576b9bb2cf87",
   "igcse-physics-0625": "d95657a79bfcf5d80b9c7e9660c1d7795ea2026435610bb3e96ba2203e3d8cf7",
-  "igcse-coordinated-sciences-0654": "8b0f2a37110a7a56a647cfbf17ecd156eaca1c507fdc3e82711d4c356cacd82a",
+  "igcse-coordinated-sciences-0654": "27bde0291ead5b664b2ccdb38726852c76e8056ce34141f2c666320088b23510",
   "igcse-computer-science-0478": "f3e6b8015de192d9c723d7b825a4f29e58c88568b608bf5c6abaafcd493c546b",
   "ib-computer-science-hl": "9b74c704510a93ac7d71e881b2a95dcad74814407281adb3a933e6ae64fb7077",
   "ib-computer-science-sl": "371c697e5018afb350ace1b276f26ee2eab953c95ebf32cde4f6767426d3d0a9",
@@ -274,7 +294,7 @@ const EXPECTED_SOURCE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
   "igcse-economics-0455": "c54a9b4caa427d542b8c9f16f003f6de09fd08a82e3d082c918a67af4c205a66",
   "igcse-chemistry-0620": "81c706903aa94c6865336cf40027c26b33e0ba514082f4d8da2c576b9bb2cf87",
   "igcse-physics-0625": "14b6756ed65b6f264f601519a4dba5b5a43ef0f0480bc849924cc037644c79e8",
-  "igcse-coordinated-sciences-0654": "8b0f2a37110a7a56a647cfbf17ecd156eaca1c507fdc3e82711d4c356cacd82a",
+  "igcse-coordinated-sciences-0654": "27bde0291ead5b664b2ccdb38726852c76e8056ce34141f2c666320088b23510",
   "igcse-computer-science-0478": "f3e6b8015de192d9c723d7b825a4f29e58c88568b608bf5c6abaafcd493c546b",
   "ib-computer-science-hl": "9b74c704510a93ac7d71e881b2a95dcad74814407281adb3a933e6ae64fb7077",
   "ib-computer-science-sl": "371c697e5018afb350ace1b276f26ee2eab953c95ebf32cde4f6767426d3d0a9",
@@ -660,9 +680,10 @@ const EXTENSION_0610_2026_MJ = {
  * A finalized combined release must carry exactly the pinned post-upload seals; the pending candidate
  * (tests, tooling) must carry none. Either way every row's state matches the release state.
  */
-function additionReleaseStateHolds(artifact: IGCSEArtifact, pins: { finalizedContentSha256: string; assetManifestSha256: string; storageReceiptSha256: string }, isAddition: (q: Record<string, unknown>) => boolean, candidateReviewStatus: string): boolean {
+function additionReleaseStateHolds(artifact: IGCSEArtifact, pins: { finalizedContentSha256: string; assetManifestSha256: string; storageReceiptSha256: string }, isAddition: (q: Record<string, unknown>) => boolean, candidateReviewStatus: string, allowUnresolved = false): boolean {
   const seal = artifact.runtimeArtifact;
-  const finalized = (q: Record<string, unknown>) => q.publicationStatus === "production" && q.classificationReviewStatus === "classified";
+  const finalized = (q: Record<string, unknown>) => q.publicationStatus === "production"
+    && (q.classificationReviewStatus === "classified" || (allowUnresolved && q.classificationReviewStatus === "unresolved_taxonomy_gap"));
   if (seal?.assetVerification === "verified_readback") {
     return seal.finalizedContentSha256 === pins.finalizedContentSha256 && canonicalSha256(artifact.questions) === pins.finalizedContentSha256 &&
       seal.assetManifestSha256 === pins.assetManifestSha256 && seal.storageReceiptSha256 === pins.storageReceiptSha256 &&
@@ -724,6 +745,71 @@ export function assert0654TaxonomyRepair(artifact: IGCSEArtifact): void {
     seal?.finalizedContentSha256 !== REPAIR_0654.finalizedContentSha256 ||
     canonicalSha256(artifact.questions) !== REPAIR_0654.finalizedContentSha256
   ) throw new Error("IGCSE 0654 taxonomy repair provenance or finalized content mismatch");
+}
+
+const EXTENSION_0654_2026 = {
+  baselineGitCommit: "29a9797c64d685e8793e40e231ccf9bc21e71a97",
+  baselineRuntimeSha256: "0d7d23ff20568179159a3c5b5a5bb13590c789ffe7df342b8eb23844e09704be",
+  baselineOriginalCandidateRuntimeSha256: "8b0f2a37110a7a56a647cfbf17ecd156eaca1c507fdc3e82711d4c356cacd82a",
+  baselineFinalizedContentSha256: "d2e3517d35cc4b0aa10ee6039f53642440728b2088c00b7020cf4d212d27d4f0",
+  idsSha256: "4f3110c24cc9f78c7f1b5160b7daaba1d26fdaef5db22059cc820cf92d89fa08",
+  sourceAssemblySha256: "18efed202f5aa572c07291c07f592023c3fc83126b3fc4c99120478816f34bd2",
+  sourceReceiptSha256: "9bf92f49fa7cd4496a3f1cd0e86c6bb80ca0da89f8acb9fe815abb226aa38bb4",
+  sourceManifestSha256: "623f5b1fd2f19e8235e568b347a1b71a52e46fe4d7dc3f5fba7d200cc4ca7f2c",
+  heldQuestionIds: ["0654-2026-summer-21-q11"],
+  /** From `generate-igcse-release.mjs --finalize` after the 1,238 objects were uploaded and read back (2026-12-03). */
+  finalizedContentSha256: "bd85c6996f179d53cf0301bb77eedc9af76ea6fe2aa43890e8ef069a3467cf01",
+  assetManifestSha256: "4192490ea78b42a73facc12086a89c287825a101458868b722d43002b8fd84a2",
+  storageReceiptSha256: "1ac874d750dfa09ed819e1066f284bf4210ee3332b04f1d3dc99b1a8cb9b635f",
+} as const;
+
+const TOP_FIELDS_0654 = ["releaseStatus", "years", "paperCount", "questionCount", "publicationStatus", "assetVerification"] as const;
+const SEAL_FIELDS_0654 = ["sourceCandidateSha256", "publicationStatus", "assetVerification", "assetManifestSha256", "storageReceiptSha256",
+  "contentSha256", "originalCandidateRuntimeSha256", "runtimeSha256", "finalizedContentSha256"] as const;
+
+/** Rebuilds main's finalized 4,721-row release from a runtime carrying the 2026 lane; throws unless it is byte-exact. */
+export function baseline0654Release(artifact: IGCSEArtifact): IGCSEArtifact {
+  const addition = artifact.runtimeArtifact?.extension2026;
+  const header = addition?.baselineHeader;
+  if (!addition || !header || addition.baselineQuestionCount !== 4721) throw new Error("IGCSE 0654 2026 addition record missing");
+  const copy = JSON.parse(JSON.stringify(artifact)) as IGCSEArtifact & Record<string, unknown>;
+  copy.questions = copy.questions.slice(0, 4721);
+  for (const key of TOP_FIELDS_0654) (copy as Record<string, unknown>)[key] = header[key];
+  const seal = copy.runtimeArtifact as Record<string, unknown>;
+  for (const key of SEAL_FIELDS_0654) seal[key] = header.runtimeArtifact[key];
+  delete seal.extension2026;
+  if (!header.runtimeArtifact.hasStorageState) delete seal.storageState;
+  if (runtimeSha256(copy) !== EXTENSION_0654_2026.baselineRuntimeSha256 || copy.runtimeArtifact?.runtimeSha256 !== EXTENSION_0654_2026.baselineRuntimeSha256) {
+    throw new Error("IGCSE 0654 2020-2025 baseline does not rebuild from the 2026 release");
+  }
+  return copy;
+}
+
+/** The finalized 4,721 rows stay a byte-identical prefix; exactly the pinned 463 rows of 2026 follow. */
+export function assert0654Extension2026(artifact: IGCSEArtifact): void {
+  const addition = artifact.runtimeArtifact?.extension2026;
+  const added = artifact.questions.slice(4721);
+  const addedIds = new Set(added.map((q) => q.id as string));
+  const idsSha = createHash("sha256").update(added.map((q) => q.id as string).sort().join("\n")).digest("hex");
+  const baseline = baseline0654Release(artifact);
+  if (
+    artifact.questions.length !== 5184 || added.length !== 463 || artifact.paperCount !== 262 ||
+    addition?.baselineGitCommit !== EXTENSION_0654_2026.baselineGitCommit ||
+    addition.baselineRuntimeSha256 !== EXTENSION_0654_2026.baselineRuntimeSha256 ||
+    addition.baselineOriginalCandidateRuntimeSha256 !== EXTENSION_0654_2026.baselineOriginalCandidateRuntimeSha256 ||
+    addition.baselineFinalizedContentSha256 !== EXTENSION_0654_2026.baselineFinalizedContentSha256 ||
+    addition.baselineAssetManifestSha256 !== REPAIR_0654.assetManifestSha256 ||
+    addition.baselineStorageReceiptSha256 !== REPAIR_0654.storageReceiptSha256 ||
+    addition.questionCount !== 463 || addition.paperCount !== 24 || addition.assetCount !== 1238 ||
+    addition.idsSha256 !== EXTENSION_0654_2026.idsSha256 || idsSha !== EXTENSION_0654_2026.idsSha256 ||
+    addition.sourceAssemblySha256 !== EXTENSION_0654_2026.sourceAssemblySha256 ||
+    addition.sourceReceiptSha256 !== EXTENSION_0654_2026.sourceReceiptSha256 ||
+    addition.sourceManifestSha256 !== EXTENSION_0654_2026.sourceManifestSha256 ||
+    JSON.stringify(addition.heldQuestionIds) !== JSON.stringify(EXTENSION_0654_2026.heldQuestionIds) ||
+    added.some((q) => q.year !== 2026 || q.courseEra !== "new_2025" || (EXTENSION_0654_2026.heldQuestionIds as readonly string[]).includes(q.id as string)) ||
+    canonicalSha256(baseline.questions) !== EXTENSION_0654_2026.baselineFinalizedContentSha256 ||
+    !additionReleaseStateHolds(artifact, EXTENSION_0654_2026, (q) => addedIds.has(q.id as string), "candidate_not_approved", true)
+  ) throw new Error("IGCSE 0654 2026 addition provenance or baseline content mismatch");
 }
 
 const EXTENSION_0455_2026 = {
@@ -840,8 +926,11 @@ export function getIGCSERuntimeArtifact(bank: IGCSEReleaseBankSlug, environment:
     )
   );
   if (artifact.questions.length !== questions || artifact.paperCount !== papers || metadata?.assetVerification !== "verified_readback" || typeof metadata?.storageReceiptSha256 !== "string" || typeof metadata?.assetManifestSha256 !== "string" || !taxonomySealed || !candidateSealed || !runtimeSealed || !questionStatesSealed) throw new Error("IGCSE runtime is not backed by verified storage, candidate, runtime, taxonomy, and question-state seals");
+  // 0654 with the 2026 lane: earlier repair seals check the rebuilt 2020-2025 release they were written for.
+  if (bank === "igcse-coordinated-sciences-0654") assert0654Extension2026(artifact);
+  const releaseBase = bank === "igcse-coordinated-sciences-0654" ? baseline0654Release(artifact) : artifact;
   // Earlier repair seals check the release they were written for; the printed-marks repair is checked on top.
-  const sealed = PRINTED_MARKS[bank] ? withoutPrintedMarks(bank, artifact) : artifact;
+  const sealed = PRINTED_MARKS[bank] ? withoutPrintedMarks(bank, releaseBase) : releaseBase;
   if (bank === "igcse-biology-0610") {
     assert0610PollutionRepair(sealed);
     assert0610SecondaryTopicsRepair(sealed);
@@ -853,7 +942,7 @@ export function getIGCSERuntimeArtifact(bank: IGCSEReleaseBankSlug, environment:
     assert0620MarksRepair(sealed);
   }
   if (bank === "igcse-coordinated-sciences-0654") assert0654TaxonomyRepair(sealed);
-  if (PRINTED_MARKS[bank]) assertPrintedMarksRepair(bank, artifact);
+  if (PRINTED_MARKS[bank]) assertPrintedMarksRepair(bank, releaseBase);
   if (bank === "igcse-physics-0625") {
     assert0625PracticalRoleRepair(artifact);
     assert0625McqRetrievalRepair(artifact);

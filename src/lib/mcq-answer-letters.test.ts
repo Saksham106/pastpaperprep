@@ -289,8 +289,8 @@ describe("MCQ letter map", () => {
       for (const question of lettered) expect(map.get(question.id as string)).toEqual(reviewed[question.id as string] ?? { answers: [question.answer], note: null });
       total += map.size;
     }
-    // 15,556 before the 240 Biology 0610 May/June 2026 MCQs landed.
-    expect(total).toBe(15_796);
+    // 15,556 before the 240 Biology 0610 May/June 2026 MCQs landed; 15,796 before the 319 Co-ordinated Sciences 0654 2026 MCQs.
+    expect(total).toBe(16_115);
   });
 
   it("is empty for banks without MCQ papers", async () => {

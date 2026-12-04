@@ -2,11 +2,13 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { BANKS, BASE, bankChanges, resealBank } from "./reseal-igcse-printed-marks.mjs";
-import { assertPrintedMarksRepair, getIGCSERuntimeArtifact, withoutPrintedMarks } from "../src/lib/igcse-runtime.ts";
+import { assertPrintedMarksRepair, baseline0654Release, getIGCSERuntimeArtifact, withoutPrintedMarks } from "../src/lib/igcse-runtime.ts";
 
 const census = JSON.parse(readFileSync("scripts/data/igcse-science-printed-marks-census.json", "utf8"));
 const readBase = (file) => JSON.parse(execFileSync("git", ["show", `${BASE}:${file}`], { maxBuffer: 80_000_000 }));
-const current = (bank) => JSON.parse(readFileSync(`src/data/production/${bank}.json`, "utf8"));
+const raw = (bank) => JSON.parse(readFileSync(`src/data/production/${bank}.json`, "utf8"));
+// 0654 carries the 2026 lane after the printed-marks reseal; the reseal is checked on the 2020-2025 release it rebuilds to.
+const current = (bank) => { const runtime = raw(bank); return runtime.runtimeArtifact?.extension2026 ? baseline0654Release(runtime) : runtime; };
 const env = { NEXT_PUBLIC_IGCSE_RELEASE_BANKS: "1", PASTPAPERPREP_ENABLE_IGCSE_RELEASE_BANKS: "true", PASTPAPERPREP_IGCSE_RELEASE_ASSETS_VERIFIED: "true" };
 const EXPECTED = { "igcse-chemistry-0620": 62, "igcse-coordinated-sciences-0654": 3 };
 
@@ -30,7 +32,7 @@ describe("IGCSE science printed marks reseal", () => {
       const published = current(bank);
       expect(withoutPrintedMarks(bank, published)).toEqual(readBase(`src/data/production/${bank}.json`));
       expect(() => assertPrintedMarksRepair(bank, published)).not.toThrow();
-      expect(getIGCSERuntimeArtifact(bank, env).questions).toHaveLength(published.questions.length);
+      expect(getIGCSERuntimeArtifact(bank, env).questions).toHaveLength(raw(bank).questions.length);
       const tampered = structuredClone(published);
       const [id, , printed] = published.runtimeArtifact.printedMarksRepair.changes[0];
       tampered.questions.find((q) => q.id === id).marks = printed + 1;
@@ -38,7 +40,7 @@ describe("IGCSE science printed marks reseal", () => {
     }, 60000);
 
     it(`${bank}: private index marks follow the runtime`, () => {
-      const marks = new Map(current(bank).questions.map((q) => [q.id, q.marks]));
+      const marks = new Map(raw(bank).questions.map((q) => [q.id, q.marks]));
       const index = JSON.parse(readFileSync(`src/data/private-index/${bank}.json`, "utf8"));
       expect(index.questions.every((q) => q.marks === marks.get(q.id))).toBe(true);
     });

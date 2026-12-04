@@ -53,7 +53,7 @@ const PRIVATE_FREE = {
   "ib-economics-sl": { total: 104, free: 20, years: [2021] },
 } as const;
 
-const COORDINATED = { total: 4721, free: 1490 };
+const COORDINATED = { total: 5184, free: 1490 };
 
 const PROTECTED_INDEX_KEYS = [
   "summary", "accessibleText", "solution", "sourceQuestionUrl", "sourceMarkSchemeUrl",
