@@ -93,7 +93,7 @@ export async function buildAddition({ sourceRoot = sourceRootPath() } = {}) {
   const doc = {
     schemaVersion: 1,
     addition: '0654-2026',
-    status: pending ? 'candidate; 1,269 objects not uploaded; bank closed by the release gate until upload + --finalize' : 'finalized',
+    status: pending ? `candidate; ${addition.assetCount.toLocaleString('en-US')} objects not uploaded; bank closed by the release gate until upload + --finalize` : 'finalized',
     method: 'pure insertion: main\'s finalized 4,721-row runtime (taxonomy + printed-marks repairs) is kept byte-identical as a prefix; the 2026 rows follow, built by the bank generator\'s rowToQuestion() from the source assembly',
     baseline: {
       mainGitCommit: BASELINE.gitCommit, runtimeFileSha256: BASELINE.runtimeFileSha256, runtimeSha256: base.runtimeArtifact.runtimeSha256,
@@ -148,7 +148,7 @@ export async function buildAddition({ sourceRoot = sourceRootPath() } = {}) {
     operatorNotes: [
       'Owner approval is required before any upload.',
       'Point PASTPAPERPREP_IGCSE_COORDINATED_SOURCE_ROOT at a checkout holding all three lanes: data/segmentation/repair-ms-closure-v1/build-a/{base,extension-2020} and data/segmentation/full-extension-2026 (main source checkout after feat/2026-acquisition lands, or a full checkout of that branch).',
-      'Upload: node scripts/igcse-release.mjs --upload igcse-coordinated-sciences-0654 (R2 keys from the ignored env file). It rewrites data/storage/igcse-coordinated-sciences-0654.manifest.json (16,889 objects), skips the 15,620 verified keys, uploads these 1,269 create-only, GET-verifies all and rewrites the receipt. Or the R2 upload Worker (scripts/r2-upload-worker), create-only and sha-checked, then the readback.',
+      `Upload: node scripts/igcse-release.mjs --upload igcse-coordinated-sciences-0654 (R2 keys from the ignored env file). It rewrites data/storage/igcse-coordinated-sciences-0654.manifest.json (${predicted.assets.length.toLocaleString('en-US')} objects), skips the ${committedManifest.assets.length.toLocaleString('en-US')} verified keys, uploads these ${objects.length.toLocaleString('en-US')} create-only, GET-verifies all and rewrites the receipt. Or the R2 upload Worker (scripts/r2-upload-worker), create-only and sha-checked, then the readback.`,
       'Then node scripts/generate-igcse-release.mjs --finalize igcse-coordinated-sciences-0654, copy the printed finalizedContentSha256/assetManifestSha256/storageReceiptSha256 into EXTENSION_0654_2026 in src/lib/igcse-runtime.ts, rerun the gates, and commit manifest, receipt and finalized runtime together. Merge only after that: until finalized, the release gate keeps the whole 0654 bank closed.',
     ],
     objects,

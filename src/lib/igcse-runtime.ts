@@ -266,7 +266,7 @@ const EXPECTED_CANDIDATE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
   "igcse-economics-0455": "c54a9b4caa427d542b8c9f16f003f6de09fd08a82e3d082c918a67af4c205a66",
   "igcse-chemistry-0620": "81c706903aa94c6865336cf40027c26b33e0ba514082f4d8da2c576b9bb2cf87",
   "igcse-physics-0625": "d95657a79bfcf5d80b9c7e9660c1d7795ea2026435610bb3e96ba2203e3d8cf7",
-  "igcse-coordinated-sciences-0654": "33c8fcb9870b81a97cc0a6d6df706d7dae9e836638566f6405a3fe525649d4a5",
+  "igcse-coordinated-sciences-0654": "27bde0291ead5b664b2ccdb38726852c76e8056ce34141f2c666320088b23510",
   "igcse-computer-science-0478": "f3e6b8015de192d9c723d7b825a4f29e58c88568b608bf5c6abaafcd493c546b",
   "ib-computer-science-hl": "9b74c704510a93ac7d71e881b2a95dcad74814407281adb3a933e6ae64fb7077",
   "ib-computer-science-sl": "371c697e5018afb350ace1b276f26ee2eab953c95ebf32cde4f6767426d3d0a9",
@@ -294,7 +294,7 @@ const EXPECTED_SOURCE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
   "igcse-economics-0455": "c54a9b4caa427d542b8c9f16f003f6de09fd08a82e3d082c918a67af4c205a66",
   "igcse-chemistry-0620": "81c706903aa94c6865336cf40027c26b33e0ba514082f4d8da2c576b9bb2cf87",
   "igcse-physics-0625": "14b6756ed65b6f264f601519a4dba5b5a43ef0f0480bc849924cc037644c79e8",
-  "igcse-coordinated-sciences-0654": "33c8fcb9870b81a97cc0a6d6df706d7dae9e836638566f6405a3fe525649d4a5",
+  "igcse-coordinated-sciences-0654": "27bde0291ead5b664b2ccdb38726852c76e8056ce34141f2c666320088b23510",
   "igcse-computer-science-0478": "f3e6b8015de192d9c723d7b825a4f29e58c88568b608bf5c6abaafcd493c546b",
   "ib-computer-science-hl": "9b74c704510a93ac7d71e881b2a95dcad74814407281adb3a933e6ae64fb7077",
   "ib-computer-science-sl": "371c697e5018afb350ace1b276f26ee2eab953c95ebf32cde4f6767426d3d0a9",
@@ -753,12 +753,12 @@ const EXTENSION_0654_2026 = {
   baselineOriginalCandidateRuntimeSha256: "8b0f2a37110a7a56a647cfbf17ecd156eaca1c507fdc3e82711d4c356cacd82a",
   baselineFinalizedContentSha256: "d2e3517d35cc4b0aa10ee6039f53642440728b2088c00b7020cf4d212d27d4f0",
   idsSha256: "4f3110c24cc9f78c7f1b5160b7daaba1d26fdaef5db22059cc820cf92d89fa08",
-  sourceAssemblySha256: "d3a5bd9193048ebba8eaa94882fc9d3757306e1ce34a6915674241afcb907a07",
-  sourceReceiptSha256: "360401e171e5d9d8325e2c35df8a8c89b52dc53779aee56da65e9ab875830f9c",
-  sourceManifestSha256: "067129010ed2f7f4d301446da95d006fa66704086e6837b6d7fac09048981e39",
+  sourceAssemblySha256: "18efed202f5aa572c07291c07f592023c3fc83126b3fc4c99120478816f34bd2",
+  sourceReceiptSha256: "9bf92f49fa7cd4496a3f1cd0e86c6bb80ca0da89f8acb9fe815abb226aa38bb4",
+  sourceManifestSha256: "623f5b1fd2f19e8235e568b347a1b71a52e46fe4d7dc3f5fba7d200cc4ca7f2c",
   heldQuestionIds: ["0654-2026-summer-21-q11"],
   /**
-   * Switch-on: filled from `generate-igcse-release.mjs --finalize` after the 1,269 objects are uploaded and read
+   * Switch-on: filled from `generate-igcse-release.mjs --finalize` after the 1,238 objects are uploaded and read
    * back. Until then a finalized 0654 runtime with the 2026 lane fails closed.
    */
   finalizedContentSha256: "",
@@ -803,7 +803,7 @@ export function assert0654Extension2026(artifact: IGCSEArtifact): void {
     addition.baselineFinalizedContentSha256 !== EXTENSION_0654_2026.baselineFinalizedContentSha256 ||
     addition.baselineAssetManifestSha256 !== REPAIR_0654.assetManifestSha256 ||
     addition.baselineStorageReceiptSha256 !== REPAIR_0654.storageReceiptSha256 ||
-    addition.questionCount !== 463 || addition.paperCount !== 24 || addition.assetCount !== 1269 ||
+    addition.questionCount !== 463 || addition.paperCount !== 24 || addition.assetCount !== 1238 ||
     addition.idsSha256 !== EXTENSION_0654_2026.idsSha256 || idsSha !== EXTENSION_0654_2026.idsSha256 ||
     addition.sourceAssemblySha256 !== EXTENSION_0654_2026.sourceAssemblySha256 ||
     addition.sourceReceiptSha256 !== EXTENSION_0654_2026.sourceReceiptSha256 ||

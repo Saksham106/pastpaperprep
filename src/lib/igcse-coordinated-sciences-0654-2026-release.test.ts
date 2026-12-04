@@ -16,6 +16,7 @@ type Question = {
   id: string; year: number; paper: number; component: string; courseEra: string; marks: number; maxMarks: number; answer: string | null;
   answerProvenance: { status: string; assetPaths: string[] } | null; questionImages: string[]; markschemeImages: string[]; publicationStatus: string;
   classificationReviewStatus: string; primaryTopic: string | null; primaryTopicId: string | null; subjects: string[];
+  subtopics: string[]; secondaryTopics: string[]; secondarySubtopics: string[];
   classificationProvenance: { selectedSource?: string; level?: string | null; primaryDetailId?: string | null };
 };
 type Runtime = { questions: Question[]; questionCount: number; paperCount: number; years: string; runtimeArtifact: Record<string, unknown> & { assetVerification: string } };
@@ -79,20 +80,23 @@ describe("IGCSE Co-ordinated Sciences 0654: 2026 lane (Feb/March + May/June) on 
     expect(core.some((q) => q.classificationProvenance.level === "supplement" || q.classificationProvenance.primaryDetailId?.endsWith(":supplement"))).toBe(false);
     expect(added.every((q) => q.primaryTopic && q.subjects.length > 0)).toBe(true);
     expect(added.filter((q) => q.primaryTopicId === "practical-skills")).toHaveLength(10);
+    // Live 2021-2025 shape: secondaries add topics only, never subtopic filters; secondaryTopics may repeat the primary.
+    expect(added.every((q) => q.secondarySubtopics.length === 0 && q.subtopics.length === 1)).toBe(true);
+    expect(added.every((q) => new Set(q.secondaryTopics).size === q.secondaryTopics.length)).toBe(true);
   });
 
-  it("plans exactly the 1,269 new private objects beside the verified 15,620, under the release prefix", () => {
+  it("plans exactly the 1,238 new private objects beside the verified 15,620, under the release prefix", () => {
     expect(getPrivateBankObjectPrefix(BANK)).toBe(PREFIX);
     const refs = new Set(added.flatMap((q) => [...q.questionImages, ...q.markschemeImages]));
     const keys = plan.objects.map((o) => o.key);
     expect(plan.status).toMatch(/^NOT UPLOADED/);
-    expect([plan.objectCount, plan.questionObjects, plan.markschemeObjects]).toEqual([1269, 707, 562]);
+    expect([plan.objectCount, plan.questionObjects, plan.markschemeObjects]).toEqual([1238, 676, 562]);
     expect(new Set(keys)).toEqual(new Set([...refs].map((ref) => `${PREFIX}${ref}`)));
     const verified = new Set(receipt.completed as string[]);
     expect(keys.some((key) => verified.has(key))).toBe(false);
     expect(plan.totalBytes).toBe(plan.objects.reduce((sum, o) => sum + o.bytes, 0));
     expect(plan.objects.every((o) => /^[0-9a-f]{64}$/.test(o.sha256) && /^[0-9a-f]{32}$/.test(o.md5) && o.contentType === "image/webp")).toBe(true);
-    expect(plan.fullReleaseManifest.assetCount).toBe(15620 + 1269);
+    expect(plan.fullReleaseManifest.assetCount).toBe(15620 + 1238);
   });
 
   it("records the addition receipt and the private index append", () => {

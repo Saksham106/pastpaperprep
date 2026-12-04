@@ -32,7 +32,7 @@ export const RELEASE_BANKS = {
     prefix: 'igcse-coordinated-sciences-0654/releases/full4721-v1-6b161eb9e580',
     sourceRootEnv: 'PASTPAPERPREP_IGCSE_COORDINATED_SOURCE_ROOT',
     // The 2020-2025 release plus the pending 2026 lane (scripts/generate-coordinated-sciences-0654-2026-candidate.mjs).
-    originalCandidateRuntimeSha256: '33c8fcb9870b81a97cc0a6d6df706d7dae9e836638566f6405a3fe525649d4a5',
+    originalCandidateRuntimeSha256: '27bde0291ead5b664b2ccdb38726852c76e8056ce34141f2c666320088b23510',
   },
   'igcse-computer-science-0478': {
     // Named for the first candidate. The 2026-10-19 SSL label overlay changed labels only, and the

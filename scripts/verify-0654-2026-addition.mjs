@@ -12,7 +12,7 @@ const sha = (b) => createHash('sha256').update(b).digest('hex');
 const fail = (message) => { throw new Error(`0654 2026 addition proof: ${message}`); };
 const IDS_SHA256 = '4f3110c24cc9f78c7f1b5160b7daaba1d26fdaef5db22059cc820cf92d89fa08';
 const ADDED = 463;
-const ASSETS = 1269;
+const ASSETS = 1238;
 
 const { runtime: base, text: baseText, indexText: baseIndexText } = loadBaseline();
 const nextText = readFileSync(RUNTIME_PATH, 'utf8');

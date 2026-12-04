@@ -44,9 +44,9 @@ export const LANE_2026 = {
   assembly: 'data/classification/extension-2026/assembly/assembly-2026.json',
   receipt: 'data/classification/extension-2026/assembly/receipt-2026.json',
   manifest: 'data/segmentation/full-extension-2026/full-manifest.json',
-  assemblySha256: 'd3a5bd9193048ebba8eaa94882fc9d3757306e1ce34a6915674241afcb907a07',
-  receiptSha256: '360401e171e5d9d8325e2c35df8a8c89b52dc53779aee56da65e9ab875830f9c',
-  manifestSha256: '067129010ed2f7f4d301446da95d006fa66704086e6837b6d7fac09048981e39',
+  assemblySha256: '18efed202f5aa572c07291c07f592023c3fc83126b3fc4c99120478816f34bd2',
+  receiptSha256: '9bf92f49fa7cd4496a3f1cd0e86c6bb80ca0da89f8acb9fe815abb226aa38bb4',
+  manifestSha256: '623f5b1fd2f19e8235e568b347a1b71a52e46fe4d7dc3f5fba7d200cc4ca7f2c',
 };
 
 /** Header fields the addition changes; their baseline values are recorded so the baseline rebuilds exactly. */
