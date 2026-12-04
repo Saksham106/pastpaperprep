@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight, EnvelopeSimpleOpen } from "@phosphor-icons/react/dist/ssr";
 import { safeNextPath } from "@/lib/auth";
 import { ConfirmationForm } from "@/app/auth/confirmation-form";
 import { logAuthDiagnostic, validAuthAttemptId } from "@/lib/auth-diagnostics";
@@ -29,25 +28,22 @@ export default async function EmailLinkPage({ searchParams }: { searchParams: Pr
 
   return (
     <section className="auth-page shell">
-      <div className="auth-card auth-card-compact">
-        <p className="eyebrow">Secure sign in</p>
-        <h1>Continue to PastPaperPrep.</h1>
+      <div className="auth-card auth-card-compact auth-calm">
+        <h1>Almost in</h1>
         {valid ? (
           <>
-            <p>Press continue to finish signing in. This extra step keeps email security scanners from using your one-time link first.</p>
+            <p>Press continue to finish signing in. This step stops email scanners using your link first.</p>
             <ConfirmationForm className="auth-form">
               <input type="hidden" name="token_hash" value={tokenHash} />
               <input type="hidden" name="type" value={type} />
               <input type="hidden" name="next" value={next} />
               {attemptId && <input type="hidden" name="auth_attempt" value={attemptId} />}
-              <button className="button primary" type="submit">
-                <EnvelopeSimpleOpen weight="bold" /> Continue to PastPaperPrep <ArrowRight weight="bold" />
-              </button>
+              <button className="button primary" type="submit">Continue</button>
             </ConfirmationForm>
           </>
         ) : (
           <>
-            <p>This sign-in link is incomplete or no longer valid.</p>
+            <p>This sign-in link is incomplete or has expired.</p>
             <Link prefetch={false} className="button primary" href="/login">Request a new sign-in link</Link>
           </>
         )}

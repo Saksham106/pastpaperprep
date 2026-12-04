@@ -74,6 +74,8 @@ Page-speed data (Web Vitals: LCP, INP, CLS, FCP, TTFB) comes from the anonymous 
 | `free_gate_view` / `_elevated` / `_dismiss` / `_signup_click` / `_signin_click` | 20-question sign-up prompt. Since 2026-10-15 `free_gate_view` fires once per page when the prompt first scrolls into view (it used to fire on mount, which overcounted it). | `bank`, `limit`, `remainingCount` |
 | `auth_page_view` | sign-in / sign-up page, once per mode shown (switching modes counts again) | `mode` (`sign-in`, `sign-up`), `from` (`bank`, `pricing`, `worksheets`, `past_papers`, `notes`, `account`, `dashboard`, `home`, `other`), `bank?`, `checkout?` (`true` when a checkout button sent them; the page then shows the plan and price) |
 | `google_auth_click` | Continue with Google | `mode` |
+| `microsoft_auth_click` | Continue with Microsoft | `mode` |
+| `email_typo_fix` | Accepted a "Did you mean …?" email suggestion on sign-up or the email-link form | none |
 | `signup_submit` / `signup_email_sent` / `signup_error` | email sign-up form and its result. Outcome only; the message text never leaves the page | `schoolEmail` (submit only) |
 | `signup_resend` | Resend email after sign-up | none |
 | `email_code_submit` / `email_code_error` | email code form. A correct code redirects on the server and is counted as `conversion_outcome` `signup_confirmed` | `type` (`signup`, `email`) |
@@ -155,7 +157,7 @@ Browser events and server conversions don't share a `distinct_id` without consen
 1. **Prompt to paid:** `consented_upgrade_prompt_view` → `consented_upgrade_prompt_click` → `consented_pricing_view` → `consented_checkout_start` → `conversion_outcome` where `identified = true` and `outcome` is `payment_initial_paid` or `lifetime_paid`. Break down by `placement`.
 2. **Free account:** `consented_free_gate_view` → `consented_free_gate_signup_click` → `conversion_outcome` where `identified = true` and `outcome = signup_confirmed`.
 
-3. **Sign-up drop-off (browser only, a real funnel works):** `free_gate_signup_click` (or any `auth_page_view` with `mode = sign-up`) → `signup_submit` → `signup_email_sent` → `email_code_submit`, with `signup_error`, `email_code_error` and `google_auth_click` alongside. Break down by `from`/`bank`. Completed sign-ups are `conversion_outcome` `signup_confirmed` (server; compare totals).
+3. **Sign-up drop-off (browser only, a real funnel works):** `free_gate_signup_click` (or any `auth_page_view` with `mode = sign-up`) → `signup_submit` → `signup_email_sent` → `email_code_submit`, with `signup_error`, `email_code_error`, `google_auth_click` and `microsoft_auth_click` alongside. Break down by `from`/`bank`. Completed sign-ups are `conversion_outcome` `signup_confirmed` (server; compare totals).
 
 **Everyone (trends and ratios of totals, not funnels):**
 4. **Prompt effectiveness:** `upgrade_prompt_click` ÷ `upgrade_prompt_view`, broken down by `placement` and `bank`.

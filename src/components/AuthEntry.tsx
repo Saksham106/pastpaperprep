@@ -1,18 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { GoogleSignInButton } from "@/components/GoogleSignInButton";
+import { GoogleSignInButton, MicrosoftSignInButton } from "@/components/OAuthSignInButtons";
 import { PasswordSignUpForm } from "@/components/PasswordSignUpForm";
 import { SignInMethods } from "@/components/SignInMethods";
+import { SignupQuote } from "@/components/SignupQuote";
 import { authDestination } from "@/lib/auth-funnel";
 import { trackProductEvent } from "@/lib/product-analytics";
+import { HOME_TESTIMONIALS, PRICING_TESTIMONIALS, SIGNUP_GATE_TESTIMONIAL } from "@/lib/testimonials";
 
 type AuthMode = "sign-in" | "sign-up";
 
-/** Set when sign-in interrupted a checkout: the plan they picked and today's price. */
+/** Set when sign-in interrupted a checkout: the plan they picked and today's price per month. */
 export type AuthCheckoutContext = { label: string; price: string; banks?: string; billedYearly?: true };
 
-export function AuthEntry({ next, hasLinkError = false, hasGoogleError = false, initialMode = "sign-in", checkout }: { next: string; hasLinkError?: boolean; hasGoogleError?: boolean; initialMode?: AuthMode; checkout?: AuthCheckoutContext }) {
+const SIGNUP_QUOTES = [SIGNUP_GATE_TESTIMONIAL, ...HOME_TESTIMONIALS];
+
+export function AuthEntry({ next, hasLinkError = false, oauthError = null, initialMode = "sign-in", checkout }: { next: string; hasLinkError?: boolean; oauthError?: "google" | "microsoft" | null; initialMode?: AuthMode; checkout?: AuthCheckoutContext }) {
   const [mode, setMode] = useState<AuthMode>(initialMode);
   const signingIn = mode === "sign-in";
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -30,23 +34,21 @@ export function AuthEntry({ next, hasLinkError = false, hasGoogleError = false, 
     headingRef.current?.focus();
   }, [mode]);
 
+  const heading = checkout
+    ? signingIn ? "Sign in to check out" : "Sign up to check out"
+    : signingIn ? "Welcome back" : "Create your free account";
+  const subline = signingIn ? "Pick up where you left off." : "Save questions and track your progress.";
+
+  // Keyed by mode so the content rises in again when the student switches between sign-in and sign-up.
   return (
-    <>
-      {checkout ? <>
-        <p className="eyebrow">One step to checkout</p>
-        <h1 ref={headingRef} tabIndex={-1}>{signingIn ? "Sign in to continue." : "Create an account."}</h1>
+    <div className="auth-calm-body" key={mode}>
+      <h1 ref={headingRef} tabIndex={-1}>{heading}</h1>
+      {checkout ? (
         <div className="auth-checkout-plan">
           <p><strong>{checkout.label}</strong>{checkout.banks ? <span>{checkout.banks}</span> : null}</p>
           <p className="auth-checkout-price">{checkout.price}{checkout.billedYearly ? <span>billed yearly</span> : null}</p>
         </div>
-        <p>{signingIn ? "Checkout opens right after you sign in." : "Checkout opens right after."}</p>
-      </> : <>
-        <p className="eyebrow">{signingIn ? "Your study space" : "Start studying"}</p>
-        <h1 ref={headingRef} tabIndex={-1}>{signingIn ? "Sign in to PastPaperPrep." : "Create your account."}</h1>
-        <p>{signingIn
-          ? "Your saved questions, filters, and progress are waiting."
-          : "Save questions, track progress, and keep your revision in one place."}</p>
-      </>}
+      ) : <p className="auth-subline">{subline}</p>}
 
       {signingIn && hasLinkError && (
         <p className="form-message error auth-link-error" role="alert">
@@ -54,19 +56,24 @@ export function AuthEntry({ next, hasLinkError = false, hasGoogleError = false, 
         </p>
       )}
 
-      {hasGoogleError && <p className="form-message error auth-link-error" role="alert">Google sign-in didn’t finish. Try again.</p>}
+      {oauthError && <p className="form-message error auth-link-error" role="alert">{oauthError === "microsoft" ? "Microsoft" : "Google"} sign-in didn’t finish. Try again.</p>}
 
-      <GoogleSignInButton next={next} mode={mode} />
-      <div className="auth-divider"><span>or use email</span></div>
+      <div className="oauth-buttons">
+        <GoogleSignInButton next={next} mode={mode} />
+        <MicrosoftSignInButton next={next} mode={mode} />
+      </div>
+      <div className="auth-divider"><span>or</span></div>
 
       {signingIn ? <SignInMethods next={next} initialMethod={hasLinkError ? "email" : "password"} /> : <PasswordSignUpForm next={next} />}
 
-      <div className="auth-mode-switch" role="group" aria-label="Account options">
-        <span>{signingIn ? "New here?" : "Already have an account?"}</span>
+      <p className="auth-mode-switch">
+        {signingIn ? "New here?" : "Have an account?"}{" "}
         <button type="button" onClick={() => setMode(signingIn ? "sign-up" : "sign-in")}>
-          {signingIn ? "Create a free account" : "Sign in instead"}
+          {signingIn ? "Create a free account" : "Sign in"}
         </button>
-      </div>
-    </>
+      </p>
+
+      {!signingIn && <SignupQuote quotes={checkout ? PRICING_TESTIMONIALS : SIGNUP_QUOTES} />}
+    </div>
   );
 }

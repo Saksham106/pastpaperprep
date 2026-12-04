@@ -5,7 +5,7 @@ vi.mock("@/app/auth/actions", () => actions);
 import { EmailCodeForm } from "./CheckEmailHelp";
 import { MagicLinkForm } from "./MagicLinkForm";
 import { PasswordSignUpForm } from "./PasswordSignUpForm";
-import { GoogleSignInButton } from "./GoogleSignInButton";
+import { GoogleSignInButton } from "./OAuthSignInButtons";
 beforeEach(() => {
   vi.useFakeTimers(); vi.resetAllMocks();
   actions.requestMagicLink.mockResolvedValue({ status: "success", message: "accepted" });
@@ -31,7 +31,7 @@ it.each([
   const code = screen.getByRole("button", { name: "Confirm" }).closest("form")!;
   const resend = screen.getByRole("button", { name: "Resend email" }).closest("form")!;
   const change = screen.getByRole("button", { name: "Change email" });
-  const personal = screen.getByRole("button", { name: "Use a personal email" });
+  const personal = screen.getByRole("button", { name: "Use another email" });
   await act(async () => {
     fireEvent.submit(operation === "verify" ? code : resend);
     fireEvent.submit(operation === "verify" ? resend : code);
@@ -73,7 +73,7 @@ it.each(["magic", "signup"] as const)("describes %s resend acceptance rather tha
   await act(async () => { fireEvent.submit(screen.getByRole("button", { name: "Resend email" }).closest("form")!); });
   expect(screen.getByRole("status")).toHaveTextContent("Requested again. Use the newest email.");
 });
-it.each(["Change email", "Use a personal email"])("focuses the signup recipient after %s", async (button) => {
+it.each(["Change email", "Use another email"])("focuses the signup recipient after %s", async (button) => {
   render(<PasswordSignUpForm />); await request("signup");
   const control = screen.getByRole("button", { name: button });
   control.focus(); fireEvent.click(control);

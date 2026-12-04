@@ -5,11 +5,13 @@ export function validOAuthFlowId(value: unknown): value is string {
 
 // signInWithOAuth builds this URL locally; do not start a second flow to change redirectTo.
 // Only OAuth is augmented: email/recovery redirect allowlists remain untouched.
-export function googleAuthorizationUrl(url: string, callbackUrl: URL, flowId: unknown) {
+export type OAuthProvider = "google" | "microsoft";
+
+export function oauthAuthorizationUrl(url: string, callbackUrl: URL, flowId: unknown, provider: OAuthProvider = "google") {
   if (flowId == null) return url; // Compatibility with older SDKs / non-PKCE clients.
   if (!validOAuthFlowId(flowId)) throw new Error("Invalid OAuth flow");
   const callback = new URL(callbackUrl);
-  callback.searchParams.set("provider", "google");
+  callback.searchParams.set("provider", provider);
   callback.searchParams.set("sb_flow_id", flowId);
   const authorization = new URL(url);
   authorization.searchParams.set("redirect_to", callback.toString());

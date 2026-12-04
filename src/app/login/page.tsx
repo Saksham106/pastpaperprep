@@ -29,13 +29,14 @@ export default async function LoginPage({
 }) {
   const params = await searchParams;
   const next = safeNextPath(params.next);
+  const oauthError = params.error === "google" || params.error === "microsoft" ? params.error : null;
   const checkout = checkoutContext(next);
 
   return (
     <div className="public-surface">
       <section className="auth-page shell">
-        <div className="auth-card">
-          <AuthEntry next={next} checkout={checkout} hasLinkError={Boolean(params.error) && params.error !== "google"} hasGoogleError={params.error === "google"} initialMode={params.mode === "sign-up" ? "sign-up" : "sign-in"} />
+        <div className="auth-card auth-calm">
+          <AuthEntry next={next} checkout={checkout} hasLinkError={Boolean(params.error) && !oauthError} oauthError={oauthError} initialMode={params.mode === "sign-up" ? "sign-up" : "sign-in"} />
           <p className="auth-fine-print">By continuing, you agree to our <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy Policy</Link>.</p>
         </div>
       </section>

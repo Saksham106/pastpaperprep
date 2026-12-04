@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ConfirmationForm } from "@/app/auth/confirmation-form";
-import { ArrowRight, Key } from "@phosphor-icons/react/dist/ssr";
 
 export const metadata = { title: "Reset password" };
 
@@ -14,22 +13,21 @@ export default async function RecoveryPage({ searchParams }: { searchParams: Pro
 
   return (
     <section className="auth-page shell">
-      <div className="auth-card auth-card-compact">
-        <p className="eyebrow">Password reset</p>
-        <h1>Set a new password.</h1>
+      <div className="auth-card auth-card-compact auth-calm">
+        <h1>Set a new password</h1>
         {validTokenHash(tokenHash) ? (
           <>
-            <p>Continue when you are ready. This protects your one-time link from email scanners.</p>
+            <p>Press continue when you’re ready. This step stops email scanners using your link first.</p>
             <ConfirmationForm className="auth-form">
               <input type="hidden" name="token_hash" value={tokenHash} />
               <input type="hidden" name="type" value="recovery" />
               <input type="hidden" name="next" value="/account/password" />
-              <button className="button primary" type="submit"><Key weight="bold" /> Continue to reset password <ArrowRight weight="bold" /></button>
+              <button className="button primary" type="submit">Continue</button>
             </ConfirmationForm>
           </>
         ) : (
           <>
-            <p>This reset link is incomplete or no longer valid.</p>
+            <p>This reset link is incomplete or has expired.</p>
             <Link prefetch={false} className="button primary" href="/login">Request a new reset link</Link>
           </>
         )}

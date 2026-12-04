@@ -8,7 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 import { captureConversionOutcome } from "@/lib/server-conversion-analytics";
 import { ANALYTICS_CONSENT_VERSION, parseAnalyticsConsent } from "@/lib/analytics-consent";
 import { createAuthAttemptId, logAuthDiagnostic } from "@/lib/auth-diagnostics";
-import { googleAuthorizationUrl } from "@/lib/oauth-pkce";
+import { oauthAuthorizationUrl, type OAuthProvider } from "@/lib/oauth-pkce";
 import { completeEmailVerification } from "@/lib/email-verification";
 import { postAuthDestination } from "@/lib/post-auth-destination";
 import { parseSignupSource, SIGNUP_SOURCE_COOKIE, SIGNUP_SOURCE_FIELD } from "@/lib/signup-source";
@@ -230,7 +230,21 @@ export async function verifyEmailCode(
   redirect(await postAuthDestination(supabase, userId, next));
 }
 
+// Supabase calls Microsoft "azure"; Azure only returns a usable email when the email scope is requested.
+const SUPABASE_OAUTH: Record<OAuthProvider, { provider: "google" | "azure"; scopes?: string }> = {
+  google: { provider: "google" },
+  microsoft: { provider: "azure", scopes: "email" },
+};
+
 export async function signInWithGoogle(formData: FormData) {
+  return signInWithOAuthProvider("google", formData);
+}
+
+export async function signInWithMicrosoft(formData: FormData) {
+  return signInWithOAuthProvider("microsoft", formData);
+}
+
+async function signInWithOAuthProvider(provider: OAuthProvider, formData: FormData) {
   const next = safeNextPath(String(formData.get("next") ?? "/pricing"));
   const attemptId = createAuthAttemptId();
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -241,15 +255,16 @@ export async function signInWithGoogle(formData: FormData) {
   let flowId: unknown;
   try {
     const supabase = await createClient();
-    const { data, error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: callbackUrl.toString() } });
+    const { provider: supabaseProvider, scopes } = SUPABASE_OAUTH[provider];
+    const { data, error } = await supabase.auth.signInWithOAuth({ provider: supabaseProvider, options: { redirectTo: callbackUrl.toString(), ...(scopes ? { scopes } : {}) } });
     if (!error && data.url) {
-      url = googleAuthorizationUrl(data.url, callbackUrl, data.flowId);
+      url = oauthAuthorizationUrl(data.url, callbackUrl, data.flowId, provider);
       flowId = data.flowId;
     } else logAuthDiagnostic({ attemptId, phase: "oauth_result", outcome: "rejected", providerCode: error?.code ?? "unknown" });
   } catch {
     logAuthDiagnostic({ attemptId, phase: "oauth_result", outcome: "rejected", providerCode: "unexpected_failure" });
   }
-  // Google creates the account at /auth/callback, so carry the source there in a short-lived, callback-only cookie
+  // OAuth creates the account at /auth/callback, so carry the source there in a short-lived, callback-only cookie
   // bound to this attempt's flow ID. Every attempt replaces or clears it, so a stale source can't attach to a retry.
   try {
     const jar = await cookies();
@@ -261,7 +276,7 @@ export async function signInWithGoogle(formData: FormData) {
       jar.set(SIGNUP_SOURCE_COOKIE, "", { path: "/auth/callback", maxAge: 0 });
     }
   } catch { /* best effort: sign-in must not fail over attribution */ }
-  if (!url) redirect(`/login?${new URLSearchParams({ error: "google", next })}`);
+  if (!url) redirect(`/login?${new URLSearchParams({ error: provider, next })}`);
   logAuthDiagnostic({ attemptId, phase: "oauth_result", outcome: "accepted" });
   redirect(url);
 }

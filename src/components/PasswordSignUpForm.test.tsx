@@ -158,8 +158,25 @@ describe("PasswordSignUpForm", () => {
     await user.type(screen.getByLabelText("Password"), "three calm otters");
     await user.type(screen.getByLabelText("Confirm password"), "three calm otters");
     await user.click(screen.getByRole("button", { name: "Create account" }));
-    expect(await screen.findByRole("note")).toHaveTextContent(/school email/i);
-    await user.click(screen.getByRole("button", { name: "Use a personal email" }));
+    expect(await screen.findByRole("note")).toHaveTextContent(/school inboxes sometimes/i);
+    await user.click(screen.getByRole("button", { name: "Use another email" }));
     expect(screen.getByLabelText("Email address")).toHaveValue("");
+  });
+
+  it("suggests a fix for a misspelt provider and gently notes school inboxes, without blocking", async () => {
+    const user = userEvent.setup();
+    render(<PasswordSignUpForm />);
+    const email = screen.getByLabelText("Email address");
+    await user.type(email, "alex@gamil.com");
+    await user.tab();
+    await user.click(screen.getByRole("button", { name: "alex@gmail.com" }));
+    expect(email).toHaveValue("alex@gmail.com");
+    expect(screen.queryByText(/did you mean/i)).not.toBeInTheDocument();
+
+    await user.clear(email);
+    await user.type(email, "alex@stedwards.edu.mt");
+    await user.tab();
+    expect(screen.getByText(/school inboxes sometimes hold our emails/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Create account" })).toBeEnabled();
   });
 });

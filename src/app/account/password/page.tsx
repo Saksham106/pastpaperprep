@@ -21,12 +21,11 @@ export default async function PasswordPage({
 
   return (
     <section className="auth-page shell">
-      <div className="auth-card">
-        <p className="eyebrow">{invited ? "Account invitation" : "Sign-in options"}</p>
-        <h1>{invited ? "Finish creating your account." : "Add or change your password."}</h1>
+      <div className="auth-card auth-calm">
+        <h1>{invited ? "Finish your account" : "Set your password"}</h1>
         <p>{invited
-          ? "Create a password for this invited email address. You’ll use it to sign in next time."
-          : "Email-link sign-in will keep working after you save a password."}</p>
+          ? "Create a password to sign in with next time."
+          : "Email-link sign-in keeps working after you save one."}</p>
         <PasswordSettingsForm />
         <p className="auth-fine-print"><Link href="/account/security">Back to settings</Link></p>
       </div>
