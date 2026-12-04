@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import { expect, it } from 'vitest';
 import path from 'node:path';
-import { assemblePaper, validateInventory, runtimeRelativeFile, parseCli, buildWholePaperArchives, loadReportHolds, REPORT_HOLDS_FILE, loadMcqKeyReviews, MCQ_KEY_REVIEWS_FILE, reprintRows, cambridgeFamily } from './build-whole-paper-archives.mjs';
+import { assemblePaper, validateInventory, runtimeRelativeFile, parseCli, buildWholePaperArchives, loadReportHolds, REPORT_HOLDS_FILE, loadMcqKeyReviews, MCQ_KEY_REVIEWS_FILE, reprintRows, cambridgeFamily, loadReprintReviews, applyReprintReviews, REPRINT_REVIEWS_FILE } from './build-whole-paper-archives.mjs';
 import type { ExtractedDocument } from './whole-paper-extraction.mjs';
 it('accepts repeatable inventories and rejects unknown or missing CLI arguments',()=>{
   expect(parseCli(['--inventory','one.json','--inventory','two.json','--bank',bank.slug])).toEqual({inventoryFiles:['one.json','two.json'],bank:bank.slug});
@@ -200,11 +200,14 @@ it('reads report holds on every build and rejects malformed, duplicate or unused
     await write([{...hold,reason:''}]);await expect(loadReportHolds(dir)).rejects.toThrow('needs a reason');
     await write([{...hold,review:undefined}]);await expect(loadReportHolds(dir)).rejects.toThrow('needs a reason');
     await write([{...hold,markschemeSha256:'nope'}]);await expect(loadReportHolds(dir)).rejects.toThrow('Invalid report hold binding');
-    // A hold for a bank being built must match one of its papers, so a stale hold can't linger silently.
+    // A hold for a paper the inventory lists must match a built paper, so a stale hold can't linger silently. A partial
+    // inventory (a pilot) that doesn't list the held paper builds without it, as reprint reviews do.
     await write([hold]);
     const runtime=path.join(dir,runtimeRelativeFile(bank.slug));await fs.mkdir(path.dirname(runtime),{recursive:true});await fs.writeFile(runtime,JSON.stringify({questions:[]}));
     await fs.mkdir(path.join(dir,'src/lib'),{recursive:true});await fs.writeFile(path.join(dir,'src/lib/question-loader.ts'),`join(process.cwd(), "src/data/production/${bank.slug}.json")`);
     const inventoryFile=path.join(dir,'inventory.json');await fs.writeFile(inventoryFile,JSON.stringify({banks:[{...bank,runtimeFile:runtime,pairs:[]}]}));
+    await expect(buildWholePaperArchives({root:dir,inventoryFiles:[inventoryFile]})).resolves.toBeDefined();
+    await fs.writeFile(inventoryFile,JSON.stringify({banks:[{...bank,runtimeFile:runtime,pairs:[pair]}]}));
     await expect(buildWholePaperArchives({root:dir,inventoryFiles:[inventoryFile]})).rejects.toThrow(`Report holds match no built paper: ${pair.id}`);
   } finally {await fs.rm(dir,{recursive:true,force:true});}
 });
@@ -331,4 +334,34 @@ it('lets one insert serve several pairs but never as a question paper or mark sc
   expect(()=>validateInventory(shared('relative/insert.pdf'))).toThrow('Original paths must be absolute');
   expect(()=>validateInventory(shared('/original/insert.pdf','case_study'))).toThrow('Insert needs a plain label');
   expect(()=>validateInventory({banks:[{...bank,pairs:[{...pair,insertLabel:'Insert'}]}]})).toThrow('Original paths must be absolute');
+});
+
+it('reads reprint reviews and turns them into aliases on the canonical rows, failing on any mismatch',async()=>{
+  const dir=await fs.mkdtemp(path.join(process.env.TMPDIR??process.cwd(),'whole-paper-reprint-reviews-fixture-'));
+  try {
+    const h=(c:string)=>c.repeat(64);
+    const review={bankSlug:'igcse-chemistry-0620',paperId:'0620-2019-w-53',canonicalPaperId:'0620-2019-w-51',questionSha256:h('a'),markschemeSha256:h('b'),canonicalQuestionSha256:h('c'),canonicalMarkschemeSha256:h('d'),reprints:[{questionId:'0620-2019-w-51-q1',number:1},{questionId:'0620-2019-w-51-q2',number:2}],reason:'identical reprint',review:{date:'2026-12-03',evidence:'receipt'}};
+    const write=(reviews:unknown[],schema='whole-paper-reprint-reviews-v1')=>fs.mkdir(path.join(dir,path.dirname(REPRINT_REVIEWS_FILE)),{recursive:true}).then(()=>fs.writeFile(path.join(dir,REPRINT_REVIEWS_FILE),JSON.stringify({schema,reviews})));
+    expect((await loadReprintReviews(dir)).size).toBe(0);
+    await write([review]);
+    const reviews=await loadReprintReviews(dir);
+    expect(reviews.size).toBe(1);
+    const aliases=new Map([['0620-2019-w-51-q1',[]],['0620-2019-w-51-q2',[]],['0620-2019-w-51-q3',[]]] as [string,string[]][]);
+    applyReprintReviews('igcse-chemistry-0620',aliases,reviews);
+    expect(aliases.get('0620-2019-w-51-q1')).toEqual(['0620-2019-w-53-q1']);
+    expect(aliases.get('0620-2019-w-51-q2')).toEqual(['0620-2019-w-53-q2']);
+    expect(aliases.get('0620-2019-w-51-q3')).toEqual([]);
+    expect([...reprintRows('0620-2019-w-53',aliases)]).toEqual([['0620-2019-w-51-q1',1],['0620-2019-w-51-q2',2]]);
+    expect(()=>applyReprintReviews('igcse-chemistry-0620',aliases,reviews)).toThrow('already aliases');
+    expect(()=>applyReprintReviews('igcse-chemistry-0620',new Map(),reviews)).toThrow('names a row the runtime lacks');
+    const other=new Map([['0620-2019-w-51-q1',[]]] as [string,string[]][]);
+    applyReprintReviews('igcse-physics-0625',other,reviews);
+    expect(other.get('0620-2019-w-51-q1')).toEqual([]);
+    await write([review],'other');await expect(loadReprintReviews(dir)).rejects.toThrow('Invalid reprint reviews file');
+    await write([review,review]);await expect(loadReprintReviews(dir)).rejects.toThrow('Duplicate reprint review');
+    await write([{...review,paperId:review.canonicalPaperId}]);await expect(loadReprintReviews(dir)).rejects.toThrow('Invalid reprint review binding');
+    await write([{...review,questionSha256:'nope'}]);await expect(loadReprintReviews(dir)).rejects.toThrow('Invalid reprint review binding');
+    await write([{...review,reprints:[]}]);await expect(loadReprintReviews(dir)).rejects.toThrow();
+    await write([{...review,reason:''}]);await expect(loadReprintReviews(dir)).rejects.toThrow('needs a reason, date and evidence');
+  } finally { await fs.rm(dir,{recursive:true,force:true}); }
 });

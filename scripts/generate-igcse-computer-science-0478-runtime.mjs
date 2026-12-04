@@ -8,9 +8,9 @@
  *   data/classification/taxonomy.json          official 2023-2028 tree, owner-approved topic 7 filters and
  *                                              the 2015-2022 earlier-syllabus block
  *   data/source-manifest.json                  source URLs
- *   data/segmentation/extension-2019-2022/…   2019-2022 (2015-2022 syllabus): 55 pairs, 405 questions; the 27
+ *   data/segmentation/extension-2019-2022/…   2019-2022 (2015-2022 syllabus): 56 pairs, 410 questions; the 28
  *                                              Paper 2 pre-release questions (Section A, Q1) are excluded
- *   data/classification/extension-2019-2022/final-labels.json   378 labels on the current tree
+ *   data/classification/extension-2019-2022/final-labels.json   382 labels on the current tree
  *   data/source-manifest-extension-2019-2022.json, data/extension-2019-clean-sources.json
  *                                              source URLs; 2019 crops come from clean cienotes copies
  *
@@ -32,17 +32,17 @@ export const SOURCE_SHA256 = {
   labels: "00eaad5c0167afac47f20f8e187ce481b9e6752a193a7e8c1b02011105b6dcb8",
   taxonomy: "a122a85f3950a3da479069f97f85655344b5d95b8cf66350dfa420330546ceb3",
   sourceManifest: "668bce70ce3eb2e6d49d3c8e0ef0eb9130bc6b791108bcab9437800836c29c68",
-  extensionSegmentation: "70e6dec305359624d116f310a4321050bb087f9635a549503ec4870392975f60",
-  extensionLabels: "ad3d74d158253d3777e6c484c1351e1ab34c69af4a6daffc1e0e7f04ba65c55e",
-  extensionSourceManifest: "93dfc3b43fe5b4fd80d23d021d5e2805afee4b6bed9ed0ba84d1ba8126e0ac14",
+  extensionSegmentation: "45a61d00556507246ec3dfe058054390781ffefeec3b39d6ec6d1d4939926510",
+  extensionLabels: "caa4820e49af702236d063a1a04cb74dc1758e54c23d21647ae7f9a8c7ba010d",
+  extensionSourceManifest: "36898ca08bc09bd814e73aabdcff1cdc932531bfb839fa2ebe307728966a2a13",
   extensionCleanSources: "a4bcbb57aa4636037cb1feb24285324c745614fa873e377aa17c174567424099",
 };
 export const EXTENSION_LANE = "extension-2019-2022";
 /** Cambridge withdrew these after the exam; the mark schemes say so. Kept out of practice. */
 export const EXCLUDED_WITHDRAWN = ["0478-2023-s-22-q5", "0478-2025-s-22-q10"];
 /** The pre-release task questions (old Paper 2, Section A, Q1) need material students never see. */
-export const EXCLUDED_PRERELEASE = 27;
-export const EXPECTED = { sourceQuestions: 876, rows: 847, papers: 105, years: "2019-2026", topics: 11, leafFilters: 31 };
+export const EXCLUDED_PRERELEASE = 28;
+export const EXPECTED = { sourceQuestions: 881, rows: 851, papers: 106, years: "2019-2026", topics: 11, leafFilters: 31 };
 /** Printed paper totals by syllabus era and paper. */
 const PRINTED_TOTALS = { "2023_2028": { 1: 75, 2: 75 }, "2015_2022": { 1: 75, 2: 50 } };
 const EARLIER_TOPIC_LABEL = "Earlier syllabus topics";
@@ -326,6 +326,8 @@ export function createPrivateIndex(artifact) {
 
 export async function writeRuntime({ repo = path.resolve(import.meta.dirname, ".."), sourceRoot = sourceRootPath() } = {}) {
   const built = await buildRuntime({ sourceRoot });
+  await mkdir(path.dirname(path.join(repo, TAXONOMY_OUTPUT)), { recursive: true });
+  await mkdir(path.join(repo, "src/data/private-index"), { recursive: true });
   await writeFile(path.join(repo, TAXONOMY_OUTPUT), built.taxonomySerialized);
   const output = path.join(repo, "src/data/production", `${BANK}.json`);
   await mkdir(path.dirname(output), { recursive: true });
@@ -337,6 +339,8 @@ export async function writeRuntime({ repo = path.resolve(import.meta.dirname, ".
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
-  const result = await writeRuntime();
+  // `--out <dir>` writes the candidate under <dir>/src/data/... instead of this checkout (dry run: the live runtime stays untouched).
+  const outIndex = process.argv.indexOf("--out");
+  const result = await writeRuntime(outIndex > 0 ? { repo: path.resolve(process.argv[outIndex + 1]) } : {});
   console.log(JSON.stringify({ ...result.report, seals: result.seals, output: result.output }, null, 2));
 }

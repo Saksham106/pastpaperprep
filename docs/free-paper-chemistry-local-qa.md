@@ -10,8 +10,8 @@ Original-PDF redistribution rights remain unresolved; this is not a public archi
 ## Coverage and source evidence
 
 - 314 unique paired paper IDs, 628 original PDFs; all paired cover identities and hashes reconciled with zero identity failures.
-- 290 complete self-marking/revision reports. 24 papers remain PDF/timer-only, explicitly labelled, with no self-marking promise or inputs.
-- Holds: 22 MCQ runtime papers missing 202 questions, and practical papers `0620-2019-w-53` / `0620-2020-w-53` lacking six question classifications. Exact-ID extension classification/review/queue searches are recorded in the private receipt; missing topics were not guessed.
+- 292 complete self-marking/revision reports (2026-12-03: `0620-2019-w-53` / `0620-2020-w-53` added as reviewed reprints of w-51, `data/paper-archives/reprint-reviews.json`). 22 papers remain PDF/timer-only, explicitly labelled, with no self-marking promise or inputs.
+- Holds: 22 MCQ runtime papers missing 202 questions. Exact-ID extension classification/review/queue searches are recorded in the private receipt; missing topics were not guessed.
 - 63 archive-only source-mark corrections across 28 papers; production bank data unchanged.
 - Original-derived durations: 106 papers at 45 minutes, 53 at 60 minutes, 155 at 75 minutes.
 - Ignored evidence: `private/chemistry-paper-archive/archive.json`, `receipt.json`, and source-extraction checkpoints. Client projection excludes source paths, hashes, protected text and answer assets.

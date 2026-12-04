@@ -10,8 +10,11 @@ const oldFile = (name) => execFileSync("git", ["show", `d711b6f26af144cc4d3732d9
 const baseline = JSON.parse(oldFile("src/data/production/igcse-coordinated-sciences-0654.json"));
 const oldTaxonomy = JSON.parse(oldFile("src/data/igcse-coordinated-sciences-0654-taxonomy.json"));
 const taxonomyText = readFileSync(path.join(root, "src/data/igcse-coordinated-sciences-0654-taxonomy.json"), "utf8");
-const manifestText = readFileSync(path.join(root, "data/storage/igcse-coordinated-sciences-0654.manifest.json"), "utf8");
-const receiptText = readFileSync(path.join(root, "data/storage/igcse-coordinated-sciences-0654.receipt.json"), "utf8");
+// The 2020-2025 storage evidence this reseal was sealed against; the 2026 lane (2026-12-03) appended 1,238 objects since.
+const PRE_2026 = "29a9797c64d685e8793e40e231ccf9bc21e71a97";
+const pre2026File = (name) => execFileSync("git", ["show", `${PRE_2026}:${name}`], { cwd: root, maxBuffer: 30_000_000 }).toString("utf8");
+const manifestText = pre2026File("data/storage/igcse-coordinated-sciences-0654.manifest.json");
+const receiptText = pre2026File("data/storage/igcse-coordinated-sciences-0654.receipt.json");
 const inputs = () => ({ baseline: structuredClone(baseline), oldTaxonomy: structuredClone(oldTaxonomy), taxonomyText, manifestText, receiptText });
 
  describe("0654 source-backed metadata-only reseal", () => {

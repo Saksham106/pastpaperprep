@@ -17,7 +17,7 @@ import { normalizeBankQuestions } from "@/lib/questions";
 const ROOT = process.cwd();
 const BANK = "igcse-computer-science-0478";
 const PRODUCT = "bank_igcse_computer_science_0478";
-const CANDIDATE = "f3e6b8015de192d9c723d7b825a4f29e58c88568b608bf5c6abaafcd493c546b";
+const CANDIDATE = "662f40e708ed0c1649beadea9bd9d86d863f41c4326acb8cf2607b93a3a1025c";
 const WITHDRAWN = ["0478-2023-s-22-q5", "0478-2025-s-22-q10"];
 const sha = (value: unknown) => createHash("sha256").update(typeof value === "string" ? value : JSON.stringify(value)).digest("hex");
 
@@ -62,7 +62,7 @@ describe("IGCSE Computer Science 0478 release candidate", () => {
     expect(BANK_CATALOG.filter((bank) => bank.slug === BANK)).toHaveLength(1);
     expect(getCatalogBank(BANK)).toMatchObject({
       qualification: "Cambridge IGCSE", subject: "Computer Science", title: "Computer Science 0478", syllabusCode: "0478",
-      questionCount: 847, paperCount: 105, years: "2019-2026", access: "paid-bank", productId: PRODUCT,
+      questionCount: 851, paperCount: 106, years: "2019-2026", access: "paid-bank", productId: PRODUCT,
       bundleProductId: "bundle_igcse", release: "gated", delivery: "hosted",
     });
     expect(isIGCSEReleaseBank(BANK)).toBe(true);
@@ -92,16 +92,16 @@ describe("IGCSE Computer Science 0478 release candidate", () => {
     vi.unstubAllEnvs();
   });
 
-  it("ships 847 questions across 105 papers, 2019-2026, without the withdrawn or pre-release questions", () => {
-    expect(production.questions).toHaveLength(847);
-    expect(production.questionCount).toBe(847);
-    expect(production.paperCount).toBe(105);
-    expect(new Set(production.questions.map((question) => question.id.replace(/-q\d+$/, ""))).size).toBe(105);
+  it("ships 851 questions across 106 papers, 2019-2026, without the withdrawn or pre-release questions", () => {
+    expect(production.questions).toHaveLength(851);
+    expect(production.questionCount).toBe(851);
+    expect(production.paperCount).toBe(106);
+    expect(new Set(production.questions.map((question) => question.id.replace(/-q\d+$/, ""))).size).toBe(106);
     expect(production.years).toBe("2019-2026");
-    expect(new Set(production.questions.map((question) => question.id)).size).toBe(847);
+    expect(new Set(production.questions.map((question) => question.id)).size).toBe(851);
     expect(production.questions.filter((question) => question.year >= 2023).length).toBe(469);
     const prerelease = production.runtimeArtifact.excludedPrerelease as string[];
-    expect(prerelease).toHaveLength(27);
+    expect(prerelease).toHaveLength(28);
     for (const id of prerelease) {
       expect(id).toMatch(/^0478-(2019|202[012])-[msw]-2\d-q1$/);
       expect(production.questions.some((question) => question.id === id)).toBe(false);
@@ -249,7 +249,7 @@ describe("IGCSE Computer Science 0478 release candidate", () => {
 
   it("passes the runtime release gate's seal checks once the IGCSE gates are on", async () => {
     const { getIGCSERuntimeArtifact } = await import("@/lib/igcse-runtime");
-    expect(getIGCSERuntimeArtifact(BANK, RELEASE_ON).questions).toHaveLength(847);
+    expect(getIGCSERuntimeArtifact(BANK, RELEASE_ON).questions).toHaveLength(851);
   });
 
   it("is sold alone at the generic single-bank price and through All Access and the IGCSE bundle", () => {
@@ -291,7 +291,7 @@ describe("IGCSE Computer Science 0478 release candidate", () => {
 
   it("exposes a metadata-only private index with no text, answers or asset paths", () => {
     expect(privateIndex.bank).toBe(BANK);
-    expect(privateIndex.questions).toHaveLength(847);
+    expect(privateIndex.questions).toHaveLength(851);
     const serialized = JSON.stringify(privateIndex);
     for (const key of ["summary", "accessibleText", "answer", "questionImages", "markschemeImages", "sourceQuestionUrl", "classificationProvenance"]) {
       expect(serialized).not.toContain(`"${key}"`);

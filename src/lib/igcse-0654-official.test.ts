@@ -15,7 +15,7 @@ const questions = normalizeBankQuestions("igcse-coordinated-sciences-0654", sour
 
 describe("0654 official 2025 student hierarchy", () => {
   it("exposes all 37 official topics, with older-only and practical content compactly separate", () => {
-    expect(source).toHaveLength(4721);
+    expect(source).toHaveLength(5184); // 4,721 + the 463-row 2026 lane
     expect(new Set(questions.map((question) => question.id))).toEqual(new Set(source.map((row) => row.id)));
     expect(official.topics).toHaveLength(37);
     expect(official.sections).toHaveLength(112);
@@ -75,7 +75,7 @@ describe("0654 official 2025 student hierarchy", () => {
     expect(filterQuestions([...questions], { search: earlier.subtopics[0] }).some((question) => question.id === earlier.id)).toBe(true);
     expect(filterQuestions([...questions], { subtopics: ["Earlier syllabus content"] })).toHaveLength(source.filter((raw) => project0654Sections(raw).historical).length);
     expect(filterQuestions([...questions], { topics: ["Earlier syllabus topics"] })).toHaveLength(source.filter((raw) => project0654Sections(raw).historical).length);
-    expect(filterQuestions([...questions], { topics: ["Practical skills and investigations"] })).toHaveLength(55);
+    expect(filterQuestions([...questions], { topics: ["Practical skills and investigations"] })).toHaveLength(65); // 55 + 10 method-only 2026 practical rows
     const practical = source.find((raw) => project0654Sections(raw).practical)!;
     expect(filterQuestions([...questions], { subtopics: [practical.subtopics[0]] }).some((question) => question.id === practical.id)).toBe(true);
   }, 60_000);

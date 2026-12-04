@@ -119,7 +119,7 @@ function cleanAsset(paperId, value) {
   return `${match[1]}/${match[3]}`;
 }
 
-function buildTaxonomyIndex(taxonomy) {
+export function buildTaxonomyIndex(taxonomy) {
   const topicById = new Map(taxonomy.topics.map((topic) => [topic.id, topic]));
   const subtopicById = new Map(taxonomy.subtopics.map((subtopic) => [subtopic.id, subtopic]));
   const skillTitleById = new Map(
@@ -147,7 +147,7 @@ export function validateExtensionResultFile(parsed, name = "<fixture>") {
   return parsed;
 }
 
-function rowToQuestion(row, taxonomy, index) {
+export function rowToQuestion(row, taxonomy, index) {
   const id = row.question_id;
   const match = /^0654-(\d{4})-([a-z]+)-(\d+)-q(\d+)$/.exec(id);
   if (!match) throw new Error(`Invalid 0654 question id: ${id}`);

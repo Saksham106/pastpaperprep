@@ -72,6 +72,7 @@ const biologyPrintedMarks = JSON.parse(await readFile(join(root, 'src', 'data', 
 const questionSplits0606 = JSON.parse(await readFile(join(root, 'src', 'data', 'reviewed-0606-question-splits.json'), 'utf8'));
 const questionSplits0580 = JSON.parse(await readFile(join(root, 'src', 'data', 'reviewed-0580-question-splits.json'), 'utf8'));
 const removedPartMarks = JSON.parse(await readFile(join(root, 'src', 'data', 'reviewed-science-removed-part-marks.json'), 'utf8')).entries;
+const gapRepairImages = new Map(JSON.parse(await readFile(join(root, 'src', 'data', 'reviewed-2026-gap-repairs.json'), 'utf8')).questionImages.map((entry) => [`${entry.bank}:${entry.id}`, entry]));
 // Same projection as src/lib/reviewed-biology-historical-crops.ts (counts and marks only).
 function historicalEntry(bank, raw) {
   return bank === historicalCropRepairs.bank && Object.prototype.hasOwnProperty.call(historicalCropRepairs.entries, raw.id)
@@ -200,6 +201,12 @@ function activeQuestionImageCount(bank, raw) {
   if (ibShared) {
     if (JSON.stringify(paths) !== JSON.stringify(ibShared.oldPaths)) throw new Error(`Reviewed IB shared-stimulus crop disagrees with ${bank}:${raw.id}`);
     return ibShared.newPaths.length;
+  }
+  // Same projection as src/lib/reviewed-2026-gap-repairs.ts (counts only): a reference page appended to the exact raw list.
+  const gapRepair = gapRepairImages.get(`${bank}:${raw.id}`);
+  if (gapRepair) {
+    if (JSON.stringify(paths) !== JSON.stringify(gapRepair.oldPaths)) throw new Error(`Reviewed 2026 gap crop repair disagrees with ${bank}:${raw.id}`);
+    return paths.length + gapRepair.appendPaths.length;
   }
   const reviewed = reviewedBlankPages.entries[bank]?.[raw.id] ?? [];
   const retired = retiredQuestionCrops[bank]?.[raw.id] ?? [];

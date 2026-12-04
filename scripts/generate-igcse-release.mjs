@@ -141,6 +141,27 @@ function assertExactBiologyMixedState(runtime, bank) {
   }
 }
 
+/** 0654: the finalized 2020-2025 release (4,721 rows, 4 unresolved) is preserved; only the pinned 2026 lane is a candidate. */
+const COORDINATED_PRESERVED_BASE = { count: 4721, idsSha256: '4c200d6b7f3d227564e85bd600be9037b877966bd6f8ee8db30f12b210afe349' };
+const COORDINATED_AUTHORIZED_2026 = { count: 463, idsSha256: '4f3110c24cc9f78c7f1b5160b7daaba1d26fdaef5db22059cc820cf92d89fa08' };
+
+function assertExactCoordinatedMixedState(runtime, bank) {
+  if (bank !== 'igcse-coordinated-sciences-0654') return false;
+  const base = runtime.questions.slice(0, COORDINATED_PRESERVED_BASE.count);
+  const lane2026 = runtime.questions.slice(COORDINATED_PRESERVED_BASE.count);
+  const preserved = (question) => question.publicationStatus === 'production'
+    && (question.classificationReviewStatus === 'classified' || question.classificationReviewStatus === UNRESOLVED_TAXONOMY_STATUS);
+  if (base.length !== COORDINATED_PRESERVED_BASE.count || questionIdSetSha256(base) !== COORDINATED_PRESERVED_BASE.idsSha256 || !base.every(preserved)) {
+    throw new Error(`${bank} preserved Co-ordinated Sciences base does not match the exact finalized question ID set`);
+  }
+  if (lane2026.length !== COORDINATED_AUTHORIZED_2026.count || questionIdSetSha256(lane2026) !== COORDINATED_AUTHORIZED_2026.idsSha256
+    || lane2026.some((question) => question.year !== 2026 || question.publicationStatus !== 'authorized_production_candidate'
+      || question.classificationReviewStatus !== 'candidate_not_approved')) {
+    throw new Error(`${bank} Co-ordinated Sciences 2026 lane does not match the exact authorized candidate set`);
+  }
+  return true;
+}
+
 function assertExactEconomicsMixedState(runtime, bank) {
   if (bank !== 'igcse-economics-0455') return;
   // 2019-2025 was finalized in the 2019-2025 release; only the 2026 lane is still a candidate.
@@ -197,6 +218,7 @@ export function finalizeQuestionStates(runtime, bank) {
   }
   assertExactBiologyMixedState(runtime, bank);
   assertExactEconomicsMixedState(runtime, bank);
+  const coordinatedMixed = assertExactCoordinatedMixedState(runtime, bank);
   for (const question of runtime.questions) {
     const isAuthorizedCandidate = question.publicationStatus === expected.publicationStatus
       && expected.classificationReviewStatuses.includes(question.classificationReviewStatus);
@@ -206,7 +228,9 @@ export function finalizeQuestionStates(runtime, bank) {
     const isPreservedEconomicsBase = bank === 'igcse-economics-0455'
       && question.publicationStatus === 'production'
       && question.classificationReviewStatus === 'classified';
-    if (!isAuthorizedCandidate && !isPreservedBiologyBase && !isPreservedEconomicsBase) {
+    const isPreservedCoordinatedBase = coordinatedMixed && question.publicationStatus === 'production'
+      && (question.classificationReviewStatus === 'classified' || question.classificationReviewStatus === UNRESOLVED_TAXONOMY_STATUS);
+    if (!isAuthorizedCandidate && !isPreservedBiologyBase && !isPreservedEconomicsBase && !isPreservedCoordinatedBase) {
       throw new Error(`${bank} contains an unknown or unauthorized candidate question state`);
     }
   }
