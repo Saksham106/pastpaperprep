@@ -1,0 +1,33 @@
+{
+  "payment_status": "paid",
+  "status": "complete",
+  "result": {
+    "status": 200,
+    "body": {
+      "received": true
+    }
+  },
+  "rpc": [
+    {
+      "name": "get_stripe_customer_id",
+      "args": {
+        "p_user_id": "f40cce51-cf3b-4bb3-946f-840de9255eb9"
+      }
+    },
+    {
+      "name": "fulfill_exam_pass",
+      "args": {
+        "p_user_id": "f40cce51-cf3b-4bb3-946f-840de9255eb9",
+        "p_session_id": "cs_test_a0EtAtO8SVQ1qq44rzrR8goOgSIt4Sh8689MbNU5qwRdDciryyItwxfSEK",
+        "p_payment_intent_id": "pi_3Uj5W7CrKkuSqWuM1sKF6h8S",
+        "p_product_id": "exam_pass_all",
+        "p_selected_bank_ids": null,
+        "p_pass_session": "may-jun-2027",
+        "p_amount_cents": 12900,
+        "p_currency": "usd",
+        "p_access_until": "2027-06-30T23:59:59.000Z",
+        "p_purchased_at": "2026-12-04T23:03:02.000Z"
+      }
+    }
+  ]
+}
