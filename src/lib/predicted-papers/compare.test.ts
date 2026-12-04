@@ -1,0 +1,64 @@
+import { describe, expect, test } from 'vitest';
+import { answersAgree, toSolverPacket } from './compare';
+import type { PredictedQuestion } from './types';
+
+const question: PredictedQuestion = {
+  number: 4, topic: 'Algebra', subtopics: ['Equations'], stem: 'Solve $3x + 2y = 16$ and $5x - 4y = 1$.', diagram: null, marks: 3,
+  parts: [{ label: '', text: '', marks: 3, answer: { kind: 'set', values: ['x = 3', 'y = 3.5'] } }],
+  markScheme: [{ part: '', answer: 'SECRET-ANSWER x = 3, y = 3.5', marks: 3, guidance: 'M1 for eliminating' }],
+  workedSolution: 'SECRET-WORKING double the first equation',
+};
+
+describe('toSolverPacket', () => {
+  test('strips the mark scheme, worked solution and answers', () => {
+    const packet = JSON.stringify(toSolverPacket(question, '/tmp/q04.png', false));
+    for (const hidden of ['markScheme', 'SECRET-ANSWER', 'SECRET-WORKING', 'workedSolution', '"answer"', '3.5']) expect(packet).not.toContain(hidden);
+    expect(packet).toContain('Solve');
+    expect(packet).toContain('/tmp/q04.png');
+  });
+});
+
+describe('answersAgree', () => {
+  test('equivalent forms of a number agree', () => {
+    for (const got of ['7/2', '3.50', 'y = 3.5', '3½']) expect(answersAgree({ kind: 'number', value: 3.5 }, got, 'cambridge-igcse'), got).toBe('agree');
+    expect(answersAgree({ kind: 'number', value: 3.5 }, '3.4', 'cambridge-igcse')).toBe('disagree');
+  });
+
+  test('accuracy matters when the question sets it', () => {
+    expect(answersAgree({ kind: 'number', value: 6.0828, sf: 3 }, '6.08', 'cambridge-igcse')).toBe('agree');
+    expect(answersAgree({ kind: 'number', value: 6.0828, sf: 3 }, '6.1', 'cambridge-igcse')).toBe('disagree');
+  });
+
+  test('angles to 1 dp with a degree sign', () => {
+    expect(answersAgree({ kind: 'number', value: 38.66, dp: 1, unit: '°' }, '38.7°', 'cambridge-igcse')).toBe('agree');
+  });
+
+  test('units and thousands separators are ignored', () => {
+    expect(answersAgree({ kind: 'number', value: 1250, unit: 'cm²' }, '1,250 cm^2', 'cambridge-igcse')).toBe('agree');
+  });
+
+  test('standard form in several notations', () => {
+    for (const got of ['4.07 x 10^-4', '4.07 × 10⁻⁴', '4.07\\times10^{-4}', '0.000407']) expect(answersAgree({ kind: 'exact', value: '4.07 \\times 10^{-4}' }, got, 'cambridge-igcse'), got).toBe('agree');
+  });
+
+  test('exact non-numeric answers compare after normalising', () => {
+    expect(answersAgree({ kind: 'exact', value: '2^3 \\times 3^2 \\times 5' }, '2³ × 3² × 5', 'cambridge-igcse')).toBe('agree');
+    expect(answersAgree({ kind: 'exact', value: '\\frac{3}{8}' }, '3/8', 'cambridge-igcse')).toBe('agree');
+  });
+
+  test('sets are order-free and accept "or" / "and" lists', () => {
+    expect(answersAgree({ kind: 'set', values: ['3', '-5'] }, 'x = -5 or x = 3', 'cambridge-igcse')).toBe('agree');
+    expect(answersAgree({ kind: 'set', values: ['x = 3', 'y = 3.5'] }, 'x = 3, y = 7/2', 'cambridge-igcse')).toBe('agree');
+    expect(answersAgree({ kind: 'set', values: ['3', '-5'] }, 'x = 5 or x = 3', 'cambridge-igcse')).toBe('disagree');
+  });
+
+  test('expressions need SymPy; show-that and drawings are not checkable', () => {
+    expect(answersAgree({ kind: 'expression', value: '27*x**12*y**6' }, '27x^12y^6', 'cambridge-igcse')).toBe('needs-sympy');
+    expect(answersAgree({ kind: 'show' }, 'shown', 'cambridge-igcse')).toBe('not-checkable');
+    expect(answersAgree({ kind: 'drawing' }, '', 'cambridge-igcse')).toBe('not-checkable');
+  });
+
+  test('a solver that reports a problem never agrees', () => {
+    expect(answersAgree({ kind: 'number', value: 3 }, 'PROBLEM: diagram contradicts text', 'cambridge-igcse')).toBe('disagree');
+  });
+});
