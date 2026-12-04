@@ -3,6 +3,9 @@
 // school computers). Each thread is the site chat or one question's chat. Another account never sees them: signing
 // out or switching account deletes them, and so does Clear chat. Photos are never stored (a turn only remembers that
 // one was sent), which keeps well under storage limits.
+//
+// Each chat also carries a random id, sent with every message so PostHog groups the chat into one session. It lives on
+// the thread itself, so it is restored, evicted and cleared with the chat, and says nothing about the person.
 import type { SiteNavigationEvent } from "@/lib/helper/site-events";
 
 export type SiteOpened = Pick<SiteNavigationEvent, "path" | "label"> & { kind?: SiteNavigationEvent["kind"] };
@@ -21,7 +24,8 @@ const PREFIX = "ppp:pepper:v1:";
 const MAX_THREADS = 8;
 const MAX_TURNS = 40;
 
-type Threads = Map<string, SiteTurn[]>;
+type Thread = { turns: SiteTurn[]; chat?: string };
+type Threads = Map<string, Thread>;
 let memory: { userId: string; threads: Threads } | null = null;
 
 const storageKey = (userId: string) => `${PREFIX}${userId}`;
@@ -43,9 +47,10 @@ function load(userId: string): Threads {
   const threads: Threads = new Map();
   try {
     const raw = storage()?.getItem(storageKey(userId));
-    const parsed = raw ? JSON.parse(raw) as { threads?: Array<[string, unknown[]]> } : null;
-    for (const [thread, turns] of parsed?.threads ?? []) {
-      if (typeof thread === "string" && Array.isArray(turns)) threads.set(thread, turns.filter(isTurn));
+    const parsed = raw ? JSON.parse(raw) as { threads?: Array<[string, unknown[], unknown?]> } : null;
+    for (const [thread, turns, chat] of parsed?.threads ?? []) {
+      if (typeof thread !== "string" || !Array.isArray(turns)) continue;
+      threads.set(thread, { turns: turns.filter(isTurn), ...(typeof chat === "string" && CHAT_ID.test(chat) ? { chat } : {}) });
     }
   } catch {
     // Unreadable or old data: start fresh.
@@ -65,7 +70,11 @@ function write(userId: string, threads: Threads): void {
   const store = storage();
   if (!store) return;
   // Text only: photos stay in this tab.
-  const plain = [...threads].map(([thread, turns]) => [thread, turns.slice(-MAX_TURNS).map((turn) => (turn.photo ? { ...turn, photo: PHOTO_SENT } : turn))]);
+  const plain = [...threads].map(([thread, { turns, chat }]) => [
+    thread,
+    turns.slice(-MAX_TURNS).map((turn) => (turn.photo ? { ...turn, photo: PHOTO_SENT } : turn)),
+    ...(chat ? [chat] : []),
+  ]);
   try {
     if (plain.length) store.setItem(storageKey(userId), JSON.stringify({ threads: plain }));
     else store.removeItem(storageKey(userId));
@@ -97,14 +106,15 @@ function threadsFor(userId: string): Threads {
 
 /** This account's conversation in a thread (empty when there is none). */
 export function recallSiteChat(userId: string, thread: string = siteThread): SiteTurn[] {
-  return threadsFor(userId).get(thread) ?? [];
+  return threadsFor(userId).get(thread)?.turns ?? [];
 }
 
 export function rememberSiteChat(userId: string, turns: SiteTurn[], thread: string = siteThread): void {
   const threads = threadsFor(userId);
+  const chat = threads.get(thread)?.chat;
   threads.delete(thread);
-  if (turns.length) threads.set(thread, turns);
-  else dropChatId(userId, thread);
+  // A cleared chat loses its id with its turns; an evicted one takes it along.
+  if (turns.length) threads.set(thread, { turns, ...(chat ? { chat } : {}) });
   while (threads.size > MAX_THREADS) threads.delete(threads.keys().next().value!);
   // Clearing a chat is written at once, so a reload straight after never brings it back.
   if (turns.length) save(userId, threads); else { if (pendingSave) clearTimeout(pendingSave); pendingSave = null; write(userId, threads); }
@@ -116,48 +126,20 @@ export function forgetSiteChat(): void {
   pendingSave = null;
   memory = null;
   removeOthers(null);
-  forgetChatIds();
 }
 
 // A signed-out visitor's site chat: this page load only (never stored), so it survives closing and reopening the panel
 // but not a reload. Cleared when someone signs in.
 let guestTurns: SiteTurn[] = [];
+let guestChat: string | null = null;
 export const recallGuestChat = (): SiteTurn[] => guestTurns;
 export function rememberGuestChat(turns: SiteTurn[]): void {
   guestTurns = turns.slice(-MAX_TURNS);
-  if (!turns.length) dropChatId(null, siteThread);
+  if (!turns.length) guestChat = null;
 }
-export function forgetGuestChat(): void { guestTurns = []; dropChatId(null, siteThread); }
+export function forgetGuestChat(): void { guestTurns = []; guestChat = null; }
 
-// One random id per chat, sent with each message so PostHog groups a chat's messages into one session. It lasts as long
-// as the chat does: kept in this tab's session storage for an account (a reload keeps the chat), in memory for a guest,
-// and replaced after Clear chat. It says nothing about the person.
-const CHAT_IDS_KEY = "ppp:pepper-chat-ids:v1";
-const MAX_CHAT_IDS = 16;
-let chatIds: Map<string, string> | null = null;
-const chatKey = (userId: string | null, thread: string) => `${userId ?? "guest"}|${thread}`;
-
-function loadChatIds(): Map<string, string> {
-  if (chatIds) return chatIds;
-  chatIds = new Map();
-  try {
-    const parsed = JSON.parse(storage()?.getItem(CHAT_IDS_KEY) ?? "null") as Array<[string, string]> | null;
-    for (const [key, id] of Array.isArray(parsed) ? parsed : []) if (typeof key === "string" && typeof id === "string") chatIds.set(key, id);
-  } catch {
-    // Unreadable: new ids.
-  }
-  return chatIds;
-}
-
-function writeChatIds(ids: Map<string, string>): void {
-  try {
-    // Guests' ids stay in memory only, like their chat.
-    const kept = [...ids].filter(([key]) => !key.startsWith("guest|"));
-    if (kept.length) storage()?.setItem(CHAT_IDS_KEY, JSON.stringify(kept)); else storage()?.removeItem(CHAT_IDS_KEY);
-  } catch {
-    // Full or blocked storage: the id still works in this tab.
-  }
-}
+const CHAT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 function newChatId(): string {
   if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return crypto.randomUUID();
@@ -168,26 +150,19 @@ function newChatId(): string {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
-/** The id of this chat, made on its first message. */
+/** The id of this chat, made on its first message and kept on the thread with its turns. */
 export function chatSessionId(userId: string | null, thread: string = siteThread): string {
-  const ids = loadChatIds();
-  const key = chatKey(userId, thread);
-  let id = ids.get(key);
-  if (!id) {
-    id = newChatId();
-    ids.set(key, id);
-    while (ids.size > MAX_CHAT_IDS) ids.delete(ids.keys().next().value!);
-    writeChatIds(ids);
+  if (!userId) return (guestChat ??= newChatId());
+  const threads = threadsFor(userId);
+  const existing = threads.get(thread);
+  if (existing?.chat) return existing.chat;
+  const chat = newChatId();
+  // The first message's turns may not be remembered yet: hold the id on an empty thread until they are.
+  if (existing) existing.chat = chat;
+  else {
+    threads.set(thread, { turns: [], chat });
+    while (threads.size > MAX_THREADS) threads.delete(threads.keys().next().value!);
   }
-  return id;
-}
-
-function dropChatId(userId: string | null, thread: string): void {
-  const ids = loadChatIds();
-  if (ids.delete(chatKey(userId, thread))) writeChatIds(ids);
-}
-
-function forgetChatIds(): void {
-  chatIds = new Map();
-  try { storage()?.removeItem(CHAT_IDS_KEY); } catch { /* nothing stored */ }
+  save(userId, threads);
+  return chat;
 }
