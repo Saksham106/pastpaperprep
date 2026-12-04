@@ -1,12 +1,13 @@
 import type { createStripeClient } from "@/lib/stripe";
+import { examPassSession } from "@/lib/exam-pass";
 
 type StripeClient = ReturnType<typeof createStripeClient>;
 
-// Webhook fulfilment can lag behind a buyer who has already paid, so access
-// rows alone cannot fence a second purchase. Any completed Lifetime Checkout
-// whose payment is taken or still in flight blocks new checkouts until Stripe
-// shows it refunded or failed. Unknown payment state fails closed.
-export async function hasUnsettledLifetimePayment(stripe: StripeClient, customerId: string): Promise<boolean> {
+// Webhook fulfilment can lag behind a buyer who has already paid, so access rows alone cannot fence a second
+// purchase. A completed one-time access Checkout (Lifetime or an exam pass) blocks new checkouts while its payment is
+// still in flight, or while it is paid and still covers the account: Lifetime for good, a pass until its session's
+// end date. Refunded or failed payments don't block. Unknown payment state fails closed.
+export async function hasUnsettledOneTimeAccessPayment(stripe: StripeClient, customerId: string, now = new Date()): Promise<boolean> {
   let startingAfter: string | undefined;
   do {
     const page = await stripe.checkout.sessions.list({
@@ -17,12 +18,17 @@ export async function hasUnsettledLifetimePayment(stripe: StripeClient, customer
       ...(startingAfter ? { starting_after: startingAfter } : {}),
     });
     for (const session of page.data) {
-      if (session.mode !== "payment" || session.metadata?.purchase_type !== "lifetime") continue;
+      const type = session.metadata?.purchase_type;
+      if (session.mode !== "payment" || (type !== "lifetime" && type !== "exam_pass")) continue;
       const intent = session.payment_intent;
       if (!intent || typeof intent === "string") return true;
       if (intent.status === "canceled" || intent.status === "requires_payment_method") continue;
       const charge = intent.latest_charge;
       if (intent.status === "succeeded" && charge && typeof charge !== "string" && charge.refunded) continue;
+      if (type === "exam_pass" && intent.status === "succeeded") {
+        const passSession = examPassSession(session.metadata?.pass_session);
+        if (passSession && Date.parse(passSession.accessUntil) <= now.getTime()) continue;
+      }
       return true;
     }
     if (!page.has_more) return false;

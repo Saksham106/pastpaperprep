@@ -13,7 +13,8 @@ import { LAPSED_SUBSCRIPTION_STATUSES, type CheckoutErrorCode } from "@/lib/chec
 import { getBillingPlan, getStripeConfig, isStripeBillingEnabled } from "@/lib/stripe-config";
 import { readEditableCurrentPlan } from "@/lib/account-plan-target";
 import { createStripeClient } from "@/lib/stripe";
-import { expireOpenCheckoutSession, hasUnsettledLifetimePayment } from "@/lib/lifetime-payment-fence";
+import { expireOpenCheckoutSession, hasUnsettledOneTimeAccessPayment } from "@/lib/lifetime-payment-fence";
+import { hasCurrentExamPass } from "@/lib/exam-pass-checkout";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
@@ -75,6 +76,9 @@ async function handlePOST(request: Request) {
     const entitlements = accessResult.rows as import("@/lib/access").AccessEntitlement[];
     if (entitlements.some((entitlement) => entitlement.productId === "lifetime_all_access" && getEntitlementBanks().some(({ slug }) => hasBankAccess(slug, [entitlement])))) {
       return NextResponse.json({ error: "Your Lifetime All Access purchase already covers every current and future bank", code: "LIFETIME_ACTIVE" }, { status: 409 });
+    }
+    if (hasCurrentExamPass(entitlements)) {
+      return NextResponse.json({ error: "An exam pass is active on this account", code: "EXAM_PASS_ACTIVE" }, { status: 409 });
     }
     const alreadyPaid = getEntitlementBanks().some(({ slug }) => hasBankAccess(slug, entitlements));
 
@@ -245,8 +249,8 @@ async function handlePOST(request: Request) {
             ? "An existing Stripe subscription is connected to this account. Manage it at /account/subscription instead of starting a separate bill."
             : "Existing Stripe billing state conflicts with this bank purchase");
         }
-        if (await hasUnsettledLifetimePayment(stripe, input.customerId)) {
-          throw new BillingStateConflictError("Your Lifetime payment is still being confirmed. Refresh your account in a minute.", "LIFETIME_PAYMENT_PENDING");
+        if (await hasUnsettledOneTimeAccessPayment(stripe, input.customerId)) {
+          throw new BillingStateConflictError("A one-time payment on this account is still being confirmed. Refresh your account in a minute.", "ONE_TIME_PAYMENT_PENDING");
         }
         const minimumUsableExpiry = Math.floor(Date.now() / 1000) + 60;
         const matchingOpenSession = openSessionData.find(({ expires_at, metadata, cancel_url: cancelUrl }) => (
