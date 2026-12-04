@@ -17,6 +17,7 @@ export function canonical(raw: string): string {
   let s = raw.trim().replace(/\$/g, '').replace(/−/g, '-').replace(/\\left|\\right|\\,|\\!|\\;/g, '');
   s = s.replace(/(\d)([½¼¾⅓⅔])/g, (_, d, f) => `(${d}+${VULGAR[f]})`).replace(/[½¼¾⅓⅔]/g, f => VULGAR[f]);
   s = s.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, run => `^${[...run].map(c => SUPERSCRIPT[c]).join('')}`);
+  s = s.replace(/√\s*(\d+(?:\.\d+)?|\([^()]*\)|[a-z])/g, (_, r) => `sqrt(${r.replace(/^\((.*)\)$/, '$1')})`);
   for (let i = 0; i < 3; i++) s = s.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)').replace(/\\sqrt\{([^{}]*)\}/g, 'sqrt($1)');
   s = s.replace(/\\times|\\cdot|×|·/g, '*').replace(/\\pi|π/g, 'pi').replace(/\\%/g, '%').replace(/\\degree|\^\\circ|\^\{\\circ\}|\\circ/g, '°');
   s = s.replace(/(\d)\s*x\s*10\s*\^/gi, '$1*10^');
@@ -42,7 +43,7 @@ export function numericValue(text: string): number | null {
   if (!m) return null;
   const rest = value.slice(m[0].length);
   if (rest && !UNIT.test(rest)) return null;
-  const expr = m[0].replace(/(\d)(sqrt|pi|\()/g, '$1*$2').replace(/\)(\d|sqrt|pi|\()/g, ')*$1').replace(/\^/g, '**').replace(/sqrt/g, 'Math.sqrt').replace(/pi/g, 'Math.PI');
+  const expr = m[0].replace(/sqrt(\d+(?:\.\d+)?)/g, 'sqrt($1)').replace(/(\d)(sqrt|pi|\()/g, '$1*$2').replace(/\)(\d|sqrt|pi|\()/g, ')*$1').replace(/\^/g, '**').replace(/sqrt/g, 'Math.sqrt').replace(/pi/g, 'Math.PI');
   if (!/^[-+0-9.*/()\sMathsqrtPI]+$/.test(expr)) return null;
   try {
     const v = Function(`"use strict"; return (${expr});`)() as unknown;
@@ -69,13 +70,16 @@ function numbersAgree(expected: number, gotText: string, sf?: number, dp?: numbe
   return close(got, expected) || (sigFigs(gotText) >= 3 && roundSf(got, 3) === roundSf(expected, 3));
 }
 
+/** Units a solver may append to an exact answer ("4√5 cm", "36π − 72 cm²"). */
+const TRAILING_UNIT = /(mm|cm|km|m|kg|g|ml|l)(\^[23])?$|°$|degrees$/;
+
 const PLAIN_NUMBER = /^-?(\d+(\.\d+)?(\*10\^-?\d+)?|\d+\/\d+)$/;
 
 function itemsAgree(expected: string, got: string): boolean {
   const [ev, eText] = splitAssignment(canonical(expected));
   const [gv, gText] = splitAssignment(canonical(got));
   if (ev && gv && ev !== gv) return false;
-  if (eText === gText) return true;
+  if (eText === gText || (TRAILING_UNIT.test(gText) && !TRAILING_UNIT.test(eText) && gText.replace(TRAILING_UNIT, '') === eText)) return true;
   const e = numericValue(eText);
   return e !== null && PLAIN_NUMBER.test(eText) && numbersAgree(e, gText);
 }

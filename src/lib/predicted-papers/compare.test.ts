@@ -46,6 +46,12 @@ describe('answersAgree', () => {
     expect(answersAgree({ kind: 'exact', value: '\\frac{3}{8}' }, '3/8', 'cambridge-igcse')).toBe('agree');
   });
 
+  test('unicode roots and trailing units on exact answers', () => {
+    expect(answersAgree({ kind: 'exact', value: '4\\sqrt{5}' }, '4√5 cm', 'cambridge-igcse')).toBe('agree');
+    expect(answersAgree({ kind: 'exact', value: '36\\pi - 72' }, '36π − 72 cm²', 'cambridge-igcse')).toBe('agree');
+    expect(answersAgree({ kind: 'exact', value: '4\\sqrt{5}' }, '5√4', 'cambridge-igcse')).toBe('disagree');
+  });
+
   test('sets are order-free and accept "or" / "and" lists', () => {
     expect(answersAgree({ kind: 'set', values: ['3', '-5'] }, 'x = -5 or x = 3', 'cambridge-igcse')).toBe('agree');
     expect(answersAgree({ kind: 'set', values: ['x = 3', 'y = 3.5'] }, 'x = 3, y = 7/2', 'cambridge-igcse')).toBe('agree');
