@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Parent pay link: student side</title><style>
+@import url("https://fonts.googleapis.com/css2?family=Young+Serif&family=Geist:wght@400;500;600;700&display=swap");
+:root{--ink:#191917;--ink-soft:#34332f;--muted:#66645f;--paper:#f1f2ef;--surface:#fafaf7;--raised:#fdfdfa;--line:#d8d8d1;--line-strong:#bcbcb3;--cobalt:#2f5bea;--cobalt-soft:#e3eaff;--success:#2f7052;--success-soft:#e3f0e8;--burgundy:#7f293a;--warm:#eee9df;--serif:"Young Serif",serif;--body:"Geist",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--body)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 80px}
+.label{font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:28px;align-items:start}
+.frame{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 10px 28px rgb(46 40 34/.06)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:11px 18px;font:600 14px/1 var(--body);border:1px solid transparent;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--cobalt);color:#fff}.btn.ghost{background:transparent;border-color:var(--line-strong);color:var(--ink)}
+.btn.full{width:100%}
+.muted{color:var(--muted)}.small{font-size:13px}
+.input{width:100%;border:1px solid var(--line-strong);border-radius:10px;padding:11px 12px;font:15px var(--body);background:#fff}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:#fff}
+.seg span{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}.seg .on{background:var(--ink);color:#fff}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;background:var(--success-soft);color:var(--success)}
+.note{margin:28px 0 0;padding:14px 16px;border-left:3px solid var(--line-strong);color:var(--ink-soft);font-size:14px;background:var(--raised)}
+ul.plain{list-style:none;padding:0;margin:0}ul.plain li{padding:6px 0;border-bottom:1px solid var(--line)}ul.plain li:last-child{border:0}
+</style>
+<style>
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.price{font:600 30px/1 var(--body)}.price small{font-size:14px;color:var(--muted);font-weight:500}
+.ask{display:block;text-align:center;margin-top:12px;color:var(--ink-soft);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.sheet h2{font-size:24px;margin-bottom:6px}
+.planrow{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:16px 0}
+.or{display:flex;gap:10px;margin-top:10px}
+.banner{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--cobalt-soft);border-radius:12px;padding:12px 14px;font-size:14px}
+.check{width:40px;height:40px;border-radius:50%;background:var(--success-soft);color:var(--success);display:grid;place-items:center;font-size:20px;margin-bottom:12px}
+</style></head><body><div class="wrap">
+<h1 style="font-size:34px">Parent pay link: student side</h1>
+<p class="muted">Signed-in student, no paid plan. Three moments: the entry point, the sheet, and after sending.</p>
+
+<div class="frames">
+
+<div><p class="label">1 · Pricing card (existing), one quiet link added</p>
+<div class="card">
+  <div class="seg"><span class="on">Monthly</span><span>Annual</span></div>
+  <h3 style="font-size:22px;margin:14px 0 4px">All Access</h3>
+  <p class="muted small" style="margin:0 0 12px">Every bank, every board.</p>
+  <div class="price">$25 <small>/ month</small></div>
+  <a class="btn primary full" style="margin-top:16px">Get All Access</a>
+  <a class="ask">Ask a parent to pay</a>
+</div>
+<p class="muted small">Same link sits under One bank and Build your plan. Guests are sent to sign in first.</p>
+</div>
+
+<div><p class="label">2 · Sheet</p>
+<div class="frame sheet">
+  <h2>Ask a parent to pay</h2>
+  <p class="muted small" style="margin:0">They pay with their card. No account needed.</p>
+  <div class="planrow"><div><strong>All Access</strong><div class="muted small">$25 a month · cancel any time</div></div><a class="small" style="color:var(--cobalt)">Change</a></div>
+  <label class="small" style="font-weight:600">Parent's email</label>
+  <input class="input" style="margin-top:6px" placeholder="parent@example.com">
+  <input class="input" style="margin-top:8px" placeholder="Your first name (what they'll see)">
+  <a class="btn primary full" style="margin-top:12px">Email the link</a>
+  <div class="or"><a class="btn ghost full">Copy link</a></div>
+  <p class="muted small" style="margin:14px 0 0">The link works for 7 days. Meanwhile you get 3 days of full practice access.</p>
+</div></div>
+
+<div><p class="label">3 · Sent</p>
+<div class="frame">
+  <div class="check">✓</div>
+  <h2 style="font-size:24px">Link sent</h2>
+  <p class="muted" style="margin:6px 0 16px">We emailed pa•••@gmail.com. You'll have All Access as soon as they pay.</p>
+  <div class="banner"><span><strong>3 days of practice unlocked</strong><br><span class="muted small">Ends Mon 7 Dec, 18:40</span></span><a class="btn primary" style="padding:9px 14px">Practise</a></div>
+  <p class="muted small" style="margin:14px 0 0">Waiting for payment · <a style="color:var(--ink)">Copy link</a> · <a style="color:var(--ink)">Cancel link</a></p>
+</div>
+<p class="muted small">Account page shows the same "Waiting for payment" row until it's paid or expires.</p>
+</div>
+
+</div>
+
+<div class="note"><strong>3-day pass rules.</strong> Once per account, ever. Confirmed email, no past paid plan or pass. Practice only: questions and mark schemes on screen; PDF worksheets and Pepper credits stay at the free level. Ends early when the parent pays.</div>
+</div></body></html>

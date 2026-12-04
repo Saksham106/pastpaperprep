@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Parent pay link: parent side</title><style>
+@import url("https://fonts.googleapis.com/css2?family=Young+Serif&family=Geist:wght@400;500;600;700&display=swap");
+:root{--ink:#191917;--ink-soft:#34332f;--muted:#66645f;--paper:#f1f2ef;--surface:#fafaf7;--raised:#fdfdfa;--line:#d8d8d1;--line-strong:#bcbcb3;--cobalt:#2f5bea;--cobalt-soft:#e3eaff;--success:#2f7052;--success-soft:#e3f0e8;--burgundy:#7f293a;--warm:#eee9df;--serif:"Young Serif",serif;--body:"Geist",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--body)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 80px}
+.label{font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:28px;align-items:start}
+.frame{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 10px 28px rgb(46 40 34/.06)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:11px 18px;font:600 14px/1 var(--body);border:1px solid transparent;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--cobalt);color:#fff}.btn.ghost{background:transparent;border-color:var(--line-strong);color:var(--ink)}
+.btn.full{width:100%}
+.muted{color:var(--muted)}.small{font-size:13px}
+.input{width:100%;border:1px solid var(--line-strong);border-radius:10px;padding:11px 12px;font:15px var(--body);background:#fff}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:#fff}
+.seg span{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}.seg .on{background:var(--ink);color:#fff}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;background:var(--success-soft);color:var(--success)}
+.note{margin:28px 0 0;padding:14px 16px;border-left:3px solid var(--line-strong);color:var(--ink-soft);font-size:14px;background:var(--raised)}
+ul.plain{list-style:none;padding:0;margin:0}ul.plain li{padding:6px 0;border-bottom:1px solid var(--line)}ul.plain li:last-child{border:0}
+</style>
+<style>
+.page{background:var(--warm);border-radius:14px;padding:28px 20px;border:1px solid var(--line)}
+.box{max-width:420px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+.logo{font-family:var(--serif);font-size:18px;text-align:center;margin-bottom:18px}
+.box h2{font-size:26px;line-height:1.2}
+.sum{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:18px 0;padding:14px 0;display:flex;justify-content:space-between;align-items:baseline}
+.sum strong{font-size:22px}
+.mail{font:14px/1.55 var(--body);background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;max-width:480px}
+.mail .from{font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+</style></head><body><div class="wrap">
+<h1 style="font-size:34px">Parent pay link: parent side</h1>
+<p class="muted">What the parent receives and opens. pastpaperprep.com/pay/… — noindex, no sign-in.</p>
+
+<div class="frames">
+
+<div><p class="label">1 · The email (only when the student chose "Email the link")</p>
+<div class="mail">
+  <div class="from">From: PastPaperPrep &lt;hello@updates.pastpaperprep.com&gt;<br>Subject: Alex asked you to pay for PastPaperPrep</div>
+  <p style="margin-top:0">Hi,</p>
+  <p>Alex would like <strong>All Access</strong> on PastPaperPrep, a past-paper practice site for IGCSE, IB, A Level and CBSE. It's $25 a month and can be cancelled any time.</p>
+  <p><a class="btn primary">Review and pay</a></p>
+  <p class="muted small">The link works until 11 Dec. If you weren't expecting this, ignore it; nothing is charged.</p>
+</div></div>
+
+<div><p class="label">2 · /pay/… page</p>
+<div class="page"><div class="box">
+  <div class="logo">PastPaperPrep</div>
+  <h2>Alex asked you to pay for All Access</h2>
+  <p class="muted small" style="margin:8px 0 0">Every question bank: topic questions, mark schemes and worked answers.</p>
+  <div class="sum"><span>Monthly</span><strong>$25 / month</strong></div>
+  <a class="btn primary full">Continue to secure checkout</a>
+  <p class="muted small" style="margin:14px 0 0">Paid through Stripe. Renews monthly with this card until cancelled. Alex can cancel from their account, or reply to the receipt and we will.</p>
+</div></div></div>
+
+<div><p class="label">3 · After paying</p>
+<div class="page"><div class="box" style="text-align:center">
+  <div class="logo">PastPaperPrep</div>
+  <div style="width:44px;height:44px;border-radius:50%;background:var(--success-soft);color:var(--success);display:grid;place-items:center;margin:0 auto 12px;font-size:20px">✓</div>
+  <h2>Thank you</h2>
+  <p class="muted" style="margin:8px 0 0">Alex has All Access now. A receipt is on its way.</p>
+</div></div>
+<p class="muted small">Expired, cancelled or already-paid links show one line saying so, with no price.</p>
+</div>
+
+</div>
+
+<div class="note">The name shown is the one the student typed in the sheet (optional; "Your child" if blank), never their email. The parent's email is kept only to send this one message and is cleared when the link closes.</div>
+</div></body></html>
