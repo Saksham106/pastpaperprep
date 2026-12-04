@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { MagnifyingGlass } from "@phosphor-icons/react/dist/ssr";
 import { trackProductEvent } from "@/lib/product-analytics";
+import { searchQuery, useSettledSearch } from "@/lib/search-analytics";
 import { getCatalogBank } from "@/lib/catalog";
 import { courseToneForBank } from "@/components/CourseIcon";
 import {
@@ -76,11 +77,12 @@ export function SmartSearch() {
   const waitingForPapers = typed && paperLike && !papers && !papersFailed;
   const current = Math.min(active, Math.max(options.length - 1, 0));
   const optionId = (i: number) => `${id}-option-${i}`;
+  useSettledSearch("home", q, typed && index && !waitingForPapers ? options.length : null);
   const position = (href: string, kind: Option["kind"]) => options.findIndex(o => o.href === href && o.kind === kind);
 
   function go(option: Option | undefined, intent = results?.intent ?? "none") {
     retire();
-    trackProductEvent("home_search", { found: !!option, kind: option?.kind ?? "none", intent });
+    trackProductEvent("home_search", { found: !!option, kind: option?.kind ?? "none", intent, query: searchQuery(q) });
     if (option) router.push(option.href);
   }
   /** Enter or Search. A paper code waits for the paper list, so it never falls through to a topic link. */

@@ -27,7 +27,7 @@ describe('PaperFinder on a subject page', () => {
     expect(screen.getAllByRole('option')[0]).toHaveTextContent('Paper 42 · May/June 2024');
     await userEvent.keyboard('{Enter}');
     expect(router.push).toHaveBeenCalledWith('/past-papers/igcse-maths-0580/2024-may-june-42');
-    expect(analytics.trackProductEvent).toHaveBeenCalledWith('past_paper_search', { found: true });
+    expect(analytics.trackProductEvent).toHaveBeenCalledWith('past_paper_search', { found: true, query: '0580/42/m/j/24' });
   });
 
   it('moves through suggestions with the arrow keys', async () => {

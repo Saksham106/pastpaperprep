@@ -53,6 +53,7 @@ import { getMathsPickerGroups, getMathsPickerTopics, isCleanMathsBank, isMathsEa
 import { displayedQuestionSubtopics, formatMathsPickerLabel, formatPublicLabel, formatQuestionTopic } from "@/lib/presentation";
 import { assetHost } from "@/lib/asset-host";
 import { browserAccountId, trackProductEvent } from "@/lib/product-analytics";
+import { searchQuery, useSettledSearch } from "@/lib/search-analytics";
 import { ANONYMOUS_FREE_QUESTION_LIMIT, getFreeQuestionGate } from "@/lib/free-question-gate";
 import { FreeQuestionSignupGate } from "@/components/FreeQuestionSignupGate";
 import { Testimonial } from "@/components/Testimonial";
@@ -606,7 +607,7 @@ access: ExplorerAccess;
   const matchingFreeCount = useMemo(() => resultQuestions.filter((question) => isPreviewQuestion(question.bankSlug, question.id)).length, [resultQuestions]);
   // Dead ends: the student's own filter or search left nothing to practise. Only once the deferred
   // list has caught up and the full bank index and any server search have answered, outside saved/worksheet/shared lists, once per settled
-  // state (800 ms). Never the search text.
+  // state (800 ms). Carries the search text when a search is part of it.
   const [listInteracted, setListInteracted] = useState(false);
   const emptyReportedRef = useRef("");
   const normalizedListSearch = search.trim().toLocaleLowerCase();
@@ -620,10 +621,12 @@ access: ExplorerAccess;
     if (emptyReportedRef.current === key) return;
     const timer = setTimeout(() => {
       emptyReportedRef.current = key;
-      trackProductEvent("question_list_empty", { bank, filters: activeFilterCount, search: Boolean(normalizedListSearch), freeOnly: effectiveFreeOnly });
+      trackProductEvent("question_list_empty", { bank, filters: activeFilterCount, search: Boolean(normalizedListSearch), freeOnly: effectiveFreeOnly, ...(normalizedListSearch ? { query: searchQuery(normalizedListSearch) } : {}) });
     }, 800);
     return () => clearTimeout(timer);
   }, [deadEnd, bank, filters, normalizedListSearch, effectiveFreeOnly, activeFilterCount]);
+  // Every finished search the student typed, with how many questions it found, so empty searches show as a rate.
+  useSettledSearch("bank", listInteracted ? search : "", bank && listSettled && !savedOnly && !savedWorksheetView && !sharedSetView ? filtered.length : null, { bank: bank ?? "unknown", filters: activeFilterCount });
   const accessResolved = locationHydrated && !bootstrapPending;
   // Coming back to a long list lands on the question the student left, not on a shorter page's footer.
   const questionListRef = useRef<HTMLDivElement>(null);
