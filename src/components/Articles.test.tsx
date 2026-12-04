@@ -22,8 +22,8 @@ describe("article library", () => {
   it("keeps scheduled drafts out of public article collections", () => {
     expect(isPublicArticle({ draft: false })).toBe(true);
     expect(isPublicArticle({ draft: true })).toBe(false);
-    expect(ALL_ARTICLES).toHaveLength(106);
-    expect(ARTICLES).toHaveLength(85);
+    expect(ALL_ARTICLES).toHaveLength(114);
+    expect(ARTICLES).toHaveLength(93);
     expect(getArticle("how-to-mark-maths-past-paper-mistake-log")?.draft).toBe(false);
     expect(getArticle("topic-questions-vs-full-past-papers")?.draft).toBe(false);
     expect(getArticle("best-free-ib-maths-aa-hl-resources")?.draft).toBe(false);
@@ -90,8 +90,8 @@ describe("article library", () => {
       ["best-physics-and-maths-tutor-alternatives", "2026-11-08", "2026-11-08", false],
     ] as const;
 
-    expect(ALL_ARTICLES).toHaveLength(106);
-    expect(ARTICLES).toHaveLength(85);
+    expect(ALL_ARTICLES).toHaveLength(114);
+    expect(ARTICLES).toHaveLength(93);
     // The CBSE guides are drafts here because the CBSE release gate is off in tests (see cbse-guides.test.ts).
     expect(ALL_ARTICLES.filter(({ draft, slug }) => draft && !CBSE_SLUGS.has(slug))).toHaveLength(3);
 
@@ -218,7 +218,7 @@ describe("article library", () => {
   });
 
   it("ships an intentional public cluster with unique search-friendly URLs", () => {
-    expect(ARTICLES).toHaveLength(85);
+    expect(ARTICLES).toHaveLength(93);
     expect(new Set(ALL_ARTICLES.map(({ slug }) => slug)).size).toBe(ALL_ARTICLES.length);
     expect(ARTICLES.map(({ slug }) => slug)).toEqual([
       "ib-may-2027-exam-schedule",
@@ -226,6 +226,14 @@ describe("article library", () => {
       "igcse-mock-exams-past-papers",
       "revisiondojo-price-is-it-worth-it",
       "save-my-exams-price-is-it-worth-it",
+      "pastpaperprep-vs-revisiondojo",
+      "pastpaperprep-vs-clastify",
+      "revisiondojo-vs-clastify",
+      "medly-vs-save-my-exams",
+      "ib-extended-essay-guide-2027",
+      "ib-math-ia-topics-and-criteria",
+      "tok-essay-and-exhibition-2027",
+      "ib-science-ia-biology-chemistry-physics",
       "cambridge-november-2026-results-date",
       "ib-november-2026-results-date",
       "igcse-grade-thresholds-how-many-marks-for-an-a-star",
