@@ -11,7 +11,7 @@ import { validatePaper } from '../../src/lib/predicted-papers/validate';
 
 const [runDir, outFile, writer = 'opus', solver = 'fable', audit = 'sonnet'] = process.argv.slice(2);
 if (!runDir || !outFile) throw new Error('Usage: assemble.mts <runDir> <outFile> [writer solver audit]');
-const read = <T>(file: string) => JSON.parse(readFileSync(path.join(runDir, file), 'utf8')) as T;
+const read = <T,>(file: string) => JSON.parse(readFileSync(path.join(runDir, file), 'utf8')) as T;
 const { seed, meta, slots } = read<{ seed: string; meta: PaperMeta; slots: { position: number }[] }>('blueprint.json');
 const gate = read<GateReport>('gate.json');
 if (!gate.pass) throw new Error('Gate has not passed; run gate.mts first');
