@@ -32,6 +32,7 @@ describe("search crawler routes", () => {
     expect(urls).toContain("https://pastpaperprep.com/about");
     expect(urls).toContain("https://pastpaperprep.com/cambridge-igcse");
     expect(urls).toContain("https://pastpaperprep.com/ib");
+    expect(urls).toContain("https://pastpaperprep.com/grade-calculator");
     for (const bank of BANKS) {
       expect(urls).toContain(`https://pastpaperprep.com/banks/${bank.slug}`);
       expect(urls).toContain(`https://pastpaperprep.com/syllabus/${bank.slug}`);

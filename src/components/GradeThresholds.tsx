@@ -39,6 +39,7 @@ export function GradeThresholdsPage({ data, name, papersHref, paperYears, notesH
         </header>
 
         <p className="article-answer">Find your option (the combination of papers you sat), then read across to the grade. Each series has its own thresholds, so use the table for the series whose papers you practise.</p>
+        <p className="article-answer-cta"><Link href={`/grade-calculator#igcse/${data.subjectSlug}`}>Enter your marks in the grade calculator</Link> to get your grade, with the paper weighting worked out for you.</p>
 
         <nav className="threshold-series-nav" aria-label="Exam series">
           {data.tables.map((table) => <a key={table.code} href={`#${seriesId(table.code)}`}>{table.series}</a>)}

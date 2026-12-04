@@ -136,7 +136,7 @@ function withEventContext<T extends { event?: string; properties?: Record<string
  * Heatmap and dead-click data only leaves the page on public study pages. Sign-in, account,
  * dashboard, worksheets, invite/referral and anything else never send click positions.
  */
-const BEHAVIOUR_CAPTURE_PATH = /^\/(?:$|banks(?:\/|$)|past-papers(?:\/|$)|revision-notes(?:\/|$)|articles(?:\/|$)|pricing\/?$|cambridge-igcse(?:\/|$)|cambridge-a-level(?:\/|$)|ib(?:\/|$)|syllabus(?:\/|$)|grade-thresholds(?:\/|$)|teachers(?:\/|$)|updates(?:\/|$)|faq\/?$)/;
+const BEHAVIOUR_CAPTURE_PATH = /^\/(?:$|banks(?:\/|$)|past-papers(?:\/|$)|revision-notes(?:\/|$)|articles(?:\/|$)|pricing\/?$|cambridge-igcse(?:\/|$)|cambridge-a-level(?:\/|$)|ib(?:\/|$)|syllabus(?:\/|$)|grade-thresholds(?:\/|$)|grade-calculator\/?$|teachers(?:\/|$)|updates(?:\/|$)|faq\/?$)/;
 export function isBehaviourCapturePath(pathname: string): boolean {
   return BEHAVIOUR_CAPTURE_PATH.test(pathname);
 }

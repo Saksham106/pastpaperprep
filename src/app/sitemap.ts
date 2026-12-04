@@ -23,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/faq` },
     { url: `${SITE_URL}/about` },
     { url: `${SITE_URL}/teachers` },
+    { url: `${SITE_URL}/grade-calculator` },
     { url: `${SITE_URL}/updates` },
     { url: `${SITE_URL}/cambridge-igcse` },
     { url: `${SITE_URL}/ib` },
