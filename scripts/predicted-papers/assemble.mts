@@ -20,7 +20,7 @@ const questions = slots.map(({ position }) => {
   const { diagramSpec: _spec, ...q } = read<PredictedQuestion & { diagramSpec?: unknown }>(`slots/q${String(position).padStart(2, '0')}.json`);
   return q as PredictedQuestion;
 });
-const gates: Record<number, QuestionGate> = Object.fromEntries(gate.questions.map(g => [g.number, { solveRounds: g.solveRounds, agreed: g.agreed, audit: g.auditRounds > 1 ? 'fixed' : 'pass', originality: g.originality.score }]));
+const gates: Record<number, QuestionGate> = Object.fromEntries(gate.questions.map(g => [g.number, { solveRounds: g.solveRounds, agreed: g.agreed, audit: g.auditRounds > 1 ? 'fixed' : 'pass', originality: g.originality.score, ...(g.manual.length ? { manual: g.manual } : {}) }]));
 const paper: PredictedPaper = { meta, questions, receipt: { blueprintSeed: seed, models: { writer, solver, audit }, gates } };
 const errors = validatePaper(paper);
 if (errors.length) throw new Error(`Paper is invalid:\n${errors.join('\n')}`);

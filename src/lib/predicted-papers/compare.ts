@@ -108,7 +108,7 @@ export function answersAgree(expected: AnswerSpec, got: string, _board: Board): 
     case 'number':
       return numbersAgree(expected.value, g, expected.sf, expected.dp) ? 'agree' : 'disagree';
     case 'exact':
-      return itemsAgree(expected.value, got) ? 'agree' : 'disagree';
+      return [expected.value, ...(expected.accept ?? [])].some(v => itemsAgree(v, got)) ? 'agree' : 'disagree';
     case 'expression':
       return splitAssignment(canonical(expected.value))[1] === splitAssignment(g)[1] ? 'agree' : 'needs-sympy';
     case 'set': {

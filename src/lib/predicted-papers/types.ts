@@ -6,7 +6,8 @@ export type Board = 'cambridge-igcse' | 'cambridge-a-level' | 'ib';
 
 export type AnswerSpec =
   | { kind: 'number'; value: number; sf?: number; dp?: number; unit?: string; exact?: string }
-  | { kind: 'exact'; value: string }
+  /** accept: other forms the scheme also gives full marks for (e.g. a rearranged formula with or without ±). */
+  | { kind: 'exact'; value: string; accept?: string[] }
   | { kind: 'expression'; value: string }
   | { kind: 'set'; values: string[] }
   | { kind: 'show' }
@@ -45,7 +46,8 @@ export type PaperMeta = {
   title: string;
 };
 
-export type QuestionGate = { solveRounds: number; agreed: boolean; audit: 'pass' | 'fixed'; originality: number };
+/** manual: parts whose worded answer was checked by reading (solve/qNN.manual.json), not by the comparer. */
+export type QuestionGate = { solveRounds: number; agreed: boolean; audit: 'pass' | 'fixed'; originality: number; manual?: string[] };
 
 export type Receipt = {
   blueprintSeed: string;

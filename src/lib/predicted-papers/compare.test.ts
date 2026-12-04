@@ -69,6 +69,13 @@ describe('answersAgree', () => {
     expect(answersAgree({ kind: 'exact', value: 't = \\pm\\sqrt{5w + 20k}' }, 't = \\sqrt{5w + 20k}', 'cambridge-igcse')).toBe('disagree');
   });
 
+  test('an exact answer can list other accepted forms', () => {
+    const spec = { kind: 'exact' as const, value: 't = \\pm\\sqrt{5w + 20k}', accept: ['t = \\sqrt{5w + 20k}'] };
+    expect(answersAgree(spec, 't = √(5w + 20k)', 'cambridge-igcse')).toBe('agree');
+    expect(answersAgree(spec, 't = ±√(5w + 20k)', 'cambridge-igcse')).toBe('agree');
+    expect(answersAgree(spec, 't = √(5w + 4k)', 'cambridge-igcse')).toBe('disagree');
+  });
+
   test('expressions need SymPy; show-that and drawings are not checkable', () => {
     expect(answersAgree({ kind: 'expression', value: '27*x**12*y**6' }, '27x^12y^6', 'cambridge-igcse')).toBe('needs-sympy');
     expect(answersAgree({ kind: 'show' }, 'shown', 'cambridge-igcse')).toBe('not-checkable');

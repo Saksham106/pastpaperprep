@@ -25,6 +25,18 @@ const unit = ([x, y]: Pt): Pt => { const l = Math.hypot(x, y) || 1; return [x / 
 const sub = (a: Pt, b: Pt): Pt => [a[0] - b[0], a[1] - b[1]];
 const add = (a: Pt, b: Pt, k = 1): Pt => [a[0] + b[0] * k, a[1] + b[1] * k];
 
+/** An arc of radius r at p from direction u to direction v, sweeping through the side `through` points to.
+ * Drawn when a segment splits an angle, so the label clearly means the whole angle, as on Cambridge diagrams. */
+function arc(p: Pt, u: Pt, v: Pt, through: Pt, r: number): string {
+  const TAU = 2 * Math.PI;
+  const norm = (t: number) => ((t % TAU) + TAU) % TAU;
+  const a = Math.atan2(u[1], u[0]); const b = Math.atan2(v[1], v[0]); const m = Math.atan2(through[1], through[0]);
+  const ccw = norm(b - a); const viaCcw = norm(m - a) <= ccw;
+  const span = viaCcw ? ccw : -(TAU - ccw);
+  const points = Array.from({ length: 17 }, (_, k) => { const t = a + (span * k) / 16; return `${f(p[0] + r * Math.cos(t))},${f(p[1] + r * Math.sin(t))}`; });
+  return `<polyline class="arc" points="${points.join(' ')}" fill="none" stroke="#000" stroke-width="1"/>`;
+}
+
 function polygon(spec: Extract<DiagramSpec, { type: 'polygon' }>): string {
   const extent: Pt[] = [...spec.points];
   if (spec.circle) { const [cx, cy] = spec.circle.centre; const r = spec.circle.radius; extent.push([cx - r, cy - r], [cx + r, cy + r]); }
@@ -47,7 +59,11 @@ function polygon(spec: Extract<DiagramSpec, { type: 'polygon' }>): string {
     const label = spec.vertexLabels?.[i];
     if (label) { const [x, y] = add(p, into, -16); body.push(text(x, y, label, ' font-weight="bold"')); }
     const angle = spec.angleLabels?.[i];
-    if (angle) { const [x, y] = add(p, into, 30); body.push(text(x, y, angle)); }
+    if (angle) {
+      const split = (spec.segments ?? []).some(([a, b]) => a === i || b === i);
+      if (split) body.push(arc(p, sub(prev, p), sub(next, p), into, 22));
+      const [x, y] = add(p, into, split ? 36 : 30); body.push(text(x, y, angle));
+    }
     if (spec.rightAngles?.includes(i)) {
       const a = add(p, unit(sub(prev, p)), 10); const b = add(p, unit(sub(next, p)), 10); const c = add(a, unit(sub(next, p)), 10);
       body.push(`<polyline points="${f(a[0])},${f(a[1])} ${f(c[0])},${f(c[1])} ${f(b[0])},${f(b[1])}" fill="none" stroke="#000" stroke-width="1"/>`);

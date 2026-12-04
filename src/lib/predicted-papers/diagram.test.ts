@@ -17,6 +17,14 @@ describe('renderDiagram', () => {
     for (const text of ['>A<', '>B<', '>C<', '>D<', '>O<', '>6 cm<', '>62°<', 'NOT TO SCALE', '<circle']) expect(svg).toContain(text);
   });
 
+  test('an angle split by a segment gets an arc across the whole angle; others do not', () => {
+    const split = renderDiagram({ type: 'polygon', points: [[0, 0], [10, 0], [5, 4], [1, 4]], angleLabels: [null, null, 'x°', null], segments: [[2, 0]] });
+    expect(split).toContain('class="arc"');
+    const arc = /class="arc" points="([^"]+)"/.exec(split)![1].split(' ').map(p => p.split(',').map(Number));
+    expect(arc.length).toBeGreaterThan(8);
+    expect(renderDiagram({ type: 'polygon', points: [[0, 0], [10, 0], [5, 4]], angleLabels: [null, null, 'x°'] })).not.toContain('class="arc"');
+  });
+
   test('NOT TO SCALE only when asked', () => {
     expect(renderDiagram({ type: 'polygon', points: [[0, 0], [3, 0], [0, 4]] })).not.toContain('NOT TO SCALE');
   });

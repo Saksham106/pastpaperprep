@@ -15,6 +15,7 @@ TRANSFORMS = standard_transformations + (implicit_multiplication_application, co
 
 def clean(text: str) -> str:
     s = text.strip().replace('$', '').replace('−', '-').replace('×', '*').replace('\\times', '*').replace('\\cdot', '*')
+    s = re.sub(r'\\(?:mathbf|boldsymbol|bm|vec|overrightarrow|underline)\{([^{}]*)\}', r'\1', s)
     for _ in range(3):
         s = re.sub(r'\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}', r'((\1)/(\2))', s)
         s = re.sub(r'\\sqrt\{([^{}]*)\}', r'sqrt(\1)', s)
