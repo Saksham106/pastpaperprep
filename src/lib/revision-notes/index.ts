@@ -39,7 +39,8 @@ export const getNoteTopic = (subjectSlug: string, topicSlug: string): NoteTopic 
 export const notesSubjectForBank = (bankSlug: string): NotesSubject | undefined =>
   NOTES_SUBJECTS.find((subject) => subject.bankSlug === bankSlug);
 
+/** Notes paths for the sitemap: only pages that ask to be indexed (lessons and topic cheat sheets are held, see course.ts). */
 export const notesPaths = (): string[] => NOTES_SUBJECTS.flatMap((subject) => [
   `/revision-notes/${subject.subjectSlug}`,
   ...subject.topics.map((topic) => `/revision-notes/${subject.subjectSlug}/${topic.slug}`),
-]).concat(coursePaths());
+]).concat(coursePaths({ indexableOnly: true }));

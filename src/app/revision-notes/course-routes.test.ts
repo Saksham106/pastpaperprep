@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { isValidElement, type ReactElement, type ReactNode } from "react";
 import { setCoursePublishedForTests } from "@/lib/course-notes/test-visibility";
-import { COURSES, lessonPath } from "@/lib/course-notes/course";
+import { COURSES, coursePaths, isCourseVisible, lessonPath, NOTES_LESSONS_INDEXED } from "@/lib/course-notes/course";
+import { cheatSheetMeta, lessonMeta } from "@/lib/course-notes/seo";
 import { notesPaths } from "@/lib/revision-notes";
 import * as chemistryHome from "./[subject]/page";
 import * as chemistryTopic from "./[subject]/[topic]/page";
@@ -116,7 +117,26 @@ describe("course routes (own static tree under ib-math-aa)", () => {
     expect(notesPaths().some((p) => /cheat-sheet|glossary|command-terms/.test(p) && p.includes("ib-math-aa"))).toBe(false);
     process.env.NOTES_PREVIEW = "1";
     expect(notesPaths()).toContain(`/revision-notes/${course.slug}`);
-    for (const tail of ["cheat-sheet", "glossary", "command-terms", `${topic.slug}/cheat-sheet`]) expect(notesPaths()).toContain(`/revision-notes/${course.slug}/${tail}`);
+    for (const tail of ["cheat-sheet", "glossary", "command-terms"]) expect(notesPaths()).toContain(`/revision-notes/${course.slug}/${tail}`);
+    // Topic cheat sheets and lessons are public but noindex, so the sitemap leaves them out.
+    expect(coursePaths()).toContain(`/revision-notes/${course.slug}/${topic.slug}/cheat-sheet`);
+    expect(notesPaths()).not.toContain(`/revision-notes/${course.slug}/${topic.slug}/cheat-sheet`);
+  });
+
+  it("keeps lessons and topic cheat sheets noindex,follow and out of the sitemap while NOTES_LESSONS_INDEXED is off", async () => {
+    expect(NOTES_LESSONS_INDEXED).toBe(false);
+    const visible = COURSES.filter(isCourseVisible);
+    expect(visible.length).toBeGreaterThan(0);
+    const sitemap = new Set(notesPaths());
+    for (const entry of visible) {
+      for (const lesson of entry.lessons) expect(sitemap.has(lessonPath(entry, lesson))).toBe(false);
+      expect(sitemap.has(`/revision-notes/${entry.slug}`)).toBe(true);
+      expect(sitemap.has(`/revision-notes/${entry.slug}/cheat-sheet`)).toBe(true);
+    }
+    const first = visible[0];
+    expect(lessonMeta(first, first.lessons[0]).robots).toEqual({ index: false, follow: true });
+    expect(cheatSheetMeta(first, first.topics[0]).robots).toEqual({ index: false, follow: true });
+    expect(cheatSheetMeta(first).robots).toBeUndefined();
   });
 
   it("still renders 0620 pages", async () => {

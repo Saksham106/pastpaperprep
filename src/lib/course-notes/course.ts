@@ -64,13 +64,18 @@ export const shownIn = (course: Pick<Course, "levels">, view: ViewLevel, level: 
 export const bankFor = (course: Pick<Course, "banks" | "levels">, view: ViewLevel): string => course.banks[course.levels.labels[view]];
 
 /** Static params and sitemap source: nothing until a course is published (or previewed). */
-export function coursePaths(): string[] {
+/** Lessons and topic cheat sheets are noindex,follow during Google's demotion (2026-12-04); see lessonMeta in seo.ts. */
+export const NOTES_LESSONS_INDEXED = false;
+
+/** Every public notes path; `indexableOnly` leaves out lessons and topic cheat sheets while they are noindex (see seo.ts). */
+export function coursePaths({ indexableOnly = false }: { indexableOnly?: boolean } = {}): string[] {
+  const all = !indexableOnly || NOTES_LESSONS_INDEXED;
   return COURSES.filter(isCourseVisible).flatMap((course) => [
     coursePath(course),
     ...course.topics.map((topic) => topicPath(course, topic.n)),
-    ...course.lessons.map((lesson) => lessonPath(course, lesson)),
+    ...(all ? course.lessons.map((lesson) => lessonPath(course, lesson)) : []),
     `${coursePath(course)}/cheat-sheet`,
-    ...course.topics.map((topic) => `${topicPath(course, topic.n)}/cheat-sheet`),
+    ...(all ? course.topics.map((topic) => `${topicPath(course, topic.n)}/cheat-sheet`) : []),
     ...(course.glossary.length ? [`${coursePath(course)}/glossary`] : []),
     ...(course.commandTerms.length ? [`${coursePath(course)}/command-terms`] : []),
   ]);
