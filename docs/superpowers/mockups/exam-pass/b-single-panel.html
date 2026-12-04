@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam pass · Option B · one panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#191917; --muted:#5d5b56; --paper:#f1f2ef; --surface:#fafaf7; --line:#d9dbd4; --cobalt:#2f5bea; --green:#20885b; --burgundy:#7f293a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Inter, system-ui, sans-serif; }
+  .label { max-width:1080px; margin:18px auto 0; padding:0 20px; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
+  main { max-width:1080px; margin:0 auto; padding:28px 20px 60px; text-align:center; }
+  h1 { font-family:"Young Serif", serif; font-weight:400; font-size:40px; margin:10px 0 6px; }
+  .sub { color:var(--muted); margin:0 0 22px; }
+  .toggle { display:inline-flex; gap:4px; padding:5px; border-radius:999px; background:#fff; border:1px solid var(--line); }
+  .toggle button { border:0; background:none; font:600 14px Inter, system-ui, sans-serif; padding:9px 16px; border-radius:999px; }
+  .toggle button small { font-weight:500; color:var(--green); margin-left:4px; }
+  .toggle button[aria-pressed=true] { background:var(--cobalt); color:#fff; }
+  .panel { max-width:520px; margin:30px auto 0; background:linear-gradient(160deg,#f3e5df 0%, var(--surface) 50%); border:1px solid #e2cfc7; border-radius:20px; padding:30px; }
+  .panel h2 { font-family:"Young Serif", serif; font-weight:400; font-size:30px; margin:0 0 6px; }
+  .panel .when { color:var(--muted); margin:0 0 18px; }
+  .seg { display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff; }
+  .seg button { border:0; background:none; padding:12px 6px; font:500 14px Inter, system-ui, sans-serif; border-right:1px solid var(--line); }
+  .seg button:last-child { border-right:0; }
+  .seg button[aria-pressed=true] { background:var(--ink); color:#fff; }
+  .price { margin:20px 0 4px; display:flex; justify-content:center; align-items:baseline; gap:8px; }
+  .price strong { font-size:56px; font-weight:700; letter-spacing:-.02em; }
+  .price span { color:var(--muted); }
+  .picker { margin:16px 0 0; border:1px solid var(--line); background:#fff; border-radius:10px; padding:11px 12px; font-size:14px; display:flex; justify-content:space-between; text-align:left; }
+  .cta { width:100%; margin-top:10px; border:0; border-radius:10px; padding:14px; font:600 15px Inter, system-ui, sans-serif; color:#fff; background:var(--burgundy); }
+  .assure { margin:14px 0 0; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<p class="label">Option B: one panel with a plan-size switch (closer to today's Lifetime panel)</p>
+<main>
+  <h1>Invest in your future.</h1>
+  <p class="sub">Start free. A plan unlocks the latest papers and every mark scheme.</p>
+  <div class="toggle" role="group">
+    <button aria-pressed="false">Monthly</button>
+    <button aria-pressed="false">Annual <small>Save up to 33%</small></button>
+    <button aria-pressed="true">Exam pass</button>
+  </div>
+  <section class="panel">
+    <h2>Exam pass</h2>
+    <p class="when">May/June 2027 exams · access until 30 June 2027</p>
+    <div class="seg" role="group" aria-label="Plan size">
+      <button aria-pressed="false">1 bank</button>
+      <button aria-pressed="true">Up to 5</button>
+      <button aria-pressed="false">All Access</button>
+    </div>
+    <div class="price"><strong>$59</strong><span>once</span></div>
+    <div class="picker"><span>Choose your banks</span><span>3 selected ⌄</span></div>
+    <button class="cta">Get pass for 3 banks</button>
+    <p class="assure">No renewals · Card, UPI and more · Secure checkout</p>
+  </section>
+</main>
+</body>
+</html>
