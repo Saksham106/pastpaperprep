@@ -91,8 +91,7 @@ describe("AuthEntry", () => {
     unmount();
 
     render(<AuthEntry next="/pricing?continue=1" initialMode="sign-up" checkout={{ label: "2 banks", price: "$7/mo", billedYearly: true }} />);
-    expect(screen.getByRole("heading", { name: "Create your account" })).toBeInTheDocument();
-    expect(screen.getByText("One step to checkout")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Sign up to check out" })).toBeInTheDocument();
     expect(screen.getByText("2 banks")).toBeInTheDocument();
     expect(document.querySelector(".auth-quote figcaption")).toHaveTextContent("Lucas M.");
   });

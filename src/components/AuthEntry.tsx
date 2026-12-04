@@ -11,8 +11,8 @@ import { HOME_TESTIMONIALS, PRICING_TESTIMONIALS, SIGNUP_GATE_TESTIMONIAL } from
 
 type AuthMode = "sign-in" | "sign-up";
 
-/** Set when sign-in interrupted a checkout: the plan they picked and today's price. */
-export type AuthCheckoutContext = { label: string; price: string; banks?: string; billedYearly?: true };
+/** Set when sign-in interrupted a checkout: the plan they picked and today's price (annual plans also carry the yearly total). */
+export type AuthCheckoutContext = { label: string; price: string; banks?: string; billedYearly?: true; yearlyPrice?: string };
 
 const SIGNUP_QUOTES = [SIGNUP_GATE_TESTIMONIAL, ...HOME_TESTIMONIALS];
 
@@ -35,24 +35,22 @@ export function AuthEntry({ next, hasLinkError = false, oauthError = null, initi
   }, [mode]);
 
   const heading = checkout
-    ? signingIn ? "Sign in to continue" : "Create your account"
+    ? signingIn ? "Sign in to check out" : "Sign up to check out"
     : signingIn ? "Welcome back" : "Create your free account";
-  const subline = checkout
-    ? "Checkout opens right after."
-    : signingIn ? "Pick up where you left off." : "Save questions and track your progress.";
+  const subline = signingIn ? "Pick up where you left off." : "Save questions and track your progress.";
 
   // Keyed by mode so the content rises in again when the student switches between sign-in and sign-up.
   return (
     <div className="auth-calm-body" key={mode}>
-      {checkout && <p className="auth-step">One step to checkout</p>}
       <h1 ref={headingRef} tabIndex={-1}>{heading}</h1>
-      {checkout && (
+      {checkout ? (
         <div className="auth-checkout-plan">
           <p><strong>{checkout.label}</strong>{checkout.banks ? <span>{checkout.banks}</span> : null}</p>
-          <p className="auth-checkout-price">{checkout.price}{checkout.billedYearly ? <span>billed yearly</span> : null}</p>
+          {checkout.yearlyPrice
+            ? <p className="auth-checkout-price">{checkout.yearlyPrice}<span>{checkout.price}</span></p>
+            : <p className="auth-checkout-price">{checkout.price}{checkout.billedYearly ? <span>billed yearly</span> : null}</p>}
         </div>
-      )}
-      <p className="auth-subline">{subline}</p>
+      ) : <p className="auth-subline">{subline}</p>}
 
       {signingIn && hasLinkError && (
         <p className="form-message error auth-link-error" role="alert">

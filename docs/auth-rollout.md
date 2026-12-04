@@ -25,7 +25,7 @@ Do not count a Google chooser or enabled-provider toggle as a completed login. A
 
 ## Microsoft sign-in
 
-"Continue with Microsoft" uses Supabase's `azure` provider with the `email` scope, the same PKCE callback as Google (`provider=microsoft` on `/auth/callback`), and `/login?error=microsoft` on failure. The button calls Supabase directly, so **enable the provider before the code reaches production**; until then a click returns to `/login` with "Microsoft sign-in didn't finish."
+"Continue with Microsoft" uses Supabase's `azure` provider with the `email` scope, the same PKCE callback as Google (`provider=microsoft` on `/auth/callback`), and `/login?error=microsoft` on failure. The button sends students straight to Supabase's `/authorize`, so **enable the provider before the code reaches production**. If Azure is off, Supabase rejects the request at `/authorize` before our callback runs. The student is left on a bare Supabase error page, and `/login?error=microsoft` never shows. If Azure is ever disabled, hide or revert the Microsoft button in the same release. Errors after Microsoft's consent screen (cancelled consent, an expired secret) do return through the callback to `/login?error=microsoft`.
 
 Setup (Microsoft Entra admin center → App registrations):
 
