@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { formatSaleCents } from "@/lib/annual-sale";
 import { firstYearAnnualCents, perMonthCents } from "@/lib/annual-vs-monthly";
-import { examPassMonthlyCents } from "@/lib/exam-pass";
+import { examPassPerMonthCents, examPassTotalCents, formatPassCents } from "@/lib/exam-pass";
 import { formatPrice, priceForBankCount, type BillingInterval } from "@/lib/pricing-model";
 import { trackProductEvent } from "@/lib/product-analytics";
 import { PriceFigure } from "@/components/PriceFigure";
@@ -52,10 +52,10 @@ export function MobilePlanBar({ plan, interval, saleLive, passMonths }: { plan: 
   const label = plan.mode === "single" ? plan.bankName ?? "One bank" : allAccess ? "All Access" : `${plan.bankCount} banks`;
   const annualSale = interval === "annual" && saleLive;
   const months = passMonths ?? 1;
-  const passCents = interval === "pass" ? examPassMonthlyCents(allAccess ? "all" : plan.bankCount) : null;
-  const price = interval === "pass" ? formatPrice(passCents ?? 0) : formatSaleCents(perMonthCents(interval, plan.bankCount, annualSale));
+  const passBanks = allAccess ? "all" : plan.bankCount;
+  const price = interval === "pass" ? formatPassCents(examPassPerMonthCents(passBanks, months)) : formatSaleCents(perMonthCents(interval, plan.bankCount, annualSale));
   const terms = interval === "pass"
-    ? `${formatPrice((passCents ?? 0) * months)} once for ${months} ${months === 1 ? "month" : "months"}`
+    ? `${formatPrice(examPassTotalCents(passBanks, months))} once for ${months} ${months === 1 ? "month" : "months"}`
     : mobilePlanBarTerms(interval, plan.bankCount, annualSale);
 
   function continueToCheckout() {

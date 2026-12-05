@@ -683,13 +683,13 @@ describe("POST /api/stripe/webhook", () => {
   });
 
   it("hands a paid exam pass Checkout to pass fulfilment, not Lifetime", async () => {
-    // Created 4 December 2026: 7 months of All Access at $18 = $126.
+    // Created 4 December 2026: 7 months of All Access at $22 = $154.
     const passMeta = { user_id: userId, purchase_type: "exam_pass", product_id: "exam_pass_all", pass_session: "may-jun-2027", pass_months: "7", billing_intent_id: "intent_pass_1" };
-    listLineItems.mockResolvedValueOnce({ data: [{ quantity: 1, amount_subtotal: 12600, currency: "usd", price: { unit_amount: 12600, currency: "usd", recurring: null, product: { id: "prod_pass", metadata: { purchase_type: "exam_pass", product_id: "exam_pass_all", pass_session: "may-jun-2027", pass_months: "7" } } } }], has_more: false });
-    retrievePaymentIntent.mockResolvedValueOnce({ id: "pi_pass", status: "succeeded", customer: "cus_1", amount_received: 12600, currency: "usd", metadata: passMeta });
-    constructEvent.mockReturnValue({ id: "evt_pass_paid", created: 1_800_000_000, type: "checkout.session.async_payment_succeeded", data: { object: { id: "cs_pass", mode: "payment", client_reference_id: userId, customer: "cus_1", payment_intent: "pi_pass", amount_total: 12600, currency: "usd", payment_status: "paid", created: Date.parse("2026-12-04T12:00:00Z") / 1000, metadata: passMeta } } });
+    listLineItems.mockResolvedValueOnce({ data: [{ quantity: 1, amount_subtotal: 15400, currency: "usd", price: { unit_amount: 15400, currency: "usd", recurring: null, product: { id: "prod_pass", metadata: { purchase_type: "exam_pass", product_id: "exam_pass_all", pass_session: "may-jun-2027", pass_months: "7" } } } }], has_more: false });
+    retrievePaymentIntent.mockResolvedValueOnce({ id: "pi_pass", status: "succeeded", customer: "cus_1", amount_received: 15400, currency: "usd", metadata: passMeta });
+    constructEvent.mockReturnValue({ id: "evt_pass_paid", created: 1_800_000_000, type: "checkout.session.async_payment_succeeded", data: { object: { id: "cs_pass", mode: "payment", client_reference_id: userId, customer: "cus_1", payment_intent: "pi_pass", amount_total: 15400, currency: "usd", payment_status: "paid", created: Date.parse("2026-12-04T12:00:00Z") / 1000, metadata: passMeta } } });
     expect((await POST(request())).status).toBe(200);
-    expect(rpc).toHaveBeenCalledWith("fulfill_exam_pass", expect.objectContaining({ p_user_id: userId, p_session_id: "cs_pass", p_payment_intent_id: "pi_pass", p_product_id: "exam_pass_all", p_months: 7, p_amount_cents: 12600, p_access_until: "2027-06-30T23:59:59.000Z" }));
+    expect(rpc).toHaveBeenCalledWith("fulfill_exam_pass", expect.objectContaining({ p_user_id: userId, p_session_id: "cs_pass", p_payment_intent_id: "pi_pass", p_product_id: "exam_pass_all", p_months: 7, p_amount_cents: 15400, p_access_until: "2027-06-30T23:59:59.000Z" }));
     expect(rpc).not.toHaveBeenCalledWith("fulfill_lifetime_purchase", expect.anything());
   });
 

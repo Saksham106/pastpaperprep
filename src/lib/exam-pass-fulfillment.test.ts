@@ -8,20 +8,20 @@ import { fulfillExamPass, revokeExamPassPayment } from "@/lib/exam-pass-fulfillm
 
 const USER = "11111111-1111-4111-8111-111111111111";
 const BANKS = "[\"ib-hl\",\"ib-sl\",\"igcse\"]";
-// Stripe created the session on 4 December 2026: 7 months to 30 June 2027 at $10 a month for three banks.
+// Stripe created the session on 4 December 2026: 7 months to 30 June 2027 for three banks ($12 a month, $84).
 const CREATED = Date.parse("2026-12-04T12:00:00Z") / 1000;
 const meta = { user_id: USER, purchase_type: "exam_pass", product_id: "exam_pass_banks", pass_session: "may-jun-2027", pass_months: "7", selected_bank_ids: BANKS, billing_intent_id: "intent-1" };
 const productMeta = { purchase_type: "exam_pass", product_id: "exam_pass_banks", pass_session: "may-jun-2027", pass_months: "7", selected_bank_ids: BANKS };
 const session = (overrides: Record<string, unknown> = {}) => ({
   id: "cs_1", mode: "payment", payment_status: "paid", client_reference_id: USER, customer: "cus_1", payment_intent: "pi_1",
-  amount_total: 7000, currency: "usd", created: CREATED, metadata: { ...meta }, ...overrides,
+  amount_total: 8400, currency: "usd", created: CREATED, metadata: { ...meta }, ...overrides,
 }) as never;
 const lineItem = (overrides: Record<string, unknown> = {}, product: Record<string, unknown> = productMeta) => ({
-  quantity: 1, amount_subtotal: 7000, currency: "usd",
-  price: { unit_amount: 7000, currency: "usd", recurring: null, product: { metadata: { ...product } } },
+  quantity: 1, amount_subtotal: 8400, currency: "usd",
+  price: { unit_amount: 8400, currency: "usd", recurring: null, product: { metadata: { ...product } } },
   ...overrides,
 });
-const intent = (overrides: Record<string, unknown> = {}) => ({ status: "succeeded", customer: "cus_1", amount_received: 7000, currency: "usd", metadata: { ...meta }, ...overrides });
+const intent = (overrides: Record<string, unknown> = {}) => ({ status: "succeeded", customer: "cus_1", amount_received: 8400, currency: "usd", metadata: { ...meta }, ...overrides });
 
 const listLineItems = vi.fn();
 const retrieve = vi.fn();
@@ -43,7 +43,7 @@ describe("exam pass fulfilment", () => {
     expect(await fulfillExamPass(stripe, admin, session(), 1)).toEqual({ status: 200, body: { received: true } });
     expect(rpc).toHaveBeenCalledWith("fulfill_exam_pass", {
       p_user_id: USER, p_session_id: "cs_1", p_payment_intent_id: "pi_1", p_product_id: "exam_pass_banks",
-      p_selected_bank_ids: ["ib-hl", "ib-sl", "igcse"], p_pass_session: "may-jun-2027", p_months: 7, p_amount_cents: 7000, p_currency: "usd",
+      p_selected_bank_ids: ["ib-hl", "ib-sl", "igcse"], p_pass_session: "may-jun-2027", p_months: 7, p_amount_cents: 8400, p_currency: "usd",
       p_access_until: "2027-06-30T23:59:59.000Z", p_purchased_at: new Date(CREATED * 1000).toISOString(),
     });
     expect(capture).toHaveBeenCalledWith(expect.objectContaining({ outcome: "exam_pass_paid", eventKey: "stripe:checkout:cs_1", userId: USER, product: "exam_pass_banks", selectedBankIds: BANKS }));
@@ -53,10 +53,10 @@ describe("exam pass fulfilment", () => {
     const allMeta = { ...meta, product_id: "exam_pass_all" } as Record<string, string>;
     delete allMeta.selected_bank_ids;
     const allProduct = { purchase_type: "exam_pass", product_id: "exam_pass_all", pass_session: "may-jun-2027", pass_months: "7" };
-    listLineItems.mockResolvedValue({ data: [lineItem({ amount_subtotal: 12600, price: { unit_amount: 12600, currency: "usd", recurring: null, product: { metadata: allProduct } } })], has_more: false });
-    retrieve.mockResolvedValue(intent({ amount_received: 12600, metadata: allMeta }));
-    expect((await fulfillExamPass(stripe, admin, session({ amount_total: 12600, metadata: allMeta }), 1)).status).toBe(200);
-    expect(rpc).toHaveBeenCalledWith("fulfill_exam_pass", expect.objectContaining({ p_product_id: "exam_pass_all", p_selected_bank_ids: null, p_amount_cents: 12600 }));
+    listLineItems.mockResolvedValue({ data: [lineItem({ amount_subtotal: 15400, price: { unit_amount: 15400, currency: "usd", recurring: null, product: { metadata: allProduct } } })], has_more: false });
+    retrieve.mockResolvedValue(intent({ amount_received: 15400, metadata: allMeta }));
+    expect((await fulfillExamPass(stripe, admin, session({ amount_total: 15400, metadata: allMeta }), 1)).status).toBe(200);
+    expect(rpc).toHaveBeenCalledWith("fulfill_exam_pass", expect.objectContaining({ p_product_id: "exam_pass_all", p_selected_bank_ids: null, p_amount_cents: 15400 }));
   });
 
   it("acknowledges a replay and a payment already refunded or disputed without counting it", async () => {
@@ -80,7 +80,7 @@ describe("exam pass fulfilment", () => {
       session({ metadata: { ...meta, selected_bank_ids: "[\"igcse\",\"ib-hl\",\"ib-sl\"]" } }),
       session({ metadata: { ...meta, pass_session: "may-jun-2026" } }),
       // Fewer months than were left when Stripe created the session, or a session stamped months after it was priced.
-      session({ amount_total: 6000, metadata: { ...meta, pass_months: "6" } }),
+      session({ amount_total: 7200, metadata: { ...meta, pass_months: "6" } }),
       session({ created: Date.parse("2027-03-01T00:00:00Z") / 1000 }),
       session({ metadata: { ...meta, pass_months: "x" } }),
       session({ metadata: { ...meta, user_id: "22222222-2222-4222-8222-222222222222" } }),
@@ -93,7 +93,7 @@ describe("exam pass fulfilment", () => {
     for (const bad of tampered) expect((await fulfillExamPass(stripe, admin, bad, 1)).status).toBe(400);
     const badItems = [
       lineItem({ quantity: 3 }),
-      lineItem({ price: { unit_amount: 7000, currency: "usd", recurring: { interval: "month" }, product: { metadata: productMeta } } }),
+      lineItem({ price: { unit_amount: 8400, currency: "usd", recurring: { interval: "month" }, product: { metadata: productMeta } } }),
       lineItem({}, { ...productMeta, selected_bank_ids: "[\"igcse\"]" }),
       lineItem({}, { ...productMeta, pass_session: "oct-nov-2027" }),
       lineItem({}, { ...productMeta, pass_months: "6" }),

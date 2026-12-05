@@ -12,8 +12,8 @@ import type { Bank, BankSlug } from "@/lib/banks";
 import { checkoutErrorCopy, NETWORK_ERROR_COPY, type CheckoutErrorCopy } from "@/lib/checkout-errors";
 import { responsePayload, trustedStripeUrl } from "@/lib/checkout-request";
 import { MAX_CUSTOM_BANKS } from "@/lib/custom-bundles";
-import { EXAM_PASS_SESSIONS, examPassMonthlyCents, examPassMonths, formatExamPassDate, type ExamPassSession, type ExamPassSessionId } from "@/lib/exam-pass";
-import { annualSavingPercent, formatPrice, priceForBankCount } from "@/lib/pricing-model";
+import { EXAM_PASS_SESSIONS, examPassMonths, examPassPerMonthCents, examPassTotalCents, formatExamPassDate, formatPassCents, type ExamPassSession, type ExamPassSessionId } from "@/lib/exam-pass";
+import { formatPrice, priceForBankCount } from "@/lib/pricing-model";
 import { trackProductEvent } from "@/lib/product-analytics";
 import { qualificationIdOf } from "@/lib/qualifications";
 
@@ -95,12 +95,15 @@ export function ExamPassCheckout({ tier, sessionId, bankIds, label, authenticate
   </div>;
 }
 
-/** Like the annual cards: "Billed $28 once for 7 months. Save 33%" (the saving is against the monthly plan). */
+/** Like the annual cards: "Billed $35 once for 7 months. Save 17%" (against paying monthly for the same months). */
 function passBillingNote(bankCount: number, months: number): string {
-  const monthly = examPassMonthlyCents(bankCount);
-  const saving = annualSavingPercent(priceForBankCount("monthly", bankCount), priceForBankCount("annual", bankCount));
-  return `Billed ${formatPrice(monthly * months)} once for ${months} ${months === 1 ? "month" : "months"}. Save ${saving}%`;
+  const total = examPassTotalCents(bankCount, months);
+  const monthly = priceForBankCount("monthly", bankCount) * months;
+  const saving = Math.round(((monthly - total) / monthly) * 100);
+  return `Billed ${formatPrice(total)} once for ${months} ${months === 1 ? "month" : "months"}${saving > 0 ? `. Save ${saving}%` : ""}`;
 }
+
+const perMonth = (bankCount: number, months: number) => formatPassCents(examPassPerMonthCents(bankCount, months));
 
 function PickPrompt({ label, hint, disabled, onClick }: { label: string; hint: string | null; disabled: boolean; onClick: () => void }) {
   return <div className="billing-actions">
@@ -196,17 +199,18 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
         {option.label}{open ? null : ` · from ${formatExamPassDate(option.onSaleFrom).replace(/ \d{4}$/, "")}`}
       </button>)}
     </div>
+    <p className="exam-pass-access"><span>Access until <strong>{until}</strong></span><span className="exam-pass-access-sep" aria-hidden="true"> · </span><span>pay once, never renews</span></p>
     {note ? <p className="exam-pass-blocked" role="status">{note}{blocked?.kind === "plan" ? <> <Link href="/account/billing">Manage billing</Link></> : null}</p> : null}
 
     <div className="pricing-decision-grid exam-pass-grid" aria-label="Exam pass options">
       <article className="pricing-option" data-plan-mode="single" data-plan-tone="starter">
         <div className="pricing-option-heading"><div className="plan-title-block"><span className="plan-icon" aria-hidden="true"><BookOpen weight="duotone" /></span><div><h2>One Bank</h2></div></div></div>
-        <div className="plan-price"><strong>{formatPrice(examPassMonthlyCents(1))}</strong><span>/ month</span></div>
+        <div className="plan-price"><strong>{perMonth(1, months)}</strong><span>/ month</span></div>
         <p className="plan-billing-note">{passBillingNote(1, months)}</p>
         <div className="plan-checkout custom-bundle-checkout">
           <BankPicker banks={banks} mode="single" selected={singleBank} onPick={(slug) => pickSingle(slug as BankSlug)} title="Choose question bank"
             summaryValue={singleName ?? "Choose a bank"} idPrefix="pass-picker-single" inputName={() => "pass-one-bank"} disabled={Boolean(blocked)} detailsRef={singlePicker} />
-          {nudgesOn && singleBank.length === 1 && builderCount < 2 ? <PlanUpgradeNudge interval="pass" mode="single" selectedBankIds={singleBank} onMoveToBuilder={moveToBuilder} /> : null}
+          {nudgesOn && singleBank.length === 1 && builderCount < 2 ? <PlanUpgradeNudge interval="pass" passMonths={months} mode="single" selectedBankIds={singleBank} onMoveToBuilder={moveToBuilder} /> : null}
           {singleBank.length === 1
             ? <ExamPassCheckout tier="banks" sessionId={session.id} bankIds={singleBank} label={`Get pass for ${singleName ?? "1 bank"}`} authenticated={authenticated} previewOnly={previewOnly} blocked={blocked} />
             : <PickPrompt label="Pick a bank" hint={pickHint === "single" ? "Pick a bank first." : null} disabled={Boolean(blocked)} onClick={() => promptPick("single")} />}
@@ -219,12 +223,12 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
           <div className="plan-title-block"><span className="plan-icon" aria-hidden="true"><SlidersHorizontal weight="duotone" /></span><div><p className="plan-label">2 to {MAX_CUSTOM_BANKS} banks</p><h2>Build your pass</h2></div></div>
           <span className="pricing-badge">Most popular</span>
         </div>
-        <div className="plan-price">{builderCount < 2 ? <span>From</span> : null}<strong aria-live="polite">{formatPrice(examPassMonthlyCents(builderPricedCount))}</strong><span>/ month</span></div>
+        <div className="plan-price">{builderCount < 2 ? <span>From</span> : null}<strong aria-live="polite">{perMonth(builderPricedCount, months)}</strong><span>/ month</span></div>
         <p className="plan-billing-note">{builderAll ? "Six or more banks is All Access. " : ""}{passBillingNote(builderPricedCount, months)}</p>
         <div className="plan-checkout custom-bundle-checkout">
           <BankPicker banks={banks} mode="builder" selected={builderBanks} onPick={(slug) => toggleBuilder(slug as BankSlug)} title="Choose your banks"
             summaryValue={builderCount ? `${builderCount} selected` : "None selected"} idPrefix="pass-picker-builder" inputName={(slug) => `pass-bank-${slug}`} disabled={Boolean(blocked)} detailsRef={builderPicker} />
-          {nudgesOn && builderCount >= 2 && !builderAll ? <PlanUpgradeNudge interval="pass" mode="builder" selectedBankIds={builderBanks} /> : null}
+          {nudgesOn && builderCount >= 2 && !builderAll ? <PlanUpgradeNudge interval="pass" passMonths={months} mode="builder" selectedBankIds={builderBanks} /> : null}
           {builderCount >= 2
             ? <ExamPassCheckout tier={builderAll ? "all" : "banks"} sessionId={session.id} bankIds={builderAll ? [] : [...builderBanks].sort()} label={builderAll ? "Get All Access pass" : `Get pass for ${builderCount} banks`} authenticated={authenticated} previewOnly={previewOnly} blocked={blocked} />
             : <PickPrompt label={builderCount === 1 ? "Pick 1 more bank" : "Pick 2+ banks"} hint={pickHint === "builder" ? builderCount === 1 ? "Pick one more bank to continue." : "Pick at least 2 banks to continue." : null} disabled={Boolean(blocked)} onClick={() => promptPick("builder")} />}
@@ -234,7 +238,7 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
 
       <article className="pricing-option" data-plan-mode="all" data-plan-tone="premium">
         <div className="pricing-option-heading"><div className="plan-title-block"><span className="plan-icon" aria-hidden="true"><CrownSimple weight="duotone" /></span><div><h2>All Access</h2></div></div></div>
-        <div className="plan-price"><strong>{formatPrice(examPassMonthlyCents("all"))}</strong><span>/ month</span></div>
+        <div className="plan-price"><strong>{perMonth(ALL_ACCESS_BANKS, months)}</strong><span>/ month</span></div>
         <p className="plan-billing-note">{passBillingNote(ALL_ACCESS_BANKS, months)}</p>
         <div className="plan-checkout">
           <ExamPassCheckout tier="all" sessionId={session.id} bankIds={[]} label="Get All Access pass" authenticated={authenticated} previewOnly={previewOnly} blocked={blocked} />
@@ -243,7 +247,6 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
       </article>
     </div>
     <p className="pricing-assurance">Prices in US dollars · Secure checkout</p>
-    <p className="exam-pass-after"><strong>What happens after {until}?</strong> Access stops. Nothing renews and you&apos;re never charged again.</p>
     {nudgesOn ? <MobilePlanBar
       plan={lastPicked === "builder" && builderCount >= 2 ? { mode: "builder", bankCount: builderCount }
         : lastPicked === "single" && singleBank.length === 1 ? { mode: "single", bankCount: 1, bankName: singleName } : null}

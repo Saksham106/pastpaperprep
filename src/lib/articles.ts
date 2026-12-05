@@ -926,7 +926,7 @@ export const ALL_ARTICLES: readonly Article[] = [
         heading: "Which is cheaper, Exam-Mate or PastPaperPrep?",
         paragraphs: [
           "For one subject, PastPaperPrep is cheaper: one bank costs $6 a month or $48 a year, against $12 a month or $120 a year for Exam-Mate Topical. PastPaperPrep's PDF worksheets come with the bank, while Exam-Mate's Build Exam starts at $20 a month.",
-          "For several subjects, compare carefully. For two to five subjects, PastPaperPrep's Build Your Plan starts at $10 a month or $84 a year. All Access covers every bank for $25 a month or $216 a year, or $18 a month paid once for the months until your exams with an exam pass. One Exam-Mate subscription covers its whole catalogue, which is wider than PastPaperPrep's. Complete older exam years remain free on PastPaperPrep.",
+          "For several subjects, compare carefully. For two to five subjects, PastPaperPrep's Build Your Plan starts at $10 a month or $84 a year. All Access covers every bank for $25 a month or $216 a year, or an exam pass paid once for the months until your exams, at $22 a month and never more than $216 for a year or less. One Exam-Mate subscription covers its whole catalogue, which is wider than PastPaperPrep's. Complete older exam years remain free on PastPaperPrep.",
         ],
       },
       {

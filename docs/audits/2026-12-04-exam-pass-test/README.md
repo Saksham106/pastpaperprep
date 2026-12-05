@@ -72,3 +72,13 @@ The owner approved the apply in chat. `20261205000000_exam_pass.sql` was applied
 - **Before the apply:** production's latest migration was `20261204150000`, which touches none of these objects. The live `confirm_billing_checkout` and `confirm_addon_billing_checkout` differed from the migration only by the added pass products. `products_known_id` matched apart from the two pass ids. No `bundle_custom` row failed the bank-shape check.
 - **After the apply:** both pass products exist (`active=true`) and both constraints include them. `fulfill_exam_pass` and `revoke_exam_pass` are security definer with an empty `search_path`. All three functions are executable by `service_role` only. Both tables have RLS on, and `service_role` can SELECT but not write. `exam_pass_monthly_cents` returns 1800 for All Access and 700 for two banks. There are 0 purchases.
 - **Safe before the deploy:** the code running in production never writes pass products, so the redefined checkout fences behave exactly as before.
+
+## Pricing v2 (2026-12-05, owner-approved in chat)
+
+The owner's rule: a pass is never cheaper per month than the annual plan. Total = min(short rate × months, annual rate × max(months, 12)).
+
+- Short rates (12 months or less): $5 one bank, $9 two banks (+$3 per bank), $22 All Access. These are capped at a year of the annual plan.
+- Over 12 months: the annual rate ($4, $7 +$3, $18).
+- Migration `20261205020000_exam_pass_pricing.sql` adds `exam_pass_short_rate_cents` and `exam_pass_total_cents`. `fulfill_exam_pass` now checks the amount against the total; nothing else in the function changed (checked with diff against 20261205000000).
+- **Not applied to production yet.** It must be applied, with owner approval, before the code deploys.
+- The sandbox purchase runs above used v1 amounts. The payment paths are unchanged; only the amount the server computes differs.

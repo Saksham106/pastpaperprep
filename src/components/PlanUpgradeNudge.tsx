@@ -22,12 +22,12 @@ function goalHeadline(goal: NonNullable<Nudge["goal"]>) {
  * One card above the checkout button. With a goal: "N banks away from X" plus a progress bar,
  * then the price of the next bank. Without: just the price of the next bank. The whole card is the
  * control: the builder opens its bank list; One Bank goes to the builder with its bank kept.
- * `interval="pass"` prices the step from the exam pass's monthly rates.
+ * `interval="pass"` prices the step from what the pass costs per month for `passMonths`.
  */
-export function PlanUpgradeNudge({ interval, mode, selectedBankIds, onMoveToBuilder }: { interval: BillingInterval | "pass"; mode: "single" | "builder"; selectedBankIds: readonly BankSlug[]; onMoveToBuilder?: (bankId: BankSlug) => void }) {
+export function PlanUpgradeNudge({ interval, passMonths = 12, mode, selectedBankIds, onMoveToBuilder }: { interval: BillingInterval | "pass"; passMonths?: number; mode: "single" | "builder"; selectedBankIds: readonly BankSlug[]; onMoveToBuilder?: (bankId: BankSlug) => void }) {
   const saleLive = useAnnualSaleLive();
   const count = selectedBankIds.length;
-  const nudge = interval === "pass" ? examPassUpgradeNudge(count) : planUpgradeNudge(interval, count, saleLive);
+  const nudge = interval === "pass" ? examPassUpgradeNudge(count, passMonths) : planUpgradeNudge(interval, count, saleLive);
   if (!nudge || (mode === "single" && count !== 1)) return null;
 
   const track = () => trackProductEvent("upgrade_nudge_click", { interval, from: count, to: nudge.nextCount, annualSale: saleLive });

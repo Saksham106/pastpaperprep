@@ -29,27 +29,29 @@ describe("visibleExamPassSessions", () => {
 });
 
 describe("ExamPassOffer", () => {
-  it("shows the annual-plan monthly rate big and the one payment for the months left small", () => {
+  it("shows what the pass costs per month big, the one payment small, and when access ends", () => {
     render(<ExamPassOffer authenticated availableBanks={banks} now={DEC} />);
     expect(screen.queryByText(/Pay once\./)).not.toBeInTheDocument();
     expect(screen.queryByText(/months left/)).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "May/June 2027" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByText(/What happens after 30 June 2027\?/)).toBeInTheDocument();
-    expect(within(card("One Bank")).getByText("$4")).toBeInTheDocument();
-    expect(within(card("One Bank")).getByText("Billed $28 once for 7 months. Save 33%")).toBeInTheDocument();
-    expect(within(card("Build your pass")).getByText("$7")).toBeInTheDocument();
+    expect(document.querySelector(".exam-pass-access")).toHaveTextContent("Access until 30 June 2027 · pay once, never renews");
+    expect(screen.queryByText(/What happens after/)).not.toBeInTheDocument();
+    expect(within(card("One Bank")).getByText("$5")).toBeInTheDocument();
+    expect(within(card("One Bank")).getByText("Billed $35 once for 7 months. Save 17%")).toBeInTheDocument();
+    expect(within(card("Build your pass")).getByText("$9")).toBeInTheDocument();
     expect(within(card("Build your pass")).getByText("From")).toBeInTheDocument();
     expect(screen.queryByText(/UPI/)).not.toBeInTheDocument();
-    expect(within(card("Build your pass")).getByText("Billed $49 once for 7 months. Save 30%")).toBeInTheDocument();
-    expect(within(card("All Access")).getByText("$18")).toBeInTheDocument();
-    expect(within(card("All Access")).getByText("Billed $126 once for 7 months. Save 28%")).toBeInTheDocument();
+    expect(within(card("Build your pass")).getByText("Billed $63 once for 7 months. Save 10%")).toBeInTheDocument();
+    expect(within(card("All Access")).getByText("$22")).toBeInTheDocument();
+    expect(within(card("All Access")).getByText("Billed $154 once for 7 months. Save 12%")).toBeInTheDocument();
     expect(screen.getAllByText("/ month")).toHaveLength(3);
   });
 
-  it("charges for more months when a later session is picked", () => {
+  it("charges the annual rate for a pass over a year", () => {
     render(<ExamPassOffer authenticated availableBanks={banks} now={DEC} />);
     fireEvent.click(screen.getByRole("button", { name: "May/June 2029" }));
-    expect(screen.getByText(/What happens after 30 June 2029\?/)).toBeInTheDocument();
+    expect(document.querySelector(".exam-pass-access")).toHaveTextContent("Access until 30 June 2029 · pay once, never renews");
+    expect(within(card("All Access")).getByText("$18")).toBeInTheDocument();
     expect(within(card("All Access")).getByText("Billed $558 once for 31 months. Save 28%")).toBeInTheDocument();
     expect(analytics.trackProductEvent).toHaveBeenCalledWith("exam_pass_session_change", { passSession: "may-jun-2029" });
   });
@@ -57,9 +59,9 @@ describe("ExamPassOffer", () => {
   it("prices the builder live and promotes six banks to All Access", () => {
     const picked = banks.slice(0, 6).map((bank) => bank.slug);
     render(<ExamPassOffer authenticated availableBanks={banks} now={DEC} initialBankIds={picked.slice(0, 3)} />);
-    expect(within(card("Build your pass")).getByText("$10")).toBeInTheDocument();
+    expect(within(card("Build your pass")).getByText("$12")).toBeInTheDocument();
     expect(within(card("Build your pass")).queryByText("From")).not.toBeInTheDocument();
-    expect(within(card("Build your pass")).getByText("Billed $70 once for 7 months. Save 29%")).toBeInTheDocument();
+    expect(within(card("Build your pass")).getByText("Billed $84 once for 7 months. Save 14%")).toBeInTheDocument();
     expect(within(card("Build your pass")).getByRole("button", { name: "Get pass for 3 banks" })).toBeEnabled();
   });
 
@@ -72,7 +74,7 @@ describe("ExamPassOffer", () => {
   it("shows the All Access goal at five banks and no nudge once it is All Access", () => {
     const { unmount } = render(<ExamPassOffer authenticated availableBanks={banks} now={DEC} initialBankIds={banks.slice(0, 5).map((bank) => bank.slug)} />);
     const nudge = within(card("Build your pass")).getByRole("button", { name: /1 bank away from All Access/ });
-    expect(nudge).toHaveTextContent("Add a bank for just $2/mo more");
+    expect(nudge).toHaveTextContent("Add a bank for just $4/mo more");
     unmount();
     render(<ExamPassOffer authenticated availableBanks={banks} now={DEC} initialBankIds={banks.slice(0, 6).map((bank) => bank.slug)} />);
     expect(within(card("Build your pass")).queryByRole("button", { name: /more/ })).not.toBeInTheDocument();
@@ -80,7 +82,7 @@ describe("ExamPassOffer", () => {
 
   it("hands One Bank's pick to the builder from its nudge", () => {
     render(<ExamPassOffer authenticated availableBanks={banks} now={DEC} initialBankIds={[banks[0].slug]} />);
-    fireEvent.click(within(card("One Bank")).getByRole("button", { name: /Add a second bank for just \$3\/mo more/ }));
+    fireEvent.click(within(card("One Bank")).getByRole("button", { name: /Add a second bank for just \$4\/mo more/ }));
     expect(within(card("Build your pass")).getByText("1 selected")).toBeInTheDocument();
     expect(within(card("One Bank")).queryByRole("button", { name: /second bank/ })).toBeInTheDocument();
   });
@@ -107,8 +109,8 @@ describe("ExamPassOffer", () => {
     for (const bank of banks.slice(0, 3)) fireEvent.click(within(card("Build your pass")).getByRole("checkbox", { name: new RegExp(bank.shortName) }));
     const bar = container.querySelector(".mobile-plan-bar") as HTMLElement;
     expect(bar).toHaveTextContent("3 banks");
-    expect(bar).toHaveTextContent("$10/mo");
-    expect(bar).toHaveTextContent("$70 once for 7 months");
+    expect(bar).toHaveTextContent("$12/mo");
+    expect(bar).toHaveTextContent("$84 once for 7 months");
   });
 
   it("shows no nudges to someone who can't buy a pass", () => {
@@ -158,7 +160,9 @@ describe("ExamPassOffer", () => {
 
   it("opens a pass link on the session it names while that session is on sale", () => {
     render(<ExamPassOffer authenticated availableBanks={banks} now={DEC} initialSessionId="oct-nov-2027" />);
-    expect(screen.getByText(/What happens after 30 November 2027\?/)).toBeInTheDocument();
+    expect(document.querySelector(".exam-pass-access")).toHaveTextContent("Access until 30 November 2027 · pay once, never renews");
+    // Twelve months costs no more than a year of the annual plan.
+    expect(within(card("One Bank")).getByText("$4")).toBeInTheDocument();
     expect(within(card("One Bank")).getByText("Billed $48 once for 12 months. Save 33%")).toBeInTheDocument();
   });
 });

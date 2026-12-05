@@ -2,10 +2,13 @@ import { getBillingBanks, type BankSlug } from "@/lib/banks";
 import { MAX_CUSTOM_BANKS, validateCustomBankIds } from "@/lib/custom-bundles";
 import { PRICING_MODEL, formatPrice, priceForBankCount } from "@/lib/pricing-model";
 
-// The exam pass: pay once for the months left until the exam session the student picks. Each month costs what the same
-// banks cost per month on an annual plan, so a pass is an annual plan cut to the months you need, with no renewal.
+// The exam pass: pay once for the months left until the exam session the student picks. It never costs less per month
+// than the annual plan (owner rule, 2026-12-05):
+//   * up to 12 months: the short-pass rate, between monthly and annual ($5 one bank, $9 two banks +$3 a bank, $22 All
+//     Access), but never more in total than the annual price for the same banks;
+//   * over 12 months: the annual plan's monthly rate.
 // Prices and sessions live here only; the checkout route, webhook, pricing page and copy all read them. The SQL
-// fulfilment function repeats the monthly rates as a second check, so a change here needs a matching migration.
+// fulfilment function (exam_pass_total_cents) repeats the rule as a second check, so a change here needs a migration.
 
 export const EXAM_PASS_CURRENCY = "usd" as const;
 export const EXAM_PASS_PURCHASE_TYPE = "exam_pass" as const;
@@ -47,9 +50,7 @@ export type ResolvedExamPass = {
   bankIds: BankSlug[];
   /** Whole months charged, from when the price was set until the session ends (rounded up). */
   months: number;
-  /** The annual plan's monthly rate for these banks. */
-  monthlyCents: number;
-  /** monthlyCents × months: the one payment. */
+  /** The one payment: examPassTotalCents for these banks and months. */
   amountCents: number;
   currency: typeof EXAM_PASS_CURRENCY;
   session: ExamPassSession;
@@ -57,11 +58,47 @@ export type ResolvedExamPass = {
 
 export class ExamPassInputError extends Error {}
 
-/** The annual plan's per-month price for this many banks: $4 one bank, $7 for two (+$3 a bank), $18 All Access. */
-export function examPassMonthlyCents(bankCount: number | "all"): number {
-  if (bankCount === "all") return PRICING_MODEL.allAccess.annualCents / 12;
+export type ExamPassBanks = number | "all";
+
+function checkedBankCount(bankCount: ExamPassBanks): number | "all" {
+  if (bankCount === "all") return "all";
   if (!Number.isSafeInteger(bankCount) || bankCount < 1) throw new ExamPassInputError("Bank count must be positive");
-  return priceForBankCount("annual", bankCount > MAX_CUSTOM_BANKS ? PRICING_MODEL.allAccess.minBanks : bankCount) / 12;
+  return bankCount > MAX_CUSTOM_BANKS ? "all" : bankCount;
+}
+
+/** The floor: the annual plan's per-month price for these banks ($4 one bank, $7 for two +$3 a bank, $18 All Access). */
+export function examPassAnnualRateCents(bankCount: ExamPassBanks): number {
+  const count = checkedBankCount(bankCount);
+  return count === "all" ? PRICING_MODEL.allAccess.annualCents / 12 : priceForBankCount("annual", count) / 12;
+}
+
+/** Short passes (12 months or less): between the monthly and annual rates. */
+export const EXAM_PASS_SHORT_RATES = { oneBankCents: 500, builderBaseCents: 900, builderStepCents: 300, allAccessCents: 2200 } as const;
+
+/** The per-month rate for a pass of 12 months or less: $5 one bank, $9 for two (+$3 a bank), $22 All Access. */
+export function examPassShortRateCents(bankCount: ExamPassBanks): number {
+  const count = checkedBankCount(bankCount);
+  if (count === "all") return EXAM_PASS_SHORT_RATES.allAccessCents;
+  return count === 1 ? EXAM_PASS_SHORT_RATES.oneBankCents : EXAM_PASS_SHORT_RATES.builderBaseCents + (count - 2) * EXAM_PASS_SHORT_RATES.builderStepCents;
+}
+
+/**
+ * The one payment for `months`: the short rate per month, capped at the annual price while the pass covers a year or
+ * less; beyond a year, the annual rate per month. Never below the annual rate per month.
+ */
+export function examPassTotalCents(bankCount: ExamPassBanks, months: number): number {
+  if (!Number.isSafeInteger(months) || months < 1 || months > EXAM_PASS_MAX_MONTHS) throw new ExamPassInputError("Months out of range");
+  return Math.min(examPassShortRateCents(bankCount) * months, examPassAnnualRateCents(bankCount) * Math.max(months, 12));
+}
+
+/** "$5", "$4.36": whole dollars without cents, otherwise two decimals. */
+export function formatPassCents(cents: number): string {
+  return cents % 100 === 0 ? `$${cents / 100}` : `$${(cents / 100).toFixed(2)}`;
+}
+
+/** What the pass works out at per month (the big number on the card), to the cent. */
+export function examPassPerMonthCents(bankCount: ExamPassBanks, months: number): number {
+  return Math.round(examPassTotalCents(bankCount, months) / months);
 }
 
 function addUtcMonths(date: Date, months: number): Date {
@@ -96,8 +133,8 @@ export function formatExamPassDate(iso: string): string {
 }
 
 function build(tier: ExamPassTier, bankIds: BankSlug[], session: ExamPassSession, months: number): ResolvedExamPass {
-  const monthlyCents = examPassMonthlyCents(tier === "all" ? "all" : bankIds.length);
-  return { tier, productId: tier === "all" ? "exam_pass_all" : "exam_pass_banks", bankIds: tier === "all" ? [] : bankIds, months, monthlyCents, amountCents: monthlyCents * months, currency: EXAM_PASS_CURRENCY, session };
+  const amountCents = examPassTotalCents(tier === "all" ? "all" : bankIds.length, months);
+  return { tier, productId: tier === "all" ? "exam_pass_all" : "exam_pass_banks", bankIds: tier === "all" ? [] : bankIds, months, amountCents, currency: EXAM_PASS_CURRENCY, session };
 }
 
 /**
@@ -172,7 +209,8 @@ export function examPassMetadata(pass: ResolvedExamPass, userId: string, intentI
   };
 }
 
-/** One line for FAQ, llms.txt and Pepper: "$4 a month for one bank up to $18 a month for All Access, paid once …". */
+/** One line for FAQ, llms.txt and Pepper. */
 export function examPassPriceSummary(): string {
-  return `${formatPrice(examPassMonthlyCents(1))} a month for one bank, +${formatPrice(examPassMonthlyCents(3) - examPassMonthlyCents(2))} a month per extra bank, or ${formatPrice(examPassMonthlyCents("all"))} a month for All Access, paid once for the months until your exams (the annual-plan rate, with no renewal)`;
+  const short = `${formatPrice(examPassShortRateCents(1))} a month for one bank, ${formatPrice(examPassShortRateCents(2))} for two plus ${formatPrice(EXAM_PASS_SHORT_RATES.builderStepCents)} per extra bank, or ${formatPrice(examPassShortRateCents("all"))} for All Access`;
+  return `${short}, paid once for the months until your exams; never more than a year of the annual plan, and passes over a year cost the annual rate, ${formatPrice(examPassAnnualRateCents(1))} to ${formatPrice(examPassAnnualRateCents("all"))} a month`;
 }

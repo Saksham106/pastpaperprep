@@ -49,7 +49,7 @@ export function buildExamPassSessionParams(input: {
         unit_amount: pass.amountCents,
         product_data: {
           name: examPassName(pass),
-          description: `${pass.months} ${pass.months === 1 ? "month" : "months"} at ${formatPrice(pass.monthlyCents)} a month: access until ${formatExamPassDate(pass.session.accessUntil)} for ${pass.session.label} exams. One payment, no renewals.`,
+          description: `Access until ${formatExamPassDate(pass.session.accessUntil)} for ${pass.session.label} exams (${pass.months} ${pass.months === 1 ? "month" : "months"}). One payment, no renewals.`,
           metadata: examPassProductMetadata(pass),
         },
       },
