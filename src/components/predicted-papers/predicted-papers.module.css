@@ -1,0 +1,109 @@
+/* Predicted papers: hub, subject and paper pages. Tokens from globals.css; layout after docs/superpowers/mockups/predicted-papers. */
+
+.page { max-width: 1040px; margin: 0 auto; padding: 28px 20px 72px; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; font-size: .86rem; color: var(--muted); }
+.crumbs li + li::before { content: "›"; margin-right: 6px; }
+.crumbs a { color: inherit; }
+.title { margin: 0 0 8px; font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.15; }
+.meta { margin: 0 0 18px; color: var(--muted); }
+.intro { max-width: 62ch; margin: 0 0 20px; color: var(--ink-soft); }
+.muted { color: var(--muted); }
+.disclaimer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .86rem; color: var(--muted); max-width: 70ch; }
+.visuallyHidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Hub and subject cards */
+.cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); margin: 0 0 32px; padding: 0; list-style: none; }
+.card { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-raised); }
+.card h3 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: 1.2rem; }
+.card p { margin: 0; color: var(--muted); font-size: .92rem; }
+.cardActions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+.cardLink { color: inherit; text-decoration: none; }
+.cardLink:hover h3 { text-decoration: underline; }
+.pill { align-self: flex-start; padding: 2px 9px; border-radius: 999px; font-size: .76rem; font-weight: 650; }
+.free { background: var(--success-soft); color: var(--success); }
+.plan { background: var(--cobalt-soft); color: var(--cobalt); }
+.soon { background: var(--paper-warm); color: var(--muted); }
+.section { margin: 0 0 30px; }
+.section h2 { margin: 0 0 4px; font-family: var(--font-serif); font-weight: 400; font-size: 1.35rem; }
+.section > p { margin: 0 0 12px; color: var(--muted); }
+.usual { margin: 0; padding: 0; list-style: none; max-width: 560px; }
+.usual li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.usual span { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+.how { margin: 0; padding-left: 20px; max-width: 62ch; color: var(--ink-soft); }
+
+/* Paper page */
+.cover { margin: 0 0 18px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; max-width: 760px; font-size: .92rem; color: var(--ink-soft); }
+.cover h2 { margin: 0 0 4px; font-size: 1rem; }
+.cover ul { margin: 0 0 6px; padding-left: 18px; list-style: disc; }
+.cover a { color: var(--cobalt); text-decoration: underline; text-underline-offset: 2px; }
+.startFree { margin: 0 0 28px; }
+.cover p { margin: 0; }
+.locked { padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-raised); max-width: 640px; }
+.locked h2 { margin: 0 0 6px; font-family: var(--font-serif); font-weight: 400; font-size: 1.3rem; }
+.locked p { margin: 0 0 12px; color: var(--ink-soft); }
+.attempt { position: relative; }
+/* Sticks below the site header (sticky at top 10px, 58px tall), as the pricing toggle does. */
+.bar { position: sticky; top: 76px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 -8px 18px; padding: 10px 8px; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.barActions { display: flex; flex-wrap: wrap; gap: 8px; }
+.barActions :global(.button) { min-height: 40px; }
+/* Phones: one row (timer or score, then the next step); printing stays a desktop action. */
+@media (max-width: 640px) {
+  .bar { flex-wrap: nowrap; }
+  .bar > :first-child { min-width: 0; }
+  .barActions { flex-wrap: nowrap; flex-shrink: 0; }
+  .printButton { display: none; }
+  .progressDetail { display: none; }
+}
+.lead { margin: 0 0 16px; color: var(--ink-soft); max-width: 66ch; }
+.progress { padding: 6px 10px; border-radius: 9px; background: var(--cobalt-faint); color: var(--ink); font-size: .92rem; }
+.questions { margin: 0 0 24px; padding: 0; list-style: none; }
+.sectionTitle { margin: 8px 0 12px; font-size: 1.25rem; }
+.question { margin: 0 0 14px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-raised); scroll-margin-top: 150px; min-width: 0; }
+.questionHead { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px; }
+.number { font-family: var(--font-serif); font-size: 1.25rem; }
+.questionMarks { font-size: .82rem; color: var(--muted); }
+/* Long equations and tables scroll inside the question instead of widening the page (11,656 px on a 390 px phone). */
+.text { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.text :global(.katex-display) { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.text p { margin: 0 0 8px; }
+.text ol, .text ul { margin: 0 0 8px; padding-left: 22px; }
+.text :global(.pp-data-table) { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 6px 0 10px; }
+.text :global(.pp-data-table) th, .text :global(.pp-data-table) td { border: 1px solid var(--line-strong); padding: 4px 12px; text-align: center; font-weight: 400; }
+.diagram { margin: 8px 0 12px; max-width: 520px; }
+.diagram svg { width: 100%; height: auto; }
+.part { margin-top: 10px; }
+.partBody { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: start; }
+.partBody > .text:first-child { grid-column: 1 / 3; }
+.partLabel { font-weight: 600; }
+.partMarks { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+.answer textarea { width: 100%; min-height: 40px; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font: inherit; resize: vertical; }
+.marking { margin-top: 8px; max-width: 100%; overflow-x: auto; }
+.yourAnswer { margin: 0 0 8px; font-size: .92rem; }
+.yourAnswer span { color: var(--muted); }
+.scheme { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.scheme th, .scheme td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+.scheme th { background: var(--paper-warm); font-weight: 600; }
+.scheme p { margin: 0 0 4px; }
+.schemeMarks { text-align: center !important; white-space: nowrap; }
+.markPicker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 0; padding: 0; border: 0; }
+.markPicker legend { float: left; margin-right: 8px; font-size: .9rem; color: var(--ink-soft); }
+.markPicker button { min-width: 38px; min-height: 36px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); font: inherit; cursor: pointer; }
+.markPicker .picked { background: var(--cobalt); border-color: var(--cobalt); color: var(--accent-contrast); }
+.worked { margin-top: 12px; }
+.worked summary { cursor: pointer; font-weight: 600; }
+.results { padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-raised); }
+.results h2, .results h3 { font-family: var(--font-serif); font-weight: 400; }
+.results h2 { margin: 0; font-size: 1.4rem; }
+.results h3 { margin: 18px 0 6px; font-size: 1.1rem; }
+.total { margin: 6px 0; font-size: 1.1rem; }
+.total strong { font-size: 2.2rem; }
+.topicTable { border-collapse: collapse; margin: 12px 0; min-width: min(100%, 420px); }
+.topicTable th, .topicTable td { border-bottom: 1px solid var(--line); padding: 6px 12px 6px 0; text-align: left; }
+.links { margin: 0 0 16px; padding-left: 20px; }
+
+@media print {
+  .bar, .lead, .progress, .answer, .markPicker, .disclaimer button { display: none !important; }
+  .question { break-inside: avoid; border: 0; padding: 0 0 14px; background: none; }
+  .worked { display: block; }
+  .worked[open] summary, .worked summary { list-style: none; }
+}

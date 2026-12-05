@@ -8,6 +8,7 @@ import { ANNUAL_SALE_HINT_SCRIPT, annualSaleConfigured } from "@/lib/annual-sale
 import { SiteHelper } from "@/components/helper/SiteHelper";
 import { notesNavVisible } from "@/lib/course-notes/visibility";
 import { pastPaperLinksEnabled } from "@/lib/past-paper-nav";
+import { listedSubjects } from "@/lib/predicted-papers/catalog";
 import { PAST_PAPER_HUB_BOARDS } from "@/lib/past-paper-hub-boards";
 import { SiteTelemetry } from "@/components/SiteTelemetry";
 import { BankNavigationFeedback } from "@/components/BankNavigationFeedback";
@@ -81,7 +82,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body data-build-revision={process.env.NEXT_PUBLIC_BUILD_REVISION ?? "local"}>
         <ThemeProvider attribute="data-theme" defaultTheme="light" enableColorScheme storageKey="pastpaperprep-theme" disableTransitionOnChange>
           {annualSale ? <AnnualSaleBanner /> : null}
-          <SessionAwareSiteHeader pastPapers={pastPapers} paperBoards={paperBoards} notes={notesNavVisible()} />
+          <SessionAwareSiteHeader pastPapers={pastPapers} paperBoards={paperBoards} notes={notesNavVisible()} predicted={listedSubjects().length > 0} />
           <BankNavigationFeedback />
           <main><PageTransition>{children}</PageTransition></main>
           <SiteFooter />

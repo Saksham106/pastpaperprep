@@ -172,6 +172,14 @@ describe("SiteHeader", () => {
     expect(css).not.toContain("-webkit-backdrop-filter");
   });
 
+  it("shows Predicted papers only when a predicted paper is published", () => {
+    const { unmount } = render(<SiteHeader predicted />);
+    expect(screen.getByRole("link", { name: "Predicted papers" })).toHaveAttribute("href", "/predicted-papers");
+    unmount();
+    render(<SiteHeader />);
+    expect(screen.queryByRole("link", { name: "Predicted papers" })).toBeNull();
+  });
+
   it("groups page links for the center and account actions for the right", () => {
     const { container } = render(<SiteHeader authenticated={false} />);
     const pages = container.querySelector("#site-menu .nav-pages");

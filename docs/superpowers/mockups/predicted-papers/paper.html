@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup: 0580 predicted paper 2, set A</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Young+Serif&family=Geist:wght@400;500;600&family=IBM+Plex+Mono&display=swap");
+:root{--ink:#191917;--ink-soft:#34332f;--muted:#66645f;--paper:#f1f2ef;--surface:#fafaf7;--raised:#fdfdfa;--line:#d8d8d1;--line-strong:#bcbcb3;--cobalt:#2f5bea;--cobalt-soft:#e3eaff;--success:#2f7052;--success-soft:#e3f0e8;--danger:#a3312c;--danger-soft:#f7e3e0;--burgundy:#7f293a;--warm:#eee9df;--maths:#e4ecff;--maths-ink:#2a3f86;--alevel:#f3e6f0;--alevel-ink:#6e2d5f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Geist,Arial,sans-serif}
+a{color:inherit}
+.mock-note{background:#fff7d6;border-bottom:1px solid #e8d98f;padding:6px 20px;font-size:12px;color:#5c4f12}
+header.site{display:flex;align-items:center;gap:28px;padding:14px 28px;background:var(--warm);border-bottom:1px solid var(--line)}
+header.site .logo{font-family:"Young Serif",serif;font-size:19px}
+header.site nav{display:flex;gap:20px;font-size:14px;color:var(--ink-soft)}
+header.site nav .on{color:var(--ink);font-weight:600}
+h1,h2,h3{font-family:"Young Serif",serif;font-weight:400;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 28px 64px}
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:10px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.pill.free{background:var(--success-soft);color:var(--success)}
+.pill.plan{background:var(--cobalt-soft);color:var(--cobalt)}
+.btn{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:10px;padding:10px 16px;font:600 14px Geist,sans-serif;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--burgundy);color:#fdfdfa}
+.btn.ghost{background:transparent;border:1px solid var(--line-strong);color:var(--ink)}
+.btn.small{padding:6px 11px;font-size:13px;border-radius:8px}
+.muted{color:var(--muted)}
+.mono{font-family:"IBM Plex Mono",monospace}
+</style>
+<style>
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:10px 28px;background:var(--raised);border-bottom:1px solid var(--line)}
+.bar .title{font-family:"Young Serif",serif;font-size:17px}
+.bar .meta{font-size:13px;color:var(--muted)}
+.bar .grow{flex:1}
+.timer{font:500 18px "IBM Plex Mono",monospace;background:var(--ink);color:var(--paper);padding:5px 12px;border-radius:8px}
+.layout{display:grid;grid-template-columns:1fr 300px;gap:24px;max-width:1120px;margin:0 auto;padding:24px 28px 80px}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:6px;padding:34px 44px;box-shadow:0 10px 28px rgb(46 40 34 / .06)}
+.q{padding:18px 0 22px;border-bottom:1px solid #ecece6}
+.q:last-child{border:0}
+.qhead{display:flex;gap:14px}
+.qn{font-weight:700;min-width:22px}
+.qbody{flex:1;font-size:15.5px}
+.qbody p{margin:0 0 10px}
+.ans{display:flex;justify-content:flex-end;align-items:baseline;gap:10px;margin-top:6px;color:#888}
+.ans .dots{flex:0 0 260px;border-bottom:1px dotted #999;height:18px}
+.ans input{width:200px;border:0;border-bottom:1.5px solid var(--cobalt);font:15px Geist,sans-serif;padding:2px 4px;background:var(--cobalt-soft);border-radius:4px 4px 0 0}
+.mk{font-weight:600;color:#444}
+.part{display:flex;gap:10px;margin:8px 0}
+.part .pl{min-width:22px}
+/* marking state */
+.ms{margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.ms table{width:100%;border-collapse:collapse;font-size:14px}
+.ms th{background:var(--warm);text-align:left;font-weight:600;padding:7px 10px;font-size:12.5px;color:var(--ink-soft)}
+.ms td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+.ms .code{font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
+.worked{padding:10px 12px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-soft)}
+.worked summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.worked ol{margin:8px 0 0;padding-left:18px}
+.score{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--line);font-size:13.5px}
+.score button{border:1px solid var(--line-strong);background:var(--raised);border-radius:8px;padding:4px 11px;font:600 13px Geist,sans-serif}
+.score button.on{background:var(--success);border-color:var(--success);color:#fff}
+/* rail */
+.rail{position:sticky;top:70px;align-self:start;display:flex;flex-direction:column;gap:14px}
+.panel{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h3{font-size:16px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.grid a{display:flex;align-items:center;justify-content:center;height:30px;border-radius:7px;border:1px solid var(--line);font-size:13px;text-decoration:none;background:var(--surface)}
+.grid a.done{background:var(--success-soft);border-color:#b9d8c5;color:var(--success);font-weight:600}
+.grid a.part{background:#fbf1d9;border-color:#e9d39b;color:#7a5a12;font-weight:600}
+.grid a.now{outline:2px solid var(--cobalt)}
+.total{font:600 30px "Young Serif",serif}
+.small{font-size:13px;color:var(--muted)}
+.state{display:flex;gap:6px;margin-bottom:12px}
+.state span{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.state span.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.banner{max-width:1120px;margin:16px auto 0;padding:0 28px}
+.banner div{background:var(--surface);border:1px dashed var(--line-strong);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--muted)}
+</style></head><body>
+<div class="mock-note">Mockup 2 of 2 · Paper page · /predicted-papers/igcse-maths-0580/paper-2-set-a · shows Q1–Q3 while sitting and Q4 after "Mark my paper". Sample questions written for this mockup.</div>
+<header class="site"><span class="logo">PastPaperPrep</span><nav><span>Banks</span><span>Past papers</span><span class="on">Predicted papers</span><span>Notes</span><span>Pricing</span></nav></header>
+<div class="bar">
+  <div><div class="title">IGCSE Maths 0580 · Predicted Paper 2 (Extended) · Set A</div><div class="meta">May/June 2027 practice · Non-calculator · 2 hours · 100 marks</div></div>
+  <div class="grow"></div>
+  <span class="timer" title="Pause or hide the timer">1:42:08</span>
+  <a class="btn small ghost" href="#">PDF</a>
+  <a class="btn small primary" href="#">Mark my paper</a>
+</div>
+<div class="banner"><div>Answer on screen or on paper. When you finish, mark each question with the mark scheme and see a worked solution.</div></div>
+<div class="layout">
+  <main class="sheet">
+    <div class="q"><div class="qhead"><span class="qn">1</span><div class="qbody">
+      <p>Write 0.000 407 in standard form.</p>
+      <div class="ans"><input value="4.07 × 10⁻⁴" aria-label="Answer"><span class="mk">[1]</span></div>
+    </div></div></div>
+
+    <div class="q"><div class="qhead"><span class="qn">2</span><div class="qbody">
+      <p>Simplify fully.</p>
+      <p style="text-align:center">(3<i>x</i><sup>4</sup><i>y</i><sup>2</sup>)<sup>3</sup></p>
+      <div class="ans"><input placeholder="Your answer" aria-label="Answer"><span class="mk">[2]</span></div>
+    </div></div></div>
+
+    <div class="q"><div class="qhead"><span class="qn">3</span><div class="qbody">
+      <p>A box contains red, blue and green pens in the ratio red : blue : green = 3 : 5 : 4.<br>There are 18 more blue pens than red pens.</p>
+      <p>Find the number of green pens.</p>
+      <div class="ans"><span class="dots"></span><span class="mk">[2]</span></div>
+    </div></div></div>
+
+    <div class="q"><div class="qhead"><span class="qn">4</span><div class="qbody">
+      <p>Solve the simultaneous equations.<br>You must show all your working.</p>
+      <p style="text-align:center">3<i>x</i> + 2<i>y</i> = 16<br>5<i>x</i> − 4<i>y</i> = 1</p>
+      <div class="ans"><input value="x = 3, y = 3.5" aria-label="Answer"><span class="mk">[3]</span></div>
+      <div class="ms">
+        <table>
+          <tr><th style="width:34%">Answer</th><th style="width:12%">Marks</th><th>Partial marks</th></tr>
+          <tr><td><i>x</i> = 3, <i>y</i> = 3.5 or 7/2</td><td class="code">3</td><td><b class="mono">M1</b> for correctly eliminating one variable, e.g. 6<i>x</i> + 4<i>y</i> = 32 added to 5<i>x</i> − 4<i>y</i> = 1<br><b class="mono">A1</b> for <i>x</i> = 3 &nbsp; <b class="mono">A1</b> for <i>y</i> = 3.5<br>If 0 scored, <b class="mono">SC1</b> for two values satisfying one equation</td></tr>
+        </table>
+        <details class="worked" open><summary>Worked solution</summary>
+          <ol><li>Double the first equation: 6<i>x</i> + 4<i>y</i> = 32.</li><li>Add it to the second equation: 11<i>x</i> = 33, so <i>x</i> = 3.</li><li>Substitute into 3<i>x</i> + 2<i>y</i> = 16: 9 + 2<i>y</i> = 16, so <i>y</i> = 3.5.</li><li>Check in the second: 15 − 14 = 1 ✓</li></ol>
+        </details>
+        <div class="score">Your mark: <button>0</button><button>1</button><button>2</button><button class="on">3</button><span class="muted" style="margin-left:auto">Ask Pepper to check my working</span></div>
+      </div>
+    </div></div></div>
+  </main>
+
+  <aside class="rail">
+    <div class="panel">
+      <div class="state"><span>Sitting</span><span class="on">Marking</span><span>Results</span></div>
+      <div class="total">58 <span class="small">/ 100 so far</span></div>
+      <div class="small">Marked 17 of 24 questions</div>
+    </div>
+    <div class="panel">
+      <h3>Questions</h3>
+      <div class="grid">
+        <a class="done">1</a><a class="done">2</a><a class="part">3</a><a class="done now">4</a><a class="done">5</a><a class="part">6</a>
+        <a class="done">7</a><a class="done">8</a><a class="done">9</a><a class="part">10</a><a class="done">11</a><a class="done">12</a>
+        <a class="done">13</a><a class="done">14</a><a class="part">15</a><a class="done">16</a><a class="done">17</a><a>18</a>
+        <a>19</a><a>20</a><a>21</a><a>22</a><a>23</a><a>24</a>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>When you finish</h3>
+      <div class="small">You'll see your total, your marks by topic, and links to bank questions on the topics you dropped marks on.</div>
+    </div>
+  </aside>
+</div>
+</body></html>
