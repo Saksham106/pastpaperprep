@@ -3,7 +3,7 @@ import { ARTICLES } from "@/lib/articles";
 import { getCatalogBanksForDisplay } from "@/lib/catalog";
 import { getLandingManifests, paperPath, topicPath } from "@/lib/search-landing";
 import { pastPaperSitemapPaths } from "@/lib/past-paper-pages";
-import { PAST_PAPER_PAGES_UPDATED } from "@/lib/past-paper-seo";
+import { pastPaperLastModified } from "@/lib/past-paper-seo";
 import { notesPaths } from "@/lib/revision-notes";
 import { GRADE_THRESHOLDS } from "@/lib/grade-thresholds";
 import { bankLastUpdated, lastUpdated } from "@/lib/updates";
@@ -23,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/faq` },
     { url: `${SITE_URL}/about` },
     { url: `${SITE_URL}/teachers` },
+    { url: `${SITE_URL}/grade-calculator` },
     { url: `${SITE_URL}/updates` },
     { url: `${SITE_URL}/cambridge-igcse` },
     { url: `${SITE_URL}/ib` },
@@ -39,7 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...manifest.topics.map((topic) => ({ url: `${SITE_URL}${topicPath(manifest.bankSlug, topic)}` })),
       ...manifest.papers.map((paper) => ({ url: `${SITE_URL}${paperPath(manifest.bankSlug, paper)}` })),
     ]),
-    ...pastPapers.map((path) => ({ url: `${SITE_URL}${path}`, lastModified: PAST_PAPER_PAGES_UPDATED })),
+    ...pastPapers.map((path) => ({ url: `${SITE_URL}${path}`, lastModified: pastPaperLastModified(path) })),
     { url: `${SITE_URL}/revision-notes` },
     // Notes carry the date of the newest changelog entry for their course (never the build date).
     ...notesPaths().map((path) => {

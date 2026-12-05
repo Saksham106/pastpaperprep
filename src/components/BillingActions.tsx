@@ -210,57 +210,6 @@ export function CheckoutButton({
   );
 }
 
-export function LifetimeCheckout({ authenticated, previewOnly = false, accessCovered = false, complimentary = false, navigate = defaultNavigate }: { authenticated: boolean; previewOnly?: boolean; accessCovered?: boolean; complimentary?: boolean; navigate?: Navigate }) {
-  const [pending, setPending] = useState(false);
-  const [error, setError] = useState<CheckoutErrorCopy | null>(null);
-  const [needsLogin, setNeedsLogin] = useState(false);
-  const [eligibility, setEligibility] = useState<"loading" | "eligible" | "conversion_eligible" | "covered" | "billing_support" | "payment_issue" | "error">(authenticated ? "loading" : "eligible");
-  // Bumped once a failed renewal is verified as settled, so the server decides again whether Lifetime can be bought.
-  const [eligibilityCheck, setEligibilityCheck] = useState(0);
-  useEffect(() => {
-    if (!authenticated || previewOnly) return;
-    const controller = new AbortController();
-    fetch("/api/billing/lifetime/eligibility", { method: "GET", credentials: "same-origin", cache: "no-store", signal: controller.signal })
-      .then(async (response) => {
-        if (!response.ok) throw new Error("Eligibility could not be verified.");
-        const result = await responsePayload(response);
-        const validOffer = result.priceCents === 29900 && result.currency === "usd" && result.creditCents === 0;
-        if (result.state === "eligible" && validOffer && result.renewalStopsAfterPayment === false) setEligibility("eligible");
-        else if (result.state === "conversion_eligible" && validOffer && result.renewalStopsAfterPayment === true) setEligibility("conversion_eligible");
-        else if (result.state === "covered" && result.reason === "access_covered") setEligibility("covered");
-        else if (result.state === "billing_support" && result.reason === "billing_support") setEligibility("billing_support");
-        else if (result.state === "billing_support" && result.reason === "payment_issue") setEligibility("payment_issue");
-        else throw new Error("Eligibility could not be verified.");
-      })
-      .catch(() => { if (!controller.signal.aborted) setEligibility("error"); });
-    return () => controller.abort();
-  }, [authenticated, previewOnly, eligibilityCheck]);
-  if (accessCovered && complimentary) return <div className="billing-actions"><button className="button primary" disabled type="button">Complimentary access is active</button><p className="custom-bundle-selection-note">This account already has complimentary access.</p></div>;
-  if (accessCovered) return <div className="billing-actions"><button className="button primary" disabled type="button">Lifetime access is active</button><p className="custom-bundle-selection-note">This account already has lifetime access.</p></div>;
-  if (previewOnly) return <div className="billing-actions"><button className="button primary" disabled type="button">Unlock lifetime access</button><p className="custom-bundle-selection-note">Preview only — checkout is disabled.</p></div>;
-  if (eligibility === "loading") return <div className="billing-actions"><button className="button primary" disabled type="button">Checking billing eligibility…</button></div>;
-  if (eligibility === "covered") return <div className="billing-actions"><button className="button primary" disabled type="button">Access is already active</button><p className="custom-bundle-selection-note">This account already has lifetime or complimentary access.</p></div>;
-  // One step only: paying the failed renewal (a disabled checkout button beside it read as a second action).
-  if (eligibility === "payment_issue") return <div className="billing-actions"><CheckoutErrorNotice error={copyForCheckoutError("PAYMENT_ISSUE")} navigate={navigate} onResolved={() => { setEligibility("loading"); setEligibilityCheck((count) => count + 1); }} /></div>;
-  if (eligibility === "billing_support" || eligibility === "error") return <div className="billing-actions"><button className="button primary" disabled type="button">Lifetime checkout unavailable</button><p className="custom-bundle-selection-note">We couldn’t safely verify this billing arrangement. Manage billing or contact support before purchasing.</p></div>;
-  if (!authenticated) return <Link prefetch={false} className="button primary" href={`/login?next=${encodeURIComponent("/pricing?plan=lifetime")}`}>Unlock lifetime access</Link>;
-  async function start() {
-    if (pending) return;
-    setPending(true); setError(null);
-    let responseStatus: number | undefined;
-    try {
-      const response = await fetch("/api/billing/lifetime/checkout", { method: "POST", credentials: "same-origin", cache: "no-store" });
-      responseStatus = response.status;
-      const payload = await responsePayload(response);
-      if (response.status === 401) { setNeedsLogin(true); return; }
-      if (!response.ok) { setError(checkoutErrorCopy(response.status, payload)); return; }
-      navigate(trustedStripeUrl(payload.url, "checkout.stripe.com"));
-    } catch { setError(responseStatus === undefined ? NETWORK_ERROR_COPY : checkoutErrorCopy(responseStatus, {})); }
-    finally { setPending(false); }
-  }
-  return <div className="billing-actions"><button className="button primary" type="button" disabled={pending} onClick={start}>{pending ? "Opening secure checkout…" : "Unlock lifetime access"}</button>{eligibility === "conversion_eligible" ? <p className="custom-bundle-selection-note">After this payment is verified, your current subscription renewals stop. No automatic credit or refund for prepaid time.</p> : null}{needsLogin ? <Link prefetch={false} href={`/login?next=${encodeURIComponent("/pricing?plan=lifetime")}`}>Sign in to continue</Link> : null}{error ? <CheckoutErrorNotice error={error} navigate={navigate} /> : null}</div>;
-}
-
 export function CheckoutButtons({ productId, navigate = defaultNavigate }: { productId: ProductId; navigate?: Navigate }) {
   const [pending, setPending] = useState(false);
   return (

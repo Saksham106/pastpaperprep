@@ -6,9 +6,14 @@ import type { WholePaperSummary } from './whole-paper-types';
 
 /** Copy and structured data for the free past-paper pages. Every fact comes from the papers passed in. */
 export const SITE_URL = 'https://pastpaperprep.com';
-/** Last change to the past-paper page templates or copy; the sitemap's lastmod for every library page.
- * Bump it with any change to what these pages say, so search engines re-crawl them. */
+/** Last change to the copy of single paper, year and paper-number pages; their sitemap lastmod.
+ * Bump it only when what those pages say changes, so lastmod stays honest. */
 export const PAST_PAPER_PAGES_UPDATED = '2026-11-07';
+/** Last change to the hub and subject pages (/past-papers, /past-papers/{board or subject}): new titles 2026-12-04. */
+export const PAST_PAPER_HUBS_UPDATED = '2026-12-04';
+/** Sitemap lastmod for a /past-papers path: hubs and subject pages, or the deeper paper pages. */
+export const pastPaperLastModified = (path: string): string =>
+  path.split('/').filter(Boolean).length <= 2 ? PAST_PAPER_HUBS_UPDATED : PAST_PAPER_PAGES_UPDATED;
 /** Titles longer than this drop the " | PastPaperPrep" suffix, so search results show the whole title. */
 const TITLE_LIMIT = 60;
 export type PageCopy = { title: string; description: string; h1: string; answer: string };
@@ -57,14 +62,17 @@ export function formatDuration(minutes: number): string {
 
 const HUB: Record<'all' | PastPaperQualification, Pick<PageCopy, 'title' | 'h1'>> = {
   all: { title: 'Free IGCSE, A Level & IB Past Papers with Mark Schemes', h1: 'Free IGCSE, A Level & IB past papers' },
-  igcse: { title: 'Cambridge IGCSE Past Papers with Mark Schemes', h1: 'Cambridge IGCSE past papers' },
-  ib: { title: 'IB Past Papers with Markschemes', h1: 'IB past papers' },
-  'a-level': { title: 'Cambridge A Level Past Papers with Mark Schemes', h1: 'Cambridge A Level past papers' },
+  igcse: { title: 'Free Cambridge IGCSE Past Papers & Mark Schemes PDF', h1: 'Cambridge IGCSE past papers' },
+  ib: { title: 'Free IB Past Papers & Markschemes PDF, All Subjects', h1: 'IB past papers' },
+  'a-level': { title: 'Free Cambridge A Level Past Papers & Mark Schemes PDF', h1: 'Cambridge A Level past papers' },
   cbse: { title: 'CBSE Class 10 & 12 Past Papers with Marking Schemes', h1: 'CBSE past papers' },
 };
 export function hubCopy(paperCount: number, qualification?: PastPaperQualification): PageCopy {
   const scope = qualification === 'igcse' ? 'Cambridge IGCSE' : qualification === 'ib' ? 'IB Diploma' : qualification === 'a-level' ? 'Cambridge A Level' : qualification === 'cbse' ? 'CBSE' : 'Cambridge IGCSE, A Level and IB';
-  return { ...HUB[qualification ?? 'all'], description: `${paperCount.toLocaleString('en-US')} ${scope} past papers with mark schemes. Time them, and mark supported papers to see which topics to fix. Free, no sign-up.`, answer: 'Every paper with its mark scheme. Time it, and mark supported papers to see what to fix.' };
+  // Bing 2026-12-04: the IB and IGCSE hubs sat around position 8 for "ib past papers" / "igcse past papers" with almost
+  // no clicks, so titles and descriptions lead with what searchers type: free, PDF, by subject and session.
+  const schemes = qualification === 'ib' ? 'markschemes' : qualification === 'cbse' ? 'marking schemes' : 'mark schemes';
+  return { ...HUB[qualification ?? 'all'], description: `${paperCount.toLocaleString('en-US')} ${scope} past papers with ${schemes}, by subject, year and session. Free PDFs, no sign-up. Time them, and mark supported papers.`, answer: 'Every paper with its mark scheme. Time it, and mark supported papers to see what to fix.' };
 }
 
 /** Board-level questions for the IGCSE and IB hubs; every claim is general and true for the whole board. */
@@ -100,7 +108,7 @@ export function hubFaq(qualification: PastPaperQualification): FaqItem[] {
 export function subjectCopy(bank: CatalogBank, papers: readonly WholePaperSummary[]): PageCopy {
   const name = subjectSearchName(bank), n = papers.length;
   return {
-    title: fitTitle(`${name} Past Papers & Mark Schemes (${yearRange(papers)})`, `${name} Past Papers & Mark Schemes`, `${name} Past Papers`),
+    title: fitTitle(`Free ${name} Past Papers & Mark Schemes (${yearRange(papers)})`, `${name} Past Papers & Mark Schemes (${yearRange(papers)})`, `${name} Past Papers & Mark Schemes`, `${name} Past Papers`),
     h1: `${name} past papers`,
     description: fitDescription(
       `Every ${name} past paper from ${yearRange(papers)} with its ${scheme(bank)}.${papers.every(p => p.reportAvailable) ? ' Time it, mark it and see which topics to fix.' : papers.some(p => p.reportAvailable) ? ' Time it, and mark supported papers to see which topics to fix.' : ''} Free, no sign-up.`,

@@ -43,13 +43,13 @@ export function LessonSearch({ items }: { items: HomeItem[] }) {
   const hits = searchItems(items, query).slice(0, 8);
   const open = query.trim() !== "" && !dismissed;
   const ctx = useNotesContext();
-  // One event per search interaction: the first of idle, Enter or a result click. The query text is never sent.
+  // One event per search interaction: the first of idle, Enter or a result click.
   const reportedFor = useRef("");
   const found = hits.length > 0;
   const report = () => {
     if (!open || reportedFor.current === query) return;
     reportedFor.current = query;
-    trackSearch(ctx, found);
+    trackSearch(ctx, found, query);
   };
   useEffect(() => {
     if (query.trim() === "") {
@@ -59,7 +59,7 @@ export function LessonSearch({ items }: { items: HomeItem[] }) {
     const timer = setTimeout(() => {
       if (reportedFor.current === query) return;
       reportedFor.current = query;
-      trackSearch(ctx, found);
+      trackSearch(ctx, found, query);
     }, SEARCH_IDLE_MS);
     return () => clearTimeout(timer);
   }, [query, found, ctx]);

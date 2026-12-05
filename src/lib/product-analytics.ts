@@ -136,7 +136,7 @@ function withEventContext<T extends { event?: string; properties?: Record<string
  * Heatmap and dead-click data only leaves the page on public study pages. Sign-in, account,
  * dashboard, worksheets, invite/referral and anything else never send click positions.
  */
-const BEHAVIOUR_CAPTURE_PATH = /^\/(?:$|banks(?:\/|$)|past-papers(?:\/|$)|revision-notes(?:\/|$)|articles(?:\/|$)|pricing\/?$|cambridge-igcse(?:\/|$)|cambridge-a-level(?:\/|$)|ib(?:\/|$)|syllabus(?:\/|$)|grade-thresholds(?:\/|$)|teachers(?:\/|$)|updates(?:\/|$)|faq\/?$)/;
+const BEHAVIOUR_CAPTURE_PATH = /^\/(?:$|banks(?:\/|$)|past-papers(?:\/|$)|revision-notes(?:\/|$)|articles(?:\/|$)|pricing\/?$|cambridge-igcse(?:\/|$)|cambridge-a-level(?:\/|$)|ib(?:\/|$)|syllabus(?:\/|$)|grade-thresholds(?:\/|$)|grade-calculator\/?$|teachers(?:\/|$)|updates(?:\/|$)|faq\/?$)/;
 export function isBehaviourCapturePath(pathname: string): boolean {
   return BEHAVIOUR_CAPTURE_PATH.test(pathname);
 }
@@ -148,7 +148,8 @@ function pageviewPath(url: unknown): string | null {
 }
 
 // Invite and referral links carry a code in the path; analytics only needs the route.
-const CODE_PATH = /^\/(invite|r)\/[^/]+/;
+// Bearer tokens in paths: invite/referral codes, parent pay links, parent-update confirm/stop links.
+const CODE_PATH = /^\/(invite|r|pay|parent-updates\/(?:confirm|stop))\/[^/]+/;
 function scrubPath(pathname: string): string {
   return pathname.replace(CODE_PATH, "/$1/:code");
 }

@@ -14,6 +14,7 @@ import { captureConversionOutcome } from "@/lib/server-conversion-analytics";
 import { lifetimeCheckoutMetadataIsValid, LIFETIME_OFFER } from "@/lib/lifetime-offer";
 import { finishLifetimeConversion } from "@/lib/lifetime-conversion-fulfillment";
 import { fulfillHelperPack, revokeHelperPackPayment } from "@/lib/helper/pack-fulfillment";
+import { fulfillExamPass, revokeExamPassPayment } from "@/lib/exam-pass-fulfillment";
 import { adoptRenewalPaymentMethod } from "@/lib/renewal-card-adoption";
 
 export const runtime = "nodejs";
@@ -70,6 +71,10 @@ async function handlePOST(request: Request) {
     const session = event.data.object as Stripe.Checkout.Session;
     if (session.metadata?.purchase_type === "helper_credits") {
       const result = await fulfillHelperPack(stripe, admin, session, event.created);
+      return NextResponse.json(result.body, { status: result.status });
+    }
+    if (session.metadata?.purchase_type === "exam_pass") {
+      const result = await fulfillExamPass(stripe, admin, session, event.created);
       return NextResponse.json(result.body, { status: result.status });
     }
     if (session.metadata?.purchase_type !== "lifetime") return NextResponse.json({ received: true });
@@ -165,6 +170,11 @@ async function handlePOST(request: Request) {
         return NextResponse.json({ error: "Credit pack revocation failed" }, { status: 500 });
       }
       const fullRefund = !isDispute && (charge as Stripe.Charge).amount_refunded >= (charge as Stripe.Charge).amount;
+      // Exam passes: a full refund or a new dispute ends the pass. A partial (goodwill) refund keeps it.
+      const passRevocation = fullRefund ? "refunded" : event.type === "charge.dispute.created" ? "disputed" : null;
+      if (passRevocation && !(await revokeExamPassPayment(stripe, admin, pi, passRevocation))) {
+        return NextResponse.json({ error: "Exam pass revocation failed" }, { status: 500 });
+      }
       const dispute = isDispute ? charge as Stripe.Dispute : null;
       const disputeId = dispute?.id;
       if (dispute && disputeId) {

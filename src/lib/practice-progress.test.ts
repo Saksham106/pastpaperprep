@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   continueTarget, coverageGap, examMonthChoices, isPaperMarked, localDay, looksLikeRevision, milestones, nextQuestionHref, pickSuggestion,
-  practiceSuggestions, summarizePractice, topicProgress, validTimeZone, weeksToExams, WEEK_TARGET, type PracticeRow,
+  practiceSuggestions, summarizePractice, topicProgress, validTimeZone, weeksToExams, WEEK_TARGET, MAX_FREEZES, type PracticeRow,
   type SuggestionContext,
 } from "@/lib/practice-progress";
 
@@ -45,6 +45,34 @@ describe("summarizePractice", () => {
     expect(summary.streak).toBe(2);
     expect(summary.best).toBe(2);
     expect(summary.reachedStreaks[2]).toBe("2026-11-30");
+  });
+
+  it("earns a freeze every 4 counted weeks and spends it on a missed week, keeping the streak", () => {
+    const summary = summarizePractice([
+      ...rows("2026-10-06", WEEK_TARGET), ...rows("2026-10-13", WEEK_TARGET), ...rows("2026-10-20", WEEK_TARGET), ...rows("2026-10-27", WEEK_TARGET),
+      ...rows("2026-11-03", 1), // missed: the freeze covers it
+      ...rows("2026-11-10", WEEK_TARGET), ...rows("2026-11-17", WEEK_TARGET), ...rows("2026-11-24", WEEK_TARGET),
+    ], { now: NOW });
+    expect(summary.streak).toBe(7);
+    expect(summary.frozenWeeks).toEqual(["2026-11-02"]);
+    expect(summary.freezes).toBe(0);
+  });
+
+  it("covers last week with a freeze, and a second missed week without one breaks the streak", () => {
+    const four = [...rows("2026-10-27", WEEK_TARGET), ...rows("2026-11-03", WEEK_TARGET), ...rows("2026-11-10", WEEK_TARGET), ...rows("2026-11-17", WEEK_TARGET)];
+    const kept = summarizePractice(four, { now: NOW });
+    expect(kept.streak).toBe(4);
+    expect(kept.frozenWeeks).toEqual(["2026-11-23"]);
+    const broken = summarizePractice([...rows("2026-10-20", WEEK_TARGET), ...rows("2026-10-27", WEEK_TARGET), ...rows("2026-11-03", WEEK_TARGET), ...rows("2026-11-10", WEEK_TARGET)], { now: NOW });
+    expect(broken.frozenWeeks).toEqual(["2026-11-16"]);
+    expect(broken.streak).toBe(0);
+    expect(broken.best).toBe(4);
+  });
+
+  it("holds at most two freezes and never spends one without a streak", () => {
+    const twelve = Array.from({ length: 12 }, (_, i) => rows(new Date(Date.UTC(2026, 8, 1 + i * 7)).toISOString().slice(0, 10), WEEK_TARGET, "ib-hl", `w${i}`)).flat();
+    expect(summarizePractice(twelve, { now: new Date("2026-11-24T10:00:00Z") }).freezes).toBe(MAX_FREEZES);
+    expect(summarizePractice([...rows("2026-11-03", 1), ...rows("2026-11-17", 1)], { now: NOW }).frozenWeeks).toEqual([]);
   });
 
   it("remembers a streak that ended last week for the fresh-start message", () => {
@@ -125,7 +153,10 @@ describe("suggestions", () => {
   it("warns about a streak only from Friday, before this week counts", () => {
     expect(practiceSuggestions(context({}, streakRows, NOW))[0]?.kind).not.toBe("streak_risk");
     const risk = practiceSuggestions(context({}, streakRows, friday))[0];
-    expect(risk).toMatchObject({ kind: "streak_risk", text: "Your 4-week streak ends Sunday. 5 more questions keeps it." });
+    // Four counted weeks earn a freeze, so the reminder says it would cover the week.
+    expect(risk).toMatchObject({ kind: "streak_risk", text: "5 more questions keeps your 4-week streak. If not, a freeze covers this week." });
+    const three = practiceSuggestions(context({}, streakRows.slice(5), friday))[0];
+    expect(three).toMatchObject({ kind: "streak_risk", text: "Your 3-week streak ends Sunday. 5 more questions keeps it." });
     expect(practiceSuggestions(context({ streaksOn: false }, streakRows, friday)).some((item) => item.kind === "streak_risk")).toBe(false);
   });
 

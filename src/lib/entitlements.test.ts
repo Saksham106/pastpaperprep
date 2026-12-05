@@ -34,4 +34,16 @@ describe("entitlement row normalization", () => {
       { product_id: "bundle_custom", status: "active", starts_at: "2026-08-01T00:00:00Z", expires_at: null },
     ])).toEqual([]);
   });
+
+  it("keeps exam passes with their banks and expiry, and drops malformed ones", () => {
+    expect(normalizeEntitlements([
+      { product_id: "exam_pass_banks", selected_bank_ids: ["igcse", "ib-hl"], status: "active", starts_at: "2026-12-04T00:00:00Z", expires_at: "2027-06-30T23:59:59Z" },
+      { product_id: "exam_pass_all", selected_bank_ids: null, status: "active", starts_at: "2026-12-04T00:00:00Z", expires_at: "2027-06-30T23:59:59Z" },
+      { product_id: "exam_pass_banks", status: "active", starts_at: "2026-12-04T00:00:00Z", expires_at: "2027-06-30T23:59:59Z" },
+      { product_id: "exam_pass_all", selected_bank_ids: ["igcse"], status: "active", starts_at: "2026-12-04T00:00:00Z", expires_at: "2027-06-30T23:59:59Z" },
+    ])).toEqual([
+      { productId: "exam_pass_banks", selectedBankIds: ["ib-hl", "igcse"], status: "active", startsAt: "2026-12-04T00:00:00Z", expiresAt: "2027-06-30T23:59:59Z" },
+      { productId: "exam_pass_all", status: "active", startsAt: "2026-12-04T00:00:00Z", expiresAt: "2027-06-30T23:59:59Z" },
+    ]);
+  });
 });

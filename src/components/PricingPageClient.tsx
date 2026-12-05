@@ -86,7 +86,8 @@ function PricingForVisitor({ availableBanks, updated }: Props) {
   const { autoContinue, ...intent } = parsed;
   // Read once: the flag leaves the address as soon as it's acted on, and that must not undo the hand-off.
   const [continueToCheckout] = useState(autoContinue);
-  const selection = useMemo(() => continueToCheckout ? selectionFromIntent(parsed) : null, [continueToCheckout, parsed]);
+  // Subscription checkouts only: an exam pass link never starts a subscription Checkout by itself.
+  const selection = useMemo(() => continueToCheckout && !parsed.initialPassSelected ? selectionFromIntent(parsed) : null, [continueToCheckout, parsed]);
   const { state, retry } = usePricingAccount();
   if (state.status === "loading") {
     return <PricingShell busy><div className="pricing-account-pending" role="status"><span className="sr-only">Loading your plan</span></div></PricingShell>;

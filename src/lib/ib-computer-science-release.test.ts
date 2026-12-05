@@ -18,6 +18,7 @@ import { normalizeBankQuestions } from "@/lib/questions";
 import { qualificationOfBank, SUBJECT_SLUGS } from "@/lib/past-paper-catalog";
 import { courseToneForBank } from "@/components/CourseIcon";
 import { inferredPdfDpiForBank } from "@/lib/pdf-export";
+import { missingCarryForward } from "@/lib/migration-carry-forward";
 
 const ROOT = process.cwd();
 const sha = (value: unknown) => createHash("sha256").update(typeof value === "string" ? value : JSON.stringify(value)).digest("hex");
@@ -357,11 +358,7 @@ describe("IB Computer Science shared tree and the two banks together", () => {
     // with both IB Computer Science products and slugs intact (a later bank release does exactly that).
     for (const later of migrations.filter((file) => file > name)) {
       const body = readFileSync(join(ROOT, "supabase/migrations", later), "utf8");
-      const redefines = ["is_valid_custom_bank_ids", "confirm_addon_billing_checkout", "confirm_billing_checkout", "apply_stripe_subscription_event"].some((fn) => body.includes(`function public.${fn}`))
-        || /products_known_id|stripe_price_catalog_product_id_check/.test(body);
-      if (!redefines) continue;
-      for (const product of ["bank_ib_computer_science_hl", "bank_ib_computer_science_sl"]) expect(body.match(new RegExp(`'${product}'`, "g"))?.length, `${later} drops ${product}`).toBe(6);
-      for (const slug of ["ib-computer-science-hl", "ib-computer-science-sl"]) expect(body.match(new RegExp(`'${slug}'`, "g"))?.length, `${later} drops ${slug}`).toBe(3);
+      expect(missingCarryForward(body, { products: ["bank_ib_computer_science_hl", "bank_ib_computer_science_sl"], slugs: ["ib-computer-science-hl", "ib-computer-science-sl"] }), later).toEqual([]);
     }
     const migration = readFileSync(join(ROOT, "supabase/migrations", name), "utf8");
     expect(migration.startsWith("begin;")).toBe(true);

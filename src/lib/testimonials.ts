@@ -7,17 +7,21 @@ import { qualificationIdOfSlug, type QualificationId } from "@/lib/qualification
 
 export type Testimonial = { quote: string; name: string; detail: string };
 
+const DANIEL: Testimonial = { quote: "My grades went from 5s to 7s in about two months of using this daily.", name: "Daniel O'C.", detail: "Year 11, Cambridge IGCSE, Ireland" };
+const ELENA: Testimonial = { quote: "The only revision site my daughter actually opens without me asking.", name: "Elena R.", detail: "Parent, IB DP, Poland" };
+const REBECCA: Testimonial = { quote: "I've been tutoring maths for nine years. This is the first tool I recommend without caveats.", name: "Rebecca Lindqvist", detail: "IB & IGCSE Maths Tutor, 9 yrs, Sweden" };
+
 export const HOME_TESTIMONIALS: readonly Testimonial[] = [
   { quote: "Way better than scrolling through PDFs on my laptop at 1am.", name: "Linh T.", detail: "IB DP Year 2, Vietnam" },
-  { quote: "My grades went from 5s to 7s in about two months of using this daily.", name: "Daniel O'C.", detail: "Year 11, Cambridge IGCSE, Ireland" },
+  DANIEL,
   { quote: "I use it on the bus. Ten questions a ride adds up fast.", name: "Aisha M.", detail: "Year 10, Cambridge IGCSE, Singapore" },
 ];
 
 export const PRICING_TESTIMONIALS: readonly Testimonial[] = [
   { quote: "I was skeptical because it's cheap. The question bank is not cheap quality.", name: "Lucas M.", detail: "IB DP Year 1, Brazil" },
-  { quote: "The only revision site my daughter actually opens without me asking.", name: "Elena R.", detail: "Parent, IB DP, Poland" },
+  ELENA,
   { quote: "Cancel anytime actually meant cancel anytime. No fight, no email maze.", name: "George W.", detail: "Year 11, Cambridge IGCSE, UK" },
-  { quote: "I've been tutoring maths for nine years. This is the first tool I recommend without caveats.", name: "Rebecca Lindqvist", detail: "IB & IGCSE Maths Tutor, 9 yrs, Sweden" },
+  REBECCA,
 ];
 
 const BANK_TESTIMONIALS: readonly Testimonial[] = [
@@ -38,6 +42,9 @@ const TOPIC_TESTIMONIAL: Testimonial = { quote: "Every question for that one sub
 // prove it was worth it." read as the size of the free tier; he meant the 20-question preview before sign-up.
 export const SIGNUP_GATE_TESTIMONIAL: Testimonial = { quote: "The first 20 questions were enough to get me to sign up.", name: "Ryan H.", detail: "IB DP Year 2, Canada" };
 export const ABOUT_TESTIMONIAL: Testimonial = { quote: "I'm a full-time IGCSE tutor and I point every student here now.", name: "Amara Osei", detail: "IGCSE & IB Sciences Tutor, 6 yrs, Ghana" };
+
+/** On the parent pay page: a parent first, then the tutors, then a student's result. */
+export const PARENT_TESTIMONIALS: readonly Testimonial[] = [ELENA, REBECCA, ABOUT_TESTIMONIAL, DANIEL];
 
 /**
  * Boards with no quotes from their own students yet. Their pages show no quote rather than another board's
@@ -62,4 +69,10 @@ export function bankTestimonial(slug: string): Testimonial | undefined {
 /** Biology 0610 topic pages carry Carlos's topic-search quote; every other topic page uses the general one. */
 export function topicTestimonial(bankSlug: string): Testimonial | undefined {
   return testimonialForBank(bankSlug, bankSlug === "igcse-biology-0610" ? BIOLOGY_TOPIC_TESTIMONIAL : TOPIC_TESTIMONIAL);
+}
+
+/** Parent quotes for a pay link: none when every bank on it is from a board without quotes of its own. */
+export function parentTestimonials(bankSlugs: readonly string[] | "all"): readonly Testimonial[] {
+  if (bankSlugs === "all") return PARENT_TESTIMONIALS;
+  return bankSlugs.some((slug) => testimonialForBank(slug, ELENA)) ? PARENT_TESTIMONIALS : [];
 }

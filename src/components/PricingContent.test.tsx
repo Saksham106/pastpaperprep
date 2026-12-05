@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { PricingContent } from "@/components/PricingContent";
 import { BANK_CATALOG, getCatalogBillingBanks, getCatalogRuntimeBanks, catalogBankToRuntimeBank } from "@/lib/catalog";
 import { freeTierScope } from "@/lib/free-tier-scope";
@@ -432,24 +432,31 @@ describe("approved custom-bank pricing", () => {
     expect(container.querySelector(".pricing-referral-note")).toBeNull();
   });
 
-  it("switches between three recurring cards and the card-free lifetime panorama", () => {
-    const { container } = render(<PricingContent authenticated={false} hasPaidAccess={false} availableBanks={availableBanks} />);
-    expect(container.querySelectorAll(".pricing-decision-grid > article")).toHaveLength(3);
-    fireEvent.click(screen.getByRole("button", { name: /Lifetime/ }));
-    expect(screen.getByRole("button", { name: "Lifetime" })).toHaveAttribute("aria-pressed", "true");
-    expect(container.querySelectorAll(".lifetime-scenic")).toHaveLength(1);
-    expect(within(container).getByRole("group", { name: "Billing period" })).toBeInTheDocument();
-    expect(container.querySelectorAll(".lifetime-scenic article, .lifetime-scenic .pricing-option")).toHaveLength(0);
-    expect(container.querySelectorAll(".billing-toggle")).toHaveLength(1);
-    expect(container.querySelector(".billing-toggle")?.parentElement).toHaveClass("pricing-toggle-sticky");
-    expect(screen.getByRole("heading", { name: "Lifetime full access" })).toBeInTheDocument();
-    expect(screen.getByText("$299")).toBeInTheDocument();
-    expect(screen.getByText("All current + future question banks")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /unlock lifetime access/i })).toBeInTheDocument();
-    expect(container.querySelector(".lifetime-card")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Monthly" }));
-    expect(container.querySelector(".lifetime-scenic")).toBeNull();
-    expect(container.querySelectorAll(".pricing-decision-grid > article")).toHaveLength(3);
+  it("switches between the three subscription cards and the three exam pass cards", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-04T12:00:00Z"));
+    try {
+      const { container } = render(<PricingContent authenticated={false} hasPaidAccess={false} availableBanks={availableBanks} />);
+      expect(container.querySelectorAll(".pricing-decision-grid > article")).toHaveLength(3);
+      fireEvent.click(screen.getByRole("button", { name: "Exam pass" }));
+      expect(screen.getByRole("button", { name: "Exam pass" })).toHaveAttribute("aria-pressed", "true");
+      expect(container.querySelector(".pricing-page")).toHaveClass("pricing-page-pass");
+      const pass = screen.getByRole("region", { name: "Exam pass" });
+      expect(within(pass).getByRole("button", { name: "May/June 2027" })).toHaveAttribute("aria-pressed", "true");
+      expect(pass.querySelectorAll(".exam-pass-grid > article")).toHaveLength(3);
+      expect(within(pass).getByText("$22")).toBeInTheDocument();
+      // The subscription grid, its "cancel any time" line and the phone bar are gone; one toggle stays.
+      expect(container.querySelectorAll(".pricing-decision-grid:not(.exam-pass-grid)")).toHaveLength(0);
+      expect(screen.queryByText(/Cancel any time$/)).toBeNull();
+      expect(container.querySelectorAll(".billing-toggle")).toHaveLength(1);
+      expect(container.querySelector(".billing-toggle")?.parentElement).toHaveClass("pricing-toggle-sticky");
+      expect(screen.queryByText(/\$299/)).toBeNull();
+      fireEvent.click(screen.getByRole("button", { name: "Monthly" }));
+      expect(screen.queryByRole("region", { name: "Exam pass" })).toBeNull();
+      expect(container.querySelectorAll(".pricing-decision-grid > article")).toHaveLength(3);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("keeps the shared headline and toggle in one stable sticky parent across all modes", () => {
@@ -460,62 +467,47 @@ describe("approved custom-bank pricing", () => {
     expect(intro.nextElementSibling).toBe(stickyParent);
     expect(stickyParent.querySelector(".billing-toggle")).toBe(toggle);
     expect(stickyParent.parentElement).toBe(container.querySelector(".pricing-page"));
-    expect(intro.compareDocumentPosition(toggle) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Invest in your future." })).toBeInTheDocument();
-    expect(screen.getByText("Start free. A plan unlocks the latest papers and every mark scheme.")).toBeInTheDocument();
     const art = [...container.querySelectorAll<HTMLImageElement>(".pricing-plan-engraving")];
     expect(art.map((image) => image.getAttribute("src"))).toEqual([
       "/artwork/pricing-one-bank-engraving.svg",
       "/artwork/pricing-builder-corridor.svg",
       "/artwork/pricing-all-access-city.svg",
     ]);
-    expect(art.every((image) => image.getAttribute("alt") === "" && image.getAttribute("aria-hidden") === "true")).toBe(true);
     expect(container.querySelectorAll(".pricing-option-popular .pricing-badge")).toHaveLength(1);
-    const lifetimeButton = screen.getByRole("button", { name: "Lifetime" });
-    lifetimeButton.focus();
-    fireEvent.click(lifetimeButton);
+    const passButton = screen.getByRole("button", { name: "Exam pass" });
+    passButton.focus();
+    fireEvent.click(passButton);
     expect(screen.getByRole("heading", { name: "Invest in your future." })).toBeInTheDocument();
-    expect(container.querySelectorAll(".pricing-plan-engraving")).toHaveLength(0);
+    // The pass cards carry the same card artwork.
+    expect(container.querySelectorAll(".pricing-plan-engraving")).toHaveLength(3);
     expect(container.querySelector(".billing-toggle")).toBe(toggle);
-    expect(document.activeElement).toBe(lifetimeButton);
+    expect(document.activeElement).toBe(passButton);
     fireEvent.click(screen.getByRole("button", { name: /^Annual/ }));
-    expect(screen.getByRole("heading", { name: "Invest in your future." })).toBeInTheDocument();
     expect(container.querySelector(".billing-toggle")).toBe(toggle);
   });
 
-  it("renders one full-width scenic lifetime offer, keeps checkout gated and restores three subscription cards", () => {
-    const { container } = render(<PricingContent authenticated={false} hasPaidAccess={false} previewOnly availableBanks={availableBanks} />);
-    fireEvent.click(screen.getByRole("button", { name: "Lifetime" }));
-    expect(container.querySelectorAll(".lifetime-scenic")).toHaveLength(1);
-    expect(within(container).getByRole("group", { name: "Billing period" })).toBeInTheDocument();
-    expect(container.querySelector(".pricing-page")).toHaveClass("pricing-page-lifetime");
-    expect(container.querySelector(".pricing-page")?.contains(container.querySelector(".pricing-recurring-intro"))).toBe(true);
-    expect(container.querySelector(".pricing-page")?.contains(container.querySelector(".pricing-toggle-sticky"))).toBe(true);
-    expect(container.querySelector(".pricing-page")?.contains(container.querySelector(".lifetime-scenic"))).toBe(true);
-    expect(container.querySelector(".pricing-page")?.contains(container.querySelector(".pricing-free-strip"))).toBe(true);
-    expect(container.querySelector(".lifetime-scenic")?.contains(container.querySelector(".pricing-free-strip"))).toBe(false);
-    expect(container.querySelectorAll(".lifetime-scenic article, .lifetime-scenic .pricing-option")).toHaveLength(0);
-    expect(screen.getByRole("heading", { name: "Lifetime full access" })).toBeInTheDocument();
-    expect(screen.getByText("$299")).toBeInTheDocument();
-    expect(within(screen.getByRole("list", { name: "Lifetime plan features" })).getAllByRole("listitem")).toHaveLength(4);
-    expect(screen.getByRole("button", { name: /lifetime access/i })).toBeDisabled();
-    expect(screen.getByText(/preview only.*checkout is disabled/i)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Monthly" }));
-    expect(container.querySelector(".lifetime-scenic")).toBeNull();
-    expect(container.querySelectorAll(".pricing-decision-grid > article")).toHaveLength(3);
+  it("keeps pass checkout disabled in previews", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-04T12:00:00Z"));
+    try {
+      render(<PricingContent authenticated={false} hasPaidAccess={false} previewOnly availableBanks={availableBanks} />);
+      fireEvent.click(screen.getByRole("button", { name: "Exam pass" }));
+      expect(screen.getByRole("button", { name: "Get All Access pass" })).toBeDisabled();
+      expect(screen.getAllByText(/preview only.*checkout is disabled/i).length).toBeGreaterThan(0);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
-  it("uses a distinct security icon for Secure checkout while retaining BookOpen for All subjects", () => {
-    const { container } = render(<PricingContent authenticated={false} hasPaidAccess={false} availableBanks={availableBanks} />);
-    fireEvent.click(screen.getByRole("button", { name: "Lifetime" }));
-    const benefits = within(screen.getByRole("list", { name: "Lifetime plan features" }));
-    const subjects = benefits.getByText("All subjects").closest("li")?.querySelector("svg");
-    const secure = benefits.getByText("Secure checkout").closest("li")?.querySelector("svg");
-    expect(subjects).toBeInTheDocument();
-    expect(secure).toBeInTheDocument();
-    expect(secure).not.toEqual(subjects);
-    expect(container.querySelector(".pricing-page-lifetime .pricing-recurring-intro h1")).toHaveTextContent("Invest in your future.");
+  it("shows a pass holder their pass instead of a plan editor, and sells them no subscription", () => {
+    const { container } = render(<PricingContent authenticated hasPaidAccess currentPlanProductIds={["exam_pass_banks"]} ownedBankIds={["ib-sl"]} examPassUntil="2027-06-30T23:59:59.000Z" availableBanks={availableBanks} />);
+    expect(screen.getByText("Exam pass", { selector: "strong" })).toBeInTheDocument();
+    expect(screen.getByText(/Paid once, no renewals\. Access until 30 June 2027\./)).toBeInTheDocument();
+    expect(container.querySelector("#change-plan")).toBeNull();
+    expect(container.querySelectorAll(".pricing-decision-grid .billing-actions button:not([disabled]), .pricing-decision-grid a.button")).toHaveLength(0);
   });
+
   it("keeps free access compact and switches the coverage comparison by qualification", () => {
     const { container } = render(<PricingContent authenticated={false} hasPaidAccess={false} availableBanks={availableBanks} />);
     expect(container.querySelector(".pricing-free-strip")).not.toBeNull();

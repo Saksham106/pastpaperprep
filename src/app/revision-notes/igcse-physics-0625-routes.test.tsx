@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: vi.fn() }));
 
-import { getCourse, lessonPath } from "@/lib/course-notes/course";
+import { coursePaths, getCourse, lessonPath } from "@/lib/course-notes/course";
 import { notesLinksForBank } from "@/lib/course-notes/group-lessons";
 import { lessonPractice } from "@/lib/course-notes/practice";
 import { subtopicHref } from "@/lib/course-notes/subtopic-practice";
@@ -36,7 +36,7 @@ describe("IGCSE Physics 0625 course", () => {
     expect(course.items.items.filter((entry) => entry.level === "Extended").map((entry) => entry.item)).toEqual(["1.6", "4.5.2"]);
     expect(course.lessons).toHaveLength(62);
     expect(await lessonRoute.generateStaticParams()).toHaveLength(62);
-    const paths = notesPaths();
+    const paths = coursePaths(); // every public path; lessons are left out of the sitemap while noindex
     expect(paths).toContain("/revision-notes/igcse-physics-0625");
     for (const lesson of course.lessons) expect(paths).toContain(lessonPath(course, lesson));
     expect(notesLinksForBank("igcse-physics-0625")).toBeDefined();

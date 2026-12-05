@@ -7,6 +7,7 @@ import { AccessReadRecovery } from "@/components/AccessReadRecovery";
 import { isFutureIssuedJwtError } from "@/lib/access-recovery";
 import { captureServerException } from "@/lib/server-error-tracking";
 import { fetchAccessEntitlements } from "@/lib/custom-bundle-access";
+import { readPass } from "@/lib/parent-access-pass";
 import type { AccessEntitlement } from "@/lib/access";
 import { createClient } from "@/lib/supabase/server";
 import { announcementCandidates, newBankSlugs } from "@/lib/announcements";
@@ -26,9 +27,10 @@ export default async function DashboardPage() {
 
   if (typeof userId === "string") {
     // One row is enough to know whether the strip opens on "Continue": only then does it wait for the practice read.
-    const [result, practice] = await Promise.all([
+    const [result, practice, pass] = await Promise.all([
       fetchAccessEntitlements(supabase as never, userId),
       hasAnyPractice(supabase, userId),
+      readPass(supabase, userId),
     ]);
     hasPractice = practice;
     if (result.error) {
@@ -42,21 +44,23 @@ export default async function DashboardPage() {
       throw result.error;
     }
     entitlements = result.rows as typeof entitlements;
-    accessibleBanks = getAvailableBanks().filter(({ slug }) => hasBankAccess(slug, entitlements)).map(({ slug }) => slug);
+    // A parent-pay practice pass opens banks here too; offers and plan cards below read only real entitlements.
+    const viewing = pass ? [...entitlements, pass] : entitlements;
+    accessibleBanks = getAvailableBanks().filter(({ slug }) => hasBankAccess(slug, viewing)).map(({ slug }) => slug);
   }
 
   const banks = getAvailableBanks();
   const now = new Date();
-  // All Access, Lifetime and complimentary all-bank grants already include every new bank.
+  // All Access, Lifetime, an All Access exam pass and complimentary all-bank grants already include every new bank.
   const allAccess = banks.length > 0 && accessibleBanks.length === banks.length;
   const grants = (row: AccessEntitlement) => banks.some(({ slug }) => hasBankAccess(slug, [row], now));
-  // Only a current Stripe subscription can be monthly; Lifetime has nothing to switch.
-  const lifetime = entitlements.some((row) => row.productId === "lifetime_all_access" && grants(row));
+  // Only a current Stripe subscription can be monthly; Lifetime and exam passes have nothing to switch.
+  const oneTime = entitlements.some((row) => (row.productId === "lifetime_all_access" || row.productId === "exam_pass_banks" || row.productId === "exam_pass_all") && grants(row));
   const announcements = typeof userId === "string" ? {
     userId,
     candidates: announcementCandidates({ banks, accessible: accessibleBanks, allAccess, now, pepper: helperConfigured() }),
     boards: allAccess ? [] : [...new Set(accessibleBanks.map(qualificationIdOfSlug))],
-    annualCheck: !lifetime && entitlements.some((row) => row.source === "stripe" && grants(row)),
+    annualCheck: !oneTime && entitlements.some((row) => row.source === "stripe" && grants(row)),
   } : undefined;
   return <DashboardContent authenticated={typeof userId === "string"} accessibleBanks={accessibleBanks} availableBanks={banks} newBanks={newBankSlugs({ banks, now })} announcements={announcements} practice={typeof userId === "string" && hasPractice ? dashboardPractice(userId, accessibleBanks) : undefined} />;
 }

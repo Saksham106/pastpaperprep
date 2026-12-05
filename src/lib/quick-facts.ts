@@ -44,14 +44,15 @@ function freeFact(subject: string, bankName: string, total: number, free: number
   return { question, answer: `${n(free)} of the ${n(total)} ${subject} questions are free to practise. The other ${n(total - free)} need a plan for ${bankName}, from ${planPrice()}.` };
 }
 
-export function topicFacts(input: { bankName: string; topic: string; total: number; free: number; bankTotal: number; years: string; papers: readonly Count[]; explanations: boolean }): QuickFact[] {
+/** `recent`: one sentence on how often the topic came up in the latest complete papers (topic-frequency-data.ts). */
+export function topicFacts(input: { bankName: string; topic: string; total: number; free: number; bankTotal: number; years: string; papers: readonly Count[]; explanations: boolean; recent?: string | null }): QuickFact[] {
   const subject = `${input.bankName} ${input.topic}`;
   const share = input.bankTotal > 0 ? Math.round((input.total / input.bankTotal) * 100) : 0;
   const top = [...input.papers].sort((a, b) => b.count - a.count)[0];
   return [
     {
       question: `How often does ${input.topic} come up in ${input.bankName}?`,
-      answer: `${input.topic} is tagged on ${n(input.total)} of the ${n(input.bankTotal)} ${input.bankName} past-paper questions on PastPaperPrep (${share}%), from papers sat ${input.years}.${top ? ` ${top.label} has the most ${input.topic} questions, with ${n(top.count)}.` : ""} ${ARCHIVE_CAVEAT}`,
+      answer: `${input.topic} is tagged on ${n(input.total)} of the ${n(input.bankTotal)} ${input.bankName} past-paper questions on PastPaperPrep (${share}%), from papers sat ${input.years}.${top ? ` ${top.label} has the most ${input.topic} questions, with ${n(top.count)}.` : ""}${input.recent ? ` ${input.recent}` : ""} ${ARCHIVE_CAVEAT}`,
     },
     freeFact(subject, input.bankName, input.total, input.free),
     markSchemeFact(subject, input.explanations),

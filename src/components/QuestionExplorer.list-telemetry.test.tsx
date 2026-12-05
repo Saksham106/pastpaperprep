@@ -32,14 +32,16 @@ describe("question list telemetry", () => {
     expect(eventsNamed("question_list_more")).toEqual([["question_list_more", { bank: "igcse", shown: 48 }]]);
   });
 
-  it("reports a search that leaves nothing once it settles, without the search text", async () => {
+  it("reports a search that leaves nothing once it settles, with the cleaned query", async () => {
     renderExplorer();
     const input = screen.getByRole("textbox", { name: "Search questions" });
     fireEvent.change(input, { target: { value: "zzqx" } });
-    fireEvent.change(input, { target: { value: "zzqxv" } });
+    fireEvent.change(input, { target: { value: "  ZZQXV " } });
     await vi.waitFor(() => expect(eventsNamed("question_list_empty")).toHaveLength(1), { timeout: 3000 });
-    expect(eventsNamed("question_list_empty")[0]).toEqual(["question_list_empty", { bank: "igcse", filters: 0, search: true, freeOnly: false }]);
-    expect(JSON.stringify(track.mock.calls)).not.toContain("zzqx");
+    expect(eventsNamed("question_list_empty")[0]).toEqual(["question_list_empty", { bank: "igcse", filters: 0, search: true, freeOnly: false, query: "zzqxv" }]);
+    await vi.waitFor(() => expect(eventsNamed("search_settled")).toHaveLength(1), { timeout: 4000 });
+    expect(eventsNamed("search_settled")[0]).toEqual(["search_settled", { surface: "bank", query: "zzqxv", results: 0, found: false, bank: "igcse", filters: 0 }]);
+    expect(JSON.stringify(eventsNamed("search_settled"))).not.toContain("\"zzqx\"");
   });
 
   it("does not count a search outage as a dead end", async () => {

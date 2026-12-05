@@ -36,11 +36,6 @@ export const PARTIAL_EXPLANATION_BANKS: Readonly<Record<string, string>> = {
   // Wave 2 (2026-11-29), the same launch-first rule.
   "cbse-12-economics": "CBSE Class 12 Economics launches without explanations (2026-11-29).",
   "cbse-12-accountancy": "CBSE Class 12 Accountancy launches without explanations (2026-11-29).",
-  // 2026-12-03: the 24 papers of 2026 ship first (463 questions), as the other 2026 IGCSE papers did on 2026-10-14;
-  // their explanations follow in an explanations batch. Remove once 0654 is fully explained again.
-  "igcse-coordinated-sciences-0654": "Co-ordinated Sciences 0654 2026 papers ship before their explanations (2026-12-03).",
-  // 2026-12-03: the same rule for the 4 questions of 0478 Feb/March 2021 Paper 22.
-  "igcse-computer-science-0478": "Computer Science 0478 Feb/March 2021 Paper 22 ships before its explanations (2026-12-03).",
 };
 
 describe("article claim: every IGCSE and IB question has a worked explanation", () => {

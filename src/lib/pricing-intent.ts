@@ -9,7 +9,11 @@ import { isUpgradePlacement, type UpgradePlacement } from "@/lib/upgrade-copy";
  */
 export type PricingIntent = {
   initialInterval: "monthly" | "annual";
-  initialLifetimeSelected: boolean;
+  /** The "Exam pass" tab (`plan=pass`; old `plan=lifetime` links open it too). */
+  initialPassSelected: boolean;
+  /** Pass only: the exam session and All Access tier the link asked for. Checked again by the pass route. */
+  initialPassSessionId?: string;
+  initialPassTier?: "all";
   initialProductId?: ProductId;
   initialBankIds?: BankSlug[];
   addOnIntent: boolean;
@@ -31,6 +35,8 @@ function purchaseBanks(value: string | null, availableBanks: readonly Pick<Bank,
   return selected.length ? selected as BankSlug[] : undefined;
 }
 
+const PASS_SESSION = /^[a-z]{3}-[a-z]{3}-\d{4}$/;
+
 function purchaseProduct(value: string | null): ProductId | undefined {
   return PURCHASABLE_PRODUCTS.find((productId) => productId === value);
 }
@@ -39,12 +45,15 @@ export function parsePricingIntent(params: { get(name: string): string | null },
   const initialProductId = purchaseProduct(params.get("product"));
   const initialBankIds = purchaseBanks(params.get("banks"), availableBanks);
   const from = params.get("from") ?? undefined;
+  const plan = params.get("plan");
   return {
     initialInterval: params.get("interval") === "annual" ? "annual" : "monthly",
-    initialLifetimeSelected: params.get("plan") === "lifetime",
+    initialPassSelected: plan === "pass" || plan === "lifetime",
+    initialPassSessionId: plan === "pass" ? PASS_SESSION.exec(params.get("session") ?? "")?.[0] : undefined,
+    initialPassTier: plan === "pass" && params.get("tier") === "all" ? "all" : undefined,
     initialProductId,
     initialBankIds,
-    addOnIntent: Boolean(initialProductId || initialBankIds?.length),
+    addOnIntent: plan !== "pass" && plan !== "lifetime" && Boolean(initialProductId || initialBankIds?.length),
     source: isUpgradePlacement(from) ? from : undefined,
     checkoutStatus: params.get("checkout") === "cancelled" ? "cancelled" : undefined,
     autoContinue: params.get("continue") === "1",
@@ -53,7 +62,7 @@ export function parsePricingIntent(params: { get(name: string): string | null },
 
 /**
  * Runs before the pricing markup is parsed. When the URL changes what the first screen shows
- * (annual, Lifetime, a bank or a builder selection), the CDN's default grid is hidden by CSS until
+ * (annual, the exam pass, a bank or a builder selection), the CDN's default grid is hidden by CSS until
  * the browser renders the requested view, so it never swaps in visibly.
  */
-export const PRICING_INTENT_HINT_SCRIPT = `try{var p=new URLSearchParams(location.search);if(p.get("interval")==="annual"||p.get("plan")==="lifetime"||p.has("product")||p.has("banks"))document.documentElement.dataset.pricingIntent="1"}catch(e){}`;
+export const PRICING_INTENT_HINT_SCRIPT = `try{var p=new URLSearchParams(location.search);if(p.get("interval")==="annual"||p.get("plan")==="pass"||p.get("plan")==="lifetime"||p.has("product")||p.has("banks"))document.documentElement.dataset.pricingIntent="1"}catch(e){}`;

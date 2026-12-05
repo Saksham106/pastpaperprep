@@ -7,6 +7,7 @@ import { getCatalogBank, getCatalogBanksForDisplay } from "@/lib/catalog";
 import { socialPreview } from "@/lib/seo";
 import { fitTitle, pageTitle, subjectSearchName } from "@/lib/past-paper-seo";
 import { notesCardForBank, notesLinksForBank } from "@/lib/course-notes/group-lessons";
+import { topicPageFrequency } from "@/lib/topic-frequency-data";
 import {
   bankSearchName,
   getLandingManifest,
@@ -95,6 +96,7 @@ export default async function TopicPage({
   const routePreset = { topic: topic.label };
   const explorer = await loadBankExplorer(bank.slug, routePreset);
   if (!explorer) notFound();
+  const frequency = await topicPageFrequency(bank.slug, topic.label, subjectSearchName(bank));
   return (
     <SearchDetail
       bank={bank}
@@ -104,6 +106,7 @@ export default async function TopicPage({
       label={topic.label}
       canonicalPath={topicPath(bank.slug, topic)}
       stats={landingDetailStats(bank.slug, explorer.routeMatches, "topic")}
+      frequency={frequency}
       related={manifest.topics
         .filter((item) => item.slug !== topic.slug)
         .map((item) => ({ label: item.label, href: topicPath(bank.slug, item), count: item.count }))}

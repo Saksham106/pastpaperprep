@@ -11,6 +11,8 @@ describe("checkout pending state", () => {
   it("round-trips with and without a session id and rejects malformed, stale or future cookies", () => {
     const pending = { status: "lifetime-pending" as const, startedAt: now - 5_000, sessionId: "cs_test_a1B2" };
     expect(parseCheckoutPending(serializeCheckoutPending(pending), now)).toEqual(pending);
+    const pass = { status: "pass-pending" as const, startedAt: now - 5_000, sessionId: "cs_test_a1B2" };
+    expect(parseCheckoutPending(serializeCheckoutPending(pass), now)).toEqual(pass);
     expect(parseCheckoutPending(`success.${now - 5_000}`, now)).toEqual({ status: "success", startedAt: now - 5_000 });
     expect(parseCheckoutPending(`success.${now}.cs_test_bad-id`, now)).toBeNull();
     expect(parseCheckoutPending(`success.${now}.sub_123`, now)).toBeNull();

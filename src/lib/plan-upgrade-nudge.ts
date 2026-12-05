@@ -1,5 +1,6 @@
 import { annualSaleCents, annualSalePercentForBankCount } from "@/lib/annual-sale";
 import { PRICING_MODEL, priceForBankCount, type BillingInterval } from "@/lib/pricing-model";
+import { examPassTotalCents } from "@/lib/exam-pass";
 
 export type PlanUpgradeNudge = {
   /** Bank count after adding one; 6 means the selection becomes All Access. */
@@ -55,5 +56,26 @@ export function planUpgradeNudge(interval: BillingInterval, count: number, saleL
       allAccess: goalCount >= PRICING_MODEL.allAccess.minBanks,
       percentOff: saleGoals ? annualSalePercentForBankCount(goalCount, true) : null,
     },
+  };
+}
+
+/**
+ * The exam pass version: the same "Add one more bank for $X/mo more", priced from what a pass of `months` costs per
+ * month (src/lib/exam-pass.ts). The pass has no sale steps, so the only goal is All Access, one bank before it. Null
+ * when there is no step up.
+ */
+export function examPassUpgradeNudge(count: number, months: number): PlanUpgradeNudge | null {
+  if (!Number.isSafeInteger(count) || count < 1 || count >= PRICING_MODEL.allAccess.minBanks) return null;
+  const nextCount = count + 1;
+  const toAllAccess = nextCount >= PRICING_MODEL.allAccess.minBanks;
+  const extra = Math.round((examPassTotalCents(toAllAccess ? "all" : nextCount, months) - examPassTotalCents(count, months)) / months);
+  if (extra <= 0) return null;
+  return {
+    nextCount,
+    toAllAccess,
+    extraPerMonthCents: extra,
+    extraPerYearCents: null,
+    unlocksPercentOff: null,
+    goal: toAllAccess ? { count: nextCount, banksAway: 1, allAccess: true, percentOff: null } : null,
   };
 }

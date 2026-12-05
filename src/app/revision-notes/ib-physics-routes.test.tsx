@@ -21,7 +21,7 @@ import { PractiseBand } from "@/components/course-notes/LessonActions";
 import { CourseNotesProvider } from "@/components/course-notes/notes-context";
 import { resetPersistedStoresForTests } from "@/components/course-notes/persisted-store";
 import { clientCourse } from "@/lib/course-notes/client-course";
-import { getCourse, lessonPath, topicPath } from "@/lib/course-notes/course";
+import { coursePaths, getCourse, lessonPath, topicPath } from "@/lib/course-notes/course";
 import { lessonPractice } from "@/lib/course-notes/practice";
 import { courseNotesVisible, notesNavVisible } from "@/lib/course-notes/visibility";
 import { setCourseLessonsForTests, setCoursePublishedForTests } from "@/lib/course-notes/test-visibility";
@@ -56,7 +56,7 @@ describe("IB Physics course routes", () => {
     expect(course.lessons).toHaveLength(68);
     expect(courseNotesVisible(course.slug)).toBe(true);
     expect(await lessonRoute.generateStaticParams()).toHaveLength(68);
-    expect(notesPaths()).toContain(lessonPath(course, course.lessons[0]));
+    expect(coursePaths()).toContain(lessonPath(course, course.lessons[0]));
   });
 
   it("when unpublished: no params, every page 404s, nothing in the sitemap, no site links", async () => {
@@ -88,7 +88,7 @@ describe("IB Physics course routes", () => {
     expect(await commandRoute.generateStaticParams()).toEqual(pageParams(course.commandTerms));
     for (const route of topicRoutes) expect(await route.generateStaticParams()).toEqual(course.topics.map((entry) => ({ topic: entry.slug })));
     expect(await lessonRoute.generateStaticParams()).toEqual(course.lessons.map((entry) => lessonParams(lessonPath(course, entry))));
-    const paths = notesPaths();
+    const paths = coursePaths(); // every public path; lessons are left out of the sitemap while noindex
     expect(paths).toContain("/revision-notes/ib-physics");
     for (const entry of course.topics) expect(paths).toContain(topicPath(course, entry.n));
     for (const lesson of course.lessons) expect(paths).toContain(lessonPath(course, lesson));

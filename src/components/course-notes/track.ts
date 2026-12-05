@@ -1,4 +1,5 @@
 import { trackProductEvent } from "@/lib/product-analytics";
+import { searchQuery } from "@/lib/search-analytics";
 
 /**
  * One typed helper per course-notes event. Every property is an id, a boolean or a value from a fixed set:
@@ -36,8 +37,8 @@ export const trackUnderstood = (ctx: NotesContext) => trackProductEvent("notes_u
 /** `ctx.level` is the new level. */
 export const trackLevelSwitch = (ctx: NotesContext) => trackProductEvent("notes_level_switch", { ...ctx });
 
-/** Only whether anything matched. The query text never leaves the page. */
-export const trackSearch = (ctx: NotesContext, found: boolean) => trackProductEvent("notes_search", { ...ctx, found });
+/** Whether anything matched, and the query (trimmed, lower-cased, capped) so we can see what students look for. */
+export const trackSearch = (ctx: NotesContext, found: boolean, query: string) => trackProductEvent("notes_search", { ...ctx, found, query: searchQuery(query) });
 
 export const trackReport = (ctx: NotesContext, issue: ReportIssue) => trackProductEvent("notes_report", { ...ctx, issue });
 

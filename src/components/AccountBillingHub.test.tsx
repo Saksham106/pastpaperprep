@@ -45,6 +45,14 @@ describe("Subscription & billing hub", () => {
   expect(screen.getByRole("heading",{name:"Lifetime All Access"})).toBeVisible();
   expect(screen.queryByRole("button",{name:/Cancel subscription/})).toBeNull();
  });
+ it("shows an exam pass with its end date and no plan change", () => {
+  render(<AccountBillingHub access="pass" pass={{until:"2027-06-30T23:59:59.000Z",all:false}} previewState={{kind:"none"}}/>);
+  expect(screen.getByRole("heading",{name:"Exam pass"})).toBeVisible();
+  expect(screen.getByText("Your chosen question banks are included.")).toBeVisible();
+  expect(screen.getByText(/Paid once, no renewals\. Access until 30 June 2027\./)).toBeVisible();
+  expect(screen.queryByRole("button",{name:/Cancel subscription/})).toBeNull();
+  expect(screen.getByRole("link",{name:"Compare plans"})).toBeVisible();
+ });
  it("does not turn a billing lookup error into an empty-account claim", () => {
   render(<AccountBillingHub previewState={{kind:"error"}}/>);
   expect(screen.getByText(/does not mean your subscription was cancelled/)).toBeVisible();

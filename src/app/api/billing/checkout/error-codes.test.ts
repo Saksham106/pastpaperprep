@@ -196,13 +196,29 @@ describe("POST /api/billing/checkout error codes", () => {
     expect(await failed.json()).toEqual({ error: "Checkout is temporarily unavailable", code: "CHECKOUT_UNAVAILABLE" });
   });
 
-  it("codes a Lifetime payment that is still being confirmed", async () => {
+  it("codes a one-time payment that is still being confirmed", async () => {
     sessionsList.mockImplementation(async ({ status }: { status: string }) => ({ data: status === "complete" ? [{ id: "cs_life", mode: "payment", metadata: { purchase_type: "lifetime" }, payment_intent: { status: "processing" } }] : [], has_more: false }));
 
     const response = await checkout({ interval: "monthly", productId: "bank_ib_sl" });
 
     expect(response.status).toBe(409);
-    expect(await response.json()).toMatchObject({ code: "LIFETIME_PAYMENT_PENDING" });
+    expect(await response.json()).toMatchObject({ code: "ONE_TIME_PAYMENT_PENDING" });
+  });
+
+  it("codes a paid exam pass that still covers the account, but not one whose session has ended", async () => {
+    const pass = (passSession: string) => ({ id: "cs_pass", mode: "payment", metadata: { purchase_type: "exam_pass", pass_session: passSession }, payment_intent: { status: "succeeded", latest_charge: { refunded: false } } });
+    sessionsList.mockImplementation(async ({ status }: { status: string }) => ({ data: status === "complete" ? [pass("may-jun-2027")] : [], has_more: false }));
+    expect(await (await checkout({ interval: "monthly", productId: "bank_ib_sl" })).json()).toMatchObject({ code: "ONE_TIME_PAYMENT_PENDING" });
+    sessionsList.mockImplementation(async ({ status }: { status: string }) => ({ data: status === "complete" ? [{ ...pass("may-jun-2027"), payment_intent: { status: "succeeded", latest_charge: { refunded: true } } }] : [], has_more: false }));
+    expect((await checkout({ interval: "monthly", productId: "bank_ib_sl" })).status).not.toBe(409);
+  });
+
+  it("sends a buyer whose pass payment was disputed to support, not to wait for a pending payment", async () => {
+    const disputed = { id: "cs_pass", mode: "payment", metadata: { purchase_type: "exam_pass", pass_session: "may-jun-2027" }, payment_intent: { status: "succeeded", latest_charge: { refunded: false, disputed: true } } };
+    sessionsList.mockImplementation(async ({ status }: { status: string }) => ({ data: status === "complete" ? [disputed] : [], has_more: false }));
+    const response = await checkout({ interval: "monthly", productId: "bank_ib_sl" });
+    expect(response.status).toBe(409);
+    expect(await response.json()).toMatchObject({ code: "BILLING_SUPPORT" });
   });
 
   it("sends Stripe a cancel link that keeps the interval, product and banks", async () => {

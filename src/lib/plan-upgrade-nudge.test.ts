@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { planUpgradeNudge } from "@/lib/plan-upgrade-nudge";
+import { examPassUpgradeNudge, planUpgradeNudge } from "@/lib/plan-upgrade-nudge";
 
 const step = (interval: "monthly" | "annual", count: number, sale: boolean) => {
   const nudge = planUpgradeNudge(interval, count, sale);
@@ -45,5 +45,25 @@ describe("plan upgrade nudge", () => {
   it("has no step up from All Access or an empty selection", () => {
     expect(planUpgradeNudge("annual", 6, true)).toBeNull();
     expect(planUpgradeNudge("annual", 0, true)).toBeNull();
+  });
+});
+
+describe("examPassUpgradeNudge", () => {
+  it("prices the next bank from what the pass costs per month", () => {
+    expect(examPassUpgradeNudge(1, 7)).toMatchObject({ nextCount: 2, toAllAccess: false, extraPerMonthCents: 400, goal: null });
+    expect(examPassUpgradeNudge(4, 7)).toMatchObject({ nextCount: 5, extraPerMonthCents: 300, goal: null });
+    // Over a year the pass costs the annual rate, so the step is the annual step.
+    expect(examPassUpgradeNudge(1, 31)).toMatchObject({ extraPerMonthCents: 300 });
+  });
+
+  it("aims at All Access one bank before it", () => {
+    expect(examPassUpgradeNudge(5, 7)).toMatchObject({ nextCount: 6, toAllAccess: true, extraPerMonthCents: 400, goal: { count: 6, banksAway: 1, allAccess: true, percentOff: null } });
+    expect(examPassUpgradeNudge(5, 31)).toMatchObject({ extraPerMonthCents: 200 });
+  });
+
+  it("has no step up from All Access, an empty selection or a bad count", () => {
+    expect(examPassUpgradeNudge(6, 7)).toBeNull();
+    expect(examPassUpgradeNudge(0, 7)).toBeNull();
+    expect(examPassUpgradeNudge(Number.NaN, 7)).toBeNull();
   });
 });

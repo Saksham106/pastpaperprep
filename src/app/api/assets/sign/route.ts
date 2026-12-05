@@ -5,7 +5,7 @@ import type { AssetRequest } from "@/lib/asset-access";
 import { sizesPxField } from "@/lib/asset-kinds";
 import { authorizeManifestAssetRequests, loadBankAssetManifest } from "@/lib/asset-manifest";
 import { getBank, type BankSlug } from "@/lib/banks";
-import { fetchAccessEntitlements } from "@/lib/custom-bundle-access";
+import { fetchPracticeAccess } from "@/lib/parent-access-pass";
 import { explanationAssetSignOptions, premiumAssetSignOptions, previewAssetSignOptions, resolvedAssetSignProvider, signPrivateAssetUrls } from "@/lib/private-assets";
 import { richDetailsFor } from "@/lib/question-delivery";
 import { reviewedBlankTailForSignedAsset } from "@/lib/reviewed-blank-tails";
@@ -61,7 +61,7 @@ async function handlePOST(request: Request) {
   let entitlements: AccessEntitlement[] = [];
 
   if (userId) {
-    const result = await fetchAccessEntitlements(supabase as never, userId);
+    const result = await fetchPracticeAccess(supabase, userId);
     if (result.error) return annotateFailureResponse(NextResponse.json({ error: "Could not verify access" }, { status: 503, ...PRIVATE_RESPONSE_INIT }), { bank: body.bank, stage: "entitlement", storage_provider: "supabase", error_code: "entitlement_unavailable" });
     entitlements = result.rows as AccessEntitlement[];
   }

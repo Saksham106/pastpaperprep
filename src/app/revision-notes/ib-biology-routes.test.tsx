@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: vi.fn() }));
 
-import { getCourse, lessonPath } from "@/lib/course-notes/course";
+import { coursePaths, getCourse, lessonPath } from "@/lib/course-notes/course";
 import { notesCardForBank, notesLinksForBank } from "@/lib/course-notes/group-lessons";
 import { lessonPractice, topicStages } from "@/lib/course-notes/practice";
 import { courseNotesVisible } from "@/lib/course-notes/visibility";
@@ -36,7 +36,7 @@ describe("IB Biology course", () => {
     expect(codes).toHaveLength(553);
     expect(new Set(codes).size).toBe(553);
     const lesson = course.lessons[0]!;
-    expect(notesPaths()).toContain(lessonPath(course, lesson));
+    expect(coursePaths()).toContain(lessonPath(course, lesson));
     expect(Object.keys(notesLinksForBank("ib-biology-hl") ?? {}).length).toBeGreaterThan(0);
   });
 

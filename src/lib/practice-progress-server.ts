@@ -153,7 +153,7 @@ export async function bankProgress(bankSlug: string, practisedIds: readonly stri
   }
 }
 
-export type PracticeSnapshot = { summary: PracticeSummary; preferences: PracticePreferences };
+export type PracticeSnapshot = { summary: PracticeSummary; preferences: PracticePreferences; rows: PracticeRow[]; timeZone: string };
 
 export async function loadPracticeSnapshot(supabase: unknown, userId: string): Promise<PracticeSnapshot | null> {
   const [rows, preferences, timeZone] = await Promise.all([
@@ -162,7 +162,7 @@ export async function loadPracticeSnapshot(supabase: unknown, userId: string): P
     practiceTimeZone(),
   ]);
   if (!rows) return null;
-  return { summary: summarizePractice(rows, { timeZone }), preferences };
+  return { summary: summarizePractice(rows, { timeZone }), preferences, rows, timeZone };
 }
 
 export type BankContinue = { bank: BankSlug; name: string; tone: CourseTone; free: boolean; target: ContinueTarget };

@@ -38,6 +38,16 @@ describe("sendTransactionalEmail", () => {
     expect(await sendTransactionalEmail(message, config, vi.fn(async () => { throw new Error("timeout"); }) as unknown as typeof fetch)).toEqual({ ok: false, outcome: "unknown" });
   });
 
+  it("passes extra headers (one-click unsubscribe) and refuses unsafe ones", async () => {
+    const fetchImpl = vi.fn(async () => new Response("{}", { status: 200 }));
+    const headers = { "List-Unsubscribe": "<https://pastpaperprep.com/api/parent-updates/unsubscribe?t=x>", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" };
+    expect(await sendTransactionalEmail({ ...message, headers }, config, fetchImpl as unknown as typeof fetch)).toEqual({ ok: true });
+    expect(JSON.parse((fetchImpl.mock.calls[0] as unknown as [string, RequestInit])[1].body as string).headers).toEqual(headers);
+    expect(await sendTransactionalEmail({ ...message, headers: { "X-A": "a\r\nBcc: x@y.z" } }, config, fetchImpl as unknown as typeof fetch)).toEqual({ ok: false, outcome: "rejected" });
+    expect(await sendTransactionalEmail({ ...message, headers: { "Bad Name": "a" } }, config, fetchImpl as unknown as typeof fetch)).toEqual({ ok: false, outcome: "rejected" });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
   it("refuses header injection before calling the provider", async () => {
     const fetchImpl = vi.fn();
     expect(await sendTransactionalEmail({ ...message, to: "a@b.com\r\nBcc: x@y.z" }, config, fetchImpl as unknown as typeof fetch)).toEqual({ ok: false, outcome: "rejected" });

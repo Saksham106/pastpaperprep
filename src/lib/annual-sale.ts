@@ -1,6 +1,6 @@
 /**
  * Time-boxed discount on the first year of annual plans, laddered by plan size.
- * Monthly and Lifetime are never discounted.
+ * Monthly plans and exam passes are never discounted.
  *
  * Inert unless the clock is inside [startsAt, endsAt) AND the server has every tier's coupon env
  * vars. The coupons themselves are created by the owner in Stripe (percent_off = the tier's

@@ -21,7 +21,7 @@ import { PractiseBand } from "@/components/course-notes/LessonActions";
 import { CourseNotesProvider } from "@/components/course-notes/notes-context";
 import { resetPersistedStoresForTests } from "@/components/course-notes/persisted-store";
 import { clientCourse } from "@/lib/course-notes/client-course";
-import { getCourse, lessonPath, topicPath } from "@/lib/course-notes/course";
+import { coursePaths, getCourse, lessonPath, topicPath } from "@/lib/course-notes/course";
 import { notesLinksForBank } from "@/lib/course-notes/group-lessons";
 import { lessonPractice } from "@/lib/course-notes/practice";
 import { courseNotesVisible, notesNavVisible } from "@/lib/course-notes/visibility";
@@ -56,7 +56,7 @@ describe("IB Maths AI course routes", () => {
     expect(course.lessons).toHaveLength(78);
     expect(courseNotesVisible(course.slug)).toBe(true);
     expect(await lessonRoute.generateStaticParams()).toHaveLength(78);
-    const paths = notesPaths();
+    const paths = coursePaths(); // every public path; lessons are left out of the sitemap while noindex
     expect(paths).toContain("/revision-notes/ib-math-ai");
     for (const entry of course.topics) expect(paths).toContain(topicPath(course, entry.n));
     for (const lesson of course.lessons) expect(paths).toContain(lessonPath(course, lesson));
