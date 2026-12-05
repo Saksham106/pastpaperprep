@@ -27,8 +27,17 @@ describe("topic frequency from the archive", () => {
   it("leaves out paper numbers without enough recent complete papers", async () => {
     const { data } = await loadTopicFrequency("ib-economics-hl");
     expect(data.papers.map((p) => p.paper)).not.toContain("1");
-    const chemistry = await loadTopicFrequency("ib-chemistry-hl");
-    // Old Paper 1 stopped in 2024 and 1A/1B are not whole papers on their own.
-    expect(chemistry.data.papers.map((p) => p.paper)).not.toContain("1");
+  }, 60_000);
+
+  it("counts IB science Papers 1A and 1B, from the current course only", async () => {
+    for (const slug of ["ib-chemistry-hl", "ib-physics-hl"] as const) {
+      const { data } = await loadTopicFrequency(slug);
+      // The old Paper 1 and Paper 3 stopped in 2024; the 2016–2024 Paper 2s are the previous course.
+      expect(data.papers.map((p) => p.paper)).toEqual(["1a", "1b", "2"]);
+      for (const paper of data.papers) {
+        expect(paper.from).toBe("May 2025");
+        expect(paper.sittings.length).toBeGreaterThanOrEqual(8);
+      }
+    }
   }, 60_000);
 });

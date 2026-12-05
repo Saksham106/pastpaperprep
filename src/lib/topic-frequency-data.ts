@@ -8,7 +8,7 @@ import { publicMetadataToQuestion, toPublicQuestionMetadata } from './question-i
 import type { UnifiedQuestion } from './questions';
 import { deriveCourseRoute, routeLabel } from './course-route';
 import { STATUS_TOPIC } from './question-filter';
-import { FREQUENCY_WINDOW, MIN_FREQUENCY_PAPERS, frequencyBand, measureFrequency, type FrequencyBand, type FrequencyLabel, type PaperBand, type TopicFrequencyData } from './topic-frequency';
+import { FREQUENCY_WINDOW, MIN_FREQUENCY_PAPERS, frequencyBand, measureFrequency, paperNumber, type FrequencyBand, type FrequencyLabel, type PaperBand, type TopicFrequencyData } from './topic-frequency';
 import { findWholePaperBySlug, getWholePaperSummaries } from './whole-paper-archive';
 import type { WholePaperSummary } from './whole-paper-types';
 
@@ -20,16 +20,33 @@ const newestFirst = (a: WholePaperSummary, b: WholePaperSummary) =>
   b.year - a.year || sessionRank(b.session) - sessionRank(a.session) || b.variant.localeCompare(a.variant, undefined, { numeric: true });
 
 /**
- * Per paper number, the question ids of the latest complete papers (at most 12): the archive's question list is the
- * whole paper (completeInventory) and every question is in the bank, so a topic's count is never short.
- * Paper numbers with fewer than 4 such papers, or whose latest is older than the bank's previous year (a paper the
- * syllabus has since replaced, such as IB Chemistry's old Paper 1), are left out.
+ * The year the current course was first examined, for banks whose archive also holds an earlier course with a different
+ * paper layout or content (IB Diploma guides, Cambridge syllabus changes). Earlier papers say nothing about today's.
+ */
+const COURSE_FIRST_EXAMINED: Partial<Record<BankSlug, number>> = {
+  'ib-hl': 2021, 'ib-sl': 2021,
+  'ib-chemistry-hl': 2025, 'ib-chemistry-sl': 2025, 'ib-physics-hl': 2025, 'ib-physics-sl': 2025, 'ib-biology-hl': 2025, 'ib-biology-sl': 2025,
+  'ib-economics-hl': 2022, 'ib-economics-sl': 2022,
+  'ib-business-management-hl': 2024, 'ib-business-management-sl': 2024,
+  'igcse-coordinated-sciences-0654': 2025,
+  'igcse-computer-science-0478': 2023,
+  'a-level-physics-9702': 2022, 'a-level-chemistry-9701': 2022, 'a-level-biology-9700': 2022, 'a-level-economics-9708': 2023,
+};
+/** Whole papers: "2", or IB's "1a" and "1b" (each its own paper since 2025). */
+const WHOLE_PAPER = /^\d+[a-z]?$/;
+
+/**
+ * Per paper, the question ids of the latest complete papers of the current course (at most 12): the archive's question
+ * list is the whole paper (completeInventory) and every question is in the bank, so a topic's count is never short.
+ * Papers with fewer than 4 such papers, or whose latest is older than the bank's previous year (a paper the syllabus
+ * has since replaced, such as IB Chemistry's old Paper 1), are left out.
  */
 export function buildTopicFrequencyData(slug: BankSlug, bankIds: ReadonlySet<string>): TopicFrequencyData {
-  const summaries = getWholePaperSummaries(slug).filter((p) => /^\d+$/.test(p.paper));
+  const firstYear = COURSE_FIRST_EXAMINED[slug] ?? 0;
+  const summaries = getWholePaperSummaries(slug).filter((p) => WHOLE_PAPER.test(p.paper) && p.year >= firstYear);
   if (!summaries.length) return { papers: [] };
   const latestYear = Math.max(...summaries.map((p) => p.year));
-  const numbers = [...new Set(summaries.map((p) => p.paper))].sort((a, b) => Number(a) - Number(b));
+  const numbers = [...new Set(summaries.map((p) => p.paper))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   const papers = numbers.flatMap((paper) => {
     const taken: { summary: WholePaperSummary; ids: string[] }[] = [];
     for (const summary of summaries.filter((p) => p.paper === paper).sort(newestFirst)) {
@@ -74,7 +91,7 @@ function windowWords(data: TopicFrequencyData): string {
 function bands(slug: BankSlug, data: TopicFrequencyData, questions: readonly UnifiedQuestion[], label: FrequencyLabel): PaperBand[] {
   return measureFrequency(data, questions, label).filter((row) => row.total >= MIN_FREQUENCY_PAPERS).map((row) => ({
     paper: row.paper,
-    route: routeLabel(slug, deriveCourseRoute(slug, Number(row.paper))),
+    route: routeLabel(slug, deriveCourseRoute(slug, Number(paperNumber(row.paper)))),
     band: frequencyBand(row.appeared, row.total),
     appeared: row.appeared,
     total: row.total,
@@ -101,7 +118,7 @@ export async function topicPageFrequency(slug: BankSlug, topic: string, bankName
 /** A syllabus page's topic × paper table, in words. Null when the bank has no paper with enough complete papers. */
 export async function syllabusFrequency(slug: BankSlug, topics: readonly string[]): Promise<{ papers: Pick<PaperBand, 'paper' | 'route'>[]; rows: { topic: string; bands: (FrequencyBand | null)[] }[]; window: string } | null> {
   const { data, questions } = await loadTopicFrequency(slug).catch(() => ({ data: { papers: [] }, questions: [] as UnifiedQuestion[] }));
-  const papers = data.papers.filter((p) => p.sittings.length >= MIN_FREQUENCY_PAPERS).map((p) => ({ paper: p.paper, route: routeLabel(slug, deriveCourseRoute(slug, Number(p.paper))) }));
+  const papers = data.papers.filter((p) => p.sittings.length >= MIN_FREQUENCY_PAPERS).map((p) => ({ paper: p.paper, route: routeLabel(slug, deriveCourseRoute(slug, Number(paperNumber(p.paper)))) }));
   if (!papers.length) return null;
   const rows = topics.filter((topic) => !STATUS_TOPIC.test(topic)).map((topic) => {
     const measured = bands(slug, data, questions, { topic });

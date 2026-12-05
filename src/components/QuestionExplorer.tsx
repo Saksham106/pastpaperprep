@@ -654,7 +654,7 @@ access: ExplorerAccess;
     return safeSample.slice(0, visible);
   }, [accessResolved, anonymous, freeGate.visibleCount, hydrateFromLocation, localPreview, locationHydrated, missingSharedCount, mountParams, questions, visible, resultQuestions, savedWorksheetView, sharedError, sharedSetView, worksheetId]);
   const topicNotes = useMemo(() => notesCardView(notesCard, filters, shownQuestions.map((question) => ({ href: notesLinkFor(notesLinks, question)?.href, subtopics: question.subtopics })), effectiveCourseRoute), [notesCard, filters, shownQuestions, notesLinks, effectiveCourseRoute]);
-  const topicFrequency = useTopicFrequency(bank, catalogQuestions, filters, effectiveCourseRoute);
+  const topicFrequency = useTopicFrequency(bank, indexLoaded && !indexError ? catalogQuestions : null, filters, effectiveCourseRoute);
   // A worksheet or shared set still loading: its results keep a screen of room, so the page below
   // doesn't rise into view and drop back when the questions arrive.
   const setViewPending = (sharedSetView && !sharedError && ((Boolean(indexUrl) && !indexLoaded) || bootstrapPending))

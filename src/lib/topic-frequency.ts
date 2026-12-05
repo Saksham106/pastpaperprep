@@ -34,12 +34,14 @@ const median = (values: readonly number[]) => {
 /**
  * How often the label came up on each paper number, measured with the bank's own filter so a topic counts exactly
  * the questions a student sees when they pick it. Topics count questions mainly on that topic; marks are the median
- * of the label's total marks per paper it appeared in.
+ * of the label's total marks per paper it appeared in. A paper number is left out unless every one of its questions is
+ * in `questions`: a missing row would read as the topic not being there (a bank page still loading its full index).
  */
 export function measureFrequency(data: TopicFrequencyData, questions: readonly UnifiedQuestion[], label: FrequencyLabel, papers?: readonly string[]): PaperFrequency[] {
   const byId = new Map(questions.map((question) => [question.id, question]));
   const filters = "topic" in label ? { topics: [label.topic], mainTopicOnly: true } : { subtopics: [label.subtopic] };
-  return data.papers.filter((entry) => !papers || papers.includes(entry.paper)).map((entry) => {
+  const covered = (entry: FrequencyPaper) => entry.sittings.every((ids) => ids.every((id) => byId.has(id)));
+  return data.papers.filter((entry) => (!papers || papers.includes(entry.paper)) && covered(entry)).map((entry) => {
     const marks = entry.sittings.flatMap((ids) => {
       const rows = ids.flatMap((id) => { const question = byId.get(id); return question ? [question] : []; });
       const matched = filterQuestions(rows, filters);
@@ -87,7 +89,7 @@ export function frequencySentence(rows: readonly PaperFrequency[]): FrequencySen
   const detail = shown.map((row) => `${paperName(row.paper)}: ${row.appeared} of the last ${row.total} (${row.from} to ${row.to})`).join(" · ");
   const rare = bands.filter((item) => item.band === "rarely").map((item) => item.row.paper);
   const common = bands.filter((item) => item.band !== "rarely");
-  if (!common.length) return { lead: `Rarely on ${andList(rare.map(paperName), "or")}.`, marks: "Fine to leave until last.", detail };
+  if (!common.length) return { lead: `Rarely on ${andList(rare.map(paperName), "or")}.`, marks: null, detail };
   let lead: string;
   const lowest = BAND_ORDER[Math.max(...common.map((item) => BAND_ORDER.indexOf(item.band)))];
   // Papers that agree, or are all at least "almost every", read as one band: the lower one.
@@ -109,11 +111,19 @@ export function frequencySentence(rows: readonly PaperFrequency[]): FrequencySen
   return { lead, marks, detail };
 }
 
-/** Which paper numbers are in view: the ticked papers, else the route's papers, else all. */
-export function papersInView(data: TopicFrequencyData, ticked: readonly string[] | undefined, routePapers: readonly number[] | undefined): string[] {
+/** "1a" → "1": the paper filter and routes name IB's Papers 1A and 1B as Paper 1. */
+export const paperNumber = (paper: string) => paper.match(/^\d+/)?.[0] ?? paper;
+
+/**
+ * Which papers are in view: the ticked components ("P1A"), else the ticked papers, else the route's papers, else all.
+ * A ticked Paper 1 covers Papers 1A and 1B.
+ */
+export function papersInView(data: TopicFrequencyData, ticked: readonly string[] | undefined, routePapers: readonly number[] | undefined, components?: readonly string[]): string[] {
   const all = data.papers.map((entry) => entry.paper);
-  if (ticked?.length) return all.filter((paper) => ticked.includes(paper));
-  if (routePapers?.length) return all.filter((paper) => routePapers.map(String).includes(paper));
+  const parts = (components ?? []).map((component) => component.replace(/^P/i, "").toLowerCase()).filter((part) => all.includes(part));
+  if (parts.length) return all.filter((paper) => parts.includes(paper));
+  if (ticked?.length) return all.filter((paper) => ticked.includes(paperNumber(paper)));
+  if (routePapers?.length) return all.filter((paper) => routePapers.map(String).includes(paperNumber(paper)));
   return all;
 }
 

@@ -26,9 +26,10 @@ function loadFrequency(bank: string): Promise<TopicFrequencyData | null> {
 
 /**
  * "On almost every paper. About 6 marks on Paper 2 and 16 on Paper 4." for the one topic or subtopic picked, on the
- * ticked paper or the route's papers. Fetches the bank's paper list only once a single topic is picked.
+ * ticked paper or the route's papers. Fetches the bank's paper list only once a single topic is picked. `questions`
+ * is null until the bank's full index has loaded: a partial list would undercount, so nothing shows until then.
  */
-export function useTopicFrequency(bank: string | undefined, questions: readonly UnifiedQuestion[], filters: { topics?: string[]; subtopics?: string[]; papers?: string[] }, route: CourseRouteSelection): FrequencySentence | null {
+export function useTopicFrequency(bank: string | undefined, questions: readonly UnifiedQuestion[] | null, filters: { topics?: string[]; subtopics?: string[]; papers?: string[]; components?: string[] }, route: CourseRouteSelection): FrequencySentence | null {
   const label = frequencyLabel(filters);
   const wanted = Boolean(bank && label);
   const [loaded, setLoaded] = useState<{ bank: string; data: TopicFrequencyData | null } | null>(null);
@@ -41,12 +42,13 @@ export function useTopicFrequency(bank: string | undefined, questions: readonly 
   const topic = label && "topic" in label ? label.topic : undefined;
   const subtopic = label && "subtopic" in label ? label.subtopic : undefined;
   const papers = filters.papers;
+  const components = filters.components;
   return useMemo(() => {
     const data = loaded?.bank === bank ? loaded?.data : null;
-    if (!bank || !data?.papers.length || (!topic && !subtopic)) return null;
-    const inView = papersInView(data, papers, routePapers(bank, route));
+    if (!bank || !questions || !data?.papers.length || (!topic && !subtopic)) return null;
+    const inView = papersInView(data, papers, routePapers(bank, route), components);
     return frequencySentence(measureFrequency(data, questions, topic ? { topic } : { subtopic: subtopic! }, inView));
-  }, [loaded, bank, questions, topic, subtopic, papers, route]);
+  }, [loaded, bank, questions, topic, subtopic, papers, components, route]);
 }
 
 /** The sentence itself; the exact counts show on hover. */
