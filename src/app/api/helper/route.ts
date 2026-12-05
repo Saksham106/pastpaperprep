@@ -246,13 +246,15 @@ async function handlePOST(request: Request) {
       let sentText = false;
       // Pepper's own words only: a score is read from its "Mark: X / Y" first line, so notes like "[Opened …]" stay out.
       let replyText = "";
+      // Logged after the reply, so the reply itself starts the conversation's output (a "Mark: x/y" line stays first).
+      let openedNote = "";
       try {
         if (named && context) {
           // The chat keeps this question attached for follow-ups; it opens in the bank unless it's already on screen.
           send({ type: "attach", question: { bank: named.bank, questionId: named.questionId, label: named.label, freePreview: context.freePreview } });
           if (!named.onScreen) {
             send({ type: "navigate", kind: "bank", path: named.focusPath, label: named.label, bank: named.bank });
-            conversation.output += `${HELPER_OPENED_NOTE(named.label, named.focusPath)}\n`;
+            openedNote = HELPER_OPENED_NOTE(named.label, named.focusPath);
             outcome.navigated = true;
           }
         }
@@ -293,6 +295,7 @@ async function handlePOST(request: Request) {
         if (sentText) send({ type: "text", text: HELPER_SITE_CUT_OFF });
         send({ type: "error", message: busy ? BUSY : FAILED, status: busy ? 503 : 502 });
       } finally {
+        if (openedNote) conversation.output += `${conversation.output ? "\n" : ""}${openedNote}`;
         finishAnalytics();
         try { controller.close(); } catch { /* already closed by a cancel */ }
       }

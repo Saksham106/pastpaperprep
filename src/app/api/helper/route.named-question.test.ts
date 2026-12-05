@@ -103,6 +103,10 @@ describe("POST /api/helper: a question the student names in the site chat", () =
     expect(JSON.stringify(messages[0].content)).toContain("ephemeral");
     expect(String(messages.at(-1)!.content)).toContain("don't say you can't see it");
     expect((mocks.capture.mock.calls[0][0] as { meta: Record<string, unknown> }).meta).toMatchObject({ surface: "question", named: true, navigated: true });
+    // The reply comes first in the logged output (a marking reply's "Mark: x/y" line must stay first); the opened page after.
+    const output = (mocks.capture.mock.calls[0][0] as { conversation: { output: string } }).conversation.output;
+    expect(output.startsWith("Yes, that scores.")).toBe(true);
+    expect(output).toContain(NAMED.focusPath);
   });
 
   it("saves Pepper's mark as a score for a named question it opened (attach → mark → save)", async () => {
