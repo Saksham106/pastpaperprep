@@ -47,6 +47,21 @@ describe("PaperAttempt", () => {
     expect(screen.queryByRole("link", { name: "Number questions" })).toBeNull();
   });
 
+  test("the timer runs only while sitting: it stops when marking starts and is fresh after Start again", () => {
+    render(<PaperAttempt {...props} />);
+    fireEvent.click(screen.getByRole("button", { name: "Start timer" }));
+    expect(screen.getByLabelText("Time remaining")).toBeTruthy();
+    expect(track).not.toHaveBeenCalledWith("past_paper_timer_start", expect.anything());
+    fireEvent.click(screen.getAllByRole("button", { name: "Mark my paper" })[0]);
+    expect(screen.queryByRole("region", { name: "Practice timer" })).toBeNull();
+    // One sticky bar under the site header: while marking it holds the running score in the timer's place.
+    expect(screen.getByRole("status").closest("[data-bar]")).not.toBeNull();
+    fireEvent.click(screen.getAllByRole("button", { name: "See my results" })[0]);
+    fireEvent.click(screen.getByRole("button", { name: "Start again" }));
+    expect(screen.getByRole("button", { name: "Start timer" })).toBeTruthy();
+    expect(screen.queryByLabelText("Time remaining")).toBeNull();
+  });
+
   test("the attempt survives a reload of the same paper version, not a new version", () => {
     const { unmount } = render(<PaperAttempt {...props} />);
     fireEvent.change(screen.getByLabelText("Your answer to question 1"), { target: { value: "7" } });

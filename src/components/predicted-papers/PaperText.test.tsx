@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
 import { PaperText } from "./PaperText";
@@ -11,6 +13,10 @@ describe("PaperText", () => {
     expect(html).toContain('class="katex-display"');
     expect(html).toContain('<table class="pp-data-table">');
     expect(html).not.toContain("$");
+  });
+
+  test("loads the KaTeX stylesheet (without it every formula shows twice: rendered glyphs and MathML)", () => {
+    expect(readFileSync(path.join(process.cwd(), "src/components/predicted-papers/PaperText.tsx"), "utf8")).toContain('import "katex/dist/katex.min.css";');
   });
 
   test("a price with a dollar sign renders as text", () => {

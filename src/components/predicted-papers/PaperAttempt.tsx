@@ -62,8 +62,10 @@ export function PaperAttempt({ subject, slug, bankSlug, sha, free, paper }: Prop
 
   return (
     <div className={styles.attempt} data-stage={attempt.stage}>
-      <div className={styles.bar}>
-        <PaperAttemptTimer durationMinutes={paper.meta.durationMinutes} analyticsBank={bankSlug} />
+      <div className={styles.bar} data-bar>
+        {/* One sticky bar. Sitting: the timer (marking stops it; Start again mounts a fresh one; no analyticsBank, so it
+            is not counted as a past-paper timer start). Marking: the running score in its place. */}
+        {attempt.stage === "sitting" ? <PaperAttemptTimer durationMinutes={paper.meta.durationMinutes} /> : attempt.stage === "marking" ? <Progress summary={summary} /> : <span />}
         <div className={styles.barActions}>
           <button type="button" className="button secondary" onClick={() => window.print()}>Print or save PDF</button>
           {attempt.stage === "sitting" && <button type="button" className="button primary" onClick={() => setStage("marking")}>Mark my paper</button>}
@@ -81,7 +83,6 @@ export function PaperAttempt({ subject, slug, bankSlug, sha, free, paper }: Prop
               ? "Mark each part with the mark scheme. Your total updates as you go."
               : "Answer on screen or on paper. When you finish, mark each question with the mark scheme and see a worked solution."}
           </p>
-          {marking && <Progress summary={summary} />}
           {paperSections(paper).map((section) => {
             const list = (
               <ol className={styles.questions}>
