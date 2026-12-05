@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { ParentPayButton } from "@/components/parents/ParentPayButton";
+import { ParentQuotes } from "@/components/parents/ParentQuotes";
 import styles from "@/components/parents/parents.module.css";
-import { describeParentPlan, hashParentToken, PARENT_TOKEN, parentPayLinkEnabled } from "@/lib/parent-pay";
+import { describeParentPlan, hashParentToken, PARENT_PITCH, PARENT_TOKEN, parentPayLinkEnabled, parentPlanBankSlugs } from "@/lib/parent-pay";
 import { snapshotOf } from "@/lib/parent-pay-checkout";
 import { findLinkByHash, settleLinkFromStripe, type SettledStatus } from "@/lib/parent-pay-server";
 import { createStripeClient } from "@/lib/stripe";
 import { getStripeConfig, isStripeBillingEnabled } from "@/lib/stripe-config";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { parentTestimonials } from "@/lib/testimonials";
 
 export const dynamic = "force-dynamic";
 
@@ -51,15 +53,24 @@ export default async function ParentPayPage({ params, searchParams }: { params: 
   const snapshot = snapshotOf(link);
   if (!snapshot) return <Closed title="This link has closed" line="Ask for a new one if you still want to pay." />;
   const plan = describeParentPlan(snapshot);
+  const possessive = link.display_name ? `${link.display_name}'s` : "their";
   return (
     <div className={styles.page}>
-      <section className={styles.box}>
-        <h1>{who} asked you to pay for {plan.title}</h1>
-        <p className={styles.lede}>{plan.detail}</p>
-        <div className={styles.sum}><span>{plan.intervalLabel}</span><strong>{plan.priceLabel}</strong></div>
-        <ParentPayButton token={token} />
-        <p className={styles.fine}>Paid through Stripe. Renews {snapshot.interval === "monthly" ? "monthly" : "yearly"} with this card until cancelled. Checkout shows {link.display_name ? `${link.display_name}'s` : "their"} account email, where receipts go. {link.display_name ?? "They"} can cancel from their account, or reply to the receipt and we will.</p>
-      </section>
+      <div className={styles.payColumn}>
+        <section className={styles.box}>
+          <p className={styles.brand}>PastPaperPrep</p>
+          <h1>{who} asked you to pay for {plan.title}</h1>
+          {plan.detail ? <p className={styles.lede}>{plan.detail}</p> : null}
+          <ul className={styles.pitch}>{PARENT_PITCH.map((line) => <li key={line}>{line}</li>)}</ul>
+          <div className={styles.price}>
+            <p><strong>{plan.priceLabel.replace(/ a month$/, "")}</strong> a month</p>
+            <p className={styles.billing}>{plan.billingLabel} · cancel any time</p>
+          </div>
+          <ParentPayButton token={token} />
+          <p className={styles.fine}>Secure checkout by Stripe. Receipts go to {possessive} account email.</p>
+        </section>
+        <ParentQuotes quotes={parentTestimonials(parentPlanBankSlugs(snapshot))} />
+      </div>
     </div>
   );
 }

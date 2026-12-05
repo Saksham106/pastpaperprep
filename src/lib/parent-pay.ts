@@ -49,7 +49,11 @@ export function resolveParentPlan(productId: unknown, interval: unknown, selecte
 const bankName = (productId: string) => BANK_CATALOG.find((bank) => bank.productId === productId)?.shortName ?? null;
 const bankNameBySlug = (slug: string) => BANK_CATALOG.find((bank) => bank.slug === slug)?.shortName ?? slug;
 
-export type ParentPlanSummary = { title: string; detail: string; priceCents: number; priceLabel: string; intervalLabel: string };
+/**
+ * `priceLabel` is always per month ("$18 a month"); `billingLabel` says what is actually charged
+ * ("$216 billed yearly" or "Billed monthly"), so annual plans read like /pricing.
+ */
+export type ParentPlanSummary = { title: string; detail: string; priceCents: number; priceLabel: string; billingLabel: string; intervalLabel: string };
 
 /** What the student and the parent see. Prices come from the pricing model, the same source as /pricing. */
 export function describeParentPlan(snapshot: ParentPlanSnapshot): ParentPlanSummary {
@@ -60,18 +64,28 @@ export function describeParentPlan(snapshot: ParentPlanSnapshot): ParentPlanSumm
     : snapshot.productId === "bundle_custom"
       ? `${snapshot.selectedBankIds.length} question banks`
       : bankName(snapshot.productId) ?? "One question bank";
+  // Which banks, when the title doesn't already say: the pitch covers what each bank includes.
   const detail = snapshot.productId === "bundle_all"
-    ? "Every question bank: topic questions, mark schemes and worked answers."
+    ? "Every IGCSE, IB, A Level and CBSE question bank."
     : snapshot.productId === "bundle_custom"
-      ? `${snapshot.selectedBankIds.map(bankNameBySlug).join(", ")}: topic questions, mark schemes and worked answers.`
-      : "Topic questions, mark schemes and worked answers.";
+      ? `${snapshot.selectedBankIds.map(bankNameBySlug).join(", ")}.`
+      : "";
   return {
     title,
     detail,
     priceCents,
-    priceLabel: `${formatPrice(priceCents)} ${snapshot.interval === "monthly" ? "a month" : "a year"}`,
+    priceLabel: `${formatPrice(snapshot.interval === "monthly" ? priceCents : Math.round(priceCents / 12))} a month`,
+    billingLabel: snapshot.interval === "monthly" ? "Billed monthly" : `${formatPrice(priceCents)} billed yearly`,
     intervalLabel: snapshot.interval === "monthly" ? "Monthly" : "Annual",
   };
+}
+
+/** The bank slugs a pay link covers, or "all" for All Access. */
+export function parentPlanBankSlugs(snapshot: ParentPlanSnapshot): readonly string[] | "all" {
+  if (snapshot.productId === "bundle_all") return "all";
+  if (snapshot.productId === "bundle_custom") return snapshot.selectedBankIds;
+  const slug = BANK_CATALOG.find((bank) => bank.productId === snapshot.productId)?.slug;
+  return slug ? [slug] : [];
 }
 
 /** A first name for the parent to read. Letters, spaces, apostrophes, dots and hyphens; null when blank or odd. */
@@ -102,25 +116,40 @@ export const sameAddress = (a: string, b: string) => a.trim().toLowerCase() === 
 
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]!);
 
+/** What PastPaperPrep does, in three lines, for the parent email and the pay page. */
+export const PARENT_PITCH: readonly string[] = [
+  "Real past-paper questions, sorted by topic",
+  "Mark schemes and worked answers for each one",
+  "Practice on exactly the topics they find hard",
+];
+
 /** The one email we send to a parent about a pay link. */
-export function buildParentPayEmail(input: { to: string; studentName: string | null; plan: ParentPlanSummary; url: string; expiresAt: Date }) {
+export function buildParentPayEmail(input: { to: string; studentName: string | null; plan: ParentPlanSummary; url: string; expiresAt: Date; quote?: { quote: string; name: string; detail: string } | null }) {
   const who = input.studentName ?? "Your child";
   const until = input.expiresAt.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
   const subject = `${who} asked you to pay for PastPaperPrep`;
+  const price = input.plan.billingLabel === "Billed monthly" ? `${input.plan.priceLabel}` : `${input.plan.priceLabel} (${input.plan.billingLabel})`;
   const text = [
     "Hi,",
     "",
-    `${who} would like ${input.plan.title} on PastPaperPrep, a past-paper practice site for IGCSE, IB, A Level and CBSE. It's ${input.plan.priceLabel} and can be cancelled any time.`,
+    `${who} would like ${input.plan.title} on PastPaperPrep, for IGCSE, IB, A Level and CBSE revision:`,
+    ...PARENT_PITCH.map((line) => `- ${line}`),
+    "",
+    `It's ${price}. Cancel any time.`,
     "",
     `Review and pay: ${input.url}`,
     "",
+    ...(input.quote ? [`"${input.quote.quote}" ${input.quote.name}, ${input.quote.detail}`, ""] : []),
     `The link works until ${until}. If you weren't expecting this, ignore it; nothing is charged.`,
   ].join("\n");
   const html = `<!doctype html><html><body style="margin:0;padding:24px;background:#f1f2ef;font-family:Arial,sans-serif;color:#191917">
 <div style="max-width:480px;margin:0 auto;background:#ffffff;border:1px solid #d8d8d1;border-radius:12px;padding:24px;font-size:15px;line-height:1.55">
 <p style="margin-top:0">Hi,</p>
-<p>${escapeHtml(who)} would like <strong>${escapeHtml(input.plan.title)}</strong> on PastPaperPrep, a past-paper practice site for IGCSE, IB, A Level and CBSE. It's ${escapeHtml(input.plan.priceLabel)} and can be cancelled any time.</p>
+<p style="margin-bottom:8px">${escapeHtml(who)} would like <strong>${escapeHtml(input.plan.title)}</strong> on PastPaperPrep, for IGCSE, IB, A Level and CBSE revision:</p>
+<ul style="margin:0 0 14px;padding-left:20px">${PARENT_PITCH.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul>
+<p style="margin:0 0 16px">It's <strong>${escapeHtml(input.plan.priceLabel)}</strong>${input.plan.billingLabel === "Billed monthly" ? "" : ` (${escapeHtml(input.plan.billingLabel)})`}. Cancel any time.</p>
 <p><a href="${escapeHtml(input.url)}" style="display:inline-block;background:#2f5bea;color:#ffffff;text-decoration:none;font-weight:600;padding:11px 18px;border-radius:999px">Review and pay</a></p>
+${input.quote ? `<p style="margin:20px 0 0;padding-left:12px;border-left:2px solid #c9d3f7;font-family:Georgia,serif;font-size:15px">&ldquo;${escapeHtml(input.quote.quote)}&rdquo;<br><span style="font-family:Arial,sans-serif;color:#66645f;font-size:13px">${escapeHtml(input.quote.name)}, ${escapeHtml(input.quote.detail)}</span></p>` : ""}
 <p style="color:#66645f;font-size:13px">The link works until ${escapeHtml(until)}. If you weren't expecting this, ignore it; nothing is charged.</p>
 </div></body></html>`;
   return { to: input.to, subject, text, html };

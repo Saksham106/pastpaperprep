@@ -3,8 +3,29 @@
 .box { width: 100%; max-width: 440px; background: var(--surface-raised); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
 .box h1 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: 1.7rem; line-height: 1.2; color: var(--ink); }
 .lede { margin: 8px 0 0; color: var(--muted); font-size: .95rem; }
-.sum { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 20px 0; padding: 14px 0; border-block: 1px solid var(--line); }
-.sum strong { font-size: 1.35rem; }
+.payColumn { width: 100%; max-width: 460px; display: grid; gap: 22px; }
+.brand { margin: 0 0 12px; color: var(--cobalt-strong); font: 600 .73rem/1.2 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.pitch { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; color: var(--ink); font-size: .95rem; }
+.pitch li { display: flex; gap: 10px; align-items: flex-start; }
+.pitch li::before { content: "✓"; flex: none; width: 20px; height: 20px; margin-top: 1px; display: grid; place-items: center; border-radius: 50%; background: var(--success-soft); color: var(--success); font-size: .7rem; font-weight: 700; }
+.price { margin: 22px 0 18px; padding: 16px 0; border-block: 1px solid var(--line); }
+.price p { margin: 0; color: var(--muted); font-size: .95rem; }
+.price strong { margin-right: 4px; color: var(--ink); font: 400 2.4rem/1 var(--font-serif); letter-spacing: -.02em; }
+.price .billing { margin-top: 8px; font-size: .88rem; }
+/* Rotating quotes under the pay card (ParentQuotes.tsx) */
+.quotes { padding: 0 6px; }
+.quoteStack { display: grid; }
+.quote { grid-area: 1 / 1; margin: 0; opacity: 0; transform: translateY(4px); transition: opacity .7s ease, transform .7s ease; pointer-events: none; }
+.quote[data-active] { opacity: 1; transform: none; pointer-events: auto; }
+.quote blockquote { margin: 0; }
+.quote blockquote p { margin: 0; color: var(--ink); font: 400 1.08rem/1.45 var(--font-serif); }
+.quote figcaption { margin-top: 8px; color: var(--muted); font-size: .82rem; }
+.quote figcaption strong { color: var(--ink); }
+.dots { display: flex; gap: 2px; margin: 10px 0 0 -8px; }
+.dots button { width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+.dots button::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: var(--line-strong); transition: width .3s ease, background-color .3s ease; }
+.dots button[aria-pressed="true"]::before { width: 20px; background: var(--cobalt); }
+@media (prefers-reduced-motion: reduce) { .quote, .dots button::before { transition: none; transform: none; } }
 .fine { margin: 14px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.5; }
 .done { text-align: center; }
 .tick { width: 44px; height: 44px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; background: var(--success-soft); color: var(--success); font-size: 1.3rem; }

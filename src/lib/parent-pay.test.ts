@@ -39,7 +39,7 @@ describe("parent pay link rules", () => {
 
   it("prices from the pricing model", () => {
     expect(describeParentPlan({ productId: "bundle_all", interval: "monthly", selectedBankIds: [] })).toMatchObject({ title: "All Access", priceLabel: "$25 a month" });
-    expect(describeParentPlan({ productId: "bundle_all", interval: "annual", selectedBankIds: [] }).priceLabel).toBe("$216 a year");
+    expect(describeParentPlan({ productId: "bundle_all", interval: "annual", selectedBankIds: [] }).priceLabel).toBe("$18 a month");
     expect(describeParentPlan({ productId: "bank_ib_hl", interval: "monthly", selectedBankIds: [] }).priceLabel).toBe("$6 a month");
     const custom = describeParentPlan({ productId: "bundle_custom", interval: "monthly", selectedBankIds: ["ib-hl", "ib-sl", "ib-physics-hl"] });
     expect(custom).toMatchObject({ title: "3 question banks", priceLabel: "$14 a month" });
@@ -68,5 +68,16 @@ describe("parent pay link rules", () => {
     expect(email.subject).toBe("Your child asked you to pay for PastPaperPrep");
     expect(email.text).toContain("until 11 Dec");
     expect(email.html).toContain('href="https://pastpaperprep.com/pay/x"');
+    expect(email.text).toContain("It's $25 a month. Cancel any time.");
+  });
+
+  it("shows annual plans per month, with the yearly charge alongside", () => {
+    const annual = describeParentPlan({ productId: "bundle_all", interval: "annual", selectedBankIds: [] });
+    expect(annual).toMatchObject({ priceLabel: "$18 a month", billingLabel: "$216 billed yearly" });
+    expect(describeParentPlan({ productId: "bundle_custom", interval: "annual", selectedBankIds: ["ib-math-aa-hl", "ib-math-aa-sl"] })).toMatchObject({ priceLabel: "$7 a month", billingLabel: "$84 billed yearly" });
+    expect(describeParentPlan({ productId: "bundle_all", interval: "monthly", selectedBankIds: [] })).toMatchObject({ priceLabel: "$25 a month", billingLabel: "Billed monthly" });
+    const email = buildParentPayEmail({ to: "p@example.com", studentName: "Alex", url: "https://pastpaperprep.com/pay/x", plan: annual, expiresAt: new Date("2026-12-11T10:00:00Z"), quote: { quote: "Q", name: "N", detail: "D" } });
+    expect(email.text).toContain("It's $18 a month ($216 billed yearly).");
+    expect(email.html).toContain("&ldquo;Q&rdquo;");
   });
 });

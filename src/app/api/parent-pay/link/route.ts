@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { withFailureReporting } from "@/lib/route-failure-reporting";
 import {
   buildParentPayEmail, cleanDisplayName, cleanParentEmail, describeParentPlan, hashParentToken, maskParentEmail, newParentToken,
-  PARENT_PASS_DAILY_CAP, parentPayLinkEnabled, resolveParentPlan, sameAddress,
+  PARENT_PASS_DAILY_CAP, parentPayLinkEnabled, parentPlanBankSlugs, resolveParentPlan, sameAddress,
 } from "@/lib/parent-pay";
 import { snapshotOf } from "@/lib/parent-pay-checkout";
 import { hasPaidAccess, LINK_COLUMNS, settleLinkFromStripe, sweepParentSessions, type ParentLinkView, type SettledStatus } from "@/lib/parent-pay-server";
@@ -10,6 +10,7 @@ import { createStripeClient } from "@/lib/stripe";
 import { getStripeConfig, isStripeBillingEnabled } from "@/lib/stripe-config";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
+import { parentTestimonials } from "@/lib/testimonials";
 import { sendTransactionalEmail, transactionalEmailConfig } from "@/lib/transactional-email";
 
 export const runtime = "nodejs";
@@ -124,7 +125,7 @@ async function handlePOST(request: Request) {
     if (claimError || !emailConfig) emailed = "failed";
     else if (claimed !== true) emailed = "limit";
     else {
-      const message = buildParentPayEmail({ to: parentEmail, studentName: displayName, plan, url, expiresAt: new Date(row.link_expires_at) });
+      const message = buildParentPayEmail({ to: parentEmail, studentName: displayName, plan, url, expiresAt: new Date(row.link_expires_at), quote: parentTestimonials(parentPlanBankSlugs(snapshot))[0] ?? null });
       const result = await sendTransactionalEmail({ ...message, idempotencyKey: `parent-pay-${row.link_id}` }, emailConfig);
       emailed = result.ok ? "sent" : "failed";
     }
