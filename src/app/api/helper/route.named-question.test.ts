@@ -163,6 +163,21 @@ describe("POST /api/helper: a question the student names in the site chat", () =
     expect(lines[0]).toMatchObject({ type: "attach", question: { questionId: "q8" } });
   });
 
+  it("saves Pepper's mark for a question the student named in the site chat (with #602's practice results)", async () => {
+    // 1. They name it: the rules attach it and it opens.
+    mocks.resolveNamedQuestion.mockResolvedValue(NAMED);
+    const named = await events(await POST(request(bankBody("0580/42/M/J/24 q2"))));
+    expect(named.slice(0, 2).map((line) => line.type)).toEqual(["attach", "navigate"]);
+    // 2. They send a photo of their working: the chat carries the attached question, Pepper marks it and the score saves.
+    mocks.resolveNamedQuestion.mockClear();
+    mocks.stream.mockImplementation(() => fakeStream(["Mark: 2/3\n", "✓ M1 method\n✗ A1 answer"]));
+    const marked = await events(await POST(request({ ...bankBody("Mark my answer"), mode: "mark", question: { bank: "igcse", questionId: "q7" }, named: true, image: "data:image/png;base64,iVBORw0KGgo=" })));
+    expect(mocks.resolveNamedQuestion).not.toHaveBeenCalled();
+    expect(mocks.loadHelperContext).toHaveBeenLastCalledWith("igcse", "q7", []);
+    expect(marked.find((line) => line.type === "score")).toMatchObject({ bank: "igcse", questionId: "q7", result: { source: "pepper", earned: 2, available: 3 } });
+    expect(mocks.adminRpc).toHaveBeenCalledWith("record_practice_result", expect.objectContaining({ p_bank_slug: "igcse", p_question_id: "q7" }));
+  });
+
   it("leaves Ask Pepper's own question alone", async () => {
     await (await POST(request(bankBody("question 3 2024", { question: { bank: "igcse", questionId: "q1" }, mode: "chat" })))).text();
     expect(mocks.resolveNamedQuestion).not.toHaveBeenCalled();
