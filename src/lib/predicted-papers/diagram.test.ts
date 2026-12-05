@@ -43,6 +43,16 @@ describe('renderDiagram', () => {
     expect(renderDiagram({ type: 'axes', x: [0, 2], y: [0, 1], grid: true })).not.toContain('class="minor"');
   });
 
+  test('tick labels never touch the origin 0 or the other axis (−2 beside 0 read as −20)', () => {
+    // Narrow box: x −8..6 with y −15..10 draws one unit of x in ~9 px, so −2 sits ~18 px from the origin.
+    const svg = renderDiagram({ type: 'axes', x: [-8, 6], y: [-15, 10], grid: true });
+    const labels = [...svg.matchAll(/<text x="([\d.]+)" y="([\d.]+)"[^>]*>([^<]+)<\/text>/g)].map(m => ({ x: +m[1], y: +m[2], t: m[3] }));
+    const zero = labels.find(l => l.t === '0')!;
+    for (const l of labels.filter(l => l.t !== '0')) expect(Math.hypot(l.x - zero.x, l.y - zero.y), l.t).toBeGreaterThan(16);
+    // y labels end left of the y-axis instead of straddling it.
+    expect(svg).toMatch(/text-anchor="end"[^>]*>10</);
+  });
+
   test('hidden edges and asymptotes are dashed; regions can be shaded under the curves', () => {
     const solid = renderDiagram({ type: 'polygon', points: [[0, 0], [4, 0], [4, 3], [0, 3]], hiddenSegments: [[0, 2]] });
     expect(solid.match(/stroke-dasharray/g)).toHaveLength(1);

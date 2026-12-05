@@ -103,8 +103,17 @@ function axes(spec: Extract<DiagramSpec, { type: 'axes' }>): string {
   const ax = Math.min(Math.max(0, y0), y1); const ay = Math.min(Math.max(0, x0), x1);
   const [lx, ly] = map([x0, ax]); const [rx] = map([x1, ax]); const [bx, by] = map([ay, y0]); const [, ty] = map([ay, y1]);
   body.push(`<line x1="${f(lx)}" y1="${f(ly)}" x2="${f(rx)}" y2="${f(ly)}" stroke="#000" stroke-width="1.3"/>`, `<line x1="${f(bx)}" y1="${f(by)}" x2="${f(bx)}" y2="${f(ty)}" stroke="#000" stroke-width="1.3"/>`);
-  for (let x = Math.ceil(x0 / step(x1 - x0)) * step(x1 - x0); x <= x1; x += step(x1 - x0)) if (x !== ay) { const [px, py] = map([x, ax]); body.push(text(px, py + 13, String(x))); }
-  for (let y = Math.ceil(y0 / step(y1 - y0)) * step(y1 - y0); y <= y1; y += step(y1 - y0)) if (y !== ax) { const [px, py] = map([ay, y]); body.push(text(px - 13, py, String(y))); }
+  // Tick labels keep clear of the other axis and the origin's 0 (a −2 beside 0 reads as −20); y labels end left of the axis.
+  for (let x = Math.ceil(x0 / step(x1 - x0)) * step(x1 - x0); x <= x1; x += step(x1 - x0)) {
+    const [px, py] = map([x, ax]);
+    if (px > bx - 26 && px < bx + 12) continue;
+    body.push(text(px, py + 13, String(x)));
+  }
+  for (let y = Math.ceil(y0 / step(y1 - y0)) * step(y1 - y0); y <= y1; y += step(y1 - y0)) {
+    const [px, py] = map([ay, y]);
+    if (py > ly - 10 && py < ly + 28) continue;
+    body.push(`<text x="${f(px - 6)}" y="${f(py)}" ${FONT} text-anchor="end" dominant-baseline="middle">${y}</text>`);
+  }
   if (x0 < 0 && y0 < 0) { const [px, py] = map([ay, ax]); body.push(text(px - 9, py + 12, '0')); }
   if (spec.xLabel) body.push(text(rx + 12, ly, spec.xLabel, ' font-style="italic"'));
   if (spec.yLabel) body.push(text(bx, ty - 12, spec.yLabel, ' font-style="italic"'));
