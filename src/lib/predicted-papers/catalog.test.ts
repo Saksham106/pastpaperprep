@@ -13,6 +13,15 @@ describe('catalog', () => {
     expect(listedSubjects({ subjects: [] })).toEqual([]);
   });
 
+  test('a subject whose bank is behind a release gate stays unlisted until the bank is displayed', () => {
+    const aLevel: PredictedManifest = { subjects: [{ slug: 'a-level-maths-9709', usual: {}, papers: [paper('paper-1-set-a', true, true)] }] };
+    const released = { PASTPAPERPREP_ENABLE_IGCSE_RELEASE_BANKS: 'true', PASTPAPERPREP_IGCSE_RELEASE_ASSETS_VERIFIED: 'true' };
+    expect(listedSubjects(aLevel, {})).toEqual([]);
+    expect(predictedPaperSitemapPaths(aLevel, {})).toEqual([]);
+    expect(predictedSubjectForBank('a-level-maths-9709', aLevel, {})).toBeUndefined();
+    expect(listedSubjects(aLevel, released).map(s => s.slug)).toEqual(['a-level-maths-9709']);
+  });
+
   test('sitemap: hub, subject and free paper only', () => {
     expect(predictedPaperSitemapPaths(manifest)).toEqual(['/predicted-papers', '/predicted-papers/ib-maths-aa-sl', '/predicted-papers/ib-maths-aa-sl/paper-1-set-a']);
     expect(predictedPaperSitemapPaths({ subjects: [] })).toEqual([]);

@@ -1,5 +1,6 @@
 import manifestJson from '@/data/predicted-papers/manifest.json';
 import type { BankSlug } from '@/lib/banks';
+import { getCatalogBanksForDisplay } from '@/lib/catalog';
 import type { PaperSet, PredictedQuestion, PaperMeta } from './types';
 
 /** Client-safe catalogue of predicted-paper subjects and the public manifest (structure only, never question text). */
@@ -71,14 +72,17 @@ export function getPaperEntry(subject: string, slug: string, from: PredictedMani
   return getManifestSubject(subject, from)?.papers.find(p => p.slug === slug);
 }
 
-/** Subjects that have at least one published paper, in catalogue order. */
-export function listedSubjects(from: PredictedManifest = manifest): PredictedSubject[] {
-  return PREDICTED_SUBJECTS.filter(s => getManifestSubject(s.slug, from)?.papers.some(p => p.published));
+type Env = Record<string, string | undefined>;
+
+/** Subjects that have at least one published paper and whose bank is displayed (release gates apply), in catalogue order. */
+export function listedSubjects(from: PredictedManifest = manifest, environment: Env = process.env): PredictedSubject[] {
+  const displayed = new Set<string>(getCatalogBanksForDisplay(environment).map(b => b.slug));
+  return PREDICTED_SUBJECTS.filter(s => displayed.has(s.bankSlug) && getManifestSubject(s.slug, from)?.papers.some(p => p.published));
 }
 
 /** The listed predicted-papers subject for a question bank, if it has one. */
-export function predictedSubjectForBank(bankSlug: string, from: PredictedManifest = manifest): PredictedSubject | undefined {
-  return listedSubjects(from).find(s => s.bankSlug === bankSlug);
+export function predictedSubjectForBank(bankSlug: string, from: PredictedManifest = manifest, environment: Env = process.env): PredictedSubject | undefined {
+  return listedSubjects(from, environment).find(s => s.bankSlug === bankSlug);
 }
 
 export const disclaimer =(subject: PredictedSubject) =>
@@ -91,8 +95,8 @@ export const durationLabel = (minutes: number) => {
 };
 
 /** Sitemap paths: the hub, each listed subject and its free paper (paid paper pages are indexable but thin, so left out). */
-export function predictedPaperSitemapPaths(from: PredictedManifest = manifest): string[] {
-  const subjects = listedSubjects(from);
+export function predictedPaperSitemapPaths(from: PredictedManifest = manifest, environment: Env = process.env): string[] {
+  const subjects = listedSubjects(from, environment);
   if (!subjects.length) return [];
   return ['/predicted-papers', ...subjects.flatMap(s => [
     `/predicted-papers/${s.slug}`,
