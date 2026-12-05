@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { durationLabel, getPaperEntry, listedSubjects, paperSlug, predictedPaperSitemapPaths, predictedSubjectForBank, type PredictedManifest } from './catalog';
+import { durationLabel, frontCover, getPaperEntry, listedSubjects, paperSlug, predictedPaperSitemapPaths, predictedSubjectForBank, type PredictedManifest } from './catalog';
 
 const paper = (slug: string, free: boolean, published: boolean) => ({ slug, paper: 1, set: 'A' as const, title: '', durationMinutes: 90, maxMarks: 80, calculator: false, questions: 9, topics: [], sha256: '', free, published });
 const manifest: PredictedManifest = { subjects: [
@@ -31,6 +31,20 @@ describe('catalog', () => {
     expect(predictedSubjectForBank('ib-sl', manifest)?.slug).toBe('ib-maths-aa-sl');
     expect(predictedSubjectForBank('a-level-maths-9709', manifest)).toBeUndefined();
     expect(predictedSubjectForBank('igcse-physics-0625', manifest)).toBeUndefined();
+  });
+
+  test('front cover: the board\'s calculator, working and accuracy rules, and its formula sheet', () => {
+    const p2 = frontCover('igcse-maths-0580', false);
+    expect(p2.instructions.join(' ')).toMatch(/calculators must not be used/i);
+    expect(p2.formulaSheet?.href).toMatch(/^https:\/\/www\.cambridgeinternational\.org\//);
+    expect(frontCover('igcse-maths-0580', true).instructions.join(' ')).toMatch(/3 significant figures.*1 decimal place for angles/);
+    const p1 = frontCover('a-level-maths-9709', true);
+    expect(p1.instructions.join(' ')).toMatch(/3 significant figures, or 1 decimal place for angles in degrees, unless/);
+    expect(p1.formulaSheet).toEqual({ label: 'List of formulae (MF19)', href: expect.stringContaining('list-of-formulae') });
+    const ib = frontCover('ib-maths-aa-hl', false).instructions.join(' ');
+    expect(ib).toMatch(/exactly or correct to three significant figures/);
+    expect(ib).toMatch(/formula booklet/);
+    expect(frontCover('ib-maths-aa-sl', true).instructions.join(' ')).toMatch(/graphic display calculator/);
   });
 
   test('lookups and labels', () => {

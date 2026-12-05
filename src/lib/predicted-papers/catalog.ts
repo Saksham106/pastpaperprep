@@ -85,6 +85,41 @@ export function predictedSubjectForBank(bankSlug: string, from: PredictedManifes
   return listedSubjects(from, environment).find(s => s.bankSlug === bankSlug);
 }
 
+/** The real paper's front-cover rules (calculator, working, accuracy) and its formula sheet, shown and printed with the paper. */
+export type FrontCover = { instructions: string[]; formulaSheet?: { label: string; href: string } };
+
+const CAMBRIDGE_3SF = 'Give non-exact numerical answers correct to 3 significant figures, or 1 decimal place for angles in degrees, unless a different level of accuracy is specified in the question.';
+const IB_ACCURACY = 'Unless otherwise stated in the question, all numerical answers should be given exactly or correct to three significant figures.';
+
+export function frontCover(subject: PredictedSubject['slug'], calculator: boolean): FrontCover {
+  switch (subject) {
+    case 'igcse-maths-0580':
+      return {
+        instructions: calculator
+          ? ['Answer all questions.', 'You should use a calculator where appropriate.', 'You must show all necessary working clearly.', CAMBRIDGE_3SF, 'For π, use either your calculator value or 3.142.']
+          : ['Answer all questions.', 'Calculators must not be used in this paper.', 'You must show all necessary working clearly.'],
+        // The 0580 list of formulas is printed on page 2 of every Extended paper from 2025.
+        formulaSheet: { label: 'List of formulas', href: 'https://www.cambridgeinternational.org/Images/663664-2025-specimen-paper-2.pdf#page=2' },
+      };
+    case 'a-level-maths-9709':
+      return {
+        instructions: ['Answer all questions.', 'You should use a calculator where appropriate.', 'You must show all necessary working clearly; no marks will be given for unsupported answers from a calculator.', CAMBRIDGE_3SF],
+        formulaSheet: { label: 'List of formulae (MF19)', href: 'https://www.cambridgeinternational.org/Images/737429-list-of-formulae-and-statistical-tables-2025.pdf' },
+      };
+    case 'ib-maths-aa-hl':
+    case 'ib-maths-aa-sl':
+      return {
+        instructions: [
+          calculator ? 'A graphic display calculator is required for this paper.' : 'You are not permitted access to any calculator for this paper.',
+          'Section A: answer all questions. Section B: answer all questions.',
+          'Full marks are not necessarily awarded for a correct answer with no working; show your working.',
+          IB_ACCURACY,
+          'A clean copy of the mathematics: analysis and approaches formula booklet is required for this paper.',
+        ],
+      };
+  }
+}
+
 export const disclaimer =(subject: PredictedSubject) =>
   `Predicted papers are practice papers based on past-paper patterns. They are not the real 2027 papers and are not made or endorsed by ${subject.examBody}.`;
 

@@ -7,7 +7,7 @@ import { PaidPaper } from "@/components/predicted-papers/PaidPaper";
 import { PaperAttempt } from "@/components/predicted-papers/PaperAttempt";
 import styles from "@/components/predicted-papers/predicted-papers.module.css";
 import { breadcrumbJsonLd, pageTitle } from "@/lib/past-paper-seo";
-import { disclaimer, durationLabel, getManifestSubject, getPaperEntry, getSubject, listedSubjects } from "@/lib/predicted-papers/catalog";
+import { disclaimer, durationLabel, frontCover, getManifestSubject, getPaperEntry, getSubject, listedSubjects } from "@/lib/predicted-papers/catalog";
 import { loadFreePaper } from "@/lib/predicted-papers/free-papers";
 
 export const dynamicParams = false;
@@ -40,12 +40,18 @@ export default async function PredictedPaperPage({ params }: Props) {
   const subjectPath = `/predicted-papers/${subject.slug}`;
   const free = entry.free ? loadFreePaper(subject.slug, entry.slug) : undefined;
   if (entry.free && !free) notFound();
+  const cover = frontCover(subject.slug, entry.calculator);
   return (
     <main className={styles.page}>
       <JsonLd data={breadcrumbJsonLd([{ name: "Predicted papers", path: "/predicted-papers" }, { name: subject.name, path: subjectPath }, { name: `Paper ${entry.paper} Set ${entry.set}`, path: `${subjectPath}/${entry.slug}` }])} />
       <Breadcrumbs items={[{ label: "Predicted papers", href: "/predicted-papers" }, { label: subject.name, href: subjectPath }, { label: `Paper ${entry.paper} Set ${entry.set}` }]} />
       <h1 className={styles.title}>{subject.name} predicted Paper {entry.paper} · Set {entry.set}</h1>
       <p className={styles.meta}>{subject.session} practice · {entry.calculator ? "Calculator" : "Non-calculator"} · {durationLabel(entry.durationMinutes)} · {entry.maxMarks} marks · {entry.questions} questions</p>
+      <section className={styles.cover} aria-labelledby="instructions">
+        <h2 id="instructions">Instructions</h2>
+        <ul>{cover.instructions.map((line) => <li key={line}>{line}</li>)}</ul>
+        {cover.formulaSheet && <p><a href={cover.formulaSheet.href} target="_blank" rel="noopener noreferrer">{cover.formulaSheet.label}</a> (Cambridge, PDF)</p>}
+      </section>
       {free ? (
         <PaperAttempt subject={subject.slug} slug={entry.slug} bankSlug={subject.bankSlug} sha={entry.sha256} free paper={free} />
       ) : (

@@ -48,6 +48,9 @@ describe("predicted papers pages", () => {
     expect(firstStem.length).toBeGreaterThan(5);
     expect(html).toContain(firstStem);
     expect(html).toContain("Mark my paper");
+    // Instructions as on the real front cover, printed with the paper.
+    expect(html).toContain("Calculators must not be used");
+    expect(html).toContain("List of formulas");
   });
 
   test("paid paper page carries structure only, no question text", async () => {
