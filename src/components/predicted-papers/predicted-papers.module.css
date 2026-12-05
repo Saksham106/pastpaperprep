@@ -34,7 +34,9 @@
 /* Paper page */
 .cover { margin: 0 0 18px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; max-width: 760px; font-size: .92rem; color: var(--ink-soft); }
 .cover h2 { margin: 0 0 4px; font-size: 1rem; }
-.cover ul { margin: 0 0 4px; padding-left: 18px; }
+.cover ul { margin: 0 0 6px; padding-left: 18px; list-style: disc; }
+.cover a { color: var(--cobalt); text-decoration: underline; text-underline-offset: 2px; }
+.startFree { margin: 0 0 28px; }
 .cover p { margin: 0; }
 .locked { padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-raised); max-width: 640px; }
 .locked h2 { margin: 0 0 6px; font-family: var(--font-serif); font-weight: 400; font-size: 1.3rem; }
@@ -44,6 +46,14 @@
 .bar { position: sticky; top: 76px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 -8px 18px; padding: 10px 8px; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
 .barActions { display: flex; flex-wrap: wrap; gap: 8px; }
 .barActions :global(.button) { min-height: 40px; }
+/* Phones: one row (timer or score, then the next step); printing stays a desktop action. */
+@media (max-width: 640px) {
+  .bar { flex-wrap: nowrap; }
+  .bar > :first-child { min-width: 0; }
+  .barActions { flex-wrap: nowrap; flex-shrink: 0; }
+  .printButton { display: none; }
+  .progressDetail { display: none; }
+}
 .lead { margin: 0 0 16px; color: var(--ink-soft); max-width: 66ch; }
 .progress { padding: 6px 10px; border-radius: 9px; background: var(--cobalt-faint); color: var(--ink); font-size: .92rem; }
 .questions { margin: 0 0 24px; padding: 0; list-style: none; }

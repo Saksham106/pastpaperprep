@@ -67,7 +67,7 @@ export function PaperAttempt({ subject, slug, bankSlug, sha, free, paper }: Prop
             is not counted as a past-paper timer start). Marking: the running score in its place. */}
         {attempt.stage === "sitting" ? <PaperAttemptTimer durationMinutes={paper.meta.durationMinutes} /> : attempt.stage === "marking" ? <Progress summary={summary} /> : <span />}
         <div className={styles.barActions}>
-          <button type="button" className="button secondary" onClick={() => window.print()}>Print or save PDF</button>
+          <button type="button" className={`button secondary ${styles.printButton}`} onClick={() => window.print()}>Print or save PDF</button>
           {attempt.stage === "sitting" && <button type="button" className="button primary" onClick={() => setStage("marking")}>Mark my paper</button>}
           {attempt.stage === "marking" && <button type="button" className="button primary" onClick={() => setStage("results")}>See my results</button>}
           {attempt.stage === "results" && <button type="button" className="button secondary" onClick={() => setStage("marking")}>Back to marking</button>}
@@ -179,7 +179,7 @@ function Question({ question: q, marking, attempt, onAnswer, onMark }: {
 function Progress({ summary }: { summary: ReturnType<typeof summarise> }) {
   return (
     <div className={styles.progress} role="status">
-      <strong>{summary.scored}</strong> / {summary.max} so far · marked {summary.questionsMarked} of {summary.questions} questions
+      <strong>{summary.scored}</strong> / {summary.max} so far<span className={styles.progressDetail}> · marked {summary.questionsMarked} of {summary.questions} questions</span>
     </div>
   );
 }

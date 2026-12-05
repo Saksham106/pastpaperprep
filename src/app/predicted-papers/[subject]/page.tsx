@@ -45,7 +45,7 @@ export default async function SubjectPage({ params }: Props) {
       <Breadcrumbs items={[{ label: "Predicted papers", href: "/predicted-papers" }, { label: subject.name }]} />
       <h1 className={styles.title}>{subject.name} predicted papers 2027</h1>
       <p className={styles.intro}>Full papers for {subject.session}, written in the real paper&apos;s style and weighted by how often each topic comes up. Mark schemes and worked solutions for every question.</p>
-      <p><Link className="button primary" href={`${path}/${subject.freePaper}`}>Start the free paper</Link></p>
+      <p className={styles.startFree}><Link className="button primary" href={`${path}/${subject.freePaper}`}>Start the free paper</Link></p>
       {numbers.map((n) => {
         const papers = manifest.papers.filter((p) => p.paper === n);
         const first = papers[0];
