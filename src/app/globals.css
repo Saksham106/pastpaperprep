@@ -1026,9 +1026,12 @@ main { min-height: 72vh; }
 .plan-description { position: relative; z-index: 1; margin: 11px 0 0; font-size: .9rem; line-height: 1.45; }
 .plan-assurance { position: relative; z-index: 1; margin: 14px 0 0; color: var(--muted); font: 600 .67rem/1.4 var(--font-mono); }
 .plan-checkout { position: relative; z-index: 2; margin-top: auto; display: grid; gap: 9px; }
+/* The checkout column never grows past its card, whatever the picker, nudge or button holds (a long bank name once pushed it out). */
+.pricing-decision-grid .plan-checkout { grid-template-columns: minmax(0, 1fr); }
+.pricing-decision-grid .plan-checkout .button { min-width: 0; max-width: 100%; white-space: normal; text-align: center; line-height: 1.2; }
 .custom-bundle-checkout { gap: 10px; }
 .custom-bank-disclosure { overflow: hidden; background: var(--surface-raised); border: 1px solid var(--line-strong); border-radius: 10px; }
-.custom-bank-disclosure summary { min-height: 46px; padding: 10px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; list-style: none; color: var(--ink); font-size: .78rem; font-weight: 800; cursor: pointer; }
+.custom-bank-disclosure summary { min-height: 46px; padding: 10px 12px; display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) auto; align-items: center; gap: 8px; list-style: none; color: var(--ink); font-size: .78rem; font-weight: 800; cursor: pointer; }
 .custom-bank-disclosure summary::-webkit-details-marker { display: none; }
 .custom-bank-disclosure summary:hover { background: color-mix(in srgb, var(--cobalt-faint) 58%, transparent); }
 .custom-bank-disclosure summary:focus-visible { outline: 2px solid var(--cobalt); outline-offset: -3px; }
@@ -2292,7 +2295,6 @@ main { min-height: 72vh; }
 /* The old Lifetime panorama, now behind every tab (Monthly, Annual, Exam pass): full width from the top, fading out
    below the plan cards. */
 .pricing-page { --pricing-scene-height: 860px; --pricing-scene-solid: 58%; }
-.pricing-page.pricing-page-pass { --pricing-scene-height: 1000px; --pricing-scene-solid: 70%; }
 .pricing-page::before { content: ""; position: absolute; z-index: 0; top: 0; left: calc(50% - 50vw); width: 100vw; height: var(--pricing-scene-height); pointer-events: none; background: url('/artwork/lifetime-philosopher-cathedral.webp') center top / cover no-repeat; mask-image: linear-gradient(to bottom, #000 0%, #000 var(--pricing-scene-solid), transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 var(--pricing-scene-solid), transparent 100%); }
 :root[data-theme="dark"] .pricing-page::before { opacity: .12; }
 @media (max-width: 700px) { .pricing-page::before { background-size: auto 620px; background-position: 49% top; } }
@@ -2810,6 +2812,7 @@ main { min-height: 72vh; }
 .exam-pass-chip:disabled { color: var(--muted); background: transparent; border-style: dashed; cursor: default; }
 .exam-pass-blocked { max-width: 40rem; margin: 0 auto; padding: 10px 14px; color: var(--ink); background: color-mix(in srgb, var(--cobalt) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--cobalt) 24%, var(--line)); border-radius: 10px; text-align: center; font-size: .92rem; }
 .exam-pass-grid { margin-top: 6px; }
+
 /* One readable line over the panorama: a solid pill, not muted text on the image. */
 .exam-pass-access { justify-self: center; margin: 0; padding: 6px 14px; color: var(--ink); background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 1px 2px rgb(0 0 0 / .06); text-align: center; font-size: .92rem; line-height: 1.35; }
 .exam-pass-access strong { font-weight: 700; }

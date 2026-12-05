@@ -459,6 +459,40 @@ describe("approved custom-bank pricing", () => {
     }
   });
 
+  it("keeps the picked banks when switching between Monthly, Annual and Exam pass", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-04T12:00:00Z"));
+    try {
+      const { container } = render(<PricingContent authenticated={false} hasPaidAccess={false} availableBanks={availableBanks} />);
+      const cardFor = (mode: string) => container.querySelector(`[data-plan-mode=${mode}]`) as HTMLElement;
+      const checked = (mode: string) => within(cardFor(mode)).getAllByRole(mode === "single" ? "radio" : "checkbox", { checked: true }).map((input) => input.getAttribute("aria-label") ?? (input as HTMLInputElement).labels?.[0]?.textContent);
+      fireEvent.click(within(cardFor("single")).getAllByRole("radio")[2]);
+      const builderBoxes = within(cardFor("builder")).getAllByRole("checkbox");
+      fireEvent.click(builderBoxes[0]);
+      fireEvent.click(builderBoxes[1]);
+      const single = checked("single");
+      const builder = checked("builder");
+      expect(single).toHaveLength(1);
+      expect(builder).toHaveLength(2);
+
+      fireEvent.click(screen.getByRole("button", { name: "Exam pass" }));
+      expect(checked("single")).toEqual(single);
+      expect(checked("builder")).toEqual(builder);
+      fireEvent.click(within(cardFor("builder")).getAllByRole("checkbox")[2]);
+      const passBuilder = checked("builder");
+      expect(passBuilder).toHaveLength(3);
+
+      fireEvent.click(screen.getByRole("button", { name: /annual/i }));
+      expect(checked("single")).toEqual(single);
+      expect(checked("builder")).toEqual(passBuilder);
+      expect(within(cardFor("builder")).getByRole("link", { name: "Continue with 3 banks" })).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: "Monthly" }));
+      expect(checked("builder")).toEqual(passBuilder);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("keeps the shared headline and toggle in one stable sticky parent across all modes", () => {
     const { container } = render(<PricingContent authenticated={false} hasPaidAccess={false} availableBanks={availableBanks} />);
     const intro = container.querySelector(".pricing-recurring-intro")!;
