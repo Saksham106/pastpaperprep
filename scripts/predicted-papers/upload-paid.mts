@@ -7,7 +7,7 @@
  * Usage: npx tsx scripts/predicted-papers/upload-paid.mts [--apply] [subject/slug ...]
  */
 import { GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { bundlePaper, bundleText, sha256 } from '../../src/lib/predicted-papers/bundle';
 import type { PredictedManifest } from '../../src/lib/predicted-papers/catalog';
