@@ -6,6 +6,8 @@ import { publicMetadataToQuestion, toPublicQuestionMetadata } from "@/lib/questi
 import { filterQuestions } from "@/lib/question-filter";
 import { getSubtopicGroups } from "@/lib/taxonomy-router";
 import { emptySubtopics, orderByAvailability, subtopicYearSpan } from "@/lib/subtopic-availability";
+import { earlierMappingFor } from "@/lib/earlier-syllabus";
+import { loadBankQuestions } from "@/lib/question-loader";
 
 // What the bank page works from: the public bank index, which drops courseEra and classification provenance.
 const browserQuestions = (bank: "ib-hl" | "ib-sl", raw: unknown): UnifiedQuestion[] =>
@@ -56,6 +58,32 @@ describe("emptySubtopics", () => {
 
   it("returns nothing to grey out with no values", () => {
     expect(emptySubtopics(hl, {}, [], false).size).toBe(0);
+  });
+});
+
+describe("earlier-syllabus names", () => {
+  it("maps AA HL's 2017–2020 Calculus names to the current subtopics", () => {
+    expect(earlierMappingFor("ib-hl", "Applications of differentiation")).toEqual(["Second derivatives, optimization and kinematics", "Implicit differentiation, related rates and advanced optimization"]);
+    expect(earlierMappingFor("ib-hl", "Graph theory and algorithms")).toBe("removed");
+    expect(earlierMappingFor("igcse", "Anything")).toBeUndefined();
+  });
+
+  it("moves IB Economics' 2021-only labels into the earlier group, keeping labels used on both syllabuses", async () => {
+    const questions = (await loadBankQuestions("ib-economics-hl")).map((question) => publicMetadataToQuestion(toPublicQuestionMetadata(question), "ib-economics-hl"));
+    const groups = getSubtopicGroups(questions, ["Microeconomics"], []);
+    expect(groups.earlier).toContain("Price ceilings");
+    expect(groups.relevant).not.toContain("Price ceilings");
+    expect(groups.relevant).toContain("Price controls");
+    expect(groups.relevant).toContain("Positive externalities");
+  });
+
+  it("finds a topic's subtopics that no question is mainly on (0610 Plant nutrition)", async () => {
+    const questions = (await loadBankQuestions("igcse-biology-0610")).map((question) => publicMetadataToQuestion(toPublicQuestionMetadata(question), "igcse-biology-0610"));
+    const { relevant } = getSubtopicGroups(questions, ["Plant nutrition"], []);
+    const offTopic = emptySubtopics(questions, { topics: ["Plant nutrition"] }, relevant, true);
+    expect(offTopic.has("Cell structure")).toBe(true);
+    expect(offTopic.has("Photosynthesis")).toBe(false);
+    expect(emptySubtopics(questions, { topics: ["Plant nutrition"] }, relevant, false).has("Cell structure")).toBe(false);
   });
 });
 

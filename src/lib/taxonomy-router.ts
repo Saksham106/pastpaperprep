@@ -1,4 +1,5 @@
 import { canonicalBiology0610Topic } from "@/lib/biology-0610-topic-aliases";
+import { earlierOnlyLabels, earlierSyllabusFor } from "@/lib/earlier-syllabus";
 import { BIOLOGY_0610_EARLIER, BIOLOGY_0610_EARLIER_TOPIC, BIOLOGY_0610_SECTIONS, BIOLOGY_0610_TOPICS, display0610Sections } from "@/lib/igcse-0610-official.mjs";
 import economicsTaxonomy from "@/data/igcse-economics-0455-taxonomy.json";
 import computerScienceTaxonomy from "@/data/igcse-computer-science-0478-taxonomy.json";
@@ -283,11 +284,30 @@ function aLevelSubtopicGroups(sections: Readonly<Record<string, readonly string[
   return { all, relevant, other: all.filter((label) => !relevantSet.has(label)), selectedOutsideContext: selectedSubtopics.filter((label) => available.has(label) && !relevantSet.has(label)) };
 }
 
+type SubtopicGroups = { all: string[]; relevant: string[]; other: string[]; selectedOutsideContext: string[]; earlier?: string[] };
+
+/**
+ * The subtopic picker's groups. For a bank with an earlier-syllabus map (src/lib/earlier-syllabus.ts), labels that only
+ * appear on papers before its current syllabus move from the topic's list into `earlier`, whichever branch built it.
+ */
 export function getSubtopicGroups(
   questions: UnifiedQuestion[],
   selectedTopics: string[],
   selectedSubtopics: string[],
-): { all: string[]; relevant: string[]; other: string[]; selectedOutsideContext: string[]; earlier?: string[] } {
+): SubtopicGroups {
+  const groups = baseSubtopicGroups(questions, selectedTopics, selectedSubtopics);
+  const bank = questions[0]?.bankSlug;
+  if (groups.earlier || !earlierSyllabusFor(bank)) return groups;
+  const earlierOnly = earlierOnlyLabels(bank, questions, groups.relevant);
+  if (!earlierOnly.size) return groups;
+  return { ...groups, relevant: groups.relevant.filter((label) => !earlierOnly.has(label)), earlier: groups.relevant.filter((label) => earlierOnly.has(label)) };
+}
+
+function baseSubtopicGroups(
+  questions: UnifiedQuestion[],
+  selectedTopics: string[],
+  selectedSubtopics: string[],
+): SubtopicGroups {
   const bank = questions[0]?.bankSlug;
   const aLevelSections = bank ? A_LEVEL_SECTIONS[bank] : undefined;
   if (aLevelSections) return aLevelSubtopicGroups(aLevelSections, questions, selectedTopics, selectedSubtopics);

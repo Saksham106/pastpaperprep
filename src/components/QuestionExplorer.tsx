@@ -4,7 +4,7 @@ import { HelperLauncher } from "@/components/helper/HelperLauncher";
 import { helperEnabledForBank } from "@/lib/helper/config";
 import { rememberRecentQuestion } from "@/lib/helper/recent-question";
 import { BANK_OPEN_EVENT, type BankOpenDetail } from "@/lib/helper/site-config";
-import { Fragment, useCallback, useDeferredValue, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { Fragment, useCallback, useDeferredValue, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { CALCULATOR_FILTER_BANKS } from "@/lib/calculator-policy.mjs";
 import dynamic from "next/dynamic";
 import { IntentPrefetchLink } from "@/components/IntentPrefetchLink";
@@ -54,6 +54,7 @@ import { mergeQuestionRichDetails, publicMetadataToQuestion, type PublicBankInde
 import { defaultRouteSelection, matchesCourseRoute, readRememberedRoute, rememberRoute, routeConfigFor, supportsCourseRoute, type CourseRouteSelection } from "@/lib/course-route";
 import { getSubtopicGroups, getTopicOptions } from "@/lib/taxonomy-router";
 import { emptySubtopics, orderByAvailability, subtopicYearSpan } from "@/lib/subtopic-availability";
+import { earlierMappingFor, earlierSyllabusFor } from "@/lib/earlier-syllabus";
 import { FilterSearch } from "@/components/FilterSearch";
 import { getMathsPickerGroups, getMathsPickerTopics, isCleanMathsBank, isMathsEarlierToken } from "@/lib/maths-picker";
 import { displayedQuestionSubtopics, formatMathsPickerLabel, formatPublicLabel, formatQuestionTopic } from "@/lib/presentation";
@@ -524,6 +525,18 @@ access: ExplorerAccess;
   const cleanMaths = isCleanMathsBank(bank);
   const subtopicsCollapsed = !filters.topics?.length && !showAllSubtopics;
   const earlierGroup = useMemo(() => "earlier" in subtopicGroups && Array.isArray(subtopicGroups.earlier) ? subtopicGroups.earlier : [], [subtopicGroups]);
+  // A topic's list can carry subtopics that only its partly-covering questions use (0610 "Plant nutrition" listed
+  // "Heart"): with no question mainly on the picked topics they wait behind "Show other subtopics", unless picked.
+  const offTopicSubtopics = useMemo(
+    () => filters.topics?.length
+      ? emptySubtopics(routeScopedQuestions, { topics: filters.topics }, [...subtopicGroups.relevant, ...earlierGroup], !partialTopics)
+      : new Set<string>(),
+    [routeScopedQuestions, filters.topics, subtopicGroups.relevant, earlierGroup, partialTopics],
+  );
+  const hideOffTopic = useCallback(
+    (values: string[]) => showAllSubtopics ? values : values.filter((value) => !offTopicSubtopics.has(value) || (filters.subtopics ?? []).includes(value)),
+    [showAllSubtopics, offTopicSubtopics, filters.subtopics],
+  );
   const visibleSubtopicValues = useMemo(() => {
     const earlierSet = new Set(earlierGroup);
     const values = cleanMaths
@@ -531,12 +544,13 @@ access: ExplorerAccess;
       : (filters.topics?.length
         ? showAllSubtopics ? subtopicGroups.all : [...subtopicGroups.relevant, ...subtopicGroups.selectedOutsideContext]
         : subtopicGroups.all).filter((value) => !earlierSet.has(value));
-    return subtopicsCollapsed ? values.filter((value) => (filters.subtopics ?? []).includes(value)) : values;
-  }, [cleanMaths, subtopicGroups, earlierGroup, filters.topics, filters.subtopics, showAllSubtopics, subtopicsCollapsed]);
+    return subtopicsCollapsed ? values.filter((value) => (filters.subtopics ?? []).includes(value)) : hideOffTopic(values);
+  }, [cleanMaths, subtopicGroups, earlierGroup, filters.topics, filters.subtopics, showAllSubtopics, subtopicsCollapsed, hideOffTopic]);
   const earlierSubtopicValues = useMemo(
-    () => subtopicsCollapsed ? earlierGroup.filter((value) => (filters.subtopics ?? []).includes(value)) : earlierGroup,
-    [earlierGroup, subtopicsCollapsed, filters.subtopics],
+    () => subtopicsCollapsed ? earlierGroup.filter((value) => (filters.subtopics ?? []).includes(value)) : hideOffTopic(earlierGroup),
+    [earlierGroup, subtopicsCollapsed, filters.subtopics, hideOffTopic],
   );
+  const hasOtherSubtopics = subtopicGroups.other.length > 0 || [...offTopicSubtopics].some((value) => !(filters.subtopics ?? []).includes(value));
   // Subtopics nothing matches under the other filters (an earlier-syllabus label with only 2021+ years picked) are
   // greyed out and moved down, so a student can't build an empty list without knowing why.
   const emptySubtopicSet = useMemo(
@@ -551,6 +565,14 @@ access: ExplorerAccess;
   // Picked subtopics that the other filters rule out: the empty list names them instead of a bare "no match".
   const emptyPickedSubtopics = (filters.subtopics ?? []).filter((value) => emptySubtopicSet.has(value));
   const emptyPickedEarlier = emptyPickedSubtopics.length > 0 && emptyPickedSubtopics.every((value) => earlierGroup.includes(value));
+  // Earlier-syllabus names and the current subtopics that cover the same skills (src/lib/earlier-syllabus.ts).
+  const earlierConfig = earlierSyllabusFor(bank);
+  const currentNamesFor = useCallback((values: readonly string[]) => {
+    const known = new Set(subtopicGroups.all);
+    return [...new Set(values.flatMap((value) => { const mapping = earlierMappingFor(bank, value); return Array.isArray(mapping) ? mapping : []; }))].filter((name) => known.has(name));
+  }, [bank, subtopicGroups.all]);
+  const earlierRenamed = earlierConfig && earlierGroup.some((value) => currentNamesFor([value]).length > 0) ? earlierConfig.firstCurrentYear : null;
+  const emptyPickedCurrentNames = emptyPickedEarlier ? currentNamesFor(emptyPickedSubtopics) : [];
   // Filter search looks through every subtopic, however the list is collapsed.
   const searchSubtopics = useMemo(() => cleanMaths ? subtopicGroups.all.filter((value) => !isMathsEarlierToken(value)) : subtopicGroups.all, [cleanMaths, subtopicGroups.all]);
   const searchEarlierSubtopics = useMemo(() => cleanMaths ? subtopicGroups.all.filter(isMathsEarlierToken) : [], [cleanMaths, subtopicGroups.all]);
@@ -1432,6 +1454,21 @@ access: ExplorerAccess;
     }
   };
 
+  /** Swaps earlier-syllabus subtopics for their current names, adding the topic a current name sits under if needed. */
+  const swapToCurrentNames = (earlier: readonly string[], current: readonly string[]) => {
+    setListInteracted(true);
+    const topicOf = (label: string) => {
+      const counts = new Map<string, number>();
+      for (const question of routeScopedQuestions) if (question.subtopics.includes(label) || question.skills.includes(label)) counts.set(question.primaryTopic, (counts.get(question.primaryTopic) ?? 0) + 1);
+      return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0];
+    };
+    setFilters((filtersNow) => {
+      const subtopics = [...new Set([...(filtersNow.subtopics ?? []).filter((value) => !earlier.includes(value)), ...current])];
+      const topics = filtersNow.topics?.length ? [...new Set([...filtersNow.topics, ...current.map(topicOf).filter((topic): topic is string => Boolean(topic))])] : filtersNow.topics;
+      return { ...filtersNow, subtopics, topics };
+    });
+    restartResults();
+  };
   const toggle = (key: MultiKey, value: string) => {
     setListInteracted(true);
     if (key === "topics") setShowAllSubtopics(false);
@@ -1859,10 +1896,18 @@ access: ExplorerAccess;
           <FilterGroup label="Topics" filterKey="topics" values={options.topics} selected={filters.topics ?? []} onToggle={toggle} progress={topicCounts} />
           {!!filters.topics?.length && <div className="filter-group filter-partial"><div className="filter-options"><label><input type="checkbox" checked={partialTopics} onChange={() => { setPartialTopics((current) => !current); restartResults(); }} /><span>Include questions that partly cover a topic</span></label></div></div>}
           <FilterGroup label="Subtopics" filterKey="subtopics" values={visibleSubtopics} selected={filters.subtopics ?? []} onToggle={toggle} bank={bank} empty={emptySubtopicSet} emptyNote={filters.years?.length ? "Greyed out: no questions in the years you picked." : "Greyed out: no questions with your other filters."} />
-          <FilterGroup label="Earlier syllabus" caption={earlierYears ? `${earlierYears} papers` : undefined} filterKey="subtopics" values={earlierSubtopics} selected={filters.subtopics ?? []} onToggle={toggle} bank={bank} empty={emptySubtopicSet} emptyNote={filters.years?.length ? "Greyed out: no questions in the years you picked." : "Greyed out: no questions with your other filters."} />
-          {earlierAllEmpty && <p className="filter-note">Earlier-syllabus subtopics{earlierYears ? ` (${earlierYears} papers)` : ""} are hidden for the years you picked.</p>}
+          <FilterGroup label="Earlier syllabus" caption={earlierYears ? `${earlierYears} papers` : undefined} note={earlierRenamed ? `Renamed in ${earlierRenamed}. The same skills are in the subtopics above.` : undefined} filterKey="subtopics" values={earlierSubtopics} selected={filters.subtopics ?? []} onToggle={toggle} bank={bank} empty={emptySubtopicSet} emptyNote={filters.years?.length ? "Greyed out: no questions in the years you picked." : "Greyed out: no questions with your other filters."}
+            hint={(value) => {
+              // Only under the old names a student has ticked; the group note covers the rest.
+              if (!(filters.subtopics ?? []).includes(value)) return null;
+              const mapping = earlierMappingFor(bank, value);
+              const names = currentNamesFor([value]);
+              if (names.length) return <>Now called:{names.map((name) => <button key={name} type="button" className="text-button filter-hint-link" onClick={() => swapToCurrentNames([value], [name])}>{formatPublicLabel(name)}</button>)}</>;
+              return mapping === "removed" ? "Not in the current syllabus" : null;
+            }} />
+          {earlierAllEmpty && <p className="filter-note">{earlierRenamed ? `Older subtopic names${earlierYears ? ` (${earlierYears} papers)` : ""} are hidden for the years you picked. The same skills are in the subtopics above.` : `Earlier-syllabus subtopics${earlierYears ? ` (${earlierYears} papers)` : ""} are hidden for the years you picked.`}</p>}
           {!filters.topics?.length && subtopicGroups.all.length > 0 && <button className="text-button subtopic-more" type="button" aria-expanded={showAllSubtopics} onClick={() => setShowAllSubtopics((show) => !show)}>{showAllSubtopics ? "Hide subtopics" : "Show all subtopics"}</button>}
-          {!cleanMaths && !!filters.topics?.length && !!subtopicGroups.other.length && <button className="text-button subtopic-more" aria-expanded={showAllSubtopics} onClick={() => setShowAllSubtopics((show) => !show)}>{showAllSubtopics ? "Hide other subtopics" : "Show other subtopics"}</button>}
+          {!cleanMaths && !!filters.topics?.length && hasOtherSubtopics && <button className="text-button subtopic-more" aria-expanded={showAllSubtopics} onClick={() => setShowAllSubtopics((show) => !show)}>{showAllSubtopics ? "Hide other subtopics" : "Show other subtopics"}</button>}
           <FilterGroup label="Years" filterKey="years" values={options.years} selected={filters.years ?? []} onToggle={toggle} />
           {/* A one-paper CBSE subject has nothing to filter by paper. */}
           {!hidePaperFilter && !(board === "cbse" && options.papers.length <= 1) && <FilterGroup label="Papers" filterKey="papers" values={options.papers} selected={filters.papers ?? []} onToggle={toggle} />}
@@ -1927,8 +1972,12 @@ access: ExplorerAccess;
                   <div className="empty-state-actions">{nudgesActive && <IntentPrefetchLink ref={emptyResultsViewRef} className="button primary" href={upgradeLink("empty_results")} onClick={() => trackUpgrade("click", nudgeBank, "empty_results")}>Unlock {matching.length === 1 ? "it" : "them"}</IntentPrefetchLink>}
                   <button type="button" className="text-button" onClick={() => { setFreeOnly(false); restartResults(); }}>{nudgesActive ? "Preview" : "Show"} {matching.length === 1 ? "it" : "them"}</button></div></div>
                 : emptyPickedSubtopics.length
-                  ? <div className="empty-state"><strong>No questions match that combination.</strong><span>{emptyPickedSubtopics.map((value) => `“${formatPublicLabel(bank === "igcse" || bank === "igcse-additional" ? formatMathsPickerLabel(bank, value) : value)}”`).join(", ")} {emptyPickedSubtopics.length === 1 ? "has" : "have"} no questions {filters.years?.length ? "in the years you picked" : "with your other filters"}{emptyPickedEarlier ? `: ${emptyPickedSubtopics.length === 1 ? "it's" : "they're"} from the earlier syllabus${earlierYears ? ` (${earlierYears} papers)` : ""}` : ""}.</span>
-                    <div className="empty-state-actions"><button type="button" className="button primary" onClick={() => { for (const value of emptyPickedSubtopics) toggle("subtopics", value); }}>Remove {emptyPickedSubtopics.length === 1 ? "it" : "them"}</button>
+                  ? <div className="empty-state"><strong>No questions match that combination.</strong><span>{listInWords(emptyPickedSubtopics.map((value) => `“${formatPublicLabel(bank === "igcse" || bank === "igcse-additional" ? formatMathsPickerLabel(bank, value) : value)}”`))} {emptyPickedCurrentNames.length && earlierRenamed
+                      ? <>{emptyPickedSubtopics.length === 1 ? "is a" : "are"} {earlierYears ?? "earlier"} {emptyPickedSubtopics.length === 1 ? "name" : "names"}. From {earlierRenamed}, the same skills are under {listInWords(emptyPickedCurrentNames.map((name) => `“${formatPublicLabel(name)}”`))}.</>
+                      : <>{emptyPickedSubtopics.length === 1 ? "has" : "have"} no questions {filters.years?.length ? "in the years you picked" : "with your other filters"}{emptyPickedEarlier ? `: ${emptyPickedSubtopics.length === 1 ? "it's" : "they're"} from the earlier syllabus${earlierYears ? ` (${earlierYears} papers)` : ""}` : ""}.</>}</span>
+                    <div className="empty-state-actions">{emptyPickedCurrentNames.length > 0 && earlierRenamed
+                      ? <><button type="button" className="button primary" onClick={() => swapToCurrentNames(emptyPickedSubtopics, emptyPickedCurrentNames)}>Use the current names</button><button type="button" className="text-button" onClick={() => { for (const value of emptyPickedSubtopics) toggle("subtopics", value); }}>Remove {emptyPickedSubtopics.length === 1 ? "it" : "them"}</button></>
+                      : <button type="button" className="button primary" onClick={() => { for (const value of emptyPickedSubtopics) toggle("subtopics", value); }}>Remove {emptyPickedSubtopics.length === 1 ? "it" : "them"}</button>}
                     <button type="button" className="text-button" onClick={clearFilters}>Clear filters</button></div></div>
                   : <div className="empty-state"><strong>No questions match that combination.</strong><span>Clear a filter and try again.</span>
                   {(search || activeCount > 0) && <button type="button" className="text-button" onClick={clearFilters}>Clear filters</button>}</div>)}
@@ -1972,13 +2021,18 @@ access: ExplorerAccess;
   );
 }
 
-function FilterGroup({ label, caption, filterKey, values, selected, onToggle, bank, progress, empty, emptyNote }: { label: string; /** Small text after the heading, e.g. "2017–2020 papers". */ caption?: string; filterKey: MultiKey; values: string[]; selected: string[]; onToggle: (key: MultiKey, value: string) => void; bank?: string; /** Practised / total per value (topics, signed in). */ progress?: Readonly<Record<string, TopicProgress>>; /** Values no question matches under the other filters: greyed out and not pickable unless already picked. */ empty?: ReadonlySet<string>; emptyNote?: string }) {
+function FilterGroup({ label, caption, note, hint, filterKey, values, selected, onToggle, bank, progress, empty, emptyNote }: { label: string; /** Small text after the heading, e.g. "2017–2020 papers". */ caption?: string; /** One line under the heading. */ note?: string; /** A line under one value, e.g. the current names of an earlier-syllabus subtopic. */ hint?: (value: string) => ReactNode; filterKey: MultiKey; values: string[]; selected: string[]; onToggle: (key: MultiKey, value: string) => void; bank?: string; /** Practised / total per value (topics, signed in). */ progress?: Readonly<Record<string, TopicProgress>>; /** Values no question matches under the other filters: greyed out and not pickable unless already picked. */ empty?: ReadonlySet<string>; emptyNote?: string }) {
   const progressId = useId();
   if (!values.length) return null;
   const headingId = label === "Earlier syllabus" ? `filter-${filterKey}-earlier` : `filter-${filterKey}`;
   const noteId = `${headingId}-empty-note`;
   const hasEmpty = Boolean(empty && values.some((value) => empty.has(value)));
-  return <div className="filter-group" role="group" aria-labelledby={headingId}><h3 id={headingId}>{label}{caption && <span className="filter-caption"> · {caption}</span>}</h3><div className="filter-options">{values.map((value, index) => { const publicLabel = formatPublicLabel(bank === "igcse" || bank === "igcse-additional" ? formatMathsPickerLabel(bank, value) : value); const row = progress?.[value]; const ringId = row && row.done > 0 && row.total > 0 ? `${progressId}-${index}` : undefined; const isEmpty = Boolean(empty?.has(value)); const checked = selected.includes(value); return <label key={value} className={isEmpty ? "is-empty" : undefined}><input aria-label={`${label}: ${publicLabel}`} aria-describedby={[ringId, isEmpty && emptyNote ? noteId : undefined].filter(Boolean).join(" ") || undefined} type="checkbox" checked={checked} disabled={isEmpty && !checked} onChange={() => onToggle(filterKey, value)} /><span>{publicLabel}</span>{row && ringId && <TopicRing done={row.done} total={row.total} id={ringId} />}</label>; })}</div>{hasEmpty && emptyNote && <p className="filter-note" id={noteId}>{emptyNote}</p>}</div>;
+  return <div className="filter-group" role="group" aria-labelledby={headingId}><h3 id={headingId}>{label}{caption && <span className="filter-caption"> · {caption}</span>}</h3>{note && <p className="filter-group-note">{note}</p>}<div className="filter-options">{values.map((value, index) => { const publicLabel = formatPublicLabel(bank === "igcse" || bank === "igcse-additional" ? formatMathsPickerLabel(bank, value) : value); const row = progress?.[value]; const ringId = row && row.done > 0 && row.total > 0 ? `${progressId}-${index}` : undefined; const isEmpty = Boolean(empty?.has(value)); const checked = selected.includes(value); return <Fragment key={value}><label className={isEmpty ? "is-empty" : undefined}><input aria-label={`${label}: ${publicLabel}`} aria-describedby={[ringId, isEmpty && emptyNote ? noteId : undefined].filter(Boolean).join(" ") || undefined} type="checkbox" checked={checked} disabled={isEmpty && !checked} onChange={() => onToggle(filterKey, value)} /><span>{publicLabel}</span>{row && ringId && <TopicRing done={row.done} total={row.total} id={ringId} />}</label>{(() => { const line = hint?.(value); return line ? <p key={`${value}-hint`} className="filter-hint">{line}</p> : null; })()}</Fragment>; })}</div>{hasEmpty && emptyNote && <p className="filter-note" id={noteId}>{emptyNote}</p>}</div>;
+}
+
+/** "a", "a and b", "a, b and c". */
+function listInWords(items: readonly string[]): string {
+  return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 }
 
 /** Resolves once every image is decoded (failures included), or after `timeoutMs`. */
