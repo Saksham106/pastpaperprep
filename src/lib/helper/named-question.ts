@@ -5,13 +5,15 @@ import { ASK_PREFIX, answerToAsk, matchQuestionReference, parseQuestionReference
 import type { HelperTurn } from "@/lib/helper/request";
 import { loadBankQuestions } from "@/lib/question-loader";
 import type { UnifiedQuestion } from "@/lib/questions";
+import { fullPaperHrefs, fullPaperQuestionHref } from "@/lib/paper-question-links";
+import { getWholePaperSummaries, wholePaperArchiveEnabled } from "@/lib/whole-paper-archive";
 
 // The site chat has no question attached. When the student names one exactly, or talks about "this question" right after
 // working on one, the rules find it so Pepper answers from its mark scheme and explanation instead of guessing.
 
 export type NamedQuestion =
   /** onScreen: it's the question they were just working on, so nothing needs opening. */
-  | { kind: "attach"; bank: BankSlug; questionId: string; label: string; focusPath: string; onScreen: boolean }
+  | { kind: "attach"; bank: BankSlug; bankTitle: string; questionId: string; number: number; label: string; focusPath: string; onScreen: boolean }
   | { kind: "ask"; reply: string };
 
 /** The bank the student is looking at, from a /banks/<slug>... page. */
@@ -62,7 +64,7 @@ export async function resolveNamedQuestion(input: { messages: readonly HelperTur
 
   const questions = await loadBankQuestions(bank);
   const attach = (question: UnifiedQuestion): NamedQuestion => ({
-    kind: "attach", bank, questionId: question.id, label: referenceLabel(question), focusPath: questionFocusPath(bank, question), onScreen: question.id === recentId,
+    kind: "attach", bank, bankTitle: getBank(bank)?.title ?? bank, questionId: question.id, number: question.number, label: referenceLabel(question), focusPath: questionFocusPath(bank, question), onScreen: question.id === recentId,
   });
 
   const answered = replying ? answeredAsk(questions, input.messages, recentId) : null;
@@ -74,4 +76,10 @@ export async function resolveNamedQuestion(input: { messages: readonly HelperTur
     if (open) return attach(open);
   }
   return null;
+}
+
+/** The question in the free full past paper (question paper and mark scheme), when the library has its paper. */
+export async function fullPaperLink(bank: BankSlug, questionId: string, number: number): Promise<string | null> {
+  if (!await wholePaperArchiveEnabled()) return null;
+  return fullPaperQuestionHref(fullPaperHrefs(getWholePaperSummaries(bank)), questionId, number) ?? null;
 }

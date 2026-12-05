@@ -9,7 +9,7 @@
 import type { PepperQuestion } from "@/lib/helper/site-config";
 import type { SiteNavigationEvent } from "@/lib/helper/site-events";
 
-export type SiteOpened = Pick<SiteNavigationEvent, "path" | "label"> & { kind?: SiteNavigationEvent["kind"] };
+export type SiteOpened = Pick<SiteNavigationEvent, "path" | "label"> & { kind?: SiteNavigationEvent["kind"]; offer?: boolean };
 /** `photo` is the student's photo (a data URL) in this tab, or PHOTO_SENT once reloaded from storage. */
 /** attached: on a site-chat reply, the question the rules attached (named, or on screen); it stays for follow-ups. */
 export type SiteTurn = { role: "user" | "assistant"; text: string; opened?: SiteOpened[]; photo?: string; attached?: PepperQuestion };

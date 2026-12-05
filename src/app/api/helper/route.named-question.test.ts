@@ -13,6 +13,7 @@ const mocks = vi.hoisted(() => ({
   capture: vi.fn<(input: unknown) => Promise<void>>(async () => {}),
   billingNote: vi.fn<(userId: string) => Promise<string | null>>(async () => null),
   resolveNamedQuestion: vi.fn(),
+  fullPaperLink: vi.fn<(...args: unknown[]) => Promise<string | null>>(async () => null),
 }));
 
 vi.mock("server-only", () => ({}));
@@ -22,7 +23,7 @@ vi.mock("@/lib/supabase/server", () => ({ createClient: async () => ({ auth: { g
 vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ rpc: mocks.adminRpc }) }));
 vi.mock("@/lib/helper/account-note", async (importOriginal) => ({ ...(await importOriginal<typeof import("@/lib/helper/account-note")>()), billingNote: mocks.billingNote }));
 vi.mock("@/lib/custom-bundle-access", () => ({ fetchAccessEntitlements: mocks.fetchAccessEntitlements }));
-vi.mock("@/lib/helper/named-question", () => ({ resolveNamedQuestion: mocks.resolveNamedQuestion }));
+vi.mock("@/lib/helper/named-question", () => ({ resolveNamedQuestion: mocks.resolveNamedQuestion, fullPaperLink: mocks.fullPaperLink }));
 vi.mock("@/lib/helper/context", () => {
   class HelperAccessError extends Error {}
   return { HelperAccessError, loadHelperContext: mocks.loadHelperContext };
@@ -54,7 +55,6 @@ import { HelperAccessError } from "@/lib/helper/context";
 const CHARGE = "11111111-1111-4111-8111-111111111111";
 const charged = { status: "ok", charge_id: CHARGE, week_start: "2026-11-23", plan_left: 140, pack_left: 0 };
 const consumeWith = (data: unknown) => mocks.adminRpc.mockImplementation(async (name: string) => name === "consume_helper_credits" ? { data, error: null } : { data: true, error: null });
-const siteBody = (text = "what is a vector?") => ({ page: "/", messages: [{ role: "user", text }] });
 const request = (body: unknown) => new Request("https://pastpaperprep.com/api/helper", {
   method: "POST",
   headers: { "content-type": "application/json" },
@@ -69,7 +69,7 @@ function fakeStream(texts: string[], stop = "end_turn") {
   };
 }
 
-const NAMED = { kind: "attach", bank: "igcse", questionId: "q7", label: "2024 May/June · Paper 42 · Question 2", focusPath: "/banks/igcse?year=2024&focus=q7", onScreen: false };
+const NAMED = { kind: "attach", bank: "igcse", bankTitle: "IGCSE Mathematics 0580", questionId: "q7", number: 2, label: "2024 May/June · Paper 42 · Question 2", focusPath: "/banks/igcse?year=2024&focus=q7", onScreen: false };
 const bankBody = (text: string, extra: Record<string, unknown> = {}) => ({ page: "/banks/igcse", messages: [{ role: "user", text }], ...extra });
 
 describe("POST /api/helper: a question the student names in the site chat", () => {
@@ -119,13 +119,20 @@ describe("POST /api/helper: a question the student names in the site chat", () =
     expect(mocks.adminRpc).not.toHaveBeenCalled();
   });
 
-  it("says where a named question is when the plan doesn't cover it", async () => {
+  it("offers the free full past paper or a plan when the plan doesn't cover a named question", async () => {
     mocks.resolveNamedQuestion.mockResolvedValue(NAMED);
     mocks.loadHelperContext.mockRejectedValueOnce(new HelperAccessError("no"));
+    mocks.fullPaperLink.mockResolvedValueOnce("/past-papers/igcse-maths-0580/2024-may-june-paper-42#q2");
     const lines = await events(await POST(request(bankBody("0580/42/M/J/24 q2"))));
-    expect(lines[0]).toEqual({ type: "navigate", kind: "bank", path: NAMED.focusPath, label: NAMED.label, bank: "igcse" });
-    expect(lines[1]).toEqual({ type: "text", text: expect.stringContaining("isn't in your plan's years") });
+    expect(mocks.fullPaperLink).toHaveBeenCalledWith("igcse", "q7", 2);
+    expect(lines).toEqual([
+      { type: "text", text: "That's 2024 May/June · Paper 42 · Question 2. It isn't in your plan, so I can't use its mark scheme here. Open it in the full past paper to see it with its mark scheme for free, or unlock IGCSE Mathematics 0580 and I'll go through it with you here." },
+      { type: "navigate", kind: "page", path: "/past-papers/igcse-maths-0580/2024-may-june-paper-42#q2", label: "Full past paper · Question 2", bank: "igcse", offer: true },
+      { type: "navigate", kind: "page", path: expect.stringMatching(/^\/pricing\?(?:product=[^&]+&)?from=pepper_locked$/), label: "Plans for IGCSE Mathematics 0580", bank: "igcse", offer: true },
+      { type: "done", rules: true },
+    ]);
     expect(mocks.stream).not.toHaveBeenCalled();
+    expect(mocks.adminRpc).not.toHaveBeenCalled();
   });
 
   it("keeps the site chat's attached question for follow-ups, and swaps it when another is named", async () => {
@@ -140,10 +147,43 @@ describe("POST /api/helper: a question the student names in the site chat", () =
     expect(lines[0]).toMatchObject({ type: "attach", question: { questionId: "q8" } });
   });
 
-  it("leaves Ask Pepper's own question and guests alone", async () => {
+  it("leaves Ask Pepper's own question alone", async () => {
     await (await POST(request(bankBody("question 3 2024", { question: { bank: "igcse", questionId: "q1" }, mode: "chat" })))).text();
-    mocks.getClaims.mockResolvedValue({ data: { claims: null } });
-    await (await POST(request(siteBody("0580/42/M/J/24 q2")))).text();
     expect(mocks.resolveNamedQuestion).not.toHaveBeenCalled();
+  });
+
+  describe("signed-out visitors", () => {
+    const guestRequest = (body: unknown) => new Request("https://pastpaperprep.com/api/helper", {
+      method: "POST", headers: { "content-type": "application/json", "x-real-ip": "203.0.113.9" }, body: JSON.stringify(body),
+    });
+    beforeEach(() => {
+      vi.stubEnv("SUPABASE_SECRET_KEY", "test-secret");
+      mocks.getClaims.mockResolvedValue({ data: { claims: null } });
+      mocks.adminRpc.mockImplementation(async (name: string) => name === "consume_helper_guest" ? { data: { status: "ok", left: 4, week_start: "2026-11-30", usage_date: "2026-12-04" }, error: null } : { data: null, error: null });
+    });
+
+    it("get a free-year question they name, answered from its mark scheme on their guest messages", async () => {
+      mocks.resolveNamedQuestion.mockResolvedValue({ ...NAMED, onScreen: true });
+      mocks.loadHelperContext.mockResolvedValueOnce({ ...(await mocks.loadHelperContext.getMockImplementation()?.()), freePreview: true });
+      const lines = await events(await POST(guestRequest(bankBody("0580/42/M/J/24 q2 can I say x = 4?"))));
+      expect(mocks.loadHelperContext).toHaveBeenCalledWith("igcse", "q7", []);
+      expect(lines[0]).toMatchObject({ type: "attach", question: { questionId: "q7", freePreview: true } });
+      expect(lines.at(-1)).toEqual({ type: "done", guest: { left: 4, limit: 15 } });
+
+      // The follow-up carries the attached question; Ask Pepper's own question still needs an account.
+      const followUp = await POST(guestRequest(bankBody("why?", { question: { bank: "igcse", questionId: "q7" }, named: true })));
+      expect(followUp.status).toBe(200);
+      await followUp.text();
+      expect((await POST(guestRequest(bankBody("why?", { question: { bank: "igcse", questionId: "q7" } })))).status).toBe(401);
+    });
+
+    it("are offered the full past paper or plans for a question outside the free years", async () => {
+      mocks.resolveNamedQuestion.mockResolvedValue(NAMED);
+      mocks.loadHelperContext.mockRejectedValueOnce(new HelperAccessError("no"));
+      const lines = await events(await POST(guestRequest(bankBody("0580/42/M/J/24 q2"))));
+      expect(lines[0]).toEqual({ type: "text", text: "That's 2024 May/June · Paper 42 · Question 2. It isn't in the free years, so I can't use its mark scheme here. Unlock IGCSE Mathematics 0580 and I'll go through it with you here, mark scheme and all." });
+      expect(lines.filter((line) => line.offer).map((line) => line.label)).toEqual(["Plans for IGCSE Mathematics 0580"]);
+      expect(mocks.adminRpc).not.toHaveBeenCalled();
+    });
   });
 });

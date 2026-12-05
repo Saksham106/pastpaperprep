@@ -45,7 +45,8 @@ const toneFor = (bank: string) => {
 
 /** What earlier turns send back: their words, the pages they opened, and a note where a photo was. */
 function historyText(turn: SiteTurn): string {
-  const notes = (turn.opened ?? []).map((o) => HELPER_OPENED_NOTE(o.label, o.path));
+  // Offered pages weren't opened: the reply's own words already name them.
+  const notes = (turn.opened ?? []).filter((o) => !o.offer).map((o) => HELPER_OPENED_NOTE(o.label, o.path));
   return [turn.text, turn.photo ? HELPER_PHOTO_NOTE : "", ...notes].filter(Boolean).join("\n");
 }
 
@@ -280,9 +281,13 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
           update();
           trackProductEvent("helper_attach", { ...analytics, bank: event.question.bank });
         }
-        else if (event.type === "navigate") {
+        else if (event.type === "navigate" && event.offer) {
+          // Pages to choose from (the free full paper, plans): cards only, nothing opens by itself.
+          opened.push({ path: event.path, label: event.label, kind: event.kind, offer: true });
+          update();
+        } else if (event.type === "navigate") {
           // One page per message: anything after the first stays unopened.
-          if (opened.length) return;
+          if (opened.some((page) => !page.offer)) return;
           opened.push({ path: event.path, label: event.label, kind: event.kind });
           update();
           trackProductEvent("helper_navigate", { ...analytics, kind: event.kind, ...(event.bank ? { bank: event.bank } : {}) });
@@ -514,9 +519,10 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
               : <div key={index} className={`${styles.assistant} ${styles.enter}`}>
                 {turn.text && <HelperMessage text={turn.text} complete={!(busy && index === turns.length - 1)} celebrate={celebrate === index} />}
                 {turn.opened?.map((page) => (
-                  <Link key={page.path} className={styles.opened} href={page.path} data-helper-open={page.path}>
+                  <Link key={page.path} className={styles.opened} href={page.path} data-helper-open={page.offer ? undefined : page.path}
+                    onClick={page.offer ? () => trackProductEvent("helper_offer_click", { ...analytics, target: page.path.startsWith("/pricing") ? "plans" : "full_paper" }) : undefined}>
                     <ArrowSquareOut weight="bold" aria-hidden="true" />
-                    <span><small>{page.kind === "build" ? "Built · check and save" : "Opened"}</small><b>{page.label}</b></span>
+                    <span><small>{page.offer ? "Open" : page.kind === "build" ? "Built · check and save" : "Opened"}</small><b>{page.label}</b></span>
                   </Link>
                 ))}
                 {/* Still working until words arrive: what Pepper has done so far, then what it is doing now. */}

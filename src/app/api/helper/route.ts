@@ -9,7 +9,8 @@ import { accountNote, asksAboutBilling, billingNote, creditsLine, guestNote, pla
 import { formatCredits, helperCreditCost, type HelperCredits, HELPER_DAILY_CREDIT_GUARD, HELPER_FREE_WEEKLY_MESSAGES, HELPER_GUEST_WEEKLY_MESSAGES } from "@/lib/helper/credits";
 import { consumeHelperGuest, guestCookieHeader, guestIdFrom, HELPER_GUEST_COOKIE, helperGuestKeys, releaseHelperGuest, requestNetwork, type HelperGuestCharge, type HelperGuestKeys } from "@/lib/helper/guest";
 import { HelperAccessError, loadHelperContext, type HelperContext } from "@/lib/helper/context";
-import { resolveNamedQuestion, type NamedQuestion } from "@/lib/helper/named-question";
+import { fullPaperLink, resolveNamedQuestion, type NamedQuestion } from "@/lib/helper/named-question";
+import { upgradeHref } from "@/lib/upgrade-copy";
 import { ANALYTICS_CONSENT_COOKIE, ANALYTICS_CONSENT_REQUIRED, parseAnalyticsConsent } from "@/lib/analytics-consent";
 import { captureHelperGenerations, type HelperConversation, type HelperRoundStats } from "@/lib/helper/llm-analytics";
 import { HELPER_OPENED_NOTE } from "@/lib/helper/pepper-prompt";
@@ -90,9 +91,9 @@ async function handlePOST(request: Request) {
   const supabase = await createClient();
   const { data: claimsData } = await supabase.auth.getClaims();
   const userId = typeof claimsData?.claims?.sub === "string" ? claimsData.claims.sub : null;
-  // Signed-out visitors get Pepper for the site (questions about it, finding things); a question's help and photos
-  // stay behind an account.
-  if (!userId && (question || parsed.image)) return jsonError("Sign in required", 401);
+  // Signed-out visitors get Pepper for the site (questions about it, finding things) and the free-year questions they
+  // name or have open (the rules attach those below); Ask Pepper on a question card and photos stay behind an account.
+  if (!userId && (parsed.image || (question && !parsed.named))) return jsonError("Sign in required", 401);
 
   let entitlements: AccessEntitlement[] = [];
   if (userId) {
@@ -103,7 +104,7 @@ async function handlePOST(request: Request) {
   const latest = parsed.messages[parsed.messages.length - 1].text;
 
   /** A reply the rules wrote, with no model call: free, logged like any other message. */
-  const rulesReply = (reply: string, navigation: SiteNavigation | null, kind: string) => {
+  const rulesReply = (reply: string, navigation: SiteNavigation | null, kind: string, offers: readonly SiteNavigation[] = []) => {
     console.info(JSON.stringify({ event: "helper_usage", surface: "site", rules: true, kind, guest: !userId }));
     const output = navigation ? `${reply}\n${HELPER_OPENED_NOTE(navigation.label, navigation.path)}` : reply;
     try {
@@ -117,7 +118,8 @@ async function handlePOST(request: Request) {
     } catch {
       // Analytics never blocks an answer.
     }
-    const lines = [...(navigation ? [{ type: "navigate", ...navigation }] : []), { type: "text", text: reply }, { type: "done", rules: true }];
+    // Offers are pages to choose from: shown as cards, never opened for the student.
+    const lines = [...(navigation ? [{ type: "navigate", ...navigation }] : []), { type: "text", text: reply }, ...offers.map((offer) => ({ type: "navigate", ...offer, offer: true })), { type: "done", rules: true }];
     return new Response(lines.map((line) => JSON.stringify(line)).join("\n") + "\n", { headers: { ...NO_STORE, "Content-Type": "application/x-ndjson; charset=utf-8" } });
   };
 
@@ -125,7 +127,7 @@ async function handlePOST(request: Request) {
   // after working on one, is attached so Pepper answers from its mark scheme. A name that fits several gets one question.
   // A question the site chat's rules attached earlier stays for follow-ups, until the student names another one.
   let named: Extract<NamedQuestion, { kind: "attach" }> | null = null;
-  if (userId && !parsed.image && (!question || parsed.named)) {
+  if (!parsed.image && (!question || parsed.named)) {
     let found: NamedQuestion | null = null;
     try {
       found = await resolveNamedQuestion({ messages: parsed.messages, page: parsed.page, recent: question && parsed.named ? question : parsed.recent });
@@ -151,8 +153,18 @@ async function handlePOST(request: Request) {
     ]);
   } catch (error) {
     if (error instanceof HelperAccessError && named) {
-      // Named but outside their plan: show them where it is, without its mark scheme.
-      return rulesReply(`That's ${named.label}. It isn't in your plan's years, so I can't open its mark scheme.`, named.onScreen ? null : { kind: "bank", path: named.focusPath, label: named.label, bank: named.bank }, "named_locked");
+      // Named but outside their plan (or the free years, for a guest): the free full past paper has it with its mark
+      // scheme, and a plan unlocks it here.
+      const paper = await fullPaperLink(named.bank, named.questionId, named.number).catch(() => null);
+      const where = userId ? "isn't in your plan" : "isn't in the free years";
+      const choices = paper
+        ? `Open it in the full past paper to see it with its mark scheme for free, or unlock ${named.bankTitle} and I'll go through it with you here.`
+        : `Unlock ${named.bankTitle} and I'll go through it with you here, mark scheme and all.`;
+      const offers: SiteNavigation[] = [
+        ...(paper ? [{ kind: "page" as const, path: paper, label: `Full past paper · Question ${named.number}`, bank: named.bank }] : []),
+        { kind: "page", path: upgradeHref(named.bank, "pepper_locked"), label: `Plans for ${named.bankTitle}`, bank: named.bank },
+      ];
+      return rulesReply(`That's ${named.label}. It ${where}, so I can't use its mark scheme here. ${choices}`, null, "named_locked", offers);
     }
     if (error instanceof HelperAccessError) return jsonError("Access required", 403);
     console.error(JSON.stringify({ event: "helper_context_failed", bank: question?.bank, error: error instanceof Error ? error.message.slice(0, 200) : "unknown" }));

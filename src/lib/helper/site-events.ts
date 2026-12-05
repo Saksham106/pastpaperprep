@@ -5,7 +5,8 @@ import { parseHelperCredits, parseHelperGuest, type HelperCredits, type HelperGu
 import type { HelperTurn } from "@/lib/helper/request";
 import { safeHelperPath } from "@/lib/helper/site-paths";
 
-export type SiteNavigationEvent = { type: "navigate"; kind: "bank" | "page" | "build"; path: string; label: string; bank?: string };
+/** offer: a page to choose from, shown as a card but not opened for the student. */
+export type SiteNavigationEvent = { type: "navigate"; kind: "bank" | "page" | "build"; path: string; label: string; bank?: string; offer?: boolean };
 /** A question the rules attached to the site chat (named by the student, or the one on their screen). */
 export type SiteAttachEvent = { type: "attach"; question: { bank: string; questionId: string; label: string; freePreview: boolean } };
 export type SiteHelperEvent =
@@ -37,7 +38,7 @@ export function parseSiteEvent(line: string): SiteHelperEvent | null {
       const path = safeHelperPath(event.path);
       if (!path || (event.kind !== "bank" && event.kind !== "page" && event.kind !== "build")) return null;
       const label = typeof event.label === "string" && event.label.trim() ? event.label.trim().slice(0, 80) : "Page";
-      return { type: "navigate", kind: event.kind, path, label, ...(typeof event.bank === "string" ? { bank: event.bank } : {}) };
+      return { type: "navigate", kind: event.kind, path, label, ...(typeof event.bank === "string" ? { bank: event.bank } : {}), ...(event.offer === true ? { offer: true } : {}) };
     }
     case "attach": {
       const question = event.question as Record<string, unknown> | null;

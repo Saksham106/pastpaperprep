@@ -3,6 +3,8 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 
 import { resolveNamedQuestion } from "./named-question";
+import { fullPaperHrefs, fullPaperQuestionHref } from "@/lib/paper-question-links";
+import { getWholePaperSummaries } from "@/lib/whole-paper-archive";
 import { ASK_PREFIX } from "./question-reference";
 
 const user = (text: string) => ({ role: "user" as const, text });
@@ -14,7 +16,7 @@ describe("resolveNamedQuestion (real bank data)", () => {
   it("attaches the exact question the student named on the bank page", async () => {
     const found = await resolveNamedQuestion({ messages: [user(TRACE)], page: "/banks/ib-physics-hl" });
     expect(found).toEqual({
-      kind: "attach", bank: "ib-physics-hl", questionId: "2026-may-tz1-hl-p2-q3", label: "2026 May · Paper 2 · TZ1 · Question 3",
+      kind: "attach", bank: "ib-physics-hl", bankTitle: expect.stringContaining("Physics"), questionId: "2026-may-tz1-hl-p2-q3", number: 3, label: "2026 May · Paper 2 · TZ1 · Question 3",
       focusPath: "/banks/ib-physics-hl?year=2026&session=May&paper=2&zone=TZ1&focus=2026-may-tz1-hl-p2-q3", onScreen: false,
     });
   });
@@ -46,6 +48,12 @@ describe("resolveNamedQuestion (real bank data)", () => {
   it("finds Cambridge questions by their code", async () => {
     const found = await resolveNamedQuestion({ messages: [user("0580/42/M/J/24 question 2, would this get the mark?")], page: "/banks/igcse" });
     expect(found).toMatchObject({ kind: "attach", bank: "igcse", questionId: expect.stringMatching(/^0580-2024-.*42-q2$/), label: "2024 May/June · Paper 42 · Question 2" });
+  });
+
+  it("links the question in its free full past paper", async () => {
+    const summaries = getWholePaperSummaries("ib-physics-hl");
+    if (!summaries.length) return; // The paper archive manifest isn't in this checkout.
+    expect(fullPaperQuestionHref(fullPaperHrefs(summaries), "2026-may-tz1-hl-p2-q3", 3)).toMatch(/^\/past-papers\/[a-z0-9-]+\/[a-z0-9-]+#q3$/);
   });
 
   it("leaves everything else to the model", async () => {

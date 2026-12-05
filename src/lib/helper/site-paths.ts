@@ -14,14 +14,15 @@ export const HELPER_OPENABLE_SECTIONS = [
 const SECTIONS = new Set<string>(HELPER_OPENABLE_SECTIONS);
 /** Long enough for a built practice set: the builder link lists up to 50 question ids. */
 const MAX_PATH = 4000;
-// Path segments and query: letters, digits and the URL-safe punctuation our routes use. No backslash, no fragment.
-const SAFE = /^\/[A-Za-z0-9\-._~%/]*(?:\?[A-Za-z0-9\-._~%&=+]*)?$/;
+// Path segments and query: letters, digits and the URL-safe punctuation our routes use. No backslash. The one fragment
+// is a full past paper's question anchor ("#q3"), which opens the paper at that question.
+const SAFE = /^\/[A-Za-z0-9\-._~%/]*(?:\?[A-Za-z0-9\-._~%&=+]*)?(?:#q\d{1,3})?$/;
 
 /** The path itself when the helper may open it, else null. Home ("/") is allowed. */
 export function safeHelperPath(value: unknown): string | null {
   if (typeof value !== "string" || !value || value.length > MAX_PATH) return null;
   if (!SAFE.test(value) || value.startsWith("//") || value.includes("/../") || value.includes("/./")) return null;
-  const pathname = value.split("?")[0];
+  const pathname = value.split(/[?#]/)[0];
   if (pathname === "/") return value;
   const section = pathname.split("/")[1];
   return SECTIONS.has(section) ? value : null;

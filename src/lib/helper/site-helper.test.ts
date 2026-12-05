@@ -52,6 +52,11 @@ describe("safeHelperPath", () => {
     expect(safeHelperPath("/pricing")).toBe("/pricing");
   });
 
+  it("keeps a full past paper's question anchor", () => {
+    expect(safeHelperPath("/past-papers/ib-physics-hl/2026-may-paper-2-tz1#q3")).toBe("/past-papers/ib-physics-hl/2026-may-paper-2-tz1#q3");
+    expect(safeHelperPath("/past-papers/x#q3x")).toBeNull();
+  });
+
   it("rejects other sites, account, auth and API routes, and odd characters", () => {
     for (const bad of ["https://evil.example", "//evil.example", "/admin", "/api/helper", "/auth/callback", "/signup", "/r/abc", "/invite/x", "/helper/igcse/q1", "/banks/../account", "/banks\\x", "/banks/igcse#x", "javascript:alert(1)", "", 5, null]) {
       expect(safeHelperPath(bad), String(bad)).toBeNull();
