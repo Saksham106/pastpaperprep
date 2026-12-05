@@ -85,3 +85,30 @@ describe('topic coverage rule', () => {
     expect(slots.reduce((s, x) => s + x.marks, 0)).toBe(10);
   });
 });
+
+describe('topic balance rule', () => {
+  // Every real paper: X1, X2, one of X4/X5, and two of eight rarer Y subtopics → X 6 marks, Y 4 marks, always.
+  // Filling by subtopic frequency alone picks X4 and X5 (each in half the papers) over any Y (each in a quarter): X 8, Y 2.
+  const ys = ['Y1', 'Y2', 'Y3', 'Y4', 'Y5', 'Y6', 'Y7', 'Y8'];
+  const rows: BankRow[] = Array.from({ length: 8 }, (_, i) => {
+    const year = 2018 + i;
+    const subs = ['X1', 'X2', i % 2 ? 'X5' : 'X4', ys[i], ys[(i + 1) % 8]];
+    return subs.map((subtopic, k): BankRow => ({
+      id: `0580-${year}-june-41-q${k + 1}`, paperId: `0580-${year}-june-41`, paper: 4, component: '41', year, number: k + 1, marks: 2,
+      topic: subtopic[0], subtopic, text: '', questionImages: [], markschemeImages: [],
+    }));
+  }).flat();
+
+  test('profile records each topic\'s marks per paper (mean and range, 0 when absent)', () => {
+    const profile = profilePapers(rows, 4, 2018, 10);
+    expect(profile.topicMarks).toEqual([{ topic: 'X', mean: 6, min: 6, max: 6 }, { topic: 'Y', mean: 4, min: 4, max: 4 }]);
+  });
+
+  test('planned topic marks stay within the real papers\' range', () => {
+    const profile = profilePapers(rows, 4, 2018, 10);
+    const slots = planSet(rows, profile, 'A', []);
+    const marks = (t: string) => slots.filter(s => s.topic === t).reduce((s, x) => s + x.marks, 0);
+    expect([marks('X'), marks('Y')]).toEqual([6, 4]);
+    expect(slots.map(s => s.subtopic)).toEqual(expect.arrayContaining(['X1', 'X2']));
+  });
+});

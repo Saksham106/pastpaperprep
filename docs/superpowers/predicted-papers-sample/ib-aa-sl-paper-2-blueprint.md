@@ -54,11 +54,11 @@ Marks per position follow the most recent complete paper (aa-sl-2026-may-p2-tz1)
 | 1 | 5 | Trigonometric functions and identities | Geometry and trigonometry |  | 2025-may-p2-tz3-q5, 2025-november-p2-tz3-q2, 2025-november-p2-tz3-q3 (10) |
 | 2 | 7 | Descriptive statistics | Statistics and probability |  | 2025-november-p2-tz1-q3, 2025-november-p2-tz3-q1, 2024-may-p2-tz1-q1 (12) |
 | 3 | 4 | Algebraic manipulation | Number and algebra |  | 2025-may-p2-tz1-q1, 2025-may-p2-tz2-q4, 2025-may-p2-tz3-q3 (12) |
-| 4 | 6 | Trigonometric functions and identities | Geometry and trigonometry |  | 2025-may-p2-tz3-q2, 2023-may-p2-tz2-q2, 2025-may-p2-tz3-q5 (10) |
+| 4 | 6 | Algebraic manipulation | Number and algebra |  | 2022-november-p2-tzn-q6, 2025-may-p2-tz1-q1, 2025-may-p2-tz2-q4 (12) |
 | 5 | 7 | Differentiation | Calculus |  | 2025-may-p2-tz2-q5, 2025-may-p2-tz3-q6, 2023-november-p2-tz1-q1 (12) |
 | 6 | 7 | Probability distributions | Statistics and probability |  | 2025-november-p2-tz3-q6, 2023-may-p2-tz2-q4, 2022-may-p2-tz1-q4 (12) |
 | 7 | 16 | Geometry and measurement | Geometry and trigonometry |  | 2025-may-p2-tz1-q8, 2024-may-p2-tz1-q9, 2025-may-p2-tz2-q7 (12) |
-| 8 | 13 | Geometry and measurement | Geometry and trigonometry |  | 2022-november-p2-tzn-q8, 2022-may-p2-tz2-q7, 2021-may-p2-tz1-q8 (12) |
+| 8 | 13 | Probability | Statistics and probability |  | 2023-may-p2-tz2-q9, 2021-may-p2-tz2-q8, 2021-may-p2-tz2-q9 (12) |
 | 9 | 15 | Differentiation | Calculus |  | 2025-may-p2-tz1-q9, 2024-may-p2-tz2-q8, 2024-november-p2-tz1-q8 (12) |
 
 ## Then

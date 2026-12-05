@@ -17,8 +17,12 @@ export type SubtopicStat = {
   typicalPerPaper: number;
 };
 
-/** topics: share of complete papers with at least one question on the topic (a subtopic counts under its usual topic). */
-export type PaperProfile = { paperIds: string[]; questionCounts: number[]; subtopics: SubtopicStat[]; topics: { topic: string; share: number }[] };
+/** Marks a topic gets per complete paper: mean and range (0 for a paper without it). */
+export type TopicMarks = { topic: string; mean: number; min: number; max: number };
+
+/** topics: share of complete papers with at least one question on the topic; topicMarks: its marks per paper
+ * (a subtopic counts under its usual topic in both). */
+export type PaperProfile = { paperIds: string[]; questionCounts: number[]; subtopics: SubtopicStat[]; topics: { topic: string; share: number }[]; topicMarks: TopicMarks[] };
 
 export const CORE_SHARE = 0.8;
 /** Series order within a year: Cambridge March/June/November (9709 ids use m/s/w), IB May/November. */
@@ -73,7 +77,16 @@ export function profilePapers(rows: BankRow[], paper: number, minYear: number, m
   const topicPapers = new Map<string, number>();
   for (const qs of complete.values()) for (const topic of new Set(qs.map(q => usualTopic.get(q.subtopic)!))) topicPapers.set(topic, (topicPapers.get(topic) ?? 0) + 1);
   const topics = [...topicPapers].map(([topic, n]) => ({ topic, share: n / paperIds.length })).sort((x, y) => y.share - x.share || x.topic.localeCompare(y.topic));
-  return { paperIds, questionCounts: paperIds.map(id => complete.get(id)!.length), subtopics, topics };
+  const perPaper = [...complete.values()].map(qs => {
+    const marks = new Map<string, number>();
+    for (const q of qs) { const topic = usualTopic.get(q.subtopic)!; marks.set(topic, (marks.get(topic) ?? 0) + q.marks); }
+    return marks;
+  });
+  const topicMarks = topics.map(({ topic }) => {
+    const values = perPaper.map(m => m.get(topic) ?? 0);
+    return { topic, mean: Math.round((values.reduce((a, b) => a + b, 0) / values.length) * 10) / 10, min: Math.min(...values), max: Math.max(...values) };
+  }).sort((x, y) => y.mean - x.mean || x.topic.localeCompare(y.topic));
+  return { paperIds, questionCounts: paperIds.map(id => complete.get(id)!.length), subtopics, topics, topicMarks };
 }
 
 const SET_INDEX: Record<PaperSet, number> = { A: 0, B: 1, C: 2 };
@@ -123,6 +136,45 @@ export function planSet(rows: BankRow[], profile: PaperProfile, set: PaperSet, p
     const pairs = profile.subtopics.filter(stat => stat.topic === topic).flatMap(stat => swappable.map(position => ({ stat, position })));
     const pick = best(pairs, ({ stat, position }) => score(stat, position) / score(assigned.get(position)!, position));
     if (pick) { const old = assigned.get(pick.position)!; uses.set(old.subtopic, uses.get(old.subtopic)! - 1); place(pick.stat, pick.position); }
+  }
+  // Balance: a topic's planned marks should sit inside the range real papers give it. Swap one non-core slot at a time to a
+  // subtopic of an under-weighted topic while that cuts the marks outside those ranges, then (equally in range) while it
+  // brings topics at least 4 marks nearer their means. Only subtopics within 2.5x of the slot's marks are used, a core
+  // topic never loses its last slot, and the use caps above still hold.
+  const target = new Map(profile.topicMarks.map(t => [t.topic, t]));
+  const deviation = (plan: Map<number, SubtopicStat>) => {
+    const marks = new Map<string, number>();
+    for (const [position, stat] of plan) marks.set(stat.topic, (marks.get(stat.topic) ?? 0) + template[position - 1].marks);
+    let outside = 0; let fromMean = 0;
+    for (const topic of new Set([...marks.keys(), ...target.keys()])) {
+      const m = marks.get(topic) ?? 0; const t = target.get(topic) ?? { mean: 0, min: 0, max: 0 };
+      outside += Math.max(0, m - t.max, t.min - m); fromMean += Math.abs(m - t.mean);
+    }
+    return { outside, fromMean };
+  };
+  const coreTopics = new Set(profile.topics.filter(t => t.share >= CORE_SHARE).map(t => t.topic));
+  for (let round = 0; round < template.length; round += 1) {
+    const now = deviation(assigned);
+    let pick: { position: number; stat: SubtopicStat; outside: number; fromMean: number; score: number } | undefined;
+    for (const [position, old] of assigned) {
+      if (old.share >= CORE_SHARE) continue;
+      if (coreTopics.has(old.topic) && [...assigned.values()].filter(x => x.topic === old.topic).length === 1) continue;
+      const marks = template[position - 1].marks;
+      for (const stat of profile.subtopics) {
+        if (stat.topic === old.topic || (uses.get(stat.subtopic) ?? 0) >= stat.maxPerPaper) continue;
+        if (Math.abs(Math.log(marks / stat.meanMarks)) > Math.log(2.5)) continue;
+        const next = new Map(assigned); next.set(position, stat);
+        const d = deviation(next);
+        const better = d.outside < now.outside || (d.outside === now.outside && d.fromMean <= now.fromMean - 4);
+        if (!better) continue;
+        const candidate = { position, stat, ...d, score: score(stat, position) / score(old, position) };
+        if (!pick || candidate.outside < pick.outside || (candidate.outside === pick.outside && (candidate.fromMean < pick.fromMean || (candidate.fromMean === pick.fromMean && candidate.score > pick.score)))) pick = candidate;
+      }
+    }
+    if (!pick) break;
+    const old = assigned.get(pick.position)!;
+    uses.set(old.subtopic, uses.get(old.subtopic)! - 1);
+    place(pick.stat, pick.position);
   }
   return template.map(q => {
     const stat = assigned.get(q.number)!;

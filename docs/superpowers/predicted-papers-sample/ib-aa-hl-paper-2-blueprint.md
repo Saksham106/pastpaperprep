@@ -62,16 +62,16 @@ Marks per position follow the most recent complete paper (aa-hl-2026-may-tz1-p2)
 | Q | Marks | Subtopic | Topic | Due | Real exemplars (first 3 of 10+) |
 |---|---|---|---|---|---|
 | 1 | 7 | Continuous random variables | Statistics and probability |  | 2021-may-tz1-p2-q7, 2024-may-tz1-p2-q8, 2024-november-tz0-p2-q6 (10) |
-| 2 | 4 | Counting and combinatorics | Number and algebra |  | 2025-november-tz1-p2-q2, 2022-may-tz2-p2-q9, 2025-may-tz3-p2-q8 (11) |
+| 2 | 4 | Graphs and transformations | Functions |  | 2025-may-tz1-p2-q2, 2023-november-tz1-p2-q2, 2023-november-tz2-p2-q2 (12) |
 | 3 | 6 | Graphs and transformations | Functions |  | 2025-may-tz1-p2-q6, 2025-november-tz1-p2-q4, 2024-november-tz0-p2-q1 (12) |
 | 4 | 7 | Differentiation | Calculus |  | 2025-may-tz3-p2-q5, 2025-may-tz1-p2-q5, 2025-may-tz2-p2-q3 (12) |
 | 5 | 7 | Normal distribution | Statistics and probability |  | 2025-november-tz3-p2-q4, 2023-may-tz2-p2-q3, 2021-may-tz1-p2-q2 (12) |
-| 6 | 4 | Radian measure and sectors | Geometry and trigonometry |  | 2025-may-tz1-p2-q1, 2025-november-tz1-p2-q1, 2025-november-tz3-p2-q3 (10) |
+| 6 | 4 | Descriptive statistics | Statistics and probability |  | 2025-may-tz2-p2-q1, 2022-may-tz1-p2-q1, 2025-november-tz1-p2-q5 (12) |
 | 7 | 6 | Descriptive statistics | Statistics and probability |  | 2025-november-tz3-p2-q2, 2022-may-tz2-p2-q4, 2021-may-tz2-p2-q1 (12) |
 | 8 | 8 | Applications of integration | Calculus |  | 2025-may-tz1-p2-q3, 2025-november-tz1-p2-q8, 2025-november-tz3-p2-q5 (10) |
 | 9 | 8 | Applications of differentiation | Calculus |  | 2025-may-tz2-p2-q5, 2025-may-tz3-p2-q9, 2025-november-tz1-p2-q9 (12) |
 | 10 | 13 | Applications of differentiation | Calculus |  | 2025-may-tz3-p2-q10, 2022-may-tz2-p2-q10, 2022-november-tz0-p2-q11 (12) |
-| 11 | 19 | Differential equations | Calculus |  | 2022-may-tz1-p2-q12, 2021-may-tz1-p2-q12, 2025-may-tz3-p2-q12 (11) |
+| 11 | 19 | Sequences and series | Number and algebra |  | 2025-may-tz1-p2-q10, 2021-november-tz0-p2-q5, 2025-may-tz2-p2-q7 (12) |
 | 12 | 21 | Vectors, lines and planes | Geometry and trigonometry |  | 2025-november-tz1-p2-q12, 2021-november-tz0-p2-q11, 2024-may-tz1-p2-q12 (12) |
 
 ## Then
