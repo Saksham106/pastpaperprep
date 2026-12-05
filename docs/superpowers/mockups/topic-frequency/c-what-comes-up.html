@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option C: "What comes up" view per paper</title>
+<style>
+/* Mockup-only styles approximating the live bank workspace (globals.css tokens). Not product code. */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Young+Serif&display=swap");
+:root { --ink:#191917; --ink-soft:#34332f; --muted:#66645f; --paper:#f1f2ef; --surface:#fafaf7; --raised:#fdfdfa; --line:#d8d8d1; --line-strong:#bcbcb3; --cobalt:#2f5bea; --cobalt-soft:#e3eaff; --cobalt-faint:#edf1ff; --burgundy:#7f293a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.45 Geist, system-ui, sans-serif; }
+.frame { max-width: 1240px; margin: 0 auto; padding: 22px 28px 60px; }
+.note { background: #fff8e1; border: 1px solid #ecd9a0; border-radius: 10px; padding: 12px 16px; margin-bottom: 22px; font-size: 13.5px; }
+.note h1 { font: 400 20px "Young Serif", serif; margin: 0 0 4px; }
+.note p { margin: 4px 0; }
+.note b { font-weight: 600; }
+.mono { font-family: "IBM Plex Mono", monospace; }
+.eyebrow { font: 500 11px "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--cobalt); }
+.title { font: 700 30px/1.1 Geist, sans-serif; letter-spacing: -.02em; margin: 4px 0 6px; }
+.facts { color: var(--muted); font-size: 13px; display: flex; gap: 14px; }
+.toolbar { display: flex; gap: 10px; align-items: stretch; margin: 18px 0 10px; }
+.search { flex: 1; border: 1px solid var(--line); background: var(--raised); border-radius: 8px; padding: 10px 12px; color: var(--muted); }
+.route { display: flex; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); padding: 3px; gap: 3px; }
+.route span { padding: 4px 12px; border-radius: 6px; font-size: 12.5px; line-height: 1.2; }
+.route span small { display: block; color: var(--muted); font-size: 10.5px; }
+.route .on { background: var(--cobalt-soft); border: 1px solid #b9c8ff; color: var(--cobalt); }
+.btn { border: 1px solid var(--line); background: var(--raised); border-radius: 8px; padding: 9px 14px; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+.btn.primary { background: var(--cobalt); color: #fff; border-color: var(--cobalt); font-weight: 600; }
+.btn.on { border-color: var(--cobalt); color: var(--cobalt); background: var(--cobalt-faint); }
+.work { display: grid; grid-template-columns: 250px 1fr; gap: 22px; align-items: start; }
+.filters { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.filters h3 { font-size: 15px; margin: 0 0 10px; }
+.fgroup { margin-top: 14px; }
+.fgroup > .label { font: 500 10.5px "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+.check { display: flex; align-items: center; gap: 8px; padding: 3.5px 0; font-size: 13px; }
+.check i { width: 13px; height: 13px; border: 1px solid var(--line-strong); border-radius: 3px; background: #fff; flex: none; }
+.check.on i { background: var(--cobalt); border-color: var(--cobalt); }
+.check.on { font-weight: 500; }
+.results-head { display: flex; justify-content: space-between; align-items: baseline; }
+.results-head strong { font-size: 15px; }
+.chips { display: flex; gap: 6px; margin: 8px 0 12px; }
+.chip { border: 1px solid var(--line); background: var(--raised); border-radius: 999px; padding: 2px 9px; font-size: 12px; }
+.link { color: var(--cobalt); font-weight: 500; text-decoration: none; }
+.card { background: var(--raised); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
+.card .meta { font: 12px "IBM Plex Mono", monospace; color: var(--muted); }
+.card .tags { font-size: 12.5px; margin: 4px 0 10px; }
+.card .ghost { height: 80px; border-radius: 6px; background: repeating-linear-gradient(0deg, #f4f4ef 0 14px, #fafaf6 14px 28px); }
+.label-row { display: flex; gap: 8px; align-items: center; }
+.mock-tag { font: 500 10px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--burgundy); border: 1px dashed var(--burgundy); border-radius: 4px; padding: 1px 5px; }
+.state { margin-top: 34px; }
+.state > h2 { font: 400 17px "Young Serif", serif; margin: 0 0 10px; }
+.muted { color: var(--muted); }
+</style>
+<style>
+  .panel { background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .panel header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .panel h2 { font: 400 19px "Young Serif", serif; margin: 0; }
+  .tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 3px; }
+  .tabs span { padding: 4px 12px; border-radius: 6px; font-size: 13px; }
+  .tabs .on { background: var(--cobalt-soft); color: var(--cobalt); font-weight: 500; }
+  .sub { font-size: 12.5px; color: var(--muted); margin: 6px 0 10px; }
+  ol.rank { list-style: none; margin: 0; padding: 0; }
+  ol.rank li { display: grid; grid-template-columns: 1fr 140px 130px 18px; gap: 12px; align-items: center; padding: 7px 4px; border-top: 1px solid var(--line); font-size: 13.5px; }
+  ol.rank li:hover { background: var(--cobalt-faint); }
+  ol.rank .n b { font-weight: 600; }
+  ol.rank .m { color: var(--muted); font-size: 12.5px; }
+  ol.rank .go { color: var(--cobalt); }
+  .group { font: 500 10.5px "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 12px 4px 4px; }
+  .x { font-size: 18px; color: var(--muted); }
+</style></head>
+<body><div class="frame">
+<div class="note"><h1>Option C · a "What comes up" view per paper</h1>
+<p>One new button next to Sort. It opens a ranked, plain list for one paper at a time: topic, how many of the last 12 papers it appeared in, usual marks. Clicking a row filters the bank to it. The filter column is untouched.</p>
+<p>Best for planning a revision week; it's one click away, so most students browsing won't see it. The same list renders on the public paper-number pages (<span class="mono">/past-papers/…/paper-4</span>), replacing today's top-level-only table.</p>
+<p class="muted">Real numbers: 0580 Paper 4, last 12 papers (Nov 2024 – Jun 2026), subtopics.</p></div>
+
+<div class="toolbar"><div class="search">Search questions, topics, or methods</div><div class="route"><span>Core<small>Papers 1 &amp; 3</small></span><span class="on">Extended<small>Papers 2 &amp; 4</small></span></div><span class="btn on">What comes up</span><span class="btn">Sort ▾</span><span class="btn primary">Save PDF</span></div>
+
+<div class="work">
+  <aside class="filters"><h3>Filters</h3>
+    <div class="fgroup"><div class="label">Topics</div>
+      <div class="check"><i></i>Number</div><div class="check"><i></i>Algebra and graphs</div><div class="check"><i></i>Coordinate geometry</div><div class="check"><i></i>Geometry</div><div class="check"><i></i>Mensuration</div><div class="check"><i></i>Trigonometry</div><div class="check"><i></i>Transformations and vectors</div><div class="check"><i></i>Probability</div><div class="check"><i></i>Statistics</div></div>
+  </aside>
+  <main class="panel">
+    <header><h2>What comes up in Paper 4</h2><span class="tabs"><span>Paper 2</span><span class="on">Paper 4</span></span><span class="x">×</span></header>
+    <p class="sub">The last 12 Paper 4s, November 2024 to June 2026. Click a topic to practise it.</p>
+    <ol class="rank">
+      <div class="group">Most papers</div>
+      <li><span>Fractions, decimals and percentages</span><span class="n"><b>11</b> of 12 papers</span><span class="m">usually 4–14 marks</span><span class="go">›</span></li>
+      <li><span>Ratio, proportion and rates</span><span class="n"><b>11</b> of 12 papers</span><span class="m">usually 4–26 marks</span><span class="go">›</span></li>
+      <li><span>Averages and spread</span><span class="n"><b>11</b> of 12 papers</span><span class="m">usually 5–11 marks</span><span class="go">›</span></li>
+      <li><span>Functions and graphs</span><span class="n"><b>11</b> of 12 papers</span><span class="m">usually 6–18 marks</span><span class="go">›</span></li>
+      <li><span>Sine/cosine rules and bearings</span><span class="n"><b>11</b> of 12 papers</span><span class="m">usually 10–13 marks</span><span class="go">›</span></li>
+      <li><span>Algebraic manipulation</span><span class="n"><b>11</b> of 12 papers</span><span class="m">usually 5–19 marks</span><span class="go">›</span></li>
+      <li><span>Area and perimeter</span><span class="n"><b>10</b> of 12 papers</span><span class="m">usually 9–25 marks</span><span class="go">›</span></li>
+      <li><span>Bounds and estimation</span><span class="n"><b>10</b> of 12 papers</span><span class="m">usually 3–5 marks</span><span class="go">›</span></li>
+      <li><span>Histograms and cumulative frequency</span><span class="n"><b>10</b> of 12 papers</span><span class="m">usually 7–9 marks</span><span class="go">›</span></li>
+      <li style="color:var(--muted)"><span>… 14 more</span><span></span><span></span><span></span></li>
+      <div class="group">Sometimes</div>
+      <li><span>Standard form</span><span class="n"><b>4</b> of 12 papers</span><span class="m">usually 2–3 marks</span><span class="go">›</span></li>
+      <li style="color:var(--muted)"><span>… 13 more</span><span></span><span></span><span></span></li>
+      <div class="group">Rarely</div>
+      <li><span>Set language and notation</span><span class="n"><b>1</b> of 12 papers</span><span class="m">3 marks</span><span class="go">›</span></li>
+      <li style="color:var(--muted)"><span>… 3 more</span><span></span><span></span><span></span></li>
+    </ol>
+  </main>
+</div>
+</div></body></html>

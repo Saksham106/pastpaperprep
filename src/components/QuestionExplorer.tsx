@@ -12,6 +12,7 @@ import { AnswerReviseLink, NotesTopicCard } from "@/components/NotesTopicCard";
 import type { CourseTone } from "@/components/CourseIcon";
 import type { NotesCard, NotesCardLesson } from "@/lib/course-notes/group-lessons";
 import { notesCardLesson, notesCardView } from "@/lib/notes-card";
+import { TopicFrequencyFallback, TopicFrequencyLine, useTopicFrequency } from "@/components/TopicFrequency";
 import { BookmarkSimple, BookOpenText, CaretDown, Check, DownloadSimple, FilePlus, FileText, Funnel, MagnifyingGlass, ShareNetwork, X } from "@phosphor-icons/react";
 import { GradeControl, ResultBadge, useResultSaved } from "@/components/practice/GradeControl";
 import { isGrade, needsRetry, type Grade, type QuestionResult } from "@/lib/practice-results";
@@ -673,6 +674,7 @@ access: ExplorerAccess;
     return safeSample.slice(0, visible);
   }, [accessResolved, anonymous, freeGate.visibleCount, hydrateFromLocation, localPreview, locationHydrated, missingSharedCount, mountParams, questions, visible, resultQuestions, savedWorksheetView, sharedError, sharedSetView, worksheetId]);
   const topicNotes = useMemo(() => notesCardView(notesCard, filters, shownQuestions.map((question) => ({ href: notesLinkFor(notesLinks, question)?.href, subtopics: question.subtopics })), effectiveCourseRoute), [notesCard, filters, shownQuestions, notesLinks, effectiveCourseRoute]);
+  const topicFrequency = useTopicFrequency(bank, indexLoaded && !indexError ? catalogQuestions : null, filters, effectiveCourseRoute);
   // A worksheet or shared set still loading: its results keep a screen of room, so the page below
   // doesn't rise into view and drop back when the questions arrive.
   const setViewPending = (sharedSetView && !sharedError && ((Boolean(indexUrl) && !indexLoaded) || bootstrapPending))
@@ -1873,7 +1875,8 @@ access: ExplorerAccess;
             {retryOnly && <button aria-label="Remove to retry filter" onClick={() => setRetryOnly(false)}>To retry <X /></button>}
             {Object.entries(filters).flatMap(([key, values]) => (values ?? []).map((value) => <button key={`${key}-${value}`} onClick={() => toggle(key as MultiKey, value)}>{key === "officialItems" ? `Syllabus ${value}` : formatPublicLabel(bank === "igcse" || bank === "igcse-additional" ? formatMathsPickerLabel(bank, value) : value)} <X /></button>))}
           </div>}
-          {!savedWorksheetView && !sharedSetView && topicNotes && notesCard && resultQuestions.length > 0 && <NotesTopicCard key={topicNotes.key} bank={bank ?? ""} tone={notesTone} view={topicNotes} courseHref={notesCard.courseHref} sentViews={sentUpgradeViews} onClosed={() => resultsHeadingRef.current?.focus()} />}
+          {!savedWorksheetView && !sharedSetView && <TopicFrequencyFallback bank={bank ?? ""} sentence={topicFrequency} cardShown={Boolean(topicNotes && notesCard && resultQuestions.length > 0)} />}
+          {!savedWorksheetView && !sharedSetView && topicNotes && notesCard && resultQuestions.length > 0 && <NotesTopicCard key={topicNotes.key} bank={bank ?? ""} tone={notesTone} view={topicNotes} courseHref={notesCard.courseHref} sentViews={sentUpgradeViews} onClosed={() => resultsHeadingRef.current?.focus()} frequency={topicFrequency && <TopicFrequencyLine sentence={topicFrequency} />} />}
           <div className="question-list" ref={questionListRef}>
             {shownQuestions.map((question, index) => {
               const unlocked = resolvedAccess.bankAccess || isPreviewQuestion(question.bankSlug, question.id);
