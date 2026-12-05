@@ -148,7 +148,8 @@ function pageviewPath(url: unknown): string | null {
 }
 
 // Invite and referral links carry a code in the path; analytics only needs the route.
-const CODE_PATH = /^\/(invite|r)\/[^/]+/;
+// Bearer tokens in paths: invite/referral codes, parent pay links, parent-update confirm/stop links.
+const CODE_PATH = /^\/(invite|r|pay|parent-updates\/(?:confirm|stop))\/[^/]+/;
 function scrubPath(pathname: string): string {
   return pathname.replace(CODE_PATH, "/$1/:code");
 }

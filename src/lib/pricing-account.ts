@@ -13,6 +13,8 @@ export type PricingAccount = {
   manualAccess: boolean;
   /** End of the current exam pass (ISO), or null. */
   examPassUntil: string | null;
+  /** "Ask a parent to pay" is switched on (PARENT_PAY_LINK_ENABLED); display only. */
+  parentPay?: boolean;
 };
 
 export const SIGNED_OUT_PRICING_ACCOUNT: PricingAccount = {
@@ -75,5 +77,6 @@ export function parsePricingAccount(value: unknown): PricingAccount | null {
     complimentaryAccess: body.complimentaryAccess as boolean,
     manualAccess: body.manualAccess as boolean,
     examPassUntil,
+    ...(body.parentPay === true ? { parentPay: true } : {}),
   };
 }

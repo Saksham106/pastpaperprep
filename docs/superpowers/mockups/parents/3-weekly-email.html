@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Weekly parent email</title><style>
+@import url("https://fonts.googleapis.com/css2?family=Young+Serif&family=Geist:wght@400;500;600;700&display=swap");
+:root{--ink:#191917;--ink-soft:#34332f;--muted:#66645f;--paper:#f1f2ef;--surface:#fafaf7;--raised:#fdfdfa;--line:#d8d8d1;--line-strong:#bcbcb3;--cobalt:#2f5bea;--cobalt-soft:#e3eaff;--success:#2f7052;--success-soft:#e3f0e8;--burgundy:#7f293a;--warm:#eee9df;--serif:"Young Serif",serif;--body:"Geist",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--body)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 80px}
+.label{font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:28px;align-items:start}
+.frame{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 10px 28px rgb(46 40 34/.06)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:11px 18px;font:600 14px/1 var(--body);border:1px solid transparent;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--cobalt);color:#fff}.btn.ghost{background:transparent;border-color:var(--line-strong);color:var(--ink)}
+.btn.full{width:100%}
+.muted{color:var(--muted)}.small{font-size:13px}
+.input{width:100%;border:1px solid var(--line-strong);border-radius:10px;padding:11px 12px;font:15px var(--body);background:#fff}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:#fff}
+.seg span{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}.seg .on{background:var(--ink);color:#fff}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;background:var(--success-soft);color:var(--success)}
+.note{margin:28px 0 0;padding:14px 16px;border-left:3px solid var(--line-strong);color:var(--ink-soft);font-size:14px;background:var(--raised)}
+ul.plain{list-style:none;padding:0;margin:0}ul.plain li{padding:6px 0;border-bottom:1px solid var(--line)}ul.plain li:last-child{border:0}
+</style>
+<style>
+.mail{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px;max-width:520px;font:15px/1.55 var(--body)}
+.mail .from{font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+.mail h2{font-size:24px;margin-bottom:4px}
+.stat{display:flex;gap:24px;margin:16px 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat div{flex:1}.stat b{display:block;font:600 24px/1.1 var(--body)}.stat span{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;color:var(--muted)}
+.foot{margin-top:20px;font-size:12px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+</style></head><body><div class="wrap">
+<h1 style="font-size:34px">Weekly parent email</h1>
+<p class="muted">Student opts in on /progress, parent confirms by button, then one short email every Monday.</p>
+
+<div class="frames">
+
+<div><p class="label">1 · Student turns it on (/progress, bottom)</p>
+<div class="card">
+  <h3 style="font-size:20px">Weekly update for a parent</h3>
+  <p class="muted small" style="margin:4px 0 12px">One short email each Monday: questions practised, scores, topics to work on, streak.</p>
+  <input class="input" placeholder="Parent's email">
+  <input class="input" style="margin-top:8px" placeholder="Your first name (what they'll see)">
+  <a class="btn primary" style="margin-top:12px">Send for confirmation</a>
+</div>
+<div class="card" style="margin-top:14px">
+  <h3 style="font-size:20px">Weekly update for a parent</h3>
+  <p class="small" style="margin:6px 0"><span class="pill">On</span> &nbsp;pa•••@gmail.com · Mondays</p>
+  <a class="small" style="color:var(--ink)">Stop sending</a>
+</div>
+<p class="muted small">Before they confirm: "Waiting for pa•••@gmail.com to confirm · Resend · Cancel".</p>
+</div>
+
+<div><p class="label">2 · Confirmation email to the parent</p>
+<div class="mail">
+  <div class="from">Subject: Alex wants to send you weekly practice updates</div>
+  <p style="margin-top:0">Alex asked us to email you a short summary of their past-paper practice on PastPaperPrep each Monday.</p>
+  <p><a class="btn primary">Yes, send me updates</a></p>
+  <p class="muted small">Nothing is sent unless you confirm. If you don't know Alex, ignore this email.</p>
+</div>
+<p class="muted small">The button opens a page with one "Confirm" button (a POST), so mail scanners can't confirm by visiting the link.</p>
+</div>
+
+<div style="grid-column:1/-1"><p class="label">3 · The weekly email</p>
+<div class="mail">
+  <div class="from">From: PastPaperPrep &lt;updates@updates.pastpaperprep.com&gt;<br>Subject: Alex's week: 34 questions practised</div>
+  <h2>Alex's week</h2>
+  <p class="muted small" style="margin:0">30 Nov – 6 Dec</p>
+  <div class="stat">
+    <div><b>34</b><span>questions</span></div>
+    <div><b>74%</b><span>marks with Pepper</span></div>
+    <div><b>4 weeks</b><span>streak</span></div>
+  </div>
+  <table>
+    <tr><td>IB Maths AA HL</td><td>20 questions</td></tr>
+    <tr><td>IB Physics HL</td><td>14 questions</td></tr>
+  </table>
+  <p style="margin:16px 0 4px"><strong>Self-marked:</strong> 18 got it · 9 partly · 7 missed</p>
+  <p style="margin:0 0 4px"><strong>Topics to work on:</strong> Vectors, Probability, Circular motion</p>
+  <div class="foot">Alex turned on these updates. <a style="color:var(--muted)">Unsubscribe</a> · One click, no sign-in.</div>
+</div>
+<p class="muted small">Rows only appear when they have data: no Pepper marks → no marks figure; no self-grades → no self-marked line; streaks turned off → no streak. A week with no practice: "Alex didn't practise this week." After 3 empty weeks in a row we pause it and tell the student.</p>
+</div>
+
+</div>
+
+<div class="note"><strong>Kept out on purpose:</strong> question text, exact times, the student's email or plan, links into the student's account. Only first name, counts, topic names and the streak.</div>
+</div></body></html>

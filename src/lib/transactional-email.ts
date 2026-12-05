@@ -6,7 +6,7 @@ import "server-only";
  * Resend's 24-hour window never delivers twice.
  */
 
-export type EmailPayload = { to: string; subject: string; text: string; html: string };
+export type EmailPayload = { to: string; subject: string; text: string; html: string; headers?: Record<string, string> };
 export type EmailMessage = EmailPayload & { idempotencyKey: string };
 /**
  * `rejected`: the provider definitely refused it (bad address, bad key) and nothing was sent.
@@ -32,6 +32,7 @@ export async function sendTransactionalEmail(
   fetchImpl: typeof fetch = fetch,
 ): Promise<EmailResult> {
   if (!message.to.includes("@") || /[\r\n]/.test(message.to) || /[\r\n]/.test(message.subject)) return { ok: false, outcome: "rejected" };
+  if (message.headers && Object.entries(message.headers).some(([name, value]) => !/^[A-Za-z][A-Za-z0-9-]{0,63}$/.test(name) || /[\r\n]/.test(value))) return { ok: false, outcome: "rejected" };
   try {
     const response = await fetchImpl(RESEND_URL, {
       method: "POST",
@@ -40,7 +41,7 @@ export async function sendTransactionalEmail(
         "Content-Type": "application/json",
         "Idempotency-Key": message.idempotencyKey,
       },
-      body: JSON.stringify({ from: config.from, to: [message.to], subject: message.subject, text: message.text, html: message.html, reply_to: "hello@pastpaperprep.com" }),
+      body: JSON.stringify({ from: config.from, to: [message.to], subject: message.subject, text: message.text, html: message.html, reply_to: "hello@pastpaperprep.com", ...(message.headers ? { headers: message.headers } : {}) }),
       signal: AbortSignal.timeout(10_000),
     });
     if (response.ok) return { ok: true };

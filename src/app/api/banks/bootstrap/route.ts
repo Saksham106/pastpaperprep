@@ -3,7 +3,7 @@ import { withFailureReporting } from "@/lib/route-failure-reporting";
 import { NextRequest, NextResponse } from "next/server";
 import { canExportPdf, hasBankAccess, type AccessEntitlement } from "@/lib/access";
 import { getBank, type BankSlug } from "@/lib/banks";
-import { fetchAccessEntitlements } from "@/lib/custom-bundle-access";
+import { fetchPracticeAccess, withoutPass } from "@/lib/parent-access-pass";
 import { hasSupabaseAuthCookie } from "@/lib/supabase/proxy";
 import { createClient } from "@/lib/supabase/server";
 import { currentQuestionIds } from "@/lib/question-id-aliases";
@@ -21,7 +21,8 @@ function payload(bank: BankSlug, authenticated = false, entitlements: readonly A
     access: {
       authenticated,
       bankAccess: hasBankAccess(bank, entitlements),
-      canExportPdf: canExportPdf(bank, entitlements),
+      // A parent-pay practice pass opens questions on screen, never PDF export.
+      canExportPdf: canExportPdf(bank, withoutPass(entitlements)),
     },
     exportMarker: userId
       ? createHash("sha256").update(userId).digest("hex").slice(0, 10).toUpperCase()
@@ -57,7 +58,7 @@ async function handleGET(request: NextRequest) {
     { data: attemptRows, error: attemptError },
     results,
   ] = await Promise.all([
-    fetchAccessEntitlements(supabase as never, userId),
+    fetchPracticeAccess(supabase, userId),
     supabase.from("saved_questions").select("question_id").eq("user_id", userId).eq("bank_slug", bank),
     supabase.from("attempts").select("question_id").eq("user_id", userId).eq("bank_slug", bank),
     loadBankResults(supabase, userId, bank),

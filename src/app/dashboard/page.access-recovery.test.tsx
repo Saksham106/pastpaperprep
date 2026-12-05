@@ -14,7 +14,8 @@ vi.mock("@/lib/supabase/server", () => ({ createClient: async () => ({
     ? { select: () => ({ eq: async () => ({ data: [], error: null }) }) }
     // Pepper credits on /account are read after access and are not part of the entitlement retry either.
     // So is the dashboard's "has practised" check, which only decides whether to hold the continue row's space.
-    : table.startsWith("helper_") || table === "attempts" ? emptyQuery()
+    // The parent-pay practice pass is a separate, best-effort read: a failure is just "no pass".
+    : table.startsWith("helper_") || table === "attempts" || table === "parent_access_passes" ? emptyQuery()
       : { select: () => ({ eq: mocks.query }) },
   rpc: mocks.rpc,
 }) }));

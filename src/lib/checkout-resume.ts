@@ -86,7 +86,8 @@ export function selectionFromSession(session: SessionLike, knownBankIds: Readonl
 /**
  * The student's latest subscription checkout, when they left it without paying 15 minutes to 7 days
  * ago. Only the newest session counts: if they paid or started again since, there is nothing to resume.
- * Lifetime, exam pass and Pepper credit-pack sessions are ignored (they carry `purchase_type`).
+ * Lifetime, exam pass and Pepper credit-pack sessions are ignored (they carry `purchase_type`), and so are
+ * sessions a parent opened from a pay link (`parent_link_id`): the student never saw those.
  */
 export function findResumableCheckout(
   sessions: readonly SessionLike[],
@@ -95,7 +96,8 @@ export function findResumableCheckout(
   const own = sessions.filter((session) => session.mode === "subscription"
     && typeof session.created === "number"
     && session.metadata?.user_id === userId
-    && !session.metadata?.purchase_type);
+    && !session.metadata?.purchase_type
+    && !session.metadata?.parent_link_id);
   const latest = own.reduce<SessionLike | null>((best, session) => !best || (session.created as number) > (best.created as number) ? session : best, null);
   if (!latest || typeof latest.id !== "string" || !SESSION_ID.test(latest.id)) return null;
   if (latest.status !== "open" && latest.status !== "expired") return null;

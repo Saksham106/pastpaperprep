@@ -9,6 +9,8 @@ import { loadPracticeResults, progressResults } from "@/lib/practice-results-ser
 import { ProgressContent } from "@/components/practice/ProgressContent";
 import { ProgressView } from "@/components/practice/ProgressControls";
 import styles from "@/components/practice/progress.module.css";
+import { ParentUpdatesCard } from "@/components/parents/ParentUpdatesCard";
+import { parentUpdatesMode } from "@/lib/parent-updates";
 
 /** Banks that get topic bars (most recent first); older ones show a count only, so the page stays light. */
 const DETAILED_BANKS = 4;
@@ -36,5 +38,7 @@ export default async function ProgressPage() {
   const includedBanks = entitlements ? getAvailableBanks().filter(({ slug }) => hasBankAccess(slug, entitlements)).map(({ slug }) => slug) : undefined;
   // Results that can't be read leave those sections out; the rest of the page still shows.
   const results = await progressResults(resultRows ?? [], snapshot.rows, { today: summary.today, timeZone: snapshot.timeZone, includedBanks }).catch(() => null);
-  return <ProgressContent summary={summary} preferences={preferences} detailed={detailed} others={summary.banks.slice(DETAILED_BANKS)} includedBanks={includedBanks} results={results} />;
+  const content = <ProgressContent summary={summary} preferences={preferences} detailed={detailed} others={summary.banks.slice(DETAILED_BANKS)} includedBanks={includedBanks} results={results} />;
+  // Weekly parent emails: shown only once the owner switches PARENT_UPDATES_MODE on.
+  return parentUpdatesMode() === "off" ? content : <>{content}<ParentUpdatesCard /></>;
 }

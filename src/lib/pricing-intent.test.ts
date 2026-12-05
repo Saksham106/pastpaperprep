@@ -42,6 +42,8 @@ describe("parsePricingAccount", () => {
 
   it("accepts the API's shape", () => {
     expect(parsePricingAccount(valid)).toEqual(valid);
+    expect(parsePricingAccount({ ...valid, parentPay: true })).toEqual({ ...valid, parentPay: true });
+    expect(parsePricingAccount({ ...valid, parentPay: "yes" })).toEqual(valid);
   });
 
   it("rejects anything malformed instead of guessing access", () => {
