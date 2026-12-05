@@ -104,6 +104,9 @@ Page-speed data (Web Vitals: LCP, INP, CLS, FCP, TTFB) comes from the anonymous 
 | `past_paper_timer_start` | paper timer | `bank` |
 | `past_paper_mark_open` | "Mark this paper" / "Mark it" | `bank` |
 | `past_paper_report_view` | "See where your marks went" | `bank`, `complete` |
+| `predicted_paper_open` | predicted paper page (paper loaded) | `bank`, `paper`, `set`, `access` (free, paid) |
+| `predicted_paper_mark_open` | "Mark my paper" on a predicted paper | `bank`, `paper`, `set`, `access` |
+| `predicted_paper_complete` | "See my results" on a predicted paper | `bank`, `paper`, `set`, `access`, `score_band` (10-point band, never the score), `questions_marked` |
 | `past_paper_practice_click` | the report's one practice button | `bank` |
 | `notes_lesson_view` | IB Maths AA lesson page, once per page mount | `lesson` (item, e.g. `5.16`), `level` (`SL`, `HL`) |
 | `notes_example_step` | lesson, worked example: Show next step / Show all | `lesson`, `level`, `example` (id), `step` (number revealed, or `all`) |

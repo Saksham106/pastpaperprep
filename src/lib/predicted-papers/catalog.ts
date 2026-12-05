@@ -1,0 +1,85 @@
+import manifestJson from '@/data/predicted-papers/manifest.json';
+import type { BankSlug } from '@/lib/banks';
+import type { PaperSet, PredictedQuestion, PaperMeta } from './types';
+
+/** Client-safe catalogue of predicted-paper subjects and the public manifest (structure only, never question text). */
+
+export type PredictedSubject = {
+  slug: 'igcse-maths-0580' | 'a-level-maths-9709' | 'ib-maths-aa-hl' | 'ib-maths-aa-sl';
+  /** Bank whose plan unlocks the paid sets. */
+  bankSlug: BankSlug;
+  /** Short name for titles and cards. */
+  name: string;
+  /** Qualification line for breadcrumbs. */
+  qualification: string;
+  /** Who does not make or endorse these papers. */
+  examBody: 'Cambridge' | 'the IB';
+  session: 'May/June 2027' | 'May 2027';
+  freePaper: string;
+};
+
+export const PREDICTED_SUBJECTS: readonly PredictedSubject[] = [
+  { slug: 'igcse-maths-0580', bankSlug: 'igcse', name: 'IGCSE Maths 0580', qualification: 'Cambridge IGCSE', examBody: 'Cambridge', session: 'May/June 2027', freePaper: 'paper-2-set-a' },
+  { slug: 'a-level-maths-9709', bankSlug: 'a-level-maths-9709', name: 'A Level Maths 9709', qualification: 'Cambridge International A Level', examBody: 'Cambridge', session: 'May/June 2027', freePaper: 'paper-1-set-a' },
+  { slug: 'ib-maths-aa-hl', bankSlug: 'ib-hl', name: 'IB Maths AA HL', qualification: 'IB Diploma', examBody: 'the IB', session: 'May 2027', freePaper: 'paper-1-set-a' },
+  { slug: 'ib-maths-aa-sl', bankSlug: 'ib-sl', name: 'IB Maths AA SL', qualification: 'IB Diploma', examBody: 'the IB', session: 'May 2027', freePaper: 'paper-1-set-a' },
+];
+
+export type ManifestPaper = {
+  slug: string;
+  paper: number;
+  set: PaperSet;
+  title: string;
+  durationMinutes: number;
+  maxMarks: number;
+  calculator: boolean;
+  questions: number;
+  /** Marks per topic in this paper, largest first. */
+  topics: { topic: string; marks: number }[];
+  /** sha256 of the bundled JSON (what the site loads); versions saved attempts and checks private loads. */
+  sha256: string;
+  free: boolean;
+  /** Paid papers are published once uploaded to private storage. */
+  published: boolean;
+};
+
+/** "What Paper N usually tests": per topic, how many of the recent real papers set it and its mean marks when set. */
+export type UsualTopics = { papers: number; from: number; to: number; topics: { topic: string; papers: number; marks: number }[] };
+
+export type ManifestSubject = { slug: PredictedSubject['slug']; papers: ManifestPaper[]; usual: Record<string, UsualTopics> };
+export type PredictedManifest = { subjects: ManifestSubject[] };
+
+/** A paper as the site serves it: the assembled paper with each diagram's SVG inlined. */
+export type BundledQuestion = Omit<PredictedQuestion, 'diagram'> & { diagramSvg: string | null };
+export type BundledPaper = { meta: PaperMeta; questions: BundledQuestion[] };
+
+const manifest = manifestJson as PredictedManifest;
+export const getManifest = () => manifest;
+
+export const paperSlug = (paper: number, set: PaperSet) => `paper-${paper}-set-${set.toLowerCase()}`;
+
+export function getSubject(slug: string): PredictedSubject | undefined {
+  return PREDICTED_SUBJECTS.find(s => s.slug === slug);
+}
+
+export function getManifestSubject(slug: string, from: PredictedManifest = manifest): ManifestSubject | undefined {
+  return from.subjects.find(s => s.slug === slug);
+}
+
+export function getPaperEntry(subject: string, slug: string, from: PredictedManifest = manifest): ManifestPaper | undefined {
+  return getManifestSubject(subject, from)?.papers.find(p => p.slug === slug);
+}
+
+/** Subjects that have at least one published paper, in catalogue order. */
+export function listedSubjects(from: PredictedManifest = manifest): PredictedSubject[] {
+  return PREDICTED_SUBJECTS.filter(s => getManifestSubject(s.slug, from)?.papers.some(p => p.published));
+}
+
+export const disclaimer = (subject: PredictedSubject) =>
+  `Predicted papers are practice papers based on past-paper patterns. They are not the real 2027 papers and are not made or endorsed by ${subject.examBody}.`;
+
+export const durationLabel = (minutes: number) => {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return [h ? `${h} hour${h > 1 ? 's' : ''}` : '', m ? `${m} min` : ''].filter(Boolean).join(' ');
+};
