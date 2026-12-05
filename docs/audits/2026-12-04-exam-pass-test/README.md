@@ -61,3 +61,6 @@ Same sandbox and script (`E2E_SESSION=may-jun-2029 … create all`), after passe
 Wrong months (fewer than were left when Stripe created the session, or a session stamped a month later) are rejected
 in `exam-pass.test.ts` and `exam-pass-fulfillment.test.ts`; SQL rejects an amount that isn't rate × months, months
 outside 1–36, and months that don't reach the session end (`supabase/tests/exam-pass.pglite.test.mjs`).
+
+`pricing-pass-tab-may-jun-2029.jpg` shows the built app (`preview:agent`, 1280 px) on /pricing?plan=pass with
+May/June 2029 picked: $4 / $7 / $18 a month, billed $124 / $217 / $558 once for 31 months.
