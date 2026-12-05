@@ -9,6 +9,8 @@ import { accountNote, asksAboutBilling, billingNote, creditsLine, guestNote, pla
 import { formatCredits, helperCreditCost, type HelperCredits, HELPER_DAILY_CREDIT_GUARD, HELPER_FREE_WEEKLY_MESSAGES, HELPER_GUEST_WEEKLY_MESSAGES } from "@/lib/helper/credits";
 import { consumeHelperGuest, guestCookieHeader, guestIdFrom, HELPER_GUEST_COOKIE, helperGuestKeys, releaseHelperGuest, requestNetwork, type HelperGuestCharge, type HelperGuestKeys } from "@/lib/helper/guest";
 import { HelperAccessError, loadHelperContext, type HelperContext } from "@/lib/helper/context";
+import { fullPaperLink, resolveNamedQuestion, type NamedQuestion } from "@/lib/helper/named-question";
+import { upgradeHref } from "@/lib/upgrade-copy";
 import { ANALYTICS_CONSENT_COOKIE, ANALYTICS_CONSENT_REQUIRED, parseAnalyticsConsent } from "@/lib/analytics-consent";
 import { captureHelperGenerations, type HelperConversation, type HelperRoundStats } from "@/lib/helper/llm-analytics";
 import { HELPER_OPENED_NOTE } from "@/lib/helper/pepper-prompt";
@@ -17,6 +19,7 @@ import { buildPepperMessages } from "@/lib/helper/pepper-prompt";
 import { parsePepperRequest } from "@/lib/helper/pepper-request";
 import { HELPER_SITE_CUT_OFF, runSiteAgent, type Send } from "@/lib/helper/site-agent";
 import { siteShortcut } from "@/lib/helper/site-shortcut";
+import type { SiteNavigation } from "@/lib/helper/site-tools";
 import { helperTier } from "@/lib/helper/tier";
 import { loadSiteData, type SiteData } from "@/lib/helper/site-tools";
 import { currentQuestionId } from "@/lib/question-id-aliases";
@@ -35,6 +38,8 @@ const DEFAULT_MODEL = "claude-sonnet-5-5";
 const BUSY = "The helper is busy right now. Try again in a minute.";
 const FAILED = "The helper couldn't answer. Try again.";
 const REFUSED = "I can't help with that one. Try asking in a different way.";
+/** Told to the model when the rules attached a question the student named or had open. */
+const NAMED_NOTE = "The student named this question, or it's the one on their screen: it's attached above with its mark scheme. Answer about it directly; don't say you can't see it.";
 
 /** Out of credits: the panel adds when they come back and how to get more. */
 function limitMessage(reason: "week" | "day", left: number, cost: number): string {
@@ -75,6 +80,7 @@ async function handlePOST(request: Request) {
   }
   const parsed = parsePepperRequest(body);
   if (!parsed) return jsonError("Invalid helper request", 400);
+  const browserConsent = !ANALYTICS_CONSENT_REQUIRED || parseAnalyticsConsent(requestCookie(request, ANALYTICS_CONSENT_COOKIE)) === true;
   let question: { bank: BankSlug; questionId: string } | null = null;
   if (parsed.question) {
     if (!getBank(parsed.question.bank)) return jsonError("Invalid helper request", 400);
@@ -86,9 +92,9 @@ async function handlePOST(request: Request) {
   const supabase = await createClient();
   const { data: claimsData } = await supabase.auth.getClaims();
   const userId = typeof claimsData?.claims?.sub === "string" ? claimsData.claims.sub : null;
-  // Signed-out visitors get Pepper for the site (questions about it, finding things); a question's help and photos
-  // stay behind an account.
-  if (!userId && (question || parsed.image)) return jsonError("Sign in required", 401);
+  // Signed-out visitors get Pepper for the site (questions about it, finding things) and the free-year questions they
+  // name or have open (the rules attach those below); Ask Pepper on a question card and photos stay behind an account.
+  if (!userId && (parsed.image || (question && !parsed.named))) return jsonError("Sign in required", 401);
 
   let entitlements: AccessEntitlement[] = [];
   if (userId) {
@@ -97,6 +103,45 @@ async function handlePOST(request: Request) {
     entitlements = accessResult.rows as AccessEntitlement[];
   }
   const latest = parsed.messages[parsed.messages.length - 1].text;
+
+  /** A reply the rules wrote, with no model call: free, logged like any other message. */
+  const rulesReply = (reply: string, navigation: SiteNavigation | null, kind: string, offers: readonly SiteNavigation[] = []) => {
+    console.info(JSON.stringify({ event: "helper_usage", surface: "site", rules: true, kind, guest: !userId }));
+    const output = navigation ? `${reply}\n${HELPER_OPENED_NOTE(navigation.label, navigation.path)}` : reply;
+    try {
+      after(captureHelperGenerations({
+        userId,
+        browserConsent,
+        rounds: [{ round: 0, model: "rules", stopReason: "end_turn", inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, latencyMs: 0, error: false }],
+        meta: { surface: "site", mode: parsed.mode, navigated: Boolean(navigation), creditsReserved: 0, creditsSpent: 0, rules: true, guest: !userId, ...(userId ? {} : { tier: "guest" }), ...(parsed.chat ? { chat: parsed.chat } : {}) },
+        conversation: { input: parsed.messages, output },
+      }));
+    } catch {
+      // Analytics never blocks an answer.
+    }
+    // Offers are pages to choose from: shown as cards, never opened for the student.
+    const lines = [...(navigation ? [{ type: "navigate", ...navigation }] : []), { type: "text", text: reply }, ...offers.map((offer) => ({ type: "navigate", ...offer, offer: true })), { type: "done", rules: true }];
+    return new Response(lines.map((line) => JSON.stringify(line)).join("\n") + "\n", { headers: { ...NO_STORE, "Content-Type": "application/x-ndjson; charset=utf-8" } });
+  };
+
+  // Rules first: a question the student names exactly ("2026 May paper 2 TZ1 question 3"), or "this question" right
+  // after working on one, is attached so Pepper answers from its mark scheme. A name that fits several gets one question.
+  // A question the site chat's rules attached earlier stays for follow-ups, until the student names another one.
+  let named: Extract<NamedQuestion, { kind: "attach" }> | null = null;
+  if (!parsed.image && (!question || parsed.named)) {
+    let found: NamedQuestion | null = null;
+    try {
+      found = await resolveNamedQuestion({ messages: parsed.messages, page: parsed.page, recent: question && parsed.named ? question : parsed.recent });
+    } catch (error) {
+      console.error(JSON.stringify({ event: "helper_named_question_failed", error: error instanceof Error ? error.message.slice(0, 200) : "unknown" }));
+    }
+    if (found?.kind === "ask") return rulesReply(found.reply, null, "ask_question");
+    if (found?.kind === "attach" && found.questionId !== question?.questionId) {
+      named = found;
+      question = { bank: found.bank, questionId: found.questionId };
+    }
+  }
+
   // Started now, read after the charge: billing only when the message is about it (a live Stripe read).
   const billing = userId && asksAboutBilling(latest) ? billingNote(userId) : Promise.resolve(null);
 
@@ -108,6 +153,20 @@ async function handlePOST(request: Request) {
       question ? loadHelperContext(question.bank, question.questionId, entitlements) : Promise.resolve(null),
     ]);
   } catch (error) {
+    if (error instanceof HelperAccessError && named) {
+      // Named but outside their plan (or the free years, for a guest): the free full past paper has it with its mark
+      // scheme, and a plan unlocks it here.
+      const paper = await fullPaperLink(named.bank, named.questionId, named.number).catch(() => null);
+      const where = userId ? "isn't in your plan" : "isn't in the free years";
+      const choices = paper
+        ? `Open it in the full past paper to see it with its mark scheme for free, or unlock ${named.bankTitle} and I'll go through it with you here.`
+        : `Unlock ${named.bankTitle} and I'll go through it with you here, mark scheme and all.`;
+      const offers: SiteNavigation[] = [
+        ...(paper ? [{ kind: "page" as const, path: paper, label: `Full past paper · Question ${named.number}`, bank: named.bank }] : []),
+        { kind: "page", path: upgradeHref(named.bank, "pepper_locked"), label: `Plans for ${named.bankTitle}`, bank: named.bank },
+      ];
+      return rulesReply(`That's ${named.label}. It ${where}, so I can't use its mark scheme here. ${choices}`, null, "named_locked", offers);
+    }
     if (error instanceof HelperAccessError) return jsonError("Access required", 403);
     console.error(JSON.stringify({ event: "helper_context_failed", bank: question?.bank, error: error instanceof Error ? error.message.slice(0, 200) : "unknown" }));
     return jsonError(question ? "The question could not load. Try again." : FAILED, 503);
@@ -116,23 +175,7 @@ async function handlePOST(request: Request) {
   // Rules first: an exact paper, topic or subject opens with no model call and costs the student nothing.
   if (!question && !parsed.image) {
     const shortcut = siteShortcut(data, latest, parsed.page, parsed.messages.length > 1);
-    if (shortcut) {
-      console.info(JSON.stringify({ event: "helper_usage", surface: "site", rules: true, kind: shortcut.navigation.kind, guest: !userId }));
-      const reply = `${shortcut.reply}\n${HELPER_OPENED_NOTE(shortcut.navigation.label, shortcut.navigation.path)}`;
-      try {
-        after(captureHelperGenerations({
-          userId,
-          browserConsent: !ANALYTICS_CONSENT_REQUIRED || parseAnalyticsConsent(requestCookie(request, ANALYTICS_CONSENT_COOKIE)) === true,
-          rounds: [{ round: 0, model: "rules", stopReason: "end_turn", inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, latencyMs: 0, error: false }],
-          meta: { surface: "site", mode: parsed.mode, navigated: true, creditsReserved: 0, creditsSpent: 0, rules: true, guest: !userId, ...(userId ? {} : { tier: "guest" }), ...(parsed.chat ? { chat: parsed.chat } : {}) },
-          conversation: { input: parsed.messages, output: reply },
-        }));
-      } catch {
-        // Analytics never blocks an answer.
-      }
-      const lines = [{ type: "navigate", ...shortcut.navigation }, { type: "text", text: shortcut.reply }, { type: "done", rules: true }];
-      return new Response(lines.map((line) => JSON.stringify(line)).join("\n") + "\n", { headers: { ...NO_STORE, "Content-Type": "application/x-ndjson; charset=utf-8" } });
-    }
+    if (shortcut) return rulesReply(shortcut.reply, shortcut.navigation, shortcut.navigation.kind);
   }
 
   // The plan tier and the cost are the server's: entitlements read above, and whether this message carries a photo.
@@ -181,7 +224,6 @@ async function handlePOST(request: Request) {
     input: parsed.messages.map((turn, index) => ({ role: turn.role, text: index === parsed.messages.length - 1 && parsed.image ? `[photo] ${turn.text}` : turn.text })),
     output: "",
   };
-  const browserConsent = !ANALYTICS_CONSENT_REQUIRED || parseAnalyticsConsent(requestCookie(request, ANALYTICS_CONSENT_COOKIE)) === true;
   let finishAnalytics: () => void = () => {};
   const analyticsDone = new Promise<void>((resolve) => { finishAnalytics = resolve; });
   try {
@@ -189,7 +231,7 @@ async function handlePOST(request: Request) {
       userId,
       browserConsent,
       rounds,
-      meta: { surface, mode: parsed.mode, photo: Boolean(parsed.image), ...(question ? { bank: question.bank } : {}), refused: outcome.refused, navigated: outcome.navigated, creditsReserved: userId ? cost : 0, creditsSpent: outcome.creditsSpent, tier, guest: !userId, ...(parsed.chat ? { chat: parsed.chat } : {}) },
+      meta: { surface, mode: parsed.mode, photo: Boolean(parsed.image), ...(question ? { bank: question.bank } : {}), refused: outcome.refused, navigated: outcome.navigated, creditsReserved: userId ? cost : 0, creditsSpent: outcome.creditsSpent, tier, guest: !userId, ...(named ? { named: true } : {}), ...(parsed.chat ? { chat: parsed.chat } : {}) },
       conversation,
     })));
   } catch {
@@ -202,14 +244,25 @@ async function handlePOST(request: Request) {
     async start(controller) {
       const send: Send = (event) => controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`));
       let sentText = false;
+      // Pepper's own words only: a score is read from its "Mark: X / Y" first line, so notes like "[Opened …]" stay out.
+      let replyText = "";
       try {
+        if (named && context) {
+          // The chat keeps this question attached for follow-ups; it opens in the bank unless it's already on screen.
+          send({ type: "attach", question: { bank: named.bank, questionId: named.questionId, label: named.label, freePreview: context.freePreview } });
+          if (!named.onScreen) {
+            send({ type: "navigate", kind: "bank", path: named.focusPath, label: named.label, bank: named.bank });
+            conversation.output += `${HELPER_OPENED_NOTE(named.label, named.focusPath)}\n`;
+            outcome.navigated = true;
+          }
+        }
         const result = await runSiteAgent({
           api: anthropic().beta.messages,
           model: userId ? process.env.HELPER_MODEL?.trim() || DEFAULT_MODEL : process.env.HELPER_GUEST_MODEL?.trim() || process.env.HELPER_MODEL?.trim() || DEFAULT_MODEL,
           data,
-          messages: buildPepperMessages(parsed, context, [note]),
+          messages: buildPepperMessages(parsed, context, named ? [note, NAMED_NOTE] : [note]),
           send: (event) => {
-            if (event.type === "text") { sentText = true; conversation.output += event.text; }
+            if (event.type === "text") { sentText = true; conversation.output += event.text; replyText += event.text; }
             if (event.type === "navigate") conversation.output += `\n${HELPER_OPENED_NOTE(event.label, event.path)}`;
             send(event);
           },
@@ -220,7 +273,7 @@ async function handlePOST(request: Request) {
           tools: { canBuild: (bank) => Boolean(userId) && hasBankAccess(bank as BankSlug, entitlements) },
         });
         outcome.refused = result.refused;
-        outcome.navigated = result.navigated;
+        outcome.navigated = outcome.navigated || result.navigated;
         if (!result.sentText && !result.navigated) {
           // Nothing reached the student: give the message back (only ever before the first words).
           await giveBack();
@@ -228,7 +281,7 @@ async function handlePOST(request: Request) {
           send({ type: "error", message: REFUSED, status: 422 });
         } else {
           if (userId && question && context && parsed.mode === "mark") {
-            const result = await savePepperMark(userId, question, context, conversation.output);
+            const result = await savePepperMark(userId, question, context, replyText);
             if (result) send({ type: "score", bank: question.bank, questionId: question.questionId, result });
           }
           send(credits ? { type: "done", credits, cost } : { type: "done", guest: { left: guestLeft, limit: HELPER_GUEST_WEEKLY_MESSAGES } });

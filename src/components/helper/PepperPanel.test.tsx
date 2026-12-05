@@ -184,6 +184,24 @@ describe("PepperPanel from the floating button (no question)", () => {
     watch.stop();
   });
 
+  it("shows offered pages as choices and opens none of them", async () => {
+    const watch = watchLinkClicks();
+    fetchMock.mockResolvedValueOnce(ndjson([
+      { type: "text", text: "That's 2026 May · Paper 2 · TZ1 · Question 3. It isn't in your plan." },
+      { type: "navigate", kind: "page", path: "/past-papers/ib-physics-hl/2026-may-paper-2-tz1#q3", label: "Full past paper · Question 3", offer: true },
+      { type: "navigate", kind: "page", path: "/pricing?from=pepper_locked", label: "Plans for IB Physics Higher Level", offer: true },
+      { type: "done", rules: true },
+    ]));
+    render(panel());
+    await userEvent.type(await screen.findByRole("textbox"), "2026 may paper 2 tz1 q3{Enter}");
+    expect(await screen.findByRole("link", { name: /Full past paper · Question 3/ })).toHaveAttribute("href", "/past-papers/ib-physics-hl/2026-may-paper-2-tz1#q3");
+    expect(screen.getByRole("link", { name: /Plans for IB Physics Higher Level/ })).toHaveAttribute("href", "/pricing?from=pepper_locked");
+    expect(screen.queryByText("Opened")).not.toBeInTheDocument();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(watch.clicks).toEqual([]);
+    watch.stop();
+  });
+
   it("opens only one page per message", async () => {
     const watch = watchLinkClicks();
     fetchMock.mockResolvedValueOnce(ndjson([
