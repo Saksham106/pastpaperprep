@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { MagnifyingGlass } from '@phosphor-icons/react/dist/ssr';
 import { matchPapers, paperHref, paperName, parsePaperQuery, shortSession, slashCode, type PaperRef } from '@/lib/past-paper-catalog';
 import { trackProductEvent } from '@/lib/product-analytics';
+import { searchQuery, useSettledSearch } from '@/lib/search-analytics';
 import styles from './PaperFinder.module.css';
 
 export type FinderSubject = { name: string; code: string; href: string };
@@ -46,8 +47,10 @@ export function PaperFinder(props: Props) {
   const options = !ready ? [] : props.mode === 'papers' ? papersFor(props.papers, q) : subjectsFor(props.subjects, q);
   const current = Math.min(active, Math.max(options.length - 1, 0));
   const optionId = (i: number) => `${id}-option-${i}`;
+  const settle = useSettledSearch('past_papers', q, ready ? options.length : null, { mode: props.mode });
   function commit(option: Option | undefined) {
-    trackProductEvent('past_paper_search', { found: !!option });
+    settle();
+    trackProductEvent('past_paper_search', { found: !!option, query: searchQuery(q) });
     if (option) router.push(option.href);
   }
   return <div className={styles.finder}>

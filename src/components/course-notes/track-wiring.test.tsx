@@ -172,17 +172,16 @@ describe("notes_search", () => {
   const type = (value: string) => fireEvent.change(screen.getByRole("combobox"), { target: { value } });
   const searches = () => track.mock.calls.filter(([name]) => name === "notes_search");
 
-  it("sends nothing per keystroke, then one event with found and no query text after typing stops", async () => {
+  it("sends nothing per keystroke, then one event with found and the query after typing stops", async () => {
     vi.useFakeTimers();
     render(<LessonSearch items={items} />);
     type("by");
     type("by parts");
     expect(searches()).toEqual([]);
     await act(async () => { vi.advanceTimersByTime(SEARCH_IDLE_MS + 10); });
-    expect(searches()).toEqual([["notes_search", { level: "HL", found: true }]]);
+    expect(searches()).toEqual([["notes_search", { level: "HL", found: true, query: "by parts" }]]);
     await act(async () => { vi.advanceTimersByTime(SEARCH_IDLE_MS * 3); });
     expect(searches().length).toBe(1);
-    expect(JSON.stringify(track.mock.calls)).not.toContain("parts\"");
   });
 
   it("reports found false for a miss", async () => {
@@ -190,7 +189,7 @@ describe("notes_search", () => {
     render(<LessonSearch items={items} />);
     type("zzz");
     await act(async () => { vi.advanceTimersByTime(SEARCH_IDLE_MS + 10); });
-    expect(searches()).toEqual([["notes_search", { level: "HL", found: false }]]);
+    expect(searches()).toEqual([["notes_search", { level: "HL", found: false, query: "zzz" }]]);
   });
 
   it("fires immediately on Enter and not again when the idle timer runs out", async () => {
@@ -198,7 +197,7 @@ describe("notes_search", () => {
     render(<LessonSearch items={items} />);
     type("5.16");
     fireEvent.keyDown(screen.getByRole("combobox"), { key: "Enter" });
-    expect(searches()).toEqual([["notes_search", { level: "HL", found: true }]]);
+    expect(searches()).toEqual([["notes_search", { level: "HL", found: true, query: "5.16" }]]);
     await act(async () => { vi.advanceTimersByTime(SEARCH_IDLE_MS * 2); });
     expect(searches().length).toBe(1);
   });
@@ -208,6 +207,6 @@ describe("notes_search", () => {
     render(<LessonSearch items={items} />);
     type("parts");
     fireEvent.click(screen.getByRole("option", { name: /Integration by parts/ }));
-    expect(searches()).toEqual([["notes_search", { level: "HL", found: true }]]);
+    expect(searches()).toEqual([["notes_search", { level: "HL", found: true, query: "parts" }]]);
   });
 });

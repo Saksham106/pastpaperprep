@@ -19,7 +19,7 @@ describe("notes tracking helpers", () => {
     t.trackPracticeClick(ctx, "ib-hl", "integration-by-parts");
     t.trackUnderstood(ctx);
     t.trackLevelSwitch({ lesson: "5.16", level: "SL" });
-    t.trackSearch({ level: "SL" }, true);
+    t.trackSearch({ level: "SL" }, true, "  Chain   Rule ");
     t.trackReport(ctx, "typo");
     t.trackCheatsheetPrint({ level: "SL" }, "calculus");
     expect(track.mock.calls).toEqual([
@@ -31,17 +31,17 @@ describe("notes tracking helpers", () => {
       ["notes_practice_click", { lesson: "5.16", level: "HL", bank: "ib-hl", group: "integration-by-parts" }],
       ["notes_understood", { lesson: "5.16", level: "HL" }],
       ["notes_level_switch", { lesson: "5.16", level: "SL" }],
-      ["notes_search", { level: "SL", found: true }],
+      ["notes_search", { level: "SL", found: true, query: "chain rule" }],
       ["notes_report", { lesson: "5.16", level: "HL", issue: "typo" }],
       ["notes_cheatsheet_print", { topic: "calculus", level: "SL" }],
     ]);
   });
 
-  it("search carries only a boolean, never query text", () => {
-    t.trackSearch({ level: "HL" }, false);
+  it("search carries whether it matched and the cleaned-up query", () => {
+    t.trackSearch({ level: "HL" }, false, "x".repeat(300));
     const props = track.mock.calls[0][1] as Record<string, unknown>;
-    expect(Object.keys(props).sort()).toEqual(["found", "level"]);
-    expect(typeof props.found).toBe("boolean");
+    expect(Object.keys(props).sort()).toEqual(["found", "level", "query"]);
+    expect(props.query).toBe("x".repeat(100));
   });
 
   it("omits lesson on pages without one", () => {

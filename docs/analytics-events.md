@@ -40,7 +40,8 @@ Page-speed data (Web Vitals: LCP, INP, CLS, FCP, TTFB) comes from the anonymous 
 | `$pageview` | every page | (path) |
 | `question_filter_change` | bank page | `bank`, `filter` |
 | `question_list_more` | bank page, "Show 24 more questions" | `bank`, `shown` (questions listed after the click) |
-| `question_list_empty` | bank page, when the student's own filter or search leaves no questions, after the full bank index has loaded and the server search has answered successfully (a failed search falls back to local matching and is not counted); not for saved-only, worksheet or shared lists; once per settled state (800 ms), never the search text | `bank`, `filters` (number of picked values), `search` (boolean), `freeOnly` |
+| `question_list_empty` | bank page, when the student's own filter or search leaves no questions, after the full bank index has loaded and the server search has answered successfully (a failed search falls back to local matching and is not counted); not for saved-only, worksheet or shared lists; once per settled state (800 ms) | `bank`, `filters` (number of picked values), `search` (boolean), `freeOnly`, `query` (when there is search text) |
+| `search_settled` | home, past-paper and bank search boxes, once per finished search (1.5 s after typing stops and results are in; 2+ characters; not repeated for the same query in a row; bank only after the student changed the list, not for saved, worksheet or shared lists) | `surface` (home, past_papers, bank), `query`, `results` (count shown), `found`, plus `mode` (past papers) or `bank` and `filters` (bank) |
 | `question_image_first_load` | bank page loaded directly (not reached by in-app navigation): the first question image finishing loading, once per document | `bank`, `ms` (since the document started loading, so a page-load time), `host` (store of the source link), `verifiedCrop` (hash-checked crop, so `ms` includes that check) |
 | `answer_reveal` | bank page | `bank`, `freePreview` |
 | `answer_revise_view` | bank page, the "Unsure why? Revise …" strip under a revealed answer, once half of it is on screen; once per question per page | `bank`, `lesson?` (item, e.g. `1.6`) |
@@ -98,8 +99,8 @@ Page-speed data (Web Vitals: LCP, INP, CLS, FCP, TTFB) comes from the anonymous 
 | `$exception` | uncaught browser errors, unhandled rejections, error boundaries | scrubbed message (`safeErrorMessage`), stack, `digest?` (matches the server render error), `react_mismatch?` (`text`/`html` for React #418), plus the browser context below |
 | `api_request_failed` | any own `/api/*` call answering 5xx, 400, 408, 413 or 429, or failing on the network (`api-failure-monitor`; network failures are skipped while the page unloads, is hidden or offline, and sent once per route per 30 s) | `route` (ids as `[id]`), `method`, `status` (0 = network), `outcome`, `duration_ms`, `correlation_id?`, `user_id?` |
 | `asset_load_failed` | a question or mark-scheme image failing to load | `bank`, `question_id`, `kind`, `outcome` (`expired_resign`, `public_fallback` when a free.pastpaperprep.com link failed and the bank switched to signed links, or `failed`), `host` (`r2`, `supabase`, `free`, `self`, `blob` (a hash-verified crop), `other`), `user_id?` |
-| `past_paper_search` | past-paper search box (Enter or a suggestion) | `found` |
-| `home_search` | landing-page search box (Enter or a result) | `found`, `kind` (paper, topic, topics, papers, none), `intent` |
+| `past_paper_search` | past-paper search box (Enter or a suggestion) | `found`, `query` |
+| `home_search` | landing-page search box (Enter or a result) | `found`, `kind` (paper, topic, topics, papers, none), `intent`, `query` |
 | `past_paper_open` | free paper page | `bank`, `paper` |
 | `past_paper_timer_start` | paper timer | `bank` |
 | `past_paper_mark_open` | "Mark this paper" / "Mark it" | `bank` |
@@ -112,7 +113,7 @@ Page-speed data (Web Vitals: LCP, INP, CLS, FCP, TTFB) comes from the anonymous 
 | `notes_practice_click` | lesson "Practise this" button; topic page question-count links | `lesson?` (lesson only), `level`, `bank` (`ib-sl`, `ib-hl`), `group` (taxonomy group id) |
 | `notes_understood` | lesson, "I've got this" marking a lesson. Un-marking sends nothing | `lesson`, `level` |
 | `notes_level_switch` | SL/HL switch on the course home, topic, cheat sheet pages | `lesson?`, `level` (the new level) |
-| `notes_search` | course-home lesson search, once per search (1 s after typing stops, or Enter, or a result click; never per keystroke). Never the query text | `level`, `found` |
+| `notes_search` | course-home lesson search, once per search (1 s after typing stops, or Enter, or a result click; never per keystroke) | `level`, `found`, `query` |
 | `notes_report` | lesson, "Report a problem" | `lesson`, `level`, `issue` (`maths_error`, `unclear`, `typo`, `broken`, `other`). No free text. |
 | `notes_cheatsheet_print` | cheat sheet, Save as PDF | `topic` (topic slug, or `course`), `level` |
 
