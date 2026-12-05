@@ -50,6 +50,36 @@ describe("resolveNamedQuestion (real bank data)", () => {
     expect(found).toMatchObject({ kind: "attach", bank: "igcse", questionId: expect.stringMatching(/^0580-2024-.*42-q2$/), label: "2024 May/June · Paper 42 · Question 2" });
   });
 
+  it("follows the syllabus code to its own subject, never another bank's question", async () => {
+    // Physics 0625 is a release-gated bank: off, nothing attaches (not the Maths question on screen).
+    const named = [user("0625/42/M/J/24 Q5 can I say the current is 2 A?")];
+    expect(await resolveNamedQuestion({ messages: named, page: "/banks/igcse" })).toBeNull();
+    vi.stubEnv("PASTPAPERPREP_ENABLE_IGCSE_RELEASE_BANKS", "true");
+    vi.stubEnv("PASTPAPERPREP_IGCSE_RELEASE_ASSETS_VERIFIED", "true");
+    try {
+      const found = await resolveNamedQuestion({ messages: named, page: "/banks/igcse", recent: { bank: "igcse", questionId: "0580-2024-june-42-q5" } });
+      expect(found).toMatchObject({ kind: "attach", bank: "igcse-physics-0625", questionId: expect.stringMatching(/^0625-2024-.*42-q5$/), onScreen: false });
+    } finally {
+      vi.unstubAllEnvs();
+    }
+    // A published bank by its code, asked from a page with no bank at all.
+    expect(await resolveNamedQuestion({ messages: [user("0606 s24 p12 q3")], page: "/dashboard" })).toMatchObject({ kind: "attach", bank: "igcse-additional", questionId: expect.stringMatching(/^0606-2024-.*12-q3$/) });
+  });
+
+  it("keeps the student's reference through several clarifying questions", async () => {
+    const first = user("2024 paper 2 question 3");
+    const session = await resolveNamedQuestion({ messages: [first], page: "/banks/ib-physics-hl" });
+    expect(session).toEqual({ kind: "ask", reply: `${ASK_PREFIX} which session is it: May or November?` });
+    const askSession = pepper(session?.kind === "ask" ? session.reply : "");
+    const zone = await resolveNamedQuestion({ messages: [first, askSession, user("May")], page: "/banks/ib-physics-hl" });
+    expect(zone).toMatchObject({ kind: "ask", reply: expect.stringContaining("which time zone") });
+    const askZone = pepper(zone?.kind === "ask" ? zone.reply : "");
+    const found = await resolveNamedQuestion({ messages: [first, askSession, user("May"), askZone, user("TZ1")], page: "/banks/ib-physics-hl" });
+    expect(found).toMatchObject({ kind: "attach", questionId: "2024-may-tz1-hl-p2-q3" });
+    // An answer that isn't one of the options leaves it to the model.
+    expect(await resolveNamedQuestion({ messages: [first, askSession, user("not sure")], page: "/banks/ib-physics-hl" })).toBeNull();
+  });
+
   it("links the question in its free full past paper", async () => {
     const summaries = getWholePaperSummaries("ib-physics-hl");
     if (!summaries.length) return; // The paper archive manifest isn't in this checkout.

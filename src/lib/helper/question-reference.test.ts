@@ -18,11 +18,12 @@ describe("parseQuestionReference", () => {
   });
 
   it("reads Cambridge codes and the usual short forms", () => {
-    expect(parseQuestionReference("0625/42/M/J/24 Q5")).toEqual({ component: "42", session: "may-june", year: 2024, number: 5 });
-    expect(parseQuestionReference("0625_w23_qp_32 question 7")).toEqual({ session: "oct-nov", year: 2023, component: "32", number: 7 });
+    expect(parseQuestionReference("0625/42/M/J/24 Q5")).toEqual({ syllabus: "0625", component: "42", session: "may-june", year: 2024, number: 5 });
+    expect(parseQuestionReference("0625_w23_qp_32 question 7")).toEqual({ syllabus: "0625", session: "oct-nov", year: 2023, component: "32", number: 7 });
     expect(parseQuestionReference("s24 p42 q5")).toEqual({ session: "may-june", year: 2024, component: "42", number: 5 });
     expect(parseQuestionReference("Nov 2022 paper 4 variant 1, question 2(b)")).toEqual({ year: 2022, session: "oct-nov", zone: "variant1", paper: "4", number: 2 });
     expect(parseQuestionReference("2025 paper 1b q12")).toEqual({ year: 2025, paper: "1b", number: 12 });
+    expect(parseQuestionReference("9702 s23 p42 q3")).toEqual({ syllabus: "9702", session: "may-june", year: 2023, component: "42", number: 3 });
   });
 
   it("needs a question number and a year or paper", () => {

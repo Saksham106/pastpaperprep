@@ -15,6 +15,8 @@ export type ReferenceQuestion = {
 };
 
 export type QuestionReference = {
+  /** Cambridge syllabus code ("0625"): names the subject, so it outranks the bank on screen. */
+  syllabus?: string;
   year?: number;
   session?: SessionGroup;
   /** Cambridge component with its variant, e.g. "42". */
@@ -59,17 +61,24 @@ export function parseQuestionReference(input: string): QuestionReference | null 
   };
 
   // Cambridge codes: 0625/42/M/J/24 and 0625_s24_qp_42.
-  const slash = take(/\b\d{4}\s*\/\s*(\d{2})\s*\/\s*(f\s*\/?\s*m|m\s*\/?\s*j|o\s*\/?\s*n)\s*\/\s*(\d{2})\b/);
+  const slash = take(/\b(\d{4})\s*\/\s*(\d{2})\s*\/\s*(f\s*\/?\s*m|m\s*\/?\s*j|o\s*\/?\s*n)\s*\/\s*(\d{2})\b/);
   if (slash) {
-    ref.component = slash[1];
-    ref.session = ({ f: "feb-march", m: "may-june", o: "oct-nov" } as const)[slash[2][0] as "f" | "m" | "o"];
-    ref.year = 2000 + Number(slash[3]);
+    ref.syllabus = slash[1];
+    ref.component = slash[2];
+    ref.session = ({ f: "feb-march", m: "may-june", o: "oct-nov" } as const)[slash[3][0] as "f" | "m" | "o"];
+    ref.year = 2000 + Number(slash[4]);
   }
-  const file = take(/\b\d{4}_([msw])(\d{2})_(?:qp|ms)_(\d{2})\b/);
+  const file = take(/\b(\d{4})_([msw])(\d{2})_(?:qp|ms)_(\d{2})\b/);
   if (file) {
-    ref.session = SESSION_LETTER[file[1]];
-    ref.year = 2000 + Number(file[2]);
-    ref.component = file[3];
+    ref.syllabus = file[1];
+    ref.session = SESSION_LETTER[file[2]];
+    ref.year = 2000 + Number(file[3]);
+    ref.component = file[4];
+  }
+
+  if (!ref.syllabus) {
+    const code = take(/\b([09]\d{3})\b/);
+    if (code) ref.syllabus = code[1];
   }
 
   const question = take(/\b(?:question|ques|qn|qu|q)\s*(?:no\.?|number|#)?\s*\.?\s*(\d{1,2})(?:\s*\(?[a-h]\)?)?\b/);
