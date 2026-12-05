@@ -23,6 +23,11 @@ import { bankLastUpdated, lastUpdated } from "@/lib/updates";
 import { paperFacts, topicFacts } from "@/lib/quick-facts";
 import { hasPublishedExplanations } from "@/lib/explanations";
 import { QuickFacts } from "@/components/QuickFacts";
+import { bandWords, paperHeading, type FrequencyBand, type PaperBand } from "@/lib/topic-frequency";
+
+export type TopicPageFrequency = { rows: PaperBand[]; window: string; fact: string | null };
+const BAND_CELL: Record<FrequencyBand, string> = { every: "Every paper", almost: "Almost every", most: "Most", some: "Some", rarely: "Rarely" };
+export type SyllabusFrequency = { papers: Pick<PaperBand, "paper" | "route">[]; rows: { topic: string; bands: (FrequencyBand | null)[] }[]; window: string };
 import { subjectSearchName } from "@/lib/past-paper-seo";
 import { syllabusSubjectJsonLd } from "@/lib/seo";
 import {
@@ -143,7 +148,7 @@ function ArchiveStats({ bank, manifest }: { bank: CatalogBank; manifest: Landing
   </aside>;
 }
 
-export function SyllabusLanding({ bank, manifest, fullPapersHref, aaNotes = [] }: { bank: CatalogBank; manifest: LandingManifest; fullPapersHref?: string; aaNotes?: { name: string; topic: string; href: string; label: string }[] }) {
+export function SyllabusLanding({ bank, manifest, fullPapersHref, aaNotes = [], frequency }: { bank: CatalogBank; manifest: LandingManifest; fullPapersHref?: string; aaNotes?: { name: string; topic: string; href: string; label: string }[]; frequency?: SyllabusFrequency | null }) {
   const notesSubject = notesSubjectForBank(bank.slug);
   const subjectSlug = subjectSlugForBank(bank.slug);
   const canonicalPath = `/syllabus/${bank.slug}`;
@@ -203,7 +208,17 @@ export function SyllabusLanding({ bank, manifest, fullPapersHref, aaNotes = [] }
           {guide.caveat && <p className="landing-caveat">{guide.caveat}</p>}
         </section>
 
-        <section className="topic-visual" aria-labelledby="topic-map-heading">
+        {frequency ? <section className="topic-visual" aria-labelledby="topic-map-heading">
+          <header><div><p className="eyebrow">Topic frequency</p><h2 id="topic-map-heading">How often each topic comes up</h2></div><p>{frequency.window} Past patterns, not a prediction.</p></header>
+          <div className="topic-often-table"><table>
+            <thead><tr><th scope="col">Topic</th>{frequency.papers.map((paper) => <th key={paper.paper} scope="col">{paperHeading(paper)}</th>)}</tr></thead>
+            <tbody>{frequency.rows.map((row) => {
+              const topic = manifest.syllabusTopics.find((item) => item.label === row.topic);
+              const href = topic && landingSlugs.has(topic.slug) ? topicPath(bank.slug, topic) : topicFilterHref(bank.slug, row.topic);
+              return <tr key={row.topic}><th scope="row"><Link transitionTypes={PAGE_NAVIGATION} href={href}>{row.topic}</Link></th>{row.bands.map((band, index) => <td key={frequency.papers[index].paper} data-band={band ?? undefined}>{band ? BAND_CELL[band] : "–"}</td>)}</tr>;
+            })}</tbody>
+          </table></div>
+        </section> : <section className="topic-visual" aria-labelledby="topic-map-heading">
           <header><div><p className="eyebrow">Historical topic frequency</p><h2 id="topic-map-heading">How often topics appear in the archive</h2></div><p>Bar length compares topic-tag counts across the covered years. The longest bar is the most frequently tagged topic in this archive.</p></header>
           <div className="topic-bars">
             {manifest.syllabusTopics.map((topic) => <Link transitionTypes={PAGE_NAVIGATION} key={topic.slug} href={landingSlugs.has(topic.slug) ? topicPath(bank.slug, topic) : topicFilterHref(bank.slug, topic.label)} className="topic-bar-row">
@@ -213,7 +228,7 @@ export function SyllabusLanding({ bank, manifest, fullPapersHref, aaNotes = [] }
             </Link>)}
           </div>
           <p className="landing-caveat">This is observed historical frequency: the strongest archive-backed estimate of relative topic prevalence, not an official syllabus weighting or a guarantee of what appears next. A question can carry more than one topic label, so counts can overlap.</p>
-        </section>
+        </section>}
 
         {manifest.papers.length > 0 && <section className="paper-practice" aria-labelledby="paper-practice-heading">
           <header><div><p className="eyebrow">Paper practice</p><h2 id="paper-practice-heading">Move from a topic to exam conditions</h2></div><p>Each page explains the archive slice, then opens the same bank explorer with the exact paper filter applied.</p></header>
@@ -243,7 +258,7 @@ export function SyllabusLanding({ bank, manifest, fullPapersHref, aaNotes = [] }
   );
 }
 
-export function SearchDetail({ bank, eyebrow, title, kind, label, canonicalPath, stats, related, children }: { bank: CatalogBank; eyebrow: string; title: string; kind: "topic" | "paper"; label: string; canonicalPath: string; stats: DetailStats; related: Array<{ label: string; href: string; count: number }>; children: ReactNode }) {
+export function SearchDetail({ bank, eyebrow, title, kind, label, canonicalPath, stats, related, frequency, children }: { bank: CatalogBank; eyebrow: string; title: string; kind: "topic" | "paper"; label: string; canonicalPath: string; stats: DetailStats; related: Array<{ label: string; href: string; count: number }>; frequency?: TopicPageFrequency | null; children: ReactNode }) {
   const notes = kind === "topic" ? notesSubjectForBank(bank.slug) : undefined;
   const noteHref = notes && getNoteTopic(notes.subjectSlug, slugifyLabel(label)) ? `/revision-notes/${notes.subjectSlug}/${slugifyLabel(label)}` : undefined;
   const tone = courseToneForBank(bank);
@@ -251,7 +266,7 @@ export function SearchDetail({ bank, eyebrow, title, kind, label, canonicalPath,
   const bankName = subjectSearchName(bank);
   const explanations = hasPublishedExplanations(bank.slug);
   const facts = kind === "topic"
-    ? topicFacts({ bankName, topic: label, total: stats.total, free: stats.free, bankTotal: bank.questionCount, years: bank.years, papers: stats.breakdown, explanations })
+    ? topicFacts({ bankName, topic: label, total: stats.total, free: stats.free, bankTotal: bank.questionCount, years: bank.years, papers: stats.breakdown, explanations, recent: frequency?.fact })
     : paperFacts({ bankName, paper: label, total: stats.total, free: stats.free, years: bank.years, topics: stats.breakdown, explanations });
   const topicQuote = topicTestimonial(bank.slug);
   return (
@@ -264,6 +279,11 @@ export function SearchDetail({ bank, eyebrow, title, kind, label, canonicalPath,
       </header>
       {stats.breakdown.length ? <p className="detail-breakdown"><strong>{kind === "topic" ? "Appears in" : "Most-tested topics"}</strong>{stats.breakdown.map((item) => <span key={item.label}>{item.label} <small>{item.count.toLocaleString()}</small></span>)}</p> : null}
       {children}
+      {frequency ? <section className="topic-often" aria-labelledby="topic-often-heading">
+        <h2 id="topic-often-heading">How often {label} comes up</h2>
+        <ul>{frequency.rows.map((row) => <li key={row.paper}><strong>{paperHeading(row)}</strong>: {bandWords(row.band)}{row.band !== "rarely" && row.marks ? `, usually about ${row.marks} ${row.marks === 1 ? "mark" : "marks"}` : ""}</li>)}</ul>
+        <p>{frequency.window}</p>
+      </section> : null}
       <QuickFacts id="detail-facts-heading" title={`${label}: quick facts`} facts={facts} />
       {kind === "topic" ? <BankWorkedExample bankSlug={bank.slug} topic={label} /> : null}
       {noteHref ? <p className="access-footnote">Revise first: <Link transitionTypes={PAGE_NAVIGATION} href={noteHref}>{label} revision notes</Link>.</p> : null}

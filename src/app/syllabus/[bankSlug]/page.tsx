@@ -13,6 +13,7 @@ import { fitTitle, subjectSearchName } from "@/lib/past-paper-seo";
 import { assessmentGuideFor } from "@/lib/assessment-guides";
 import { syllabusNotesForBank } from "@/lib/course-notes/group-lessons";
 import { socialPreview } from "@/lib/seo";
+import { syllabusFrequency } from "@/lib/topic-frequency-data";
 export const dynamicParams = false;
 export async function generateStaticParams() {
   return getCatalogBanksForDisplay().map((bank) => ({ bankSlug: bank.slug }));
@@ -61,7 +62,9 @@ export default async function SyllabusPage({
     notFound();
   const subject = subjectSlugForBank(slug);
   const fullPapersHref = (await resolveSubject(subject)) ? `/past-papers/${subject}` : undefined;
+  const manifest = await getLandingManifest(slug);
+  const frequency = await syllabusFrequency(slug, manifest.syllabusTopics.map((topic) => topic.label));
   return (
-    <SyllabusLanding bank={bank} manifest={await getLandingManifest(slug)} fullPapersHref={fullPapersHref} aaNotes={syllabusNotesForBank(slug)} />
+    <SyllabusLanding bank={bank} manifest={manifest} fullPapersHref={fullPapersHref} aaNotes={syllabusNotesForBank(slug)} frequency={frequency} />
   );
 }

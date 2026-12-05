@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { BookOpenText, X } from "@phosphor-icons/react";
 import { IntentPrefetchLink } from "@/components/IntentPrefetchLink";
 import type { CourseTone } from "@/components/CourseIcon";
@@ -23,6 +23,11 @@ const readHidden = (bank: string) => {
     return false;
   }
 };
+
+/** Whether the student closed the "Revise this topic" card for this bank this session. */
+export function useNotesCardHidden(bank: string): boolean {
+  return useSyncExternalStore(subscribe, () => readHidden(bank), () => false);
+}
 
 /**
  * Ref callback that runs `onSeen` once half the element is on screen, and only once per `key` in `sent` (the page's
@@ -53,9 +58,12 @@ function useSeenOnce(sent: Set<string> | undefined, key: string, onSeen: () => v
   }, [sent, key]);
 }
 
-/** "Revise this topic": the lessons for the picked subtopic or topic, above the bank's questions. Hidden for the session once closed. */
-export function NotesTopicCard({ bank, tone, view, courseHref, sentViews, onClosed }: { bank: string; tone?: CourseTone; view: NotesCardView; courseHref: string; sentViews?: Set<string>; onClosed?: () => void }) {
-  const hidden = useSyncExternalStore(subscribe, () => readHidden(bank), () => false);
+/**
+ * "Revise this topic": the lessons for the picked subtopic or topic, above the bank's questions, after `frequency` (how
+ * often the topic comes up) when there is one. Hidden for the session once closed.
+ */
+export function NotesTopicCard({ bank, tone, view, courseHref, sentViews, onClosed, frequency }: { bank: string; tone?: CourseTone; view: NotesCardView; courseHref: string; sentViews?: Set<string>; onClosed?: () => void; frequency?: ReactNode }) {
+  const hidden = useNotesCardHidden(bank);
   const viewRef = useSeenOnce(sentViews, `notes_card:${view.key}`, () => trackProductEvent("notes_card_view", { bank, kind: view.kind, lessons: view.lessons.length }));
   if (hidden) return null;
   const close = () => {
@@ -72,6 +80,7 @@ export function NotesTopicCard({ bank, tone, view, courseHref, sentViews, onClos
       <span className="notes-topic-card-icon" aria-hidden="true"><BookOpenText weight="bold" /></span>
       <div>
         <p className="notes-topic-card-kicker">Revise this topic</p>
+        {frequency}
         <div className="notes-topic-card-rows">
           {view.lessons.map((lesson) => <LessonRow key={lesson.href} lesson={lesson} onClick={() => trackProductEvent("notes_card_click", { bank, kind: view.kind, lesson: lesson.item })} />)}
           {view.more && <IntentPrefetchLink className="notes-topic-card-more" href={view.moreHref ?? courseHref} onClick={() => trackProductEvent("notes_card_click", { bank, kind: view.kind, lesson: "all" })}>{view.moreHref ? "All topic notes" : "All notes"} →</IntentPrefetchLink>}
