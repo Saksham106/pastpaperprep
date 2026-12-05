@@ -692,6 +692,12 @@ main { min-height: 72vh; }
 .filter-group input[type="checkbox"]:checked::before, .pdf-select input[type="checkbox"]:checked::before { transform: scale(1); }
 .filter-group input[type="checkbox"]:focus-visible, .pdf-select input[type="checkbox"]:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
 .filter-group label:has(input:checked) { color: var(--ink); }
+.filter-group label.is-empty { opacity: .5; cursor: not-allowed; }
+.filter-group label.is-empty:has(input:checked) { opacity: .8; }
+.filter-group input[type="checkbox"]:disabled { cursor: not-allowed; }
+.filter-group input[type="checkbox"]:disabled:hover { border-color: var(--line-strong, var(--line)); }
+.filter-caption { font-weight: 650; letter-spacing: 0; text-transform: none; }
+.filter-note { margin: 6px 0 0; color: var(--muted); font-size: .75rem; line-height: 1.35; }
 .subtopic-more { margin-top: 7px; text-align: left; font-size: .77rem; }
 .more-filters-button { width: 100%; min-height: 42px; margin-top: 18px; display: flex; align-items: center; justify-content: center; gap: 7px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 9px; font-weight: 800; }
 .secondary-filters { display: grid; grid-template-rows: 0fr; opacity: 0; transform: translateY(-4px); visibility: hidden; transition: grid-template-rows 220ms cubic-bezier(.2,.8,.2,1), opacity 160ms ease, transform 220ms cubic-bezier(.2,.8,.2,1), visibility 0s linear 220ms; }
