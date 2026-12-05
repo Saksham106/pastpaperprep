@@ -130,6 +130,33 @@ describe("POST /api/billing/pass/checkout", () => {
     expect(m.create).not.toHaveBeenCalled();
   });
 
+  it("never opens a second checkout when an open one is paid while the route is looking", async () => {
+    // The open session is paid right after the open-session read: only the completed read that follows can see it.
+    const paid = { id: "cs_paid", mode: "payment", metadata: { purchase_type: "exam_pass", pass_session: "may-jun-2027" }, payment_intent: { status: "succeeded", latest_charge: { refunded: false } } };
+    let openRead = false;
+    m.sessionsList.mockImplementation(async ({ status }: { status: string }) => {
+      if (status === "open") { openRead = true; return { data: [], has_more: false }; }
+      return { data: openRead ? [paid] : [], has_more: false };
+    });
+    expect(await (await call({ tier: "all", session: "may-jun-2027" })).json()).toMatchObject({ code: "ONE_TIME_PAYMENT_PENDING" });
+    expect(m.create).not.toHaveBeenCalled();
+  });
+
+  it("stops when another open checkout completes before it can be expired", async () => {
+    const other = { id: "cs_other", mode: "payment", customer: "cus_1", metadata: { purchase_type: "exam_pass", product_id: "exam_pass_banks" }, url: "https://checkout.test/other", expires_at: Math.floor(Date.now() / 1000) + 3600 };
+    m.sessionsList.mockImplementation(async ({ status }: { status: string }) => ({ data: status === "open" ? [other] : [], has_more: false }));
+    m.expire.mockResolvedValue({ status: "complete" });
+    expect((await call({ tier: "all", session: "may-jun-2027" })).status).toBe(503);
+    expect(m.create).not.toHaveBeenCalled();
+  });
+
+  it("sends a buyer whose earlier pass payment was disputed to support", async () => {
+    const disputed = { id: "cs_old", mode: "payment", metadata: { purchase_type: "exam_pass", pass_session: "may-jun-2027" }, payment_intent: { status: "succeeded", latest_charge: { refunded: false, disputed: true } } };
+    m.sessionsList.mockImplementation(async ({ status }: { status: string }) => ({ data: status === "complete" ? [disputed] : [], has_more: false }));
+    expect(await (await call({ tier: "all", session: "may-jun-2027" })).json()).toMatchObject({ code: "BILLING_SUPPORT" });
+    expect(m.create).not.toHaveBeenCalled();
+  });
+
   it("keeps the reservation when Stripe's create result is uncertain", async () => {
     m.create.mockRejectedValue(new Error("timeout"));
     expect((await call({ tier: "all", session: "may-jun-2027" })).status).toBe(503);

@@ -13,7 +13,7 @@ import { LAPSED_SUBSCRIPTION_STATUSES, type CheckoutErrorCode } from "@/lib/chec
 import { getBillingPlan, getStripeConfig, isStripeBillingEnabled } from "@/lib/stripe-config";
 import { readEditableCurrentPlan } from "@/lib/account-plan-target";
 import { createStripeClient } from "@/lib/stripe";
-import { expireOpenCheckoutSession, hasUnsettledOneTimeAccessPayment } from "@/lib/lifetime-payment-fence";
+import { expireOpenCheckoutSession, oneTimeAccessPaymentBlock } from "@/lib/lifetime-payment-fence";
 import { hasCurrentExamPass } from "@/lib/exam-pass-checkout";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -249,7 +249,11 @@ async function handlePOST(request: Request) {
             ? "An existing Stripe subscription is connected to this account. Manage it at /account/subscription instead of starting a separate bill."
             : "Existing Stripe billing state conflicts with this bank purchase");
         }
-        if (await hasUnsettledOneTimeAccessPayment(stripe, input.customerId)) {
+        const oneTimeBlock = await oneTimeAccessPaymentBlock(stripe, input.customerId);
+        if (oneTimeBlock === "disputed") {
+          throw new BillingStateConflictError("A one-time payment on this account was disputed. Contact support before buying again.", "BILLING_SUPPORT");
+        }
+        if (oneTimeBlock) {
           throw new BillingStateConflictError("A one-time payment on this account is still being confirmed. Refresh your account in a minute.", "ONE_TIME_PAYMENT_PENDING");
         }
         const minimumUsableExpiry = Math.floor(Date.now() / 1000) + 60;

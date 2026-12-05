@@ -96,7 +96,7 @@ export function CheckoutReturnStatus({ pending, settled, fromCheckout, elapsedMs
   return (
     <div className="account-checkout-status" role="status">
       <strong>{lifetime ? "Finishing your Lifetime setup." : pass ? "Finishing your exam pass." : "Finishing your plan setup."}</strong>
-      <span>{pass ? "Card payments show up in a few seconds. UPI and bank payments can take a few minutes." : "If you just paid, your access will appear here in a few seconds."}</span>
+      <span>{pass ? "Card payments show up in a few seconds. Some other payment methods can take a few minutes." : "If you just paid, your access will appear here in a few seconds."}</span>
     </div>
   );
 }

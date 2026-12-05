@@ -8,7 +8,7 @@ import { ExamPassInputError, resolveExamPass } from "@/lib/exam-pass";
 import {
   buildExamPassSessionParams, examPassCheckoutCancelUrl, examPassCheckoutSuccessUrl, hasCurrentExamPass, openSessionMatchesPass,
 } from "@/lib/exam-pass-checkout";
-import { expireOpenCheckoutSession, hasUnsettledOneTimeAccessPayment } from "@/lib/lifetime-payment-fence";
+import { expireOpenCheckoutSession, oneTimeAccessPaymentBlock } from "@/lib/lifetime-payment-fence";
 import { withFailureReporting } from "@/lib/route-failure-reporting";
 import { createStripeClient } from "@/lib/stripe";
 import { getStripeConfig, isStripeBillingEnabled } from "@/lib/stripe-config";
@@ -80,23 +80,9 @@ async function handlePOST(request: Request) {
       if (error || claimed !== customerId) throw error ?? new Error("Could not claim Stripe customer");
     }
 
-    // A subscription that Stripe still bills (or could bill again) means a plan is in place; a pass waits for it to end.
-    let after: string | undefined;
-    do {
-      const page = await stripe.subscriptions.list({ customer: customerId, status: "all", limit: 100, ...(after ? { starting_after: after } : {}) });
-      if (page.data.some((sub) => LAPSED_SUBSCRIPTION_STATUSES.has(sub.status))) {
-        return json({ error: "A subscription on this account has an unpaid invoice", code: "PAYMENT_ISSUE" }, 409);
-      }
-      if (page.data.some((sub) => sub.status !== "canceled" && sub.status !== "incomplete_expired")) {
-        return json({ error: "A plan is still active on this account", code: "EXAM_PASS_HAS_PLAN" }, 409);
-      }
-      after = page.has_more ? page.data.at(-1)?.id : undefined;
-      if (page.has_more && !after) throw new Error("Subscription pagination did not advance");
-    } while (after);
-    if (await hasUnsettledOneTimeAccessPayment(stripe, customerId)) {
-      return json({ error: "A one-time payment on this account is still being confirmed", code: "ONE_TIME_PAYMENT_PENDING" }, 409);
-    }
-
+    // Settle open Checkouts FIRST: one that is paid while we look would otherwise be missed by both the open and the
+    // completed reads. Each open session is either resumed (the identical pass) or expired, and an expire that finds it
+    // already completed throws, so no second payable checkout is created beside it.
     const cancelUrl = examPassCheckoutCancelUrl(config.siteUrl);
     const openSessions = [];
     let openAfter: string | undefined;
@@ -116,6 +102,29 @@ async function handlePOST(request: Request) {
       // Any other open Checkout for this customer (another pass, a subscription) must not stay payable beside it.
       await expireOpenCheckoutSession(stripe, openSession.id);
     }
+
+    // Then what any of them (or anything else) already bought: a subscription that Stripe still bills (or could bill
+    // again) means a plan is in place, and an earlier one-time payment must settle or be sorted out first.
+    let after: string | undefined;
+    do {
+      const page = await stripe.subscriptions.list({ customer: customerId, status: "all", limit: 100, ...(after ? { starting_after: after } : {}) });
+      if (page.data.some((sub) => LAPSED_SUBSCRIPTION_STATUSES.has(sub.status))) {
+        return json({ error: "A subscription on this account has an unpaid invoice", code: "PAYMENT_ISSUE" }, 409);
+      }
+      if (page.data.some((sub) => sub.status !== "canceled" && sub.status !== "incomplete_expired")) {
+        return json({ error: "A plan is still active on this account", code: "EXAM_PASS_HAS_PLAN" }, 409);
+      }
+      after = page.has_more ? page.data.at(-1)?.id : undefined;
+      if (page.has_more && !after) throw new Error("Subscription pagination did not advance");
+    } while (after);
+    const oneTimeBlock = await oneTimeAccessPaymentBlock(stripe, customerId);
+    if (oneTimeBlock === "disputed") {
+      return json({ error: "A one-time payment on this account was disputed", code: "BILLING_SUPPORT" }, 409);
+    }
+    if (oneTimeBlock) {
+      return json({ error: "A one-time payment on this account is still being confirmed", code: "ONE_TIME_PAYMENT_PENDING" }, 409);
+    }
+
     if (resumableUrl) return json({ url: resumableUrl });
 
     sessionAttempted = true;

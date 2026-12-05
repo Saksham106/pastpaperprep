@@ -177,7 +177,7 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
           <div className="plan-title-block"><span className="plan-icon" aria-hidden="true"><SlidersHorizontal weight="duotone" /></span><div><p className="plan-label">2 to {MAX_CUSTOM_BANKS} banks</p><h2>Build your pass</h2></div></div>
           <span className="pricing-badge">Most popular</span>
         </div>
-        <div className="plan-price"><strong aria-live="polite">{formatPrice(examPassMonthlyCents(builderPricedCount))}</strong><span>/ month</span></div>
+        <div className="plan-price">{builderCount < 2 ? <span>From</span> : null}<strong aria-live="polite">{formatPrice(examPassMonthlyCents(builderPricedCount))}</strong><span>/ month</span></div>
         <p className="plan-billing-note">{builderAll ? "Six or more banks is All Access. " : ""}{passBillingNote(builderPricedCount, months)}</p>
         <div className="plan-checkout custom-bundle-checkout">
           <BankPicker banks={banks} mode="builder" selected={builderBanks} onPick={(slug) => toggleBuilder(slug as BankSlug)} title="Choose your banks"
@@ -197,7 +197,7 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
         </div>
       </article>
     </div>
-    <p className="pricing-assurance">Prices in US dollars · Card, UPI and more · Secure checkout</p>
+    <p className="pricing-assurance">Prices in US dollars · Secure checkout</p>
     <p className="exam-pass-after"><strong>What happens after {until}?</strong> Access stops. Nothing renews and you&apos;re never charged again.</p>
   </section>;
 }

@@ -213,6 +213,14 @@ describe("POST /api/billing/checkout error codes", () => {
     expect((await checkout({ interval: "monthly", productId: "bank_ib_sl" })).status).not.toBe(409);
   });
 
+  it("sends a buyer whose pass payment was disputed to support, not to wait for a pending payment", async () => {
+    const disputed = { id: "cs_pass", mode: "payment", metadata: { purchase_type: "exam_pass", pass_session: "may-jun-2027" }, payment_intent: { status: "succeeded", latest_charge: { refunded: false, disputed: true } } };
+    sessionsList.mockImplementation(async ({ status }: { status: string }) => ({ data: status === "complete" ? [disputed] : [], has_more: false }));
+    const response = await checkout({ interval: "monthly", productId: "bank_ib_sl" });
+    expect(response.status).toBe(409);
+    expect(await response.json()).toMatchObject({ code: "BILLING_SUPPORT" });
+  });
+
   it("sends Stripe a cancel link that keeps the interval, product and banks", async () => {
     const response = await checkout({ interval: "annual", productId: "bundle_custom", selectedBankIds: ["igcse", "ib-sl"] });
 

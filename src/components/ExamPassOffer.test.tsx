@@ -36,6 +36,8 @@ describe("ExamPassOffer", () => {
     expect(within(card("One Bank")).getByText("$4")).toBeInTheDocument();
     expect(within(card("One Bank")).getByText("Billed $28 once for 7 months. Save 33%")).toBeInTheDocument();
     expect(within(card("Build your pass")).getByText("$7")).toBeInTheDocument();
+    expect(within(card("Build your pass")).getByText("From")).toBeInTheDocument();
+    expect(screen.queryByText(/UPI/)).not.toBeInTheDocument();
     expect(within(card("Build your pass")).getByText("Billed $49 once for 7 months. Save 30%")).toBeInTheDocument();
     expect(within(card("All Access")).getByText("$18")).toBeInTheDocument();
     expect(within(card("All Access")).getByText("Billed $126 once for 7 months. Save 28%")).toBeInTheDocument();
@@ -54,6 +56,7 @@ describe("ExamPassOffer", () => {
     const picked = banks.slice(0, 6).map((bank) => bank.slug);
     render(<ExamPassOffer authenticated availableBanks={banks} now={DEC} initialBankIds={picked.slice(0, 3)} />);
     expect(within(card("Build your pass")).getByText("$10")).toBeInTheDocument();
+    expect(within(card("Build your pass")).queryByText("From")).not.toBeInTheDocument();
     expect(within(card("Build your pass")).getByText("Billed $70 once for 7 months. Save 29%")).toBeInTheDocument();
     expect(within(card("Build your pass")).getByRole("button", { name: "Get pass for 3 banks" })).toBeEnabled();
   });

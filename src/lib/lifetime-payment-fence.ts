@@ -7,7 +7,11 @@ type StripeClient = ReturnType<typeof createStripeClient>;
 // purchase. A completed one-time access Checkout (Lifetime or an exam pass) blocks new checkouts while its payment is
 // still in flight, or while it is paid and still covers the account: Lifetime for good, a pass until its session's
 // end date. Refunded or failed payments don't block. Unknown payment state fails closed.
-export async function hasUnsettledOneTimeAccessPayment(stripe: StripeClient, customerId: string, now = new Date()): Promise<boolean> {
+/**
+ * Why an earlier one-time access payment (Lifetime or an exam pass) blocks a new checkout: "pending" while it is still
+ * settling or its access is current, "disputed" when its charge was disputed (support sorts those out), else null.
+ */
+export async function oneTimeAccessPaymentBlock(stripe: StripeClient, customerId: string, now = new Date()): Promise<"pending" | "disputed" | null> {
   let startingAfter: string | undefined;
   do {
     const page = await stripe.checkout.sessions.list({
@@ -21,17 +25,18 @@ export async function hasUnsettledOneTimeAccessPayment(stripe: StripeClient, cus
       const type = session.metadata?.purchase_type;
       if (session.mode !== "payment" || (type !== "lifetime" && type !== "exam_pass")) continue;
       const intent = session.payment_intent;
-      if (!intent || typeof intent === "string") return true;
+      if (!intent || typeof intent === "string") return "pending";
       if (intent.status === "canceled" || intent.status === "requires_payment_method") continue;
       const charge = intent.latest_charge;
       if (intent.status === "succeeded" && charge && typeof charge !== "string" && charge.refunded) continue;
+      if (intent.status === "succeeded" && charge && typeof charge !== "string" && charge.disputed) return "disputed";
       if (type === "exam_pass" && intent.status === "succeeded") {
         const passSession = examPassSession(session.metadata?.pass_session);
         if (passSession && Date.parse(passSession.accessUntil) <= now.getTime()) continue;
       }
-      return true;
+      return "pending";
     }
-    if (!page.has_more) return false;
+    if (!page.has_more) return null;
     startingAfter = page.data.at(-1)?.id;
     if (!startingAfter) throw new Error("Stripe Checkout Session pagination did not advance");
   } while (true);
