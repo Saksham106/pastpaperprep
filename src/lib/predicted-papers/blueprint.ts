@@ -25,6 +25,8 @@ export type TopicMarks = { topic: string; mean: number; min: number; max: number
 export type PaperProfile = { paperIds: string[]; questionCounts: number[]; subtopics: SubtopicStat[]; topics: { topic: string; share: number }[]; topicMarks: TopicMarks[] };
 
 export const CORE_SHARE = 0.8;
+/** Topics set in at least this share of papers are spread across sets in proportion (see planSet). */
+export const SPREAD_SHARE = 0.5;
 /** Series order within a year: Cambridge March/June/November (9709 ids use m/s/w), IB May/November. */
 const MONTH: Record<string, number> = { march: 1, m: 1, june: 2, s: 2, may: 2, november: 3, w: 3 };
 
@@ -128,11 +130,17 @@ export function planSet(rows: BankRow[], profile: PaperProfile, set: PaperSet, p
     place(stat, position);
   }
   // Repair: a topic real papers almost always set (e.g. probability, spread over subtopics that are each rarer) replaces the
-  // weakest non-core slot of a topic the plan has more than once. Plans that already cover every such topic are unchanged.
-  for (const { topic } of profile.topics.filter(t => t.share >= CORE_SHARE)) {
+  // weakest non-core slot of a topic the plan has more than once. So does a topic set in half or more of real papers when
+  // too few earlier sets have it: across sets it should appear in about its share of them (60% → set A, then 2 of 3 sets).
+  // Plans that already cover every such topic are unchanged.
+  const setsWith = (topic: string) => priorSets.filter(slots => slots.some(s => s.topic === topic)).length;
+  const required = profile.topics.filter(t => t.share >= CORE_SHARE
+    || (t.share >= SPREAD_SHARE && setsWith(t.topic) < Math.round(t.share * (priorSets.length + 1)))).map(t => t.topic);
+  for (const topic of required) {
     if ([...assigned.values()].some(stat => stat.topic === topic)) continue;
     const topicCount = (t: string) => [...assigned.values()].filter(stat => stat.topic === t).length;
-    const swappable = [...assigned].filter(([, stat]) => stat.share < CORE_SHARE && topicCount(stat.topic) > 1).map(([position]) => position);
+    // A non-core slot, or a repeat of a core subtopic (9709 has one subtopic per topic, all core), whose topic keeps another slot.
+    const swappable = [...assigned].filter(([, stat]) => (stat.share < CORE_SHARE || uses.get(stat.subtopic)! > 1) && topicCount(stat.topic) > 1).map(([position]) => position);
     const pairs = profile.subtopics.filter(stat => stat.topic === topic).flatMap(stat => swappable.map(position => ({ stat, position })));
     const pick = best(pairs, ({ stat, position }) => score(stat, position) / score(assigned.get(position)!, position));
     if (pick) { const old = assigned.get(pick.position)!; uses.set(old.subtopic, uses.get(old.subtopic)! - 1); place(pick.stat, pick.position); }
@@ -152,7 +160,8 @@ export function planSet(rows: BankRow[], profile: PaperProfile, set: PaperSet, p
     }
     return { outside, fromMean };
   };
-  const coreTopics = new Set(profile.topics.filter(t => t.share >= CORE_SHARE).map(t => t.topic));
+  // Core and spread-required topics keep their last slot.
+  const coreTopics = new Set(required);
   for (let round = 0; round < template.length; round += 1) {
     const now = deviation(assigned);
     let pick: { position: number; stat: SubtopicStat; outside: number; fromMean: number; score: number } | undefined;

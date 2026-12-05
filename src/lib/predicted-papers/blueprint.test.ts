@@ -86,6 +86,40 @@ describe('topic coverage rule', () => {
   });
 });
 
+describe('cross-set spread rule', () => {
+  const row = (paper: number, number: number, subtopic: string, marks: number): BankRow => ({
+    id: `0580-2025-june-4${paper}-q${number}`, paperId: `0580-2025-june-4${paper}`, paper: 4, component: `4${paper}`, year: 2025, number, marks,
+    topic: subtopic.startsWith('T') ? 'Trigonometry' : 'Algebra', subtopic, text: '', questionImages: [], markschemeImages: [],
+  });
+  // Trigonometry is in 3 of 5 papers (60%), below the 80% core share; the template paper (…-41) has none.
+  const layout = [['A3', 'A4'], ['A3', 'T1'], ['A4', 'T1'], ['A3', 'T2'], ['A4', 'A5']];
+  const rows = layout.flatMap(([c, d], i) => [row(i + 1, 1, 'A1', 4), row(i + 1, 2, 'A2', 2), row(i + 1, 3, c, 2), row(i + 1, 4, d, 2)]);
+  const profile = profilePapers(rows, 4, 2025, 10);
+  const slot = (topic: string) => ({ topic }) as Slot;
+
+  test('a topic set in half or more of real papers appears in about that share of the sets', () => {
+    expect(profile.topics.find(t => t.topic === 'Trigonometry')!.share).toBe(0.6);
+    // round(0.6 × 1) = 1: set A needs it.
+    expect(planSet(rows, profile, 'A', []).map(s => s.topic)).toContain('Trigonometry');
+    // round(0.6 × 3) = 2: set C needs it when only one earlier set has it.
+    const c = planSet(rows, profile, 'C', [[slot('Trigonometry')], [slot('Algebra')]]);
+    expect(c.map(s => s.topic)).toContain('Trigonometry');
+    expect(c.reduce((s, x) => s + x.marks, 0)).toBe(10);
+  });
+
+  test('works when every other subtopic is core (9709: one subtopic per topic): a repeated topic gives up a slot', () => {
+    // Every paper sets A1 twice and A2 twice, which fills the template's four slots; papers 2–4 add a fifth question on T.
+    const coreRows = [1, 2, 3, 4, 5].flatMap(i => [2, 3, 4].includes(i)
+      ? [row(i, 1, 'A1', 2), row(i, 2, 'A2', 2), row(i, 3, 'A1', 2), row(i, 4, 'A2', 2), row(i, 5, 'T1', 2)]
+      : [row(i, 1, 'A1', 4), row(i, 2, 'A2', 2), row(i, 3, 'A1', 2), row(i, 4, 'A2', 2)]);
+    const coreProfile = profilePapers(coreRows, 4, 2025, 10);
+    const a = planSet(coreRows, coreProfile, 'A', []);
+    expect(a.map(s => s.topic)).toContain('Trigonometry');
+    expect(a.filter(s => s.subtopic === 'A1').length).toBeGreaterThan(0);
+    expect(a.filter(s => s.subtopic === 'A2').length).toBeGreaterThan(0);
+  });
+});
+
 describe('topic balance rule', () => {
   // Every real paper: X1, X2, one of X4/X5, and two of eight rarer Y subtopics → X 6 marks, Y 4 marks, always.
   // Filling by subtopic frequency alone picks X4 and X5 (each in half the papers) over any Y (each in a quarter): X 8, Y 2.
