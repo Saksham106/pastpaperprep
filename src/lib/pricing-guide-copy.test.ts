@@ -1,29 +1,31 @@
 import { describe, expect, it } from "vitest";
 import { getArticle } from "@/lib/articles";
-import { examPassPriceCents } from "@/lib/exam-pass";
+import { examPassMonthlyCents, examPassMonths, examPassSession } from "@/lib/exam-pass";
 import { formatPrice, priceForBankCount } from "@/lib/pricing-model";
 
 describe("pricing guide exam pass comparison", () => {
   const article = getArticle("pastpaperprep-pricing-which-plan")!;
   const text = [article.answer, ...article.sections.flatMap(({ paragraphs }) => paragraphs), ...article.faqs.map(({ answer }) => answer)].join(" ");
   const counts = [1, 2, 3, 4, 5, 6] as const;
-  const pass = (banks: number) => examPassPriceCents(banks >= 6 ? "all" : banks);
+  const may2027 = examPassSession("may-jun-2027")!;
 
-  it("quotes every pass price from the price model", () => {
-    for (const banks of counts) expect(text).toContain(formatPrice(pass(banks)));
+  it("quotes every monthly pass rate from the price model", () => {
+    for (const banks of counts) expect(text).toContain(formatPrice(examPassMonthlyCents(banks)));
+    expect(text).toContain(`${formatPrice(examPassMonthlyCents(2) - examPassMonthlyCents(1))} a month per extra bank`);
   });
 
   it("only claims what the arithmetic supports", () => {
-    // "Costs less than a year of annual billing at every bank count."
-    for (const banks of counts) expect(pass(banks)).toBeLessThan(priceForBankCount("annual", banks));
-    // "Cheaper than monthly billing once you would pay for about five months."
+    // "The annual plan's monthly rate", always below paying monthly.
     for (const banks of counts) {
-      const monthly = priceForBankCount("monthly", banks);
-      expect(4 * monthly).toBeLessThan(pass(banks));
-      expect(6 * monthly).toBeGreaterThan(pass(banks));
+      expect(examPassMonthlyCents(banks) * 12).toBe(priceForBankCount("annual", banks));
+      expect(examPassMonthlyCents(banks)).toBeLessThan(priceForBankCount("monthly", banks));
     }
-    // The December example: seven months of one bank monthly, a year of one bank annual.
-    expect(text).toContain(`${formatPrice(7 * priceForBankCount("monthly", 1))} monthly or ${formatPrice(priceForBankCount("annual", 1))} for a year`);
-    expect(text).not.toContain("$299");
+    // The December example: seven months of one bank, against monthly for seven months and a year of annual.
+    const december = examPassMonths(may2027, new Date("2026-12-04T12:00:00Z"));
+    expect(december).toBe(7);
+    expect(text).toContain(`${formatPrice(december * examPassMonthlyCents(1))} for the pass, against ${formatPrice(december * priceForBankCount("monthly", 1))} paying monthly or ${formatPrice(priceForBankCount("annual", 1))} for a year`);
+    const february = examPassMonths(may2027, new Date("2027-02-04T12:00:00Z"));
+    expect(text).toContain(`it is ${["", "one", "two", "three", "four", "five", "six"][february]} months, so ${formatPrice(february * examPassMonthlyCents(1))}`);
+    expect(text).not.toMatch(/\$29\b|\$129|\$299/);
   });
 });

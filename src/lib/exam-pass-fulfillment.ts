@@ -22,7 +22,7 @@ const retry = (error: string): WebhookResult => ({ status: 500, body: { error } 
 
 function sameMetadata(actual: Record<string, string> | null | undefined, expected: Record<string, string>): boolean {
   if (!actual) return false;
-  const keys = ["purchase_type", "product_id", "pass_session", "selected_bank_ids"];
+  const keys = ["purchase_type", "product_id", "pass_session", "pass_months", "selected_bank_ids"];
   return keys.every((key) => actual[key] === expected[key]);
 }
 
@@ -30,7 +30,9 @@ export async function fulfillExamPass(stripe: StripeReads, admin: Admin, session
   const metadata = session.metadata ?? {};
   const userId = session.client_reference_id ?? "";
   // Sale windows are ignored here: a buyer who opened Checkout on the last sale day still gets what they paid for.
-  const pass = UUID.test(userId) ? examPassFromMetadata(metadata, userId) : null;
+  // The months charged must match the months left when Stripe created the session.
+  const pricedAt = new Date((session.created || eventCreated) * 1000);
+  const pass = UUID.test(userId) ? examPassFromMetadata(metadata, userId, pricedAt) : null;
   if (session.mode !== "payment" || !pass || typeof metadata.billing_intent_id !== "string" || !metadata.billing_intent_id) {
     return invalid("Invalid exam pass checkout");
   }
@@ -72,10 +74,10 @@ export async function fulfillExamPass(stripe: StripeReads, admin: Admin, session
   const mapped = await admin.rpc("get_stripe_customer_id", { p_user_id: userId });
   if (mapped.error || mapped.data !== customerId) return retry("Exam pass customer ownership could not be verified");
 
-  const purchasedAt = new Date((session.created || eventCreated) * 1000).toISOString();
+  const purchasedAt = pricedAt.toISOString();
   const granted = await admin.rpc("fulfill_exam_pass", {
     p_user_id: userId, p_session_id: session.id, p_payment_intent_id: paymentIntentId, p_product_id: pass.productId,
-    p_selected_bank_ids: pass.tier === "banks" ? pass.bankIds : null, p_pass_session: pass.session.id,
+    p_selected_bank_ids: pass.tier === "banks" ? pass.bankIds : null, p_pass_session: pass.session.id, p_months: pass.months,
     p_amount_cents: pass.amountCents, p_currency: EXAM_PASS_CURRENCY, p_access_until: pass.session.accessUntil, p_purchased_at: purchasedAt,
   });
   if (granted.error || !["applied", "duplicate", "revoked"].includes(granted.data as string)) return retry("Exam pass fulfillment failed");

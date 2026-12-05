@@ -44,7 +44,7 @@ describe("POST /api/billing/pass/checkout", () => {
     [{ tier: "banks", session: "may-jun-2027", bankIds: [] }],
     [{ tier: "banks", session: "may-jun-2027", bankIds: ["igcse", "igcse"] }],
     [{ tier: "banks", session: "may-jun-2027", bankIds: ["made-up"] }],
-    [{ tier: "banks", session: "oct-nov-2027", bankIds: ["igcse"] }],
+    [{ tier: "banks", session: "may-jun-2030", bankIds: ["igcse"] }],
     [{ tier: "all", session: "may-jun-2027", bankIds: ["igcse"] }],
   ])("rejects %j before any account, database or Stripe call", async (body) => {
     const response = await call(body);
@@ -68,20 +68,20 @@ describe("POST /api/billing/pass/checkout", () => {
       mode: "payment", customer: "cus_1", client_reference_id: "user_1",
       success_url: "https://example.test/account?checkout=pass-pending&session_id={CHECKOUT_SESSION_ID}",
       cancel_url: "https://example.test/pricing?plan=pass&checkout=cancelled",
-      metadata: { user_id: "user_1", purchase_type: "exam_pass", product_id: "exam_pass_banks", pass_session: "may-jun-2027", selected_bank_ids: "[\"ib-hl\",\"ib-sl\",\"igcse\"]" },
+      metadata: { user_id: "user_1", purchase_type: "exam_pass", product_id: "exam_pass_banks", pass_session: "may-jun-2027", pass_months: "7", selected_bank_ids: "[\"ib-hl\",\"ib-sl\",\"igcse\"]" },
     });
     expect(params.payment_method_types).toBeUndefined();
-    expect(params.line_items).toEqual([{ quantity: 1, price_data: expect.objectContaining({ currency: "usd", unit_amount: 6900, product_data: expect.objectContaining({ name: "Exam pass · 3 banks", metadata: { purchase_type: "exam_pass", product_id: "exam_pass_banks", pass_session: "may-jun-2027", selected_bank_ids: "[\"ib-hl\",\"ib-sl\",\"igcse\"]" } }) }) }]);
+    expect(params.line_items).toEqual([{ quantity: 1, price_data: expect.objectContaining({ currency: "usd", unit_amount: 7000, product_data: expect.objectContaining({ name: "Exam pass · 3 banks", description: "7 months at $10 a month: access until 30 June 2027 for May/June 2027 exams. One payment, no renewals.", metadata: { purchase_type: "exam_pass", product_id: "exam_pass_banks", pass_session: "may-jun-2027", pass_months: "7", selected_bank_ids: "[\"ib-hl\",\"ib-sl\",\"igcse\"]" } }) }) }]);
     expect(params.payment_intent_data.metadata).toEqual(params.metadata);
     expect(options.idempotencyKey).toMatch(/^pastpaperprep-pass-/);
     expect(m.rpc).toHaveBeenCalledWith("release_billing_checkout", expect.objectContaining({ p_user_id: "user_1" }));
   });
 
-  it("charges $129 for All Access and for six banks", async () => {
+  it("charges $18 a month for the 7 months left for All Access and for six banks", async () => {
     await call({ tier: "all", session: "may-jun-2027" });
     await call({ tier: "banks", session: "may-jun-2027", bankIds: ["igcse", "igcse-additional", "ib-hl", "ib-sl", "ib-ai-hl", "ib-ai-sl"] });
     for (const [params] of m.create.mock.calls) {
-      expect(params.line_items[0].price_data.unit_amount).toBe(12900);
+      expect(params.line_items[0].price_data.unit_amount).toBe(12600);
       expect(params.metadata.product_id).toBe("exam_pass_all");
       expect(params.metadata.selected_bank_ids).toBeUndefined();
     }
@@ -120,8 +120,8 @@ describe("POST /api/billing/pass/checkout", () => {
   });
 
   it("resumes the same open pass and expires any other open Checkout", async () => {
-    const same = { id: "cs_same", mode: "payment", customer: "cus_1", client_reference_id: "user_1", cancel_url: "https://example.test/pricing?plan=pass&checkout=cancelled", amount_total: 12900, currency: "usd", url: "https://checkout.test/same", expires_at: Math.floor(Date.now() / 1000) + 3600, metadata: { purchase_type: "exam_pass", user_id: "user_1", product_id: "exam_pass_all", pass_session: "may-jun-2027" } };
-    const other = { ...same, id: "cs_other", metadata: { ...same.metadata, product_id: "exam_pass_banks", selected_bank_ids: "[\"igcse\"]" }, amount_total: 2900 };
+    const same = { id: "cs_same", mode: "payment", customer: "cus_1", client_reference_id: "user_1", cancel_url: "https://example.test/pricing?plan=pass&checkout=cancelled", amount_total: 12600, currency: "usd", url: "https://checkout.test/same", expires_at: Math.floor(Date.now() / 1000) + 3600, metadata: { purchase_type: "exam_pass", user_id: "user_1", product_id: "exam_pass_all", pass_session: "may-jun-2027", pass_months: "7" } };
+    const other = { ...same, id: "cs_other", metadata: { ...same.metadata, product_id: "exam_pass_banks", selected_bank_ids: "[\"igcse\"]" }, amount_total: 2800 };
     m.sessionsList.mockImplementation(async ({ status }: { status: string }) => ({ data: status === "open" ? [other, same] : [], has_more: false }));
     const response = await call({ tier: "all", session: "may-jun-2027" });
     expect(await response.json()).toEqual({ url: "https://checkout.test/same" });

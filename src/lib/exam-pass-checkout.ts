@@ -2,6 +2,7 @@ import type Stripe from "stripe";
 import { getEntitlementBanks } from "@/lib/banks";
 import { hasBankAccess, type AccessEntitlement } from "@/lib/access";
 import { examPassMetadata, formatExamPassDate, type ResolvedExamPass } from "@/lib/exam-pass";
+import { formatPrice } from "@/lib/pricing-model";
 
 /** Stripe fills in `{CHECKOUT_SESSION_ID}`, so the account page can confirm what was bought. */
 export function examPassCheckoutSuccessUrl(siteUrl: string): string {
@@ -22,6 +23,7 @@ export function examPassProductMetadata(pass: ResolvedExamPass): Record<string, 
     purchase_type: "exam_pass",
     product_id: pass.productId,
     pass_session: pass.session.id,
+    pass_months: String(pass.months),
     ...(pass.tier === "banks" ? { selected_bank_ids: JSON.stringify(pass.bankIds) } : {}),
   };
 }
@@ -47,7 +49,7 @@ export function buildExamPassSessionParams(input: {
         unit_amount: pass.amountCents,
         product_data: {
           name: examPassName(pass),
-          description: `Access until ${formatExamPassDate(pass.session.accessUntil)} for ${pass.session.label} exams. One payment, no renewals.`,
+          description: `${pass.months} ${pass.months === 1 ? "month" : "months"} at ${formatPrice(pass.monthlyCents)} a month: access until ${formatExamPassDate(pass.session.accessUntil)} for ${pass.session.label} exams. One payment, no renewals.`,
           metadata: examPassProductMetadata(pass),
         },
       },
@@ -66,7 +68,7 @@ export function openSessionMatchesPass(session: Stripe.Checkout.Session, input: 
   return session.mode === "payment" && session.customer === input.customerId && session.client_reference_id === input.userId &&
     session.cancel_url === input.cancelUrl && session.amount_total === input.pass.amountCents && session.currency === input.pass.currency &&
     metadata.purchase_type === expected.purchase_type && metadata.user_id === expected.user_id && metadata.product_id === expected.product_id &&
-    metadata.pass_session === expected.pass_session && metadata.selected_bank_ids === expected.selected_bank_ids;
+    metadata.pass_session === expected.pass_session && metadata.pass_months === expected.pass_months && metadata.selected_bank_ids === expected.selected_bank_ids;
 }
 
 /** A current pass on this account (any bank it opens). */

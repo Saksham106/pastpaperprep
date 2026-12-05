@@ -30,8 +30,9 @@ async function setup() {
   return db;
 }
 
-const fulfil = (db, { user = USER, session = 'cs_1', pi = 'pi_1', product = 'exam_pass_banks', banks = ['ib-hl', 'igcse'], amount = 4900, until = "now() + interval '200 days'", purchased = 'now()' } = {}) =>
-  db.query(`select public.fulfill_exam_pass($1,$2,$3,$4,$5,'may-jun-2027',$6,'usd',${until},${purchased}) as result`, [user, session, pi, product, banks, amount]);
+// Defaults: two banks ($7 a month) for 7 months, ending in 200 days.
+const fulfil = (db, { user = USER, session = 'cs_1', pi = 'pi_1', product = 'exam_pass_banks', banks = ['ib-hl', 'igcse'], months = 7, amount = 4900, until = "now() + interval '200 days'", purchased = 'now()' } = {}) =>
+  db.query(`select public.fulfill_exam_pass($1,$2,$3,$4,$5,'may-jun-2027',$6,$7,'usd',${until},${purchased}) as result`, [user, session, pi, product, banks, months, amount]);
 
 test('exam pass fulfils once, grants until the session end and blocks a second pass and new subscriptions', async () => {
   const db = await setup();
@@ -53,19 +54,27 @@ test('exam pass fulfils once, grants until the session end and blocks a second p
   } finally { await db.close(); }
 });
 
-test('exam pass prices and shapes are checked again in SQL', async () => {
+test('exam pass monthly rates, months and shapes are checked again in SQL', async () => {
   const db = await setup();
   try {
     await assert.rejects(fulfil(db, { amount: 2900 }), /invalid exam pass payment/);
-    await assert.rejects(fulfil(db, { product: 'exam_pass_all', banks: ['igcse'], amount: 12900 }), /invalid exam pass payment/);
+    await assert.rejects(fulfil(db, { product: 'exam_pass_all', banks: ['igcse'], amount: 12600 }), /invalid exam pass payment/);
+    // Amount must be the monthly rate times the months; months stay within 1-36 and must reach the session end.
+    await assert.rejects(fulfil(db, { months: 6, amount: 4900 }), /invalid exam pass payment/);
+    await assert.rejects(fulfil(db, { months: 0, amount: 0 }), /invalid exam pass payment/);
+    await assert.rejects(fulfil(db, { months: 37, amount: 25900, until: "now() + interval '1100 days'" }), /invalid exam pass payment/);
+    await assert.rejects(fulfil(db, { months: null }), /invalid exam pass payment/);
+    await assert.rejects(fulfil(db, { months: 2, amount: 1400 }), /invalid exam pass payment/);
     await assert.rejects(fulfil(db, { banks: ['igcse', 'igcse'], amount: 4900 }), /invalid exam pass payment/);
-    await assert.rejects(fulfil(db, { banks: ['nope'], amount: 2900 }), /invalid exam pass payment/);
+    await assert.rejects(fulfil(db, { banks: ['nope'], amount: 2800 }), /invalid exam pass payment/);
     await assert.rejects(fulfil(db, { until: 'now() - interval \'1 day\'' }), /invalid exam pass payment/);
-    await assert.rejects(db.query("select public.fulfill_exam_pass($1,'cs','pi','exam_pass_banks',array['igcse'],'may-jun-2027',2900,'eur',now()+interval '1 day',now())", [USER]), /invalid exam pass payment/);
-    for (const [banks, amount] of [[['igcse'], 2900], [['igcse', 'ib-hl', 'ib-sl'], 6900], [['igcse', 'ib-hl', 'ib-sl', 'ib-ai-hl', 'ib-ai-sl'], 10900]]) {
-      assert.equal((await db.query('select public.exam_pass_price_cents($1,$2) as p', ['exam_pass_banks', banks])).rows[0].p, amount);
+    await assert.rejects(db.query("select public.fulfill_exam_pass($1,'cs','pi','exam_pass_banks',array['igcse'],'may-jun-2027',1,400,'eur',now()+interval '1 day',now())", [USER]), /invalid exam pass payment/);
+    for (const [banks, monthly] of [[['igcse'], 400], [['igcse', 'ib-hl', 'ib-sl'], 1000], [['igcse', 'ib-hl', 'ib-sl', 'ib-ai-hl', 'ib-ai-sl'], 1600]]) {
+      assert.equal((await db.query('select public.exam_pass_monthly_cents($1,$2) as p', ['exam_pass_banks', banks])).rows[0].p, monthly);
     }
-    assert.equal((await fulfil(db, { product: 'exam_pass_all', banks: null, amount: 12900 })).rows[0].result, 'applied');
+    assert.equal((await db.query("select public.exam_pass_monthly_cents('exam_pass_all',null) as p")).rows[0].p, 1800);
+    assert.equal((await fulfil(db, { product: 'exam_pass_all', banks: null, amount: 12600 })).rows[0].result, 'applied');
+    assert.equal((await db.query("select months, amount_cents from public.exam_pass_purchases where product_id='exam_pass_all'")).rows[0].months, 7);
     assert.equal((await db.query("select selected_bank_ids from public.entitlements where product_id='exam_pass_all'")).rows[0].selected_bank_ids, null);
   } finally { await db.close(); }
 });
@@ -85,7 +94,7 @@ test('refunds and disputes revoke a pass, before or after fulfilment, and an end
     await assert.rejects(db.query("select public.revoke_exam_pass('pi_1','lost')"));
 
     // A revoked pass does not block a new purchase.
-    assert.equal((await fulfil(db, { session: 'cs_3', pi: 'pi_3', banks: ['igcse'], amount: 2900 })).rows[0].result, 'applied');
+    assert.equal((await fulfil(db, { session: 'cs_3', pi: 'pi_3', banks: ['igcse'], amount: 2800 })).rows[0].result, 'applied');
     assert.deepEqual((await db.query("select status, selected_bank_ids from public.entitlements where user_id=$1", [USER])).rows[0], { status: 'active', selected_bank_ids: ['igcse'] });
 
     // A manual (support) grant of another product is untouched by a revocation.

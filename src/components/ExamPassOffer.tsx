@@ -9,8 +9,8 @@ import type { Bank, BankSlug } from "@/lib/banks";
 import { checkoutErrorCopy, NETWORK_ERROR_COPY, type CheckoutErrorCopy } from "@/lib/checkout-errors";
 import { responsePayload, trustedStripeUrl } from "@/lib/checkout-request";
 import { MAX_CUSTOM_BANKS } from "@/lib/custom-bundles";
-import { EXAM_PASS_PRICES, EXAM_PASS_SESSIONS, examPassPriceCents, formatExamPassDate, type ExamPassSession, type ExamPassSessionId } from "@/lib/exam-pass";
-import { formatPrice } from "@/lib/pricing-model";
+import { EXAM_PASS_SESSIONS, examPassMonthlyCents, examPassMonths, formatExamPassDate, type ExamPassSession, type ExamPassSessionId } from "@/lib/exam-pass";
+import { annualSavingPercent, formatPrice, priceForBankCount } from "@/lib/pricing-model";
 import { trackProductEvent } from "@/lib/product-analytics";
 import { qualificationIdOf } from "@/lib/qualifications";
 
@@ -18,6 +18,9 @@ type Navigate = (url: string) => void;
 type Tier = "banks" | "all";
 /** Why this account can't buy a pass right now (display only; the checkout route decides). */
 export type ExamPassBlock = { kind: "pass"; until: string | null } | { kind: "plan" } | { kind: "grant" } | null;
+
+/** Six banks prices as All Access everywhere. */
+const ALL_ACCESS_BANKS = MAX_CUSTOM_BANKS + 1;
 
 const defaultNavigate: Navigate = (url) => window.location.assign(url);
 
@@ -89,6 +92,13 @@ export function ExamPassCheckout({ tier, sessionId, bankIds, label, authenticate
   </div>;
 }
 
+/** Like the annual cards: "Billed $28 once for 7 months. Save 33%" (the saving is against the monthly plan). */
+function passBillingNote(bankCount: number, months: number): string {
+  const monthly = examPassMonthlyCents(bankCount);
+  const saving = annualSavingPercent(priceForBankCount("monthly", bankCount), priceForBankCount("annual", bankCount));
+  return `Billed ${formatPrice(monthly * months)} once for ${months} ${months === 1 ? "month" : "months"}. Save ${saving}%`;
+}
+
 function blockNote(blocked: ExamPassBlock): string | null {
   if (!blocked) return null;
   if (blocked.kind === "pass") return blocked.until ? `Your exam pass runs until ${formatExamPassDate(blocked.until)}. You can get another once it ends.` : "Your exam pass is active. You can get another once it ends.";
@@ -104,7 +114,9 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
   authenticated: boolean; availableBanks: readonly Bank[]; previewOnly?: boolean; blocked?: ExamPassBlock;
   initialSessionId?: string; initialBankIds?: readonly BankSlug[]; initialTier?: Tier; now?: Date;
 }) {
-  const [sessions] = useState(() => visibleExamPassSessions(now));
+  // The page is static, so this runs in the browser: prices follow the visitor's clock and checkout re-prices on the server.
+  const [clock] = useState(() => now ?? new Date());
+  const [sessions] = useState(() => visibleExamPassSessions(clock));
   const onSale = sessions.filter((entry) => entry.onSale);
   const [sessionId, setSessionId] = useState<ExamPassSessionId | undefined>(() =>
     (onSale.find((entry) => entry.session.id === initialSessionId) ?? onSale[0])?.session.id);
@@ -122,7 +134,8 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
   const until = formatExamPassDate(session.accessUntil);
   const builderCount = builderBanks.length;
   const builderAll = builderCount > MAX_CUSTOM_BANKS;
-  const builderPrice = examPassPriceCents(builderCount >= 2 ? builderCount : 2);
+  const months = examPassMonths(session, clock);
+  const builderPricedCount = builderAll ? ALL_ACCESS_BANKS : Math.max(builderCount, 2);
   const singleName = availableBanks.find((bank) => bank.slug === singleBank[0])?.shortName;
 
   function chooseSession(id: ExamPassSessionId) {
@@ -136,7 +149,7 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
   return <section className="exam-pass" aria-label="Exam pass">
     <div className="exam-pass-session">
       <strong>Pay once. Access until {until}.</strong>
-      <span>For {session.label} exams · no renewals</span>
+      <span>For {session.label} exams · {months} {months === 1 ? "month" : "months"} left · no renewals</span>
     </div>
     {sessions.length > 1 ? <div className="exam-pass-sessions" role="group" aria-label="Exam session">
       {sessions.map(({ session: option, onSale: open }) => <button key={option.id} type="button" className="exam-pass-chip" aria-pressed={option.id === session.id} disabled={!open} onClick={() => chooseSession(option.id)}>
@@ -148,8 +161,8 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
     <div className="pricing-decision-grid exam-pass-grid" aria-label="Exam pass options">
       <article className="pricing-option" data-plan-mode="single" data-plan-tone="starter">
         <div className="pricing-option-heading"><div className="plan-title-block"><span className="plan-icon" aria-hidden="true"><BookOpen weight="duotone" /></span><div><h2>One Bank</h2></div></div></div>
-        <div className="plan-price"><strong>{formatPrice(EXAM_PASS_PRICES.firstBankCents)}</strong><span>once</span></div>
-        <p className="plan-billing-note">One subject until {until}</p>
+        <div className="plan-price"><strong>{formatPrice(examPassMonthlyCents(1))}</strong><span>/ month</span></div>
+        <p className="plan-billing-note">{passBillingNote(1, months)}</p>
         <div className="plan-checkout custom-bundle-checkout">
           <BankPicker banks={banks} mode="single" selected={singleBank} onPick={(slug) => setSingleBank([slug as BankSlug])} title="Choose question bank"
             summaryValue={singleName ?? "Choose a bank"} idPrefix="pass-picker-single" inputName={() => "pass-one-bank"} disabled={Boolean(blocked)} />
@@ -164,8 +177,8 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
           <div className="plan-title-block"><span className="plan-icon" aria-hidden="true"><SlidersHorizontal weight="duotone" /></span><div><p className="plan-label">2 to {MAX_CUSTOM_BANKS} banks</p><h2>Build your pass</h2></div></div>
           <span className="pricing-badge">Most popular</span>
         </div>
-        <div className="plan-price"><strong aria-live="polite">{formatPrice(builderPrice)}</strong><span>once</span></div>
-        <p className="plan-billing-note">{builderAll ? "Six or more banks is All Access." : `${builderCount >= 2 ? `${builderCount} banks` : "From 2 banks"} · ${formatPrice(EXAM_PASS_PRICES.firstBankCents)} + ${formatPrice(EXAM_PASS_PRICES.extraBankCents)} per extra bank`}</p>
+        <div className="plan-price"><strong aria-live="polite">{formatPrice(examPassMonthlyCents(builderPricedCount))}</strong><span>/ month</span></div>
+        <p className="plan-billing-note">{builderAll ? "Six or more banks is All Access. " : ""}{passBillingNote(builderPricedCount, months)}</p>
         <div className="plan-checkout custom-bundle-checkout">
           <BankPicker banks={banks} mode="builder" selected={builderBanks} onPick={(slug) => toggleBuilder(slug as BankSlug)} title="Choose your banks"
             summaryValue={builderCount ? `${builderCount} selected` : "None selected"} idPrefix="pass-picker-builder" inputName={(slug) => `pass-bank-${slug}`} disabled={Boolean(blocked)} />
@@ -177,8 +190,8 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
 
       <article className="pricing-option" data-plan-mode="all" data-plan-tone="premium">
         <div className="pricing-option-heading"><div className="plan-title-block"><span className="plan-icon" aria-hidden="true"><CrownSimple weight="duotone" /></span><div><h2>All Access</h2></div></div></div>
-        <div className="plan-price"><strong>{formatPrice(EXAM_PASS_PRICES.allAccessCents)}</strong><span>once</span></div>
-        <p className="plan-billing-note">Every bank, including new ones</p>
+        <div className="plan-price"><strong>{formatPrice(examPassMonthlyCents("all"))}</strong><span>/ month</span></div>
+        <p className="plan-billing-note">{passBillingNote(ALL_ACCESS_BANKS, months)}</p>
         <div className="plan-checkout">
           <ExamPassCheckout tier="all" sessionId={session.id} bankIds={[]} label="Get All Access pass" authenticated={authenticated} previewOnly={previewOnly} blocked={blocked} />
         </div>

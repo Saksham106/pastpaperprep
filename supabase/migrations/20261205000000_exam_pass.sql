@@ -9,8 +9,9 @@ begin;
 -- pass products added (a current pass blocks a new subscription checkout, and a pass covering a bank blocks an add-on
 -- for it). entitlements_custom_bank_shape comes from 20260915090000_igcse_coordinated_sciences_0654_release.sql.
 --
--- Price table (USD cents), repeated from src/lib/exam-pass.ts as a second check:
---   1 bank 2900, 2 -> 4900, 3 -> 6900, 4 -> 8900, 5 -> 10900, All Access 12900.
+-- A pass costs the annual plan's monthly rate for its banks times the whole months left until the session ends, paid
+-- once. Monthly rates (USD cents), repeated from src/lib/exam-pass.ts as a second check:
+--   1 bank 400, 2 -> 700, 3 -> 1000, 4 -> 1300, 5 -> 1600 (+300 a bank), All Access 1800. Months: 1-36.
 --
 -- NOT APPLIED. Applying this to the production project needs fresh owner approval. Later bank-release migrations
 -- that redefine products_known_id, confirm_billing_checkout or confirm_addon_billing_checkout must carry
@@ -135,6 +136,7 @@ create table if not exists public.exam_pass_purchases (
   product_id text not null check (product_id in ('exam_pass_banks', 'exam_pass_all')),
   selected_bank_ids text[],
   pass_session text not null check (pass_session ~ '^[a-z]{3}-[a-z]{3}-20[0-9]{2}$'),
+  months integer not null check (months between 1 and 36),
   amount_cents integer not null check (amount_cents > 0),
   currency text not null check (currency = 'usd'),
   access_until timestamptz not null,
@@ -159,12 +161,12 @@ alter table public.exam_pass_revoked_payments enable row level security;
 revoke all on table public.exam_pass_purchases, public.exam_pass_revoked_payments from public, anon, authenticated, service_role;
 grant select on table public.exam_pass_purchases, public.exam_pass_revoked_payments to service_role;
 
-create or replace function public.exam_pass_price_cents(p_product_id text, p_selected_bank_ids text[])
+create or replace function public.exam_pass_monthly_cents(p_product_id text, p_selected_bank_ids text[])
 returns integer language sql immutable set search_path = '' as $$
   select case
-    when p_product_id = 'exam_pass_all' and p_selected_bank_ids is null then 12900
+    when p_product_id = 'exam_pass_all' and p_selected_bank_ids is null then 1800
     when p_product_id = 'exam_pass_banks' and public.is_valid_custom_bank_ids(p_selected_bank_ids)
-      then 2900 + (cardinality(p_selected_bank_ids) - 1) * 2000
+      then 400 + (cardinality(p_selected_bank_ids) - 1) * 300
   end
 $$;
 
@@ -174,7 +176,7 @@ $$;
 -- a race. A pass that has ended or been revoked is replaced.
 create or replace function public.fulfill_exam_pass(
   p_user_id uuid, p_session_id text, p_payment_intent_id text, p_product_id text, p_selected_bank_ids text[],
-  p_pass_session text, p_amount_cents integer, p_currency text, p_access_until timestamptz, p_purchased_at timestamptz
+  p_pass_session text, p_months integer, p_amount_cents integer, p_currency text, p_access_until timestamptz, p_purchased_at timestamptz
 ) returns text
 language plpgsql security definer set search_path = '' as $$
 declare
@@ -186,8 +188,11 @@ begin
   if p_user_id is null or nullif(btrim(p_session_id), '') is null or nullif(btrim(p_payment_intent_id), '') is null
      or p_product_id is null or p_pass_session is null or p_access_until is null or p_purchased_at is null
      or p_currency is distinct from 'usd'
-     or p_amount_cents is distinct from public.exam_pass_price_cents(p_product_id, p_selected_bank_ids)
-     or p_access_until <= p_purchased_at then
+     or p_months is null or p_months not between 1 and 36
+     or p_amount_cents is distinct from public.exam_pass_monthly_cents(p_product_id, p_selected_bank_ids) * p_months
+     or p_access_until <= p_purchased_at
+     -- The months paid must reach the session end (a day's slack for clocks); the app checks the exact count.
+     or p_purchased_at + pg_catalog.make_interval(months => p_months) + interval '1 day' < p_access_until then
     raise exception 'invalid exam pass payment' using errcode = '22023';
   end if;
   perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('exam_pass:' || p_payment_intent_id, 1));
@@ -214,9 +219,9 @@ begin
   end if;
 
   insert into public.exam_pass_purchases (user_id, checkout_session_id, payment_intent_id, product_id, selected_bank_ids,
-    pass_session, amount_cents, currency, access_until, status, purchased_at)
+    pass_session, months, amount_cents, currency, access_until, status, purchased_at)
   values (p_user_id, p_session_id, p_payment_intent_id, p_product_id, p_selected_bank_ids,
-    p_pass_session, p_amount_cents, p_currency, p_access_until, 'paid', p_purchased_at);
+    p_pass_session, p_months, p_amount_cents, p_currency, p_access_until, 'paid', p_purchased_at);
 
   insert into public.entitlements (user_id, product_id, selected_bank_ids, status, starts_at, expires_at, source, source_reference)
   values (p_user_id, p_product_id, p_selected_bank_ids, 'active', p_purchased_at, p_access_until, 'stripe', 'exam_pass:' || p_payment_intent_id)
@@ -254,10 +259,10 @@ begin
 end;
 $$;
 
-revoke all on function public.exam_pass_price_cents(text, text[]) from public, anon, authenticated;
-grant execute on function public.exam_pass_price_cents(text, text[]) to service_role;
-revoke all on function public.fulfill_exam_pass(uuid, text, text, text, text[], text, integer, text, timestamptz, timestamptz) from public, anon, authenticated;
-grant execute on function public.fulfill_exam_pass(uuid, text, text, text, text[], text, integer, text, timestamptz, timestamptz) to service_role;
+revoke all on function public.exam_pass_monthly_cents(text, text[]) from public, anon, authenticated;
+grant execute on function public.exam_pass_monthly_cents(text, text[]) to service_role;
+revoke all on function public.fulfill_exam_pass(uuid, text, text, text, text[], text, integer, integer, text, timestamptz, timestamptz) from public, anon, authenticated;
+grant execute on function public.fulfill_exam_pass(uuid, text, text, text, text[], text, integer, integer, text, timestamptz, timestamptz) to service_role;
 revoke all on function public.revoke_exam_pass(text, text) from public, anon, authenticated;
 grant execute on function public.revoke_exam_pass(text, text) to service_role;
 

@@ -444,7 +444,7 @@ describe("approved custom-bank pricing", () => {
       const pass = screen.getByRole("region", { name: "Exam pass" });
       expect(within(pass).getByText("Pay once. Access until 30 June 2027.")).toBeInTheDocument();
       expect(pass.querySelectorAll(".exam-pass-grid > article")).toHaveLength(3);
-      expect(within(pass).getByText("$129")).toBeInTheDocument();
+      expect(within(pass).getByText("$18")).toBeInTheDocument();
       // The subscription grid, its "cancel any time" line and the phone bar are gone; one toggle stays.
       expect(container.querySelectorAll(".pricing-decision-grid:not(.exam-pass-grid)")).toHaveLength(0);
       expect(screen.queryByText(/Cancel any time$/)).toBeNull();
