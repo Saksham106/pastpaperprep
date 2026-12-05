@@ -33,7 +33,7 @@ describe("IB points embed", () => {
     let seed = 7;
     const random = () => { seed = (seed * 48271) % 2147483647; return seed / 2147483647; };
     for (let run = 0; run < 400; run += 1) {
-      const hlCount = 2 + Math.floor(random() * 3);
+      const hlCount = 1 + Math.floor(random() * 6);
       const subjects: IbSubject[] = Array.from({ length: 6 }, (_, index) => ({ level: index < hlCount ? "HL" : "SL", grade: 1 + Math.floor(random() * 7) }));
       const ee = CORE_GRADES[Math.floor(random() * 5)], tok = CORE_GRADES[Math.floor(random() * 5)], cas = random() > 0.1;
       const lib = ibDiplomaResult({ subjects, ee, tok, cas });

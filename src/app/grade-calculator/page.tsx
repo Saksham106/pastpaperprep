@@ -93,6 +93,7 @@ export default async function GradeCalculatorPage() {
             <h3>The rules besides 24 points</h3>
             <p>A total of 24 is necessary but not enough. The diploma is not awarded if any of these happen:</p>
             <ul>
+              <li>fewer than three or more than four subjects at HL;</li>
               <li>a grade 1 in any subject;</li>
               <li>three or more grade 2s;</li>
               <li>four or more grades of 3 or below;</li>

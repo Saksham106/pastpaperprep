@@ -42,6 +42,14 @@ describe("IB Diploma points", () => {
     expect(result.checks.find((check) => check.id === "sl")!.label).toBe("At least 5 points across SL subjects");
   });
 
+  it("needs three or four HL subjects", () => {
+    const failed = (hl: number) => ibDiplomaResult({ subjects: subjects([7, 7, 7, 7, 7, 7], hl), ee: "A", tok: "A", cas: true }).checks.filter((check) => !check.ok).map((check) => check.id);
+    expect(failed(2)).toEqual(["levels"]);
+    expect(failed(3)).toEqual([]);
+    expect(failed(4)).toEqual([]);
+    expect(failed(5)).toEqual(["levels"]);
+  });
+
   it("needs CAS", () => {
     expect(ibDiplomaResult({ subjects: subjects([7, 7, 7, 7, 7, 7]), ee: "A", tok: "A", cas: false }).awarded).toBe(false);
   });

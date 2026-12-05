@@ -75,6 +75,7 @@ export function ibPointsEmbedHtml(): string {
     var slPoints = sl.reduce(function (a, b) { return a + b; }, 0);
     var slMin = sl.length <= 2 ? 5 : 9;
     var checks = [
+      [hl.length === 3 || hl.length === 4, "Three or four subjects at HL"],
       [total >= 24, "At least 24 points"],
       [e !== "E" && t !== "E", "No E in the Extended Essay or TOK"],
       [grades.indexOf(1) === -1, "No grade 1 in any subject"],

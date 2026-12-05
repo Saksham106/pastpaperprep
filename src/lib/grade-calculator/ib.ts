@@ -36,6 +36,8 @@ export function ibDiplomaResult({ subjects, ee, tok, cas }: IbInput): IbResult {
   // Candidates registered for two SL subjects need 5 SL points instead of 9.
   const slMinimum = sl.length <= 2 ? 5 : 9;
   const checks: IbCheck[] = [
+    // Diploma candidates take three or four subjects at HL; the rest at SL.
+    { id: "levels", label: "Three or four subjects at HL", ok: hl.length === 3 || hl.length === 4 },
     { id: "points", label: "At least 24 points", ok: total >= 24 },
     { id: "core", label: "No E in the Extended Essay or TOK", ok: ee !== "E" && tok !== "E" },
     { id: "no-1", label: "No grade 1 in any subject", ok: !grades.includes(1) },
