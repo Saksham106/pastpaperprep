@@ -16,7 +16,7 @@ describe("PaperText", () => {
   });
 
   test("loads the KaTeX stylesheet (without it every formula shows twice: rendered glyphs and MathML)", () => {
-    expect(readFileSync(path.join(process.cwd(), "src/components/predicted-papers/PaperText.tsx"), "utf8")).toContain('import "katex/dist/katex.min.css";');
+    expect(readFileSync(path.join(process.cwd(), "src/app/predicted-papers/[subject]/[paper]/page.tsx"), "utf8")).toContain('import "katex/dist/katex.min.css";');
   });
 
   test("a price with a dollar sign renders as text", () => {

@@ -1,3 +1,5 @@
+// KaTeX styles for the paper's maths (PaperText); imported here so build scripts can load PaperText without CSS.
+import "katex/dist/katex.min.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";

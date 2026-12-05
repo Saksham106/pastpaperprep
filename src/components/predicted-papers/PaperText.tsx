@@ -1,4 +1,3 @@
-import "katex/dist/katex.min.css";
 import { MathHtml } from "@/components/course-notes/MathHtml";
 import { inlineRuns, toBlocks } from "@/lib/predicted-papers/blocks";
 
