@@ -11,6 +11,9 @@ import { matchesCourseRoute, routeConfigFor, type CourseRouteSelection } from "@
 
 /** A week counts towards the streak once this many questions are practised in it (Monday–Sunday, local time). */
 export const WEEK_TARGET = 5;
+/** Counted weeks in a row that earn one streak freeze, and how many can be held. */
+export const FREEZE_EVERY = 4;
+export const MAX_FREEZES = 2;
 /** Weeks kept for the heat map (a little over a year, so the grid starts on a Monday). */
 export const HEATMAP_WEEKS = 53;
 /** A dismissed suggestion of one kind stays away this long. */
@@ -28,8 +31,12 @@ export type PracticeSummary = {
   bestDay: { day: string; count: number } | null;
   /** Oldest first; the last entry is the current week. */
   weeks: { start: string; count: number }[];
-  /** Consecutive counted weeks ending last week, plus this week once it counts. */
+  /** Consecutive counted weeks ending last week (a frozen week keeps it going), plus this week once it counts. */
   streak: number;
+  /** Streak freezes held now: one per FREEZE_EVERY counted weeks in a row, up to MAX_FREEZES. */
+  freezes: number;
+  /** Week starts a freeze covered (fewer than WEEK_TARGET questions, streak kept). */
+  frozenWeeks: string[];
   best: number;
   /** The streak that ended before last week, when last week didn't count (for "new week, new streak"). */
   brokenStreak: number;
@@ -113,9 +120,26 @@ export function summarizePractice(rows: readonly PracticeRow[], { now = new Date
   const reachedStreaks: Record<number, string> = {};
   let best = 0;
   let run = 0;
+  // Freezes: earned by counted weeks in a row, spent automatically on a missed week while a streak is going.
+  let freezes = 0;
+  let towardsFreeze = 0;
+  const frozenWeeks: string[] = [];
   if (weekKeys.length) {
     for (let week = weekKeys[0]; week < thisWeekStart; week = addDays(week, 7)) {
-      run = (perWeek.get(week) ?? 0) >= WEEK_TARGET ? run + 1 : 0;
+      if ((perWeek.get(week) ?? 0) >= WEEK_TARGET) {
+        run += 1;
+        towardsFreeze += 1;
+        if (towardsFreeze >= FREEZE_EVERY) {
+          towardsFreeze = 0;
+          freezes = Math.min(MAX_FREEZES, freezes + 1);
+        }
+      } else if (run > 0 && freezes > 0) {
+        freezes -= 1;
+        frozenWeeks.push(week);
+      } else {
+        run = 0;
+        towardsFreeze = 0;
+      }
       if (run > best) best = run;
       if (run > 0) reachedStreaks[run] ??= week;
     }
@@ -146,6 +170,8 @@ export function summarizePractice(rows: readonly PracticeRow[], { now = new Date
     bestDay,
     weeks,
     streak,
+    freezes,
+    frozenWeeks,
     best,
     brokenStreak,
     thisWeek,
@@ -300,7 +326,9 @@ export function practiceSuggestions(context: SuggestionContext): Suggestion[] {
   // Friday to Sunday, a streak of two or more that this week hasn't kept yet.
   if (streaksOn && summary.weekday >= 4 && summary.thisWeek < WEEK_TARGET && summary.streak >= 2) {
     const left = WEEK_TARGET - summary.thisWeek;
-    out.push({ kind: "streak_risk", id: "streak_risk", text: `Your ${summary.streak}-week streak ends Sunday. ${left} more question${left === 1 ? "" : "s"} keeps it.` });
+    out.push({ kind: "streak_risk", id: "streak_risk", text: summary.freezes > 0
+      ? `${left} more question${left === 1 ? "" : "s"} keeps your ${summary.streak}-week streak. If not, a freeze covers this week.`
+      : `Your ${summary.streak}-week streak ends Sunday. ${left} more question${left === 1 ? "" : "s"} keeps it.` });
   }
   if (context.examPrompt === "ask" && !context.examMonth && looksLikeRevision(summary)) {
     out.push({ kind: "exam_ask", id: "exam_ask", text: "Revising for exams? When are they?" });
@@ -359,12 +387,14 @@ export function isPaperMarked(stored: unknown): boolean {
  * The explorer link for a topic: at its next unseen question, on the student's route, free questions only when the
  * bank isn't included in their plan. `review` drops the unseen filter (every question there is practised).
  */
-export function nextQuestionHref(bank: string, topic: string | null, options: { route?: CourseRouteSelection | null; free?: boolean; review?: boolean } = {}): string {
+export function nextQuestionHref(bank: string, topic: string | null, options: { route?: CourseRouteSelection | null; free?: boolean; review?: boolean; retry?: boolean } = {}): string {
   const params = new URLSearchParams();
   if (topic) params.set("topic", topic);
   if (options.route) params.set("route", options.route);
   if (options.free) params.set("free", "1");
-  if (!options.review) params.set("unseen", "1");
+  // retry: the "To retry" list (partly right or wrong), which are all practised already.
+  if (options.retry) params.set("retry", "1");
+  else if (!options.review) params.set("unseen", "1");
   return `/banks/${bank}?${params.toString()}`;
 }
 

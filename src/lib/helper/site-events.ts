@@ -4,15 +4,22 @@ import type { HelperMode } from "@/lib/helper/config";
 import { parseHelperCredits, parseHelperGuest, type HelperCredits, type HelperGuestAllowance } from "@/lib/helper/credits";
 import type { HelperTurn } from "@/lib/helper/request";
 import { safeHelperPath } from "@/lib/helper/site-paths";
+import { isGrade, type QuestionResult } from "@/lib/practice-results";
 
-export type SiteNavigationEvent = { type: "navigate"; kind: "bank" | "page" | "build"; path: string; label: string; bank?: string };
+/** offer: a page to choose from, shown as a card but not opened for the student. */
+export type SiteNavigationEvent = { type: "navigate"; kind: "bank" | "page" | "build"; path: string; label: string; bank?: string; offer?: boolean };
+/** A question the rules attached to the site chat (named by the student, or the one on their screen). */
+export type SiteAttachEvent = { type: "attach"; question: { bank: string; questionId: string; label: string; freePreview: boolean } };
 export type SiteHelperEvent =
   | { type: "text"; text: string }
+  | SiteAttachEvent
   /** What Pepper is doing right now, shown while it works. */
   | { type: "step"; label: string }
   | SiteNavigationEvent
   /** credits is absent when the rules answered without AI, so nothing was spent; guest is a signed-out visitor's allowance. */
   | { type: "done"; credits?: HelperCredits; cost?: number; rules?: boolean; guest?: HelperGuestAllowance }
+  /** A marking reply saved as a practice result (signed-in, full mark scheme, total matching the question). */
+  | { type: "score"; bank: string; questionId: string; result: QuestionResult }
   | { type: "error"; message: string; status: number };
 
 /** One line of the stream, or null for anything malformed or unsafe (a navigation to a path we don't allow). */
@@ -34,7 +41,14 @@ export function parseSiteEvent(line: string): SiteHelperEvent | null {
       const path = safeHelperPath(event.path);
       if (!path || (event.kind !== "bank" && event.kind !== "page" && event.kind !== "build")) return null;
       const label = typeof event.label === "string" && event.label.trim() ? event.label.trim().slice(0, 80) : "Page";
-      return { type: "navigate", kind: event.kind, path, label, ...(typeof event.bank === "string" ? { bank: event.bank } : {}) };
+      return { type: "navigate", kind: event.kind, path, label, ...(typeof event.bank === "string" ? { bank: event.bank } : {}), ...(event.offer === true ? { offer: true } : {}) };
+    }
+    case "attach": {
+      const question = event.question as Record<string, unknown> | null;
+      const id = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$/;
+      if (!question || typeof question !== "object" || typeof question.bank !== "string" || !id.test(question.bank) || typeof question.questionId !== "string" || !id.test(question.questionId)) return null;
+      const label = typeof question.label === "string" && question.label.trim() ? question.label.trim().slice(0, 120) : "This question";
+      return { type: "attach", question: { bank: question.bank, questionId: question.questionId, label, freePreview: question.freePreview === true } };
     }
     case "done":
       return {
@@ -44,6 +58,14 @@ export function parseSiteEvent(line: string): SiteHelperEvent | null {
         ...(event.rules === true ? { rules: true } : {}),
         ...(parseHelperGuest(event.guest) ? { guest: parseHelperGuest(event.guest)! } : {}),
       };
+    case "score": {
+      const result = event.result as Record<string, unknown> | null;
+      if (typeof event.bank !== "string" || typeof event.questionId !== "string" || !result || typeof result !== "object" || !isGrade(result.grade)) return null;
+      const earned = Number(result.earned);
+      const available = Number(result.available);
+      if (!Number.isFinite(earned) || !Number.isFinite(available) || available <= 0) return null;
+      return { type: "score", bank: event.bank, questionId: event.questionId, result: { grade: result.grade, source: "pepper", earned, available } };
+    }
     case "error":
       return typeof event.message === "string" ? { type: "error", message: event.message, status: typeof event.status === "number" ? event.status : 0 } : null;
     default:
@@ -53,7 +75,7 @@ export function parseSiteEvent(line: string): SiteHelperEvent | null {
 
 /** Sends one message and hands each event to onEvent as it arrives. Throws HelperRequestError for HTTP errors. */
 export async function streamPepper(
-  input: { messages: HelperTurn[]; page: string; question?: { bank: string; questionId: string }; mode?: HelperMode; image?: string; chat?: string },
+  input: { messages: HelperTurn[]; page: string; question?: { bank: string; questionId: string }; named?: boolean; mode?: HelperMode; image?: string; chat?: string; recent?: { bank: string; questionId: string } },
   onEvent: (event: SiteHelperEvent) => void,
   signal?: AbortSignal,
 ): Promise<void> {

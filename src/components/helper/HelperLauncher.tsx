@@ -2,6 +2,7 @@
 
 import { HelperFace } from "@/components/helper/HelperFace";
 import { HELPER_NAME } from "@/lib/helper/config";
+import { rememberRecentQuestion } from "@/lib/helper/recent-question";
 import { PEPPER_OPEN_EVENT, type PepperOpenDetail } from "@/lib/helper/site-config";
 import styles from "./helper.module.css";
 
@@ -21,6 +22,7 @@ export function HelperLauncher({ bank, questionId, questionLabel, freePreview }:
     className={styles.launcher}
     aria-haspopup="dialog"
     onClick={(event) => {
+      rememberRecentQuestion(bank, questionId);
       window.dispatchEvent(new CustomEvent<PepperOpenDetail>(PEPPER_OPEN_EVENT, {
         detail: { question: { bank, questionId, label: questionLabel, freePreview }, opener: event.currentTarget },
       }));

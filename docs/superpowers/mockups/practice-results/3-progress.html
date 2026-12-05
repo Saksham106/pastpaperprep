@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Practice results: /progress</title><link rel="stylesheet" href="shared.css">
+<style>
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.stat { background: var(--raised); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 2px; }
+.stat .k { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.stat strong { font: 400 1.6rem/1.2 "Young Serif", serif; }
+.stat span { font-size: .8rem; color: var(--muted); }
+.freeze { display: inline-flex; gap: 4px; align-items: center; font-size: .78rem; color: #2a6f9b; background: #e3f1fa; border-radius: 999px; padding: 1px 8px; width: max-content; }
+.split { display: flex; gap: 14px; font-size: .9rem; flex-wrap: wrap; }
+.split b { font-weight: 600; }
+.list { list-style: none; margin: 0; padding: 0; background: var(--raised); border: 1px solid var(--line); border-radius: 10px; }
+.list li { display: grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: center; padding: 10px 14px; border-top: 1px solid var(--line); font-size: .9rem; }
+.list li:first-child { border-top: 0; }
+.list .sub { color: var(--muted); font-size: .8rem; }
+.list a { color: var(--cobalt); font-weight: 500; text-decoration: none; font-size: .85rem; }
+.bar { width: 90px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--partly); }
+.recent li { grid-template-columns: 1fr auto; }
+.placeholder { border: 1px dashed var(--line-strong); border-radius: 10px; padding: 18px; color: var(--muted); font-size: .85rem; text-align: center; }
+@media (max-width: 700px) { .stats { grid-template-columns: 1fr 1fr; } }
+</style></head>
+<body><main>
+<header><h1>Your progress</h1><p class="note">Mockup of /progress with the new parts. Existing sections (heat map, banks, milestones) stay below.</p></header>
+
+<div class="stats">
+  <div class="stat"><span class="k">Weekly streak</span><strong>6 weeks</strong><span class="freeze">❄ 1 freeze</span></div>
+  <div class="stat"><span class="k">This week</span><strong>9 <small>/ 5</small></strong><span>Counted</span></div>
+  <div class="stat"><span class="k">Right this week</span><strong>64%</strong><span>of 22 graded</span></div>
+  <div class="stat"><span class="k">All time</span><strong>412</strong><span>questions practised</span></div>
+</div>
+
+<section>
+  <h2>Topics to work on</h2>
+  <ul class="list">
+    <li><span>Vectors <span class="sub">· IGCSE Maths</span></span><span class="sub">2 of 6 right</span><a href="#">Retry 4</a></li>
+    <li><span>Moles <span class="sub">· IGCSE Chemistry</span></span><span class="sub">3 of 8 right</span><a href="#">Retry 5</a></li>
+    <li><span>Circular motion <span class="sub">· IB Physics HL</span></span><span class="sub">Pepper 9 / 20</span><a href="#">Retry 3</a></li>
+  </ul>
+  <p class="note">Weakest first: Got it = 1, Partly = ½, Missed = 0 over each question's latest result (Pepper marks count as marks ÷ total). Only topics with 3+ graded questions and under 70% show; at most 5 rows. Nothing graded yet → the section is hidden.</p>
+</section>
+
+<section>
+  <h2>Recent practice</h2>
+  <ul class="list recent">
+    <li><span>Vectors · 2024 May/June P4 Q7 <span class="sub">· today</span></span><span class="badge missed">✗ Missed</span></li>
+    <li><span>Moles · 2023 Oct/Nov P2 Q12 <span class="sub">· today</span></span><span class="badge partly">3 / 5 · Pepper</span></li>
+    <li><span>Algebra · 2023 May/June P4 Q2 <span class="sub">· yesterday</span></span><span class="badge got">✓ Got it</span></li>
+    <li><span>Algebra · 2023 May/June P4 Q3 <span class="sub">· yesterday</span></span><span class="badge seen">✓ Practised</span></li>
+  </ul>
+  <p class="note">Last 8 reveals, newest first; each row opens that question in its bank.</p>
+</section>
+
+<section>
+  <h2>Streak freeze</h2>
+  <div class="box" style="display:grid;gap:8px;font-size:.9rem">
+    <span>Every 4 counted weeks in a row earns a freeze (hold up to 2). Miss a week and one is used for you: the streak carries on.</span>
+    <span class="quiet">Tile after one is used: "6 weeks · Freeze used last week". The Friday reminder becomes "A freeze will cover this week if you miss it" when one is held.</span>
+  </div>
+</section>
+<div class="placeholder">Existing: When you practise (heat map) · Your banks · Milestones</div>
+</main></body></html>

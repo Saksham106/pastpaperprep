@@ -1,5 +1,6 @@
-import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { GradeControl } from "@/components/practice/GradeControl";
 import { QuestionExplorer } from "@/components/QuestionExplorer";
 import { loadBankQuestions } from "@/lib/question-fixtures";
 import { prepareQuestionsForDelivery } from "@/lib/question-delivery";
@@ -47,5 +48,43 @@ describe("QuestionExplorer practice progress", () => {
     render(<QuestionExplorer questions={list} bankSlug="ib-sl" access={{ authenticated: false, bankAccess: false, canExportPdf: false }} studyState={{ savedIds: [], attemptedIds: [list[0].id] }} />);
     expect(screen.queryByRole("checkbox", { name: "Not practised yet" })).not.toBeInTheDocument();
     expect(screen.queryByTitle(/practised$/)).not.toBeInTheDocument();
+  });
+
+  it("keeps the retry filter in the URL state", () => {
+    expect(parseExplorerState({ retry: "1" }).retryOnly).toBe(true);
+    expect(serializeExplorerState({ ...state(false), retryOnly: true }).toString()).toBe("retry=1");
+  });
+
+  it("lists questions to retry (latest result partly right or wrong) and badges each card with its result", () => {
+    const list = questions();
+    const results = { [list[0].id]: { grade: "missed" as const, source: "self" as const }, [list[1].id]: { grade: "partly" as const, source: "pepper" as const, earned: 2, available: 5 }, [list[2].id]: { grade: "got" as const, source: "self" as const } };
+    render(<QuestionExplorer questions={list} bankSlug="ib-sl" access={fullAccess} studyState={{ savedIds: [], attemptedIds: list.slice(0, 3).map((q) => q.id), results }} initialState={{ ...state(false), retryOnly: true }} />);
+    expect(count()).toBe("2 questions");
+    expect(screen.getByRole("checkbox", { name: "To retry" })).toBeChecked();
+    expect(screen.getByText("Wrong")).toBeInTheDocument();
+    expect(screen.getByText("2 / 5 · Pepper")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Remove to retry filter" })).toBeInTheDocument();
+  });
+
+  it("hides the retry filter when results can't be read", () => {
+    const list = questions();
+    render(<QuestionExplorer questions={list} bankSlug="ib-sl" access={fullAccess} studyState={{ savedIds: [], attemptedIds: [], results: null }} />);
+    expect(screen.queryByRole("checkbox", { name: "To retry" })).not.toBeInTheDocument();
+  });
+});
+
+describe("GradeControl", () => {
+  it("asks 'Did you get it right?' with Yes / Partly / No and marks the current pick", () => {
+    const onGrade = vi.fn();
+    render(<GradeControl result={{ grade: "partly", source: "self" }} onGrade={onGrade} />);
+    const group = screen.getByRole("group", { name: "Did you get it right?" });
+    expect(within(group).getByRole("button", { name: "Partly" })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(within(group).getByRole("button", { name: "No" }));
+    expect(onGrade).toHaveBeenCalledWith("missed");
+  });
+
+  it("leads with Pepper's mark when Pepper marked it", () => {
+    render(<GradeControl result={{ grade: "partly", source: "pepper", earned: 4, available: 5 }} onGrade={() => {}} />);
+    expect(screen.getByText("4 / 5 from Pepper. Did you get it right?")).toBeInTheDocument();
   });
 });

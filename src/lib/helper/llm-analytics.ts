@@ -48,6 +48,8 @@ export type HelperTraceMeta = {
   guest?: boolean;
   /** Answered by the rules, with no model call. */
   rules?: boolean;
+  /** The rules attached a question the student named in the site chat, or the one on their screen. */
+  named?: boolean;
   /** The browser's random chat id: PostHog's `$ai_session_id`, so one chat's messages group into a session. */
   chat?: string;
 };
@@ -117,6 +119,7 @@ export function buildGenerationProperties(
   if (typeof meta.tier === "string" && SAFE_WORD.test(meta.tier)) properties.tier = meta.tier;
   if (meta.guest === true) properties.guest = true;
   if (meta.rules === true) properties.rules = true;
+  if (meta.named === true) properties.named = true;
   if (typeof meta.chat === "string" && CHAT_ID.test(meta.chat)) properties.$ai_session_id = meta.chat;
   return properties;
 }

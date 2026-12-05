@@ -22,7 +22,7 @@ export const HELPER_INCOMPLETE_MARKING = `The student wants their answer marked,
 Do not write a "Mark:" line or any total. Start by saying in one sentence that you can't give an official mark for this question here. Then give feedback on their working against what you can see: what looks right, what looks wrong and why, using ✓ and ✗ lines without mark codes. Finish with one line starting "Fix:".`;
 
 /** True when the full official mark scheme (or MCQ key) reached the model, so it may give a score. */
-export function canScore(context: HelperContext): boolean {
+export function canScore(context: Pick<HelperContext, "omitted" | "mcqAnswer" | "markschemeImages">): boolean {
   return context.omitted.question === 0 && context.omitted.markscheme === 0 && Boolean(context.mcqAnswer || context.markschemeImages.length);
 }
 

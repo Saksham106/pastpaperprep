@@ -7,6 +7,8 @@ import { fetchAccessEntitlements } from "@/lib/custom-bundle-access";
 import { hasSupabaseAuthCookie } from "@/lib/supabase/proxy";
 import { createClient } from "@/lib/supabase/server";
 import { currentQuestionIds } from "@/lib/question-id-aliases";
+import { loadBankResults } from "@/lib/practice-results-server";
+import type { QuestionResult } from "@/lib/practice-results";
 
 export const runtime = "nodejs";
 
@@ -14,7 +16,7 @@ const PRIVATE_RESPONSE_INIT = {
   headers: { "Cache-Control": "private, no-store, max-age=0" },
 } as const;
 
-function payload(bank: BankSlug, authenticated = false, entitlements: readonly AccessEntitlement[] = [], savedIds: string[] = [], attemptedIds: string[] = [], userId?: string, studyStateUnavailable = false) {
+function payload(bank: BankSlug, authenticated = false, entitlements: readonly AccessEntitlement[] = [], savedIds: string[] = [], attemptedIds: string[] = [], userId?: string, studyStateUnavailable = false, results: Record<string, QuestionResult> | null = null) {
   return {
     access: {
       authenticated,
@@ -24,7 +26,9 @@ function payload(bank: BankSlug, authenticated = false, entitlements: readonly A
     exportMarker: userId
       ? createHash("sha256").update(userId).digest("hex").slice(0, 10).toUpperCase()
       : undefined,
-    studyState: { savedIds, attemptedIds },
+    // results: the latest "Did you get it right?" / Pepper result per question; null when they can't be read (the
+    // explorer then hides grading and the retry filter rather than showing a broken control).
+    studyState: { savedIds, attemptedIds, results },
     ...(studyStateUnavailable ? { studyStateUnavailable: true } : {}),
   };
 }
@@ -51,10 +55,12 @@ async function handleGET(request: NextRequest) {
     entitlementResult,
     { data: savedRows, error: savedError },
     { data: attemptRows, error: attemptError },
+    results,
   ] = await Promise.all([
     fetchAccessEntitlements(supabase as never, userId),
     supabase.from("saved_questions").select("question_id").eq("user_id", userId).eq("bank_slug", bank),
     supabase.from("attempts").select("question_id").eq("user_id", userId).eq("bank_slug", bank),
+    loadBankResults(supabase, userId, bank),
   ]);
   if (entitlementResult.error) {
     return NextResponse.json({ error: "Could not verify access" }, { status: 503, ...PRIVATE_RESPONSE_INIT });
@@ -69,6 +75,7 @@ async function handleGET(request: NextRequest) {
     currentQuestionIds(bank, (attemptRows ?? []).map((row) => row.question_id)),
     userId,
     Boolean(savedError || attemptError),
+    results,
   ), PRIVATE_RESPONSE_INIT);
 }
 
