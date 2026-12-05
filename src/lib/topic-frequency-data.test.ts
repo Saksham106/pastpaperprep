@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { loadTopicFrequency } from "@/lib/topic-frequency-data";
+import { loadTopicFrequency, topicPageFrequency } from "@/lib/topic-frequency-data";
 import { measureFrequency } from "@/lib/topic-frequency";
 
 // Real data: the 0580 archive and bank index in this repo (counts checked by hand on 2026-12-04).
@@ -15,6 +15,13 @@ describe("topic frequency from the archive", () => {
     // A maths picker section, matched the way the bank filter matches it.
     const rates = measureFrequency(data, questions, { subtopic: "1.12 Rates" }, ["2", "4"]);
     expect(rates.map((r) => [r.paper, r.appeared])).toEqual([["2", 0], ["4", 10]]);
+  }, 60_000);
+
+  it("words the topic page block and its Quick facts sentence", async () => {
+    const page = await topicPageFrequency("igcse", "Trigonometry", "IGCSE Maths 0580");
+    expect(page?.rows.map((r) => [r.paper, r.route, r.band])).toEqual([["1", "Core", "some"], ["2", "Extended", "almost"], ["3", "Core", "most"], ["4", "Extended", "every"]]);
+    expect(page?.window).toBe("From the last 12 papers of each, up to June 2026.");
+    expect(page?.fact).toBe("In the last 12 IGCSE Maths 0580 Paper 4 papers (November 2024 to June 2026), Trigonometry came up in all 12, usually for about 16 marks.");
   }, 60_000);
 
   it("leaves out paper numbers without enough recent complete papers", async () => {

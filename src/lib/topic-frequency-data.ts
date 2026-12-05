@@ -61,10 +61,14 @@ export function loadTopicFrequency(slug: BankSlug): Promise<{ data: TopicFrequen
   return loading;
 }
 
-function span(data: TopicFrequencyData): { from: string; to: string } | null {
+/** "the last 12 papers of each, November 2024 to June 2026", or "…, up to June 2026" when start dates differ. */
+function windowWords(data: TopicFrequencyData): string {
+  const counts = new Set(data.papers.map((p) => p.sittings.length));
   const froms = new Set(data.papers.map((p) => p.from));
   const tos = new Set(data.papers.map((p) => p.to));
-  return froms.size === 1 && tos.size === 1 ? { from: data.papers[0].from, to: data.papers[0].to } : null;
+  const papers = counts.size === 1 ? `the last ${data.papers[0].sittings.length} papers of each` : 'the latest complete papers of each';
+  if (tos.size !== 1) return papers;
+  return froms.size === 1 ? `${papers}, ${data.papers[0].from} to ${data.papers[0].to}` : `${papers}, up to ${data.papers[0].to}`;
 }
 
 function bands(slug: BankSlug, data: TopicFrequencyData, questions: readonly UnifiedQuestion[], label: FrequencyLabel): PaperBand[] {
@@ -86,13 +90,12 @@ export async function topicPageFrequency(slug: BankSlug, topic: string, bankName
   const { data, questions } = await loadTopicFrequency(slug).catch(() => ({ data: { papers: [] }, questions: [] as UnifiedQuestion[] }));
   const rows = bands(slug, data, questions, { topic });
   if (!rows.length) return null;
-  const dates = span(data);
   const best = [...rows].sort((a, b) => b.appeared / b.total - a.appeared / a.total || (b.marks ?? 0) - (a.marks ?? 0))[0];
   const source = data.papers.find((p) => p.paper === best.paper)!;
   const fact = best.appeared > 0
     ? `In the last ${best.total} ${bankName} Paper ${best.paper.toUpperCase()} papers (${source.from} to ${source.to}), ${topic} came up in ${best.appeared === best.total ? `all ${best.total}` : best.appeared}${best.marks ? `, usually for about ${best.marks} ${best.marks === 1 ? 'mark' : 'marks'}` : ''}.`
     : null;
-  return { rows, window: dates ? `From the last ${FREQUENCY_WINDOW} papers of each, ${dates.from} to ${dates.to}.` : `From the latest complete papers of each, up to ${FREQUENCY_WINDOW}.`, fact };
+  return { rows, window: `From ${windowWords(data)}.`, fact };
 }
 
 /** A syllabus page's topic × paper table, in words. Null when the bank has no paper with enough complete papers. */
@@ -104,6 +107,5 @@ export async function syllabusFrequency(slug: BankSlug, topics: readonly string[
     const measured = bands(slug, data, questions, { topic });
     return { topic, bands: papers.map((p) => measured.find((row) => row.paper === p.paper)?.band ?? null) };
   });
-  const dates = span(data);
-  return { papers, rows, window: dates ? `In the last ${FREQUENCY_WINDOW} papers of each number, ${dates.from} to ${dates.to}.` : `In the latest complete papers of each number, up to ${FREQUENCY_WINDOW}.` };
+  return { papers, rows, window: `In ${windowWords(data).replace(' of each', ' of each paper')}.` };
 }
