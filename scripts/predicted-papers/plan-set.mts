@@ -31,7 +31,7 @@ const slots = planSet(rows, profile, set, prior);
 const meta: PaperMeta = {
   bankSlug: source.bankSlug, board: source.board, subject: source.subject, paper, component, route: source.route, set,
   session: source.board === 'ib' ? 'May 2027' : 'May/June 2027', durationMinutes: official.durationMinutes, maxMarks: official.maxMarks,
-  calculator: source.calculator(paper), title: `${source.subject} predicted Paper ${paper}${source.route ? ` (${source.route})` : ''} Set ${set}`,
+  calculator: source.calculator(paper), title: `${source.subject} predicted Paper ${paper}${source.route && !source.subject.endsWith(source.route) ? ` (${source.route})` : ''} Set ${set}`,
 };
 
 mkdirSync(path.join(runDir, 'slots'), { recursive: true });
