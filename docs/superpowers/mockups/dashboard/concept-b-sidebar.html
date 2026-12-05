@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept B · Sidebar — PastPaperPrep dashboard</title>
+<link rel="stylesheet" href="mockup.css">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+  .queue { display: grid; gap: 0; }
+  .q { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 12px 4px; border-bottom: 1px solid var(--line); }
+  .q:last-child { border-bottom: 0; }
+  .q .ico { width: 36px; height: 36px; border-radius: 9px; background: var(--pastel); color: var(--accent); display: grid; place-items: center; font-size: 19px; }
+  .q b { font-size: 14.5px; }
+  .q .sub { font-size: 12.5px; color: var(--muted); }
+  .mini-rail { width: 60px; background: var(--surface); border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0; }
+  .mini-rail a { width: 40px; height: 40px; border-radius: 9px; display: grid; place-items: center; font-size: 20px; color: var(--muted); }
+  .mini-rail a.on { background: var(--cobalt-faint); color: var(--cobalt); }
+  .upsell { margin: 8px 4px; padding: 12px; border-radius: 10px; background: var(--cobalt-faint); border: 1px solid #cdd8fb; font-size: 13px; }
+  .upsell .btn { margin-top: 8px; width: 100%; justify-content: center; }
+  .rel { position: relative; }
+  .ppage .q { grid-template-columns: auto 1fr; }
+  .ppage .q .btn { display: none; }
+</style>
+</head>
+<body>
+<div class="deck">
+  <div class="deck-top">
+    <div>
+      <div class="kicker">Concept B</div>
+      <h1>Sidebar app</h1>
+      <p class="idea">Signed in, the site becomes an app: a left rail on desktop and a bottom tab bar on phones (Linear, Duolingo). Your subjects are pinned in the rail. The dashboard is a short "next up" queue. Guests keep today's top bar.</p>
+    </div>
+    <nav class="deck-nav"><a href="index.html">Overview</a><a href="concept-a-today.html">A · Today</a><a href="concept-b-sidebar.html" aria-current="page">B · Sidebar</a><a href="concept-c-subject-hub.html">C · Subject hub</a></nav>
+  </div>
+
+  <!-- PAID DESKTOP -->
+  <div class="label"><b>Signed in · paid</b> desktop</div>
+  <div class="frame desktop">
+    <div class="chrome"><i></i><i></i><i></i><span>pastpaperprep.com/dashboard</span></div>
+    <div class="app">
+      <aside class="rail">
+        <a class="brand" href="#"><span class="brand-mark"><i class="ph-bold ph-book-open-text"></i></span>PastPaperPrep</a>
+        <a class="item on" href="#"><i class="ph ph-house"></i>Home</a>
+        <a class="item" href="#"><i class="ph ph-list-checks"></i>Practice</a>
+        <a class="item" href="#"><i class="ph ph-file-text"></i>Papers</a>
+        <a class="item" href="#"><i class="ph ph-book-open"></i>Notes</a>
+        <div class="sec">Yours</div>
+        <a class="item" href="#"><i class="ph ph-chart-bar"></i>Progress</a>
+        <a class="item" href="#"><i class="ph ph-files"></i>My worksheets<em>3</em></a>
+        <div class="sec">Subjects</div>
+        <a class="item tone-chem" href="#"><span class="subjdot"></span>Chemistry 0620</a>
+        <a class="item tone-math" href="#"><span class="subjdot"></span>Mathematics 0580</a>
+        <a class="item tone-phys" href="#"><span class="subjdot"></span>Physics 0625</a>
+        <div class="foot">
+          <a class="item" href="#"><span style="font-size:17px">🌶</span>Ask Pepper</a>
+          <a class="item" href="#"><span class="avatar" style="width:24px;height:24px;font-size:11px">A</span>Aarav<em><i class="ph ph-caret-up-down"></i></em></a>
+        </div>
+      </aside>
+      <main class="page" style="display:grid; gap:22px; align-content:start; max-width:820px; margin:0;">
+        <div class="row between"><h1>Home</h1><a class="week" href="#"><b>3-week streak</b><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="muted">3 of 5</span></a></div>
+        <section class="continue tone-chem">
+          <div class="ico"><i class="ph ph-flask"></i></div>
+          <div><div class="eyebrow">Continue · Chemistry 0620</div><strong>Acids, bases and salts</strong><div class="meta">14 of 38 tried</div><div class="bar"><i style="width:37%"></i></div></div>
+          <a class="btn primary" href="#">Next question <i class="ph-bold ph-arrow-right"></i></a>
+        </section>
+        <section>
+          <h2 style="margin-bottom:6px">Next up</h2>
+          <div class="queue">
+            <div class="q tone-chem"><div class="ico"><i class="ph ph-arrow-counter-clockwise"></i></div><div><b>Retry 4 you got wrong</b><div class="sub">Chemistry 0620 · Acids, bases and salts</div></div><a class="btn secondary sm" href="#">Retry</a></div>
+            <div class="q tone-math"><div class="ico"><i class="ph ph-sparkle"></i></div><div><b>Predicted 2027 · Paper 2, set A</b><div class="sub">Mathematics 0580 · new</div></div><a class="btn secondary sm" href="#">Open</a></div>
+            <div class="q tone-phys"><div class="ico"><i class="ph ph-play"></i></div><div><b>Start Physics: Motion, forces and energy</b><div class="sub">Physics 0625 · comes up in most papers</div></div><a class="btn secondary sm" href="#">Start</a></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <p class="frame-caption">New features land as a rail item only if they are a whole place; otherwise as a "Next up" row. Pepper moves into the rail, so no floating button on desktop.</p>
+
+  <!-- FREE DESKTOP -->
+  <div class="label"><b>Signed in · free</b> desktop</div>
+  <div class="frame desktop">
+    <div class="chrome"><i></i><i></i><i></i><span>pastpaperprep.com/dashboard</span></div>
+    <div class="app">
+      <aside class="rail">
+        <a class="brand" href="#"><span class="brand-mark"><i class="ph-bold ph-book-open-text"></i></span>PastPaperPrep</a>
+        <a class="item on" href="#"><i class="ph ph-house"></i>Home</a>
+        <a class="item" href="#"><i class="ph ph-list-checks"></i>Practice</a>
+        <a class="item" href="#"><i class="ph ph-file-text"></i>Papers</a>
+        <a class="item" href="#"><i class="ph ph-book-open"></i>Notes</a>
+        <div class="sec">Yours</div>
+        <a class="item" href="#"><i class="ph ph-chart-bar"></i>Progress</a>
+        <a class="item" href="#"><i class="ph ph-lock-simple"></i>My worksheets</a>
+        <div class="sec">Subjects</div>
+        <a class="item tone-bio" href="#"><span class="subjdot"></span>Biology 0610</a>
+        <a class="item tone-math" href="#"><span class="subjdot"></span>Mathematics 0580</a>
+        <div class="foot">
+          <div class="upsell"><b>Free plan</b><br>Newest papers, mark schemes and PDFs from $6/month.<a class="btn primary sm" href="#">See plans</a></div>
+          <a class="item" href="#"><span style="font-size:17px">🌶</span>Ask Pepper<em>30/wk</em></a>
+          <a class="item" href="#"><span class="avatar" style="width:24px;height:24px;font-size:11px">M</span>Maya<em><i class="ph ph-caret-up-down"></i></em></a>
+        </div>
+      </aside>
+      <main class="page" style="display:grid; gap:22px; align-content:start; max-width:820px; margin:0;">
+        <div class="row between"><h1>Home</h1><span class="week"><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="muted">1 of 5</span></span></div>
+        <section class="continue tone-bio">
+          <div class="ico"><i class="ph ph-dna"></i></div>
+          <div><div class="eyebrow">Continue · Biology 0610</div><strong>Enzymes</strong><div class="meta">6 of 11 free questions tried</div><div class="bar"><i style="width:55%"></i></div></div>
+          <a class="btn primary" href="#">Next question <i class="ph-bold ph-arrow-right"></i></a>
+        </section>
+        <section>
+          <h2 style="margin-bottom:6px">Next up</h2>
+          <div class="queue">
+            <div class="q tone-math"><div class="ico"><i class="ph ph-sparkle"></i></div><div><b>Free predicted paper · 0580 Paper 2</b><div class="sub">Mathematics 0580</div></div><a class="btn secondary sm" href="#">Open</a></div>
+            <div class="q tone-bio"><div class="ico"><i class="ph ph-file-text"></i></div><div><b>Sit the 2021 Paper 4 with the timer</b><div class="sub">Biology 0610 · free paper</div></div><a class="btn secondary sm" href="#">Open</a></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- BANK PAGE WITH RAIL -->
+  <div class="label"><b>Cost of a rail</b> bank page with the rail collapsed to icons</div>
+  <div class="frame desktop" style="min-height:420px">
+    <div class="chrome"><i></i><i></i><i></i><span>pastpaperprep.com/banks/igcse-chemistry-0620</span></div>
+    <div style="display:flex; min-height:390px;">
+      <nav class="mini-rail"><span class="brand-mark" style="margin-bottom:8px"><i class="ph-bold ph-book-open-text"></i></span><a href="#"><i class="ph ph-house"></i></a><a class="on" href="#"><i class="ph ph-list-checks"></i></a><a href="#"><i class="ph ph-file-text"></i></a><a href="#"><i class="ph ph-book-open"></i></a><a href="#"><i class="ph ph-chart-bar"></i></a><a href="#"><i class="ph ph-files"></i></a></nav>
+      <div style="flex:1; display:grid; grid-template-columns: 260px 1fr;">
+        <div style="border-right:1px solid var(--line); padding:18px; background:var(--surface);"><b class="small">Topics</b><div class="topic"><span class="ring part"></span>Acids, bases and salts</div><div class="topic"><span class="ring done"></span>States of matter</div><div class="topic"><span class="ring"></span>Electrochemistry</div><div class="topic"><span class="ring"></span>Organic chemistry</div></div>
+        <div style="padding:18px; display:grid; gap:12px; align-content:start;"><div class="card" style="height:150px;"></div><div class="card" style="height:150px;"></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="frame-caption">Workspace pages lose ~60 px of width and get a second navigation style. Every signed-in page changes shell, not just the dashboard.</p>
+
+  <!-- PHONES -->
+  <div class="label"><b>Phone</b> paid · free · guest</div>
+  <div class="phones">
+    <figure><div class="frame phone"><div class="scroll">
+      <div class="phdr"><span class="brand-mark"><i class="ph-bold ph-book-open-text"></i></span><div class="right"><span class="icon-btn"><i class="ph ph-magnifying-glass"></i></span></div></div>
+      <div class="ppage" style="display:grid; gap:14px;">
+        <div class="row between"><h1>Home</h1><span class="week"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></span></div>
+        <section class="continue tone-chem"><div class="ico"><i class="ph ph-flask"></i></div><div><div class="eyebrow">Continue · Chemistry</div><strong>Acids, bases and salts</strong><div class="meta">14 of 38 tried</div></div><a class="btn primary" href="#">Next question</a></section>
+        <h2 style="font-family:var(--serif);font-weight:400;font-size:18px;margin:4px 0 0">Next up</h2>
+        <div class="queue">
+          <div class="q tone-chem"><div class="ico"><i class="ph ph-arrow-counter-clockwise"></i></div><div><b>Retry 4 you got wrong</b><div class="sub">Chemistry 0620</div></div></div>
+          <div class="q tone-math"><div class="ico"><i class="ph ph-sparkle"></i></div><div><b>Predicted Paper 2, set A</b><div class="sub">Mathematics 0580</div></div></div>
+        </div>
+      </div>
+      <a class="pepper" href="#" style="bottom:80px"><span>🌶</span>Ask</a>
+      <nav class="tabbar"><a class="on" href="#"><i class="ph-fill ph-house"></i>Home</a><a href="#"><i class="ph ph-list-checks"></i>Practice</a><a href="#"><i class="ph ph-file-text"></i>Papers</a><a href="#"><i class="ph ph-user-circle"></i>Me</a></nav>
+    </div></div><figcaption>Paid. "Me" = progress, worksheets, notes, plan, settings.</figcaption></figure>
+    <figure><div class="frame phone"><div class="scroll">
+      <div class="phdr"><span class="brand-mark"><i class="ph-bold ph-book-open-text"></i></span><div class="right"><a class="btn primary sm" href="#">Plans</a></div></div>
+      <div class="ppage" style="display:grid; gap:14px;">
+        <h1>Home</h1>
+        <section class="continue tone-bio"><div class="ico"><i class="ph ph-dna"></i></div><div><div class="eyebrow">Continue · Biology</div><strong>Enzymes</strong><div class="meta">6 of 11 free tried</div></div><a class="btn primary" href="#">Next question</a></section>
+        <h2 style="font-family:var(--serif);font-weight:400;font-size:18px;margin:4px 0 0">Next up</h2>
+        <div class="queue">
+          <div class="q tone-math"><div class="ico"><i class="ph ph-sparkle"></i></div><div><b>Free predicted paper</b><div class="sub">Mathematics 0580</div></div></div>
+          <div class="q tone-bio"><div class="ico"><i class="ph ph-file-text"></i></div><div><b>Sit 2021 Paper 4</b><div class="sub">Biology 0610 · free</div></div></div>
+        </div>
+      </div>
+      <a class="pepper" href="#" style="bottom:80px"><span>🌶</span>Ask</a>
+      <nav class="tabbar"><a class="on" href="#"><i class="ph-fill ph-house"></i>Home</a><a href="#"><i class="ph ph-list-checks"></i>Practice</a><a href="#"><i class="ph ph-file-text"></i>Papers</a><a href="#"><i class="ph ph-user-circle"></i>Me</a></nav>
+    </div></div><figcaption>Free. "Plans" sits in the phone header.</figcaption></figure>
+    <figure><div class="frame phone"><div class="scroll">
+      <div class="phdr"><span class="brand-mark"><i class="ph-bold ph-book-open-text"></i></span><div class="right"><a class="btn primary sm" href="#">Start free</a><span class="icon-btn"><i class="ph ph-list"></i></span></div></div>
+      <div class="ppage" style="display:grid; gap:14px;">
+        <h1>Start practising</h1>
+        <div class="tabs"><a class="on" href="#">IGCSE</a><a href="#">A Level</a><a href="#">IB</a></div>
+        <div class="catcard tone-math"><header><h3>Mathematics</h3><i class="ph ph-math-operations"></i></header><ul><li>Mathematics 0580 <small>2020–21 free</small></li></ul></div>
+        <div class="catcard tone-chem"><header><h3>Chemistry</h3><i class="ph ph-flask"></i></header><ul><li>Chemistry 0620 <small>2020–21 free</small></li></ul></div>
+      </div>
+      <a class="pepper" href="#"><span>🌶</span>Ask Pepper</a>
+    </div></div><figcaption>Guest: today's top bar and picker. No tab bar until sign-up.</figcaption></figure>
+  </div>
+
+  <!-- GUEST DESKTOP -->
+  <div class="label"><b>Guest</b> desktop</div>
+  <div class="frame desktop rel" style="min-height:520px">
+    <div class="chrome"><i></i><i></i><i></i><span>pastpaperprep.com/practice</span></div>
+    <header class="hdr">
+      <a class="brand" href="#"><span class="brand-mark"><i class="ph-bold ph-book-open-text"></i></span>PastPaperPrep</a>
+      <nav><a class="on" href="#">Practice</a><a href="#">Papers</a><a href="#">Notes</a><a href="#">Pricing</a></nav>
+      <div class="right"><a class="btn ghost" href="#">Log in</a><a class="btn primary" href="#">Start free</a></div>
+    </header>
+    <main class="page" style="display:grid; gap:18px;">
+      <h1>Start practising</h1>
+      <div class="tabs"><a class="on" href="#">IGCSE</a><a href="#">A Level</a><a href="#">IB</a><a href="#">CBSE</a></div>
+      <div class="cat">
+        <div class="catcard tone-math"><header><h3>Mathematics</h3><i class="ph ph-math-operations"></i></header><ul><li>Mathematics 0580 <small>2020–21 free</small></li><li>Add. Maths 0606 <small>2020–21 free</small></li></ul></div>
+        <div class="catcard tone-chem"><header><h3>Chemistry</h3><i class="ph ph-flask"></i></header><ul><li>Chemistry 0620 <small>2020–21 free</small></li></ul></div>
+        <div class="catcard tone-phys"><header><h3>Physics</h3><i class="ph ph-atom"></i></header><ul><li>Physics 0625 <small>2019–20 free</small></li></ul></div>
+      </div>
+    </main>
+    <a class="pepper" href="#"><span>🌶</span>Ask Pepper</a>
+  </div>
+  <p class="frame-caption">Guests see the public site (good for SEO and the 87% who arrive on a paper or bank page). Signing up switches them into the app shell.</p>
+
+  <!-- MAP -->
+  <div class="label"><b>Where everything lives</b></div>
+  <table class="map">
+    <tr><th>Feature</th><th>Rail (desktop) / tab bar (phone)</th><th>Home</th></tr>
+    <tr><td>Practice by topic</td><td>Practice · pinned subjects</td><td>Continue · Next up</td></tr>
+    <tr><td>Full past papers</td><td>Papers</td><td>Next up (e.g. "sit 2021 Paper 4")</td></tr>
+    <tr><td>Predicted papers</td><td>Tab inside Papers</td><td>Next up row when new</td></tr>
+    <tr><td>Notes</td><td>Notes (phone: under Me)</td><td>—</td></tr>
+    <tr><td>Progress</td><td>Yours → Progress (phone: Me)</td><td>Streak + dots</td></tr>
+    <tr><td>My worksheets</td><td>Yours → My worksheets (phone: Me)</td><td>—</td></tr>
+    <tr><td>Pepper</td><td>Rail foot (phone: floating)</td><td>—</td></tr>
+    <tr><td>Account</td><td>Name at rail foot (phone: Me)</td><td>—</td></tr>
+    <tr><td>Plans</td><td>Upsell box at rail foot (free) · phone header</td><td>—</td></tr>
+  </table>
+  <div class="notes">
+    <div><h4>Nav rule</h4>Rail = places plus your pinned subjects. A rail has room, which is the risk: it will grow. Hold it to 4 places + "Yours".</div>
+    <div><h4>Good</h4><ul><li>Feels like an app; subjects one click away everywhere.</li><li>Phone tab bar is the most familiar mobile pattern.</li></ul></div>
+    <div><h4>Risks</h4><ul><li>Biggest build: every signed-in page changes shell; two nav systems (guest bar vs rail) to maintain.</li><li>Only 7% of signed-in visits are on phones, so the tab bar helps few.</li><li>Takes width from bank pages.</li></ul></div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept C · Subject hub — PastPaperPrep dashboard</title>
+<link rel="stylesheet" href="mockup.css">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+  .rel { position: relative; }
+  .hubhead .meta { font-size: 13.5px; color: var(--ink-soft); margin-top: 4px; }
+  .hubhead .btn { margin-left: auto; }
+  .freq { font-size: 11.5px; color: var(--accent); font-weight: 600; margin-left: 6px; }
+  .ppage .hubhead { padding: 14px; gap: 12px; flex-wrap: wrap; }
+  .ppage .hubhead .ico { width: 44px; height: 44px; font-size: 24px; }
+  .ppage .hubhead h1 { font-size: 22px; }
+  .ppage .hubhead .btn { margin-left: 0; width: 100%; justify-content: center; }
+  .ppage .topiclist { grid-template-columns: 1fr; }
+  .hscroll { display: flex; gap: 8px; overflow: hidden; }
+  .switch { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px 0 5px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface-raised); font-weight: 600; font-size: 14px; }
+  .switch span { width: 26px; height: 26px; border-radius: 7px; background: var(--pastel); color: var(--accent); display: grid; place-items: center; font-size: 15px; }
+  .lockrow { display: flex; align-items: center; gap: 10px; padding: 11px 2px; font-size: 13.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="deck">
+  <div class="deck-top">
+    <div>
+      <div class="kicker">Concept C</div>
+      <h1>Subject hub</h1>
+      <p class="idea">Students revise one subject at a time, so the dashboard is one subject at a time. Pick a subject and everything for it sits under tabs: Topics, Papers, Predicted, Notes, Progress. The top bar holds only the subject switcher.</p>
+    </div>
+    <nav class="deck-nav"><a href="index.html">Overview</a><a href="concept-a-today.html">A · Today</a><a href="concept-b-sidebar.html">B · Sidebar</a><a href="concept-c-subject-hub.html" aria-current="page">C · Subject hub</a></nav>
+  </div>
+
+  <!-- PAID DESKTOP -->
+  <div class="label"><b>Signed in · paid</b> desktop</div>
+  <div class="frame desktop rel">
+    <div class="chrome"><i></i><i></i><i></i><span>pastpaperprep.com/dashboard/igcse-chemistry-0620</span></div>
+    <header class="hdr">
+      <a class="brand" href="#"><span class="brand-mark"><i class="ph-bold ph-book-open-text"></i></span>PastPaperPrep</a>
+      <div class="hubbar">
+        <a class="chip on tone-chem" href="#"><span><i class="ph ph-flask"></i></span>Chemistry</a>
+        <a class="chip tone-math" href="#"><span><i class="ph ph-math-operations"></i></span>Maths</a>
+        <a class="chip tone-phys" href="#"><span><i class="ph ph-atom"></i></span>Physics</a>
+        <a class="chip" href="#" style="padding:0 12px"><i class="ph ph-plus"></i></a>
+      </div>
+      <div class="right"><a class="icon-btn" href="#"><i class="ph ph-magnifying-glass"></i></a><a class="avatar-btn" href="#"><span class="avatar">A</span><i class="ph ph-caret-down"></i></a></div>
+    </header>
+    <main class="page tone-chem" style="display:grid; gap:20px;">
+      <section class="hubhead">
+        <div class="ico"><i class="ph ph-flask"></i></div>
+        <div><h1>Chemistry 0620</h1><div class="meta">Exams in 6 months · 3-week streak · 41% of topics started</div></div>
+        <a class="btn primary" href="#">Continue: Acids, bases and salts <i class="ph-bold ph-arrow-right"></i></a>
+      </section>
+      <nav class="subtabs"><a class="on" href="#">Topics</a><a href="#">Past papers</a><a href="#">Notes</a><a href="#">Progress</a></nav>
+      <div class="topiclist">
+        <div class="topic"><span class="ring done"></span>States of matter<small>Done</small></div>
+        <div class="topic"><span class="ring part"></span>Acids, bases and salts<span class="freq">Comes up every year</span><small>4 to retry</small></div>
+        <div class="topic"><span class="ring part"></span>Stoichiometry<span class="freq">Comes up every year</span><small></small></div>
+        <div class="topic"><span class="ring"></span>Electrochemistry<small></small></div>
+        <div class="topic"><span class="ring"></span>Chemical energetics<small></small></div>
+        <div class="topic"><span class="ring"></span>Organic chemistry<span class="freq">Comes up every year</span><small></small></div>
+        <div class="topic"><span class="ring"></span>Metals<small></small></div>
+        <div class="topic"><span class="ring"></span>Experimental techniques<small></small></div>
+      </div>
+    </main>
+    <a class="pepper" href="#"><span>🌶</span>Ask Pepper</a>
+  </div>
+  <p class="frame-caption">Tabs show only what the subject has: Chemistry has no Notes course yet, so in the build it would hide (shown here for layout). Maths 0580 would add "Predicted". Topics open the bank already filtered.</p>
+
+  <!-- FREE DESKTOP -->
+  <div class="label"><b>Signed in · free</b> desktop · Maths, Predicted tab</div>
+  <div class="frame desktop rel">
+    <div class="chrome"><i></i><i></i><i></i><span>pastpaperprep.com/dashboard/igcse-mathematics-0580</span></div>
+    <header class="hdr">
+      <a class="brand" href="#"><span class="brand-mark"><i class="ph-bold ph-book-open-text"></i></span>PastPaperPrep</a>
+      <div class="hubbar">
+        <a class="chip tone-bio" href="#"><span><i class="ph ph-dna"></i></span>Biology</a>
+        <a class="chip on tone-math" href="#"><span><i class="ph ph-math-operations"></i></span>Maths</a>
+        <a class="chip" href="#" style="padding:0 12px"><i class="ph ph-plus"></i></a>
+      </div>
+      <div class="right"><a class="btn secondary sm" href="#">Plans</a><a class="avatar-btn" href="#"><span class="avatar">M</span><i class="ph ph-caret-down"></i></a></div>
+    </header>
+    <main class="page tone-math" style="display:grid; gap:20px;">
+      <section class="hubhead">
+        <div class="ico"><i class="ph ph-math-operations"></i></div>
+        <div><h1>Mathematics 0580</h1><div class="meta">Free: 2020–2021 papers · 1 predicted paper</div></div>
+        <a class="btn primary" href="#">Continue: Vectors <i class="ph-bold ph-arrow-right"></i></a>
+      </section>
+      <nav class="subtabs"><a href="#">Topics</a><a href="#">Past papers</a><a class="on" href="#">Predicted 2027</a><a href="#">Notes</a><a href="#">Progress</a></nav>
+      <div style="display:grid; gap:0;">
+        <div class="topic"><span class="pill free">Free</span><b>Paper 2 · Set A</b><small>Non-calculator · Extended</small></div>
+        <div class="lockrow"><i class="ph ph-lock-simple"></i>Paper 2 sets B, C · Paper 4 sets A, B, C</div>
+      </div>
+      <div class="planline"><span>Plans add the other predicted papers, the newest past papers and every mark scheme. From $6/month.</span><a class="btn primary sm" href="#">See plans</a></div>
+    </main>
+    <a class="pepper" href="#"><span>🌶</span>Ask Pepper</a>
+  </div>
+
+  <!-- PHONES -->
+  <div class="label"><b>Phone</b> paid · free · guest</div>
+  <div class="phones">
+    <figure><div class="frame phone"><div class="scroll">
+      <div class="phdr"><span class="brand-mark"><i class="ph-bold ph-book-open-text"></i></span><a class="switch tone-chem" href="#"><span><i class="ph ph-flask"></i></span>Chemistry<i class="ph ph-caret-down"></i></a><div class="right"><span class="avatar">A</span></div></div>
+      <div class="ppage tone-chem" style="display:grid; gap:14px;">
+        <section class="hubhead"><div class="ico"><i class="ph ph-flask"></i></div><div><h1>Chemistry 0620</h1><div class="meta">Exams in 6 months · 3-week streak</div></div><a class="btn primary" href="#">Continue <i class="ph-bold ph-arrow-right"></i></a></section>
+        <nav class="subtabs"><a class="on" href="#">Topics</a><a href="#">Papers</a><a href="#">Notes</a><a href="#">Progress</a></nav>
+        <div class="topiclist">
+          <div class="topic"><span class="ring done"></span>States of matter</div>
+          <div class="topic"><span class="ring part"></span>Acids, bases and salts<small>4 to retry</small></div>
+          <div class="topic"><span class="ring part"></span>Stoichiometry</div>
+          <div class="topic"><span class="ring"></span>Electrochemistry</div>
+        </div>
+      </div>
+      <a class="pepper" href="#"><span>🌶</span>Ask Pepper</a>
+    </div></div><figcaption>Paid. The subject switcher replaces the menu's page links.</figcaption></figure>
+    <figure><div class="frame phone"><div class="scroll">
+      <div class="phdr"><span class="brand-mark"><i class="ph-bold ph-book-open-text"></i></span><a class="switch tone-math" href="#"><span><i class="ph ph-math-operations"></i></span>Maths<i class="ph ph-caret-down"></i></a><div class="right"><a class="btn primary sm" href="#">Plans</a></div></div>
+      <div class="ppage tone-math" style="display:grid; gap:14px;">
+        <section class="hubhead"><div class="ico"><i class="ph ph-math-operations"></i></div><div><h1>Mathematics 0580</h1><div class="meta">Free: 2020–2021</div></div><a class="btn primary" href="#">Continue <i class="ph-bold ph-arrow-right"></i></a></section>
+        <nav class="subtabs"><a class="on" href="#">Topics</a><a href="#">Papers</a><a href="#">Predicted</a><a href="#">Notes</a></nav>
+        <div class="topiclist">
+          <div class="topic"><span class="ring part"></span>Vectors</div>
+          <div class="topic"><span class="ring"></span>Algebra</div>
+          <div class="topic"><span class="ring"></span>Geometry</div>
+        </div>
+      </div>
+    </div></div><figcaption>Free.</figcaption></figure>
+    <figure><div class="frame phone"><div class="scroll">
+      <div class="phdr"><span class="brand-mark"><i class="ph-bold ph-book-open-text"></i></span><a class="switch tone-chem" href="#"><span><i class="ph ph-flask"></i></span>Chemistry<i class="ph ph-caret-down"></i></a><div class="right"><a class="btn primary sm" href="#">Start free</a></div></div>
+      <div class="ppage tone-chem" style="display:grid; gap:14px;">
+        <section class="hubhead"><div class="ico"><i class="ph ph-flask"></i></div><div><h1>Chemistry 0620</h1><div class="meta">Free: 2020–2021 papers</div></div></section>
+        <nav class="subtabs"><a class="on" href="#">Topics</a><a href="#">Papers</a></nav>
+        <div class="topiclist">
+          <div class="topic"><span class="ring"></span>States of matter</div>
+          <div class="topic"><span class="ring"></span>Acids, bases and salts</div>
+          <div class="topic"><span class="ring"></span>Stoichiometry</div>
+        </div>
+        <div class="guestbar small">Free account saves your rings.<a class="btn primary sm" href="#">Start free</a></div>
+      </div>
+    </div></div><figcaption>Guest. Picking a subject on home opens its hub with the free years.</figcaption></figure>
+  </div>
+
+  <!-- GUEST DESKTOP -->
+  <div class="label"><b>Guest</b> desktop · home hero → subject hub</div>
+  <div class="frame desktop rel" style="min-height:540px">
+    <div class="chrome"><i></i><i></i><i></i><span>pastpaperprep.com</span></div>
+    <header class="hdr">
+      <a class="brand" href="#"><span class="brand-mark"><i class="ph-bold ph-book-open-text"></i></span>PastPaperPrep</a>
+      <nav><a href="#">Subjects</a><a href="#">Pricing</a></nav>
+      <div class="right"><a class="btn ghost" href="#">Log in</a><a class="btn primary" href="#">Start free</a></div>
+    </header>
+    <main class="page" style="display:grid; gap:18px;">
+      <section class="hero-mini"><h1>Past papers, <em>by topic.</em></h1><p style="margin:10px 0 18px; color:#cfd6e6">Pick your subject to start.</p>
+        <div class="hubbar" style="flex-wrap:wrap">
+          <a class="chip tone-math" href="#"><span><i class="ph ph-math-operations"></i></span>Maths 0580</a>
+          <a class="chip tone-chem" href="#"><span><i class="ph ph-flask"></i></span>Chemistry 0620</a>
+          <a class="chip tone-phys" href="#"><span><i class="ph ph-atom"></i></span>Physics 0625</a>
+          <a class="chip tone-bio" href="#"><span><i class="ph ph-dna"></i></span>Biology 0610</a>
+          <a class="chip" href="#" style="padding:0 12px">All subjects</a>
+        </div>
+      </section>
+      <p class="small muted" style="margin:0">The rest of the marketing home stays below the hero. Chosen subject is remembered; their next visit opens that hub.</p>
+    </main>
+  </div>
+
+  <!-- MAP -->
+  <div class="label"><b>Where everything lives</b></div>
+  <table class="map">
+    <tr><th>Feature</th><th>Top bar</th><th>Subject hub</th><th>Avatar menu</th></tr>
+    <tr><td>Practice by topic</td><td>Subject switcher</td><td>Topics tab (rings, "comes up every year")</td><td>—</td></tr>
+    <tr><td>Full past papers</td><td>—</td><td>Past papers tab</td><td>—</td></tr>
+    <tr><td>Predicted papers</td><td>—</td><td>Predicted tab (subjects that have them)</td><td>—</td></tr>
+    <tr><td>Notes</td><td>—</td><td>Notes tab (subjects with a course)</td><td>—</td></tr>
+    <tr><td>Progress</td><td>—</td><td>Progress tab (this subject)</td><td>Progress (all subjects)</td></tr>
+    <tr><td>My worksheets</td><td>—</td><td>—</td><td>My worksheets</td></tr>
+    <tr><td>Pepper</td><td>—</td><td>Floating, as today</td><td>—</td></tr>
+    <tr><td>Plans</td><td>Pricing (guest) · Plans button (free)</td><td>Plan line on locked tabs</td><td>Plan &amp; credits</td></tr>
+  </table>
+  <div class="notes">
+    <div><h4>Nav rule</h4>Nothing feature-shaped goes in the top bar. Every per-subject feature becomes a hub tab, shown only for subjects that have it.</div>
+    <div><h4>Good</h4><ul><li>Strongest focus: one subject, everything for it, topic rings up front.</li><li>Matches how SME and Revision Village file resources under each subject.</li></ul></div>
+    <div><h4>Risks</h4><ul><li>Overlaps the bank page (both list topics); risk of two topic lists to keep in sync.</li><li>No cross-subject "today" view; All Access students with many banks switch a lot.</li><li>Moves Papers and Notes out of the top bar, where SEO pages link from today.</li></ul></div>
+  </div>
+</div>
+</body>
+</html>
