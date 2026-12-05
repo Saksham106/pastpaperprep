@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { BookOpen, CrownSimple, SlidersHorizontal } from "@phosphor-icons/react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BankPicker, type PickerBank } from "@/components/BankPicker";
 import { CheckoutErrorNotice } from "@/components/BillingActions";
 import { MobilePlanBar } from "@/components/MobilePlanBar";
@@ -21,6 +21,9 @@ type Navigate = (url: string) => void;
 type Tier = "banks" | "all";
 /** Why this account can't buy a pass right now (display only; the checkout route decides). */
 export type ExamPassBlock = { kind: "pass"; until: string | null } | { kind: "plan" } | { kind: "grant" } | null;
+
+/** The banks picked on each card, carried between the pricing page's tabs. */
+export type PlanPicks = { single: BankSlug[]; builder: BankSlug[] };
 
 /** Six banks prices as All Access everywhere. */
 const ALL_ACCESS_BANKS = MAX_CUSTOM_BANKS + 1;
@@ -123,9 +126,13 @@ function blockNote(blocked: ExamPassBlock): string | null {
  * The "Exam pass" tab of /pricing: pick the exam session, then One Bank, Build your pass or All Access. Prices come
  * from src/lib/exam-pass.ts; the checkout route recomputes everything.
  */
-export function ExamPassOffer({ authenticated, availableBanks, previewOnly = false, blocked = null, initialSessionId, initialBankIds = [], initialTier, now }: {
+export function ExamPassOffer({ authenticated, availableBanks, previewOnly = false, blocked = null, initialSessionId, initialBankIds = [], initialTier, initialPicks, onPicksChange, now }: {
   authenticated: boolean; availableBanks: readonly Bank[]; previewOnly?: boolean; blocked?: ExamPassBlock;
-  initialSessionId?: string; initialBankIds?: readonly BankSlug[]; initialTier?: Tier; now?: Date;
+  initialSessionId?: string; initialBankIds?: readonly BankSlug[]; initialTier?: Tier;
+  /** Picks carried over from the Monthly/Annual cards; they win over `initialBankIds`. */
+  initialPicks?: PlanPicks | null;
+  onPicksChange?: (picks: PlanPicks) => void;
+  now?: Date;
 }) {
   // The page is static, so this runs in the browser: prices follow the visitor's clock and checkout re-prices on the server.
   const [clock] = useState(() => now ?? new Date());
@@ -133,8 +140,13 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
   const onSale = sessions.filter((entry) => entry.onSale);
   const [sessionId, setSessionId] = useState<ExamPassSessionId | undefined>(() =>
     (onSale.find((entry) => entry.session.id === initialSessionId) ?? onSale[0])?.session.id);
-  const [singleBank, setSingleBank] = useState<BankSlug[]>(() => initialBankIds.length === 1 && initialTier !== "all" ? [...initialBankIds] : []);
-  const [builderBanks, setBuilderBanks] = useState<BankSlug[]>(() => initialBankIds.length > 1 ? [...initialBankIds] : []);
+  const [singleBank, setSingleBank] = useState<BankSlug[]>(() => initialPicks
+    ? initialPicks.single.filter((slug) => availableBanks.some((bank) => bank.slug === slug)).slice(0, 1)
+    : initialBankIds.length === 1 && initialTier !== "all" ? [...initialBankIds] : []);
+  const [builderBanks, setBuilderBanks] = useState<BankSlug[]>(() => initialPicks
+    ? initialPicks.builder.filter((slug) => availableBanks.some((bank) => bank.slug === slug))
+    : initialBankIds.length > 1 ? [...initialBankIds] : []);
+  useEffect(() => { onPicksChange?.({ single: singleBank, builder: builderBanks }); }, [onPicksChange, singleBank, builderBanks]);
   const builderPicker = useRef<HTMLDetailsElement>(null);
   const singlePicker = useRef<HTMLDetailsElement>(null);
   // Which card was picked in last, for the phone checkout bar (as on the subscription cards).
@@ -212,7 +224,7 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
             summaryValue={singleName ?? "Choose a bank"} idPrefix="pass-picker-single" inputName={() => "pass-one-bank"} disabled={Boolean(blocked)} detailsRef={singlePicker} />
           {nudgesOn && singleBank.length === 1 && builderCount < 2 ? <PlanUpgradeNudge interval="pass" passMonths={months} mode="single" selectedBankIds={singleBank} onMoveToBuilder={moveToBuilder} /> : null}
           {singleBank.length === 1
-            ? <ExamPassCheckout tier="banks" sessionId={session.id} bankIds={singleBank} label={`Get pass for ${singleName ?? "1 bank"}`} authenticated={authenticated} previewOnly={previewOnly} blocked={blocked} />
+            ? <ExamPassCheckout tier="banks" sessionId={session.id} bankIds={singleBank} label="Get pass for 1 bank" authenticated={authenticated} previewOnly={previewOnly} blocked={blocked} />
             : <PickPrompt label="Pick a bank" hint={pickHint === "single" ? "Pick a bank first." : null} disabled={Boolean(blocked)} onClick={() => promptPick("single")} />}
         </div>
         <PlanEngraving stage="single" />
