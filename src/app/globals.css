@@ -2289,7 +2289,13 @@ main { min-height: 72vh; }
 .pricing-page .pricing-toggle-sticky .billing-toggle > button:focus-visible { outline: 2px solid #244fca; outline-offset: 2px; }
 .pricing-page .pricing-plan-engraving { top: 90px; right: 0; bottom: auto; left: 0; width: 100%; height: calc(100% - 110px); object-fit: contain; object-position: center 65%; opacity: .14; mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%); }
 .pricing-page .pricing-plan-engraving-builder, .pricing-page .pricing-plan-engraving-all { opacity: .15; }
-@media (max-width: 720px) { .pricing-page .pricing-toggle-sticky { margin-bottom: 18px; } }
+@media (max-width: 720px) { .pricing-page .pricing-toggle-sticky { margin-bottom: 18px; } .pricing-page .pricing-toggle-sticky .billing-toggle > button { white-space: nowrap; padding-inline: 9px; } }
+/* "Exam pass" is wider than the old "Lifetime" tab; keep all three tabs on one line down to 320px phones. */
+@media (max-width: 400px) { .pricing-page .pricing-toggle-sticky .billing-toggle > button { padding-inline: 6px; } }
+@media (max-width: 360px) {
+  .pricing-page .pricing-toggle-sticky .billing-toggle > button { padding-inline: 5px; font-size: .78rem; }
+  .pricing-page .pricing-toggle-sticky .billing-toggle > button span { margin-left: 3px; font-size: .6rem; }
+}
 
 /* Bank toolbar placement on tablets and desktop. Share and Save PDF always take the last
    two tracks, so banks without a Core/Extended picker don't squeeze Save PDF into the 48px
