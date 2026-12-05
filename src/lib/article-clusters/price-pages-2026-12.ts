@@ -30,28 +30,28 @@ const REVISIONDOJO_PRICE: Article = {
   seoTitle: "RevisionDojo Price 2026: Lite, Pro and Ultra Plans",
   description: "RevisionDojo lists Lite, Pro and Ultra at $502 to $918 one-time to May 2027, or $198 to $398 a month, before sales. What each plan includes, and cheaper options.",
   eyebrow: "IB revision prices",
-  answer: "RevisionDojo has three paid plans: Lite, Pro and Ultra. Its list prices for access through the May 2027 IB exams are $502, $688 and $918 one-time, or $198, $278 and $398 billed monthly (US dollars, read 4 December 2026). It sometimes runs sales that cut these, so check the price at checkout. Past papers and predicted papers are limited or unavailable on Lite; they start at Pro.",
+  answer: "RevisionDojo has a free account and three paid plans: Lite, Pro and Ultra. Its list prices for access through the May 2027 IB exams are $502, $688 and $918 one-time, or $198, $278 and $398 billed monthly (US dollars, read 4 December 2026; prices can differ by country). It sometimes runs sales that cut these. The free account lets you browse past papers and answer questions, but marking costs energy; full past-paper access starts at Pro.",
   answerLink: { href: "/past-papers/ib", label: "Free IB past papers and markschemes" },
   publishedAt: "2026-12-04",
   updatedAt: "2026-12-04",
   readingMinutes: 6,
   comparison: {
-    caption: "RevisionDojo plans and PastPaperPrep: list prices before any sale, read 4 December 2026 (US dollars)",
+    caption: "RevisionDojo plans and PastPaperPrep: US-dollar list prices before any sale, read 4 December 2026 (prices can differ by country)",
     headings: ["Option", "PastPaperPrep", "RevisionDojo"],
     rows: [
-      { label: "Free", pastPaperPrep: "Whole IB past papers with markschemes, no sign-up", competitor: "No free plan listed on the pricing page" },
+      { label: "Free", pastPaperPrep: "Whole IB past papers with markschemes, no sign-up", competitor: "Free account: browse past papers and the question bank and write answers; marking costs energy (10 a week); 10 walkthroughs in total" },
       { label: "Pay once", pastPaperPrep: "$299 Lifetime All Access", competitor: "To May 2027: Lite $502, Pro $688, Ultra $918" },
       { label: "Monthly", pastPaperPrep: "$6 one subject; $25 every bank", competitor: "Lite $198, Pro $278, Ultra $398" },
       { label: "Other terms", pastPaperPrep: "Yearly plans", competitor: "Quarterly and semiannual billing" },
       { label: "Yearly", pastPaperPrep: "$48 one subject; $216 every bank", competitor: "No yearly plan shown" },
-      { label: "Past papers", pastPaperPrep: "Free whole papers; real questions by topic in the banks", competitor: "Pro and Ultra (limited or unavailable on Lite)" },
+      { label: "Past papers", pastPaperPrep: "Free whole papers; real questions by topic in the banks", competitor: "Free to browse and answer; full access on Pro and Ultra (limited or unavailable on Lite)" },
     ],
   },
   sections: [
     {
       heading: "RevisionDojo prices",
       paragraphs: [
-        "RevisionDojo's pricing page offers four ways to pay: one-time access through your May 2027 exams, or billing every month, every 3 months or every 6 months. These are its list prices on 4 December 2026, before any sale:",
+        "RevisionDojo's pricing page offers four ways to pay: one-time access through your May 2027 exams, or billing every month, every 3 months or every 6 months. These are its US-dollar list prices on 4 December 2026, before any sale; prices can differ by country:",
       ],
       bullets: [
         "Through May 2027 exams, one-time: Lite $502, Pro $688, Ultra $918.",
@@ -77,7 +77,7 @@ const REVISIONDOJO_PRICE: Article = {
     {
       heading: "Is RevisionDojo worth it?",
       paragraphs: [
-        "It depends on what you will use. If you want notes, lessons, an AI tutor and coursework feedback in one place, Pro is the plan that includes them, listed at $688 to May 2027. If what you need most is past-paper practice, note that Lite does not include past papers, so the cheapest plan with them is Pro.",
+        "It depends on what you will use. If you want notes, lessons, an AI tutor and coursework feedback in one place, Pro is the plan that includes them, listed at $688 to May 2027. If what you need most is past-paper practice, start with the free account, which lets you browse past papers and write answers. Lite lists past papers as limited or unavailable, so the cheapest paid plan with full past-paper access is Pro.",
         "For exam practice alone, compare cheaper routes before paying for a full study platform. Whole IB past papers and their markschemes are free on our site, and our topic banks cost $6 a month for one subject.",
       ],
     },
@@ -89,15 +89,15 @@ const REVISIONDOJO_PRICE: Article = {
   ],
   faqs: [
     { question: "How much is RevisionDojo per month?", answer: "Its list prices on 4 December 2026 were $198 a month for Lite, $278 for Pro and $398 for Ultra. Quarterly and semiannual billing cost less per month, and sales sometimes lower the price further." },
-    { question: "Does RevisionDojo Lite include past papers?", answer: "No. The pricing page lists past papers and predicted papers as limited or unavailable on Lite. They are included from Pro." },
-    { question: "Is there a free RevisionDojo plan?", answer: "The pricing page on 4 December 2026 listed only paid plans: Lite, Pro and Ultra. Its help centre described a free account with weekly limits in October 2026. Free IB past papers with markschemes are on PastPaperPrep without sign-up." },
+    { question: "Does RevisionDojo Lite include past papers?", answer: "Not in full. The pricing page lists past papers and predicted papers as limited or unavailable on Lite; full access is included from Pro. A free account can still browse past papers and write answers." },
+    { question: "Is there a free RevisionDojo plan?", answer: "Yes. Its help centre (checked 4 December 2026) says a free account never expires and needs no card. You can browse the question bank and past papers and write answers; marking an answer costs energy (10 a week), and you get 10 question walkthroughs in total. The pricing page lists only the paid plans." },
     { question: "What happened to RevisionDojo Plus?", answer: "Older reviews describe Free, Plus and Pro plans. On 4 December 2026 the pricing page showed Lite, Pro and Ultra instead." },
   ],
   relatedBanks: [
     { href: "/ib", label: "IB question banks" },
     ...IB_BANKS,
   ],
-  sources: [RD_PRICING, { href: "https://revisiondojo.com/help-center/whats-free", label: "RevisionDojo help centre: What do I get for free? (checked 14 October 2026)" }, OUR_PRICING],
+  sources: [RD_PRICING, { href: "https://revisiondojo.com/help-center/whats-free", label: "RevisionDojo help centre: What do I get for free? (checked 4 December 2026)" }, OUR_PRICING],
 };
 
 const SAVE_MY_EXAMS_PRICE: Article = {
