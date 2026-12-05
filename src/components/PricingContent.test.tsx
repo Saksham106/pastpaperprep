@@ -442,7 +442,7 @@ describe("approved custom-bank pricing", () => {
       expect(screen.getByRole("button", { name: "Exam pass" })).toHaveAttribute("aria-pressed", "true");
       expect(container.querySelector(".pricing-page")).toHaveClass("pricing-page-pass");
       const pass = screen.getByRole("region", { name: "Exam pass" });
-      expect(within(pass).getByText("Pay once. Access until 30 June 2027.")).toBeInTheDocument();
+      expect(within(pass).getByRole("button", { name: "May/June 2027" })).toHaveAttribute("aria-pressed", "true");
       expect(pass.querySelectorAll(".exam-pass-grid > article")).toHaveLength(3);
       expect(within(pass).getByText("$18")).toBeInTheDocument();
       // The subscription grid, its "cancel any time" line and the phone bar are gone; one toggle stays.
@@ -479,7 +479,8 @@ describe("approved custom-bank pricing", () => {
     passButton.focus();
     fireEvent.click(passButton);
     expect(screen.getByRole("heading", { name: "Invest in your future." })).toBeInTheDocument();
-    expect(container.querySelectorAll(".pricing-plan-engraving")).toHaveLength(0);
+    // The pass cards carry the same card artwork.
+    expect(container.querySelectorAll(".pricing-plan-engraving")).toHaveLength(3);
     expect(container.querySelector(".billing-toggle")).toBe(toggle);
     expect(document.activeElement).toBe(passButton);
     fireEvent.click(screen.getByRole("button", { name: /^Annual/ }));

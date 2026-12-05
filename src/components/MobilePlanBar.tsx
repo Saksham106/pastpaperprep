@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { formatSaleCents } from "@/lib/annual-sale";
 import { firstYearAnnualCents, perMonthCents } from "@/lib/annual-vs-monthly";
-import { priceForBankCount, type BillingInterval } from "@/lib/pricing-model";
+import { examPassMonthlyCents } from "@/lib/exam-pass";
+import { formatPrice, priceForBankCount, type BillingInterval } from "@/lib/pricing-model";
 import { trackProductEvent } from "@/lib/product-analytics";
 import { PriceFigure } from "@/components/PriceFigure";
 
@@ -26,8 +27,9 @@ export function mobilePlanBarTerms(interval: BillingInterval, bankCount: number,
 /**
  * Phones only (CSS): once a card has a buyable selection, a bar at the bottom shows what was picked, the per-month
  * price and the real charge, and its button presses that card's own checkout action. Hidden while that action is on screen.
+ * On the exam pass tab (`interval="pass"`) the price is the pass's monthly rate and the charge is the one payment.
  */
-export function MobilePlanBar({ plan, interval, saleLive }: { plan: MobilePlanBarPlan | null; interval: BillingInterval; saleLive: boolean }) {
+export function MobilePlanBar({ plan, interval, saleLive, passMonths }: { plan: MobilePlanBarPlan | null; interval: BillingInterval | "pass"; saleLive: boolean; passMonths?: number }) {
   const [cardActionVisible, setCardActionVisible] = useState(false);
   const mode = plan?.mode;
   const bankCount = plan?.bankCount;
@@ -49,7 +51,12 @@ export function MobilePlanBar({ plan, interval, saleLive }: { plan: MobilePlanBa
   const allAccess = plan.mode === "builder" && plan.bankCount >= 6;
   const label = plan.mode === "single" ? plan.bankName ?? "One bank" : allAccess ? "All Access" : `${plan.bankCount} banks`;
   const annualSale = interval === "annual" && saleLive;
-  const price = formatSaleCents(perMonthCents(interval, plan.bankCount, annualSale));
+  const months = passMonths ?? 1;
+  const passCents = interval === "pass" ? examPassMonthlyCents(allAccess ? "all" : plan.bankCount) : null;
+  const price = interval === "pass" ? formatPrice(passCents ?? 0) : formatSaleCents(perMonthCents(interval, plan.bankCount, annualSale));
+  const terms = interval === "pass"
+    ? `${formatPrice((passCents ?? 0) * months)} once for ${months} ${months === 1 ? "month" : "months"}`
+    : mobilePlanBarTerms(interval, plan.bankCount, annualSale);
 
   function continueToCheckout() {
     const action = cardAction(plan!.mode);
@@ -63,7 +70,7 @@ export function MobilePlanBar({ plan, interval, saleLive }: { plan: MobilePlanBa
       <p>
         <span>{label}</span>
         <strong><PriceFigure value={price} /><small>/mo</small></strong>
-        <span className="mobile-plan-bar-terms">{mobilePlanBarTerms(interval, plan.bankCount, annualSale)}</span>
+        <span className="mobile-plan-bar-terms">{terms}</span>
       </p>
       <button type="button" className="button primary" onClick={continueToCheckout}>Continue</button>
     </div>

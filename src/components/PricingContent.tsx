@@ -1,7 +1,5 @@
 "use client";
 
-import Image from "next/image";
-
 import Link from "next/link";
 import { BookOpen, CrownSimple, SlidersHorizontal } from "@phosphor-icons/react";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -29,6 +27,7 @@ import { PRICING_TESTIMONIALS } from "@/lib/testimonials";
 import { ANNUAL_SALE, ANNUAL_SALE_MAX_PERCENT, annualSaleLiveInBrowser, annualSaleTierForBankCount, formatSaleCents } from "@/lib/annual-sale";
 import { AnnualSaleHeadline, AnnualSalePrice } from "@/components/AnnualSalePrice";
 import { MobilePlanBar } from "@/components/MobilePlanBar";
+import { PlanEngraving } from "@/components/PlanEngraving";
 import { cardAnnualPerMonth } from "@/lib/annual-vs-monthly";
 import { PriceFigure } from "@/components/PriceFigure";
 import { useAnnualSaleLive } from "@/components/useAnnualSaleLive";
@@ -53,15 +52,6 @@ const PLANS = [
 ] as const;
 
 type BillingInterval = "monthly" | "annual";
-
-function PlanEngraving({ stage }: { stage: "single" | "builder" | "all" }) {
-  const artwork = {
-    single: "/artwork/pricing-one-bank-engraving.svg",
-    builder: "/artwork/pricing-builder-corridor.svg",
-    all: "/artwork/pricing-all-access-city.svg",
-  }[stage];
-  return <Image className={`pricing-plan-engraving pricing-plan-engraving-${stage}`} src={artwork} width={340} height={230} unoptimized alt="" aria-hidden="true" loading="eager" decoding="async" />;
-}
 
 function getBuilderMonthlyEquivalentCents(interval: BillingInterval, quantity: number): number | null {
   if (quantity < 2) return null;

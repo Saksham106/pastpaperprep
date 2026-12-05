@@ -5,6 +5,8 @@ import { BookOpen, CrownSimple, SlidersHorizontal } from "@phosphor-icons/react"
 import { useRef, useState } from "react";
 import { BankPicker, type PickerBank } from "@/components/BankPicker";
 import { CheckoutErrorNotice } from "@/components/BillingActions";
+import { MobilePlanBar } from "@/components/MobilePlanBar";
+import { PlanEngraving } from "@/components/PlanEngraving";
 import { PlanUpgradeNudge } from "@/components/PlanUpgradeNudge";
 import type { Bank, BankSlug } from "@/lib/banks";
 import { checkoutErrorCopy, NETWORK_ERROR_COPY, type CheckoutErrorCopy } from "@/lib/checkout-errors";
@@ -100,6 +102,13 @@ function passBillingNote(bankCount: number, months: number): string {
   return `Billed ${formatPrice(monthly * months)} once for ${months} ${months === 1 ? "month" : "months"}. Save ${saving}%`;
 }
 
+function PickPrompt({ label, hint, disabled, onClick }: { label: string; hint: string | null; disabled: boolean; onClick: () => void }) {
+  return <div className="billing-actions">
+    <button className="button primary plan-pick-prompt" type="button" disabled={disabled} onClick={onClick}>{label}</button>
+    {hint ? <p className="custom-bundle-selection-note plan-pick-hint" role="status">{hint}</p> : null}
+  </div>;
+}
+
 function blockNote(blocked: ExamPassBlock): string | null {
   if (!blocked) return null;
   if (blocked.kind === "pass") return blocked.until ? `Your exam pass runs until ${formatExamPassDate(blocked.until)}. You can get another once it ends.` : "Your exam pass is active. You can get another once it ends.";
@@ -124,6 +133,10 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
   const [singleBank, setSingleBank] = useState<BankSlug[]>(() => initialBankIds.length === 1 && initialTier !== "all" ? [...initialBankIds] : []);
   const [builderBanks, setBuilderBanks] = useState<BankSlug[]>(() => initialBankIds.length > 1 ? [...initialBankIds] : []);
   const builderPicker = useRef<HTMLDetailsElement>(null);
+  const singlePicker = useRef<HTMLDetailsElement>(null);
+  // Which card was picked in last, for the phone checkout bar (as on the subscription cards).
+  const [lastPicked, setLastPicked] = useState<"single" | "builder" | null>(null);
+  const [pickHint, setPickHint] = useState<"single" | "builder" | null>(null);
   const session = onSale.find((entry) => entry.session.id === sessionId)?.session;
   const banks = pickerBanks(availableBanks);
   const note = blockNote(blocked);
@@ -146,10 +159,27 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
   }
   function toggleBuilder(slug: BankSlug) {
     setBuilderBanks((current) => current.includes(slug) ? current.filter((id) => id !== slug) : [...current, slug]);
+    setLastPicked("builder"); setPickHint(null);
+  }
+  function pickSingle(slug: BankSlug) {
+    setSingleBank([slug]);
+    setLastPicked("single"); setPickHint(null);
+  }
+  // Until enough banks are picked, the card's button opens its list and says what is missing.
+  function promptPick(card: "single" | "builder") {
+    setPickHint(card);
+    const picker = (card === "single" ? singlePicker : builderPicker).current;
+    if (picker) {
+      picker.open = true;
+      picker.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
+      picker.querySelector<HTMLInputElement>("input:not(:checked):not(:disabled)")?.focus({ preventScroll: true });
+    }
+    trackProductEvent("pick_prompt_click", { mode: card, bankCount: card === "single" ? singleBank.length : builderCount, passSession: session?.id });
   }
   // One Bank's "add a second bank" nudge, as on the subscription cards: the builder keeps that bank and opens its list.
   function moveToBuilder(slug: BankSlug) {
     setBuilderBanks((current) => current.includes(slug) ? current : [...current, slug]);
+    setLastPicked("builder");
     requestAnimationFrame(() => {
       const picker = builderPicker.current;
       if (!picker) return;
@@ -161,15 +191,11 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
   const nudgesOn = !blocked && !previewOnly;
 
   return <section className="exam-pass" aria-label="Exam pass">
-    <div className="exam-pass-session">
-      <strong>Pay once. Access until {until}.</strong>
-      <span>For {session.label} exams · {months} {months === 1 ? "month" : "months"} left · no renewals</span>
-    </div>
-    {sessions.length > 1 ? <div className="exam-pass-sessions" role="group" aria-label="Exam session">
+    <div className="exam-pass-sessions" role="group" aria-label="Your exam session">
       {sessions.map(({ session: option, onSale: open }) => <button key={option.id} type="button" className="exam-pass-chip" aria-pressed={option.id === session.id} disabled={!open} onClick={() => chooseSession(option.id)}>
         {option.label}{open ? null : ` · from ${formatExamPassDate(option.onSaleFrom).replace(/ \d{4}$/, "")}`}
       </button>)}
-    </div> : null}
+    </div>
     {note ? <p className="exam-pass-blocked" role="status">{note}{blocked?.kind === "plan" ? <> <Link href="/account/billing">Manage billing</Link></> : null}</p> : null}
 
     <div className="pricing-decision-grid exam-pass-grid" aria-label="Exam pass options">
@@ -178,13 +204,14 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
         <div className="plan-price"><strong>{formatPrice(examPassMonthlyCents(1))}</strong><span>/ month</span></div>
         <p className="plan-billing-note">{passBillingNote(1, months)}</p>
         <div className="plan-checkout custom-bundle-checkout">
-          <BankPicker banks={banks} mode="single" selected={singleBank} onPick={(slug) => setSingleBank([slug as BankSlug])} title="Choose question bank"
-            summaryValue={singleName ?? "Choose a bank"} idPrefix="pass-picker-single" inputName={() => "pass-one-bank"} disabled={Boolean(blocked)} />
+          <BankPicker banks={banks} mode="single" selected={singleBank} onPick={(slug) => pickSingle(slug as BankSlug)} title="Choose question bank"
+            summaryValue={singleName ?? "Choose a bank"} idPrefix="pass-picker-single" inputName={() => "pass-one-bank"} disabled={Boolean(blocked)} detailsRef={singlePicker} />
           {nudgesOn && singleBank.length === 1 && builderCount < 2 ? <PlanUpgradeNudge interval="pass" mode="single" selectedBankIds={singleBank} onMoveToBuilder={moveToBuilder} /> : null}
           {singleBank.length === 1
             ? <ExamPassCheckout tier="banks" sessionId={session.id} bankIds={singleBank} label={`Get pass for ${singleName ?? "1 bank"}`} authenticated={authenticated} previewOnly={previewOnly} blocked={blocked} />
-            : <div className="billing-actions"><button className="button primary" type="button" disabled>Pick a bank</button></div>}
+            : <PickPrompt label="Pick a bank" hint={pickHint === "single" ? "Pick a bank first." : null} disabled={Boolean(blocked)} onClick={() => promptPick("single")} />}
         </div>
+        <PlanEngraving stage="single" />
       </article>
 
       <article className="pricing-option pricing-option-popular" data-plan-mode="builder" data-plan-tone="builder" data-mobile-order="first">
@@ -200,8 +227,9 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
           {nudgesOn && builderCount >= 2 && !builderAll ? <PlanUpgradeNudge interval="pass" mode="builder" selectedBankIds={builderBanks} /> : null}
           {builderCount >= 2
             ? <ExamPassCheckout tier={builderAll ? "all" : "banks"} sessionId={session.id} bankIds={builderAll ? [] : [...builderBanks].sort()} label={builderAll ? "Get All Access pass" : `Get pass for ${builderCount} banks`} authenticated={authenticated} previewOnly={previewOnly} blocked={blocked} />
-            : <div className="billing-actions"><button className="button primary" type="button" disabled>{builderCount === 1 ? "Pick 1 more bank" : "Pick 2+ banks"}</button></div>}
+            : <PickPrompt label={builderCount === 1 ? "Pick 1 more bank" : "Pick 2+ banks"} hint={pickHint === "builder" ? builderCount === 1 ? "Pick one more bank to continue." : "Pick at least 2 banks to continue." : null} disabled={Boolean(blocked)} onClick={() => promptPick("builder")} />}
         </div>
+        <PlanEngraving stage="builder" />
       </article>
 
       <article className="pricing-option" data-plan-mode="all" data-plan-tone="premium">
@@ -211,9 +239,14 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
         <div className="plan-checkout">
           <ExamPassCheckout tier="all" sessionId={session.id} bankIds={[]} label="Get All Access pass" authenticated={authenticated} previewOnly={previewOnly} blocked={blocked} />
         </div>
+        <PlanEngraving stage="all" />
       </article>
     </div>
     <p className="pricing-assurance">Prices in US dollars · Secure checkout</p>
     <p className="exam-pass-after"><strong>What happens after {until}?</strong> Access stops. Nothing renews and you&apos;re never charged again.</p>
+    {nudgesOn ? <MobilePlanBar
+      plan={lastPicked === "builder" && builderCount >= 2 ? { mode: "builder", bankCount: builderCount }
+        : lastPicked === "single" && singleBank.length === 1 ? { mode: "single", bankCount: 1, bankName: singleName } : null}
+      interval="pass" saleLive={false} passMonths={months} /> : null}
   </section>;
 }
