@@ -5,6 +5,7 @@ import { getLandingManifests, paperPath, topicPath } from "@/lib/search-landing"
 import { pastPaperSitemapPaths } from "@/lib/past-paper-pages";
 import { PAST_PAPER_PAGES_UPDATED } from "@/lib/past-paper-seo";
 import { notesPaths } from "@/lib/revision-notes";
+import { predictedPaperSitemapPaths } from "@/lib/predicted-papers/catalog";
 import { GRADE_THRESHOLDS } from "@/lib/grade-thresholds";
 import { bankLastUpdated, lastUpdated } from "@/lib/updates";
 
@@ -46,6 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const updated = lastUpdated([path.split("/").slice(0, 3).join("/")]);
       return { url: `${SITE_URL}${path}`, ...(updated ? { lastModified: updated } : {}) };
     }),
+    ...predictedPaperSitemapPaths().map((path) => ({ url: `${SITE_URL}${path}` })),
     ...GRADE_THRESHOLDS.map(({ subjectSlug }) => ({ url: `${SITE_URL}/grade-thresholds/${subjectSlug}` })),
   ];
 }

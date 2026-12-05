@@ -33,8 +33,8 @@ export default function PredictedPapersHub() {
               <p>{subject.qualification} · {subject.session}</p>
               <p>{papers.length} {papers.length === 1 ? "paper" : "papers"} · 1 free</p>
               <div className={styles.cardActions}>
-                <Link className="button primary" href={`/predicted-papers/${subject.slug}/${subject.freePaper}`}>Free paper</Link>
-                <Link className="button secondary" href={`/predicted-papers/${subject.slug}`}>All papers</Link>
+                <Link className="button primary" href={`/predicted-papers/${subject.slug}/${subject.freePaper}`} aria-label={`${subject.name} free paper`}>Free paper</Link>
+                <Link className="button secondary" href={`/predicted-papers/${subject.slug}`} aria-label={`All ${subject.name} papers`}>All papers</Link>
               </div>
             </li>
           );

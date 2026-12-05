@@ -24,6 +24,7 @@ import { QuickFacts } from "@/components/QuickFacts";
 import { notesCardForBank, notesLinksForBank } from "@/lib/course-notes/group-lessons";
 import { freeQuestionYears, hasFreeTier } from "@/lib/access";
 import { buildPaperLoginPath, buildPaperPath } from "@/lib/worksheet-build-links";
+import { predictedSubjectForBank } from "@/lib/predicted-papers/catalog";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return getAvailableBanks().map(({ slug }) => ({ slug })); }
@@ -83,6 +84,7 @@ export default async function BankPage({ params }: { params: Promise<{ slug: str
   const topical = topicalCopy(slug, bank.shortName);
   const updated = bankLastUpdated(slug);
   const fullPapers = await resolveSubject(subjectSlugForBank(slug));
+  const predicted = predictedSubjectForBank(slug);
   const catalogBank = getCatalogBanksForDisplay().find((entry) => entry.slug === slug);
   const bankQuote = bankTestimonial(slug);
   const manifest = catalogBank ? await getLandingManifest(slug) : undefined;
@@ -137,6 +139,7 @@ export default async function BankPage({ params }: { params: Promise<{ slug: str
             <p className="bank-hero-stats"><span><strong>{bank.questionCount.toLocaleString()}</strong> questions</span><span><strong>{bank.paperCount}</strong> papers</span><span><strong>{bank.years}</strong></span></p>
             <div className="bank-hero-actions">
               {fullPapers ? <Link className="button secondary" href={`/past-papers/${subjectSlugForBank(slug)}`}>Full past papers</Link> : null}
+              {predicted ? <Link className="button secondary" href={`/predicted-papers/${predicted.slug}`}>Predicted papers</Link> : null}
               {/* The <head> session hint shows one of these before paint; signed-out visitors skip the builder's sign-in redirect. */}
               <IntentPrefetchLink className="button secondary bank-hero-build" data-signed-in-only href={buildPaperPath(slug)}>Build a paper</IntentPrefetchLink>
               <IntentPrefetchLink className="button secondary bank-hero-build" data-signed-out-only href={buildPaperLoginPath(slug)}>Build a paper</IntentPrefetchLink>

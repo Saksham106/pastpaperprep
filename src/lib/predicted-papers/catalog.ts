@@ -53,7 +53,8 @@ export type PredictedManifest = { subjects: ManifestSubject[] };
 export type BundledQuestion = Omit<PredictedQuestion, 'diagram'> & { diagramSvg: string | null };
 export type BundledPaper = { meta: PaperMeta; questions: BundledQuestion[] };
 
-const manifest = manifestJson as PredictedManifest;
+/** Written by build-manifest.mts with `satisfies PredictedManifest`; JSON inference only sees a union of literal shapes. */
+const manifest = manifestJson as unknown as PredictedManifest;
 export const getManifest = () => manifest;
 
 export const paperSlug = (paper: number, set: PaperSet) => `paper-${paper}-set-${set.toLowerCase()}`;
@@ -75,7 +76,12 @@ export function listedSubjects(from: PredictedManifest = manifest): PredictedSub
   return PREDICTED_SUBJECTS.filter(s => getManifestSubject(s.slug, from)?.papers.some(p => p.published));
 }
 
-export const disclaimer = (subject: PredictedSubject) =>
+/** The listed predicted-papers subject for a question bank, if it has one. */
+export function predictedSubjectForBank(bankSlug: string, from: PredictedManifest = manifest): PredictedSubject | undefined {
+  return listedSubjects(from).find(s => s.bankSlug === bankSlug);
+}
+
+export const disclaimer =(subject: PredictedSubject) =>
   `Predicted papers are practice papers based on past-paper patterns. They are not the real 2027 papers and are not made or endorsed by ${subject.examBody}.`;
 
 export const durationLabel = (minutes: number) => {
@@ -83,3 +89,13 @@ export const durationLabel = (minutes: number) => {
   const m = minutes % 60;
   return [h ? `${h} hour${h > 1 ? 's' : ''}` : '', m ? `${m} min` : ''].filter(Boolean).join(' ');
 };
+
+/** Sitemap paths: the hub, each listed subject and its free paper (paid paper pages are indexable but thin, so left out). */
+export function predictedPaperSitemapPaths(from: PredictedManifest = manifest): string[] {
+  const subjects = listedSubjects(from);
+  if (!subjects.length) return [];
+  return ['/predicted-papers', ...subjects.flatMap(s => [
+    `/predicted-papers/${s.slug}`,
+    ...getManifestSubject(s.slug, from)!.papers.filter(p => p.free && p.published).map(p => `/predicted-papers/${s.slug}/${p.slug}`),
+  ])];
+}

@@ -60,6 +60,20 @@ describe("PaperAttempt", () => {
     expect((screen.getByLabelText("Your answer to question 1") as HTMLTextAreaElement).value).toBe("");
   });
 
+  test("IB papers show Section A and Section B, the last three questions in B; Cambridge papers have no sections", () => {
+    const q = (n: number) => ({ ...paper.questions[0], number: n });
+    const ib = { meta: { ...paper.meta, board: "ib" }, questions: [1, 2, 3, 4, 5].map(q) } as unknown as BundledPaper;
+    render(<PaperAttempt {...props} paper={ib} />);
+    const a = screen.getByRole("region", { name: "Section A" });
+    const b = screen.getByRole("region", { name: "Section B" });
+    expect(within(a).getAllByRole("listitem").map((li) => li.id)).toEqual(["q1", "q2"]);
+    expect(within(b).getAllByRole("listitem").map((li) => li.id)).toEqual(["q3", "q4", "q5"]);
+    cleanup();
+    render(<PaperAttempt {...props} />);
+    expect(screen.queryByRole("region", { name: "Section A" })).toBeNull();
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
+  });
+
   test("part labels read like the paper", () => {
     expect([partLabel(""), partLabel("a"), partLabel("b(ii)"), partLabel("iii")]).toEqual(["", "(a)", "(b)(ii)", "(iii)"]);
   });

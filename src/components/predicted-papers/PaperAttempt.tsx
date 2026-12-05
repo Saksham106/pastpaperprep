@@ -22,6 +22,13 @@ type Props = {
 /** "b(ii)" → "(b)(ii)", "a" → "(a)", "" → "". */
 export const partLabel = (label: string) => label.replace(/^([a-z])\(([ivx]+)\)$/, "($1)($2)").replace(/^([a-z]|[ivx]+)$/, "($1)");
 
+/** IB papers have Section A (short response) and Section B (the last three, extended response); Cambridge papers have none. */
+export function paperSections(paper: BundledPaper): { title: string | null; questions: BundledQuestion[] }[] {
+  const qs = paper.questions;
+  if (paper.meta.board !== "ib" || qs.length <= 3) return [{ title: null, questions: qs }];
+  return [{ title: "Section A", questions: qs.slice(0, -3) }, { title: "Section B", questions: qs.slice(-3) }];
+}
+
 const stores = new Map<string, ReturnType<typeof createPersistedStore>>();
 const storeFor = (key: string) => {
   let store = stores.get(key);
@@ -75,18 +82,25 @@ export function PaperAttempt({ subject, slug, bankSlug, sha, free, paper }: Prop
               : "Answer on screen or on paper. When you finish, mark each question with the mark scheme and see a worked solution."}
           </p>
           {marking && <Progress summary={summary} />}
-          <ol className={styles.questions}>
-            {paper.questions.map((q) => (
-              <Question
-                key={q.number}
-                question={q}
-                marking={marking}
-                attempt={attempt}
-                onAnswer={(key, value) => setAttempt({ ...attempt, answers: { ...attempt.answers, [key]: value } })}
-                onMark={(key, value) => setAttempt({ ...attempt, marks: { ...attempt.marks, [key]: value } })}
-              />
-            ))}
-          </ol>
+          {paperSections(paper).map((section) => {
+            const list = (
+              <ol className={styles.questions}>
+                {section.questions.map((q) => (
+                  <Question
+                    key={q.number}
+                    question={q}
+                    marking={marking}
+                    attempt={attempt}
+                    onAnswer={(key, value) => setAttempt({ ...attempt, answers: { ...attempt.answers, [key]: value } })}
+                    onMark={(key, value) => setAttempt({ ...attempt, marks: { ...attempt.marks, [key]: value } })}
+                  />
+                ))}
+              </ol>
+            );
+            if (!section.title) return <div key="all">{list}</div>;
+            const id = `section-${section.title.slice(-1).toLowerCase()}`;
+            return <section key={id} aria-labelledby={id}><h2 id={id} className={styles.sectionTitle}>{section.title}</h2>{list}</section>;
+          })}
           {marking && <button type="button" className="button primary" onClick={() => setStage("results")}>See my results</button>}
         </>
       )}

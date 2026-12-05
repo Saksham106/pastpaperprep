@@ -61,6 +61,7 @@ describe('PastPaperListPage', () => {
     expect(within(screen.getByRole('navigation', { name: 'Browse by paper' })).getByRole('link', { name: /Paper 4/ })).toHaveAttribute('href', '/past-papers/igcse-maths-0580/paper-4');
     expect(screen.getByText('Which 0580 papers do Core and Extended students take?')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Practise IGCSE Maths 0580 questions by topic/ })).toHaveAttribute('href', '/banks/igcse');
+    expect(screen.getByRole('link', { name: /IGCSE Maths 0580 2027 predicted papers/ })).toHaveAttribute('href', '/predicted-papers/igcse-maths-0580');
     expect(ldTypes(container)).toEqual(['BreadcrumbList', 'CollectionPage', 'FAQPage']);
     expectNoVisibleDate(container);
   });

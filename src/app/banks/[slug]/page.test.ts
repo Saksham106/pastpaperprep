@@ -76,6 +76,9 @@ describe("bank route fail-closed behaviour", () => {
     // Full papers is a button beside Build a paper, so it shows on phones too.
     const actions = hero.slice(hero.indexOf('className="bank-hero-actions"'));
     expect(actions).toContain(">Full past papers</Link>");
+    // Banks with predicted papers link to them beside Full past papers.
+    expect(actions).toContain('{predicted ? <Link className="button secondary" href={`/predicted-papers/${predicted.slug}`}>Predicted papers</Link> : null}');
+    expect(source).toContain("const predicted = predictedSubjectForBank(slug);");
     expect(actions).toContain(">Build a paper</IntentPrefetchLink>");
   });
 });

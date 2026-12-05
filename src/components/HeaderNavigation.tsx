@@ -8,8 +8,9 @@ import { NOTES_HOME_HREF } from "@/lib/course-notes/visibility";
 import { requestPracticeMode } from "@/lib/practice-mode";
 import { BOARD_CHANGE_EVENT, readRememberedBoard } from "@/lib/remembered-board";
 
-function current(pathname: string, destination: "papers" | "banks" | "pricing" | "account" | "worksheets" | "dashboard" | "login" | "notes") {
+function current(pathname: string, destination: "papers" | "predicted" | "banks" | "pricing" | "account" | "worksheets" | "dashboard" | "login" | "notes") {
   if (destination === "papers") return pathname === "/past-papers" || pathname.startsWith("/past-papers/");
+  if (destination === "predicted") return pathname === "/predicted-papers" || pathname.startsWith("/predicted-papers/");
   // Topic practice lives on the course picker (/dashboard) and the banks it opens.
   if (destination === "banks") return pathname === "/dashboard" || pathname.startsWith("/banks/");
   if (destination === "pricing") return pathname === "/pricing";
@@ -20,7 +21,7 @@ function current(pathname: string, destination: "papers" | "banks" | "pricing" |
   return pathname === "/dashboard";
 }
 
-export function HeaderNavigation({ authenticated, workspaceIcon, menuOpen = false, onNavigate, trailing, pastPapers = false, paperBoards = [], notes = false }: { authenticated: boolean; workspaceIcon: ReactNode; menuOpen?: boolean; onNavigate?: () => void; trailing?: ReactNode; pastPapers?: boolean; paperBoards?: readonly string[]; notes?: boolean }) {
+export function HeaderNavigation({ authenticated, workspaceIcon, menuOpen = false, onNavigate, trailing, pastPapers = false, paperBoards = [], notes = false, predicted = false }: { authenticated: boolean; workspaceIcon: ReactNode; menuOpen?: boolean; onNavigate?: () => void; trailing?: ReactNode; pastPapers?: boolean; paperBoards?: readonly string[]; notes?: boolean; predicted?: boolean }) {
   const pathname = usePathname();
   // "Full past papers" opens the student's remembered board (set by the home tabs, pricing, banks and paper pages) when
   // that board has a past-papers hub (`paperBoards`, from pastPaperHubBoards); otherwise, and for a board without whole
@@ -41,6 +42,7 @@ export function HeaderNavigation({ authenticated, workspaceIcon, menuOpen = fals
       {/* Desktop: page links sit in the bar's center column, account actions on the right. The phone menu lists both. */}
       <div className="nav-pages">
         {pastPapers && <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className={current(pathname, "papers") ? "nav-active" : undefined} aria-current={current(pathname, "papers") ? "page" : undefined} href={papersHref}>Full past papers</IntentPrefetchLink>}
+        {predicted && <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className={current(pathname, "predicted") ? "nav-active" : undefined} aria-current={current(pathname, "predicted") ? "page" : undefined} href="/predicted-papers">Predicted papers</IntentPrefetchLink>}
         <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className={current(pathname, "banks") ? "nav-active" : undefined} aria-current={current(pathname, "banks") ? "page" : undefined} href="/dashboard" onClick={() => requestPracticeMode("topics")}>Practice by topic</IntentPrefetchLink>
         {notes && <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className={current(pathname, "notes") ? "nav-active" : undefined} aria-current={current(pathname, "notes") ? "page" : undefined} href={NOTES_HOME_HREF}>Notes</IntentPrefetchLink>}
         <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className={`nav-pricing${current(pathname, "pricing") ? " nav-active" : ""}`} aria-current={current(pathname, "pricing") ? "page" : undefined} href="/pricing">Pricing</IntentPrefetchLink>

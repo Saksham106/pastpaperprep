@@ -1,0 +1,1413 @@
+{
+  "meta": {
+    "bankSlug": "ib-hl",
+    "board": "ib",
+    "subject": "IB Mathematics: Analysis and Approaches HL",
+    "paper": 1,
+    "component": "P1",
+    "route": "HL",
+    "set": "A",
+    "session": "May 2027",
+    "durationMinutes": 120,
+    "maxMarks": 110,
+    "calculator": false,
+    "title": "IB Mathematics: Analysis and Approaches HL predicted Paper 1 Set A"
+  },
+  "questions": [
+    {
+      "number": 1,
+      "topic": "Functions",
+      "subtopics": [
+        "Functions and inverses"
+      ],
+      "stem": "The function $f$ is defined by $f(x) = 5 - 2\\mathrm{e}^{3x}$, for $x \\in \\mathbb{R}$.",
+      "diagram": null,
+      "parts": [
+        {
+          "label": "a",
+          "text": "Find an expression for $f^{-1}(x)$.",
+          "marks": 3,
+          "answer": {
+            "kind": "exact",
+            "value": "\\frac{1}{3}\\ln\\left(\\frac{5-x}{2}\\right)",
+            "accept": [
+              "f^{-1}(x) = \\frac{1}{3}\\ln\\left(\\frac{5-x}{2}\\right)",
+              "f^{-1}(x) = \\frac{1}{3}\\ln\\frac{5-x}{2}",
+              "\\frac{1}{3}\\ln\\frac{5-x}{2}",
+              "\\frac{1}{3}\\left(\\ln(5-x)-\\ln 2\\right)",
+              "f^{-1}(x) = \\frac{1}{3}\\left(\\ln(5-x)-\\ln 2\\right)"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "text": "State the domain of $f^{-1}$.",
+          "marks": 1,
+          "answer": {
+            "kind": "exact",
+            "value": "x < 5"
+          }
+        },
+        {
+          "label": "c",
+          "text": "Find the value of $x$ for which $f^{-1}(x) = \\ln 2$.",
+          "marks": 1,
+          "answer": {
+            "kind": "number",
+            "value": -11
+          }
+        }
+      ],
+      "marks": 5,
+      "markScheme": [
+        {
+          "part": "a",
+          "answer": "$x = 5 - 2\\mathrm{e}^{3y}$",
+          "marks": 1,
+          "guidance": "M1 interchanging $x$ and $y$ (may be seen at any stage)"
+        },
+        {
+          "part": "a",
+          "answer": "$\\mathrm{e}^{3y} = \\dfrac{5 - x}{2}$ OR $3y = \\ln\\left(\\dfrac{5 - x}{2}\\right)$",
+          "marks": 1,
+          "guidance": "A1 correctly isolating the exponential term or taking logarithms"
+        },
+        {
+          "part": "a",
+          "answer": "$f^{-1}(x) = \\dfrac{1}{3}\\ln\\left(\\dfrac{5 - x}{2}\\right)$ (or equivalent)",
+          "marks": 1,
+          "guidance": "A1 accept $\\dfrac{1}{3}\\left(\\ln(5 - x) - \\ln 2\\right)$\nNote: Award A0 if the final answer is not written in terms of $x$."
+        },
+        {
+          "part": "b",
+          "answer": "$x < 5$",
+          "marks": 1,
+          "guidance": "A1 accept $x \\in\\, ]-\\infty, 5[$ or equivalent\nNote: Award A0 for $x \\le 5$."
+        },
+        {
+          "part": "c",
+          "answer": "$x = f(\\ln 2) = 5 - 2\\mathrm{e}^{3\\ln 2} = 5 - 16 = -11$",
+          "marks": 1,
+          "guidance": "A1 accept equivalent working from $\\dfrac{5 - x}{2} = 8$"
+        }
+      ],
+      "workedSolution": "1. Write $y = 5 - 2\\mathrm{e}^{3x}$ and interchange: $x = 5 - 2\\mathrm{e}^{3y}$.\n2. Rearrange: $\\mathrm{e}^{3y} = \\dfrac{5 - x}{2}$, so $3y = \\ln\\left(\\dfrac{5 - x}{2}\\right)$.\n3. Hence $f^{-1}(x) = \\dfrac{1}{3}\\ln\\left(\\dfrac{5 - x}{2}\\right)$.\n4. Since $\\mathrm{e}^{3x} > 0$, $f(x) < 5$ and every value below 5 is taken. The range of $f$ is the domain of $f^{-1}$: $x < 5$.\n5. $f^{-1}(x) = \\ln 2$ means $x = f(\\ln 2) = 5 - 2\\mathrm{e}^{3\\ln 2} = 5 - 2(8) = -11$.\n6. Check: $f^{-1}(-11) = \\dfrac{1}{3}\\ln 8 = \\ln 2$ ✓"
+    },
+    {
+      "number": 2,
+      "topic": "Calculus",
+      "subtopics": [
+        "Applications of integration"
+      ],
+      "stem": "The region $R$ is enclosed by the curve $y = 2\\sqrt{x}$ and the line $y = x$.\n\nFind the volume of the solid formed when $R$ is rotated through $2\\pi$ about the $x$-axis.",
+      "diagram": null,
+      "parts": [
+        {
+          "label": "",
+          "text": "",
+          "marks": 5,
+          "answer": {
+            "kind": "number",
+            "value": 33.510321638291124,
+            "exact": "\\frac{32\\pi}{3}"
+          }
+        }
+      ],
+      "marks": 5,
+      "markScheme": [
+        {
+          "part": "",
+          "answer": "$2\\sqrt{x} = x \\Rightarrow 4x = x^2$",
+          "marks": 1,
+          "guidance": "(M1) attempt to find the points of intersection"
+        },
+        {
+          "part": "",
+          "answer": "$x = 0$ and $x = 4$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "",
+          "answer": "$V = \\pi\\displaystyle\\int_0^4 \\left( (2\\sqrt{x})^2 - x^2 \\right) \\mathrm{d}x \\;\\left( = \\pi\\displaystyle\\int_0^4 (4x - x^2)\\, \\mathrm{d}x \\right)$",
+          "marks": 1,
+          "guidance": "M1 attempt to use $\\pi\\int (y_1^2 - y_2^2)\\, \\mathrm{d}x$; condone missing $\\pi$ or limits here\nNote: Award M0 for $\\pi\\int (2\\sqrt{x} - x)^2\\, \\mathrm{d}x$."
+        },
+        {
+          "part": "",
+          "answer": "$= \\pi\\left[ 2x^2 - \\dfrac{x^3}{3} \\right]_0^4 \\;\\left( = \\pi\\left( 32 - \\dfrac{64}{3} \\right) \\right)$",
+          "marks": 1,
+          "guidance": "A1 correct integration"
+        },
+        {
+          "part": "",
+          "answer": "$V = \\dfrac{32\\pi}{3}$",
+          "marks": 1,
+          "guidance": "A1\nNote: Award A0 for $-\\dfrac{32\\pi}{3}$ or for $\\dfrac{32}{3}$ without $\\pi$."
+        }
+      ],
+      "workedSolution": "1. Intersections: $2\\sqrt{x} = x \\Rightarrow 4x = x^2 \\Rightarrow x = 0$ or $x = 4$. For $0 < x < 4$, $2\\sqrt{x} > x$ (e.g. at $x = 1$: $2 > 1$).\n2. Rotating gives a washer: $V = \\pi\\displaystyle\\int_0^4 \\left( (2\\sqrt{x})^2 - x^2 \\right) \\mathrm{d}x = \\pi\\displaystyle\\int_0^4 (4x - x^2)\\, \\mathrm{d}x$.\n3. Integrate: $\\pi\\left[ 2x^2 - \\dfrac{x^3}{3} \\right]_0^4 = \\pi\\left( 32 - \\dfrac{64}{3} \\right)$.\n4. $V = \\dfrac{32\\pi}{3}$.\n5. Check by splitting: the curve alone gives $\\pi\\int_0^4 4x\\, \\mathrm{d}x = 32\\pi$ and the line gives a cone of volume $\\frac{1}{3}\\pi (4^2)(4) = \\frac{64\\pi}{3}$; $32\\pi - \\frac{64\\pi}{3} = \\frac{32\\pi}{3}$ ✓"
+    },
+    {
+      "number": 3,
+      "topic": "Number and algebra",
+      "subtopics": [
+        "Quadratics"
+      ],
+      "stem": "Consider the equation $x^2 - 2kx + k + 6 = 0$, where $k \\in \\mathbb{R}$.",
+      "diagram": null,
+      "parts": [
+        {
+          "label": "a",
+          "text": "Find the set of values of $k$ for which the equation has no real roots.",
+          "marks": 3,
+          "answer": {
+            "kind": "exact",
+            "value": "-2 < k < 3"
+          }
+        },
+        {
+          "label": "b",
+          "text": "For other values of $k$, the equation has real roots $\\alpha$ and $\\beta$.\n\nGiven that $\\dfrac{\\alpha}{\\beta} + \\dfrac{\\beta}{\\alpha} = 10$, find the possible values of $k$.",
+          "marks": 3,
+          "answer": {
+            "kind": "set",
+            "values": [
+              "-3",
+              "6"
+            ]
+          }
+        }
+      ],
+      "marks": 6,
+      "markScheme": [
+        {
+          "part": "a",
+          "answer": "$\\Delta = (-2k)^2 - 4(k + 6) < 0 \\;\\left( 4k^2 - 4k - 24 < 0 \\right)$",
+          "marks": 1,
+          "guidance": "M1 recognising $\\Delta < 0$ and attempting to substitute; condone $\\Delta = 0$ or $\\le 0$ for this mark"
+        },
+        {
+          "part": "a",
+          "answer": "$k^2 - k - 6 = 0 \\Rightarrow (k - 3)(k + 2) = 0$, critical values $k = -2,\\; k = 3$",
+          "marks": 1,
+          "guidance": "A1 both critical values"
+        },
+        {
+          "part": "a",
+          "answer": "$-2 < k < 3$",
+          "marks": 1,
+          "guidance": "A1\nNote: Award A0 for $-2 \\le k \\le 3$."
+        },
+        {
+          "part": "b",
+          "answer": "$\\alpha + \\beta = 2k$, $\\alpha\\beta = k + 6$",
+          "marks": 1,
+          "guidance": "(A1) both correct; may be implied by later working"
+        },
+        {
+          "part": "b",
+          "answer": "$\\dfrac{\\alpha^2 + \\beta^2}{\\alpha\\beta} = \\dfrac{(\\alpha + \\beta)^2 - 2\\alpha\\beta}{\\alpha\\beta} = \\dfrac{4k^2 - 2(k + 6)}{k + 6} = 10 \\;\\left( \\Rightarrow k^2 - 3k - 18 = 0 \\right)$",
+          "marks": 1,
+          "guidance": "M1 attempt to write $\\dfrac{\\alpha}{\\beta} + \\dfrac{\\beta}{\\alpha}$ in terms of $\\alpha + \\beta$ and $\\alpha\\beta$ and set equal to 10"
+        },
+        {
+          "part": "b",
+          "answer": "$(k - 6)(k + 3) = 0 \\Rightarrow k = -3$ or $k = 6$",
+          "marks": 1,
+          "guidance": "A1 both values\nNote: Award A0 if either value is rejected; both give real roots."
+        }
+      ],
+      "workedSolution": "1. No real roots means $\\Delta < 0$: $(-2k)^2 - 4(1)(k + 6) < 0$, so $4k^2 - 4k - 24 < 0$, i.e. $k^2 - k - 6 < 0$.\n2. $(k - 3)(k + 2) < 0$ gives $-2 < k < 3$ (test $k = 0$: $x^2 + 6 = 0$ has no real roots ✓).\n3. Sum and product of roots: $\\alpha + \\beta = 2k$, $\\alpha\\beta = k + 6$.\n4. $\\dfrac{\\alpha}{\\beta} + \\dfrac{\\beta}{\\alpha} = \\dfrac{(\\alpha + \\beta)^2 - 2\\alpha\\beta}{\\alpha\\beta} = \\dfrac{4k^2 - 2k - 12}{k + 6}$.\n5. Set equal to 10: $4k^2 - 2k - 12 = 10k + 60$, so $4k^2 - 12k - 72 = 0$, i.e. $k^2 - 3k - 18 = 0$.\n6. $(k - 6)(k + 3) = 0$, so $k = -3$ or $k = 6$. Both lie outside $-2 < k < 3$, so both give real roots.\n7. Check $k = -3$: $x^2 + 6x + 3 = 0$, $\\alpha^2 + \\beta^2 = 36 - 6 = 30$, $\\alpha\\beta = 3$, ratio $10$ ✓. Check $k = 6$: $x^2 - 12x + 12 = 0$, $\\alpha^2 + \\beta^2 = 144 - 24 = 120$, $\\alpha\\beta = 12$, ratio $10$ ✓"
+    },
+    {
+      "number": 4,
+      "topic": "Number and algebra",
+      "subtopics": [
+        "Proof and induction"
+      ],
+      "stem": "Use mathematical induction to prove that\n$$\\sum_{r=1}^{n} r\\,2^{r} = (n - 1)\\,2^{n+1} + 2$$\nfor all $n \\in \\mathbb{Z}^{+}$.",
+      "diagram": null,
+      "parts": [
+        {
+          "label": "",
+          "text": "",
+          "marks": 7,
+          "answer": {
+            "kind": "show"
+          }
+        }
+      ],
+      "marks": 7,
+      "markScheme": [
+        {
+          "part": "",
+          "answer": "for $n = 1$: LHS $= 1 \\times 2^1 = 2$, RHS $= (1 - 1)2^2 + 2 = 2$, so true for $n = 1$",
+          "marks": 1,
+          "guidance": "R1 both sides must be seen\nNote: Award R0 for a statement such as \"true for $n = 1$\" with no evaluation."
+        },
+        {
+          "part": "",
+          "answer": "assume true for $n = k$, i.e. $\\displaystyle\\sum_{r=1}^{k} r\\,2^{r} = (k - 1)2^{k+1} + 2$",
+          "marks": 1,
+          "guidance": "M1\nNote: Award M0 for statements such as \"let $n = k$\" or \"$n = k$ is true\". Subsequent marks can still be awarded."
+        },
+        {
+          "part": "",
+          "answer": "consider $n = k + 1$: $\\displaystyle\\sum_{r=1}^{k+1} r\\,2^{r} = (k - 1)2^{k+1} + 2 + (k + 1)2^{k+1}$",
+          "marks": 1,
+          "guidance": "M1 adding the $(k + 1)$th term to the assumed sum"
+        },
+        {
+          "part": "",
+          "answer": "$= 2k \\times 2^{k+1} + 2$",
+          "marks": 1,
+          "guidance": "A1 collecting the $2^{k+1}$ terms correctly"
+        },
+        {
+          "part": "",
+          "answer": "$= k \\times 2^{k+2} + 2$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "",
+          "answer": "$= \\left( (k + 1) - 1 \\right)2^{(k+1)+1} + 2$, so true for $n = k + 1$",
+          "marks": 1,
+          "guidance": "A1 must be written in the required form or compared explicitly with the target expression"
+        },
+        {
+          "part": "",
+          "answer": "since true for $n = 1$, and true for $n = k$ implies true for $n = k + 1$, therefore true for all $n \\in \\mathbb{Z}^{+}$",
+          "marks": 1,
+          "guidance": "R1\nNote: Only award the final R1 if at least four of the previous six marks have been awarded."
+        }
+      ],
+      "workedSolution": "1. Base case $n = 1$: LHS $= 1 \\times 2 = 2$; RHS $= 0 \\times 4 + 2 = 2$. True for $n = 1$.\n2. Assume true for $n = k$: $\\displaystyle\\sum_{r=1}^{k} r\\,2^{r} = (k - 1)2^{k+1} + 2$.\n3. For $n = k + 1$, add the next term $(k + 1)2^{k+1}$: $\\displaystyle\\sum_{r=1}^{k+1} r\\,2^{r} = (k - 1)2^{k+1} + (k + 1)2^{k+1} + 2$.\n4. Collect: $(k - 1 + k + 1)2^{k+1} + 2 = 2k \\times 2^{k+1} + 2 = k \\times 2^{k+2} + 2$.\n5. This is $\\left( (k + 1) - 1 \\right)2^{(k+1)+1} + 2$, the formula with $n = k + 1$.\n6. Since true for $n = 1$, and true for $n = k$ implies true for $n = k + 1$, the result holds for all $n \\in \\mathbb{Z}^{+}$ by induction.\n7. Check $n = 3$: $2 + 8 + 24 = 34$ and $2 \\times 16 + 2 = 34$ ✓"
+    },
+    {
+      "number": 5,
+      "topic": "Number and algebra",
+      "subtopics": [
+        "Sequences and series"
+      ],
+      "stem": "The first term of an arithmetic sequence is $a$ and the common difference is $d$, where $d \\neq 0$.\n\nThe first, third and ninth terms of this arithmetic sequence are the first three terms of a geometric sequence.",
+      "diagram": null,
+      "parts": [
+        {
+          "label": "a",
+          "text": "Show that $a = d$.",
+          "marks": 3,
+          "answer": {
+            "kind": "show"
+          }
+        },
+        {
+          "label": "b(i)",
+          "text": "The sum of the first $10$ terms of the arithmetic sequence is $165$.\n\nFind the value of $a$.",
+          "marks": 2,
+          "answer": {
+            "kind": "number",
+            "value": 3
+          }
+        },
+        {
+          "label": "b(ii)",
+          "text": "Find the common ratio of the geometric sequence.",
+          "marks": 1,
+          "answer": {
+            "kind": "number",
+            "value": 3
+          }
+        },
+        {
+          "label": "c",
+          "text": "Find the least value of $n$ for which the sum of the first $n$ terms of the geometric sequence is greater than the sum of the first $40$ terms of the arithmetic sequence.",
+          "marks": 3,
+          "answer": {
+            "kind": "number",
+            "value": 7
+          }
+        }
+      ],
+      "marks": 9,
+      "markScheme": [
+        {
+          "part": "a",
+          "answer": "$\\frac{a+2d}{a} = \\frac{a+8d}{a+2d}$ OR $(a+2d)^2 = a(a+8d)$",
+          "marks": 1,
+          "guidance": "M1 attempt to use a common ratio with the first, third and ninth terms"
+        },
+        {
+          "part": "a",
+          "answer": "$a^2 + 4ad + 4d^2 = a^2 + 8ad$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "a",
+          "answer": "$4d^2 - 4ad = 0$ OR $4d(d - a) = 0$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "a",
+          "answer": "$d \\neq 0 \\Rightarrow a = d$",
+          "marks": 0,
+          "guidance": "AG"
+        },
+        {
+          "part": "b(i)",
+          "answer": "$\\frac{10}{2}\\left(2a + 9a\\right) = 165$ OR $55a = 165$",
+          "marks": 1,
+          "guidance": "M1 attempt to substitute $d = a$ into $S_{10}$ and equate to $165$"
+        },
+        {
+          "part": "b(i)",
+          "answer": "$a = 3$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "b(ii)",
+          "answer": "$r = \\frac{a+2d}{a} = \\frac{9}{3} = 3$",
+          "marks": 1,
+          "guidance": "A1\nNote: accept $r = 3$ from $\\frac{3a}{a}$ with no value of $a$."
+        },
+        {
+          "part": "c",
+          "answer": "$S_{40} = \\frac{40}{2}\\left(2 \\times 3 + 39 \\times 3\\right) = 2460$",
+          "marks": 1,
+          "guidance": "(A1)"
+        },
+        {
+          "part": "c",
+          "answer": "$\\frac{3\\left(3^n - 1\\right)}{3 - 1} > 2460 \\Rightarrow 3^n > 1641$ OR sums $1092$ and $3279$",
+          "marks": 1,
+          "guidance": "(M1) attempt to compare the geometric sum with their $S_{40}$ (inequality, equation or listing sums)\nNote: accept $S_6 = 1092$ and $S_7 = 3279$."
+        },
+        {
+          "part": "c",
+          "answer": "$n = 7$",
+          "marks": 1,
+          "guidance": "A1"
+        }
+      ],
+      "workedSolution": "1. The terms are $u_1 = a$, $u_3 = a + 2d$ and $u_9 = a + 8d$.\n2. They form a geometric sequence, so $(a+2d)^2 = a(a+8d)$.\n3. Expand: $a^2 + 4ad + 4d^2 = a^2 + 8ad$, so $4d^2 - 4ad = 0$, giving $4d(d - a) = 0$.\n4. Since $d \\neq 0$, $a = d$.\n5. $S_{10} = \\frac{10}{2}(2a + 9a) = 55a = 165$, so $a = 3$.\n6. The geometric terms are $3$, $9$, $27$, so $r = 3$.\n7. $S_{40} = \\frac{40}{2}(6 + 117) = 2460$ for the arithmetic sequence.\n8. Geometric sum: $\\frac{3(3^n - 1)}{2} > 2460 \\Rightarrow 3^n > 1641$.\n9. $3^6 = 729 < 1641$ and $3^7 = 2187 > 1641$, so $n = 7$.\n10. Check: $S_6 = 1092 < 2460$ and $S_7 = 3279 > 2460$ ✓"
+    },
+    {
+      "number": 6,
+      "topic": "Geometry and trigonometry",
+      "subtopics": [
+        "Radian measure and sectors"
+      ],
+      "stem": "The sector $OAB$ of a circle has centre $O$ and radius $6$ cm. The length of the arc $AB$ is $4\\pi$ cm.",
+      "diagram": null,
+      "parts": [
+        {
+          "label": "a",
+          "text": "Find $A\\hat{O}B$.",
+          "marks": 1,
+          "answer": {
+            "kind": "number",
+            "value": 2.0943951023931953,
+            "exact": "\\frac{2\\pi}{3}"
+          }
+        },
+        {
+          "label": "b",
+          "text": "Find the exact area of the region bounded by the chord $[AB]$ and the arc $AB$.",
+          "marks": 3,
+          "answer": {
+            "kind": "number",
+            "value": 22.11065457495762,
+            "exact": "12\\pi - 9\\sqrt{3}",
+            "unit": "cm^2"
+          }
+        }
+      ],
+      "marks": 4,
+      "markScheme": [
+        {
+          "part": "a",
+          "answer": "$6\\theta = 4\\pi \\Rightarrow A\\hat{O}B = \\frac{2\\pi}{3}$",
+          "marks": 1,
+          "guidance": "A1 accept $120°$"
+        },
+        {
+          "part": "b",
+          "answer": "area of sector $= \\frac{1}{2} \\times 6^2 \\times \\frac{2\\pi}{3}$ $(= 12\\pi)$",
+          "marks": 1,
+          "guidance": "(A1)\nNote: accept $\\frac{1}{2} \\times 6 \\times 4\\pi$."
+        },
+        {
+          "part": "b",
+          "answer": "area of triangle $OAB = \\frac{1}{2} \\times 6^2 \\times \\sin\\frac{2\\pi}{3}$ $(= 9\\sqrt{3})$",
+          "marks": 1,
+          "guidance": "(M1) attempt to find the area of triangle $OAB$"
+        },
+        {
+          "part": "b",
+          "answer": "$12\\pi - 9\\sqrt{3}$ (cm$^2$)",
+          "marks": 1,
+          "guidance": "A1"
+        }
+      ],
+      "workedSolution": "1. Arc length $= r\\theta$, so $6\\theta = 4\\pi$ and $A\\hat{O}B = \\frac{2\\pi}{3}$.\n2. Sector area $= \\frac{1}{2}r^2\\theta = \\frac{1}{2} \\times 36 \\times \\frac{2\\pi}{3} = 12\\pi$.\n3. Triangle area $= \\frac{1}{2}r^2\\sin\\theta = 18 \\times \\frac{\\sqrt{3}}{2} = 9\\sqrt{3}$.\n4. Region area $= 12\\pi - 9\\sqrt{3}$ cm$^2$.\n5. Check: chord $AB = 2 \\times 6\\sin\\frac{\\pi}{3} = 6\\sqrt{3}$ and the height from $O$ is $6\\cos\\frac{\\pi}{3} = 3$, so the triangle is $\\frac{1}{2} \\times 6\\sqrt{3} \\times 3 = 9\\sqrt{3}$ ✓"
+    },
+    {
+      "number": 7,
+      "topic": "Statistics and probability",
+      "subtopics": [
+        "Conditional probability"
+      ],
+      "stem": "On each school day, Mia either takes the bus or walks to school.\n\nThe probability that she takes the bus is $\\frac{2}{5}$. If she takes the bus, the probability that she is late is $\\frac{1}{4}$. If she walks, the probability that she is late is $\\frac{1}{6}$.",
+      "diagram": null,
+      "parts": [
+        {
+          "label": "a",
+          "text": "Find the probability that Mia is late on a randomly chosen school day.",
+          "marks": 3,
+          "answer": {
+            "kind": "number",
+            "value": 0.2,
+            "exact": "\\frac{1}{5}"
+          }
+        },
+        {
+          "label": "b",
+          "text": "Given that Mia is late on a randomly chosen school day, find the probability that she took the bus.",
+          "marks": 3,
+          "answer": {
+            "kind": "number",
+            "value": 0.5,
+            "exact": "\\frac{1}{2}"
+          }
+        }
+      ],
+      "marks": 6,
+      "markScheme": [
+        {
+          "part": "a",
+          "answer": "P(walks) $= \\frac{3}{5}$",
+          "marks": 1,
+          "guidance": "(A1) seen anywhere, e.g. on a tree diagram"
+        },
+        {
+          "part": "a",
+          "answer": "$\\frac{2}{5} \\times \\frac{1}{4} + \\frac{3}{5} \\times \\frac{1}{6}$ $\\left(= \\frac{1}{10} + \\frac{1}{10}\\right)$",
+          "marks": 1,
+          "guidance": "(M1) attempt to add the two products for being late"
+        },
+        {
+          "part": "a",
+          "answer": "$\\frac{1}{5}$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "b",
+          "answer": "$\\frac{\\text{P(bus and late)}}{\\text{P(late)}}$",
+          "marks": 1,
+          "guidance": "(M1) recognition of conditional probability in context"
+        },
+        {
+          "part": "b",
+          "answer": "$\\frac{\\frac{2}{5} \\times \\frac{1}{4}}{\\frac{1}{5}}$ OR $\\frac{\\frac{1}{10}}{\\frac{1}{5}}$",
+          "marks": 1,
+          "guidance": "(A1) correct numerator $\\frac{1}{10}$"
+        },
+        {
+          "part": "b",
+          "answer": "$\\frac{1}{2}$",
+          "marks": 1,
+          "guidance": "A1FT follow through from their answer to (a)"
+        }
+      ],
+      "workedSolution": "1. P(walks) $= 1 - \\frac{2}{5} = \\frac{3}{5}$.\n2. P(bus and late) $= \\frac{2}{5} \\times \\frac{1}{4} = \\frac{1}{10}$ and P(walks and late) $= \\frac{3}{5} \\times \\frac{1}{6} = \\frac{1}{10}$.\n3. P(late) $= \\frac{1}{10} + \\frac{1}{10} = \\frac{1}{5}$.\n4. P(bus | late) $= \\frac{1/10}{1/5} = \\frac{1}{2}$.\n5. Check with $60$ days: $24$ bus days with $6$ late, $36$ walking days with $6$ late; late on $12$ days, so P(late) $= \\frac{12}{60} = \\frac{1}{5}$ and P(bus | late) $= \\frac{6}{12} = \\frac{1}{2}$ ✓"
+    },
+    {
+      "number": 8,
+      "topic": "Number and algebra",
+      "subtopics": [
+        "Exponents and logarithms"
+      ],
+      "stem": "",
+      "diagram": null,
+      "parts": [
+        {
+          "label": "a",
+          "text": "Solve the equation $3^{x+1} = 5^{x}$. Give your answer in the form $\\frac{\\ln p}{\\ln q}$, where $p, q \\in \\mathbb{Q}$.",
+          "marks": 3,
+          "answer": {
+            "kind": "exact",
+            "value": "\\frac{\\ln 3}{\\ln\\frac{5}{3}}",
+            "accept": [
+              "\\frac{\\ln 3}{\\ln(5/3)}",
+              "\\frac{\\ln 3}{\\ln\\left(\\frac{5}{3}\\right)}",
+              "\\frac{\\ln\\frac{1}{3}}{\\ln\\frac{3}{5}}",
+              "\\frac{\\ln(1/3)}{\\ln(3/5)}"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "text": "Show that the equation $\\log_2(x + 3) - \\log_4 x = 2$ can be written as $x^2 - 10x + 9 = 0$.",
+          "marks": 3,
+          "answer": {
+            "kind": "show"
+          }
+        },
+        {
+          "label": "c",
+          "text": "Hence solve the equation $\\log_2(x + 3) - \\log_4 x = 2$.",
+          "marks": 2,
+          "answer": {
+            "kind": "set",
+            "values": [
+              "x = 1",
+              "x = 9"
+            ]
+          }
+        }
+      ],
+      "marks": 8,
+      "markScheme": [
+        {
+          "part": "a",
+          "answer": "$(x + 1)\\ln 3 = x\\ln 5$",
+          "marks": 1,
+          "guidance": "M1 attempt to take logarithms of both sides\nNote: accept logarithms to any base."
+        },
+        {
+          "part": "a",
+          "answer": "$x(\\ln 5 - \\ln 3) = \\ln 3$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "a",
+          "answer": "$x = \\frac{\\ln 3}{\\ln \\frac{5}{3}}$",
+          "marks": 1,
+          "guidance": "A1 accept equivalent forms such as $\\frac{\\ln \\frac{1}{3}}{\\ln \\frac{3}{5}}$\nNote: award A0 for $\\frac{\\ln 3}{\\ln 5 - \\ln 3}$ not in the required form."
+        },
+        {
+          "part": "b",
+          "answer": "$\\log_4 x = \\frac{\\log_2 x}{\\log_2 4} = \\frac{1}{2}\\log_2 x$ OR $\\log_2(x+3) = \\log_4 (x+3)^2$",
+          "marks": 1,
+          "guidance": "M1 attempt to apply change of base"
+        },
+        {
+          "part": "b",
+          "answer": "$\\log_2 \\frac{(x+3)^2}{x} = 4$ OR $\\log_4 \\frac{(x+3)^2}{x} = 2$",
+          "marks": 1,
+          "guidance": "A1 correct equation with a single logarithm"
+        },
+        {
+          "part": "b",
+          "answer": "$(x + 3)^2 = 16x$",
+          "marks": 1,
+          "guidance": "A1 correct equation without logarithms"
+        },
+        {
+          "part": "b",
+          "answer": "$x^2 + 6x + 9 = 16x \\Rightarrow x^2 - 10x + 9 = 0$",
+          "marks": 0,
+          "guidance": "AG"
+        },
+        {
+          "part": "c",
+          "answer": "$(x - 1)(x - 9) = 0$",
+          "marks": 1,
+          "guidance": "(M1) attempt to solve the quadratic"
+        },
+        {
+          "part": "c",
+          "answer": "$x = 1$, $x = 9$",
+          "marks": 1,
+          "guidance": "A1\nNote: award A0 if either value is rejected. Both satisfy $x > 0$."
+        }
+      ],
+      "workedSolution": "1. (a) Take natural logarithms: $(x+1)\\ln 3 = x\\ln 5$.\n2. Rearrange: $x\\ln 5 - x\\ln 3 = \\ln 3$, so $x = \\frac{\\ln 3}{\\ln 5 - \\ln 3} = \\frac{\\ln 3}{\\ln \\frac{5}{3}}$ (so $p = 3$, $q = \\frac{5}{3}$).\n3. (b) Change of base: $\\log_4 x = \\frac{\\log_2 x}{2}$, so the equation becomes $2\\log_2(x+3) - \\log_2 x = 4$.\n4. Combine: $\\log_2 \\frac{(x+3)^2}{x} = 4$, so $(x+3)^2 = 16x$.\n5. Expand: $x^2 + 6x + 9 = 16x$, so $x^2 - 10x + 9 = 0$.\n6. (c) Factorise: $(x-1)(x-9) = 0$, so $x = 1$ or $x = 9$. Both are positive, so both logarithms are defined.\n7. Check: $x = 1$ gives $\\log_2 4 - \\log_4 1 = 2 - 0 = 2$ ✓; $x = 9$ gives $\\log_2 12 - \\log_4 9 = \\log_2 12 - \\log_2 3 = \\log_2 4 = 2$ ✓"
+    },
+    {
+      "number": 9,
+      "topic": "Geometry and trigonometry",
+      "subtopics": [
+        "Trigonometric identities and equations"
+      ],
+      "stem": "",
+      "diagram": null,
+      "parts": [
+        {
+          "label": "a",
+          "text": "Show that $\\dfrac{1-\\cos 2\\theta+\\sin 2\\theta}{1+\\cos 2\\theta+\\sin 2\\theta}=\\tan\\theta$, for all values of $\\theta$ for which both sides are defined.",
+          "marks": 3,
+          "answer": {
+            "kind": "show"
+          }
+        },
+        {
+          "label": "b",
+          "text": "Hence, or otherwise, solve the equation $\\dfrac{1-\\cos 2\\theta+\\sin 2\\theta}{1+\\cos 2\\theta+\\sin 2\\theta}=2\\sin\\theta$ for $0<\\theta<2\\pi$.",
+          "marks": 5,
+          "answer": {
+            "kind": "exact",
+            "value": "\\frac{\\pi}{3}, \\pi, \\frac{5\\pi}{3}",
+            "accept": [
+              "\\theta = \\frac{\\pi}{3}, \\pi, \\frac{5\\pi}{3}",
+              "\\theta = \\frac{\\pi}{3}, \\theta = \\pi, \\theta = \\frac{5\\pi}{3}"
+            ]
+          }
+        }
+      ],
+      "marks": 8,
+      "markScheme": [
+        {
+          "part": "a",
+          "answer": "$1-\\cos 2\\theta=2\\sin^2\\theta$, $1+\\cos 2\\theta=2\\cos^2\\theta$, $\\sin 2\\theta=2\\sin\\theta\\cos\\theta$",
+          "marks": 1,
+          "guidance": "M1 attempt to use double angle formulae for $\\cos 2\\theta$ and $\\sin 2\\theta$ in the numerator or the denominator\nNote: Accept $\\cos 2\\theta=\\cos^2\\theta-\\sin^2\\theta$ used with $\\sin^2\\theta+\\cos^2\\theta=1$."
+        },
+        {
+          "part": "a",
+          "answer": "$\\dfrac{2\\sin^2\\theta+2\\sin\\theta\\cos\\theta}{2\\cos^2\\theta+2\\sin\\theta\\cos\\theta}$",
+          "marks": 1,
+          "guidance": "A1 correct numerator and denominator"
+        },
+        {
+          "part": "a",
+          "answer": "$=\\dfrac{2\\sin\\theta(\\sin\\theta+\\cos\\theta)}{2\\cos\\theta(\\cos\\theta+\\sin\\theta)}$",
+          "marks": 1,
+          "guidance": "A1 correct factorisation of numerator and denominator"
+        },
+        {
+          "part": "a",
+          "answer": "$=\\dfrac{\\sin\\theta}{\\cos\\theta}=\\tan\\theta$",
+          "marks": 0,
+          "guidance": "AG"
+        },
+        {
+          "part": "b",
+          "answer": "$\\tan\\theta=2\\sin\\theta$",
+          "marks": 1,
+          "guidance": "M1 uses the result from part (a)"
+        },
+        {
+          "part": "b",
+          "answer": "$\\sin\\theta-2\\sin\\theta\\cos\\theta=0\\ \\Rightarrow\\ \\sin\\theta\\,(1-2\\cos\\theta)=0$",
+          "marks": 1,
+          "guidance": "M1 attempt to rearrange and factorise (or otherwise consider $\\sin\\theta=0$)\nNote: Candidates who divide by $\\sin\\theta$ without considering $\\sin\\theta=0$ can be awarded at most M1M0A0A1A0 (for $\\frac{\\pi}{3}$ and $\\frac{5\\pi}{3}$ only)."
+        },
+        {
+          "part": "b",
+          "answer": "$\\sin\\theta=0$ or $\\cos\\theta=\\dfrac{1}{2}$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "b",
+          "answer": "$\\theta=\\dfrac{\\pi}{3},\\ \\dfrac{5\\pi}{3}$",
+          "marks": 1,
+          "guidance": "A1 both values, in radians"
+        },
+        {
+          "part": "b",
+          "answer": "$\\theta=\\pi$",
+          "marks": 1,
+          "guidance": "A1\nNote: At $\\theta=\\pi$ the left-hand side is defined (denominator $=2$), so $\\theta=\\pi$ must be included.\nAward A1A0 for three correct values with any extra values (e.g. $0$ or $2\\pi$)."
+        }
+      ],
+      "workedSolution": "1. Use $1-\\cos 2\\theta=2\\sin^2\\theta$, $1+\\cos 2\\theta=2\\cos^2\\theta$ and $\\sin 2\\theta=2\\sin\\theta\\cos\\theta$.\n2. The left-hand side becomes $\\dfrac{2\\sin^2\\theta+2\\sin\\theta\\cos\\theta}{2\\cos^2\\theta+2\\sin\\theta\\cos\\theta}=\\dfrac{2\\sin\\theta(\\sin\\theta+\\cos\\theta)}{2\\cos\\theta(\\cos\\theta+\\sin\\theta)}$.\n3. Cancel $2(\\sin\\theta+\\cos\\theta)$ to get $\\dfrac{\\sin\\theta}{\\cos\\theta}=\\tan\\theta$.\n4. (b) By part (a) the equation is $\\tan\\theta=2\\sin\\theta$, so $\\sin\\theta=2\\sin\\theta\\cos\\theta$.\n5. Rearrange: $\\sin\\theta\\,(1-2\\cos\\theta)=0$. Do not divide by $\\sin\\theta$.\n6. $\\sin\\theta=0$ gives $\\theta=\\pi$ in $0<\\theta<2\\pi$; $\\cos\\theta=\\frac{1}{2}$ gives $\\theta=\\frac{\\pi}{3},\\ \\frac{5\\pi}{3}$.\n7. Check each value makes the denominator non-zero: at $\\theta=\\pi$ it is $1+1+0=2$; at $\\frac{\\pi}{3}$ and $\\frac{5\\pi}{3}$ it is $\\frac{1}{2}\\pm\\frac{\\sqrt3}{2}\\neq0$.\n8. $\\theta=\\dfrac{\\pi}{3},\\ \\pi,\\ \\dfrac{5\\pi}{3}$"
+    },
+    {
+      "number": 10,
+      "topic": "Number and algebra",
+      "subtopics": [
+        "Complex numbers"
+      ],
+      "stem": "Let $u=1+\\sqrt{3}\\,\\mathrm{i}$ and $v=1-\\mathrm{i}$.",
+      "diagram": null,
+      "parts": [
+        {
+          "label": "a",
+          "text": "Write $u$ and $v$ in the form $r\\mathrm{e}^{\\mathrm{i}\\theta}$, where $r>0$ and $-\\pi<\\theta\\le\\pi$.",
+          "marks": 2,
+          "answer": {
+            "kind": "exact",
+            "value": "u = 2e^{\\frac{\\pi}{3}i}, v = \\sqrt{2}e^{-\\frac{\\pi}{4}i}",
+            "accept": [
+              "u = 2e^{i\\pi/3}, v = \\sqrt{2}e^{-i\\pi/4}",
+              "u = 2e^{\\frac{i\\pi}{3}}, v = \\sqrt{2}e^{-\\frac{i\\pi}{4}}",
+              "u = 2e^{i\\frac{\\pi}{3}}, v = \\sqrt{2}e^{-i\\frac{\\pi}{4}}"
+            ]
+          }
+        },
+        {
+          "label": "b(i)",
+          "text": "Hence find $\\dfrac{u}{v}$ in the form $r\\mathrm{e}^{\\mathrm{i}\\theta}$, where $r>0$ and $-\\pi<\\theta\\le\\pi$.",
+          "marks": 2,
+          "answer": {
+            "kind": "exact",
+            "value": "\\sqrt{2}e^{\\frac{7\\pi}{12}i}",
+            "accept": [
+              "\\sqrt{2}e^{i7\\pi/12}",
+              "\\sqrt{2}e^{7\\pi i/12}",
+              "\\sqrt{2}e^{\\frac{7\\pi i}{12}}",
+              "\\sqrt{2}e^{i\\frac{7\\pi}{12}}",
+              "\\frac{u}{v} = \\sqrt{2}e^{i7\\pi/12}"
+            ]
+          }
+        },
+        {
+          "label": "b(ii)",
+          "text": "By writing $\\dfrac{u}{v}$ in the form $a+b\\mathrm{i}$, where $a,b\\in\\mathbb{R}$, show that $\\cos\\dfrac{7\\pi}{12}=\\dfrac{\\sqrt{2}-\\sqrt{6}}{4}$.",
+          "marks": 3,
+          "answer": {
+            "kind": "show"
+          }
+        },
+        {
+          "label": "c",
+          "text": "Find the smallest positive integer $n$ for which $\\left(\\dfrac{u}{v}\\right)^{n}$ is real, and find the value of $\\left(\\dfrac{u}{v}\\right)^{n}$ for this value of $n$.",
+          "marks": 3,
+          "answer": {
+            "kind": "exact",
+            "value": "n = 12, -64",
+            "accept": [
+              "n = 12, (u/v)^{12} = -64",
+              "n = 12, \\left(\\frac{u}{v}\\right)^{12} = -64",
+              "n = 12, value -64"
+            ]
+          }
+        },
+        {
+          "label": "d",
+          "text": "Hence, for the value of $n$ found in part (c), find the three roots of the equation $z^{3}=\\left(\\dfrac{u}{v}\\right)^{n}$, giving your answers in the form $a+b\\mathrm{i}$.",
+          "marks": 3,
+          "answer": {
+            "kind": "set",
+            "values": [
+              "2+2\\sqrt{3}i",
+              "-4",
+              "2-2\\sqrt{3}i"
+            ]
+          }
+        },
+        {
+          "label": "e",
+          "text": "The three roots found in part (d) are represented on an Argand diagram by the points $\\mathrm{P}$, $\\mathrm{Q}$ and $\\mathrm{R}$.\n\nFind the area of triangle $\\mathrm{PQR}$.",
+          "marks": 2,
+          "answer": {
+            "kind": "exact",
+            "value": "12\\sqrt{3}"
+          }
+        }
+      ],
+      "marks": 15,
+      "markScheme": [
+        {
+          "part": "a",
+          "answer": "$u=2\\mathrm{e}^{\\frac{\\pi}{3}\\mathrm{i}}$",
+          "marks": 1,
+          "guidance": "A1 Accept $2\\operatorname{cis}\\frac{\\pi}{3}$."
+        },
+        {
+          "part": "a",
+          "answer": "$v=\\sqrt{2}\\,\\mathrm{e}^{-\\frac{\\pi}{4}\\mathrm{i}}$",
+          "marks": 1,
+          "guidance": "A1 Accept $\\sqrt2\\operatorname{cis}\\left(-\\frac{\\pi}{4}\\right)$.\nNote: Award A1A0 for both correct but with an argument outside $-\\pi<\\theta\\le\\pi$ (e.g. $\\frac{7\\pi}{4}$) or in degrees."
+        },
+        {
+          "part": "b(i)",
+          "answer": "$\\dfrac{2}{\\sqrt2}\\,\\mathrm{e}^{\\left(\\frac{\\pi}{3}+\\frac{\\pi}{4}\\right)\\mathrm{i}}$",
+          "marks": 1,
+          "guidance": "(M1) attempt to divide moduli and subtract arguments"
+        },
+        {
+          "part": "b(i)",
+          "answer": "$\\sqrt{2}\\,\\mathrm{e}^{\\frac{7\\pi}{12}\\mathrm{i}}$",
+          "marks": 1,
+          "guidance": "A1 FT their part (a)"
+        },
+        {
+          "part": "b(ii)",
+          "answer": "$\\dfrac{(1+\\sqrt3\\,\\mathrm{i})(1+\\mathrm{i})}{(1-\\mathrm{i})(1+\\mathrm{i})}$",
+          "marks": 1,
+          "guidance": "M1 attempt to multiply numerator and denominator by $1+\\mathrm{i}$"
+        },
+        {
+          "part": "b(ii)",
+          "answer": "$\\dfrac{1-\\sqrt3}{2}+\\dfrac{1+\\sqrt3}{2}\\,\\mathrm{i}$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "b(ii)",
+          "answer": "$\\sqrt2\\cos\\dfrac{7\\pi}{12}=\\dfrac{1-\\sqrt3}{2}$",
+          "marks": 1,
+          "guidance": "A1 equating real parts with part (b)(i)"
+        },
+        {
+          "part": "b(ii)",
+          "answer": "$\\cos\\dfrac{7\\pi}{12}=\\dfrac{1-\\sqrt3}{2\\sqrt2}=\\dfrac{\\sqrt2-\\sqrt6}{4}$",
+          "marks": 0,
+          "guidance": "AG"
+        },
+        {
+          "part": "c",
+          "answer": "$\\left(\\dfrac{u}{v}\\right)^{n}=\\left(\\sqrt2\\right)^{n}\\mathrm{e}^{\\frac{7n\\pi}{12}\\mathrm{i}}$",
+          "marks": 1,
+          "guidance": "M1 attempt to use De Moivre's theorem"
+        },
+        {
+          "part": "c",
+          "answer": "$\\dfrac{7n}{12}\\in\\mathbb{Z}\\ \\Rightarrow\\ n=12$",
+          "marks": 1,
+          "guidance": "A1 (since $7$ and $12$ have no common factor)"
+        },
+        {
+          "part": "c",
+          "answer": "$\\left(\\sqrt2\\right)^{12}\\mathrm{e}^{7\\pi\\mathrm{i}}=-64$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "d",
+          "answer": "$z^3=-64=64\\,\\mathrm{e}^{(\\pi+2k\\pi)\\mathrm{i}}$",
+          "marks": 1,
+          "guidance": "M1 attempt to use De Moivre's theorem with arguments differing by $\\frac{2\\pi}{3}$ (or to factorise $z^3+64=(z+4)(z^2-4z+16)$)\nFT their value from (c)."
+        },
+        {
+          "part": "d",
+          "answer": "$z=4\\mathrm{e}^{\\frac{\\pi}{3}\\mathrm{i}},\\ 4\\mathrm{e}^{\\pi\\mathrm{i}},\\ 4\\mathrm{e}^{-\\frac{\\pi}{3}\\mathrm{i}}$",
+          "marks": 1,
+          "guidance": "(A1) modulus $4$ and correct arguments (or correct quadratic factor)"
+        },
+        {
+          "part": "d",
+          "answer": "$z=2+2\\sqrt3\\,\\mathrm{i},\\ -4,\\ 2-2\\sqrt3\\,\\mathrm{i}$",
+          "marks": 1,
+          "guidance": "A1 all three in Cartesian form\nNote: Award M1(A1)A0 if the roots are left in exponential form."
+        },
+        {
+          "part": "e",
+          "answer": "$\\dfrac12\\times4\\sqrt3\\times6$",
+          "marks": 1,
+          "guidance": "M1 valid method, e.g. base $=4\\sqrt3$ and height $=6$, or $3\\times\\frac12\\times4\\times4\\sin\\frac{2\\pi}{3}$"
+        },
+        {
+          "part": "e",
+          "answer": "$12\\sqrt3$",
+          "marks": 1,
+          "guidance": "A1 FT their roots"
+        }
+      ],
+      "workedSolution": "1. (a) $|u|=\\sqrt{1+3}=2$, $\\arg u=\\arctan\\sqrt3=\\frac{\\pi}{3}$, so $u=2\\mathrm{e}^{\\frac{\\pi}{3}\\mathrm{i}}$. $|v|=\\sqrt2$, $\\arg v=-\\frac{\\pi}{4}$, so $v=\\sqrt2\\,\\mathrm{e}^{-\\frac{\\pi}{4}\\mathrm{i}}$.\n2. (b)(i) Divide moduli and subtract arguments: $\\dfrac{u}{v}=\\frac{2}{\\sqrt2}\\mathrm{e}^{\\left(\\frac{\\pi}{3}+\\frac{\\pi}{4}\\right)\\mathrm{i}}=\\sqrt2\\,\\mathrm{e}^{\\frac{7\\pi}{12}\\mathrm{i}}$.\n3. (b)(ii) $\\dfrac{u}{v}=\\dfrac{(1+\\sqrt3\\mathrm{i})(1+\\mathrm{i})}{2}=\\dfrac{1-\\sqrt3}{2}+\\dfrac{1+\\sqrt3}{2}\\mathrm{i}$.\n4. Real parts: $\\sqrt2\\cos\\frac{7\\pi}{12}=\\frac{1-\\sqrt3}{2}$, so $\\cos\\frac{7\\pi}{12}=\\frac{1-\\sqrt3}{2\\sqrt2}=\\frac{\\sqrt2-\\sqrt6}{4}$.\n5. (c) By De Moivre, $\\left(\\dfrac{u}{v}\\right)^n=2^{n/2}\\mathrm{e}^{\\frac{7n\\pi}{12}\\mathrm{i}}$. This is real when $\\frac{7n}{12}$ is an integer, so the smallest $n$ is $12$.\n6. $\\left(\\dfrac{u}{v}\\right)^{12}=2^6\\mathrm{e}^{7\\pi\\mathrm{i}}=64\\times(-1)=-64$.\n7. (d) $z^3=-64=64\\mathrm{e}^{(\\pi+2k\\pi)\\mathrm{i}}$, so $z=4\\mathrm{e}^{\\frac{(2k+1)\\pi}{3}\\mathrm{i}}$: $4\\mathrm{e}^{\\frac{\\pi}{3}\\mathrm{i}},\\ 4\\mathrm{e}^{\\pi\\mathrm{i}},\\ 4\\mathrm{e}^{-\\frac{\\pi}{3}\\mathrm{i}}$.\n8. In Cartesian form: $2+2\\sqrt3\\mathrm{i},\\ -4,\\ 2-2\\sqrt3\\mathrm{i}$. (Check: $(z+4)(z^2-4z+16)=z^3+64$.)\n9. (e) The points are $(2,2\\sqrt3)$, $(-4,0)$, $(2,-2\\sqrt3)$. Base (the vertical side) $=4\\sqrt3$, height $=2-(-4)=6$.\n10. Area $=\\frac12\\times4\\sqrt3\\times6=12\\sqrt3$."
+    },
+    {
+      "number": 11,
+      "topic": "Geometry and trigonometry",
+      "subtopics": [
+        "Vectors, lines and planes"
+      ],
+      "stem": "The points $\\mathrm{A}(1,\\,0,\\,2)$, $\\mathrm{B}(3,\\,1,\\,0)$ and $\\mathrm{C}(0,\\,2,\\,1)$ lie in the plane $\\Pi$.",
+      "diagram": null,
+      "parts": [
+        {
+          "label": "a(i)",
+          "text": "Find $\\overrightarrow{\\mathrm{AB}}\\times\\overrightarrow{\\mathrm{AC}}$.",
+          "marks": 3,
+          "answer": {
+            "kind": "exact",
+            "value": "3\\mathbf{i}+4\\mathbf{j}+5\\mathbf{k}",
+            "accept": [
+              "(3, 4, 5)",
+              "\\begin{pmatrix}3\\\\4\\\\5\\end{pmatrix}",
+              "3i+4j+5k"
+            ]
+          }
+        },
+        {
+          "label": "a(ii)",
+          "text": "Hence find the Cartesian equation of $\\Pi$.",
+          "marks": 2,
+          "answer": {
+            "kind": "exact",
+            "value": "3x+4y+5z=13"
+          }
+        },
+        {
+          "label": "b(i)",
+          "text": "The point $\\mathrm{D}$ has coordinates $(7,\\,3,\\,6)$. The line $L$ passes through $\\mathrm{D}$ and is perpendicular to $\\Pi$.\n\nWrite down a vector equation of $L$.",
+          "marks": 1,
+          "answer": {
+            "kind": "exact",
+            "value": "\\mathbf{r}=\\begin{pmatrix}7\\\\3\\\\6\\end{pmatrix}+t\\begin{pmatrix}3\\\\4\\\\5\\end{pmatrix}"
+          }
+        },
+        {
+          "label": "b(ii)",
+          "text": "Find the coordinates of the point $\\mathrm{F}$ where $L$ meets $\\Pi$.",
+          "marks": 3,
+          "answer": {
+            "kind": "exact",
+            "value": "(4,-1,1)"
+          }
+        },
+        {
+          "label": "b(iii)",
+          "text": "Hence find the shortest distance from $\\mathrm{D}$ to $\\Pi$.",
+          "marks": 2,
+          "answer": {
+            "kind": "number",
+            "value": 7.07,
+            "sf": 3,
+            "exact": "5\\sqrt{2}"
+          }
+        },
+        {
+          "label": "c",
+          "text": "Find the area of triangle $\\mathrm{ABC}$.",
+          "marks": 2,
+          "answer": {
+            "kind": "number",
+            "value": 3.54,
+            "sf": 3,
+            "exact": "\\frac{5\\sqrt{2}}{2}"
+          }
+        },
+        {
+          "label": "d(i)",
+          "text": "The line $M$ has vector equation $\\boldsymbol{r}=\\begin{pmatrix}2\\\\5\\\\-3\\end{pmatrix}+s\\begin{pmatrix}1\\\\-2\\\\1\\end{pmatrix}$, where $s\\in\\mathbb{R}$.\n\nShow that $M$ is parallel to $\\Pi$ but does not lie in $\\Pi$.",
+          "marks": 3,
+          "answer": {
+            "kind": "show"
+          }
+        },
+        {
+          "label": "d(ii)",
+          "text": "Find the distance between $M$ and $\\Pi$.",
+          "marks": 3,
+          "answer": {
+            "kind": "number",
+            "value": 0.283,
+            "sf": 3,
+            "exact": "\\frac{\\sqrt{2}}{5}"
+          }
+        }
+      ],
+      "marks": 19,
+      "markScheme": [
+        {
+          "part": "a(i)",
+          "answer": "$\\overrightarrow{\\mathrm{AB}}=\\begin{pmatrix}2\\\\1\\\\-2\\end{pmatrix}$, $\\overrightarrow{\\mathrm{AC}}=\\begin{pmatrix}-1\\\\2\\\\-1\\end{pmatrix}$",
+          "marks": 1,
+          "guidance": "A1 both correct"
+        },
+        {
+          "part": "a(i)",
+          "answer": "$\\begin{pmatrix}2\\\\1\\\\-2\\end{pmatrix}\\times\\begin{pmatrix}-1\\\\2\\\\-1\\end{pmatrix}$",
+          "marks": 1,
+          "guidance": "M1 attempt to find the vector product of their vectors"
+        },
+        {
+          "part": "a(i)",
+          "answer": "$\\begin{pmatrix}3\\\\4\\\\5\\end{pmatrix}$",
+          "marks": 1,
+          "guidance": "A1 accept $3\\mathbf{i}+4\\mathbf{j}+5\\mathbf{k}$"
+        },
+        {
+          "part": "a(ii)",
+          "answer": "$3x+4y+5z=3(1)+4(0)+5(2)$",
+          "marks": 1,
+          "guidance": "M1 attempt to use $\\boldsymbol{r}\\cdot\\boldsymbol{n}=\\boldsymbol{a}\\cdot\\boldsymbol{n}$ with a point in $\\Pi$"
+        },
+        {
+          "part": "a(ii)",
+          "answer": "$3x+4y+5z=13$",
+          "marks": 1,
+          "guidance": "A1 FT their normal"
+        },
+        {
+          "part": "b(i)",
+          "answer": "$\\boldsymbol{r}=\\begin{pmatrix}7\\\\3\\\\6\\end{pmatrix}+t\\begin{pmatrix}3\\\\4\\\\5\\end{pmatrix}$",
+          "marks": 1,
+          "guidance": "A1 FT their normal\nNote: Award A0 if $\\boldsymbol{r}=$ (or equivalent) is omitted."
+        },
+        {
+          "part": "b(ii)",
+          "answer": "$3(7+3t)+4(3+4t)+5(6+5t)=13$",
+          "marks": 1,
+          "guidance": "M1 substitutes their $L$ into their equation of $\\Pi$"
+        },
+        {
+          "part": "b(ii)",
+          "answer": "$63+50t=13\\ \\Rightarrow\\ t=-1$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "b(ii)",
+          "answer": "$\\mathrm{F}(4,\\,-1,\\,1)$",
+          "marks": 1,
+          "guidance": "A1 Note: Condone coordinates given as a position vector."
+        },
+        {
+          "part": "b(iii)",
+          "answer": "$\\overrightarrow{\\mathrm{FD}}=\\begin{pmatrix}3\\\\4\\\\5\\end{pmatrix}$, $\\left|\\overrightarrow{\\mathrm{FD}}\\right|=\\sqrt{9+16+25}$",
+          "marks": 1,
+          "guidance": "(M1) attempt to find $\\left|\\overrightarrow{\\mathrm{FD}}\\right|$"
+        },
+        {
+          "part": "b(iii)",
+          "answer": "$\\sqrt{50}\\ \\left(=5\\sqrt2\\right)$",
+          "marks": 1,
+          "guidance": "A1 FT their F"
+        },
+        {
+          "part": "c",
+          "answer": "$\\dfrac12\\left|\\overrightarrow{\\mathrm{AB}}\\times\\overrightarrow{\\mathrm{AC}}\\right|=\\dfrac12\\sqrt{50}$",
+          "marks": 1,
+          "guidance": "M1 use of half the magnitude of their vector product"
+        },
+        {
+          "part": "c",
+          "answer": "$\\dfrac{5\\sqrt2}{2}\\ \\left(=\\dfrac{\\sqrt{50}}{2}\\right)$",
+          "marks": 1,
+          "guidance": "A1 FT their (a)(i)"
+        },
+        {
+          "part": "d(i)",
+          "answer": "$\\begin{pmatrix}1\\\\-2\\\\1\\end{pmatrix}\\cdot\\begin{pmatrix}3\\\\4\\\\5\\end{pmatrix}$",
+          "marks": 1,
+          "guidance": "M1 attempt to find the scalar product of the direction of $M$ and the normal to $\\Pi$"
+        },
+        {
+          "part": "d(i)",
+          "answer": "$=3-8+5=0$, so $M$ is perpendicular to the normal of $\\Pi$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "d(i)",
+          "answer": "$(2,\\,5,\\,-3)$: $3(2)+4(5)+5(-3)=11\\neq13$",
+          "marks": 1,
+          "guidance": "R1 a point of $M$ shown not to satisfy the equation of $\\Pi$"
+        },
+        {
+          "part": "d(i)",
+          "answer": "so $M$ is parallel to $\\Pi$ but does not lie in $\\Pi$",
+          "marks": 0,
+          "guidance": "AG"
+        },
+        {
+          "part": "d(ii)",
+          "answer": "$3(2+3\\lambda)+4(5+4\\lambda)+5(-3+5\\lambda)=13$",
+          "marks": 1,
+          "guidance": "M1 attempt to find where the line through a point of $M$, perpendicular to $\\Pi$, meets $\\Pi$\nNote: Award M1A1A1 for use of $\\dfrac{|11-13|}{\\sqrt{3^2+4^2+5^2}}$."
+        },
+        {
+          "part": "d(ii)",
+          "answer": "$11+50\\lambda=13\\ \\Rightarrow\\ \\lambda=\\dfrac{1}{25}$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "d(ii)",
+          "answer": "distance $=\\dfrac{1}{25}\\sqrt{50}=\\dfrac{\\sqrt2}{5}$",
+          "marks": 1,
+          "guidance": "A1 accept $\\dfrac{2}{\\sqrt{50}}$ or $\\dfrac{2}{5\\sqrt2}$"
+        }
+      ],
+      "workedSolution": "1. (a)(i) $\\overrightarrow{\\mathrm{AB}}=(2,1,-2)$ and $\\overrightarrow{\\mathrm{AC}}=(-1,2,-1)$.\n2. $\\overrightarrow{\\mathrm{AB}}\\times\\overrightarrow{\\mathrm{AC}}=\\big(1(-1)-(-2)(2),\\ (-2)(-1)-2(-1),\\ 2(2)-1(-1)\\big)=(3,4,5)$.\n3. (a)(ii) $3x+4y+5z=3(1)+4(0)+5(2)=13$. Check with B: $9+4+0=13$ and C: $0+8+5=13$.\n4. (b)(i) $L$ has direction $(3,4,5)$: $\\boldsymbol{r}=\\begin{pmatrix}7\\\\3\\\\6\\end{pmatrix}+t\\begin{pmatrix}3\\\\4\\\\5\\end{pmatrix}$.\n5. (b)(ii) Substitute into $\\Pi$: $3(7+3t)+4(3+4t)+5(6+5t)=13$, so $63+50t=13$ and $t=-1$. $\\mathrm{F}=(4,-1,1)$; check $12-4+5=13$.\n6. (b)(iii) $\\overrightarrow{\\mathrm{FD}}=(3,4,5)$, so the distance is $\\sqrt{9+16+25}=\\sqrt{50}=5\\sqrt2$.\n7. (c) Area $=\\frac12\\left|(3,4,5)\\right|=\\frac12\\sqrt{50}=\\frac{5\\sqrt2}{2}$.\n8. (d)(i) $(1,-2,1)\\cdot(3,4,5)=3-8+5=0$, so $M$ is parallel to $\\Pi$. The point $(2,5,-3)$ gives $6+20-15=11\\neq13$, so $M$ is not in $\\Pi$.\n9. (d)(ii) The line through $(2,5,-3)$ with direction $(3,4,5)$ meets $\\Pi$ when $11+50\\lambda=13$, so $\\lambda=\\frac{1}{25}$.\n10. Distance $=\\frac{1}{25}\\sqrt{50}=\\frac{5\\sqrt2}{25}=\\frac{\\sqrt2}{5}$. (Check: $\\frac{|11-13|}{\\sqrt{50}}=\\frac{2}{5\\sqrt2}=\\frac{\\sqrt2}{5}$.)"
+    },
+    {
+      "number": 12,
+      "topic": "Calculus",
+      "subtopics": [
+        "Differentiation"
+      ],
+      "stem": "Consider the function $f(x)=(x^{2}-3)\\,\\mathrm{e}^{x}$, where $x\\in\\mathbb{R}$.",
+      "diagram": null,
+      "parts": [
+        {
+          "label": "a",
+          "text": "Find the $x$-coordinates of the points where the graph of $y=f(x)$ meets the $x$-axis.",
+          "marks": 2,
+          "answer": {
+            "kind": "set",
+            "values": [
+              "\\sqrt{3}",
+              "-\\sqrt{3}"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "text": "Show that $f'(x)=(x^{2}+2x-3)\\,\\mathrm{e}^{x}$.",
+          "marks": 2,
+          "answer": {
+            "kind": "show"
+          }
+        },
+        {
+          "label": "c",
+          "text": "Find the coordinates of the two stationary points on the graph of $y=f(x)$ and determine, with a reason, whether each is a local maximum or a local minimum.",
+          "marks": 6,
+          "answer": {
+            "kind": "set",
+            "values": [
+              "(-3, 6e^{-3}) \\text{ local maximum}",
+              "(1, -2e) \\text{ local minimum}"
+            ]
+          }
+        },
+        {
+          "label": "d(i)",
+          "text": "Find $f''(x)$, giving your answer in the form $(x^{2}+px+q)\\,\\mathrm{e}^{x}$, where $p,q\\in\\mathbb{Z}$.",
+          "marks": 2,
+          "answer": {
+            "kind": "exact",
+            "value": "(x^{2}+4x-1)e^{x}",
+            "accept": [
+              "f''(x) = (x^2 + 4x - 1)e^x",
+              "f''(x) = (x^{2}+4x-1)\\mathrm{e}^{x}",
+              "(x^{2}+4x-1)\\mathrm{e}^{x}"
+            ]
+          }
+        },
+        {
+          "label": "d(ii)",
+          "text": "Hence show that the graph of $y=f(x)$ has exactly two points of inflection, and find their $x$-coordinates.",
+          "marks": 3,
+          "answer": {
+            "kind": "set",
+            "values": [
+              "-2+\\sqrt{5}",
+              "-2-\\sqrt{5}"
+            ]
+          }
+        },
+        {
+          "label": "e",
+          "text": "It is given that $f(x)\\to0$ as $x\\to-\\infty$.\n\nFind the set of values of $k$ for which the equation $f(x)=k$ has exactly three real solutions.",
+          "marks": 3,
+          "answer": {
+            "kind": "exact",
+            "value": "0<k<6e^{-3}"
+          }
+        }
+      ],
+      "marks": 18,
+      "markScheme": [
+        {
+          "part": "a",
+          "answer": "$x^2-3=0$ (since $\\mathrm{e}^x>0$)",
+          "marks": 1,
+          "guidance": "(M1) recognition that $\\mathrm{e}^x\\neq0$"
+        },
+        {
+          "part": "a",
+          "answer": "$x=\\pm\\sqrt3$",
+          "marks": 1,
+          "guidance": "A1 Note: Award (M1)A0 for $x=\\sqrt3$ only."
+        },
+        {
+          "part": "b",
+          "answer": "attempt to use the product rule",
+          "marks": 1,
+          "guidance": "M1"
+        },
+        {
+          "part": "b",
+          "answer": "$f'(x)=2x\\,\\mathrm{e}^x+(x^2-3)\\,\\mathrm{e}^x$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "b",
+          "answer": "$=(x^2+2x-3)\\,\\mathrm{e}^x$",
+          "marks": 0,
+          "guidance": "AG"
+        },
+        {
+          "part": "c",
+          "answer": "$(x^2+2x-3)\\,\\mathrm{e}^x=0$",
+          "marks": 1,
+          "guidance": "M1 setting $f'(x)=0$"
+        },
+        {
+          "part": "c",
+          "answer": "$(x+3)(x-1)=0\\ \\Rightarrow\\ x=-3,\\ x=1$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "c",
+          "answer": "$(-3,\\ 6\\mathrm{e}^{-3})$",
+          "marks": 1,
+          "guidance": "A1 accept $\\left(-3,\\ \\frac{6}{\\mathrm{e}^3}\\right)$"
+        },
+        {
+          "part": "c",
+          "answer": "$(1,\\ -2\\mathrm{e})$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "c",
+          "answer": "local maximum at $x=-3$, local minimum at $x=1$",
+          "marks": 1,
+          "guidance": "A1 both correct"
+        },
+        {
+          "part": "c",
+          "answer": "$f'(x)$ changes from positive to negative at $x=-3$ and from negative to positive at $x=1$ OR $f''(-3)=-4\\mathrm{e}^{-3}<0$ and $f''(1)=4\\mathrm{e}>0$",
+          "marks": 1,
+          "guidance": "R1\nNote: Do not award A0R1."
+        },
+        {
+          "part": "d(i)",
+          "answer": "attempt to use the product rule on $f'(x)$",
+          "marks": 1,
+          "guidance": "M1"
+        },
+        {
+          "part": "d(i)",
+          "answer": "$f''(x)=(2x+2)\\,\\mathrm{e}^x+(x^2+2x-3)\\,\\mathrm{e}^x=(x^2+4x-1)\\,\\mathrm{e}^x$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "d(ii)",
+          "answer": "$x^2+4x-1=0$",
+          "marks": 1,
+          "guidance": "M1 setting their $f''(x)=0$ and attempting to solve"
+        },
+        {
+          "part": "d(ii)",
+          "answer": "$x=-2\\pm\\sqrt5$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "d(ii)",
+          "answer": "$\\mathrm{e}^x>0$ and $x^2+4x-1$ has two distinct roots, so $f''(x)$ changes sign at each root (concavity changes)",
+          "marks": 1,
+          "guidance": "R1\nNote: Award R0 if the only reason given is $f''(x)=0$."
+        },
+        {
+          "part": "d(ii)",
+          "answer": "so there are exactly two points of inflection",
+          "marks": 0,
+          "guidance": "AG"
+        },
+        {
+          "part": "e",
+          "answer": "upper bound is the local maximum value $6\\mathrm{e}^{-3}$",
+          "marks": 1,
+          "guidance": "(M1) considers intersections of $y=k$ with the graph, using their local maximum"
+        },
+        {
+          "part": "e",
+          "answer": "$f(x)>0$ for $x<-3$ and $f(x)\\to0$ as $x\\to-\\infty$, so $k>0$",
+          "marks": 1,
+          "guidance": "R1 recognising the lower bound $0$ from the horizontal asymptote"
+        },
+        {
+          "part": "e",
+          "answer": "$0<k<6\\mathrm{e}^{-3}$",
+          "marks": 1,
+          "guidance": "A1 Note: Award A0 if either inequality is not strict."
+        }
+      ],
+      "workedSolution": "1. (a) $\\mathrm{e}^x>0$, so $f(x)=0$ only when $x^2-3=0$: $x=\\pm\\sqrt3$.\n2. (b) Product rule: $f'(x)=2x\\,\\mathrm{e}^x+(x^2-3)\\,\\mathrm{e}^x=(x^2+2x-3)\\,\\mathrm{e}^x$.\n3. (c) $f'(x)=0$ gives $(x+3)(x-1)=0$, so $x=-3$ or $x=1$. $f(-3)=6\\mathrm{e}^{-3}$ and $f(1)=-2\\mathrm{e}$.\n4. The sign of $f'(x)$ is the sign of $(x+3)(x-1)$: $+$ for $x<-3$, $-$ for $-3<x<1$, $+$ for $x>1$.\n5. So $(-3,\\,6\\mathrm{e}^{-3})$ is a local maximum and $(1,\\,-2\\mathrm{e})$ is a local minimum.\n6. (d)(i) $f''(x)=(2x+2)\\mathrm{e}^x+(x^2+2x-3)\\mathrm{e}^x=(x^2+4x-1)\\,\\mathrm{e}^x$.\n7. (d)(ii) $f''(x)=0$ gives $x^2+4x-1=0$, so $x=\\frac{-4\\pm\\sqrt{20}}{2}=-2\\pm\\sqrt5$.\n8. $\\mathrm{e}^x>0$ and the quadratic has two distinct roots, so $f''(x)$ changes sign at each: exactly two points of inflection, at $x=-2\\pm\\sqrt5$.\n9. (e) For $x<-\\sqrt3$, $f(x)>0$. As $x$ increases from $-\\infty$, $f$ rises from $0$ to $6\\mathrm{e}^{-3}$ at $x=-3$, falls to $-2\\mathrm{e}$ at $x=1$, then increases without bound.\n10. A horizontal line $y=k$ meets the graph three times only when $0<k<6\\mathrm{e}^{-3}$ (once for $x<-3$, once for $-3<x<-\\sqrt3$, once for $x>1$)."
+    }
+  ],
+  "receipt": {
+    "blueprintSeed": "ib-maths-aa-hl:1:A:ib-aa-hl-2026-may-tz1-p1",
+    "models": {
+      "writer": "opus",
+      "solver": "fable",
+      "audit": "sonnet"
+    },
+    "gates": {
+      "1": {
+        "solveRounds": 1,
+        "agreed": true,
+        "audit": "fixed",
+        "originality": 0.125
+      },
+      "2": {
+        "solveRounds": 1,
+        "agreed": true,
+        "audit": "fixed",
+        "originality": 0.111
+      },
+      "3": {
+        "solveRounds": 1,
+        "agreed": true,
+        "audit": "fixed",
+        "originality": 0.047
+      },
+      "4": {
+        "solveRounds": 1,
+        "agreed": true,
+        "audit": "fixed",
+        "originality": 0.167
+      },
+      "5": {
+        "solveRounds": 1,
+        "agreed": true,
+        "audit": "pass",
+        "originality": 0.057
+      },
+      "6": {
+        "solveRounds": 1,
+        "agreed": true,
+        "audit": "fixed",
+        "originality": 0.079
+      },
+      "7": {
+        "solveRounds": 1,
+        "agreed": true,
+        "audit": "pass",
+        "originality": 0
+      },
+      "8": {
+        "solveRounds": 1,
+        "agreed": true,
+        "audit": "fixed",
+        "originality": 0.125
+      },
+      "9": {
+        "solveRounds": 1,
+        "agreed": true,
+        "audit": "fixed",
+        "originality": 0.071
+      },
+      "10": {
+        "solveRounds": 1,
+        "agreed": true,
+        "audit": "fixed",
+        "originality": 0.047
+      },
+      "11": {
+        "solveRounds": 1,
+        "agreed": true,
+        "audit": "fixed",
+        "originality": 0.055
+      },
+      "12": {
+        "solveRounds": 1,
+        "agreed": true,
+        "audit": "fixed",
+        "originality": 0.041,
+        "manual": [
+          "c"
+        ]
+      }
+    }
+  }
+}

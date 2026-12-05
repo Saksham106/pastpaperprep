@@ -4,8 +4,9 @@ import { GetObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { sha256 } from "./bundle";
 import type { BundledPaper, ManifestPaper } from "./catalog";
 
-/** Paid predicted papers: bundled JSON in the private R2 bucket at this key, loaded only after the access check. */
-export const privatePaperKey = (subject: string, slug: string) => `predicted-papers/${subject}/${slug}.json`;
+import { privatePaperKey } from "./private-paper-key";
+
+export { privatePaperKey };
 
 export type ObjectReader = (key: string) => Promise<string | undefined>;
 

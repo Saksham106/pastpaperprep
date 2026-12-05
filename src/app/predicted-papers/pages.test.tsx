@@ -30,7 +30,8 @@ describe("predicted papers pages", () => {
   test("hub lists the subject with its free paper", () => {
     render(<Hub />);
     expect(screen.getByRole("heading", { level: 1, name: "2027 predicted papers" })).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Free paper" }).getAttribute("href")).toBe("/predicted-papers/igcse-maths-0580/paper-2-set-a");
+    expect(screen.getByRole("link", { name: "IGCSE Maths 0580 free paper" }).getAttribute("href")).toBe("/predicted-papers/igcse-maths-0580/paper-2-set-a");
+    expect(screen.getByRole("link", { name: "All IGCSE Maths 0580 papers" }).getAttribute("href")).toBe("/predicted-papers/igcse-maths-0580");
   });
 
   test("subject page: free, plan and coming-soon sets, usual topics and the disclaimer", async () => {

@@ -55,7 +55,10 @@ function usualTopics(subject: string, paperNumbers: number[]): Record<string, Us
 }
 
 const subjects: ManifestSubject[] = PREDICTED_SUBJECTS.map(subject => {
-  const files = [...papersIn(path.join(FREE_DIR, subject.slug)), ...papersIn(path.join(PAID_DIR, subject.slug))];
+  const freeFiles = papersIn(path.join(FREE_DIR, subject.slug));
+  // The reviewed copy in src/ wins over the run output of the same paper.
+  const copied = new Set(freeFiles.map(f => path.basename(f)));
+  const files = [...freeFiles, ...papersIn(path.join(PAID_DIR, subject.slug)).filter(f => !copied.has(path.basename(f)))];
   const papers = new Map<string, ManifestPaper>();
   for (const old of previous.subjects.find(s => s.slug === subject.slug)?.papers ?? []) papers.set(old.slug, old);
   for (const file of files) {
@@ -63,7 +66,7 @@ const subjects: ManifestSubject[] = PREDICTED_SUBJECTS.map(subject => {
     const paper = JSON.parse(readFileSync(file, 'utf8')) as PredictedPaper;
     const text = bundleText(bundlePaper(paper, d => readFileSync(path.join(file.replace(/\.json$/, ''), d), 'utf8')));
     const free = slug === subject.freePaper;
-    if (free && !file.startsWith(FREE_DIR)) throw new Error(`${subject.slug}/${slug} is the free paper: copy it to ${FREE_DIR}/${subject.slug}/ first`);
+    if (free && !file.startsWith(FREE_DIR)) { console.warn(`skip ${subject.slug}/${slug}: the free paper is listed once copied to ${FREE_DIR}/${subject.slug}/`); continue; }
     papers.set(slug, {
       slug, paper: paper.meta.paper, set: paper.meta.set, title: paper.meta.title,
       durationMinutes: paper.meta.durationMinutes, maxMarks: paper.meta.maxMarks, calculator: paper.meta.calculator,

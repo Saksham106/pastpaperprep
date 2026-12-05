@@ -1,0 +1,993 @@
+{
+  "meta": {
+    "bankSlug": "ib-sl",
+    "board": "ib",
+    "subject": "IB Mathematics: Analysis and Approaches SL",
+    "paper": 1,
+    "component": "P1",
+    "route": "SL",
+    "set": "A",
+    "session": "May 2027",
+    "durationMinutes": 90,
+    "maxMarks": 80,
+    "calculator": false,
+    "title": "IB Mathematics: Analysis and Approaches SL predicted Paper 1 Set A"
+  },
+  "questions": [
+    {
+      "number": 1,
+      "topic": "Calculus",
+      "subtopics": [
+        "Integration"
+      ],
+      "stem": "Consider the function $f$ with derivative $f'(x) = 3\\sqrt{x} - \\dfrac{8}{x^{3}}$, for $x > 0$.",
+      "diagram": null,
+      "parts": [
+        {
+          "label": "a",
+          "text": "Find $\\displaystyle\\int \\left(3\\sqrt{x} - \\frac{8}{x^{3}}\\right) \\mathrm{d}x$.",
+          "marks": 3,
+          "answer": {
+            "kind": "exact",
+            "value": "2x^{3/2} + \\frac{4}{x^2} + c",
+            "accept": [
+              "2x^{3/2} + 4x^{-2} + c",
+              "2x\\sqrt{x} + \\frac{4}{x^2} + c",
+              "\\frac{4}{x^2} + 2x^{3/2} + c"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "text": "The graph of $y = f(x)$ passes through the point $(1,\\ 3)$.\n\nFind $f(x)$.",
+          "marks": 3,
+          "answer": {
+            "kind": "expression",
+            "value": "2*x**(3/2) + 4/x**2 - 3"
+          }
+        }
+      ],
+      "marks": 6,
+      "markScheme": [
+        {
+          "part": "a",
+          "answer": "$\\int \\left(3x^{\\frac{1}{2}} - 8x^{-3}\\right) \\mathrm{d}x$",
+          "marks": 1,
+          "guidance": "(M1) attempt to write both terms as powers of $x$ and integrate (at least one power increased by 1)"
+        },
+        {
+          "part": "a",
+          "answer": "$2x^{\\frac{3}{2}}$",
+          "marks": 1,
+          "guidance": "A1 accept $\\frac{3x^{3/2}}{3/2}$"
+        },
+        {
+          "part": "a",
+          "answer": "$+\\,4x^{-2}\\ (+C)$",
+          "marks": 1,
+          "guidance": "A1 accept $\\frac{4}{x^2}$ or $\\frac{-8x^{-2}}{-2}$\nNote: do not penalize the absence of $+C$ in part (a)."
+        },
+        {
+          "part": "b",
+          "answer": "$3 = 2(1)^{\\frac{3}{2}} + \\frac{4}{1^2} + C$",
+          "marks": 1,
+          "guidance": "(M1) attempt to substitute $(1,\\ 3)$ into their integrated expression with a constant\nNote: award M0 if there is no constant of integration."
+        },
+        {
+          "part": "b",
+          "answer": "$C = -3$",
+          "marks": 1,
+          "guidance": "(A1)"
+        },
+        {
+          "part": "b",
+          "answer": "$f(x) = 2x^{\\frac{3}{2}} + \\frac{4}{x^{2}} - 3$",
+          "marks": 1,
+          "guidance": "A1"
+        }
+      ],
+      "workedSolution": "1. Write the integrand with indices: $3x^{1/2} - 8x^{-3}$.\n2. Integrate each term: $\\int 3x^{1/2}\\,\\mathrm{d}x = \\frac{3x^{3/2}}{3/2} = 2x^{3/2}$ and $\\int -8x^{-3}\\,\\mathrm{d}x = \\frac{-8x^{-2}}{-2} = 4x^{-2}$.\n3. So $\\int f'(x)\\,\\mathrm{d}x = 2x^{3/2} + \\frac{4}{x^2} + C$.\n4. Use $(1,\\ 3)$: $3 = 2 + 4 + C$, so $C = -3$.\n5. $f(x) = 2x^{3/2} + \\frac{4}{x^2} - 3$.\n6. Check: differentiating gives $3x^{1/2} - 8x^{-3}$ ✓ and $f(1) = 2 + 4 - 3 = 3$ ✓"
+    },
+    {
+      "number": 2,
+      "topic": "Functions",
+      "subtopics": [
+        "Function composition and inverses"
+      ],
+      "stem": "Let $f(x) = \\dfrac{x + 4}{3}$ and $g(x) = 6x - 1$, for $x \\in \\mathbb{R}$.",
+      "diagram": null,
+      "parts": [
+        {
+          "label": "a",
+          "text": "Find $f^{-1}(x)$.",
+          "marks": 2,
+          "answer": {
+            "kind": "expression",
+            "value": "3*x - 4"
+          }
+        },
+        {
+          "label": "b",
+          "text": "Solve the equation $(g \\circ f)(x) = f^{-1}(x)$.",
+          "marks": 3,
+          "answer": {
+            "kind": "number",
+            "value": 11
+          }
+        }
+      ],
+      "marks": 5,
+      "markScheme": [
+        {
+          "part": "a",
+          "answer": "$x = \\frac{y + 4}{3}$ OR $3y = x + 4$",
+          "marks": 1,
+          "guidance": "(M1) interchanging $x$ and $y$ (may be seen at any stage) OR attempt to make $x$ the subject"
+        },
+        {
+          "part": "a",
+          "answer": "$f^{-1}(x) = 3x - 4$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "b",
+          "answer": "$(g \\circ f)(x) = 6\\left(\\frac{x+4}{3}\\right) - 1\\ \\ (= 2x + 7)$",
+          "marks": 1,
+          "guidance": "M1 attempt to form $g(f(x))$ (accept unsimplified)"
+        },
+        {
+          "part": "b",
+          "answer": "$2x + 7 = 3x - 4$",
+          "marks": 1,
+          "guidance": "M1 equating their $(g \\circ f)(x)$ to their $f^{-1}(x)$"
+        },
+        {
+          "part": "b",
+          "answer": "$x = 11$",
+          "marks": 1,
+          "guidance": "A1"
+        }
+      ],
+      "workedSolution": "1. Write $y = \\frac{x+4}{3}$ and swap $x$ and $y$: $x = \\frac{y+4}{3}$.\n2. Rearrange: $3x = y + 4$, so $f^{-1}(x) = 3x - 4$.\n3. $(g \\circ f)(x) = g\\left(\\frac{x+4}{3}\\right) = 6 \\cdot \\frac{x+4}{3} - 1 = 2x + 8 - 1 = 2x + 7$.\n4. Solve $2x + 7 = 3x - 4$: $x = 11$.\n5. Check: $f(11) = 5$, $g(5) = 29$; $f^{-1}(11) = 33 - 4 = 29$ ✓"
+    },
+    {
+      "number": 3,
+      "topic": "Geometry and trigonometry",
+      "subtopics": [
+        "Trigonometric functions and identities"
+      ],
+      "stem": "Solve the equation $\\sin 2x = \\cos x$, for $0 \\le x \\le \\pi$.",
+      "diagram": null,
+      "parts": [
+        {
+          "label": "",
+          "text": "",
+          "marks": 5,
+          "answer": {
+            "kind": "set",
+            "values": [
+              "\\frac{\\pi}{6}",
+              "\\frac{\\pi}{2}",
+              "\\frac{5\\pi}{6}"
+            ]
+          }
+        }
+      ],
+      "marks": 5,
+      "markScheme": [
+        {
+          "part": "",
+          "answer": "$2\\sin x\\cos x = \\cos x$",
+          "marks": 1,
+          "guidance": "(M1) attempt to use the double angle identity for $\\sin 2x$"
+        },
+        {
+          "part": "",
+          "answer": "$\\cos x\\,(2\\sin x - 1) = 0$",
+          "marks": 1,
+          "guidance": "M1 attempt to factorise OR rearrange to $=0$ and consider both factors\nNote: award M0 for dividing both sides by $\\cos x$ without considering $\\cos x = 0$; the final A1 for $\\frac{\\pi}{2}$ is then also lost."
+        },
+        {
+          "part": "",
+          "answer": "$\\cos x = 0$ OR $\\sin x = \\frac{1}{2}$",
+          "marks": 1,
+          "guidance": "(A1)"
+        },
+        {
+          "part": "",
+          "answer": "$x = \\frac{\\pi}{6},\\ \\frac{5\\pi}{6}$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "",
+          "answer": "$x = \\frac{\\pi}{2}$",
+          "marks": 1,
+          "guidance": "A1\nNote: do not award the final A1 if any additional solutions in $0 \\le x \\le \\pi$ are seen."
+        }
+      ],
+      "workedSolution": "1. Use $\\sin 2x = 2\\sin x\\cos x$: $2\\sin x\\cos x = \\cos x$.\n2. Rearrange: $2\\sin x\\cos x - \\cos x = 0$, so $\\cos x\\,(2\\sin x - 1) = 0$. (Do not divide by $\\cos x$: it may be zero.)\n3. $\\cos x = 0$ gives $x = \\frac{\\pi}{2}$ in $0 \\le x \\le \\pi$.\n4. $\\sin x = \\frac{1}{2}$ gives $x = \\frac{\\pi}{6}$ or $x = \\pi - \\frac{\\pi}{6} = \\frac{5\\pi}{6}$.\n5. Solutions: $x = \\frac{\\pi}{6},\\ \\frac{\\pi}{2},\\ \\frac{5\\pi}{6}$.\n6. Check $x = \\frac{5\\pi}{6}$: $\\sin\\frac{5\\pi}{3} = -\\frac{\\sqrt{3}}{2}$ and $\\cos\\frac{5\\pi}{6} = -\\frac{\\sqrt{3}}{2}$ ✓"
+    },
+    {
+      "number": 4,
+      "topic": "Number and algebra",
+      "subtopics": [
+        "Exponents and logarithms"
+      ],
+      "stem": "",
+      "diagram": null,
+      "parts": [
+        {
+          "label": "a",
+          "text": "Solve $4^{x+1} = \\left(\\dfrac{1}{2}\\right)^{x-7}$.",
+          "marks": 2,
+          "answer": {
+            "kind": "exact",
+            "value": "\\frac{5}{3}"
+          }
+        },
+        {
+          "label": "b",
+          "text": "Solve $\\log_{3}(x + 6) + \\log_{3} x = 3$, where $x > 0$.",
+          "marks": 4,
+          "answer": {
+            "kind": "number",
+            "value": 3
+          }
+        }
+      ],
+      "marks": 6,
+      "markScheme": [
+        {
+          "part": "a",
+          "answer": "$2^{2(x+1)} = 2^{-(x-7)}$ OR $2x + 2 = 7 - x$",
+          "marks": 1,
+          "guidance": "(M1) attempt to write both sides with the same base"
+        },
+        {
+          "part": "a",
+          "answer": "$x = \\frac{5}{3}$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "b",
+          "answer": "$\\log_{3}\\left(x(x+6)\\right) = 3$",
+          "marks": 1,
+          "guidance": "(M1) correct use of the product law"
+        },
+        {
+          "part": "b",
+          "answer": "$x(x + 6) = 3^{3}\\ \\ (= 27)$",
+          "marks": 1,
+          "guidance": "M1 correct removal of logarithms (exponential form)\nNote: this M1 is independent of the first M1."
+        },
+        {
+          "part": "b",
+          "answer": "$x^{2} + 6x - 27 = 0 \\Rightarrow (x + 9)(x - 3) = 0$",
+          "marks": 1,
+          "guidance": "(A1) correct quadratic or correct factorisation"
+        },
+        {
+          "part": "b",
+          "answer": "$x = 3$",
+          "marks": 1,
+          "guidance": "A1\nNote: award A0 if $x = -9$ is also given as a final answer."
+        }
+      ],
+      "workedSolution": "**(a)**\n1. Write both sides as powers of 2: $4^{x+1} = 2^{2x+2}$ and $\\left(\\frac{1}{2}\\right)^{x-7} = 2^{-(x-7)} = 2^{7-x}$.\n2. Equate the powers: $2x + 2 = 7 - x$, so $3x = 5$ and $x = \\frac{5}{3}$.\n3. Check: both sides equal $2^{16/3}$ ✓\n\n**(b)**\n1. Product law: $\\log_3\\left(x(x+6)\\right) = 3$.\n2. Exponential form: $x(x+6) = 3^3 = 27$.\n3. $x^2 + 6x - 27 = 0$, so $(x + 9)(x - 3) = 0$ and $x = 3$ or $x = -9$.\n4. Reject $x = -9$ since $x > 0$, so $x = 3$.\n5. Check: $\\log_3 9 + \\log_3 3 = 2 + 1 = 3$ ✓"
+    },
+    {
+      "number": 5,
+      "topic": "Number and algebra",
+      "subtopics": [
+        "Sequences and series"
+      ],
+      "stem": "In a geometric sequence, the second term is $24$ and the fifth term is $3$.",
+      "diagram": null,
+      "parts": [
+        {
+          "label": "a",
+          "text": "Find the common ratio.",
+          "marks": 3,
+          "answer": {
+            "kind": "exact",
+            "value": "\\frac{1}{2}"
+          }
+        },
+        {
+          "label": "b",
+          "text": "Find the sum to infinity of this sequence.",
+          "marks": 2,
+          "answer": {
+            "kind": "number",
+            "value": 96
+          }
+        },
+        {
+          "label": "c",
+          "text": "Find the least value of $n$ for which the sum of the first $n$ terms exceeds $95$.",
+          "marks": 2,
+          "answer": {
+            "kind": "number",
+            "value": 7
+          }
+        }
+      ],
+      "marks": 7,
+      "markScheme": [
+        {
+          "part": "a",
+          "answer": "$u_1 r = 24$ and $u_1 r^{4} = 3$",
+          "marks": 1,
+          "guidance": "(M1) attempt to use $u_n = u_1 r^{n-1}$ to set up at least one equation"
+        },
+        {
+          "part": "a",
+          "answer": "$r^{3} = \\frac{3}{24}\\ \\ \\left(= \\frac{1}{8}\\right)$",
+          "marks": 1,
+          "guidance": "(M1) attempt to eliminate $u_1$ (eg dividing their equations)"
+        },
+        {
+          "part": "a",
+          "answer": "$r = \\frac{1}{2}$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "b",
+          "answer": "$u_1 = \\frac{24}{r} = 48$ and $S_\\infty = \\frac{48}{1 - \\frac{1}{2}}$",
+          "marks": 1,
+          "guidance": "(M1) attempt to find $u_1$ and substitute into $S_\\infty = \\frac{u_1}{1 - r}$ (may be seen in (a))"
+        },
+        {
+          "part": "b",
+          "answer": "$S_\\infty = 96$",
+          "marks": 1,
+          "guidance": "A1FT follow through their $u_1$ and their $r$, provided $|r| < 1$"
+        },
+        {
+          "part": "c",
+          "answer": "$\\frac{48\\left(1 - \\left(\\frac{1}{2}\\right)^{n}\\right)}{1 - \\frac{1}{2}} > 95$ OR $96 \\times \\left(\\frac{1}{2}\\right)^{n} < 1$ OR $2^{n} > 96$ OR $S_6 = 94.5$ and $S_7 = 95.25$",
+          "marks": 1,
+          "guidance": "(M1) attempt to set up an inequality (accept equation) with $S_n$ OR attempt to find at least two consecutive values of $S_n$ either side of 95"
+        },
+        {
+          "part": "c",
+          "answer": "$n = 7$",
+          "marks": 1,
+          "guidance": "A1"
+        }
+      ],
+      "workedSolution": "**(a)**\n1. $u_2 = u_1 r = 24$ and $u_5 = u_1 r^4 = 3$.\n2. Divide: $r^3 = \\frac{3}{24} = \\frac{1}{8}$, so $r = \\frac{1}{2}$.\n\n**(b)**\n1. $u_1 = \\frac{24}{r} = 48$.\n2. $S_\\infty = \\frac{u_1}{1 - r} = \\frac{48}{\\frac{1}{2}} = 96$.\n\n**(c)**\n1. $S_n = \\frac{48\\left(1 - \\left(\\frac{1}{2}\\right)^n\\right)}{\\frac{1}{2}} = 96\\left(1 - \\frac{1}{2^n}\\right)$.\n2. $S_n > 95 \\iff \\frac{96}{2^n} < 1 \\iff 2^n > 96$.\n3. $2^6 = 64 < 96$ and $2^7 = 128 > 96$, so the least value is $n = 7$.\n4. Check: $S_6 = 96 \\times \\frac{63}{64} = 94.5$ and $S_7 = 96 \\times \\frac{127}{128} = 95.25$ ✓"
+    },
+    {
+      "number": 6,
+      "topic": "Statistics and probability",
+      "subtopics": [
+        "Probability"
+      ],
+      "stem": "Maya travels to school each day, either by bicycle or by bus. On any given day, the probability that she travels by bicycle is $p$.\n\nIf she travels by bicycle, the probability that she is late is $\\frac{1}{10}$. If she travels by bus, the probability that she is late is $\\frac{1}{4}$.\n\nOn a randomly chosen day, the probability that Maya is late is $\\frac{1}{5}$.",
+      "diagram": null,
+      "parts": [
+        {
+          "label": "a",
+          "text": "Find the value of $p$.",
+          "marks": 4,
+          "answer": {
+            "kind": "number",
+            "value": 0.3333333333333333,
+            "exact": "\\frac{1}{3}"
+          }
+        },
+        {
+          "label": "b",
+          "text": "Given that Maya is late on a particular day, find the probability that she travelled by bicycle that day.",
+          "marks": 3,
+          "answer": {
+            "kind": "number",
+            "value": 0.16666666666666666,
+            "exact": "\\frac{1}{6}"
+          }
+        },
+        {
+          "label": "c",
+          "text": "Maya's journeys on different days are independent. Two days are chosen at random. Find the probability that Maya is late on exactly one of these two days.",
+          "marks": 2,
+          "answer": {
+            "kind": "number",
+            "value": 0.32,
+            "exact": "\\frac{8}{25}"
+          }
+        }
+      ],
+      "marks": 9,
+      "markScheme": [
+        {
+          "part": "a",
+          "answer": "$\\frac{1}{10}p + \\frac{1}{4}(1-p)$",
+          "marks": 1,
+          "guidance": "(M1) attempt to add the two products for being late (bicycle and bus), with $1-p$ for the bus; may be seen on a tree diagram"
+        },
+        {
+          "part": "a",
+          "answer": "$\\frac{1}{10}p + \\frac{1}{4}(1-p) = \\frac{1}{5}$",
+          "marks": 1,
+          "guidance": "A1 correct equation"
+        },
+        {
+          "part": "a",
+          "answer": "$2p + 5(1-p) = 4$ OR $\\frac{1}{4} - \\frac{3}{20}p = \\frac{1}{5}$ (or equivalent)",
+          "marks": 1,
+          "guidance": "(M1) valid attempt to solve their linear equation in $p$"
+        },
+        {
+          "part": "a",
+          "answer": "$p = \\frac{1}{3}$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "b",
+          "answer": "$\\mathrm{P}(\\text{bicycle} \\cap \\text{late}) = \\frac{1}{3} \\times \\frac{1}{10} \\left(= \\frac{1}{30}\\right)$",
+          "marks": 1,
+          "guidance": "(A1) FT their $p$ from (a); seen anywhere"
+        },
+        {
+          "part": "b",
+          "answer": "$\\frac{\\mathrm{P}(\\text{bicycle} \\cap \\text{late})}{\\mathrm{P}(\\text{late})} = \\frac{\\frac{1}{30}}{\\frac{1}{5}}$",
+          "marks": 1,
+          "guidance": "(M1) attempt to use conditional probability with their numerator and $\\frac{1}{5}$ as the denominator"
+        },
+        {
+          "part": "b",
+          "answer": "$\\frac{1}{6}$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "c",
+          "answer": "$2 \\times \\frac{1}{5} \\times \\frac{4}{5}$ OR $\\frac{1}{5} \\times \\frac{4}{5} + \\frac{4}{5} \\times \\frac{1}{5}$",
+          "marks": 1,
+          "guidance": "(M1) recognising both orders (late then not late, not late then late); award (M1) for a single product $\\frac{1}{5} \\times \\frac{4}{5}$ only if it is then doubled"
+        },
+        {
+          "part": "c",
+          "answer": "$\\frac{8}{25}$ $(= 0.32)$",
+          "marks": 1,
+          "guidance": "A1"
+        }
+      ],
+      "workedSolution": "**(a)**\n1. P(late) = P(bicycle and late) + P(bus and late) $= \\frac{1}{10}p + \\frac{1}{4}(1-p)$.\n2. Set equal to $\\frac{1}{5}$ and multiply by $20$: $2p + 5 - 5p = 4$.\n3. $3p = 1$, so $p = \\frac{1}{3}$.\n\n**(b)**\n1. P(bicycle and late) $= \\frac{1}{3} \\times \\frac{1}{10} = \\frac{1}{30}$.\n2. P(bicycle | late) $= \\frac{1/30}{1/5} = \\frac{5}{30} = \\frac{1}{6}$.\n\n**(c)**\n1. P(late) $= \\frac{1}{5}$, P(not late) $= \\frac{4}{5}$.\n2. Exactly one late day can happen in two orders: $2 \\times \\frac{1}{5} \\times \\frac{4}{5} = \\frac{8}{25}$.\n3. Check: P(0 late) + P(1 late) + P(2 late) $= \\frac{16}{25} + \\frac{8}{25} + \\frac{1}{25} = 1$ ✓"
+    },
+    {
+      "number": 7,
+      "topic": "Functions",
+      "subtopics": [
+        "Graphs and transformations"
+      ],
+      "stem": "Consider the function $f(x) = \\frac{2x + 7}{x + 3}$, for $x \\in \\mathbb{R}$, $x \\neq -3$.",
+      "diagram": null,
+      "parts": [
+        {
+          "label": "a",
+          "text": "Write down the equations of the vertical and horizontal asymptotes of the graph of $y = f(x)$.",
+          "marks": 2,
+          "answer": {
+            "kind": "set",
+            "values": [
+              "x = -3",
+              "y = 2"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "text": "Find the coordinates of the points where the graph of $y = f(x)$ meets the coordinate axes.",
+          "marks": 2,
+          "answer": {
+            "kind": "set",
+            "values": [
+              "(0, 7/3)",
+              "(-7/2, 0)"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "text": "Show that $f(x) = 2 + \\frac{1}{x + 3}$.",
+          "marks": 2,
+          "answer": {
+            "kind": "show"
+          }
+        },
+        {
+          "label": "d",
+          "text": "Hence, describe a sequence of transformations that maps the graph of $y = \\frac{1}{x}$ onto the graph of $y = f(x)$.",
+          "marks": 2,
+          "answer": {
+            "kind": "exact",
+            "value": "\\text{translation by } \\begin{pmatrix} -3 \\\\ 2 \\end{pmatrix}"
+          }
+        },
+        {
+          "label": "e",
+          "text": "The graph of $y = g(x)$ is obtained from the graph of $y = f(x)$ by a horizontal stretch with scale factor $\\frac{1}{2}$, followed by a translation of $4$ units vertically downwards.\n\nFind $g(x)$, giving your answer in the form $g(x) = \\frac{1}{ax + b} + c$, where $a, b, c \\in \\mathbb{Z}$.",
+          "marks": 2,
+          "answer": {
+            "kind": "expression",
+            "value": "1/(2*x + 3) - 2"
+          }
+        },
+        {
+          "label": "f",
+          "text": "Write down the equations of the vertical and horizontal asymptotes of the graph of $y = g(x)$.",
+          "marks": 2,
+          "answer": {
+            "kind": "set",
+            "values": [
+              "x = -3/2",
+              "y = -2"
+            ]
+          }
+        }
+      ],
+      "marks": 12,
+      "markScheme": [
+        {
+          "part": "a",
+          "answer": "$x = -3$",
+          "marks": 1,
+          "guidance": "A1 must be an equation"
+        },
+        {
+          "part": "a",
+          "answer": "$y = 2$",
+          "marks": 1,
+          "guidance": "A1 must be an equation"
+        },
+        {
+          "part": "b",
+          "answer": "$\\left(0, \\frac{7}{3}\\right)$",
+          "marks": 1,
+          "guidance": "A1 accept $x = 0, y = \\frac{7}{3}$; award A0 if only $\\frac{7}{3}$ is seen"
+        },
+        {
+          "part": "b",
+          "answer": "$\\left(-\\frac{7}{2}, 0\\right)$",
+          "marks": 1,
+          "guidance": "A1 accept $x = -3.5, y = 0$; award A0 if only $-\\frac{7}{2}$ is seen"
+        },
+        {
+          "part": "c",
+          "answer": "$2 + \\frac{1}{x+3} = \\frac{2(x+3) + 1}{x+3}$ OR $2x + 7 = 2(x + 3) + 1$",
+          "marks": 1,
+          "guidance": "M1 attempt to write the right-hand side as a single fraction with denominator $x + 3$, OR attempt to split the numerator using $x + 3$"
+        },
+        {
+          "part": "c",
+          "answer": "$\\frac{2x + 6 + 1}{x + 3}$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "c",
+          "answer": "$f(x) = 2 + \\frac{1}{x+3}$",
+          "marks": 0,
+          "guidance": "AG"
+        },
+        {
+          "part": "d",
+          "answer": "horizontal translation (shift) of $3$ units to the left (negative $x$-direction)",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "d",
+          "answer": "vertical translation (shift) of $2$ units up (positive $y$-direction)",
+          "marks": 1,
+          "guidance": "A1 accept a single translation by $\\begin{pmatrix} -3 \\\\ 2 \\end{pmatrix}$ for A1A1. The two translations may be given in either order. Do not accept 'move' for translation/shift."
+        },
+        {
+          "part": "e",
+          "answer": "$g(x) = f(2x) - 4$ OR $2 + \\frac{1}{2x + 3} - 4$",
+          "marks": 1,
+          "guidance": "(M1) attempt to replace $x$ with $2x$ and subtract $4$; both transformations must be attempted"
+        },
+        {
+          "part": "e",
+          "answer": "$g(x) = \\frac{1}{2x + 3} - 2$",
+          "marks": 1,
+          "guidance": "A1 accept $a = 2, b = 3, c = -2$"
+        },
+        {
+          "part": "f",
+          "answer": "$x = -\\frac{3}{2}$",
+          "marks": 1,
+          "guidance": "A1FT their $g(x)$; must be an equation"
+        },
+        {
+          "part": "f",
+          "answer": "$y = -2$",
+          "marks": 1,
+          "guidance": "A1FT their $g(x)$; must be an equation"
+        }
+      ],
+      "workedSolution": "**(a)**\n1. Vertical asymptote where the denominator is zero: $x = -3$.\n2. Horizontal asymptote is the ratio of the $x$ coefficients: $y = \\frac{2}{1} = 2$.\n\n**(b)**\n1. $y$-axis: $f(0) = \\frac{7}{3}$, so $\\left(0, \\frac{7}{3}\\right)$.\n2. $x$-axis: $2x + 7 = 0$, so $x = -\\frac{7}{2}$, giving $\\left(-\\frac{7}{2}, 0\\right)$.\n\n**(c)**\n1. $2 + \\frac{1}{x+3} = \\frac{2(x+3) + 1}{x+3} = \\frac{2x + 7}{x + 3} = f(x)$.\n\n**(d)**\n1. Replacing $x$ by $x + 3$ in $\\frac{1}{x}$ translates the graph $3$ units left.\n2. Adding $2$ translates it $2$ units up.\n3. So: translation by $\\begin{pmatrix} -3 \\\\ 2 \\end{pmatrix}$.\n\n**(e)**\n1. Horizontal stretch, scale factor $\\frac{1}{2}$: replace $x$ by $2x$, giving $2 + \\frac{1}{2x + 3}$.\n2. Translate $4$ down: subtract $4$.\n3. $g(x) = \\frac{1}{2x + 3} - 2$.\n\n**(f)**\n1. $2x + 3 = 0$ gives $x = -\\frac{3}{2}$.\n2. As $x \\to \\pm\\infty$, $\\frac{1}{2x+3} \\to 0$, so $y = -2$.\n3. Check: the stretch halves $x = -3$ to $x = -\\frac{3}{2}$, and the translation moves $y = 2$ to $y = -2$ ✓"
+    },
+    {
+      "number": 8,
+      "topic": "Calculus",
+      "subtopics": [
+        "Differentiation"
+      ],
+      "stem": "Consider the function $f(x) = 2x^{3} - 9x^{2} + 12x - 4$, for $x \\in \\mathbb{R}$.",
+      "diagram": null,
+      "parts": [
+        {
+          "label": "a",
+          "text": "Find $f'(x)$.",
+          "marks": 2,
+          "answer": {
+            "kind": "expression",
+            "value": "6*x**2 - 18*x + 12"
+          }
+        },
+        {
+          "label": "b",
+          "text": "The graph of $f$ has two stationary points.\n\nFind the coordinates of each stationary point. Use the second derivative to determine whether each one is a local maximum or a local minimum.",
+          "marks": 6,
+          "answer": {
+            "kind": "set",
+            "values": [
+              "(1, 1) local maximum",
+              "(2, 0) local minimum"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "text": "The equation $f(x) = k$, where $k \\in \\mathbb{R}$, has three distinct real solutions.\n\nFind the possible values of $k$.",
+          "marks": 3,
+          "answer": {
+            "kind": "exact",
+            "value": "0 < k < 1",
+            "accept": [
+              "k \\in ]0, 1[",
+              "k \\in (0, 1)",
+              "1 > k > 0"
+            ]
+          }
+        },
+        {
+          "label": "d",
+          "text": "The tangent to the graph of $f$ at the point $\\mathrm{P}(0, -4)$ meets the graph of $f$ again at the point $\\mathrm{Q}$.\n\nFind the coordinates of $\\mathrm{Q}$.",
+          "marks": 4,
+          "answer": {
+            "kind": "exact",
+            "value": "\\left(\\frac{9}{2}, 50\\right)"
+          }
+        }
+      ],
+      "marks": 15,
+      "markScheme": [
+        {
+          "part": "a",
+          "answer": "$f'(x) = 6x^{2} - 18x + 12$",
+          "marks": 2,
+          "guidance": "A1A1 award A1 for $6x^{2} - 18x$ and A1 for $+12$"
+        },
+        {
+          "part": "b",
+          "answer": "$6x^{2} - 18x + 12 = 0$",
+          "marks": 1,
+          "guidance": "M1 setting their $f'(x) = 0$"
+        },
+        {
+          "part": "b",
+          "answer": "$6(x - 1)(x - 2) = 0$ OR $x = \\frac{18 \\pm \\sqrt{324 - 288}}{12}$; $x = 1, x = 2$",
+          "marks": 1,
+          "guidance": "A1 both values"
+        },
+        {
+          "part": "b",
+          "answer": "$(1, 1)$",
+          "marks": 1,
+          "guidance": "A1 accept $x = 1, y = 1$"
+        },
+        {
+          "part": "b",
+          "answer": "$(2, 0)$",
+          "marks": 1,
+          "guidance": "A1 accept $x = 2, y = 0$"
+        },
+        {
+          "part": "b",
+          "answer": "$f''(x) = 12x - 18$",
+          "marks": 1,
+          "guidance": "A1 may be seen anywhere"
+        },
+        {
+          "part": "b",
+          "answer": "$f''(1) = -6 < 0$, so $(1, 1)$ is a local maximum; $f''(2) = 6 > 0$, so $(2, 0)$ is a local minimum",
+          "marks": 1,
+          "guidance": "R1 both natures with reference to the sign of their $f''$ at each point. Award R0 if numerical values of $f''$ are not substituted. Do not award R1 unless both $x$-values are correct."
+        },
+        {
+          "part": "c",
+          "answer": "the line $y = k$ meets the curve three times when it lies strictly between the local minimum and local maximum values, $f(2) = 0$ and $f(1) = 1$ (may be seen on a sketch)",
+          "marks": 1,
+          "guidance": "(M1) recognising that $k$ must lie between the $y$-coordinates of their stationary points"
+        },
+        {
+          "part": "c",
+          "answer": "end values $0$ and $1$",
+          "marks": 1,
+          "guidance": "A1FT their $y$-coordinates from (b)"
+        },
+        {
+          "part": "c",
+          "answer": "$0 < k < 1$",
+          "marks": 1,
+          "guidance": "A1 strict inequalities required\nNote: award M1A1A0 for $0 \\le k \\le 1$."
+        },
+        {
+          "part": "d",
+          "answer": "$f'(0) = 12$",
+          "marks": 1,
+          "guidance": "(A1) gradient of tangent at P"
+        },
+        {
+          "part": "d",
+          "answer": "$y = 12x - 4$ OR $y + 4 = 12(x - 0)$",
+          "marks": 1,
+          "guidance": "A1FT their gradient"
+        },
+        {
+          "part": "d",
+          "answer": "$2x^{3} - 9x^{2} + 12x - 4 = 12x - 4 \\Rightarrow 2x^{3} - 9x^{2} = 0 \\Rightarrow x^{2}(2x - 9) = 0$",
+          "marks": 1,
+          "guidance": "(M1) equating $f(x)$ to their tangent and attempting to solve"
+        },
+        {
+          "part": "d",
+          "answer": "$\\mathrm{Q}\\left(\\frac{9}{2}, 50\\right)$",
+          "marks": 1,
+          "guidance": "A1 accept $x = 4.5, y = 50$"
+        }
+      ],
+      "workedSolution": "**(a)**\n1. Differentiate term by term: $f'(x) = 6x^{2} - 18x + 12$.\n\n**(b)**\n1. $f'(x) = 0$: $6(x^{2} - 3x + 2) = 6(x - 1)(x - 2) = 0$, so $x = 1$ or $x = 2$.\n2. $f(1) = 2 - 9 + 12 - 4 = 1$ and $f(2) = 16 - 36 + 24 - 4 = 0$.\n3. $f''(x) = 12x - 18$.\n4. $f''(1) = -6 < 0$, so $(1, 1)$ is a local maximum.\n5. $f''(2) = 6 > 0$, so $(2, 0)$ is a local minimum.\n\n**(c)**\n1. $f$ is a cubic with positive leading coefficient, local maximum $(1, 1)$ and local minimum $(2, 0)$.\n2. A horizontal line $y = k$ meets the graph three times exactly when it lies strictly between the two stationary values.\n3. So $0 < k < 1$. (At $k = 0$ or $k = 1$ the line touches the curve at a stationary point and there are only two distinct solutions.)\n4. Check: $f(x) = (x - 2)^{2}(2x - 1)$, so $f(x) = 0$ has only the two distinct roots $x = \\frac{1}{2}$ and $x = 2$ ✓\n\n**(d)**\n1. Gradient at P: $f'(0) = 12$, so the tangent is $y = 12x - 4$.\n2. Solve $2x^{3} - 9x^{2} + 12x - 4 = 12x - 4$: $2x^{3} - 9x^{2} = 0$, so $x^{2}(2x - 9) = 0$.\n3. $x = 0$ is P (a repeated root, as expected for a tangent), so Q has $x = \\frac{9}{2}$.\n4. $y = 12 \\times \\frac{9}{2} - 4 = 50$, so $\\mathrm{Q}\\left(\\frac{9}{2}, 50\\right)$.\n5. Check on the curve: $2 \\times \\frac{729}{8} - 9 \\times \\frac{81}{4} + 54 - 4 = \\frac{729}{4} - \\frac{729}{4} + 50 = 50$ ✓"
+    },
+    {
+      "number": 9,
+      "topic": "Calculus",
+      "subtopics": [
+        "Differentiation"
+      ],
+      "stem": "A patient is given a dose of a drug. The concentration of the drug in the patient's blood, $C$ milligrams per litre, $t$ hours after the dose is given, is modelled by\n\n$$C(t) = 20t\\,\\mathrm{e}^{-\\frac{t}{2}}, \\quad 0 \\le t \\le 12.$$",
+      "diagram": null,
+      "parts": [
+        {
+          "label": "a",
+          "text": "Show that $C'(t) = 10\\mathrm{e}^{-\\frac{t}{2}}(2 - t)$.",
+          "marks": 3,
+          "answer": {
+            "kind": "show"
+          }
+        },
+        {
+          "label": "b",
+          "text": "Find the maximum concentration of the drug in the patient's blood. Justify that this value is a maximum.",
+          "marks": 5,
+          "answer": {
+            "kind": "exact",
+            "value": "\\frac{40}{e}",
+            "accept": [
+              "40e^{-1}",
+              "\\frac{40}{\\mathrm{e}}",
+              "40\\mathrm{e}^{-1}"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "text": "Show that $C''(t) = 5\\mathrm{e}^{-\\frac{t}{2}}(t - 4)$.",
+          "marks": 3,
+          "answer": {
+            "kind": "show"
+          }
+        },
+        {
+          "label": "d",
+          "text": "Find the value of $t$ at which the concentration is decreasing most rapidly, and find the rate of change of the concentration at this time. Justify your answer.",
+          "marks": 4,
+          "answer": {
+            "kind": "set",
+            "values": [
+              "t = 4",
+              "C'(4) = -20e^{-2}"
+            ]
+          }
+        }
+      ],
+      "marks": 15,
+      "markScheme": [
+        {
+          "part": "a",
+          "answer": "$C'(t) = 20\\mathrm{e}^{-\\frac{t}{2}} + 20t \\times \\left(-\\frac{1}{2}\\right)\\mathrm{e}^{-\\frac{t}{2}}$",
+          "marks": 1,
+          "guidance": "M1 attempt to use the product rule (may be evidenced by two terms, one containing $\\mathrm{e}^{-\\frac{t}{2}}$ and one containing $t\\,\\mathrm{e}^{-\\frac{t}{2}}$)"
+        },
+        {
+          "part": "a",
+          "answer": "$20\\mathrm{e}^{-\\frac{t}{2}}$",
+          "marks": 1,
+          "guidance": "A1 correct derivative of $20t$ multiplied by $\\mathrm{e}^{-\\frac{t}{2}}$"
+        },
+        {
+          "part": "a",
+          "answer": "$-10t\\,\\mathrm{e}^{-\\frac{t}{2}}$",
+          "marks": 1,
+          "guidance": "A1 correct use of the chain rule on $\\mathrm{e}^{-\\frac{t}{2}}$"
+        },
+        {
+          "part": "a",
+          "answer": "$C'(t) = 10\\mathrm{e}^{-\\frac{t}{2}}(2 - t)$",
+          "marks": 0,
+          "guidance": "AG"
+        },
+        {
+          "part": "b",
+          "answer": "$10\\mathrm{e}^{-\\frac{t}{2}}(2 - t) = 0$",
+          "marks": 1,
+          "guidance": "M1 setting $C'(t) = 0$"
+        },
+        {
+          "part": "b",
+          "answer": "$t = 2$ (since $\\mathrm{e}^{-\\frac{t}{2}} \\neq 0$)",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "b",
+          "answer": "$C'(t) > 0$ for $0 \\le t < 2$ and $C'(t) < 0$ for $2 < t \\le 12$ OR $C''(2) = -10\\mathrm{e}^{-1} < 0$, so maximum",
+          "marks": 1,
+          "guidance": "R1 valid reason with reference to a change of sign of $C'$ or the sign of $C''(2)$ (which may use the result from (c)). Do not award R1 if their $t \\neq 2$."
+        },
+        {
+          "part": "b",
+          "answer": "$C(2) = 20(2)\\mathrm{e}^{-1}$",
+          "marks": 1,
+          "guidance": "(M1) substituting their $t$ into $C$"
+        },
+        {
+          "part": "b",
+          "answer": "$40\\mathrm{e}^{-1}$ $\\left(= \\frac{40}{\\mathrm{e}}\\right)$ (mg per litre)",
+          "marks": 1,
+          "guidance": "A1 exact answer required"
+        },
+        {
+          "part": "c",
+          "answer": "$C'(t) = 20\\mathrm{e}^{-\\frac{t}{2}} - 10t\\,\\mathrm{e}^{-\\frac{t}{2}}$ OR product rule on $10\\mathrm{e}^{-\\frac{t}{2}}(2 - t)$",
+          "marks": 1,
+          "guidance": "M1 attempt to differentiate $C'(t)$ using the product rule (and chain rule)"
+        },
+        {
+          "part": "c",
+          "answer": "$C''(t) = -10\\mathrm{e}^{-\\frac{t}{2}} - 10\\mathrm{e}^{-\\frac{t}{2}} + 5t\\,\\mathrm{e}^{-\\frac{t}{2}}$ OR $-5\\mathrm{e}^{-\\frac{t}{2}}(2 - t) - 10\\mathrm{e}^{-\\frac{t}{2}}$",
+          "marks": 1,
+          "guidance": "A1 correct unsimplified second derivative"
+        },
+        {
+          "part": "c",
+          "answer": "$\\mathrm{e}^{-\\frac{t}{2}}(5t - 20)$ OR $\\mathrm{e}^{-\\frac{t}{2}}(-10 + 5t - 10)$",
+          "marks": 1,
+          "guidance": "A1 correct factorised or collected form leading to the given answer"
+        },
+        {
+          "part": "c",
+          "answer": "$C''(t) = 5\\mathrm{e}^{-\\frac{t}{2}}(t - 4)$",
+          "marks": 0,
+          "guidance": "AG"
+        },
+        {
+          "part": "d",
+          "answer": "$5\\mathrm{e}^{-\\frac{t}{2}}(t - 4) = 0$",
+          "marks": 1,
+          "guidance": "(M1) recognising that the rate of change $C'$ is least when $C''(t) = 0$"
+        },
+        {
+          "part": "d",
+          "answer": "$t = 4$",
+          "marks": 1,
+          "guidance": "A1"
+        },
+        {
+          "part": "d",
+          "answer": "$C''(t) < 0$ for $t < 4$ and $C''(t) > 0$ for $t > 4$, so $C'$ has a minimum at $t = 4$",
+          "marks": 1,
+          "guidance": "R1 reference to the change of sign of $C''$ (or a sign diagram labelled $C''$). Award R0 if the only reason is $C''(4) = 0$."
+        },
+        {
+          "part": "d",
+          "answer": "$C'(4) = 10\\mathrm{e}^{-2}(2 - 4) = -20\\mathrm{e}^{-2}$ (mg per litre per hour)",
+          "marks": 1,
+          "guidance": "A1 accept 'decreasing at $20\\mathrm{e}^{-2}$ mg per litre per hour'"
+        }
+      ],
+      "workedSolution": "**(a)**\n1. Product rule with $u = 20t$ and $v = \\mathrm{e}^{-\\frac{t}{2}}$: $u' = 20$, $v' = -\\frac{1}{2}\\mathrm{e}^{-\\frac{t}{2}}$.\n2. $C'(t) = 20\\mathrm{e}^{-\\frac{t}{2}} - 10t\\,\\mathrm{e}^{-\\frac{t}{2}} = 10\\mathrm{e}^{-\\frac{t}{2}}(2 - t)$.\n\n**(b)**\n1. $C'(t) = 0$: $\\mathrm{e}^{-\\frac{t}{2}} > 0$, so $2 - t = 0$ and $t = 2$.\n2. For $t < 2$, $2 - t > 0$ so $C' > 0$; for $t > 2$, $C' < 0$. $C$ increases then decreases, so $t = 2$ gives the maximum.\n3. $C(2) = 40\\mathrm{e}^{-1} = \\frac{40}{\\mathrm{e}}$ mg per litre.\n\n**(c)**\n1. $C'(t) = 20\\mathrm{e}^{-\\frac{t}{2}} - 10t\\,\\mathrm{e}^{-\\frac{t}{2}}$.\n2. Differentiate: $C''(t) = -10\\mathrm{e}^{-\\frac{t}{2}} - \\left(10\\mathrm{e}^{-\\frac{t}{2}} - 5t\\,\\mathrm{e}^{-\\frac{t}{2}}\\right) = \\mathrm{e}^{-\\frac{t}{2}}(5t - 20) = 5\\mathrm{e}^{-\\frac{t}{2}}(t - 4)$.\n\n**(d)**\n1. The concentration decreases most rapidly where $C'$ is least, so solve $C''(t) = 0$: $t = 4$.\n2. $C'' < 0$ for $t < 4$ and $C'' > 0$ for $t > 4$, so $C'$ has a minimum at $t = 4$. (For $t \\le 2$, $C' \\ge 0$, so the minimum of $C'$ on the domain is at $t = 4$.)\n3. $C'(4) = 10\\mathrm{e}^{-2}(2 - 4) = -20\\mathrm{e}^{-2}$ mg per litre per hour.\n4. Check: $C'(12) = -100\\mathrm{e}^{-6}$, which is much closer to $0$ than $-20\\mathrm{e}^{-2}$, so the endpoint is not steeper ✓"
+    }
+  ],
+  "receipt": {
+    "blueprintSeed": "ib-maths-aa-sl:1:A:ib-aa-sl-2026-may-p1-tz1",
+    "models": {
+      "writer": "opus",
+      "solver": "fable",
+      "audit": "sonnet"
+    },
+    "gates": {
+      "1": {
+        "solveRounds": 1,
+        "agreed": true,
+        "audit": "fixed",
+        "originality": 0.156
+      },
+      "2": {
+        "solveRounds": 1,
+        "agreed": true,
+        "audit": "fixed",
+        "originality": 0
+      },
+      "3": {
+        "solveRounds": 1,
+        "agreed": true,
+        "audit": "fixed",
+        "originality": 0
+      },
+      "4": {
+        "solveRounds": 1,
+        "agreed": true,
+        "audit": "pass",
+        "originality": 0.071
+      },
+      "5": {
+        "solveRounds": 1,
+        "agreed": true,
+        "audit": "fixed",
+        "originality": 0.103
+      },
+      "6": {
+        "solveRounds": 1,
+        "agreed": true,
+        "audit": "pass",
+        "originality": 0.037
+      },
+      "7": {
+        "solveRounds": 1,
+        "agreed": true,
+        "audit": "pass",
+        "originality": 0.074,
+        "manual": [
+          "d"
+        ]
+      },
+      "8": {
+        "solveRounds": 2,
+        "agreed": true,
+        "audit": "fixed",
+        "originality": 0.066
+      },
+      "9": {
+        "solveRounds": 1,
+        "agreed": true,
+        "audit": "fixed",
+        "originality": 0.03,
+        "manual": [
+          "b",
+          "d"
+        ]
+      }
+    }
+  }
+}

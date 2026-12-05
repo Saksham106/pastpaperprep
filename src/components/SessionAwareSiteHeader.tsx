@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { loadBrowserSupabase } from "@/lib/supabase/browser-lazy";
 import { setSessionHint } from "@/lib/supabase/auth-cookie";
 
-export function SessionAwareSiteHeader({ pastPapers = false, paperBoards = [], notes = false }: { pastPapers?: boolean; paperBoards?: readonly string[]; notes?: boolean }) {
+export function SessionAwareSiteHeader({ pastPapers = false, paperBoards = [], notes = false, predicted = false }: { pastPapers?: boolean; paperBoards?: readonly string[]; notes?: boolean; predicted?: boolean }) {
   const [authenticated, setAuthenticated] = useState(false);
 
   useEffect(() => {
@@ -30,5 +30,5 @@ export function SessionAwareSiteHeader({ pastPapers = false, paperBoards = [], n
     };
   }, []);
 
-  return <SiteHeader authenticated={authenticated} pastPapers={pastPapers} paperBoards={paperBoards} notes={notes} />;
+  return <SiteHeader authenticated={authenticated} pastPapers={pastPapers} paperBoards={paperBoards} notes={notes} predicted={predicted} />;
 }
