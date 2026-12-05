@@ -64,3 +64,11 @@ outside 1–36, and months that don't reach the session end (`supabase/tests/exa
 
 `pricing-pass-tab-may-jun-2029.jpg` shows the built app (`preview:agent`, 1280 px) on /pricing?plan=pass with
 May/June 2029 picked: $4 / $7 / $18 a month, billed $124 / $217 / $558 once for 31 months.
+
+## Production migration (2026-12-05)
+
+The owner approved the apply in chat. `20261205000000_exam_pass.sql` was applied to the production project with `supabase db query --linked -f`. It was then recorded in `supabase_migrations.schema_migrations` as `exam_pass`.
+
+- **Before the apply:** production's latest migration was `20261204150000`, which touches none of these objects. The live `confirm_billing_checkout` and `confirm_addon_billing_checkout` differed from the migration only by the added pass products. `products_known_id` matched apart from the two pass ids. No `bundle_custom` row failed the bank-shape check.
+- **After the apply:** both pass products exist (`active=true`) and both constraints include them. `fulfill_exam_pass` and `revoke_exam_pass` are security definer with an empty `search_path`. All three functions are executable by `service_role` only. Both tables have RLS on, and `service_role` can SELECT but not write. `exam_pass_monthly_cents` returns 1800 for All Access and 700 for two banks. There are 0 purchases.
+- **Safe before the deploy:** the code running in production never writes pass products, so the redefined checkout fences behave exactly as before.
