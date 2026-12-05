@@ -47,8 +47,9 @@ export function PaperFinder(props: Props) {
   const options = !ready ? [] : props.mode === 'papers' ? papersFor(props.papers, q) : subjectsFor(props.subjects, q);
   const current = Math.min(active, Math.max(options.length - 1, 0));
   const optionId = (i: number) => `${id}-option-${i}`;
-  useSettledSearch('past_papers', q, ready ? options.length : null, { mode: props.mode });
+  const settle = useSettledSearch('past_papers', q, ready ? options.length : null, { mode: props.mode });
   function commit(option: Option | undefined) {
+    settle();
     trackProductEvent('past_paper_search', { found: !!option, query: searchQuery(q) });
     if (option) router.push(option.href);
   }

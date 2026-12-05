@@ -77,11 +77,12 @@ export function SmartSearch() {
   const waitingForPapers = typed && paperLike && !papers && !papersFailed;
   const current = Math.min(active, Math.max(options.length - 1, 0));
   const optionId = (i: number) => `${id}-option-${i}`;
-  useSettledSearch("home", q, typed && index && !waitingForPapers ? options.length : null);
+  const settle = useSettledSearch("home", q, typed && index && !waitingForPapers ? options.length : null);
   const position = (href: string, kind: Option["kind"]) => options.findIndex(o => o.href === href && o.kind === kind);
 
   function go(option: Option | undefined, intent = results?.intent ?? "none") {
     retire();
+    settle();
     trackProductEvent("home_search", { found: !!option, kind: option?.kind ?? "none", intent, query: searchQuery(q) });
     if (option) router.push(option.href);
   }

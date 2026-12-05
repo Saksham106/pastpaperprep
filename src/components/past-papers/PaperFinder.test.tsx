@@ -30,6 +30,15 @@ describe('PaperFinder on a subject page', () => {
     expect(analytics.trackProductEvent).toHaveBeenCalledWith('past_paper_search', { found: true, query: '0580/42/m/j/24' });
   });
 
+  it('counts a found search the moment it is opened, so quick hits are not missed', async () => {
+    const view = render(<PaperFinder mode="papers" papers={IGCSE_PAPERS} />);
+    await userEvent.type(screen.getByRole('combobox', { name: 'Find a paper' }), '0580/42/M/J/24');
+    await userEvent.keyboard('{Enter}');
+    view.unmount();
+    const settled = analytics.trackProductEvent.mock.calls.filter(([name]) => name === 'search_settled');
+    expect(settled).toEqual([['search_settled', { surface: 'past_papers', query: '0580/42/m/j/24', results: 1, found: true, mode: 'papers' }]]);
+  });
+
   it('moves through suggestions with the arrow keys', async () => {
     render(<PaperFinder mode="papers" papers={IGCSE_PAPERS} />);
     const box = screen.getByRole('combobox');

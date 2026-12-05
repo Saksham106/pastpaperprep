@@ -55,4 +55,22 @@ describe("useSettledSearch", () => {
     act(() => { vi.advanceTimersByTime(SEARCH_SETTLE_MS); });
     expect(track).toHaveBeenCalledTimes(2);
   });
+
+  it("reports at once when the student acts on the search, and only once", () => {
+    const hook = setup("Vectors", 5);
+    act(() => { hook.result.current(); });
+    expect(track.mock.calls).toEqual([["search_settled", { surface: "home", query: "vectors", results: 5, found: true, mode: "papers" }]]);
+    act(() => { vi.advanceTimersByTime(SEARCH_SETTLE_MS * 2); });
+    hook.unmount();
+    expect(track).toHaveBeenCalledTimes(1);
+  });
+
+  it("reports a search still waiting when the box goes away, but nothing still loading", () => {
+    const found = setup("ionic bonding", 3);
+    found.unmount();
+    expect(track.mock.calls).toEqual([["search_settled", { surface: "home", query: "ionic bonding", results: 3, found: true, mode: "papers" }]]);
+    const loading = setup("covalent", null);
+    loading.unmount();
+    expect(track).toHaveBeenCalledTimes(1);
+  });
 });
