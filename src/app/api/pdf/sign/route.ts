@@ -4,7 +4,7 @@ import { canExportPdf, isPreviewQuestion } from "@/lib/access";
 import { authorizeAssetRequests, type AssetRequest, type AuthorizedAssetRequest } from "@/lib/asset-access";
 import { getBank, type BankSlug } from "@/lib/banks";
 import { fetchAccessEntitlements } from "@/lib/custom-bundle-access";
-import { MAX_PDF_QUESTIONS } from "@/lib/export-limits";
+import { MAX_PDF_QUESTIONS, pdfWeeklyLimitMessage } from "@/lib/export-limits";
 import { pdfExportKey } from "@/lib/pdf-export-key";
 import type { McqAnswer } from "@/lib/mcq-answer";
 import { loadBankMcqAnswers } from "@/lib/mcq-answer-letters";
@@ -33,6 +33,17 @@ function validQuestionIds(value: unknown): value is string[] {
 
 function validContent(value: unknown): value is PdfContent {
   return value === "questions" || value === "answers" || value === "both";
+}
+
+/** When the denied export fits again, for the message. Best effort: the limit still applies if this read fails. */
+async function weeklyLimitMessage(supabase: Awaited<ReturnType<typeof createClient>>, needed: number): Promise<string> {
+  try {
+    const { data, error } = await supabase.rpc("pdf_weekly_allowance", { p_needed: needed });
+    const availableOn = !error && data && typeof data === "object" && "available_on" in data ? (data as { available_on: unknown }).available_on : null;
+    return pdfWeeklyLimitMessage(typeof availableOn === "string" ? availableOn : null);
+  } catch {
+    return pdfWeeklyLimitMessage(null);
+  }
 }
 
 async function handlePOST(request: Request) {
@@ -140,7 +151,7 @@ async function handlePOST(request: Request) {
       }));
     }
     if (quotaError) return NextResponse.json({ error: "Could not verify export allowance" }, { status: 503 });
-    if (!allowed) return NextResponse.json({ error: "Daily worksheet limit reached. Try again tomorrow." }, { status: 429 });
+    if (!allowed) return NextResponse.json({ error: await weeklyLimitMessage(supabase, questionIds.length) }, { status: 429 });
 
     return NextResponse.json({ expiresIn: 600, assets }, PRIVATE_RESPONSE_INIT);
   } catch {
