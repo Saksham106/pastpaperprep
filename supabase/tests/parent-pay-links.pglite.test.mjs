@@ -145,8 +145,72 @@ test('parent updates: request, limit, confirm once, expired requests confirm not
     await db.query("update public.parent_updates set requested_at = now() - interval '8 days'");
     assert.equal(await confirm(6), false, 'expired request');
 
-    await db.query("update public.parent_updates set status = 'stopped', stopped_by = 'parent', confirm_window_start = now() - interval '8 days'");
-    assert.equal(await request(7, 'OTHER@example.com'), 'parent_stopped', 'a parent who unsubscribed is not asked again');
-    assert.equal(await request(8, 'third@example.com'), 'ok', 'a different address can still be asked');
+  } finally { await db.close(); }
+});
+
+test('a parent opt-out survives address changes and the student stopping, and old emails still unsubscribe', async () => {
+  const db = await setup();
+  try {
+    await as(db, 'service_role');
+    const token = (n) => `unsubscribe-token-${String(n).padStart(20, '0')}`;
+    const request = async (n, email, user = student) => (await db.query(
+      "select public.request_parent_updates($1, $2, 'Alex', 'UTC', $3, $4) as outcome", [user, email, hash(n), token(n)],
+    )).rows[0].outcome;
+    const stop = async (n) => (await db.query('select public.stop_parent_updates_by_parent($1) as ok', [token(n)])).rows[0].ok;
+    const wanted = async (email, user = student) => (await db.query('select public.parent_update_still_wanted($1, $2) as ok', [user, email])).rows[0].ok;
+
+    assert.equal(await request(1, 'mum@example.com'), 'ok');
+    assert.equal((await db.query('select public.confirm_parent_updates($1) as ok', [hash(1)])).rows[0].ok, true);
+    assert.equal(await wanted('MUM@example.com'), true);
+    assert.equal(await request(2, 'dad@example.com'), 'ok', 'the student switches to another address');
+    assert.equal(await wanted('mum@example.com'), false, 'the old address is no longer wanted');
+    assert.equal(await stop(1), true, "mum's old email still unsubscribes her");
+    assert.equal(await stop(99), false, 'unknown tokens do nothing');
+    await db.query("update public.parent_updates set status = 'stopped', stopped_by = 'student', confirm_window_start = now() - interval '8 days'");
+    assert.equal(await request(3, ' Mum@Example.com '), 'parent_stopped', 'neither switching nor the student stopping erases it');
+    assert.equal(await request(4, 'mum@example.com', other), 'parent_stopped', 'no other account can ask her either');
+    await db.exec('reset role');
+    assert.equal((await db.query('select count(*)::int as n from public.parent_update_optouts')).rows[0].n, 1);
+    assert.equal((await db.query("select count(*)::int as n from public.parent_update_optouts where email_hash like '%mum%'")).rows[0].n, 0, 'only a hash is kept');
+
+    await as(db, 'service_role');
+    assert.equal(await request(5, 'dad@example.com'), 'ok');
+    assert.equal((await db.query('select public.confirm_parent_updates($1) as ok', [hash(5)])).rows[0].ok, true);
+    assert.equal(await stop(5), true);
+    assert.equal(await wanted('dad@example.com'), false, 'stopped right before a send goes out');
+    assert.equal((await db.query('select status, stopped_by from public.parent_updates where user_id = $1', [student])).rows[0].stopped_by, 'parent');
+  } finally { await db.close(); }
+});
+
+test('a definitely failed confirmation email ends the request and gives the attempt back', async () => {
+  const db = await setup();
+  try {
+    await as(db, 'service_role');
+    await db.query("select public.request_parent_updates($1, 'mum@example.com', 'Alex', 'UTC', $2, $3)", [student, hash(1), 'unsubscribe-token-00000000000000000001']);
+    const fail = async (n) => (await db.query('select public.fail_parent_update_confirm($1, $2) as ok', [student, hash(n)])).rows[0].ok;
+    assert.equal(await fail(2), false, 'only the request that was just made');
+    assert.equal(await fail(1), true);
+    assert.equal(await fail(1), false, 'once');
+    const row = (await db.query('select status, confirm_sends, confirm_token_hash from public.parent_updates where user_id = $1', [student])).rows[0];
+    assert.deepEqual(row, { status: 'stopped', confirm_sends: 0, confirm_token_hash: null });
+    assert.equal((await db.query('select public.confirm_parent_updates($1) as ok', [hash(1)])).rows[0].ok, false);
+  } finally { await db.close(); }
+});
+
+test('new consent tables and functions are server-only', async () => {
+  const db = await setup();
+  try {
+    await as(db, 'authenticated', student);
+    await assert.rejects(db.query('select * from public.parent_update_optouts'), /permission denied/);
+    await assert.rejects(db.query('select * from public.parent_update_unsubscribe_tokens'), /permission denied/);
+    await assert.rejects(db.query("select public.stop_parent_updates_by_parent('unsubscribe-token-00000000000000000001')"), /permission denied/);
+    await assert.rejects(db.query("select public.parent_update_still_wanted($1, 'a@b.co')", [student]), /permission denied/);
+    await as(db, 'anon');
+    await assert.rejects(db.query("select public.fail_parent_update_confirm($1, $2)", [student, hash(1)]), /permission denied/);
+    await db.exec('reset role');
+    const privileges = (await db.query(`select
+      has_table_privilege('service_role', 'public.parent_update_optouts', 'delete') as optout_delete,
+      has_table_privilege('service_role', 'public.parent_update_unsubscribe_tokens', 'select') as token_select`)).rows[0];
+    assert.deepEqual(privileges, { optout_delete: false, token_select: false });
   } finally { await db.close(); }
 });

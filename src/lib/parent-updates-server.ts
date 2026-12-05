@@ -28,7 +28,7 @@ export function liveParentUpdatesDeps(admin: Admin, emailConfig: ReturnType<type
   return {
     async listActive(limit) {
       const { data, error } = await admin.from("parent_updates")
-        .select("user_id, parent_email, display_name, time_zone, unsubscribe_token, empty_weeks").eq("status", "active").limit(limit);
+        .select("user_id, parent_email, display_name, time_zone, unsubscribe_token, empty_weeks, quiet_week").eq("status", "active").limit(limit);
       if (error) throw error;
       return data ?? [];
     },
@@ -57,11 +57,16 @@ export function liveParentUpdatesDeps(admin: Admin, emailConfig: ReturnType<type
         .eq("user_id", userId).eq("week_start", weekStart).eq("status", "sending");
       if (error) throw error;
     },
-    async setEmptyWeeks(userId, emptyWeeks, pause) {
+    async setEmptyWeeks(userId, emptyWeeks, pause, weekStart) {
       const { error } = await admin.from("parent_updates")
-        .update({ empty_weeks: Math.min(emptyWeeks, 52), ...(pause ? { status: "paused", stopped_by: "system", stopped_at: new Date().toISOString() } : {}), updated_at: new Date().toISOString() })
+        .update({ empty_weeks: Math.min(emptyWeeks, 52), quiet_week: weekStart, ...(pause ? { status: "paused", stopped_by: "system", stopped_at: new Date().toISOString() } : {}), updated_at: new Date().toISOString() })
         .eq("user_id", userId).eq("status", "active");
       if (error) throw error;
+    },
+    async stillWanted(userId, parentEmail) {
+      const { data, error } = await admin.rpc("parent_update_still_wanted", { p_user_id: userId, p_parent_email: parentEmail });
+      if (error) throw error;
+      return data === true;
     },
     async send(message) {
       if (!emailConfig) return { ok: false, outcome: "rejected" };

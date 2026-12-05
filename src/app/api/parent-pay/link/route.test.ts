@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
-const getUser = vi.fn(); const adminRpc = vi.fn(); const hasPaid = vi.fn(); const send = vi.fn(); const expireSession = vi.fn();
+const getUser = vi.fn(); const adminRpc = vi.fn(); const hasPaid = vi.fn(); const send = vi.fn(); const sweep = vi.fn();
 vi.mock("@/lib/supabase/server", () => ({ createClient: vi.fn(async () => ({ auth: { getUser } })) }));
 vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: vi.fn(() => ({ rpc: adminRpc })) }));
-vi.mock("@/lib/parent-pay-server", () => ({ hasPaidAccess: (...args: unknown[]) => hasPaid(...args), LINK_COLUMNS: "", settleLinkFromStripe: vi.fn(), expireParentSession: (...args: unknown[]) => expireSession(...args) }));
+vi.mock("@/lib/parent-pay-server", () => ({ hasPaidAccess: (...args: unknown[]) => hasPaid(...args), LINK_COLUMNS: "", settleLinkFromStripe: vi.fn(), sweepParentSessions: (...args: unknown[]) => sweep(...args) }));
 vi.mock("@/lib/stripe-config", async (original) => ({
   ...await original<typeof import("@/lib/stripe-config")>(),
   isStripeBillingEnabled: () => true,
@@ -78,8 +78,9 @@ describe("POST /api/parent-pay/link", () => {
     adminRpc.mockImplementation(async (name: string) => name === "create_parent_pay_link"
       ? { data: [{ link_id: "link-2", link_expires_at: "2026-12-11T10:00:00Z", pass_expires_at: null, replaced_session_id: "cs_test_old" }], error: null }
       : { data: true, error: null });
+    sweep.mockResolvedValue(true);
     expect((await post({ productId: "bundle_all", interval: "monthly" })).status).toBe(200);
-    expect(expireSession).toHaveBeenCalledWith(expect.anything(), "cs_test_old");
+    expect(sweep).toHaveBeenCalledWith(expect.anything(), expect.anything(), USER.id);
   });
 });
 
@@ -90,14 +91,19 @@ describe("DELETE /api/parent-pay/link", () => {
     getUser.mockResolvedValue({ data: { user: USER } });
   });
 
-  it("cancels the link and expires its Checkout Session so the parent can't pay", async () => {
+  it("reports success only once Stripe confirms the checkout is closed, and a retry tries again", async () => {
     adminRpc.mockResolvedValue({ data: [{ cancelled: true, checkout_session_id: "cs_test_open" }], error: null });
-    expect(await (await DELETE()).json()).toEqual({ cancelled: true });
-    expect(adminRpc).toHaveBeenCalledWith("cancel_parent_pay_link", { p_user_id: USER.id });
-    expect(expireSession).toHaveBeenCalledWith(expect.anything(), "cs_test_open");
+    sweep.mockResolvedValueOnce(false);
+    const failed = await DELETE();
+    expect(failed.status).toBe(503);
+    expect(await failed.json()).toMatchObject({ code: "CHECKOUT_STILL_OPEN" });
 
+    // The retry: the link is already cancelled, but the sweep still finds and closes its session.
     adminRpc.mockResolvedValue({ data: [{ cancelled: false, checkout_session_id: null }], error: null });
-    expect(await (await DELETE()).json()).toEqual({ cancelled: false });
-    expect(expireSession).toHaveBeenCalledTimes(1);
+    sweep.mockResolvedValueOnce(true);
+    const retried = await DELETE();
+    expect(retried.status).toBe(200);
+    expect(sweep).toHaveBeenCalledTimes(2);
+    expect(sweep).toHaveBeenLastCalledWith(expect.anything(), expect.anything(), USER.id);
   });
 });

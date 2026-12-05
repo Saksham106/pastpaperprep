@@ -3,7 +3,7 @@ import { runParentUpdates, type ActiveUpdate, type ParentUpdatesDeps } from "@/l
 
 const MONDAY = new Date("2026-12-07T07:13:00Z");
 const update = (overrides: Partial<ActiveUpdate> = {}): ActiveUpdate => ({
-  user_id: "u1", parent_email: "p@example.com", display_name: "Alex", time_zone: "Asia/Kolkata", unsubscribe_token: "x".repeat(43), empty_weeks: 0, ...overrides,
+  user_id: "u1", parent_email: "p@example.com", display_name: "Alex", time_zone: "Asia/Kolkata", unsubscribe_token: "x".repeat(43), empty_weeks: 0, quiet_week: null, ...overrides,
 });
 const practised = [{ bank: "ib-hl", questionId: "q1", at: new Date("2026-12-02T10:00:00Z") }];
 
@@ -16,6 +16,7 @@ function deps(overrides: Partial<ParentUpdatesDeps> = {}): ParentUpdatesDeps {
     claim: vi.fn(async (_user, _week, payload) => payload),
     finish: vi.fn(async () => undefined),
     setEmptyWeeks: vi.fn(async () => undefined),
+    stillWanted: vi.fn(async () => true),
     send: vi.fn(async () => ({ ok: true as const })),
     ...overrides,
   };
@@ -49,14 +50,29 @@ describe("runParentUpdates", () => {
   it("pauses after three quiet weeks instead of sending", async () => {
     const d = deps({ listActive: vi.fn(async () => [update({ empty_weeks: 2 })]), practiceRows: vi.fn(async () => []) });
     expect((await run(d)).counts).toEqual({ paused: 1 });
-    expect(d.setEmptyWeeks).toHaveBeenCalledWith("u1", 3, true);
+    expect(d.setEmptyWeeks).toHaveBeenCalledWith("u1", 3, true, "2026-11-30");
     expect(d.send).not.toHaveBeenCalled();
   });
 
   it("a quiet week still sends and is counted", async () => {
     const d = deps({ practiceRows: vi.fn(async () => []) });
     expect((await run(d)).counts).toEqual({ sent: 1 });
-    expect(d.setEmptyWeeks).toHaveBeenCalledWith("u1", 1, false);
+    expect(d.setEmptyWeeks).toHaveBeenCalledWith("u1", 1, false, "2026-11-30");
+  });
+
+  it("the evening run doesn't count the same quiet week again (or pause on it)", async () => {
+    // The morning run already sent this week and moved the count from 1 to 2.
+    const d = deps({ listActive: vi.fn(async () => [update({ empty_weeks: 2, quiet_week: "2026-11-30" })]), practiceRows: vi.fn(async () => []), claim: vi.fn(async () => null) });
+    expect((await run(d)).counts).toEqual({ already_sent: 1 });
+    expect(d.setEmptyWeeks).not.toHaveBeenCalled();
+  });
+
+  it("re-checks consent right before sending", async () => {
+    const d = deps({ stillWanted: vi.fn(async () => false) });
+    expect((await run(d)).counts).toEqual({ stopped_before_send: 1 });
+    expect(d.stillWanted).toHaveBeenCalledWith("u1", "p@example.com");
+    expect(d.send).not.toHaveBeenCalled();
+    expect(d.finish).toHaveBeenCalledWith("u1", "2026-11-30", "failed");
   });
 
   it("records rejections, leaves unknown outcomes for a retry, and never sends a stale recipient", async () => {

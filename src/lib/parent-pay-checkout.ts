@@ -24,6 +24,7 @@ export type ParentLinkRow = {
 export type CheckoutSessionLike = {
   id: string;
   status: "open" | "complete" | "expired" | null;
+  payment_status?: string | null;
   url: string | null;
   expires_at: number;
   metadata?: Record<string, string> | null;
@@ -31,8 +32,9 @@ export type CheckoutSessionLike = {
 
 export type ParentCheckoutDeps = {
   findLink(tokenHash: string): Promise<ParentLinkRow | null>;
-  /** Compare-and-swap on the link's status; true when the row changed. */
+  /** Compare-and-swap on the link's status; true when the row changed. Only "paid" once Stripe and access agree. */
   closeLink(linkId: string, status: "paid" | "expired"): Promise<boolean>;
+  /** Records the session on the link (even a closed one, for the sweep); true while the link is still open. */
   attachSession(linkId: string, sessionId: string): Promise<boolean>;
   retrieveSession(sessionId: string): Promise<CheckoutSessionLike>;
   student(userId: string): Promise<{ email: string } | null>;
@@ -57,6 +59,8 @@ export type ParentCheckoutDeps = {
 export type ParentCheckoutResult =
   | { kind: "redirect"; url: string }
   | { kind: "paid" }
+  /** Stripe says complete, but the payment or the student's access hasn't landed yet. */
+  | { kind: "settling" }
   | { kind: "closed"; reason: "not_found" | "expired" | "cancelled" | "paid" }
   | { kind: "unavailable"; reason: "has_plan" | "busy" | "billing" | "no_student" };
 
@@ -90,6 +94,7 @@ export async function startParentCheckout(deps: ParentCheckoutDeps, input: { tok
     const existing = await deps.retrieveSession(link.checkout_session_id);
     if (existing.metadata?.parent_link_id !== link.id || existing.metadata?.user_id !== link.user_id) return { kind: "unavailable", reason: "billing" };
     if (existing.status === "complete") {
+      if (existing.payment_status !== "paid" || !await deps.studentHasPaidAccess(link.user_id)) return { kind: "settling" };
       await deps.closeLink(link.id, "paid");
       return { kind: "paid" };
     }

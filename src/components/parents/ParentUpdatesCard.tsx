@@ -13,6 +13,7 @@ export function ParentUpdatesCard() {
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [unsure, setUnsure] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -28,9 +29,10 @@ export function ParentUpdatesCard() {
     setError(null);
     try {
       const response = await fetch("/api/parent-updates", { method, headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
-      const result = await response.json().catch(() => null) as { update?: Update; error?: string } | null;
+      const result = await response.json().catch(() => null) as { update?: Update; error?: string; emailed?: "sent" | "unknown" } | null;
       if (!response.ok) { setError(result?.error ?? "That didn't work. Try again in a minute."); return; }
       setUpdate(result?.update ?? null);
+      setUnsure(result?.emailed === "unknown");
       trackProductEvent("parent_updates_change", { action: method === "POST" ? "request" : method === "DELETE" ? "stop" : "resume" });
     } catch {
       setError("That didn't work. Try again in a minute.");
@@ -49,6 +51,7 @@ export function ParentUpdatesCard() {
         {update.status === "active" ? <><span className={styles.pill}>On</span>{update.parentEmail} · Mondays</>
           : update.status === "paused" ? "Paused after 3 quiet weeks."
           : `Waiting for ${update.parentEmail} to confirm.`}
+        {update.status === "pending" && unsure ? " We couldn't check the email went out. If it doesn't arrive, cancel and send it again." : ""}
       </p>
       <div className={styles.row}>
         {update.status === "paused" ? <button type="button" onClick={() => call("PATCH")} disabled={busy}>Turn back on</button> : null}

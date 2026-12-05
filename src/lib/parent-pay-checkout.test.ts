@@ -89,10 +89,24 @@ describe("startParentCheckout", () => {
 
     const paid = deps({
       findLink: vi.fn(async () => openLink({ checkout_session_id: "cs_test_old" })),
-      retrieveSession: vi.fn(async () => ({ id: "cs_test_old", status: "complete" as const, url: null, expires_at: 0, metadata: { parent_link_id: "link-1", user_id: USER } })),
+      retrieveSession: vi.fn(async () => ({ id: "cs_test_old", status: "complete" as const, payment_status: "paid" as const, url: null, expires_at: 0, metadata: { parent_link_id: "link-1", user_id: USER } })),
+      studentHasPaidAccess: vi.fn(async () => true),
     });
     expect(await startParentCheckout(paid, input)).toEqual({ kind: "paid" });
     expect(paid.closeLink).toHaveBeenCalledWith("link-1", "paid");
+  });
+
+  it("a complete session isn't paid until Stripe says paid and the student's access has arrived", async () => {
+    for (const [paymentStatus, access] of [["unpaid", true], ["paid", false]] as const) {
+      const d = deps({
+        findLink: vi.fn(async () => openLink({ checkout_session_id: "cs_test_old" })),
+        retrieveSession: vi.fn(async () => ({ id: "cs_test_old", status: "complete" as const, payment_status: paymentStatus, url: null, expires_at: 0, metadata: { parent_link_id: "link-1", user_id: USER } })),
+        studentHasPaidAccess: vi.fn(async () => access),
+      });
+      expect(await startParentCheckout(d, input)).toEqual({ kind: "settling" });
+      expect(d.closeLink).not.toHaveBeenCalled();
+      expect(d.createSession).not.toHaveBeenCalled();
+    }
   });
 
   it("refuses a stored session that belongs to another link or student", async () => {

@@ -12,9 +12,11 @@ import type { createAdminClient } from "@/lib/supabase/admin";
 
 type Admin = ReturnType<typeof createAdminClient>;
 
-export const LINK_COLUMNS = "id, user_id, product_id, billing_interval, selected_bank_ids, display_name, parent_email_masked, status, created_at, expires_at, checkout_session_id";
+export const LINK_COLUMNS = "id, user_id, product_id, billing_interval, selected_bank_ids, display_name, parent_email_masked, status, created_at, expires_at, checkout_session_id, checkout_closed_at";
 
-export type ParentLinkView = ParentLinkRow & { display_name: string | null; parent_email_masked: string | null; created_at: string };
+export type ParentLinkView = ParentLinkRow & { display_name: string | null; parent_email_masked: string | null; created_at: string; checkout_closed_at?: string | null };
+/** "settling": Stripe says complete, but the payment or the student's access hasn't landed yet. */
+export type SettledStatus = ParentLinkRow["status"] | "settling";
 
 export async function findLinkByHash(admin: Admin, tokenHash: string): Promise<ParentLinkView | null> {
   const { data, error } = await admin.from("parent_pay_links").select(LINK_COLUMNS).eq("token_hash", tokenHash).maybeSingle();
@@ -31,15 +33,18 @@ export async function hasPaidAccess(client: Admin | unknown, userId: string): Pr
 }
 
 /**
- * Read the session a link started; a paid one marks the link paid, even when the student cancelled or replaced
- * it while the parent was already paying. Used by the student's status and the parent page.
+ * Read the session a link started. The link counts as paid only once Stripe reports the payment as paid AND the
+ * student's access has arrived; until then it is "settling". This holds even when the student cancelled or
+ * replaced the link while the parent was already paying. Used by the student's status and the parent page.
  */
-export async function settleLinkFromStripe(admin: Admin, stripe: Stripe, link: ParentLinkRow): Promise<ParentLinkRow["status"]> {
+export async function settleLinkFromStripe(admin: Admin, stripe: Stripe, link: ParentLinkRow): Promise<SettledStatus> {
   if (link.status === "paid") return "paid";
   if (link.checkout_session_id) {
     const session = await stripe.checkout.sessions.retrieve(link.checkout_session_id);
     if (session.status === "complete" && session.metadata?.parent_link_id === link.id) {
-      await admin.from("parent_pay_links").update({ status: "paid", closed_at: new Date().toISOString() }).eq("id", link.id).neq("status", "paid");
+      if (session.payment_status !== "paid" || !await hasPaidAccess(admin, link.user_id)) return "settling";
+      const now = new Date().toISOString();
+      await admin.from("parent_pay_links").update({ status: "paid", closed_at: now, checkout_closed_at: now }).eq("id", link.id).neq("status", "paid");
       return "paid";
     }
   }
@@ -51,10 +56,7 @@ export async function settleLinkFromStripe(admin: Admin, stripe: Stripe, link: P
   return "open";
 }
 
-/**
- * Ends the Checkout Session of a link the student cancelled or replaced, so the parent can't pay for it.
- * Best effort: a session that already completed or expired can't be expired, and a paid one is honoured.
- */
+/** Best-effort expiry of one session (used mid-checkout); the sweep below is what guarantees it. */
 export async function expireParentSession(stripe: Stripe, sessionId: string | null | undefined): Promise<void> {
   if (!sessionId) return;
   try {
@@ -63,6 +65,34 @@ export async function expireParentSession(stripe: Stripe, sessionId: string | nu
   } catch (error) {
     console.error("Parent checkout session could not be expired", { code: (error as { code?: string })?.code ?? "unknown" });
   }
+}
+
+type SweepStripe = { checkout: { sessions: { retrieve(id: string): Promise<{ status: string | null }>; expire(id: string): Promise<{ status: string | null }> } } };
+
+/**
+ * Makes sure no cancelled or expired link can still be paid: for each of the student's closed links whose
+ * session isn't confirmed closed, expire it in Stripe and record the confirmation. Safe to repeat; a failure
+ * leaves the row for the next call. True only when every such session is confirmed closed.
+ */
+export async function sweepParentSessions(admin: Admin, stripe: SweepStripe, userId: string): Promise<boolean> {
+  const { data, error } = await admin.from("parent_pay_links").select("id, checkout_session_id")
+    .eq("user_id", userId).in("status", ["cancelled", "expired"]).not("checkout_session_id", "is", null).is("checkout_closed_at", null).limit(20);
+  if (error) return false;
+  let allClosed = true;
+  for (const row of (data ?? []) as { id: string; checkout_session_id: string }[]) {
+    try {
+      let { status } = await stripe.checkout.sessions.retrieve(row.checkout_session_id);
+      if (status === "open") status = (await stripe.checkout.sessions.expire(row.checkout_session_id)).status;
+      if (status !== "expired" && status !== "complete") { allClosed = false; continue; }
+      const marked = await admin.from("parent_pay_links").update({ checkout_closed_at: new Date().toISOString() })
+        .eq("id", row.id).eq("checkout_session_id", row.checkout_session_id).is("checkout_closed_at", null);
+      if (marked.error) allClosed = false;
+    } catch (sweepError) {
+      allClosed = false;
+      console.error("Parent checkout session not yet closed", { code: (sweepError as { code?: string })?.code ?? "unknown" });
+    }
+  }
+  return allClosed;
 }
 
 export function liveParentCheckoutDeps(admin: Admin, stripe: Stripe, config: StripeConfig): ParentCheckoutDeps {
@@ -74,13 +104,15 @@ export function liveParentCheckoutDeps(admin: Admin, stripe: Stripe, config: Str
       return Array.isArray(data) && data.length === 1;
     },
     async attachSession(linkId, sessionId) {
-      const { data, error } = await admin.from("parent_pay_links").update({ checkout_session_id: sessionId }).eq("id", linkId).eq("status", "open").select("id");
+      // Stored even when the link was cancelled meanwhile, so the sweep can still expire this session.
+      const { data, error } = await admin.from("parent_pay_links").update({ checkout_session_id: sessionId, checkout_closed_at: null })
+        .eq("id", linkId).neq("status", "paid").select("status");
       if (error) throw error;
-      return Array.isArray(data) && data.length === 1;
+      return Array.isArray(data) && data.length === 1 && (data[0] as { status: string }).status === "open";
     },
     async retrieveSession(sessionId) {
       const session = await stripe.checkout.sessions.retrieve(sessionId);
-      return { id: session.id, status: session.status, url: session.url, expires_at: session.expires_at, metadata: session.metadata } satisfies CheckoutSessionLike;
+      return { id: session.id, status: session.status, payment_status: session.payment_status, url: session.url, expires_at: session.expires_at, metadata: session.metadata } satisfies CheckoutSessionLike;
     },
     async student(userId) {
       const { data, error } = await admin.auth.admin.getUserById(userId);

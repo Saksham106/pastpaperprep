@@ -19,9 +19,9 @@ async function handlePOST(request: Request) {
     token = body && typeof body.token === "string" ? body.token : null;
   }
   if (!token || !TOKEN.test(token)) return NextResponse.json({ error: "This link is not valid" }, { status: 400, headers: NO_STORE });
-  const { error } = await createAdminClient().from("parent_updates")
-    .update({ status: "stopped", stopped_by: "parent", stopped_at: new Date().toISOString(), confirm_token_hash: null, updated_at: new Date().toISOString() })
-    .eq("unsubscribe_token", token).neq("status", "stopped");
+  // Records a lasting opt-out for that address (kept apart from the student's setting, so nothing the student
+  // does can undo it) and stops every update going to it. Tokens from older emails keep working.
+  const { error } = await createAdminClient().rpc("stop_parent_updates_by_parent", { p_unsubscribe_token: token });
   if (error) throw error;
   return NextResponse.json({ unsubscribed: true }, { headers: NO_STORE });
 }

@@ -69,7 +69,13 @@ async function handlePOST(request: Request) {
 
   const message = buildConfirmEmail({ to: parentEmail, name, confirmUrl: `${parentSiteUrl()}/parent-updates/confirm/${confirmToken}` });
   const sent = await sendTransactionalEmail({ ...message, idempotencyKey: `parent-updates-confirm-${confirmHash.slice(0, 40)}` }, emailConfig);
-  return json({ update: { status: "pending", parentEmail: maskParentEmail(parentEmail), name }, emailed: sent.ok });
+  if (!sent.ok && sent.outcome === "rejected") {
+    // Definitely not sent: end the request, give the attempt back, and let the student fix the address.
+    await admin.rpc("fail_parent_update_confirm", { p_user_id: user.id, p_confirm_token_hash: confirmHash });
+    return json({ error: "We couldn't send the email. Check the address and try again.", code: "EMAIL_FAILED" }, 502);
+  }
+  // "unknown" (a timeout): it may well have gone, so wait, with a way to try again.
+  return json({ update: { status: "pending", parentEmail: maskParentEmail(parentEmail), name }, emailed: sent.ok ? "sent" : "unknown" });
 }
 
 /** Stop sending (the student). */

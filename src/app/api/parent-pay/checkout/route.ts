@@ -37,6 +37,7 @@ async function handlePOST(request: Request) {
   switch (result.kind) {
     case "redirect": return json({ url: result.url });
     case "paid": return json({ paid: true });
+    case "settling": return json({ error: "Your payment is being confirmed. Refresh this page in a minute.", code: "settling" }, 409);
     case "closed": return json({ error: result.reason === "paid" ? "This plan is already paid for." : "This link has closed. Ask for a new one.", code: result.reason }, 410);
     case "unavailable": return json({ error: UNAVAILABLE_COPY[result.reason], code: result.reason }, 409);
   }

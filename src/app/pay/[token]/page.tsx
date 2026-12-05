@@ -3,7 +3,7 @@ import { ParentPayButton } from "@/components/parents/ParentPayButton";
 import styles from "@/components/parents/parents.module.css";
 import { describeParentPlan, hashParentToken, PARENT_TOKEN, parentPayLinkEnabled } from "@/lib/parent-pay";
 import { snapshotOf } from "@/lib/parent-pay-checkout";
-import { findLinkByHash, settleLinkFromStripe } from "@/lib/parent-pay-server";
+import { findLinkByHash, settleLinkFromStripe, type SettledStatus } from "@/lib/parent-pay-server";
 import { createStripeClient } from "@/lib/stripe";
 import { getStripeConfig, isStripeBillingEnabled } from "@/lib/stripe-config";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -28,7 +28,7 @@ export default async function ParentPayPage({ params, searchParams }: { params: 
   const admin = createAdminClient();
   const link = await findLinkByHash(admin, hashParentToken(token));
   if (!link) return <Closed title="Link not found" line="Check the link, or ask for a new one." />;
-  let status = link.status;
+  let status: SettledStatus = link.status;
   if (status !== "paid" && (status === "open" || link.checkout_session_id) && isStripeBillingEnabled()) {
     try { status = await settleLinkFromStripe(admin, createStripeClient(getStripeConfig().secretKey), link); } catch { /* treat as open */ }
   }
@@ -41,6 +41,7 @@ export default async function ParentPayPage({ params, searchParams }: { params: 
       <p className={styles.lede}>{link.display_name ? `${link.display_name} has` : "The plan is"} active now. A receipt is on its way to their account email.</p>
     </section></div>;
   }
+  if (status === "settling") return <Closed title="Finishing up" line="Your payment is being confirmed. Refresh this page in a minute." />;
   if (status !== "open") return <Closed title="This link has closed" line="Ask for a new one if you still want to pay." />;
   if (paid === "1") {
     // Back from Stripe before the payment is confirmed (e.g. a slower payment method).

@@ -21,7 +21,7 @@ export default function PrivacyPage() {
       <h2>Referrals</h2>
       <p>If you arrive through a referral link, we remember it for a limited time and may connect it to your account if you sign up, so we can credit the person or partner who referred you.</p>
       <h2>Parents</h2>
-      <p>If you ask us to, we email a parent or guardian a link to pay for your plan, or a short weekly summary of your practice once they confirm they want it. We use their email address only for that. They can unsubscribe at any time, and you can stop the summary from your progress page.</p>
+      <p>If you ask us to, we email a parent or guardian a link to pay for your plan, or a short weekly summary of your practice once they confirm they want it. We use their email address only for that. They can unsubscribe at any time; we then keep a coded record of the address so no one can sign them up again. You can stop the summary from your progress page.</p>
       <h2>The study helper</h2>
       <p>When you use the study helper, what you send is processed by our AI provider to produce a reply. We may keep some of it to improve the helper and PastPaperPrep. Please leave personal details out of what you send.</p>
       <h2>Who we share it with</h2>

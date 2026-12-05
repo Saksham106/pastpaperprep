@@ -8,7 +8,11 @@ import type { EmailMessage, EmailPayload, EmailResult } from "@/lib/transactiona
  * a claim left "sending" (timeout) is retried with the frozen payload under the same idempotency key.
  */
 
-export type ActiveUpdate = { user_id: string; parent_email: string; display_name: string; time_zone: string; unsubscribe_token: string; empty_weeks: number };
+export type ActiveUpdate = {
+  user_id: string; parent_email: string; display_name: string; time_zone: string; unsubscribe_token: string; empty_weeks: number;
+  /** The week empty_weeks last counted (YYYY-MM-DD), so the two Monday runs count a quiet week once. */
+  quiet_week: string | null;
+};
 
 export type ParentUpdatesDeps = {
   listActive(limit: number): Promise<ActiveUpdate[]>;
@@ -18,12 +22,14 @@ export type ParentUpdatesDeps = {
   grades(userId: string, weekStart: string, timeZone: string): Promise<WeekGrades | null>;
   claim(userId: string, weekStart: string, payload: EmailPayload): Promise<EmailPayload | null>;
   finish(userId: string, weekStart: string, status: "sent" | "failed"): Promise<void>;
-  /** Records the quiet-week count; pause=true stops the email until the student turns it back on. */
-  setEmptyWeeks(userId: string, emptyWeeks: number, pause: boolean): Promise<void>;
+  /** Records the quiet-week count for weekStart; pause=true stops the email until the student turns it back on. */
+  setEmptyWeeks(userId: string, emptyWeeks: number, pause: boolean, weekStart: string): Promise<void>;
+  /** Read right before sending: still on, still this address, and the parent hasn't unsubscribed. */
+  stillWanted(userId: string, parentEmail: string): Promise<boolean>;
   send(message: EmailMessage): Promise<EmailResult>;
 };
 
-export type ParentUpdateOutcome = "not_due" | "would_send" | "sent" | "already_sent" | "send_failed" | "send_outcome_unknown" | "paused" | "lookup_failed";
+export type ParentUpdateOutcome = "not_due" | "would_send" | "sent" | "already_sent" | "send_failed" | "send_outcome_unknown" | "paused" | "stopped_before_send" | "lookup_failed";
 export type ParentUpdatesRunResult = { dryRun: boolean; scanned: number; counts: Partial<Record<ParentUpdateOutcome, number>> };
 
 /** About 380 free accounts today; far more active parent updates in one run means something is wrong. */
@@ -44,9 +50,11 @@ export async function runParentUpdates(deps: ParentUpdatesDeps, options: { now: 
       ]);
       if (!rows) { count("lookup_failed"); continue; }
       const summary = summariseWeek(rows, { weekStart: week.weekStart, timeZone: update.time_zone, now: options.now, streaksOn, grades });
-      const emptyWeeks = summary.practised ? 0 : update.empty_weeks + 1;
-      if (emptyWeeks >= EMPTY_WEEKS_BEFORE_PAUSE) {
-        if (!options.dryRun) await deps.setEmptyWeeks(update.user_id, emptyWeeks, true);
+      // The evening run sees the count the morning run already wrote for this week: don't add it again.
+      const counted = update.quiet_week === week.weekStart;
+      const emptyWeeks = summary.practised ? 0 : counted ? update.empty_weeks : update.empty_weeks + 1;
+      if (emptyWeeks >= EMPTY_WEEKS_BEFORE_PAUSE && !counted) {
+        if (!options.dryRun) await deps.setEmptyWeeks(update.user_id, emptyWeeks, true, week.weekStart);
         count("paused");
         continue;
       }
@@ -65,10 +73,12 @@ export async function runParentUpdates(deps: ParentUpdatesDeps, options: { now: 
       if (!payload) { count("already_sent"); continue; }
       // A retried claim must still go to the address on file now (the parent may have been changed or stopped).
       if (payload.to.toLowerCase() !== update.parent_email.toLowerCase()) { await deps.finish(update.user_id, week.weekStart, "failed"); count("send_failed"); continue; }
+      // The list was read at the start of the run (and a retried claim may be days old): ask again now.
+      if (!await deps.stillWanted(update.user_id, payload.to)) { await deps.finish(update.user_id, week.weekStart, "failed"); count("stopped_before_send"); continue; }
       const result = await deps.send({ ...payload, idempotencyKey: `parent-update-${update.user_id}-${week.weekStart}` });
       if (result.ok) {
         await deps.finish(update.user_id, week.weekStart, "sent");
-        if (emptyWeeks !== update.empty_weeks) await deps.setEmptyWeeks(update.user_id, emptyWeeks, false);
+        if (emptyWeeks !== update.empty_weeks || !counted) await deps.setEmptyWeeks(update.user_id, emptyWeeks, false, week.weekStart);
         count("sent");
       } else if (result.outcome === "rejected") {
         await deps.finish(update.user_id, week.weekStart, "failed");

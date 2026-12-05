@@ -5,7 +5,7 @@ import {
   PARENT_PASS_DAILY_CAP, parentPayLinkEnabled, resolveParentPlan, sameAddress,
 } from "@/lib/parent-pay";
 import { snapshotOf } from "@/lib/parent-pay-checkout";
-import { expireParentSession, hasPaidAccess, LINK_COLUMNS, settleLinkFromStripe, type ParentLinkView } from "@/lib/parent-pay-server";
+import { hasPaidAccess, LINK_COLUMNS, settleLinkFromStripe, sweepParentSessions, type ParentLinkView, type SettledStatus } from "@/lib/parent-pay-server";
 import { createStripeClient } from "@/lib/stripe";
 import { getStripeConfig, isStripeBillingEnabled } from "@/lib/stripe-config";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -28,7 +28,7 @@ async function signedInStudent() {
   return { supabase, user: user?.email ? user : null };
 }
 
-function linkView(link: ParentLinkView, status: ParentLinkView["status"]) {
+function linkView(link: ParentLinkView, status: SettledStatus) {
   const snapshot = snapshotOf(link);
   return {
     status,
@@ -52,12 +52,16 @@ async function handleGET() {
   const latest = (links.data?.[0] ?? null) as ParentLinkView | null;
   let link = null;
   if (latest) {
-    let status: ParentLinkView["status"] = latest.status;
-    // A cancelled or replaced link can still have been paid by a parent who was already at checkout.
-    if (status !== "paid" && (status === "open" || latest.checkout_session_id) && isStripeBillingEnabled()) {
-      try { status = await settleLinkFromStripe(admin, createStripeClient(getStripeConfig().secretKey), latest); } catch { /* show it as open */ }
+    let status: SettledStatus = latest.status;
+    if (isStripeBillingEnabled()) {
+      const stripe = createStripeClient(getStripeConfig().secretKey);
+      // A cancelled or replaced link can still have been paid by a parent who was already at checkout.
+      if (status !== "paid" && (status === "open" || latest.checkout_session_id)) {
+        try { status = await settleLinkFromStripe(admin, stripe, latest); } catch { /* show it as it is */ }
+      }
+      await sweepParentSessions(admin, stripe, user.id);
     }
-    if (status === "open" || status === "paid") link = linkView(latest, status);
+    if (status === "open" || status === "paid" || status === "settling") link = linkView(latest, status);
   }
   const passActive = pass.data && !pass.data.revoked_at && Date.parse(pass.data.expires_at) > Date.now();
   return json({ enabled: true, link, pass: passActive ? { expiresAt: pass.data!.expires_at } : null, passUsed: Boolean(pass.data) });
@@ -107,7 +111,9 @@ async function handlePOST(request: Request) {
   if (error) throw error;
   const row = Array.isArray(data) ? data[0] as { link_id: string; link_expires_at: string; pass_expires_at: string | null; replaced_session_id: string | null } | undefined : undefined;
   if (!row?.link_id) throw new Error("Parent pay link was not created");
-  if (row.replaced_session_id) await expireParentSession(createStripeClient(config.secretKey), row.replaced_session_id);
+  // The replaced link's session (and any earlier one still unconfirmed) must not stay payable. A failure is
+  // retried on the next status read or cancel; a parent paying an old link still pays for this same student.
+  if (row.replaced_session_id) await sweepParentSessions(admin, createStripeClient(config.secretKey), user.id);
 
   const url = `${config.siteUrl}/pay/${token}`;
   const plan = describeParentPlan(snapshot);
@@ -137,10 +143,15 @@ async function handleDELETE() {
   if (!parentPayLinkEnabled()) return json({ error: "Not available" }, 404);
   const { user } = await signedInStudent();
   if (!user) return json({ error: "Authentication required" }, 401);
-  const { data, error } = await createAdminClient().rpc("cancel_parent_pay_link", { p_user_id: user.id });
+  const admin = createAdminClient();
+  const { data, error } = await admin.rpc("cancel_parent_pay_link", { p_user_id: user.id });
   if (error) throw error;
   const row = Array.isArray(data) ? data[0] as { cancelled: boolean; checkout_session_id: string | null } | undefined : undefined;
-  if (row?.checkout_session_id && isStripeBillingEnabled()) await expireParentSession(createStripeClient(getStripeConfig().secretKey), row.checkout_session_id);
+  // Done only once Stripe confirms every closed link's checkout is closed. A retry (even after the link
+  // itself is already cancelled) picks up where this one failed.
+  if (isStripeBillingEnabled() && !await sweepParentSessions(admin, createStripeClient(getStripeConfig().secretKey), user.id)) {
+    return json({ error: "Couldn't close the checkout yet. Try again in a minute.", code: "CHECKOUT_STILL_OPEN" }, 503);
+  }
   return json({ cancelled: row?.cancelled === true });
 }
 

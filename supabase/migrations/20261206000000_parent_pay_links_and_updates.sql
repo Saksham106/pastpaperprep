@@ -21,6 +21,9 @@ create table if not exists public.parent_pay_links (
   created_at timestamptz not null default now(),
   expires_at timestamptz not null,
   closed_at timestamptz,
+  -- Set once Stripe confirms the link's Checkout Session can no longer be paid (expired or complete).
+  -- A closed link with a session and no timestamp is retried until Stripe confirms.
+  checkout_closed_at timestamptz,
   constraint parent_pay_links_expiry check (expires_at > created_at and expires_at <= created_at + interval '8 days')
 );
 create unique index if not exists parent_pay_links_one_open on public.parent_pay_links (user_id) where status = 'open';
@@ -57,6 +60,8 @@ create table if not exists public.parent_updates (
   stopped_at timestamptz,
   stopped_by text check (stopped_by is null or stopped_by in ('student', 'parent', 'system')),
   empty_weeks smallint not null default 0 check (empty_weeks between 0 and 52),
+  -- The week empty_weeks last counted, so the two Monday runs never count one quiet week twice.
+  quiet_week date,
   updated_at timestamptz not null default now()
 );
 create index if not exists parent_updates_active on public.parent_updates (status) where status = 'active';
@@ -72,6 +77,33 @@ create table if not exists public.parent_update_sends (
   finished_at timestamptz,
   primary key (user_id, week_start)
 );
+
+-- Parents who unsubscribed, by SHA-256 of the lower-cased address (the address itself isn't kept here).
+-- Separate from parent_updates, so a student changing or stopping the address can't erase it, and global,
+-- so no account can ask that address again.
+create table if not exists public.parent_update_optouts (
+  email_hash text primary key check (email_hash ~ '^[0-9a-f]{64}$'),
+  created_at timestamptz not null default now()
+);
+
+-- Every unsubscribe token ever issued, with its address hash, so a link in an older email still works
+-- after the student switches to another address.
+create table if not exists public.parent_update_unsubscribe_tokens (
+  token text primary key check (token ~ '^[A-Za-z0-9_-]{32,64}$'),
+  email_hash text not null check (email_hash ~ '^[0-9a-f]{64}$'),
+  created_at timestamptz not null default now()
+);
+
+create or replace function public.parent_email_hash(p_email text)
+returns text
+language sql
+immutable
+set search_path = ''
+as $$ select pg_catalog.encode(pg_catalog.sha256(pg_catalog.convert_to(pg_catalog.lower(pg_catalog.btrim(p_email)), 'UTF8')), 'hex') $$;
+
+alter table public.parent_update_optouts enable row level security;
+alter table public.parent_update_unsubscribe_tokens enable row level security;
+revoke all on table public.parent_update_optouts, public.parent_update_unsubscribe_tokens from public, anon, authenticated, service_role;
 
 alter table public.parent_pay_links enable row level security;
 alter table public.parent_access_passes enable row level security;
@@ -225,10 +257,12 @@ begin
     raise exception 'invalid parent update request' using errcode = '22023';
   end if;
   perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(p_user_id::text, 0));
+  if exists (select 1 from public.parent_update_optouts o where o.email_hash = public.parent_email_hash(p_parent_email)) then
+    return 'parent_stopped';
+  end if;
   select * into v_row from public.parent_updates where user_id = p_user_id for update;
   if found then
     if v_row.status = 'active' and lower(v_row.parent_email) = lower(p_parent_email) then return 'already_active'; end if;
-    if v_row.status = 'stopped' and v_row.stopped_by = 'parent' and lower(v_row.parent_email) = lower(p_parent_email) then return 'parent_stopped'; end if;
     if v_row.confirm_window_start is not null and v_row.confirm_window_start > now() - interval '7 days' then
       v_sends := v_row.confirm_sends;
       v_window := v_row.confirm_window_start;
@@ -244,6 +278,7 @@ begin
     insert into public.parent_updates (user_id, parent_email, display_name, time_zone, status, confirm_token_hash, unsubscribe_token, confirm_sends, confirm_window_start)
       values (p_user_id, p_parent_email, p_display_name, p_time_zone, 'pending', p_confirm_token_hash, p_unsubscribe_token, 1, now());
   end if;
+  insert into public.parent_update_unsubscribe_tokens (token, email_hash) values (p_unsubscribe_token, public.parent_email_hash(p_parent_email));
   return 'ok';
 end;
 $$;
@@ -261,7 +296,69 @@ begin
   if coalesce(auth.role(), '') <> 'service_role' then raise exception 'server-only function' using errcode = '42501'; end if;
   if p_confirm_token_hash is null then return false; end if;
   update public.parent_updates set status = 'active', confirmed_at = now(), confirm_token_hash = null, updated_at = now()
-    where confirm_token_hash = p_confirm_token_hash and status = 'pending' and requested_at > now() - interval '7 days';
+    where confirm_token_hash = p_confirm_token_hash and status = 'pending' and requested_at > now() - interval '7 days'
+      and not exists (select 1 from public.parent_update_optouts o where o.email_hash = public.parent_email_hash(parent_email));
+  get diagnostics v_rows = row_count;
+  return v_rows = 1;
+end;
+$$;
+
+-- The parent's unsubscribe (footer link or one-click). Records the opt-out for that address and stops every
+-- row that sends to it. True when the token is known; callers answer the same way either way.
+create or replace function public.stop_parent_updates_by_parent(p_unsubscribe_token text)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_hash text;
+begin
+  if coalesce(auth.role(), '') <> 'service_role' then raise exception 'server-only function' using errcode = '42501'; end if;
+  select t.email_hash into v_hash from public.parent_update_unsubscribe_tokens t where t.token = p_unsubscribe_token;
+  if v_hash is null then return false; end if;
+  insert into public.parent_update_optouts (email_hash) values (v_hash) on conflict (email_hash) do nothing;
+  update public.parent_updates set status = 'stopped', stopped_by = 'parent', stopped_at = now(), confirm_token_hash = null, updated_at = now()
+    where public.parent_email_hash(parent_email) = v_hash and status <> 'stopped';
+  return true;
+end;
+$$;
+
+-- Checked right before each weekly send: still on, still this address, and the parent hasn't opted out.
+create or replace function public.parent_update_still_wanted(p_user_id uuid, p_parent_email text)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+begin
+  if coalesce(auth.role(), '') <> 'service_role' then raise exception 'server-only function' using errcode = '42501'; end if;
+  return exists (
+    select 1 from public.parent_updates u
+    where u.user_id = p_user_id and u.status = 'active' and pg_catalog.lower(u.parent_email) = pg_catalog.lower(p_parent_email)
+  ) and not exists (
+    select 1 from public.parent_update_optouts o where o.email_hash = public.parent_email_hash(p_parent_email)
+  );
+end;
+$$;
+
+-- The confirmation email definitely failed: end the request and give the student their attempt back.
+create or replace function public.fail_parent_update_confirm(p_user_id uuid, p_confirm_token_hash text)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_rows integer;
+begin
+  if coalesce(auth.role(), '') <> 'service_role' then raise exception 'server-only function' using errcode = '42501'; end if;
+  if p_user_id is null or p_confirm_token_hash is null then return false; end if;
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(p_user_id::text, 0));
+  update public.parent_updates set status = 'stopped', stopped_by = 'system', stopped_at = now(), confirm_token_hash = null,
+      confirm_sends = greatest(confirm_sends - 1, 0), updated_at = now()
+    where user_id = p_user_id and confirm_token_hash = p_confirm_token_hash and status = 'pending';
   get diagnostics v_rows = row_count;
   return v_rows = 1;
 end;
@@ -277,5 +374,13 @@ grant execute on function public.claim_parent_pay_email(uuid, uuid) to service_r
 grant execute on function public.cancel_parent_pay_link(uuid) to service_role;
 grant execute on function public.request_parent_updates(uuid, text, text, text, text, text) to service_role;
 grant execute on function public.confirm_parent_updates(text) to service_role;
+revoke all on function public.parent_email_hash(text) from public, anon, authenticated;
+revoke all on function public.stop_parent_updates_by_parent(text) from public, anon, authenticated;
+revoke all on function public.parent_update_still_wanted(uuid, text) from public, anon, authenticated;
+revoke all on function public.fail_parent_update_confirm(uuid, text) from public, anon, authenticated;
+grant execute on function public.parent_email_hash(text) to service_role;
+grant execute on function public.stop_parent_updates_by_parent(text) to service_role;
+grant execute on function public.parent_update_still_wanted(uuid, text) to service_role;
+grant execute on function public.fail_parent_update_confirm(uuid, text) to service_role;
 
 commit;
