@@ -10,7 +10,7 @@ export default async function ConfirmParentUpdatesPage({ params }: { params: Pro
   return <div className={styles.page}><section className={styles.box}>
     <h1>Weekly practice updates</h1>
     {PARENT_TOKEN.test(token) ? <>
-      <p className={styles.lede}>One short email each Monday: questions practised, scores, topics to work on and streak.</p>
+      <p className={styles.lede}>One short email each Monday: questions practised in each subject, and their streak.</p>
       <div style={{ marginTop: 20 }}><ParentUpdateAction kind="confirm" token={token} /></div>
       <p className={styles.fine}>You can unsubscribe from any update with one click.</p>
     </> : <p className={styles.lede}>This link is not valid.</p>}

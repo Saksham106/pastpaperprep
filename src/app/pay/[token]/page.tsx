@@ -38,7 +38,7 @@ export default async function ParentPayPage({ params, searchParams }: { params: 
     return <div className={styles.page}><section className={`${styles.box} ${styles.done}`}>
       <div className={styles.tick} aria-hidden="true">✓</div>
       <h1>Thank you</h1>
-      <p className={styles.lede}>{link.display_name ? `${link.display_name} has` : "The plan is"} active now. A receipt is on its way to their account email.</p>
+      <p className={styles.lede}>{link.display_name ? `${link.display_name}'s plan` : "The plan"} is active now. A receipt is on its way to their account email.</p>
     </section></div>;
   }
   if (status === "settling") return <Closed title="Finishing up" line="Your payment is being confirmed. Refresh this page in a minute." />;
