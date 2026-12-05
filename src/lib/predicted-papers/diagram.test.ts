@@ -53,6 +53,13 @@ describe('renderDiagram', () => {
     expect(svg).toMatch(/text-anchor="end"[^>]*>10</);
   });
 
+  test('a transformation grid labels every unit, including −1 beside the origin', () => {
+    const svg = renderDiagram({ type: 'axes', x: [-6, 8], y: [-4, 8], grid: true });
+    const labels = [...svg.matchAll(/>(-?\d+)<\/text>/g)].map(m => m[1]);
+    for (const t of ['-6', '-1', '0', '1', '8', '-4']) expect(labels, t).toContain(t);
+    expect(labels.filter(t => t === '-1')).toHaveLength(2);
+  });
+
   test('hidden edges and asymptotes are dashed; regions can be shaded under the curves', () => {
     const solid = renderDiagram({ type: 'polygon', points: [[0, 0], [4, 0], [4, 3], [0, 3]], hiddenSegments: [[0, 2]] });
     expect(solid.match(/stroke-dasharray/g)).toHaveLength(1);

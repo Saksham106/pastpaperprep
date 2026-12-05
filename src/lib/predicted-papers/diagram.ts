@@ -85,12 +85,15 @@ function axes(spec: Extract<DiagramSpec, { type: 'axes' }>): string {
   const [x0, x1] = spec.x; const [y0, y1] = spec.y;
   // Graph paper (minorGrid) fills a larger box with separate x and y scales, as exam graph grids do; otherwise one scale.
   const minor = typeof spec.minorGrid === 'number' ? { x: spec.minorGrid, y: spec.minorGrid } : spec.minorGrid;
-  const [boxW, boxH] = minor ? [560, 520] : [W, H];
+  // Gridded axes get exam-sized squares (~1 cm) so every unit can carry its label.
+  const [boxW, boxH] = minor ? [560, 520] : spec.grid ? [560, 440] : [W, H];
   const fit = Math.min((boxW - 2 * PAD) / (x1 - x0), (boxH - 2 * PAD) / (y1 - y0));
   const sx = minor ? (boxW - 2 * PAD) / (x1 - x0) : fit; const sy = minor ? (boxH - 2 * PAD) / (y1 - y0) : fit;
   const width = Math.round((x1 - x0) * sx + 2 * PAD); const height = Math.round((y1 - y0) * sy + 2 * PAD);
   const map = ([x, y]: Pt): Pt => [PAD + (x - x0) * sx, height - PAD - (y - y0) * sy];
-  const step = (range: number) => (range > 24 ? 5 : range > 12 ? 2 : 1);
+  // Label every unit when there is room (≥18 px apart), else every 2, 5 or 10.
+  const stepFor = (pxPerUnit: number) => [1, 2, 5, 10].find(k => k * pxPerUnit >= 18) ?? 10;
+  const xStep = stepFor(sx); const yStep = stepFor(sy);
   const body: string[] = [];
   if (spec.grid) {
     const line = (a: Pt, b: Pt, major: boolean) => `<line class="${major ? 'major' : 'minor'}" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${major ? '#b4b4b4' : '#e0e0e0'}" stroke-width="${major ? 0.8 : 0.5}"/>`;
@@ -104,12 +107,12 @@ function axes(spec: Extract<DiagramSpec, { type: 'axes' }>): string {
   const [lx, ly] = map([x0, ax]); const [rx] = map([x1, ax]); const [bx, by] = map([ay, y0]); const [, ty] = map([ay, y1]);
   body.push(`<line x1="${f(lx)}" y1="${f(ly)}" x2="${f(rx)}" y2="${f(ly)}" stroke="#000" stroke-width="1.3"/>`, `<line x1="${f(bx)}" y1="${f(by)}" x2="${f(bx)}" y2="${f(ty)}" stroke="#000" stroke-width="1.3"/>`);
   // Tick labels keep clear of the other axis and the origin's 0 (a −2 beside 0 reads as −20); y labels end left of the axis.
-  for (let x = Math.ceil(x0 / step(x1 - x0)) * step(x1 - x0); x <= x1; x += step(x1 - x0)) {
+  for (let x = Math.ceil(x0 / xStep) * xStep; x <= x1; x += xStep) {
     const [px, py] = map([x, ax]);
     if (px > bx - 26 && px < bx + 12) continue;
     body.push(text(px, py + 13, String(x)));
   }
-  for (let y = Math.ceil(y0 / step(y1 - y0)) * step(y1 - y0); y <= y1; y += step(y1 - y0)) {
+  for (let y = Math.ceil(y0 / yStep) * yStep; y <= y1; y += yStep) {
     const [px, py] = map([ay, y]);
     if (py > ly - 10 && py < ly + 28) continue;
     body.push(`<text x="${f(px - 6)}" y="${f(py)}" ${FONT} text-anchor="end" dominant-baseline="middle">${y}</text>`);
