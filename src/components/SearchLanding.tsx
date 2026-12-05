@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
 import { PAGE_NAVIGATION } from "@/components/PageTransition";
 import { ArrowRight, BookOpenText, ChartBar, Clock, FileText, LockKey, Target } from "@phosphor-icons/react/dist/ssr";
@@ -19,6 +19,14 @@ import { subjectSlugForBank } from "@/lib/past-paper-catalog";
 import { qualificationInfo, qualifiedBankTitle } from "@/lib/qualifications";
 import { aLevelSuccessors, igcsePredecessors, IGCSE_TO_A_LEVEL_ARTICLE, takenAlongside } from "@/lib/next-step-banks";
 import { articlesForBank, articlesForExam } from "@/lib/article-links";
+import { IB_COURSEWORK_GUIDES } from "@/lib/article-clusters/ib-coursework-2026-12";
+
+const COURSEWORK_LABELS: Record<string, string> = {
+  "ib-extended-essay-guide-2027": "Extended Essay",
+  "ib-math-ia-topics-and-criteria": "Math IA",
+  "tok-essay-and-exhibition-2027": "TOK essay and exhibition",
+  "ib-science-ia-biology-chemistry-physics": "science IA",
+};
 import { bankLastUpdated, lastUpdated } from "@/lib/updates";
 import { paperFacts, topicFacts } from "@/lib/quick-facts";
 import { hasPublishedExplanations } from "@/lib/explanations";
@@ -95,6 +103,7 @@ export function QualificationHub({ qualification, title, intro, notesHref, chemi
           {chemistryNotesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={chemistryNotesHref}>Notes: IB Chemistry course notes</Link> with worked examples and checks for every topic.</p> : null}
           {physicsNotesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={physicsNotesHref}>Notes: IB Physics course notes</Link> with worked examples and checks for every topic.</p> : null}
           {biologyNotesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={biologyNotesHref}>Notes: IB Biology course notes</Link> with worked examples and checks for every topic.</p> : null}
+          <p>Coursework and points: the <Link transitionTypes={PAGE_NAVIGATION} href="/grade-calculator">IB points calculator</Link>, and guides to the {IB_COURSEWORK_GUIDES.map((guide, index) => <Fragment key={guide.slug}>{index ? (index === IB_COURSEWORK_GUIDES.length - 1 ? " and " : ", ") : ""}<Link transitionTypes={PAGE_NAVIGATION} href={`/articles/${guide.slug}`}>{COURSEWORK_LABELS[guide.slug] ?? guide.title}</Link></Fragment>)}.</p>
           <p>Comparing revision platforms? Read <Link transitionTypes={PAGE_NAVIGATION} href="/articles/revisiondojo-vs-save-my-exams">RevisionDojo vs Save My Exams</Link> or our <Link transitionTypes={PAGE_NAVIGATION} href="/articles/best-revision-village-alternatives">Revision Village alternatives</Link> guide alongside the official course resources.</p>
         </section>
       ) : qualification === "CBSE" ? (

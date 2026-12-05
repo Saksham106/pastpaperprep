@@ -20,6 +20,8 @@ import { RESULTS_THRESHOLDS_GUIDES } from "@/lib/article-clusters/results-thresh
 import { REVISION_WEBSITE_GUIDES } from "@/lib/article-clusters/revision-websites-2026-12";
 import { MOCK_EXAM_GUIDES } from "@/lib/article-clusters/mock-exams-2026-12";
 import { PRICE_PAGES } from "@/lib/article-clusters/price-pages-2026-12";
+import { VS_PAGES_2026_12 } from "@/lib/article-clusters/vs-pages-2026-12";
+import { IB_COURSEWORK_GUIDES } from "@/lib/article-clusters/ib-coursework-2026-12";
 import { getCatalogBanksForDisplay } from "@/lib/catalog";
 
 export type ArticleSection = {
@@ -80,6 +82,36 @@ export type ArticleIndexDetail = {
  * never invents a route, an article count, or a topic.
  */
 export const ARTICLE_INDEX_DETAILS: Readonly<Record<string, ArticleIndexDetail>> = {
+  "pastpaperprep-vs-revisiondojo": { difficulty: "Foundational", exam: "IB Diploma", practiceLinks: [
+    { href: "/banks/ib-hl", label: "IB Maths AA HL" },
+    { href: "/banks/ib-biology-hl", label: "IB Biology HL" },
+  ] },
+  "pastpaperprep-vs-clastify": { difficulty: "Foundational", exam: "IB Diploma", practiceLinks: [
+    { href: "/banks/ib-biology-hl", label: "IB Biology HL" },
+    { href: "/banks/ib-chemistry-hl", label: "IB Chemistry HL" },
+  ] },
+  "revisiondojo-vs-clastify": { difficulty: "Foundational", exam: "IB Diploma", practiceLinks: [
+    { href: "/banks/ib-hl", label: "IB Maths AA HL" },
+  ] },
+  "medly-vs-save-my-exams": { difficulty: "Foundational", exam: "Cambridge IGCSE", practiceLinks: [
+    { href: "/banks/igcse", label: "IGCSE Maths 0580: all topics" },
+    { href: "/banks/igcse-chemistry-0620", label: "IGCSE Chemistry 0620: all topics" },
+  ] },
+  "ib-extended-essay-guide-2027": { difficulty: "Intermediate", exam: "IB Diploma", practiceLinks: [
+    { href: "/banks/ib-hl", label: "IB Maths AA HL" },
+  ] },
+  "ib-math-ia-topics-and-criteria": { difficulty: "Intermediate", exam: "IB Diploma", practiceLinks: [
+    { href: "/banks/ib-hl", label: "IB Maths AA HL" },
+    { href: "/banks/ib-ai-hl", label: "IB Maths AI HL" },
+  ] },
+  "tok-essay-and-exhibition-2027": { difficulty: "Intermediate", exam: "IB Diploma", practiceLinks: [
+    { href: "/banks/ib-sl", label: "IB Maths AA SL" },
+  ] },
+  "ib-science-ia-biology-chemistry-physics": { difficulty: "Intermediate", exam: "IB Diploma", practiceLinks: [
+    { href: "/banks/ib-biology-hl", label: "IB Biology HL" },
+    { href: "/banks/ib-chemistry-hl", label: "IB Chemistry HL" },
+    { href: "/banks/ib-physics-hl", label: "IB Physics HL" },
+  ] },
   "best-igcse-biology-revision-websites": { difficulty: "Foundational", exam: "Cambridge IGCSE", practiceLinks: [
     { href: "/banks/igcse-biology-0610", label: "IGCSE Biology 0610: all topics" },
   ] },
@@ -1499,6 +1531,8 @@ export const ALL_ARTICLES: readonly Article[] = [
   ...REVISION_WEBSITE_GUIDES,
   ...MOCK_EXAM_GUIDES,
   ...PRICE_PAGES,
+  ...VS_PAGES_2026_12,
+  ...IB_COURSEWORK_GUIDES,
   // CBSE guides follow the CBSE release gate (read at build): drafts, so off every public surface, until a CBSE bank is live.
   ...[...CBSE_GUIDES, ...CBSE_EXAM_SEASON_GUIDES, ...CBSE_REPEAT_GUIDES].map((article) => (cbseGuideLive(article) ? article : { ...article, draft: true })),
 ] as const;

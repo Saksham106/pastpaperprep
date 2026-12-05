@@ -85,7 +85,7 @@ ${aLevel.length ? `## Cambridge A Level question banks\n\n${aLevel.map(bankLine)
 - [All free past papers](${SITE_URL}/past-papers)
 ${papers.map((bank) => `- [${bank.name} past papers](${SITE_URL}/past-papers/${bank.subjectSlug}): ${bank.paperCount} papers, ${bank.years}`).join("\n")}
 
-` : ""}${notes.length ? `## Free revision notes\n\n${notes.join("\n")}\n\n` : ""}${thresholds.length ? `## Grade thresholds\n\n${thresholds.join("\n")}\n\n` : ""}${syllabusGuides.length ? `## Syllabus guides\n\n${syllabusGuides.join("\n")}\n\n` : ""}## Guides
+` : ""}${notes.length ? `## Free revision notes\n\n${notes.join("\n")}\n\n` : ""}${thresholds.length ? `## Grade thresholds\n\n- [IB and IGCSE grade calculator](${SITE_URL}/grade-calculator): free IB Diploma points calculator (EE/TOK bonus and award rules) and IGCSE grade from raw marks with Cambridge's thresholds\n${thresholds.join("\n")}\n\n` : ""}${syllabusGuides.length ? `## Syllabus guides\n\n${syllabusGuides.join("\n")}\n\n` : ""}## Guides
 
 ${ARTICLES.map((article) => `- [${article.title}](${SITE_URL}/articles/${article.slug}): ${article.description}`).join("\n")}
 
