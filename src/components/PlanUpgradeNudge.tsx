@@ -5,7 +5,7 @@ import { ArrowRight, Plus } from "@phosphor-icons/react";
 import type { BankSlug } from "@/lib/banks";
 import { formatSaleCents } from "@/lib/annual-sale";
 import type { BillingInterval } from "@/lib/pricing-model";
-import { planUpgradeNudge, type PlanUpgradeNudge as Nudge } from "@/lib/plan-upgrade-nudge";
+import { examPassUpgradeNudge, planUpgradeNudge, type PlanUpgradeNudge as Nudge } from "@/lib/plan-upgrade-nudge";
 import { trackProductEvent } from "@/lib/product-analytics";
 import { useAnnualSaleLive } from "@/components/useAnnualSaleLive";
 
@@ -22,11 +22,12 @@ function goalHeadline(goal: NonNullable<Nudge["goal"]>) {
  * One card above the checkout button. With a goal: "N banks away from X" plus a progress bar,
  * then the price of the next bank. Without: just the price of the next bank. The whole card is the
  * control: the builder opens its bank list; One Bank goes to the builder with its bank kept.
+ * `interval="pass"` prices the step from the exam pass's monthly rates.
  */
-export function PlanUpgradeNudge({ interval, mode, selectedBankIds, onMoveToBuilder }: { interval: BillingInterval; mode: "single" | "builder"; selectedBankIds: readonly BankSlug[]; onMoveToBuilder?: (bankId: BankSlug) => void }) {
+export function PlanUpgradeNudge({ interval, mode, selectedBankIds, onMoveToBuilder }: { interval: BillingInterval | "pass"; mode: "single" | "builder"; selectedBankIds: readonly BankSlug[]; onMoveToBuilder?: (bankId: BankSlug) => void }) {
   const saleLive = useAnnualSaleLive();
   const count = selectedBankIds.length;
-  const nudge = planUpgradeNudge(interval, count, saleLive);
+  const nudge = interval === "pass" ? examPassUpgradeNudge(count) : planUpgradeNudge(interval, count, saleLive);
   if (!nudge || (mode === "single" && count !== 1)) return null;
 
   const track = () => trackProductEvent("upgrade_nudge_click", { interval, from: count, to: nudge.nextCount, annualSale: saleLive });
@@ -57,6 +58,7 @@ export function PlanUpgradeNudge({ interval, mode, selectedBankIds, onMoveToBuil
   if (mode === "single") {
     const params = new URLSearchParams({ banks: selectedBankIds[0] });
     if (interval === "annual") params.set("interval", "annual");
+    if (interval === "pass") params.set("plan", "pass");
     return <Link prefetch={false} scroll={false} className="plan-upgrade-nudge" href={`/pricing?${params}#plan-builder`} onClick={track}>{body}</Link>;
   }
   return <button type="button" className="plan-upgrade-nudge" aria-live="polite" onClick={(event) => openPicker(event.currentTarget)}>{body}</button>;

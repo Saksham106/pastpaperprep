@@ -2267,6 +2267,13 @@ main { min-height: 72vh; }
 }
 
 .pricing-page { position: relative; display: flow-root; isolation: isolate; }
+/* The old Lifetime panorama, now behind every tab (Monthly, Annual, Exam pass): full width from the top, fading out
+   below the plan cards. */
+.pricing-page { --pricing-scene-height: 860px; --pricing-scene-solid: 58%; }
+.pricing-page.pricing-page-pass { --pricing-scene-height: 1000px; --pricing-scene-solid: 70%; }
+.pricing-page::before { content: ""; position: absolute; z-index: 0; top: 0; left: calc(50% - 50vw); width: 100vw; height: var(--pricing-scene-height); pointer-events: none; background: url('/artwork/lifetime-philosopher-cathedral.webp') center top / cover no-repeat; mask-image: linear-gradient(to bottom, #000 0%, #000 var(--pricing-scene-solid), transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 var(--pricing-scene-solid), transparent 100%); }
+:root[data-theme="dark"] .pricing-page::before { opacity: .12; }
+@media (max-width: 700px) { .pricing-page::before { background-size: auto 620px; background-position: 49% top; } }
 
 .pricing-page > * { position: relative; z-index: 1; }
 /* /pricing's CDN HTML is the signed-out default. When the browser will show a session's plan or the

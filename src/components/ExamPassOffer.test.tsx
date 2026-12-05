@@ -61,6 +61,33 @@ describe("ExamPassOffer", () => {
     expect(within(card("Build your pass")).getByRole("button", { name: "Get pass for 3 banks" })).toBeEnabled();
   });
 
+  it("nudges one more bank at the pass rate, as the subscription cards do", () => {
+    const picked = banks.slice(0, 3).map((bank) => bank.slug);
+    render(<ExamPassOffer authenticated availableBanks={banks} now={DEC} initialBankIds={picked} />);
+    expect(within(card("Build your pass")).getByRole("button", { name: /Add 1 more bank for just \$3\/mo more/ })).toBeInTheDocument();
+  });
+
+  it("shows the All Access goal at five banks and no nudge once it is All Access", () => {
+    const { unmount } = render(<ExamPassOffer authenticated availableBanks={banks} now={DEC} initialBankIds={banks.slice(0, 5).map((bank) => bank.slug)} />);
+    const nudge = within(card("Build your pass")).getByRole("button", { name: /1 bank away from All Access/ });
+    expect(nudge).toHaveTextContent("Add a bank for just $2/mo more");
+    unmount();
+    render(<ExamPassOffer authenticated availableBanks={banks} now={DEC} initialBankIds={banks.slice(0, 6).map((bank) => bank.slug)} />);
+    expect(within(card("Build your pass")).queryByRole("button", { name: /more/ })).not.toBeInTheDocument();
+  });
+
+  it("hands One Bank's pick to the builder from its nudge", () => {
+    render(<ExamPassOffer authenticated availableBanks={banks} now={DEC} initialBankIds={[banks[0].slug]} />);
+    fireEvent.click(within(card("One Bank")).getByRole("button", { name: /Add a second bank for just \$3\/mo more/ }));
+    expect(within(card("Build your pass")).getByText("1 selected")).toBeInTheDocument();
+    expect(within(card("One Bank")).queryByRole("button", { name: /second bank/ })).toBeInTheDocument();
+  });
+
+  it("shows no nudges to someone who can't buy a pass", () => {
+    render(<ExamPassOffer authenticated availableBanks={banks} now={DEC} initialBankIds={banks.slice(0, 3).map((bank) => bank.slug)} blocked={{ kind: "plan" }} />);
+    expect(screen.queryByRole("button", { name: /bank for just/ })).not.toBeInTheDocument();
+  });
+
   it("starts the pass checkout with only the tier, session and banks", async () => {
     fetchMock.mockResolvedValue({ ok: true, status: 200, json: async () => ({ url: "https://checkout.stripe.com/c/pay/cs_test_1" }) });
     const navigate = vi.fn();

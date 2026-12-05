@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { BookOpen, CrownSimple, SlidersHorizontal } from "@phosphor-icons/react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { BankPicker, type PickerBank } from "@/components/BankPicker";
 import { CheckoutErrorNotice } from "@/components/BillingActions";
+import { PlanUpgradeNudge } from "@/components/PlanUpgradeNudge";
 import type { Bank, BankSlug } from "@/lib/banks";
 import { checkoutErrorCopy, NETWORK_ERROR_COPY, type CheckoutErrorCopy } from "@/lib/checkout-errors";
 import { responsePayload, trustedStripeUrl } from "@/lib/checkout-request";
@@ -122,6 +123,7 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
     (onSale.find((entry) => entry.session.id === initialSessionId) ?? onSale[0])?.session.id);
   const [singleBank, setSingleBank] = useState<BankSlug[]>(() => initialBankIds.length === 1 && initialTier !== "all" ? [...initialBankIds] : []);
   const [builderBanks, setBuilderBanks] = useState<BankSlug[]>(() => initialBankIds.length > 1 ? [...initialBankIds] : []);
+  const builderPicker = useRef<HTMLDetailsElement>(null);
   const session = onSale.find((entry) => entry.session.id === sessionId)?.session;
   const banks = pickerBanks(availableBanks);
   const note = blockNote(blocked);
@@ -145,6 +147,18 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
   function toggleBuilder(slug: BankSlug) {
     setBuilderBanks((current) => current.includes(slug) ? current.filter((id) => id !== slug) : [...current, slug]);
   }
+  // One Bank's "add a second bank" nudge, as on the subscription cards: the builder keeps that bank and opens its list.
+  function moveToBuilder(slug: BankSlug) {
+    setBuilderBanks((current) => current.includes(slug) ? current : [...current, slug]);
+    requestAnimationFrame(() => {
+      const picker = builderPicker.current;
+      if (!picker) return;
+      picker.open = true;
+      (picker.closest("article") ?? picker).scrollIntoView?.({ block: "start", behavior: "smooth" });
+      picker.querySelector<HTMLInputElement>("input:not(:checked):not(:disabled)")?.focus({ preventScroll: true });
+    });
+  }
+  const nudgesOn = !blocked && !previewOnly;
 
   return <section className="exam-pass" aria-label="Exam pass">
     <div className="exam-pass-session">
@@ -166,6 +180,7 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
         <div className="plan-checkout custom-bundle-checkout">
           <BankPicker banks={banks} mode="single" selected={singleBank} onPick={(slug) => setSingleBank([slug as BankSlug])} title="Choose question bank"
             summaryValue={singleName ?? "Choose a bank"} idPrefix="pass-picker-single" inputName={() => "pass-one-bank"} disabled={Boolean(blocked)} />
+          {nudgesOn && singleBank.length === 1 && builderCount < 2 ? <PlanUpgradeNudge interval="pass" mode="single" selectedBankIds={singleBank} onMoveToBuilder={moveToBuilder} /> : null}
           {singleBank.length === 1
             ? <ExamPassCheckout tier="banks" sessionId={session.id} bankIds={singleBank} label={`Get pass for ${singleName ?? "1 bank"}`} authenticated={authenticated} previewOnly={previewOnly} blocked={blocked} />
             : <div className="billing-actions"><button className="button primary" type="button" disabled>Pick a bank</button></div>}
@@ -181,7 +196,8 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
         <p className="plan-billing-note">{builderAll ? "Six or more banks is All Access. " : ""}{passBillingNote(builderPricedCount, months)}</p>
         <div className="plan-checkout custom-bundle-checkout">
           <BankPicker banks={banks} mode="builder" selected={builderBanks} onPick={(slug) => toggleBuilder(slug as BankSlug)} title="Choose your banks"
-            summaryValue={builderCount ? `${builderCount} selected` : "None selected"} idPrefix="pass-picker-builder" inputName={(slug) => `pass-bank-${slug}`} disabled={Boolean(blocked)} />
+            summaryValue={builderCount ? `${builderCount} selected` : "None selected"} idPrefix="pass-picker-builder" inputName={(slug) => `pass-bank-${slug}`} disabled={Boolean(blocked)} detailsRef={builderPicker} />
+          {nudgesOn && builderCount >= 2 && !builderAll ? <PlanUpgradeNudge interval="pass" mode="builder" selectedBankIds={builderBanks} /> : null}
           {builderCount >= 2
             ? <ExamPassCheckout tier={builderAll ? "all" : "banks"} sessionId={session.id} bankIds={builderAll ? [] : [...builderBanks].sort()} label={builderAll ? "Get All Access pass" : `Get pass for ${builderCount} banks`} authenticated={authenticated} previewOnly={previewOnly} blocked={blocked} />
             : <div className="billing-actions"><button className="button primary" type="button" disabled>{builderCount === 1 ? "Pick 1 more bank" : "Pick 2+ banks"}</button></div>}
