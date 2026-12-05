@@ -43,7 +43,8 @@ export type PaperReport = {
   subtopics: SubtopicTiming[];
 };
 
-const MONTH: Record<string, number> = { march: 1, june: 2, november: 3 };
+/** Series order within a year: Cambridge March/June/November (9709 ids use m/s/w), IB May/November. */
+const MONTH: Record<string, number> = { march: 1, m: 1, june: 2, s: 2, may: 2, november: 3, w: 3 };
 const seriesKey = (paperId: string) => { const m = /-(\d{4})-([a-z]+)-/.exec(paperId); return m ? Number(m[1]) * 10 + (MONTH[m[2]] ?? 0) : 0; };
 const median = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : 0; };
 const round = (x: number, dp = 2) => Math.round(x * 10 ** dp) / 10 ** dp;

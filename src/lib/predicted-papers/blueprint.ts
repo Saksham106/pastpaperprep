@@ -21,7 +21,8 @@ export type SubtopicStat = {
 export type PaperProfile = { paperIds: string[]; questionCounts: number[]; subtopics: SubtopicStat[]; topics: { topic: string; share: number }[] };
 
 export const CORE_SHARE = 0.8;
-const MONTH: Record<string, number> = { march: 1, june: 2, november: 3 };
+/** Series order within a year: Cambridge March/June/November (9709 ids use m/s/w), IB May/November. */
+const MONTH: Record<string, number> = { march: 1, m: 1, june: 2, s: 2, may: 2, november: 3, w: 3 };
 
 /** Most recent first: year, then series month, then paper id. */
 function recency(id: string): [number, number] {

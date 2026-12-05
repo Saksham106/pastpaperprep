@@ -72,8 +72,70 @@ const igcse0580: BankSource = {
   cropPath: image => path.join(ingestionDir('igcse-0580-topic-practice'), 'site', image),
 };
 
-/** Banks with a resolver so far. 9709 and IB AA are added when those subjects are generated. */
-export const BANK_SOURCES: Partial<Record<BankKey, BankSource>> = { 'igcse-maths-0580': igcse0580 };
+type Raw9709 = {
+  heldQuestionIds?: string[];
+  questions: Array<{ id: string; paperId: string; paper: number; component: string; year: number; number: number | string; marks: number | null; primaryTopic: string; accessibleText?: string; questionImages?: string[]; markschemeImages?: string[] }>;
+};
+
+/** 9709 is tagged by syllabus topic only, so topic and subtopic are the same. Crops live in the segmentation assets as <paperId>/<kind>/<file>. */
+const aLevel9709: BankSource = {
+  key: 'a-level-maths-9709',
+  bankSlug: 'a-level-maths-9709',
+  board: 'cambridge-a-level',
+  subject: 'Cambridge International AS & A Level Mathematics 9709',
+  dataFile: 'src/data/production/a-level-maths-9709.json',
+  route: null,
+  papers: [1, 3],
+  calculator: () => true,
+  rows() {
+    const data = JSON.parse(readFileSync(this.dataFile, 'utf8')) as Raw9709;
+    const held = new Set(data.heldQuestionIds ?? []);
+    return data.questions
+      .filter(q => !held.has(q.id) && q.marks !== null)
+      .map(q => ({
+        id: q.id, paperId: q.paperId, paper: Number(q.paper), component: String(q.component), year: Number(q.year), number: Number(q.number), marks: Number(q.marks),
+        topic: q.primaryTopic, subtopic: q.primaryTopic, text: q.accessibleText ?? '',
+        questionImages: q.questionImages ?? [], markschemeImages: q.markschemeImages ?? [],
+      }));
+  },
+  cropPath: image => {
+    const [kind, paperId, file] = image.split('/');
+    return path.join(ingestionDir('cambridge-a-level-mathematics-9709-topic-practice'), 'data/segmentation/full/assets', paperId, kind, file);
+  },
+};
+
+type RawIb = {
+  questions: Array<{ id: string; paper: number | string; year: number | string; number: number | string; marks: number | string | null; courseEra?: string; primaryTopic: string; skills?: string[]; accessibleText?: string; questionImages?: string[]; officialMarkscheme?: { images?: string[] } }>;
+};
+
+/** IB AA (2021+ course): paper id from the question id ("2026-may-tz1-p1-q1" → "ib-aa-hl-2026-may-tz1-p1"); subtopic = first skill tag. */
+function ibAa(level: 'hl' | 'sl'): BankSource {
+  return {
+    key: `ib-maths-aa-${level}`,
+    bankSlug: `ib-${level}`,
+    board: 'ib',
+    subject: `IB Mathematics: Analysis and Approaches ${level.toUpperCase()}`,
+    dataFile: `src/data/raw/ib-${level}.json`,
+    route: level.toUpperCase(),
+    papers: [1, 2],
+    calculator: paper => paper !== 1,
+    rows() {
+      const data = JSON.parse(readFileSync(this.dataFile, 'utf8')) as RawIb;
+      return data.questions
+        .filter(q => q.marks !== null && q.marks !== '' && (level === 'sl' || q.courseEra === 'aa-hl') && Number(q.year) >= 2021)
+        .map(q => ({
+          id: q.id, paperId: `ib-aa-${level}-${q.id.replace(/-q\d+$/, '')}`, paper: Number(q.paper), component: String(q.paper), year: Number(q.year), number: Number(q.number), marks: Number(q.marks),
+          topic: q.primaryTopic, subtopic: q.skills?.[0] ?? q.primaryTopic, text: q.accessibleText ?? '',
+          questionImages: q.questionImages ?? [], markschemeImages: q.officialMarkscheme?.images ?? [],
+        }));
+    },
+    cropPath: image => path.join(ingestionDir(level === 'hl' ? 'ib-maths-aa-hl-topic-practice' : 'ib-maths-aa-topic-finder-audit'), 'site', image),
+  };
+}
+
+export const BANK_SOURCES: Partial<Record<BankKey, BankSource>> = {
+  'igcse-maths-0580': igcse0580, 'a-level-maths-9709': aLevel9709, 'ib-maths-aa-hl': ibAa('hl'), 'ib-maths-aa-sl': ibAa('sl'),
+};
 
 export function bankSource(key: string): BankSource {
   const source = BANK_SOURCES[key as BankKey];
