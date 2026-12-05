@@ -1,6 +1,6 @@
 export const MAX_PDF_QUESTIONS = 50;
 /** PDF questions per rolling 7 UTC days (today and the six before), enforced in SQL. */
-export const MAX_WEEKLY_PDF_QUESTIONS = 1000;
+export const MAX_WEEKLY_PDF_QUESTIONS = 2000;
 export const MAX_DAILY_SIGNED_ASSETS = 5000;
 /** At or above this many questions, the student confirms before a PDF is built. */
 export const LARGE_PDF_QUESTIONS = 30;

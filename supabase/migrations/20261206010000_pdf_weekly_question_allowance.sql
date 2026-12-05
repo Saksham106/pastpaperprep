@@ -1,9 +1,10 @@
--- PDF worksheet questions: a rolling 7-day allowance of 1,000 instead of 150 a day.
+-- PDF worksheet questions: a rolling 7-day allowance of 2,000 instead of 150 a day.
 --
 -- Students export in bursts (three or more 50-question worksheets in one sitting, then nothing
 -- for days). From 2026-10-20 to 2026-12-05 the daily cap of 150 blocked 17 paying students 37
 -- times, while the most anyone exported in any 7 days was 535 questions. A weekly allowance
--- fits that pattern and still bounds bulk export (1,000 a week, against 1,050 under 150 a day).
+-- fits that pattern. 2,000 is set high on purpose so nobody hits it; usage is re-checked after
+-- 2-3 weeks and the number adjusted from there.
 --
 -- The counter stays per user and UTC day in download_usage_daily; the check now sums today with
 -- the six days before it. Past days never change, so the per-user/day row lock taken by
@@ -15,7 +16,7 @@ begin;
 
 alter table public.download_usage_daily
   drop constraint download_usage_daily_pdf_question_count_check,
-  add constraint download_usage_daily_pdf_question_count_check check (pdf_question_count between 0 and 1000);
+  add constraint download_usage_daily_pdf_question_count_check check (pdf_question_count between 0 and 2000);
 
 create or replace function public.consume_download_allowance(
   p_asset_count integer,
@@ -59,7 +60,7 @@ begin
     where user_id = v_user_id
       and usage_date between current_date - 6 and current_date - 1;
 
-    if v_prior_pdf_questions + p_pdf_question_count > 1000 then
+    if v_prior_pdf_questions + p_pdf_question_count > 2000 then
       return false;
     end if;
   end if;
@@ -87,7 +88,7 @@ begin
   where download_usage_daily.signed_asset_count + excluded.signed_asset_count <= 5000
     and (
       excluded.pdf_question_count = 0
-      or v_prior_pdf_questions + download_usage_daily.pdf_question_count + excluded.pdf_question_count <= 1000
+      or v_prior_pdf_questions + download_usage_daily.pdf_question_count + excluded.pdf_question_count <= 2000
     );
 
   get diagnostics v_rows = row_count;
@@ -123,8 +124,8 @@ begin
   where user_id = v_user_id
     and usage_date between current_date - 6 and current_date;
 
-  if v_used + p_needed <= 1000 then
-    return jsonb_build_object('used', v_used, 'limit', 1000, 'available_on', null);
+  if v_used + p_needed <= 2000 then
+    return jsonb_build_object('used', v_used, 'limit', 2000, 'available_on', null);
   end if;
 
   -- On day D the window is D-6..D; nothing is recorded after today, so only days from D-6 count.
@@ -134,12 +135,12 @@ begin
       from public.download_usage_daily
       where user_id = v_user_id
         and usage_date between v_day - 6 and current_date
-    ) + p_needed <= 1000 then
-      return jsonb_build_object('used', v_used, 'limit', 1000, 'available_on', v_day);
+    ) + p_needed <= 2000 then
+      return jsonb_build_object('used', v_used, 'limit', 2000, 'available_on', v_day);
     end if;
   end loop;
 
-  return jsonb_build_object('used', v_used, 'limit', 1000, 'available_on', current_date + 7);
+  return jsonb_build_object('used', v_used, 'limit', 2000, 'available_on', current_date + 7);
 end;
 $$;
 

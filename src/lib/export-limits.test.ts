@@ -11,8 +11,8 @@ describe("PDF export limits", () => {
   });
 
   it("names the UTC day a denied worksheet fits again, or falls back without one", () => {
-    expect(pdfWeeklyLimitMessage("2026-12-08")).toBe("You've reached the limit of 1,000 worksheet questions in 7 days. You can export this worksheet on Tuesday 8 December.");
-    expect(pdfWeeklyLimitMessage(null)).toBe("You've reached the limit of 1,000 worksheet questions in 7 days. Try again in a few days.");
+    expect(pdfWeeklyLimitMessage("2026-12-08")).toBe("You've reached the limit of 2,000 worksheet questions in 7 days. You can export this worksheet on Tuesday 8 December.");
+    expect(pdfWeeklyLimitMessage(null)).toBe("You've reached the limit of 2,000 worksheet questions in 7 days. Try again in a few days.");
     expect(pdfWeeklyLimitMessage("not-a-date")).toContain("Try again in a few days.");
   });
 });
