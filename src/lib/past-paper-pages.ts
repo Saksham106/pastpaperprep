@@ -167,7 +167,7 @@ export const NOINDEX_SITEMAP_SCOPE: Readonly<Record<string, 'all' | 'latest-year
  * /sitemap-noindex.xml as a recrawl hint, so Google sees the noindex sooner (GSC had processed ~409 by
  * 2026-11-22); it is not expected to boost rankings by itself. The pages stay crawlable, which Google needs to
  * read the noindex. Submitted in GSC only; not in robots.txt, the main sitemap or IndexNow. Delete the route and
- * this helper once GSC "Excluded by 'noindex' tag" covers them, or by 2026-12-31 (docs/audits/2026-11-26-seo-review).
+ * this helper once GSC "Excluded by 'noindex' tag" covers them, or once 150 or fewer of its URLs are still indexed (check scheduled 2027-01-29; docs/audits/2026-12-04-seo-health).
  */
 export async function pastPaperNoindexEntries(): Promise<{ path: string; lastModified: string }[]> {
   const indexed = new Set(await pastPaperSitemapPaths());

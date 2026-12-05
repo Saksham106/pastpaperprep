@@ -4,9 +4,10 @@ import { ArticleContent, ArticlesIndex } from "@/components/Articles";
 import { ALL_ARTICLES, ARTICLES, getArticle, isPublicArticle } from "@/lib/articles";
 import { CBSE_GUIDES } from "@/lib/article-clusters/cbse-guides-2026-11";
 import { CBSE_EXAM_SEASON_GUIDES } from "@/lib/article-clusters/cbse-exam-season-2026-12";
+import { CBSE_REPEAT_GUIDES } from "@/lib/article-clusters/cbse-repeats-2026-12";
 import { BANK_CATALOG, getCatalogBanksForDisplay } from "@/lib/catalog";
 
-const CBSE_SLUGS = new Set([...CBSE_GUIDES, ...CBSE_EXAM_SEASON_GUIDES].map(({ slug }) => slug));
+const CBSE_SLUGS = new Set([...CBSE_GUIDES, ...CBSE_EXAM_SEASON_GUIDES, ...CBSE_REPEAT_GUIDES].map(({ slug }) => slug));
 
 describe("article library", () => {
   it("keeps Topic questions vs full past papers as the only featured guide", () => {
@@ -21,8 +22,8 @@ describe("article library", () => {
   it("keeps scheduled drafts out of public article collections", () => {
     expect(isPublicArticle({ draft: false })).toBe(true);
     expect(isPublicArticle({ draft: true })).toBe(false);
-    expect(ALL_ARTICLES).toHaveLength(98);
-    expect(ARTICLES).toHaveLength(80);
+    expect(ALL_ARTICLES).toHaveLength(106);
+    expect(ARTICLES).toHaveLength(85);
     expect(getArticle("how-to-mark-maths-past-paper-mistake-log")?.draft).toBe(false);
     expect(getArticle("topic-questions-vs-full-past-papers")?.draft).toBe(false);
     expect(getArticle("best-free-ib-maths-aa-hl-resources")?.draft).toBe(false);
@@ -53,10 +54,10 @@ describe("article library", () => {
       ["ib-chemistry-data-booklet-guide", "2026-10-16", "2026-11-08", false],
       ["ib-math-aa-formula-booklet-guide", "2026-10-16", "2026-11-08", false],
       ["ib-math-ai-formula-booklet-guide", "2026-10-16", "2026-11-08", false],
-      ["revisiondojo-vs-save-my-exams", "2026-10-14", "2026-11-08", false],
+      ["revisiondojo-vs-save-my-exams", "2026-10-14", "2026-12-04", false],
       ["best-free-igcse-past-paper-websites", "2026-10-14", "2026-11-08", false],
       ["best-exam-mate-alternatives", "2026-10-05", "2026-11-08", false],
-      ["revisiondojo-vs-revision-village", "2026-10-05", "2026-11-08", false],
+      ["revisiondojo-vs-revision-village", "2026-10-05", "2026-12-04", false],
       ["best-revision-village-alternatives", "2026-10-04", "2026-11-08", false],
       ["best-ib-question-banks-maths-sciences", "2026-09-15", "2026-09-15", true],
       ["best-ib-maths-question-banks-aa-ai", "2026-09-15", "2026-11-08", false],
@@ -89,8 +90,8 @@ describe("article library", () => {
       ["best-physics-and-maths-tutor-alternatives", "2026-11-08", "2026-11-08", false],
     ] as const;
 
-    expect(ALL_ARTICLES).toHaveLength(98);
-    expect(ARTICLES).toHaveLength(80);
+    expect(ALL_ARTICLES).toHaveLength(106);
+    expect(ARTICLES).toHaveLength(85);
     // The CBSE guides are drafts here because the CBSE release gate is off in tests (see cbse-guides.test.ts).
     expect(ALL_ARTICLES.filter(({ draft, slug }) => draft && !CBSE_SLUGS.has(slug))).toHaveLength(3);
 
@@ -217,9 +218,14 @@ describe("article library", () => {
   });
 
   it("ships an intentional public cluster with unique search-friendly URLs", () => {
-    expect(ARTICLES).toHaveLength(80);
+    expect(ARTICLES).toHaveLength(85);
     expect(new Set(ALL_ARTICLES.map(({ slug }) => slug)).size).toBe(ALL_ARTICLES.length);
     expect(ARTICLES.map(({ slug }) => slug)).toEqual([
+      "ib-may-2027-exam-schedule",
+      "ib-mock-exams-past-papers",
+      "igcse-mock-exams-past-papers",
+      "revisiondojo-price-is-it-worth-it",
+      "save-my-exams-price-is-it-worth-it",
       "cambridge-november-2026-results-date",
       "ib-november-2026-results-date",
       "igcse-grade-thresholds-how-many-marks-for-an-a-star",
@@ -457,7 +463,7 @@ describe("article library", () => {
     expect(getArticle("pastpaperprep-vs-revision-village")).toMatchObject({
       title: "Revision Village Pricing (2026): Monthly vs Full Course",
       description: "Revision Village Gold costs $70 monthly or $249 once for one IB course. Compare free access, full-course billing and PastPaperPrep’s focused practice plans.",
-      updatedAt: "2026-11-08",
+      updatedAt: "2026-12-04",
     });
     expect(getArticle("pastpaperprep-vs-exam-mate")).toMatchObject({
       title: "Exam-Mate Subscription Price: Free and Paid Plans (2026)",

@@ -10,7 +10,7 @@ const REVISIONDOJO_VS_SAVE_MY_EXAMS: Article = {
   answer: "Choose RevisionDojo if you want IB practice with Jojo AI feedback and interactive learning tools. Choose Save My Exams if you prefer syllabus-specific revision notes and exam-style topic questions with teacher-written model answers. Both offer free access, but neither makes every explanation or feedback tool unlimited for free. If your main task is practising authentic papers, PastPaperPrep is a third option: its whole-paper IB archive is free without signup, with separate topical banks and a worked explanation on every question.",
   answerLink: { href: "/past-papers/ib", label: "Browse free IB whole papers" },
   publishedAt: "2026-10-14",
-  updatedAt: "2026-11-08",
+  updatedAt: "2026-12-04",
   readingMinutes: 8,
   comparison: {
     caption: "RevisionDojo vs Save My Exams for IB: compare the task, not just the free label",
@@ -20,7 +20,7 @@ const REVISIONDOJO_VS_SAVE_MY_EXAMS: Article = {
       { label: "Question provenance", pastPaperPrep: "Question Bank describes IB-style questions; Past Papers is a separate real-exam feature", competitor: "IB topic questions are exam-style; do not assume every paper-style resource is an original IB paper" },
       { label: "Free practice", pastPaperPrep: "Help centre says question-bank and past-paper browsing and written answers are free; AI marking spends energy", competitor: "Selected notes, limited exam questions and answers; free account includes past-paper downloads where offered" },
       { label: "Free explanations and feedback", pastPaperPrep: "10 walkthroughs in total; 10 energy weekly; other tools have their own limits", competitor: "Limited question and answer access; full model-answer and feedback access depends on the paid plan and course" },
-      { label: "Paid learning layer", pastPaperPrep: "Plus lifts everyday energy/resource caps; Pro adds walkthroughs, paid videos and advanced tools under the help-centre comparison", competitor: "Essential expands core revision resources; Premium adds model answers, personalised practice and resource PDF downloads" },
+      { label: "Paid learning layer", pastPaperPrep: "Lite, Pro and Ultra (4 December 2026); past papers, unlimited AI marking and coursework feedback start at Pro", competitor: "Essential expands core revision resources; Premium adds model answers, personalised practice and resource PDF downloads" },
       { label: "Course selection", pastPaperPrep: "IB subject directory includes Maths AA, Maths AI and sciences; confirm level and syllabus inside your course", competitor: "Choose IB subject, HL or SL, and syllabus version; available tools vary by course" },
       { label: "Printing", pastPaperPrep: "Do not assume online practice and videos include the printable pack you need; check the exact resource", competitor: "Free accounts can download available past papers and mark schemes; model answers stay on site" },
     ],
@@ -40,8 +40,9 @@ const REVISIONDOJO_VS_SAVE_MY_EXAMS: Article = {
         "RevisionDojo's free-plan help page says a free account does not expire and signup needs no payment card. It says the question bank and past papers are free to browse and write answers in. Marking an answer is a different action: Grade answer costs one energy.",
         "At our 14 October 2026 check, the allowance was 10 energy each week, three notes, three lessons and five flashcard decks each week. The free plan also listed three essay markings and three Teach Jojo sessions each month. These are separate allowances, not a promise that every AI action is unlimited.",
         "The detail most worth noticing is that the 10 question walkthroughs are a lifetime total, not a weekly refill. The help pages also distinguish free resource unlocks, which last seven days, from energy unlocks, which are permanent for that resource. If your revision depends on opening many worked answers, check the walkthrough limit before planning around free access.",
-        "The plan-comparison help page says Plus lifts the caps on energy, notes, lessons and flashcards, while Pro adds unlimited walkthroughs, essay marking and Teach Jojo, plus paid videos and other resources. The pricing page can present different term or exam-pass offers, so confirm the actual package at checkout rather than treating a help-page plan name as a guaranteed current offer.",
+        "In October the help pages described paid Plus and Pro plans. On 4 December 2026 the pricing page showed Lite, Pro and Ultra instead, with past papers and predicted papers starting at Pro. See our RevisionDojo price guide for every billing term, and confirm the package at checkout.",
       ],
+      links: [{ href: "/articles/revisiondojo-price-is-it-worth-it", label: "RevisionDojo price: Lite, Pro and Ultra" }],
     },
     {
       heading: "What is free on Save My Exams?",

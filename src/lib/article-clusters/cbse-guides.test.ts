@@ -3,9 +3,11 @@ import { CBSE_BANKS } from "@/lib/cbse";
 import { HELD_BANKS } from "@/lib/held-banks.mjs";
 import { CBSE_GUIDES as CBSE_GUIDES_2026_11 } from "@/lib/article-clusters/cbse-guides-2026-11";
 import { CBSE_EXAM_SEASON_GUIDES } from "@/lib/article-clusters/cbse-exam-season-2026-12";
+import { CBSE_REPEAT_GUIDES } from "@/lib/article-clusters/cbse-repeats-2026-12";
 
 // The exam-season guides (date sheet, sample papers, 2026-12-01) sit behind the same gate and guards.
-const CBSE_GUIDES = [...CBSE_GUIDES_2026_11, ...CBSE_EXAM_SEASON_GUIDES];
+// Repeated-question and pre-board guides (2026-12-04) too.
+const CBSE_GUIDES = [...CBSE_GUIDES_2026_11, ...CBSE_EXAM_SEASON_GUIDES, ...CBSE_REPEAT_GUIDES];
 
 // The guides follow the CBSE release gate, read when the articles module loads (at build), so load it with the gate set.
 // "held" previews held (wave 2) banks too, the way an owner switch-on would show them.

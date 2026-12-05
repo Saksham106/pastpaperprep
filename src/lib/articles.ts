@@ -15,8 +15,11 @@ import { A_LEVEL_ARTICLES } from "@/lib/article-clusters/a-level-articles-2026-1
 import { NEW_SUBJECT_ARTICLES } from "@/lib/article-clusters/new-subjects-2026-11-24";
 import { CBSE_GUIDES } from "@/lib/article-clusters/cbse-guides-2026-11";
 import { CBSE_EXAM_SEASON_GUIDES } from "@/lib/article-clusters/cbse-exam-season-2026-12";
+import { CBSE_REPEAT_GUIDES } from "@/lib/article-clusters/cbse-repeats-2026-12";
 import { RESULTS_THRESHOLDS_GUIDES } from "@/lib/article-clusters/results-thresholds-2026-12";
 import { REVISION_WEBSITE_GUIDES } from "@/lib/article-clusters/revision-websites-2026-12";
+import { MOCK_EXAM_GUIDES } from "@/lib/article-clusters/mock-exams-2026-12";
+import { PRICE_PAGES } from "@/lib/article-clusters/price-pages-2026-12";
 import { getCatalogBanksForDisplay } from "@/lib/catalog";
 
 export type ArticleSection = {
@@ -102,9 +105,41 @@ export const ARTICLE_INDEX_DETAILS: Readonly<Record<string, ArticleIndexDetail>>
     { href: "/banks/cbse-12-maths", label: "CBSE Class 12 Maths" },
     { href: "/banks/cbse-12-chemistry", label: "CBSE Class 12 Chemistry" },
   ] },
+  "cbse-class-12-most-repeated-questions-2027": { difficulty: "Intermediate", exam: "CBSE", practiceLinks: [
+    { href: "/banks/cbse-12-physics?topic=Dual%20Nature%20of%20Radiation%20and%20Matter", label: "CBSE Class 12 Physics: Dual Nature of Radiation and Matter" },
+    { href: "/banks/cbse-12-maths?topic=Linear%20Programming", label: "CBSE Class 12 Maths: Linear Programming" },
+  ] },
+  "cbse-class-10-most-repeated-questions-2027": { difficulty: "Foundational", exam: "CBSE", practiceLinks: [
+    { href: "/banks/cbse-10-maths?topic=Surface%20Areas%20and%20Volumes", label: "CBSE Class 10 Maths: Surface Areas and Volumes" },
+    { href: "/banks/cbse-10-science?topic=Electricity", label: "CBSE Class 10 Science: Electricity" },
+  ] },
+  "cbse-pre-board-exam-2026-27-preparation": { difficulty: "Foundational", exam: "CBSE", practiceLinks: [
+    { href: "/banks/cbse-10-maths", label: "CBSE Class 10 Maths" },
+    { href: "/banks/cbse-12-physics", label: "CBSE Class 12 Physics" },
+  ] },
   "cbse-class-10-sample-paper-marking-scheme-2026-27": { difficulty: "Foundational", exam: "CBSE", practiceLinks: [
     { href: "/banks/cbse-10-maths", label: "CBSE Class 10 Maths" },
     { href: "/banks/cbse-10-science", label: "CBSE Class 10 Science" },
+  ] },
+  "revisiondojo-price-is-it-worth-it": { difficulty: "Foundational", exam: "IB Diploma", practiceLinks: [
+    { href: "/banks/ib-hl", label: "IB Maths AA HL" },
+    { href: "/banks/ib-physics-hl", label: "IB Physics HL" },
+  ] },
+  "save-my-exams-price-is-it-worth-it": { difficulty: "Foundational", exam: "Cambridge IGCSE", practiceLinks: [
+    { href: "/banks/igcse", label: "IGCSE Maths 0580: all topics" },
+    { href: "/banks/igcse-physics-0625", label: "IGCSE Physics 0625: all topics" },
+  ] },
+  "ib-may-2027-exam-schedule": { difficulty: "Foundational", exam: "IB Diploma", practiceLinks: [
+    { href: "/banks/ib-hl", label: "IB Maths AA HL" },
+    { href: "/banks/ib-chemistry-hl", label: "IB Chemistry HL" },
+  ] },
+  "ib-mock-exams-past-papers": { difficulty: "Foundational", exam: "IB Diploma", practiceLinks: [
+    { href: "/banks/ib-hl", label: "IB Maths AA HL" },
+    { href: "/banks/ib-physics-hl", label: "IB Physics HL" },
+  ] },
+  "igcse-mock-exams-past-papers": { difficulty: "Foundational", exam: "Cambridge IGCSE", practiceLinks: [
+    { href: "/banks/igcse", label: "IGCSE Maths 0580: all topics" },
+    { href: "/banks/igcse-physics-0625", label: "IGCSE Physics 0625: all topics" },
   ] },
   "cambridge-november-2026-results-date": { difficulty: "Foundational", exam: "Cambridge IGCSE", practiceLinks: [
     { href: "/banks/igcse", label: "IGCSE Maths 0580: all topics" },
@@ -725,10 +760,10 @@ export const ALL_ARTICLES: readonly Article[] = [
     title: "Revision Village Pricing (2026): Monthly vs Full Course",
     description: "Revision Village Gold costs $70 monthly or $249 once for one IB course. Compare free access, full-course billing and PastPaperPrep’s focused practice plans.",
     eyebrow: "IB Maths platform comparison",
-    answer: "Revision Village Gold costs $70 a month or $249 once for Full Course access to one IB course, and $140 a month or $499 once for the Complete Learning Suite, which covers the IB subjects you take, up to six (checked 16 October 2026). Its free plan covers a subset of topics in one course. PastPaperPrep’s whole IB papers are free without signup, and topical bank access starts at $6 a month.",
+    answer: "Revision Village Gold costs $70 a month or $249 once for Full Course access to one IB course, and $140 a month or $499 once for the Complete Learning Suite, which covers the IB subjects you take, up to six (checked 4 December 2026). Its free plan covers a subset of topics in one course. PastPaperPrep’s whole IB papers are free without signup, and topical bank access starts at $6 a month.",
     answerLink: { href: "/banks/ib-hl", label: "PastPaperPrep" },
     publishedAt: "2026-08-30",
-    updatedAt: "2026-11-08",
+    updatedAt: "2026-12-04",
     readingMinutes: 6,
     comparison: {
       caption: "PastPaperPrep vs Revision Village at a glance",
@@ -762,7 +797,7 @@ export const ALL_ARTICLES: readonly Article[] = [
         heading: "Price comparison",
         paragraphs: [
           "Pricing checked 5 October 2026. PastPaperPrep lists one bank at $6 monthly or $48 annually. Build Your Plan covers two to five banks: $10 monthly for two, then $4 for each additional bank; annual billing starts at $84 for two, then $36 for each additional bank. All Access, for six or more banks, is $25 monthly or $216 annually. Complete older exam years remain available free.",
-          "Revision Village’s IB Gold page separates Monthly, 3 Monthly, 6 Monthly and Full Course options. The Monthly tab displays $70 billed every month for Single Course Gold and $140 for the Complete Learning Suite. Full Course displays $249 and $499 billed once. The $10.38 and $20.80 monthly equivalents under Full Course are not the amount charged each month. Its free tier covers a subset of topics within a course; check the selected plan and current price before buying.",
+          "Revision Village’s IB Gold page separates Monthly, 3 Monthly, 6 Monthly and Full Course options. The Monthly tab displays $70 billed every month for Single Course Gold and $140 for the Complete Learning Suite. Full Course displays $249 and $499 billed once. The $10.38 and $20.80 monthly equivalents under Full Course are not the amount charged each month. The 3 Monthly tab shows $150 and $300, and 6 Monthly shows $210 and $420 (checked 4 December 2026). Its FAQ offers a 7-day refund on Gold, except for accounts bought within two weeks of the May and November IB maths exam periods. Its free tier covers a subset of topics within a course; check the selected plan and current price before buying.",
         ],
       },
       {
@@ -835,6 +870,7 @@ export const ALL_ARTICLES: readonly Article[] = [
       ], "If you are comparing broader learning tools, the RevisionDojo versus Save My Exams guide covers notes and free-plan limits."),
       {
         heading: "Price comparison",
+        links: [{ href: "/articles/save-my-exams-price-is-it-worth-it", label: "Save My Exams price: Free vs Essential vs Premium" }],
         paragraphs: [
           "Pricing checked 12 September 2026. PastPaperPrep lists one bank at $6 monthly or $48 annually. Build Your Plan covers two to five banks: $10 monthly for two, then $4 for each additional bank; annual billing starts at $84 for two, then $36 for each additional bank. All Access costs $25 monthly or $216 annually. Complete older exam years can still be practised free.",
           "Save My Exams’ current Free, Essential and Premium guide, checked on 14 October 2026, separates core revision access from additional model-answer and feedback tools. Premium has a seven-day trial; Essential is charged at signup. Check the plans page for the actual amount, currency and renewal period rather than relying on an older price quote.",
@@ -1461,8 +1497,10 @@ export const ALL_ARTICLES: readonly Article[] = [
   ...NEW_SUBJECT_ARTICLES,
   ...RESULTS_THRESHOLDS_GUIDES,
   ...REVISION_WEBSITE_GUIDES,
+  ...MOCK_EXAM_GUIDES,
+  ...PRICE_PAGES,
   // CBSE guides follow the CBSE release gate (read at build): drafts, so off every public surface, until a CBSE bank is live.
-  ...[...CBSE_GUIDES, ...CBSE_EXAM_SEASON_GUIDES].map((article) => (cbseGuideLive(article) ? article : { ...article, draft: true })),
+  ...[...CBSE_GUIDES, ...CBSE_EXAM_SEASON_GUIDES, ...CBSE_REPEAT_GUIDES].map((article) => (cbseGuideLive(article) ? article : { ...article, draft: true })),
 ] as const;
 
 export const ARTICLES: readonly Article[] = ALL_ARTICLES

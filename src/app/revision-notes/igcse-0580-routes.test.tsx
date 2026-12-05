@@ -15,7 +15,7 @@ vi.mock("next/navigation", async (importOriginal) => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), prefetch: vi.fn(), back: vi.fn(), forward: vi.fn(), refresh: vi.fn() }),
 }));
 
-import { getCourse, lessonPath } from "@/lib/course-notes/course";
+import { coursePaths, getCourse, lessonPath } from "@/lib/course-notes/course";
 import { notesPaths } from "@/lib/revision-notes";
 import { setCoursePublishedForTests } from "@/lib/course-notes/test-visibility";
 import * as homeRoute from "./igcse-maths-0580/page";
@@ -42,7 +42,7 @@ describe("IGCSE Maths 0580 course routes", () => {
   it("is published: params and sitemap paths without a preview flag", async () => {
     expect(course.published).toBe(true);
     expect(await lessonRoute.generateStaticParams()).toHaveLength(course.lessons.length);
-    expect(notesPaths()).toContain(lessonPath(course, lesson));
+    expect(coursePaths()).toContain(lessonPath(course, lesson));
   });
 
   it("when unpublished: no params, every page 404s, nothing in the sitemap", async () => {
@@ -76,7 +76,7 @@ describe("IGCSE Maths 0580 course routes", () => {
       const [, , , topicParam, lessonParam] = lessonPath(course, entry).split("/");
       return { topic: topicParam, lesson: lessonParam };
     }));
-    expect(notesPaths()).toContain(lessonPath(course, lesson));
+    expect(coursePaths()).toContain(lessonPath(course, lesson));
     const meta = await lessonRoute.generateMetadata(lessonParams);
     expect(meta.alternates?.canonical).toBe(lessonPath(course, lesson));
     expect((await commandRoute.generateMetadata()).description).toBe("What each Cambridge command term asks you to do in IGCSE Maths 0580 exams.");

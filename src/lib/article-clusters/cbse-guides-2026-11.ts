@@ -63,6 +63,7 @@ const CHEMISTRY_XII_SYLLABUS = { href: `${A}/web_material/CurriculumMain26/SrSec
 const BIOLOGY_XII_SYLLABUS = { href: `${A}/web_material/CurriculumMain26/SrSec/Biology_SrSec_2025-26.pdf`, label: "CBSE: Class XII Biology curriculum 2025-26 (PDF)" };
 const MATHS_XII_SYLLABUS = { href: `${A}/web_material/CurriculumMain26/SrSec/Maths_SrSec_2025-26.pdf`, label: "CBSE: Class XII Mathematics curriculum 2025-26 (PDF)" };
 const CURRICULUM_2027 = { href: `${A}/web_material/CurriculumMain27/SecPart1/Curriculum_SecP1_2026-27.pdf`, label: "CBSE: Secondary curriculum 2026-27, Part 1 (PDF)" };
+const CURRICULUM_XII_2027 = { href: `${A}/web_material/CurriculumMain27/SecPart2/Curriculum_SecP2_2026-27.pdf`, label: "CBSE: Senior secondary curriculum 2026-27, Part 2 (PDF)" };
 const SECOND_EXAM_RELEASE = { href: "https://www.cbse.gov.in/cbsenew/documents/Press_Release_18072026.pdf", label: "CBSE press release, 18 July 2026: Class X second exam results (PDF)" };
 
 const EDUCART = { href: "https://www.educart.co/class-12", label: "Educart: Class 12 books" };
@@ -632,16 +633,24 @@ const STANDARD_VS_BASIC: Article = {
 const CASE_STUDY_ASSERTION: Article = {
   draft: false,
   slug: "cbse-case-study-and-assertion-reason-questions",
-  title: "CBSE Case-Study and Assertion-Reason Questions: How to Answer Them",
-  seoTitle: "CBSE Case-Study and Assertion-Reason Questions",
-  description: "How CBSE case-study (4-mark) and assertion-reason (1-mark) questions work in Class 10 and Class 12, which chapters they come from, and a method for each.",
+  title: "CBSE Competency-Based Questions: Case-Study and Assertion-Reason",
+  seoTitle: "CBSE Competency-Based Questions 2027: Case Study & A-R",
+  description: "CBSE competency-based questions in 2026-27: how case-study (4-mark) and assertion-reason (1-mark) questions work, which chapters they come from, and a method.",
   eyebrow: "CBSE Class 10 and Class 12",
-  answer: "Assertion-reason questions are 1 mark each in Section A; judge both statements separately, then decide whether the reason explains the assertion. Case studies are 4 marks, usually split 1 + 1 + 2; read the passage once for the setting and again for the numbers. In 2023–2026 papers, case studies came most often from Heights and Distances (Class 10 Maths), Probability (Class 12 Maths) and Human Health and Diseases (Class 12 Biology).",
+  answer: "Assertion-reason questions are 1 mark each in Section A; judge both statements separately, then decide whether the reason explains the assertion. Case studies are 4 marks, usually split 1 + 1 + 2; read the passage once for the setting and again for the numbers. In 2023–2026 papers, case studies came most often from Heights and Distances (Class 10 Maths), Probability (Class 12 Maths) and Human Health and Diseases (Class 12 Biology). CBSE says about half of Class 10 board questions are now competency-focused.",
   answerLink: { href: "/cbse", label: "Practise CBSE questions by chapter" },
   publishedAt: "2026-11-28",
-  updatedAt: "2026-11-28",
+  updatedAt: "2026-12-04",
   readingMinutes: 7,
   sections: [
+    {
+      heading: "What CBSE means by competency-based questions",
+      paragraphs: [
+        "CBSE's 2026-27 curriculum for Classes 9 and 10 says about 50% of board questions are competency-focused: case-based, source-based, integrated, data interpretation, situational and application-oriented questions. The rest are MCQs and short and long answers. The Class 11 and 12 curriculum doesn't give a figure, but says board papers will have more questions based on real-life situations, and CBSE's 2026-27 sample papers note no change in question paper design from last year.",
+        "In practice, that means case studies, questions built on a passage, table or graph, and application questions set in a real situation. Assertion-reason questions test the same reasoning in a one-mark format.",
+      ],
+      links: [CURRICULUM_2027, CURRICULUM_XII_2027],
+    },
     {
       heading: "Where they sit in the paper",
       paragraphs: [
@@ -711,6 +720,7 @@ const CASE_STUDY_ASSERTION: Article = {
     },
   ],
   faqs: [
+    { question: "What percentage of CBSE questions are competency-based?", answer: "For Class 10, CBSE's 2026-27 curriculum says about 50%. The Class 12 curriculum gives no percentage but says papers will have more real-life, application questions." },
     { question: "How many marks is a CBSE assertion-reason question?", answer: "One mark. They appear at the end of Section A." },
     { question: "How many marks is a CBSE case-study question?", answer: "Four, usually split into 1 + 1 + 2 sub-parts." },
     { question: "How do I know if the reason explains the assertion?", answer: "Join them with 'because'. If 'A, because R' is a correct explanation, choose 'both true and R explains A'; if R is true but unrelated, choose 'both true but R doesn't explain A'." },
@@ -720,7 +730,7 @@ const CASE_STUDY_ASSERTION: Article = {
     { href: "/banks/cbse-10-science", label: "CBSE Class 10 Science by chapter" },
     { href: "/banks/cbse-12-chemistry", label: "CBSE Class 12 Chemistry by chapter" },
   ],
-  sources: [SQP_X, SQP_XII, MATHS_STD_SQP, PHYSICS_XII_SQP],
+  sources: [CURRICULUM_2027, CURRICULUM_XII_2027, SQP_X, SQP_XII, MATHS_STD_SQP, PHYSICS_XII_SQP],
 };
 
 const BEST_SITES: Article = {

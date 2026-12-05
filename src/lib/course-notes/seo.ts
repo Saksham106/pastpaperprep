@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { socialPreview } from "@/lib/seo";
-import { lessonPath, topicPath, type Course } from "./course";
+import { lessonPath, NOTES_LESSONS_INDEXED, topicPath, type Course } from "./course";
 import { fitMetaDescription, inlineToPlainText } from "./plain-text";
 import type { Lesson } from "./types";
 
@@ -46,17 +46,31 @@ export const homeMeta = (course: Course) =>
 export const topicMeta = (course: Course, topic: Course["topics"][number]) =>
   courseMeta(notesTitle(topic.name, course.name), `${course.name} notes on ${topic.name.toLowerCase()}: every lesson, with worked examples and checks.`, topicPath(course, topic.n));
 
-export const lessonMeta = (course: Course, lesson: Lesson) =>
-  courseMeta(notesTitle(lesson.title, course.name), fitMetaDescription(inlineToPlainText(lesson.summary)), lessonPath(course, lesson), "article");
+/**
+ * Lessons and per-topic cheat sheets are noindex,follow while Google's sitewide demotion lasts (2026-12-04 review,
+ * docs/audits/2026-12-04-seo-health). In five weeks the ~570 lessons drew about 35 search and AI sessions in total,
+ * most sat in "Discovered – not indexed", and a topic cheat sheet repeats a slice of the course cheat sheet. Google's
+ * guidance for a site it has lost trust in is to shrink what it has to judge to the distinctive pages. Course homes,
+ * topic pages, the course cheat sheet, glossary and command terms stay indexed and link to every lesson. To re-open
+ * lessons later, flip NOTES_LESSONS_INDEXED in course.ts; the sitemap follows it.
+ */
+const HELD = { robots: { index: false, follow: true } } as const;
 
-export const cheatSheetMeta = (course: Course, topic?: Course["topics"][number]) =>
-  courseMeta(
+export const lessonMeta = (course: Course, lesson: Lesson): Metadata => ({
+  ...courseMeta(notesTitle(lesson.title, course.name), fitMetaDescription(inlineToPlainText(lesson.summary)), lessonPath(course, lesson), "article"),
+  ...(NOTES_LESSONS_INDEXED ? {} : HELD),
+});
+
+export const cheatSheetMeta = (course: Course, topic?: Course["topics"][number]): Metadata => ({
+  ...courseMeta(
     fitTitle(topic ? `${topic.name} Cheat Sheet | ${course.name}` : `${course.name} Cheat Sheet: Key Formulas`),
     topic
       ? `${course.name} ${topic.name.toLowerCase()} cheat sheet: the key formulas and facts on one page, each linked to the lesson that teaches it.`
       : `${course.name} cheat sheet: the key formulas and facts for every topic on one page, each linked to the lesson that teaches it.`,
     topic ? `${topicPath(course, topic.n)}/cheat-sheet` : `/revision-notes/${course.slug}/cheat-sheet`,
-  );
+  ),
+  ...(topic && !NOTES_LESSONS_INDEXED ? HELD : {}),
+});
 
 export const glossaryMeta = (course: Course) =>
   courseMeta(`${course.name} Glossary: Key Terms`, `Plain-words definitions of the key terms in ${course.name}, linked to the lessons that teach them.`, `/revision-notes/${course.slug}/glossary`);

@@ -491,6 +491,7 @@ const PASTOPIC_VS: Article = {
   ],
   faqs: [
     { question: "Is Pastopic really free?", answer: "Yes. Pastopic says its notes, topical questions, past papers, mark schemes and PDFs are free, with no sign-up or ads. Its only paid products are optional Exam Packs at US$10 each." },
+    { question: "Is it Pastopic or Pasttopic?", answer: "Pastopic, with one t. The site is pastopic.com; \"pasttopic\" and \"pastopics\" are common misspellings of it." },
     { question: "Does Pastopic cover IB or CBSE?", answer: "No. It covers Cambridge AS and A Level, IGCSE and O Level only. PastPaperPrep covers IB Diploma and CBSE as well as Cambridge." },
     { question: "Does PastPaperPrep have free content?", answer: "Yes. Whole past papers with mark schemes are free with no account, and each bank has free older years you can practise by topic." },
     { question: "Which is better for IGCSE Chemistry, Biology or Physics?", answer: "Both work. Pastopic is the free choice with notes. PastPaperPrep has a larger bank, a timer and printable worksheets. Using both is common." },
