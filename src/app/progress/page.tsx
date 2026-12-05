@@ -25,7 +25,8 @@ export default async function ProgressPage() {
     return <section className={styles.page}><AccountPageHeader title="Your progress" /><p className={styles.empty}>Your progress couldn&apos;t load just now. Try again in a moment.</p><ProgressView practised={false} /></section>;
   }
   const { summary, preferences } = snapshot;
-  if (!summary.total) {
+  // A saved result counts as practice (the same database call records it), but show saved scores even if that read lags.
+  if (!summary.total && !resultRows?.length) {
     return <section className={styles.page}><AccountPageHeader title="Your progress" /><p className={styles.empty}>Nothing practised yet. Reveal an answer in any bank and it shows up here.</p><Link className="button primary" href="/dashboard">Start practising</Link><ProgressView practised={false} /></section>;
   }
   const detailed = (await Promise.all(summary.banks.slice(0, DETAILED_BANKS).map((bank) => bankProgress(bank.bank, bank.questionIds))))

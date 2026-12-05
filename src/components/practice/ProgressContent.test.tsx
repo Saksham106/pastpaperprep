@@ -89,6 +89,13 @@ describe("ProgressContent", () => {
     expect(container.textContent).not.toMatch(/master|grade|weak/i);
   });
 
+  it("keeps a topic's history but drops Retry when none of its questions can be opened now", () => {
+    const weak = [{ bank: "ib-hl", bankName: "IB Math AA HL", topic: "Vectors", graded: 6, right: 2, score: 0.4, retry: 0, href: "/banks/ib-hl?topic=Vectors&free=1&retry=1" }];
+    render(<ProgressContent summary={summary} preferences={prefs()} detailed={[aa]} others={[]} results={{ rightThisWeek: null, weak, recent: [] }} />);
+    expect(screen.getByText("2 of 6 right")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Retry/ })).not.toBeInTheDocument();
+  });
+
   it("leaves results sections out when nothing has been marked", () => {
     render(<ProgressContent summary={summary} preferences={prefs()} detailed={[aa]} others={[]} results={{ rightThisWeek: null, weak: [], recent: [] }} />);
     expect(screen.queryByText("Right this week")).not.toBeInTheDocument();

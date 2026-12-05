@@ -1,4 +1,5 @@
 import "server-only";
+import { isPreviewQuestion } from "@/lib/access";
 import { getBank, type BankSlug } from "@/lib/banks";
 import { currentQuestionId } from "@/lib/question-id-aliases";
 import { addDays, localDay, mainTopicOf, nextQuestionHref, progressTopics, weekStart, type PracticeRow } from "@/lib/practice-progress";
@@ -7,7 +8,7 @@ import { loadIndexQuestions } from "@/lib/practice-progress-server";
 import type { MarkPoint } from "@/lib/helper/marking";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
-  latestResults, parseResultRow, resultKey, resultsBetween, rightRate, toQuestionResult, weakTopics,
+  latestResults, needsRetry, parseResultRow, resultKey, resultsBetween, rightRate, toQuestionResult, weakTopics,
   type Grade, type PracticeResultRow, type QuestionResult, type ResultSource, type WeakTopic,
 } from "@/lib/practice-results";
 
@@ -135,9 +136,16 @@ export async function progressResults(
   const thisWeek = weekStart(today);
   const rightThisWeek = rightRate(latestResults(resultsBetween(results, thisWeek, addDays(thisWeek, 7), timeZone)).values());
   const free = (bank: string) => Boolean(includedBanks && !includedBanks.includes(bank));
+  // The topic's history stays as graded, but Retry counts only questions the link can open now (free ones once a plan ends).
   const weak = weakTopics(latest.values()).flatMap((topic) => {
     const bank = getBank(topic.bank);
-    return bank ? [{ ...topic, bankName: bank.shortName, href: nextQuestionHref(topic.bank, topic.topic, { free: free(topic.bank), retry: true }) }] : [];
+    if (!bank) return [];
+    const canOpen = free(bank.slug) ? (id: string) => isPreviewQuestion(bank.slug, id) : () => true;
+    let retry = 0;
+    for (const row of latest.values()) {
+      if (row.bank === topic.bank && row.topic === topic.topic && needsRetry(row) && canOpen(row.questionId)) retry += 1;
+    }
+    return [{ ...topic, retry, bankName: bank.shortName, href: nextQuestionHref(topic.bank, topic.topic, { free: free(topic.bank), retry: true }) }];
   });
 
   // The newest questions by their latest reveal or result.

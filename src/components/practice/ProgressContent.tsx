@@ -86,7 +86,7 @@ function ResultsSections({ results, today }: { results: ProgressResults; today: 
           <li key={`${topic.bank}:${topic.topic}`}>
             <span>{topic.topic} <small>· {topic.bankName}</small></span>
             <span className={styles.resultScore}>{topic.pepper ? `Pepper ${formatMarks(topic.pepper.earned)} / ${topic.pepper.available}` : `${topic.right} of ${topic.graded} right`}</span>
-            <Link href={topic.href}>Retry {topic.retry}</Link>
+            {topic.retry > 0 ? <Link href={topic.href}>Retry {topic.retry}</Link> : <span aria-hidden="true" />}
           </li>
         ))}
       </ul>
