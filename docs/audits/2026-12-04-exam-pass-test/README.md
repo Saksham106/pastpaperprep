@@ -80,5 +80,7 @@ The owner's rule: a pass is never cheaper per month than the annual plan. Total 
 - Short rates (12 months or less): $5 one bank, $9 two banks (+$3 per bank), $22 All Access. These are capped at a year of the annual plan.
 - Over 12 months: the annual rate ($4, $7 +$3, $18).
 - Migration `20261205020000_exam_pass_pricing.sql` adds `exam_pass_short_rate_cents` and `exam_pass_total_cents`. `fulfill_exam_pass` now checks the amount against the total; nothing else in the function changed (checked with diff against 20261205000000).
-- **Not applied to production yet.** It must be applied, with owner approval, before the code deploys.
+- **Applied to production 2026-12-05** (owner OK in chat) and recorded in `supabase_migrations.schema_migrations` as `20261205020000 exam_pass_pricing`.
+  - Before: the latest migration was 20261205000000; the v2 functions didn't exist; 0 pass purchases; one `fulfill_exam_pass` overload. Its live body matched 20261205000000 exactly, and the only diff against v2 was the amount-check line.
+  - After: `exam_pass_total_cents` returns 3500 (1 bank, 7 months), 4800 (10), 12400 (31), 15400 (All Access, 7), 55800 (All Access, 31) and NULL for 37 months. `fulfill_exam_pass` uses the total and still has one overload. All three functions are executable by `service_role` only (anon and authenticated false), and `search_path` is pinned to empty.
 - The sandbox purchase runs above used v1 amounts. The payment paths are unchanged; only the amount the server computes differs.
