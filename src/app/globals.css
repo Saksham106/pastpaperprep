@@ -2873,10 +2873,21 @@ main { min-height: 72vh; }
 .auth-calm .check-email-footer { justify-content: center; border-top: 0; padding-top: 4px; }
 .auth-calm .check-email-actions { margin-left: 0; }
 @media (max-width: 460px) {
-  .auth-page .auth-card.auth-calm { padding: 28px 20px 22px; border-radius: 16px; }
-  .auth-page:has(.auth-checkout-plan) { padding-top: 22px; }
-  .auth-calm:has(.auth-checkout-plan) .oauth-buttons { margin-top: 18px; }
-  .auth-calm:has(.auth-checkout-plan) .auth-divider { margin-top: 14px; }
+  /* Small phones: tighter vertical rhythm so the whole form, submit included, fits on the first screen. */
+  .auth-stage .auth-page { min-height: 0; padding-block: 14px 40px; }
+  .auth-page .auth-card.auth-calm { padding: 22px 18px 20px; border-radius: 16px; }
+  .auth-page .auth-card.auth-calm h1 { font-size: 1.9rem; }
+  .auth-calm .auth-subline { margin-top: 6px; }
+  .auth-calm .auth-checkout-plan { margin-top: 12px; padding-block: 9px; }
+  .auth-calm .oauth-buttons { margin-top: 18px; gap: 8px; }
+  .auth-calm .google-button { min-height: 44px; }
+  .auth-calm .auth-divider { margin-top: 12px; }
+  .auth-calm .sign-in-methods { margin-top: 12px; }
+  .auth-calm .auth-form { margin-top: 12px; gap: 5px; }
+  .auth-calm .auth-form label { margin-top: 4px; }
+  .auth-calm .auth-form input { min-height: 44px; }
+  .auth-calm .auth-form .button, .auth-calm .button.primary { min-height: 46px; }
+  .auth-calm .auth-form .button { margin-top: 8px; }
   .auth-calm .check-email-head { grid-template-columns: 1fr; }
   .auth-calm .check-email-head > div { display: block; }
 }
