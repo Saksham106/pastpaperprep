@@ -35,6 +35,23 @@ describe('renderDiagram', () => {
     for (const text of ['>A<', '>P<', '>x<', '>y<', '<polyline', '>6<', '>-3<']) expect(svg).toContain(text);
   });
 
+  test('graph paper: minor grid lines between the unit lines, so 1 d.p. values can be plotted and read', () => {
+    const svg = renderDiagram({ type: 'axes', x: [0, 2], y: [0, 1], grid: true, minorGrid: 10 });
+    // x: 0..2 in 0.1 steps = 21 lines, 3 of them on whole units; y: 0..1 = 11 lines, 2 on whole units.
+    expect(svg.match(/class="minor"/g)).toHaveLength(18 + 9);
+    expect(svg.match(/class="major"/g)).toHaveLength(3 + 2);
+    expect(renderDiagram({ type: 'axes', x: [0, 2], y: [0, 1], grid: true })).not.toContain('class="minor"');
+  });
+
+  test('hidden edges and asymptotes are dashed; regions can be shaded under the curves', () => {
+    const solid = renderDiagram({ type: 'polygon', points: [[0, 0], [4, 0], [4, 3], [0, 3]], hiddenSegments: [[0, 2]] });
+    expect(solid.match(/stroke-dasharray/g)).toHaveLength(1);
+    const graph = renderDiagram({ type: 'axes', x: [0, 4], y: [0, 4], curves: [{ points: [[0, 0], [2, 4]] }, { points: [[3, 0], [3, 4]], dashed: true }], shaded: [[[0, 0], [2, 4], [2, 0]]] });
+    expect(graph.match(/stroke-dasharray/g)).toHaveLength(1);
+    expect(graph).toContain('class="shaded"');
+    expect(graph.indexOf('class="shaded"')).toBeLessThan(graph.indexOf('<polyline'));
+  });
+
   test('venn with region labels', () => {
     const svg = renderDiagram({ type: 'venn', sets: ['A', 'B'], regions: { A: '5', AB: '3', B: '7', outside: '2' }, universal: 'ℰ' });
     wellFormed(svg);

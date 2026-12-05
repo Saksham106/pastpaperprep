@@ -51,6 +51,7 @@ function polygon(spec: Extract<DiagramSpec, { type: 'polygon' }>): string {
     if (spec.circle.centreLabel) body.push(`<circle cx="${f(cx)}" cy="${f(cy)}" r="2.5" fill="#000"/>`, text(cx + 13, cy + 9, spec.circle.centreLabel));
   }
   body.push(`<polygon points="${pts.map(p => `${f(p[0])},${f(p[1])}`).join(' ')}" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>`);
+  for (const [i, j] of spec.hiddenSegments ?? []) body.push(`<line x1="${f(pts[i][0])}" y1="${f(pts[i][1])}" x2="${f(pts[j][0])}" y2="${f(pts[j][1])}" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>`);
   for (const [i, j] of spec.segments ?? []) body.push(`<line x1="${f(pts[i][0])}" y1="${f(pts[i][1])}" x2="${f(pts[j][0])}" y2="${f(pts[j][1])}" stroke="#000" stroke-width="1.5"/>`);
   pts.forEach((p, i) => {
     const prev = pts[(i - 1 + n) % n]; const next = pts[(i + 1) % n];
@@ -82,15 +83,23 @@ function polygon(spec: Extract<DiagramSpec, { type: 'polygon' }>): string {
 
 function axes(spec: Extract<DiagramSpec, { type: 'axes' }>): string {
   const [x0, x1] = spec.x; const [y0, y1] = spec.y;
-  const scale = Math.min((W - 2 * PAD) / (x1 - x0), (H - 2 * PAD) / (y1 - y0));
-  const width = Math.round((x1 - x0) * scale + 2 * PAD); const height = Math.round((y1 - y0) * scale + 2 * PAD);
-  const map = ([x, y]: Pt): Pt => [PAD + (x - x0) * scale, height - PAD - (y - y0) * scale];
+  // Graph paper (minorGrid) fills a larger box with separate x and y scales, as exam graph grids do; otherwise one scale.
+  const minor = typeof spec.minorGrid === 'number' ? { x: spec.minorGrid, y: spec.minorGrid } : spec.minorGrid;
+  const [boxW, boxH] = minor ? [560, 520] : [W, H];
+  const fit = Math.min((boxW - 2 * PAD) / (x1 - x0), (boxH - 2 * PAD) / (y1 - y0));
+  const sx = minor ? (boxW - 2 * PAD) / (x1 - x0) : fit; const sy = minor ? (boxH - 2 * PAD) / (y1 - y0) : fit;
+  const width = Math.round((x1 - x0) * sx + 2 * PAD); const height = Math.round((y1 - y0) * sy + 2 * PAD);
+  const map = ([x, y]: Pt): Pt => [PAD + (x - x0) * sx, height - PAD - (y - y0) * sy];
   const step = (range: number) => (range > 24 ? 5 : range > 12 ? 2 : 1);
   const body: string[] = [];
   if (spec.grid) {
-    for (let x = Math.ceil(x0); x <= x1; x++) { const [px] = map([x, 0]); body.push(`<line x1="${f(px)}" y1="${f(map([0, y0])[1])}" x2="${f(px)}" y2="${f(map([0, y1])[1])}" stroke="#c8c8c8" stroke-width="0.7"/>`); }
-    for (let y = Math.ceil(y0); y <= y1; y++) { const [, py] = map([0, y]); body.push(`<line x1="${f(map([x0, 0])[0])}" y1="${f(py)}" x2="${f(map([x1, 0])[0])}" y2="${f(py)}" stroke="#c8c8c8" stroke-width="0.7"/>`); }
+    const line = (a: Pt, b: Pt, major: boolean) => `<line class="${major ? 'major' : 'minor'}" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${major ? '#b4b4b4' : '#e0e0e0'}" stroke-width="${major ? 0.8 : 0.5}"/>`;
+    const nx = minor?.x ?? 1; const ny = minor?.y ?? 1;
+    // Integer steps k/n avoid floating drift; whole units are the major lines.
+    for (let k = Math.ceil(x0 * nx); k <= Math.floor(x1 * nx); k++) body.push(line(map([k / nx, y0]), map([k / nx, y1]), k % nx === 0));
+    for (let k = Math.ceil(y0 * ny); k <= Math.floor(y1 * ny); k++) body.push(line(map([x0, k / ny]), map([x1, k / ny]), k % ny === 0));
   }
+  for (const region of spec.shaded ?? []) body.push(`<polygon class="shaded" points="${region.map(map).map(p => `${f(p[0])},${f(p[1])}`).join(' ')}" fill="#d9d9d9" stroke="none"/>`);
   const ax = Math.min(Math.max(0, y0), y1); const ay = Math.min(Math.max(0, x0), x1);
   const [lx, ly] = map([x0, ax]); const [rx] = map([x1, ax]); const [bx, by] = map([ay, y0]); const [, ty] = map([ay, y1]);
   body.push(`<line x1="${f(lx)}" y1="${f(ly)}" x2="${f(rx)}" y2="${f(ly)}" stroke="#000" stroke-width="1.3"/>`, `<line x1="${f(bx)}" y1="${f(by)}" x2="${f(bx)}" y2="${f(ty)}" stroke="#000" stroke-width="1.3"/>`);
@@ -101,7 +110,7 @@ function axes(spec: Extract<DiagramSpec, { type: 'axes' }>): string {
   if (spec.yLabel) body.push(text(bx, ty - 12, spec.yLabel, ' font-style="italic"'));
   for (const curve of spec.curves ?? []) {
     const pts = curve.points.map(map);
-    body.push(`<polyline points="${pts.map(p => `${f(p[0])},${f(p[1])}`).join(' ')}" fill="none" stroke="#000" stroke-width="1.8" stroke-linejoin="round"/>`);
+    body.push(`<polyline points="${pts.map(p => `${f(p[0])},${f(p[1])}`).join(' ')}" fill="none" stroke="#000" stroke-width="1.8" stroke-linejoin="round"${curve.dashed ? ' stroke-dasharray="6 4"' : ''}/>`);
     if (curve.label) {
       const closed = curve.points.length > 2 && curve.points[0][0] === curve.points.at(-1)![0] && curve.points[0][1] === curve.points.at(-1)![1];
       const ring = closed ? curve.points.slice(0, -1) : curve.points;
