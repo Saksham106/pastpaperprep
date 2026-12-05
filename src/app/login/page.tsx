@@ -6,6 +6,7 @@ import { getBillingBanks } from "@/lib/banks";
 import { checkoutPlanSummary, selectionFromIntent } from "@/lib/checkout-resume";
 import { parsePricingIntent } from "@/lib/pricing-intent";
 import { PRIVATE_ROBOTS } from "@/lib/seo";
+import { AuthStage } from "@/components/AuthStage";
 
 export const metadata: Metadata = { title: "Sign in", robots: PRIVATE_ROBOTS };
 
@@ -34,12 +35,14 @@ export default async function LoginPage({
 
   return (
     <div className="public-surface">
-      <section className="auth-page shell">
-        <div className="auth-card auth-calm">
-          <AuthEntry next={next} checkout={checkout} hasLinkError={Boolean(params.error) && !oauthError} oauthError={oauthError} initialMode={params.mode === "sign-up" ? "sign-up" : "sign-in"} />
-          <p className="auth-fine-print">By continuing, you agree to our <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy Policy</Link>.</p>
-        </div>
-      </section>
+      <AuthStage>
+        <section className="auth-page shell">
+          <div className="auth-card auth-calm">
+            <AuthEntry next={next} checkout={checkout} hasLinkError={Boolean(params.error) && !oauthError} oauthError={oauthError} initialMode={params.mode === "sign-up" ? "sign-up" : "sign-in"} />
+            <p className="auth-fine-print">By continuing, you agree to our <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy Policy</Link>.</p>
+          </div>
+        </section>
+      </AuthStage>
     </div>
   );
 }
