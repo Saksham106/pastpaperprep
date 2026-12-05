@@ -53,6 +53,14 @@ describe('inlineRuns', () => {
     expect(inlineRuns('Pay $12 or $x + 1$')).toEqual([{ text: 'Pay \\$12 or $x + 1$', bold: false }]);
   });
 
+  test('maths starting with a number stays maths when letters follow a space (only a plain price then a word is currency)', () => {
+    // 0580 P2 Set A q11 and 9709 P1 Set A q2 rendered as literal text before.
+    for (const text of ['$5x - c = ax + 3a$', '$2x^2 - 5x + 4 = kx - 2k - 6$, so $x^2 - (5 + k)x + 2k + 10 = 0$', '$3 \\angle AOB = 90°$']) {
+      expect(inlineRuns(text), text).toEqual([{ text, bold: false }]);
+    }
+    expect(inlineRuns('$12 each and $5 more')).toEqual([{ text: '\\$12 each and \\$5 more', bold: false }]);
+  });
+
   test('maths starting with a number and holding words in braces stays maths', () => {
     expect(inlineRuns('Area $48\\text{ cm}^2$ and $5 \\times 10$.')).toEqual([{ text: 'Area $48\\text{ cm}^2$ and $5 \\times 10$.', bold: false }]);
   });

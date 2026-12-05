@@ -1,7 +1,7 @@
 /**
  * Uploads paid predicted papers (bundled JSON, diagrams inlined) to the private R2 bucket at
  * predicted-papers/<subject>/<slug>.json. Dry run by default: lists what it would upload and checks every bundle against
- * the manifest hash. --apply uploads (OWNER APPROVAL REQUIRED before running it). Create-only: an existing object with
+ * the manifest hash and renders every text field as the site does (a paper that would break the page is refused). --apply uploads (OWNER APPROVAL REQUIRED before running it). Create-only: an existing object with
  * different bytes is refused. After uploading, publish with build-manifest.mts --publish <subject>/<slug>.
  * Needs R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME in the environment for --apply.
  * Usage: npx tsx scripts/predicted-papers/upload-paid.mts [--apply] [subject/slug ...]
@@ -9,6 +9,7 @@
 import { GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { renderProblems } from '../../src/components/predicted-papers/render-check';
 import { bundlePaper, bundleText, sha256 } from '../../src/lib/predicted-papers/bundle';
 import type { PredictedManifest } from '../../src/lib/predicted-papers/catalog';
 import { privatePaperKey } from '../../src/lib/predicted-papers/private-paper-key';
@@ -29,6 +30,8 @@ for (const subject of manifest.subjects) {
     if (!existsSync(file)) { console.log(`skip ${id}: no ${file}`); continue; }
     const paper = JSON.parse(readFileSync(file, 'utf8')) as PredictedPaper;
     const text = bundleText(bundlePaper(paper, d => readFileSync(path.join(file.replace(/\.json$/, ''), d), 'utf8')));
+    const problems = await renderProblems(paper);
+    if (problems.length) throw new Error(`${id}: would not render on the site; fix and re-run the gate first:\n  ${problems.join('\n  ')}`);
     if (sha256(text) !== entry.sha256) throw new Error(`${id}: bundle does not match the manifest; run build-manifest.mts first`);
     uploads.push({ subject: subject.slug, slug: entry.slug, key: privatePaperKey(subject.slug, entry.slug), text });
   }

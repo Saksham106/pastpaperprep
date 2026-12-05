@@ -51,7 +51,7 @@ export function toBlocks(text: string): Block[] {
   return blocks;
 }
 
-/** A `$` that opens maths: a closing `$` exists and the span doesn't read like a price followed by words ("$12 or $"). */
+/** A `$` that opens maths: a closing `$` exists and the span doesn't start like a price followed by words ("$12 or $"). */
 function escapeLoneDollars(text: string): string {
   let out = '';
   for (let i = 0; i < text.length; i += 1) {
@@ -61,8 +61,8 @@ function escapeLoneDollars(text: string): string {
     let end = i + 1;
     while (end < text.length && text[end] !== '$') end += text[end] === '\\' ? 2 : 1;
     const inner = text.slice(i + 1, end);
-    // Words inside braces (\text{ cm}) are part of the maths, so only words outside braces suggest a price.
-    const currency = end >= text.length || !inner.trim() || (/^\d/.test(inner) && /\s[A-Za-z]{2,}\b/.test(inner.replace(/\{[^{}]*\}/g, '')));
+    // A price is a plain number then a word ("$12 or $"); maths such as "5x - c = ax" or "48\text{ cm}" is not.
+    const currency = end >= text.length || !inner.trim() || /^\d[\d,.]*\s+[A-Za-z]{2,}/.test(inner);
     if (currency) { out += '\\$'; continue; }
     out += text.slice(i, end + 1);
     i = end;

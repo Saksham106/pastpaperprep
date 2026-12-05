@@ -7,6 +7,7 @@
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { renderProblems } from '../../src/components/predicted-papers/render-check';
 import { bankSource } from '../../src/lib/predicted-papers/bank-source';
 import { bundlePaper, bundleText, sha256, topicMarks } from '../../src/lib/predicted-papers/bundle';
 import { PREDICTED_SUBJECTS, type ManifestPaper, type ManifestSubject, type PredictedManifest, type UsualTopics } from '../../src/lib/predicted-papers/catalog';
@@ -54,7 +55,7 @@ function usualTopics(subject: string, paperNumbers: number[]): Record<string, Us
   return out;
 }
 
-const subjects: ManifestSubject[] = PREDICTED_SUBJECTS.map(subject => {
+const subjects: ManifestSubject[] = await Promise.all(PREDICTED_SUBJECTS.map(async subject => {
   const freeFiles = papersIn(path.join(FREE_DIR, subject.slug));
   // The reviewed copy in src/ wins over the run output of the same paper.
   const copied = new Set(freeFiles.map(f => path.basename(f)));
@@ -65,6 +66,8 @@ const subjects: ManifestSubject[] = PREDICTED_SUBJECTS.map(subject => {
     const slug = path.basename(file, '.json');
     const paper = JSON.parse(readFileSync(file, 'utf8')) as PredictedPaper;
     const text = bundleText(bundlePaper(paper, d => readFileSync(path.join(file.replace(/\.json$/, ''), d), 'utf8')));
+    const problems = await renderProblems(paper);
+    if (problems.length) throw new Error(`${file} would not render on the site:\n  ${problems.join('\n  ')}`);
     const free = slug === subject.freePaper;
     if (free && !file.startsWith(FREE_DIR)) { console.warn(`skip ${subject.slug}/${slug}: the free paper is listed once copied to ${FREE_DIR}/${subject.slug}/`); continue; }
     papers.set(slug, {
@@ -76,7 +79,7 @@ const subjects: ManifestSubject[] = PREDICTED_SUBJECTS.map(subject => {
   }
   const list = [...papers.values()].sort((a, b) => a.paper - b.paper || a.set.localeCompare(b.set));
   return { slug: subject.slug, papers: list, usual: list.length ? usualTopics(subject.slug, [...new Set(list.map(p => p.paper))]) : {} };
-});
+}));
 
 writeFileSync(OUT, `${JSON.stringify({ subjects } satisfies PredictedManifest, null, 2)}\n`);
 for (const s of subjects) console.log(`${s.slug}: ${s.papers.map(p => `${p.slug}${p.free ? ' (free)' : p.published ? '' : ' (unpublished)'}`).join(', ') || 'none'}`);
