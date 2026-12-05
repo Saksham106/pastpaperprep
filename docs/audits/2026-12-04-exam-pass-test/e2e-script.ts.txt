@@ -43,7 +43,8 @@ async function main() {
   const [command, ...rest] = process.argv.slice(2);
   if (command === "create") {
     const [tier, ...bankIds] = rest;
-    const pass = resolveExamPass(tier === "all" ? { tier: "all", session: "may-jun-2027" } : { tier: "banks", session: "may-jun-2027", bankIds });
+    const passSession = process.env.E2E_SESSION ?? "may-jun-2027";
+    const pass = resolveExamPass(tier === "all" ? { tier: "all", session: passSession } : { tier: "banks", session: passSession, bankIds });
     const userId = randomUUID();
     // Stripe's test hook for Adaptive Pricing: `+location_XX` in the email makes Checkout treat the buyer as being in XX.
     const country = process.env.E2E_COUNTRY;

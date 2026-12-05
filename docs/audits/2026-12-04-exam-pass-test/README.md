@@ -1,5 +1,9 @@
 # Exam pass: Stripe test-mode run, 4 December 2026
 
+> **Prices changed after this run.** The cases below used the first fixed prices ($29 one bank, $129 All Access).
+> Passes now cost the annual plan's monthly rate times the months left (see "Re-run with months-left pricing" at the
+> end). The checkout, UPI, refund and dispute paths are unchanged.
+
 Sandbox `acct_1U8Q34CrKkuSqWuM` (test mode). Nothing in live Stripe was touched. The Stripe CLI was switched to the
 sandbox for this run and switched back to live afterwards.
 
@@ -44,3 +48,16 @@ Amazon Pay). It was not paid.
 - **UPI's slow path.** In the sandbox, UPI completed as `paid` on `checkout.session.completed`. A real UPI payment can
   settle later, through `checkout.session.async_payment_succeeded`. That path is unit-tested, not exercised here.
 - **Live dispute outcomes.** A won dispute does not restore the pass automatically. Restore it with a manual grant.
+
+## Re-run with months-left pricing (5 December 2026, 00:40 UTC)
+
+Same sandbox and script (`E2E_SESSION=may-jun-2029 … create all`), after passes moved to monthly rate × months left.
+
+| Case | Result |
+|---|---|
+| All Access, May/June 2029 session | Checkout shows **$558.00**, "31 months at $18 a month: access until 30 June 2029 for May/June 2029 exams". Session and product metadata carry `pass_months: "31"` |
+| Paid with test card 4242 | `fulfillExamPass` returns 200 and calls `fulfill_exam_pass` with `p_months: 31`, `p_amount_cents: 55800`, `p_access_until: 2029-06-30T23:59:59Z` (`months-all-2029-fulfil.json`) |
+
+Wrong months (fewer than were left when Stripe created the session, or a session stamped a month later) are rejected
+in `exam-pass.test.ts` and `exam-pass-fulfillment.test.ts`; SQL rejects an amount that isn't rate × months, months
+outside 1–36, and months that don't reach the session end (`supabase/tests/exam-pass.pglite.test.mjs`).
