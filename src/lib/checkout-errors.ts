@@ -14,7 +14,9 @@ export const CHECKOUT_ERROR_CODES = [
   "ALREADY_COVERED",
   "BANKS_ALREADY_OWNED",
   "LIFETIME_ACTIVE",
-  "LIFETIME_PAYMENT_PENDING",
+  "EXAM_PASS_ACTIVE",
+  "EXAM_PASS_HAS_PLAN",
+  "ONE_TIME_PAYMENT_PENDING",
   "SALE_UNAVAILABLE",
 ] as const;
 
@@ -51,7 +53,9 @@ const COPY: Record<CheckoutErrorCode, CheckoutErrorCopy> = {
   ALREADY_COVERED: { message: "All Access is already active on this account.", action: SUBSCRIPTION_LINK },
   BANKS_ALREADY_OWNED: { message: "You already have one of these banks. Pick banks you don’t have yet." },
   LIFETIME_ACTIVE: { message: "Lifetime access already covers every bank.", action: SUBSCRIPTION_LINK },
-  LIFETIME_PAYMENT_PENDING: { message: "Your Lifetime payment is still being confirmed. Check back in a minute.", action: { kind: "link", href: "/account", label: "View account" } },
+  EXAM_PASS_ACTIVE: { message: "Your exam pass is active. You can buy another once it ends.", action: { kind: "link", href: "/account", label: "View account" } },
+  EXAM_PASS_HAS_PLAN: { message: "You already have a plan. Turn off renewal, then get a pass once it ends.", action: SUBSCRIPTION_LINK },
+  ONE_TIME_PAYMENT_PENDING: { message: "Your payment is still being confirmed. Check back in a minute.", action: { kind: "link", href: "/account", label: "View account" } },
   SALE_UNAVAILABLE: { message: "The sale price isn’t available right now. Try again in a few minutes.", action: SUPPORT_LINK },
 };
 

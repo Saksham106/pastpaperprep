@@ -53,6 +53,9 @@ describe("Updates page", () => {
   it("makes a row with one link clickable through its title, and keeps several links separate", () => {
     render(<UpdatesPage />);
     const log = screen.getByRole("region", { name: "All updates" });
+    // The rows below sit past the first page once newer updates land.
+    const more = screen.queryByRole("button", { name: /^Show all \d+ updates$/ });
+    if (more) fireEvent.click(more);
     expect(within(log).getByRole("link", { name: "Revise a topic from its questions" })).toHaveAttribute("href", "/revision-notes");
     expect(within(log).queryByRole("link", { name: "11 more A Level guides" })).toBeNull();
     expect(within(log).getByRole("link", { name: "Moving up from IGCSE" })).toHaveAttribute("href", "/articles/igcse-to-a-level-guide");

@@ -947,7 +947,7 @@ export const ALL_ARTICLES: readonly Article[] = [
     answer: "Exam-Mate’s Topical Past Papers plan costs $12 for one month, $65 for six months, $120 for twelve months or $220 for twenty-four months, and does not include Build Exam. Build Exam costs $20 a month or $200 a year for parents and $25 a month or $240 a year for teachers. Its free tier covers topical questions up to 2019. Prices checked 21 October 2026, in US dollars. PastPaperPrep’s whole papers are free without signup, and topical bank access starts at $6 a month.",
     answerLink: { href: "/#question-banks", label: "PastPaperPrep" },
     publishedAt: "2026-08-30",
-    updatedAt: "2026-11-08",
+    updatedAt: "2026-12-04",
     readingMinutes: 6,
     comparison: {
       caption: "PastPaperPrep vs Exam-Mate at a glance",
@@ -955,7 +955,7 @@ export const ALL_ARTICLES: readonly Article[] = [
       rows: [
         { label: "One-month price", pastPaperPrep: "$6 one bank; $10 two banks; $25 All Access", competitor: "$12 Topical; $20 Build Exam (parents); $25 Build Exam (teachers)" },
         { label: "Annual price", pastPaperPrep: "$48 one bank; $84 two banks; $216 All Access", competitor: "$120 Topical; $200 Build Exam (parents); $240 Build Exam (teachers)" },
-        { label: "Longest option", pastPaperPrep: "$299 once for Lifetime All Access", competitor: "$220 for 24 months of Topical; $380 for 24 months of Build Exam (parents)" },
+        { label: "Pay once", pastPaperPrep: "$4 a month one bank to $18 a month All Access, paid once for the months until your exams", competitor: "$220 for 24 months of Topical; $380 for 24 months of Build Exam (parents)" },
         { label: "Free access", pastPaperPrep: "Whole papers free without signup; separate older free topical selection", competitor: "Topical and online MCQ access through 2019" },
         { label: "PDF building", pastPaperPrep: "Included with relevant paid access", competitor: "Free: one PDF of five questions. Build Exam: 20 questions per PDF, 5 PDFs a month (parents) or 10 (teachers)" },
         { label: "Core strength", pastPaperPrep: "Deep filtering across 22 Cambridge IGCSE and IB banks", competitor: "Wide curriculum and subject catalogue" },
@@ -994,7 +994,7 @@ export const ALL_ARTICLES: readonly Article[] = [
         heading: "Which is cheaper, Exam-Mate or PastPaperPrep?",
         paragraphs: [
           "For one subject, PastPaperPrep is cheaper: one bank costs $6 a month or $48 a year, against $12 a month or $120 a year for Exam-Mate Topical. PastPaperPrep's PDF worksheets come with the bank, while Exam-Mate's Build Exam starts at $20 a month.",
-          "For several subjects, compare carefully. For two to five subjects, PastPaperPrep's Build Your Plan starts at $10 a month or $84 a year. All Access covers every bank for $25 a month or $216 a year, and Lifetime All Access is $299 once. One Exam-Mate subscription covers its whole catalogue, which is wider than PastPaperPrep's. Complete older exam years remain free on PastPaperPrep.",
+          "For several subjects, compare carefully. For two to five subjects, PastPaperPrep's Build Your Plan starts at $10 a month or $84 a year. All Access covers every bank for $25 a month or $216 a year, or an exam pass paid once for the months until your exams, at $22 a month and never more than $216 for a year or less. One Exam-Mate subscription covers its whole catalogue, which is wider than PastPaperPrep's. Complete older exam years remain free on PastPaperPrep.",
         ],
       },
       {

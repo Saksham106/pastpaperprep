@@ -50,6 +50,8 @@ const PRODUCT_IDS = new Set<ProductId>([
   "bundle_all",
   "bundle_custom",
   "lifetime_all_access",
+  "exam_pass_banks",
+  "exam_pass_all",
 ]);
 const STATUSES = new Set<EntitlementStatus>(["active", "trialing", "expired", "revoked"]);
 
@@ -81,7 +83,7 @@ export function normalizeEntitlements(rows: unknown[]): AccessEntitlement[] {
     }
 
     let selectedBankIds: ReturnType<typeof validateCustomBankIds> | undefined;
-    if (row.product_id === "bundle_custom") {
+    if (row.product_id === "bundle_custom" || row.product_id === "exam_pass_banks") {
       try {
         selectedBankIds = validateCustomBankIds(row.selected_bank_ids);
       } catch {

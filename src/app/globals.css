@@ -903,49 +903,7 @@ main { min-height: 72vh; }
 .pricing-additional-offers > summary:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 5px; border-radius: 3px; }
 .pricing-additional-offers > p { max-width: 760px; margin: 12px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.6; }
 .pricing-additional-offers > p a, .pricing-all-included a { color: var(--cobalt); text-decoration: underline; text-underline-offset: 3px; }
-.pricing-decision-grid.pricing-lifetime-grid { position: relative; min-height: 500px; grid-template-columns: minmax(0, 410px); align-items: center; justify-content: center; isolation: isolate; overflow: clip; }
-.pricing-lifetime-grid::before { content: ""; position: absolute; z-index: -2; inset: -22px min(14vw, 150px) -22px; pointer-events: none; border-block: 1px solid color-mix(in srgb, var(--public-burgundy) 23%, var(--line)); background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--paper-warm) 75%, transparent) 18%, color-mix(in srgb, var(--paper-warm) 75%, transparent) 82%, transparent); }
-.lifetime-architecture { position: absolute; z-index: -1; inset: 0 max(-10vw, -100px) -24px; overflow: hidden; color: var(--public-burgundy); opacity: .74; pointer-events: none; }
-.lifetime-architecture svg { width: 100%; height: 100%; display: block; }
-.lifetime-architecture .architecture-ground { fill: color-mix(in srgb, var(--public-burgundy) 7%, transparent); }
-.lifetime-card { width: 100%; min-height: 0; margin-block: 26px; padding: 28px 30px 25px; color: #f6f0e5; background: linear-gradient(155deg, #292422 0%, #201e1d 65%, #302522 100%); border: 1px solid color-mix(in srgb, var(--public-burgundy) 65%, #c1a99b); border-radius: 4px; box-shadow: 0 30px 72px rgb(48 35 30 / .22), inset 0 0 0 5px rgb(255 255 255 / .035), inset 0 0 0 6px rgb(255 255 255 / .11); }
-:root[data-theme="dark"] .lifetime-card { background: linear-gradient(155deg, #292421 0%, #201d1b 65%, #34262a 100%); }
-.lifetime-card::before { width: 150px; height: 150px; top: -78px; right: -64px; border-color: rgb(235 207 183 / .2); background: radial-gradient(circle, rgb(176 114 102 / .2), transparent 70%); }
-.lifetime-card::after { right: 25px; bottom: 82px; border-color: rgb(235 207 183 / .12); }
-.lifetime-card .lifetime-card-engraving { position: relative; z-index: 1; margin: -1px 0 24px; padding-bottom: 12px; color: #d1b6a7; border-bottom: 1px solid rgb(238 221 205 / .2); font: 600 .59rem/1.2 var(--font-mono); letter-spacing: .12em; }
-.lifetime-card-engraving span { float: right; color: rgb(238 221 205 / .7); }
-.lifetime-card .plan-icon { color: #d9b8a0; background: rgb(237 221 202 / .08); border-color: rgb(237 221 202 / .22); box-shadow: none; }
-.lifetime-card .plan-label { color: #d3b9aa; }
-.lifetime-card .pricing-option-heading { min-height: 0; }
-.lifetime-card .pricing-option h2 { color: #f6f0e5; font: 800 clamp(2rem, 4vw, 2.7rem)/1.08 var(--font-geist), sans-serif; letter-spacing: -.035em; }
-.lifetime-card .plan-price { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgb(238 221 205 / .2); }
-.lifetime-card .plan-price strong { color: #fff7eb; font: 900 clamp(3.9rem, 7vw, 5rem)/.95 var(--font-geist), sans-serif; letter-spacing: -.06em; }
-.lifetime-card .plan-price span, .lifetime-card .plan-description, .lifetime-card .plan-assurance { color: #d1c5ba; }
-.lifetime-card .plan-price span { font-size: .9rem; }
-.lifetime-card .plan-description { margin-top: 12px; font-size: .97rem; }
-.lifetime-card .plan-assurance { margin-top: 16px; text-align: center; font-size: .63rem; letter-spacing: .015em; }
-.lifetime-card .plan-checkout { margin-top: 22px; }
-.lifetime-card .billing-actions .button, .lifetime-card > .button { min-height: 52px; color: #29211e; background: #e8d8c3; border-color: #e8d8c3; border-radius: 2px; box-shadow: none; font-weight: 800; }
-.lifetime-card .billing-actions .button:hover, .lifetime-card > .button:hover { color: #201b18; background: #f2e6d7; }
-.lifetime-card .custom-bundle-selection-note { color: #d1c5ba; }
-@media (prefers-reduced-motion: no-preference) {
-  .pricing-decision-grid[data-lifetime="true"] { animation: lifetime-arrive 580ms cubic-bezier(.2,.8,.2,1) both; }
-  .lifetime-card { animation: lifetime-card-arrive 680ms 80ms cubic-bezier(.2,.8,.2,1) both; }
-  .lifetime-architecture { animation: lifetime-lines-arrive 760ms 60ms ease-out both; }
-  @keyframes lifetime-arrive { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes lifetime-card-arrive { from { opacity: 0; transform: translateY(10px) scale(.992); } to { opacity: 1; transform: none; } }
-  @keyframes lifetime-lines-arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: .74; transform: none; } }
-}
-@media (prefers-reduced-motion: reduce) { .pricing-decision-grid[data-lifetime="true"], .pricing-decision-grid[data-lifetime="true"] *, .pricing-decision-grid[data-lifetime="true"]::before { animation: none !important; transition: none !important; } }
-@media (max-width: 640px) {
-  .pricing-decision-grid.pricing-lifetime-grid { min-height: 430px; grid-template-columns: minmax(0, 1fr); }
-  .lifetime-architecture { inset-inline: -22vw; opacity: .5; }
-  .pricing-decision-grid.pricing-lifetime-grid::before { inset-inline: -12px; }
-  .lifetime-card { margin-block: 14px; padding: 23px 21px 20px; }
-  .lifetime-card .pricing-option h2 { font-size: clamp(2rem, 9vw, 2.55rem); }
-  .lifetime-card .plan-price strong { font-size: clamp(3.8rem, 18vw, 4.65rem); }
-  .lifetime-card-engraving { font-size: .52rem !important; letter-spacing: .08em !important; }
-}
+
 .billing-toggle button[aria-pressed="true"] { color: var(--ink); }
 
 @media (max-width: 720px) { .pricing-additional-offers { padding: 14px 16px; } }
@@ -2025,7 +1983,6 @@ main { min-height: 72vh; }
   border-radius: 3px;
 }
 
-/* Recurring public offers only; account plan cards and Lifetime retain their own styling. */
 .pricing-page .pricing-option { padding-top: 35px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 5%, transparent); transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease; }
 .pricing-page .pricing-option::before, .pricing-page .pricing-option::after { content: none; }
 :root:not([data-theme="dark"]) .pricing-page .pricing-recurring-intro h1,
@@ -2274,152 +2231,13 @@ main { min-height: 72vh; }
 :root[data-theme="dark"] .dashboard-worksheets-link:focus-visible { color: var(--accent-contrast); background: var(--cobalt); }
 :root[data-theme="dark"] .dashboard-worksheets-link:is(:hover, :focus-visible) { border-color: var(--cobalt); }
 
-/* Lifetime: a restrained editorial emphasis, distinct from the subscription grid. */
-.billing-toggle-lifetime[aria-pressed="true"] {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  color: #fffaf4 !important;
-  background: #7f293a !important;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16), 0 5px 15px rgb(127 41 58 / .22);
-}
-.billing-toggle-lifetime[aria-pressed="true"]::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -80% -35%;
-  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / .24) 48%, rgb(255 235 200 / .4) 52%, transparent 65%);
-  transform: translateX(-75%);
-  animation: lifetime-light 3.8s ease-in-out infinite;
-}
-@keyframes lifetime-light { 0%, 35% { transform: translateX(-75%); } 75%, 100% { transform: translateX(75%); } }
-.pricing-lifetime-grid { margin-top: 34px; }
-.pricing-lifetime-grid .pricing-option {
-  min-height: 530px;
-  padding: 34px;
-  background: linear-gradient(150deg, color-mix(in srgb, var(--paper-warm) 78%, var(--surface)) 0%, var(--surface) 62%);
-  border-color: color-mix(in srgb, var(--burgundy) 38%, var(--line));
-  box-shadow: 0 20px 56px color-mix(in srgb, var(--burgundy) 11%, transparent);
-}
-.pricing-lifetime-grid .plan-label { color: var(--burgundy); }
-.pricing-lifetime-grid .plan-description { max-width: 28rem; }
-:root[data-theme="dark"] .billing-toggle-lifetime[aria-pressed="true"] { background: #81364c !important; }
-:root[data-theme="dark"] .pricing-lifetime-grid .pricing-option {
-  background: linear-gradient(150deg, color-mix(in srgb, #392831 55%, var(--surface)) 0%, var(--surface) 68%);
-  border-color: color-mix(in srgb, var(--burgundy) 48%, var(--line));
-}
-@media (prefers-reduced-motion: reduce) {
-  .billing-toggle-lifetime[aria-pressed="true"]::after { animation: none; transform: translateX(0); opacity: .45; }
-}
-@media (max-width: 600px) {
-  .pricing-lifetime-grid { margin-top: 22px; }
-  .pricing-lifetime-grid .pricing-option { min-height: 500px; padding: 23px; }
-}
-
-/* Lifetime keeps the standard plan-card typography with a quiet engraved detail. */
-.pricing-lifetime-grid .pricing-option { min-height: 0; }
-.pricing-lifetime-grid .pricing-option::before { inset: auto -52px -72px auto; width: 260px; height: 260px; border: 0; border-radius: 50%; background: repeating-radial-gradient(circle, color-mix(in srgb, var(--burgundy) 10%, transparent) 0 1px, transparent 1px 12px); opacity: .55; }
-.pricing-lifetime-grid .pricing-option::after { display: none; }
-.pricing-lifetime-grid .billing-actions, .pricing-lifetime-grid .pricing-option > a.button { margin-top: auto; padding-top: 30px; }
-.pricing-lifetime-grid .plan-assurance { margin-top: 12px; }
-.pricing-lifetime-grid .plan-label { color: var(--burgundy); }
-@media (max-width: 600px) { .pricing-lifetime-grid .pricing-option { min-height: 0; padding: 23px; } .pricing-lifetime-grid .billing-actions, .pricing-lifetime-grid .pricing-option > a.button { padding-top: 24px; } }
-
-/* Own every Lifetime colour explicitly: generic light cards must not override it. */
-.pricing-decision-grid.pricing-lifetime-grid { overflow: visible; }
-.pricing-lifetime-grid::before { display: none; }
-.pricing-lifetime-grid .pricing-option.lifetime-card,
-:root[data-theme="dark"] .pricing-lifetime-grid .pricing-option.lifetime-card {
-  min-height: 490px; padding: 34px; border-radius: 18px;
-  color: #fff8ee; background: #252323;
-  border: 1px solid #9b6c73;
-  box-shadow: 0 24px 60px rgb(40 25 30 / .18), inset 0 1px 0 rgb(255 255 255 / .1);
-}
-.pricing-lifetime-grid .pricing-option.lifetime-card > .lifetime-card-visual {
-  position: absolute; z-index: 0; inset: 0; color: #c78f9b;
-  opacity: .44; pointer-events: none; overflow: hidden;
-  mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 68%);
-}
-.lifetime-card-visual svg { width: 100%; height: 100%; display: block; }
-.pricing-lifetime-grid .lifetime-card::before,
-.pricing-lifetime-grid .lifetime-card::after { display: none; }
-.pricing-lifetime-grid .lifetime-card .plan-label { color: #efb4c2; }
-.pricing-lifetime-grid .lifetime-card h2 { color: #fff8ee; font-family: var(--font-display); white-space: normal; }
-.pricing-lifetime-grid .lifetime-card .plan-price strong { color: #fff8ee; font-family: var(--font-display); }
-.pricing-lifetime-grid .lifetime-card .plan-price span,
-.pricing-lifetime-grid .lifetime-card .plan-description,
-.pricing-lifetime-grid .lifetime-card .plan-assurance,
-.pricing-lifetime-grid .lifetime-card .custom-bundle-selection-note { color: #e3d4d6; }
-.pricing-lifetime-grid .lifetime-card .plan-checkout { margin-top: auto; padding-top: 34px; }
-.pricing-lifetime-grid .lifetime-card .plan-checkout .button {
-  color: #261e20; background: #f1d7de; border-color: #f1d7de;
-  border-radius: 9px; min-height: 52px; box-shadow: none;
-}
-.pricing-lifetime-grid .lifetime-card .plan-checkout .button:hover { background: #ffe8ee; }
-.pricing-lifetime-grid .lifetime-card .plan-checkout .button:disabled { opacity: 1; }
-@media (max-width: 600px) {
-  .pricing-lifetime-grid .pricing-option.lifetime-card,
-  :root[data-theme="dark"] .pricing-lifetime-grid .pricing-option.lifetime-card { min-height: 460px; padding: 26px; }
-}
-
-/* Full-bleed lifetime offer, composed around the supplied panoramic artwork. */
 .pricing-page .pricing-intro { display: block; }
-.lifetime-scenic { position: relative; isolation: isolate; width: 100vw; min-height: 640px; aspect-ratio: 1822 / 863; margin: 0 0 0 calc(50% - 50vw); display: flex; flex-direction: column; align-items: center; overflow: hidden; color: #172337; background-color: #eee6d7; background-size: cover; background-position: center; }
-.lifetime-scenic > .billing-toggle { position: relative; z-index: 2; flex-shrink: 0; margin: 28px auto 0; background: #faf7ef; }
-.pricing-page:has(.lifetime-scenic) { padding-top: 0; }
-.lifetime-scenic::before { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(90deg, rgb(245 239 226 / .10), rgb(248 244 235 / .50) 35%, rgb(248 244 235 / .66) 50%, rgb(248 244 235 / .46) 65%, rgb(245 239 226 / .10)); }
-.lifetime-scenic-content { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: min(100% - 32px, 590px); padding: 36px 20px 70px; text-align: center; }
-.lifetime-kicker { margin: 0 0 15px; color: #762b3b; font: 700 .76rem/1.2 var(--font-geist), sans-serif; letter-spacing: .15em; text-transform: uppercase; }
-.lifetime-scenic h2 { margin: 0 auto; color: #172337; font: 400 clamp(2.1rem, 3.9vw, 3.6rem)/1.05 var(--font-serif); letter-spacing: -.035em; }
-.lifetime-price { margin: 19px 0 0; display: flex; gap: 9px; align-items: baseline; justify-content: center; color: #172337; font-family: var(--font-geist), sans-serif; }
-.lifetime-price strong { font-size: clamp(3.6rem, 7vw, 5.2rem); line-height: .98; font-weight: 800; letter-spacing: -.06em; }
-.lifetime-price span { font-size: 1rem; }
-.lifetime-scope { margin: 11px 0 0; color: #243348; font: 600 1rem/1.4 var(--font-geist), sans-serif; }
-.lifetime-scenic .billing-actions, .lifetime-scenic-content > a.button { width: min(100%, 360px); margin: 22px auto 0; }
-.lifetime-scenic .billing-actions .button, .lifetime-scenic-content > a.button { width: 100%; min-height: 54px; color: #fffaf2; background: #9e123f; border-color: #9e123f; }
-.lifetime-scenic .billing-actions .button:disabled { opacity: 1; }
-.lifetime-scenic-content > a.button { width: min(100%, 360px); }
-.lifetime-scenic .billing-actions .button:hover, .lifetime-scenic-content > a.button:hover { background: #7a0d30; }
-.lifetime-scenic .custom-bundle-selection-note { color: #243348; }
-.lifetime-scenic .plan-checkout { margin: 22px auto 0; width: min(100%, 360px); }
-.lifetime-scenic .plan-checkout .button { width: 100%; min-height: 54px; color: #fffaf2; background: #762b3b; border-color: #762b3b; }
-.lifetime-scenic .plan-checkout .button:hover { background: #5d1f2d; }
-.lifetime-benefits { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 25px; margin: 25px 0 0; padding: 0; list-style: none; color: #253449; font: 600 .78rem/1.3 var(--font-geist), sans-serif; }
-.lifetime-benefits li { display: flex; align-items: center; gap: 7px; }
-.lifetime-benefits svg { width: 16px; height: 16px; color: #762b3b; }
-:root[data-theme="dark"] .lifetime-scenic { color: #172337; }
-@media (max-width: 700px) {
- .lifetime-scenic { width: 100vw; margin-left: calc(50% - 50vw); margin-right: 0; min-height: 640px; aspect-ratio: auto; margin-top: 0; background-size: auto 100%; background-position: 49% center; }
- .lifetime-scenic::before { background: linear-gradient(180deg, rgb(246 239 225 / .04) 0%, rgb(246 239 225 / .35) 17%, rgb(248 244 235 / .86) 34%, rgb(248 244 235 / .88) 68%, rgb(246 239 225 / .18) 100%); }
- .lifetime-scenic-content { padding: 32px 14px; }
- .lifetime-benefits { gap: 12px 17px; }
-}
+
 /* Stable billing selector: the same node remains at the top of the pricing flow in every mode. */
 .pricing-toggle-anchor { position: relative; z-index: 3; display: flow-root; }
 .pricing-page { padding-top: 0; }
-.lifetime-art-depth { position: absolute; z-index: 0; inset: -6px; pointer-events: none; background-image: url('/artwork/lifetime-philosopher-cathedral.webp'); background-size: cover; background-position: center; }
-.lifetime-scenic::before { z-index: 1; }
-.lifetime-scenic-content { z-index: 2; }
-@media (max-width: 700px) { .lifetime-art-depth { background-size: auto 100%; background-position: 49% center; } }
-@media (prefers-reduced-motion: reduce) { .pricing-toggle-anchor-lifetime .lifetime-scenic::after { display: none; } }
-.pricing-toggle-anchor > .billing-toggle { margin: 28px auto 30px; }
-.pricing-toggle-anchor-lifetime { width: 100vw; margin: 0 0 0 calc(50% - 50vw); padding-top: 0; background-color: #eee6d7; background-size: cover; background-position: center; }
-.pricing-toggle-anchor-lifetime .lifetime-scenic { background: transparent; }
-@media (max-width: 700px) { .pricing-toggle-anchor-lifetime { background-size: auto 100%; background-position: 49% center; } }
-.pricing-toggle-anchor-lifetime > .billing-toggle { position: relative; z-index: 4; margin: 28px auto 0; }
-.pricing-toggle-anchor-lifetime .lifetime-scenic { margin-top: -56px; padding-top: 56px; }
-.pricing-toggle-anchor-lifetime .lifetime-scenic-content { animation: lifetime-offer-reveal 720ms 400ms both; }
-.pricing-toggle-anchor-lifetime .lifetime-scenic::after { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: #f0e8da; transform-origin: top center; animation: lifetime-parchment-wash 850ms 120ms cubic-bezier(.2,.75,.25,1) both; }
-@keyframes lifetime-parchment-wash { from { clip-path: inset(0 0 0); opacity: .94; transform: translateY(0); } to { clip-path: inset(0 0 100%); opacity: 0; transform: translateY(-8px); } }
-@keyframes lifetime-offer-reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-.pricing-toggle-anchor-lifetime .lifetime-price, .pricing-toggle-anchor-lifetime .lifetime-scenic .billing-actions { animation: lifetime-offer-reveal 420ms 400ms both; }
-.pricing-toggle-anchor-lifetime .lifetime-scenic .billing-actions .button,
-.pricing-toggle-anchor-lifetime .lifetime-scenic-content > a.button { animation: lifetime-cta-glow 900ms 850ms ease-out both; }
-@keyframes lifetime-cta-glow { 0% { box-shadow: 0 0 0 0 rgb(158 18 63 / 0); } 35% { box-shadow: 0 0 0 7px rgb(158 18 63 / .19), 0 0 25px rgb(158 18 63 / .26); } 100% { box-shadow: 0 0 0 0 rgb(158 18 63 / 0); } }
-@media (prefers-reduced-motion: reduce) { .pricing-toggle-anchor-lifetime *, .pricing-toggle-anchor-lifetime *::before, .pricing-toggle-anchor-lifetime *::after { animation: none !important; transition: none !important; } }
-@media (max-width: 767px) { .pricing-toggle-anchor-lifetime { margin-right: calc(50% - 50vw); margin-left: calc(50% - 50vw); } .pricing-toggle-anchor-lifetime > .billing-toggle { width: calc(100% - 24px); max-width: 440px; } }
 
-@media (prefers-reduced-motion: reduce) { .lifetime-scenic *, .lifetime-scenic *::before, .lifetime-scenic *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+.pricing-toggle-anchor > .billing-toggle { margin: 28px auto 30px; }
 
 /* Shared decision control: sticky only within the common pricing page. */
 .pricing-page > .pricing-recurring-intro { min-height: 0; margin: 24px auto 14px; }
@@ -2450,9 +2268,15 @@ main { min-height: 72vh; }
  .pricing-page .pricing-decision-grid:is(:not([data-paid]), .account-pricing-grid) .pricing-option { min-height: 590px; }
 }
 
-/* The pricing page owns the stationary Lifetime panorama through the offer boundary. */
 .pricing-page { position: relative; display: flow-root; isolation: isolate; }
-.pricing-page.pricing-page-lifetime::before { content: ""; position: absolute; z-index: 0; top: 0; left: calc(50% - 50vw); width: 100vw; height: var(--lifetime-scene-height, 820px); pointer-events: none; background: #eee6d7 url('/artwork/lifetime-philosopher-cathedral.webp') center top / cover no-repeat; }
+/* The old Lifetime panorama, now behind every tab (Monthly, Annual, Exam pass): full width from the top, fading out
+   below the plan cards. */
+.pricing-page { --pricing-scene-height: 860px; --pricing-scene-solid: 58%; }
+.pricing-page.pricing-page-pass { --pricing-scene-height: 1000px; --pricing-scene-solid: 70%; }
+.pricing-page::before { content: ""; position: absolute; z-index: 0; top: 0; left: calc(50% - 50vw); width: 100vw; height: var(--pricing-scene-height); pointer-events: none; background: url('/artwork/lifetime-philosopher-cathedral.webp') center top / cover no-repeat; mask-image: linear-gradient(to bottom, #000 0%, #000 var(--pricing-scene-solid), transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 var(--pricing-scene-solid), transparent 100%); }
+:root[data-theme="dark"] .pricing-page::before { opacity: .12; }
+@media (max-width: 700px) { .pricing-page::before { background-size: auto 620px; background-position: 49% top; } }
+
 .pricing-page > * { position: relative; z-index: 1; }
 /* /pricing's CDN HTML is the signed-out default. When the browser will show a session's plan or the
    URL's selection instead, keep the default out of sight so nothing visibly swaps or moves. */
@@ -2463,22 +2287,7 @@ main { min-height: 72vh; }
 :root[data-pricing-intent]:not([data-session]) .pricing-page[data-pricing-fallback] > :not(.pricing-recurring-intro) { animation: pricing-fallback-reveal 0s linear 6s forwards; }
 @keyframes pricing-fallback-reveal { to { visibility: visible; } }
 .pricing-page > .pricing-account-pending { min-height: 100vh; }
-.pricing-page.pricing-page-lifetime .pricing-recurring-intro h1 { color: #172337; }
-.pricing-page.pricing-page-lifetime .pricing-recurring-intro p { color: #465262; }
-.pricing-page .pricing-opening-lifetime .lifetime-scenic,
-.pricing-page.pricing-page-lifetime .lifetime-scenic { background: transparent; }
-.pricing-page.pricing-page-lifetime .lifetime-scenic::after { content: none; }
-.pricing-page .pricing-toggle-anchor-lifetime { width: 100vw; margin: 0 0 0 calc(50% - 50vw); padding: 0; background: transparent; }
-.pricing-page .pricing-toggle-anchor-lifetime > .lifetime-scenic { margin-top: 0; padding-top: 24px; }
-.pricing-page .pricing-toggle-anchor-lifetime > .billing-toggle { display: none; }
-.pricing-page .pricing-toggle-anchor-lifetime .lifetime-scenic-content { justify-content: flex-start; padding-top: 48px; animation: lifetime-offer-reveal 720ms 250ms both; }
-@media (max-width: 767px) { .pricing-page .pricing-toggle-anchor-lifetime .lifetime-scenic-content { padding-top: 24px; } }
-@media (max-width: 767px) { .pricing-page .pricing-toggle-anchor-lifetime { margin-right: calc(50% - 50vw); margin-left: calc(50% - 50vw); } .pricing-page.pricing-page-lifetime::before { background-size: auto var(--lifetime-scene-height, 820px); background-position: 75% top; } }
-.pricing-page.pricing-page-lifetime .pricing-toggle-sticky { background: rgb(250 247 239 / 72%); border-color: rgb(255 255 255 / 82%); }
-.pricing-page.pricing-page-lifetime .pricing-toggle-sticky .billing-toggle > button:not([aria-pressed="true"]) { color: #243b53; }
-:root[data-theme="dark"] .pricing-page.pricing-page-lifetime .pricing-toggle-sticky { background: rgb(27 28 24 / 82%); border-color: rgb(255 255 255 / 16%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 6px 20px rgb(0 0 0 / 22%); }
-:root[data-theme="dark"] .pricing-page.pricing-page-lifetime .pricing-toggle-sticky .billing-toggle > button:not([aria-pressed="true"]) { color: #f0efe9; }
-:root[data-theme="dark"] .pricing-page.pricing-page-lifetime .pricing-toggle-sticky .billing-savings { color: #c6d5ff; }
+
 .pricing-page .pricing-toggle-sticky .billing-toggle > button[aria-pressed="true"] { color: #fff !important; background: linear-gradient(145deg, #3564e8 0%, #2855d9 58%, #1d46bd 100%) !important; }
 .pricing-page .pricing-toggle-sticky { position: sticky; top: 76px; z-index: 5; width: fit-content; max-width: 100%; margin: 0 auto 24px; padding: 5px; border: 1px solid color-mix(in srgb, var(--surface-raised) 75%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--surface) 48%, transparent); backdrop-filter: blur(20px) saturate(145%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 65%), 0 6px 20px rgb(25 39 56 / 10%); }
 .pricing-page .pricing-toggle-sticky > .billing-toggle { margin: 0; padding: 0; border: 0; border-radius: 999px; background: transparent; box-shadow: none; }
@@ -2489,7 +2298,13 @@ main { min-height: 72vh; }
 .pricing-page .pricing-toggle-sticky .billing-toggle > button:focus-visible { outline: 2px solid #244fca; outline-offset: 2px; }
 .pricing-page .pricing-plan-engraving { top: 90px; right: 0; bottom: auto; left: 0; width: 100%; height: calc(100% - 110px); object-fit: contain; object-position: center 65%; opacity: .14; mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%); }
 .pricing-page .pricing-plan-engraving-builder, .pricing-page .pricing-plan-engraving-all { opacity: .15; }
-@media (max-width: 720px) { .pricing-page .pricing-toggle-sticky { margin-bottom: 18px; } }
+@media (max-width: 720px) { .pricing-page .pricing-toggle-sticky { margin-bottom: 18px; } .pricing-page .pricing-toggle-sticky .billing-toggle > button { white-space: nowrap; padding-inline: 9px; } }
+/* "Exam pass" is wider than the old "Lifetime" tab; keep all three tabs on one line down to 320px phones. */
+@media (max-width: 400px) { .pricing-page .pricing-toggle-sticky .billing-toggle > button { padding-inline: 6px; } }
+@media (max-width: 360px) {
+  .pricing-page .pricing-toggle-sticky .billing-toggle > button { padding-inline: 5px; font-size: .78rem; }
+  .pricing-page .pricing-toggle-sticky .billing-toggle > button span { margin-left: 3px; font-size: .6rem; }
+}
 
 /* Bank toolbar placement on tablets and desktop. Share and Save PDF always take the last
    two tracks, so banks without a Core/Extended picker don't squeeze Save PDF into the 48px
@@ -2963,3 +2778,24 @@ main { min-height: 72vh; }
 .grade-calc-check input { width: 16px; height: 16px; }
 .grade-calc-embed-code { display: grid; gap: 10px; justify-items: start; }
 .grade-calc-embed-code pre { width: 100%; margin: 0; padding: 14px; overflow-x: auto; color: #e9ecf5; background: #1c2230; border-radius: 10px; font: 500 .78rem/1.55 var(--font-mono); white-space: pre-wrap; word-break: break-all; }
+
+/* Exam pass tab: the session line and chips sit above the same three cards as the subscription grid. */
+.exam-pass { display: grid; gap: 14px; }
+.exam-pass-session { display: grid; gap: 3px; justify-items: center; text-align: center; }
+.exam-pass-session strong { color: var(--ink); font-size: 1.08rem; font-weight: 820; }
+.exam-pass-session span { color: var(--muted); font-size: .9rem; }
+.exam-pass-sessions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.exam-pass-chip { min-height: 36px; padding: 0 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; font-size: .86rem; font-weight: 720; }
+.exam-pass-chip[aria-pressed="true"] { color: var(--surface); background: var(--ink); border-color: var(--ink); }
+.exam-pass-chip:disabled { color: var(--muted); background: transparent; border-style: dashed; cursor: default; }
+.exam-pass-blocked { max-width: 40rem; margin: 0 auto; padding: 10px 14px; color: var(--ink); background: color-mix(in srgb, var(--cobalt) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--cobalt) 24%, var(--line)); border-radius: 10px; text-align: center; font-size: .92rem; }
+.exam-pass-grid { margin-top: 6px; }
+/* One readable line over the panorama: a solid pill, not muted text on the image. */
+.exam-pass-access { justify-self: center; margin: 0; padding: 6px 14px; color: var(--ink); background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 1px 2px rgb(0 0 0 / .06); text-align: center; font-size: .92rem; line-height: 1.35; }
+.exam-pass-access strong { font-weight: 700; }
+@media (min-width: 721px) { .exam-pass-access { margin-bottom: 4px; } }
+/* Phones: two clean lines instead of a wrap mid-phrase, with room above the "Most popular" badge. */
+@media (max-width: 720px) {
+  .exam-pass-access { display: grid; gap: 1px; padding: 7px 18px; border-radius: 16px; margin-bottom: 12px; font-size: .88rem; }
+  .exam-pass-access-sep { display: none; }
+}

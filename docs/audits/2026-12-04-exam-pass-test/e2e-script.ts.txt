@@ -1,0 +1,69 @@
+// Stripe test-mode end-to-end for the exam pass, using the app's own builders and webhook fulfilment.
+// Stripe calls go through the Stripe CLI (sandbox mode); the database is a recording stub, since the
+// migration's SQL is covered by the pglite tests. Run from the worktree root:
+//   npx tsx --conditions react-server --tsconfig tsconfig.json /tmp/exam-pass-e2e/e2e.ts create <tier> <banks...>
+//   npx tsx ... e2e.ts fulfil <cs_test_id>
+//   npx tsx ... e2e.ts revoke <pi_test_id> refunded|disputed
+import { execFileSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import { resolveExamPass } from "@/lib/exam-pass";
+import { buildExamPassSessionParams, examPassCheckoutCancelUrl, examPassCheckoutSuccessUrl } from "@/lib/exam-pass-checkout";
+import { fulfillExamPass, revokeExamPassPayment } from "@/lib/exam-pass-fulfillment";
+
+const SITE = "http://127.0.0.1:3100";
+
+function flatten(value: unknown, prefix: string, out: string[]) {
+  if (value === undefined || value === null) return;
+  if (Array.isArray(value)) value.forEach((item, index) => flatten(item, `${prefix}[${index}]`, out));
+  else if (typeof value === "object") for (const [key, item] of Object.entries(value)) flatten(item, prefix ? `${prefix}[${key}]` : key, out);
+  else out.push("-d", `${prefix}=${String(value)}`);
+}
+
+function cli(method: "get" | "post", path: string, params: Record<string, unknown> = {}): any {
+  const args: string[] = [method, path];
+  flatten(params, "", args);
+  const raw = execFileSync("stripe", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  const body = JSON.parse(raw.slice(raw.indexOf("{")));
+  if (body.error) throw new Error(`${path}: ${body.error.message}`);
+  if (body.livemode !== false && body.object !== "list") throw new Error(`${path}: not a test-mode object`);
+  return body;
+}
+
+const stripe = {
+  checkout: { sessions: { listLineItems: async (id: string, params: Record<string, unknown>) => cli("get", `/v1/checkout/sessions/${id}/line_items`, params) } },
+  paymentIntents: { retrieve: async (id: string) => cli("get", `/v1/payment_intents/${id}`) },
+} as any;
+
+function recordingAdmin(results: Record<string, unknown>) {
+  const calls: { name: string; args: Record<string, unknown> }[] = [];
+  return { calls, rpc: async (name: string, args: Record<string, unknown>) => { calls.push({ name, args }); return { data: results[name] ?? null, error: null }; } };
+}
+
+async function main() {
+  const [command, ...rest] = process.argv.slice(2);
+  if (command === "create") {
+    const [tier, ...bankIds] = rest;
+    const passSession = process.env.E2E_SESSION ?? "may-jun-2027";
+    const pass = resolveExamPass(tier === "all" ? { tier: "all", session: passSession } : { tier: "banks", session: passSession, bankIds });
+    const userId = randomUUID();
+    // Stripe's test hook for Adaptive Pricing: `+location_XX` in the email makes Checkout treat the buyer as being in XX.
+    const country = process.env.E2E_COUNTRY;
+    const email = `exam-pass-e2e-${userId.slice(0, 8)}${country ? `+location_${country}` : ""}@example.com`;
+    const customer = cli("post", "/v1/customers", { email, metadata: { user_id: userId, e2e: "exam-pass" }, ...(country ? { address: { country } } : {}) });
+    const params = buildExamPassSessionParams({ userId, customerId: customer.id, pass, intentId: randomUUID(), successUrl: examPassCheckoutSuccessUrl(SITE), cancelUrl: examPassCheckoutCancelUrl(SITE) });
+    const session = cli("post", "/v1/checkout/sessions", params as unknown as Record<string, unknown>);
+    console.log(JSON.stringify({ userId, customer: customer.id, session: session.id, amount: session.amount_total, currency: session.currency, methods: session.payment_method_types, url: session.url }, null, 2));
+  } else if (command === "fulfil") {
+    const session = cli("get", `/v1/checkout/sessions/${rest[0]}`);
+    // The real customer mapping is the one the checkout route stored for this user: the session's customer.
+    const admin = recordingAdmin({ get_stripe_customer_id: session.customer, fulfill_exam_pass: "applied" });
+    const result = await fulfillExamPass(stripe, admin, session, Math.floor(Date.now() / 1000));
+    console.log(JSON.stringify({ payment_status: session.payment_status, status: session.status, result, rpc: admin.calls }, null, 2));
+  } else if (command === "revoke") {
+    const admin = recordingAdmin({ revoke_exam_pass: true });
+    const handled = await revokeExamPassPayment(stripe, admin, rest[0], rest[1] as "refunded" | "disputed");
+    console.log(JSON.stringify({ handled, rpc: admin.calls }, null, 2));
+  } else throw new Error("usage: create|fulfil|revoke");
+}
+
+main().catch((error) => { console.error(error); process.exit(1); });

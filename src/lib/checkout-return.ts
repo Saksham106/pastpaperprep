@@ -8,6 +8,7 @@ import {
   type ExpectedPurchase,
 } from "@/lib/checkout-pending";
 import { validateCustomBankIds } from "@/lib/custom-bundles";
+import { examPassFromMetadata } from "@/lib/exam-pass";
 import { LIFETIME_OFFER } from "@/lib/lifetime-offer";
 import { createStripeClient } from "@/lib/stripe";
 import { getStripeConfig, isStripeBillingEnabled } from "@/lib/stripe-config";
@@ -16,6 +17,8 @@ type ReturnedSession = {
   status?: string | null;
   mode?: string | null;
   client_reference_id?: string | null;
+  /** Unix seconds; the pass months are checked against it. */
+  created?: number | null;
   metadata?: Record<string, string> | null;
 };
 
@@ -24,6 +27,10 @@ export function expectedPurchaseFromSession(session: ReturnedSession, userId: st
   const metadata = session.metadata ?? {};
   if (session.status !== "complete" || session.client_reference_id !== userId || metadata.user_id !== userId) return null;
   if (session.mode === "payment") {
+    if (metadata.purchase_type === "exam_pass") {
+      const pass = session.created ? examPassFromMetadata(metadata, userId, new Date(session.created * 1000)) : null;
+      return pass ? { productId: pass.productId, ...(pass.tier === "banks" ? { bankIds: pass.bankIds } : {}) } : null;
+    }
     return metadata.purchase_type === "lifetime" && metadata.product_id === LIFETIME_OFFER.productId ? { productId: LIFETIME_OFFER.productId } : null;
   }
   if (session.mode !== "subscription" || !metadata.product_id) return null;

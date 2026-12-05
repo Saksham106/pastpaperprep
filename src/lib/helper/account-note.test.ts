@@ -23,6 +23,9 @@ describe("Pepper's account note", () => {
     expect(planLine([row("bank_igcse")], now, banks)).toBe("Plan: 1 bank: IGCSE Maths 0580.");
     expect(planLine([row("bundle_all")], now, banks)).toBe("Plan: All Access (every bank).");
     expect(planLine([row("lifetime_all_access")], now, banks)).toMatch(/^Plan: Lifetime/);
+    expect(planLine([row("exam_pass_all", { expiresAt: "2027-06-30T23:59:59.000Z" })], now, banks)).toBe("Plan: exam pass (every bank), paid once, no renewals; access ends 30 June 2027.");
+    expect(planLine([row("exam_pass_banks", { selectedBankIds: ["igcse"], expiresAt: "2027-06-30T23:59:59.000Z" })], now, banks)).toBe("Plan: exam pass (1 bank: IGCSE Maths 0580), paid once, no renewals; access ends 30 June 2027.");
+    expect(planLine([row("exam_pass_all", { expiresAt: "2026-11-30T23:59:59.000Z" })], now, banks)).toMatch(/^Plan: free account/);
     expect(planLine([row("bank_igcse", { expiresAt: "2026-11-01T00:00:00Z" })], now, banks)).toMatch(/^Plan: free account/);
   });
 

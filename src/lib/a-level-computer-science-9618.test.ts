@@ -43,6 +43,7 @@ import { assessmentGuideFor } from "@/lib/assessment-guides";
 import { buildBankAssetManifest } from "@/lib/asset-manifest-build";
 import { listFreePublicAssets } from "@/lib/free-public-assets";
 import removedPartMarks from "@/data/reviewed-science-removed-part-marks.json";
+import { missingCarryForward } from "@/lib/migration-carry-forward";
 
 const ROOT = process.cwd();
 const slug = A_LEVEL_COMPUTER_SCIENCE_9618;
@@ -165,12 +166,10 @@ describe("A Level Computer Science 9618 billing", () => {
     const name = "20261121000000_a_level_computer_science_9618_release.sql";
     const migrations = readdirSync(join(ROOT, "supabase/migrations")).filter((file) => file.endsWith(".sql")).sort();
     expect(new Set(migrations.map((file) => file.slice(0, 14))).size).toBe(migrations.length);
-    // A later bank release may redefine these objects only by carrying 9618 forward in every list.
+    // A later migration may redefine any of these lists only by carrying 9618 forward in every list.
     for (const later of migrations.filter((file) => file > name)) {
       const body = readFileSync(join(ROOT, "supabase/migrations", later), "utf8");
-      if (!/products_known_id|function public\.confirm_billing_checkout/.test(body)) continue;
-      expect(body.match(/'bank_a_level_computer_science_9618'/g)?.length, `${later} drops bank_a_level_computer_science_9618`).toBe(6);
-      expect(body.match(/'a-level-computer-science-9618'/g)?.length, `${later} drops a-level-computer-science-9618`).toBe(3);
+      expect(missingCarryForward(body, { products: ["bank_a_level_computer_science_9618"], slugs: ["a-level-computer-science-9618"] }), later).toEqual([]);
     }
     const migration = readFileSync(join(ROOT, "supabase/migrations", name), "utf8");
     expect(migration.startsWith("begin;")).toBe(true);

@@ -32,15 +32,6 @@ export function checkoutCancelUrl(siteUrl: string, selection: { interval: "month
   return `${siteUrl}/pricing?${params}`;
 }
 
-/** Stripe fills in `{CHECKOUT_SESSION_ID}`, so the account page can read back exactly what was bought. */
-export function lifetimeCheckoutSuccessUrl(siteUrl: string): string {
-  return `${siteUrl}/account?checkout=lifetime-pending&session_id={CHECKOUT_SESSION_ID}`;
-}
-
-export function lifetimeCheckoutCancelUrl(siteUrl: string): string {
-  return `${siteUrl}/pricing?plan=lifetime&checkout=cancelled`;
-}
-
 export async function startCheckout(
   input: { interval: unknown; productId: unknown; selectedBankIds?: unknown; user: CheckoutUser; config: StripeConfig; environment?: Record<string, string | undefined> },
   dependencies: CheckoutDependencies,

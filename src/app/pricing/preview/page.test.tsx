@@ -11,7 +11,7 @@ describe("local-only subscriber pricing preview", () => {
     await expect(PricingPreviewPage({ searchParams: Promise.resolve({ view: "one-bank" }) })).rejects.toThrow("NOT_FOUND");
   });
 
-  it("previews free, stacked, lifetime, and complimentary states without connecting billing", async () => {
+  it("previews free, stacked, exam pass, and complimentary states without connecting billing", async () => {
     vi.stubEnv("NODE_ENV", "development");
     let preview = render(await PricingPreviewPage({ searchParams: Promise.resolve({ view: "free" }) }));
     expect(screen.getByText("Free")).toBeInTheDocument();
@@ -24,21 +24,20 @@ describe("local-only subscriber pricing preview", () => {
     expect(screen.getByText("Example only — these separate subscription prices and dates are illustrative. No billing account or change handlers are connected.")).toBeInTheDocument();
     preview.unmount();
 
-    preview = render(await PricingPreviewPage({ searchParams: Promise.resolve({ view: "lifetime" }) }));
-    expect(screen.getByRole("heading", { name: /lifetime full access/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Lifetime access is active" })).toBeDisabled();
-    expect(screen.queryByRole("button", { name: /unlock lifetime access/i })).not.toBeInTheDocument();
+    preview = render(await PricingPreviewPage({ searchParams: Promise.resolve({ view: "pass" }) }));
+    expect(screen.getByText(/Paid once, no renewals\. Access until 30 June 2027\./)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Get All Access pass" })).toBeDisabled();
     preview.unmount();
 
     render(await PricingPreviewPage({ searchParams: Promise.resolve({ view: "all" }) }));
     expect(screen.getByText(/this is a grant, not a billed subscription/i)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Lifetime" }));
-    expect(screen.getByRole("button", { name: "Complimentary access is active" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Exam pass" }));
+    expect(screen.getByRole("button", { name: "Get All Access pass" })).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: /^Annual/ }));
     expect(document.querySelectorAll(".pricing-option")).toHaveLength(3);
     fireEvent.click(screen.getByRole("button", { name: /^Annual/ }));
     expect(document.querySelectorAll(".pricing-option")).toHaveLength(3);
-    expect(screen.queryByRole("button", { name: /unlock lifetime access/i })).not.toBeInTheDocument();
+    expect(screen.queryByText(/\$299/)).not.toBeInTheDocument();
   });
 
   it("shows a read-only one-bank subscriber view in development", async () => {

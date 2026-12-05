@@ -76,11 +76,12 @@ export function CheckoutReturnStatus({ pending, settled, fromCheckout, elapsedMs
   }, [settled, router]);
 
   const lifetime = pending.status === "lifetime-pending";
+  const pass = pending.status === "pass-pending";
   if (settled) {
     return (
       <div className="account-checkout-status" role="status">
         <strong>You’re all set.</strong>
-        <span>{lifetime ? "Lifetime access is active." : "Your plan is active."}</span>
+        <span>{lifetime ? "Lifetime access is active." : pass ? "Your exam pass is active." : "Your plan is active."}</span>
       </div>
     );
   }
@@ -94,8 +95,8 @@ export function CheckoutReturnStatus({ pending, settled, fromCheckout, elapsedMs
   }
   return (
     <div className="account-checkout-status" role="status">
-      <strong>{lifetime ? "Finishing your Lifetime setup." : "Finishing your plan setup."}</strong>
-      <span>If you just paid, your access will appear here in a few seconds.</span>
+      <strong>{lifetime ? "Finishing your Lifetime setup." : pass ? "Finishing your exam pass." : "Finishing your plan setup."}</strong>
+      <span>{pass ? "Card payments show up in a few seconds. Some other payment methods can take a few minutes." : "If you just paid, your access will appear here in a few seconds."}</span>
     </div>
   );
 }

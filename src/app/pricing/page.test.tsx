@@ -42,13 +42,13 @@ describe("PricingPage", () => {
     expect(screen.getByText(/for an ordinary plan change, use the reviewed editor above/i)).toBeInTheDocument();
   });
 
-  it("does not offer another lifetime purchase to a lifetime owner", () => {
+  it("keeps honouring an existing Lifetime owner without selling them a pass", () => {
     render(<PricingContent authenticated hasPaidAccess currentPlanProductIds={["lifetime_all_access"]} currentPlanNames={["Lifetime All Access"]} />);
     expect(screen.getByText("Lifetime access is active. Any separately billed subscription remains listed under Billing.")).toBeInTheDocument();
     expect(screen.queryByRole("region", { name: /change your current subscription/i })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Lifetime" }));
-    expect(screen.getByRole("button", { name: "Lifetime access is active" })).toBeDisabled();
-    expect(screen.queryByRole("button", { name: /unlock lifetime access/i })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Exam pass" }));
+    expect(screen.getByText(/already has access through a grant/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Get All Access pass" })).toBeDisabled();
   });
 
   it("shows complimentary access as a non-billed grant without ordinary plan actions", () => {
@@ -59,11 +59,16 @@ describe("PricingPage", () => {
     expect(screen.queryByRole("region", { name: /change your current subscription/i })).not.toBeInTheDocument();
   });
 
-  it("labels complimentary coverage on the lifetime button as complimentary, not lifetime", () => {
-    render(<PricingContent authenticated hasPaidAccess complimentaryAccess />);
-    fireEvent.click(screen.getByRole("button", { name: "Lifetime" }));
-    expect(screen.getByRole("button", { name: "Complimentary access is active" })).toBeDisabled();
-    expect(screen.queryByRole("button", { name: /lifetime access is active/i })).not.toBeInTheDocument();
+  it("does not sell an exam pass on top of complimentary access or a renewing plan", () => {
+    const { unmount } = render(<PricingContent authenticated hasPaidAccess complimentaryAccess />);
+    fireEvent.click(screen.getByRole("button", { name: "Exam pass" }));
+    expect(screen.getByText(/already has access through a grant/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Get All Access pass" })).toBeDisabled();
+    unmount();
+    render(<PricingContent authenticated hasPaidAccess currentPlanProductIds={["bank_ib_sl"]} ownedBankIds={["ib-sl"]} />);
+    fireEvent.click(screen.getByRole("button", { name: "Exam pass" }));
+    expect(screen.getByText(/You have a plan that renews/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Get All Access pass" })).toBeDisabled();
   });
 
   it("makes the free account and upgrade path explicit for signed-in users", () => {

@@ -32,6 +32,7 @@ import { subjectGroups } from "@/components/CourseCards";
 import { cbsePaperPageRedirects } from "@/lib/cbse-paper-redirects.mjs";
 import { buildLandingManifest } from "@/lib/search-landing";
 import nextConfig from "../../next.config";
+import { missingCarryForward } from "@/lib/migration-carry-forward";
 
 vi.mock("@/components/SmartSearch", () => ({ SmartSearch: () => null }));
 
@@ -332,7 +333,6 @@ describe("CBSE billing", () => {
 });
 
 /** The objects the CBSE product migrations rewrite: product, slug and price lists and the billing functions. */
-const CARRIED_OBJECTS = /products_known_id|is_valid_custom_bank_ids|confirm_billing_checkout|confirm_addon_billing_checkout|apply_stripe_subscription_event|stripe_price_catalog_product_id_check|saved_questions_bank|attempts_bank|stripe_subscriptions_product/;
 const WAVE_2 = ["cbse-12-economics", "cbse-12-accountancy"];
 const WAVE_1 = CBSE_BANKS.filter((slug) => !WAVE_2.includes(slug));
 const WAVE_1_PRODUCTS = WAVE_1.map((slug) => `bank_${slug.replaceAll("-", "_")}`);
@@ -349,8 +349,7 @@ describe("CBSE products migration", () => {
     expect(migrations).toContain(name);
     for (const file of later) {
       const sql = readFileSync(join(ROOT, "supabase/migrations", file), "utf8");
-      if (!CARRIED_OBJECTS.test(sql)) continue;
-      for (const id of [...PRODUCTS, ...WAVE_1]) expect(sql, `${file} drops ${id}`).toContain(`'${id}'`);
+      expect(missingCarryForward(sql, { products: PRODUCTS, slugs: WAVE_1 }), file).toEqual([]);
     }
     expect(migration.startsWith("begin;")).toBe(true);
     expect(migration.trimEnd().endsWith("commit;")).toBe(true);
@@ -377,7 +376,8 @@ describe("CBSE wave-2 products migration (Class 12 Economics and Accountancy)", 
   const previous = readFileSync(join(ROOT, "supabase/migrations/20261128010000_cbse_banks_release.sql"), "utf8");
 
   it("is the latest definition of every object it rewrites, inserts only the new products and has no Stripe id", () => {
-    for (const file of migrations.slice(migrations.indexOf(name) + 1)) expect(readFileSync(join(ROOT, "supabase/migrations", file), "utf8")).not.toMatch(CARRIED_OBJECTS);
+    // A later migration may redefine these lists only by carrying every CBSE bank forward.
+    for (const file of migrations.slice(migrations.indexOf(name) + 1)) expect(missingCarryForward(readFileSync(join(ROOT, "supabase/migrations", file), "utf8"), { products: PRODUCTS, slugs: CBSE_BANKS }), file).toEqual([]);
     expect(migrations.indexOf(name)).toBeGreaterThan(migrations.indexOf("20261128100000_subscription_end_reminders.sql"));
     expect(migration.startsWith("begin;")).toBe(true);
     expect(migration.trimEnd().endsWith("commit;")).toBe(true);

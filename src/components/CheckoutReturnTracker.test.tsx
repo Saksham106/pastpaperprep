@@ -57,6 +57,14 @@ describe("CheckoutReturnStatus", () => {
     expect(router.refresh).toHaveBeenCalledTimes(refreshes);
   });
 
+  it("names an exam pass while it finishes and once it is active", () => {
+    const { rerender } = render(<CheckoutReturnStatus pending={{ status: "pass-pending", startedAt: pending.startedAt }} settled={false} fromCheckout={false} elapsedMs={0} />);
+    expect(screen.getByRole("status")).toHaveTextContent("Finishing your exam pass.");
+    expect(screen.getByRole("status")).toHaveTextContent(/Some other payment methods can take a few minutes/);
+    rerender(<CheckoutReturnStatus pending={{ status: "pass-pending", startedAt: pending.startedAt }} settled fromCheckout={false} elapsedMs={0} />);
+    expect(screen.getByRole("status")).toHaveTextContent("Your exam pass is active.");
+  });
+
   it("shows the slow message straight away for an old pending return", () => {
     render(<CheckoutReturnStatus pending={{ status: "lifetime-pending", startedAt: pending.startedAt }} settled={false} fromCheckout={false} elapsedMs={10 * 60_000} />);
     expect(screen.getByRole("status")).toHaveTextContent(/still finishing setup/i);

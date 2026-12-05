@@ -126,6 +126,8 @@ describe("captureConversionOutcome consent gating", () => {
     expect(purchasedBanks("bundle_custom", "not json")).toBeNull();
     expect(purchasedBanks("bundle_custom", JSON.stringify(["not-a-bank"]))).toBeNull();
     expect(purchasedBanks("unknown_product")).toBeNull();
+    expect(purchasedBanks("exam_pass_all")).toEqual({ banks: [], scope: "all" });
+    expect(purchasedBanks("exam_pass_banks", JSON.stringify(["ib-sl", "igcse"]))).toEqual({ banks: ["igcse", "ib-sl"], scope: "banks" });
     expect(purchasedBanks("bundle_ib_physics")?.banks.sort()).toEqual(["ib-physics-hl", "ib-physics-sl"]);
     await captureConversionOutcome(input);
     expect(JSON.parse(String((fetch as ReturnType<typeof vi.fn>).mock.calls[0][1].body)).properties.bank_scope).toBeUndefined();
