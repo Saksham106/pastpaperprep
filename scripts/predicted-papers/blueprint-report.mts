@@ -20,12 +20,14 @@ const structureFrom = Number(structureArg ?? 2025);
 const frequencyFrom = Number(frequencyArg ?? 2017);
 const source = bankSource(bankKey);
 const rows = source.rows();
-const official = assessmentFor(loadAssessmentStructure(), { id: `${bankKey}-2027-predicted-${paper}${set}`, bankSlug: source.bankSlug, year: 2027, component: `${paper}2`, route: source.route });
+const official = assessmentFor(loadAssessmentStructure(), { id: `${bankKey}-2027-predicted-${paper}${set}`, bankSlug: source.bankSlug, year: 2027, component: source.officialComponent(paper), route: source.route });
 const report = paperReport(rows, paper, structureFrom, frequencyFrom);
 const profile = profilePapers(rows, paper, structureFrom, official.maxMarks);
 const slots = planSet(rows, profile, set, []);
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 const timing = new Map(report.subtopics.map(s => [s.subtopic, s]));
+/** Drops a bank prefix ("0580-", "ib-") from an id but keeps a leading year. */
+const shortId = (id: string) => id.replace(/^(?!(?:19|20)\d\d-)\w+?-/, '');
 
 const CONVENTIONS: Record<string, string> = {
   'cambridge-igcse': 'M1 method, A1 accuracy (depends on M), B1 independent; also SC (special case), oe, FT (follow through), isw, soi, dep, cao; "Maximum n marks if final answer incorrect". The audit calibrates against at least 3 official scheme images per question.',
@@ -61,22 +63,22 @@ const lines = [
   '',
   '| Subtopic | Topic | Papers since ' + frequencyFrom + ' | Current syllabus | Last seen | Due |',
   '|---|---|---|---|---|---|',
-  ...report.subtopics.map(s => `| ${s.subtopic} | ${s.topic} | ${pct(s.rate)} | ${pct(s.recentRate)} | ${s.lastSeen.replace(/^\w+-/, '')} | ${s.due ? 'due' : ''} |`),
+  ...report.subtopics.map(s => `| ${s.subtopic} | ${s.topic} | ${pct(s.rate)} | ${pct(s.recentRate)} | ${shortId(s.lastSeen)} | ${s.due ? 'due' : ''} |`),
   '',
   `## Planned Set ${set}: ${slots.length} questions, ${slots.reduce((s, x) => s + x.marks, 0)} marks`,
   '',
-  `Marks per position follow the most recent complete paper (${slots[0].templatePaperId.replace(/^\w+-/, '')}); each slot gets a subtopic by frequency, fit to its marks, and the real paper's topic at that position. Each slot is written from at least 10 real questions on its subtopic with their official mark schemes.`,
+  `Marks per position follow the most recent complete paper (${shortId(slots[0].templatePaperId)}); each slot gets a subtopic by frequency, fit to its marks, and the real paper's topic at that position. Each slot is written from at least 10 real questions on its subtopic with their official mark schemes.`,
   '',
   '| Q | Marks | Subtopic | Topic | Due | Real exemplars (first 3 of 10+) |',
   '|---|---|---|---|---|---|',
   ...slots.map(slot => {
     const ex = pickExemplars(rows, slot, paper, source);
-    return `| ${slot.position} | ${slot.marks} | ${slot.subtopic} | ${slot.topic} | ${timing.get(slot.subtopic)?.due ? 'due' : ''} | ${ex.slice(0, 3).map(e => e.id.replace(/^\w+-/, '')).join(', ')} (${ex.length}) |`;
+    return `| ${slot.position} | ${slot.marks} | ${slot.subtopic} | ${slot.topic} | ${timing.get(slot.subtopic)?.due ? 'due' : ''} | ${ex.slice(0, 3).map(e => shortId(e.id)).join(', ')} (${ex.length}) |`;
   }),
   '',
   '## Then',
   '',
-  '1. One new question per slot (new numbers and context), written from its exemplars, with an M1/A1/B1 scheme and worked solution.',
+  '1. One new question per slot (new numbers and context), written from its exemplars, with a mark scheme in the board codes above and a worked solution.',
   '2. Checks per question: blind solve by a second model must match the scheme; scheme audit against official schemes; originality against the whole bank; syllabus (subtopic is in the current syllabus) and difficulty (marks and parts match the slot\'s position).',
   '3. Assemble to the blueprint, then a whole-paper examiner review against the template paper.',
   '4. After the May/June 2027 papers are out, score these topic picks against them and adjust the weights.',

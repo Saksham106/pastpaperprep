@@ -30,6 +30,8 @@ export type BankSource = {
   /** Papers in scope, e.g. 0580 Extended Papers 2 and 4. */
   papers: readonly number[];
   calculator: (paper: number) => boolean;
+  /** Component code the assessment-structure table uses for this paper ("22" for Cambridge variant 2, "P1" for IB). */
+  officialComponent: (paper: number) => string;
   rows(): BankRow[];
   /** Absolute path of a question or mark-scheme crop in the local ingestion folder. */
   cropPath(image: string): string;
@@ -58,6 +60,7 @@ const igcse0580: BankSource = {
   route: 'Extended',
   papers: [2, 4],
   calculator: paper => paper === 4,
+  officialComponent: paper => `${paper}2`,
   rows() {
     const data = JSON.parse(readFileSync(this.dataFile, 'utf8')) as Raw0580;
     const excluded = new Set(data.excludedQuestionIds ?? []);
@@ -87,6 +90,7 @@ const aLevel9709: BankSource = {
   route: null,
   papers: [1, 3],
   calculator: () => true,
+  officialComponent: paper => `${paper}2`,
   rows() {
     const data = JSON.parse(readFileSync(this.dataFile, 'utf8')) as Raw9709;
     const held = new Set(data.heldQuestionIds ?? []);
@@ -119,6 +123,7 @@ function ibAa(level: 'hl' | 'sl'): BankSource {
     route: level.toUpperCase(),
     papers: [1, 2],
     calculator: paper => paper !== 1,
+    officialComponent: paper => `P${paper}`,
     rows() {
       const data = JSON.parse(readFileSync(this.dataFile, 'utf8')) as RawIb;
       return data.questions

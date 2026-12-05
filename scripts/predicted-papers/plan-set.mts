@@ -19,7 +19,7 @@ const source = bankSource(bankKey);
 const rows = source.rows();
 
 // The syllabus table decides duration and marks; the first variant (e.g. 22) stands for the paper number.
-const component = `${paper}2`;
+const component = source.officialComponent(paper);
 const official = assessmentFor(loadAssessmentStructure(), { id: `${bankKey}-2027-predicted-${paper}${set}`, bankSlug: source.bankSlug, year: 2027, component, route: source.route });
 if (official.durationMinutes === null) throw new Error('Predicted papers need a per-paper duration');
 const minYear = Number(minYearArg ?? 2025);
