@@ -68,7 +68,9 @@ function isCurrentAaQuestion(question: UnifiedQuestion): boolean {
   return isAaBank(question.bankSlug)
     && (Boolean(question.classificationProvenance)
       || (question.bankSlug === "ib-sl" && question.subject.toLocaleLowerCase() === "mathematics: analysis and approaches sl")
-      || (question.bankSlug === "ib-hl" && question.courseEra === "aa-hl"));
+      || (question.bankSlug === "ib-hl" && (question.courseEra === "aa-hl"
+        // The browser's bank index drops courseEra, so the course name is what survives there.
+        || question.subject.toLocaleLowerCase() === "mathematics: analysis and approaches hl")));
 }
 
 function hasCurrentAa(questions: UnifiedQuestion[]): boolean {
@@ -285,7 +287,7 @@ export function getSubtopicGroups(
   questions: UnifiedQuestion[],
   selectedTopics: string[],
   selectedSubtopics: string[],
-): { all: string[]; relevant: string[]; other: string[]; selectedOutsideContext: string[] } {
+): { all: string[]; relevant: string[]; other: string[]; selectedOutsideContext: string[]; earlier?: string[] } {
   const bank = questions[0]?.bankSlug;
   const aLevelSections = bank ? A_LEVEL_SECTIONS[bank] : undefined;
   if (aLevelSections) return aLevelSubtopicGroups(aLevelSections, questions, selectedTopics, selectedSubtopics);
@@ -438,13 +440,17 @@ export function getSubtopicGroups(
     const legacyRelevant = legacy.length
       ? getLegacySubtopicGroups(legacy, selectedTopics, selectedSubtopics).relevant
       : [];
-    const relevant = [...new Set([...currentRelevant, ...legacyRelevant].filter((label) => available.has(label)))];
+    // Current-syllabus groups lead; the 2017–2020 labels are listed apart as the earlier syllabus.
+    const relevant = [...new Set(currentRelevant.filter((label) => available.has(label)))];
     const relevantSet = new Set(relevant);
+    const earlier = [...new Set(legacyRelevant.filter((label) => available.has(label) && !relevantSet.has(label)))];
+    const shown = new Set([...relevant, ...earlier]);
     return {
       all,
       relevant,
-      other: all.filter((subtopic) => !relevantSet.has(subtopic)),
-      selectedOutsideContext: selectedSubtopics.filter((subtopic) => available.has(subtopic) && !relevantSet.has(subtopic)),
+      earlier,
+      other: all.filter((subtopic) => !shown.has(subtopic)),
+      selectedOutsideContext: selectedSubtopics.filter((subtopic) => available.has(subtopic) && !shown.has(subtopic)),
     };
   }
   if (!isReleaseBank(bank)) return getLegacySubtopicGroups(questions, selectedTopics, selectedSubtopics);
