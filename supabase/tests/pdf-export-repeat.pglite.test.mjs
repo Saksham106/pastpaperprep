@@ -1,5 +1,5 @@
 import { readFile, readdir } from 'node:fs/promises';
-import { MAX_DAILY_PDF_QUESTIONS, MAX_DAILY_SIGNED_ASSETS, MAX_PDF_QUESTIONS } from '../../src/lib/export-limits.ts';
+import { MAX_DAILY_SIGNED_ASSETS, MAX_PDF_QUESTIONS, MAX_WEEKLY_PDF_QUESTIONS } from '../../src/lib/export-limits.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { PGlite } from '@electric-sql/pglite';
@@ -34,9 +34,15 @@ async function setup() {
 
 const as = async (db, user) => db.exec(`reset role; set request.jwt.claim.role='authenticated'; set request.jwt.claim.sub='${user}'; set role authenticated;`);
 const exportPdf = async (db, k, questions = 50, assets = 100) => (await db.query(`select public.consume_pdf_export_allowance($1, $2, $3) as ok`, [k, assets, questions])).rows[0].ok;
+// A closed earlier day's PDF questions, which count toward the rolling 7 days.
+const earlier = async (db, user, daysAgo, questions) => {
+  await db.exec('reset role');
+  await db.query(`insert into public.download_usage_daily (user_id, usage_date, pdf_question_count) values ($1, current_date - $2::int, $3)`, [user, daysAgo, questions]);
+};
+const weekly = async (db, needed) => (await db.query('select public.pdf_weekly_allowance($1) as r', [needed])).rows[0].r;
 const usage = async (db, user) => {
   await db.exec('reset role');
-  const row = (await db.query(`select pdf_export_count, pdf_question_count, signed_asset_count from public.download_usage_daily where user_id = $1`, [user])).rows[0];
+  const row = (await db.query(`select pdf_export_count, pdf_question_count, signed_asset_count from public.download_usage_daily where user_id = $1 and usage_date = current_date`, [user])).rows[0];
   return row ?? null;
 };
 
@@ -66,9 +72,9 @@ test('latest SQL RPCs and CHECK constraints agree with exported TypeScript limit
       n => db.query('select public.consume_download_allowance(0, $1) as ok', [n]),
       n => db.query('select public.consume_pdf_export_allowance($1, 0, $2) as ok', [key(++receipt), n]),
     ]) {
-      await reset(0, MAX_DAILY_PDF_QUESTIONS - 1);
-      assert.equal((await rpc(1)).rows[0].ok, true, 'TS daily question cap must be reachable');
-      assert.equal((await rpc(1)).rows[0].ok, false, 'SQL must deny above TS daily question cap');
+      await reset(0, MAX_WEEKLY_PDF_QUESTIONS - 1);
+      assert.equal((await rpc(1)).rows[0].ok, true, 'TS weekly question cap must be reachable');
+      assert.equal((await rpc(1)).rows[0].ok, false, 'SQL must deny above TS weekly question cap');
       await reset();
       assert.equal((await rpc(MAX_PDF_QUESTIONS)).rows[0].ok, true, 'TS per-PDF cap must be reachable');
       assert.equal((await rpc(MAX_PDF_QUESTIONS + 1)).rows[0].ok, false, 'SQL must deny above TS per-PDF cap');
@@ -78,10 +84,10 @@ test('latest SQL RPCs and CHECK constraints agree with exported TypeScript limit
     await reset();
     await db.exec('reset role');
     await db.query(`update public.download_usage_daily set signed_asset_count=$1,
-      pdf_question_count=$2, pdf_export_count=1000000`, [MAX_DAILY_SIGNED_ASSETS, MAX_DAILY_PDF_QUESTIONS]);
+      pdf_question_count=$2, pdf_export_count=1000000`, [MAX_DAILY_SIGNED_ASSETS, MAX_WEEKLY_PDF_QUESTIONS]);
     for (const [column, cap] of [
       ['signed_asset_count', MAX_DAILY_SIGNED_ASSETS],
-      ['pdf_question_count', MAX_DAILY_PDF_QUESTIONS],
+      ['pdf_question_count', MAX_WEEKLY_PDF_QUESTIONS],
     ]) {
       await assert.rejects(db.query(`update public.download_usage_daily set ${column}=$1`, [cap + 1]),
         { code: '23514', constraint: `download_usage_daily_${column}_check` });
@@ -118,7 +124,7 @@ test('5000 shared daily assets: image, PDF and combined explanation boundaries a
       assert.equal(await mixed(1), false, 'explanation denial must not consume assets');
       await db.exec('reset role');
       assert.deepEqual((await db.query('select * from public.download_usage_daily')).rows, exhausted);
-      // Daily reset, not a rolling or weekly allowance.
+      // The asset budget resets daily.
       await db.exec('update public.download_usage_daily set usage_date=current_date-1');
       await as(db, student);
       assert.equal(await consume(1, 102), true);
@@ -128,19 +134,87 @@ test('5000 shared daily assets: image, PDF and combined explanation boundaries a
   }
 });
 
-test('allows more than three distinct PDFs while retaining the 150-question daily budget', async () => {
+test('one sitting can use the whole 1,000-question week: twenty 50-question PDFs, then a denial', async () => {
   const db = await setup();
   try {
     await as(db, student);
-    for (let n = 1; n <= 150; n++) {
-      assert.equal(await exportPdf(db, key(n), 1, 0), true, `PDF ${n} should fit the question budget`);
+    for (let n = 1; n <= 20; n++) {
+      assert.equal(await exportPdf(db, key(n), 50, 0), true, `PDF ${n} should fit the question budget`);
     }
-    const expected = { pdf_export_count: 150, pdf_question_count: 150, signed_asset_count: 0 };
+    const expected = { pdf_export_count: 20, pdf_question_count: 1000, signed_asset_count: 0 };
     assert.deepEqual(await usage(db, student), expected);
     await as(db, student);
-    assert.equal(await exportPdf(db, key(151), 1, 0), false);
-    assert.equal(await exportPdf(db, key(1), 1, 0), true);
+    assert.equal(await exportPdf(db, key(21), 1, 0), false);
+    assert.equal(await exportPdf(db, key(1), 50, 0), true);
     assert.deepEqual(await usage(db, student), expected);
+  } finally { await db.close(); }
+});
+
+test('the 1,000 questions roll over 7 days: day -6 still counts, day -7 has dropped out', async () => {
+  const db = await setup();
+  try {
+    await earlier(db, student, 6, 500);
+    await earlier(db, student, 3, 450);
+    await earlier(db, student, 7, 1000);
+    await earlier(db, other, 1, 1000);
+    await as(db, student);
+    assert.equal(await exportPdf(db, key(1), 50, 0), true, '950 + 50 fits');
+    assert.equal(await exportPdf(db, key(2), 1, 0), false, '1,000 + 1 is denied');
+    assert.deepEqual(await usage(db, student), { pdf_export_count: 1, pdf_question_count: 50, signed_asset_count: 0 });
+    // Another student's week is separate.
+    await as(db, student);
+    assert.deepEqual(await weekly(db, 1), { used: 1000, limit: 1000, available_on: (await db.query("select to_char(current_date + 1, 'YYYY-MM-DD') d")).rows[0].d });
+    await as(db, other);
+    assert.equal(await exportPdf(db, key(3), 50, 0), false);
+    // Once day -6 ages out, its 500 questions are free again.
+    await db.exec('reset role; update public.download_usage_daily set usage_date = usage_date - 1000; update public.download_usage_daily set usage_date = usage_date + 999');
+    await as(db, student);
+    assert.equal(await exportPdf(db, key(4), 50, 0), true);
+  } finally { await db.close(); }
+});
+
+test('a full PDF week, even a legacy 7 × 150 one, never blocks image signing', async () => {
+  const db = await setup();
+  try {
+    for (let d = 1; d <= 6; d++) await earlier(db, student, d, 150);
+    await db.exec('reset role');
+    await db.query('insert into public.download_usage_daily (user_id, pdf_question_count) values ($1, 150)', [student]);
+    await as(db, student);
+    assert.equal(await exportPdf(db, key(1), 1, 0), false);
+    assert.equal((await db.query('select public.consume_download_allowance(10, 0) as ok')).rows[0].ok, true);
+    assert.equal((await db.query('select public.consume_explanation_and_download_allowance(1, 10) as ok')).rows[0].ok, true);
+    assert.equal((await usage(db, student)).signed_asset_count, 20);
+  } finally { await db.close(); }
+});
+
+test('pdf_weekly_allowance names the first day a denied worksheet fits, and is caller-scoped', async () => {
+  const db = await setup();
+  try {
+    const day = async (n) => (await db.query(`select to_char(current_date + $1::int, 'YYYY-MM-DD') d`, [n])).rows[0].d;
+    await earlier(db, student, 5, 30);
+    await earlier(db, student, 2, 400);
+    await db.exec('reset role');
+    await db.query('insert into public.download_usage_daily (user_id, pdf_question_count) values ($1, 560)', [student]);
+    await as(db, student);
+    assert.deepEqual(await weekly(db, 10), { used: 990, limit: 1000, available_on: null });
+    // 990 + 50: day -5's 30 leaves on day +2 (960 + 50 > 1000 still), day -2's 400 on day +5.
+    assert.deepEqual(await weekly(db, 50), { used: 990, limit: 1000, available_on: await day(5) });
+    assert.deepEqual(await weekly(db, 40), { used: 990, limit: 1000, available_on: await day(2) });
+    // Only today's own usage left: it fits on day +7.
+    await db.exec('reset role; update public.download_usage_daily set pdf_question_count = 1000 where usage_date = current_date');
+    await as(db, student);
+    assert.deepEqual(await weekly(db, 1), { used: 1430, limit: 1000, available_on: await day(7) });
+    for (const bad of [0, 51, null]) assert.equal(await weekly(db, bad), null);
+    await as(db, other);
+    assert.deepEqual(await weekly(db, 50), { used: 0, limit: 1000, available_on: null });
+    await db.exec(`set request.jwt.claim.role='anon'; set request.jwt.claim.sub='';`);
+    assert.equal(await weekly(db, 1), null);
+    await db.exec('reset role');
+    const acl = (await db.query(`
+      select has_function_privilege('authenticated', 'public.pdf_weekly_allowance(integer)', 'execute') as auth_exec,
+             has_function_privilege('anon', 'public.pdf_weekly_allowance(integer)', 'execute') as anon_exec,
+             has_function_privilege('service_role', 'public.pdf_weekly_allowance(integer)', 'execute') as service_exec`)).rows[0];
+    assert.deepEqual(acl, { auth_exec: true, anon_exec: false, service_exec: false });
   } finally { await db.close(); }
 });
 
@@ -154,7 +228,8 @@ test('repeating the same worksheet the same day does not use another export', as
     assert.equal(await exportPdf(db, key(1)), true);
     assert.deepEqual(await usage(db, student), { pdf_export_count: 1, pdf_question_count: 50, signed_asset_count: 100 });
 
-    // New worksheets still charge, and the 150-question daily limit still holds.
+    // New worksheets still charge, and the 1,000-question weekly limit still holds.
+    await earlier(db, student, 3, 850);
     await as(db, student);
     assert.equal(await exportPdf(db, key(2)), true);
     assert.equal(await exportPdf(db, key(3)), true);
@@ -186,7 +261,8 @@ test('a receipt only covers what it charged: a costlier repeat of the same key i
     await as(db, student);
     assert.equal(await exportPdf(db, key(7), 50, 900), true);
     assert.deepEqual(await usage(db, student), { pdf_export_count: 2, pdf_question_count: 51, signed_asset_count: 901 });
-    // At the daily boundary that costlier repeat is denied, exactly like a new export.
+    // At the weekly boundary that costlier repeat is denied, exactly like a new export.
+    await earlier(db, student, 2, 899);
     await as(db, student);
     assert.equal(await exportPdf(db, key(8), 50, 1000), true);
     assert.equal(await exportPdf(db, key(7), 50, 1000), false);
@@ -235,6 +311,7 @@ test('active exemptions bypass daily accounting, not per-call bounds; expiry is 
     assert.equal(await exportPdf(db, key(5), 51), false);
     assert.equal(await exportPdf(db, key(5), 1, 1001), false);
     await db.exec(`reset role; begin; update public.download_allowance_exemptions set expires_at = now() where user_id = '${student}';`);
+    await db.query(`insert into public.download_usage_daily (user_id, usage_date, pdf_question_count) values ($1, current_date - 1, 850)`, [student]);
     await as(db, student);
     for (let n = 5; n <= 7; n++) assert.equal(await exportPdf(db, key(n)), true);
     assert.equal(await exportPdf(db, key(8), 1, 0), false);
