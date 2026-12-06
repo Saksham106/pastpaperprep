@@ -76,6 +76,22 @@ describe("SiteFrame", () => {
     expect(window.localStorage.getItem("ppp-sidebar")).toBe("full");
   });
 
+  it("names rail icons on hover and focus, hidden from screen readers (each link keeps its own label)", () => {
+    document.documentElement.dataset.session = "1";
+    const { container } = render(page);
+    const practice = within(screen.getByRole("navigation", { name: "App" })).getByRole("link", { name: "Practice" });
+    act(() => { fireEvent.pointerOver(practice); });
+    const tip = container.querySelector(".app-rail-tip");
+    expect(tip).toHaveTextContent("Practice");
+    expect(tip).toHaveAttribute("aria-hidden", "true");
+    act(() => { fireEvent.keyDown(practice, { key: "Escape" }); });
+    expect(container.querySelector(".app-rail-tip")).toBeNull();
+    act(() => { fireEvent.focus(practice); });
+    expect(container.querySelector(".app-rail-tip")).toHaveTextContent("Practice");
+    act(() => { fireEvent.pointerLeave(container.querySelector(".app-sidebar")!); });
+    expect(container.querySelector(".app-rail-tip")).toBeNull();
+  });
+
   it("toggles with [ but not while typing", async () => {
     document.documentElement.dataset.session = "1";
     usePathname.mockReturnValue("/dashboard");

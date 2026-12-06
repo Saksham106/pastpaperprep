@@ -12,7 +12,11 @@
   --sidebar-w: 240px;
   /* Space the floating top bar used to take; sticky toolbars below read it (see the module CSS fallbacks). */
   --sticky-chrome: 14px;
-  display: block;
+  /* Reading width of the dashboard-style pages; workspaces (banks, papers, the builder) keep their own. */
+  --app-page: 1080px;
+  /* A column, so the app footer sits at the bottom of short pages. */
+  display: flex;
+  flex-direction: column;
   min-height: 100dvh;
   padding-left: var(--sidebar-w);
   transition: padding-left 180ms ease;
@@ -23,7 +27,7 @@
 
 :root[data-session="1"] .site-frame[data-app] .site-header,
 :root[data-session="1"] .site-frame[data-app] .header-scroll-sentinel { display: none; }
-:root[data-session="1"] .site-frame[data-app] > main { padding-top: 12px; }
+:root[data-session="1"] .site-frame[data-app] > main { flex: 1 0 auto; padding-top: 12px; }
 
 /* Global sticky elements on app pages: the header no longer sits above them. Only where they are sticky: below
    these widths the filters are a drawer and the builder choices flow in the page (globals.css, paper-builder.css). */
@@ -101,10 +105,11 @@
 .app-sidebar[data-rail] .app-nav-item { justify-content: center; padding: 0; }
 .app-sidebar[data-rail] .app-sidebar-head { flex-direction: column; padding: 0 0 6px; }
 .app-sidebar[data-rail] .app-brand { gap: 0; }
-.app-sidebar[data-rail] .app-nav { overflow: visible; }
 .app-sidebar[data-rail] { overflow: visible; }
-.app-sidebar[data-rail] .app-nav-item:is(:hover, :focus-visible)::after {
-  content: attr(data-tip) / ""; position: absolute; z-index: 70; left: calc(100% + 10px); top: 50%; transform: translateY(-50%);
+.app-sidebar[data-rail] .app-nav { scrollbar-width: none; }
+/* Rail names (AppSidebar sets top/left; aria-hidden: each link keeps its own hidden label). */
+.app-rail-tip {
+  position: fixed; z-index: 70; transform: translateY(-50%);
   padding: 6px 9px; color: var(--accent-contrast); background: var(--ink); border-radius: 7px;
   font: 600 .78rem/1.2 var(--font-body); white-space: nowrap; pointer-events: none;
 }
@@ -116,18 +121,13 @@
   :root[data-session="1"] .site-frame[data-app] .app-collapse { display: none; }
   /* Same as [data-rail]: the sidebar component can't see the media query. */
   :root[data-session="1"] .site-frame[data-app] .app-sidebar { overflow: visible; }
-  :root[data-session="1"] .site-frame[data-app] .app-sidebar .app-nav { overflow: visible; }
+  :root[data-session="1"] .site-frame[data-app] .app-sidebar .app-nav { scrollbar-width: none; }
   :root[data-session="1"] .site-frame[data-app] .app-sidebar .app-nav-label,
   :root[data-session="1"] .site-frame[data-app] .app-sidebar .app-nav-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   :root[data-session="1"] .site-frame[data-app] .app-sidebar .app-nav-item { justify-content: center; padding: 0; }
   :root[data-session="1"] .site-frame[data-app] .app-sidebar .app-sidebar-head { justify-content: center; padding: 0 0 6px; }
   :root[data-session="1"] .site-frame[data-app] .app-sidebar .app-brand { gap: 0; }
   :root[data-session="1"] .site-frame[data-app] .app-sidebar .app-nav-group + .app-nav-group { padding-top: 10px; border-top: 1px solid var(--line); }
-  :root[data-session="1"] .site-frame[data-app] .app-sidebar .app-nav-item:is(:hover, :focus-visible)::after {
-    content: attr(data-tip) / ""; position: absolute; z-index: 70; left: calc(100% + 10px); top: 50%; transform: translateY(-50%);
-    padding: 6px 9px; color: var(--accent-contrast); background: var(--ink); border-radius: 7px;
-    font: 600 .78rem/1.2 var(--font-body); white-space: nowrap; pointer-events: none;
-  }
 }
 
 /* ---------- phone: top bar + bottom tabs ---------- */
@@ -233,10 +233,23 @@
 .app-footer a { color: var(--muted); text-decoration: none; }
 .app-footer a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
+/* Dashboard-style pages share one reading width, centred, and the footer lines up with them (wide monitors
+   otherwise stretched the subject rows and left the account tabs wider than their cards). */
+@media (min-width: 621px) {
+  :root[data-session="1"] .site-frame[data-app]:not([data-workspace]) :is(.home-page, .practice-page, .worksheet-library-page, .account-settings-layout) {
+    width: min(var(--app-page), calc(100% - 48px)); margin-inline: auto;
+  }
+  :root[data-session="1"] .site-frame[data-app]:not([data-workspace]):has(.home-page, .practice-page, .worksheet-library-page, .account-settings-layout) .app-footer {
+    width: min(var(--app-page), calc(100% - 48px));
+  }
+}
+:root[data-session="1"] .site-frame[data-app] .account-settings-content > *,
+:root[data-session="1"] .site-frame[data-app] .account-settings-content :is(.account-page, .account-section-page) { max-width: none; }
+
 /* Account and progress: the page's own left nav becomes a tab row above the page (as in Vercel's settings);
    Progress lives in the sidebar, so it leaves the tabs and /progress shows none. */
 :root[data-session="1"] .site-frame[data-app] .account-settings-layout {
-  width: min(1240px, calc(100% - 48px)); padding-block: 26px 40px; display: flex; flex-direction: column; align-items: stretch; gap: 24px;
+  padding-block: 26px 40px; display: flex; flex-direction: column; align-items: stretch; gap: 24px;
 }
 :root[data-session="1"] .site-frame[data-app] .account-settings-layout[data-section="progress"] .account-settings-nav { display: none; }
 :root[data-session="1"] .site-frame[data-app] .account-settings-nav {
@@ -251,6 +264,13 @@
 }
 :root[data-session="1"] .site-frame[data-app] .account-settings-nav a:hover { color: var(--ink); background: transparent; }
 :root[data-session="1"] .site-frame[data-app] .account-settings-nav a[aria-current="page"] { color: var(--cobalt-strong); background: transparent; border-bottom-color: var(--cobalt); box-shadow: none; }
+/* The tabs already separate the page; no extra top padding from the old standalone layout. */
+:root[data-session="1"] .site-frame[data-app] .account-settings-content :is(.account-page, .account-section-page) { padding-block: 0; }
+/* Phones: all four tabs fit without icons. */
+@media (max-width: 520px) {
+  :root[data-session="1"] .site-frame[data-app] .account-settings-nav a { padding: 0 9px; font-size: .84rem; }
+  :root[data-session="1"] .site-frame[data-app] .account-settings-nav a svg { display: none; }
+}
 
 /* One heading style: the dashboard's Young Serif size. */
 :root[data-session="1"] .site-frame[data-app] :is(.account-page-header h1, .worksheet-library-header h1) {

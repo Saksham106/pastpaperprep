@@ -1,7 +1,7 @@
 "use client";
 
 import { IntentPrefetchLink } from "@/components/IntentPrefetchLink";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode, type SyntheticEvent } from "react";
 import { BookOpenText, ChartLineUp, CreditCard, Files, Gear, House, Notebook, SidebarSimple, SignOut, Sparkle, Stack, Target } from "@phosphor-icons/react/dist/ssr";
 import { signOut } from "@/app/auth/actions";
 import { CourseIcon } from "@/components/CourseIcon";
@@ -63,6 +63,18 @@ export function AppSidebar({ pathname, workspace, links, state }: { pathname: st
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  // Rail names on hover/focus. Fixed to the viewport so the icon list can scroll on short screens without clipping them.
+  const [tip, setTip] = useState<{ text: string; top: number; left: number; at: string } | null>(null);
+  const tipAt = `${pathname}|${rail}`;
+  const showTip = (event: SyntheticEvent<HTMLElement>) => {
+    const target = (event.target as HTMLElement).closest<HTMLElement>("[data-tip]");
+    // Only while it is a rail (the tablet rail is CSS-only, so measure it).
+    if (!target || event.currentTarget.getBoundingClientRect().width > 100) { setTip(null); return; }
+    const box = target.getBoundingClientRect();
+    setTip({ text: target.dataset.tip ?? "", top: box.top + box.height / 2, left: box.right + 10, at: tipAt });
+  };
+  const hideTip = () => setTip(null);
+
   const link = (item: Item) => (
     <IntentPrefetchLink key={item.place} transitionTypes={PAGE_NAVIGATION} href={item.href} className="app-nav-item" data-tip={item.label}
       aria-current={place === item.place && !(item.place === "practice" && bank && state?.subjects.some((subject) => subject.slug === bank)) ? "page" : undefined}
@@ -72,7 +84,8 @@ export function AppSidebar({ pathname, workspace, links, state }: { pathname: st
   );
 
   return (
-    <div className="app-sidebar" data-rail={rail ? "" : undefined}>
+    <div className="app-sidebar" data-rail={rail ? "" : undefined} onPointerOver={showTip} onFocus={showTip} onPointerLeave={hideTip} onBlur={hideTip}
+      onPointerDown={hideTip} onKeyDown={(event) => { if (event.key === "Escape") hideTip(); }}>
       <div className="app-sidebar-head">
         <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className="app-brand" href="/dashboard" aria-label="PastPaperPrep home" onClick={() => track("logo")}>
           <span className="brand-mark"><BookOpenText weight="bold" /></span><span className="app-nav-label">PastPaperPrep</span>
@@ -81,7 +94,7 @@ export function AppSidebar({ pathname, workspace, links, state }: { pathname: st
           <SidebarSimple weight="bold" aria-hidden="true" />
         </button>
       </div>
-      <nav id={navId} className="app-nav" aria-label="App">
+      <nav id={navId} className="app-nav" aria-label="App" onScroll={hideTip}>
         <div className="app-nav-group">{places.map(link)}</div>
         <div className="app-nav-group"><p className="app-nav-heading">Yours</p>{yours.map(link)}</div>
         {state && state.subjects.length > 0 ? (
@@ -104,6 +117,8 @@ export function AppSidebar({ pathname, workspace, links, state }: { pathname: st
         ) : null}
         <AccountMenu name={state?.name ?? null} active={place === "account"} onPick={track} />
       </div>
+      {/* A tip from before a page change or a toggle is stale: its icon has moved. */}
+      {tip && tip.at === tipAt ? <span className="app-rail-tip" aria-hidden="true" style={{ top: tip.top, left: tip.left }}>{tip.text}</span> : null}
     </div>
   );
 }

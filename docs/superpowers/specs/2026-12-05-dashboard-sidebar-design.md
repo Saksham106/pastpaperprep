@@ -149,3 +149,14 @@ Guests are untouched: every change below is CSS scoped to the shell, or markup t
 | Paper builder | Rail already | Unchanged |
 | Practice, Dashboard | Built in round 1 | Unchanged |
 | Footer on all app pages | Full marketing footer with skyline and link grid | Slim app footer |
+
+## Device pass (2026-12-05)
+
+Every signed-in page was screenshotted with a local fake session at 1920, 1440, 1280, 1180, 1100, 1024, 820, 768, 700 and 390 px, in light and dark mode. No page scrolled sideways. What was fixed:
+
+- **Wide monitors.** Dashboard rows stretched to 1240 px, and the account tabs were wider than their cards. Dashboard, Practice, My worksheets, Account and Progress now share one centred 1080 px reading width, and the footer lines up with it.
+- **Short pages.** The footer floated mid-screen; it now sits at the bottom.
+- **Bank toolbar at 641–850 px.** Core/Extended overlapped Filters on iPad portrait. This was an existing bug for guests too, and the picker now keeps its width.
+- **Short screens (rail).** The rail's icons ran under the Plans/account icons, because hover names needed `overflow: visible`. The names are now a fixed tooltip, so the icon list scrolls.
+- **Account on phones.** There was a 50 px gap under the tabs, and the Settings tab was cut off. The tabs now drop their icons below 520 px. Pepper credits text no longer squeezes beside the pack buttons, which wrap below instead.
+- **Builder without a plan.** The notice had no padding and a plain heading.
