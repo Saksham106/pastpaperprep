@@ -4,7 +4,7 @@ import { canExportPdf, isPreviewQuestion } from "@/lib/access";
 import { authorizeAssetRequests, type AssetRequest, type AuthorizedAssetRequest } from "@/lib/asset-access";
 import { getBank, type BankSlug } from "@/lib/banks";
 import { fetchAccessEntitlements } from "@/lib/custom-bundle-access";
-import { MAX_PDF_QUESTIONS } from "@/lib/export-limits";
+import { DAILY_DOWNLOAD_LIMIT_MESSAGE, MAX_PDF_QUESTIONS, pdfWeeklyLimitMessage } from "@/lib/export-limits";
 import { pdfExportKey } from "@/lib/pdf-export-key";
 import type { McqAnswer } from "@/lib/mcq-answer";
 import { loadBankMcqAnswers } from "@/lib/mcq-answer-letters";
@@ -33,6 +33,22 @@ function validQuestionIds(value: unknown): value is string[] {
 
 function validContent(value: unknown): value is PdfContent {
   return value === "questions" || value === "answers" || value === "both";
+}
+
+/**
+ * Which limit denied the export, for the message. The weekly read says when the worksheet fits again; if it fits now,
+ * the denial came from the daily signed-asset budget instead. Best effort: the denial stands if this read fails.
+ */
+async function limitMessage(supabase: Awaited<ReturnType<typeof createClient>>, needed: number): Promise<string> {
+  try {
+    const { data, error } = await supabase.rpc("pdf_weekly_allowance", { p_needed: needed });
+    if (error || !data || typeof data !== "object" || !("available_on" in data)) return pdfWeeklyLimitMessage(null);
+    const availableOn = (data as { available_on: unknown }).available_on;
+    if (availableOn === null) return DAILY_DOWNLOAD_LIMIT_MESSAGE;
+    return pdfWeeklyLimitMessage(typeof availableOn === "string" ? availableOn : null);
+  } catch {
+    return pdfWeeklyLimitMessage(null);
+  }
 }
 
 async function handlePOST(request: Request) {
@@ -140,7 +156,7 @@ async function handlePOST(request: Request) {
       }));
     }
     if (quotaError) return NextResponse.json({ error: "Could not verify export allowance" }, { status: 503 });
-    if (!allowed) return NextResponse.json({ error: "Daily worksheet limit reached. Try again tomorrow." }, { status: 429 });
+    if (!allowed) return NextResponse.json({ error: await limitMessage(supabase, questionIds.length) }, { status: 429 });
 
     return NextResponse.json({ expiresIn: 600, assets }, PRIVATE_RESPONSE_INIT);
   } catch {
