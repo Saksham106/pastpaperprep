@@ -82,6 +82,10 @@
 
 .app-subject .course-icon { flex: 0 0 auto; width: 22px; height: 22px; display: grid; place-items: center; color: var(--course-accent); background: var(--course-pastel); border-radius: 6px; font-size: 14px; }
 .app-subject .course-icon svg { width: 14px; height: 14px; }
+/* Long names wrap to a second line rather than losing the syllabus code ("Computer Science 0478"). The rail rules
+   keep their labels hidden and unwrapped. */
+.app-subject { padding-block: 6px; }
+.app-subject .app-nav-label { white-space: normal; line-height: 1.25; }
 .app-subject[aria-current="page"] { color: var(--ink); background: color-mix(in srgb, var(--course-pastel) 55%, transparent); }
 
 .app-sidebar-foot { display: grid; gap: 2px; padding-top: 8px; border-top: 1px solid var(--line); }
