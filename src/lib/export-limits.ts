@@ -9,6 +9,9 @@ export function validPdfQuestionCount(value: unknown): value is number {
   return Number.isInteger(value) && Number(value) >= 1 && Number(value) <= MAX_PDF_QUESTIONS;
 }
 
+/** A denial from the daily signed-asset budget, not the weekly question allowance. */
+export const DAILY_DOWNLOAD_LIMIT_MESSAGE = "Daily download limit reached. Try again tomorrow.";
+
 const PDF_LIMIT_DAY = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
 
 /** The message for a denied PDF export. `availableOn` is the UTC date (YYYY-MM-DD) it fits again, if known. */
