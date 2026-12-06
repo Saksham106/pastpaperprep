@@ -224,25 +224,22 @@
 .home-subject-copy { display: grid; gap: 2px; min-width: 0; }
 .home-subject-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1rem; }
 .home-subject-copy span { color: var(--muted); font-size: .86rem; }
-/* Fixed link columns: a row without Notes or Past papers keeps the others where the rows above have them. */
-.home-subject-actions { --papers-col: 6.6rem; --notes-col: 4.1rem; display: grid; grid-auto-flow: column; grid-template-columns: auto; align-items: center; gap: 4px; }
-.home-subjects ul[data-papers] .home-subject-actions { grid-template-columns: auto var(--papers-col); }
-.home-subjects ul[data-notes] .home-subject-actions { grid-template-columns: auto var(--notes-col); }
-.home-subjects ul[data-papers][data-notes] .home-subject-actions { grid-template-columns: auto var(--papers-col) var(--notes-col); }
-.home-subject-actions > :first-child { grid-column: 1; }
-.home-subject-actions [data-slot="papers"] { grid-column: 2; }
-.home-subject-actions [data-slot="notes"] { grid-column: -2; }
+/* Fixed columns, Topics always last (right-aligned in every row): Notes · Past papers · Topics. A row without Notes or
+   Past papers leaves that column empty, so the others stay where the rows above have them. */
+.home-subject-actions { --papers-col: 6.6rem; --notes-col: 4.1rem; --topics-col: auto; display: grid; grid-auto-flow: column; grid-template-columns: var(--topics-col); align-items: center; gap: 4px; }
+.home-subjects ul[data-papers] .home-subject-actions { grid-template-columns: var(--papers-col) var(--topics-col); }
+.home-subjects ul[data-notes] .home-subject-actions { grid-template-columns: var(--notes-col) var(--topics-col); }
+.home-subjects ul[data-papers][data-notes] .home-subject-actions { grid-template-columns: var(--notes-col) var(--papers-col) var(--topics-col); }
+.home-subject-actions .button { grid-column: -2; }
+.home-subject-actions [data-slot="papers"] { grid-column: -3; }
+.home-subject-actions [data-slot="notes"] { grid-column: 1; }
 .home-subject-actions .button { min-height: 38px; padding: 0 16px; }
-.home-subject-actions a:not(.button) { min-height: 38px; display: inline-flex; align-items: center; padding: 0 10px; color: var(--ink-soft); border-radius: 8px; font-weight: 600; font-size: .9rem; text-decoration: none; }
+.home-subject-actions a:not(.button) { min-height: 38px; display: inline-flex; align-items: center; justify-content: center; padding: 0 10px; color: var(--ink-soft); border-radius: 8px; font-weight: 600; font-size: .9rem; text-decoration: none; }
 .home-subject-actions a:not(.button):hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .home-plan-line { margin: 24px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px 16px; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: 12px; }
 @media (max-width: 640px) {
   .home-subject { grid-template-columns: auto minmax(0, 1fr); }
-  .home-subject-actions { grid-column: 1 / -1; }
-  .home-subjects ul .home-subject-actions { grid-template-columns: minmax(0, 1fr); }
-  .home-subjects ul[data-papers] .home-subject-actions { grid-template-columns: minmax(0, 1fr) var(--papers-col); }
-  .home-subjects ul[data-notes] .home-subject-actions { grid-template-columns: minmax(0, 1fr) var(--notes-col); }
-  .home-subjects ul[data-papers][data-notes] .home-subject-actions { grid-template-columns: minmax(0, 1fr) var(--papers-col) var(--notes-col); }
+  .home-subject-actions { grid-column: 1 / -1; --topics-col: minmax(0, 1fr); }
   .home-subject-actions .button { justify-content: center; }
 }
 
