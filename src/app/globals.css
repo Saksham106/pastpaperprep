@@ -2759,8 +2759,11 @@ main { min-height: 72vh; }
 
 /* Drifting subject words and icons behind the calm auth card (AuthBackdrop). */
 .auth-stage { position: relative; isolation: isolate; display: grid; align-items: center; overflow: clip; width: 100%; justify-self: stretch; align-self: stretch; }
-.auth-backdrop { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .9s ease; -webkit-mask-image: linear-gradient(transparent, #000 72px); mask-image: linear-gradient(transparent, #000 72px); }
-.auth-backdrop[data-ready] { opacity: 1; }
+/* The field is one screen tall and sticks while the page scrolls, so the form changing height
+   (tabs, sign-in/sign-up, check-email, hints) never resizes it or moves the items. */
+.auth-backdrop { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }
+.auth-backdrop-field { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; opacity: 0; transition: opacity .9s ease; -webkit-mask-image: linear-gradient(transparent, #000 72px); mask-image: linear-gradient(transparent, #000 72px); }
+.auth-backdrop-field[data-ready] { opacity: 1; }
 .auth-backdrop-item { position: absolute; top: 0; left: 0; line-height: 1; white-space: nowrap; will-change: transform; }
 .auth-backdrop-item[data-kind="word"] { color: var(--ink); font-family: var(--font-serif); opacity: .07; }
 .auth-backdrop-item[data-kind="icon"] { color: var(--course-accent); opacity: .2; }

@@ -89,3 +89,19 @@ export function step(drifters: Drifter[], dt: number, bounds: Bounds, random: Ra
     else if (d.y < -d.h - EDGE) d.y = bounds.height + EDGE;
   }
 }
+
+/**
+ * After the field resizes, brings items that ended up wholly outside it back inside,
+ * leaving every item that is still on screen exactly where it was.
+ */
+export function contain(drifters: Drifter[], bounds: Bounds) {
+  const wrap = (value: number, size: number, span: number) => {
+    if (value >= -size && value <= span) return value;
+    const range = span + size;
+    return ((((value + size) % range) + range) % range) - size;
+  };
+  for (const d of drifters) {
+    d.x = wrap(d.x, d.w, bounds.width);
+    d.y = wrap(d.y, d.h, bounds.height);
+  }
+}
