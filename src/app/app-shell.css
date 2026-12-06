@@ -25,9 +25,14 @@
 :root[data-session="1"] .site-frame[data-app] .header-scroll-sentinel { display: none; }
 :root[data-session="1"] .site-frame[data-app] > main { padding-top: 12px; }
 
-/* Global sticky elements on app pages: the header no longer sits above them. */
-:root[data-session="1"] .site-frame[data-app] .filter-sidebar { top: var(--sticky-chrome); max-height: calc(100dvh - var(--sticky-chrome) - 16px); }
-:root[data-session="1"] .site-frame[data-app] .builder-choices { top: var(--sticky-chrome); max-height: calc(100dvh - var(--sticky-chrome) - 20px); }
+/* Global sticky elements on app pages: the header no longer sits above them. Only where they are sticky: below
+   these widths the filters are a drawer and the builder choices flow in the page (globals.css, paper-builder.css). */
+@media (min-width: 851px) {
+  :root[data-session="1"] .site-frame[data-app] .filter-sidebar { top: var(--sticky-chrome); max-height: calc(100dvh - var(--sticky-chrome) - 16px); }
+}
+@media (min-width: 901px) {
+  :root[data-session="1"] .site-frame[data-app] .builder-choices { top: var(--sticky-chrome); max-height: calc(100dvh - var(--sticky-chrome) - 20px); }
+}
 :root[data-session="1"] .site-frame[data-app] :is(.results-heading, .question-card.is-pepper-focus, .bank-worked-example, .account-hub-section) { scroll-margin-top: calc(var(--sticky-chrome) + 12px); }
 
 /* ---------- skip link ---------- */
@@ -64,7 +69,7 @@
 }
 .app-nav-item > svg { flex: 0 0 auto; width: 20px; height: 20px; }
 .app-nav-item:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
-.app-nav-item[aria-current="page"] { color: var(--cobalt-strong); background: var(--cobalt-faint); }
+.app-nav-item:is([aria-current="page"], .is-active) { color: var(--cobalt-strong); background: var(--cobalt-faint); }
 .app-nav-item:focus-visible { outline: 2px solid var(--cobalt); outline-offset: -2px; }
 .app-nav-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
@@ -99,7 +104,7 @@
 .app-sidebar[data-rail] .app-nav { overflow: visible; }
 .app-sidebar[data-rail] { overflow: visible; }
 .app-sidebar[data-rail] .app-nav-item:is(:hover, :focus-visible)::after {
-  content: attr(data-tip); position: absolute; z-index: 70; left: calc(100% + 10px); top: 50%; transform: translateY(-50%);
+  content: attr(data-tip) / ""; position: absolute; z-index: 70; left: calc(100% + 10px); top: 50%; transform: translateY(-50%);
   padding: 6px 9px; color: var(--accent-contrast); background: var(--ink); border-radius: 7px;
   font: 600 .78rem/1.2 var(--font-body); white-space: nowrap; pointer-events: none;
 }
@@ -119,7 +124,7 @@
   :root[data-session="1"] .site-frame[data-app] .app-sidebar .app-brand { gap: 0; }
   :root[data-session="1"] .site-frame[data-app] .app-sidebar .app-nav-group + .app-nav-group { padding-top: 10px; border-top: 1px solid var(--line); }
   :root[data-session="1"] .site-frame[data-app] .app-sidebar .app-nav-item:is(:hover, :focus-visible)::after {
-    content: attr(data-tip); position: absolute; z-index: 70; left: calc(100% + 10px); top: 50%; transform: translateY(-50%);
+    content: attr(data-tip) / ""; position: absolute; z-index: 70; left: calc(100% + 10px); top: 50%; transform: translateY(-50%);
     padding: 6px 9px; color: var(--accent-contrast); background: var(--ink); border-radius: 7px;
     font: 600 .78rem/1.2 var(--font-body); white-space: nowrap; pointer-events: none;
   }
@@ -159,6 +164,9 @@
   .app-tabbar :is(a, button):focus-visible { outline: 2px solid var(--cobalt); outline-offset: -4px; border-radius: 10px; }
 
   :root[data-session="1"] .site-frame[data-app] .site-footer { padding-bottom: 12px; }
+  /* The bank filter drawer opens over the tab bar, not under it. */
+  :root[data-session="1"] .site-frame[data-app] .filter-backdrop { z-index: 49; }
+  :root[data-session="1"] .site-frame[data-app] .filter-sidebar { z-index: 50; }
 }
 
 .app-me-sheet {

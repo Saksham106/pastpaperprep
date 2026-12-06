@@ -1,12 +1,12 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { isAppPage, isWorkspacePage } from "@/lib/app-shell";
 import { AppSidebar, type ShellLinks } from "@/components/shell/AppSidebar";
 import { AppTabBar } from "@/components/shell/AppTabBar";
 import { useSignedInHint } from "@/components/shell/shell-hints";
-import { useShellState } from "@/components/shell/shell-state";
+import { forgetShellState, useShellState } from "@/components/shell/shell-state";
 import { usePapersHref } from "@/components/shell/usePapersHref";
 
 /**
@@ -19,8 +19,11 @@ export function SiteFrame({ children, pastPapers = false, paperBoards = [], note
   const pathname = usePathname() ?? "";
   const app = isAppPage(pathname);
   const signedIn = useSignedInHint();
+  const hadSession = useRef(false);
   const shell = app && signedIn;
-  const state = useShellState(shell);
+  const state = useShellState(shell, pathname);
+  // Signed out (in this tab or another): forget the cached name and subjects.
+  useEffect(() => { if (!signedIn && hadSession.current) forgetShellState(); if (signedIn) hadSession.current = true; }, [signedIn]);
   const papersHref = usePapersHref(pathname, paperBoards);
   const links: ShellLinks = { papersHref, notes, pastPapers };
   return (

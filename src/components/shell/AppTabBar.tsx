@@ -23,8 +23,10 @@ export function AppTabBar({ pathname, links, state }: { pathname: string; links:
   const tabs = places.filter((item) => item.place !== "notes");
   const inSheet = [...places.filter((item) => item.place === "notes"), ...yours];
   const meActive = place !== null && !tabs.some((item) => item.place === place);
+  const openedOn = useRef(pathname);
   const open = (button: HTMLButtonElement) => {
     opener.current = button;
+    openedOn.current = pathname;
     trackProductEvent("nav_click", { surface: "tabbar", item: "me" });
     sheet.current?.showModal();
   };
@@ -56,7 +58,8 @@ export function AppTabBar({ pathname, links, state }: { pathname: string; links:
       </nav>
       <dialog ref={sheet} className="app-me-sheet" aria-label="Me"
         onClick={(event) => { if (event.target === event.currentTarget) close(); }}
-        onClose={() => opener.current?.focus()}>
+        // Back to the button that opened it, unless a link in it opened another page.
+        onClose={() => { if (openedOn.current === pathname) opener.current?.focus(); }}>
         <div className="app-me-body">
           <p className="app-me-name">{label}</p>
           {inSheet.map((item) => (

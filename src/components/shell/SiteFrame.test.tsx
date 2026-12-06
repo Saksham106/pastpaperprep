@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const usePathname = vi.fn(() => "/banks/igcse");
@@ -69,7 +69,7 @@ describe("SiteFrame", () => {
     document.documentElement.dataset.session = "1";
     const { container } = render(page);
     expect(container.querySelector(".app-sidebar")).toHaveAttribute("data-rail", "");
-    const toggle = screen.getByRole("button", { name: "Expand sidebar" });
+    const toggle = screen.getByRole("button", { name: "Sidebar" });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     act(() => { fireEvent.click(toggle); });
     expect(document.documentElement.dataset.sidebar).toBe("full");
@@ -93,6 +93,21 @@ describe("SiteFrame", () => {
     expect(await screen.findAllByRole("link", { name: "Chemistry HL" })).not.toHaveLength(0);
     expect(fetch).not.toHaveBeenCalled();
     expect(screen.queryByRole("link", { name: "Plans" })).toBeNull();
+  });
+
+  it("tries again on the next page after a failed read, and reads afresh on account pages", async () => {
+    document.documentElement.dataset.session = "1";
+    vi.mocked(fetch).mockResolvedValueOnce(new Response("{}", { status: 503 }));
+    usePathname.mockReturnValue("/dashboard");
+    const { rerender } = render(<SiteFrame><main>A</main></SiteFrame>);
+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+    usePathname.mockReturnValue("/practice");
+    rerender(<SiteFrame><main>B</main></SiteFrame>);
+    expect(await screen.findAllByRole("link", { name: "Chemistry HL" })).not.toHaveLength(0);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    usePathname.mockReturnValue("/account");
+    rerender(<SiteFrame><main>C</main></SiteFrame>);
+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(3));
   });
 
   it("gives phones a tab bar whose Me sheet holds the rest", () => {

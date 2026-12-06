@@ -44,17 +44,17 @@ export function AppSidebar({ pathname, workspace, links, state }: { pathname: st
   const place = currentPlace(pathname);
   const bank = currentBank(pathname);
   const { places, yours } = shellItems(links);
-  const surface = rail ? "rail" : "sidebar";
   const navId = useId();
   const toggle = () => saveSidebarPreference(rail ? "full" : "rail");
-  const track = (item: string) => trackProductEvent("nav_click", { surface, item });
+  // Tablets always get the rail (CSS), whatever the saved choice.
+  const track = (item: string) => trackProductEvent("nav_click", { surface: rail || !window.matchMedia("(min-width: 1100px)").matches ? "rail" : "sidebar", item });
 
   // "[" collapses or expands the sidebar, as in Linear, unless the student is typing.
   const toggleRef = useRef(toggle);
   useEffect(() => { toggleRef.current = toggle; });
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "[" || event.metaKey || event.ctrlKey || event.altKey || isTyping(event.target)) return;
+      if (event.key !== "[" || event.repeat || event.metaKey || event.ctrlKey || event.altKey || isTyping(event.target)) return;
       if (!window.matchMedia("(min-width: 1100px)").matches) return;
       event.preventDefault();
       toggleRef.current();
@@ -77,7 +77,7 @@ export function AppSidebar({ pathname, workspace, links, state }: { pathname: st
         <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className="app-brand" href="/dashboard" aria-label="PastPaperPrep home" onClick={() => track("logo")}>
           <span className="brand-mark"><BookOpenText weight="bold" /></span><span className="app-nav-label">PastPaperPrep</span>
         </IntentPrefetchLink>
-        <button type="button" className="app-collapse" aria-controls={navId} aria-expanded={!rail} aria-label={rail ? "Expand sidebar" : "Collapse sidebar"} title={`${rail ? "Expand" : "Collapse"} sidebar ( [ )`} onClick={toggle}>
+        <button type="button" className="app-collapse" aria-controls={navId} aria-expanded={!rail} aria-label="Sidebar" title={`${rail ? "Expand" : "Collapse"} sidebar ( [ )`} onClick={toggle}>
           <SidebarSimple weight="bold" aria-hidden="true" />
         </button>
       </div>
@@ -109,7 +109,7 @@ export function AppSidebar({ pathname, workspace, links, state }: { pathname: st
 }
 
 /** The account button: a disclosure with Plan & credits, Settings, the theme and Sign out. */
-export function AccountMenu({ name, active, onPick, placement = "up" }: { name: string | null; active: boolean; onPick: (item: string) => void; placement?: "up" | "down" }) {
+export function AccountMenu({ name, active, onPick }: { name: string | null; active: boolean; onPick: (item: string) => void }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -129,8 +129,8 @@ export function AccountMenu({ name, active, onPick, placement = "up" }: { name: 
   const label = name ?? "Account";
   const pick = (item: string) => { onPick(item); setOpen(false); };
   return (
-    <div ref={root} className="app-account" data-placement={placement}>
-      <button ref={button} type="button" className="app-nav-item app-account-button" data-tip={label} aria-expanded={open} aria-controls={menuId} aria-current={active ? "page" : undefined} onClick={() => setOpen((value) => !value)}>
+    <div ref={root} className="app-account">
+      <button ref={button} type="button" className={`app-nav-item app-account-button${active ? " is-active" : ""}`} data-tip={label} aria-expanded={open} aria-controls={menuId} onClick={() => setOpen((value) => !value)}>
         <span className="app-avatar" aria-hidden="true">{label.charAt(0).toUpperCase()}</span><span className="app-nav-label">{label}</span>
       </button>
       <div id={menuId} className="app-account-menu" hidden={!open}>

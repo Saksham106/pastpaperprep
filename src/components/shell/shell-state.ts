@@ -10,11 +10,12 @@ import { isShellState, type ShellState } from "@/lib/shell-subjects";
  * the subjects it already computed on the server so both agree.
  */
 
-export const SHELL_CACHE_MS = 10 * 60_000;
+/** Short enough that a new plan shows soon after checkout; account and checkout pages also refresh it (below). */
+export const SHELL_CACHE_MS = 3 * 60_000;
 const cacheKey = (accountId: string) => `ppp-shell:${accountId}`;
 
 let current: { accountId: string; state: ShellState } | null = null;
-let inFlight: Promise<void> | null = null;
+let inFlight: { accountId: string; request: Promise<void> } | null = null;
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((listener) => listener());
 
@@ -43,15 +44,15 @@ export function seedShellState(state: ShellState) {
   notify();
 }
 
-function load(accountId: string) {
-  const cached = readCache(accountId);
+function load(accountId: string, fresh: boolean) {
+  const cached = fresh ? null : readCache(accountId);
   if (cached) {
     current = { accountId, state: cached };
     notify();
     return;
   }
-  if (inFlight) return;
-  inFlight = fetch("/api/shell", { cache: "no-store", credentials: "same-origin" })
+  if (inFlight?.accountId === accountId) return;
+  const request = fetch("/api/shell", { cache: "no-store", credentials: "same-origin" })
     .then((response) => response.ok ? response.json() : null)
     .then((value) => {
       // The account may have changed while the request was out; only keep an answer for the one still signed in.
@@ -60,24 +61,42 @@ function load(accountId: string) {
       writeCache(accountId, value);
       notify();
     })
-    .catch(() => { /* The sidebar works without subjects. */ })
-    .finally(() => { inFlight = null; });
+    // The sidebar works without subjects; a failed read is tried again on the next page.
+    .catch(() => {})
+    .finally(() => { if (inFlight?.request === request) inFlight = null; });
+  inFlight = { accountId, request };
 }
+
+/** Pages where the plan may just have changed: always read it afresh there. */
+const PLAN_PAGES = /^\/(account|subscription)(\/|$)/;
 
 const subscribe = (listener: () => void) => {
   listeners.add(listener);
   return () => listeners.delete(listener);
 };
 
-/** The signed-in student's shell data, or null until it loads (or when signed out). */
-export function useShellState(enabled: boolean): ShellState | null {
+/**
+ * The signed-in student's shell data, or null until it loads (or when signed out). Checked again on each page change:
+ * a missing answer (a failed read) is fetched again, and account / checkout pages always read afresh.
+ */
+export function useShellState(enabled: boolean, pathname = ""): ShellState | null {
   const snapshot = useSyncExternalStore(subscribe, () => current, () => null);
   const accountId = enabled ? browserAccountId() : undefined;
   useEffect(() => {
     if (!accountId) return;
-    if (current?.accountId !== accountId) load(accountId);
-  }, [accountId]);
+    const fresh = PLAN_PAGES.test(pathname);
+    if (fresh || current?.accountId !== accountId) load(accountId, fresh);
+  }, [accountId, pathname]);
   return snapshot && snapshot.accountId === accountId ? snapshot.state : null;
+}
+
+/** Sign-out: drop the cached name and subjects from this tab. */
+export function forgetShellState() {
+  current = null;
+  try {
+    for (const key of Object.keys(window.sessionStorage)) if (key.startsWith("ppp-shell:")) window.sessionStorage.removeItem(key);
+  } catch { /* private mode */ }
+  notify();
 }
 
 /** Test hook: forget everything held in memory. */

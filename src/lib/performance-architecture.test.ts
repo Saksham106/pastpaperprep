@@ -47,6 +47,7 @@ describe("serverless performance boundaries", () => {
       // Signed-in cancel / pause pages (no CDN cache; they read the session like /account).
       "/subscription/:path*",
       "/dashboard/:path*",
+      "/practice/:path*",
       "/progress/:path*",
       // /pricing is CDN-served; only the dev-only preview fence stays in the proxy.
       "/pricing/preview",
