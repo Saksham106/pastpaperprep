@@ -141,7 +141,9 @@ export function MathHtml({ as: Tag = "span", tex, display = false, text, links }
       else setUnavailable(failed);
     };
     const unsubscribe = subscribe(update);
-    if (failed) queueMicrotask(update);
+    // A load that settled after this render but before this effect has already notified: catch up now (Safari starts
+    // the warm-up load at once, so it can land mid-navigation and the maths would otherwise stay blank).
+    if (loaded || failed) queueMicrotask(update);
     loadTexRenderer().catch(() => {});
     return unsubscribe;
   }, [renderer, source, firstSource]);

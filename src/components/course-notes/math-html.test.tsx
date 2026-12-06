@@ -1,4 +1,4 @@
-import { act } from "react";
+import { act, startTransition } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -55,6 +55,47 @@ describe("MathHtml", () => {
     const late = mount();
     act(() => createRoot(late).render(<fresh.MathHtml text={TEXT} />));
     expect(late.innerHTML).toBe(`<span>${renderInlineHtml(TEXT)}</span>`);
+  });
+
+  describe("when KaTeX finishes loading between a fresh mount's render and its effect", () => {
+    // Safari has no requestIdleCallback, so the warm-up load starts at once and can land while React is still
+    // committing a client-side navigation: the load's notice then goes out before the new maths has subscribed.
+    let release: (() => void) | undefined;
+    beforeEach(() => {
+      release = undefined;
+      vi.resetModules();
+      vi.doMock("@/lib/course-notes/tex-render", async (importOriginal) => {
+        const mod = await importOriginal();
+        await new Promise<void>((resolve) => (release = resolve));
+        return mod;
+      });
+    });
+    afterEach(() => {
+      vi.doUnmock("@/lib/course-notes/tex-render");
+      (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    });
+
+    it("still renders the maths, never a blank", async () => {
+      const fresh = await import("./MathHtml");
+      const load = fresh.loadTexRenderer();
+      await vi.waitFor(() => expect(release).toBeTypeOf("function"));
+      // Real scheduling, not act(): React commits the DOM in one task and runs passive effects in a later one.
+      (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = false;
+      const root = mount();
+      const committed = new Promise<void>((resolve) => {
+        const observer = new MutationObserver(() => {
+          observer.disconnect();
+          resolve();
+        });
+        observer.observe(root, { childList: true });
+      });
+      // A Next.js navigation renders the new page in a transition.
+      startTransition(() => createRoot(root).render(<fresh.MathHtml tex={TEX} />));
+      await committed; // the empty <span> is in the DOM; its effect hasn't run yet
+      release?.();
+      await load;
+      await vi.waitFor(() => expect(root.innerHTML).toBe(`<span>${renderTex(TEX, false)}</span>`));
+    });
   });
 
   describe("when KaTeX can't be loaded", () => {
