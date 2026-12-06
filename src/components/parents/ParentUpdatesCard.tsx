@@ -48,8 +48,8 @@ export function ParentUpdatesCard() {
     <h2 id="parent-updates-title">Weekly update for a parent</h2>
     {update && update.status !== "expired" ? <>
       <p className={styles.lede}>
-        {update.status === "active" ? <><span className={styles.pill}>On</span>{update.parentEmail} · Mondays</>
-          : update.status === "paused" ? "Paused after 3 quiet weeks."
+        {update.status === "active" ? <><span className={styles.pill}>On</span>Every Monday to {update.parentEmail}</>
+          : update.status === "paused" ? "Paused after 3 weeks without practice."
           : `Waiting for ${update.parentEmail} to confirm.`}
         {update.status === "pending" && unsure ? " We couldn't check the email went out. If it doesn't arrive, cancel and send it again." : ""}
       </p>
@@ -58,10 +58,11 @@ export function ParentUpdatesCard() {
         <button type="button" onClick={() => call("DELETE")} disabled={busy}>{update.status === "pending" ? "Cancel" : "Stop sending"}</button>
       </div>
     </> : <>
-      <p className={styles.lede}>One short email each Monday: questions practised in each subject, and their streak.{update?.status === "expired" ? " Your last request expired; send it again." : ""}</p>
-      <label className={styles.field}>Parent&apos;s email<input type="email" autoComplete="off" value={email} onChange={(event) => setEmail(event.target.value)} maxLength={254} /></label>
-      <label className={styles.field}>Your first name (what they&apos;ll see)<input type="text" autoComplete="given-name" value={name} onChange={(event) => setName(event.target.value)} maxLength={40} /></label>
-      <div className={styles.actions}><button type="button" className="button primary" onClick={request} disabled={busy || !email.trim() || !name.trim()}>Send for confirmation</button></div>
+      <p className={styles.lede}>Your parent gets one short email each Monday: questions practised, how you marked them, and topics to work on.{update?.status === "expired" ? " Your last request expired, so send it again." : ""}</p>
+      <label className={styles.field}>Your first name<span className={styles.hint}>Shown to your parent</span><input type="text" autoComplete="given-name" value={name} onChange={(event) => setName(event.target.value)} maxLength={40} /></label>
+      <label className={styles.field}>Parent&apos;s email<input type="email" autoComplete="off" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="parent@example.com" maxLength={254} /></label>
+      <div className={styles.actions}><button type="button" className="button primary" onClick={request} disabled={busy || !email.trim() || !name.trim()}>Send to my parent</button></div>
+      <p className={styles.fine}>They confirm by email before anything is sent.</p>
     </>}
     {error ? <p className={styles.error} role="alert">{error}</p> : null}
   </section>;

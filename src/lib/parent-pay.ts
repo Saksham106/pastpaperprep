@@ -2,6 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { BANK_CATALOG } from "@/lib/catalog";
 import { formatPrice, priceForBankCount, type BillingInterval } from "@/lib/pricing-model";
 import { getBillingPlan, type StripeConfig } from "@/lib/stripe-config";
+import { EMAIL_FONT, emailButton, emailDocument, emailHeading, emailPanel, emailParagraph, emailQuote, emailTicks, escapeHtml } from "@/lib/email-layout";
 
 /**
  * Parent pay link rules (server-only: node:crypto). A student picks a plan; we keep a snapshot of the
@@ -46,8 +47,13 @@ export function resolveParentPlan(productId: unknown, interval: unknown, selecte
   };
 }
 
-const bankName = (productId: string) => BANK_CATALOG.find((bank) => bank.productId === productId)?.shortName ?? null;
-const bankNameBySlug = (slug: string) => BANK_CATALOG.find((bank) => bank.slug === slug)?.shortName ?? slug;
+/** A bank name a parent can place: the board first ("IB Physics HL", "IGCSE Mathematics 0580"). */
+function parentBankName(bank: { shortName: string; qualification: string }): string {
+  const board = bank.qualification.replace(/^Cambridge /, "").replace(/ Diploma$/, "");
+  return bank.shortName.startsWith(`${board} `) ? bank.shortName : `${board} ${bank.shortName}`;
+}
+const bankName = (productId: string) => { const bank = BANK_CATALOG.find((entry) => entry.productId === productId); return bank ? parentBankName(bank) : null; };
+const bankNameBySlug = (slug: string) => { const bank = BANK_CATALOG.find((entry) => entry.slug === slug); return bank ? parentBankName(bank) : slug; };
 
 /**
  * `priceLabel` is always per month ("$18 a month"); `billingLabel` says what is actually charged
@@ -114,8 +120,6 @@ export function maskParentEmail(email: string): string {
 
 export const sameAddress = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
 
-const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]!);
-
 /** What PastPaperPrep does, in three lines, for the parent email and the pay page. */
 export const PARENT_PITCH: readonly string[] = [
   "Real past-paper questions, sorted by topic",
@@ -128,30 +132,42 @@ export function buildParentPayEmail(input: { to: string; studentName: string | n
   const who = input.studentName ?? "Your child";
   const until = input.expiresAt.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
   const subject = `${who} asked you to pay for PastPaperPrep`;
-  const price = input.plan.billingLabel === "Billed monthly" ? `${input.plan.priceLabel}` : `${input.plan.priceLabel} (${input.plan.billingLabel})`;
+  const billing = `${input.plan.billingLabel} · cancel any time`;
   const text = [
-    "Hi,",
+    `${who} asked you to pay for PastPaperPrep`,
     "",
-    `${who} would like ${input.plan.title} on PastPaperPrep, for IGCSE, IB, A Level and CBSE revision:`,
+    "PastPaperPrep is past-paper practice for IGCSE, IB, A Level and CBSE students.",
     ...PARENT_PITCH.map((line) => `- ${line}`),
     "",
-    `It's ${price}. Cancel any time.`,
+    `${input.plan.title}${input.plan.detail ? `: ${input.plan.detail}` : ""}`,
+    `${input.plan.priceLabel}. ${billing}.`,
     "",
     `Review and pay: ${input.url}`,
     "",
     ...(input.quote ? [`"${input.quote.quote}" ${input.quote.name}, ${input.quote.detail}`, ""] : []),
-    `The link works until ${until}. If you weren't expecting this, ignore it; nothing is charged.`,
+    `This link works until ${until}. Not expecting it? Ignore this email and nothing is charged.`,
+    "",
+    "Questions? hello@pastpaperprep.com",
   ].join("\n");
-  const html = `<!doctype html><html><body style="margin:0;padding:24px;background:#f1f2ef;font-family:Arial,sans-serif;color:#191917">
-<div style="max-width:480px;margin:0 auto;background:#ffffff;border:1px solid #d8d8d1;border-radius:12px;padding:24px;font-size:15px;line-height:1.55">
-<p style="margin-top:0">Hi,</p>
-<p style="margin-bottom:8px">${escapeHtml(who)} would like <strong>${escapeHtml(input.plan.title)}</strong> on PastPaperPrep, for IGCSE, IB, A Level and CBSE revision:</p>
-<ul style="margin:0 0 14px;padding-left:20px">${PARENT_PITCH.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul>
-<p style="margin:0 0 16px">It's <strong>${escapeHtml(input.plan.priceLabel)}</strong>${input.plan.billingLabel === "Billed monthly" ? "" : ` (${escapeHtml(input.plan.billingLabel)})`}. Cancel any time.</p>
-<p><a href="${escapeHtml(input.url)}" style="display:inline-block;background:#2f5bea;color:#ffffff;text-decoration:none;font-weight:600;padding:11px 18px;border-radius:999px">Review and pay</a></p>
-${input.quote ? `<p style="margin:20px 0 0;padding-left:12px;border-left:2px solid #c9d3f7;font-family:Georgia,serif;font-size:15px">&ldquo;${escapeHtml(input.quote.quote)}&rdquo;<br><span style="font-family:Arial,sans-serif;color:#66645f;font-size:13px">${escapeHtml(input.quote.name)}, ${escapeHtml(input.quote.detail)}</span></p>` : ""}
-<p style="color:#66645f;font-size:13px">The link works until ${escapeHtml(until)}. If you weren't expecting this, ignore it; nothing is charged.</p>
-</div></body></html>`;
+  const [amount] = input.plan.priceLabel.split(" a month");
+  const F = `font-family:${EMAIL_FONT};`;
+  const planPanel = emailPanel(
+    `<p style="margin:0;${F}font-size:17px;line-height:1.4;font-weight:700;color:#191917">${escapeHtml(input.plan.title)}</p>`
+    + (input.plan.detail ? `<p style="margin:4px 0 0;${F}font-size:15px;line-height:1.5;color:#66645f">${escapeHtml(input.plan.detail)}</p>` : "")
+    + `<p style="margin:14px 0 0;${F}font-size:16px;line-height:1.2;color:#66645f"><span style="font-size:30px;font-weight:700;letter-spacing:-0.02em;color:#191917">${escapeHtml(amount)}</span>&nbsp;a month</p>`
+    + `<p style="margin:6px 0 0;${F}font-size:15px;line-height:1.4;color:#66645f">${escapeHtml(billing)}</p>`,
+  );
+  const html = emailDocument({
+    title: subject,
+    preheader: `${input.plan.title} · ${input.plan.priceLabel} · cancel any time`,
+    body: emailHeading(`${who} asked you to pay for PastPaperPrep`)
+      + emailParagraph("Past-paper practice for IGCSE, IB, A Level and CBSE students.", { muted: true, margin: "0 0 20px" })
+      + emailTicks(PARENT_PITCH)
+      + planPanel
+      + emailButton(input.url, "Review and pay")
+      + (input.quote ? emailQuote(input.quote) : "")
+      + emailParagraph(`This link works until ${escapeHtml(until)}. Not expecting it? Ignore this email and nothing is charged.`, { muted: true, size: 14, margin: "0" }),
+  });
   return { to: input.to, subject, text, html };
 }
 

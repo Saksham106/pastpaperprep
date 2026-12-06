@@ -18,10 +18,10 @@ export function ParentUpdateAction({ kind, token }: { kind: "confirm" | "stop"; 
     setState("error");
   }
   if (state === "done") {
-    return <div className={styles.done}><div className={styles.tick} aria-hidden="true">✓</div><p className={styles.lede}>{kind === "confirm" ? "Done. The first update arrives next Monday." : "Done. No more weekly updates."}</p></div>;
+    return <div className={styles.done}><div className={styles.tick} aria-hidden="true">✓</div><p className={styles.lede}>{kind === "confirm" ? "You're all set. The first update arrives next Monday." : "Done. You won't get any more weekly updates."}</p></div>;
   }
   return <>
-    <button type="button" className={`button primary ${styles.full}`} onClick={go} disabled={state === "busy"}>{kind === "confirm" ? "Confirm" : "Unsubscribe"}</button>
+    <button type="button" className={`button primary ${styles.full}`} onClick={go} disabled={state === "busy"}>{kind === "confirm" ? "Yes, send me updates" : "Unsubscribe"}</button>
     {message ? <p className={styles.error} role="alert">{message}</p> : null}
   </>;
 }

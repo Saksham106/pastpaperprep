@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildConfirmEmail, buildWeeklyEmail, dueWeek, parentUpdatesMode, summariseWeek } from "@/lib/parent-updates";
+import { buildConfirmEmail, buildWeeklyEmail, dueWeek, parentUpdatesMode, summariseWeek, weekGradesFrom } from "@/lib/parent-updates";
 import type { PracticeRow } from "@/lib/practice-progress";
 
 const at = (iso: string, bank = "ib-hl", questionId = iso): PracticeRow => ({ bank, questionId, at: new Date(iso) });
@@ -49,7 +49,8 @@ describe("weekly parent update rules", () => {
     expect(email.html).toContain("Al&lt;ex");
     expect(email.html).not.toContain("Al<ex");
     expect(email.text).toContain("30 Nov – 6 Dec");
-    expect(email.text).toContain("4 weeks streak");
+    expect(email.text).toContain("34 questions practised · 4 weeks in a row");
+    expect(email.html).toContain('<meta name="viewport"');
     expect(email.text).not.toContain("Self-marked");
     expect(email.text).not.toContain("Pepper");
     expect(email.headers).toEqual({ "List-Unsubscribe": "<https://pastpaperprep.com/api/parent-updates/unsubscribe?t=t>", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" });
@@ -59,19 +60,32 @@ describe("weekly parent update rules", () => {
       summary: { practised: 10, banks: [], streak: null, grades: { got: 5, partly: 3, missed: 2, pepperEarned: 22, pepperAvailable: 30, weakTopics: ["Vectors", "Probability", "Calculus", "Extra"] } },
       unsubscribeUrl: "u", oneClickUrl: "o",
     });
-    expect(graded.text).toContain("73% marks with Pepper");
-    expect(graded.text).toContain("Self-marked: 5 got it · 3 partly · 2 missed");
+    expect(graded.text).toContain("73% AI-marked score");
+    expect(graded.text).toContain("How Alex marked their answers: 5 right, 3 partly, 2 missed");
     expect(graded.text).toContain("Topics to work on: Vectors, Probability, Calculus");
-    expect(graded.text).not.toContain("streak");
+    expect(graded.text).not.toContain("in a row");
 
     const quiet = buildWeeklyEmail({ to: "p@example.com", name: "Alex", weekStart: "2026-11-30", summary: { practised: 0, banks: [], streak: null, grades: null }, unsubscribeUrl: "u", oneClickUrl: "o" });
     expect(quiet.subject).toBe("Alex's week");
-    expect(quiet.text).toContain("Alex didn't practise this week.");
+    expect(quiet.text).toContain("Alex didn't practise on PastPaperPrep this week.");
   });
 
   it("asks the parent to confirm, and never includes the student's email", () => {
     const email = buildConfirmEmail({ to: "p@example.com", name: "Alex", confirmUrl: "https://pastpaperprep.com/parent-updates/confirm/x" });
     expect(email.subject).toBe("Alex wants to send you weekly practice updates");
-    expect(email.text).toContain("Nothing is sent unless you confirm.");
+    expect(email.text).toContain("Nothing is sent unless you confirm");
+    expect(email.text).not.toContain("p@example.com");
+    expect(email.html).toContain("Yes, send me updates");
+  });
+
+  it("adds up a week's grades across banks, keeping three topics", () => {
+    const bank = (got: number, partly: number, missed: number, earned: number, available: number, topics: string[]) => ({
+      bank: "b", practised: 0, graded: got + partly + missed, got, partly, missed, pepper: { earned, available },
+      weakTopics: topics.map((topic) => ({ bank: "b", topic, graded: 2, right: 0, score: 0, retry: 2 })),
+    });
+    expect(weekGradesFrom([bank(3, 1, 1, 4, 10, ["Vectors", "Probability"]), bank(2, 0, 1, 0, 0, ["Vectors", "Calculus", "Extra"])]))
+      .toEqual({ got: 5, partly: 1, missed: 2, pepperEarned: 4, pepperAvailable: 10, weakTopics: ["Vectors", "Probability", "Calculus"] });
+    expect(weekGradesFrom([])).toBeNull();
+    expect(weekGradesFrom([bank(0, 0, 0, 0, 0, [])])).toBeNull();
   });
 });
