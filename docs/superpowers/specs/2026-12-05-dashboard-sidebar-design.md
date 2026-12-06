@@ -40,7 +40,7 @@ Anything else keeps the top bar.
 ## Sidebar (desktop)
 
 - 240 px wide, collapsible to a 64 px icon rail with tooltips (research: 240–280 px expanded, 56–72 px rail). The collapse toggle sits next to the logo and has `aria-expanded`; the choice is remembered in localStorage and applied before paint.
-- Default state: expanded, except on workspace pages (`/banks/*`, `/worksheets/build`), where it starts as the rail so questions keep their width. A saved choice wins. The `[` key toggles it (Linear's shortcut) when focus isn't in a text field.
+- Default state: expanded, except on workspace pages (`/banks/*`, `/worksheets/build`), where it starts as the rail so questions keep their width. A saved choice wins. ⌘\ / Ctrl+\ toggles it (Notion's shortcut; a modifier rather than a bare key, for WCAG 2.1.4).
 - A "Skip to content" link comes before the sidebar.
 - `/progress` and `/account/*` keep their own settings sub-nav inside the page; the app sidebar sits to its left.
 - Order:
@@ -160,3 +160,17 @@ Every signed-in page was screenshotted with a local fake session at 1920, 1440, 
 - **Short screens (rail).** The rail's icons ran under the Plans/account icons, because hover names needed `overflow: visible`. The names are now a fixed tooltip, so the icon list scrolls.
 - **Account on phones.** There was a 50 px gap under the tabs, and the Settings tab was cut off. The tabs now drop their icons below 520 px. Pepper credits text no longer squeezes beside the pack buttons, which wrap below instead.
 - **Builder without a plan.** The notice had no padding and a plain heading.
+
+## Review fixes (2026-12-05)
+
+From the external UI review. Fixed:
+
+- **Past-paper archive.** Variant chips overlapped beside the sidebar at 768–1100 px. The matrix now switches to session cards by its own width (container query: 920 px for four papers, 1010 px for six), not the viewport. Guests at 768–820 px, who had some overlap too, also get the cards.
+- **Cheat sheets.** The sheet was sized by `100vw`, so it ran under the right edge next to the sidebar. It now fits its parent.
+- **Phone Me sheet.** The page behind it no longer scrolls, and the sheet closes when the screen widens to the sidebar layout. Focus goes back to the opener only if it is still visible.
+- **Sidebar shortcut.** The bare `[` key became ⌘\ / Ctrl+\ (WCAG 2.1.4: single-key shortcuts need a modifier, an off switch or focus scope).
+- **Signed-in "Practice by topic"** in the public header goes to `/practice` and is marked current there.
+- **Small phones.** The account tab row scrolls the current tab into view. The Practice mode switch drops its icons below 380 px, so "Full past papers" fits at 320 px.
+- **Dashboard rows.** Topics, Past papers and Notes links are named per subject ("Notes for Chemistry HL").
+
+Not taken, with reasons: the Continue carousel rework and the tablet labelled overlay are already listed follow-ups; removing the Practice mode switch, lighter Topics buttons, and renaming Me to More are design changes nobody asked for; "My account" → /progress was a deliberate choice; the Me sheet already closes on Escape and backdrop click; phone marking-sheet height and the password page backdrop are existing behaviour outside this PR.

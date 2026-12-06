@@ -92,14 +92,19 @@ describe("SiteFrame", () => {
     expect(container.querySelector(".app-rail-tip")).toBeNull();
   });
 
-  it("toggles with [ but not while typing", async () => {
+  it("toggles with ⌘\\ / Ctrl+\\, never a bare key (WCAG 2.1.4)", async () => {
     document.documentElement.dataset.session = "1";
     usePathname.mockReturnValue("/dashboard");
     render(<SiteFrame><input aria-label="Search" /></SiteFrame>);
-    act(() => { fireEvent.keyDown(screen.getByLabelText("Search"), { key: "[" }); });
-    expect(document.documentElement.dataset.sidebar).toBeUndefined();
     act(() => { fireEvent.keyDown(window, { key: "[" }); });
+    act(() => { fireEvent.keyDown(window, { key: "\\" }); });
+    expect(document.documentElement.dataset.sidebar).toBeUndefined();
+    act(() => { fireEvent.keyDown(window, { key: "\\", ctrlKey: true }); });
     expect(document.documentElement.dataset.sidebar).toBe("rail");
+    // The preference store hears the change through a MutationObserver: let it re-render first.
+    await waitFor(() => expect(screen.getByRole("button", { name: "Sidebar" })).toHaveAttribute("aria-expanded", "false"));
+    act(() => { fireEvent.keyDown(screen.getByLabelText("Search"), { key: "\\", metaKey: true }); });
+    expect(document.documentElement.dataset.sidebar).toBe("full");
   });
 
   it("uses a cached answer instead of asking again", async () => {

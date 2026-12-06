@@ -32,9 +32,9 @@ describe("HomeContent", () => {
     const list = screen.getByRole("region", { name: "Your subjects" });
     const rows = within(list).getAllByRole("listitem");
     expect(rows).toHaveLength(2);
-    expect(within(rows[0]).getByRole("link", { name: "Topics" })).toHaveAttribute("href", "/banks/igcse");
-    expect(within(rows[0]).getByRole("link", { name: "Notes" })).toHaveAttribute("href", "/revision-notes/igcse-maths-0580");
-    expect(within(rows[1]).queryByRole("link", { name: "Notes" })).toBeNull();
+    expect(within(rows[0]).getByRole("link", { name: /^Topics for / })).toHaveAttribute("href", "/banks/igcse");
+    expect(within(rows[0]).getByRole("link", { name: /^Notes for / })).toHaveAttribute("href", "/revision-notes/igcse-maths-0580");
+    expect(within(rows[1]).queryByRole("link", { name: /^Notes for / })).toBeNull();
     expect(within(rows[1]).getByText("Free: 2019–2020")).toBeInTheDocument();
     expect(within(list).getByRole("link", { name: /All subjects/ })).toHaveAttribute("href", "/practice");
     // Never a second subject list, and no plan line on a paid account.

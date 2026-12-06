@@ -2122,6 +2122,12 @@ main { min-height: 72vh; }
   .practice-mode-switch { width: 100%; }
   .practice-mode-switch button { min-height: 46px; padding: 0 10px; font-size: .88rem; }
 }
+/* Small phones (320px): both labels fit without icons instead of pushing the page sideways. */
+@media (max-width: 380px) {
+  .practice-mode-switch { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .practice-mode-switch button { padding: 0 6px; font-size: .84rem; }
+  .practice-mode-switch button svg { display: none; }
+}
 
 /* 3. Plan artwork: keep the represented figures' heads inside the visible, unmasked band. */
 .plan-art {

@@ -33,6 +33,13 @@ export function AppTabBar({ pathname, links, state }: { pathname: string; links:
   const close = () => sheet.current?.close();
   // A client navigation from the sheet leaves this layout mounted: close it when the page changes.
   useEffect(() => { close(); }, [pathname]);
+  // Rotating or widening past the phone layout swaps in the sidebar: the phone sheet shouldn't stay over it.
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 768px)");
+    const onChange = () => { if (wide.matches) close(); };
+    wide.addEventListener("change", onChange);
+    return () => wide.removeEventListener("change", onChange);
+  }, []);
   const label = state?.name ?? "Account";
 
   return (
@@ -59,7 +66,11 @@ export function AppTabBar({ pathname, links, state }: { pathname: string; links:
       <dialog ref={sheet} className="app-me-sheet" aria-label="Me"
         onClick={(event) => { if (event.target === event.currentTarget) close(); }}
         // Back to the button that opened it, unless a link in it opened another page.
-        onClose={() => { if (openedOn.current === pathname) opener.current?.focus(); }}>
+        onClose={() => {
+          const button = opener.current;
+          // A hidden opener (the phone bar after a resize) can't take focus; leave it with the page.
+          if (openedOn.current === pathname && button?.getClientRects().length) button.focus();
+        }}>
         <div className="app-me-body">
           <p className="app-me-name">{label}</p>
           {inSheet.map((item) => (

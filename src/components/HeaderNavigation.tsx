@@ -10,8 +10,8 @@ import { usePapersHref } from "@/components/shell/usePapersHref";
 
 function current(pathname: string, destination: "papers" | "banks" | "pricing" | "account" | "worksheets" | "dashboard" | "login" | "notes") {
   if (destination === "papers") return pathname === "/past-papers" || pathname.startsWith("/past-papers/");
-  // Topic practice lives on the course picker (/dashboard) and the banks it opens.
-  if (destination === "banks") return pathname === "/dashboard" || pathname.startsWith("/banks/");
+  // Topic practice lives on the course picker (/dashboard for guests, /practice once signed in) and the banks it opens.
+  if (destination === "banks") return pathname === "/dashboard" || pathname === "/practice" || pathname.startsWith("/banks/");
   if (destination === "pricing") return pathname === "/pricing";
   if (destination === "account") return pathname === "/account" || pathname.startsWith("/account/") || pathname === "/progress";
   if (destination === "worksheets") return pathname === "/worksheets" || pathname.startsWith("/worksheets/");
@@ -28,7 +28,7 @@ export function HeaderNavigation({ authenticated, workspaceIcon, menuOpen = fals
       {/* Desktop: page links sit in the bar's center column, account actions on the right. The phone menu lists both. */}
       <div className="nav-pages">
         {pastPapers && <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className={current(pathname, "papers") ? "nav-active" : undefined} aria-current={current(pathname, "papers") ? "page" : undefined} href={papersHref}>Full past papers</IntentPrefetchLink>}
-        <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className={current(pathname, "banks") ? "nav-active" : undefined} aria-current={current(pathname, "banks") ? "page" : undefined} href="/dashboard" onClick={() => requestPracticeMode("topics")}>Practice by topic</IntentPrefetchLink>
+        <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className={current(pathname, "banks") ? "nav-active" : undefined} aria-current={current(pathname, "banks") ? "page" : undefined} href={authenticated ? "/practice" : "/dashboard"} onClick={() => requestPracticeMode("topics")}>Practice by topic</IntentPrefetchLink>
         {notes && <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className={current(pathname, "notes") ? "nav-active" : undefined} aria-current={current(pathname, "notes") ? "page" : undefined} href={NOTES_HOME_HREF}>Notes</IntentPrefetchLink>}
         <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className={`nav-pricing${current(pathname, "pricing") ? " nav-active" : ""}`} aria-current={current(pathname, "pricing") ? "page" : undefined} href="/pricing">Pricing</IntentPrefetchLink>
       </div>

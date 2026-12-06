@@ -33,11 +33,6 @@ export function shellItems({ papersHref, notes, pastPapers }: ShellLinks): { pla
   };
 }
 
-function isTyping(target: EventTarget | null) {
-  const element = target as HTMLElement | null;
-  return Boolean(element && (element.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(element.tagName)));
-}
-
 export function AppSidebar({ pathname, workspace, links, state }: { pathname: string; workspace: boolean; links: ShellLinks; state: ShellState | null }) {
   const preference = useSidebarPreference();
   const rail = preference === "rail" || (preference === null && workspace);
@@ -46,15 +41,17 @@ export function AppSidebar({ pathname, workspace, links, state }: { pathname: st
   const { places, yours } = shellItems(links);
   const navId = useId();
   const toggle = () => saveSidebarPreference(rail ? "full" : "rail");
+  // The shell mounts after hydration, so reading the platform here can't mismatch the server HTML.
+  const shortcut = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.userAgent) ? "⌘\\" : "Ctrl+\\";
   // Tablets always get the rail (CSS), whatever the saved choice.
   const track = (item: string) => trackProductEvent("nav_click", { surface: rail || !window.matchMedia("(min-width: 1100px)").matches ? "rail" : "sidebar", item });
 
-  // "[" collapses or expands the sidebar, as in Linear, unless the student is typing.
+  // ⌘\ / Ctrl+\ collapses or expands the sidebar (as in Notion). A modifier, not a bare key: WCAG 2.1.4.
   const toggleRef = useRef(toggle);
   useEffect(() => { toggleRef.current = toggle; });
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "[" || event.repeat || event.metaKey || event.ctrlKey || event.altKey || isTyping(event.target)) return;
+      if (event.key !== "\\" || event.repeat || !(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey) return;
       if (!window.matchMedia("(min-width: 1100px)").matches) return;
       event.preventDefault();
       toggleRef.current();
@@ -90,7 +87,7 @@ export function AppSidebar({ pathname, workspace, links, state }: { pathname: st
         <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className="app-brand" href="/dashboard" aria-label="PastPaperPrep home" onClick={() => track("logo")}>
           <span className="brand-mark"><BookOpenText weight="bold" /></span><span className="app-nav-label">PastPaperPrep</span>
         </IntentPrefetchLink>
-        <button type="button" className="app-collapse" aria-controls={navId} aria-expanded={!rail} aria-label="Sidebar" title={`${rail ? "Expand" : "Collapse"} sidebar ( [ )`} onClick={toggle}>
+        <button type="button" className="app-collapse" aria-controls={navId} aria-expanded={!rail} aria-label="Sidebar" title={`${rail ? "Expand" : "Collapse"} sidebar (${shortcut})`} onClick={toggle}>
           <SidebarSimple weight="bold" aria-hidden="true" />
         </button>
       </div>

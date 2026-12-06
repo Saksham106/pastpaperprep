@@ -57,9 +57,9 @@ export function HomeContent({ subjects, shell, accessibleBanks, availableBanks, 
                   <CourseIcon tone={subject.tone} />
                   <div className="home-subject-copy"><strong>{subject.name}</strong><span>{subject.status}</span></div>
                   <div className="home-subject-actions">
-                    <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className="button primary" href={subject.topicsHref} onClick={() => open(subject.slug, "topics")}>Topics</IntentPrefetchLink>
-                    {papers ? <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href={papers.href} onClick={() => open(subject.slug, "papers")}>Past papers</IntentPrefetchLink> : null}
-                    {subject.notesHref ? <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href={subject.notesHref} onClick={() => open(subject.slug, "notes")}>Notes</IntentPrefetchLink> : null}
+                    <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className="button primary" href={subject.topicsHref} aria-label={`Topics for ${subject.name}`} onClick={() => open(subject.slug, "topics")}>Topics</IntentPrefetchLink>
+                    {papers ? <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href={papers.href} aria-label={`Past papers for ${subject.name}`} onClick={() => open(subject.slug, "papers")}>Past papers</IntentPrefetchLink> : null}
+                    {subject.notesHref ? <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href={subject.notesHref} aria-label={`Notes for ${subject.name}`} onClick={() => open(subject.slug, "notes")}>Notes</IntentPrefetchLink> : null}
                   </div>
                 </li>
               );

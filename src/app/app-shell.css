@@ -172,9 +172,11 @@
 .app-me-sheet {
   width: 100%; max-width: 520px; max-height: 85dvh; margin: auto auto 0; padding: 0;
   color: var(--ink); background: var(--surface-raised); border: 1px solid var(--line); border-bottom: 0; border-radius: 18px 18px 0 0;
-  box-shadow: 0 -24px 60px -24px rgb(0 0 0 / .4);
+  box-shadow: 0 -24px 60px -24px rgb(0 0 0 / .4); overscroll-behavior: contain;
 }
 .app-me-sheet::backdrop { background: rgb(15 15 12 / .4); }
+/* The page behind an open sheet stays put (a native modal dialog doesn't stop it scrolling). */
+:root:has(.app-me-sheet[open]) { overflow: hidden; }
 .app-me-body { display: grid; gap: 2px; padding: 14px 12px calc(14px + env(safe-area-inset-bottom)); }
 .app-me-name { margin: 0 0 6px; padding: 0 12px; color: var(--muted); font: 500 .72rem/1.4 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
 .app-me-body hr { width: 100%; margin: 6px 0; border: 0; border-top: 1px solid var(--line); }
