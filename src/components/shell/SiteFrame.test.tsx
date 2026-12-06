@@ -1,0 +1,109 @@
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+const usePathname = vi.fn(() => "/banks/igcse");
+vi.mock("next/navigation", () => ({ usePathname: () => usePathname() }));
+vi.mock("@/app/auth/actions", () => ({ signOut: vi.fn() }));
+vi.mock("next-themes", () => ({ useTheme: () => ({ resolvedTheme: "light", setTheme: vi.fn() }) }));
+const track = vi.fn();
+vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: (...args: unknown[]) => track(...args), browserAccountId: () => "11111111-1111-4111-8111-111111111111" }));
+
+import { SiteFrame } from "@/components/shell/SiteFrame";
+import { resetShellStateForTests } from "@/components/shell/shell-state";
+
+const state = { subjects: [{ slug: "igcse", name: "Mathematics 0580", tone: "math" }, { slug: "ib-chemistry-hl", name: "Chemistry HL", tone: "chemistry" }], plan: "free", name: "Maya" };
+
+beforeEach(() => {
+  usePathname.mockReturnValue("/banks/igcse");
+  resetShellStateForTests();
+  window.sessionStorage.clear();
+  window.localStorage.clear();
+  delete document.documentElement.dataset.session;
+  delete document.documentElement.dataset.sidebar;
+  track.mockReset();
+  vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(state), { status: 200 })));
+  window.matchMedia = vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() })) as unknown as typeof window.matchMedia;
+  HTMLDialogElement.prototype.showModal ??= function showModal(this: HTMLDialogElement) { this.setAttribute("open", ""); };
+  HTMLDialogElement.prototype.close ??= function close(this: HTMLDialogElement) { this.removeAttribute("open"); };
+});
+afterEach(() => vi.unstubAllGlobals());
+
+const page = <SiteFrame pastPapers notes paperBoards={[]}><main id="main-content">Page</main></SiteFrame>;
+
+describe("SiteFrame", () => {
+  it("adds no shell markup for guests, so crawlers see the public page", () => {
+    const { container } = render(page);
+    expect(container.querySelector(".app-sidebar, .app-tabbar, .app-topbar, .app-skip-link")).toBeNull();
+    expect(container.firstElementChild).toHaveAttribute("data-app", "");
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("marks only app pages, and workspace pages separately", () => {
+    usePathname.mockReturnValue("/pricing");
+    const { container, rerender } = render(page);
+    expect(container.firstElementChild).not.toHaveAttribute("data-app");
+    usePathname.mockReturnValue("/dashboard");
+    // A new element: React skips re-rendering an identical one.
+    rerender(<SiteFrame><main>Page</main></SiteFrame>);
+    expect(container.firstElementChild).toHaveAttribute("data-app", "");
+    expect(container.firstElementChild).not.toHaveAttribute("data-workspace");
+  });
+
+  it("shows the sidebar to a signed-in student with their subjects, the current one marked", async () => {
+    document.documentElement.dataset.session = "1";
+    render(page);
+    const nav = screen.getByRole("navigation", { name: "App" });
+    expect(within(nav).getByRole("link", { name: "Dashboard" })).toHaveAttribute("href", "/dashboard");
+    expect(within(nav).getByRole("link", { name: "Practice" })).toHaveAttribute("href", "/practice");
+    expect(within(nav).getByRole("link", { name: "Past papers" })).toHaveAttribute("href", "/past-papers");
+    expect(within(nav).getByRole("link", { name: "Notes" })).toHaveAttribute("href", "/revision-notes");
+    const subject = await within(nav).findByRole("link", { name: "Mathematics 0580" });
+    expect(subject).toHaveAttribute("aria-current", "page");
+    // The bank is marked through its subject, so Practice isn't marked as well.
+    expect(within(nav).getByRole("link", { name: "Practice" })).not.toHaveAttribute("aria-current");
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(screen.getAllByRole("link", { name: "Plans" })[0]).toHaveAttribute("href", "/pricing?from=sidebar");
+  });
+
+  it("starts as the rail on a bank page and remembers the student's choice", () => {
+    document.documentElement.dataset.session = "1";
+    const { container } = render(page);
+    expect(container.querySelector(".app-sidebar")).toHaveAttribute("data-rail", "");
+    const toggle = screen.getByRole("button", { name: "Expand sidebar" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    act(() => { fireEvent.click(toggle); });
+    expect(document.documentElement.dataset.sidebar).toBe("full");
+    expect(window.localStorage.getItem("ppp-sidebar")).toBe("full");
+  });
+
+  it("toggles with [ but not while typing", async () => {
+    document.documentElement.dataset.session = "1";
+    usePathname.mockReturnValue("/dashboard");
+    render(<SiteFrame><input aria-label="Search" /></SiteFrame>);
+    act(() => { fireEvent.keyDown(screen.getByLabelText("Search"), { key: "[" }); });
+    expect(document.documentElement.dataset.sidebar).toBeUndefined();
+    act(() => { fireEvent.keyDown(window, { key: "[" }); });
+    expect(document.documentElement.dataset.sidebar).toBe("rail");
+  });
+
+  it("uses a cached answer instead of asking again", async () => {
+    document.documentElement.dataset.session = "1";
+    window.sessionStorage.setItem("ppp-shell:11111111-1111-4111-8111-111111111111", JSON.stringify({ at: Date.now(), state: { ...state, plan: "paid" } }));
+    render(page);
+    expect(await screen.findAllByRole("link", { name: "Chemistry HL" })).not.toHaveLength(0);
+    expect(fetch).not.toHaveBeenCalled();
+    expect(screen.queryByRole("link", { name: "Plans" })).toBeNull();
+  });
+
+  it("gives phones a tab bar whose Me sheet holds the rest", () => {
+    document.documentElement.dataset.session = "1";
+    usePathname.mockReturnValue("/progress");
+    render(page);
+    const tabs = screen.getByRole("navigation", { name: "App tabs" });
+    expect(within(tabs).getAllByRole("link").map((link) => link.textContent)).toEqual(["Dashboard", "Practice", "Papers"]);
+    const me = within(tabs).getByRole("button", { name: "Me" });
+    expect(me).toHaveAttribute("aria-current", "page");
+    fireEvent.click(me);
+    expect(track).toHaveBeenCalledWith("nav_click", { surface: "tabbar", item: "me" });
+  });
+});

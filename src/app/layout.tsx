@@ -15,7 +15,10 @@ import { PageTransition } from "@/components/PageTransition";
 import { SOCIAL_IMAGE_URL, socialPreview } from "@/lib/seo";
 import "./globals.css";
 import "./motion.css";
+import "./app-shell.css";
 import { SESSION_HINT_SCRIPT } from "@/lib/supabase/auth-cookie";
+import { RAIL_HINT_SCRIPT } from "@/lib/app-shell";
+import { SiteFrame } from "@/components/shell/SiteFrame";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 const youngSerif = Young_Serif({ variable: "--font-young-serif", subsets: ["latin"], weight: "400" });
@@ -77,16 +80,19 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     // when this attribute is set; without it, opening a page from deep in a list animated part-way
     // and left the new page scrolled down (e.g. a bank opened from the home page's bank list).
     <html lang="en" className={`${geist.variable} ${mono.variable} ${youngSerif.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: SESSION_HINT_SCRIPT }} />{annualSale ? <script dangerouslySetInnerHTML={{ __html: ANNUAL_SALE_HINT_SCRIPT }} /> : null}</head>
+      <head><script dangerouslySetInnerHTML={{ __html: SESSION_HINT_SCRIPT + RAIL_HINT_SCRIPT }} />{annualSale ? <script dangerouslySetInnerHTML={{ __html: ANNUAL_SALE_HINT_SCRIPT }} /> : null}</head>
       <body data-build-revision={process.env.NEXT_PUBLIC_BUILD_REVISION ?? "local"}>
         <ThemeProvider attribute="data-theme" defaultTheme="light" enableColorScheme storageKey="pastpaperprep-theme" disableTransitionOnChange>
-          {annualSale ? <AnnualSaleBanner /> : null}
-          <SessionAwareSiteHeader pastPapers={pastPapers} paperBoards={paperBoards} notes={notesNavVisible()} />
-          <BankNavigationFeedback />
-          <main><PageTransition>{children}</PageTransition></main>
-          <SiteFooter />
+          <SiteFrame pastPapers={pastPapers} paperBoards={paperBoards} notes={notesNavVisible()}>
+            {annualSale ? <AnnualSaleBanner /> : null}
+            <SessionAwareSiteHeader pastPapers={pastPapers} paperBoards={paperBoards} notes={notesNavVisible()} />
+            <BankNavigationFeedback />
+            <main id="main-content"><PageTransition>{children}</PageTransition></main>
+            <SiteFooter />
+            {/* Inside the frame so its floating button clears the phone tab bar. */}
+            <SiteHelper />
+          </SiteFrame>
           <SiteTelemetry />
-          <SiteHelper />
         </ThemeProvider>
       </body>
     </html>
