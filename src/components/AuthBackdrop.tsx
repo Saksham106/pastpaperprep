@@ -31,7 +31,7 @@ import {
   TriangleIcon,
   WaveSineIcon,
 } from "@phosphor-icons/react/dist/ssr";
-import { createDrifters, settle, step, type Bounds, type Drifter } from "@/lib/auth-backdrop-motion";
+import { contain, createDrifters, settle, step, type Bounds, type Drifter } from "@/lib/auth-backdrop-motion";
 
 type Tone = "math" | "physics" | "chemistry" | "biology" | "economics" | "computer-science";
 
@@ -103,23 +103,44 @@ const SIZES = (() => {
  * Decorative only: hidden from assistive tech, still under reduced motion, paused when the tab is hidden.
  */
 export function AuthBackdrop() {
-  const rootRef = useRef<HTMLDivElement>(null);
+  const fieldRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    const nodes = Array.from(root.children) as HTMLElement[];
-    let bounds: Bounds = { width: root.clientWidth, height: root.clientHeight };
+    const field = fieldRef.current;
+    if (!field) return;
+    const nodes = Array.from(field.children) as HTMLElement[];
+    const measure = (): Bounds => ({ width: field.clientWidth, height: field.clientHeight });
+    const sizeOf = (node: HTMLElement) => ({ w: node.offsetWidth, h: node.offsetHeight, spins: node.dataset.kind === "icon" });
+    let bounds = measure();
+    const drifters = new Map<HTMLElement, Drifter>();
     let visible: { node: HTMLElement; drifter: Drifter }[] = [];
 
-    const place = () => {
-      const shown = nodes.filter((node) => node.offsetWidth > 0);
-      const drifters = createDrifters(
-        shown.map((node) => ({ w: node.offsetWidth, h: node.offsetHeight, spins: node.dataset.kind === "icon" })),
+    // First placement: random spots, spread apart.
+    const shown = nodes.filter((node) => node.offsetWidth > 0);
+    const placed = createDrifters(shown.map(sizeOf), bounds);
+    settle(placed);
+    shown.forEach((node, index) => drifters.set(node, placed[index]));
+
+    // The field is sized to the screen, not the form, so this only runs when the window resizes.
+    // Items keep their positions; only newly shown ones get a spot, and off-screen ones wrap back in.
+    const sync = () => {
+      visible = [];
+      for (const node of nodes) {
+        if (node.offsetWidth === 0) continue;
+        let drifter = drifters.get(node);
+        if (drifter) {
+          drifter.w = node.offsetWidth;
+          drifter.h = node.offsetHeight;
+        } else {
+          [drifter] = createDrifters([sizeOf(node)], bounds);
+          drifters.set(node, drifter);
+        }
+        visible.push({ node, drifter });
+      }
+      contain(
+        visible.map((item) => item.drifter),
         bounds,
       );
-      settle(drifters);
-      visible = shown.map((node, index) => ({ node, drifter: drifters[index] }));
     };
 
     const paint = () => {
@@ -128,9 +149,9 @@ export function AuthBackdrop() {
       }
     };
 
-    place();
+    sync();
     paint();
-    root.dataset.ready = "true";
+    field.dataset.ready = "true";
 
     const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     let frame = 0;
@@ -163,17 +184,15 @@ export function AuthBackdrop() {
     const resize = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(() => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        const next = { width: root.clientWidth, height: root.clientHeight };
-        if (Math.abs(next.width - bounds.width) < 40 && Math.abs(next.height - bounds.height) < 40) return;
-        bounds = next;
-        place();
+        bounds = measure();
+        sync();
         paint();
-      }, 200);
+      }, 150);
     });
 
     start();
     document.addEventListener("visibilitychange", onVisibility);
-    resize?.observe(root);
+    resize?.observe(field);
     return () => {
       stop();
       clearTimeout(resizeTimer);
@@ -183,24 +202,26 @@ export function AuthBackdrop() {
   }, []);
 
   return (
-    <div ref={rootRef} className="auth-backdrop" aria-hidden="true">
-      {ITEMS.map((item, index) => {
-        if (item.icon) {
+    <div className="auth-backdrop" aria-hidden="true">
+      <div ref={fieldRef} className="auth-backdrop-field">
+        {ITEMS.map((item, index) => {
+          if (item.icon) {
+            const size = SIZES[index];
+            const ItemIcon = item.icon;
+            return (
+              <span key={index} className="auth-backdrop-item" data-kind="icon" data-subject-tone={item.tone} style={{ width: size, height: size }}>
+                <ItemIcon size={size} />
+              </span>
+            );
+          }
           const size = SIZES[index];
-          const ItemIcon = item.icon;
           return (
-            <span key={index} className="auth-backdrop-item" data-kind="icon" data-subject-tone={item.tone} style={{ width: size, height: size }}>
-              <ItemIcon size={size} />
+            <span key={index} className="auth-backdrop-item" data-kind="word" style={{ fontSize: size }}>
+              {item.word}
             </span>
           );
-        }
-        const size = SIZES[index];
-        return (
-          <span key={index} className="auth-backdrop-item" data-kind="word" style={{ fontSize: size }}>
-            {item.word}
-          </span>
-        );
-      })}
+        })}
+      </div>
     </div>
   );
 }

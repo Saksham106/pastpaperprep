@@ -1,0 +1,83 @@
+"use client";
+
+import { IntentPrefetchLink } from "@/components/IntentPrefetchLink";
+import { Suspense, useEffect } from "react";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { DashboardAnnouncement, DashboardAnnouncementWithPractice, type DashboardAnnouncementProps } from "@/components/DashboardAnnouncement";
+import { CourseIcon, type CourseTone } from "@/components/CourseIcon";
+import { PAGE_NAVIGATION } from "@/components/PageTransition";
+import { SubjectCatalogue, usePaperLinks } from "@/components/SubjectCatalogue";
+import { seedShellState } from "@/components/shell/shell-state";
+import type { Bank, BankSlug } from "@/lib/banks";
+import type { PracticeStrip } from "@/lib/practice-slides";
+import { trackProductEvent } from "@/lib/product-analytics";
+import type { ShellState } from "@/lib/shell-subjects";
+import { UPGRADE_PRICE_MONTH } from "@/lib/upgrade-copy";
+
+/** One row in "Your subjects", built on the server. */
+export type HomeSubject = { slug: BankSlug; name: string; tone: CourseTone; status: string; topicsHref: string; notesHref: string | null };
+
+/**
+ * The signed-in dashboard: the "For you" strip (Continue first), the student's subjects with their places, and a plan
+ * line for free accounts. A student with no subjects yet gets the subject picker instead, so it is never empty and
+ * never lists subjects twice.
+ */
+export function HomeContent({ subjects, shell, accessibleBanks, availableBanks, newBanks, announcements, tones, practice }: {
+  subjects: HomeSubject[];
+  shell: ShellState;
+  accessibleBanks: BankSlug[];
+  availableBanks: readonly Bank[];
+  newBanks: readonly BankSlug[];
+  announcements: Omit<DashboardAnnouncementProps, "tones" | "practice">;
+  tones: Record<string, CourseTone>;
+  practice?: Promise<PracticeStrip | null>;
+}) {
+  const paperLinks = usePaperLinks();
+  // The sidebar on the next page shows the same subjects as this one, without asking again.
+  useEffect(() => { seedShellState(shell); }, [shell]);
+  const open = (bank: string, target: "topics" | "papers" | "notes") => trackProductEvent("home_subject_click", { bank, target });
+
+  return (
+    <section className="dashboard-page home-page shell">
+      <header className="dashboard-heading"><h1>Dashboard</h1></header>
+      {practice
+        ? <Suspense fallback={<div className="dashboard-announcements-skeleton" aria-hidden="true" />}><DashboardAnnouncementWithPractice {...announcements} tones={tones} practice={practice} /></Suspense>
+        : <DashboardAnnouncement {...announcements} tones={tones} />}
+      {subjects.length > 0 ? (
+        <section className="home-subjects" aria-labelledby="home-subjects-title">
+          <div className="home-subjects-head">
+            <h2 id="home-subjects-title">Your subjects</h2>
+            <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href="/practice">All subjects <ArrowRight weight="bold" aria-hidden="true" /></IntentPrefetchLink>
+          </div>
+          <ul>
+            {subjects.map((subject) => {
+              const papers = paperLinks[subject.slug];
+              return (
+                <li key={subject.slug} className="home-subject" data-subject-tone={subject.tone}>
+                  <CourseIcon tone={subject.tone} />
+                  <div className="home-subject-copy"><strong>{subject.name}</strong><span>{subject.status}</span></div>
+                  <div className="home-subject-actions">
+                    <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className="button primary" href={subject.topicsHref} aria-label={`Topics for ${subject.name}`} onClick={() => open(subject.slug, "topics")}>Topics</IntentPrefetchLink>
+                    {papers ? <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href={papers.href} aria-label={`Past papers for ${subject.name}`} onClick={() => open(subject.slug, "papers")}>Past papers</IntentPrefetchLink> : null}
+                    {subject.notesHref ? <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href={subject.notesHref} aria-label={`Notes for ${subject.name}`} onClick={() => open(subject.slug, "notes")}>Notes</IntentPrefetchLink> : null}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : (
+        <section className="home-pick" aria-labelledby="home-pick-title">
+          <h2 id="home-pick-title">Pick a subject</h2>
+          <SubjectCatalogue accessibleBanks={accessibleBanks} availableBanks={availableBanks} newBanks={newBanks} />
+        </section>
+      )}
+      {shell.plan === "free" ? (
+        <p className="home-plan-line">
+          <span>Plans add the newest papers, every mark scheme and PDFs. From {UPGRADE_PRICE_MONTH}.</span>
+          <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href="/pricing?from=dashboard">See plans <ArrowRight weight="bold" aria-hidden="true" /></IntentPrefetchLink>
+        </p>
+      ) : null}
+    </section>
+  );
+}

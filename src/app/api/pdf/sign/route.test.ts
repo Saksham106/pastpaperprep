@@ -165,6 +165,38 @@ describe("POST /api/pdf/sign", () => {
     const response = await POST(request({ bank: "ib-sl", questionIds: ["2026-may-p2-tz1-q2"], content: "questions" }));
     expect(response.status).toBe(429);
     expect(createSignedUrls).toHaveBeenCalledOnce();
+    await expect(response.json()).resolves.toEqual({ error: "You've reached the limit of 2,000 worksheet questions in 7 days. Try again in a few days." });
+  });
+
+  it("says when a worksheet denied by the weekly allowance fits again", async () => {
+    rpc.mockImplementation((name: string) => Promise.resolve(
+      name === "get_custom_bundle_access" ? { data: [], error: null }
+        : name === "pdf_weekly_allowance" ? { data: { used: 1990, limit: 2000, available_on: "2026-12-08" }, error: null }
+          : { data: false, error: null }));
+    const response = await POST(request({ bank: "ib-sl", questionIds: ["2026-may-p2-tz1-q2"], content: "questions" }));
+    expect(response.status).toBe(429);
+    expect(rpc).toHaveBeenCalledWith("pdf_weekly_allowance", { p_needed: 1 });
+    await expect(response.json()).resolves.toEqual({ error: "You've reached the limit of 2,000 worksheet questions in 7 days. You can export this worksheet on Tuesday 8 December." });
+  });
+
+  it("names the daily download limit when the weekly allowance still has room", async () => {
+    rpc.mockImplementation((name: string) => Promise.resolve(
+      name === "get_custom_bundle_access" ? { data: [], error: null }
+        : name === "pdf_weekly_allowance" ? { data: { used: 100, limit: 2000, available_on: null }, error: null }
+          : { data: false, error: null }));
+    const response = await POST(request({ bank: "ib-sl", questionIds: ["2026-may-p2-tz1-q2"], content: "questions" }));
+    expect(response.status).toBe(429);
+    await expect(response.json()).resolves.toEqual({ error: "Daily download limit reached. Try again tomorrow." });
+  });
+
+  it("still denies when the weekly allowance read fails", async () => {
+    rpc.mockImplementation((name: string) =>
+      name === "get_custom_bundle_access" ? Promise.resolve({ data: [], error: null })
+        : name === "pdf_weekly_allowance" ? Promise.reject(new Error("network"))
+          : Promise.resolve({ data: false, error: null }));
+    const response = await POST(request({ bank: "ib-sl", questionIds: ["2026-may-p2-tz1-q2"], content: "questions" }));
+    expect(response.status).toBe(429);
+    await expect(response.json()).resolves.toMatchObject({ error: expect.stringContaining("Try again in a few days.") });
   });
 
   it("does not consume worksheet allowance when private signing fails", async () => {

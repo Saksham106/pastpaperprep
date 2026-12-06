@@ -18,7 +18,7 @@ export type ParentUpdatesDeps = {
   listActive(limit: number): Promise<ActiveUpdate[]>;
   practiceRows(userId: string): Promise<PracticeRow[] | null>;
   streaksOn(userId: string): Promise<boolean>;
-  /** Self-grades and Pepper marks for the week, once practice-results provides them; null otherwise. */
+  /** Questions graded this week (self or Pepper); null when none or the read failed. */
   grades(userId: string, weekStart: string, timeZone: string): Promise<WeekGrades | null>;
   claim(userId: string, weekStart: string, payload: EmailPayload): Promise<EmailPayload | null>;
   finish(userId: string, weekStart: string, status: "sent" | "failed"): Promise<void>;

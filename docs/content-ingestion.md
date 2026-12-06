@@ -484,6 +484,11 @@ Do not start by editing the Next.js UI. First create a source repository with:
 
 Only after the bank validates independently should you add its slug/config to PastPaperPrep, import its normalized JSON, upload assets under a new Storage prefix, add product entitlements, and update the reviewed free-year policy and access tests.
 
+Two picker checks apply to every bank, new ones included:
+
+- `src/lib/bank-picker-parity.test.ts` builds each bank's topic and subtopic picker from the public bank index (what the bank page loads) and from the full data, and fails if they differ. Picker logic must not depend on fields the index drops (`courseEra`, provenance, secondary subtopics).
+- When a bank spans a syllabus change and older papers keep their old subtopic names, add it to `src/lib/earlier-syllabus.ts`: the first exam year of the current syllabus, and for each old name the current subtopics that cover the same skills (or `"removed"` / `"none"`). The bank page then lists old names under "Earlier syllabus" with "Now: …" links, and the test fails if a shown old name is unmapped or points at a name the bank doesn't have.
+
 ## AI banks (added August 2026)
 
 The AI SL and AI HL banks reuse the IB-HL pipeline end to end. Working copies:

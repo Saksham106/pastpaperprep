@@ -13,6 +13,13 @@ import { createClient } from "@/lib/supabase/server";
 import { announcementCandidates, newBankSlugs } from "@/lib/announcements";
 import { helperConfigured } from "@/lib/helper/config";
 import { qualificationIdOfSlug } from "@/lib/qualifications";
+import { HomeContent, type HomeSubject } from "@/components/HomeContent";
+import { subjectGroups } from "@/components/CourseCards";
+import type { CourseTone } from "@/components/CourseIcon";
+import { bankEntryHref, freeQuestionYears, hasFreeTier } from "@/lib/access";
+import { notesHrefForBank } from "@/lib/course-notes/visibility";
+import { displayName, recentBanks, shellStateFor, type ShellState } from "@/lib/shell-subjects";
+import { yearRangeLabel } from "@/lib/upgrade-copy";
 
 export const metadata = { title: "Dashboard" };
 
@@ -24,13 +31,15 @@ export default async function DashboardPage() {
   let entitlements: (AccessEntitlement & { source?: unknown })[] = [];
 
   let hasPractice = false;
+  let shell: ShellState | null = null;
 
   if (typeof userId === "string") {
     // One row is enough to know whether the strip opens on "Continue": only then does it wait for the practice read.
-    const [result, practice, pass] = await Promise.all([
+    const [result, practice, pass, recent] = await Promise.all([
       fetchAccessEntitlements(supabase as never, userId),
       hasAnyPractice(supabase, userId),
       readPass(supabase, userId),
+      recentBanks(supabase, userId),
     ]);
     hasPractice = practice;
     if (result.error) {
@@ -47,6 +56,7 @@ export default async function DashboardPage() {
     // A parent-pay practice pass opens banks here too; offers and plan cards below read only real entitlements.
     const viewing = pass ? [...entitlements, pass] : entitlements;
     accessibleBanks = getAvailableBanks().filter(({ slug }) => hasBankAccess(slug, viewing)).map(({ slug }) => slug);
+    shell = shellStateFor({ recent, entitlements, pass, available: getAvailableBanks(), name: displayName(claimsData?.claims) });
   }
 
   const banks = getAvailableBanks();
@@ -62,5 +72,22 @@ export default async function DashboardPage() {
     boards: allAccess ? [] : [...new Set(accessibleBanks.map(qualificationIdOfSlug))],
     annualCheck: !oneTime && entitlements.some((row) => row.source === "stripe" && grants(row)),
   } : undefined;
-  return <DashboardContent authenticated={typeof userId === "string"} accessibleBanks={accessibleBanks} availableBanks={banks} newBanks={newBankSlugs({ banks, now })} announcements={announcements} practice={typeof userId === "string" && hasPractice ? dashboardPractice(userId, accessibleBanks) : undefined} />;
+  const practiceStrip = typeof userId === "string" && hasPractice ? dashboardPractice(userId, accessibleBanks) : undefined;
+  if (announcements && shell) {
+    const tones: Record<string, CourseTone> = Object.fromEntries(subjectGroups(banks).flatMap((group) => group.banks.map((bank) => [bank.slug, group.tone])));
+    const subjects = shell.subjects.map((subject): HomeSubject => {
+      const bank = banks.find(({ slug }) => slug === subject.slug)!;
+      const included = accessibleBanks.includes(subject.slug);
+      const free = hasFreeTier(subject.slug);
+      const freeYears = freeQuestionYears(subject.slug) ?? [];
+      return {
+        ...subject,
+        status: included ? bank.years.replace("-", "–") : free && freeYears.length ? `Free: ${yearRangeLabel(freeYears)}` : "Not in your plan",
+        topicsHref: included || !free ? `/banks/${subject.slug}` : bankEntryHref(subject.slug),
+        notesHref: notesHrefForBank(subject.slug),
+      };
+    });
+    return <HomeContent subjects={subjects} shell={shell} accessibleBanks={accessibleBanks} availableBanks={banks} newBanks={newBankSlugs({ banks, now })} announcements={announcements} tones={tones} practice={practiceStrip} />;
+  }
+  return <DashboardContent authenticated={typeof userId === "string"} accessibleBanks={accessibleBanks} availableBanks={banks} newBanks={newBankSlugs({ banks, now })} announcements={announcements} practice={practiceStrip} />;
 }

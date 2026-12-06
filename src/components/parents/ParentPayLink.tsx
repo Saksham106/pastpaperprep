@@ -1,5 +1,6 @@
 "use client";
 
+import { HandHeart } from "@phosphor-icons/react";
 import { useRef, useState } from "react";
 import styles from "@/components/parents/parents.module.css";
 import { trackProductEvent } from "@/lib/product-analytics";
@@ -9,13 +10,14 @@ type Plan = { title: string; priceLabel: string };
 type Existing = { link: { status: "open" | "paid" | "settling"; plan: Plan | null; parentEmail: string | null; expiresAt: string } | null; pass: { expiresAt: string } | null };
 type Created = { url: string; plan: Plan; pass: { expiresAt: string } | null; emailed: "sent" | "limit" | "failed" | null; parentEmail: string | null };
 
-const passEnd = (iso: string) => new Date(iso).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const passEnd = (iso: string) => new Date(iso).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 
 /**
  * "Ask a parent to pay" under a plan card. The server resolves the plan and price from the selection;
  * the sheet only collects an optional parent email and first name.
  */
 export function ParentPayLink({ selection, planLabel }: { selection: Selection; planLabel: string }) {
+  const [planName, planPrice] = planLabel.split(" · ");
   const dialog = useRef<HTMLDialogElement>(null);
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
@@ -83,7 +85,7 @@ export function ParentPayLink({ selection, planLabel }: { selection: Selection; 
   }
 
   return <>
-    <button type="button" className={styles.ask} onClick={open}>Ask a parent to pay</button>
+    <button type="button" className={styles.ask} onClick={open}><HandHeart weight="bold" aria-hidden="true" />Ask a parent to pay</button>
     <dialog ref={dialog} className={styles.dialog} aria-labelledby="parent-pay-title">
       <button type="button" className={styles.close} aria-label="Close" onClick={() => dialog.current?.close()}>×</button>
       {created ? <>
@@ -91,10 +93,10 @@ export function ParentPayLink({ selection, planLabel }: { selection: Selection; 
         <h2 id="parent-pay-title">{created.emailed === "sent" ? "Link sent" : copied ? "Link copied" : "Your link"}</h2>
         <p className={styles.lede}>
           {created.emailed === "sent" ? `We emailed ${created.parentEmail}. ` : created.emailed === "limit" ? "You've sent 3 emails this week, so copy the link instead. " : created.emailed === "failed" ? "The email didn't go through, so copy the link instead. " : "Send it to your parent. "}
-          You&apos;ll have {created.plan.title} as soon as they pay.
+          You&apos;ll get {created.plan.title} as soon as they pay.
         </p>
         {!copied && created.emailed !== "sent" ? <label className={styles.field}>Pay link<input readOnly value={created.url} onFocus={(event) => event.currentTarget.select()} /></label> : null}
-        {created.pass ? <div className={styles.banner}><span><strong>3 days of practice unlocked</strong><br /><span className={styles.lede}>Ends {passEnd(created.pass.expiresAt)}</span></span><a className="button primary" href="/dashboard">Practise</a></div> : null}
+        {created.pass ? <div className={styles.banner}><span><strong>3 days of practice</strong><br /><span className={styles.lede}>Until {passEnd(created.pass.expiresAt)}</span></span><a className="button primary" href="/dashboard">Practise</a></div> : null}
         <div className={styles.row}><span>Works for 7 days</span><button type="button" onClick={() => copy(created.url)}>{copied ? "Copied" : "Copy link"}</button><button type="button" onClick={cancel} disabled={busy}>Cancel link</button></div>
         {error ? <p className={styles.error} role="alert">{error}</p> : null}
       </> : existing?.link ? <>
@@ -104,23 +106,23 @@ export function ParentPayLink({ selection, planLabel }: { selection: Selection; 
             : existing.link.status === "settling" ? "Your parent has paid. We're confirming it, which can take a few minutes."
             : `${existing.link.plan?.title ?? "Your plan"}${existing.link.parentEmail ? `, sent to ${existing.link.parentEmail}` : ""}. The link works until ${new Date(existing.link.expiresAt).toLocaleDateString(undefined, { day: "numeric", month: "short" })}.`}
         </p>
-        {existing.pass ? <div className={styles.banner}><span><strong>Practice unlocked</strong><br /><span className={styles.lede}>Ends {passEnd(existing.pass.expiresAt)}</span></span><a className="button primary" href="/dashboard">Practise</a></div> : null}
+        {existing.pass ? <div className={styles.banner}><span><strong>Practice unlocked</strong><br /><span className={styles.lede}>Until {passEnd(existing.pass.expiresAt)}</span></span><a className="button primary" href="/dashboard">Practise</a></div> : null}
         {existing.link.status === "open" ? <div className={styles.row}><button type="button" onClick={() => setExisting(null)}>Send a new link</button><button type="button" onClick={cancel} disabled={busy}>Cancel link</button></div> : null}
         {error ? <p className={styles.error} role="alert">{error}</p> : null}
       </> : <>
         <h2 id="parent-pay-title">Ask a parent to pay</h2>
-        <p className={styles.lede}>They pay with their card. No account needed.</p>
+        <p className={styles.lede}>They pay by card. No account needed.</p>
         {selection ? <>
-          <div className={styles.planRow}><div><strong>{planLabel}</strong></div></div>
+          <div className={styles.planRow}><strong>{planName}</strong>{planPrice ? <span>{planPrice}</span> : null}</div>
+          <label className={styles.field}>Your first name<span className={styles.hint}>Shown to your parent</span><input type="text" autoComplete="given-name" value={name} onChange={(event) => setName(event.target.value)} maxLength={40} /></label>
           <label className={styles.field}>Parent&apos;s email<input type="email" autoComplete="off" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="parent@example.com" maxLength={254} /></label>
-          <label className={styles.field}>Your first name (what they&apos;ll see)<input type="text" autoComplete="given-name" value={name} onChange={(event) => setName(event.target.value)} maxLength={40} /></label>
           <div className={styles.actions}>
             <button type="button" className="button primary" onClick={() => create(true)} disabled={busy}>Email the link</button>
-            <button type="button" className="button secondary" onClick={() => create(false)} disabled={busy}>Copy link</button>
+            <button type="button" className="button secondary" onClick={() => create(false)} disabled={busy}>Copy link instead</button>
           </div>
           {error ? <p className={styles.error} role="alert">{error}</p> : null}
-          <p className={styles.fine}>The link works for 7 days. Checkout shows your account email, and receipts go there. New accounts also get 3 days of practice while they wait, once.</p>
-        </> : <p className={styles.fine}>Choose your banks above first.</p>}
+          <p className={styles.fine}>Works for 7 days, and checkout shows your account email. New here? Your first link also unlocks 3 days of practice.</p>
+        </> : <p className={styles.fine}>Pick your banks first, then your parent gets a link for exactly that plan.</p>}
       </>}
     </dialog>
   </>;

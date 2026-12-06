@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard + navigation — overview</title>
+<link rel="stylesheet" href="mockup.css">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .concept { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: grid; gap: 8px; align-content: start; }
+  .concept.rec { border-color: var(--cobalt); box-shadow: inset 0 0 0 1px var(--cobalt); }
+  .concept h3 { font-family: var(--serif); font-weight: 400; font-size: 24px; margin: 0; }
+  .concept p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); }
+  .concept .nav-sample { font-family: var(--mono); font-size: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; color: var(--ink); }
+  .concept a.open { color: var(--cobalt-strong); font-weight: 600; font-size: 14px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .stat b { font-family: var(--serif); font-weight: 400; font-size: 30px; display: block; }
+  .stat span { font-size: 13.5px; color: var(--ink-soft); line-height: 1.4; display: block; margin-top: 4px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; font-size: 14.5px; line-height: 1.55; }
+  .list h4 { margin: 0 0 6px; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+  .list ol, .list ul { margin: 0; padding-left: 20px; }
+  .list li { margin: 3px 0; }
+  .navcompare { font-family: var(--mono); font-size: 13px; line-height: 1.9; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+  .navcompare s { color: var(--muted); }
+  @media (max-width: 1000px) { .grid3, .stats, .cols { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="deck">
+  <div class="deck-top">
+    <div>
+      <div class="kicker">Dashboard + navigation · 2026-12-05 · for owner pick</div>
+      <h1>One home base, a top bar that stops growing</h1>
+    </div>
+    <nav class="deck-nav"><a href="index.html" aria-current="page">Overview</a><a href="concept-a-today.html">A · Today</a><a href="concept-b-sidebar.html">B · Sidebar</a><a href="concept-c-subject-hub.html">C · Subject hub</a><a href="concept-d-sidebar-today.html">D · Sidebar + Today</a></nav>
+  </div>
+
+  <div class="planline" style="margin-top:22px"><span><b>Owner pick, 2026-12-05:</b> B's sidebar with A's dashboard as Home. C dropped.</span><a class="btn primary sm" href="concept-d-sidebar-today.html">Open concept D</a></div>
+
+  <div class="label"><b>The problem</b></div>
+  <div class="navcompare">
+    Signed in today: Full past papers · <s>Predicted papers</s> (PR #606) · Practice by topic · Notes · Pricing | My worksheets · My account · Dashboard · Theme<br>
+    Each new feature asks for a slot. Progress has no place of its own: "My account" opens /progress.
+  </div>
+
+  <div class="label"><b>What students actually do</b> PostHog, signed-in split from 25 Nov–5 Dec (when the flag started)</div>
+  <div class="stats">
+    <div class="stat"><b>72%</b><span>of clicks out of the dashboard go to a bank. Next: My worksheets 10%, past papers 6%, notes 3%, progress 2%.</span></div>
+    <div class="stat"><b>8 / 204</b><span>signed-in viewers clicked a For-you card (30 days). The sliding strip is seen, not used.</span></div>
+    <div class="stat"><b>16%</b><span>of signed-in sessions start on the marketing home "/". 45% start straight on a bank page.</span></div>
+    <div class="stat"><b>91%</b><span>of signed-in visitors are on desktop (guests 87%). Phone must work, but desktop leads.</span></div>
+  </div>
+  <div class="stats" style="margin-top:14px">
+    <div class="stat"><b>~45%</b><span>of guest sessions start on a past-paper page, ~33% on a bank. Only 39 guest sessions started on /dashboard.</span></div>
+    <div class="stat"><b>307</b><span>guests revealed answers on bank pages without an account (30 days). Their practice is lost today.</span></div>
+    <div class="stat"><b>591 / 327</b><span>signed-in people on banks vs the dashboard. Worksheets 127, notes 109, account 92, progress 34.</span></div>
+    <div class="stat"><b>69</b><span>signed-in people opened Pepper from a question (45 sent a message). It stays a floating button, not a nav item.</span></div>
+  </div>
+
+  <div class="label"><b>Research</b> 9 products · details in research-raw.md</div>
+  <div class="cols">
+    <div class="list"><h4>Copy</h4><ol>
+      <li>One "Continue" card with one button above everything (Brilliant, Khan, Duolingo).</li>
+      <li>Streak + small weekly goal in a compact strip (Duolingo, Seneca, Brilliant).</li>
+      <li>4–6 fixed top-level places that don't reshuffle (Linear, Duolingo).</li>
+      <li>Same resource words under every subject: notes, questions, papers (Save My Exams, Revision Village).</li>
+      <li>Account, billing and settings behind the avatar / "My account" (Save My Exams, Khan).</li>
+      <li>New or rare features go into a hub or menu, not a new tab (Notion, Duolingo).</li>
+      <li>Sections appear only when they have content (Notion).</li>
+    </ol></div>
+    <div class="list"><h4>Avoid</h4><ol>
+      <li>Premium as a nav tab (a Brilliant variant, Duolingo's 2022 practice hub).</li>
+      <li>Dumping the whole catalogue on home; a review says it overwhelms students (Revision Village).</li>
+      <li>Two names for one place ("Dashboard › Settings" vs "My Account › Settings" on Save My Exams).</li>
+      <li>Key actions hidden behind counters or "More" (Duolingo's shop behind gems).</li>
+      <li>Leagues and social feeds (Duolingo, Brilliant): wrong for under-18 exam prep.</li>
+      <li>Frequent nav reshuffles and A/B variants (Brilliant, Khan).</li>
+    </ol></div>
+  </div>
+  <p class="frame-caption">Caveat: logged-in layouts of the study competitors are mostly behind sign-up; their findings come from help pages and reviews, so treat them as directional. No accounts were created.</p>
+
+  <div class="label"><b>Three concepts</b> each covers paid · free · guest, desktop + phone, and a feature map</div>
+  <div class="grid3">
+    <div class="concept rec">
+      <div class="kicker">Recommended</div>
+      <h3>A · Today</h3>
+      <p>Top bar: three places forever. Dashboard: Continue, your subjects with every resource in one row, one "New" line. Your stuff in the avatar menu.</p>
+      <div class="nav-sample">Practice · Papers · Notes &nbsp;|&nbsp; 🔍 · Avatar ▾</div>
+      <a class="open" href="concept-a-today.html">Open concept A →</a>
+    </div>
+    <div class="concept">
+      <h3>B · Sidebar app</h3>
+      <p>Signed in, the site becomes an app: left rail with pinned subjects, bottom tab bar on phones. Home is a short "Next up" queue.</p>
+      <div class="nav-sample">Rail: Home · Practice · Papers · Notes · Yours · Subjects</div>
+      <a class="open" href="concept-b-sidebar.html">Open concept B →</a>
+    </div>
+    <div class="concept">
+      <h3>C · Subject hub</h3>
+      <p>One subject at a time. Subject switcher in the top bar; Topics, Papers, Predicted, Notes and Progress as tabs inside each subject.</p>
+      <div class="nav-sample">[Chemistry] [Maths] [Physics] + &nbsp;|&nbsp; Avatar ▾</div>
+      <a class="open" href="concept-c-subject-hub.html">Open concept C →</a>
+    </div>
+  </div>
+
+  <div class="label"><b>Recommendation · A</b></div>
+  <div class="cols">
+    <div class="list"><h4>Why A</h4><ul>
+      <li>Fits the numbers: a bank is the next click 72% of the time, so subject rows put topics one tap away.</li>
+      <li>Replaces the For-you strip nobody clicks with one static Continue card, using data we already have.</li>
+      <li>Keeps the top bar students know and full-width bank pages; smallest risk to SEO pages, which link Papers and Notes from the bar.</li>
+      <li>Borrows C's best idea (every resource listed under its subject) without a second topic list.</li>
+    </ul></div>
+    <div class="list"><h4>The rule that stops the clutter</h4><ul>
+      <li><b>Top bar = places, never features.</b> Practice · Papers · Notes, plus Pricing/Plans until someone pays.</li>
+      <li>Per-subject feature → a link on the subject row (predicted papers, notes).</li>
+      <li>Belongs to a hub → a tab in that hub (Predicted inside Papers).</li>
+      <li>Yours → the avatar menu (progress, worksheets, plan, parents, settings).</li>
+      <li>Launch → one dismissible "New" line on the dashboard, never a second card.</li>
+    </ul></div>
+  </div>
+
+  <div class="label"><b>Guests</b> same in every concept unless noted</div>
+  <div class="list"><ul>
+    <li>"/" stays the marketing home for guests (SEO); signed-in visitors on "/" go to their dashboard.</li>
+    <li>Top bar for guests: Practice · Papers · Notes · Pricing, then Log in and <b>Start free</b>.</li>
+    <li>Practice (today's subject picker) is the guest's working page. After they reveal answers, one line remembers it on the device: "Chemistry · Acids · 6 tried · Continue · Keep my progress".</li>
+    <li>After sign-up those questions carry over (phase 2), so the first dashboard already has a Continue card.</li>
+  </ul></div>
+</div>
+</body>
+</html>

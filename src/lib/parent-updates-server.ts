@@ -1,6 +1,8 @@
 import "server-only";
 import { loadPracticePreferences, loadPracticeRows, type PracticeReader, type PreferencesReader } from "@/lib/practice-progress-server";
+import { weekGradesFrom } from "@/lib/parent-updates";
 import type { ParentUpdatesDeps } from "@/lib/parent-updates-job";
+import { loadPracticeResults } from "@/lib/practice-results-server";
 import type { createAdminClient } from "@/lib/supabase/admin";
 import { sendTransactionalEmail, type EmailPayload, type transactionalEmailConfig } from "@/lib/transactional-email";
 
@@ -37,8 +39,12 @@ export function liveParentUpdatesDeps(admin: Admin, emailConfig: ReturnType<type
       const preferences = await loadPracticePreferences(admin as unknown as PreferencesReader, userId);
       return preferences.available && preferences.streaksOn;
     },
-    // Wired to practice-results' summarizePracticeWeek once that table ships; until then the email shows practice counts only.
-    grades: async () => null,
+    // Questions graded this week (self or Pepper): how it went, and revisits count as practice. The read starts a day early so time zones ahead of UTC keep their Monday.
+    async grades(userId, weekStart, timeZone) {
+      const since = new Date(Date.parse(`${weekStart}T00:00:00Z`) - 86_400_000).toISOString();
+      const results = await loadPracticeResults(admin, userId, { since });
+      return results ? weekGradesFrom(results, { weekStart, timeZone }) : null;
+    },
     async claim(userId, weekStart, payload) {
       const inserted = await admin.from("parent_update_sends").insert({ user_id: userId, week_start: weekStart, payload }).select("payload");
       if (!inserted.error && inserted.data?.length === 1) return storedPayload(inserted.data[0].payload);

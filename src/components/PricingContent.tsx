@@ -4,7 +4,7 @@ import Link from "next/link";
 import { BookOpen, CrownSimple, SlidersHorizontal } from "@phosphor-icons/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CustomBundleCheckout, PlanCheckout } from "@/components/BillingActions";
-import { ExamPassOffer, type ExamPassBlock } from "@/components/ExamPassOffer";
+import { ExamPassOffer, type ExamPassBlock, type PlanPicks } from "@/components/ExamPassOffer";
 import { ParentPayLink } from "@/components/parents/ParentPayLink";
 import { AccountBillingDetails, CurrentSubscriptionSummary } from "@/components/AccountBillingDetails";
 import { AccountSubscriptionEditor } from "@/components/AccountSubscriptionEditor";
@@ -90,12 +90,6 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
   const [appliedUrlIntent, setAppliedUrlIntent] = useState(urlIntent);
   // One Bank's "add a second bank" hand-off; any new URL selection replaces it.
   const [builderSeed, setBuilderSeed] = useState<{ bankIds: BankSlug[]; version: number } | null>(null);
-  if (appliedUrlIntent !== urlIntent) {
-    setAppliedUrlIntent(urlIntent);
-    setInterval(initialInterval);
-    setPassSelected(initialPassSelected ?? false);
-    setBuilderSeed(null);
-  }
   const initialBankId = initialProductId ? bankSlugForProduct(initialProductId) : undefined;
   const initialCustomBankIds = initialBankIds ?? (initialBankId ? [initialBankId] : undefined);
   const funnelReportedRef = useRef(false);
@@ -137,11 +131,24 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
     setSingleBankIds([...selectedBankIds]);
     if (selectedBankIds.length) setLastPickedCard("single");
   }, []);
+  // Picks follow the visitor between Monthly/Annual and Exam pass, so prices compare like for like.
+  const [passCarry, setPassCarry] = useState<PlanPicks | null>(null);
+  const [cardsCarry, setCardsCarry] = useState<PlanPicks | null>(null);
+  const [passPicks, setPassPicks] = useState<PlanPicks | null>(null);
+  if (appliedUrlIntent !== urlIntent) {
+    setAppliedUrlIntent(urlIntent);
+    setInterval(initialInterval);
+    setPassSelected(initialPassSelected ?? false);
+    setBuilderSeed(null);
+    setPassCarry(null); setCardsCarry(null); setPassPicks(null);
+  }
   // One Bank's "add a second bank" nudge: the builder takes that bank (keeping any it already has) and opens its list.
   const moveToBuilder = useCallback((bankId: BankSlug) => {
     setBuilderSeed((current) => ({ bankIds: builderBankIds.includes(bankId) ? [...builderBankIds] : [...builderBankIds, bankId], version: (current?.version ?? 0) + 1 }));
   }, [builderBankIds]);
   const chooseInterval = (nextInterval: BillingInterval | "pass") => {
+    if (!hasPaidAccess && nextInterval === "pass" && !passSelected) setPassCarry({ single: singleBankIds, builder: builderBankIds });
+    if (!hasPaidAccess && nextInterval !== "pass" && passSelected && passPicks) { setCardsCarry(passPicks); setBuilderSeed(null); }
     setPassSelected(nextInterval === "pass");
     if (nextInterval !== "pass") setInterval(nextInterval);
     trackProductEvent("billing_interval_change", { interval: nextInterval });
@@ -242,7 +249,7 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
             hasPaidAccess={hasPaidAccess}
             allowPaidPurchase={canAdd}
             previewOnly={previewOnly}
-            initialBankIds={isBuilder && builderSeed ? builderSeed.bankIds : preselectedBankIds}
+            initialBankIds={isBuilder ? builderSeed?.bankIds ?? cardsCarry?.builder ?? preselectedBankIds : cardsCarry?.single ?? preselectedBankIds}
             autoOpenPicker={isBuilder && Boolean(builderSeed)}
             onMoveToBuilder={!isBuilder && !hasPaidAccess ? moveToBuilder : undefined}
             availableBanks={cardBanks}
@@ -281,6 +288,8 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
     initialSessionId={initialPassSessionId}
     initialTier={initialPassTier}
     initialBankIds={initialCustomBankIds}
+    initialPicks={passCarry}
+    onPicksChange={hasPaidAccess ? undefined : setPassPicks}
   />;
   const previewSubscription = previewOnly && hasPaidAccess && !complimentaryAccess ? (() => {
     const selectedBanks = availableBanks.filter((bank) => ownedBankIds.includes(bank.slug)).map(({ slug, shortName }) => ({ slug, name: shortName }));

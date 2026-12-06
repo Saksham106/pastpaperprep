@@ -84,6 +84,6 @@ describe("IB Economics production PDF entitlement and quota gates", () => {
     rpc.mockImplementationOnce(async () => ({ data: [], error: null })).mockResolvedValueOnce({ data: false, error: null });
     const response = await POST(request({ bank: "ib-economics-hl", questionIds: ["2025-may-none-hl-p3-q01"], content: "questions" }));
     expect(response.status).toBe(429);
-    expect(await response.json()).toEqual({ error: "Daily worksheet limit reached. Try again tomorrow." });
+    expect(await response.json()).toEqual({ error: expect.stringContaining("2,000 worksheet questions in 7 days") });
   });
 });

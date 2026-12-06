@@ -54,6 +54,20 @@ describe("runParentUpdates", () => {
     expect(d.send).not.toHaveBeenCalled();
   });
 
+  it("revisiting old questions this week counts as practice, so it neither reads as quiet nor pauses", async () => {
+    const earlier = [{ bank: "ib-hl", questionId: "q1", at: new Date("2026-11-10T10:00:00Z") }];
+    const d = deps({
+      listActive: vi.fn(async () => [update({ empty_weeks: 2 })]),
+      practiceRows: vi.fn(async () => earlier),
+      grades: vi.fn(async () => ({ got: 0, partly: 1, missed: 0, questions: [{ bank: "ib-hl", questionId: "q1", day: "2026-12-02" }] })),
+    });
+    expect((await run(d)).counts).toEqual({ sent: 1 });
+    expect(d.setEmptyWeeks).not.toHaveBeenCalledWith("u1", 3, true, "2026-11-30");
+    const sent = vi.mocked(d.send).mock.calls[0][0];
+    expect(sent.subject).toBe("Alex's week: 1 question practised");
+    expect(sent.text).not.toContain("didn't practise");
+  });
+
   it("a quiet week still sends and is counted", async () => {
     const d = deps({ practiceRows: vi.fn(async () => []) });
     expect((await run(d)).counts).toEqual({ sent: 1 });

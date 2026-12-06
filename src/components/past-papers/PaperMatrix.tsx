@@ -29,7 +29,7 @@ export function PaperMatrix({ data: all, tier }: { data: PaperMatrixData; tier: 
   useEffect(() => setKeys(markedKeys()), []);
   const done = (prefix: string) => keys.some(key => key.startsWith(prefix));
   const marked = data.years.flatMap(y => y.rows.flatMap(r => r.cells.flat())).filter(link => done(link.markPrefix)).length;
-  return <section className={styles.card} data-tier={tier} data-dense={data.columns.length > 4 || undefined} style={{ '--cols': data.columns.length } as CSSProperties} aria-label="Papers by session">
+  return <div className={styles.frame}><section className={styles.card} data-tier={tier} data-dense={data.columns.length > 4 || undefined} style={{ '--cols': data.columns.length } as CSSProperties} aria-label="Papers by session">
     <div className={styles.cardTop}>
       {marked > 0 && <p className={styles.progress}><b>{marked}</b> of {data.total} marked</p>}
       <div className={styles.head}>
@@ -47,5 +47,5 @@ export function PaperMatrix({ data: all, tier }: { data: PaperMatrixData; tier: 
         </>}</div>)}
       </div>)}</div>
     </section>)}
-  </section>;
+  </section></div>;
 }

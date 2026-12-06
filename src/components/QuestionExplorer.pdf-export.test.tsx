@@ -60,10 +60,10 @@ describe("QuestionExplorer PDF download", () => {
   });
 
   it("counts the daily limit as a blocked export, not an error, and shows the server message", async () => {
-    const { dialog } = setup(() => Response.json({ error: "Daily worksheet limit reached. Try again tomorrow." }, { status: 429 }));
+    const { dialog } = setup(() => Response.json({ error: "You've reached the limit of 2,000 worksheet questions in 7 days. You can export this worksheet on Tuesday 8 December." }, { status: 429 }));
     fireEvent.click(within(dialog).getByRole("button", { name: "Download PDF without saving" }));
     fireEvent.click(within(dialog).getByRole("button", { name: "Download 2" }));
-    expect(await within(dialog).findByText("Daily worksheet limit reached. Try again tomorrow.")).toBeInTheDocument();
+    expect(await within(dialog).findByText("You've reached the limit of 2,000 worksheet questions in 7 days. You can export this worksheet on Tuesday 8 December.")).toBeInTheDocument();
     expect(events("pdf_export_blocked")).toEqual([expect.objectContaining({ reason: "daily_limit", status: 429, questionCount: 2 })]);
     expect(events("pdf_export_error")).toHaveLength(0);
   });

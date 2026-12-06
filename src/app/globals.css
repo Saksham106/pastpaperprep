@@ -692,6 +692,16 @@ main { min-height: 72vh; }
 .filter-group input[type="checkbox"]:checked::before, .pdf-select input[type="checkbox"]:checked::before { transform: scale(1); }
 .filter-group input[type="checkbox"]:focus-visible, .pdf-select input[type="checkbox"]:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
 .filter-group label:has(input:checked) { color: var(--ink); }
+.filter-group label.is-empty { opacity: .5; cursor: not-allowed; }
+.filter-group label.is-empty:has(input:checked) { opacity: .8; }
+.filter-group input[type="checkbox"]:disabled { cursor: not-allowed; }
+.filter-group input[type="checkbox"]:disabled:hover { border-color: var(--line-strong, var(--line)); }
+.filter-caption { font-weight: 650; letter-spacing: 0; text-transform: none; }
+.filter-note { margin: 6px 0 0; color: var(--muted); font-size: .75rem; line-height: 1.35; }
+.filter-group-note { margin: -2px 0 8px; color: var(--muted); font-size: .75rem; line-height: 1.35; }
+.filter-hint { margin: -3px 0 6px 26px; color: var(--muted); font-size: .72rem; line-height: 1.35; }
+.filter-hint .filter-hint-name { display: block; padding: 2px 0 0; line-height: 1.3; }
+.filter-hint .filter-hint-link { display: block; padding: 2px 0 0; font-size: inherit; font-weight: 650; line-height: 1.3; text-align: left; }
 .subtopic-more { margin-top: 7px; text-align: left; font-size: .77rem; }
 .more-filters-button { width: 100%; min-height: 42px; margin-top: 18px; display: flex; align-items: center; justify-content: center; gap: 7px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 9px; font-weight: 800; }
 .secondary-filters { display: grid; grid-template-rows: 0fr; opacity: 0; transform: translateY(-4px); visibility: hidden; transition: grid-template-rows 220ms cubic-bezier(.2,.8,.2,1), opacity 160ms ease, transform 220ms cubic-bezier(.2,.8,.2,1), visibility 0s linear 220ms; }
@@ -1026,9 +1036,12 @@ main { min-height: 72vh; }
 .plan-description { position: relative; z-index: 1; margin: 11px 0 0; font-size: .9rem; line-height: 1.45; }
 .plan-assurance { position: relative; z-index: 1; margin: 14px 0 0; color: var(--muted); font: 600 .67rem/1.4 var(--font-mono); }
 .plan-checkout { position: relative; z-index: 2; margin-top: auto; display: grid; gap: 9px; }
+/* The checkout column never grows past its card, whatever the picker, nudge or button holds (a long bank name once pushed it out). */
+.pricing-decision-grid .plan-checkout { grid-template-columns: minmax(0, 1fr); }
+.pricing-decision-grid .plan-checkout .button { min-width: 0; max-width: 100%; white-space: normal; text-align: center; line-height: 1.2; }
 .custom-bundle-checkout { gap: 10px; }
 .custom-bank-disclosure { overflow: hidden; background: var(--surface-raised); border: 1px solid var(--line-strong); border-radius: 10px; }
-.custom-bank-disclosure summary { min-height: 46px; padding: 10px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; list-style: none; color: var(--ink); font-size: .78rem; font-weight: 800; cursor: pointer; }
+.custom-bank-disclosure summary { min-height: 46px; padding: 10px 12px; display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) auto; align-items: center; gap: 8px; list-style: none; color: var(--ink); font-size: .78rem; font-weight: 800; cursor: pointer; }
 .custom-bank-disclosure summary::-webkit-details-marker { display: none; }
 .custom-bank-disclosure summary:hover { background: color-mix(in srgb, var(--cobalt-faint) 58%, transparent); }
 .custom-bank-disclosure summary:focus-visible { outline: 2px solid var(--cobalt); outline-offset: -3px; }
@@ -1350,8 +1363,10 @@ main { min-height: 72vh; }
 .account-overview-page .account-heading > div { min-width: 0; }
 .account-overview-page .account-heading > div > p:last-child { overflow-wrap: anywhere; }
 .account-heading-actions { flex: 0 0 auto; }
-.account-plan-overview { padding: 23px 24px; display: flex; align-items: center; justify-content: space-between; gap: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.account-plan-overview { padding: 23px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
 .account-plan-overview > div:first-child { min-width: 0; display: grid; gap: 7px; }
+/* While side by side, the text keeps a readable width and the actions wrap below it (phones stack as a column). */
+@media (min-width: 641px) { .account-plan-overview > div:first-child { flex: 1 1 300px; } }
 .account-plan-overview strong { font: 780 1.15rem/1.2 var(--font-display); }
 .account-plan-overview span { max-width: 56ch; color: var(--muted); font-size: .9rem; line-height: 1.55; }
 .account-plan-actions { flex: 0 0 auto; display: flex; align-items: center; }
@@ -2120,6 +2135,12 @@ main { min-height: 72vh; }
   .practice-mode-switch { width: 100%; }
   .practice-mode-switch button { min-height: 46px; padding: 0 10px; font-size: .88rem; }
 }
+/* Small phones (320px): both labels fit without icons instead of pushing the page sideways. */
+@media (max-width: 380px) {
+  .practice-mode-switch { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .practice-mode-switch button { padding: 0 6px; font-size: .84rem; }
+  .practice-mode-switch button svg { display: none; }
+}
 
 /* 3. Plan artwork: keep the represented figures' heads inside the visible, unmasked band. */
 .plan-art {
@@ -2292,7 +2313,6 @@ main { min-height: 72vh; }
 /* The old Lifetime panorama, now behind every tab (Monthly, Annual, Exam pass): full width from the top, fading out
    below the plan cards. */
 .pricing-page { --pricing-scene-height: 860px; --pricing-scene-solid: 58%; }
-.pricing-page.pricing-page-pass { --pricing-scene-height: 1000px; --pricing-scene-solid: 70%; }
 .pricing-page::before { content: ""; position: absolute; z-index: 0; top: 0; left: calc(50% - 50vw); width: 100vw; height: var(--pricing-scene-height); pointer-events: none; background: url('/artwork/lifetime-philosopher-cathedral.webp') center top / cover no-repeat; mask-image: linear-gradient(to bottom, #000 0%, #000 var(--pricing-scene-solid), transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 var(--pricing-scene-solid), transparent 100%); }
 :root[data-theme="dark"] .pricing-page::before { opacity: .12; }
 @media (max-width: 700px) { .pricing-page::before { background-size: auto 620px; background-position: 49% top; } }
@@ -2355,6 +2375,8 @@ main { min-height: 72vh; }
   .explorer-toolbar:has(.is-paper-tabs) .course-route-picker { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
   .explorer-toolbar:has(.is-paper-tabs) .mobile-filter-button { grid-column: 1 / 3; grid-row: 3; }
   .explorer-toolbar:has(.is-paper-tabs) .sort-field { grid-column: 3 / -1; grid-row: 3; }
+  /* The Core/Extended picker keeps its own width (it overlapped Filters when the first track shrank). */
+  .explorer-toolbar:has(.is-tier-picker) { grid-template-columns: auto auto minmax(0, 1fr) 48px auto; }
   .explorer-toolbar:has(.is-tier-picker) .course-route-picker { grid-column: 1; grid-row: 2; min-width: 0; }
   .explorer-toolbar:has(.is-tier-picker) .mobile-filter-button { grid-column: 2; grid-row: 2; }
   .explorer-toolbar:has(.is-tier-picker) .sort-field { grid-column: 3 / -1; grid-row: 2; }
@@ -2747,8 +2769,11 @@ main { min-height: 72vh; }
 
 /* Drifting subject words and icons behind the calm auth card (AuthBackdrop). */
 .auth-stage { position: relative; isolation: isolate; display: grid; align-items: center; overflow: clip; width: 100%; justify-self: stretch; align-self: stretch; }
-.auth-backdrop { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .9s ease; -webkit-mask-image: linear-gradient(transparent, #000 72px); mask-image: linear-gradient(transparent, #000 72px); }
-.auth-backdrop[data-ready] { opacity: 1; }
+/* The field is one screen tall and sticks while the page scrolls, so the form changing height
+   (tabs, sign-in/sign-up, check-email, hints) never resizes it or moves the items. */
+.auth-backdrop { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }
+.auth-backdrop-field { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; opacity: 0; transition: opacity .9s ease; -webkit-mask-image: linear-gradient(transparent, #000 72px); mask-image: linear-gradient(transparent, #000 72px); }
+.auth-backdrop-field[data-ready] { opacity: 1; }
 .auth-backdrop-item { position: absolute; top: 0; left: 0; line-height: 1; white-space: nowrap; will-change: transform; }
 .auth-backdrop-item[data-kind="word"] { color: var(--ink); font-family: var(--font-serif); opacity: .07; }
 .auth-backdrop-item[data-kind="icon"] { color: var(--course-accent); opacity: .2; }
@@ -2810,6 +2835,7 @@ main { min-height: 72vh; }
 .exam-pass-chip:disabled { color: var(--muted); background: transparent; border-style: dashed; cursor: default; }
 .exam-pass-blocked { max-width: 40rem; margin: 0 auto; padding: 10px 14px; color: var(--ink); background: color-mix(in srgb, var(--cobalt) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--cobalt) 24%, var(--line)); border-radius: 10px; text-align: center; font-size: .92rem; }
 .exam-pass-grid { margin-top: 6px; }
+
 /* One readable line over the panorama: a solid pill, not muted text on the image. */
 .exam-pass-access { justify-self: center; margin: 0; padding: 6px 14px; color: var(--ink); background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 1px 2px rgb(0 0 0 / .06); text-align: center; font-size: .92rem; line-height: 1.35; }
 .exam-pass-access strong { font-weight: 700; }

@@ -68,7 +68,15 @@ describe("parent pay link rules", () => {
     expect(email.subject).toBe("Your child asked you to pay for PastPaperPrep");
     expect(email.text).toContain("until 11 Dec");
     expect(email.html).toContain('href="https://pastpaperprep.com/pay/x"');
-    expect(email.text).toContain("It's $25 a month. Cancel any time.");
+    expect(email.text).toContain("$25 a month. Billed monthly · cancel any time.");
+    expect(email.html).toContain('<meta name="viewport" content="width=device-width,initial-scale=1">');
+    expect(email.html).toContain('<meta charset="utf-8">');
+    expect(email.html).toContain("Review and pay");
+  });
+
+  it("names single banks with their board and code", () => {
+    expect(describeParentPlan({ productId: "bank_igcse_additional", interval: "monthly", selectedBankIds: [] }).title).toBe("IGCSE Additional Mathematics 0606");
+    expect(describeParentPlan({ productId: "bundle_custom", interval: "monthly", selectedBankIds: ["ib-hl", "ib-physics-hl"] }).detail).toBe("IB Math AA HL, IB Physics HL.");
   });
 
   it("shows annual plans per month, with the yearly charge alongside", () => {
@@ -77,7 +85,7 @@ describe("parent pay link rules", () => {
     expect(describeParentPlan({ productId: "bundle_custom", interval: "annual", selectedBankIds: ["ib-math-aa-hl", "ib-math-aa-sl"] })).toMatchObject({ priceLabel: "$7 a month", billingLabel: "$84 billed yearly" });
     expect(describeParentPlan({ productId: "bundle_all", interval: "monthly", selectedBankIds: [] })).toMatchObject({ priceLabel: "$25 a month", billingLabel: "Billed monthly" });
     const email = buildParentPayEmail({ to: "p@example.com", studentName: "Alex", url: "https://pastpaperprep.com/pay/x", plan: annual, expiresAt: new Date("2026-12-11T10:00:00Z"), quote: { quote: "Q", name: "N", detail: "D" } });
-    expect(email.text).toContain("It's $18 a month ($216 billed yearly).");
+    expect(email.text).toContain("$18 a month. $216 billed yearly · cancel any time.");
     expect(email.html).toContain("&ldquo;Q&rdquo;");
   });
 });
