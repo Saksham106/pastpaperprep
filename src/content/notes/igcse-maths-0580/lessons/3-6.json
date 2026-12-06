@@ -147,16 +147,15 @@
         {
           "type": "example",
           "id": "ex-gradient-parallel",
-          "question": "Write down the gradient of any line parallel to $y = 9 - 4x$.",
+          "question": "Write down the gradient of any line parallel to $y = -4x + 9$.",
           "steps": [
-            "The equation starts with the number, not the $x$ term. Reorder it: $y = -4x + 9$.",
             "The gradient is the number in front of $x$, including its sign: $m = -4$.",
             "Every line parallel to it has the same gradient, $-4$."
           ],
           "answer": "$\\text{gradient} = -4$",
           "verify": {
             "kind": "exact",
-            "truth": "diff(9 - 4*x, x)"
+            "truth": "diff(-4*x + 9, x)"
           },
           "video": null
         },
@@ -187,8 +186,8 @@
         {
           "type": "check",
           "id": "check-which-parallel",
-          "prompt": "Which of these lines is parallel to $y = 4 - 3x$?",
-          "hint": "Reorder it as $y = -3x + 4$. Which option has the same number in front of $x$?",
+          "prompt": "Which of these lines is parallel to $y = -3x + 4$?",
+          "hint": "Which option has the same number in front of $x$?",
           "options": [
             {
               "text": "$y = -3x + 8$",
@@ -207,10 +206,10 @@
               "correct": false
             }
           ],
-          "explain": "$y = 4 - 3x$ has gradient $-3$. Only $y = -3x + 8$ also has gradient $-3$. The value of $c$ doesn't matter for being parallel.",
+          "explain": "$y = -3x + 4$ has gradient $-3$. Only $y = -3x + 8$ also has gradient $-3$. The value of $c$ doesn't matter for being parallel.",
           "verify": {
             "kind": "equation",
-            "truth": "Eq(y, diff(4 - 3*x, x)*x + 8)"
+            "truth": "Eq(y, diff(-3*x + 4, x)*x + 8)"
           }
         },
         {
@@ -380,7 +379,7 @@
         },
         {
           "type": "text",
-          "text": "To read the gradient from an equation like $2x + 5y = 7$, make $y$ the subject, as in {{lesson:3.5}}. For two points, divide the change in $y$ by the change in $x$, as in {{lesson:3.3}}."
+          "text": "Reorder first if the $x$ term isn't first. For example, $y = 9 - 4x$ is $y = -4x + 9$, so the gradient is $-4$. To read the gradient from an equation like $2x + 5y = 7$, make $y$ the subject, as in {{lesson:3.5}}. For two points, divide the change in $y$ by the change in $x$, as in {{lesson:3.3}}."
         },
         {
           "type": "example",
@@ -470,7 +469,7 @@
         },
         {
           "type": "fact",
-          "text": "Read the gradient only once the equation starts $y = \\ldots$: $y = 9 - 4x$ has gradient $-4$.",
+          "text": "The gradient is the number in front of $x$, including its sign: $y = -4x + 9$ has gradient $-4$.",
           "tag": "learn",
           "cheatSheet": true
         }
@@ -480,7 +479,7 @@
   "mistakes": [
     "Keeping the given line's $c$. The new line passes through a different point, so substitute that point and work out $c$ again.",
     "Writing the given line itself when asked for a parallel line. A parallel line has the same gradient but a different $c$.",
-    "Taking the first number in the equation as the gradient. In $y = 9 - 4x$ the gradient is $-4$, the number in front of $x$.",
+    "Taking $c$ as the gradient, or dropping its sign. In $y = -4x + 9$ the gradient is $-4$, not $9$ or $4$.",
     "Losing a minus sign when substituting a negative coordinate. Put it in brackets: $\\frac{2}{3} \\times (-3) = -2$.",
     "Reading the gradient from a grid as across divided by up. The gradient is up divided by across, and negative if the line goes downhill."
   ],

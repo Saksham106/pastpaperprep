@@ -6,7 +6,7 @@
   "title": "Entropy and the second law",
   "level": "AHL",
   "topic": 2,
-  "summary": "[[entropy|Entropy]] measures how disordered the particles of a system are. You can find a change in it from heat and temperature, $\\Delta S = \\frac{\\Delta Q}{T}$, or count arrangements of particles, $S = k_\\text{B}\\ln\\Omega$. The [[second-law-of-thermodynamics|second law of thermodynamics]] says the total entropy of an [[isolated-system|isolated system]] never decreases. That one rule explains why heat flows from hot to cold, why no engine is 100% efficient, and why a fridge needs a power supply.",
+  "summary": "[[entropy|Entropy]] measures how disordered the particles of a system are. For heat transferred reversibly at a constant temperature, you can find a change in it from heat and temperature, $\\Delta S = \\frac{\\Delta Q}{T}$, or count arrangements of particles, $S = k_\\text{B}\\ln\\Omega$. The [[second-law-of-thermodynamics|second law of thermodynamics]] says the total entropy of an [[isolated-system|isolated system]] never decreases. That one rule explains why heat flows from hot to cold, why no engine is 100% efficient, and why a fridge needs a power supply.",
   "goals": [
     {
       "text": "Describe entropy as a measure of the disorder of the particles in a system, and calculate an entropy change from $\\Delta S = \\frac{\\Delta Q}{T}$ for a reversible transfer at constant temperature.",
@@ -665,11 +665,11 @@
             "Say what happens to the entropy of the surroundings.",
             "Compare the two changes and state the total."
           ],
-          "answer": "The water is not an isolated system, so the second law does not require its own entropy to stay the same or rise. As it freezes, the water transfers thermal energy to its surroundings. The surroundings are colder than the water, so their entropy increase, $\\frac{Q}{T}$, is larger than the water's decrease. The freezer also does work and transfers that energy to the room, adding more entropy. The total entropy of the water and its surroundings, which together form an isolated system, increases, as the second law requires.",
+          "answer": "The water is not an isolated system, so the second law does not require its own entropy to stay the same or rise. As it freezes, the water transfers thermal energy $Q$ to its surroundings. The freezer pumps this energy, together with the electrical work $W$ it is supplied with, out to the warmer room. The room gains entropy $\\frac{Q + W}{T_\\text{room}}$, which is larger than the water's decrease, $\\frac{Q}{T_\\text{water}}$. The total entropy of the water and its surroundings, which together form an isolated system, increases, as the second law requires.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "water not isolated; it passes thermal energy to colder surroundings; their entropy increase exceeds the water's decrease; total entropy of system plus surroundings increases",
+            "truth": "water not isolated; its thermal energy plus the freezer's work goes to the warmer room; the room's entropy increase exceeds the water's decrease; total entropy of system plus surroundings increases",
             "requires": [
               "not an isolated system",
               "thermal energy",
@@ -754,7 +754,7 @@
         },
         {
           "type": "fact",
-          "text": "In $\\Delta S = \\frac{\\Delta Q}{T}$, $T$ is constant and in kelvin. $\\Delta Q$ is positive into the system and negative out of it.",
+          "text": "Use $\\Delta S = \\frac{\\Delta Q}{T}$ only for heat transferred reversibly at a constant temperature $T$, in kelvin, such as a phase change or a large reservoir. $\\Delta Q$ is positive into the system and negative out of it.",
           "tag": "learn",
           "cheatSheet": true
         },

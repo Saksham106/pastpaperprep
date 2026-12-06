@@ -254,7 +254,7 @@
         },
         {
           "type": "text",
-          "text": "The sign gives the direction. $r = \\pm 1$ means every point lies exactly on a line; $r = 0$ means no linear correlation. As a rough guide, $\\lvert r\\rvert$ above about $0.75$ is strong, $0.25$ to $0.75$ is weak, and below $0.25$ there is little or none."
+          "text": "The sign gives the direction. $r = \\pm 1$ means every point lies exactly on a line; $r = 0$ means no linear correlation. As a rough guide, $\\lvert r\\rvert$ above about $0.75$ is strong, $0.5$ to $0.75$ is moderate, $0.25$ to $0.5$ is weak, and below $0.25$ there is little or none."
         },
         {
           "type": "text",
@@ -602,7 +602,12 @@
         },
         {
           "type": "text",
-          "text": "Second, $x$ is inside the data, because the pattern may stop beyond it. Third, you are predicting $y$. The [[regression-line|regression line]] of $y$ on $x$ minimises vertical distances, so to predict $x$ from $y$ use the line of $x$ on $y$ ({{lesson:4.10}}), never a rearranged one."
+          "text": "Second, $x$ is inside the data, because the pattern may stop beyond it. Third, you are predicting $y$. The [[regression-line|regression line]] of $y$ on $x$ minimises vertical distances, so it cannot reliably predict $x$ from $y$, and rearranging it doesn't fix that."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you find the regression line of $x$ on $y$ and use it to predict $x$.",
+          "lesson": "4.10"
         },
         {
           "type": "interactive",
@@ -621,7 +626,7 @@
           "steps": [
             "(a) $y = 2.6821\\ldots \\times 40 + 5.8284\\ldots = 113.11\\ldots \\approx 113$ minutes. This is interpolation with $r$ near $1$, so it is reliable.",
             "(b) $90$ km is far outside the data: extrapolation. On a much longer ride the cyclist may tire, so it is unreliable.",
-            "(c) That rearranges the $y$ on $x$ line to predict $x$. Use the line of $x$ on $y$ instead."
+            "(c) That rearranges the $y$ on $x$ line to predict $x$. The line is built to predict $y$, so it cannot reliably predict $x$ from $y$."
           ],
           "answer": "$y \\approx 113\\text{ minutes}$",
           "video": null
@@ -640,23 +645,23 @@
         {
           "type": "check",
           "id": "check-which-line",
-          "prompt": "You have the regression line of $y$ on $x$ and a value of $y$. How should you estimate $x$?",
-          "hint": "Which variable does each regression line predict?",
+          "prompt": "You have only the regression line of $y$ on $x$ and a value of $y$. Which statement is true?",
+          "hint": "Which variable is the line built to predict?",
           "options": [
             {
-              "text": "Rearrange the $y$ on $x$ line for $x$",
+              "text": "Rearranging the line for $x$ gives a reliable estimate of $x$",
               "correct": false
             },
             {
-              "text": "Use the line of $x$ on $y$",
+              "text": "The line can't reliably predict $x$ from $y$",
               "correct": true
             },
             {
-              "text": "Substitute $y$ into the $y$ on $x$ line in place of $x$",
+              "text": "Substituting $y$ into the line in place of $x$ gives $x$",
               "correct": false
             }
           ],
-          "explain": "The $y$ on $x$ line is built to predict $y$. To predict $x$, use the separate line of $x$ on $y$."
+          "explain": "The $y$ on $x$ line minimises vertical distances, so it is built to predict $y$. Rearranging it doesn't make it a reliable way to predict $x$."
         },
         {
           "type": "check",
@@ -699,7 +704,7 @@
         },
         {
           "type": "fact",
-          "text": "$r$ near $\\pm 1$: strong linear correlation; near $0$: none, though there may be a curve. $\\lvert r\\rvert$ above the critical value: significant.",
+          "text": "$r$ near $\\pm 1$: strong linear correlation; near $0$: none, though there may be a curve. $\\lvert r\\rvert$ above the critical value (given in the question): significant.",
           "tag": "learn",
           "cheatSheet": true
         },
@@ -732,7 +737,7 @@
   ],
   "mistakes": [
     "Swapping the lists on the GDC. For the line of $y$ on $x$, $x$ goes in the first list.",
-    "Rearranging the $y$ on $x$ line to predict $x$ from $y$. Use the line of $x$ on $y$.",
+    "Rearranging the $y$ on $x$ line to predict $x$ from $y$. It only predicts $y$ reliably.",
     "Substituting a data point's $x$ into the line to find its $y$. Only the mean point must lie on the line.",
     "Interpreting $a$ as a value, or saying only that $y$ rises with $x$. Say how much $y$ changes per unit of $x$.",
     "Substituting $x = 6$ to find the effect of $6$ more units. The change is $6a$.",

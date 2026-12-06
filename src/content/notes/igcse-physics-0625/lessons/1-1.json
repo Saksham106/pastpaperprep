@@ -249,13 +249,15 @@
           "steps": [
             "Change the final reading to seconds: $2 \\times 60 + 7.46 = 127.46\\ \\text{s}$.",
             "The starting reading is $4.20\\ \\text{s}$.",
-            "Time interval = final reading − starting reading: $127.46 - 4.20 = 123.26\\ \\text{s}$."
+            "Time interval = final reading − starting reading: $127.46 - 4.20 = 123.26\\ \\text{s}$.",
+            "It was timed by hand, so the $0.01\\ \\text{s}$ digit can't be trusted. Give $123.3\\ \\text{s}$."
           ],
-          "answer": "$t = 123.26\\ \\text{s}$",
+          "answer": "$t \\approx 123.3\\ \\text{s}$",
           "video": null,
           "verify": {
-            "kind": "exact",
+            "kind": "rounded",
             "truth": "2*60 + 7.46 - 4.20",
+            "sf": 4,
             "unit": "s"
           }
         },
