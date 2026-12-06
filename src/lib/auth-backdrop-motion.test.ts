@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MAX_SPEED, MIN_SPEED, createDrifters, separate, settle, step, type Drifter } from "@/lib/auth-backdrop-motion";
+import { MAX_SPEED, MIN_SPEED, contain, createDrifters, separate, settle, step, type Drifter } from "@/lib/auth-backdrop-motion";
 
 function seeded(seed: number) {
   return () => {
@@ -66,6 +66,22 @@ describe("auth backdrop motion", () => {
       expect(d.x).toBeLessThanOrEqual(bounds.width + 60);
       expect(d.y).toBeGreaterThanOrEqual(-d.h - 60);
       expect(d.y).toBeLessThanOrEqual(bounds.height + 60);
+    }
+  });
+
+  it("wraps only items that are wholly outside a resized field", () => {
+    const drifters = createDrifters(sizes, bounds, seeded(5));
+    drifters[0].x = 300;
+    drifters[0].y = 200;
+    drifters[1].x = 1150;
+    drifters[1].y = 790;
+    contain(drifters, { width: 600, height: 500 });
+    expect([drifters[0].x, drifters[0].y]).toEqual([300, 200]);
+    for (const d of drifters) {
+      expect(d.x).toBeGreaterThanOrEqual(-d.w);
+      expect(d.x).toBeLessThanOrEqual(600);
+      expect(d.y).toBeGreaterThanOrEqual(-d.h);
+      expect(d.y).toBeLessThanOrEqual(500);
     }
   });
 });
