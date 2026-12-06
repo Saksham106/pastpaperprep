@@ -10,7 +10,7 @@ export default async function StopParentUpdatesPage({ params }: { params: Promis
     <h1>Stop weekly updates?</h1>
     {/^[A-Za-z0-9_-]{32,64}$/.test(token) ? <>
       <p className={styles.lede}>You won&apos;t get any more practice updates from PastPaperPrep.</p>
-      <div style={{ marginTop: 20 }}><ParentUpdateAction kind="stop" token={token} /></div>
-    </> : <p className={styles.lede}>This link is not valid.</p>}
+      <div className={styles.actionGap}><ParentUpdateAction kind="stop" token={token} /></div>
+    </> : <p className={styles.lede}>This link isn&apos;t valid.</p>}
   </section></div>;
 }
