@@ -18,7 +18,10 @@ describe("app shell routes", () => {
     expect(isWorkspacePage("/banks/igcse")).toBe(true);
     expect(isWorkspacePage("/worksheets/build")).toBe(true);
     expect(isWorkspacePage("/worksheets")).toBe(false);
-    expect(isWorkspacePage("/past-papers/igcse/m24-p22")).toBe(false);
+    expect(isWorkspacePage("/past-papers/igcse-maths-0580/2016-may-june-22")).toBe(true);
+    expect(isWorkspacePage("/past-papers/igcse-maths-0580/2016")).toBe(false);
+    expect(isWorkspacePage("/past-papers/igcse-maths-0580/paper-2")).toBe(false);
+    expect(isWorkspacePage("/past-papers/igcse-maths-0580")).toBe(false);
     expect(isWorkspacePage("/dashboard")).toBe(false);
   });
 

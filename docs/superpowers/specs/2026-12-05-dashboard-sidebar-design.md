@@ -126,3 +126,26 @@ Today's subject picker (qualification tabs, subject cards, Included tags, Topics
 - **My worksheets** is a plain link (the worksheets page already handles free accounts); no lock icon.
 - **Pepper** moved inside the frame so its button clears the phone tab bar (`--app-tabbar`). Paper reader, paper workspace, paper matrix and periodic-table bars read `--sticky-chrome` / `--app-tabbar` with today's values as fallbacks, so guests see no change.
 - `/practice` is in the proxy matcher (session refresh, like `/dashboard`).
+
+## Sub-pages inside the shell (round 2, 2026-12-05)
+
+Owner asked for every app page to be designed for the sidebar. The audit was done at 1280 px with the shell on. Rules, borrowed from Linear, Vercel and GitHub settings:
+- **One sidebar.** A page never adds a second left nav. Its own sections become tabs under its heading.
+- **One heading style.** Page titles inside the shell use the dashboard's Young Serif size (1.9–2.3 rem). Eyebrows and "back to dashboard" links go: the sidebar already says where you are.
+- **Workspaces get the width.** Pages where you work on questions open with the rail.
+- **App footer, not the marketing footer.** One slim line: Terms, Privacy, Refunds and hello@pastpaperprep.com as visible text.
+
+Guests are untouched: every change below is CSS scoped to the shell, or markup that only renders inside it.
+
+| Page | Before (in the shell) | After |
+|---|---|---|
+| Account (Plan & credits, Billing, Referrals, Settings) | Its own boxed left nav next to the app sidebar (two sidebars), email box, 64 px top gap, 3 rem title | Tabs under the title: Plan & credits · Billing · Referrals · Settings. Progress leaves the tabs (it lives in the sidebar), the email box goes, and top spacing and title size match the dashboard |
+| Progress | Same boxed left nav | No settings tabs; just the page, at full content width |
+| Practice by topic (`/banks/*`) | Public hero: breadcrumb, eyebrow, 2.8 rem title | Compact workspace header: title at 1.6 rem with stats and actions on one row; no breadcrumb or eyebrow (the sidebar marks the subject). The SEO `<h1>` text is unchanged |
+| Past paper (`/past-papers/<subject>/<paper>`) | Full sidebar; the PDF toolbar wraps to two rows at 1280 | Opens with the rail, like bank pages. Breadcrumbs stay (board › subject › year help here) |
+| Past papers hub / subject / year pages | Fine | Unchanged |
+| Notes course and lessons | Fine: the lesson's "On this page" column sits beside the sidebar | Unchanged |
+| My worksheets | "← Back to dashboard", "Your work" eyebrow, 3 rem display title | Back link and eyebrow hidden, title matches the dashboard |
+| Paper builder | Rail already | Unchanged |
+| Practice, Dashboard | Built in round 1 | Unchanged |
+| Footer on all app pages | Full marketing footer with skyline and link grid | Slim app footer |

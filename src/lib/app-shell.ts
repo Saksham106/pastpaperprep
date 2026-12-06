@@ -27,13 +27,16 @@ export function isAppPage(pathname: string | null | undefined): boolean {
   return APP_PREFIXES.some((prefix) => under(pathname, prefix));
 }
 
+/** A paper page: `/past-papers/<subject>/<year>-<session>-<variant>` (not the subject, component or year lists). */
+const PAPER_PAGE = /^\/past-papers\/[^/]+\/\d{4}-[^/]+$/;
+
 /**
- * Workspace pages need their width (a bank's question list, the paper builder): the sidebar starts as the icon
- * rail there unless the student chose otherwise.
+ * Workspace pages need their width (a bank's question list, a paper with its marking panel, the paper builder): the
+ * sidebar starts as the icon rail there unless the student chose otherwise.
  */
 export function isWorkspacePage(pathname: string | null | undefined): boolean {
   if (!pathname) return false;
-  return under(pathname, "/banks") || under(pathname, "/worksheets/build");
+  return under(pathname, "/banks") || under(pathname, "/worksheets/build") || PAPER_PAGE.test(pathname);
 }
 
 /** The sidebar item for a path, or null when none matches (no item is marked current). */

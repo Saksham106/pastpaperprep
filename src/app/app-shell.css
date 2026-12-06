@@ -220,3 +220,47 @@
   .home-subject-actions { grid-column: 1 / -1; flex-wrap: wrap; }
   .home-subject-actions .button { flex: 1 1 auto; justify-content: center; }
 }
+
+/* ---------- App pages inside the shell (round 2): one sidebar, one heading style, app footer ---------- */
+:root[data-session="1"] .site-frame[data-app] .site-footer { display: none; }
+.app-footer { display: none; }
+:root[data-session="1"] .site-frame[data-app] .app-footer {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px;
+  width: min(1240px, calc(100% - 48px)); margin: 48px auto 0; padding: 18px 0 28px;
+  color: var(--muted); border-top: 1px solid var(--line); font-size: .82rem;
+}
+.app-footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.app-footer a { color: var(--muted); text-decoration: none; }
+.app-footer a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Account and progress: the page's own left nav becomes a tab row above the page (as in Vercel's settings);
+   Progress lives in the sidebar, so it leaves the tabs and /progress shows none. */
+:root[data-session="1"] .site-frame[data-app] .account-settings-layout {
+  width: min(1240px, calc(100% - 48px)); padding-block: 26px 40px; display: flex; flex-direction: column; align-items: stretch; gap: 24px;
+}
+:root[data-session="1"] .site-frame[data-app] .account-settings-layout[data-section="progress"] .account-settings-nav { display: none; }
+:root[data-session="1"] .site-frame[data-app] .account-settings-nav {
+  position: static; display: flex; gap: 4px; padding: 0; overflow-x: auto; scrollbar-width: none;
+  background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+}
+:root[data-session="1"] .site-frame[data-app] .account-settings-nav .account-settings-identity,
+:root[data-session="1"] .site-frame[data-app] .account-settings-nav a[href="/progress"] { display: none; }
+:root[data-session="1"] .site-frame[data-app] .account-settings-nav a {
+  flex: 0 0 auto; min-height: 44px; margin-bottom: -1px; padding: 0 12px; justify-content: flex-start; gap: 8px;
+  color: var(--muted); background: transparent; border-bottom: 2px solid transparent; border-radius: 0; font-size: .9rem; font-weight: 650; text-align: left;
+}
+:root[data-session="1"] .site-frame[data-app] .account-settings-nav a:hover { color: var(--ink); background: transparent; }
+:root[data-session="1"] .site-frame[data-app] .account-settings-nav a[aria-current="page"] { color: var(--cobalt-strong); background: transparent; border-bottom-color: var(--cobalt); box-shadow: none; }
+
+/* One heading style: the dashboard's Young Serif size. */
+:root[data-session="1"] .site-frame[data-app] :is(.account-page-header h1, .worksheet-library-header h1) {
+  font: 400 clamp(1.9rem, 3vw, 2.3rem)/1.05 var(--font-serif); letter-spacing: 0;
+}
+:root[data-session="1"] .site-frame[data-app] :is(.account-page-header .eyebrow, .worksheet-library-header .eyebrow, .worksheet-library-back) { display: none; }
+:root[data-session="1"] .site-frame[data-app] .worksheet-library-page { padding-block: 26px 40px; }
+
+/* Practice by topic: a compact workspace header (the <h1> text is unchanged for search). */
+:root[data-session="1"] .site-frame[data-app] .bank-hero { padding: 14px 0 12px; }
+:root[data-session="1"] .site-frame[data-app] .bank-hero :is(.breadcrumbs, .eyebrow) { display: none; }
+:root[data-session="1"] .site-frame[data-app] .bank-hero h1 { margin: 0; font-size: clamp(1.4rem, 2vw, 1.7rem); letter-spacing: -.04em; }
+:root[data-session="1"] .site-frame[data-app] .bank-hero-meta { margin-top: 8px; }
