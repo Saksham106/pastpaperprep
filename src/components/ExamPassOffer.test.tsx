@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -95,6 +97,15 @@ describe("ExamPassOffer", () => {
     fireEvent.click(within(card("One Bank")).getByRole("button", { name: "Pick a bank" }));
     expect(within(card("One Bank")).getByRole("status")).toHaveTextContent("Pick a bank first.");
     expect(analytics.trackProductEvent).toHaveBeenCalledWith("pick_prompt_click", expect.objectContaining({ mode: "single", passSession: "may-jun-2027" }));
+  });
+
+  it("keeps One Bank's checkout label short whichever bank is picked, so the card never widens", () => {
+    const longest = [...banks].sort((a, b) => b.shortName.length - a.shortName.length)[0];
+    render(<ExamPassOffer authenticated availableBanks={banks} now={DEC} initialBankIds={[longest.slug]} />);
+    expect(within(card("One Bank")).getByRole("button", { name: "Get pass for 1 bank" })).toBeEnabled();
+    const css = readFileSync(join(process.cwd(), "src/app/globals.css"), "utf8");
+    expect(css).toContain(".pricing-decision-grid .plan-checkout { grid-template-columns: minmax(0, 1fr); }");
+    expect(css).toContain("grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) auto;");
   });
 
   it("puts the card artwork behind every pass card", () => {
