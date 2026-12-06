@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { QualificationTabs } from "@/components/QualificationTabs";
+import { useEffect, useState, type ReactNode } from "react";
+import { QualificationTabs, type Qualification } from "@/components/QualificationTabs";
 import { CourseCards, groupCourses, PAPERS_COMING_SOON, type CourseRow } from "@/components/CourseCards";
 import { PRACTICE_MODES } from "@/components/practice-modes";
 import { bankEntryHref, hasFreeTier } from "@/lib/access";
@@ -32,7 +32,13 @@ export function usePaperLinks(): PaperLinks {
  * The subject picker: qualification tabs, one card per subject, Topics / Full papers modes. Included banks lead.
  * Used by the guest "Start practising" page, Practice, and Home for a student with no subjects yet.
  */
-export function SubjectCatalogue({ accessibleBanks, availableBanks, newBanks = [], topicsOnly = false }: { accessibleBanks: readonly BankSlug[]; availableBanks: readonly Bank[]; newBanks?: readonly BankSlug[]; topicsOnly?: boolean }) {
+export function SubjectCatalogue({ accessibleBanks, availableBanks, newBanks = [], topicsOnly = false, heading, practisedBanks = [] }: {
+  accessibleBanks: readonly BankSlug[]; availableBanks: readonly Bank[]; newBanks?: readonly BankSlug[]; topicsOnly?: boolean;
+  /** With a heading, the boards become a compact dropdown beside it (Topic practice) instead of the four tabs. */
+  heading?: ReactNode;
+  /** Banks the student practised lately: they pick the opening board when no plan does. */
+  practisedBanks?: readonly string[];
+}) {
   const accessible = new Set(accessibleBanks);
   const fresh = new Set(newBanks);
   const paperLinks = usePaperLinks();
@@ -51,15 +57,30 @@ export function SubjectCatalogue({ accessibleBanks, availableBanks, newBanks = [
     { id: "ib-diploma", label: "IB Diploma", qualification: "ib", groups: groupsFor("International Baccalaureate") },
     { id: "cambridge-a-level", label: "Cambridge A Level", qualification: "a-level", groups: groupsFor("Cambridge A Level") },
     { id: "cbse", label: "CBSE", qualification: "cbse", groups: groupsFor("CBSE") },
-  ] as const).filter((panel) => panel.groups.length > 0).map((panel) => ({ id: panel.id, label: panel.label, qualification: panel.qualification, panel: <CourseCards groups={panel.groups} pageTransition included={[...accessibleBanks]} papersSoon={panel.qualification === "cbse" ? PAPERS_COMING_SOON.cbse : undefined} /> }));
+  ] as const).filter((panel) => panel.groups.length > 0).map((panel) => ({ id: panel.id, label: panel.label, qualification: panel.qualification, detail: `${panel.groups.length} ${panel.groups.length === 1 ? "subject" : "subjects"}`, panel: <CourseCards groups={panel.groups} pageTransition included={[...accessibleBanks]} papersSoon={panel.qualification === "cbse" ? PAPERS_COMING_SOON.cbse : undefined} /> }));
   // A plan says which qualification a student studies, until they pick one themselves.
-  const count = (qualification: Bank["qualification"]) => availableBanks.filter((bank) => accessible.has(bank.slug) && bank.qualification === qualification).length;
-  const includedIb = count("International Baccalaureate");
-  const includedIgcse = count("Cambridge IGCSE");
-  const includedALevel = count("Cambridge A Level");
-  const includedCbse = count("CBSE");
-  const preferredQualification = includedCbse > Math.max(includedALevel, includedIb, includedIgcse) ? "cbse" : includedALevel > Math.max(includedIb, includedIgcse) ? "a-level" : includedIb > includedIgcse ? "ib" : includedIgcse > 0 ? "igcse" : undefined;
+  // Without a plan, the banks they practised lately say it instead.
+  const practised = new Set(practisedBanks);
+  const preferredQualification = boardOf(availableBanks, (slug) => accessible.has(slug as BankSlug)) ?? boardOf(availableBanks, (slug) => practised.has(slug));
+  const empty = <p className="dashboard-empty-state">No question banks are available right now.</p>;
+  if (heading) {
+    return (
+      <div className="dashboard-qualification-row">{qualificationPanels.length > 0
+        ? <QualificationTabs items={qualificationPanels} className="practice-board-menu" picker="menu" heading={heading} modes={TOPICS_ONLY} preferredQualification={preferredQualification} />
+        : <>{heading}{empty}</>}</div>
+    );
+  }
   return (
-    <div className="dashboard-qualification-row">{qualificationPanels.length > 0 ? <QualificationTabs items={qualificationPanels} className="dashboard-qualification-tabs" modes={topicsOnly ? TOPICS_ONLY : PRACTICE_MODES} preferredQualification={preferredQualification} /> : <p className="dashboard-empty-state">No question banks are available right now.</p>}</div>
+    <div className="dashboard-qualification-row">{qualificationPanels.length > 0 ? <QualificationTabs items={qualificationPanels} className="dashboard-qualification-tabs" modes={topicsOnly ? TOPICS_ONLY : PRACTICE_MODES} preferredQualification={preferredQualification} /> : empty}</div>
   );
+}
+
+/** The board with the most matching banks (ties: CBSE, A Level, IB, then IGCSE, as before), or none. */
+function boardOf(banks: readonly Bank[], matches: (slug: string) => boolean): Qualification | undefined {
+  const count = (qualification: Bank["qualification"]) => banks.filter((bank) => matches(bank.slug) && bank.qualification === qualification).length;
+  const ib = count("International Baccalaureate");
+  const igcse = count("Cambridge IGCSE");
+  const aLevel = count("Cambridge A Level");
+  const cbse = count("CBSE");
+  return cbse > Math.max(aLevel, ib, igcse) ? "cbse" : aLevel > Math.max(ib, igcse) ? "a-level" : ib > igcse ? "ib" : igcse > 0 ? "igcse" : undefined;
 }

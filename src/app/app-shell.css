@@ -236,6 +236,44 @@
 .home-subject-actions .button { min-height: 38px; padding: 0 16px; }
 .home-subject-actions a:not(.button) { min-height: 38px; display: inline-flex; align-items: center; justify-content: center; padding: 0 10px; color: var(--ink-soft); border-radius: 8px; font-weight: 600; font-size: .9rem; text-decoration: none; }
 .home-subject-actions a:not(.button):hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+/* Topic practice: the title with a compact board menu beside it ("Topic practice  IGCSE ▾"). */
+.qualification-menu-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-bottom: 22px; }
+.qualification-menu-head h1 { margin: 0; font: 400 clamp(1.9rem, 3vw, 2.3rem)/1.05 var(--font-serif); letter-spacing: 0; }
+.board-menu { position: relative; }
+.board-menu .board-menu-button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px 0 16px; color: var(--ink);
+  background: var(--surface-raised); border: 1px solid var(--line-strong); border-radius: 999px; font: 700 .98rem/1 var(--font-body);
+  cursor: pointer; box-shadow: 0 1px 2px rgb(25 25 23 / .05); transition: border-color 140ms ease, background-color 140ms ease;
+}
+.board-menu .board-menu-button:hover, .board-menu[data-open] .board-menu-button { border-color: var(--ink); }
+.board-menu .board-menu-button:focus-visible { outline: 3px solid color-mix(in srgb, var(--cobalt) 55%, transparent); outline-offset: 2px; }
+.board-menu-button svg { width: 14px; height: 14px; color: var(--muted); transition: transform 160ms ease; }
+.board-menu[data-open] .board-menu-button svg { transform: rotate(180deg); }
+.board-menu-list {
+  position: absolute; z-index: 40; top: calc(100% + 8px); left: 0; width: 248px; display: grid; gap: 2px; padding: 6px;
+  background: var(--surface-raised); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 14px 36px rgb(25 25 23 / .14), 0 2px 6px rgb(25 25 23 / .06); transform-origin: top left; animation: board-menu-in 140ms ease-out;
+}
+.board-menu-list[hidden] { display: none; }
+.board-menu .board-menu-list button {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 0; padding: 9px 12px;
+  color: var(--ink); background: transparent; border: 0; border-radius: 10px; text-align: left; font: inherit; cursor: pointer;
+}
+.board-menu-list button > span { display: grid; gap: 2px; }
+.board-menu-list strong { font-weight: 700; font-size: .95rem; }
+.board-menu-list small { color: var(--muted); font-size: .8rem; }
+.board-menu .board-menu-list button:hover, .board-menu .board-menu-list button:focus-visible { outline: 0; background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.board-menu .board-menu-list button[aria-checked="true"] { background: color-mix(in srgb, var(--cobalt) 9%, transparent); }
+.board-menu-list button[aria-checked="true"] strong, .board-menu-list button > svg { color: var(--cobalt-strong); }
+.board-menu-list button > svg { flex: 0 0 auto; width: 16px; height: 16px; }
+/* Phones: the menu hangs from the title row (left edge, under the button), so it stays on screen even when the button wraps. */
+@media (max-width: 640px) {
+  .qualification-menu-head { position: relative; }
+  .board-menu { position: static; }
+  .board-menu-list { top: calc(100% - 14px); right: 0; width: auto; max-width: 320px; }
+}
+@keyframes board-menu-in { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .board-menu-list { animation: none; } .board-menu-button svg { transition: none; } }
 .home-plan-line { margin: 24px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px 16px; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: 12px; }
 @media (max-width: 640px) {
   .home-subject { grid-template-columns: auto minmax(0, 1fr); }

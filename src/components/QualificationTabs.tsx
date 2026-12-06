@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import styles from "./MarketingHome.module.css";
+import { BoardMenu } from "@/components/BoardMenu";
 import { onPracticeModeRequest, PRACTICE_MODE_KEY } from "@/lib/practice-mode";
 import { QUALIFICATION_IDS, QUALIFICATIONS, type QualificationId } from "@/lib/qualifications";
 import { QUALIFICATION_KEY, readRememberedBoard } from "@/lib/remembered-board";
@@ -9,7 +10,8 @@ import { QUALIFICATION_KEY, readRememberedBoard } from "@/lib/remembered-board";
 export { PRACTICE_MODE_KEY };
 
 export type Qualification = QualificationId;
-export type QualificationTabItem = { id: string; label: string; panel: ReactNode; qualification?: Qualification };
+/** `detail`: a short second line in the board menu (e.g. "9 subjects"). */
+export type QualificationTabItem = { id: string; label: string; panel: ReactNode; qualification?: Qualification; detail?: string };
 /** An optional switch (e.g. By topic / Full papers) before the tabs; the active id lands on the root's data-mode. */
 export type QualificationMode = { id: string; label: string; icon?: ReactNode };
 
@@ -30,6 +32,8 @@ export function QualificationTabs({
   className = "",
   modes,
   preferredQualification,
+  picker = "tabs",
+  heading,
 }: {
   items: readonly QualificationTabItem[];
   ariaLabel?: string;
@@ -37,6 +41,9 @@ export function QualificationTabs({
   modes?: readonly QualificationMode[];
   /** Used when the visitor hasn't picked yet, e.g. the qualification their plan covers. */
   preferredQualification?: Qualification;
+  /** "menu": a compact board dropdown beside `heading`, for pages where a student almost always stays on one board. */
+  picker?: "tabs" | "menu";
+  heading?: ReactNode;
 }) {
   const items = orderByBoard(givenItems);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -78,6 +85,15 @@ export function QualificationTabs({
   };
   const chooseMode = (id: string) => { setMode(id); write(PRACTICE_MODE_KEY, id); };
   const activeMode = modes?.some((m) => m.id === mode) ? mode : modes?.[0]?.id;
+  const boardLabel = (item: QualificationTabItem) => item.qualification ? QUALIFICATIONS[item.qualification].label : item.label;
+  if (picker === "menu") return <div className={`qualification-menu ${className}`} data-mode={activeMode}>
+    <div className="qualification-menu-head">
+      {heading}
+      {items.length > 1 ? <BoardMenu active={safeIndex} onSelect={select}
+        options={items.map((item) => ({ id: item.id, short: item.qualification ? QUALIFICATIONS[item.qualification].shortLabel : item.label, label: boardLabel(item), detail: item.detail }))} /> : null}
+    </div>
+    {items.map((item, index) => <div className={styles.tabPanel} key={item.id} id={`${item.id}-panel`} role="region" aria-label={boardLabel(item)} hidden={safeIndex !== index}>{item.panel}</div>)}
+  </div>;
   return <div className={`${styles.qualificationSwitcher} qualification-tabs-prominent ${className}`} data-mode={activeMode}>
     <div className={`qualification-tab-bar${hasModes ? " has-modes" : ""}`}>
       {hasModes && <div className="practice-mode-switch" role="radiogroup" aria-label="How do you want to practise?" data-active={modes!.findIndex((m) => m.id === activeMode)}>
