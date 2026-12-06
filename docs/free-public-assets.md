@@ -26,6 +26,12 @@ bucket (and Supabase) behind `/api/assets/sign`; the public bucket never holds t
     `Access-Control-Allow-Origin: *` on every response. Cloudflare's cache ignores `Vary: Origin`,
     so a copy cached from a request without `Origin` (a build) would otherwise reach browsers
     without the header and their `mode: "cors"` explanation fetch would fail.
+  - **Security custom rule** "free host: log outside referrers (no blocking)": requests to the free
+    host whose `Referer` is set and isn't pastpaperprep.com → Skip (only "all remaining custom
+    rules", of which there are none) with **Log matching requests** on. It blocks nothing; it exists
+    because the Free plan hides the referrer everywhere except security events. See the sites in
+    Security → Events, or query GraphQL `firewallEventsAdaptive` (action `skip`,
+    `clientRefererHost`; the `…Groups` dataset isn't available on Free).
 
 ## After adding free questions or changing the free years
 
