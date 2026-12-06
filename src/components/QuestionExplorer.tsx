@@ -1677,6 +1677,11 @@ access: ExplorerAccess;
     if (!resolvedAccess.authenticated) { openSigninPrompt({ reason: "grade", questionId, grade }); return; }
     if (gradingIds.has(questionId)) return;
     const previous = results?.[questionId];
+    if (previous?.grade === grade) {
+      // Tapping your own pick again takes it back; a Pepper mark stays (it's shown as Pepper's).
+      if (previous.source === "self") void clearGrade(questionId, previous);
+      return;
+    }
     setResult(questionId, { grade, source: "self" });
     setGradingIds((current) => new Set(current).add(questionId));
     try {
@@ -1693,6 +1698,31 @@ access: ExplorerAccess;
         setResults((current) => { if (!current) return current; const next = { ...current }; delete next[questionId]; return next; });
       }
       setStudyError("Your answer is still open, but that result couldn't be saved. Try again.");
+    } finally {
+      if (scopeIsCurrent()) setGradingIds((current) => { const next = new Set(current); next.delete(questionId); return next; });
+    }
+  };
+
+  const dropResult = (questionId: string) => {
+    gradedRef.current.delete(questionId);
+    setResults((current) => { if (!current) return current; const next = { ...current }; delete next[questionId]; return next; });
+  };
+
+  const clearGrade = async (questionId: string, previous: QuestionResult) => {
+    if (!bank) return;
+    dropResult(questionId);
+    setGradingIds((current) => new Set(current).add(questionId));
+    try {
+      const response = await fetch("/api/study-state", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ bank, questionId, action: "ungrade" }) });
+      if (!response.ok) throw new Error("Grade not cleared");
+      const body = await response.json() as { result?: QuestionResult | null };
+      if (!scopeIsCurrent()) return;
+      if (body.result && isGrade(body.result.grade)) setResult(questionId, body.result); else dropResult(questionId);
+      trackProductEvent("practice_grade", { bank, grade: "cleared", freePreview: isPreviewQuestion(bank, questionId) });
+    } catch {
+      if (!scopeIsCurrent()) return;
+      setResult(questionId, previous);
+      setStudyError("That result couldn't be changed. Try again.");
     } finally {
       if (scopeIsCurrent()) setGradingIds((current) => { const next = new Set(current); next.delete(questionId); return next; });
     }

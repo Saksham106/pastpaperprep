@@ -83,6 +83,11 @@ export const daysBetween = (from: string, to: string) => Math.round((toUtc(to) -
 export const weekdayOf = (day: string) => (new Date(toUtc(day)).getUTCDay() + 6) % 7;
 export const weekStart = (day: string) => addDays(day, -weekdayOf(day));
 
+/**
+ * Rows are practice events: a question's first reveal, plus later results (Yes / Partly / No or a Pepper mark), so
+ * going back to an old question counts. A question counts once in the all-time total and banks (its first event), and
+ * once per day and per week for the heat map, this week and the streak.
+ */
 export function summarizePractice(rows: readonly PracticeRow[], { now = new Date(), timeZone = "UTC" }: { now?: Date; timeZone?: string } = {}): PracticeSummary {
   const zone = validTimeZone(timeZone);
   const today = localDay(now, zone);
@@ -97,14 +102,24 @@ export function summarizePractice(rows: readonly PracticeRow[], { now = new Date
   const reachedTotals: Record<number, string> = {};
   let total = 0;
   let last: PracticeSummary["last"] = null;
+  const seen = new Set<string>();
   for (const row of sorted) {
     const day = localDay(row.at, zone);
     if (day > today) continue;
-    total += 1;
-    if (day >= firstWeek) perDay[day] = (perDay[day] ?? 0) + 1;
-    allDays.set(day, (allDays.get(day) ?? 0) + 1);
+    const key = `${row.bank}:${row.questionId}`;
     const week = weekStart(day);
-    perWeek.set(week, (perWeek.get(week) ?? 0) + 1);
+    if (!seen.has(`${day}|${key}`)) {
+      seen.add(`${day}|${key}`);
+      if (day >= firstWeek) perDay[day] = (perDay[day] ?? 0) + 1;
+      allDays.set(day, (allDays.get(day) ?? 0) + 1);
+    }
+    if (!seen.has(`${week}#${key}`)) {
+      seen.add(`${week}#${key}`);
+      perWeek.set(week, (perWeek.get(week) ?? 0) + 1);
+    }
+    if (seen.has(key)) continue;
+    seen.add(key);
+    total += 1;
     const entry = banks.get(row.bank) ?? { bank: row.bank, count: 0, lastDay: day, lastAt: 0, questionIds: [] };
     entry.count += 1;
     entry.lastDay = day;

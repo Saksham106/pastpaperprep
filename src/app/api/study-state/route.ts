@@ -5,11 +5,11 @@ import { loadBankAssetManifest } from "@/lib/asset-manifest";
 import { createClient } from "@/lib/supabase/server";
 import { currentQuestionId, retiredQuestionIds } from "@/lib/question-id-aliases";
 import { isGrade } from "@/lib/practice-results";
-import { recordPracticeResult } from "@/lib/practice-results-server";
+import { clearPracticeResult, recordPracticeResult } from "@/lib/practice-results-server";
 
-type StudyAction = "save" | "unsave" | "attempt" | "grade";
+type StudyAction = "save" | "unsave" | "attempt" | "grade" | "ungrade";
 type StudyRequest = { bank?: unknown; questionId?: unknown; action?: unknown; grade?: unknown };
-const ACTIONS = new Set<StudyAction>(["save", "unsave", "attempt", "grade"]);
+const ACTIONS = new Set<StudyAction>(["save", "unsave", "attempt", "grade", "ungrade"]);
 
 async function handlePOST(request: Request) {
   let body: StudyRequest;
@@ -61,6 +61,11 @@ async function handlePOST(request: Request) {
       .eq("user_id", userId)
       .eq("bank_slug", bank)
       .in("question_id", [questionId, ...retiredQuestionIds(bank, questionId)]));
+  } else if (body.action === "ungrade") {
+    // Tapping the selected pick again takes it back; the card then shows the result before it (or none).
+    const cleared = await clearPracticeResult({ userId, bank, questionId });
+    if (!cleared.ok) return NextResponse.json({ error: "Study progress could not be updated" }, { status: 503 });
+    return NextResponse.json({ saved: false, attempted: true, result: cleared.result });
   } else {
     // A grade is given after a reveal, so it also counts as practised (the reveal's own write may still be in flight).
     ({ error } = await supabase.from("attempts").upsert(record, {

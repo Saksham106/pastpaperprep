@@ -5,7 +5,7 @@ import { CheckCircle } from "@phosphor-icons/react";
 import { GRADE_LABELS, GRADE_QUESTION, GRADES, RESULT_SAVED_EVENT, resultBadge, type Grade, type QuestionResult, type ResultSavedDetail } from "@/lib/practice-results";
 import styles from "./grade.module.css";
 
-/** "Did you get it right?" Yes / Partly / No, under a revealed answer. Optional; tap again to change. */
+/** "Did you get it right?" Yes / Partly / No, under a revealed answer. Optional; tap another to change, the same one to clear. */
 export function GradeControl({ result, pending, onGrade }: { result?: QuestionResult; pending?: boolean; onGrade: (grade: Grade) => void }) {
   const pepper = result?.source === "pepper" && result.available ? result : null;
   return <div className={styles.row} role="group" aria-label={GRADE_QUESTION}>
@@ -15,6 +15,7 @@ export function GradeControl({ result, pending, onGrade }: { result?: QuestionRe
       type="button"
       className={`${styles.pill} ${styles[grade]}${result?.grade === grade ? ` ${styles.on}` : ""}`}
       aria-pressed={result?.grade === grade}
+      title={result?.grade === grade ? (result.source === "pepper" ? "From Pepper's marking" : "Tap again to clear") : undefined}
       disabled={pending}
       onClick={() => onGrade(grade)}
     ><i aria-hidden="true" />{GRADE_LABELS[grade].button}</button>)}

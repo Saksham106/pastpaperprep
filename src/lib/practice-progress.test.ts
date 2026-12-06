@@ -113,6 +113,22 @@ describe("summarizePractice", () => {
     expect(summary.reachedTotals[100]).toBe("2026-10-05");
   });
 
+  it("counts going back to an old question this week, once per question per week, without adding to the total", () => {
+    const first = rows("2026-08-26", WEEK_TARGET, "igcse", "old"); // first reveals months ago
+    const revisits = [
+      ...first.map((row) => ({ ...row, at: at("2026-11-30T09:00:00Z") })), // graded again on Monday
+      ...first.map((row) => ({ ...row, at: at("2026-12-01T09:00:00Z") })), // and again on Tuesday
+    ];
+    const summary = summarizePractice([...first, ...revisits], { now: NOW });
+    expect(summary.thisWeek).toBe(WEEK_TARGET);
+    expect(summary.streak).toBe(1);
+    expect(summary.total).toBe(WEEK_TARGET);
+    expect(summary.banks).toEqual([expect.objectContaining({ bank: "igcse", count: WEEK_TARGET })]);
+    expect(summary.perDay).toMatchObject({ "2026-11-30": WEEK_TARGET, "2026-12-01": WEEK_TARGET });
+    // A first reveal and a grade on the same question in the same week count once.
+    expect(summarizePractice([...rows("2026-12-01", 2), ...rows("2026-12-01", 2)], { now: NOW }).thisWeek).toBe(2);
+  });
+
   it("is empty without practice", () => {
     const summary = summarizePractice([], { now: NOW });
     expect(summary).toMatchObject({ total: 0, streak: 0, best: 0, last: null, daysSinceLast: null });

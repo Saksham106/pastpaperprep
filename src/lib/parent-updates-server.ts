@@ -34,7 +34,14 @@ export function liveParentUpdatesDeps(admin: Admin, emailConfig: ReturnType<type
       if (error) throw error;
       return data ?? [];
     },
-    practiceRows: (userId) => loadPracticeRows(admin as unknown as PracticeReader, userId),
+    // First reveals plus graded revisits, like /progress: each question counts once a week.
+    async practiceRows(userId) {
+      const [first, revisits] = await Promise.all([
+        loadPracticeRows(admin as unknown as PracticeReader, userId),
+        loadPracticeRows(admin as unknown as PracticeReader, userId, "practice_results"),
+      ]);
+      return first ? [...first, ...(revisits ?? [])] : null;
+    },
     async streaksOn(userId) {
       const preferences = await loadPracticePreferences(admin as unknown as PreferencesReader, userId);
       return preferences.available && preferences.streaksOn;

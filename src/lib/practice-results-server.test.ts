@@ -6,7 +6,7 @@ vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => { throw new Er
 
 import { isPreviewQuestion } from "@/lib/access";
 import { loadIndexQuestions } from "@/lib/practice-progress-server";
-import { loadBankResults, loadPracticeResults, progressResults, questionTopic, recordPracticeResult, type ResultsReader } from "@/lib/practice-results-server";
+import { clearPracticeResult, loadBankResults, loadPracticeResults, progressResults, questionTopic, recordPracticeResult, type ResultsReader, type ResultsWriter } from "@/lib/practice-results-server";
 import type { PracticeResultRow } from "@/lib/practice-results";
 
 function reader(rows: unknown[] | null, error: unknown = null) {
@@ -70,5 +70,46 @@ describe("practice results server", () => {
     // Newest first; an id the index doesn't know is skipped.
     expect(inPlan.recent.map((item) => item.questionId)).toEqual([b.id, a.id, c.id]);
     expect(inPlan.recent[0]).toMatchObject({ topic, day: "2026-12-01", result: { grade: "partly", source: "self" } });
+  });
+});
+
+describe("clearPracticeResult", () => {
+  const row = (id: number, source: "self" | "pepper", grade: string, extra: Record<string, unknown> = {}) => ({ id, bank_slug: "ib-sl", question_id: "q1", topic: "A", source, grade, marks_earned: null, marks_available: null, created_at: "2026-12-06T10:00:00Z", ...extra });
+  function writer(rows: Array<Record<string, unknown>>, deleteError: unknown = null) {
+    const deleted: Array<Array<[string, unknown]>> = [];
+    const client: ResultsWriter = {
+      from: () => ({
+        select: () => {
+          const query = { eq: () => query, order: () => query, limit: async () => ({ data: rows.slice(0, 1), error: null }) };
+          return query as never;
+        },
+        delete: () => {
+          const filters: Array<[string, unknown]> = [];
+          deleted.push(filters);
+          const query = { eq: (column: string, value: unknown) => { filters.push([column, value]); if (column === "id") rows = rows.filter((entry) => entry.id !== value); return query; }, then: (resolve: (value: { error: unknown }) => void) => resolve({ error: deleteError }) };
+          return query as never;
+        },
+      }),
+    };
+    return { client, deleted };
+  }
+  const target = { userId: "u1", bank: "ib-sl" as const, questionId: "q1" };
+
+  it("removes the newest self pick and returns the result before it", async () => {
+    const { client, deleted } = writer([row(9, "self", "partly"), row(7, "pepper", "got", { marks_earned: 1, marks_available: 1 })]);
+    expect(await clearPracticeResult(target, client)).toEqual({ ok: true, result: { grade: "got", source: "pepper", earned: 1, available: 1 } });
+    expect(deleted).toEqual([[["id", 9], ["user_id", "u1"], ["source", "self"]]]);
+  });
+
+  it("leaves a Pepper mark in place, and reports nothing to clear", async () => {
+    const pepper = writer([row(7, "pepper", "got", { marks_earned: 1, marks_available: 1 })]);
+    expect(await clearPracticeResult(target, pepper.client)).toEqual({ ok: true, result: { grade: "got", source: "pepper", earned: 1, available: 1 } });
+    expect(pepper.deleted).toEqual([]);
+    expect(await clearPracticeResult(target, writer([]).client)).toEqual({ ok: true, result: null });
+    expect(await clearPracticeResult(target, writer([row(9, "self", "got")]).client)).toEqual({ ok: true, result: null });
+  });
+
+  it("fails closed when the delete fails", async () => {
+    expect(await clearPracticeResult(target, writer([row(9, "self", "got")], { message: "boom" }).client)).toEqual({ ok: false, result: null });
   });
 });
