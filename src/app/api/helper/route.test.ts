@@ -99,9 +99,11 @@ describe("POST /api/helper (one Pepper for every surface)", () => {
     expect(mocks.getClaims).not.toHaveBeenCalled();
   });
 
-  it("needs a sign-in for a question or a photo, and answer access for an attached question", async () => {
+  it("needs a sign-in for a photo, and answer access for an attached question", async () => {
     mocks.getClaims.mockResolvedValue({ data: { claims: null } });
-    expect((await POST(request(questionBody()))).status).toBe(401);
+    const photo = `data:image/jpeg;base64,${"A".repeat(40)}`;
+    expect((await POST(request({ ...questionBody("mark", ""), image: photo }))).status).toBe(401);
+    expect(mocks.loadHelperContext).not.toHaveBeenCalled();
     mocks.getClaims.mockResolvedValue({ data: { claims: { sub: "user-1" } } });
     mocks.loadHelperContext.mockRejectedValueOnce(new HelperAccessError("no"));
     expect((await POST(request(questionBody()))).status).toBe(403);
@@ -125,7 +127,8 @@ describe("POST /api/helper (one Pepper for every surface)", () => {
   it("streams a question reply with the mode instruction and the credits left", async () => {
     const response = await POST(request(questionBody("hint")));
     expect(response.headers.get("X-Helper-Free-Preview")).toBe("1");
-    expect(await events(response)).toEqual([{ type: "text", text: "Try " }, { type: "text", text: "expanding." }, { type: "done", credits: credits("free", 300), cost: 10 }]);
+    // The opening line is held back until it's whole (so a stray placeholder token never shows), then streams.
+    expect(await events(response)).toEqual([{ type: "text", text: "Try expanding." }, { type: "done", credits: credits("free", 300), cost: 10 }]);
     const messages = mocks.stream.mock.calls[0][0].messages as Array<{ role: string; content: unknown }>;
     expect(String(messages.at(-1)!.content)).toContain(HELPER_MODE_INSTRUCTIONS.hint);
   });

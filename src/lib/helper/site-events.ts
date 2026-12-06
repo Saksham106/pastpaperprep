@@ -75,7 +75,7 @@ export function parseSiteEvent(line: string): SiteHelperEvent | null {
 
 /** Sends one message and hands each event to onEvent as it arrives. Throws HelperRequestError for HTTP errors. */
 export async function streamPepper(
-  input: { messages: HelperTurn[]; page: string; question?: { bank: string; questionId: string }; named?: boolean; mode?: HelperMode; image?: string; chat?: string; recent?: { bank: string; questionId: string } },
+  input: { messages: HelperTurn[]; page: string; question?: { bank: string; questionId: string }; named?: boolean; mode?: HelperMode; image?: string; chat?: string; recent?: { bank: string; questionId: string }; analyticsId?: string },
   onEvent: (event: SiteHelperEvent) => void,
   signal?: AbortSignal,
 ): Promise<void> {

@@ -156,7 +156,7 @@ export const SITE_TOOLS: Anthropic.Beta.BetaToolUnion[] = [
   },
   {
     name: "build_practice_set",
-    description: "Build a practice set (a worksheet of real past-paper questions) for the student and open it in the paper builder, ready for them to check and save to My worksheets. Use it when they ask for practice, a set, a worksheet, a mock, or a number of questions on something. Topics and subtopics must be exact labels from bank_details. Questions are picked at random from those that match. Up to 50 questions or 200 marks. For a mock of one paper, set paper and use size_kind \"marks\" with that paper's usual total. There are no difficulty ratings: offer topics, years or marks instead of \"hard\". Building needs a plan that covers the subject.",
+    description: "Build a practice set (a worksheet of real past-paper questions) for the student and open it in the paper builder, ready for them to check and save to My worksheets. Use it when they ask for practice, a set, a worksheet, a mock, or a number of questions on something. Topics and subtopics must be exact labels from bank_details. Questions are picked at random from those that match. Up to 50 questions or 200 marks. For \"N from each\" (e.g. 10 questions on each of five subtopics), list them all and set per_unit_amount: one call builds the whole set. For a mock of one paper, set paper and use size_kind \"marks\" with that paper's usual total. There are no difficulty ratings: offer topics, years or marks instead of \"hard\". Building needs a plan that covers the subject.",
     strict: true,
     input_schema: {
       type: "object",
@@ -169,9 +169,10 @@ export const SITE_TOOLS: Anthropic.Beta.BetaToolUnion[] = [
         route: string("\"core\", \"extended\" or an empty string (Cambridge Core/Extended banks only)."),
         paper: string("A paper number for a one-paper mock, e.g. \"2\", or an empty string."),
         size_kind: { type: "string", enum: ["questions", "marks"], description: "Count questions or marks." },
-        size_amount: { type: "integer", description: "How many questions (1-50) or marks (1-200)." },
+        size_amount: { type: "integer", description: "How many questions (1-50) or marks (1-200) in total." },
+        per_unit_amount: { type: "integer", description: "0, or how many questions (or marks) to take from EACH listed topic and subtopic, for \"N from each\" requests. When above 0, size_amount is ignored." },
       },
-      required: ["bank", "topics", "subtopics", "year_from", "year_to", "route", "paper", "size_kind", "size_amount"],
+      required: ["bank", "topics", "subtopics", "year_from", "year_to", "route", "paper", "size_kind", "size_amount", "per_unit_amount"],
       additionalProperties: false,
     },
   },
@@ -404,6 +405,7 @@ export async function buildPracticeSetTool(context: ToolContext, input: Record<s
     route: (routeValue || "all") as "all" | "core" | "extended",
     ...(paperValue ? { paper: Number(paperValue) } : {}),
     size: { kind, amount },
+    ...(typeof input.per_unit_amount === "number" && input.per_unit_amount > 0 ? { perUnit: input.per_unit_amount } : {}),
     seed: (context.seed ?? randomSeed)(),
   }, subject.name);
   if (!planned.ok) return error(planned.error);

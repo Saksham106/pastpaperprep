@@ -92,9 +92,9 @@ async function handlePOST(request: Request) {
   const supabase = await createClient();
   const { data: claimsData } = await supabase.auth.getClaims();
   const userId = typeof claimsData?.claims?.sub === "string" ? claimsData.claims.sub : null;
-  // Signed-out visitors get Pepper for the site (questions about it, finding things) and the free-year questions they
-  // name or have open (the rules attach those below); Ask Pepper on a question card and photos stay behind an account.
-  if (!userId && (parsed.image || (question && !parsed.named))) return jsonError("Sign in required", 401);
+  // Signed-out visitors get Pepper for the site (questions about it, finding things) and for the questions they can open
+  // (Ask Pepper on a free question, or one they name): loadHelperContext refuses the rest. Photos stay behind an account.
+  if (!userId && parsed.image) return jsonError("Sign in required", 401);
 
   let entitlements: AccessEntitlement[] = [];
   if (userId) {
@@ -112,6 +112,7 @@ async function handlePOST(request: Request) {
       after(captureHelperGenerations({
         userId,
         browserConsent,
+        ...(parsed.analyticsId ? { guestAnalyticsId: parsed.analyticsId } : {}),
         rounds: [{ round: 0, model: "rules", stopReason: "end_turn", inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, latencyMs: 0, error: false }],
         meta: { surface: "site", mode: parsed.mode, navigated: Boolean(navigation), creditsReserved: 0, creditsSpent: 0, rules: true, guest: !userId, ...(userId ? {} : { tier: "guest" }), ...(parsed.chat ? { chat: parsed.chat } : {}) },
         conversation: { input: parsed.messages, output },
@@ -230,6 +231,7 @@ async function handlePOST(request: Request) {
     after(analyticsDone.then(() => captureHelperGenerations({
       userId,
       browserConsent,
+      ...(parsed.analyticsId ? { guestAnalyticsId: parsed.analyticsId } : {}),
       rounds,
       meta: { surface, mode: parsed.mode, photo: Boolean(parsed.image), ...(question ? { bank: question.bank } : {}), refused: outcome.refused, navigated: outcome.navigated, creditsReserved: userId ? cost : 0, creditsSpent: outcome.creditsSpent, tier, guest: !userId, ...(named ? { named: true } : {}), ...(parsed.chat ? { chat: parsed.chat } : {}) },
       conversation,

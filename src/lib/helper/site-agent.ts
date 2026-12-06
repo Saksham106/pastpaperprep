@@ -13,6 +13,19 @@ export const HELPER_SITE_CUT_OFF = "\n\n_Sorry, that answer was cut off. Try aga
 
 export type Send = (event: SiteHelperEvent) => void;
 
+/** Added after the tool results that come before the last model call, which runs with tools off. */
+export const LAST_ROUND_NOTE = "[Operator note: no more tool calls are possible for this message. Write your reply to the student now: say what you opened or built, say plainly what you couldn't do yet, and offer to do the next part if they ask. Don't promise to open or build anything now.]";
+
+/** Characters held back at the start of a round while checking its first line. */
+const OPENING_HOLD = 48;
+/** A first line that is only a code-style token, such as DRAFT_PLACEHOLDER: never meant for the student. */
+const PLACEHOLDER_LINE = /^\s*[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\s*(?:\n+|$)/;
+
+/** Drops a leading placeholder token line from a round's opening text. Exported for tests. */
+export function withoutPlaceholderLine(text: string): string {
+  return text.replace(PLACEHOLDER_LINE, "");
+}
+
 /** The shared cached prefix: Pepper's rules, then the help notes (server-only, so the browser never loads them). */
 const PEPPER_SYSTEM = `${PEPPER_SYSTEM_PROMPT}\n\n${PEPPER_SITE_KNOWLEDGE}`;
 
@@ -59,15 +72,30 @@ export async function runSiteAgent(options: {
       // Haiku has no server-side refusal fallback.
       ...(model.includes("haiku") ? {} : { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const }),
     }, { signal });
+    const emit = (text: string) => {
+      if (!text) return;
+      // Words from an earlier round stay on screen: start this round's on a new paragraph.
+      if (!roundText && sentText) send({ type: "text", text: "\n\n" });
+      roundText = true;
+      sentText = true;
+      send({ type: "text", text });
+    };
+    // The first line of each round is held back until it is complete, so a stray placeholder token never shows.
+    let opening: string | null = "";
+    const flushOpening = () => {
+      if (opening === null) return;
+      const held = opening;
+      opening = null;
+      emit(withoutPlaceholderLine(held));
+    };
     for await (const event of stream) {
       if (event.type === "content_block_delta" && event.delta.type === "text_delta" && event.delta.text) {
-        // Words from an earlier round stay on screen: start this round's on a new paragraph.
-        if (!roundText && sentText) send({ type: "text", text: "\n\n" });
-        roundText = true;
-        sentText = true;
-        send({ type: "text", text: event.delta.text });
+        if (opening === null) { emit(event.delta.text); continue; }
+        opening += event.delta.text;
+        if (opening.includes("\n") || opening.length >= OPENING_HOLD) flushOpening();
       }
     }
+    flushOpening();
     final = await stream.finalMessage();
     } catch (error) {
       const status = (error as { status?: unknown } | null)?.status;
@@ -109,8 +137,9 @@ export async function runSiteAgent(options: {
       if (outcome.navigation) send({ type: "navigate", ...outcome.navigation });
       results.push({ type: "tool_result", tool_use_id: use.id, content: outcome.content, ...(outcome.isError ? { is_error: true } : {}) });
     }
-    // All results in one message, so parallel calls stay parallel.
-    messages.push({ role: "user", content: results });
+    // All results in one message, so parallel calls stay parallel. Before the last call, which can't use tools, Pepper is
+    // told so: otherwise it may promise an action it can no longer take ("I'll open it now") and stop there.
+    messages.push({ role: "user", content: round + 1 === HELPER_SITE_MAX_ROUNDS - 1 ? [...results, { type: "text", text: LAST_ROUND_NOTE }] : results });
   }
   return { sentText, navigated: context.navigations > 0, refused: false };
 }

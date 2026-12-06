@@ -130,16 +130,25 @@ export function forgetSiteChat(): void {
   removeOthers(null);
 }
 
-// A signed-out visitor's site chat: this page load only (never stored), so it survives closing and reopening the panel
-// but not a reload. Cleared when someone signs in.
-let guestTurns: SiteTurn[] = [];
-let guestChat: string | null = null;
-export const recallGuestChat = (): SiteTurn[] => guestTurns;
-export function rememberGuestChat(turns: SiteTurn[]): void {
-  guestTurns = turns.slice(-MAX_TURNS);
-  if (!turns.length) guestChat = null;
+// A signed-out visitor's chats (the site chat and one per question): this page load only (never stored), so they
+// survive closing and reopening the panel but not a reload. Cleared when someone signs in.
+const guestThreads = new Map<string, { turns: SiteTurn[]; chat: string | null }>();
+function guestThread(thread: string) {
+  let entry = guestThreads.get(thread);
+  if (!entry) {
+    entry = { turns: [], chat: null };
+    guestThreads.set(thread, entry);
+    while (guestThreads.size > MAX_THREADS) guestThreads.delete(guestThreads.keys().next().value!);
+  }
+  return entry;
 }
-export function forgetGuestChat(): void { guestTurns = []; guestChat = null; }
+export const recallGuestChat = (thread: string = siteThread): SiteTurn[] => guestThreads.get(thread)?.turns ?? [];
+export function rememberGuestChat(turns: SiteTurn[], thread: string = siteThread): void {
+  const entry = guestThread(thread);
+  entry.turns = turns.slice(-MAX_TURNS);
+  if (!turns.length) entry.chat = null;
+}
+export function forgetGuestChat(): void { guestThreads.clear(); }
 
 const CHAT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -154,7 +163,10 @@ function newChatId(): string {
 
 /** The id of this chat, made on its first message and kept on the thread with its turns. */
 export function chatSessionId(userId: string | null, thread: string = siteThread): string {
-  if (!userId) return (guestChat ??= newChatId());
+  if (!userId) {
+    const entry = guestThread(thread);
+    return (entry.chat ??= newChatId());
+  }
   const threads = threadsFor(userId);
   const existing = threads.get(thread);
   if (existing?.chat) return existing.chat;

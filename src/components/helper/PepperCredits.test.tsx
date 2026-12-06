@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: vi.fn() }));
+vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: vi.fn(), browserGuestAnalyticsId: () => undefined }));
 
 import { OutOfCredits } from "@/components/helper/PepperCredits";
 import type { HelperCredits } from "@/lib/helper/credits";

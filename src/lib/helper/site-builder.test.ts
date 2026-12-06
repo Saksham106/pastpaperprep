@@ -83,6 +83,49 @@ describe("planPracticeSet (the paper builder's own logic)", () => {
   });
 });
 
+describe("planPracticeSet with bank-page names and per-unit counts", () => {
+  const byId = () => new Map(questions.map((question) => [question.id, question]));
+  const keyword: Record<string, RegExp> = { "3D trigonometry": /trigonometry|3d/i, "Circle theorems": /circle/i, Surds: /surd/i };
+  const about = (question: BuilderQuestion | undefined, name: string) => [...(question?.subtopics ?? []), question?.primaryTopic ?? ""].some((label) => keyword[name].test(label));
+
+  it("accepts a subtopic name from the bank page that the builder files under another label", () => {
+    for (const name of ["3D trigonometry", "Circle theorems", "Surds"]) {
+      const set = planPracticeSet(questions, { bank: "igcse", topics: [], subtopics: [name], route: "all", size: { kind: "questions", amount: 5 }, seed: 3 }, "IGCSE Maths 0580");
+      expect(set, name).toMatchObject({ ok: true, questions: 5 });
+      if (!set.ok) continue;
+      const ids = parseBuilderState(new URL(set.path, "https://x").searchParams).ids;
+      const lookup = byId();
+      expect(ids.every((id) => about(lookup.get(id), name)), name).toBe(true);
+      expect(set.label).toContain(name);
+    }
+  });
+
+  it("takes N from each listed unit in one set", () => {
+    const units = ["Circle theorems", "Surds", "3D trigonometry"];
+    const set = planPracticeSet(questions, { bank: "igcse", topics: [], subtopics: units, route: "all", size: { kind: "questions", amount: 12 }, perUnit: 4, seed: 5 }, "IGCSE Maths 0580");
+    expect(set).toMatchObject({ ok: true, questions: 12 });
+    if (!set.ok) return;
+    const ids = parseBuilderState(new URL(set.path, "https://x").searchParams).ids;
+    expect(new Set(ids).size).toBe(12);
+    const lookup = byId();
+    for (const unit of units) {
+      expect(ids.filter((id) => about(lookup.get(id), unit)).length, unit).toBeGreaterThanOrEqual(4);
+    }
+  });
+
+  it("refuses per-unit counts that don't fit", () => {
+    const input = { bank: "igcse" as const, topics: [], route: "all" as const, size: { kind: "questions" as const, amount: 5 }, seed: 1 };
+    expect(planPracticeSet(questions, { ...input, subtopics: ["Surds"], perUnit: 5 }, "x").ok).toBe(false);
+    expect(planPracticeSet(questions, { ...input, subtopics: ["Surds", "Circle theorems"], perUnit: 30 }, "x").ok).toBe(false);
+    expect(planPracticeSet(questions, { ...input, subtopics: ["Surds", "Circle theorems"], paper: 2, perUnit: 3 }, "x").ok).toBe(false);
+  });
+
+  it("lists real subtopic names when one is unknown", () => {
+    const set = planPracticeSet(questions, { bank: "igcse", topics: [], subtopics: ["Stem-and-leaf wizardry"], route: "all", size: { kind: "questions", amount: 5 }, seed: 1 }, "x");
+    expect(set).toMatchObject({ ok: false, error: expect.stringContaining("Stem-and-leaf wizardry") });
+  });
+});
+
 describe("build_practice_set tool", () => {
   it("opens the built set in the paper builder", async () => {
     const outcome = await buildPracticeSetTool(context(), algebra);
