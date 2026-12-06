@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { planEditableWith, reminderMode, type ReminderSubscription } from "@/lib/access-end-reminder";
 import { runAccessEndReminders, type ReminderJobDeps } from "@/lib/access-end-reminder-job";
+import { logCronCrash, logCronRun } from "@/lib/cron-run-log";
 import { createStripeClient } from "@/lib/stripe";
 import { getStripeConfig, isStripeBillingEnabled, type StripeConfig } from "@/lib/stripe-config";
 import { hasOpenBilling } from "@/lib/subscription-lifecycle";
@@ -121,9 +122,11 @@ export async function GET(request: Request) {
       { nowSeconds: Math.floor(Date.now() / 1000), dryRun, siteUrl: config.siteUrl },
     );
     console.info("Access-end reminders", { dryRun: result.dryRun, scanned: result.scanned, notDue: result.notDue, counts: result.counts });
+    logCronRun("access_end_reminders", result, result.rows.flatMap((row) => row.failure ? [row.failure] : []));
     return json(result);
   } catch (error) {
     console.error("Access-end reminder run failed", error instanceof Error ? { name: error.name } : { type: typeof error });
+    logCronCrash("access_end_reminders", error);
     return json({ error: "Reminder run failed" }, 503);
   }
 }

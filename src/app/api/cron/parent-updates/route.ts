@@ -5,6 +5,7 @@ import { runParentUpdates } from "@/lib/parent-updates-job";
 import { liveParentUpdatesDeps, parentSiteUrl } from "@/lib/parent-updates-server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { transactionalEmailConfig } from "@/lib/transactional-email";
+import { logCronCrash, logCronRun } from "@/lib/cron-run-log";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -38,9 +39,11 @@ export async function GET(request: Request) {
   try {
     const result = await runParentUpdates(liveParentUpdatesDeps(createAdminClient(), emailConfig), { now: new Date(), dryRun, siteUrl: parentSiteUrl() });
     console.info("Parent updates", result);
+    logCronRun("parent_updates", result);
     return json(result);
   } catch (error) {
     console.error("Parent update run failed", error instanceof Error ? { name: error.name } : { type: typeof error });
+    logCronCrash("parent_updates", error);
     return json({ error: "Parent update run failed" }, 503);
   }
 }
