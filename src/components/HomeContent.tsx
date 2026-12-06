@@ -49,7 +49,8 @@ export function HomeContent({ subjects, shell, accessibleBanks, availableBanks, 
             <h2 id="home-subjects-title">Your subjects</h2>
             <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href="/practice">All subjects <ArrowRight weight="bold" aria-hidden="true" /></IntentPrefetchLink>
           </div>
-          <ul>
+          {/* Which link columns any row has, so every row keeps Topics, Past papers and Notes in the same place. */}
+          <ul data-papers={subjects.some((subject) => paperLinks[subject.slug]) || undefined} data-notes={subjects.some((subject) => subject.notesHref) || undefined}>
             {subjects.map((subject) => {
               const papers = paperLinks[subject.slug];
               return (
@@ -58,8 +59,8 @@ export function HomeContent({ subjects, shell, accessibleBanks, availableBanks, 
                   <div className="home-subject-copy"><strong>{subject.name}</strong><span>{subject.status}</span></div>
                   <div className="home-subject-actions">
                     <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className="button primary" href={subject.topicsHref} aria-label={`Topics for ${subject.name}`} onClick={() => open(subject.slug, "topics")}>Topics</IntentPrefetchLink>
-                    {papers ? <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href={papers.href} aria-label={`Past papers for ${subject.name}`} onClick={() => open(subject.slug, "papers")}>Past papers</IntentPrefetchLink> : null}
-                    {subject.notesHref ? <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href={subject.notesHref} aria-label={`Notes for ${subject.name}`} onClick={() => open(subject.slug, "notes")}>Notes</IntentPrefetchLink> : null}
+                    {papers ? <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} data-slot="papers" href={papers.href} aria-label={`Past papers for ${subject.name}`} onClick={() => open(subject.slug, "papers")}>Past papers</IntentPrefetchLink> : null}
+                    {subject.notesHref ? <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} data-slot="notes" href={subject.notesHref} aria-label={`Notes for ${subject.name}`} onClick={() => open(subject.slug, "notes")}>Notes</IntentPrefetchLink> : null}
                   </div>
                 </li>
               );

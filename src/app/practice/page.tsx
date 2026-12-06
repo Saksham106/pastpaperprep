@@ -35,7 +35,7 @@ export default async function PracticePage() {
   return (
     <section className="dashboard-page practice-page shell">
       <header className="dashboard-heading"><h1>Practice</h1></header>
-      <SubjectCatalogue accessibleBanks={accessibleBanks} availableBanks={banks} newBanks={newBankSlugs({ banks, now: new Date() })} />
+      <SubjectCatalogue topicsOnly accessibleBanks={accessibleBanks} availableBanks={banks} newBanks={newBankSlugs({ banks, now: new Date() })} />
     </section>
   );
 }

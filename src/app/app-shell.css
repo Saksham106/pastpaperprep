@@ -28,6 +28,8 @@
 :root[data-session="1"] .site-frame[data-app] .site-header,
 :root[data-session="1"] .site-frame[data-app] .header-scroll-sentinel { display: none; }
 :root[data-session="1"] .site-frame[data-app] > main { flex: 1 0 auto; padding-top: 12px; }
+/* The bank header has its own band: start it at the top, not under a strip of page background. */
+:root[data-session="1"] .site-frame[data-app] > main:has(.bank-hero) { padding-top: 0; }
 
 /* Global sticky elements on app pages: the header no longer sits above them. Only where they are sticky: below
    these widths the filters are a drawer and the builder choices flow in the page (globals.css, paper-builder.css). */
@@ -62,7 +64,8 @@
 .app-collapse svg { width: 18px; height: 18px; }
 
 .app-nav { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }
-.app-nav-group { display: grid; gap: 2px; }
+/* minmax(0, 1fr): a grid item is never narrower than its text otherwise, so long subject names ran past the edge. */
+.app-nav-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
 .app-nav-heading { margin: 0 0 4px; padding: 0 10px; color: var(--muted); font: 500 .68rem/1.4 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 
 .app-nav-item {
@@ -212,15 +215,26 @@
 .home-subject-copy { display: grid; gap: 2px; min-width: 0; }
 .home-subject-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1rem; }
 .home-subject-copy span { color: var(--muted); font-size: .86rem; }
-.home-subject-actions { display: flex; align-items: center; gap: 4px; }
+/* Fixed link columns: a row without Notes or Past papers keeps the others where the rows above have them. */
+.home-subject-actions { --papers-col: 6.6rem; --notes-col: 4.1rem; display: grid; grid-auto-flow: column; grid-template-columns: auto; align-items: center; gap: 4px; }
+.home-subjects ul[data-papers] .home-subject-actions { grid-template-columns: auto var(--papers-col); }
+.home-subjects ul[data-notes] .home-subject-actions { grid-template-columns: auto var(--notes-col); }
+.home-subjects ul[data-papers][data-notes] .home-subject-actions { grid-template-columns: auto var(--papers-col) var(--notes-col); }
+.home-subject-actions > :first-child { grid-column: 1; }
+.home-subject-actions [data-slot="papers"] { grid-column: 2; }
+.home-subject-actions [data-slot="notes"] { grid-column: -2; }
 .home-subject-actions .button { min-height: 38px; padding: 0 16px; }
 .home-subject-actions a:not(.button) { min-height: 38px; display: inline-flex; align-items: center; padding: 0 10px; color: var(--ink-soft); border-radius: 8px; font-weight: 600; font-size: .9rem; text-decoration: none; }
 .home-subject-actions a:not(.button):hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .home-plan-line { margin: 24px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px 16px; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: 12px; }
 @media (max-width: 640px) {
   .home-subject { grid-template-columns: auto minmax(0, 1fr); }
-  .home-subject-actions { grid-column: 1 / -1; flex-wrap: wrap; }
-  .home-subject-actions .button { flex: 1 1 auto; justify-content: center; }
+  .home-subject-actions { grid-column: 1 / -1; }
+  .home-subjects ul .home-subject-actions { grid-template-columns: minmax(0, 1fr); }
+  .home-subjects ul[data-papers] .home-subject-actions { grid-template-columns: minmax(0, 1fr) var(--papers-col); }
+  .home-subjects ul[data-notes] .home-subject-actions { grid-template-columns: minmax(0, 1fr) var(--notes-col); }
+  .home-subjects ul[data-papers][data-notes] .home-subject-actions { grid-template-columns: minmax(0, 1fr) var(--papers-col) var(--notes-col); }
+  .home-subject-actions .button { justify-content: center; }
 }
 
 /* ---------- App pages inside the shell (round 2): one sidebar, one heading style, app footer ---------- */
@@ -228,7 +242,8 @@
 .app-footer { display: none; }
 :root[data-session="1"] .site-frame[data-app] .app-footer {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px;
-  width: min(1240px, calc(100% - 48px)); margin: 48px auto 0; padding: 18px 0 28px;
+  /* Bottom room for the floating Ask Pepper button, which otherwise sits on the footer links. */
+  width: min(1240px, calc(100% - 48px)); margin: 48px auto 0; padding: 18px 0 84px;
   color: var(--muted); border-top: 1px solid var(--line); font-size: .82rem;
 }
 .app-footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }

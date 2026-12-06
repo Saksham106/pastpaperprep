@@ -8,6 +8,10 @@ import { bankEntryHref, hasFreeTier } from "@/lib/access";
 import type { Bank, BankSlug } from "@/lib/banks";
 import { SEARCH_SUBJECTS_PATH, validSearchSubjects } from "@/lib/site-search";
 
+/** Practice (signed in) is topic practice only: Past papers has its own place, and a remembered "Full papers" mode
+    from the public picker would otherwise open Practice on papers. */
+const TOPICS_ONLY = PRACTICE_MODES.slice(0, 1);
+
 export type PaperLinks = Record<string, { href: string; count: number }>;
 
 /** Full-paper links per bank from the static search file, so per-request pages never read the paper archive. */
@@ -28,7 +32,7 @@ export function usePaperLinks(): PaperLinks {
  * The subject picker: qualification tabs, one card per subject, Topics / Full papers modes. Included banks lead.
  * Used by the guest "Start practising" page, Practice, and Home for a student with no subjects yet.
  */
-export function SubjectCatalogue({ accessibleBanks, availableBanks, newBanks = [] }: { accessibleBanks: readonly BankSlug[]; availableBanks: readonly Bank[]; newBanks?: readonly BankSlug[] }) {
+export function SubjectCatalogue({ accessibleBanks, availableBanks, newBanks = [], topicsOnly = false }: { accessibleBanks: readonly BankSlug[]; availableBanks: readonly Bank[]; newBanks?: readonly BankSlug[]; topicsOnly?: boolean }) {
   const accessible = new Set(accessibleBanks);
   const fresh = new Set(newBanks);
   const paperLinks = usePaperLinks();
@@ -56,6 +60,6 @@ export function SubjectCatalogue({ accessibleBanks, availableBanks, newBanks = [
   const includedCbse = count("CBSE");
   const preferredQualification = includedCbse > Math.max(includedALevel, includedIb, includedIgcse) ? "cbse" : includedALevel > Math.max(includedIb, includedIgcse) ? "a-level" : includedIb > includedIgcse ? "ib" : includedIgcse > 0 ? "igcse" : undefined;
   return (
-    <div className="dashboard-qualification-row">{qualificationPanels.length > 0 ? <QualificationTabs items={qualificationPanels} className="dashboard-qualification-tabs" modes={PRACTICE_MODES} preferredQualification={preferredQualification} /> : <p className="dashboard-empty-state">No question banks are available right now.</p>}</div>
+    <div className="dashboard-qualification-row">{qualificationPanels.length > 0 ? <QualificationTabs items={qualificationPanels} className="dashboard-qualification-tabs" modes={topicsOnly ? TOPICS_ONLY : PRACTICE_MODES} preferredQualification={preferredQualification} /> : <p className="dashboard-empty-state">No question banks are available right now.</p>}</div>
   );
 }
