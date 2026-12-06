@@ -62,7 +62,7 @@ describe("site motion", () => {
   it("loads after the global styles from the root layout and wraps pages in the transition", () => {
     const layout = source("src/app/layout.tsx");
     expect(layout.indexOf('import "./motion.css";')).toBeGreaterThan(layout.indexOf('import "./globals.css";'));
-    expect(layout).toMatch(/<main><PageTransition>\{children\}<\/PageTransition><\/main>/);
+    expect(layout).toMatch(/<main id="main-content"><PageTransition>\{children\}<\/PageTransition><\/main>/);
   });
 
   it("crossfades only tagged navigations, so first loads never wait on a view transition", () => {

@@ -13,7 +13,7 @@ export default async function AccountLayout({ children }: Readonly<{ children: R
   if (!data?.claims?.sub) redirect("/login?next=/account");
 
   return (
-    <div className="account-settings-layout">
+    <div className="account-settings-layout" data-section="account">
       <AccountSettingsNav email={typeof data.claims.email === "string" ? data.claims.email : null} />
       <div className="account-settings-content"><PaymentFailedNotice placement="account" />{children}</div>
     </div>

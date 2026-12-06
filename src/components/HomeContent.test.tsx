@@ -1,0 +1,52 @@
+import { render, screen, within } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("next/navigation", () => ({ usePathname: () => "/dashboard" }));
+const track = vi.fn();
+const seed = vi.fn();
+vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: (...args: unknown[]) => track(...args), browserAccountId: () => "user-1" }));
+vi.mock("@/components/shell/shell-state", () => ({ seedShellState: (...args: unknown[]) => seed(...args) }));
+// The strip has its own tests; here it stands in as one block.
+vi.mock("@/components/DashboardAnnouncement", () => ({ DashboardAnnouncement: () => <aside aria-label="For you" />, DashboardAnnouncementWithPractice: () => <aside aria-label="For you" /> }));
+
+import { HomeContent, type HomeSubject } from "@/components/HomeContent";
+import { BANKS, type BankSlug } from "@/lib/banks";
+
+const subjects: HomeSubject[] = [
+  { slug: "igcse" as BankSlug, name: "Mathematics 0580", tone: "math", status: "2016–2026", topicsHref: "/banks/igcse", notesHref: "/revision-notes/igcse-maths-0580" },
+  { slug: "ib-chemistry-hl" as BankSlug, name: "Chemistry HL", tone: "chemistry", status: "Free: 2019–2020", topicsHref: "/banks/ib-chemistry-hl?free=1", notesHref: null },
+];
+const announcements = { userId: "user-1", candidates: [], boards: [], annualCheck: false };
+
+beforeEach(() => {
+  track.mockReset();
+  seed.mockReset();
+  vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ version: 1, subjects: [] }), { status: 200 })));
+});
+
+describe("HomeContent", () => {
+  it("lists the student's subjects with their places and seeds the sidebar", () => {
+    const shell = { subjects: [], plan: "paid" as const, name: "Maya" };
+    render(<HomeContent subjects={subjects} shell={shell} accessibleBanks={["igcse" as BankSlug]} availableBanks={BANKS} newBanks={[]} announcements={announcements} tones={{}} />);
+    expect(screen.getByRole("heading", { level: 1, name: "Dashboard" })).toBeInTheDocument();
+    const list = screen.getByRole("region", { name: "Your subjects" });
+    const rows = within(list).getAllByRole("listitem");
+    expect(rows).toHaveLength(2);
+    expect(within(rows[0]).getByRole("link", { name: /^Topics for / })).toHaveAttribute("href", "/banks/igcse");
+    expect(within(rows[0]).getByRole("link", { name: /^Notes for / })).toHaveAttribute("href", "/revision-notes/igcse-maths-0580");
+    expect(within(rows[1]).queryByRole("link", { name: /^Notes for / })).toBeNull();
+    expect(within(rows[1]).getByText("Free: 2019–2020")).toBeInTheDocument();
+    expect(within(list).getByRole("link", { name: /All subjects/ })).toHaveAttribute("href", "/practice");
+    // Never a second subject list, and no plan line on a paid account.
+    expect(screen.queryByRole("region", { name: "Pick a subject" })).toBeNull();
+    expect(screen.queryByRole("link", { name: /See plans/ })).toBeNull();
+    expect(seed).toHaveBeenCalledWith(shell);
+  });
+
+  it("turns into the subject picker for a new account, with the plan line on free", () => {
+    render(<HomeContent subjects={[]} shell={{ subjects: [], plan: "free", name: null }} accessibleBanks={[]} availableBanks={BANKS} newBanks={[]} announcements={announcements} tones={{}} />);
+    expect(screen.queryByRole("region", { name: "Your subjects" })).toBeNull();
+    expect(screen.getByRole("region", { name: "Pick a subject" })).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: /See plans/ })).toHaveLength(1);
+  });
+});

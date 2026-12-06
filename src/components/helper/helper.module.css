@@ -434,7 +434,8 @@
   position: fixed;
   z-index: 55;
   right: max(20px, env(safe-area-inset-right));
-  bottom: max(20px, env(safe-area-inset-bottom));
+  /* Above the signed-in phone tab bar (app-shell.css sets --app-tabbar there). */
+  bottom: calc(var(--app-tabbar, 0px) + max(20px, env(safe-area-inset-bottom)));
   display: inline-flex;
   align-items: center;
   gap: 8px;

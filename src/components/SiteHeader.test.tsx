@@ -70,7 +70,7 @@ describe("SiteHeader", () => {
     expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute("title", "Open question banks");
   });
 
-  it("sends topic practice to the course picker for everyone and marks it current there", () => {
+  it("sends topic practice to the course picker and marks it current there", () => {
     usePathname.mockReturnValue("/");
     const { unmount } = render(<SiteHeader authenticated={false} />);
     expect(screen.getByRole("link", { name: "Practice by topic" })).toHaveAttribute("href", "/dashboard");
@@ -79,7 +79,11 @@ describe("SiteHeader", () => {
     fireEvent.click(screen.getByRole("link", { name: "Practice by topic" }));
     expect(window.localStorage.getItem("ppp-practice-mode")).toBe("topics");
     unmount();
-    for (const path of ["/dashboard", "/banks/igcse"]) {
+    // Signed in, the dashboard shows the student's own subjects; the full picker is /practice.
+    const signedIn = render(<SiteHeader authenticated />);
+    expect(screen.getByRole("link", { name: "Practice by topic" })).toHaveAttribute("href", "/practice");
+    signedIn.unmount();
+    for (const path of ["/dashboard", "/practice", "/banks/igcse"]) {
       usePathname.mockReturnValue(path);
       const view = render(<SiteHeader authenticated />);
       expect(screen.getByRole("link", { name: "Practice by topic" })).toHaveAttribute("aria-current", "page");

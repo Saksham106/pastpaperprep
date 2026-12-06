@@ -3,9 +3,9 @@
 .periodic-button:hover { border-color: var(--cobalt); color: var(--cobalt-strong); }
 .periodic-button[aria-expanded=true] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
 .periodic-button:focus-visible, .periodic-close:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
-.periodic-button.is-floating { position: fixed; right: 18px; bottom: 18px; z-index: 40; box-shadow: 0 10px 28px rgb(46 40 34 / .18); }
+.periodic-button.is-floating { position: fixed; right: 18px; bottom: calc(var(--app-tabbar, 0px) + 18px); z-index: 40; box-shadow: 0 10px 28px rgb(46 40 34 / .18); }
 
-.periodic-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; display: flex; flex-direction: column; max-height: min(66dvh, 660px); color: var(--ink); background: var(--surface-raised); border-top: 1px solid var(--line-strong); box-shadow: 0 -18px 50px rgb(46 40 34 / .18); outline: none; }
+.periodic-dock { position: fixed; left: 0; right: 0; bottom: var(--app-tabbar, 0px); z-index: 80; display: flex; flex-direction: column; max-height: min(66dvh, 660px); color: var(--ink); background: var(--surface-raised); border-top: 1px solid var(--line-strong); box-shadow: 0 -18px 50px rgb(46 40 34 / .18); outline: none; }
 .periodic-dock-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px clamp(12px, 3vw, 28px); border-bottom: 1px solid var(--line); }
 .periodic-dock-head h2 { margin: 0; font: 400 clamp(1rem, 1.8vw, 1.2rem)/1.2 var(--font-serif); }
 .periodic-close { width: 36px; height: 36px; display: grid; place-items: center; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
@@ -50,7 +50,7 @@
 
 /* Two era-specific reference sheets (A Level Physics results that mix 2020-21 with 2022+ papers). */
 .formula-list-links { display: grid; justify-items: end; gap: 8px; }
-.formula-list-links.is-floating { position: fixed; right: 18px; bottom: 18px; z-index: 40; }
+.formula-list-links.is-floating { position: fixed; right: 18px; bottom: calc(var(--app-tabbar, 0px) + 18px); z-index: 40; }
 .formula-list-links.is-floating .periodic-button { box-shadow: 0 10px 28px rgb(46 40 34 / .18); }
 .formula-list-links.is-inline { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 @media (max-width: 640px) {

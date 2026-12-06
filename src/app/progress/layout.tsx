@@ -13,7 +13,7 @@ export default async function ProgressLayout({ children }: Readonly<{ children: 
   if (!data?.claims?.sub) redirect("/login?next=/progress");
 
   return (
-    <div className="account-settings-layout">
+    <div className="account-settings-layout" data-section="progress">
       <AccountSettingsNav email={typeof data.claims.email === "string" ? data.claims.email : null} />
       <div className="account-settings-content"><PaymentFailedNotice placement="account" />{children}</div>
     </div>

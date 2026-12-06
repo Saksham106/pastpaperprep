@@ -1,6 +1,6 @@
 /* Calm session × paper matrix. Desktop: one grid; phones: a card per session. */
 .card {
-  --sticky-top: 78px;
+  --sticky-top: var(--sticky-chrome, 78px);
   --year-col: 96px;
   --session-col: 150px;
   --gap: 16px;
@@ -57,7 +57,11 @@
 .card:has(.column[data-col="6"]:hover) .cell:not([data-col="6"]),
 .card:has(.column[data-col="7"]:hover) .cell:not([data-col="7"]) { opacity: .35; }
 
-@media (max-width: 760px) {
+/* The matrix needs its full width: year + session columns and three chips per paper (about 910px for four
+   papers, 1010px for the six-paper sciences). Below that, a card per session. Measured on the matrix itself, not the
+   viewport, so the signed-in sidebar and the rail can't squeeze chips into each other. */
+.frame { container: paper-matrix / inline-size; }
+@container paper-matrix (max-width: 919px) {
   .card { margin-top: 18px; padding: 0; background: transparent; border: 0; border-radius: 0; }
   .cardTop { position: static; margin: 0; padding: 0; background: transparent; }
   .head { display: none; }
@@ -68,8 +72,23 @@
   .session { margin-bottom: 2px; }
   .cell { display: grid; grid-template-columns: 118px minmax(0, 1fr); column-gap: 8px; }
   .cell:empty { display: none; }
-  .cellLabel { display: block; white-space: nowrap; color: var(--muted); font: 600 .66rem/1.2 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+  /* Long labels ("Paper 5/6 · Core & Extended") wrap inside the label column instead of running under the chips. */
+  .cellLabel { display: block; align-self: center; overflow-wrap: anywhere; color: var(--muted); font: 600 .66rem/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
   .paper { min-width: 48px; height: 40px; }
+}
+@container paper-matrix (max-width: 1009px) {
+  .card[data-dense] { margin-top: 18px; padding: 0; background: transparent; border: 0; border-radius: 0; }
+  .card[data-dense] .cardTop { position: static; margin: 0; padding: 0; background: transparent; }
+  .card[data-dense] .head { display: none; }
+  .card[data-dense] .year { grid-template-columns: 1fr; row-gap: 8px; padding: 10px 0; border-bottom: 0; }
+  .card[data-dense] .yearLabel { position: static; line-height: 1.2; }
+  .card[data-dense] .rows { gap: 8px; }
+  .card[data-dense] .row { grid-template-columns: 1fr; row-gap: 6px; padding: 12px 14px; background: var(--surface-raised); border: 1px solid var(--line); border-radius: 14px; }
+  .card[data-dense] .session { margin-bottom: 2px; }
+  .card[data-dense] .cell { display: grid; grid-template-columns: 118px minmax(0, 1fr); column-gap: 8px; }
+  .card[data-dense] .cell:empty { display: none; }
+  .card[data-dense] .cellLabel { display: block; align-self: center; overflow-wrap: anywhere; color: var(--muted); font: 600 .66rem/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .card[data-dense] .paper { min-width: 48px; height: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) { .paper, .cell, .column { transition: none; } }

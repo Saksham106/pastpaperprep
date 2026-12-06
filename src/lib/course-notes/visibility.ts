@@ -64,3 +64,11 @@ export const igcsePhysicsNotesVisible = (): boolean => courseNotesVisible(igcseP
 
 /** The header's Notes link: shown once any course is visible. */
 export const notesNavVisible = (): boolean => COURSE_FLAGS.some((course) => isVisibleWhen(course.published));
+
+const COURSE_BANKS: readonly { slug: string; published: boolean; banks: Record<string, string> }[] = [ibMathAaJson, igcseMaths0580Json, ibChemistryJson, ibPhysicsJson, ibMathAiJson, igcsePhysics0625Json, ibBiologyJson];
+
+/** The visible notes course for a bank (`/revision-notes/<course>`), or null. Light: reads course.json only. */
+export const notesHrefForBank = (bankSlug: string): string | null => {
+  const course = COURSE_BANKS.find((entry) => isVisibleWhen(entry.published) && Object.values(entry.banks).includes(bankSlug));
+  return course ? `${NOTES_HOME_HREF}/${course.slug}` : null;
+};
