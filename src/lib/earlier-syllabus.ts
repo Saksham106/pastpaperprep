@@ -206,3 +206,32 @@ export function earlierOnlyLabels(bank: string | undefined, questions: readonly 
   }
   return new Set([...seen].filter((label) => !current.has(label)));
 }
+
+type TopicLabels = { primaryTopic: string; subtopics: readonly string[]; skills: readonly string[] };
+
+/** The topic most questions carrying `label` are mainly about. */
+export function primaryTopicOf(questions: readonly TopicLabels[], label: string): string | undefined {
+  const counts = new Map<string, number>();
+  for (const question of questions) {
+    if (question.subtopics.includes(label) || question.skills.includes(label)) counts.set(question.primaryTopic, (counts.get(question.primaryTopic) ?? 0) + 1);
+  }
+  return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0];
+}
+
+/**
+ * Filters with earlier-syllabus subtopics swapped for current names. When topics are picked, a current name's own topic
+ * is added (IB Economics "Circular flow" now sits under Foundations). Years and other filters are left alone, so callers
+ * must check the result still lists questions before offering the swap (a 2018-only filter has no current names).
+ */
+export function filtersWithCurrentNames<F extends { topics?: string[]; subtopics?: string[] }>(
+  filters: F,
+  earlier: readonly string[],
+  current: readonly string[],
+  topicOf: (label: string) => string | undefined,
+): F {
+  const subtopics = [...new Set([...(filters.subtopics ?? []).filter((value) => !earlier.includes(value)), ...current])];
+  const topics = filters.topics?.length
+    ? [...new Set([...filters.topics, ...current.map(topicOf).filter((topic): topic is string => Boolean(topic))])]
+    : filters.topics;
+  return { ...filters, subtopics, topics };
+}

@@ -6,7 +6,7 @@ import { publicMetadataToQuestion, toPublicQuestionMetadata } from "@/lib/questi
 import { filterQuestions } from "@/lib/question-filter";
 import { getSubtopicGroups } from "@/lib/taxonomy-router";
 import { emptySubtopics, orderByAvailability, subtopicYearSpan } from "@/lib/subtopic-availability";
-import { earlierMappingFor } from "@/lib/earlier-syllabus";
+import { earlierMappingFor, filtersWithCurrentNames, primaryTopicOf } from "@/lib/earlier-syllabus";
 import { loadBankQuestions } from "@/lib/question-loader";
 
 // What the bank page works from: the public bank index, which drops courseEra and classification provenance.
@@ -75,6 +75,28 @@ describe("earlier-syllabus names", () => {
     expect(groups.relevant).not.toContain("Price ceilings");
     expect(groups.relevant).toContain("Price controls");
     expect(groups.relevant).toContain("Positive externalities");
+  });
+
+  it("leaves years alone when swapping, so a 2018 filter that works isn't offered an empty swap (review on #611)", () => {
+    const old = ["Applications of differentiation"];
+    const now = ["Second derivatives, optimization and kinematics"];
+    const topicOf = (label: string) => primaryTopicOf(hl, label);
+    const in2018 = { topics: ["Calculus"], years: ["2018"], subtopics: old, mainTopicOnly: true };
+    expect(filterQuestions(hl, in2018).length).toBeGreaterThan(0);
+    const swapped2018 = filtersWithCurrentNames(in2018, old, now, topicOf);
+    expect(swapped2018).toMatchObject({ years: ["2018"], subtopics: now, topics: ["Calculus"] });
+    expect(filterQuestions(hl, swapped2018)).toHaveLength(0);
+    const swappedRecent = filtersWithCurrentNames({ ...in2018, years: RECENT_YEARS }, old, now, topicOf);
+    expect(filterQuestions(hl, swappedRecent).length).toBeGreaterThan(0);
+  });
+
+  it("adds the topic a current name's questions are mainly on, so the swap lists them (IB Economics circular flow)", async () => {
+    const questions = (await loadBankQuestions("ib-economics-sl")).map((question) => publicMetadataToQuestion(toPublicQuestionMetadata(question), "ib-economics-sl"));
+    const filters = { topics: ["Macroeconomics"], subtopics: ["Circular flow"], mainTopicOnly: true };
+    const swapped = filtersWithCurrentNames(filters, ["Circular flow"], ["Circular flow and interdependence"], (label) => primaryTopicOf(questions, label));
+    expect(swapped.topics).toHaveLength(2);
+    expect(swapped.subtopics).toEqual(["Circular flow and interdependence"]);
+    expect(filterQuestions(questions, swapped).length).toBeGreaterThan(0);
   });
 
   it("finds a topic's subtopics that no question is mainly on (0610 Plant nutrition)", async () => {

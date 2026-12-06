@@ -54,7 +54,7 @@ import { mergeQuestionRichDetails, publicMetadataToQuestion, type PublicBankInde
 import { defaultRouteSelection, matchesCourseRoute, readRememberedRoute, rememberRoute, routeConfigFor, supportsCourseRoute, type CourseRouteSelection } from "@/lib/course-route";
 import { getSubtopicGroups, getTopicOptions } from "@/lib/taxonomy-router";
 import { emptySubtopics, orderByAvailability, subtopicYearSpan } from "@/lib/subtopic-availability";
-import { earlierMappingFor, earlierSyllabusFor } from "@/lib/earlier-syllabus";
+import { earlierMappingFor, earlierSyllabusFor, filtersWithCurrentNames, primaryTopicOf } from "@/lib/earlier-syllabus";
 import { FilterSearch } from "@/components/FilterSearch";
 import { getMathsPickerGroups, getMathsPickerTopics, isCleanMathsBank, isMathsEarlierToken } from "@/lib/maths-picker";
 import { displayedQuestionSubtopics, formatMathsPickerLabel, formatPublicLabel, formatQuestionTopic } from "@/lib/presentation";
@@ -527,11 +527,13 @@ access: ExplorerAccess;
   const earlierGroup = useMemo(() => "earlier" in subtopicGroups && Array.isArray(subtopicGroups.earlier) ? subtopicGroups.earlier : [], [subtopicGroups]);
   // A topic's list can carry subtopics that only its partly-covering questions use (0610 "Plant nutrition" listed
   // "Heart"): with no question mainly on the picked topics they wait behind "Show other subtopics", unless picked.
+  // Availability is judged on every course route (a Core student still sees Extended-only "Surds", whose empty list
+  // offers the other tier) and only once the full index is in: the bounded first render would hide real subtopics.
   const offTopicSubtopics = useMemo(
-    () => filters.topics?.length
-      ? emptySubtopics(routeScopedQuestions, { topics: filters.topics }, [...subtopicGroups.relevant, ...earlierGroup], !partialTopics)
+    () => filters.topics?.length && indexLoaded
+      ? emptySubtopics(catalogQuestions, { topics: filters.topics }, [...subtopicGroups.relevant, ...earlierGroup], !partialTopics)
       : new Set<string>(),
-    [routeScopedQuestions, filters.topics, subtopicGroups.relevant, earlierGroup, partialTopics],
+    [catalogQuestions, indexLoaded, filters.topics, subtopicGroups.relevant, earlierGroup, partialTopics],
   );
   const hideOffTopic = useCallback(
     (values: string[]) => showAllSubtopics ? values : values.filter((value) => !offTopicSubtopics.has(value) || (filters.subtopics ?? []).includes(value)),
@@ -554,8 +556,8 @@ access: ExplorerAccess;
   // Subtopics nothing matches under the other filters (an earlier-syllabus label with only 2021+ years picked) are
   // greyed out and moved down, so a student can't build an empty list without knowing why.
   const emptySubtopicSet = useMemo(
-    () => emptySubtopics(routeScopedQuestions, filters, [...new Set([...visibleSubtopicValues, ...earlierSubtopicValues])], !partialTopics),
-    [routeScopedQuestions, filters, visibleSubtopicValues, earlierSubtopicValues, partialTopics],
+    () => indexLoaded ? emptySubtopics(catalogQuestions, filters, [...new Set([...visibleSubtopicValues, ...earlierSubtopicValues])], !partialTopics) : new Set<string>(),
+    [indexLoaded, catalogQuestions, filters, visibleSubtopicValues, earlierSubtopicValues, partialTopics],
   );
   const visibleSubtopics = orderByAvailability(visibleSubtopicValues, emptySubtopicSet, filters.subtopics ?? []);
   const earlierYears = useMemo(() => cleanMaths ? null : subtopicYearSpan(routeScopedQuestions, earlierGroup), [cleanMaths, routeScopedQuestions, earlierGroup]);
@@ -573,6 +575,15 @@ access: ExplorerAccess;
   }, [bank, subtopicGroups.all]);
   const earlierRenamed = earlierConfig && earlierGroup.some((value) => currentNamesFor([value]).length > 0) ? earlierConfig.firstCurrentYear : null;
   const emptyPickedCurrentNames = emptyPickedEarlier ? currentNamesFor(emptyPickedSubtopics) : [];
+  // A swap is only offered when the swapped filters still list questions on this route: with 2018 picked, an old name
+  // works and its current names have nothing, so the current names are shown as information only.
+  const swapWorks = useCallback((earlier: readonly string[], current: readonly string[]) => {
+    if (!indexLoaded || !current.length) return false;
+    const next = filtersWithCurrentNames(filters, earlier, current, (label) => primaryTopicOf(routeScopedQuestions, label));
+    return filterQuestions(routeScopedQuestions, { ...next, search: undefined, sort: undefined, mainTopicOnly: !partialTopics }).length > 0;
+  }, [indexLoaded, filters, routeScopedQuestions, partialTopics]);
+  const swapNames = emptyPickedCurrentNames.filter((name) => swapWorks(emptyPickedSubtopics, [name]));
+  const canSwapPicked = swapNames.length > 0 && swapWorks(emptyPickedSubtopics, swapNames);
   // Filter search looks through every subtopic, however the list is collapsed.
   const searchSubtopics = useMemo(() => cleanMaths ? subtopicGroups.all.filter((value) => !isMathsEarlierToken(value)) : subtopicGroups.all, [cleanMaths, subtopicGroups.all]);
   const searchEarlierSubtopics = useMemo(() => cleanMaths ? subtopicGroups.all.filter(isMathsEarlierToken) : [], [cleanMaths, subtopicGroups.all]);
@@ -1457,16 +1468,7 @@ access: ExplorerAccess;
   /** Swaps earlier-syllabus subtopics for their current names, adding the topic a current name sits under if needed. */
   const swapToCurrentNames = (earlier: readonly string[], current: readonly string[]) => {
     setListInteracted(true);
-    const topicOf = (label: string) => {
-      const counts = new Map<string, number>();
-      for (const question of routeScopedQuestions) if (question.subtopics.includes(label) || question.skills.includes(label)) counts.set(question.primaryTopic, (counts.get(question.primaryTopic) ?? 0) + 1);
-      return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0];
-    };
-    setFilters((filtersNow) => {
-      const subtopics = [...new Set([...(filtersNow.subtopics ?? []).filter((value) => !earlier.includes(value)), ...current])];
-      const topics = filtersNow.topics?.length ? [...new Set([...filtersNow.topics, ...current.map(topicOf).filter((topic): topic is string => Boolean(topic))])] : filtersNow.topics;
-      return { ...filtersNow, subtopics, topics };
-    });
+    setFilters((filtersNow) => filtersWithCurrentNames(filtersNow, earlier, current, (label) => primaryTopicOf(routeScopedQuestions, label)));
     restartResults();
   };
   const toggle = (key: MultiKey, value: string) => {
@@ -1902,7 +1904,9 @@ access: ExplorerAccess;
               if (!(filters.subtopics ?? []).includes(value)) return null;
               const mapping = earlierMappingFor(bank, value);
               const names = currentNamesFor([value]);
-              if (names.length) return <>Now called:{names.map((name) => <button key={name} type="button" className="text-button filter-hint-link" onClick={() => swapToCurrentNames([value], [name])}>{formatPublicLabel(name)}</button>)}</>;
+              if (names.length) return <>Now called:{names.map((name) => swapWorks([value], [name])
+                ? <button key={name} type="button" className="text-button filter-hint-link" onClick={() => swapToCurrentNames([value], [name])}>{formatPublicLabel(name)}</button>
+                : <span key={name} className="filter-hint-name">{formatPublicLabel(name)}</span>)}</>;
               return mapping === "removed" ? "Not in the current syllabus" : null;
             }} />
           {earlierAllEmpty && <p className="filter-note">{earlierRenamed ? `Older subtopic names${earlierYears ? ` (${earlierYears} papers)` : ""} are hidden for the years you picked. The same skills are in the subtopics above.` : `Earlier-syllabus subtopics${earlierYears ? ` (${earlierYears} papers)` : ""} are hidden for the years you picked.`}</p>}
@@ -1975,8 +1979,8 @@ access: ExplorerAccess;
                   ? <div className="empty-state"><strong>No questions match that combination.</strong><span>{listInWords(emptyPickedSubtopics.map((value) => `“${formatPublicLabel(bank === "igcse" || bank === "igcse-additional" ? formatMathsPickerLabel(bank, value) : value)}”`))} {emptyPickedCurrentNames.length && earlierRenamed
                       ? <>{emptyPickedSubtopics.length === 1 ? "is a" : "are"} {earlierYears ?? "earlier"} {emptyPickedSubtopics.length === 1 ? "name" : "names"}. From {earlierRenamed}, the same skills are under {listInWords(emptyPickedCurrentNames.map((name) => `“${formatPublicLabel(name)}”`))}.</>
                       : <>{emptyPickedSubtopics.length === 1 ? "has" : "have"} no questions {filters.years?.length ? "in the years you picked" : "with your other filters"}{emptyPickedEarlier ? `: ${emptyPickedSubtopics.length === 1 ? "it's" : "they're"} from the earlier syllabus${earlierYears ? ` (${earlierYears} papers)` : ""}` : ""}.</>}</span>
-                    <div className="empty-state-actions">{emptyPickedCurrentNames.length > 0 && earlierRenamed
-                      ? <><button type="button" className="button primary" onClick={() => swapToCurrentNames(emptyPickedSubtopics, emptyPickedCurrentNames)}>Use the current names</button><button type="button" className="text-button" onClick={() => { for (const value of emptyPickedSubtopics) toggle("subtopics", value); }}>Remove {emptyPickedSubtopics.length === 1 ? "it" : "them"}</button></>
+                    <div className="empty-state-actions">{canSwapPicked && earlierRenamed
+                      ? <><button type="button" className="button primary" onClick={() => swapToCurrentNames(emptyPickedSubtopics, swapNames)}>Use the current names</button><button type="button" className="text-button" onClick={() => { for (const value of emptyPickedSubtopics) toggle("subtopics", value); }}>Remove {emptyPickedSubtopics.length === 1 ? "it" : "them"}</button></>
                       : <button type="button" className="button primary" onClick={() => { for (const value of emptyPickedSubtopics) toggle("subtopics", value); }}>Remove {emptyPickedSubtopics.length === 1 ? "it" : "them"}</button>}
                     <button type="button" className="text-button" onClick={clearFilters}>Clear filters</button></div></div>
                   : <div className="empty-state"><strong>No questions match that combination.</strong><span>Clear a filter and try again.</span>
