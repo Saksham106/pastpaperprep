@@ -9,7 +9,7 @@ import { captureServerException } from "@/lib/server-error-tracking";
 import { createClient } from "@/lib/supabase/server";
 import type { AccessEntitlement } from "@/lib/access";
 
-/** Practice: every subject, the student's included banks first. The sidebar's "Practice" place. */
+/** Practice: every subject, the student's included banks first. The sidebar's "Topic practice" place. */
 export default async function PracticePage() {
   const supabase = await createClient();
   const { data: claimsData } = await supabase.auth.getClaims();
@@ -34,7 +34,7 @@ export default async function PracticePage() {
   }
   return (
     <section className="dashboard-page practice-page shell">
-      <header className="dashboard-heading"><h1>Practice</h1></header>
+      <header className="dashboard-heading"><h1>Topic practice</h1></header>
       <SubjectCatalogue topicsOnly accessibleBanks={accessibleBanks} availableBanks={banks} newBanks={newBankSlugs({ banks, now: new Date() })} />
     </section>
   );

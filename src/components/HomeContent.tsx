@@ -75,8 +75,13 @@ export function HomeContent({ subjects, shell, accessibleBanks, availableBanks, 
       )}
       {shell.plan === "free" ? (
         <p className="home-plan-line">
-          <span>Plans add the newest papers, every mark scheme and PDFs. From {UPGRADE_PRICE_MONTH}.</span>
-          <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href="/pricing?from=dashboard">See plans <ArrowRight weight="bold" aria-hidden="true" /></IntentPrefetchLink>
+          <span>Unlock every year, every mark scheme and PDF downloads. From {UPGRADE_PRICE_MONTH}.</span>
+          <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href="/pricing?from=dashboard" onClick={() => trackProductEvent("nav_click", { surface: "dashboard", item: "upgrade" })}>Upgrade <ArrowRight weight="bold" aria-hidden="true" /></IntentPrefetchLink>
+        </p>
+      ) : !shell.allAccess ? (
+        <p className="home-plan-line">
+          <span>Revising another subject? Add it to your plan, or get every subject with All Access.</span>
+          <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href="/pricing?from=dashboard" onClick={() => trackProductEvent("nav_click", { surface: "dashboard", item: "add_subject" })}>Add a subject <ArrowRight weight="bold" aria-hidden="true" /></IntentPrefetchLink>
         </p>
       ) : null}
     </section>

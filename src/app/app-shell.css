@@ -89,7 +89,12 @@
 .app-subject[aria-current="page"] { color: var(--ink); background: color-mix(in srgb, var(--course-pastel) 55%, transparent); }
 
 .app-sidebar-foot { display: grid; gap: 2px; padding-top: 8px; border-top: 1px solid var(--line); }
-.app-plans > svg { color: var(--burgundy); }
+/* The one quiet upgrade spot: two short lines above the account button (Upgrade, or Add a subject). */
+.app-upgrade { min-height: 44px; }
+.app-upgrade > svg, .app-me-upgrade > svg { color: var(--burgundy); }
+.app-upgrade-copy, .app-me-upgrade > span { display: grid; gap: 1px; line-height: 1.2; }
+.app-upgrade-copy strong, .app-me-upgrade strong { color: var(--ink); font-weight: 700; }
+.app-upgrade-copy small, .app-me-upgrade small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: .76rem; font-weight: 500; }
 .app-avatar { flex: 0 0 auto; width: 24px; height: 24px; display: grid; place-items: center; color: var(--accent-contrast); background: var(--ink-soft); border-radius: 50%; font: 700 .72rem/1 var(--font-body); }
 
 .app-account { position: relative; }

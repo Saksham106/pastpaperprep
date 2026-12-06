@@ -6,7 +6,8 @@ import { courseToneForBank, type CourseTone } from "@/components/CourseIcon";
 export type ShellSubject = { slug: BankSlug; name: string; tone: CourseTone };
 
 /** What the sidebar needs about the signed-in student (GET /api/shell, and seeded by Home). */
-export type ShellState = { subjects: ShellSubject[]; plan: "free" | "paid"; name: string | null };
+/** `allAccess`: the plan itself covers every bank (a parent-pay pass doesn't count), so there is nothing to add. */
+export type ShellState = { subjects: ShellSubject[]; plan: "free" | "paid"; allAccess: boolean; name: string | null };
 
 export const SHELL_SUBJECT_LIMIT = 6;
 /** Enough recent reveals to find the banks someone works in, without reading their whole history. */
@@ -53,7 +54,8 @@ export function shellStateFor({ recent, entitlements, pass, available, name, now
   const included = available.filter(({ slug }) => hasBankAccess(slug, viewing, now)).map(({ slug }) => slug);
   const paid = available.some(({ slug }) => hasBankAccess(slug, entitlements, now));
   const allAccess = available.length > 0 && included.length === available.length;
-  return { subjects: pickSubjects({ recent, included, allAccess, available }), plan: paid ? "paid" : "free", name };
+  const planAllAccess = available.length > 0 && available.every(({ slug }) => hasBankAccess(slug, entitlements, now));
+  return { subjects: pickSubjects({ recent, included, allAccess, available }), plan: paid ? "paid" : "free", allAccess: planAllAccess, name };
 }
 
 type RecentReader = {
@@ -95,6 +97,7 @@ export function isShellState(value: unknown): value is ShellState {
   if (!value || typeof value !== "object") return false;
   const state = value as Partial<ShellState>;
   return (state.plan === "free" || state.plan === "paid")
+    && typeof state.allAccess === "boolean"
     && Array.isArray(state.subjects)
     && state.subjects.every((subject) => subject && typeof subject.slug === "string" && typeof subject.name === "string" && typeof subject.tone === "string")
     && (state.name === null || typeof state.name === "string");

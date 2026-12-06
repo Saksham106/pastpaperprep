@@ -2,7 +2,7 @@
 
 import { IntentPrefetchLink } from "@/components/IntentPrefetchLink";
 import { useEffect, useId, useRef, useState, type ReactNode, type SyntheticEvent } from "react";
-import { BookOpenText, ChartLineUp, CreditCard, Files, Gear, House, Notebook, SidebarSimple, SignOut, Sparkle, Stack, Target } from "@phosphor-icons/react/dist/ssr";
+import { BookOpenText, ChartLineUp, CreditCard, Files, Gear, House, Notebook, PlusCircle, SidebarSimple, SignOut, Sparkle, Stack, Target } from "@phosphor-icons/react/dist/ssr";
 import { signOut } from "@/app/auth/actions";
 import { CourseIcon } from "@/components/CourseIcon";
 import { PAGE_NAVIGATION } from "@/components/PageTransition";
@@ -11,6 +11,7 @@ import { currentBank, currentPlace, type ShellPlace } from "@/lib/app-shell";
 import { NOTES_HOME_HREF } from "@/lib/course-notes/visibility";
 import { trackProductEvent } from "@/lib/product-analytics";
 import type { ShellState } from "@/lib/shell-subjects";
+import { shellUpgrade } from "@/lib/shell-upgrade";
 import { saveSidebarPreference, useSidebarPreference } from "@/components/shell/shell-hints";
 
 export type ShellLinks = { papersHref: string; notes: boolean; pastPapers: boolean };
@@ -22,7 +23,7 @@ export function shellItems({ papersHref, notes, pastPapers }: ShellLinks): { pla
   return {
     places: [
       { place: "home", label: "Dashboard", href: "/dashboard", icon: <House weight="bold" /> },
-      { place: "practice", label: "Practice", href: "/practice", icon: <Target weight="bold" /> },
+      { place: "practice", label: "Topic practice", href: "/practice", icon: <Target weight="bold" /> },
       ...(pastPapers ? [{ place: "papers" as const, label: "Past papers", href: papersHref, icon: <Files weight="bold" /> }] : []),
       ...(notes ? [{ place: "notes" as const, label: "Notes", href: NOTES_HOME_HREF, icon: <Notebook weight="bold" /> }] : []),
     ],
@@ -39,6 +40,7 @@ export function AppSidebar({ pathname, workspace, links, state }: { pathname: st
   const place = currentPlace(pathname);
   const bank = currentBank(pathname);
   const { places, yours } = shellItems(links);
+  const upgrade = shellUpgrade(state);
   const navId = useId();
   const toggle = () => saveSidebarPreference(rail ? "full" : "rail");
   // The shell mounts after hydration, so reading the platform here can't mismatch the server HTML.
@@ -107,9 +109,10 @@ export function AppSidebar({ pathname, workspace, links, state }: { pathname: st
         ) : null}
       </nav>
       <div className="app-sidebar-foot">
-        {state?.plan === "free" ? (
-          <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href="/pricing?from=sidebar" className="app-nav-item app-plans" data-tip="Plans" onClick={() => track("plans")}>
-            <Sparkle weight="fill" /><span className="app-nav-label">Plans</span>
+        {upgrade ? (
+          <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href={upgrade.href} className="app-nav-item app-upgrade" data-tip={upgrade.title} onClick={() => track(upgrade.item)}>
+            {upgrade.item === "upgrade" ? <Sparkle weight="fill" /> : <PlusCircle weight="bold" />}
+            <span className="app-nav-label app-upgrade-copy"><strong>{upgrade.title}</strong><small>{upgrade.detail}</small></span>
           </IntentPrefetchLink>
         ) : null}
         <AccountMenu name={state?.name ?? null} active={place === "account"} onPick={track} />
