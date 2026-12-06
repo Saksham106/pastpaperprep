@@ -18,12 +18,13 @@ export function AccountSettingsNav({ activePath, email }: { activePath?: string;
   const actualPath = usePathname();
   const pathname = activePath ?? actualPath;
   const nav = useRef<HTMLElement>(null);
-  // On narrow phones (or with large text) the tab row scrolls sideways: bring the current tab into view.
+  // On narrow phones (or with large text) the tab row scrolls sideways: centre the current tab, so a cut-off
+  // neighbour shows on either side and tells the student there is more.
   useEffect(() => {
     const row = nav.current;
     const tab = row?.querySelector<HTMLElement>('a[aria-current="page"]');
     if (!row || !tab || row.scrollWidth <= row.clientWidth) return;
-    row.scrollLeft = Math.max(0, tab.offsetLeft - row.offsetLeft - 16);
+    row.scrollLeft = Math.max(0, tab.offsetLeft - row.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2);
   }, [pathname]);
   return (
     <nav ref={nav} className="account-settings-nav" aria-label="Account settings">

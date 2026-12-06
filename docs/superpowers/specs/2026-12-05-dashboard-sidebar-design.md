@@ -174,3 +174,12 @@ From the external UI review. Fixed:
 - **Dashboard rows.** Topics, Past papers and Notes links are named per subject ("Notes for Chemistry HL").
 
 Not taken, with reasons: the Continue carousel rework and the tablet labelled overlay are already listed follow-ups; removing the Practice mode switch, lighter Topics buttons, and renaming Me to More are design changes nobody asked for; "My account" → /progress was a deliberate choice; the Me sheet already closes on Escape and backdrop click; phone marking-sheet height and the password page backdrop are existing behaviour outside this PR.
+
+## Second review (2026-12-05)
+
+The open-PR review confirmed the fixes above on signed-in Maths and Physics archives from 390 to 1920 px. Fixed:
+
+- **Archive session cards.** The 118 px label column cut off long labels ("Paper 5/6 · Core & Extended" ran 48 px under the chips). Labels now wrap inside the column.
+- **Account tabs at 320 px.** The current tab is centred instead of left-aligned, so a cut-off neighbour on each side shows that the row scrolls.
+
+**Merging with #606 (predicted papers):** `layout.tsx` and `HeaderNavigation.tsx` conflict. Keep this PR's `SiteFrame` wrapper and `id="main-content"`, and add #606's `predicted={…}` prop to the header. In `HeaderNavigation`, keep both the `predicted` branch of `current()` and the signed-in `/practice` href. Then add Predicted to the sidebar (follow-up).

@@ -72,7 +72,8 @@
   .session { margin-bottom: 2px; }
   .cell { display: grid; grid-template-columns: 118px minmax(0, 1fr); column-gap: 8px; }
   .cell:empty { display: none; }
-  .cellLabel { display: block; white-space: nowrap; color: var(--muted); font: 600 .66rem/1.2 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+  /* Long labels ("Paper 5/6 · Core & Extended") wrap inside the label column instead of running under the chips. */
+  .cellLabel { display: block; align-self: center; overflow-wrap: anywhere; color: var(--muted); font: 600 .66rem/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
   .paper { min-width: 48px; height: 40px; }
 }
 @container paper-matrix (max-width: 1009px) {
@@ -86,7 +87,7 @@
   .card[data-dense] .session { margin-bottom: 2px; }
   .card[data-dense] .cell { display: grid; grid-template-columns: 118px minmax(0, 1fr); column-gap: 8px; }
   .card[data-dense] .cell:empty { display: none; }
-  .card[data-dense] .cellLabel { display: block; white-space: nowrap; color: var(--muted); font: 600 .66rem/1.2 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .card[data-dense] .cellLabel { display: block; align-self: center; overflow-wrap: anywhere; color: var(--muted); font: 600 .66rem/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
   .card[data-dense] .paper { min-width: 48px; height: 40px; }
 }
 
