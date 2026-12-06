@@ -1,12 +1,13 @@
 import { BANK_CATALOG } from "@/lib/catalog";
 import { EMAIL_COLOURS, EMAIL_FONT, emailButton, emailDocument, emailHeading, emailPanel, emailParagraph, emailTicks, escapeHtml } from "@/lib/email-layout";
+import { parentBankName } from "@/lib/parent-pay";
 import { addDays, localDay, summarizePractice, validTimeZone, weekdayOf, weekStart, type PracticeRow } from "@/lib/practice-progress";
-import type { PracticeWeekBank } from "@/lib/practice-results";
+import { latestResults, type PracticeResultRow } from "@/lib/practice-results";
 
 /**
  * Weekly parent update: the rules and the email, no I/O. Minimal on purpose (students may be minors):
- * a first name, counts, subject names, topic names and the streak. Never question text, times, the
- * student's email or plan, or links into their account.
+ * a first name, counts, subject names, the streak and one plain line on how it went. Never scores,
+ * topics, question text, times, the student's email or plan, or links into their account.
  */
 
 export type ParentUpdatesMode = "off" | "dry_run" | "send";
@@ -30,43 +31,49 @@ export function dueWeek(now: Date, timeZone: string): { due: boolean; weekStart:
   return { due: weekdayOf(today) <= 1, weekStart: start, weekEnd: addDays(start, 6) };
 }
 
-/** From the practice-results session (self-grades and Pepper marks). Absent until that data exists. */
-export type WeekGrades = {
-  got: number;
-  partly: number;
-  missed: number;
-  pepperEarned: number;
-  pepperAvailable: number;
-  weakTopics: string[];
-};
+/**
+ * This week's graded questions (latest result per question, self or Pepper). `questions` lets a
+ * revisited question count as practice even when its first attempt was in an earlier week.
+ */
+export type WeekGrades = { got: number; partly: number; missed: number; questions: { bank: string; questionId: string; day: string }[] };
 
 export type WeekSummary = {
   practised: number;
+  /** Local days with any practice in the week. */
+  days: number;
   banks: { name: string; count: number }[];
   /** Null when the student has streaks turned off. */
   streak: number | null;
   grades: WeekGrades | null;
 };
 
-const bankName = (slug: string) => BANK_CATALOG.find((bank) => bank.slug === slug)?.shortName ?? null;
+const bankName = (slug: string) => { const bank = BANK_CATALOG.find((entry) => entry.slug === slug); return bank ? parentBankName(bank) : null; };
 
 export function summariseWeek(rows: readonly PracticeRow[], options: { weekStart: string; timeZone: string; now: Date; streaksOn: boolean; grades?: WeekGrades | null }): WeekSummary {
   const timeZone = validTimeZone(options.timeZone);
   const end = addDays(options.weekStart, 7);
+  // Every question touched this week: first attempts plus questions graded this week, each counted once.
+  const touched = new Map<string, { name: string; day: string }>();
+  const touch = (bank: string, questionId: string, day: string) => {
+    if (day < options.weekStart || day >= end) return;
+    const name = bankName(bank);
+    const key = `${bank}:${questionId}`;
+    if (!name) return;
+    const current = touched.get(key);
+    if (!current || day < current.day) touched.set(key, { name, day });
+  };
+  for (const row of rows) touch(row.bank, row.questionId, localDay(row.at, timeZone));
+  for (const question of options.grades?.questions ?? []) touch(question.bank, question.questionId, question.day);
   const counts = new Map<string, number>();
-  let practised = 0;
-  for (const row of rows) {
-    const day = localDay(row.at, timeZone);
-    if (day < options.weekStart || day >= end) continue;
-    const name = bankName(row.bank);
-    if (!name) continue;
-    practised += 1;
+  const days = new Set<string>();
+  for (const { name, day } of touched.values()) {
+    days.add(day);
     counts.set(name, (counts.get(name) ?? 0) + 1);
   }
   const banks = [...counts].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
   const streak = options.streaksOn ? summarizePractice(rows, { now: options.now, timeZone }).streak : null;
-  const grades = options.grades && options.grades.got + options.grades.partly + options.grades.missed + options.grades.pepperAvailable > 0 ? options.grades : null;
-  return { practised, banks, streak, grades };
+  const grades = options.grades && options.grades.got + options.grades.partly + options.grades.missed > 0 ? options.grades : null;
+  return { practised: touched.size, days: days.size, banks, streak, grades };
 }
 
 const plural = (count: number, one: string, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;
@@ -76,84 +83,78 @@ export function weekLabel(weekStartDay: string): string {
   return `${format(weekStartDay)} – ${format(addDays(weekStartDay, 6))}`;
 }
 
-/** practice-results' per-bank week to the email's totals: self-grades, AI marks and up to 3 topics to work on. */
-export function weekGradesFrom(banks: readonly PracticeWeekBank[]): WeekGrades | null {
-  const grades: WeekGrades = { got: 0, partly: 0, missed: 0, pepperEarned: 0, pepperAvailable: 0, weakTopics: [] };
-  for (const bank of banks) {
-    grades.got += bank.got;
-    grades.partly += bank.partly;
-    grades.missed += bank.missed;
-    grades.pepperEarned += bank.pepper.earned;
-    grades.pepperAvailable += bank.pepper.available;
+/** This week's latest result per question, in the student's zone. Null when nothing was graded. */
+export function weekGradesFrom(results: readonly PracticeResultRow[], { weekStart, timeZone }: { weekStart: string; timeZone: string }): WeekGrades | null {
+  const zone = validTimeZone(timeZone);
+  const end = addDays(weekStart, 7);
+  const inWeek = results.filter((row) => { const day = localDay(row.at, zone); return day >= weekStart && day < end; });
+  const grades: WeekGrades = { got: 0, partly: 0, missed: 0, questions: [] };
+  for (const row of latestResults(inWeek).values()) {
+    grades[row.grade] += 1;
+    grades.questions.push({ bank: row.bank, questionId: row.questionId, day: localDay(row.at, zone) });
   }
-  const topics = banks.flatMap((bank) => bank.weakTopics.map((topic) => topic.topic));
-  grades.weakTopics = [...new Set(topics)].slice(0, 3);
-  return grades.got + grades.partly + grades.missed + grades.pepperAvailable > 0 ? grades : null;
+  return grades.questions.length ? grades : null;
+}
+
+/** Fewer graded answers than this and the email says nothing about how it went. */
+export const MIN_GRADED_FOR_VERDICT = 3;
+
+/**
+ * One plain line on how the week went, with no numbers: right = 1, partly = ½. Kind on purpose: the
+ * parent gets the gist, the student keeps the detail on their own Progress page.
+ */
+export function weekVerdict(name: string, grades: WeekGrades | null): { tone: "good" | "steady" | "hard"; line: string } | null {
+  const graded = grades ? grades.got + grades.partly + grades.missed : 0;
+  if (!grades || graded < MIN_GRADED_FOR_VERDICT) return null;
+  const score = (grades.got + grades.partly / 2) / graded;
+  if (score >= 0.7) return { tone: "good", line: `Based on their scores, we think ${name} did well this week.` };
+  if (score >= 0.4) return { tone: "steady", line: `Based on their scores, ${name} is making steady progress.` };
+  return { tone: "hard", line: `${name} took on some tough questions this week. Going back over them is the best next step.` };
 }
 
 export type ParentEmail = { to: string; subject: string; text: string; html: string; headers?: Record<string, string> };
 
 const C = EMAIL_COLOURS;
 const F = `font-family:${EMAIL_FONT};`;
-const label = (text: string, margin = "4px 0 10px") => `<p style="margin:${margin};${F}font-size:13px;line-height:1.3;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:${C.muted}">${escapeHtml(text)}</p>`;
-
-function statTiles(stats: readonly [string, string][]): string {
-  // The tint sits on the cells so every tile in the row is the same height; spacer cells keep the gaps.
-  const cells = stats.map(([value, caption], index) => (index ? `<td width="8" style="font-size:1px;line-height:1px">&nbsp;</td>` : "")
-    + `<td valign="top" style="padding:14px 14px 13px;border-radius:12px;background:${C.page}">`
-    + `<div style="${F}font-size:28px;line-height:1.1;font-weight:700;letter-spacing:-0.02em;color:${C.ink}">${escapeHtml(value)}</div>`
-    + `<div style="margin-top:4px;${F}font-size:14px;line-height:1.35;color:${C.muted}">${escapeHtml(caption)}</div></td>`).join("");
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px"><tr>${cells}</tr></table>`;
-}
-
-/** Right / partly / missed as one bar, so a parent sees the balance at a glance. */
-function gradeBar(got: number, partly: number, missed: number): string {
-  const total = got + partly + missed;
-  const parts = ([[got, C.success], [partly, C.amber], [missed, C.danger]] as const).filter(([count]) => count > 0);
-  const cells = parts.map(([count, colour]) => `<td width="${Math.max(1, Math.round((count / total) * 100))}%" style="height:10px;line-height:10px;font-size:1px;background:${colour}">&nbsp;</td>`).join("");
-  const dot = (colour: string) => `<span style="display:inline-block;width:9px;height:9px;border-radius:5px;background:${colour};margin-right:6px"></span>`;
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 10px;border-radius:5px;overflow:hidden;border-collapse:separate"><tr>${cells}</tr></table>`
-    + `<p style="margin:0 0 24px;${F}font-size:15px;line-height:1.5;color:${C.body}">${dot(C.success)}${got} right&nbsp;&nbsp; ${dot(C.amber)}${partly} partly&nbsp;&nbsp; ${dot(C.danger)}${missed} missed</p>`;
-}
+const label = (text: string, margin = "4px 0 2px") => `<p style="margin:${margin};${F}font-size:13px;line-height:1.3;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:${C.muted}">${escapeHtml(text)}</p>`;
 
 export function buildWeeklyEmail(input: { to: string; name: string; weekStart: string; summary: WeekSummary; unsubscribeUrl: string; oneClickUrl: string }): ParentEmail {
   const { name, summary } = input;
   const range = weekLabel(input.weekStart);
   const subject = summary.practised ? `${name}'s week: ${plural(summary.practised, "question")} practised` : `${name}'s week`;
-  const marks = summary.grades && summary.grades.pepperAvailable > 0 ? Math.round((summary.grades.pepperEarned / summary.grades.pepperAvailable) * 100) : null;
-  const selfMarked = summary.grades && summary.grades.got + summary.grades.partly + summary.grades.missed > 0 ? summary.grades : null;
-  const weak = summary.grades?.weakTopics.slice(0, 3) ?? [];
-  const stats: [string, string][] = [];
-  if (summary.practised) stats.push([String(summary.practised), summary.practised === 1 ? "question practised" : "questions practised"]);
-  if (summary.streak) stats.push([String(summary.streak), summary.streak === 1 ? "week in a row" : "weeks in a row"]);
-  if (marks !== null) stats.push([`${marks}%`, "AI-marked score"]);
+  const days = Math.max(1, summary.days);
+  const lead = `${name} practised on ${plural(days, "day")} this week and answered ${plural(summary.practised, "question")}.`
+    + (summary.streak && summary.streak > 1 ? ` That's ${summary.streak} weeks in a row.` : "");
+  const verdict = summary.practised ? weekVerdict(name, summary.grades) : null;
+  const quiet = `${name} didn't practise on PastPaperPrep this week.`;
+  const pause = "If it stays quiet, these emails pause after three weeks.";
 
   const text = [
     `${name}'s week (${range})`,
     "",
-    summary.practised ? stats.map(([value, caption]) => `${value} ${caption}`).join(" · ") : `${name} didn't practise on PastPaperPrep this week. If it stays quiet, these emails pause after three weeks.`,
-    ...(selfMarked ? ["", `How ${name} marked their answers: ${selfMarked.got} right, ${selfMarked.partly} partly, ${selfMarked.missed} missed`] : []),
-    ...(summary.banks.length ? ["", "By subject:", ...summary.banks.map((bank) => `${bank.name}: ${plural(bank.count, "question")}`)] : []),
-    ...(weak.length ? ["", `Topics to work on: ${weak.join(", ")}`] : []),
+    summary.practised ? lead : `${quiet} ${pause}`,
+    ...(verdict ? ["", verdict.line] : []),
+    ...(summary.banks.length ? ["", "Subjects:", ...summary.banks.map((bank) => `${bank.name}: ${plural(bank.count, "question")}`)] : []),
     "",
     `You're getting this because ${name} turned on weekly updates and you said yes. Unsubscribe: ${input.unsubscribeUrl}`,
     "Questions? hello@pastpaperprep.com",
   ].join("\n");
 
-  const bankRows = summary.banks.map((bank, index) => `<tr><td style="padding:11px 0;${index ? `border-top:1px solid ${C.line};` : ""}${F}font-size:16px;line-height:1.4;color:${C.ink}">${escapeHtml(bank.name)}</td>`
+  const bankRows = summary.banks.map((bank, index) => `<tr><td style="padding:11px 16px 11px 0;${index ? `border-top:1px solid ${C.line};` : ""}${F}font-size:16px;line-height:1.4;color:${C.ink}">${escapeHtml(bank.name)}</td>`
     + `<td align="right" style="padding:11px 0;${index ? `border-top:1px solid ${C.line};` : ""}${F}font-size:16px;line-height:1.4;color:${C.muted};white-space:nowrap">${escapeHtml(plural(bank.count, "question"))}</td></tr>`).join("");
-  const topicRows = weak.map((topic) => `<tr><td width="20" valign="top" style="padding:3px 0 7px"><span style="display:inline-block;width:8px;height:8px;margin-top:8px;border-radius:4px;background:${C.amber}"></span></td>`
-    + `<td style="padding:3px 0 7px;${F}font-size:16px;line-height:1.5;color:${C.body}">${escapeHtml(topic)}</td></tr>`).join("");
+  const verdictPanel = verdict
+    ? emailPanel(`<p style="margin:0;${F}font-size:17px;line-height:1.5;color:${C.ink}">${verdict.tone === "good" ? `<span style="color:${C.success};font-weight:700">&#10003;&nbsp;</span>` : ""}${escapeHtml(verdict.line)}</p>`,
+      { tint: verdict.tone === "good" ? C.successSoft : C.page, margin: "0 0 24px" })
+    : "";
 
   const body = emailHeading(`${name}'s week`)
-    + emailParagraph(escapeHtml(range), { muted: true, size: 15, margin: "0 0 22px" })
+    + emailParagraph(escapeHtml(range), { muted: true, size: 15, margin: "0 0 20px" })
     + (summary.practised
-      ? statTiles(stats)
-        + (selfMarked ? label(`How ${name} marked their answers`) + gradeBar(selfMarked.got, selfMarked.partly, selfMarked.missed) : "")
-        + (bankRows ? label("By subject", "0 0 2px") + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 22px">${bankRows}</table>` : "")
-        + (weak.length ? label("Topics to work on") + `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 4px">${topicRows}</table>` : "")
-      : emailPanel(emailParagraph(`${escapeHtml(name)} didn't practise on PastPaperPrep this week.`, { margin: "0 0 4px" })
-        + emailParagraph("If it stays quiet, these emails pause after three weeks.", { muted: true, size: 15, margin: "0" }), { tint: C.page, margin: "0" }));
+      ? emailParagraph(escapeHtml(lead), { margin: "0 0 20px" })
+        + verdictPanel
+        + (bankRows ? label("Subjects") + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 4px">${bankRows}</table>` : "")
+      : emailPanel(emailParagraph(escapeHtml(quiet), { margin: "0 0 4px" })
+        + emailParagraph(pause, { muted: true, size: 15, margin: "0" }), { tint: C.page, margin: "0" }));
 
   return {
     to: input.to,
@@ -161,7 +162,7 @@ export function buildWeeklyEmail(input: { to: string; name: string; weekStart: s
     text,
     html: emailDocument({
       title: subject,
-      preheader: summary.practised ? `${range} · ${stats.map(([value, caption]) => `${value} ${caption}`).join(" · ")}` : `${range} · a quiet week`,
+      preheader: summary.practised ? `${range} · ${plural(summary.practised, "question")} on ${plural(days, "day")}` : `${range} · a quiet week`,
       body,
       footer: `You're getting this because ${escapeHtml(name)} turned on weekly updates and you said yes. <a href="${escapeHtml(input.unsubscribeUrl)}" style="color:${C.muted}">Unsubscribe</a>`,
     }),
@@ -172,9 +173,9 @@ export function buildWeeklyEmail(input: { to: string; name: string; weekStart: s
 
 /** What the weekly email holds, for the confirm email and page. */
 export const PARENT_UPDATE_CONTENTS: readonly string[] = [
-  "Questions practised in each subject",
-  "How they marked their answers",
-  "Topics to work on",
+  "How many days and questions they practised",
+  "Which subjects they worked on",
+  "How it went, in one line",
 ];
 
 export function buildConfirmEmail(input: { to: string; name: string; confirmUrl: string }): ParentEmail {

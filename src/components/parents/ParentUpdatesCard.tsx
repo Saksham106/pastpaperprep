@@ -58,7 +58,7 @@ export function ParentUpdatesCard() {
         <button type="button" onClick={() => call("DELETE")} disabled={busy}>{update.status === "pending" ? "Cancel" : "Stop sending"}</button>
       </div>
     </> : <>
-      <p className={styles.lede}>Your parent gets one short email each Monday: questions practised, how you marked them, and topics to work on.{update?.status === "expired" ? " Your last request expired, so send it again." : ""}</p>
+      <p className={styles.lede}>Your parent gets one short email each Monday: how much you practised, which subjects, and how it went overall.{update?.status === "expired" ? " Your last request expired, so send it again." : ""}</p>
       <label className={styles.field}>Your first name<span className={styles.hint}>Shown to your parent</span><input type="text" autoComplete="given-name" value={name} onChange={(event) => setName(event.target.value)} maxLength={40} /></label>
       <label className={styles.field}>Parent&apos;s email<input type="email" autoComplete="off" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="parent@example.com" maxLength={254} /></label>
       <div className={styles.actions}><button type="button" className="button primary" onClick={request} disabled={busy || !email.trim() || !name.trim()}>Send to my parent</button></div>

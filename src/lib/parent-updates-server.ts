@@ -2,7 +2,6 @@ import "server-only";
 import { loadPracticePreferences, loadPracticeRows, type PracticeReader, type PreferencesReader } from "@/lib/practice-progress-server";
 import { weekGradesFrom } from "@/lib/parent-updates";
 import type { ParentUpdatesDeps } from "@/lib/parent-updates-job";
-import { summarizePracticeWeek } from "@/lib/practice-results";
 import { loadPracticeResults } from "@/lib/practice-results-server";
 import type { createAdminClient } from "@/lib/supabase/admin";
 import { sendTransactionalEmail, type EmailPayload, type transactionalEmailConfig } from "@/lib/transactional-email";
@@ -40,11 +39,11 @@ export function liveParentUpdatesDeps(admin: Admin, emailConfig: ReturnType<type
       const preferences = await loadPracticePreferences(admin as unknown as PreferencesReader, userId);
       return preferences.available && preferences.streaksOn;
     },
-    // Self-grades and AI marks for the week. The read starts a day early so time zones ahead of UTC keep their Monday.
+    // Questions graded this week (self or Pepper): how it went, and revisits count as practice. The read starts a day early so time zones ahead of UTC keep their Monday.
     async grades(userId, weekStart, timeZone) {
       const since = new Date(Date.parse(`${weekStart}T00:00:00Z`) - 86_400_000).toISOString();
       const results = await loadPracticeResults(admin, userId, { since });
-      return results ? weekGradesFrom(summarizePracticeWeek(results, [], { weekStart, timeZone })) : null;
+      return results ? weekGradesFrom(results, { weekStart, timeZone }) : null;
     },
     async claim(userId, weekStart, payload) {
       const inserted = await admin.from("parent_update_sends").insert({ user_id: userId, week_start: weekStart, payload }).select("payload");

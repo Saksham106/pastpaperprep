@@ -48,7 +48,7 @@ export function resolveParentPlan(productId: unknown, interval: unknown, selecte
 }
 
 /** A bank name a parent can place: the board first ("IB Physics HL", "IGCSE Mathematics 0580"). */
-function parentBankName(bank: { shortName: string; qualification: string }): string {
+export function parentBankName(bank: { shortName: string; qualification: string }): string {
   const board = bank.qualification.replace(/^Cambridge /, "").replace(/ Diploma$/, "");
   return bank.shortName.startsWith(`${board} `) ? bank.shortName : `${board} ${bank.shortName}`;
 }
@@ -137,12 +137,14 @@ export function buildParentPayEmail(input: { to: string; studentName: string | n
     `${who} asked you to pay for PastPaperPrep`,
     "",
     "PastPaperPrep is past-paper practice for IGCSE, IB, A Level and CBSE students.",
-    ...PARENT_PITCH.map((line) => `- ${line}`),
     "",
     `${input.plan.title}${input.plan.detail ? `: ${input.plan.detail}` : ""}`,
     `${input.plan.priceLabel}. ${billing}.`,
     "",
     `Review and pay: ${input.url}`,
+    "",
+    "What's included:",
+    ...PARENT_PITCH.map((line) => `- ${line}`),
     "",
     ...(input.quote ? [`"${input.quote.quote}" ${input.quote.name}, ${input.quote.detail}`, ""] : []),
     `This link works until ${until}. Not expecting it? Ignore this email and nothing is charged.`,
@@ -162,9 +164,10 @@ export function buildParentPayEmail(input: { to: string; studentName: string | n
     preheader: `${input.plan.title} · ${input.plan.priceLabel} · cancel any time`,
     body: emailHeading(`${who} asked you to pay for PastPaperPrep`)
       + emailParagraph("Past-paper practice for IGCSE, IB, A Level and CBSE students.", { muted: true, margin: "0 0 20px" })
-      + emailTicks(PARENT_PITCH)
       + planPanel
       + emailButton(input.url, "Review and pay")
+      + `<p style="margin:0 0 10px;${F}font-size:15px;line-height:1.4;font-weight:700;color:#191917">What's included</p>`
+      + emailTicks(PARENT_PITCH)
       + (input.quote ? emailQuote(input.quote) : "")
       + emailParagraph(`This link works until ${escapeHtml(until)}. Not expecting it? Ignore this email and nothing is charged.`, { muted: true, size: 14, margin: "0" }),
   });

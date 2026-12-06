@@ -14,7 +14,6 @@ export function ParentPayOffer({ who, plan, token, possessive, quotes }: { who: 
         <section className={styles.box}>
           <h1>{who} asked you to pay for PastPaperPrep</h1>
           <p className={styles.lede}>Past-paper practice for IGCSE, IB, A Level and CBSE students.</p>
-          <ul className={styles.pitch}>{PARENT_PITCH.map((line) => <li key={line}>{line}</li>)}</ul>
           <div className={styles.plan}>
             <p className={styles.planName}>{plan.title}</p>
             {plan.detail ? <p className={styles.planDetail}>{plan.detail}</p> : null}
@@ -23,6 +22,8 @@ export function ParentPayOffer({ who, plan, token, possessive, quotes }: { who: 
           </div>
           <ParentPayButton token={token} />
           <p className={styles.secure}><LockSimple weight="bold" aria-hidden="true" />Secure checkout by Stripe. Receipts go to {possessive} account email.</p>
+          <h2 className={styles.pitchLabel}>What&apos;s included</h2>
+          <ul className={styles.pitch}>{PARENT_PITCH.map((line) => <li key={line}>{line}</li>)}</ul>
         </section>
         <ParentQuotes quotes={quotes} />
       </div>
