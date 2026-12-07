@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 
-import { HELPER_SITE_TIME_CUT_OFF, LAST_ROUND_NOTE, SKIPPED_TOOL_RESULT, LoopGuard, runSiteAgent, toolFingerprint, WIND_DOWN_NOTE, withoutPlaceholderLine } from "@/lib/helper/site-agent";
+import { HELPER_SITE_TIME_CUT_OFF, LAST_ROUND_NOTE, PEPPER_WEB_SEARCH, SKIPPED_TOOL_RESULT, LoopGuard, runSiteAgent, toolFingerprint, WIND_DOWN_NOTE, withoutPlaceholderLine } from "@/lib/helper/site-agent";
 import { siteDestinations, type SiteData } from "@/lib/helper/site-tools";
 
 const base = { index: { version: 2 as const, subjects: [], topics: [] }, papers: { version: 2 as const, papers: [] }, facets: { version: 2 as const, banks: {} }, pages: [] };
@@ -248,5 +248,63 @@ describe("loop guard", () => {
     expect(guard.stuck).toBeNull();
     guard.before("a");
     expect(guard.stuck).toBe("loop");
+  });
+});
+
+describe("web search in the agent", () => {
+  type Played = { events: unknown[]; stop: string; content: unknown[]; searches?: number };
+  /** A model that plays raw stream events, and records each call's tools and messages. */
+  function scripted(calls: Played[]) {
+    const params: Array<{ tools: Array<{ name?: string; type?: string; blocked_domains?: string[] }>; messages: unknown[] }> = [];
+    let call = 0;
+    const api = { stream: (request: { tools: never; messages: unknown[] }) => {
+      params.push(JSON.parse(JSON.stringify({ tools: request.tools, messages: request.messages })));
+      const played = calls[Math.min(call++, calls.length - 1)];
+      return {
+        async *[Symbol.asyncIterator]() { for (const event of played.events) yield event; },
+        finalMessage: async () => ({ model: "m", stop_reason: played.stop, content: played.content, usage: { input_tokens: 1, output_tokens: 1, ...(played.searches ? { server_tool_use: { web_search_requests: played.searches } } : {}) } }),
+      };
+    } } as never;
+    return { api, params };
+  }
+  const search = { type: "content_block_start", index: 0, content_block: { type: "server_tool_use", id: "s1", name: "web_search", input: {} } };
+  const cite = (url: string, title: string) => ({ type: "content_block_delta", index: 1, delta: { type: "citations_delta", citation: { type: "web_search_result_location", url, title, cited_text: "…", encrypted_index: "x" } } });
+  const words = (text: string) => ({ type: "content_block_delta", index: 1, delta: { type: "text_delta", text } });
+
+  it("offers web search last, with other revision sites blocked, and the basic tool on Haiku", async () => {
+    const { api, params } = scripted([{ events: [words("Hi.")], stop: "end_turn", content: [{ type: "text", text: "Hi." }] }]);
+    await runSiteAgent({ api, model: "claude-sonnet-5-5", data: DATA, messages: [{ role: "user", content: "hi" }], send: () => {} });
+    const tool = params[0].tools.at(-1)!;
+    expect(tool).toEqual(JSON.parse(JSON.stringify(PEPPER_WEB_SEARCH)));
+    expect(tool).toMatchObject({ type: "web_search_20260209", name: "web_search", max_uses: 3 });
+    expect(tool.blocked_domains).toContain("savemyexams.com");
+    const haiku = scripted([{ events: [words("Hi.")], stop: "end_turn", content: [{ type: "text", text: "Hi." }] }]);
+    await runSiteAgent({ api: haiku.api, model: "claude-haiku-5-5", data: DATA, messages: [{ role: "user", content: "hi" }], send: () => {} });
+    expect(haiku.params[0].tools.at(-1)).toMatchObject({ type: "web_search_20250305", blocked_domains: expect.arrayContaining(["znotes.org"]) });
+  });
+
+  it("shows the search as a step, carries on after a pause, and sends each cited page once", async () => {
+    const paused = [{ type: "server_tool_use", id: "s1", name: "web_search", input: { query: "IGCSE timetable 2027" } }];
+    const { api, params } = scripted([
+      { events: [search], stop: "pause_turn", content: paused, searches: 1 },
+      { events: [cite("https://www.cambridgeinternational.org/timetable", "Timetables"), words("Paper 2 is on 4 May."), cite("https://www.cambridgeinternational.org/timetable", "Timetables"), cite("https://www.savemyexams.com/x", "Rival")], stop: "end_turn", content: [{ type: "text", text: "Paper 2 is on 4 May." }], searches: 1 },
+    ]);
+    const events: Array<Record<string, unknown>> = [];
+    const result = await runSiteAgent({ api, model: "m", data: DATA, messages: [{ role: "user", content: "when is paper 2" }], send: (event) => events.push(event as never) });
+    expect(events[0]).toEqual({ type: "step", label: "Searching the web" });
+    // The paused turn goes back as the assistant's, so the model picks up where it stopped.
+    expect(params[1].messages.at(-1)).toEqual({ role: "assistant", content: paused });
+    expect(events.filter((event) => event.type === "sources")).toEqual([{ type: "sources", sources: [{ url: "https://www.cambridgeinternational.org/timetable", title: "Timetables" }] }]);
+    expect(textOf(events as never)).toBe("Paper 2 is on 4 May.");
+    expect(result).toMatchObject({ searches: 2, rounds: 2, stopped: null });
+  });
+
+  it("answers with tools off once the message has used its searches", async () => {
+    const paused = { events: [search], stop: "pause_turn", content: [{ type: "server_tool_use", id: "s", name: "web_search", input: {} }], searches: 3 };
+    const { api, params } = scripted([paused, paused, { events: [words("Here's what I found.")], stop: "end_turn", content: [{ type: "text", text: "Here's what I found." }] }]);
+    const result = await runSiteAgent({ api, model: "m", data: DATA, messages: [{ role: "user", content: "search a lot" }], send: () => {} });
+    expect(params).toHaveLength(3);
+    expect(JSON.stringify(params[2].messages.at(-1))).toContain(JSON.stringify(LAST_ROUND_NOTE).slice(1, -1));
+    expect(result.searches).toBe(6);
   });
 });

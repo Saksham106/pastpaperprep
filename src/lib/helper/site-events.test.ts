@@ -41,3 +41,11 @@ describe("visual events", () => {
     expect(parseSiteEvent(JSON.stringify({ type: "artifact" }))).toBeNull();
   });
 });
+
+describe("source events", () => {
+  it("keeps allowed web links and drops the rest", () => {
+    const line = JSON.stringify({ type: "sources", sources: [{ url: "https://www.ibo.org/a", title: "IB" }, { url: "https://revisionvillage.com/x", title: "R" }, { url: "data:text/html,x", title: "D" }] });
+    expect(parseSiteEvent(line)).toEqual({ type: "sources", sources: [{ url: "https://www.ibo.org/a", title: "IB" }] });
+    expect(parseSiteEvent(JSON.stringify({ type: "sources", sources: [{ url: "https://savemyexams.com/" }] }))).toBeNull();
+  });
+});

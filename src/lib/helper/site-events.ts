@@ -1,6 +1,7 @@
 // Browser-safe: the site helper's stream, one JSON event per line, and the browser's reader for it.
 import { parseArtifact, type HelperArtifact } from "@/lib/helper/artifacts";
 import { HelperRequestError } from "@/lib/helper/client";
+import { collectSources, type HelperSource } from "@/lib/helper/web-search";
 import type { HelperMode } from "@/lib/helper/config";
 import { parseHelperCredits, parseHelperGuest, type HelperCredits, type HelperGuestAllowance } from "@/lib/helper/credits";
 import type { HelperTurn } from "@/lib/helper/request";
@@ -35,7 +36,9 @@ export type SiteHelperEvent =
   /** Short answers to Pepper's question, shown as buttons that send them. */
   | { type: "replies"; options: string[] }
   /** A visual shown under the reply, drawn in a sandboxed frame. */
-  | { type: "artifact"; artifact: HelperArtifact };
+  | { type: "artifact"; artifact: HelperArtifact }
+  /** Web pages the reply cited, shown as links under it (other revision sites are never among them). */
+  | { type: "sources"; sources: HelperSource[] };
 
 /** One line of the stream, or null for anything malformed or unsafe (a navigation to a path we don't allow). */
 export function parseSiteEvent(line: string): SiteHelperEvent | null {
@@ -100,6 +103,10 @@ export function parseSiteEvent(line: string): SiteHelperEvent | null {
     case "artifact": {
       const artifact = parseArtifact(event.artifact);
       return artifact ? { type: "artifact", artifact } : null;
+    }
+    case "sources": {
+      const sources = collectSources(Array.isArray(event.sources) ? event.sources : []);
+      return sources.length ? { type: "sources", sources } : null;
     }
     case "error":
       return typeof event.message === "string" ? { type: "error", message: event.message, status: typeof event.status === "number" ? event.status : 0 } : null;

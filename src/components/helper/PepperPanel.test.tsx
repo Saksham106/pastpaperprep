@@ -519,3 +519,40 @@ describe("PepperPanel visuals", () => {
     expect(frame.style.height).toBe("333px");
   });
 });
+
+describe("PepperPanel web sources", () => {
+  const fetchMock = vi.fn();
+  beforeEach(() => {
+    vi.clearAllMocks();
+    auth.user = { id: "u1" };
+    auth.listeners = [];
+    forgetSiteChat();
+    forgetGuestChat();
+    window.history.replaceState(null, "", "/");
+    vi.stubGlobal("fetch", fetchMock);
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("lists cited pages as links that open in a new tab, and names the sites in later history", async () => {
+    fetchMock.mockResolvedValue(ndjson([
+      { type: "text", text: "Cambridge's timetable puts Paper 2 on 4 May." },
+      { type: "sources", sources: [{ url: "https://www.cambridgeinternational.org/timetable", title: "Exam timetables" }, { url: "https://www.savemyexams.com/x", title: "Rival" }] },
+      { type: "done" },
+    ]));
+    render(panel());
+    await userEvent.type(await screen.findByRole("textbox", { name: "Message Pepper" }), "When is paper 2?");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    const link = await screen.findByRole("link", { name: /Exam timetables/ });
+    expect(link).toHaveAttribute("href", "https://www.cambridgeinternational.org/timetable");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer nofollow");
+    expect(screen.queryByText("Rival")).not.toBeInTheDocument();
+    expect(track).toHaveBeenCalledWith("helper_result", expect.objectContaining({ sources: 1 }));
+
+    await userEvent.type(screen.getByRole("textbox", { name: "Message Pepper" }), "And paper 4?");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    const second = JSON.parse(fetchMock.mock.calls[1][1].body as string) as { messages: Array<{ text: string }> };
+    expect(second.messages[1].text).toBe("Cambridge's timetable puts Paper 2 on 4 May.\n[Sources I cited: cambridgeinternational.org]");
+  });
+});
