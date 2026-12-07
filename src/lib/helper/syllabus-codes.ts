@@ -11,6 +11,8 @@ export type SyllabusCodeMatch = {
   /** The bank's tag, e.g. "current_2025:E2.7". */
   ref: string;
   questions: number;
+  /** How many of them this student can open (all of them when no rule was given). */
+  open: number;
   /** The bank page filtered to exactly this code. */
   link: string;
   /** Where the code sits in the bank's own topics, most common first. */
@@ -60,7 +62,7 @@ function linkFor(bank: string, param: "officialCode" | "item", refs: readonly st
   return null;
 }
 
-function matchesFor(questions: readonly CodeQuestion[], bank: string, code: string, within = false): SyllabusCodeMatch[] {
+function matchesFor(questions: readonly CodeQuestion[], bank: string, code: string, within = false, canOpen?: (question: CodeQuestion) => boolean): SyllabusCodeMatch[] {
   type Group = { param: "officialCode" | "item"; refs: Map<string, number> };
   const groups = new Map<string, Group>();
   const add = (key: string, param: Group["param"], ref: string) => {
@@ -85,6 +87,7 @@ function matchesFor(questions: readonly CodeQuestion[], bank: string, code: stri
     return [{
       ref: key.slice(key.indexOf(":") + 1),
       questions: tagged.length,
+      open: canOpen ? tagged.filter(canOpen).length : tagged.length,
       link: built.link,
       topic: ranked(tagged.map((question) => question.primaryTopic).filter(Boolean), 1)[0] ?? "",
       subtopics: ranked(tagged.flatMap((question) => question.subtopics).filter((label) => label && !/earlier syllabus/i.test(label)), 3),
@@ -96,13 +99,13 @@ function matchesFor(questions: readonly CodeQuestion[], bank: string, code: stri
  * The bank's questions tagged with an official code. A bare number ("2.7") also finds the Core and Extended versions
  * of a Cambridge code ("C2.7", "E2.7"), and a section finds the points inside it. Empty when nothing is tagged with it.
  */
-export function findSyllabusCode(questions: readonly CodeQuestion[], bank: string, input: string): { code: string; matches: SyllabusCodeMatch[]; tagged: boolean } | null {
+export function findSyllabusCode(questions: readonly CodeQuestion[], bank: string, input: string, canOpen?: (question: CodeQuestion) => boolean): { code: string; matches: SyllabusCodeMatch[]; tagged: boolean } | null {
   const code = normalizeSyllabusCode(input);
   if (!code) return null;
   const tagged = questions.some((question) => question.officialCodeRefs?.length || question.officialItems?.length);
-  let matches = matchesFor(questions, bank, code);
-  if (!matches.length && /^\d/.test(code)) matches = [...matchesFor(questions, bank, `E${code}`), ...matchesFor(questions, bank, `C${code}`)].slice(0, MAX_MATCHES);
+  let matches = matchesFor(questions, bank, code, false, canOpen);
+  if (!matches.length && /^\d/.test(code)) matches = [...matchesFor(questions, bank, `E${code}`, false, canOpen), ...matchesFor(questions, bank, `C${code}`, false, canOpen)].slice(0, MAX_MATCHES);
   // A section rather than a point ("4.3" where the bank tags "4.3.1", "4.3.2"): every point inside it.
-  if (!matches.length) matches = matchesFor(questions, bank, code, true);
+  if (!matches.length) matches = matchesFor(questions, bank, code, true, canOpen);
   return { code, matches, tagged };
 }

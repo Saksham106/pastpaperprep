@@ -18,6 +18,12 @@ export const HELPER_SITE_MAX_ROUNDS = 20;
 export const HELPER_SITE_WIND_DOWN_ROUND = 15;
 /** After this long working on one message, the next call is the last: it answers with what it has (the route allows 300 s). */
 export const HELPER_SITE_WIND_DOWN_MS = 180_000;
+/**
+ * Hard limits on one message's model calls, inside the route's 300 s: a tool round's call is stopped at
+ * DEADLINE - FINAL_ANSWER, which leaves the last call room to answer; the last call is stopped at DEADLINE.
+ */
+export const HELPER_SITE_DEADLINE_MS = 285_000;
+export const HELPER_SITE_FINAL_ANSWER_MS = 60_000;
 /** What the Continue button sends after a reply that was wound down before the job was done. */
 export const HELPER_CONTINUE_TEXT = "Continue where you left off.";
 /** Pages Pepper may open for one message. */

@@ -15,8 +15,10 @@ describe("syllabus codes", () => {
     const questions = [q("1", ["D2.1"], ["Cell division and inheritance"], "Information, inheritance and evolution"), q("2", ["D2.1", "D2.2"], ["Cell division and inheritance"]), q("3", ["D2.2"])];
     expect(findSyllabusCode(questions, "ib-biology-sl", "d2.1")).toEqual({
       code: "D2.1", tagged: true,
-      matches: [{ ref: "D2.1", questions: 2, link: "/banks/ib-biology-sl?officialCode=D2.1", topic: "Information, inheritance and evolution", subtopics: ["Cell division and inheritance"] }],
+      matches: [{ ref: "D2.1", questions: 2, open: 2, link: "/banks/ib-biology-sl?officialCode=D2.1", topic: "Information, inheritance and evolution", subtopics: ["Cell division and inheritance"] }],
     });
+    // With an access rule, it also counts how many of them this student can open.
+    expect(findSyllabusCode(questions, "ib-biology-sl", "d2.1", (question) => question.id === "1")?.matches[0]).toMatchObject({ questions: 2, open: 1 });
   });
 
   it("keeps the current syllabus's tags, and finds the Core and Extended versions of a bare number", () => {

@@ -3,7 +3,8 @@ import { after, NextResponse } from "next/server";
 import { hasBankAccess, type AccessEntitlement } from "@/lib/access";
 import { getBank, type BankSlug } from "@/lib/banks";
 import { fetchAccessEntitlements } from "@/lib/custom-bundle-access";
-import { consumeHelperCredits, releaseHelperCredits } from "@/lib/helper/allowance";
+import { consumeHelperCredits, readHelperCredits, releaseHelperCredits } from "@/lib/helper/allowance";
+import { issueContinueTicket, readContinueTicket } from "@/lib/helper/continue-ticket";
 import { HELPER_BOARDS, helperBoard } from "@/lib/helper/config";
 import { accountNote, asksAboutBilling, billingNote, creditsLine, guestNote, planLine } from "@/lib/helper/account-note";
 import { formatCredits, helperCreditCost, type HelperCredits, HELPER_DAILY_CREDIT_GUARD, HELPER_FREE_WEEKLY_MESSAGES, HELPER_GUEST_WEEKLY_MESSAGES } from "@/lib/helper/credits";
@@ -313,8 +314,19 @@ async function handlePOST(request: Request) {
             const result = await savePepperMark(userId, question, context, replyText);
             if (result) send({ type: "score", bank: question.bank, questionId: question.questionId, result });
           }
-          // A reply wound down before the job was done offers a Continue button.
-          const more = result.stopped ? { more: true } : {};
+          // Continue after a wound-down reply: that reply's charge is given back (once: the refund names the charge),
+          // so the two cost one message. Only once the continuation has reached the student.
+          if (continued && charge.kind === "account" && parsed.continueTicket) {
+            const earlier = readContinueTicket(parsed.continueTicket, charge.userId);
+            if (earlier && earlier !== charge.charge.chargeId && await releaseHelperCredits(charge.userId, { chargeId: earlier })) {
+              outcome.creditsSpent = 0;
+              const balance = await readHelperCredits(supabase as never, charge.userId, tier as Exclude<typeof tier, "guest">).catch(() => null);
+              if (balance) credits = { tier: balance.tier, weekly: balance.weekly, planLeft: balance.planLeft, packLeft: balance.packLeft, resetsAt: balance.resetsAt };
+            }
+          }
+          // A reply wound down before the job was done offers a Continue button, with a ticket that makes it free.
+          const ticket = result.stopped && charge.kind === "account" ? issueContinueTicket(charge.userId, charge.charge.chargeId) : null;
+          const more = result.stopped ? { more: true, ...(ticket ? { ticket } : {}) } : {};
           send(credits ? { type: "done", credits, cost, ...more } : { type: "done", guest: { left: guestLeft, limit: HELPER_GUEST_WEEKLY_MESSAGES }, ...more });
         }
       } catch (error) {

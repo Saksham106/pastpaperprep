@@ -34,12 +34,15 @@ describe("helper credits", () => {
     expect(await consumeHelperCredits("u1", "free", 10, NOW)).toEqual({ status: "error" });
   });
 
-  it("refunds by charge id and never throws", async () => {
+  it("refunds by charge id, says whether this call gave it back, and never throws", async () => {
     adminRpc.mockResolvedValueOnce({ data: true, error: null });
-    await releaseHelperCredits("u1", { chargeId: CHARGE });
+    await expect(releaseHelperCredits("u1", { chargeId: CHARGE })).resolves.toBe(true);
     expect(adminRpc).toHaveBeenCalledWith("release_helper_credits", { p_user_id: "u1", p_charge_id: CHARGE });
+    // Already given back: the RPC releases a charge once.
+    adminRpc.mockResolvedValueOnce({ data: false, error: null });
+    await expect(releaseHelperCredits("u1", { chargeId: CHARGE })).resolves.toBe(false);
     adminRpc.mockRejectedValueOnce(new Error("network"));
-    await expect(releaseHelperCredits("u1", { chargeId: CHARGE })).resolves.toBeUndefined();
+    await expect(releaseHelperCredits("u1", { chargeId: CHARGE })).resolves.toBe(false);
   });
 
   it("reads this week's balance and live packs through the student's own session", async () => {

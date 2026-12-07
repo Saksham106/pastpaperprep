@@ -41,12 +41,14 @@ export async function consumeHelperCredits(userId: string, tier: HelperTier, cos
   }
 }
 
-/** Gives back a message whose reply never reached the student. */
-export async function releaseHelperCredits(userId: string, charge: HelperCharge): Promise<void> {
+/** Gives back a message whose reply never reached the student. True only the first time a charge is given back. */
+export async function releaseHelperCredits(userId: string, charge: HelperCharge): Promise<boolean> {
   try {
-    await createAdminClient().rpc("release_helper_credits", { p_user_id: userId, p_charge_id: charge.chargeId });
+    const { data, error } = await createAdminClient().rpc("release_helper_credits", { p_user_id: userId, p_charge_id: charge.chargeId });
+    return !error && data === true;
   } catch {
     // A lost refund costs the student one message at worst.
+    return false;
   }
 }
 

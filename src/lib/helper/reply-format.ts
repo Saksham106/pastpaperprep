@@ -141,9 +141,39 @@ const HR = /^\s{0,3}(?:-{3,}|\*{3,}|_{3,})\s*$/;
 const FENCE = /^\s*(```|~~~)/;
 const TABLE_SEPARATOR = /^\s*\|?\s*:?-{1,}:?\s*(?:\|\s*:?-{1,}:?\s*)*\|?\s*$/;
 
+const PRICE_NUMBER = /^(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?/;
+
+/**
+ * Escapes the dollars that are prices, so "$6 a month or $48 a year" stays text. Everything else is left to the inline
+ * maths splitter exactly as before (`$x = 2 $` and `$ 2x+3=7 $` still typeset).
+ * A price is `$` then a number, then the end, a word ("$6 a month"), "/word" ("$6/month"), a range ("$6–$48") or
+ * punctuation that isn't a decimal ("$5." "$5,") or a table cell's pipe ("$5 |"). A number followed by maths ("$2x$", "$2 + 3$", "$15\,450$") isn't one.
+ */
+export function escapePriceDollars(text: string): string {
+  let out = "";
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index];
+    if (char === "\\" && index + 1 < text.length) { out += text.slice(index, index + 2); index += 1; continue; }
+    if (char !== "$" || text[index + 1] === "$" || text[index - 1] === "$") { out += char; continue; }
+    const number = PRICE_NUMBER.exec(text.slice(index + 1));
+    if (!number) { out += char; continue; }
+    const after = text.slice(index + 1 + number[0].length);
+    const spaced = after.trimStart();
+    const price = after === ""
+      || /^[.,;:!?)\]|](?!\d)/.test(after)
+      || /^\/[A-Za-z]/.test(after)
+      || /^\s*(?:[–—]|-\s*\$)/.test(after)
+      // A table cell ends at a pipe: "| $5 | $10 |" is two prices, never one formula.
+      || (spaced !== after && (spaced === "" || /^[A-Za-z|]/.test(spaced)));
+    out += price ? "\\$" : char;
+  }
+  return out;
+}
+
 /** Splits a table row on its pipes, leaving pipes inside maths, code or escapes (|x| in a formula) alone. */
 export function splitRow(line: string): string[] {
-  let text = line.trim();
+  // Prices first, so "$5 | $10" is two cells rather than one "$5 | $" formula.
+  let text = escapePriceDollars(line.trim());
   if (text.startsWith("|")) text = text.slice(1);
   if (text.endsWith("|") && !text.endsWith("\\|")) text = text.slice(0, -1);
   const cells: string[] = [];

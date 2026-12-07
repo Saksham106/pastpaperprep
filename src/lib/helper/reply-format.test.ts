@@ -18,6 +18,11 @@ describe("reply blocks", () => {
     expect(table).toEqual({ kind: "table", align: ["left", "center", "right"], header: ["Graph", "Gradient", "Area"], rows: [["$\\omega$–$t$", "$\\alpha$", ""]] });
   });
 
+  it("keeps prices in their own cells, and a formula's pipes inside its cell", () => {
+    const [table] = parseBlocks("| Plan | Monthly | Yearly |\n|---|---|---|\n| One subject | $5 | $10 |\n| Range | $|x| < 3$ | $4.99|\n");
+    expect(table).toEqual({ kind: "table", align: [null, null, null], header: ["Plan", "Monthly", "Yearly"], rows: [["One subject", "\\$5", "\\$10"], ["Range", "$|x| < 3$", "\\$4.99"]] });
+  });
+
   it("shows a table that is still streaming as text until its separator arrives", () => {
     expect(parseBlocks("| Graph | Gradient |")).toEqual([{ kind: "p", text: "| Graph | Gradient |" }]);
   });

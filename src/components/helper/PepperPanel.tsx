@@ -256,6 +256,9 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
     const visible = question || attachedNow || recent ? [] : visibleQuestionIds();
     // Signed out: the browser's anonymous analytics id, so this chat joins the visitor's page views in analytics.
     const guestAnalyticsId = userRef.current ? undefined : browserGuestAnalyticsId();
+    // Continue carries the wound-down reply's ticket, so the server can make the pair cost one message.
+    const lastTurn = turns.at(-1);
+    const continueTicket = text === HELPER_CONTINUE_TEXT && lastTurn?.role === "assistant" && lastTurn.more ? lastTurn.ticket : undefined;
     const history = turns.filter((turn) => turn.text || turn.opened?.length).slice(-HELPER_MAX_TURNS).map((turn) => ({ role: turn.role, text: historyText(turn) }));
     const replyIndex = turns.length + 1;
     setTurns((existing) => [...existing, { role: "user", text, ...(image ? { photo: image } : {}) }, { role: "assistant", text: "" }]);
@@ -273,10 +276,11 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
     // A tapped card is attached from the start; the server confirms it with its own attach event.
     let attached: PepperQuestion | null = pick ?? null;
     let more = false;
+    let ticket: string | undefined;
     let choices: NonNullable<SiteTurn["choices"]> = [];
     let replies: string[] = [];
     const update = () => setTurns((existing) => [...existing.slice(0, -1), {
-      role: "assistant", text: reply, opened: [...opened], ...(attached ? { attached } : {}), ...(more ? { more } : {}),
+      role: "assistant", text: reply, opened: [...opened], ...(attached ? { attached } : {}), ...(more ? { more, ...(ticket ? { ticket } : {}) } : {}),
       ...(choices.length ? { choices } : {}), ...(replies.length ? { replies } : {}),
     }]);
     try {
@@ -292,6 +296,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
         ...(image ? { image } : {}),
         chat: chatSessionId(userRef.current, thread),
         ...(guestAnalyticsId ? { analyticsId: guestAnalyticsId } : {}),
+        ...(continueTicket ? { continueTicket } : {}),
       }, (event) => {
         if (!current()) return;
         if (event.type === "text") { reply += event.text; update(); }
@@ -319,7 +324,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
         } else if (event.type === "done") {
           if (event.credits) setCredits(event.credits);
           rules = Boolean(event.rules);
-          if (event.more) { more = true; update(); }
+          if (event.more) { more = true; ticket = event.ticket; update(); }
         } else if (event.type === "score") {
           setSavedScores((existing) => new Set(existing).add(replyIndex));
           window.dispatchEvent(new CustomEvent<ResultSavedDetail>(RESULT_SAVED_EVENT, { detail: { bank: event.bank, questionId: event.questionId, result: event.result } }));

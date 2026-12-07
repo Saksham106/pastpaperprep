@@ -50,7 +50,9 @@ vi.mock("@anthropic-ai/sdk", () => {
 
 import { POST } from "@/app/api/helper/route";
 import { HelperAccessError } from "@/lib/helper/context";
+import { issueContinueTicket, readContinueTicket } from "@/lib/helper/continue-ticket";
 import { HELPER_INCOMPLETE_MARKING, HELPER_MODE_INSTRUCTIONS } from "@/lib/helper/prompt";
+import { HELPER_CONTINUE_TEXT } from "@/lib/helper/site-config";
 
 const CHARGE = "11111111-1111-4111-8111-111111111111";
 const charged = { status: "ok", charge_id: CHARGE, week_start: "2026-11-23", plan_left: 140, pack_left: 0 };
@@ -283,6 +285,54 @@ describe("POST /api/helper (one Pepper for every surface)", () => {
     await (await POST(request(siteBody("why did my payment fail?")))).text();
     expect(mocks.billingNote).toHaveBeenCalledWith("user-1");
     expect(JSON.stringify(mocks.stream.mock.calls[0][0].messages)).toContain("A renewal payment of 9.99 USD failed.");
+  });
+});
+
+describe("POST /api/helper Continue", () => {
+  const EARLIER = "22222222-2222-4222-8222-222222222222";
+  /** A model that makes the same failing call until the loop guard stops it, then answers. */
+  const looping = () => {
+    let call = 0;
+    mocks.stream.mockImplementation(() => {
+      call += 1;
+      if (call > 3) return fakeStream(["Here's how far I got."]);
+      return {
+        async *[Symbol.asyncIterator]() { /* no text */ },
+        finalMessage: async () => ({ model: "claude-sonnet-5-5", stop_reason: "tool_use", content: [{ type: "tool_use", id: `t${call}`, name: "open_page", input: { path: "/made-up", label: "Nope" } }], usage: { input_tokens: 1, output_tokens: 1 } }),
+      };
+    });
+  };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.stubEnv("ANTHROPIC_API_KEY", "test-key");
+    vi.stubEnv("SUPABASE_SECRET_KEY", "test-secret");
+    vi.spyOn(console, "info").mockImplementation(() => {});
+    mocks.getClaims.mockResolvedValue({ data: { claims: { sub: "user-1" } } });
+    mocks.fetchAccessEntitlements.mockResolvedValue({ rows: [], error: null });
+    consumeWith(charged);
+    mocks.stream.mockImplementation(() => fakeStream(["Picking up: step 3."]));
+  });
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("gives a wound-down reply a ticket that only the server can read", async () => {
+    looping();
+    const done = (await events(await POST(request(siteBody("build five sets"))))).at(-1)!;
+    expect(done).toMatchObject({ type: "done", more: true, ticket: expect.stringMatching(new RegExp(`^${CHARGE}\\.`)) });
+    expect(readContinueTicket(done.ticket as string, "user-1")).toBe(CHARGE);
+  });
+
+  it("gives back the wound-down reply's charge once the continuation arrives, so the pair costs one message", async () => {
+    const body = { page: "/", messages: [{ role: "user", text: "build five sets" }, { role: "assistant", text: "Two done." }, { role: "user", text: HELPER_CONTINUE_TEXT }], continueTicket: issueContinueTicket("user-1", EARLIER) };
+    await (await POST(request(body))).text();
+    expect(mocks.adminRpc).toHaveBeenCalledWith("release_helper_credits", { p_user_id: "user-1", p_charge_id: EARLIER });
+    // Not for another user's ticket, an ordinary message, or when the continuation never arrives.
+    mocks.adminRpc.mockClear();
+    await (await POST(request({ ...body, continueTicket: issueContinueTicket("user-2", EARLIER) }))).text();
+    await (await POST(request({ ...body, messages: [...body.messages.slice(0, -1), { role: "user", text: "and two more" }] }))).text();
+    mocks.stream.mockImplementation(() => { throw new Error("down"); });
+    await (await POST(request(body))).text();
+    expect(mocks.adminRpc.mock.calls.filter(([, args]) => (args as { p_charge_id?: string }).p_charge_id === EARLIER)).toHaveLength(0);
   });
 });
 

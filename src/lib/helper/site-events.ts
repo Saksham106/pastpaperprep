@@ -25,7 +25,7 @@ export type SiteHelperEvent =
   | SiteNavigationEvent
   /** credits is absent when the rules answered without AI, so nothing was spent; guest is a signed-out visitor's allowance. */
   /** more: the reply was wound down before the job was done; the chat offers Continue. */
-  | { type: "done"; credits?: HelperCredits; cost?: number; rules?: boolean; guest?: HelperGuestAllowance; more?: boolean }
+  | { type: "done"; credits?: HelperCredits; cost?: number; rules?: boolean; guest?: HelperGuestAllowance; more?: boolean; ticket?: string }
   /** A marking reply saved as a practice result (signed-in, full mark scheme, total matching the question). */
   | { type: "score"; bank: string; questionId: string; result: QuestionResult }
   | { type: "error"; message: string; status: number }
@@ -70,6 +70,8 @@ export function parseSiteEvent(line: string): SiteHelperEvent | null {
         ...(event.rules === true ? { rules: true } : {}),
         ...(parseHelperGuest(event.guest) ? { guest: parseHelperGuest(event.guest)! } : {}),
         ...(event.more === true ? { more: true } : {}),
+        // Sent back with Continue; only the server can read it.
+        ...(event.more === true && typeof event.ticket === "string" && event.ticket.length <= 120 ? { ticket: event.ticket } : {}),
       };
     case "score": {
       const result = event.result as Record<string, unknown> | null;
@@ -111,7 +113,7 @@ export class HelperStreamCutOff extends HelperRequestError {
 }
 
 export async function streamPepper(
-  input: { messages: HelperTurn[]; page: string; question?: { bank: string; questionId: string }; named?: boolean; mode?: HelperMode; image?: string; chat?: string; recent?: { bank: string; questionId: string }; visible?: string[]; analyticsId?: string },
+  input: { messages: HelperTurn[]; page: string; question?: { bank: string; questionId: string }; named?: boolean; mode?: HelperMode; image?: string; chat?: string; recent?: { bank: string; questionId: string }; visible?: string[]; analyticsId?: string; continueTicket?: string },
   onEvent: (event: SiteHelperEvent) => void,
   signal?: AbortSignal,
 ): Promise<void> {

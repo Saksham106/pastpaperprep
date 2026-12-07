@@ -29,6 +29,8 @@ export type PepperRequest = {
   named?: boolean;
   /** A signed-out visitor's anonymous PostHog id, so their chat joins their page views. Ignored for accounts. */
   analyticsId?: string;
+  /** With Continue: the ticket the wound-down reply came with, so the pair costs one message (the server checks it). */
+  continueTicket?: string;
 };
 
 const PAGE = /^\/[A-Za-z0-9\-._~%/?&=+]{0,599}$/;
@@ -42,7 +44,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> => Boolean(v
 /** Validates the browser's request body. Returns null for anything malformed; the route answers 400. */
 export function parsePepperRequest(body: unknown): PepperRequest | null {
   if (!isRecord(body)) return null;
-  const { messages, page, question, mode = "chat", image, chat, recent, visible, named, analyticsId } = body;
+  const { messages, page, question, mode = "chat", image, chat, recent, visible, named, analyticsId, continueTicket } = body;
   if (typeof page !== "string" || !PAGE.test(page)) return null;
   if (typeof mode !== "string" || !(HELPER_MODES as readonly string[]).includes(mode)) return null;
 
@@ -92,6 +94,7 @@ export function parsePepperRequest(body: unknown): PepperRequest | null {
     ...(typeof chat === "string" && CHAT_ID.test(chat) ? { chat } : {}),
     ...(attached && named === true ? { named: true } : {}),
     ...(typeof analyticsId === "string" && GUEST_ANALYTICS_ID.test(analyticsId) ? { analyticsId } : {}),
+    ...(typeof continueTicket === "string" && continueTicket.length <= 120 && /^[A-Za-z0-9_.-]+$/.test(continueTicket) ? { continueTicket } : {}),
     // A hint, so anything malformed is dropped rather than refused.
     ...(!attached && isRecord(recent) && typeof recent.bank === "string" && ID.test(recent.bank) && typeof recent.questionId === "string" && ID.test(recent.questionId)
       ? { recent: { bank: recent.bank, questionId: recent.questionId } } : {}),

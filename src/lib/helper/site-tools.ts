@@ -2,7 +2,7 @@ import "server-only";
 import type Anthropic from "@anthropic-ai/sdk";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { hasFreeTier } from "@/lib/access";
+import { hasFreeTier, isPreviewQuestion } from "@/lib/access";
 import type { BankSlug } from "@/lib/banks";
 import { routeConfigFor } from "@/lib/course-route";
 import { serializeExplorerState } from "@/lib/explorer-state";
@@ -12,6 +12,7 @@ import { loadBuilderQuestions, planPracticeSet } from "@/lib/helper/site-builder
 import { safeHelperPath } from "@/lib/helper/site-paths";
 import { findSyllabusCode } from "@/lib/helper/syllabus-codes";
 import { loadBankQuestions } from "@/lib/question-loader";
+import { upgradeHref } from "@/lib/upgrade-copy";
 import type { UnifiedQuestion } from "@/lib/questions";
 import type { BuilderQuestion } from "@/lib/builder-topics";
 import { matchTopics, searchSite, validSearchIndex, validSearchPapers, type SearchIndex, type SearchPapers, type SearchSubject, type SearchTopic } from "@/lib/site-search";
@@ -446,16 +447,32 @@ export async function syllabusCodeTool(context: ToolContext, input: Record<strin
   const subject = subjectFor(context.data, bank);
   if (!subject) return error(`No bank "${bank}". Use search_site to find the bank id.`);
   const questions = await (context.bankQuestions ?? loadBankQuestions)(bank as BankSlug);
-  const result = findSyllabusCode(questions, bank, text(input.code, 40));
+  // What this student can open: everything with a plan for the bank, otherwise the free questions.
+  const covered = context.canBuild?.(bank) === true;
+  const result = findSyllabusCode(questions, bank, text(input.code, 40), (question) => covered || isPreviewQuestion(bank as BankSlug, question.id));
   if (!result) return error("That isn't a syllabus code. Pass the code as written, e.g. \"D2.1\" or \"14.6\".");
   if (!result.tagged) return json({ code: result.code, matches: [], note: `${subject.name} isn't tagged by syllabus code. Use bank_details and pick the subtopic that covers it; say it's the closest match.` });
   if (!result.matches.length) return json({ code: result.code, matches: [], note: `No ${subject.name} questions are tagged ${result.code}. Check the code and the bank (SL/HL, Core/Extended, the syllabus year), or use bank_details for the nearest subtopic.` });
   context.found ??= new Set();
+  const matches = result.matches.map((match) => ({ tag: match.ref, questions: match.questions, open: match.open, topic: match.topic, subtopics: match.subtopics, link: match.link }));
+  if (!result.matches.some((match) => match.open)) {
+    // A filter with nothing they can open is a page of locked cards: offer the free full papers and the plans instead.
+    const papers = subject.papersHref && safeHelperPath(subject.papersHref) ? subject.papersHref : null;
+    const plans = upgradeHref(bank, "pepper_locked");
+    for (const path of [papers, plans]) if (path) context.found.add(path);
+    return json({
+      code: result.code,
+      matches: matches.map((match) => ({ tag: match.tag, questions: match.questions, open: match.open, topic: match.topic, subtopics: match.subtopics })),
+      ...(papers ? { fullPapers: papers } : {}),
+      plans,
+      note: `None of the ${result.code} questions are open to this student (they're outside the free years and their plan doesn't cover ${subject.name}), so don't open the filter. Say so plainly, then offer ${papers ? "the free full past papers (every paper with its mark scheme) and " : ""}the plans with suggest_options.`,
+    });
+  }
   for (const match of result.matches) context.found.add(match.link);
   return json({
     code: result.code,
-    matches: result.matches.map((match) => ({ tag: match.ref, questions: match.questions, topic: match.topic, subtopics: match.subtopics, link: match.link })),
-    note: "Each link opens the bank filtered to exactly this code (open it with open_page). Several matches are usually Core and Extended versions: pick the student's, or ask.",
+    matches,
+    note: `Each link opens the bank filtered to exactly this code (open it with open_page). "open" is how many of the questions this student can open${covered ? "" : "; the rest are locked, so mention a plan covers them all"}. Several matches are usually Core and Extended versions: pick the student's, or ask.`,
   });
 }
 
