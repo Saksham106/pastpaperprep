@@ -2,7 +2,7 @@
 
 import { IntentPrefetchLink } from "@/components/IntentPrefetchLink";
 import { useEffect, useId, useRef, useState, type ReactNode, type SyntheticEvent } from "react";
-import { BookOpenText, ChartLineUp, CreditCard, Files, Gear, House, Notebook, PlusCircle, SidebarSimple, SignOut, Sparkle, Stack, Target } from "@phosphor-icons/react/dist/ssr";
+import { BookOpenText, ChartLineUp, CreditCard, Files, Gear, House, Notebook, SidebarSimple, SignOut, Stack, Target } from "@phosphor-icons/react/dist/ssr";
 import { signOut } from "@/app/auth/actions";
 import { CourseIcon } from "@/components/CourseIcon";
 import { PAGE_NAVIGATION } from "@/components/PageTransition";
@@ -13,6 +13,7 @@ import { trackProductEvent } from "@/lib/product-analytics";
 import type { ShellState } from "@/lib/shell-subjects";
 import { shellUpgrade } from "@/lib/shell-upgrade";
 import { saveSidebarPreference, useSidebarPreference } from "@/components/shell/shell-hints";
+import { ShellUpgradeIcon, ShellUpgradeLink } from "@/components/shell/ShellUpgradeLink";
 
 export type ShellLinks = { papersHref: string; notes: boolean; pastPapers: boolean };
 
@@ -110,10 +111,10 @@ export function AppSidebar({ pathname, workspace, links, state }: { pathname: st
       </nav>
       <div className="app-sidebar-foot">
         {upgrade ? (
-          <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href={upgrade.href} className="app-nav-item app-upgrade" data-tip={upgrade.title} onClick={() => track(upgrade.item)}>
-            {upgrade.item === "upgrade" ? <Sparkle weight="fill" /> : <PlusCircle weight="bold" />}
+          <ShellUpgradeLink upgrade={upgrade} className="app-nav-item app-upgrade" tip={upgrade.title} onClick={() => track(upgrade.item)}>
+            <ShellUpgradeIcon item={upgrade.item} />
             <span className="app-nav-label app-upgrade-copy"><strong>{upgrade.title}</strong><small>{upgrade.detail}</small></span>
-          </IntentPrefetchLink>
+          </ShellUpgradeLink>
         ) : null}
         <AccountMenu name={state?.name ?? null} active={place === "account"} onPick={track} />
       </div>

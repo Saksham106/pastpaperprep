@@ -27,19 +27,32 @@ describe("pickSubjects", () => {
 });
 
 describe("shellStateFor", () => {
+  const base = { recent: [], available, name: null, planEditable: false, pepper: true };
+
   it("is free with no entitlements and paid with one", () => {
-    expect(shellStateFor({ recent: [], entitlements: [], available, name: null })).toEqual({ subjects: [], plan: "free", allAccess: false, name: null });
-    const paid = shellStateFor({ recent: [], entitlements: [active("bank_igcse")], available, name: "Maya" });
-    expect(paid.plan).toBe("paid");
-    expect(paid.allAccess).toBe(false);
-    expect(shellStateFor({ recent: [], entitlements: [active("bundle_all")], available, name: null }).allAccess).toBe(true);
+    expect(shellStateFor({ ...base, entitlements: [] })).toEqual({ subjects: [], plan: "free", offer: "upgrade", name: null });
+    expect(shellStateFor({ ...base, entitlements: [active("bank_igcse")], name: "Maya" }).plan).toBe("paid");
+  });
+
+  it("offers only what the plan can buy", () => {
+    const offer = (productId: string, opts: { planEditable?: boolean; pepper?: boolean } = {}) =>
+      shellStateFor({ ...base, ...opts, entitlements: [active(productId)] }).offer;
+    // A subscription without every bank: the pricing editor adds one.
+    expect(offer("bank_igcse", { planEditable: true })).toBe("add_subject");
+    // An exam pass or grant without every bank: pricing can't change it, so support does.
+    const pass = { ...active("exam_pass_banks"), selectedBankIds: ["igcse"], expiresAt: "2099-01-01T00:00:00Z" } as AccessEntitlement;
+    expect(shellStateFor({ ...base, entitlements: [pass] }).offer).toBe("ask_subject");
+    expect(offer("bank_igcse")).toBe("ask_subject");
+    // Every bank already: Pepper credit packs, when Pepper is on.
+    expect(offer("bundle_all", { planEditable: true })).toBe("pepper_credits");
+    expect(offer("bundle_all", { pepper: false })).toBeNull();
   });
 
   it("lists a parent pass's banks without making the account paid", () => {
     const pass = { ...active("bundle_all"), source: "parent_pass" } as AccessEntitlement;
-    const state = shellStateFor({ recent: ["igcse-physics"], entitlements: [], pass, available, name: null });
+    const state = shellStateFor({ ...base, recent: ["igcse-physics"], entitlements: [], pass });
     expect(state.plan).toBe("free");
-    expect(state.allAccess).toBe(false);
+    expect(state.offer).toBe("upgrade");
     // A bundle_all pass opens everything, so only practised banks are listed.
     expect(slugs(state.subjects)).toEqual(["igcse-physics"]);
   });
@@ -80,10 +93,12 @@ describe("displayName and isShellState", () => {
   });
 
   it("accepts only the shape the API returns", () => {
-    expect(isShellState({ subjects: [{ slug: "igcse", name: "Maths", tone: "math" }], plan: "paid", allAccess: false, name: null })).toBe(true);
-    expect(isShellState({ subjects: [], plan: "gold", name: null })).toBe(false);
-    // State cached before allAccess existed reads afresh.
-    expect(isShellState({ subjects: [], plan: "paid", name: null })).toBe(false);
+    expect(isShellState({ subjects: [{ slug: "igcse", name: "Maths", tone: "math" }], plan: "paid", offer: "add_subject", name: null })).toBe(true);
+    expect(isShellState({ subjects: [], plan: "paid", offer: null, name: null })).toBe(true);
+    expect(isShellState({ subjects: [], plan: "gold", offer: null, name: null })).toBe(false);
+    expect(isShellState({ subjects: [], plan: "paid", offer: "discount", name: null })).toBe(false);
+    // State cached before the offer existed (with the old allAccess flag) reads afresh.
+    expect(isShellState({ subjects: [], plan: "paid", allAccess: false, name: null })).toBe(false);
     expect(isShellState(null)).toBe(false);
   });
 });

@@ -52,6 +52,18 @@ export function resolvePricingAccount(entitlements: readonly PricingEntitlementR
   };
 }
 
+const ONE_TIME_PRODUCTS: readonly ProductId[] = ["lifetime_all_access", "exam_pass_banks", "exam_pass_all"];
+
+/**
+ * Whether /pricing gives this account its plan editor: a billed subscription, not a grant (manual or complimentary)
+ * or a one-time purchase (Lifetime, exam pass). The app shell's "Add a subject" uses the same rule, so it never
+ * sends a student to a page with nothing they can change.
+ */
+export function canChangePlan(account: Pick<PricingAccount, "hasPaidAccess" | "complimentaryAccess" | "manualAccess"> & { currentPlanProductIds: readonly ProductId[] }): boolean {
+  return account.hasPaidAccess && !account.complimentaryAccess && !account.manualAccess
+    && !account.currentPlanProductIds.some((id) => ONE_TIME_PRODUCTS.includes(id));
+}
+
 const PRODUCT_ID = /^[a-z0-9_]{1,64}$/;
 const BANK_ID = /^[a-z0-9-]{1,64}$/;
 

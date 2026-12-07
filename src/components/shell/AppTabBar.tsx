@@ -2,7 +2,7 @@
 
 import { IntentPrefetchLink } from "@/components/IntentPrefetchLink";
 import { useEffect, useRef } from "react";
-import { BookOpenText, CreditCard, Gear, PlusCircle, SignOut, Sparkle, UserCircle } from "@phosphor-icons/react/dist/ssr";
+import { BookOpenText, CreditCard, Gear, SignOut, UserCircle } from "@phosphor-icons/react/dist/ssr";
 import { signOut } from "@/app/auth/actions";
 import { PAGE_NAVIGATION } from "@/components/PageTransition";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -11,6 +11,7 @@ import { trackProductEvent } from "@/lib/product-analytics";
 import type { ShellState } from "@/lib/shell-subjects";
 import { shellUpgrade } from "@/lib/shell-upgrade";
 import { shellItems, type ShellLinks } from "@/components/shell/AppSidebar";
+import { ShellUpgradeIcon, ShellUpgradeLink } from "@/components/shell/ShellUpgradeLink";
 
 /**
  * Phones: a slim top bar (logo, account) and a bottom tab bar with Dashboard, Topics (topic practice), Papers and Me. Me opens a
@@ -83,9 +84,9 @@ export function AppTabBar({ pathname, links, state }: { pathname: string; links:
           ))}
           <hr />
           {upgrade ? (
-            <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href={upgrade.href} className="app-me-upgrade" onClick={() => { trackProductEvent("nav_click", { surface: "me_sheet", item: upgrade.item }); close(); }}>
-              {upgrade.item === "upgrade" ? <Sparkle weight="fill" /> : <PlusCircle weight="bold" />}<span><strong>{upgrade.title}</strong><small>{upgrade.detail}</small></span>
-            </IntentPrefetchLink>
+            <ShellUpgradeLink upgrade={upgrade} className="app-me-upgrade" onClick={() => { trackProductEvent("nav_click", { surface: "me_sheet", item: upgrade.item }); close(); }}>
+              <ShellUpgradeIcon item={upgrade.item} /><span><strong>{upgrade.title}</strong><small>{upgrade.detail}</small></span>
+            </ShellUpgradeLink>
           ) : null}
           <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href="/account" onClick={() => { trackProductEvent("nav_click", { surface: "me_sheet", item: "plan_credits" }); close(); }}><CreditCard weight="bold" />Plan &amp; credits</IntentPrefetchLink>
           <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href="/account/security" onClick={() => { trackProductEvent("nav_click", { surface: "me_sheet", item: "settings" }); close(); }}><Gear weight="bold" />Settings</IntentPrefetchLink>

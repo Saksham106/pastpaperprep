@@ -12,7 +12,8 @@ import type { Bank, BankSlug } from "@/lib/banks";
 import type { PracticeStrip } from "@/lib/practice-slides";
 import { trackProductEvent } from "@/lib/product-analytics";
 import type { ShellState } from "@/lib/shell-subjects";
-import { UPGRADE_PRICE_MONTH } from "@/lib/upgrade-copy";
+import { shellUpgrade } from "@/lib/shell-upgrade";
+import { ShellUpgradeLink } from "@/components/shell/ShellUpgradeLink";
 
 /** One row in "Your subjects", built on the server. */
 export type HomeSubject = { slug: BankSlug; name: string; tone: CourseTone; status: string; topicsHref: string; notesHref: string | null };
@@ -33,6 +34,7 @@ export function HomeContent({ subjects, shell, accessibleBanks, availableBanks, 
   practice?: Promise<PracticeStrip | null>;
 }) {
   const paperLinks = usePaperLinks();
+  const upgrade = shellUpgrade(shell, "dashboard");
   // The sidebar on the next page shows the same subjects as this one, without asking again.
   useEffect(() => { seedShellState(shell); }, [shell]);
   const open = (bank: string, target: "topics" | "papers" | "notes") => trackProductEvent("home_subject_click", { bank, target });
@@ -73,15 +75,10 @@ export function HomeContent({ subjects, shell, accessibleBanks, availableBanks, 
           <SubjectCatalogue accessibleBanks={accessibleBanks} availableBanks={availableBanks} newBanks={newBanks} />
         </section>
       )}
-      {shell.plan === "free" ? (
+      {upgrade ? (
         <p className="home-plan-line">
-          <span>Unlock every year, every mark scheme and PDF downloads. From {UPGRADE_PRICE_MONTH}.</span>
-          <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href="/pricing?from=dashboard" onClick={() => trackProductEvent("nav_click", { surface: "dashboard", item: "upgrade" })}>Upgrade <ArrowRight weight="bold" aria-hidden="true" /></IntentPrefetchLink>
-        </p>
-      ) : !shell.allAccess ? (
-        <p className="home-plan-line">
-          <span>Revising another subject? Add it to your plan, or get every subject with All Access.</span>
-          <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href="/pricing?from=dashboard" onClick={() => trackProductEvent("nav_click", { surface: "dashboard", item: "add_subject" })}>Add a subject <ArrowRight weight="bold" aria-hidden="true" /></IntentPrefetchLink>
+          <span>{upgrade.line}</span>
+          <ShellUpgradeLink upgrade={upgrade} onClick={() => trackProductEvent("nav_click", { surface: "dashboard", item: upgrade.item })}>{upgrade.action} <ArrowRight weight="bold" aria-hidden="true" /></ShellUpgradeLink>
         </p>
       ) : null}
     </section>

@@ -11,7 +11,7 @@ vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: (...args: unknown
 import { SiteFrame } from "@/components/shell/SiteFrame";
 import { resetShellStateForTests } from "@/components/shell/shell-state";
 
-const state = { subjects: [{ slug: "igcse", name: "Mathematics 0580", tone: "math" }, { slug: "ib-chemistry-hl", name: "Chemistry HL", tone: "chemistry" }], plan: "free", allAccess: false, name: "Maya" };
+const state = { subjects: [{ slug: "igcse", name: "Mathematics 0580", tone: "math" }, { slug: "ib-chemistry-hl", name: "Chemistry HL", tone: "chemistry" }], plan: "free", offer: "upgrade", name: "Maya" };
 
 beforeEach(() => {
   usePathname.mockReturnValue("/banks/igcse");
@@ -109,7 +109,7 @@ describe("SiteFrame", () => {
 
   it("uses a cached answer instead of asking again", async () => {
     document.documentElement.dataset.session = "1";
-    window.sessionStorage.setItem("ppp-shell:11111111-1111-4111-8111-111111111111", JSON.stringify({ at: Date.now(), state: { ...state, plan: "paid", allAccess: true } }));
+    window.sessionStorage.setItem("ppp-shell:11111111-1111-4111-8111-111111111111", JSON.stringify({ at: Date.now(), state: { ...state, plan: "paid", offer: null } }));
     render(page);
     expect(await screen.findAllByRole("link", { name: "Chemistry HL" })).not.toHaveLength(0);
     expect(fetch).not.toHaveBeenCalled();
