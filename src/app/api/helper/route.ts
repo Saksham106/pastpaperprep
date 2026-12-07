@@ -98,7 +98,10 @@ async function handlePOST(request: Request) {
   const userId = typeof claimsData?.claims?.sub === "string" ? claimsData.claims.sub : null;
   // Signed-out visitors get Pepper for the site (questions about it, finding things) and for the questions they can open
   // (Ask Pepper on a free question, or one they name): loadHelperContext refuses the rest. Photos stay behind an account.
-  if (!userId && parsed.image) return jsonError("Sign in required", 401);
+  // Photos and files come with a free account.
+  if (!userId && (parsed.image || parsed.files)) return jsonError("Sign in required", 401);
+  const attachments = Boolean(parsed.image || parsed.files);
+  const fileCounts = parsed.files ? { files: parsed.files.length, pdfs: parsed.files.filter((file) => file.kind === "pdf").length } : {};
 
   let entitlements: AccessEntitlement[] = [];
   if (userId) {
@@ -136,7 +139,7 @@ async function handlePOST(request: Request) {
   // after working on one, is attached so Pepper answers from its mark scheme. A name that fits several gets one question.
   // A question the site chat's rules attached earlier stays for follow-ups, until the student names another one.
   let named: Extract<NamedQuestion, { kind: "attach" }> | null = null;
-  if (!parsed.image && (!question || parsed.named)) {
+  if (!attachments && (!question || parsed.named)) {
     let found: NamedQuestion | null = null;
     try {
       found = await resolveNamedQuestion({ messages: parsed.messages, page: parsed.page, recent: question && parsed.named ? question : parsed.recent, ...(parsed.visible ? { visible: parsed.visible } : {}) });
@@ -183,14 +186,15 @@ async function handlePOST(request: Request) {
   }
 
   // Rules first: an exact paper, topic or subject opens with no model call and costs the student nothing.
-  if (!question && !parsed.image) {
+  if (!question && !attachments) {
     const shortcut = siteShortcut(data, latest, parsed.page, parsed.messages.length > 1);
     if (shortcut) return rulesReply(shortcut.reply, shortcut.navigation, shortcut.navigation.kind);
   }
 
   // The plan tier and the cost are the server's: entitlements read above, and whether this message carries a photo.
   const tier = userId ? helperTier(entitlements) : "guest";
-  const cost = helperCreditCost(Boolean(parsed.image));
+  // A message with files costs what a photo does.
+  const cost = helperCreditCost(attachments);
   const surface = question ? "question" : "site";
   let charge: { kind: "account"; userId: string; charge: Parameters<typeof releaseHelperCredits>[1] } | { kind: "guest"; keys: HelperGuestKeys; charge: HelperGuestCharge };
   let credits: HelperCredits | null = null;
@@ -244,7 +248,7 @@ async function handlePOST(request: Request) {
   const continued = parsed.messages.at(-1)?.text === HELPER_CONTINUE_TEXT;
   // What the student typed and what Pepper wrote, for the owner's message log (photos reduced to a marker).
   const conversation: HelperConversation = {
-    input: parsed.messages.map((turn, index) => ({ role: turn.role, text: index === parsed.messages.length - 1 && parsed.image ? `[photo] ${turn.text}` : turn.text })),
+    input: parsed.messages.map((turn, index) => ({ role: turn.role, text: index === parsed.messages.length - 1 && attachments ? `${attachmentMarker(parsed)} ${turn.text}` : turn.text })),
     output: "",
   };
   let finishAnalytics: () => void = () => {};
@@ -255,7 +259,7 @@ async function handlePOST(request: Request) {
       browserConsent,
       ...(parsed.analyticsId ? { guestAnalyticsId: parsed.analyticsId } : {}),
       rounds,
-      meta: { surface, mode: parsed.mode, photo: Boolean(parsed.image), ...(question ? { bank: question.bank } : {}), refused: outcome.refused, navigated: outcome.navigated, creditsReserved: userId ? cost : 0, creditsSpent: outcome.creditsSpent, tier, guest: !userId, ...(named ? { named: true } : {}), ...(parsed.chat ? { chat: parsed.chat } : {}), ...(outcome.stopped ? { stopped: outcome.stopped } : {}), ...(outcome.toolCalls !== undefined ? { toolCalls: outcome.toolCalls, toolErrors: outcome.toolErrors, toolRepeats: outcome.toolRepeats } : {}), ...(continued ? { continued: true } : {}) },
+      meta: { surface, mode: parsed.mode, photo: Boolean(parsed.image), ...fileCounts, ...(question ? { bank: question.bank } : {}), refused: outcome.refused, navigated: outcome.navigated, creditsReserved: userId ? cost : 0, creditsSpent: outcome.creditsSpent, tier, guest: !userId, ...(named ? { named: true } : {}), ...(parsed.chat ? { chat: parsed.chat } : {}), ...(outcome.stopped ? { stopped: outcome.stopped } : {}), ...(outcome.toolCalls !== undefined ? { toolCalls: outcome.toolCalls, toolErrors: outcome.toolErrors, toolRepeats: outcome.toolRepeats } : {}), ...(continued ? { continued: true } : {}) },
       conversation,
     })));
   } catch {
@@ -294,7 +298,7 @@ async function handlePOST(request: Request) {
           },
           signal: abort.signal,
           onRound: (stats) => { rounds.push(stats); },
-          usage: { surface, mode: parsed.mode, photo: Boolean(parsed.image), ...(question ? { bank: question.bank } : {}), guest: !userId },
+          usage: { surface, mode: parsed.mode, photo: Boolean(parsed.image), ...(parsed.files ? { files: true } : {}), ...(question ? { bank: question.bank } : {}), guest: !userId },
           // Practice sets follow the paper builder's rule: only banks the student's plan covers (none for a guest).
           tools: { canBuild: (bank) => Boolean(userId) && hasBankAccess(bank as BankSlug, entitlements) },
         });
@@ -355,6 +359,14 @@ async function handlePOST(request: Request) {
       ...(context ? { "X-Helper-Free-Preview": context.freePreview ? "1" : "0" } : {}),
     },
   });
+}
+
+/** How a message's attachments show in the owner's message log: kinds and counts, never file names or contents. */
+function attachmentMarker(request: { image?: unknown; files?: { kind: "image" | "pdf" }[] }): string {
+  if (request.image) return "[photo]";
+  const photos = request.files?.filter((file) => file.kind === "image").length ?? 0;
+  const pdfs = (request.files?.length ?? 0) - photos;
+  return `[${[photos ? `${photos} photo${photos > 1 ? "s" : ""}` : "", pdfs ? `${pdfs} PDF${pdfs > 1 ? "s" : ""}` : ""].filter(Boolean).join(", ")}]`;
 }
 
 export const POST = withFailureReporting("/api/helper", handlePOST);

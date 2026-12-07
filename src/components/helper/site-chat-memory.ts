@@ -16,10 +16,13 @@ export type SiteOpened = Pick<SiteNavigationEvent, "path" | "label"> & { kind?: 
  * more: the reply was wound down before the job was done, so the chat offers Continue (ticket: sent with it, so it's free). choices: questions to pick from
  * (cards); replies: short answers to tap. All three only show under the latest reply.
  */
-export type SiteTurn = { role: "user" | "assistant"; text: string; opened?: SiteOpened[]; photo?: string; attached?: PepperQuestion; more?: boolean; ticket?: string; choices?: PepperChoice[]; replies?: string[] };
+export type SiteTurn = { role: "user" | "assistant"; text: string; opened?: SiteOpened[]; photo?: string; attached?: PepperQuestion; files?: SiteFile[]; more?: boolean; ticket?: string; choices?: PepperChoice[]; replies?: string[] };
 
 /** A photo that was sent but isn't kept: shown as a label, and resent as the photo note. */
 export const PHOTO_SENT = "sent";
+
+/** A file the student sent with a message: its kind and name, plus a photo's preview in this tab only. */
+export type SiteFile = { kind: "image" | "pdf"; name: string; preview?: string };
 
 /** The site-wide chat, or one question's chat. */
 export const siteThread = "site";
@@ -78,7 +81,11 @@ function write(userId: string, threads: Threads): void {
   // Text only: photos stay in this tab.
   const plain = [...threads].map(([thread, { turns, chat }]) => [
     thread,
-    turns.slice(-MAX_TURNS).map((turn) => (turn.photo ? { ...turn, photo: PHOTO_SENT } : turn)),
+    turns.slice(-MAX_TURNS).map((turn) => ({
+      ...turn,
+      ...(turn.photo ? { photo: PHOTO_SENT } : {}),
+      ...(turn.files ? { files: turn.files.map(({ kind, name }) => ({ kind, name })) } : {}),
+    })),
     ...(chat ? [chat] : []),
   ]);
   try {

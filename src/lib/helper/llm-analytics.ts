@@ -36,6 +36,9 @@ export type HelperTraceMeta = {
   surface: "question" | "site";
   mode?: string;
   photo?: boolean;
+  /** Files attached with the + button, and how many were PDFs (counts only, never names). */
+  files?: number;
+  pdfs?: number;
   bank?: string;
   refused?: boolean;
   navigated?: boolean;
@@ -118,6 +121,10 @@ export function buildGenerationProperties(
   if (typeof round.httpStatus === "number" && Number.isInteger(round.httpStatus) && round.httpStatus >= 100 && round.httpStatus < 600) properties.$ai_http_status = round.httpStatus;
   if (typeof meta.mode === "string" && SAFE_WORD.test(meta.mode)) properties.mode = meta.mode;
   if (typeof meta.photo === "boolean") properties.photo = meta.photo;
+  for (const key of ["files", "pdfs"] as const) {
+    const value = meta[key];
+    if (typeof value === "number" && Number.isInteger(value) && value > 0 && value <= 10) properties[key] = value;
+  }
   if (typeof meta.bank === "string" && SAFE_WORD.test(meta.bank)) properties.bank = meta.bank;
   if (typeof meta.refused === "boolean") properties.refused = meta.refused;
   if (typeof meta.navigated === "boolean") properties.navigated = meta.navigated;

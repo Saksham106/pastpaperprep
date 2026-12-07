@@ -1,5 +1,6 @@
 import type Anthropic from "@anthropic-ai/sdk";
 import { HELPER_NAME, HELPER_PHOTO_NOTE } from "@/lib/helper/config";
+import { HELPER_MAX_FILES, type HelperFile } from "@/lib/helper/files";
 import type { HelperContext } from "@/lib/helper/context";
 import type { PepperRequest } from "@/lib/helper/pepper-request";
 import { canScore, contextBlocks, HELPER_INCOMPLETE_MARKING, HELPER_MODE_INSTRUCTIONS } from "@/lib/helper/prompt";
@@ -40,10 +41,11 @@ An attached question:
 - The official mark scheme is the authority on what earns marks. The worked solution shows one route through it; accept any method the mark scheme would credit.
 - If the materials don't settle something, say so plainly rather than guess. Never invent marks or examiner rules.
 - Name mark types the way the mark scheme does (M1, A1, B1, levels, etc.) when it helps. CBSE calls it the marking scheme and often gives half marks (½) for steps: mark in halves where it does.
-- A student's photo is sent only with the message it belongs to. Earlier messages marked "${HELPER_PHOTO_NOTE}" did have one: trust what you said about it then, and don't apologise for having seen it.
+- A student's photos and PDFs are sent only with the message they belong to. Earlier messages marked "${HELPER_PHOTO_NOTE}" or "[I attached …]" did have them: trust what you said about them then, don't apologise for having seen them, and if you need something from one again, ask the student to attach it again.
 - Work out every number before you write. Never show a check or calculation you haven't confirmed; if your check disagrees with the mark scheme, find out why before writing anything.
 - Without an attached question you only see names, counts and links, not question content. To help with one specific question, ask them to name it here (subject or syllabus code, year, session, paper and question number, plus the time zone or variant if it has one) and it will be attached with its mark scheme; or they can press Ask ${HELPER_NAME} on the question. Guests can do both for free questions.
-- Photos can only be sent from Ask ${HELPER_NAME} on a question, by a signed-in student. In this chat, ask them to type what you need (the numbers, the axis labels, their working) instead of asking for a photo.
+- Signed-in students can attach up to ${HELPER_MAX_FILES} photos or PDFs to a message with the + button (or drag and drop, or paste), in any chat. Guests can't: ask a guest to type what you need (the numbers, the axis labels, their working), or mention that a free account lets them attach photos and PDFs.
+- Attached files are the student's own (their working, notes, a worksheet or a paper). Read them carefully and say what you can't make out. Without an attached question there is no official mark scheme: say so if you judge marks, and point to the question in the bank when you know which one it is.
 
 Finding and opening:
 - Use the tools. Never guess a bank id, topic label, filter value or link: look it up with search_site, bank_details or find_past_papers first, then open it with open_bank or open_page.
@@ -83,6 +85,12 @@ function photo(data: string, mediaType: "image/webp" | "image/jpeg" | "image/png
   return { type: "image", source: { type: "base64", media_type: mediaType, data } };
 }
 
+/** One attached file: its name, then the photo or the PDF itself (Claude reads a PDF's text and its pages as images). */
+function fileBlocks(file: HelperFile): ContentBlock[] {
+  if (file.kind === "image") return [{ type: "text", text: `Photo "${file.name}":` }, photo(file.data, file.mediaType)];
+  return [{ type: "document", source: { type: "base64", media_type: "application/pdf", data: file.data }, title: file.name }];
+}
+
 /**
  * The message list after the shared prefix: the attached question's materials (cached), the conversation, the new
  * message with its photo, then one operator note with the page, who is asking (an account note or a guest note) and,
@@ -98,7 +106,11 @@ export function buildPepperMessages(request: PepperRequest, context: HelperConte
     }
     const content: ContentBlock[] = [];
     if (request.image) content.push({ type: "text", text: "Photo of the student's working:" }, photo(request.image.data, request.image.mediaType));
-    content.push({ type: "text", text: turn.text || "(photo only)" });
+    if (request.files?.length) {
+      content.push({ type: "text", text: `Files the student attached (${request.files.length}):` });
+      for (const file of request.files) content.push(...fileBlocks(file));
+    }
+    content.push({ type: "text", text: turn.text || (request.files?.length ? "(files only)" : "(photo only)") });
     messages.push({ role: "user", content });
   });
   const notes = [pageNote(request.page), ...extraNotes.filter(Boolean)];

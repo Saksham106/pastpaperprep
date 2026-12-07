@@ -228,6 +228,26 @@ describe("POST /api/helper (one Pepper for every surface)", () => {
     expect(logged).not.toContain("secret");
   });
 
+  it("takes photos and PDFs in the site chat: charged like a photo, past the free rules, logged by kind and count only", async () => {
+    const files = [{ name: "Ravi Paper 2.pdf", dataUrl: `data:application/pdf;base64,${Buffer.from("%PDF-1.7 << /Type /Page >>").toString("base64")}` }];
+    // "IGCSE Maths" alone would open the bank by the rules; with a file it goes to Pepper.
+    await events(await POST(request({ page: "/", messages: [{ role: "user", text: "IGCSE Maths" }], files })));
+    expect(consumeCalls()[0][1]).toMatchObject({ p_cost: 20 });
+    const sent = JSON.stringify(mocks.stream.mock.calls[0][0].messages);
+    expect(sent).toContain('"type":"document"');
+    expect(sent).toContain("Ravi Paper 2.pdf");
+    await mocks.after.mock.calls[0][0];
+    const arg = mocks.capture.mock.calls[0][0] as { meta: Record<string, unknown>; conversation: { input: Array<{ text: string }> } };
+    expect(arg.meta).toMatchObject({ files: 1, pdfs: 1 });
+    expect(arg.conversation.input.at(-1)!.text).toBe("[1 PDF] IGCSE Maths");
+    expect(JSON.stringify(arg)).not.toContain("Ravi");
+    // Guests are asked to sign in, before anything is charged or sent.
+    mocks.getClaims.mockResolvedValue({ data: { claims: null } });
+    mocks.stream.mockClear();
+    expect((await POST(request({ page: "/", messages: [{ role: "user", text: "look" }], files }))).status).toBe(401);
+    expect(mocks.stream).not.toHaveBeenCalled();
+  });
+
   it("schedules one analytics capture with after(), carrying per-round counts and the exchange's text", async () => {
     const response = await POST(request(siteBody()));
     await events(response);
