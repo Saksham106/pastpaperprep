@@ -122,9 +122,9 @@ describe("CBSE board registration", () => {
       .toBe("2024 Main · Set 55/1/1 · Q12");
   });
 
-  it("keeps the AI helper off for CBSE until launch", () => {
+  it("runs the AI helper on CBSE questions (owner, 2026-12-07)", () => {
     expect(helperBoard("cbse-10-science")).toBe("cbse");
-    expect(HELPER_BOARDS.cbse).toBe(false);
+    expect(HELPER_BOARDS.cbse).toBe(true);
   });
 });
 
