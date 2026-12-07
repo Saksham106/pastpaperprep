@@ -19,7 +19,7 @@ import { parseMarkLine } from "@/lib/helper/marking";
 import { HELPER_OPENED_NOTE } from "@/lib/helper/pepper-prompt";
 import { recentQuestionFor, visibleQuestionIds } from "@/lib/helper/recent-question";
 import { BANK_OPEN_EVENT, HELPER_CONTINUE_TEXT, HELPER_GUEST_STARTERS, HELPER_SITE_STARTERS, type BankOpenDetail } from "@/lib/helper/site-config";
-import { streamPepper } from "@/lib/helper/site-events";
+import { HELPER_STREAM_CUT_OFF, streamPepper } from "@/lib/helper/site-events";
 import { helperPageContext, helperPageKind } from "@/lib/helper/site-paths";
 import { browserGuestAnalyticsId, trackProductEvent } from "@/lib/product-analytics";
 import { createClient } from "@/lib/supabase/browser";
@@ -337,6 +337,15 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
     } catch (caught) {
       if (controller.signal.aborted || !current()) return;
       const status = caught instanceof HelperRequestError ? caught.status : 0;
+      if (reply || opened.length) {
+        // The connection dropped part-way: keep what arrived, say it was cut off, and put the message back to resend.
+        reply += reply ? `\n\n_${HELPER_STREAM_CUT_OFF}_` : "";
+        update();
+        setDraft((Object.values(HELPER_CHIP_PROMPTS) as string[]).includes(text) ? "" : text);
+        setError(HELPER_STREAM_CUT_OFF);
+        trackProductEvent("helper_error", { ...analytics, mode, code: status, partial: true });
+        return;
+      }
       // Drop the failed exchange so the next message isn't sent with a half-finished history.
       setTurns((existing) => existing.slice(0, -2));
       setDraft((Object.values(HELPER_CHIP_PROMPTS) as string[]).includes(text) ? "" : text);

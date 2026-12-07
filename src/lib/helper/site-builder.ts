@@ -4,8 +4,9 @@ import { join } from "node:path";
 import type { BankSlug } from "@/lib/banks";
 import { PUBLIC_BANK_INDEX_FILES } from "@/lib/bank-index-manifest";
 import { buildTopicIndex, selectionMatcher, type BuilderQuestion, type TopicIndex, type TopicNode } from "@/lib/builder-topics";
-import { serializeBuilderState } from "@/lib/builder-url";
+import { parseBuilderState, serializeBuilderState } from "@/lib/builder-url";
 import { deriveCourseRoute, matchesCourseRoute, routeConfigFor, supportsCourseRoute } from "@/lib/course-route";
+import { shuffled } from "@/lib/paper-builder";
 import { MAX_DRAFT_QUESTIONS, reconcileDraft, type DraftTarget } from "@/lib/paper-draft";
 import type { PublicBankIndex } from "@/lib/question-index";
 
@@ -62,7 +63,7 @@ export type PracticeSet =
 const norm = (value: string) => value.trim().toLowerCase();
 
 /** One topic or subtopic the student asked for: its builder keys (for the link) and which questions it holds. */
-type Unit = { label: string; keys: string[]; match: (question: BuilderQuestion) => boolean };
+export type Unit = { label: string; keys: string[]; match: (question: BuilderQuestion) => boolean };
 
 /**
  * Picks the builder's topic-tree nodes for the given labels; unknown labels are reported, never dropped. A subtopic can
@@ -104,6 +105,85 @@ function resolveUnits(index: TopicIndex, questions: readonly BuilderQuestion[], 
   const narrowed = new Set(units.flatMap((unit) => unit.keys).filter((key) => key.startsWith("s:")).map((key) => key.slice(2).split("␟")[0]));
   const kept = units.filter((unit) => !(unit.keys.length === 1 && unit.keys[0].startsWith("t:") && narrowed.has(unit.keys[0].slice(2))));
   return { units: kept, keys: [...new Set(kept.flatMap((unit) => unit.keys))], unknown };
+}
+
+/** Most unit orders tried for a marks target before calling it impossible. */
+const MARKS_ORDER_TRIES = 8;
+
+/**
+ * Shares questions out so each unit gets `perUnit` of its own. Question counts are an exact matching (a set that can be
+ * made always is); mark totals try the scarcest unit first, then other orders, before giving up.
+ */
+export function allocatePerUnit(units: readonly Unit[], pool: readonly BuilderQuestion[], kind: "questions" | "marks", perUnit: number, seed: number):
+  { ok: true; draft: { ids: string[]; totalMarks: number } } | { ok: false; short: Unit } {
+  const candidates = units.map((unit, index) => shuffled(pool.filter((question) => unit.match(question)), (seed + index) >>> 0));
+  const marksOf = (ids: readonly string[]) => ids.reduce((sum, id) => sum + (pool.find((question) => question.id === id)?.marks ?? 0), 0);
+  const scarcest = units.map((_, index) => index).sort((a, b) => candidates[a].length - candidates[b].length || a - b);
+  if (kind === "questions") {
+    // Kuhn's augmenting paths over perUnit slots per unit.
+    const owner = new Map<string, number>();
+    const slots = scarcest.flatMap((unit) => Array.from({ length: perUnit }, () => unit));
+    const slotIds: Array<string | null> = slots.map(() => null);
+    const tryAssign = (slot: number, seen: Set<string>): boolean => {
+      for (const question of candidates[slots[slot]]) {
+        if (seen.has(question.id)) continue;
+        seen.add(question.id);
+        const holder = owner.get(question.id);
+        if (holder === undefined || tryAssign(holder, seen)) {
+          owner.set(question.id, slot);
+          slotIds[slot] = question.id;
+          return true;
+        }
+      }
+      return false;
+    };
+    for (let slot = 0; slot < slots.length; slot += 1) {
+      if (!tryAssign(slot, new Set())) return { ok: false, short: units[slots[slot]] };
+    }
+    const ids = units.flatMap((_, unit) => slotIds.filter((id, slot): id is string => slots[slot] === unit && id !== null));
+    return { ok: true, draft: { ids, totalMarks: marksOf(ids) } };
+  }
+  const orders = [scarcest, units.map((_, index) => index), ...Array.from({ length: MARKS_ORDER_TRIES }, (_, attempt) => shuffled(scarcest, (seed + 7919 * (attempt + 1)) >>> 0))];
+  let short = units[scarcest[0]];
+  for (const order of orders.slice(0, MARKS_ORDER_TRIES)) {
+    const picked = new Map<number, string[]>();
+    const used = new Set<string>();
+    let failed: number | null = null;
+    for (const unit of order) {
+      const part = reconcileDraft([], candidates[unit].filter((question) => !used.has(question.id)), { kind: "marks", amount: perUnit }, (seed + unit) >>> 0, false);
+      if (!part.exact || !part.ids.length) { failed = unit; break; }
+      picked.set(unit, part.ids);
+      for (const id of part.ids) used.add(id);
+    }
+    if (failed === null) {
+      const ids = units.flatMap((_, unit) => picked.get(unit) ?? []);
+      return { ok: true, draft: { ids, totalMarks: marksOf(ids) } };
+    }
+    if (order === scarcest) short = units[failed];
+  }
+  return { ok: false, short };
+}
+
+/** The selection plus the builder sections of any picked question it doesn't already admit (sections first). */
+export function linkKeys(index: TopicIndex, keys: readonly string[], ids: readonly string[]): string[] {
+  const out = new Set(keys);
+  const admits = () => selectionMatcher(index, out, "main");
+  for (const id of ids) {
+    if (admits()(id)) continue;
+    const main = index.mainKeysById.get(id) ?? [];
+    const sections = main.filter((key) => key.startsWith("s:"));
+    for (const key of (sections.length ? sections : main).slice(0, 1)) out.add(key);
+  }
+  return [...out];
+}
+
+/** What the paper builder does with the link on first load: the same pool and reconcile, from the parsed link. */
+export function replaysExactly(query: string, index: TopicIndex, basePool: readonly BuilderQuestion[], draft: { ids: string[]; totalMarks: number }): boolean {
+  const state = parseBuilderState(new URLSearchParams(query));
+  const match = selectionMatcher(index, new Set(state.selection), state.partial ? "any" : "main");
+  const pool = basePool.filter((question) => match(question.id));
+  const replay = reconcileDraft(state.ids, pool, state.target, state.seed ?? 0, state.reordered);
+  return replay.totalMarks === draft.totalMarks && replay.ids.length === draft.ids.length && new Set(replay.ids).size === new Set([...replay.ids, ...draft.ids]).size;
 }
 
 /** Topic and subtopic names to suggest after an unknown one: the bank's own, shortened. */
@@ -150,20 +230,15 @@ export function planPracticeSet(questions: readonly BuilderQuestion[], input: Pr
     : { kind: size.kind, amount: total };
   let draft: { ids: string[]; totalMarks: number };
   if (perUnit) {
-    // Unit by unit, each from questions not already picked, so "10 from each" really gives each its 10.
-    const ids: string[] = [];
-    let totalMarks = 0;
-    for (const [index, unit] of selection.units.entries()) {
-      const unitPool = pool.filter((question) => unit.match(question) && !ids.includes(question.id));
-      const part = reconcileDraft([], unitPool, { kind: size.kind, amount: perUnit }, input.seed + index, false);
-      if (!part.exact || !part.ids.length) {
-        const marks = unitPool.reduce((sum, question) => sum + (question.marks ?? 0), 0);
-        return { ok: false, error: `Only ${unitPool.length} questions (${marks} marks) are left for ${unit.label}, so ${perUnit} ${size.kind} from it can't be met exactly. Offer fewer from each, or wider years.` };
-      }
-      ids.push(...part.ids);
-      totalMarks += part.totalMarks;
+    // Each unit gets its own questions, never shared, so "10 from each" really gives each its 10. Shared questions are
+    // shared out jointly, so the order the units were named in never decides whether the set can be made.
+    const allocated = allocatePerUnit(selection.units, pool, size.kind, perUnit, input.seed);
+    if (!allocated.ok) {
+      const unitPool = pool.filter((question) => allocated.short.match(question));
+      const marks = unitPool.reduce((sum, question) => sum + (question.marks ?? 0), 0);
+      return { ok: false, error: `${allocated.short.label} has ${unitPool.length} questions (${marks} marks) that aren't needed by the other picks, so ${perUnit} ${size.kind} from it can't be met exactly. Offer fewer from each, or wider years.` };
     }
-    draft = { ids, totalMarks };
+    draft = allocated.draft;
   } else {
     const whole = reconcileDraft([], pool, target, input.seed, false);
     if (!whole.exact || !whole.ids.length) {
@@ -178,12 +253,19 @@ export function planPracticeSet(questions: readonly BuilderQuestion[], input: Pr
   const byId = new Map(questions.map((question) => [question.id, question]));
   const chosen = draft.ids.map((id) => byId.get(id)!).filter(Boolean);
   const years = chosen.map((question) => question.year);
+  // The builder keeps a linked question only while its topic filters admit it. A subtopic with no builder node is
+  // linked through sections, so the link names every section a picked question sits in, not just the commonest ones.
+  const keys = linkKeys(topicIndex, selection.keys, draft.ids);
   const query = serializeBuilderState({
     bank, route, ...(input.yearFrom ? { from: input.yearFrom } : {}), ...(input.yearTo ? { to: input.yearTo } : {}),
     // The chosen questions go in the link too: the builder keeps listed questions as they are, so it shows exactly
     // this set (its first draft runs before the link's topics apply, so the seed alone could pick differently).
-    selection: selection.keys, target, seed: input.seed, ids: draft.ids, removed: [], reordered: false, partial: false,
+    selection: keys, target, seed: input.seed, ids: draft.ids, removed: [], reordered: false, partial: false,
   });
+  // Replays the builder on the link: if it would show a different set, say so rather than describe the wrong one.
+  if (!replaysExactly(query, topicIndex, basePool, draft)) {
+    return { ok: false, error: "That set can't be opened exactly in the paper builder. Try fewer topics or a smaller set." };
+  }
   const first = input.yearFrom ?? Math.min(...years), last = input.yearTo ?? Math.max(...years);
   const span = input.yearFrom || input.yearTo ? (first === last ? String(first) : `${first}–${last}`) : "";
   const label = [

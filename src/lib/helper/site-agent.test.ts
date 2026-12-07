@@ -46,6 +46,20 @@ describe("site agent", () => {
     expect(withoutPlaceholderLine("TODO_REPLY\n\nSure.")).toBe("Sure.");
   });
 
+  it("keeps a held opening line when the connection drops before the line ends", async () => {
+    const dropAfter = (deltas: string[]) => ({ stream: () => ({
+      async *[Symbol.asyncIterator]() { for (const delta of deltas) yield { type: "content_block_delta", delta: { type: "text_delta", text: delta } }; throw new Error("socket hang up"); },
+      finalMessage: async () => { throw new Error("unreachable"); },
+    }) }) as never;
+    const events: Array<{ type: string; text?: string }> = [];
+    await expect(runSiteAgent({ api: dropAfter(["Integrate by ", "parts: let u = x"]), model: "m", data: DATA, messages: [{ role: "user", content: "hi" }], send: (event) => events.push(event) })).rejects.toThrow("socket hang up");
+    expect(textOf(events)).toBe("Integrate by parts: let u = x");
+    // A line that is only a placeholder token stays hidden even then.
+    const hidden: Array<{ type: string; text?: string }> = [];
+    await expect(runSiteAgent({ api: dropAfter(["DRAFT_PLACEHOLDER"]), model: "m", data: DATA, messages: [{ role: "user", content: "hi" }], send: (event) => hidden.push(event) })).rejects.toThrow();
+    expect(textOf(hidden)).toBe("");
+  });
+
   it("stops a loop of the same failing call, and tells the model before its last round", async () => {
     const { api, sent } = fakeApi([{ tool: true }, { tool: true }, { tool: true }, { deltas: ["I couldn't build it: sets need a plan."] }]);
     const events: Array<{ type: string; text?: string }> = [];

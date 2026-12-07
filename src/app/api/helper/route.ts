@@ -8,7 +8,7 @@ import { HELPER_BOARDS, helperBoard } from "@/lib/helper/config";
 import { accountNote, asksAboutBilling, billingNote, creditsLine, guestNote, planLine } from "@/lib/helper/account-note";
 import { formatCredits, helperCreditCost, type HelperCredits, HELPER_DAILY_CREDIT_GUARD, HELPER_FREE_WEEKLY_MESSAGES, HELPER_GUEST_WEEKLY_MESSAGES } from "@/lib/helper/credits";
 import { consumeHelperGuest, guestCookieHeader, guestIdFrom, HELPER_GUEST_COOKIE, helperGuestKeys, releaseHelperGuest, requestNetwork, type HelperGuestCharge, type HelperGuestKeys } from "@/lib/helper/guest";
-import { HelperAccessError, loadHelperContext, type HelperContext } from "@/lib/helper/context";
+import { authorizeHelperContext, fetchHelperContext, HelperAccessError, type HelperContext, type HelperContextAccess } from "@/lib/helper/context";
 import { fullPaperLink, resolveNamedQuestion, type NamedQuestion } from "@/lib/helper/named-question";
 import { upgradeHref } from "@/lib/upgrade-copy";
 import { ANALYTICS_CONSENT_COOKIE, ANALYTICS_CONSENT_REQUIRED, parseAnalyticsConsent } from "@/lib/analytics-consent";
@@ -154,11 +154,12 @@ async function handlePOST(request: Request) {
   const billing = userId && asksAboutBilling(latest) ? billingNote(userId) : Promise.resolve(null);
 
   let data: SiteData;
-  let context: HelperContext | null = null;
+  // Access is checked here, cheaply; the crops download only after the message is charged (below).
+  let access: HelperContextAccess | null = null;
   try {
-    [data, context] = await Promise.all([
+    [data, access] = await Promise.all([
       loadSiteData(),
-      question ? loadHelperContext(question.bank, question.questionId, entitlements) : Promise.resolve(null),
+      question ? authorizeHelperContext(question.bank, question.questionId, entitlements) : Promise.resolve(null),
     ]);
   } catch (error) {
     if (error instanceof HelperAccessError && named) {
@@ -223,6 +224,18 @@ async function handlePOST(request: Request) {
     note = guestNote(allowance.left);
   }
   const giveBack = () => charge.kind === "account" ? releaseHelperCredits(charge.userId, charge.charge) : releaseHelperGuest(charge.keys, charge.charge);
+
+  // Only a charged message downloads crops, so a student who is out of credits never costs a storage read.
+  let context: HelperContext | null = null;
+  if (access) {
+    try {
+      context = await fetchHelperContext(access);
+    } catch (error) {
+      await giveBack();
+      console.error(JSON.stringify({ event: "helper_context_failed", bank: access.bank, error: error instanceof Error ? error.message.slice(0, 200) : "unknown" }));
+      return jsonError("The question could not load. Try again.", 503, {}, responseHeaders);
+    }
+  }
 
   // Model-call analytics: counts collected per round, plus the message text below, sent after the response has finished.
   const rounds: HelperRoundStats[] = [];
