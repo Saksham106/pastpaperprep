@@ -55,6 +55,7 @@ Add a line whenever a review finds a new class of error. Each line is the genera
 41. **Content that isn't examined stays off the cheat sheet** and out of DEFINITION blocks: latent heat was removed from the 2026–28 0625 syllabus; rows the lesson calls "enrichment" had `cheatSheet: true`.
 42. **No textbook myths.** Brownian motion of whole pollen grains (0625) and the bound-water model of osmosis, where solute "holds" water so less is "free" (IB Biology 2.6, text, example answer and figure). IB wants random movement, a membrane that holds back the solute, and the net direction.
 43. **A figure's axis description gives the axis, not the last labelled tick.** Otherwise a plotted point seems to be off the scale (Chemistry 7.3).
+44. **A tier or wording fix keeps the condition that makes the line true.** Moving content to Extended dropped "in the form $y = mx + c$" from a 0580 3.6 cheat-sheet line (it then read the gradient of $2x + 5y = 7$ as 2). It also dropped "ignoring any minus sign" from the 0580 7.1 enlargement definition. Before cutting words from a standalone line, check the line is still true for every case the course teaches.
 
 ## Rules for the answer gate
 
