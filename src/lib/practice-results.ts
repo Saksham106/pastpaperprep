@@ -26,8 +26,12 @@ export function gradeFromMarks(earned: number, available: number): Grade {
   return "partly";
 }
 
-/** What the explorer keeps per question: the latest result, with Pepper's marks when the latest came from Pepper. */
-export type QuestionResult = { grade: Grade; source: ResultSource; earned?: number; available?: number };
+/**
+ * What the explorer keeps per question: the latest result, with Pepper's marks when the latest came from Pepper.
+ * `stamp` (own picks only) is the saved row's time exactly as the database returned it. Clearing a pick must name it
+ * along with the grade, so an old tab or a repeated request can't take back a different pick.
+ */
+export type QuestionResult = { grade: Grade; source: ResultSource; earned?: number; available?: number; stamp?: string };
 
 export type PracticeResultRow = {
   bank: string;
@@ -38,6 +42,8 @@ export type PracticeResultRow = {
   marksEarned: number | null;
   marksAvailable: number | null;
   at: Date;
+  /** `created_at` as the database returned it (full precision), when read from the database. */
+  stamp?: string;
 };
 
 export const resultKey = (bank: string, questionId: string) => `${bank}:${questionId}`;
@@ -53,10 +59,9 @@ export function latestResults(rows: readonly PracticeResultRow[]): Map<string, P
   return latest;
 }
 
-export function toQuestionResult(row: Pick<PracticeResultRow, "grade" | "source" | "marksEarned" | "marksAvailable">): QuestionResult {
-  return row.source === "pepper" && row.marksAvailable
-    ? { grade: row.grade, source: "pepper", earned: row.marksEarned ?? 0, available: row.marksAvailable }
-    : { grade: row.grade, source: row.source };
+export function toQuestionResult(row: Pick<PracticeResultRow, "grade" | "source" | "marksEarned" | "marksAvailable" | "stamp">): QuestionResult {
+  if (row.source === "pepper" && row.marksAvailable) return { grade: row.grade, source: "pepper", earned: row.marksEarned ?? 0, available: row.marksAvailable };
+  return row.source === "self" && row.stamp ? { grade: row.grade, source: "self", stamp: row.stamp } : { grade: row.grade, source: row.source };
 }
 
 /** Right = 1, partly = ½, wrong = 0; a Pepper mark counts as marks ÷ total. */
@@ -211,6 +216,7 @@ export function parseResultRow(row: { bank_slug?: unknown; question_id?: unknown
     marksEarned: number(row.marks_earned),
     marksAvailable: number(row.marks_available),
     at,
+    stamp: row.created_at,
   };
 }
 

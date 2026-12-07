@@ -117,17 +117,19 @@ export function summarizePractice(rows: readonly PracticeRow[], { now = new Date
       seen.add(`${week}#${key}`);
       perWeek.set(week, (perWeek.get(week) ?? 0) + 1);
     }
-    if (seen.has(key)) continue;
-    seen.add(key);
-    total += 1;
+    // Recency follows every event, so a revisit makes that question (and its bank) the latest; totals count it once.
     const entry = banks.get(row.bank) ?? { bank: row.bank, count: 0, lastDay: day, lastAt: 0, questionIds: [] };
-    entry.count += 1;
     entry.lastDay = day;
     entry.lastAt = row.at.getTime();
-    entry.questionIds.push(row.questionId);
-    banks.set(row.bank, entry);
-    if (total === 100 || total === 500) reachedTotals[total] = day;
     last = { bank: row.bank, questionId: row.questionId, day };
+    if (!seen.has(key)) {
+      seen.add(key);
+      total += 1;
+      entry.count += 1;
+      entry.questionIds.push(row.questionId);
+      if (total === 100 || total === 500) reachedTotals[total] = day;
+    }
+    banks.set(row.bank, entry);
   }
 
   // Streaks over every week from the first practice to now (not only the heat-map window).

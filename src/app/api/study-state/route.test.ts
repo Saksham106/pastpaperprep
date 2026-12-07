@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { createClient, getClaims, from, savedUpsert, attemptUpsert, deleteEq, recordPracticeResult, clearPracticeResult } = vi.hoisted(() => ({
+const { createClient, getClaims, from, savedUpsert, attemptUpsert, deleteEq, recordPracticeResult, clearPracticeResult, currentPracticeResult } = vi.hoisted(() => ({
   recordPracticeResult: vi.fn(),
   clearPracticeResult: vi.fn(),
+  currentPracticeResult: vi.fn(),
   createClient: vi.fn(),
   getClaims: vi.fn(),
   from: vi.fn(),
@@ -12,7 +13,7 @@ const { createClient, getClaims, from, savedUpsert, attemptUpsert, deleteEq, rec
 }));
 
 vi.mock("@/lib/supabase/server", () => ({ createClient }));
-vi.mock("@/lib/practice-results-server", () => ({ recordPracticeResult, clearPracticeResult }));
+vi.mock("@/lib/practice-results-server", () => ({ recordPracticeResult, clearPracticeResult, currentPracticeResult }));
 
 import { POST } from "@/app/api/study-state/route";
 
@@ -52,26 +53,42 @@ describe("POST /api/study-state", () => {
     expect(savedUpsert).not.toHaveBeenCalled();
   });
 
-  it("records a self-grade as practised plus a result written by the server", async () => {
+  it("records a self-grade as practised plus a result written by the server, and returns the saved row", async () => {
+    currentPracticeResult.mockResolvedValueOnce({ grade: "partly", source: "self", stamp: "2026-12-07T10:00:00.123456+00:00" });
     const response = await POST(request({ bank: "ib-sl", questionId: "2026-may-p1-tz1-q1", action: "grade", grade: "partly" }));
 
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ saved: false, attempted: true, result: { grade: "partly", source: "self" } });
+    expect(await response.json()).toEqual({ saved: false, attempted: true, result: { grade: "partly", source: "self", stamp: "2026-12-07T10:00:00.123456+00:00" } });
+    // If the saved row can't be read back, the tap itself is returned.
+    currentPracticeResult.mockRejectedValueOnce(new Error("read"));
+    expect(await (await POST(request({ bank: "ib-sl", questionId: "2026-may-p1-tz1-q1", action: "grade", grade: "got" }))).json()).toEqual({ saved: false, attempted: true, result: { grade: "got", source: "self" } });
     expect(attemptUpsert).toHaveBeenCalledWith({ user_id: "user-id", bank_slug: "ib-sl", question_id: "2026-may-p1-tz1-q1" }, expect.anything());
     expect(recordPracticeResult).toHaveBeenCalledWith({ userId: "user-id", bank: "ib-sl", questionId: "2026-may-p1-tz1-q1", source: "self", grade: "partly" });
   });
 
   it("takes back the student's own pick and returns the result now shown", async () => {
     clearPracticeResult.mockResolvedValueOnce({ ok: true, result: { grade: "missed", source: "self" } });
-    const response = await POST(request({ bank: "ib-sl", questionId: "2026-may-p1-tz1-q1", action: "ungrade" }));
+    const shown = { grade: "partly", stamp: "2026-12-07T10:00:00.123456+00:00" };
+    const response = await POST(request({ bank: "ib-sl", questionId: "2026-may-p1-tz1-q1", action: "ungrade", ...shown }));
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ saved: false, attempted: true, result: { grade: "missed", source: "self" } });
-    expect(clearPracticeResult).toHaveBeenCalledWith({ userId: "user-id", bank: "ib-sl", questionId: "2026-may-p1-tz1-q1" });
+    expect(clearPracticeResult).toHaveBeenCalledWith({ userId: "user-id", bank: "ib-sl", questionId: "2026-may-p1-tz1-q1", ...shown });
     expect(attemptUpsert).not.toHaveBeenCalled();
     clearPracticeResult.mockResolvedValueOnce({ ok: false, result: null });
-    expect((await POST(request({ bank: "ib-sl", questionId: "2026-may-p1-tz1-q1", action: "ungrade" }))).status).toBe(503);
+    expect((await POST(request({ bank: "ib-sl", questionId: "2026-may-p1-tz1-q1", action: "ungrade", ...shown }))).status).toBe(503);
     getClaims.mockResolvedValueOnce({ data: { claims: {} } });
-    expect((await POST(request({ bank: "ib-sl", questionId: "2026-may-p1-tz1-q1", action: "ungrade" }))).status).toBe(401);
+    expect((await POST(request({ bank: "ib-sl", questionId: "2026-may-p1-tz1-q1", action: "ungrade", ...shown }))).status).toBe(401);
+  });
+
+  it("refuses a clear that doesn't name the pick it saw", async () => {
+    for (const body of [{}, { stamp: "2026-12-07T10:00:00+00:00" }, { grade: "perfect", stamp: "2026-12-07T10:00:00+00:00" }, { grade: "got", stamp: "" }, { grade: "got", stamp: "x".repeat(65) }]) {
+      expect((await POST(request({ bank: "ib-sl", questionId: "2026-may-p1-tz1-q1", action: "ungrade", ...body }))).status).toBe(400);
+    }
+    expect(clearPracticeResult).not.toHaveBeenCalled();
+    // Without a stamp (it couldn't be read back) the server is still asked, and only sends the saved result back.
+    clearPracticeResult.mockResolvedValueOnce({ ok: true, result: { grade: "partly", source: "self", stamp: "2026-12-07T10:00:00+00:00" } });
+    expect((await POST(request({ bank: "ib-sl", questionId: "2026-may-p1-tz1-q1", action: "ungrade", grade: "partly" }))).status).toBe(200);
+    expect(clearPracticeResult).toHaveBeenCalledWith(expect.objectContaining({ grade: "partly", stamp: undefined }));
   });
 
   it("rejects a missing or unknown grade, and reports a result that couldn't be saved", async () => {

@@ -129,6 +129,18 @@ describe("summarizePractice", () => {
     expect(summarizePractice([...rows("2026-12-01", 2), ...rows("2026-12-01", 2)], { now: NOW }).thisWeek).toBe(2);
   });
 
+  it("treats a revisit as the latest practice: Continue and the bank order follow it", () => {
+    const summary = summarizePractice([
+      { bank: "ib-hl", questionId: "old-1", at: at("2026-09-01T09:00:00Z") }, // first reveal months ago
+      { bank: "igcse", questionId: "chem-1", at: at("2026-11-29T09:00:00Z") }, // something else on Sunday
+      { bank: "ib-hl", questionId: "old-1", at: at("2026-12-01T08:00:00Z") }, // the old question graded again today
+    ], { now: NOW });
+    expect(summary.last).toEqual({ bank: "ib-hl", questionId: "old-1", day: "2026-12-01" });
+    expect(summary.daysSinceLast).toBe(0);
+    expect(summary.banks.map((bank) => [bank.bank, bank.count, bank.lastDay])).toEqual([["ib-hl", 1, "2026-12-01"], ["igcse", 1, "2026-11-29"]]);
+    expect(summary.total).toBe(2);
+  });
+
   it("is empty without practice", () => {
     const summary = summarizePractice([], { now: NOW });
     expect(summary).toMatchObject({ total: 0, streak: 0, best: 0, last: null, daysSinceLast: null });

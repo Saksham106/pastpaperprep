@@ -13,7 +13,9 @@ const [question] = prepareQuestionsForDelivery(
   entitlement,
 );
 
-function stubFetch(ungrade: { status: number; result?: QuestionResult | null }) {
+const STAMP = "2026-12-06T10:00:00.123456+00:00";
+
+function stubFetch(ungrade: { status: number; result?: QuestionResult | null }, graded?: QuestionResult) {
   const studyBodies: Array<Record<string, unknown>> = [];
   vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input);
@@ -21,6 +23,7 @@ function stubFetch(ungrade: { status: number; result?: QuestionResult | null }) 
       const body = JSON.parse(String(init?.body)) as Record<string, unknown>;
       studyBodies.push(body);
       if (body.action === "ungrade") return new Response(JSON.stringify({ saved: false, attempted: true, result: ungrade.result ?? null }), { status: ungrade.status });
+      if (body.action === "grade") return new Response(JSON.stringify({ saved: false, attempted: true, result: graded ?? { grade: body.grade, source: "self" } }), { status: 200 });
       return new Response("{}", { status: 200 });
     }
     if (url === "/api/assets/sign") {
@@ -49,7 +52,7 @@ describe("QuestionExplorer: taking back a grade", () => {
 
   it("clears your own pick when you tap it again, and the card falls back to the result before it", async () => {
     const bodies = stubFetch({ status: 200, result: { grade: "missed", source: "self" } });
-    const { card, group } = await openGrades({ grade: "partly", source: "self" });
+    const { card, group } = await openGrades({ grade: "partly", source: "self", stamp: STAMP });
     const partly = within(group).getByRole("button", { name: "Partly" });
     expect(partly).toHaveAttribute("aria-pressed", "true");
     expect(partly).toHaveAttribute("title", "Tap again to clear");
@@ -57,12 +60,12 @@ describe("QuestionExplorer: taking back a grade", () => {
     await waitFor(() => expect(within(group).getByRole("button", { name: "No" })).toHaveAttribute("aria-pressed", "true"));
     expect(partly).toHaveAttribute("aria-pressed", "false");
     expect(within(card).getByText("Wrong")).toBeInTheDocument();
-    expect(bodies).toContainEqual({ bank: "ib-sl", questionId: question.id, action: "ungrade" });
+    expect(bodies).toContainEqual({ bank: "ib-sl", questionId: question.id, action: "ungrade", grade: "partly", stamp: STAMP });
   });
 
   it("shows Practised once the only pick is cleared", async () => {
     stubFetch({ status: 200, result: null });
-    const { card, group } = await openGrades({ grade: "got", source: "self" });
+    const { card, group } = await openGrades({ grade: "got", source: "self", stamp: STAMP });
     fireEvent.click(within(group).getByRole("button", { name: "Yes" }));
     await waitFor(() => expect(within(card).queryByText("Right")).not.toBeInTheDocument());
     expect(within(group).getAllByRole("button").every((button) => button.getAttribute("aria-pressed") === "false")).toBe(true);
@@ -71,10 +74,29 @@ describe("QuestionExplorer: taking back a grade", () => {
 
   it("keeps the pick when the server can't clear it", async () => {
     stubFetch({ status: 503 });
-    const { group } = await openGrades({ grade: "partly", source: "self" });
+    const { group } = await openGrades({ grade: "partly", source: "self", stamp: STAMP });
     fireEvent.click(within(group).getByRole("button", { name: "Partly" }));
     await waitFor(() => expect(within(group).getByRole("button", { name: "Partly" })).toHaveAttribute("aria-pressed", "true"));
     expect(await screen.findByText("That result couldn't be changed. Try again.")).toBeInTheDocument();
+  });
+
+  it("shows the newer pick instead when another tab changed it (the server kept it)", async () => {
+    const newer = { grade: "got", source: "self", stamp: "2026-12-07T09:00:00.5+00:00" } as const;
+    stubFetch({ status: 200, result: newer });
+    const { card, group } = await openGrades({ grade: "missed", source: "self", stamp: STAMP });
+    fireEvent.click(within(group).getByRole("button", { name: "No" }));
+    await waitFor(() => expect(within(group).getByRole("button", { name: "Yes" })).toHaveAttribute("aria-pressed", "true"));
+    expect(within(card).getByText("Right")).toBeInTheDocument();
+  });
+
+  it("keeps the saved row's stamp after a pick, so tapping it again can clear it", async () => {
+    const bodies = stubFetch({ status: 200, result: null }, { grade: "got", source: "self", stamp: STAMP });
+    const { group } = await openGrades({ grade: "missed", source: "self", stamp: "2026-12-01T08:00:00+00:00" });
+    fireEvent.click(within(group).getByRole("button", { name: "Yes" }));
+    await waitFor(() => expect(bodies).toContainEqual({ bank: "ib-sl", questionId: question.id, action: "grade", grade: "got" }));
+    await waitFor(() => expect(within(group).getByRole("button", { name: "Yes" })).not.toBeDisabled());
+    fireEvent.click(within(group).getByRole("button", { name: "Yes" }));
+    await waitFor(() => expect(bodies).toContainEqual({ bank: "ib-sl", questionId: question.id, action: "ungrade", grade: "got", stamp: STAMP }));
   });
 
   it("leaves a Pepper mark alone when its pill is tapped", async () => {

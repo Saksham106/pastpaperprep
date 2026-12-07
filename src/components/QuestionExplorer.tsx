@@ -1687,7 +1687,10 @@ access: ExplorerAccess;
     try {
       const response = await fetch("/api/study-state", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ bank, questionId, action: "grade", grade }) });
       if (!response.ok) throw new Error("Grade not saved");
+      const saved = await response.json().catch(() => null) as { result?: QuestionResult | null } | null;
       if (!scopeIsCurrent()) return;
+      // The saved row carries the stamp a later clear needs.
+      if (saved?.result && isGrade(saved.result.grade)) setResult(questionId, saved.result);
       revealedRef.current.add(questionId);
       setAttemptedIds((current) => new Set(current).add(questionId));
       trackProductEvent("practice_grade", { bank, grade, freePreview: isPreviewQuestion(bank, questionId) });
@@ -1713,12 +1716,14 @@ access: ExplorerAccess;
     dropResult(questionId);
     setGradingIds((current) => new Set(current).add(questionId));
     try {
-      const response = await fetch("/api/study-state", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ bank, questionId, action: "ungrade" }) });
+      const response = await fetch("/api/study-state", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ bank, questionId, action: "ungrade", grade: previous.grade, stamp: previous.stamp }) });
       if (!response.ok) throw new Error("Grade not cleared");
       const body = await response.json() as { result?: QuestionResult | null };
       if (!scopeIsCurrent()) return;
+      // The server's answer is what's saved now: the result before the cleared pick, or a newer one from another tab.
       if (body.result && isGrade(body.result.grade)) setResult(questionId, body.result); else dropResult(questionId);
-      trackProductEvent("practice_grade", { bank, grade: "cleared", freePreview: isPreviewQuestion(bank, questionId) });
+      const kept = body.result?.source === "self" && body.result.grade === previous.grade && body.result.stamp === previous.stamp;
+      if (!kept) trackProductEvent("practice_grade", { bank, grade: "cleared", freePreview: isPreviewQuestion(bank, questionId) });
     } catch {
       if (!scopeIsCurrent()) return;
       setResult(questionId, previous);
