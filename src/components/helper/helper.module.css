@@ -256,6 +256,22 @@
 .savedScore { margin: 6px 0 0; font-size: .75rem; color: var(--muted); }
 .reply p, .reply ul, .reply ol { margin: 0; }
 .reply ul, .reply ol { padding-left: 1.2rem; display: grid; gap: 5px; }
+.reply li > ul, .reply li > ol { margin-top: 5px; }
+.replyHeading { margin: 4px 0 0; font: 400 1.08rem/1.3 var(--font-serif); color: var(--ink); }
+.replySubheading { margin: 2px 0 0; font: 600 .92rem/1.35 var(--font-body); color: var(--ink); }
+.reply > .replyHeading:first-child, .reply > .replySubheading:first-child { margin-top: 0; }
+.inlineCode { padding: 1px 5px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 5%, transparent); font: .86em/1.4 var(--font-mono); }
+.replyLink { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.tableWrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+.tableWrap:focus-visible { outline: 2px solid var(--focus, currentColor); outline-offset: 2px; }
+.table { width: 100%; border-collapse: collapse; font-size: .88rem; line-height: 1.4; }
+.table th, .table td { padding: 7px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.table th { font-weight: 600; background: color-mix(in srgb, var(--ink) 3%, transparent); white-space: nowrap; }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--ink) 2%, transparent); }
+.quote { margin: 0; padding: 2px 0 2px 12px; border-left: 3px solid var(--line); color: var(--muted); display: grid; gap: 8px; }
+.codeBlock { margin: 0; padding: 10px 12px; overflow-x: auto; border-radius: 8px; background: color-mix(in srgb, var(--ink) 5%, transparent); font: .82rem/1.5 var(--font-mono); white-space: pre; }
+.rule { width: 100%; margin: 2px 0; border: 0; border-top: 1px solid var(--line); }
 .display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .display :global(.katex-display) { margin: 0; text-align: left; }
 .display :global(.katex-display > .katex) { text-align: left; }
@@ -471,6 +487,29 @@
   transition: border-color 140ms ease;
 }
 .starter:hover { border-color: var(--cobalt); }
+.continue { margin-top: 10px; }
+.replies { margin-top: 10px; }
+/* "This one?" cards: the questions on screen when the student said "this question". */
+.choices { display: grid; gap: 8px; margin-top: 10px; }
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  color: var(--ink);
+  text-align: left;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+.choice:hover { border-color: var(--cobalt); }
+.choice:active { transform: scale(.99); }
+.choice > svg { flex: none; color: var(--cobalt); }
+.choice small { display: block; color: var(--muted); font-size: .74rem; }
+.choice b { display: block; font-size: .88rem; }
 
 .opened {
   display: flex;

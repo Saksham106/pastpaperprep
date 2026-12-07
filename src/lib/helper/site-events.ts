@@ -10,6 +10,13 @@ import { isGrade, type QuestionResult } from "@/lib/practice-results";
 export type SiteNavigationEvent = { type: "navigate"; kind: "bank" | "page" | "build"; path: string; label: string; bank?: string; offer?: boolean };
 /** A question the rules attached to the site chat (named by the student, or the one on their screen). */
 export type SiteAttachEvent = { type: "attach"; question: { bank: string; questionId: string; label: string; freePreview: boolean } };
+/** A question to pick when the student said "this question" and several are on their screen. */
+export type PepperChoice = { bank: string; questionId: string; label: string };
+/** Most cards and quick replies shown under one reply. */
+export const HELPER_MAX_CHOICES = 5;
+export const HELPER_MAX_REPLIES = 8;
+const QUESTION_ID = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$/;
+
 export type SiteHelperEvent =
   | { type: "text"; text: string }
   | SiteAttachEvent
@@ -17,10 +24,15 @@ export type SiteHelperEvent =
   | { type: "step"; label: string }
   | SiteNavigationEvent
   /** credits is absent when the rules answered without AI, so nothing was spent; guest is a signed-out visitor's allowance. */
-  | { type: "done"; credits?: HelperCredits; cost?: number; rules?: boolean; guest?: HelperGuestAllowance }
+  /** more: the reply was wound down before the job was done; the chat offers Continue. */
+  | { type: "done"; credits?: HelperCredits; cost?: number; rules?: boolean; guest?: HelperGuestAllowance; more?: boolean }
   /** A marking reply saved as a practice result (signed-in, full mark scheme, total matching the question). */
   | { type: "score"; bank: string; questionId: string; result: QuestionResult }
-  | { type: "error"; message: string; status: number };
+  | { type: "error"; message: string; status: number }
+  /** Questions to pick from, shown as cards; tapping one attaches it. */
+  | { type: "choices"; options: PepperChoice[] }
+  /** Short answers to Pepper's question, shown as buttons that send them. */
+  | { type: "replies"; options: string[] };
 
 /** One line of the stream, or null for anything malformed or unsafe (a navigation to a path we don't allow). */
 export function parseSiteEvent(line: string): SiteHelperEvent | null {
@@ -57,6 +69,7 @@ export function parseSiteEvent(line: string): SiteHelperEvent | null {
         ...(typeof event.cost === "number" ? { cost: event.cost } : {}),
         ...(event.rules === true ? { rules: true } : {}),
         ...(parseHelperGuest(event.guest) ? { guest: parseHelperGuest(event.guest)! } : {}),
+        ...(event.more === true ? { more: true } : {}),
       };
     case "score": {
       const result = event.result as Record<string, unknown> | null;
@@ -65,6 +78,19 @@ export function parseSiteEvent(line: string): SiteHelperEvent | null {
       const available = Number(result.available);
       if (!Number.isFinite(earned) || !Number.isFinite(available) || available <= 0) return null;
       return { type: "score", bank: event.bank, questionId: event.questionId, result: { grade: result.grade, source: "pepper", earned, available } };
+    }
+    case "choices": {
+      const options = (Array.isArray(event.options) ? event.options : []).flatMap((option): PepperChoice[] => {
+        const value = option as Record<string, unknown> | null;
+        if (!value || typeof value !== "object" || typeof value.bank !== "string" || !QUESTION_ID.test(value.bank) || typeof value.questionId !== "string" || !QUESTION_ID.test(value.questionId)) return [];
+        const label = typeof value.label === "string" && value.label.trim() ? value.label.trim().slice(0, 120) : "Question";
+        return [{ bank: value.bank, questionId: value.questionId, label }];
+      }).slice(0, HELPER_MAX_CHOICES);
+      return options.length ? { type: "choices", options } : null;
+    }
+    case "replies": {
+      const options = [...new Set((Array.isArray(event.options) ? event.options : []).filter((option): option is string => typeof option === "string").map((option) => option.trim()).filter((option) => option && option.length <= 60))].slice(0, HELPER_MAX_REPLIES);
+      return options.length ? { type: "replies", options } : null;
     }
     case "error":
       return typeof event.message === "string" ? { type: "error", message: event.message, status: typeof event.status === "number" ? event.status : 0 } : null;
@@ -75,7 +101,7 @@ export function parseSiteEvent(line: string): SiteHelperEvent | null {
 
 /** Sends one message and hands each event to onEvent as it arrives. Throws HelperRequestError for HTTP errors. */
 export async function streamPepper(
-  input: { messages: HelperTurn[]; page: string; question?: { bank: string; questionId: string }; named?: boolean; mode?: HelperMode; image?: string; chat?: string; recent?: { bank: string; questionId: string }; analyticsId?: string },
+  input: { messages: HelperTurn[]; page: string; question?: { bank: string; questionId: string }; named?: boolean; mode?: HelperMode; image?: string; chat?: string; recent?: { bank: string; questionId: string }; visible?: string[]; analyticsId?: string },
   onEvent: (event: SiteHelperEvent) => void,
   signal?: AbortSignal,
 ): Promise<void> {

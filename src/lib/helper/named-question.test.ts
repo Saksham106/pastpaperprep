@@ -29,7 +29,7 @@ describe("resolveNamedQuestion (real bank data)", () => {
   it("asks for the time zone when it's left out, then uses the answer", async () => {
     const first = user("2026 may paper 2 question 3 can I say the electron absorbs a photon");
     const asked = await resolveNamedQuestion({ messages: [first], page: "/banks/ib-physics-hl" });
-    expect(asked).toEqual({ kind: "ask", reply: `${ASK_PREFIX} which time zone is it: TZ1, TZ2 or TZ3?` });
+    expect(asked).toEqual({ kind: "ask", reply: `${ASK_PREFIX} which time zone is it: TZ1, TZ2 or TZ3?`, options: ["TZ1", "TZ2", "TZ3"] });
     const reply = asked?.kind === "ask" ? asked.reply : "";
     const found = await resolveNamedQuestion({ messages: [first, pepper(reply), user("tz1")], page: "/banks/ib-physics-hl" });
     expect(found).toMatchObject({ kind: "attach", questionId: "2026-may-tz1-hl-p2-q3" });
@@ -69,7 +69,7 @@ describe("resolveNamedQuestion (real bank data)", () => {
   it("keeps the student's reference through several clarifying questions", async () => {
     const first = user("2024 paper 2 question 3");
     const session = await resolveNamedQuestion({ messages: [first], page: "/banks/ib-physics-hl" });
-    expect(session).toEqual({ kind: "ask", reply: `${ASK_PREFIX} which session is it: May or November?` });
+    expect(session).toEqual({ kind: "ask", reply: `${ASK_PREFIX} which session is it: May or November?`, options: ["May", "November"] });
     const askSession = pepper(session?.kind === "ask" ? session.reply : "");
     const zone = await resolveNamedQuestion({ messages: [first, askSession, user("May")], page: "/banks/ib-physics-hl" });
     expect(zone).toMatchObject({ kind: "ask", reply: expect.stringContaining("which time zone") });
@@ -92,5 +92,30 @@ describe("resolveNamedQuestion (real bank data)", () => {
     expect(await resolveNamedQuestion({ messages: [user(TRACE)], page: "/dashboard" })).toBeNull();
     // A recent question from another bank's page doesn't count here.
     expect(await resolveNamedQuestion({ messages: [user("can I say this?")], page: "/banks/igcse", recent: { bank: "ib-physics-hl", questionId: "2026-may-tz1-hl-p2-q3" } })).toBeNull();
+  });
+});
+
+describe("this question, with several on screen", () => {
+  const ids = ["2026-may-tz1-hl-p2-q3", "2026-may-tz1-hl-p2-q4"];
+  it("offers the questions on screen as cards", async () => {
+    const found = await resolveNamedQuestion({ messages: [user("how do I do this question?")], page: "/banks/ib-physics-hl", visible: ids });
+    expect(found).toEqual({ kind: "choose", reply: expect.stringContaining("Which one"), options: [
+      { bank: "ib-physics-hl", questionId: ids[0], label: "2026 May · Paper 2 · TZ1 · Question 3" },
+      { bank: "ib-physics-hl", questionId: ids[1], label: "2026 May · Paper 2 · TZ1 · Question 4" },
+    ] });
+  });
+
+  it("attaches the only one on screen, and leaves a question they just worked on in charge", async () => {
+    expect(await resolveNamedQuestion({ messages: [user("help with this question")], page: "/banks/ib-physics-hl", visible: ids.slice(0, 1) })).toMatchObject({ kind: "attach", questionId: ids[0], onScreen: true });
+    expect(await resolveNamedQuestion({ messages: [user("help with this question")], page: "/banks/ib-physics-hl", visible: ids, recent: { bank: "ib-physics-hl", questionId: ids[1] } })).toMatchObject({ kind: "attach", questionId: ids[1] });
+  });
+
+  it("attaches a tapped card by its label", async () => {
+    const found = await resolveNamedQuestion({ messages: [user("help with this question"), pepper("Which one do you mean?"), user("2026 May · Paper 2 · TZ1 · Question 4")], page: "/banks/ib-physics-hl" });
+    expect(found).toMatchObject({ kind: "attach", questionId: ids[1] });
+  });
+
+  it("ignores on-screen questions when the student isn't pointing at one", async () => {
+    expect(await resolveNamedQuestion({ messages: [user("what's on paper 2?")], page: "/banks/ib-physics-hl", visible: ids })).toBeNull();
   });
 });

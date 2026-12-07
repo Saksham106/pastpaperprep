@@ -32,6 +32,13 @@ describe("helper LLM analytics", () => {
     });
   });
 
+  it("records why a reply was wound down, its tool counts and a Continue press, and drops bad values", () => {
+    const p = buildGenerationProperties("t", round, 1, { ...meta, stopped: "loop", toolCalls: 4, toolErrors: 1, toolRepeats: 2, continued: true }, false);
+    expect(p).toMatchObject({ stopped: "loop", tool_calls: 4, tool_errors: 1, tool_repeats: 2, continued: true });
+    const bad = buildGenerationProperties("t", round, 1, { ...meta, stopped: "whatever", toolCalls: -1, toolErrors: 1.5, continued: false } as never, false);
+    for (const key of ["stopped", "tool_calls", "tool_errors", "continued"]) expect(bad).not.toHaveProperty(key);
+  });
+
   it("never carries content fields, even when passed", () => {
     const dirty = { ...round, $ai_input: "secret", prompt: "secret", text: "secret" } as unknown as HelperRoundStats;
     const dirtyMeta = { ...meta, reply: "secret", question: "secret", bank: "secret question text!" } as never;

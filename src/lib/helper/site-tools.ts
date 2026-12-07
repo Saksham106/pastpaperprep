@@ -10,6 +10,9 @@ import { helperBoard } from "@/lib/helper/config";
 import { HELPER_SITE_BOARDS, HELPER_SITE_MAX_NAVIGATIONS } from "@/lib/helper/site-config";
 import { loadBuilderQuestions, planPracticeSet } from "@/lib/helper/site-builder";
 import { safeHelperPath } from "@/lib/helper/site-paths";
+import { findSyllabusCode } from "@/lib/helper/syllabus-codes";
+import { loadBankQuestions } from "@/lib/question-loader";
+import type { UnifiedQuestion } from "@/lib/questions";
 import type { BuilderQuestion } from "@/lib/builder-topics";
 import { matchTopics, searchSite, validSearchIndex, validSearchPapers, type SearchIndex, type SearchPapers, type SearchSubject, type SearchTopic } from "@/lib/site-search";
 import { SEARCH_INDEX_VERSION } from "@/lib/site-search";
@@ -190,14 +193,58 @@ export const SITE_TOOLS: Anthropic.Beta.BetaToolUnion[] = [
       additionalProperties: false,
     },
   },
+  {
+    name: "syllabus_code",
+    description: "Look up an official syllabus code the student mentions (e.g. \"D2.1\", \"A1.1\", \"E2.7\", \"14.6\", \"5.2.3\") in one bank. Returns how many questions are tagged with exactly that code, where it sits in the bank's topics, and a link to the bank filtered to just that code, which you can open with open_page. Use it whenever a student names a code instead of guessing the nearest subtopic.",
+    strict: true,
+    input_schema: {
+      type: "object",
+      properties: {
+        bank: string("The bank id, from search_site or the page the student is on."),
+        code: string("The code as the student wrote it, e.g. \"d2.1\"."),
+      },
+      required: ["bank", "code"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "suggest_options",
+    description: "Show buttons under your reply instead of acting. pages: up to 3 pages the student might want, shown as cards they can tap (nothing opens by itself); use them when you're not sure which page they want, or to suggest a next step (the free full paper, a topic page, notes, plans). Paths follow the same rules as open_page. replies: up to 4 short answers to a question you're asking (e.g. \"SL\", \"HL\"), each a few words; tapping one sends it. Call it at most once per reply, after your lookups.",
+    strict: true,
+    input_schema: {
+      type: "object",
+      properties: {
+        pages: {
+          type: "array",
+          description: "Pages to offer, or empty.",
+          items: {
+            type: "object",
+            properties: { path: string("A site path exactly as a tool returned it, or one listed for open_page."), label: string("A short name for the page.") },
+            required: ["path", "label"],
+            additionalProperties: false,
+          },
+        },
+        replies: strings("Short answers the student can tap, or empty."),
+      },
+      required: ["pages", "replies"],
+      additionalProperties: false,
+    },
+  },
 ];
 
 // ---------- execution ----------
 
-export type ToolOutcome = { content: string; isError?: boolean; navigation?: SiteNavigation };
+/** offers: pages shown as cards only; replies: quick answers shown as buttons. */
+export type ToolOutcome = { content: string; isError?: boolean; navigation?: SiteNavigation; offers?: SiteNavigation[]; replies?: string[] };
 export type ToolContext = {
   data: SiteData;
   navigations: number;
+  /** Whether suggest_options already ran for this message. */
+  suggested?: boolean;
+  /** Exact links tools found this message beyond the fixed destinations (syllabus-code filters): open_page accepts them. */
+  found?: Set<string>;
+  /** Test hook: a bank's questions. */
+  bankQuestions?: (bank: BankSlug) => Promise<readonly UnifiedQuestion[]>;
   /** Whether the student's plan covers a bank (the paper builder's own rule). Missing means no. */
   canBuild?: (bank: string) => boolean;
   /** Test hooks: the builder's questions for a bank, and the seed. */
@@ -348,17 +395,68 @@ function openBankTool(context: ToolContext, input: Record<string, unknown>): Too
   return navigate(context, { kind: "bank", path, label: built.label, bank: built.bank });
 }
 
+/** A path open_page and suggest_options may use: a fixed destination, or a link a tool found for this message. */
+const knownPath = (context: ToolContext, path: string) => (context.data.destinations.has(path) || context.found?.has(path) === true) && Boolean(safeHelperPath(path));
+
 function openPageTool(context: ToolContext, input: Record<string, unknown>): ToolOutcome {
   const path = text(input.path, 600);
   // Only exact, known destinations: an invented path under an allowed section is refused, never guessed at.
-  if (!context.data.destinations.has(path) || !safeHelperPath(path)) {
+  if (!knownPath(context, path)) {
     if (path.startsWith("/past-papers") && !context.data.papers.papers.length) return error("The full-paper library isn't available here. Offer the question bank instead.");
-    if (path.startsWith("/banks/")) return error("Use open_bank for question banks, or a topic link exactly as a tool returned it.");
+    if (path.startsWith("/banks/")) return error("Use open_bank for question banks, a topic link exactly as a tool returned it, or syllabus_code first for a syllabus-code link.");
     return error("That page doesn't exist. Use a link exactly as a tool returned it, or one of the pages listed for open_page.");
   }
   const pathname = path.split("?")[0];
   const bank = pathname.startsWith("/banks/") ? pathname.split("/")[2] : undefined;
   return navigate(context, { kind: "page", path, label: text(input.label, 80) || "Page", ...(bank ? { bank } : {}) });
+}
+
+/** Most page cards and quick replies Pepper may offer under one reply. */
+export const HELPER_MAX_OFFERS = 3;
+export const HELPER_MAX_TOOL_REPLIES = 4;
+
+function suggestOptionsTool(context: ToolContext, input: Record<string, unknown>): ToolOutcome {
+  if (context.suggested) return error("You've already offered options for this message. Write your reply now.");
+  const pages = Array.isArray(input.pages) ? input.pages.filter(isRecord).slice(0, HELPER_MAX_OFFERS + 2) : [];
+  const offers: SiteNavigation[] = [];
+  const refused: string[] = [];
+  for (const page of pages) {
+    const path = text(page.path, 600);
+    if (!knownPath(context, path)) { refused.push(path || "(empty)"); continue; }
+    if (offers.some((offer) => offer.path === path) || offers.length >= HELPER_MAX_OFFERS) continue;
+    const pathname = path.split("?")[0];
+    const bank = pathname.startsWith("/banks/") ? pathname.split("/")[2] : undefined;
+    offers.push({ kind: "page", path, label: text(page.label, 80) || "Page", ...(bank ? { bank } : {}) });
+  }
+  const replies = [...new Set(list(input.replies).filter((reply) => reply.length <= 40))].slice(0, HELPER_MAX_TOOL_REPLIES);
+  if (!offers.length && !replies.length) {
+    return error(refused.length ? `Those pages don't exist (${refused.slice(0, 3).join(", ")}). Use links exactly as a tool returned them.` : "Give at least one page or reply.");
+  }
+  context.suggested = true;
+  return {
+    content: JSON.stringify({ shown: { pages: offers.map((offer) => offer.label), replies }, ...(refused.length ? { skipped: refused.slice(0, 3) } : {}), note: "Shown as buttons under your reply. Mention them briefly; don't repeat the links." }),
+    ...(offers.length ? { offers } : {}),
+    ...(replies.length ? { replies } : {}),
+  };
+}
+
+/** Official syllabus code to the bank's own exact filter. */
+export async function syllabusCodeTool(context: ToolContext, input: Record<string, unknown>): Promise<ToolOutcome> {
+  const bank = text(input.bank, 80);
+  const subject = subjectFor(context.data, bank);
+  if (!subject) return error(`No bank "${bank}". Use search_site to find the bank id.`);
+  const questions = await (context.bankQuestions ?? loadBankQuestions)(bank as BankSlug);
+  const result = findSyllabusCode(questions, bank, text(input.code, 40));
+  if (!result) return error("That isn't a syllabus code. Pass the code as written, e.g. \"D2.1\" or \"14.6\".");
+  if (!result.tagged) return json({ code: result.code, matches: [], note: `${subject.name} isn't tagged by syllabus code. Use bank_details and pick the subtopic that covers it; say it's the closest match.` });
+  if (!result.matches.length) return json({ code: result.code, matches: [], note: `No ${subject.name} questions are tagged ${result.code}. Check the code and the bank (SL/HL, Core/Extended, the syllabus year), or use bank_details for the nearest subtopic.` });
+  context.found ??= new Set();
+  for (const match of result.matches) context.found.add(match.link);
+  return json({
+    code: result.code,
+    matches: result.matches.map((match) => ({ tag: match.ref, questions: match.questions, topic: match.topic, subtopics: match.subtopics, link: match.link })),
+    note: "Each link opens the bank filtered to exactly this code (open it with open_page). Several matches are usually Core and Extended versions: pick the student's, or ask.",
+  });
 }
 
 const quote = (value: unknown) => `“${text(value, 40)}”`;
@@ -374,6 +472,8 @@ export function siteToolStep(name: string, input: unknown, data: SiteData): stri
     case "build_practice_set": return `Building a set from ${subject(fields.bank) ?? "the bank"}`;
     case "open_bank": return `Opening ${subject(fields.bank) ?? "the bank"}`;
     case "open_page": return `Opening ${text(fields.label, 40) || "the page"}`;
+    case "suggest_options": return "Picking options";
+    case "syllabus_code": return `Looking up ${text(fields.code, 20) || "the code"}`;
     default: return "Working";
   }
 }
@@ -427,6 +527,7 @@ export function runSiteTool(name: string, input: unknown, context: ToolContext):
     case "find_past_papers": return findPapersTool(context.data, input);
     case "open_bank": return openBankTool(context, input);
     case "open_page": return openPageTool(context, input);
+    case "suggest_options": return suggestOptionsTool(context, input);
     default: return error(`Unknown tool ${name}.`);
   }
 }

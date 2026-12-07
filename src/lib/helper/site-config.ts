@@ -7,10 +7,19 @@ import type { HelperBoard } from "@/lib/helper/config";
  * HELPER_BOARDS. Separate so navigation can stay on for a board even if its question content is ever switched off:
  * the site helper only handles names and links already public in the site search.
  */
-export const HELPER_SITE_BOARDS: Readonly<Record<HelperBoard, boolean>> = { igcse: true, "a-level": true, ib: true, cbse: false };
+export const HELPER_SITE_BOARDS: Readonly<Record<HelperBoard, boolean>> = { igcse: true, "a-level": true, ib: true, cbse: true };
 
-/** Model calls per student message: tool rounds plus the final answer. */
-export const HELPER_SITE_MAX_ROUNDS = 5;
+/**
+ * Model calls per student message: a loose backstop, not a target (OpenAI's agents default to 10, Vercel's AI SDK to 20,
+ * Cursor stops at 25). Real work rarely needs more than a few; loops are caught earlier by loop detection in site-agent.
+ */
+export const HELPER_SITE_MAX_ROUNDS = 20;
+/** From this call on, Pepper is told it is running low on steps and should finish with what it has. */
+export const HELPER_SITE_WIND_DOWN_ROUND = 15;
+/** After this long working on one message, the next call is the last: it answers with what it has (the route allows 300 s). */
+export const HELPER_SITE_WIND_DOWN_MS = 180_000;
+/** What the Continue button sends after a reply that was wound down before the job was done. */
+export const HELPER_CONTINUE_TEXT = "Continue where you left off.";
 /** Pages Pepper may open for one message. */
 export const HELPER_SITE_MAX_NAVIGATIONS = 1;
 

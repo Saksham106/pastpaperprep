@@ -52,6 +52,14 @@ export type HelperTraceMeta = {
   named?: boolean;
   /** The browser's random chat id: PostHog's `$ai_session_id`, so one chat's messages group into a session. */
   chat?: string;
+  /** Why the reply was wound down early (step backstop, loop, repeated errors, time), for tuning the limits. */
+  stopped?: "rounds" | "loop" | "errors" | "time";
+  /** Tool calls in the message, how many failed, and how many were blocked as exact repeats. */
+  toolCalls?: number;
+  toolErrors?: number;
+  toolRepeats?: number;
+  /** The student pressed Continue after a wound-down reply. */
+  continued?: boolean;
 };
 
 /** The text of one message exchange: the history sent (photos already reduced to a marker) and the reply. */
@@ -120,6 +128,11 @@ export function buildGenerationProperties(
   if (meta.guest === true) properties.guest = true;
   if (meta.rules === true) properties.rules = true;
   if (meta.named === true) properties.named = true;
+  if (meta.stopped === "rounds" || meta.stopped === "loop" || meta.stopped === "errors" || meta.stopped === "time") properties.stopped = meta.stopped;
+  for (const [key, value] of [["tool_calls", meta.toolCalls], ["tool_errors", meta.toolErrors], ["tool_repeats", meta.toolRepeats]] as const) {
+    if (typeof value === "number" && Number.isInteger(value) && value >= 0) properties[key] = value;
+  }
+  if (meta.continued === true) properties.continued = true;
   if (typeof meta.chat === "string" && CHAT_ID.test(meta.chat)) properties.$ai_session_id = meta.chat;
   return properties;
 }
