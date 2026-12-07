@@ -244,7 +244,7 @@ async function handlePOST(request: Request) {
 
   // Model-call analytics: counts collected per round, plus the message text below, sent after the response has finished.
   const rounds: HelperRoundStats[] = [];
-  const outcome: { refused: boolean; navigated: boolean; creditsSpent: number; stopped?: HelperStopReason; toolCalls?: number; toolErrors?: number; toolRepeats?: number } = { refused: false, navigated: false, creditsSpent: userId ? cost : 0 };
+  const outcome: { refused: boolean; navigated: boolean; creditsSpent: number; stopped?: HelperStopReason; toolCalls?: number; toolErrors?: number; toolRepeats?: number; visuals?: number } = { refused: false, navigated: false, creditsSpent: userId ? cost : 0 };
   const continued = parsed.messages.at(-1)?.text === HELPER_CONTINUE_TEXT;
   // What the student typed and what Pepper wrote, for the owner's message log (photos reduced to a marker).
   const conversation: HelperConversation = {
@@ -259,7 +259,7 @@ async function handlePOST(request: Request) {
       browserConsent,
       ...(parsed.analyticsId ? { guestAnalyticsId: parsed.analyticsId } : {}),
       rounds,
-      meta: { surface, mode: parsed.mode, photo: Boolean(parsed.image), ...fileCounts, ...(question ? { bank: question.bank } : {}), refused: outcome.refused, navigated: outcome.navigated, creditsReserved: userId ? cost : 0, creditsSpent: outcome.creditsSpent, tier, guest: !userId, ...(named ? { named: true } : {}), ...(parsed.chat ? { chat: parsed.chat } : {}), ...(outcome.stopped ? { stopped: outcome.stopped } : {}), ...(outcome.toolCalls !== undefined ? { toolCalls: outcome.toolCalls, toolErrors: outcome.toolErrors, toolRepeats: outcome.toolRepeats } : {}), ...(continued ? { continued: true } : {}) },
+      meta: { surface, mode: parsed.mode, photo: Boolean(parsed.image), ...fileCounts, ...(question ? { bank: question.bank } : {}), refused: outcome.refused, navigated: outcome.navigated, creditsReserved: userId ? cost : 0, creditsSpent: outcome.creditsSpent, tier, guest: !userId, ...(named ? { named: true } : {}), ...(parsed.chat ? { chat: parsed.chat } : {}), ...(outcome.stopped ? { stopped: outcome.stopped } : {}), ...(outcome.toolCalls !== undefined ? { toolCalls: outcome.toolCalls, toolErrors: outcome.toolErrors, toolRepeats: outcome.toolRepeats } : {}), ...(outcome.visuals ? { visuals: outcome.visuals } : {}), ...(continued ? { continued: true } : {}) },
       conversation,
     })));
   } catch {
@@ -294,6 +294,7 @@ async function handlePOST(request: Request) {
           send: (event) => {
             if (event.type === "text") { sentText = true; conversation.output += event.text; replyText += event.text; }
             if (event.type === "navigate") conversation.output += `\n${HELPER_OPENED_NOTE(event.label, event.path)}`;
+            if (event.type === "artifact") conversation.output += `\n[Visual: ${event.artifact.kind}]`;
             send(event);
           },
           signal: abort.signal,
@@ -307,8 +308,9 @@ async function handlePOST(request: Request) {
         outcome.toolCalls = result.toolCalls;
         outcome.toolErrors = result.toolErrors;
         outcome.toolRepeats = result.repeats;
+        outcome.visuals = result.visuals;
         if (result.stopped) outcome.stopped = result.stopped;
-        if (!result.sentText && !result.navigated) {
+        if (!result.sentText && !result.navigated && !result.visuals) {
           // Nothing reached the student: give the message back (only ever before the first words).
           await giveBack();
           outcome.creditsSpent = 0;

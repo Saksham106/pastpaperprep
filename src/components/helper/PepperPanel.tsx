@@ -5,12 +5,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type SetStateAction } from "react";
 import { courseToneForBank } from "@/components/CourseIcon";
+import { ArtifactFrame, ArtifactGone } from "@/components/helper/ArtifactFrame";
 import { HelperFace } from "@/components/helper/HelperFace";
 import { HelperMessage } from "@/components/helper/HelperMessage";
 import { creditsLeft, OutOfCredits } from "@/components/helper/PepperCredits";
 import type { PepperLayout } from "@/components/helper/usePepperLayout";
 import { chatSessionId, forgetGuestChat, forgetSiteChat, PHOTO_SENT, recallGuestChat, rememberGuestChat, questionThread, recallSiteChat, rememberSiteChat, siteThread, type SiteOpened, type SiteTurn } from "@/components/helper/site-chat-memory";
 import { getCatalogBank } from "@/lib/catalog";
+import { HELPER_MAX_ARTIFACTS, helperArtifactsNote, type HelperArtifact } from "@/lib/helper/artifacts";
 import { addPendingFiles, HelperRequestError, photoToDataUrl, type PendingFile } from "@/lib/helper/client";
 import { HELPER_MAX_FILES, helperFilesNote } from "@/lib/helper/files";
 import { HELPER_CREDIT_COST, HELPER_FREE_WEEKLY_MESSAGES, helperCreditCost, type HelperCredits } from "@/lib/helper/credits";
@@ -49,7 +51,7 @@ const toneFor = (bank: string) => {
 function historyText(turn: SiteTurn): string {
   // Offered pages weren't opened: the reply's own words already name them.
   const notes = (turn.opened ?? []).filter((o) => !o.offer).map((o) => HELPER_OPENED_NOTE(o.label, o.path));
-  return [turn.text, turn.photo ? HELPER_PHOTO_NOTE : "", turn.files?.length ? helperFilesNote(turn.files) : "", ...notes].filter(Boolean).join("\n");
+  return [turn.text, turn.photo ? HELPER_PHOTO_NOTE : "", turn.files?.length ? helperFilesNote(turn.files) : "", turn.artifacts?.length ? helperArtifactsNote(turn.artifacts) : "", ...notes].filter(Boolean).join("\n");
 }
 
 const ATTACHED_ID = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$/;
@@ -264,7 +266,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
     // Continue carries the wound-down reply's ticket, so the server can make the pair cost one message.
     const lastTurn = turns.at(-1);
     const continueTicket = text === HELPER_CONTINUE_TEXT && lastTurn?.role === "assistant" && lastTurn.more ? lastTurn.ticket : undefined;
-    const history = turns.filter((turn) => turn.text || turn.opened?.length || turn.files?.length || turn.photo).slice(-HELPER_MAX_TURNS).map((turn) => ({ role: turn.role, text: historyText(turn) }));
+    const history = turns.filter((turn) => turn.text || turn.opened?.length || turn.files?.length || turn.photo || turn.artifacts?.length).slice(-HELPER_MAX_TURNS).map((turn) => ({ role: turn.role, text: historyText(turn) }));
     const replyIndex = turns.length + 1;
     const sentFiles = attach.map((file) => ({ kind: file.kind, name: file.name, ...(file.kind === "image" ? { preview: file.dataUrl } : {}) }));
     setTurns((existing) => [...existing, { role: "user", text, ...(image ? { photo: image } : {}), ...(sentFiles.length ? { files: sentFiles } : {}) }, { role: "assistant", text: "" }]);
@@ -286,9 +288,10 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
     let ticket: string | undefined;
     let choices: NonNullable<SiteTurn["choices"]> = [];
     let replies: string[] = [];
+    let artifacts: HelperArtifact[] = [];
     const update = () => setTurns((existing) => [...existing.slice(0, -1), {
       role: "assistant", text: reply, opened: [...opened], ...(attached ? { attached } : {}), ...(more ? { more, ...(ticket ? { ticket } : {}) } : {}),
-      ...(choices.length ? { choices } : {}), ...(replies.length ? { replies } : {}),
+      ...(choices.length ? { choices } : {}), ...(replies.length ? { replies } : {}), ...(artifacts.length ? { artifacts } : {}),
     }]);
     try {
       const outcome: { failure: { message: string; status: number } | null } = { failure: null };
@@ -311,6 +314,11 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
         else if (event.type === "step") setSteps((existing) => [...existing, event.label]);
         else if (event.type === "choices") { choices = event.options; update(); }
         else if (event.type === "replies") { replies = event.options; update(); }
+        else if (event.type === "artifact") {
+          if (artifacts.length >= HELPER_MAX_ARTIFACTS) return;
+          artifacts = [...artifacts, event.artifact];
+          update();
+        }
         else if (event.type === "attach") {
           if (question) return;
           attached = event.question;
@@ -340,17 +348,17 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
       }, controller.signal);
       if (!current()) return;
       const { failure } = outcome;
-      if (failure && !reply && !opened.length) throw new HelperRequestError(failure.message, failure.status);
+      if (failure && !reply && !opened.length && !artifacts.length) throw new HelperRequestError(failure.message, failure.status);
       if (failure) setError(failure.message);
       const mark = mode === "mark" ? parseMarkLine(reply) : null;
       if (mark && mark.score >= mark.total) setCelebrate(replyIndex);
-      trackProductEvent("helper_result", { ...analytics, mode, opened: opened.length, rules, ...(more ? { more: true } : {}), ...(mark ? { score: mark.score, total: mark.total } : {}) });
+      trackProductEvent("helper_result", { ...analytics, mode, opened: opened.length, rules, ...(artifacts.length ? { visuals: artifacts.length, visualKinds: [...new Set(artifacts.map((artifact) => artifact.kind))].join(",") } : {}), ...(more ? { more: true } : {}), ...(mark ? { score: mark.score, total: mark.total } : {}) });
       setHop((count) => count + 1);
       if (opened.length) onNavigated?.();
     } catch (caught) {
       if (controller.signal.aborted || !current()) return;
       const status = caught instanceof HelperRequestError ? caught.status : 0;
-      if (reply || opened.length) {
+      if (reply || opened.length || artifacts.length) {
         // The connection dropped part-way: keep what arrived, say it was cut off, and put the message back to resend.
         reply += reply ? `\n\n_${HELPER_STREAM_CUT_OFF}_` : "";
         update();
@@ -617,6 +625,9 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
                 : <Image unoptimized width={0} height={0} src={turn.photo} alt="Your working" className={styles.thumb} />)}{turn.files?.length ? <SentFiles files={turn.files} /> : null}{turn.text && <p>{turn.text}</p>}</div>
               : <div key={index} className={`${styles.assistant} ${styles.enter}`}>
                 {turn.text && <HelperMessage text={turn.text} complete={!(busy && index === turns.length - 1)} celebrate={celebrate === index} />}
+                {turn.artifacts?.map((artifact, at) => artifact.content
+                  ? <ArtifactFrame key={`${index}:${at}`} artifact={artifact} />
+                  : <ArtifactGone key={`${index}:${at}`} title={artifact.title} />)}
                 {savedScores.has(index) && <p className={styles.savedScore}>Saved to your progress</p>}
                 {turn.opened?.map((page) => (
                   <Link key={page.path} className={styles.opened} href={page.path} data-helper-open={page.offer ? undefined : page.path}

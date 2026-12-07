@@ -150,6 +150,26 @@ describe("site agent", () => {
     expect(events).toContainEqual({ type: "replies", options: ["SL", "HL"] });
     expect(events.some((event) => event.path === "/made-up")).toBe(false);
   });
+
+  it("sends a visual under the reply, counts it, and refuses more than two", async () => {
+    const draw = (title: string) => ({ tool: { name: "show_artifact", input: { kind: "svg", title, content: "<svg viewBox=\"0 0 1 1\"></svg>" } } });
+    const { api, sent } = fakeApi([draw("One"), draw("Two"), draw("Three"), { deltas: ["See the graphs below."] }]);
+    const events: Array<Record<string, unknown>> = [];
+    const result = await runSiteAgent({ api, model: "m", data: DATA, messages: [{ role: "user", content: "graph it" }], send: (event) => events.push(event as never) });
+    expect(events.filter((event) => event.type === "artifact").map((event) => (event.artifact as { title: string }).title)).toEqual(["One", "Two"]);
+    expect(events).toContainEqual({ type: "step", label: "Drawing One" });
+    expect(result).toMatchObject({ visuals: 2, toolErrors: 1 });
+    expect(JSON.stringify(sent[3])).toContain("already shown 2 visuals");
+  });
+
+  it("refuses a visual that breaks the rules, telling Pepper why", async () => {
+    const { api, sent } = fakeApi([{ tool: { name: "show_artifact", input: { kind: "svg", title: "Bad", content: "<div>no</div>" } } }, { deltas: ["Sorry."] }]);
+    const events: Array<Record<string, unknown>> = [];
+    const result = await runSiteAgent({ api, model: "m", data: DATA, messages: [{ role: "user", content: "draw" }], send: (event) => events.push(event as never) });
+    expect(events.some((event) => event.type === "artifact")).toBe(false);
+    expect(result.visuals).toBe(0);
+    expect(JSON.stringify(sent[1])).toContain("single <svg> element");
+  });
 });
 
 describe("syllabus codes in the agent", () => {

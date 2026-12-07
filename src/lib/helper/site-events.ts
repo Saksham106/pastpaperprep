@@ -1,4 +1,5 @@
 // Browser-safe: the site helper's stream, one JSON event per line, and the browser's reader for it.
+import { parseArtifact, type HelperArtifact } from "@/lib/helper/artifacts";
 import { HelperRequestError } from "@/lib/helper/client";
 import type { HelperMode } from "@/lib/helper/config";
 import { parseHelperCredits, parseHelperGuest, type HelperCredits, type HelperGuestAllowance } from "@/lib/helper/credits";
@@ -32,7 +33,9 @@ export type SiteHelperEvent =
   /** Questions to pick from, shown as cards; tapping one attaches it. */
   | { type: "choices"; options: PepperChoice[] }
   /** Short answers to Pepper's question, shown as buttons that send them. */
-  | { type: "replies"; options: string[] };
+  | { type: "replies"; options: string[] }
+  /** A visual shown under the reply, drawn in a sandboxed frame. */
+  | { type: "artifact"; artifact: HelperArtifact };
 
 /** One line of the stream, or null for anything malformed or unsafe (a navigation to a path we don't allow). */
 export function parseSiteEvent(line: string): SiteHelperEvent | null {
@@ -93,6 +96,10 @@ export function parseSiteEvent(line: string): SiteHelperEvent | null {
     case "replies": {
       const options = [...new Set((Array.isArray(event.options) ? event.options : []).filter((option): option is string => typeof option === "string").map((option) => option.trim()).filter((option) => option && option.length <= 60))].slice(0, HELPER_MAX_REPLIES);
       return options.length ? { type: "replies", options } : null;
+    }
+    case "artifact": {
+      const artifact = parseArtifact(event.artifact);
+      return artifact ? { type: "artifact", artifact } : null;
     }
     case "error":
       return typeof event.message === "string" ? { type: "error", message: event.message, status: typeof event.status === "number" ? event.status : 0 } : null;

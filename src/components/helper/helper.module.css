@@ -567,6 +567,22 @@
 .opened b { display: block; font-weight: 650; }
 .opened small { display: block; color: var(--muted); font: 600 .66rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
 
+/* A visual Pepper drew: a sandboxed frame under the reply, sized by what it reports. */
+.artifact {
+  margin: 10px 0 0;
+  padding: 0;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.artifact figcaption { padding: 7px 12px; border-bottom: 1px solid var(--line); color: var(--muted); font: 600 .66rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.artifact iframe { display: block; width: 100%; border: 0; background: transparent; }
+.artifactLoading { background: linear-gradient(90deg, transparent, var(--cobalt-faint), transparent) 0 0 / 200% 100%; animation: artifactShimmer 1.4s linear infinite; }
+.artifactGone p { margin: 0; padding: 10px 12px; color: var(--muted); font-size: .85rem; }
+@keyframes artifactShimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .artifactLoading { animation: none; } }
+
 @media (max-width: 640px) {
   .siteLauncher { padding: 7px; }
   .siteLauncher span { display: none; }
