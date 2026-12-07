@@ -6,7 +6,7 @@ vi.mock("server-only", () => ({}));
 vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
 
 import { BANK_CATALOG } from "@/lib/catalog";
-import { bankProgress, loadIndexQuestions, loadPracticePreferences, loadPracticeRows, type PracticeReader, type PreferencesReader } from "@/lib/practice-progress-server";
+import { bankProgress, loadIndexQuestions, loadPracticePreferences, loadPracticeRows, loadPracticeRowsOrThrow, type PracticeReader, type PreferencesReader } from "@/lib/practice-progress-server";
 
 function reader(pages: Array<{ data: unknown[] | null; error: unknown }>) {
   const ranges: Array<[number, number]> = [];
@@ -28,6 +28,14 @@ describe("loadPracticeRows", () => {
   it("drops unknown banks and fails closed (null) on a read error", async () => {
     expect(await loadPracticeRows(reader([{ data: [{ ...row(1), bank_slug: "not-a-bank" }, row(2)], error: null }]).client, "u1")).toHaveLength(1);
     expect(await loadPracticeRows(reader([{ data: null, error: { message: "boom" } }]).client, "u1")).toBeNull();
+  });
+});
+
+describe("loadPracticeRowsOrThrow", () => {
+  it("returns the same rows, and throws the database error itself for jobs to log its code", async () => {
+    expect(await loadPracticeRowsOrThrow(reader([{ data: [row(1)], error: null }]).client, "u1")).toHaveLength(1);
+    const denied = { code: "42501", message: "permission denied" };
+    await expect(loadPracticeRowsOrThrow(reader([{ data: null, error: denied }]).client, "u1")).rejects.toBe(denied);
   });
 });
 

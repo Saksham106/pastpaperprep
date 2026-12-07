@@ -1,5 +1,5 @@
 import "server-only";
-import { loadPracticePreferences, loadPracticeRows, type PracticeReader, type PreferencesReader } from "@/lib/practice-progress-server";
+import { loadPracticePreferences, loadPracticeRowsOrThrow, type PracticeReader, type PreferencesReader } from "@/lib/practice-progress-server";
 import { weekGradesFrom } from "@/lib/parent-updates";
 import type { ParentUpdatesDeps } from "@/lib/parent-updates-job";
 import { loadPracticeResults } from "@/lib/practice-results-server";
@@ -34,7 +34,7 @@ export function liveParentUpdatesDeps(admin: Admin, emailConfig: ReturnType<type
       if (error) throw error;
       return data ?? [];
     },
-    practiceRows: (userId) => loadPracticeRows(admin as unknown as PracticeReader, userId),
+    practiceRows: (userId) => loadPracticeRowsOrThrow(admin as unknown as PracticeReader, userId),
     async streaksOn(userId) {
       const preferences = await loadPracticePreferences(admin as unknown as PreferencesReader, userId);
       return preferences.available && preferences.streaksOn;
