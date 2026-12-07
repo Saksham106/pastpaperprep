@@ -74,6 +74,16 @@ export function parseSiteEvent(line: string): SiteHelperEvent | null {
 }
 
 /** Sends one message and hands each event to onEvent as it arrives. Throws HelperRequestError for HTTP errors. */
+/** Shown under a reply whose stream stopped before the server finished it. */
+export const HELPER_STREAM_CUT_OFF = "The reply was cut off. Send it again to retry.";
+
+/** Thrown when the stream ends without a `done` or `error` event: a dropped connection, not a finished reply. */
+export class HelperStreamCutOff extends HelperRequestError {
+  constructor() {
+    super(HELPER_STREAM_CUT_OFF, 0);
+  }
+}
+
 export async function streamPepper(
   input: { messages: HelperTurn[]; page: string; question?: { bank: string; questionId: string }; named?: boolean; mode?: HelperMode; image?: string; chat?: string; recent?: { bank: string; questionId: string }; analyticsId?: string },
   onEvent: (event: SiteHelperEvent) => void,
@@ -102,12 +112,16 @@ export async function streamPepper(
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
+  // Every reply the server finishes ends with `done` or `error`; a stream that just stops was cut off on the way.
+  let ended = false;
   const flush = (final: boolean) => {
     const lines = buffer.split("\n");
     buffer = final ? "" : lines.pop() ?? "";
     for (const line of lines) {
       const event = line.trim() ? parseSiteEvent(line) : null;
-      if (event) onEvent(event);
+      if (!event) continue;
+      if (event.type === "done" || event.type === "error") ended = true;
+      onEvent(event);
     }
   };
   for (;;) {
@@ -118,4 +132,5 @@ export async function streamPepper(
   }
   buffer += decoder.decode();
   flush(true);
+  if (!ended && !signal?.aborted) throw new HelperStreamCutOff();
 }

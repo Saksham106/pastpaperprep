@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
   adminRpc: vi.fn(),
   fetchAccessEntitlements: vi.fn(),
   loadHelperContext: vi.fn(),
+  fetchHelperContext: vi.fn(async (access: unknown) => access),
   stream: vi.fn(),
   after: vi.fn(),
   capture: vi.fn<(input: unknown) => Promise<void>>(async () => {}),
@@ -26,7 +27,8 @@ vi.mock("@/lib/custom-bundle-access", () => ({ fetchAccessEntitlements: mocks.fe
 vi.mock("@/lib/helper/named-question", () => ({ resolveNamedQuestion: mocks.resolveNamedQuestion, fullPaperLink: mocks.fullPaperLink }));
 vi.mock("@/lib/helper/context", () => {
   class HelperAccessError extends Error {}
-  return { HelperAccessError, loadHelperContext: mocks.loadHelperContext };
+  // The access check stands in for the whole load: what it resolves is what the download returns.
+  return { HelperAccessError, authorizeHelperContext: (...args: unknown[]) => mocks.loadHelperContext(...args), fetchHelperContext: mocks.fetchHelperContext };
 });
 vi.mock("@/lib/helper/site-tools", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/helper/site-tools")>();

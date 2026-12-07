@@ -56,22 +56,6 @@ export async function runSiteAgent(options: {
     const startedAt = Date.now();
     let final: Anthropic.Beta.BetaMessage;
     let roundText = false;
-    try {
-    const stream = api.stream({
-      model,
-      max_tokens: MAX_TOKENS,
-      system: [{ type: "text", text: PEPPER_SYSTEM, cache_control: { type: "ephemeral" } }],
-      // Also cache the conversation so far: each tool round re-sends it, and the next round reads it from cache.
-      cache_control: { type: "ephemeral" },
-      tools: SITE_TOOLS,
-      // The last round must answer in words, so a looping model still ends with a reply.
-      ...(lastRound ? { tool_choice: { type: "none" as const } } : {}),
-      messages,
-      // Sonnet 5.5 at medium effort (owner decision, 2026-11-25).
-      output_config: { effort: "medium" },
-      // Haiku has no server-side refusal fallback.
-      ...(model.includes("haiku") ? {} : { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const }),
-    }, { signal });
     const emit = (text: string) => {
       if (!text) return;
       // Words from an earlier round stay on screen: start this round's on a new paragraph.
@@ -88,6 +72,22 @@ export async function runSiteAgent(options: {
       opening = null;
       emit(withoutPlaceholderLine(held));
     };
+    try {
+    const stream = api.stream({
+      model,
+      max_tokens: MAX_TOKENS,
+      system: [{ type: "text", text: PEPPER_SYSTEM, cache_control: { type: "ephemeral" } }],
+      // Also cache the conversation so far: each tool round re-sends it, and the next round reads it from cache.
+      cache_control: { type: "ephemeral" },
+      tools: SITE_TOOLS,
+      // The last round must answer in words, so a looping model still ends with a reply.
+      ...(lastRound ? { tool_choice: { type: "none" as const } } : {}),
+      messages,
+      // Sonnet 5.5 at medium effort (owner decision, 2026-11-25).
+      output_config: { effort: "medium" },
+      // Haiku has no server-side refusal fallback.
+      ...(model.includes("haiku") ? {} : { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const }),
+    }, { signal });
     for await (const event of stream) {
       if (event.type === "content_block_delta" && event.delta.type === "text_delta" && event.delta.text) {
         if (opening === null) { emit(event.delta.text); continue; }
@@ -101,6 +101,9 @@ export async function runSiteAgent(options: {
       const status = (error as { status?: unknown } | null)?.status;
       // A student closing the reply aborts the stream: that is a cancellation, not a model failure.
       const cancelled = signal?.aborted === true;
+      // A connection that drops mid-line keeps the words already written (the route then says the reply was cut off).
+      // A held line that is only a placeholder token is still dropped by flushOpening.
+      if (!cancelled) flushOpening();
       options.onRound?.({
         round, model, stopReason: null, inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0,
         latencyMs: Date.now() - startedAt, error: !cancelled, ...(cancelled ? { cancelled: true } : {}),
