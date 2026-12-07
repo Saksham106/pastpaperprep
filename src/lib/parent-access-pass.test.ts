@@ -21,7 +21,7 @@ describe("parent practice pass", () => {
   });
 
   it("never counts for PDF export", () => {
-    const pass = passEntitlement(row({ product_id: "bundle_all", selected_bank_ids: [] }), Date.now() - 1000)!;
+    const pass = passEntitlement(row({ product_id: "bundle_all", selected_bank_ids: [] }), NOW)!;
     const paid: AccessEntitlement = { productId: "bank_ib_sl", status: "active", startsAt: "2026-01-01T00:00:00Z", expiresAt: null };
     const rows = [paid, pass];
     expect(withoutPass(rows)).toEqual([paid]);
