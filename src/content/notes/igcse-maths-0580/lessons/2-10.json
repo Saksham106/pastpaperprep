@@ -737,13 +737,15 @@
           "hint": "$400 \\times 2^{2} = 1600$ and $400 \\times 2^{3} = 3200$. Where between does $3000$ come?",
           "answer": {
             "value": 2.9,
-            "tolerance": 0.05
+            "tolerance": 0.1
           },
-          "explain": "The line $N = 3000$ meets the curve just before $t = 3$, at about $t = 2.9$ hours.",
+          "explain": "The line $N = 3000$ meets the curve just before $t = 3$, at about $t = 2.9$ hours. Any answer from $2.8$ to $3.0$ is accepted.",
           "verify": {
             "kind": "numeric",
             "truth": "log(3000/400)/log(2)",
-            "dp": 1
+            "dp": 1,
+            "reading": true,
+            "maxTolerance": 0.1
           }
         }
       ]

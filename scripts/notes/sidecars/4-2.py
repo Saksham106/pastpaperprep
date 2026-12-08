@@ -380,8 +380,6 @@ CHECKS = {
     "check-quiz-shape": lambda text: check_shape(text, QUIZ_EDGES, QUIZ_FREQS),
     "ex-deliveries-cf": lambda tex: check_numbers(tex, "cumulative frequencies", running_totals(DELIVERY_FREQS)),
     "ex-deliveries-read": deliveries_read,
-    "check-cf-30th-percentile": lambda v, tolerance: check_numeric(v, percentile(30), sf=3, tolerance=tolerance),
-    "check-cf-more-than-25": lambda v, tolerance: check_numeric(v, N_ORDERS - cf_at(25), sf=3, tolerance=tolerance),
     "ex-orders-box-plot": orders,
     "ex-compare-classes": compare_iqrs,
     "check-whisker-end": lambda v, tolerance: check_numeric(v, whisker_end(40, 52, [66, 70, 71]), sf=3, tolerance=tolerance),
@@ -392,8 +390,6 @@ NUMERIC = {
     "before-upper-fence": {"sf": 3},
     "check-missing-frequency": {"sf": 3},
     "check-waits-below-20": {"sf": 3},
-    "check-cf-30th-percentile": {"sf": 3},
-    "check-cf-more-than-25": {"sf": 3},
     "check-whisker-end": {"sf": 3},
 }
 

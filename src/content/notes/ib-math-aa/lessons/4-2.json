@@ -400,24 +400,38 @@
         {
           "type": "check",
           "id": "check-cf-30th-percentile",
-          "prompt": "Use the delivery-times graph to find the $30$th percentile.",
+          "prompt": "Read from the delivery-times graph: find the $30$th percentile.",
           "hint": "Find $30\\%$ of $200$ first, then read across.",
           "answer": {
             "value": 20,
-            "tolerance": 0
+            "tolerance": 0.5
           },
-          "explain": "$\\frac{30}{100} \\times 200 = 60$. The graph reaches $60$ at $t = 20$, so the $30$th percentile is $20$ minutes."
+          "explain": "$\\frac{30}{100} \\times 200 = 60$. The graph reaches $60$ at $t = 20$, so the $30$th percentile is $20$ minutes. Any reading from $19.5$ to $20.5$ minutes is accepted.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "15 + (30*200/100 - 20)/(60 - 20)*(20 - 15)",
+            "dp": 0,
+            "reading": true,
+            "maxTolerance": 0.5
+          }
         },
         {
           "type": "check",
           "id": "check-cf-more-than-25",
-          "prompt": "Use the delivery-times graph. How many orders took more than $25$ minutes?",
+          "prompt": "Read from the delivery-times graph: how many orders took more than $25$ minutes?",
           "hint": "The graph gives the number that took $25$ minutes or less.",
           "answer": {
             "value": 60,
-            "tolerance": 0
+            "tolerance": 2
           },
-          "explain": "The graph gives $140$ orders at $25$ minutes or less, so $200 - 140 = 60$ took longer."
+          "explain": "The graph gives $140$ orders at $25$ minutes or less, so $200 - 140 = 60$ took longer. Any answer from $58$ to $62$ is accepted.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "200 - 140",
+            "dp": 0,
+            "reading": true,
+            "maxTolerance": 2
+          }
         }
       ]
     },

@@ -237,17 +237,19 @@
         {
           "type": "check",
           "id": "check-initial-rate",
-          "prompt": "Use tangent 1 in the figure to determine the initial rate, in $\\pu{mol dm-3 s-1}$. Give 2 significant figures.",
-          "hint": "Tangent 1 runs from $\\pu{0.80 mol dm-3}$ at $\\pu{0 s}$ down to zero at $\\pu{50 s}$.",
+          "prompt": "Read tangent 1 from the figure and use it to estimate the initial rate, in $\\pu{mol dm-3 s-1}$. Give 2 significant figures.",
+          "hint": "Read where tangent 1 meets each axis. The rate is the size of its gradient.",
           "answer": {
             "value": 0.016,
-            "tolerance": 0
+            "tolerance": 0.001
           },
-          "explain": "Gradient $= \\frac{0 - 0.80}{50} = -0.016$, so the initial rate is $\\pu{0.016 mol dm-3 s-1}$.",
+          "explain": "Tangent 1 runs from $\\pu{0.80 mol dm-3}$ at $\\pu{0 s}$ down to zero at about $\\pu{50 s}$. Gradient $= \\frac{0 - 0.80}{50} = -0.016$, so the initial rate is $\\pu{0.016 mol dm-3 s-1}$. Any answer from $0.015$ to $0.017$ is accepted.",
           "verify": {
             "kind": "numeric",
             "truth": "0.80/50",
-            "sf": 2
+            "sf": 2,
+            "reading": true,
+            "maxTolerance": 0.001
           }
         },
         {
