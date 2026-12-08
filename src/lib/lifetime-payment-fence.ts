@@ -48,3 +48,34 @@ export async function expireOpenCheckoutSession(stripe: StripeClient, sessionId:
   const expired = await stripe.checkout.sessions.expire(sessionId);
   if (expired?.status !== "expired") throw new Error("Checkout Session could not be expired");
 }
+
+/**
+ * For changing a pass the account already holds: "pending" while any one-time payment (Lifetime, a pass or a pass
+ * upgrade) is still processing, "disputed" when a paid one is disputed and not refunded. Unlike
+ * oneTimeAccessPaymentBlock, a paid current pass is not a block here.
+ */
+export async function oneTimePaymentUnsettled(stripe: StripeClient, customerId: string): Promise<"pending" | "disputed" | null> {
+  let startingAfter: string | undefined;
+  do {
+    const page = await stripe.checkout.sessions.list({
+      customer: customerId,
+      status: "complete",
+      limit: 100,
+      expand: ["data.payment_intent.latest_charge"],
+      ...(startingAfter ? { starting_after: startingAfter } : {}),
+    });
+    for (const session of page.data) {
+      const type = session.metadata?.purchase_type;
+      if (session.mode !== "payment" || (type !== "lifetime" && type !== "exam_pass" && type !== "exam_pass_upgrade")) continue;
+      const intent = session.payment_intent;
+      if (!intent || typeof intent === "string") return "pending";
+      if (intent.status === "canceled" || intent.status === "requires_payment_method") continue;
+      if (intent.status !== "succeeded") return "pending";
+      const charge = intent.latest_charge;
+      if (charge && typeof charge !== "string" && charge.disputed && !charge.refunded) return "disputed";
+    }
+    if (!page.has_more) return null;
+    startingAfter = page.data.at(-1)?.id;
+    if (!startingAfter) throw new Error("Stripe Checkout Session pagination did not advance");
+  } while (true);
+}

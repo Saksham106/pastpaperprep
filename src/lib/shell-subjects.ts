@@ -7,11 +7,12 @@ export type ShellSubject = { slug: BankSlug; name: string; tone: CourseTone };
 
 /**
  * The upgrade spot's offer, picked on the server from what the plan can buy: `upgrade` (free), `add_subject` (a
- * subscription /pricing can edit), `ask_subject` (an exam pass or grant without every bank: support adds it),
+ * subscription /pricing can edit), `add_to_pass` (an exam pass that takes more subjects: pay the difference on
+ * /pricing), `ask_subject` (a grant, or a pass that can't change now, without every bank: support adds it),
  * `pepper_credits` (every bank already, when Pepper is on), or null.
  */
-export type ShellOffer = "upgrade" | "add_subject" | "ask_subject" | "pepper_credits";
-const OFFERS: readonly ShellOffer[] = ["upgrade", "add_subject", "ask_subject", "pepper_credits"];
+export type ShellOffer = "upgrade" | "add_subject" | "add_to_pass" | "ask_subject" | "pepper_credits";
+const OFFERS: readonly ShellOffer[] = ["upgrade", "add_subject", "add_to_pass", "ask_subject", "pepper_credits"];
 
 /** What the sidebar needs about the signed-in student (GET /api/shell, and seeded by Home). */
 export type ShellState = { subjects: ShellSubject[]; plan: "free" | "paid"; offer: ShellOffer | null; name: string | null };
@@ -55,8 +56,8 @@ export function shellStateFor({ recent, entitlements, pass, available, name, pla
   pass?: AccessEntitlement | null;
   available: readonly Bank[];
   name: string | null;
-  /** /pricing's plan editor is open to this account (`shellPlanEditable`). */
-  planEditable: boolean;
+  /** /pricing's plan editor is open to this account (true), or its exam pass takes more subjects ("pass"): `shellPlanEditable`. */
+  planEditable: boolean | "pass";
   /** Pepper is on, so its credit packs are for sale. */
   pepper: boolean;
   now?: Date;
@@ -66,7 +67,7 @@ export function shellStateFor({ recent, entitlements, pass, available, name, pla
   const paid = available.some(({ slug }) => hasBankAccess(slug, entitlements, now));
   const allAccess = available.length > 0 && included.length === available.length;
   const planAllAccess = available.length > 0 && available.every(({ slug }) => hasBankAccess(slug, entitlements, now));
-  const offer: ShellOffer | null = !paid ? "upgrade" : planAllAccess ? (pepper ? "pepper_credits" : null) : planEditable ? "add_subject" : "ask_subject";
+  const offer: ShellOffer | null = !paid ? "upgrade" : planAllAccess ? (pepper ? "pepper_credits" : null) : planEditable === "pass" ? "add_to_pass" : planEditable ? "add_subject" : "ask_subject";
   return { subjects: pickSubjects({ recent, included, allAccess, available }), plan: paid ? "paid" : "free", offer, name };
 }
 

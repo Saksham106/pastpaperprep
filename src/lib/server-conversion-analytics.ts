@@ -7,7 +7,7 @@ import { BANK_CATALOG } from "@/lib/catalog";
 import { validateCustomBankIds } from "@/lib/custom-bundles";
 import type { BankSlug } from "@/lib/banks";
 
-type ConversionOutcome = "signup_confirmed" | "payment_initial_paid" | "payment_renewal_paid" | "lifetime_paid" | "exam_pass_paid";
+type ConversionOutcome = "signup_confirmed" | "payment_initial_paid" | "payment_renewal_paid" | "lifetime_paid" | "exam_pass_paid" | "exam_pass_upgrade_paid";
 type ConversionInput = {
   /** Canonical app account ID resolved by the authenticated/server billing path. */
   userId: string;

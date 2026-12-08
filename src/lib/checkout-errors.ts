@@ -18,6 +18,7 @@ export const CHECKOUT_ERROR_CODES = [
   "EXAM_PASS_HAS_PLAN",
   "ONE_TIME_PAYMENT_PENDING",
   "SALE_UNAVAILABLE",
+  "NO_EXAM_PASS",
 ] as const;
 
 export type CheckoutErrorCode = (typeof CHECKOUT_ERROR_CODES)[number];
@@ -57,6 +58,7 @@ const COPY: Record<CheckoutErrorCode, CheckoutErrorCopy> = {
   EXAM_PASS_HAS_PLAN: { message: "You already have a plan. Turn off renewal, then get a pass once it ends.", action: SUBSCRIPTION_LINK },
   ONE_TIME_PAYMENT_PENDING: { message: "Your payment is still being confirmed. Check back in a minute.", action: { kind: "link", href: "/account", label: "View account" } },
   SALE_UNAVAILABLE: { message: "The sale price isn’t available right now. Try again in a few minutes.", action: SUPPORT_LINK },
+  NO_EXAM_PASS: { message: "This pass can’t be changed now. Refresh the page to see your access.", action: { kind: "link", href: "/account", label: "View account" } },
 };
 
 export function copyForCheckoutError(code: CheckoutErrorCode): CheckoutErrorCopy {
