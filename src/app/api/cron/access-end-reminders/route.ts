@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { planEditableWith, reminderMode, type ReminderSubscription } from "@/lib/access-end-reminder";
 import { runAccessEndReminders, type ReminderJobDeps } from "@/lib/access-end-reminder-job";
+import { logCronCrash, logCronOff, logCronPreflightFailed, logCronRun } from "@/lib/cron-run-log";
 import { createStripeClient } from "@/lib/stripe";
 import { getStripeConfig, isStripeBillingEnabled, type StripeConfig } from "@/lib/stripe-config";
 import { hasOpenBilling } from "@/lib/subscription-lifecycle";
@@ -102,17 +103,19 @@ function liveDeps(stripe: Stripe, admin: ReturnType<typeof createAdminClient>, e
  * ACCESS_END_REMINDER_MODE: `off` (default, does nothing), `dry_run` (lists who would be emailed),
  * `send`. `?dry_run=1` always lists without writing or sending, whatever the mode.
  */
+const JOB = "access_end_reminders";
+
 export async function GET(request: Request) {
   if (!authorized(request)) return json({ error: "Unauthorized" }, 401);
   const mode = reminderMode();
   const explicitDryRun = new URL(request.url).searchParams.get("dry_run") === "1";
-  if (mode === "off" && !explicitDryRun) return json({ status: "off" });
+  if (mode === "off" && !explicitDryRun) { logCronOff(JOB); return json({ status: "off" }); }
   const dryRun = mode !== "send" || explicitDryRun;
-  if (!isStripeBillingEnabled()) return json({ error: "Billing is not available" }, 503);
+  if (!isStripeBillingEnabled()) { logCronPreflightFailed(JOB, "billing_unavailable"); return json({ error: "Billing is not available" }, 503); }
   // "Keep my plan" lands on the cancel flow's undo, which only works with the plan editor on.
-  if (process.env.STRIPE_PLAN_EDITOR_ENABLED !== "true") return json({ error: "Undo is unavailable, so no reminders" }, 409);
+  if (process.env.STRIPE_PLAN_EDITOR_ENABLED !== "true") { logCronPreflightFailed(JOB, "undo_unavailable"); return json({ error: "Undo is unavailable, so no reminders" }, 409); }
   const emailConfig = transactionalEmailConfig();
-  if (!dryRun && !emailConfig) return json({ error: "Email is not configured" }, 503);
+  if (!dryRun && !emailConfig) { logCronPreflightFailed(JOB, "email_not_configured"); return json({ error: "Email is not configured" }, 503); }
 
   try {
     const config = getStripeConfig();
@@ -121,9 +124,11 @@ export async function GET(request: Request) {
       { nowSeconds: Math.floor(Date.now() / 1000), dryRun, siteUrl: config.siteUrl },
     );
     console.info("Access-end reminders", { dryRun: result.dryRun, scanned: result.scanned, notDue: result.notDue, counts: result.counts });
+    logCronRun(JOB, result, result.rows.flatMap((row) => row.failure ? [row.failure] : []));
     return json(result);
   } catch (error) {
     console.error("Access-end reminder run failed", error instanceof Error ? { name: error.name } : { type: typeof error });
+    logCronCrash(JOB, error);
     return json({ error: "Reminder run failed" }, 503);
   }
 }

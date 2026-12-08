@@ -58,23 +58,36 @@ export async function hasAnyPractice(supabase: unknown, userId: string): Promise
   }
 }
 
+type PracticeTable = "attempts" | "practice_results";
+
 /**
  * Every practised question for the account (read in pages), or null when the read fails. `attempts` holds each
  * question's first reveal; `practice_results` adds later visits (a Yes / Partly / No or a Pepper mark).
  */
-export async function loadPracticeRows(supabase: PracticeReader, userId: string, table: "attempts" | "practice_results" = "attempts"): Promise<PracticeRow[] | null> {
+export async function loadPracticeRows(supabase: PracticeReader, userId: string, table: PracticeTable = "attempts"): Promise<PracticeRow[] | null> {
+  return (await readPracticeRows(supabase, userId, table)).rows;
+}
+
+/** The same read for server jobs: a failed read throws the database error, so the job can log its code. */
+export async function loadPracticeRowsOrThrow(supabase: PracticeReader, userId: string, table: PracticeTable = "attempts"): Promise<PracticeRow[]> {
+  const read = await readPracticeRows(supabase, userId, table);
+  if (read.rows === null) throw read.error ?? new Error("Practice rows read returned no data");
+  return read.rows;
+}
+
+async function readPracticeRows(supabase: PracticeReader, userId: string, table: PracticeTable): Promise<{ rows: PracticeRow[]; error?: undefined } | { rows: null; error: unknown }> {
   const rows: PracticeRow[] = [];
   for (let page = 0; page < MAX_PAGES; page += 1) {
     const { data, error } = await supabase.from(table).select("bank_slug, question_id, created_at")
       .eq("user_id", userId).order("created_at", { ascending: true }).range(page * PAGE, page * PAGE + PAGE - 1);
-    if (error || !data) return null;
+    if (error || !data) return { rows: null, error };
     for (const row of data) {
       if (!getBank(row.bank_slug)) continue;
       rows.push({ bank: row.bank_slug, questionId: currentQuestionId(row.bank_slug, row.question_id), at: new Date(row.created_at) });
     }
     if (data.length < PAGE) break;
   }
-  return rows;
+  return { rows };
 }
 
 export async function loadPracticePreferences(supabase: PreferencesReader, userId: string): Promise<PracticePreferences> {

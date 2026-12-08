@@ -178,6 +178,15 @@ describe("runAccessEndReminders", () => {
     // The first lookup fails; for the second plan, the first one ends later, so it keeps access going.
     const result = await run(d);
     expect(result.counts).toEqual({ lookup_failed: 1, other_access: 1 });
+    expect(result.rows.find((row) => row.outcome === "lookup_failed")?.failure).toBe("other");
+  });
+
+  it("a denied database read records its SQLSTATE, never the message", async () => {
+    const denied = Object.assign(new Error("permission denied for table entitlements"), { code: "42501" });
+    const result = await run(deps({ entitlementsFor: vi.fn(async () => { throw denied; }) }));
+    expect(result.counts).toEqual({ lookup_failed: 1 });
+    expect(result.rows[0].failure).toBe("42501");
+    expect(JSON.stringify(result)).not.toContain("permission denied");
   });
 
   it("a renewal preview failure leaves the amount out and still sends", async () => {

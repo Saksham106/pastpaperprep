@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import { findAccessEndingNotice, otherAccessOutlasts, planEditableWith, reminderMode, type ReminderSubscription } from "@/lib/access-end-reminder";
 import { LAPSED_SUBSCRIPTION_STATUSES } from "@/lib/checkout-errors";
+import { safeFailureCode } from "@/lib/safe-failure-code";
 import { withFailureReporting } from "@/lib/route-failure-reporting";
 import { findFailedRenewal, hasLapsedSubscription, readPaymentFailureReason, withFailureReason } from "@/lib/payment-failed-notice";
 import { createStripeClient } from "@/lib/stripe";
 import { listCustomerSubscriptions } from "@/lib/stripe-customer-subscriptions";
 import { getStripeConfig, isStripeBillingEnabled } from "@/lib/stripe-config";
+import { serverLog } from "@/lib/server-logs";
 import { hasOpenBilling } from "@/lib/subscription-lifecycle";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -67,6 +69,8 @@ async function handleGET(request: Request) {
     if (ending) {
       // Lifetime or complimentary All Access keeps the student studying: nothing is ending for them.
       const { data: entitlements, error: entitlementError } = await admin.from("entitlements").select("product_id,status,source,expires_at").eq("user_id", user.id);
+      // A failed read hides the strip; log it so a permissions or schema break can't stay silent.
+      if (entitlementError) serverLog("error", "payment_notice_entitlement_read_failed", { failure_code: safeFailureCode(entitlementError) });
       if (entitlementError || otherAccessOutlasts(entitlements ?? [], Date.parse(ending.endsAt) / 1000)) ending = null;
       // Same guard as the undo: with an open Checkout or bill, "Keep my plan" would be refused, so don't offer it.
       else if (await hasOpenBilling(stripe, customerId).catch(() => true)) ending = null;

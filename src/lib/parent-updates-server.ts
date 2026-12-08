@@ -1,5 +1,5 @@
 import "server-only";
-import { loadPracticePreferences, loadPracticeRows, type PracticeReader, type PreferencesReader } from "@/lib/practice-progress-server";
+import { loadPracticePreferences, loadPracticeRows, loadPracticeRowsOrThrow, type PracticeReader, type PreferencesReader } from "@/lib/practice-progress-server";
 import { weekGradesFrom } from "@/lib/parent-updates";
 import type { ParentUpdatesDeps } from "@/lib/parent-updates-job";
 import { loadPracticeResults } from "@/lib/practice-results-server";
@@ -34,13 +34,13 @@ export function liveParentUpdatesDeps(admin: Admin, emailConfig: ReturnType<type
       if (error) throw error;
       return data ?? [];
     },
-    // First reveals plus graded revisits, like /progress: each question counts once a week.
+    // First reveals plus graded revisits, like /progress: each question counts once a week. A failed first read throws.
     async practiceRows(userId) {
       const [first, revisits] = await Promise.all([
-        loadPracticeRows(admin as unknown as PracticeReader, userId),
+        loadPracticeRowsOrThrow(admin as unknown as PracticeReader, userId),
         loadPracticeRows(admin as unknown as PracticeReader, userId, "practice_results"),
       ]);
-      return first ? [...first, ...(revisits ?? [])] : null;
+      return [...first, ...(revisits ?? [])];
     },
     async streaksOn(userId) {
       const preferences = await loadPracticePreferences(admin as unknown as PreferencesReader, userId);

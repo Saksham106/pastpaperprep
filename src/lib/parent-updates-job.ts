@@ -1,5 +1,6 @@
 import { buildWeeklyEmail, dueWeek, EMPTY_WEEKS_BEFORE_PAUSE, summariseWeek, type WeekGrades } from "@/lib/parent-updates";
 import type { PracticeRow } from "@/lib/practice-progress";
+import { safeFailureCode } from "@/lib/safe-failure-code";
 import type { EmailMessage, EmailPayload, EmailResult } from "@/lib/transactional-email";
 
 /**
@@ -16,7 +17,8 @@ export type ActiveUpdate = {
 
 export type ParentUpdatesDeps = {
   listActive(limit: number): Promise<ActiveUpdate[]>;
-  practiceRows(userId: string): Promise<PracticeRow[] | null>;
+  /** Throws the database error when the read fails, so the run can log its code. */
+  practiceRows(userId: string): Promise<PracticeRow[]>;
   streaksOn(userId: string): Promise<boolean>;
   /** Questions graded this week (self or Pepper); null when none or the read failed. */
   grades(userId: string, weekStart: string, timeZone: string): Promise<WeekGrades | null>;
@@ -30,7 +32,11 @@ export type ParentUpdatesDeps = {
 };
 
 export type ParentUpdateOutcome = "not_due" | "would_send" | "sent" | "already_sent" | "send_failed" | "send_outcome_unknown" | "paused" | "stopped_before_send" | "lookup_failed";
-export type ParentUpdatesRunResult = { dryRun: boolean; scanned: number; counts: Partial<Record<ParentUpdateOutcome, number>> };
+export type ParentUpdatesRunResult = {
+  dryRun: boolean; scanned: number; counts: Partial<Record<ParentUpdateOutcome, number>>;
+  /** One safe code (SQLSTATE, PostgREST, or "other") per lookup_failed, for the cron_run log. Never error text. */
+  failures: string[];
+};
 
 /** About 380 free accounts today; far more active parent updates in one run means something is wrong. */
 export const MAX_PARENT_UPDATES_PER_RUN = 500;
@@ -40,6 +46,7 @@ export async function runParentUpdates(deps: ParentUpdatesDeps, options: { now: 
   if (active.length > MAX_PARENT_UPDATES_PER_RUN) throw new Error("Parent update run exceeds its safety cap");
   const counts: ParentUpdatesRunResult["counts"] = {};
   const count = (outcome: ParentUpdateOutcome) => { counts[outcome] = (counts[outcome] ?? 0) + 1; };
+  const failures: string[] = [];
 
   for (const update of active) {
     try {
@@ -48,7 +55,6 @@ export async function runParentUpdates(deps: ParentUpdatesDeps, options: { now: 
       const [rows, streaksOn, grades] = await Promise.all([
         deps.practiceRows(update.user_id), deps.streaksOn(update.user_id), deps.grades(update.user_id, week.weekStart, update.time_zone).catch(() => null),
       ]);
-      if (!rows) { count("lookup_failed"); continue; }
       const summary = summariseWeek(rows, { weekStart: week.weekStart, timeZone: update.time_zone, now: options.now, streaksOn, grades });
       // The evening run sees the count the morning run already wrote for this week: don't add it again.
       const counted = update.quiet_week === week.weekStart;
@@ -87,9 +93,10 @@ export async function runParentUpdates(deps: ParentUpdatesDeps, options: { now: 
         // Left "sending": the next run retries the identical payload under the same key.
         count("send_outcome_unknown");
       }
-    } catch {
+    } catch (error) {
       count("lookup_failed");
+      failures.push(safeFailureCode(error));
     }
   }
-  return { dryRun: options.dryRun, scanned: active.length, counts };
+  return { dryRun: options.dryRun, scanned: active.length, counts, failures };
 }
