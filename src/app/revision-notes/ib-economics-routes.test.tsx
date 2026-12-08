@@ -1,12 +1,12 @@
-// The IB Economics course: the same thin route wrappers as IB Biology. Lessons follow the 2022 guide's four units plus an
+// The IB Economics course: the same thin route wrappers as IB Biology, published. Lessons follow the 2022 guide's four units plus an
 // exam-skills topic; practice is by bank subtopic, except 1.4 and the exam-skills lessons (no bank label fits).
-// Data-derived: it holds with no lessons written (as at the start) and with all 65.
+// Data-derived; all 65 lessons are written.
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: vi.fn() }));
 
-import { getCourse, lessonPath } from "@/lib/course-notes/course";
+import { coursePaths, getCourse, lessonPath } from "@/lib/course-notes/course";
 import { notesCardForBank, notesLinksForBank } from "@/lib/course-notes/group-lessons";
 import { lessonPractice, topicStages } from "@/lib/course-notes/practice";
 import { courseNotesVisible } from "@/lib/course-notes/visibility";
@@ -27,12 +27,18 @@ beforeEach(() => { saved = process.env.NOTES_PREVIEW; delete process.env.NOTES_P
 afterEach(() => { if (saved === undefined) delete process.env.NOTES_PREVIEW; else process.env.NOTES_PREVIEW = saved; });
 
 describe("IB Economics course", () => {
-  it("has 61 unit lessons and 4 exam-skills lessons, each guide line taught once", () => {
+  it("is published, with 61 unit lessons and 4 exam-skills lessons, each guide line taught once", () => {
+    expect(course.published).toBe(true);
+    expect(courseNotesVisible(course.slug)).toBe(true);
     expect(course.items.items).toHaveLength(65);
+    expect(course.lessons).toHaveLength(65);
     expect(course.topics.map((topic) => topic.label ?? topic.name)).toEqual(["Unit 1", "Unit 2", "Unit 3", "Unit 4", "Exam skills"]);
     const ids = course.items.items.flatMap((entry) => entry.bullets.map((bullet) => bullet.id));
     expect(new Set(ids).size).toBe(ids.length);
     expect(course.items.items.filter((entry) => entry.topic === 5)).toHaveLength(4);
+    expect(coursePaths()).toContain(lessonPath(course, course.lessons[0]!));
+    expect(Object.keys(notesLinksForBank("ib-economics-hl") ?? {}).length).toBeGreaterThan(0);
+    expect(notesCardForBank("ib-economics-sl")).toBeDefined();
   });
 
   it("when unpublished: nothing in the sitemap and no bank links or cards", () => {
