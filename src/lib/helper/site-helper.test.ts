@@ -251,7 +251,7 @@ describe("runSiteAgent", () => {
     ]);
     const events: unknown[] = [];
     const result = await runSiteAgent({ api, model: "claude-opus-5-5", data: DATA, messages: buildSiteMessages({ page: "/", messages: [{ role: "user", text: "2024 number questions" }] }), send: (event) => events.push(event) });
-    expect(result).toEqual({ sentText: true, navigated: true, refused: false, rounds: expect.any(Number), stopped: null, toolCalls: expect.any(Number), toolErrors: 0, repeats: 0, visuals: 0 });
+    expect(result).toEqual({ sentText: true, navigated: true, refused: false, rounds: expect.any(Number), stopped: null, toolCalls: expect.any(Number), toolErrors: 0, repeats: 0, visuals: 0, searches: 0 });
     expect(events).toEqual([
       { type: "step", label: "Checking IGCSE Maths 0580" },
       { type: "step", label: "Opening IGCSE Maths 0580" },

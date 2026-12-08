@@ -7,6 +7,7 @@ import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type S
 import { courseToneForBank } from "@/components/CourseIcon";
 import { ArtifactFrame, ArtifactGone } from "@/components/helper/ArtifactFrame";
 import { HelperFace } from "@/components/helper/HelperFace";
+import { HelperSources } from "@/components/helper/HelperSources";
 import { HelperMessage } from "@/components/helper/HelperMessage";
 import { creditsLeft, OutOfCredits } from "@/components/helper/PepperCredits";
 import type { PepperLayout } from "@/components/helper/usePepperLayout";
@@ -24,6 +25,7 @@ import { recentQuestionFor, visibleQuestionIds } from "@/lib/helper/recent-quest
 import { BANK_OPEN_EVENT, HELPER_CONTINUE_TEXT, HELPER_GUEST_STARTERS, HELPER_SITE_STARTERS, type BankOpenDetail } from "@/lib/helper/site-config";
 import { HELPER_STREAM_CUT_OFF, streamPepper } from "@/lib/helper/site-events";
 import { helperPageContext, helperPageKind } from "@/lib/helper/site-paths";
+import { helperSourcesNote, type HelperSource } from "@/lib/helper/web-search";
 import { browserGuestAnalyticsId, trackProductEvent } from "@/lib/product-analytics";
 import { createClient } from "@/lib/supabase/browser";
 import styles from "./helper.module.css";
@@ -51,7 +53,7 @@ const toneFor = (bank: string) => {
 function historyText(turn: SiteTurn): string {
   // Offered pages weren't opened: the reply's own words already name them.
   const notes = (turn.opened ?? []).filter((o) => !o.offer).map((o) => HELPER_OPENED_NOTE(o.label, o.path));
-  return [turn.text, turn.photo ? HELPER_PHOTO_NOTE : "", turn.files?.length ? helperFilesNote(turn.files) : "", turn.artifacts?.length ? helperArtifactsNote(turn.artifacts) : "", ...notes].filter(Boolean).join("\n");
+  return [turn.text, turn.photo ? HELPER_PHOTO_NOTE : "", turn.files?.length ? helperFilesNote(turn.files) : "", turn.artifacts?.length ? helperArtifactsNote(turn.artifacts) : "", turn.sources?.length ? helperSourcesNote(turn.sources) : "", ...notes].filter(Boolean).join("\n");
 }
 
 const ATTACHED_ID = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$/;
@@ -289,9 +291,10 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
     let choices: NonNullable<SiteTurn["choices"]> = [];
     let replies: string[] = [];
     let artifacts: HelperArtifact[] = [];
+    let sources: HelperSource[] = [];
     const update = () => setTurns((existing) => [...existing.slice(0, -1), {
       role: "assistant", text: reply, opened: [...opened], ...(attached ? { attached } : {}), ...(more ? { more, ...(ticket ? { ticket } : {}) } : {}),
-      ...(choices.length ? { choices } : {}), ...(replies.length ? { replies } : {}), ...(artifacts.length ? { artifacts } : {}),
+      ...(choices.length ? { choices } : {}), ...(replies.length ? { replies } : {}), ...(artifacts.length ? { artifacts } : {}), ...(sources.length ? { sources } : {}),
     }]);
     try {
       const outcome: { failure: { message: string; status: number } | null } = { failure: null };
@@ -314,6 +317,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
         else if (event.type === "step") setSteps((existing) => [...existing, event.label]);
         else if (event.type === "choices") { choices = event.options; update(); }
         else if (event.type === "replies") { replies = event.options; update(); }
+        else if (event.type === "sources") { sources = event.sources; update(); }
         else if (event.type === "artifact") {
           if (artifacts.length >= HELPER_MAX_ARTIFACTS) return;
           artifacts = [...artifacts, event.artifact];
@@ -352,7 +356,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
       if (failure) setError(failure.message);
       const mark = mode === "mark" ? parseMarkLine(reply) : null;
       if (mark && mark.score >= mark.total) setCelebrate(replyIndex);
-      trackProductEvent("helper_result", { ...analytics, mode, opened: opened.length, rules, ...(artifacts.length ? { visuals: artifacts.length, visualKinds: [...new Set(artifacts.map((artifact) => artifact.kind))].join(",") } : {}), ...(more ? { more: true } : {}), ...(mark ? { score: mark.score, total: mark.total } : {}) });
+      trackProductEvent("helper_result", { ...analytics, mode, opened: opened.length, rules, ...(artifacts.length ? { visuals: artifacts.length, visualKinds: [...new Set(artifacts.map((artifact) => artifact.kind))].join(",") } : {}), ...(sources.length ? { sources: sources.length } : {}), ...(more ? { more: true } : {}), ...(mark ? { score: mark.score, total: mark.total } : {}) });
       setHop((count) => count + 1);
       if (opened.length) onNavigated?.();
     } catch (caught) {
@@ -628,6 +632,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
                 {turn.artifacts?.map((artifact, at) => artifact.content
                   ? <ArtifactFrame key={`${index}:${at}`} artifact={artifact} />
                   : <ArtifactGone key={`${index}:${at}`} title={artifact.title} />)}
+                {turn.sources?.length && !(busy && index === turns.length - 1) ? <HelperSources sources={turn.sources} analytics={analytics} /> : null}
                 {savedScores.has(index) && <p className={styles.savedScore}>Saved to your progress</p>}
                 {turn.opened?.map((page) => (
                   <Link key={page.path} className={styles.opened} href={page.path} data-helper-open={page.offer ? undefined : page.path}

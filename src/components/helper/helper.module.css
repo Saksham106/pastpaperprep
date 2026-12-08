@@ -581,6 +581,18 @@
 .artifactLoading { background: linear-gradient(90deg, transparent, var(--cobalt-faint), transparent) 0 0 / 200% 100%; animation: artifactShimmer 1.4s linear infinite; }
 .artifactGone p { margin: 0; padding: 10px 12px; color: var(--muted); font-size: .85rem; }
 @keyframes artifactShimmer { to { background-position: -200% 0; } }
+
+/* Web pages a reply cited: small numbered links under it. */
+.sources { margin-top: 10px; }
+.sources > small { display: block; margin-bottom: 4px; color: var(--muted); font: 600 .66rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.sources ol { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; counter-reset: source; }
+.sources li { counter-increment: source; }
+.sources a { display: flex; align-items: baseline; gap: 6px; color: var(--ink); font-size: .84rem; text-decoration: none; }
+.sources a::before { content: counter(source); flex: none; color: var(--muted); font: 600 .7rem/1 var(--font-mono); }
+.sources a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sources a em { flex: none; color: var(--muted); font-size: .76rem; font-style: normal; }
+.sources a svg { flex: none; align-self: center; color: var(--muted); }
+.sources a:hover span { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { .artifactLoading { animation: none; } }
 
 @media (max-width: 640px) {

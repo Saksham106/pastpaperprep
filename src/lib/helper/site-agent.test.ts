@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 
-import { HELPER_SITE_TIME_CUT_OFF, LAST_ROUND_NOTE, SKIPPED_TOOL_RESULT, LoopGuard, runSiteAgent, toolFingerprint, WIND_DOWN_NOTE, withoutPlaceholderLine } from "@/lib/helper/site-agent";
+import { HELPER_SITE_TIME_CUT_OFF, LAST_ROUND_NOTE, PEPPER_WEB_SEARCH, pendingServerTool, SKIPPED_TOOL_RESULT, LoopGuard, runSiteAgent, toolFingerprint, WIND_DOWN_NOTE, withoutPlaceholderLine } from "@/lib/helper/site-agent";
 import { siteDestinations, type SiteData } from "@/lib/helper/site-tools";
 
 const base = { index: { version: 2 as const, subjects: [], topics: [] }, papers: { version: 2 as const, papers: [] }, facets: { version: 2 as const, banks: {} }, pages: [] };
@@ -248,5 +248,102 @@ describe("loop guard", () => {
     expect(guard.stuck).toBeNull();
     guard.before("a");
     expect(guard.stuck).toBe("loop");
+  });
+});
+
+describe("web search in the agent", () => {
+  type Played = { events: unknown[]; stop: string; content: unknown[]; searches?: number; drop?: boolean };
+  /** A model that plays raw stream events, and records each call's tools and messages. */
+  function scripted(calls: Played[]) {
+    const params: Array<{ tools: Array<{ name?: string; type?: string; blocked_domains?: string[] }>; messages: unknown[]; tool_choice?: { type: string } }> = [];
+    let call = 0;
+    const api = { stream: (request: { tools: never; messages: unknown[]; tool_choice?: never }) => {
+      params.push(JSON.parse(JSON.stringify({ tools: request.tools, messages: request.messages, tool_choice: request.tool_choice })));
+      const played = calls[Math.min(call++, calls.length - 1)];
+      return {
+        async *[Symbol.asyncIterator]() {
+          for (const event of played.events) yield event;
+          if (played.drop) throw new Error("connection dropped");
+        },
+        finalMessage: async () => ({ model: "m", stop_reason: played.stop, content: played.content, usage: { input_tokens: 1, output_tokens: 1, ...(played.searches ? { server_tool_use: { web_search_requests: played.searches } } : {}) } }),
+      };
+    } } as never;
+    return { api, params };
+  }
+  const search = { type: "content_block_start", index: 0, content_block: { type: "server_tool_use", id: "s1", name: "web_search", input: {} } };
+  const cite = (url: string, title: string) => ({ type: "content_block_delta", index: 1, delta: { type: "citations_delta", citation: { type: "web_search_result_location", url, title, cited_text: "…", encrypted_index: "x" } } });
+  const words = (text: string) => ({ type: "content_block_delta", index: 1, delta: { type: "text_delta", text } });
+
+  it("offers web search last, with other revision sites blocked, and the basic tool on Haiku", async () => {
+    const { api, params } = scripted([{ events: [words("Hi.")], stop: "end_turn", content: [{ type: "text", text: "Hi." }] }]);
+    await runSiteAgent({ api, model: "claude-sonnet-5-5", data: DATA, messages: [{ role: "user", content: "hi" }], send: () => {} });
+    const tool = params[0].tools.at(-1)!;
+    expect(tool).toEqual(JSON.parse(JSON.stringify(PEPPER_WEB_SEARCH)));
+    expect(tool).toMatchObject({ type: "web_search_20260209", name: "web_search" });
+    // No search limit of our own (owner decision 2026-12-07): the round backstop bounds a message.
+    expect(tool).not.toHaveProperty("max_uses");
+    expect(tool.blocked_domains).toContain("savemyexams.com");
+    const haiku = scripted([{ events: [words("Hi.")], stop: "end_turn", content: [{ type: "text", text: "Hi." }] }]);
+    await runSiteAgent({ api: haiku.api, model: "claude-haiku-5-5", data: DATA, messages: [{ role: "user", content: "hi" }], send: () => {} });
+    expect(haiku.params[0].tools.at(-1)).toMatchObject({ type: "web_search_20250305", blocked_domains: expect.arrayContaining(["znotes.org"]) });
+  });
+
+  it("shows the search as a step, carries on after a pause, and sends each cited page once", async () => {
+    const paused = [{ type: "server_tool_use", id: "s1", name: "web_search", input: { query: "IGCSE timetable 2027" } }];
+    const { api, params } = scripted([
+      { events: [search], stop: "pause_turn", content: paused, searches: 1 },
+      { events: [cite("https://www.cambridgeinternational.org/timetable", "Timetables"), words("Paper 2 is on 4 May."), cite("https://www.cambridgeinternational.org/timetable", "Timetables"), cite("https://www.savemyexams.com/x", "Rival")], stop: "end_turn", content: [{ type: "text", text: "Paper 2 is on 4 May." }], searches: 1 },
+    ]);
+    const events: Array<Record<string, unknown>> = [];
+    const result = await runSiteAgent({ api, model: "m", data: DATA, messages: [{ role: "user", content: "when is paper 2" }], send: (event) => events.push(event as never) });
+    expect(events[0]).toEqual({ type: "step", label: "Searching the web" });
+    // The paused turn goes back as the assistant's, so the model picks up where it stopped.
+    expect(params[1].messages.at(-1)).toEqual({ role: "assistant", content: paused });
+    expect(events.filter((event) => event.type === "sources")).toEqual([{ type: "sources", sources: [{ url: "https://www.cambridgeinternational.org/timetable", title: "Timetables" }] }]);
+    expect(textOf(events as never)).toBe("Paper 2 is on 4 May.");
+    expect(result).toMatchObject({ searches: 2, rounds: 2, stopped: null });
+  });
+
+  it("has no search limit: each paused search goes back exactly as it was, with nothing added after it", async () => {
+    const paused = { events: [search], stop: "pause_turn", content: [{ type: "server_tool_use", id: "s", name: "web_search", input: {} }], searches: 4 };
+    const { api, params } = scripted([paused, paused, paused, { events: [words("Here's what I found.")], stop: "end_turn", content: [{ type: "text", text: "Here's what I found." }] }]);
+    const result = await runSiteAgent({ api, model: "m", data: DATA, messages: [{ role: "user", content: "search a lot" }], send: () => {} });
+    expect(params).toHaveLength(4);
+    for (const call of params.slice(1)) {
+      expect(call.messages.at(-1)).toEqual({ role: "assistant", content: paused.content });
+      expect(call.tools.at(-1)).toMatchObject({ name: "web_search" });
+      expect(call.tool_choice).toBeUndefined();
+    }
+    expect(JSON.stringify(params)).not.toContain("Operator note");
+    expect(result).toMatchObject({ searches: 12, sentText: true });
+  });
+
+  it("keeps the tools on for a final call that still has a search to run", async () => {
+    // A search asked for alongside one of Pepper's own tools runs in the next call, even when that call is the last.
+    const mixed = { events: [search], stop: "tool_use", content: [{ type: "server_tool_use", id: "s1", name: "web_search", input: {} }, { type: "tool_use", id: "t1", name: "open_page", input: { path: "/pricing", label: "Pricing" } }] };
+    const { api, params } = scripted([mixed, { events: [words("Done.")], stop: "end_turn", content: [{ type: "text", text: "Done." }] }]);
+    await runSiteAgent({ api, model: "m", data: DATA, messages: [{ role: "user", content: "x" }], send: () => {}, limits: { maxRounds: 2 } });
+    expect(params[1].tool_choice).toBeUndefined();
+    expect(pendingServerTool(mixed as never)).toBe(true);
+    expect(pendingServerTool({ stop_reason: "tool_use", content: [...mixed.content, { type: "web_search_tool_result", tool_use_id: "s1", content: [] }] } as never)).toBe(false);
+    expect(pendingServerTool({ stop_reason: "end_turn", content: [{ type: "text", text: "x" }] } as never)).toBe(false);
+    // With nothing left to run, the last call answers with tools off.
+    const plain = scripted([{ events: [], stop: "tool_use", content: [{ type: "tool_use", id: "t1", name: "open_page", input: { path: "/pricing", label: "Pricing" } }] }, { events: [words("Done.")], stop: "end_turn", content: [{ type: "text", text: "Done." }] }]);
+    await runSiteAgent({ api: plain.api, model: "m", data: DATA, messages: [{ role: "user", content: "x" }], send: () => {}, limits: { maxRounds: 2 } });
+    expect(plain.params[1].tool_choice).toEqual({ type: "none" });
+  });
+
+  it("still sends the cited pages when the connection drops mid-reply", async () => {
+    const { api } = scripted([{ events: [search, cite("https://www.ibo.org/exam-schedule", "Exam schedule"), words("Paper 1 is on 5 May.\n")], stop: "end_turn", content: [], drop: true }]);
+    const events: Array<Record<string, unknown>> = [];
+    await expect(runSiteAgent({ api, model: "m", data: DATA, messages: [{ role: "user", content: "when is paper 1" }], send: (event) => events.push(event as never) })).rejects.toThrow("connection dropped");
+    expect(textOf(events as never)).toContain("Paper 1 is on 5 May.");
+    expect(events.filter((event) => event.type === "sources")).toEqual([{ type: "sources", sources: [{ url: "https://www.ibo.org/exam-schedule", title: "Exam schedule" }] }]);
+  });
+
+  it("offers no search when the message has the student's files or an attached question", async () => {
+    const { api, params } = scripted([{ events: [words("Hi.")], stop: "end_turn", content: [{ type: "text", text: "Hi." }] }]);
+    await runSiteAgent({ api, model: "m", data: DATA, messages: [{ role: "user", content: "hi" }], send: () => {}, webSearch: false });
+    expect(params[0].tools.some((tool) => tool.name === "web_search")).toBe(false);
   });
 });
