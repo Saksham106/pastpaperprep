@@ -6,7 +6,7 @@
   "title": "Action and use of circuit components",
   "level": "Core",
   "topic": 4,
-  "summary": "When the same current passes through two conductors, the one with more [[resistance|resistance]] has the larger [[potential-difference|p.d.]] across it, because $V = IR$. That is why the components of a [[series-circuit|series circuit]] share the supply p.d. according to their resistances, and why a sensor such as an LDR changes the meter readings in its circuit. Extended students also use the ratio rule for a [[potential-divider|potential divider]] and learn how a slider gives any p.d. from zero up to the supply.",
+  "summary": "When the same current passes through two conductors, the one with more [[resistance|resistance]] has the larger [[potential-difference|p.d.]] across it, because $V = IR$. That is why a sensor such as an LDR changes the meter readings in its circuit. Extended students also use the ratio rule for a [[potential-divider|potential divider]] and learn how a slider gives any p.d. from zero up to the supply.",
   "goals": [
     {
       "text": "Use $V = IR$ to explain why, for a constant current, a conductor with more resistance has a larger p.d. across it.",
@@ -72,7 +72,7 @@
       "type": "check",
       "id": "before-series-current",
       "prompt": "A resistor and a lamp are connected in series with a battery. How does the current in the resistor compare with the current in the lamp?",
-      "hint": "In a series circuit, how many paths can the charge take?",
+      "hint": "In a [[series-circuit|series circuit]], how many paths can the charge take?",
       "options": [
         {
           "text": "it is the same",
@@ -221,7 +221,7 @@
         },
         {
           "type": "mistake",
-          "text": "Deciding whether a voltmeter reading rises or falls before checking which component it is across. Find the voltmeter first. If it is across the fixed resistor, use $V = IR$ for that resistor. If it is across the sensor, the sensor has the rest of the supply p.d., so its reading changes the opposite way."
+          "text": "Deciding whether a voltmeter reading rises or falls before checking which component it is across. Find the voltmeter first. If it is across the fixed resistor, use $V = IR$ for that resistor. (Extended: if it is across the sensor, the sensor has the rest of the supply p.d., so its reading changes the opposite way.)"
         },
         {
           "type": "check",
@@ -571,7 +571,14 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Sensor in series with a fixed resistor across a fixed supply p.d.: if the sensor's resistance rises, the current falls, so the p.d. across the fixed resistor falls and the p.d. across the sensor rises."
+          "text": "Sensor in series with a fixed resistor across a fixed supply p.d.: if the sensor's resistance rises, the current falls, so the p.d. across the fixed resistor falls."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "Sensor in series with a fixed resistor across a fixed supply p.d.: the two p.d.s add up to the supply p.d., so when the p.d. across the fixed resistor falls, the p.d. across the sensor rises."
         },
         {
           "type": "formula",
@@ -591,14 +598,14 @@
     }
   ],
   "mistakes": [
-    "Deciding a voltmeter reading before checking which component it is across. Find the voltmeter first. Across the fixed resistor, use $V = IR$; across the sensor, it reads the supply p.d. minus the fixed resistor's p.d.",
+    "Deciding a voltmeter reading before checking which component it is across. Find the voltmeter first. Across the fixed resistor, use $V = IR$. (Extended: across the sensor, it reads the supply p.d. minus the fixed resistor's p.d.)",
     "Stopping at \"the LDR's resistance increases\". Go on to say what happens to the current and to the p.d. the question asks about.",
     "Getting a sensor backwards. An NTC thermistor's resistance falls as it gets warmer, and an LDR's resistance falls as the light gets brighter.",
     "Extended: turning the ratio upside down. In a potential divider the larger resistor always has the larger p.d.",
     "Extended: using a variable resistor in series to take a lamp's p.d. down to zero. It can't; a variable potential divider can."
   ],
   "examTips": [
-    "\"Explain\" a change in a meter reading: write the chain in order. First the resistance change, then the current, then $V = IR$ for the fixed resistor. If the meter is across the sensor, finish with: the sensor has the rest of the supply p.d.",
+    "\"Explain\" a change in a meter reading: write the chain in order. First the resistance change, then the current, then $V = IR$ for the fixed resistor. (Extended: if the meter is across the sensor, finish with: the sensor has the rest of the supply p.d.)",
     "Paper 1/2 multiple choice on sensor circuits: mark which component the voltmeter is across before you look at the options.",
     "\"Calculate\" with $\\frac{R_1}{R_2} = \\frac{V_1}{V_2}$ (Extended): write the equation, substitute, then give the answer with its unit. Check that the larger resistor has the larger p.d."
   ],

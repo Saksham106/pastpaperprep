@@ -208,6 +208,15 @@ describe("Blocks", () => {
     expect(screen.getByText("HL only extra")).toBeTruthy();
   });
 
+  it("shows the booklet's name under a booklet formula, never under a learn formula", () => {
+    const blocks: Block[] = [
+      { type: "formula", tex: "P(A \\cup B) = P(A) + P(B)", tag: "booklet", bookletId: "bk-me" },
+      { type: "formula", tex: "x^2", tag: "learn", bookletId: "bk-me" } as Block,
+    ];
+    render(<Blocks blocks={blocks} glossary={[]} lessonHref={lessonHref} bookletLabel={(id) => (id === "bk-me" ? "Mutually exclusive events" : undefined)} />);
+    expect(screen.getAllByText("Mutually exclusive events")).toHaveLength(1);
+  });
+
   it("renders formula, figure and interactive blocks", () => {
     const blocks: Block[] = [
       { type: "formula", tex: "x^2", tag: "booklet" },

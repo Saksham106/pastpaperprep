@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { bookletLabels } from "@/lib/course-notes/booklet-label";
 import { isExtension, lessonPath, topicPath, type Course } from "@/lib/course-notes/course";
 import { footerLessons } from "@/lib/course-notes/neighbours";
 import { lessonPractice } from "@/lib/course-notes/practice";
@@ -35,7 +36,7 @@ export function LessonPage({ course, lesson }: { course: Course; lesson: Lesson 
   const isExt = (level: string | undefined) => baseLesson && level === levels.extension;
   const sectionExt = (section: Lesson["sections"][number]) => isExt(section.level);
   const blockExt = (section: Lesson["sections"][number], block: Lesson["sections"][number]["blocks"][number]) => isExt(("level" in block ? block.level : undefined) ?? section.level);
-  const blocksProps = { glossary: course.glossary, figures: course.figures, lessonHref, extensionOnly: levels.labels.extensionOnly, calculatorSnippets: course.calculatorSnippets, markLevel: baseLesson ? levels.extension : undefined };
+  const blocksProps = { glossary: course.glossary, figures: course.figures, lessonHref, extensionOnly: levels.labels.extensionOnly, calculatorSnippets: course.calculatorSnippets, bookletLabel: (id: string) => bookletLabels(course.items).get(id), markLevel: baseLesson ? levels.extension : undefined };
 
   // A section made only of takeaway blocks is the authored "Key takeaways": shown once, in its own band.
   const isTakeaway = (block: Lesson["sections"][number]["blocks"][number]) => block.type === "fact" || (block.type === "formula" && block.cheatSheet === true);

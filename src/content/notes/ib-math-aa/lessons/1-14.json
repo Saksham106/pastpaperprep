@@ -148,7 +148,7 @@
         },
         {
           "type": "text",
-          "text": "Here is the reason in full. From {{lesson:1.12}}, conjugating a sum gives the sum of the conjugates. Conjugating a product gives the product of the conjugates. So $(w^{n})^{*} = (w^{*})^{n}$. A real number is its own conjugate: $a^{*} = a$."
+          "text": "Here is the reason in full. Conjugates respect sums and products. With $v = g + h\\mathrm{i}$ and $w = s + t\\mathrm{i}$: $(v + w)^{*} = (g + s) - (h + t)\\mathrm{i} = v^{*} + w^{*}$, and $(vw)^{*} = (gs - ht) - (gt + hs)\\mathrm{i} = (g - h\\mathrm{i})(s - t\\mathrm{i}) = v^{*}w^{*}$. So $(w^{n})^{*} = (w^{*})^{n}$. A real number is its own conjugate: $a^{*} = a$."
         },
         {
           "type": "text",
@@ -277,7 +277,7 @@
         },
         {
           "type": "formula",
-          "tex": "\\left[r(\\cos\\theta + \\mathrm{i}\\sin\\theta)\\right]^{n} = r^{n}(\\cos n\\theta + \\mathrm{i}\\sin n\\theta) = r^{n}\\mathrm{e}^{\\mathrm{i}n\\theta} = r^{n}\\,\\mathrm{cis}\\,n\\theta",
+          "tex": "\\left[r(\\cos\\theta + \\mathrm{i}\\sin\\theta)\\right]^{n} = r^{n}(\\cos n\\theta + \\mathrm{i}\\sin n\\theta) = r^{n}\\mathrm{e}^{\\mathrm{i}n\\theta} = r^{n}\\,\\mathrm{cis}\\,n\\theta, \\quad n \\in \\mathbb{Z}",
           "tag": "booklet",
           "bookletId": "bk-1-14-de-moivre",
           "cheatSheet": true
@@ -374,7 +374,7 @@
             "By De Moivre, $(\\cos\\theta + \\mathrm{i}\\sin\\theta)^{4} = \\cos 4\\theta + \\mathrm{i}\\sin 4\\theta$.",
             "Write $c = \\cos\\theta$ and $s = \\sin\\theta$. Expand the left side with the binomial theorem: $(c + \\mathrm{i}s)^{4} = c^{4} + 4c^{3}(\\mathrm{i}s) + 6c^{2}(\\mathrm{i}s)^{2} + 4c(\\mathrm{i}s)^{3} + (\\mathrm{i}s)^{4}$.",
             "Use $\\mathrm{i}^{2} = -1$, $\\mathrm{i}^{3} = -\\mathrm{i}$ and $\\mathrm{i}^{4} = 1$: this is $c^{4} + 4\\mathrm{i}c^{3}s - 6c^{2}s^{2} - 4\\mathrm{i}cs^{3} + s^{4}$.",
-            "Two complex numbers are equal when their real parts are equal. So $\\cos 4\\theta = c^{4} - 6c^{2}s^{2} + s^{4}$.",
+            "The two sides are equal complex numbers, so their real parts are equal (and so are their imaginary parts). So $\\cos 4\\theta = c^{4} - 6c^{2}s^{2} + s^{4}$.",
             "Replace $s^{2}$ with $1 - c^{2}$: $c^{4} - 6c^{2}(1 - c^{2}) + (1 - c^{2})^{2} = c^{4} - 6c^{2} + 6c^{4} + 1 - 2c^{2} + c^{4} = 8c^{4} - 8c^{2} + 1$, as required."
           ],
           "answer": "$\\cos(4\\theta) = 8\\cos^{4}\\theta - 8\\cos^{2}\\theta + 1$",
@@ -742,7 +742,7 @@
               "correct": false
             }
           ],
-          "explain": "Multiply the known root by $\\mathrm{i}$: $\\mathrm{i}(3 + \\mathrm{i}) = -1 + 3\\mathrm{i}$. The conjugate $3 - \\mathrm{i}$ is not a root, because $z^{4} - w$ does not have real coefficients."
+          "explain": "Multiply the known root by $\\mathrm{i}$: $\\mathrm{i}(3 + \\mathrm{i}) = -1 + 3\\mathrm{i}$. The four roots are $3 + \\mathrm{i}$ times $1$, $\\mathrm{i}$, $-1$ and $-\\mathrm{i}$: $3 + \\mathrm{i}$, $-1 + 3\\mathrm{i}$, $-3 - \\mathrm{i}$ and $1 - 3\\mathrm{i}$. The conjugate $3 - \\mathrm{i}$ is not among them. The conjugate rule doesn't apply, because $z^{4} - w$ does not have real coefficients."
         }
       ]
     },
@@ -758,7 +758,7 @@
         },
         {
           "type": "formula",
-          "tex": "\\left[r(\\cos\\theta + \\mathrm{i}\\sin\\theta)\\right]^{n} = r^{n}(\\cos n\\theta + \\mathrm{i}\\sin n\\theta) = r^{n}\\mathrm{e}^{\\mathrm{i}n\\theta} = r^{n}\\,\\mathrm{cis}\\,n\\theta",
+          "tex": "\\left[r(\\cos\\theta + \\mathrm{i}\\sin\\theta)\\right]^{n} = r^{n}(\\cos n\\theta + \\mathrm{i}\\sin n\\theta) = r^{n}\\mathrm{e}^{\\mathrm{i}n\\theta} = r^{n}\\,\\mathrm{cis}\\,n\\theta, \\quad n \\in \\mathbb{Z}",
           "tag": "booklet",
           "bookletId": "bk-1-14-de-moivre",
           "cheatSheet": true
@@ -783,7 +783,7 @@
         },
         {
           "type": "fact",
-          "text": "$z^{n} = w$ has $n$ roots, equally spaced $\\frac{2\\pi}{n}$ apart on a circle. The $n$th roots of unity add up to $0$.",
+          "text": "For $w \\neq 0$, $z^{n} = w$ has $n$ roots, equally spaced $\\frac{2\\pi}{n}$ apart on a circle. For $n \\ge 2$, the $n$th roots of unity add up to $0$.",
           "tag": "learn",
           "cheatSheet": true
         },

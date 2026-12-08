@@ -4,11 +4,13 @@ import styles from "./course-notes.module.css";
 
 export const FORMULA_TAG_LABEL: Record<FormulaTag, string> = { booklet: "In the formula booklet", learn: "Learn this" };
 
-export function FormulaBlock({ tex, tag }: { tex: string; tag: FormulaTag }) {
+/** `label` is the booklet's own name for a booklet formula ("Mutually exclusive events"). */
+export function FormulaBlock({ tex, tag, label }: { tex: string; tag: FormulaTag; label?: string }) {
   return (
     <div className={styles.formula}>
       <span className={`${styles.fTag} ${tag === "booklet" ? styles.fTagBooklet : styles.fTagLearn}`}>{FORMULA_TAG_LABEL[tag]}</span>
       <MathHtml as="div" tex={tex} display />
+      {label ? <p className={styles.fLabel}>{label}</p> : null}
     </div>
   );
 }

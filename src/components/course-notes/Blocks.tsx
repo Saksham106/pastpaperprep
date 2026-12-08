@@ -26,9 +26,11 @@ export type BlocksProps = {
    * `data-ext` (hidden in the base view) and tagged with `extensionOnly`. Omitted inside extension content.
    */
   markLevel?: string;
+  /** The booklet's name for a booklet formula's bookletId (see booklet-label.ts). */
+  bookletLabel?: (id: string) => string | undefined;
 };
 
-export function Blocks({ blocks, glossary, lessonHref, figures = {}, extensionOnly = "HL only", calculatorSnippets, markLevel }: BlocksProps) {
+export function Blocks({ blocks, glossary, lessonHref, figures = {}, extensionOnly = "HL only", calculatorSnippets, markLevel, bookletLabel }: BlocksProps) {
   const inline = (text: string, key?: string | number) => <Inline key={key} text={text} glossary={glossary} lessonHref={lessonHref} />;
 
   const check = (block: CheckBlock) => (
@@ -57,7 +59,7 @@ export function Blocks({ blocks, glossary, lessonHref, figures = {}, extensionOn
           </aside>
         );
       case "formula":
-        return <FormulaBlock tex={block.tex} tag={block.tag} />;
+        return <FormulaBlock tex={block.tex} tag={block.tag} label={block.tag === "booklet" && block.bookletId ? bookletLabel?.(block.bookletId) : undefined} />;
       case "result":
         return (
           <aside className={`${styles.side} ${styles.sideNote}`}>

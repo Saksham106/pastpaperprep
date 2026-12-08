@@ -504,14 +504,14 @@
             "No current flows at first, so $\\varepsilon = \\pu{4.50 V}$.",
             "Current with the resistor: $I = \\frac{V}{R} = \\frac{4.05}{12.0} = \\pu{0.3375 A}$.",
             "Lost volts: $Ir = \\varepsilon - V = 4.50 - 4.05 = \\pu{0.45 V}$.",
-            "$r = \\frac{0.45}{0.3375} = 1.333\\ \\Omega$, so 3 s.f. gives $1.33\\ \\Omega$."
+            "$r = \\frac{0.45}{0.3375} = 1.333\\ \\Omega$. The subtraction leaves only 2 significant figures, so give $1.3\\ \\Omega$."
           ],
-          "answer": "$r \\approx 1.33\\ \\Omega$",
+          "answer": "$r \\approx 1.3\\ \\Omega$",
           "video": null,
           "verify": {
             "kind": "rounded",
             "truth": "(4.50 - 4.05)/(4.05/12.0)",
-            "sf": 3,
+            "sf": 2,
             "unit": "Ω"
           }
         },
@@ -806,7 +806,13 @@
         },
         {
           "type": "fact",
-          "text": "NTC thermistor: resistance falls as temperature rises. LDR: resistance falls as light intensity rises. Potential divider: $V_\\text{out} = V_\\text{in}\\,\\frac{R_2}{R_1 + R_2}$; a potentiometer gives any output from zero to $V_\\text{in}$.",
+          "text": "NTC thermistor: resistance falls as temperature rises. LDR: resistance falls as light intensity rises.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Potential divider: $V_\\text{out}$ is the pd across $R_2$, so $V_\\text{out} = V_\\text{in}\\,\\frac{R_2}{R_1 + R_2}$ (negligible internal resistance, nothing drawing current from the output). A load across $R_2$ must first be combined with it in parallel. A potentiometer gives any output from zero to $V_\\text{in}$.",
           "tag": "learn",
           "cheatSheet": true
         }
@@ -826,5 +832,5 @@
     "Advantages and disadvantages of cells: give physics reasons (portability, no emissions where used, internal resistance, stored energy). Cost earns no marks.",
     "In Paper 1A, use limits: a parallel combination is below its smallest resistor, and while a cell supplies current, its terminal pd is less than its emf."
   ],
-  "readingMinutes": 26
+  "readingMinutes": 27
 }

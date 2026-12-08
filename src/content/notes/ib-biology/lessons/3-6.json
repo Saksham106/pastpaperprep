@@ -346,14 +346,16 @@
           "id": "ex-predict-spot",
           "question": "On a thin-layer plate run with a particular solvent, the reference Rf values are: carotene 0.94, chlorophyll a 0.57, chlorophyll b 0.42 and xanthophyll 0.31. The solvent front moves 7.5 cm. Calculate how far from the origin line the chlorophyll b spot should be.",
           "steps": [
-            "Distance moved by pigment $= R_f \\times$ distance moved by solvent front $= 0.42 \\times 7.5 = 3.15$ cm.",
+            "Distance moved by pigment $= R_f \\times$ distance moved by solvent front $= 0.42 \\times 7.5 = 3.15$, so 3.2 cm to 2 significant figures, like the data.",
             "Here xanthophyll runs below both chlorophylls, unlike the figure: always use the given values."
           ],
-          "answer": "$\\text{distance} = 3.15\\text{ cm}$",
+          "answer": "$\\text{distance} \\approx 3.2\\text{ cm}$",
           "video": null,
           "verify": {
-            "kind": "exact",
-            "truth": "0.42*7.5"
+            "kind": "rounded",
+            "truth": "0.42*7.5",
+            "sf": 2,
+            "unit": "cm"
           }
         },
         {
@@ -804,7 +806,7 @@
   ],
   "examTips": [
     "\"Calculate\" an Rf value: show both distances from the origin line, divide, and give 2 decimal places with no unit.",
-    "On limiting-factor graphs (Paper 1A), compare curves at the same point on the horizontal axis: if another curve is higher there, the factor that differs between them limits the lower one.",
+    "On limiting-factor graphs (Paper 1A), compare curves at the same point on the horizontal axis: if another curve that differs in only one factor is higher there, that factor limits the lower curve.",
     "In Paper 1B and Paper 2 data questions, give rates with units, such as cm³ min⁻¹, and identify the independent, dependent and controlled variables by precise names."
   ],
   "readingMinutes": 26
