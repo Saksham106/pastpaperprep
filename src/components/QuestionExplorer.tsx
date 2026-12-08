@@ -21,6 +21,7 @@ import { AnswerPlacementPrompt } from "@/components/AnswerPlacementPrompt";
 import { LargeExportConfirm } from "@/components/LargeExportConfirm";
 import { LARGE_PDF_QUESTIONS } from "@/lib/export-limits";
 import { suggestWorksheetTitle } from "@/lib/worksheet-title";
+import { MAX_SET_QUESTIONS, partSizesInWords, setPartTitle, splitIntoSets } from "@/lib/worksheet-split";
 import { PeriodicTableButton } from "@/components/PeriodicTableButton";
 import { FormulaListButton } from "@/components/FormulaListButton";
 import { hasPeriodicTable } from "@/lib/periodic-table";
@@ -401,7 +402,9 @@ access: ExplorerAccess;
   const allowWorksheetExitRef = useRef(false);
   const worksheetGuardUrlRef = useRef("");
   const worksheetGuardActiveRef = useRef(false);
-  const [savedWorksheet, setSavedWorksheet] = useState<{ href: string; title: string } | null>(null);
+  const [savedWorksheet, setSavedWorksheet] = useState<{ href: string; title: string; sets?: number } | null>(null);
+  /** An edited set grew past the limit: offer to split it instead of failing the save. */
+  const [splitPrompt, setSplitPrompt] = useState(false);
   const worksheetSavingRef = useRef(false);
   const [worksheetLoadFailed, setWorksheetLoadFailed] = useState(false);
   const [worksheetLoading, setWorksheetLoading] = useState(false);
@@ -483,6 +486,7 @@ access: ExplorerAccess;
   /** Saves confirmed since the page loaded; an older bootstrap snapshot must not undo them. */
   const savedEditsRef = useRef(new Map<string, boolean>());
   const worksheetUnsavedDialogRef = useRef<HTMLElement>(null);
+  const worksheetSplitDialogRef = useRef<HTMLElement>(null);
   const explorerRootRef = useRef<HTMLElement>(null);
 
   const bank = bankSlug ?? questions[0]?.bankSlug;
@@ -1346,6 +1350,21 @@ access: ExplorerAccess;
     return () => { document.removeEventListener("keydown", onKeyDown); previousFocus?.focus(); };
   }, [pendingWorksheetAction]);
   useEffect(() => {
+    if (!splitPrompt) return;
+    const dialog = worksheetSplitDialogRef.current;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    dialog?.querySelector<HTMLButtonElement>("button")?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !worksheetSavingRef.current) { event.preventDefault(); setSplitPrompt(false); setPendingWorksheetAction(null); setFailedLeaveSave(false); setConfirmDiscard(false); setWorksheetStatus(""); return; }
+      if (event.key !== "Tab" || !dialog) return;
+      const buttons = [...dialog.querySelectorAll<HTMLButtonElement>("button:not(:disabled)")];
+      if (event.shiftKey && document.activeElement === buttons[0]) { event.preventDefault(); buttons.at(-1)?.focus(); }
+      else if (!event.shiftKey && document.activeElement === buttons.at(-1)) { event.preventDefault(); buttons[0]?.focus(); }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => { document.removeEventListener("keydown", onKeyDown); previousFocus?.focus(); };
+  }, [splitPrompt]);
+  useEffect(() => {
     if (!worksheetId || !indexLoaded || indexError || bootstrapPending || !identityResolved || worksheetReady) return;
     let cancelled = false;
     queueMicrotask(() => { if (!cancelled) setWorksheetLoading(true); });
@@ -1427,6 +1446,12 @@ access: ExplorerAccess;
     if (!scopeIsCurrent()) return false;
     // canExportPdf, not bankAccess: a parent pay link's 3-day pass opens practice but not saved PDFs.
     if (!bank || !resolvedAccess.canExportPdf || !exportQuestions.length || !worksheetName.trim() || !worksheetReady || worksheetLoadFailed || worksheetSavingRef.current) return false;
+    if (splitParts) {
+      if (!worksheetId) return saveSplitSets();
+      setWorksheetStatus("");
+      setSplitPrompt(true);
+      return false;
+    }
     worksheetSavingRef.current = true;
     setWorksheetSaving(true);
     const editingExisting = Boolean(worksheetId);
@@ -1458,6 +1483,76 @@ access: ExplorerAccess;
       return true;
     } catch (error) {
       if (scopeIsCurrent()) setWorksheetStatus(error instanceof Error ? error.message : "Worksheet could not be saved. Try again.");
+      return false;
+    } finally {
+      worksheetSavingRef.current = false;
+      if (scopeIsCurrent()) setWorksheetSaving(false);
+    }
+  };
+
+  const keepEditingAfterSplitPrompt = () => {
+    setSplitPrompt(false);
+    setPendingWorksheetAction(null); setFailedLeaveSave(false); setConfirmDiscard(false);
+    setWorksheetStatus("");
+  };
+  /**
+   * Saves a selection bigger than one set as even sets named "(1 of 2)". New sets are created first and an
+   * edited set is updated last, so a failure part-way leaves the edited set as it was; the questions already
+   * saved leave the selection, so trying again saves only the rest.
+   */
+  const saveSplitSets = async (): Promise<boolean> => {
+    titleLookupRef.current += 1;
+    if (!scopeIsCurrent()) return false;
+    if (!bank || !splitParts || !resolvedAccess.canExportPdf || !worksheetName.trim() || !worksheetReady || worksheetLoadFailed || worksheetSavingRef.current) return false;
+    worksheetSavingRef.current = true;
+    setWorksheetSaving(true);
+    const name = worksheetName.trim();
+    const count = splitParts.length;
+    const editingId = worksheetId;
+    const order = editingId ? [...splitParts.keys()].slice(1).concat(0) : [...splitParts.keys()];
+    const savedIds = new Set<string>();
+    let first: { id: string; title: string; question_ids: string[]; content_mode: PdfContent; revision: number } | null = null;
+    setWorksheetStatus(`Saving ${count} sets…`);
+    try {
+      for (const index of order) {
+        const questionIds = splitParts[index].map((question) => question.id);
+        const updating = Boolean(editingId) && index === 0;
+        const response = await fetch(updating ? `/api/worksheets/${encodeURIComponent(editingId!)}` : "/api/worksheets", {
+          method: updating ? "PATCH" : "POST", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ bank, name: setPartTitle(name, index + 1, count), questionIds, contentMode: pdfContent, ...(updating ? { revision: worksheetRevision } : {}) }),
+        });
+        if (!scopeIsCurrent()) return false;
+        const payload = await response.json();
+        if (!scopeIsCurrent()) return false;
+        if (!response.ok) throw new Error(payload.error || "Worksheet could not be saved. Try again.");
+        for (const id of questionIds) savedIds.add(id);
+        if (index === 0) first = payload.worksheet;
+      }
+      trackProductEvent("worksheet_split_save", { bank, questionCount: pickedQuestions.length, sets: count, source: editingId ? "edit" : "save_dialog" });
+      setSplitPrompt(false);
+      if (editingId && first) {
+        setWorksheetName(first.title);
+        setWorksheetRevision(first.revision);
+        setSelectedIds(new Set(first.question_ids)); setSelectionIsExplicit(true);
+        setWorksheetBaseline(JSON.stringify({ name: first.title, ids: first.question_ids, content: first.content_mode }));
+        setWorksheetStatus(`Saved as ${count} sets. The ${count === 2 ? "other one is" : "others are"} in My Worksheets.`);
+        if (pendingWorksheetAction) finishWorksheetAction(pendingWorksheetAction);
+      } else if (first) {
+        setSavedWorksheet({ href: `/banks/${encodeURIComponent(bank)}?worksheet=${encodeURIComponent(first.id)}`, title: name, sets: count });
+        setSelectedIds(new Set()); setSelectionIsExplicit(false);
+        setWorksheetName(""); setWorksheetBaseline("");
+        setWorksheetStatus("");
+        setPdfOpen(false);
+      }
+      return true;
+    } catch (error) {
+      if (!scopeIsCurrent()) return false;
+      const message = error instanceof Error ? error.message : "Worksheet could not be saved. Try again.";
+      if (savedIds.size) {
+        setSelectedIds((current) => new Set([...current].filter((id) => !savedIds.has(id))));
+        const done = order.filter((index) => splitParts[index].every((question) => savedIds.has(question.id))).length;
+        setWorksheetStatus(`Saved ${done} of ${count} sets to My Worksheets. ${message} The rest are still here, so try again.`);
+      } else setWorksheetStatus(message);
       return false;
     } finally {
       worksheetSavingRef.current = false;
@@ -1751,11 +1846,15 @@ access: ExplorerAccess;
     });
   };
 
-  const exportQuestions = sharedSetView ? [] : worksheetId ? savedSetQuestions : (() => {
+  /** Every question the save would hold, before the one-set limit. */
+  const pickedQuestions = sharedSetView ? [] : worksheetId ? savedSetQuestions : (() => {
     if (!selectionIsExplicit) return filtered.slice(0, MAX_PDF_QUESTIONS);
     const byId = new Map(catalogQuestions.map((question) => [question.id, question]));
-    return [...selectedIds].map((id) => byId.get(id)).filter((question): question is UnifiedQuestion => Boolean(question)).slice(0, MAX_PDF_QUESTIONS);
+    return [...selectedIds].map((id) => byId.get(id)).filter((question): question is UnifiedQuestion => Boolean(question));
   })();
+  /** More than one set holds: the save offers to split them into even sets instead of dropping the rest. */
+  const splitParts = pickedQuestions.length > MAX_SET_QUESTIONS ? splitIntoSets(pickedQuestions) : null;
+  const exportQuestions = worksheetId ? pickedQuestions : pickedQuestions.slice(0, MAX_PDF_QUESTIONS);
   const openPdfBuilder = () => {
     pdfOpenerRef.current = null;
     if (bootstrapPending) return; // access is still unknown: a payer must not see the upgrade prompt
@@ -1763,7 +1862,7 @@ access: ExplorerAccess;
     if (worksheetId && worksheetDirty) { setPendingWorksheetAction({ kind: "pdf" }); return; }
     if (!resolvedAccess.canExportPdf) { showPdfUpgrade(); return; }
     if (!worksheetId && !worksheetName.trim()) {
-      const suggested = suggestWorksheetTitle(exportQuestions);
+      const suggested = suggestWorksheetTitle(pickedQuestions);
       setWorksheetName(suggested);
       // Number the default past the student's saved titles ("Atoms 2"). Only this dialog's own lookup
       // may apply, and never once the student has typed in the name field.
@@ -1772,10 +1871,10 @@ access: ExplorerAccess;
       void fetch("/api/worksheets").then(async (response) => {
         const payload = response.ok ? await response.json() : null;
         const titles = Array.isArray(payload?.worksheets) ? payload.worksheets.map((item: { title?: unknown }) => item.title).filter((title: unknown): title is string => typeof title === "string") : [];
-        if (titles.length && lookup === titleLookupRef.current && !nameTypedRef.current) setWorksheetName(suggestWorksheetTitle(exportQuestions, titles));
+        if (titles.length && lookup === titleLookupRef.current && !nameTypedRef.current) setWorksheetName(suggestWorksheetTitle(pickedQuestions, titles));
       }).catch(() => {});
     }
-    trackProductEvent("pdf_builder_open", { bank: bank ?? "unknown", questionCount: exportQuestions.length });
+    trackProductEvent("pdf_builder_open", { bank: bank ?? "unknown", questionCount: pickedQuestions.length });
     if (pdfStatusKind !== "progress") setPdfStatus(""); // drop a finished download's message, keep one still running
     setPlacementPromptOpen(false);
     setPdfOpen(true);
@@ -1873,7 +1972,8 @@ access: ExplorerAccess;
   return (
     <section ref={explorerRootRef} className={`explorer${savedWorksheetView || sharedSetView ? " is-worksheet-view" : ""}`} aria-label="Question explorer">
       {worksheetId && <div className="worksheet-workspace"><IntentPrefetchLink href="/worksheets">← My worksheets</IntentPrefetchLink>{worksheetReady && !worksheetLoadFailed && <div className="worksheet-workspace-heading"><div><h2>{worksheetName}</h2><span>{selectedIds.size} {selectedIds.size === 1 ? "question" : "questions"}</span></div><div className="worksheet-workspace-actions">{worksheetMode === "view" ? <button className="button secondary" type="button" onClick={() => setWorksheetMode("edit")}>Edit worksheet</button> : <button className="button secondary" type="button" onClick={closeWorksheetEditor}>View worksheet</button>}<button ref={shareButtonRef} className="share-view-button toolbar-icon-button" type="button" title="Share this view" aria-label="Copy link to this view" onClick={shareWorkspace}><ShareNetwork aria-hidden="true" /></button><button ref={pdfTriggerRef} className="button secondary worksheet-download-button" type="button" onClick={openPdfBuilder}><DownloadSimple aria-hidden="true" /> Download PDF</button></div></div>}</div>}
-      {pendingWorksheetAction && <div className="worksheet-unsaved-backdrop" role="presentation"><section ref={worksheetUnsavedDialogRef} className="worksheet-unsaved-dialog" role="dialog" aria-modal="true" aria-labelledby="worksheet-unsaved-title"><p className="eyebrow">Before you go</p><h2 id="worksheet-unsaved-title">Unsaved worksheet changes</h2><p>Save your changes before continuing, or discard them.</p>{worksheetStatus && !worksheetSaving && worksheetStatus !== "Changes saved." && <p role="alert">{worksheetStatus}</p>}{confirmDiscard && <p className="worksheet-discard-warning">Discard unsaved changes? This cannot be undone.</p>}<div className="worksheet-unsaved-actions"><button type="button" className="button primary" disabled={worksheetSaving || !worksheetName.trim() || !selectedIds.size} onClick={async () => { const action = pendingWorksheetAction; if (action) { setConfirmDiscard(false); if (await saveWorksheet()) finishWorksheetAction(action); else setFailedLeaveSave(true); } }}>{worksheetSaving ? "Saving…" : "Save changes"}</button><button type="button" className="button secondary" disabled={worksheetSaving} onClick={discardWorksheetChanges}>{confirmDiscard ? "Confirm discard" : "Discard changes"}</button><button type="button" className="text-button" disabled={worksheetSaving} onClick={() => { setPendingWorksheetAction(null); setFailedLeaveSave(false); setConfirmDiscard(false); }}>Keep editing</button></div></section></div>}
+      {splitPrompt && splitParts && <div className="worksheet-unsaved-backdrop" role="presentation"><section ref={worksheetSplitDialogRef} className="worksheet-unsaved-dialog" role="dialog" aria-modal="true" aria-labelledby="worksheet-split-title" aria-describedby="worksheet-split-body"><p className="eyebrow">Too big for one set</p><h2 id="worksheet-split-title">Split into {splitParts.length} sets?</h2><p id="worksheet-split-body">This set has {pickedQuestions.length} questions, and a set holds up to {MAX_SET_QUESTIONS}. We&apos;ll save it as {splitParts.length} sets of {partSizesInWords(splitParts)}, keeping your order. The new {splitParts.length === 2 ? "one goes" : "ones go"} to My Worksheets.</p>{worksheetStatus && !worksheetSaving && <p role="alert">{worksheetStatus}</p>}<div className="worksheet-unsaved-actions"><button type="button" className="button primary" disabled={worksheetSaving || !worksheetName.trim()} onClick={() => void saveSplitSets()}>{worksheetSaving ? "Saving…" : `Split into ${splitParts.length} sets`}</button><button type="button" className="text-button" disabled={worksheetSaving} onClick={keepEditingAfterSplitPrompt}>Keep editing</button></div></section></div>}
+      {pendingWorksheetAction && !splitPrompt && <div className="worksheet-unsaved-backdrop" role="presentation"><section ref={worksheetUnsavedDialogRef} className="worksheet-unsaved-dialog" role="dialog" aria-modal="true" aria-labelledby="worksheet-unsaved-title"><p className="eyebrow">Before you go</p><h2 id="worksheet-unsaved-title">Unsaved worksheet changes</h2><p>Save your changes before continuing, or discard them.</p>{worksheetStatus && !worksheetSaving && worksheetStatus !== "Changes saved." && <p role="alert">{worksheetStatus}</p>}{confirmDiscard && <p className="worksheet-discard-warning">Discard unsaved changes? This cannot be undone.</p>}<div className="worksheet-unsaved-actions"><button type="button" className="button primary" disabled={worksheetSaving || !worksheetName.trim() || !selectedIds.size} onClick={async () => { const action = pendingWorksheetAction; if (action) { setConfirmDiscard(false); if (await saveWorksheet()) finishWorksheetAction(action); else setFailedLeaveSave(true); } }}>{worksheetSaving ? "Saving…" : "Save changes"}</button><button type="button" className="button secondary" disabled={worksheetSaving} onClick={discardWorksheetChanges}>{confirmDiscard ? "Confirm discard" : "Discard changes"}</button><button type="button" className="text-button" disabled={worksheetSaving} onClick={() => { setPendingWorksheetAction(null); setFailedLeaveSave(false); setConfirmDiscard(false); }}>Keep editing</button></div></section></div>}
       {worksheetId && worksheetMode === "edit" && worksheetReady && !worksheetLoadFailed && <WorksheetEditCard title={worksheetName} ids={[...selectedIds]} content={pdfContent} adding={addingQuestions} busy={worksheetSaving} dirty={worksheetDirty} status={worksheetStatus} onTitle={setWorksheetName} onContent={setPdfContent} onMove={(id, direction) => setSelectedIds((current) => { const ids = [...current]; const index = ids.indexOf(id); const next = index + direction; if (index < 0 || next < 0 || next >= ids.length) return current; [ids[index], ids[next]] = [ids[next], ids[index]]; return new Set(ids); })} onRemove={(id) => setSelectedIds((current) => { const next = new Set(current); next.delete(id); return next; })} onAdd={() => { clearFilters(); setAddingQuestions(true); }} onDoneAdding={() => setAddingQuestions(false)} onSave={() => void saveWorksheet()} />}
       {worksheetId && worksheetLoadFailed && <div className="access-notice" role="alert" aria-label="Worksheet unavailable"><span>{worksheetStatus}</span><button className="button secondary" type="button" onClick={() => { setWorksheetStatus(""); setWorksheetLoadFailed(false); setWorksheetReady(false); }}>Retry loading worksheet</button></div>}
       {sharedSetView && <div className="worksheet-workspace"><div className="worksheet-workspace-heading"><div><h2>Shared question set</h2><span>Access depends on your bank plan. Free questions stay free.</span></div><a className="button secondary" href={`/banks/${bank}`}>Browse full bank</a></div></div>}
@@ -1905,7 +2005,7 @@ access: ExplorerAccess;
         {!worksheetId && <button ref={shareButtonRef} className="share-view-button toolbar-icon-button" type="button" title="Share this view" aria-label="Copy link to this view" onClick={shareWorkspace}><ShareNetwork aria-hidden="true" /></button>}
         {(!worksheetId || worksheetLoadFailed) && <button ref={pdfTriggerRef} className="save-pdf-button" type="button" aria-label={worksheetId ? "Download PDF" : selectionIsExplicit && selectedIds.size ? `Save PDF (${selectedIds.size} selected)` : "Save PDF"} onClick={openPdfBuilder}>{worksheetId ? <DownloadSimple aria-hidden="true" /> : <FilePlus aria-hidden="true" />}<span>{worksheetId ? "Download PDF" : "Save PDF"}</span>{!worksheetId && selectionIsExplicit && selectedIds.size > 0 && <span key={selectedIds.size} className="save-pdf-count" aria-hidden="true">{selectedIds.size}</span>}</button>}
       </div>}
-      {savedWorksheet && <div className="worksheet-saved-notice" role="status"><Check aria-hidden="true" weight="bold" /><strong>Saved “{savedWorksheet.title}” to My Worksheets</strong><a href={savedWorksheet.href}>Open</a><IntentPrefetchLink href="/worksheets">My Worksheets</IntentPrefetchLink><button type="button" aria-label="Dismiss saved confirmation" onClick={() => setSavedWorksheet(null)}><X aria-hidden="true" /></button></div>}
+      {savedWorksheet && <div className="worksheet-saved-notice" role="status"><Check aria-hidden="true" weight="bold" /><strong>{savedWorksheet.sets ? `Saved “${savedWorksheet.title}” as ${savedWorksheet.sets} sets in My Worksheets` : `Saved “${savedWorksheet.title}” to My Worksheets`}</strong><a href={savedWorksheet.href}>Open</a><IntentPrefetchLink href="/worksheets">My Worksheets</IntentPrefetchLink><button type="button" aria-label="Dismiss saved confirmation" onClick={() => setSavedWorksheet(null)}><X aria-hidden="true" /></button></div>}
       {shareStatus && <p className={`toolbar-status${shareStatus.startsWith("Couldn't") ? " is-error" : " is-success"}`} role="status">{shareStatus}</p>}
 
 
@@ -2040,14 +2140,14 @@ access: ExplorerAccess;
           {pdfStatus && <small ref={pdfStatusRef} role="status" aria-live="polite" className={pdfStatusKind === "progress" || pdfStatusKind === "cancelled" ? "" : pdfStatusKind === "error" ? "is-error" : "is-success"}>{pdfStatus}</small>} {pdfStatusKind === "progress" && pdfStatus && <button type="button" className="text-button pdf-cancel" onClick={cancelDownload}>Cancel download</button>}
         </> : <>
           <p className="eyebrow">Save PDF</p>
-          <h2 id="pdf-title">Save {exportQuestions.length.toLocaleString("en-US")} {exportQuestions.length === 1 ? "question" : "questions"} as a PDF</h2>
-          <p>{selectionIsExplicit ? "Using your selected questions." : filtered.length > MAX_PDF_QUESTIONS ? `PDFs are limited to ${MAX_PDF_QUESTIONS} questions. Narrow your filters or select questions.` : "Nothing selected, so this uses every current result."}</p>
+          <h2 id="pdf-title">{splitParts ? `Save ${pickedQuestions.length.toLocaleString("en-US")} questions as ${splitParts.length} sets` : <>Save {exportQuestions.length.toLocaleString("en-US")} {exportQuestions.length === 1 ? "question" : "questions"} as a PDF</>}</h2>
+          <p>{splitParts ? `A set holds up to ${MAX_SET_QUESTIONS} questions, so we'll split these into ${splitParts.length} sets of ${partSizesInWords(splitParts)}, keeping your order.` : selectionIsExplicit ? "Using your selected questions." : filtered.length > MAX_PDF_QUESTIONS ? `PDFs are limited to ${MAX_PDF_QUESTIONS} questions. Narrow your filters or select questions.` : "Nothing selected, so this uses every current result."}</p>
           <label className="worksheet-name-field">Name<input aria-label="PDF name" maxLength={80} value={worksheetName} onChange={(event) => { nameTypedRef.current = true; setWorksheetName(event.target.value); }} placeholder="e.g. Algebra revision" /></label>
           <div className="pdf-options">{(["questions", "answers", "both"] as PdfContent[]).map((value) => <label key={value}><input type="radio" name="pdf-content" checked={pdfContent === value} onChange={() => setPdfContent(value)} /> {value === "both" ? "Questions and answers" : value[0].toUpperCase() + value.slice(1)}</label>)}</div>
-          <div className="worksheet-actions only-save"><button type="button" className="button primary" disabled={!resolvedAccess.canExportPdf || !worksheetReady || worksheetLoading || worksheetSaving || !exportQuestions.length || !worksheetName.trim()} onClick={saveWorksheet}>{worksheetSaving ? "Saving…" : "Save PDF"}</button><button ref={pdfBuildButtonRef} type="button" className="pdf-direct-download" aria-label="Download PDF without saving" title="Download PDF" disabled={!resolvedAccess.canExportPdf || !exportQuestions.length || (pdfStatusKind === "progress" && Boolean(pdfStatus))} onClick={requestDownload}><DownloadSimple aria-hidden="true" weight="bold" /></button></div>
+          <div className={`worksheet-actions only-save${splitParts ? " is-split" : ""}`}><button type="button" className="button primary" disabled={!resolvedAccess.canExportPdf || !worksheetReady || worksheetLoading || worksheetSaving || !exportQuestions.length || !worksheetName.trim()} onClick={saveWorksheet}>{worksheetSaving ? "Saving…" : splitParts ? `Save ${splitParts.length} sets` : "Save PDF"}</button>{!splitParts && <button ref={pdfBuildButtonRef} type="button" className="pdf-direct-download" aria-label="Download PDF without saving" title="Download PDF" disabled={!resolvedAccess.canExportPdf || !exportQuestions.length || (pdfStatusKind === "progress" && Boolean(pdfStatus))} onClick={requestDownload}><DownloadSimple aria-hidden="true" weight="bold" /></button>}</div>
           {placementPromptOpen && pdfContent === "both" && <AnswerPlacementPrompt onChoose={(placement) => void handleDownload(placement)} />}
           {largeExportPlacement && <LargeExportConfirm count={exportQuestions.length} onConfirm={() => void handleDownload(largeExportPlacement, true)} onCancel={() => setLargeExportPlacement(null)} />}
-          {pdfStatus ? <small ref={pdfStatusRef} role="status" aria-live="polite" className={pdfStatusKind === "progress" || pdfStatusKind === "cancelled" ? "" : pdfStatusKind === "error" ? "is-error" : "is-success"}>{pdfStatus}</small> : <small className="pdf-save-note">Saved to My Worksheets.</small>} {pdfStatusKind === "progress" && pdfStatus && <button type="button" className="text-button pdf-cancel" onClick={cancelDownload}>Cancel download</button>}
+          {pdfStatus ? <small ref={pdfStatusRef} role="status" aria-live="polite" className={pdfStatusKind === "progress" || pdfStatusKind === "cancelled" ? "" : pdfStatusKind === "error" ? "is-error" : "is-success"}>{pdfStatus}</small> : <small className="pdf-save-note">{splitParts ? "Each set gets its own PDF in My Worksheets." : "Saved to My Worksheets."}</small>} {pdfStatusKind === "progress" && pdfStatus && <button type="button" className="text-button pdf-cancel" onClick={cancelDownload}>Cancel download</button>}
           {worksheetStatus && <p role={worksheetStatus.endsWith("…") ? "status" : "alert"}>{worksheetStatus}</p>}
         </>}
       </section></div>}
