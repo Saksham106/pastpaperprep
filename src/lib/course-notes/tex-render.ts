@@ -25,6 +25,8 @@ export function renderInlineHtml(text: string, links?: Readonly<Record<string, s
           return escapeHtml(node.value);
         case "math":
           return renderTex(node.tex, false);
+        case "code":
+          return `<code class="notes-inline-code">${escapeHtml(node.value)}</code>`;
         case "term":
           return escapeHtml(node.label);
         case "lesson": {

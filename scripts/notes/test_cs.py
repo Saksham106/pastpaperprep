@@ -1,0 +1,189 @@
+"""Unit tests for the Computer Science gate: boolparse.py, cs_run.py and the verify kinds `base`, `boolean` and
+`output`. Run by scripts/notes/mathparse.test.ts (or directly with the SymPy venv). Each test_* raises on failure.
+Java runs only where a working JDK is installed; without one the Java tests skip themselves.
+"""
+import sys
+import traceback
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import boolparse as bp  # noqa: E402
+import cs_run  # noqa: E402
+import verify_kinds as vk  # noqa: E402
+
+
+class Skip(Exception):
+    pass
+
+
+def fails(fn, *errors):
+    errors = errors or (AssertionError, ValueError)
+    try:
+        fn()
+    except errors:
+        return
+    raise AssertionError("expected a rejection, but it was accepted")
+
+
+def passes(kind, truth, text, **opts):
+    vk.check({"kind": kind, "truth": truth, **opts}, text)
+
+
+def wrong(kind, truth, text, **opts):
+    fails(lambda: vk.check({"kind": kind, "truth": truth, **opts}, text), AssertionError)
+
+
+# ------------------------------------------------------------------------------------------------ base
+
+def test_base_reads_marked_numerals():
+    passes("base", "128 + 32 + 16 + 4 + 2", r"So $182 = 1011\,0110_2$", base=2)
+    passes("base", "2*91", "0b10110110", base=2)
+    passes("base", "2*91", "1011 0110₂", base=2)
+    passes("base", "11*16 + 6", r"$B6_{16}$", base=16)
+    passes("base", "2*91", "0xB6", base=16)
+    passes("base", "2*91", "182", base=10)
+    passes("base", "2*91", "1011 0110", base=2)  # a multiple-choice option that is the numeral alone
+
+
+def test_base_rejects_wrong_values_and_lengths():
+    wrong("base", "2*91", r"$1011\,0111_2$", base=2)
+    wrong("base", "2*91", r"$B7_{16}$", base=16)
+    passes("base", "4 + 1", r"$0000\,0101_2$", base=2, bits=8)
+    wrong("base", "4 + 1", r"$101_2$", base=2, bits=8)
+
+
+def test_base_needs_a_marked_answer_in_prose():
+    fails(lambda: passes("base", "2*91", "The answer is 10110110 in binary", base=2), ValueError)
+
+
+def test_base_options_are_checked():
+    fails(lambda: vk.check_spec({"kind": "base", "truth": "2+3", "base": 3}), ValueError)
+    fails(lambda: vk.check_spec({"kind": "base", "truth": "2+3", "base": 16, "bits": 8}), ValueError)
+
+
+# ------------------------------------------------------------------------------------------------ boolean
+
+def test_boolparse_reads_ib_notation():
+    a = bp.parse(r"\overline{A}B + C")
+    b = bp.parse("(NOT A AND B) OR C")
+    c = bp.parse("¬A ∧ B ∨ C")
+    d = bp.parse("A'B + C")
+    names = ["A", "B", "C"]
+    assert bp.column(a, names) == bp.column(b, names) == bp.column(c, names) == bp.column(d, names)
+    assert bp.column(bp.parse("A NAND B"), ["A", "B"]) == [1, 1, 1, 0]
+    assert bp.column(bp.parse("A XOR B"), ["A", "B"]) == [0, 1, 1, 0]
+    assert bp.column(bp.parse(r"A \oplus B"), ["A", "B"]) == [0, 1, 1, 0]
+    assert bp.column(bp.parse("A OR B AND C"), names) == bp.column(bp.parse("A + (B . C)"), names)
+
+
+def test_boolparse_refuses_what_it_cannot_read():
+    for text in ("A AND", "(A OR B", "a or b", ""):
+        fails(lambda text=text: bp.parse(text), ValueError)
+
+
+def test_boolean_equivalence_and_minimal():
+    passes("boolean", "NOT (A AND B)", r"$\overline{A} + \overline{B}$")
+    wrong("boolean", "NOT (A AND B)", r"$\overline{A} \cdot \overline{B}$")
+    passes("boolean", "A.B + A.NOT B", "Q = A", minimal=True)
+    wrong("boolean", "A.B + A.NOT B", "Q = A.B + A.B'", minimal=True)
+    passes("boolean", "A.B + A.NOT B", "Q = A.B + A.B'")  # equivalent is enough without minimal
+    wrong("boolean", "A AND B", "A AND B AND C")
+
+
+def test_boolean_column():
+    passes("boolean", "A AND NOT B", "Output column: 0 0 1 0", column=True)
+    wrong("boolean", "A AND NOT B", "0 1 0 0", column=True)
+    wrong("boolean", "A AND NOT B", "0 0 1", column=True)
+    passes("boolean", "B AND NOT A", "0 0 1 0", column=True, vars="B A")
+    wrong("boolean", "B AND NOT A", "0 1 0 0", column=True, vars="B A")
+    fails(lambda: vk.check_spec({"kind": "boolean", "truth": "A", "column": True, "minimal": True}), ValueError)
+
+
+# ------------------------------------------------------------------------------------------------ output
+
+LESSON = {"sections": [{"blocks": [
+    {"type": "code", "id": "code-sum", "python": "def total(items):\n    t = 0\n    for n in items:\n        t = t + n\n    return t",
+     "java": "static int total(int[] items) {\n    int t = 0;\n    for (int n : items) {\n        t = t + n;\n    }\n    return t;\n}"},
+    {"type": "code", "id": "code-avg", "python": "print(7 / 2)", "java": "System.out.println(7 / 2.0);"},
+    {"type": "code", "id": "code-bad", "python": "print(1 / 0)", "java": "System.out.println(1 / 0);"},
+    {"type": "code", "id": "code-sql", "sql": "SELECT name FROM Student WHERE age > 16 ORDER BY name;"},
+]}]}
+SETUP = "CREATE TABLE Student (name TEXT, age INTEGER); INSERT INTO Student VALUES ('Ola', 17), ('Ben', 15), ('Amy', 18);"
+
+
+def out(truth, **extra):
+    return cs_run.output(LESSON, {"kind": "output", "truth": truth, **extra})
+
+
+def test_python_runs_with_the_question_lines():
+    outputs = out("code-sum", python="print(total([3, 4, 5]))", java="System.out.println(total(new int[]{3, 4, 5}));")
+    assert outputs["python"].strip() == "12"
+    vk.check({"kind": "output", "truth": "code-sum"}, "It prints $12$.", outputs=outputs, mode="example")
+    fails(lambda: vk.check({"kind": "output", "truth": "code-sum"}, "It prints 13.", outputs=outputs, mode="example"), AssertionError)
+    vk.check({"kind": "output", "truth": "code-sum"}, "12", outputs=outputs, mode="choice")
+    fails(lambda: vk.check({"kind": "output", "truth": "code-sum"}, "12 13", outputs=outputs, mode="choice"), AssertionError)
+    vk.check({"kind": "output", "truth": "code-sum"}, 12, outputs=outputs, mode="numeric")
+
+
+def test_numeric_output_and_dp():
+    outputs = out("code-avg")
+    vk.check({"kind": "output", "truth": "code-avg"}, 3.5, outputs=outputs, mode="numeric")
+    fails(lambda: vk.check({"kind": "output", "truth": "code-avg"}, 3, outputs=outputs, mode="numeric"), AssertionError)
+
+
+def test_code_that_crashes_fails_the_gate():
+    fails(lambda: out("code-bad"), ValueError)
+    fails(lambda: cs_run.output(LESSON, {"kind": "output", "truth": "code-missing"}), ValueError)
+
+
+def test_python_and_java_must_agree():
+    fails(lambda: vk.check({"kind": "output", "truth": "x"}, "1", outputs={"python": "1\n", "java": "2\n"}, mode="choice"), ValueError)
+    vk.check({"kind": "output", "truth": "x"}, "True", outputs={"python": "True\n", "java": "true\n"}, mode="choice")
+
+
+def test_sql_runs_in_sqlite():
+    outputs = out("code-sql", setup=SETUP)
+    assert outputs == {"sql": "Amy\nOla\n"}
+    vk.check({"kind": "output", "truth": "code-sql"}, "Amy, Ola", outputs=outputs, mode="choice")
+    fails(lambda: vk.check({"kind": "output", "truth": "code-sql"}, "Ola, Amy", outputs=outputs, mode="choice"), AssertionError)
+
+
+def test_tokens():
+    assert cs_run.tokens("`[1, 2]` True.") == ["[1", "2]", "true"]
+    assert cs_run.contains_run(cs_run.tokens("The output is 3 5 8."), ["3", "5", "8"])
+    assert not cs_run.contains_run(cs_run.tokens("The output is 3 8 5."), ["3", "5", "8"])
+
+
+def test_java_wrapping():
+    source, main = cs_run.java_source("int x = 3;\nSystem.out.println(x);")
+    assert main == "Main" and "public static void main" in source and "int x = 3;" in source
+    source, main = cs_run.java_source("static int f() { return 1; }", "System.out.println(f());")
+    assert source.count("class Main") == 1 and "System.out.println(f());" in source
+    source, main = cs_run.java_source("public class Dog {\n    String name;\n}", "Dog d = new Dog();")
+    assert "public class Dog" not in source and "class Dog" in source and "class Main" in source
+    source, main = cs_run.java_source("public class Demo {\n    public static void main(String[] args) {\n        System.out.println(1);\n    }\n}")
+    assert main == "Demo"
+
+
+def test_java_runs_when_a_jdk_is_installed():
+    if cs_run.java_tools() is None:
+        raise Skip("no JDK")
+    outputs = out("code-sum", python="print(total([3, 4, 5]))", java="System.out.println(total(new int[]{3, 4, 5}));")
+    assert outputs["java"].strip() == "12"
+
+
+if __name__ == "__main__":
+    failed = 0
+    tests = [(name, fn) for name, fn in sorted(globals().items()) if name.startswith("test_") and callable(fn)]
+    for name, fn in tests:
+        try:
+            fn()
+            print(f"PASS {name}")
+        except Skip as reason:
+            print(f"SKIP {name} ({reason})")
+        except Exception:  # noqa: BLE001
+            failed += 1
+            print(f"FAIL {name}\n{traceback.format_exc()}")
+    print(f"{len(tests) - failed}/{len(tests)} passed")
+    sys.exit(1 if failed else 0)

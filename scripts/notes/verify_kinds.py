@@ -69,6 +69,8 @@ import stats_data  # noqa: E402
 import chemparse as cp  # noqa: E402
 import mathparse as mp  # noqa: E402
 import phys_data  # noqa: E402
+import boolparse  # noqa: E402,F401
+import cs_run  # noqa: E402,F401
 
 parse_latex("x")  # load the parser now: importing it under evaluate(False) breaks sympy.physics
 
@@ -104,6 +106,10 @@ KINDS = {
     "chem-equation": {"optional": ["states", "reversible", "allowMultiple", "fractions", "per", "aliases"], "on": ["example", "choice"]},
     "formula": {"optional": ["match", "given"], "on": ["example", "choice"]},
     "explanation": {"required": ["requires"], "optional": ["forbids"], "on": ["example"]},
+    # Computer science (see k_output, k_base, k_boolean).
+    "output": {"optional": ["python", "java", "setup", "dp"], "on": ["example", "choice", "numeric"]},
+    "base": {"required": ["base"], "optional": ["bits"], "on": ["example", "choice"]},
+    "boolean": {"optional": ["minimal", "column", "vars"], "on": ["example", "choice"]},
 }
 ENUMS = {
     "time.form": ["clock", "duration"], "fraction.form": ["mixed", "improper"], "expression.form": ["factorised", "expanded", "simplified"],
@@ -111,12 +117,12 @@ ENUMS = {
 }
 BOOLEANS = {
     "fraction.simplest", "expression.scale", "exact.signed", "rounded.signed", "numeric.signed", "standard-form.signed",
-    "chem-equation.states", "chem-equation.reversible", "chem-equation.allowMultiple", "chem-equation.fractions", "formula.given",
+    "chem-equation.states", "chem-equation.reversible", "chem-equation.allowMultiple", "chem-equation.fractions", "formula.given", "boolean.minimal", "boolean.column",
 }
 #: Options that are lists of phrases. An entry of `requires` may itself be a list of alternatives.
 ARRAYS = {"explanation.requires", "explanation.forbids"}
 #: Kinds whose truth is text, not a SymPy computation: the literal-truth rule does not apply.
-TEXT_TRUTH = {"choice", "explanation", "chem-equation"}
+TEXT_TRUTH = {"choice", "explanation", "chem-equation", "output", "boolean"}
 
 
 def check_spec(verify: dict):
@@ -151,7 +157,7 @@ def check_spec(verify: dict):
             raise ValueError(f"{name} must be one of {', '.join(ENUMS[name])}")
         if name in BOOLEANS and not isinstance(value, bool):
             raise ValueError(f"{name} must be true or false")
-        if key in ("unit", "var", "per") and not (isinstance(value, str) and value.strip()):
+        if key in ("unit", "var", "per", "vars", "python", "java", "setup") and not (isinstance(value, str) and value.strip()):
             raise ValueError(f"{name} must be a non-empty string")
         if name in ARRAYS:
             _check_phrases(name, value)
@@ -168,6 +174,13 @@ def check_spec(verify: dict):
             raise ValueError("chem-equation: give allowMultiple or fractions, not both")
         if "per" in options and not options.get("fractions"):
             raise ValueError("chem-equation.per names the species with coefficient 1, so it needs fractions: true")
+    if kind == "base":
+        if options.get("base") not in (2, 8, 10, 16) or isinstance(options.get("base"), bool):
+            raise ValueError("base.base must be 2, 8, 10 or 16")
+        if "bits" in options and not (isinstance(options["bits"], int) and not isinstance(options["bits"], bool) and options["bits"] > 0 and options["base"] == 2):
+            raise ValueError("base.bits is a whole number of binary digits (base 2 only)")
+    if kind == "boolean" and options.get("minimal") and options.get("column"):
+        raise ValueError("boolean: minimal is for expressions, column for a truth-table output column; not both")
     if kind == "explanation" and len(options.get("requires", [])) < 2:
         raise ValueError("explanation.requires needs at least 2 phrases (the marking points)")
     if kind == "formula":
@@ -1172,15 +1185,129 @@ def k_explanation(text, truth, opts):
             raise AssertionError(f"the answer says {phrase!r}, a misconception")
 
 
+# ------------------------------------------------------------------------------------------------ computer science
+
+_SUBSCRIPT = {"₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9"}
+_DIGITS = {2: "01", 8: "0-7", 10: "0-9", 16: "0-9A-Fa-f"}
+
+
+def _numerals(text, base):
+    """[(digits, marked)] for each numeral in `text` readable in `base`; marked = it carries the base as a subscript
+    (_2, _{16}, ₁₆) or a prefix (0b, 0o, 0x). Digit groups split by single spaces (1011 0110, B6 3F, 65 535) join up."""
+    text = str(text).replace("$", " ").replace("\\,", " ").replace("\\;", " ").replace("\\ ", " ").replace("~", " ")
+    text = re.sub(r"\\(?:text|mathrm|texttt)\s*\{([^{}]*)\}", r"\1", text)
+    text = re.sub("[₀-₉]+", lambda m: "_{" + "".join(_SUBSCRIPT[ch] for ch in m.group(0)) + "}", text)
+    digits = _DIGITS[base]
+    prefix = {2: "0b", 8: "0o", 16: "0x"}.get(base, "")
+    group = {2: "{4}", 8: "{3}", 10: "{3}", 16: "{2,4}"}[base]
+    pattern = re.compile(
+        rf"(?<![\w.])({prefix})?([{digits}]+(?: [{digits}]{group})*)(_\{{?{base}\}}?)?(?![\w.])" if prefix
+        else rf"(?<![\w.])()([{digits}]+(?: [{digits}]{group})*)(_\{{?{base}\}}?)?(?![\w.])"
+    )
+    return [(m.group(2).replace(" ", ""), bool(m.group(1) or m.group(3))) for m in pattern.finditer(text)]
+
+
+def k_base(text, truth, opts):
+    """A whole number written in base 2, 8, 10 or 16 (`base`). The answer is the last numeral marked with its base
+    ($1011\\,0110_2$, $B6_{16}$, 1011 0110₂, 0xB6). Unmarked numerals count only when the text is that numeral alone
+    (a multiple-choice option) or the base is 10. `bits` also fixes how many binary digits it has (8 for a byte,
+    leading zeros kept). The truth is the value, computed from the question: "128 + 32 + 16 + 4 + 2", "11*16 + 6"."""
+    base = opts["base"]
+    value = sympy.sympify(truth)
+    if not (getattr(value, "is_integer", False) and value >= 0):
+        raise ValueError(f"base truth must be a whole number >= 0, got {truth}")
+    found = _numerals(text, base)
+    marked = [digits for digits, is_marked in found if is_marked]
+    alone = len(found) == 1 and re.fullmatch(r"[\s$]*[0-9A-Fa-f ]+[\s$]*", str(text)) is not None
+    if marked:
+        digits = marked[-1]
+    elif found and (alone or base == 10):
+        digits = found[-1][0]
+    else:
+        raise ValueError(f"no base-{base} answer marked with its base in {text!r} (write it like $1011\\,0110_2$ or $B6_{{16}}$)")
+    if int(digits, base) != int(value):
+        raise AssertionError(f"{digits} (base {base}) is {int(digits, base)}, not {int(value)}")
+    if "bits" in opts and len(digits) != opts["bits"]:
+        raise AssertionError(f"{digits} has {len(digits)} binary digits, not {opts['bits']}")
+
+
+def _boolean_rhs(text):
+    """The expression or column after the last = or : (the answer's own words before it are dropped)."""
+    text = str(text).strip()
+    text = re.sub(r"[.\s]+$", "", text.replace("$", " ").strip())
+    for sep in ("=", ":"):
+        if sep in text:
+            text = text.rsplit(sep, 1)[1]
+    return text.strip()
+
+
+def k_boolean(text, truth, opts):
+    """A Boolean expression (scripts/notes/boolparse.py reads IB notation: words, ·/+/overline, ⊕, brackets) or, with
+    `column: true`, a truth-table output column (0s and 1s, rows counting up in binary over `vars`, e.g. "A B C",
+    default the truth's variables A–Z). The truth is the question's own expression or circuit, e.g.
+    "NOT (A AND B) OR (A AND NOT C)". The answer must be logically equivalent; `minimal: true` also requires no more
+    variable occurrences than the simplest sum of products or product of sums."""
+    import boolparse as bp
+    want = bp.parse(truth)
+    names = opts["vars"].split() if "vars" in opts else sorted(bp.variables(want))
+    if opts.get("column"):
+        cells = re.findall(r"(?<![\w.])[01](?![\w.])", _boolean_rhs(text))
+        expected = bp.column(want, names)
+        if len(cells) != len(expected):
+            raise AssertionError(f"{len(cells)} output values in {text!r}, {len(expected)} rows expected")
+        if [int(cell) for cell in cells] != expected:
+            raise AssertionError(f"column {''.join(cells)} is not {''.join(map(str, expected))} (rows {' '.join(names)} counting up)")
+        return
+    got = bp.parse(_boolean_rhs(text))
+    extra = bp.variables(got) - set(names) - bp.variables(want)
+    if extra:
+        raise AssertionError(f"the answer uses {', '.join(sorted(extra))}, which the question does not")
+    every = sorted(bp.variables(want) | bp.variables(got))
+    if bp.column(got, every) != bp.column(want, every):
+        raise AssertionError(f"{_boolean_rhs(text)!r} is not equivalent to {truth!r}")
+    if opts.get("minimal") and bp.literals(got) > bp.minimal_literals(want):
+        raise AssertionError(f"{_boolean_rhs(text)!r} has {bp.literals(got)} variable occurrences; the simplest form has {bp.minimal_literals(want)}")
+
+
+def k_output(published, outputs, opts, mode, tolerance=None):
+    """What a code block prints (cs_run.output: the block run with the verify's python / java lines, or its SQL after
+    `setup`). Python and Java must print the same. An example's answer must contain the output as one run of tokens
+    (white space, commas and sentence punctuation ignored); a multiple-choice option must BE the output; a numeric
+    check's value must equal the single number printed (to `dp` places when given, else exactly)."""
+    import cs_run
+    texts = [text for text in outputs.values() if text is not None]
+    if not texts:
+        raise ValueError("nothing ran")
+    if "python" in outputs and outputs.get("java") is not None and cs_run.tokens(outputs["python"]) != cs_run.tokens(outputs["java"]):
+        raise ValueError(f"the Python and Java versions print different output: {outputs['python']!r} vs {outputs['java']!r}")
+    want = cs_run.tokens(texts[0])
+    if mode == "numeric":
+        if len(want) != 1:
+            raise ValueError(f"a numeric check needs one printed number, the code prints {texts[0]!r}")
+        number = float(want[0])
+        if "dp" in opts:
+            number = round(number, opts["dp"])
+        if abs(float(published) - number) > (tolerance or 0) + 1e-12:
+            raise AssertionError(f"{published} is not the printed value {want[0]}")
+        return
+    got = cs_run.tokens(published)
+    if mode == "choice":
+        if got != want:
+            raise AssertionError(f"{published!r} is not the printed output {texts[0]!r}")
+        return
+    if not cs_run.contains_run(got, want):
+        raise AssertionError(f"the answer does not state the printed output {' '.join(want)!r}")
+
+
 CHECKERS = {
     "exact": k_exact, "rounded": k_rounded, "list": k_list, "assignments": k_assignments, "solutions": k_solutions, "point": k_point, "vector": k_vector,
     "equation": k_equation, "inequality": k_set, "set": k_set, "ratio": k_ratio, "standard-form": k_standard_form, "money": k_money,
     "time": k_time, "bearing": k_bearing, "angle": k_angle, "fraction": k_fraction, "expression": k_expression,
-    "antiderivative": k_antiderivative, "choice": k_choice, "formula": k_formula,
+    "antiderivative": k_antiderivative, "choice": k_choice, "formula": k_formula, "base": k_base, "boolean": k_boolean,
 }
 
 
-def check(verify: dict, published, tolerance=None, chemistry=False, physics=False):
+def check(verify: dict, published, tolerance=None, chemistry=False, physics=False, outputs=None, mode=None):
     """Raise AssertionError if `published` (an answer's TeX, an option's text, or a numeric check's value) is wrong.
     chemistry=True makes the chemistry data booklet constants (R, NA, F, ...) names in the truth; physics=True the
     physics ones (g, G, c, h, e, ..., and the degree trigonometry)."""
@@ -1189,6 +1316,14 @@ def check(verify: dict, published, tolerance=None, chemistry=False, physics=Fals
     opts = {key: value for key, value in verify.items() if key not in ("kind", "truth")}
     if kind == "choice":
         return k_choice(published, verify["truth"], opts)
+    if kind == "output":
+        if outputs is None:
+            raise ValueError("output checks need the lesson's code run first (check-math.py does this)")
+        return k_output(published, outputs, opts, mode or "example", tolerance)
+    if kind in ("base", "boolean"):
+        if not isinstance(published, str):
+            raise ValueError(f"{kind} checks published text, got {published!r}")
+        return CHECKERS[kind](published, verify["truth"], opts)
     if kind in ("explanation", "chem-equation"):
         if not isinstance(published, str):
             raise ValueError(f"{kind} checks published text, got {published!r}")
