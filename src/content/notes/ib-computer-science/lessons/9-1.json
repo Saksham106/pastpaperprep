@@ -1,0 +1,885 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "9.1",
+  "slug": "paper-1-theory-questions-and-the-case-study",
+  "title": "Paper 1: theory questions and the case study",
+  "level": "SL",
+  "topic": 9,
+  "summary": "Paper 1 tests theme A in Section A and the pre-seen case study in Section B. Most marks are one distinct, correct point each. This lesson turns the command terms and mark schemes into answer plans, a time plan and a way to research the case study.",
+  "goals": [
+    {
+      "text": "Describe Paper 1 at your level: its two sections, marks and timing, and what each section examines.",
+      "bullets": [
+        "P1"
+      ]
+    },
+    {
+      "text": "Use the command terms and mark-scheme conventions to judge what earns each mark.",
+      "bullets": [
+        "P1"
+      ]
+    },
+    {
+      "text": "Plan and write Section A answers that outline, describe, explain, distinguish and construct.",
+      "bullets": [
+        "P1"
+      ]
+    },
+    {
+      "text": "Research a pre-seen case study and its challenges, and answer Section B questions in context, ending with a justified judgement.",
+      "bullets": [
+        "P1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "1.11",
+    "1.13",
+    "2.3",
+    "2.15",
+    "4.14"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "IB computer science paper 1",
+    "how to answer paper 1 computer science",
+    "computer science case study tips",
+    "IB CS command terms",
+    "paper 1 section B case study",
+    "computer science paper 1 time plan"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-cache-hit",
+      "prompt": "The processor needs an instruction, and a copy of it is already in cache. What is this called, and what does it save?",
+      "hint": "Cache sits between the processor and RAM.",
+      "options": [
+        {
+          "text": "a cache hit, which saves a slower read from RAM",
+          "correct": true
+        },
+        {
+          "text": "a cache miss, which saves a slower read from RAM",
+          "correct": false
+        },
+        {
+          "text": "a cache hit, which makes the processor's clock run faster",
+          "correct": false
+        },
+        {
+          "text": "a cache miss, so the instruction must be fetched again",
+          "correct": false
+        }
+      ],
+      "explain": "Finding it in cache is a hit, which avoids the slower trip to RAM. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a cache hit, which saves a slower read from RAM"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-public-key",
+      "prompt": "Ana wants Ben to send her a message that only she can read, using [[asymmetric-encryption|asymmetric encryption]]. Which key should Ben encrypt it with?",
+      "hint": "Only Ana must be able to decrypt it.",
+      "options": [
+        {
+          "text": "Ana's public key",
+          "correct": true
+        },
+        {
+          "text": "Ana's private key",
+          "correct": false
+        },
+        {
+          "text": "Ben's private key",
+          "correct": false
+        },
+        {
+          "text": "Ben's public key",
+          "correct": false
+        }
+      ],
+      "explain": "Only Ana's [[private-key|private key]] can decrypt what her [[public-key|public key]] encrypts, and only she has it. Ben never has her private key, and his own keys would let the wrong person decrypt. Revise it in {{lesson:2.15}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Ana's public key"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "paper",
+      "heading": "What Paper 1 is, and how to spend the time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A driving test has a theory part and a road part. Paper 1 too: Section A tests theme A, and Section B a case study you have researched."
+        },
+        {
+          "type": "text",
+          "text": "At SL, Paper 1 lasts 1 hour 15 minutes, is out of 50 marks and counts for 35% of your grade. Every question is compulsory, and you sit both sections in one go:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|c} \\text{Section} & \\text{What it examines} & \\text{Marks (SL)} \\\\ \\hline \\text{A} & \\text{theme A: computer fundamentals, networks,} & 38 \\\\ & \\text{databases, machine learning} & \\\\ \\text{B} & \\text{the pre-seen case study and its challenges} & 12 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "In the specimen, each Section A question sets a short scenario and stays in one topic, with parts worth 1 to 5 marks."
+        },
+        {
+          "type": "text",
+          "text": "The case study is published about a year before the exam and sets challenges for you to research: two at SL. The exam uses a clean copy, so annotated copies can't come in."
+        },
+        {
+          "type": "text",
+          "text": "At HL, Paper 1 lasts 2 hours, is out of 80 marks and counts for 40%. Section A (56 marks) has the SL questions plus HL-only parts. Section B (24 marks) uses the same case study, with four challenges: the two SL ones and two more.",
+          "level": "AHL"
+        },
+        {
+          "type": "text",
+          "text": "Time plan. Budget 1.5 minutes per mark ($75 \\div 50$): about 57 minutes for Section A and 18 for Section B."
+        },
+        {
+          "type": "text",
+          "text": "HL has the same rate ($120 \\div 80 = 1.5$): about 84 minutes for Section A and 36 for Section B.",
+          "level": "AHL"
+        },
+        {
+          "type": "example",
+          "id": "ex-read-question",
+          "question": "An invented Section A question: An architecture firm shares files over a [[local-area-network|local area network (LAN)]]. (a) Identify two devices needed to connect the LAN to the [[internet|internet]]. [2] (b) Outline one advantage of keeping the files on a [[server|server]]. [2] (c) Explain how a [[switch|switch]] delivers a file from the server to only the computer that asked for it. [4] What does each part ask for?",
+          "steps": [
+            "Find each command term and its marks: identify [2], outline [2], explain [4].",
+            "Plan one distinct, correct point per mark, and about 12 minutes for the 8 marks."
+          ],
+          "answer": "Part (a) asks you to identify two devices, so name two, such as a [[router|router]] and a [[modem|modem]], with no explanation. Part (b) asks you to outline one advantage, so state it and add one sentence that expands it. Part (c) asks you to explain, so write about four linked sentences, each giving a reason or a step in how the switch delivers the file.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) two names, no explanation; (b) one advantage plus an expansion; (c) about four linked reasons or steps",
+            "requires": [
+              [
+                "router",
+                "modem",
+                "gateway"
+              ],
+              "no explanation",
+              [
+                "expands",
+                "expansion"
+              ],
+              "four",
+              "reason"
+            ],
+            "forbids": [
+              "one sentence for each part"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-time-left",
+          "prompt": "An SL student has 20 minutes left. Section B, worth 12 marks, is untouched, and two Section A answers could be polished. What is the best move?",
+          "hint": "How long does Section B need at 1.5 minutes per mark?",
+          "options": [
+            {
+              "text": "start Section B now, because it needs about 18 minutes",
+              "correct": true
+            },
+            {
+              "text": "polish Section A first, then do what Section B allows",
+              "correct": false
+            },
+            {
+              "text": "answer only the longest Section B part",
+              "correct": false
+            },
+            {
+              "text": "split the time equally between the two sections",
+              "correct": false
+            }
+          ],
+          "explain": "Section B needs about $12 \\times 1.5 = 18$ minutes. Polishing earns a mark or two at most, an equal split leaves Section B short, and skipping parts loses quick marks.",
+          "verify": {
+            "kind": "choice",
+            "truth": "start Section B now, because it needs about 18 minutes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "marking",
+      "heading": "How marks are given, and what each command term wants",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Outside the banded judgement parts, an examiner ticks each distinct, correct point: one mark each."
+        },
+        {
+          "type": "text",
+          "text": "How a mark scheme works:"
+        },
+        {
+          "type": "text",
+          "text": "1. Each line ending in a semicolon is one mark. Lists hold more points than the maximum, and any correct one counts."
+        },
+        {
+          "type": "text",
+          "text": "2. A slash separates accepted wordings, and words in brackets aren't needed. Any wording with the same meaning earns the mark."
+        },
+        {
+          "type": "text",
+          "text": "3. A two-mark outline is often one mark for the idea and one for expanding it."
+        },
+        {
+          "type": "text",
+          "text": "4. If a describe or explain part asks for two things, only the first two correct ones are marked. A self-contradicting answer loses the mark."
+        },
+        {
+          "type": "text",
+          "text": "5. A later part that uses your wrong earlier answer correctly can still score (follow-through, FT)."
+        },
+        {
+          "type": "text",
+          "text": "Command terms on Paper 1:"
+        },
+        {
+          "type": "text",
+          "text": "State, identify, list. The answer only, one short item per mark."
+        },
+        {
+          "type": "text",
+          "text": "Define. The precise meaning in one sentence, with any condition that makes it true (\"unique for each record\")."
+        },
+        {
+          "type": "text",
+          "text": "Outline. The point, then one sentence that expands it."
+        },
+        {
+          "type": "text",
+          "text": "Describe. One step or detail per mark, in order for a process."
+        },
+        {
+          "type": "text",
+          "text": "Explain. Cause, then how it works, then the effect, one link per sentence."
+        },
+        {
+          "type": "text",
+          "text": "Compare, distinguish. Name both items in every point. Distinguish wants differences, compare wants similarities, and compare and contrast wants both."
+        },
+        {
+          "type": "text",
+          "text": "Construct. A complete [[truth-table|truth table]], diagram or [[sql|SQL]] statement, marked by its correct parts."
+        },
+        {
+          "type": "text",
+          "text": "Justify, suggest. A choice or proposal, with the reason it fits this scenario."
+        },
+        {
+          "type": "text",
+          "text": "Evaluate, discuss, to what extent. Strengths and limitations weighed for the scenario, then a conclusion. Long parts like these are marked in bands (level descriptors), not ticks."
+        },
+        {
+          "type": "text",
+          "text": "Trace and \"state the output\" belong mostly to Paper 2: see {{lesson:9.2}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-udp",
+          "question": "Outline one reason a live video-call app sends its video using the [[user-datagram-protocol|User Datagram Protocol (UDP)]] rather than TCP. [2]",
+          "steps": [
+            "Outline [2]: one point, then one sentence that expands it.",
+            "Point: UDP doesn't resend lost [[packet|packets]]. Expansion: why that suits a live call."
+          ],
+          "answer": "UDP does not wait for lost packets to be resent, so video arrives with less delay than over TCP. In a live call a late frame is useless, so skipping an occasional lost packet is better than pausing the picture.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "UDP doesn't resend lost packets so lower delay; a late frame is useless in a live call",
+            "requires": [
+              [
+                "resent",
+                "retransmit",
+                "retransmitted"
+              ],
+              [
+                "delay",
+                "latency"
+              ],
+              [
+                "late frame",
+                "useless"
+              ]
+            ],
+            "forbids": [
+              "UDP is more reliable",
+              "UDP guarantees delivery"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-round-robin",
+          "question": "Describe how [[round-robin|round robin]] scheduling shares a single-core CPU between three processes. [3]",
+          "steps": [
+            "Describe [3]: three steps, in order, one sentence each.",
+            "Say where the processes wait, how long each runs, and what happens when its time is up."
+          ],
+          "answer": "The processes wait in a queue, in the order they arrived. The process at the front runs on the CPU for at most one fixed time slice. If it has not finished when its slice ends, it moves to the back of the queue, and this repeats until every process has finished.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "queue; each runs for one fixed time slice; unfinished process goes to the back; repeats until done",
+            "requires": [
+              "queue",
+              [
+                "time slice",
+                "quantum"
+              ],
+              "back of the queue",
+              [
+                "repeats",
+                "until every process"
+              ]
+            ],
+            "forbids": [
+              "highest priority first",
+              "runs until it finishes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-outline-one-point",
+          "prompt": "A 2-mark part asks: \"Outline one advantage of storing a school's files in the cloud.\" A student writes only: \"Files can be reached from anywhere.\" What is it likely to earn?",
+          "hint": "Count the idea and its expansion separately.",
+          "options": [
+            {
+              "text": "1 mark, because it makes the point but never expands it",
+              "correct": true
+            },
+            {
+              "text": "2 marks, because the advantage is correct",
+              "correct": false
+            },
+            {
+              "text": "no marks, because an outline needs two advantages",
+              "correct": false
+            },
+            {
+              "text": "no marks, because the school is not named",
+              "correct": false
+            }
+          ],
+          "explain": "The point earns 1 mark. The second needs an expansion, such as \"so staff can work on the same files at home\".",
+          "verify": {
+            "kind": "choice",
+            "truth": "1 mark, because it makes the point but never expands it"
+          }
+        }
+      ]
+    },
+    {
+      "id": "section-a",
+      "heading": "Section A answers: explain, compare and construct",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A recipe fails when one step is skipped. So does a long answer: each missing link loses its mark."
+        },
+        {
+          "type": "text",
+          "text": "The specimen's biggest Section A parts (4–5 marks) asked students to describe, explain and construct."
+        },
+        {
+          "type": "text",
+          "text": "Explain plan. Write a chain: cause, how it works, effect. Give each link its own sentence, about one per mark."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-cache",
+          "question": "A laptop's processor is replaced by one with the same [[clock-speed|clock speed]] but a larger cache. Explain why programs may run faster. [4]",
+          "steps": [
+            "Explain [4]: four links from cause to effect.",
+            "Cause: cache is faster than RAM. Mechanism: frequently used items are copied there, and a larger cache holds more. Effect: more [[cache-hit|cache hits]], less waiting."
+          ],
+          "answer": "[[cache-memory|Cache memory]] is faster to access than RAM. Copies of frequently used instructions and data are kept in the cache. A larger cache holds more of them, so the processor finds what it needs there more often, giving more cache hits. Each cache hit avoids a slower read from RAM, so the processor waits less and executes more instructions per second.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "cache faster than RAM; frequently used items copied there; larger cache, more hits; each hit avoids a slower RAM read, so less waiting",
+            "requires": [
+              "faster",
+              "RAM",
+              "frequently used",
+              "cache hits",
+              "waits less"
+            ],
+            "forbids": [
+              "faster clock",
+              "cache is slower"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-explain-missing",
+          "prompt": "An answer to the cache question reads: \"A larger cache gives more cache hits, so programs run faster.\" It earns 2 of the 4 marks. What is it missing?",
+          "hint": "Which link explains why a hit saves time?",
+          "options": [
+            {
+              "text": "why a hit saves time: cache is faster than RAM, so a hit avoids a slower RAM read",
+              "correct": true
+            },
+            {
+              "text": "the size of the cache in megabytes",
+              "correct": false
+            },
+            {
+              "text": "a definition of the processor",
+              "correct": false
+            },
+            {
+              "text": "a second reason, such as more cores",
+              "correct": false
+            }
+          ],
+          "explain": "Without the mechanism the effect is only asserted. A size, a definition or a reason the question rules out adds no marking point.",
+          "verify": {
+            "kind": "choice",
+            "truth": "why a hit saves time: cache is faster than RAM, so a hit avoids a slower RAM read"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Distinguish plan. Write each difference as one sentence naming both items, joined by \"whereas\"."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-encryption",
+          "question": "Distinguish between symmetric and asymmetric encryption. [3]",
+          "steps": [
+            "Distinguish [3]: three differences, each naming both kinds.",
+            "Differences: the keys used, how the key is shared, and speed."
+          ],
+          "answer": "[[symmetric-encryption|Symmetric encryption]] uses one shared secret key to encrypt and to decrypt, whereas asymmetric encryption uses a key pair: data encrypted with the public key can only be decrypted with the matching private key. A symmetric key must first be shared securely with the receiver, whereas a public key can be given to anyone and the private key never leaves its owner. Symmetric encryption is faster, so it suits large amounts of data, whereas asymmetric encryption is slower and is often used to exchange a symmetric key.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "one shared key vs a public/private key pair; key must be shared securely vs public key given to anyone; symmetric faster",
+            "requires": [
+              "one shared secret key",
+              "key pair",
+              "whereas",
+              "private key",
+              [
+                "faster",
+                "slower"
+              ]
+            ],
+            "forbids": [
+              "encrypted with the private key can only be decrypted with the public key"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-compare-sentence",
+          "prompt": "Which sentence earns a mark for \"Distinguish between RAM and ROM\"?",
+          "hint": "A distinguish mark needs a difference, with both items named.",
+          "options": [
+            {
+              "text": "RAM loses its contents when the power is switched off, whereas ROM keeps them.",
+              "correct": true
+            },
+            {
+              "text": "RAM is volatile memory used to hold running programs.",
+              "correct": false
+            },
+            {
+              "text": "RAM and ROM are both types of primary memory.",
+              "correct": false
+            },
+            {
+              "text": "ROM is better than RAM for storing data.",
+              "correct": false
+            }
+          ],
+          "explain": "Only the first names both and states a difference. The second is about RAM alone, the third is a similarity, and \"better\" is too vague to credit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "RAM loses its contents when the power is switched off, whereas ROM keeps them."
+          }
+        },
+        {
+          "type": "text",
+          "text": "Compare and contrast plan. Give at least one similarity (\"Both …\") and one difference, one point per mark, naming both items in each."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-contrast-storage",
+          "question": "Compare and contrast a [[solid-state-drive|solid-state drive (SSD)]] and a [[hard-disk-drive|hard disk drive (HDD)]] as [[secondary-storage|secondary storage]]. [3]",
+          "steps": [
+            "Compare and contrast [3]: one similarity and two differences, each naming both drives.",
+            "Similarity: both keep data without power. Differences: how data is stored, and access speed."
+          ],
+          "answer": "Both an SSD and an HDD are non-volatile, so they keep their data when the power is off. An SSD stores data in flash memory chips with no moving parts, whereas an HDD stores it magnetically on spinning platters read by a moving head. An SSD reaches stored data faster, because nothing has to move, whereas an HDD must wait for its head to move to the right track and the platter to spin round.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both non-volatile; flash chips with no moving parts vs magnetic spinning platters and a moving head; SSD faster access because nothing moves",
+            "requires": [
+              [
+                "Both an SSD and an HDD",
+                "Both"
+              ],
+              "non-volatile",
+              [
+                "no moving parts"
+              ],
+              [
+                "magnetically",
+                "magnetic"
+              ],
+              "whereas",
+              [
+                "faster"
+              ]
+            ],
+            "forbids": [
+              "SSD is volatile",
+              "HDD has no moving parts"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Construct plan. In a truth table, list the inputs in order (00, 01, 10, 11) and fill every row. An SQL [[query|query]] needs every clause the task asks for, and normalised [[table|tables]] each need a [[primary-key|primary key]]."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-truth-table",
+          "question": "A greenhouse vent motor, M, runs when the temperature input shows hot (T = 1) and the rain input shows dry (R = 0). Construct the truth table for M. [2]",
+          "steps": [
+            "Write the rule as an expression: M = T AND NOT R.",
+            "List the inputs in [[binary|binary]] order and fill every row: $\\begin{array}{cc|c} T & R & M \\\\ \\hline 0 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 1 & 0 & 1 \\\\ 1 & 1 & 0 \\end{array}$",
+            "Check the row where M = 1: hot and dry."
+          ],
+          "answer": "Output column M, rows TR = 00 to 11: $0\\ 0\\ 1\\ 0$",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "T AND NOT R",
+            "column": true,
+            "vars": "T R"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-truth-column",
+          "prompt": "Which is the output column of X = NOT (P OR Q), reading down the rows PQ = 00 to 11?",
+          "hint": "Find P OR Q per row, then invert it.",
+          "options": [
+            {
+              "text": "1 0 0 0",
+              "correct": true
+            },
+            {
+              "text": "0 1 1 1",
+              "correct": false
+            },
+            {
+              "text": "1 1 1 0",
+              "correct": false
+            },
+            {
+              "text": "0 1 1 0",
+              "correct": false
+            }
+          ],
+          "explain": "P OR Q is 0 only in row 00, so its inverse is 1 only there. Forgetting the NOT gives 0 1 1 1, NAND gives 1 1 1 0, and 0 1 1 0 is XOR.",
+          "verify": {
+            "kind": "boolean",
+            "truth": "NOT (P OR Q)",
+            "column": true,
+            "vars": "P Q"
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-study",
+      "heading": "Section B: the pre-seen case study",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An actor learns a play months ahead, yet every audience is new. In Section B you know the case study, but the questions and any new details are new."
+        },
+        {
+          "type": "text",
+          "text": "The case study is a few pages about one organisation's systems, its problems and plans, its challenges and a list of extra terms. The challenges tell you what to research."
+        },
+        {
+          "type": "text",
+          "text": "Section B can ask you to explain its systems, apply course concepts to it, compare it with similar systems, discuss its impacts and ethics, and evaluate strategies using your research and new details in the paper."
+        },
+        {
+          "type": "text",
+          "text": "Practice case study (invented). Riverton Bikes runs a city bike-share. Each bike's GPS tracker sends its location over the mobile network to a cloud [[database|database]] during rides. A [[supervised-learning|supervised learning]] [[model|model]], trained on past trips, predicts how many bikes each dock needs each hour. Its challenges: protect riders' location data, and decide whether predictions run in the cloud or at the docks ([[edge-computing|edge computing]])."
+        },
+        {
+          "type": "example",
+          "id": "ex-case-research",
+          "question": "Plan your research for Riverton Bikes' first challenge: protecting riders' location data.",
+          "steps": [
+            "Use this order for any case study: systems, course topics, research, stakeholders, practice.",
+            "Collect strengths and limitations: the top band needs them."
+          ],
+          "answer": "First, learn how the system works: the tracker, the mobile network and the cloud database. Next, revise the topics it touches: [[encryption|encryption]], network security and data ethics. Then research how real location services protect such data, such as encryption, removing riders' identities from stored trips and deleting old records. List the stakeholders, such as riders, the operator and the council, and what each gains or loses. Note each strategy's strengths and limitations. Finally, write timed practice answers and mark them against the level descriptors.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "how the system works; course topics; research real strategies; stakeholders; strengths and limitations; timed practice",
+            "requires": [
+              "how the system works",
+              [
+                "encrypt",
+                "encryption"
+              ],
+              "stakeholders",
+              "strengths and limitations",
+              "practice"
+            ],
+            "forbids": [
+              "memorise the case study"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Answer short Section B parts as in Section A, but name the case study's own systems, data or people in each point."
+        },
+        {
+          "type": "example",
+          "id": "ex-case-outline",
+          "question": "Outline one way Riverton Bikes could protect a rider's location while it travels from the bike to the cloud database. [2]",
+          "steps": [
+            "Point: encrypt each location message before sending it.",
+            "Expansion: what an interceptor sees. Encryption stops reading, not interception."
+          ],
+          "answer": "The tracker could encrypt each location message before sending it over the mobile network. Anyone who intercepts a message sees only ciphertext, so they cannot read where the rider is without the key.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "encrypt each message before sending; an interceptor cannot read it without the key",
+            "requires": [
+              "encrypt",
+              [
+                "intercept",
+                "intercepts"
+              ],
+              "cannot read",
+              "key"
+            ],
+            "forbids": [
+              "cannot be intercepted",
+              "stops interception",
+              "prevents interception"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "The last Section B part asks for a judgement (\"to what extent\", \"discuss\") and is marked in bands. In the SL specimen it was worth 6 marks:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l} \\text{Band (SL, 6 marks)} & \\text{What the answer shows} \\\\ \\hline \\text{Basic, 1--2} & \\text{little knowledge or terminology; often a list; no case study or research} \\\\ \\text{Adequate, 3--4} & \\text{mostly descriptive; some terms, analysis and research} \\\\ \\text{Competent, 5--6} & \\text{sound knowledge; terms used well in places; analysis; research; a conclusion} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Judgement plan: (1) what the strategy gains, and why; (2) its costs or risks, and for whom; (3) a researched way to reduce the risk; (4) a conclusion that answers the question."
+        },
+        {
+          "type": "example",
+          "id": "ex-case-extent",
+          "question": "To what extent should Riverton Bikes keep every rider's full trip history? [6]",
+          "steps": [
+            "Gains: the model learns from past trips. Risks: [[privacy|privacy]], a breach. Then a fix and a conclusion.",
+            "Use the case study's systems in every point."
+          ],
+          "answer": "Keeping trip histories helps the operator, because the demand model is trained on past trips and more history lets it learn weekly and seasonal patterns. However, a rider's regular trips reveal where they live and work and when they are away. If the cloud database suffered a breach, attackers would get this for every rider, and the operator could lose riders' trust. The model doesn't need to know who made each trip, so trips can be stored anonymised, as counts per dock per hour. So Riverton Bikes should keep named trips only briefly, for billing, then anonymise them. It should keep the trips, but not as named histories, because the privacy risk outweighs the small gain over anonymised data.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "gains: model trained on past trips; risks: privacy, breach; mitigation: anonymise or aggregate; conclusion: keep trips but not named histories",
+            "requires": [
+              "trained",
+              "privacy",
+              "breach",
+              "anonymise",
+              "outweighs"
+            ],
+            "forbids": [
+              "always keep everything"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Why it reaches 5–6: it uses the case study's systems, gives a reason for each gain and risk, adds a researched strategy, and ends with a linked judgement."
+        },
+        {
+          "type": "text",
+          "text": "At HL, the specimen's last Section B part had 12 marks in four bands. The top band (10–12) describes detailed knowledge, terms used well throughout, balanced analysis, linked conclusions and clear evidence of wide research.",
+          "level": "AHL"
+        },
+        {
+          "type": "check",
+          "id": "check-band-list",
+          "prompt": "An SL answer to a 6-mark Section B question lists advantages and disadvantages in bullet points. It never mentions the case study or any research, and has no conclusion. Which band fits best?",
+          "hint": "Find the band whose descriptors mention a list.",
+          "options": [
+            {
+              "text": "Basic, 1 to 2 marks",
+              "correct": true
+            },
+            {
+              "text": "Adequate, 3 to 4 marks",
+              "correct": false
+            },
+            {
+              "text": "Competent, 5 to 6 marks",
+              "correct": false
+            },
+            {
+              "text": "no marks at all",
+              "correct": false
+            }
+          ],
+          "explain": "A list with no case study, research or analysis is Basic. Adequate needs some analysis and research; Competent, a conclusion too. Some knowledge still earns a mark.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Basic, 1 to 2 marks"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-research-best",
+          "prompt": "With two months to go, which preparation does most for Section B?",
+          "hint": "Which choice gives you material for analysis and research?",
+          "options": [
+            {
+              "text": "research how real systems meet each challenge, noting strengths and limitations for each stakeholder",
+              "correct": true
+            },
+            {
+              "text": "memorise the case study word for word",
+              "correct": false
+            },
+            {
+              "text": "learn only the definitions in its terminology list",
+              "correct": false
+            },
+            {
+              "text": "annotate your own copy to take into the exam",
+              "correct": false
+            }
+          ],
+          "explain": "Section B gives marks for research and balanced analysis. You get the text in the exam, definitions are only knowledge, and copies must be clean.",
+          "verify": {
+            "kind": "choice",
+            "truth": "research how real systems meet each challenge, noting strengths and limitations for each stakeholder"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-conclusion",
+          "prompt": "An HL answer to the 12-mark Section B question has detailed knowledge, good terms, balanced analysis and wide research, but no conclusion. Which single change would most raise its mark?",
+          "hint": "Which top-band descriptor is missing?",
+          "options": [
+            {
+              "text": "add a conclusion that answers the question and is linked to the analysis",
+              "correct": true
+            },
+            {
+              "text": "add more bullet-point advantages",
+              "correct": false
+            },
+            {
+              "text": "define every term in the terminology list",
+              "correct": false
+            },
+            {
+              "text": "repeat the case study's background",
+              "correct": false
+            }
+          ],
+          "explain": "Bands are applied best-fit, so this answer can still score well, but a linked conclusion is the one top-band descriptor it lacks. Bullet points read as a list, not analysis. Defining every term adds no analysis, and repeating the background adds no research or judgement.",
+          "verify": {
+            "kind": "choice",
+            "truth": "add a conclusion that answers the question and is linked to the analysis"
+          },
+          "level": "AHL"
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Paper 1 marking: one tick per distinct, correct point (except banded parts), so the marks tell you how many points to make. Budget 1.5 minutes per mark at SL and HL."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Paper 1 command terms: state or identify, the answer only; outline, a point plus an expansion; describe, a detail per mark; explain, one cause-and-effect link per sentence; distinguish, both items in every point; evaluate or to what extent, both sides and a conclusion."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "SL Paper 1: 1 h 15 min, 50 marks, 35% of the grade; Section A 38 marks on theme A, Section B 12 marks on the pre-seen case study (two challenges); all compulsory."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL",
+          "text": "HL Paper 1: 2 h, 80 marks, 40% of the grade; Section A 56 marks (SL questions plus HL-only parts), Section B 24 marks on the case study (four challenges)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Section B judgement questions are marked in bands: the top band looks for the case study's own systems, correct terms, analysis, evidence of research and a conclusion (linked to the analysis at HL)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing one point for a 2-mark \"outline\". Make the point, then a sentence that expands it.",
+    "Describing each item separately in a \"distinguish\" answer. Name both items in every point, joined by \"whereas\".",
+    "Skipping the middle of an explanation (\"more cache, so faster\"). Write the mechanism that links cause and effect.",
+    "Answering Section B from general knowledge. Name the case study's own systems and people, and use your research.",
+    "Ending a judgement question with a summary. Finish with a conclusion that answers the question."
+  ],
+  "examTips": [
+    "Paper 1, both sections: count the marks before you write. Each ticked mark needs one distinct, correct point, and 1.5 minutes per mark keeps you on time.",
+    "\"Identify\", \"state\" and \"list\" in Section A want the answer only. Save the explanation for \"outline\", \"explain\" and \"describe\".",
+    "\"To what extent\" and \"discuss\" in Section B are marked in bands: analysis, the case study's details, your research and a linked conclusion reach the top band."
+  ],
+  "readingMinutes": 33
+}

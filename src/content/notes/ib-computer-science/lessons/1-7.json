@@ -1,0 +1,730 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "1.7",
+  "slug": "cloud-computing-services",
+  "title": "Cloud computing services",
+  "level": "SL",
+  "topic": 1,
+  "summary": "[[cloud-computing|Cloud computing]] means renting computing power, storage or software from a provider and reaching it over the internet, instead of owning the hardware. The three service models, SaaS, PaaS and IaaS, differ in how much the provider manages for you, so they differ in how much control and flexibility you keep.",
+  "goals": [
+    {
+      "text": "Explain what cloud computing is, and how providers share [[server|servers]] and scale them to fit demand.",
+      "bullets": [
+        "A1.1.9"
+      ]
+    },
+    {
+      "text": "Describe SaaS, PaaS and IaaS, and say what the customer and the provider each manage in each one.",
+      "bullets": [
+        "A1.1.9"
+      ]
+    },
+    {
+      "text": "Compare the three models for control, flexibility, resource management and resource availability.",
+      "bullets": [
+        "A1.1.9"
+      ]
+    },
+    {
+      "text": "Recommend a model for a real-world scenario and justify it, weighing benefits against drawbacks.",
+      "bullets": [
+        "A1.1.9"
+      ]
+    }
+  ],
+  "prerequisites": [],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "SaaS PaaS IaaS",
+    "cloud service models",
+    "what is software as a service",
+    "infrastructure as a service example",
+    "PaaS vs IaaS",
+    "cloud computing advantages and disadvantages"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-photos-cloud",
+      "prompt": "Your phone backs up its photos \"to the cloud\". Where are the copies stored?",
+      "hint": "The cloud is made of real machines.",
+      "options": [
+        {
+          "text": "on computers in a company's data centre",
+          "correct": true
+        },
+        {
+          "text": "in a spare part of the phone's own memory",
+          "correct": false
+        },
+        {
+          "text": "inside the Wi-Fi router at home",
+          "correct": false
+        },
+        {
+          "text": "in the signal travelling between phone masts",
+          "correct": false
+        }
+      ],
+      "explain": "They sit on a provider's computers in a data centre, reached over the internet.",
+      "verify": {
+        "kind": "choice",
+        "truth": "on computers in a company's data centre"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-shared-document",
+      "prompt": "You open an online shared document on a laptop you have never used. What does the laptop need?",
+      "hint": "Where is the document stored?",
+      "options": [
+        {
+          "text": "a connection to the internet",
+          "correct": true
+        },
+        {
+          "text": "the editing program installed from a disc",
+          "correct": false
+        },
+        {
+          "text": "the document saved on its own drive first",
+          "correct": false
+        },
+        {
+          "text": "a cable to the school's server room",
+          "correct": false
+        }
+      ],
+      "explain": "The document is on a provider's computers, so the laptop only needs to reach them over the internet, often in a browser.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a connection to the internet"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "cloud-basics",
+      "heading": "What cloud computing is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A café owner can buy an oven, or rent a shared kitchen that someone else repairs. Cloud computing is the rented kitchen: someone else owns the machines, and you pay for use."
+        },
+        {
+          "type": "definition",
+          "term": "cloud computing",
+          "statement": "Using computing resources, such as servers, storage, development platforms and software, that a provider owns and runs in its data centres, reached over the internet on demand and usually paid for by use, instead of buying and running your own hardware.",
+          "plain": "Renting computers you never see, over the internet."
+        },
+        {
+          "type": "text",
+          "text": "The provider keeps thousands of computers in buildings called data centres, and your device reaches them over the internet. Two words name the two ends of that link."
+        },
+        {
+          "type": "definition",
+          "term": "server",
+          "statement": "A computer or program that provides a service or resources, such as files, web pages, storage or processing, to other devices over a network.",
+          "plain": "The computer that answers."
+        },
+        {
+          "type": "definition",
+          "term": "client",
+          "statement": "A device or program that sends requests to a server and uses the service or resources it gets back.",
+          "plain": "The computer that asks."
+        },
+        {
+          "type": "text",
+          "text": "When you stream a film, your phone is the [[client|client]]: it sends a request, and a [[server|server]] sends the film back. In cloud computing the provider owns the servers; customers and their users own the clients."
+        },
+        {
+          "type": "definition",
+          "term": "virtual machine",
+          "statement": "A computer made in software, with its own operating system and a share of a physical computer's processor, memory and storage, that runs separately from any other virtual machines on the same physical computer.",
+          "plain": "One real computer pretending to be several."
+        },
+        {
+          "type": "text",
+          "text": "Providers rarely give a customer a whole physical server. Software splits one server into several [[virtual-machine|virtual machines]] (VMs), and each VM behaves like a separate computer. This is virtualisation ({{lesson:1.12}})."
+        },
+        {
+          "type": "figure",
+          "id": "1-7-clients-and-vms",
+          "alt": "Diagram of clients reaching a cloud provider. On the left, a frame labelled Clients holds three boxes: laptop, phone and office PC. Each client is joined by a two-headed arrow to a cloud shape labelled Internet in the middle. On the right, a frame labelled One physical server holds three boxes stacked one above the other, labelled VM: shop, VM: school and VM: game, and below them a box labelled shared CPU, RAM and storage. A two-headed arrow joins the Internet to each of the three VM boxes. An arrow labelled all run on points down from VM: game, the lowest of the three, to the shared CPU, RAM and storage box.",
+          "caption": "Three customers' VMs share one physical server, but each acts as its own computer."
+        },
+        {
+          "type": "text",
+          "text": "On demand. A customer can start a new VM or add storage in minutes, without waiting for hardware to arrive."
+        },
+        {
+          "type": "text",
+          "text": "Pay as you go. The customer pays for the resources it uses, by the hour or the month, instead of buying hardware up front."
+        },
+        {
+          "type": "text",
+          "text": "Scalable. Resources can be added when demand rises and released when it falls. This [[scalability|scalability]] means nobody pays all year for hardware needed on one busy day."
+        },
+        {
+          "type": "definition",
+          "term": "scalability",
+          "statement": "The ability of a system to handle a growing or shrinking workload by adding or removing resources, such as storage or virtual machines, without being redesigned.",
+          "plain": "Growing and shrinking to fit the load."
+        },
+        {
+          "type": "example",
+          "id": "ex-vms-share-server",
+          "question": "Explain how a cloud provider can serve several customers from one physical server. [3]",
+          "steps": [
+            "Start with the software that divides the server.",
+            "Say what each part receives from the hardware.",
+            "Finish with why each customer can treat its part as a whole computer."
+          ],
+          "answer": "The provider uses software to split the physical server into several virtual machines. Each virtual machine is given a share of the server's processor, memory and storage. Each one runs its own operating system and is kept separate from the others, so each customer uses its virtual machine as if it were a whole computer.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "split into VMs; each gets a share of CPU, memory, storage; own OS and kept separate",
+            "requires": [
+              [
+                "virtual machines",
+                "virtual machine"
+              ],
+              [
+                "share of the server",
+                "a share"
+              ],
+              "own operating system",
+              [
+                "kept separate",
+                "isolated"
+              ]
+            ],
+            "forbids": [
+              "each customer gets a whole physical server"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-sale-day-scaling",
+          "question": "An online shop sells 10 times as many items on one sale day each year as on a normal day. Explain one benefit for the shop of hosting its website in the cloud rather than on servers it owns. [3]",
+          "steps": [
+            "Name the feature that matches a short peak in demand.",
+            "Say what it does for the website on the sale day.",
+            "Say what it means for the cost on the other days."
+          ],
+          "answer": "Cloud resources are scalable, so the shop can add extra virtual machines just before the sale day. The extra machines share the load, so the website stays fast and does not crash when many customers visit at once. The shop releases them after the sale and pays only for the hours it used, instead of owning servers that sit idle for the rest of the year.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "scalable: add VMs for the peak; site stays fast; release them and pay only for use",
+            "requires": [
+              [
+                "scalable",
+                "scalability"
+              ],
+              [
+                "add extra",
+                "add more"
+              ],
+              [
+                "stays fast",
+                "does not crash"
+              ],
+              [
+                "pays only",
+                "pay only"
+              ],
+              [
+                "sit idle",
+                "idle"
+              ]
+            ],
+            "forbids": [
+              "unlimited resources for free"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-vms-for-exam-week",
+          "prompt": "A quiz website's virtual machines can each serve 400 users at once. In exam week it expects 2600 users at once. How many virtual machines must it run?",
+          "hint": "Divide, then decide which way to round.",
+          "answer": {
+            "value": 7,
+            "tolerance": 0
+          },
+          "explain": "2600 ÷ 400 = 6.5. Six VMs serve only 2400 users, so it needs 7, and releases the extras after exam week.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "ceiling(2600/400)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-vm-crash",
+          "prompt": "Two firms' virtual machines share one physical server. A software fault crashes one firm's virtual machine. What happens to the other?",
+          "hint": "Does each VM have its own operating system, or do they share one?",
+          "options": [
+            {
+              "text": "it keeps running, because each runs separately",
+              "correct": true
+            },
+            {
+              "text": "it crashes too, because they share one operating system",
+              "correct": false
+            },
+            {
+              "text": "it stops until the physical server is replaced",
+              "correct": false
+            },
+            {
+              "text": "it slows to a halt, as the crashed one holds all the memory",
+              "correct": false
+            }
+          ],
+          "explain": "Each VM has its own operating system and share of the hardware, so a software fault stays inside it. The hardware has not failed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it keeps running, because each runs separately"
+          }
+        }
+      ]
+    },
+    {
+      "id": "service-models",
+      "heading": "SaaS, PaaS and IaaS",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To cross a city you can rent a car and drive, take a taxi and choose only where to go, or ride a bus on a fixed route. The more someone else does, the less you decide."
+        },
+        {
+          "type": "text",
+          "text": "Picture any computer system as layers. From the bottom: servers, storage and network; virtual machines; the operating system; the runtime and tools that run programs; the application; and on top, the data, users and settings. The models differ in where the provider's job stops."
+        },
+        {
+          "type": "definition",
+          "term": "infrastructure as a service (IaaS)",
+          "statement": "A cloud service model in which a provider rents out virtual hardware, such as virtual machines, storage and networks, over the internet. The customer installs and manages the operating system and all the software above it.",
+          "plain": "Renting bare computers: the car you drive yourself."
+        },
+        {
+          "type": "text",
+          "text": "Example of [[infrastructure-as-a-service-iaas|IaaS]]. A research group rents 20 powerful VMs to run its own simulation program. It chooses and installs the operating system, its libraries and the program, and it must install every security update itself."
+        },
+        {
+          "type": "definition",
+          "term": "platform as a service (PaaS)",
+          "statement": "A cloud service model that gives developers a ready-made platform, including the operating system, runtime, development tools and databases, on which to build, test and run their own applications. The provider manages the platform and the hardware; the developer manages the application and its data.",
+          "plain": "A ready workshop for building apps: the taxi."
+        },
+        {
+          "type": "text",
+          "text": "Example of [[platform-as-a-service-paas|PaaS]]. A developer uploads the code of a booking app. The platform supplies the operating system, the environment that runs the code, a database and testing tools, and it usually adds servers automatically as bookings grow. The developer never sets up or updates an operating system. That is why PaaS suits building applications: its built-in tools for developing, testing and deploying let developers spend their time on code instead of servers. Because the platform is hosted online, a whole team can work on the same app from different places, and it scales as use grows."
+        },
+        {
+          "type": "definition",
+          "term": "software as a service (SaaS)",
+          "statement": "A cloud service model in which the provider hosts and runs a complete application that users reach over the internet, usually through a web browser and on a subscription. The provider manages everything beneath the application, so the customer controls only its own data, users and settings.",
+          "plain": "Using finished software online: the bus."
+        },
+        {
+          "type": "text",
+          "text": "Example of [[software-as-a-service-saas|SaaS]]. A school's teachers use an online email and calendar service. Nothing is installed: they log in through a browser from any device. The provider runs and updates the software, and the school manages only its accounts, its settings and its own messages and files."
+        },
+        {
+          "type": "figure",
+          "id": "1-7-who-manages",
+          "alt": "Three columns of six stacked boxes, headed IaaS, PaaS and SaaS from left to right. Every column lists the same six layers from top to bottom: data, users and settings; application; runtime and tools; operating system; virtual machines; servers, storage and network. Boxes are shaded in one of two colours, explained by a key below the columns: You manage, or Provider manages. IaaS: the top four layers, from data, users and settings down to the operating system, are shaded You manage; virtual machines and the servers, storage and network are shaded Provider manages. PaaS: data, users and settings and the application are shaded You manage; the four layers from runtime and tools down are shaded Provider manages. SaaS: only data, users and settings is shaded You manage; the five layers from the application down are shaded Provider manages.",
+          "caption": "Left to right, the provider manages more layers. In every model you stay responsible for your data, who can log in, and your settings."
+        },
+        {
+          "type": "text",
+          "text": "A quick test for any scenario. Who installs the operating system? In IaaS the customer does; in PaaS and SaaS the provider does. Who writes the application? In PaaS the customer does; in SaaS the provider does."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-iaas",
+          "question": "Outline what is meant by infrastructure as a service (IaaS). [2]",
+          "steps": [
+            "Point 1: what the provider rents out, and how it is reached.",
+            "Point 2: what the customer must manage."
+          ],
+          "answer": "IaaS is a cloud service in which a provider rents out virtual hardware, such as virtual machines, storage and networks, over the internet. The customer installs and manages the operating system and all the software that runs on it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "provider rents virtual hardware over the internet; customer manages the OS and software",
+            "requires": [
+              [
+                "virtual hardware",
+                "virtual machines"
+              ],
+              "over the internet",
+              "operating system",
+              [
+                "installs and manages",
+                "customer manages"
+              ]
+            ],
+            "forbids": [
+              "provider manages the operating system"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-paas-saas",
+          "question": "Distinguish between platform as a service (PaaS) and software as a service (SaaS). [3]",
+          "steps": [
+            "Difference 1: what each one gives the customer.",
+            "Difference 2: who writes and runs the application.",
+            "Difference 3: who the usual customer is. Name both models in every sentence."
+          ],
+          "answer": "PaaS gives developers a platform on which to build and run their own applications, whereas SaaS gives users a finished application that is ready to use. In PaaS the customer writes and manages the application, whereas in SaaS the provider writes, runs and updates it. PaaS customers are usually software developers, whereas SaaS customers are usually end users who just log in and use the software.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "PaaS: platform to build own apps, customer writes the app, developers; SaaS: finished app, provider writes and runs it, end users",
+            "requires": [
+              [
+                "build and run their own applications",
+                "build their own"
+              ],
+              "finished application",
+              "whereas",
+              [
+                "customer writes",
+                "customer writes and manages"
+              ],
+              [
+                "provider writes",
+                "provider writes, runs and updates"
+              ],
+              "developers",
+              "end users"
+            ],
+            "forbids": [
+              "PaaS customers manage the operating system"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-model-own-os",
+          "prompt": "A games company rents virtual machines from a provider, then installs its own choice of operating system and server software on them. Which service model is it using?",
+          "hint": "Who installed the operating system?",
+          "options": [
+            {
+              "text": "infrastructure as a service (IaaS)",
+              "correct": true
+            },
+            {
+              "text": "platform as a service (PaaS)",
+              "correct": false
+            },
+            {
+              "text": "software as a service (SaaS)",
+              "correct": false
+            },
+            {
+              "text": "no cloud model: it is hosting on its own servers",
+              "correct": false
+            }
+          ],
+          "explain": "The company installs the operating system, so it is IaaS. In PaaS and SaaS the provider supplies it, and these machines are rented, not owned.",
+          "verify": {
+            "kind": "choice",
+            "truth": "infrastructure as a service (IaaS)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-model-booking",
+          "prompt": "A dental practice pays monthly for an online appointment system. Staff open it in a browser and can change only the opening hours and the list of dentists. Which model is this?",
+          "hint": "Did anyone at the practice write or install the software?",
+          "options": [
+            {
+              "text": "software as a service (SaaS)",
+              "correct": true
+            },
+            {
+              "text": "platform as a service (PaaS)",
+              "correct": false
+            },
+            {
+              "text": "infrastructure as a service (IaaS)",
+              "correct": false
+            },
+            {
+              "text": "a virtual machine the practice manages",
+              "correct": false
+            }
+          ],
+          "explain": "A finished application where only settings change is SaaS. PaaS would mean writing the app; IaaS or a VM would mean managing an operating system.",
+          "verify": {
+            "kind": "choice",
+            "truth": "software as a service (SaaS)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-paas-patch",
+          "prompt": "A start-up runs its app on PaaS. A security fix is released for the operating system the platform runs on. Who installs it?",
+          "hint": "In PaaS, which layers belong to the customer?",
+          "options": [
+            {
+              "text": "the PaaS provider",
+              "correct": true
+            },
+            {
+              "text": "the start-up's developers",
+              "correct": false
+            },
+            {
+              "text": "the app's end users",
+              "correct": false
+            },
+            {
+              "text": "nobody, because cloud operating systems never need updates",
+              "correct": false
+            }
+          ],
+          "explain": "In PaaS the provider manages the operating system, so it installs the fix. The developers manage only the app and its data.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the PaaS provider"
+          }
+        }
+      ]
+    },
+    {
+      "id": "control-trade-offs",
+      "heading": "Control, flexibility and resource management",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A rented car goes anywhere, but you fill the tank. A bus needs no effort, but goes only where its route goes. Choosing a cloud model is the same trade."
+        },
+        {
+          "type": "text",
+          "text": "Control. How much of the system the customer can configure: the operating system, security settings and software versions."
+        },
+        {
+          "type": "text",
+          "text": "Flexibility. How freely the customer can choose and change what runs: any language, any software, any VM size."
+        },
+        {
+          "type": "text",
+          "text": "Resource management. Who must plan, set up, update and scale the resources, and fix them when they go wrong."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l} \\text{Model} & \\text{Control and flexibility} & \\text{Customer manages} & \\text{Typical customer} \\\\ \\hline \\text{IaaS} & \\text{most} & \\text{OS, runtime, apps, data} & \\text{IT team} \\\\ \\text{PaaS} & \\text{some} & \\text{apps and data} & \\text{software developers} \\\\ \\text{SaaS} & \\text{least} & \\text{data, users, settings} & \\text{end users} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Control comes with responsibility. IaaS gives the most control, so its customer also does the most management and needs the most skill. SaaS needs the least effort, but allows only the settings the provider offers."
+        },
+        {
+          "type": "text",
+          "text": "PaaS sits between them. Developers spend their time on code, not servers, but can use only the languages and tools the platform supports."
+        },
+        {
+          "type": "text",
+          "text": "Resource availability. How fast more capacity arrives, and whether the service can be reached. Every model offers extra capacity on demand. In IaaS the customer adds VMs, or sets rules that add them; in PaaS and SaaS the provider usually scales the service. In every model, the service cannot be reached when the customer's internet connection or the provider fails."
+        },
+        {
+          "type": "text",
+          "text": "Drawbacks shared by all three. Data sits on a third party's servers, which raises privacy concerns. Leaving a provider is hard once a system is built on its tools. Monthly fees can cost more in the long run than owning hardware that is fully used."
+        },
+        {
+          "type": "example",
+          "id": "ex-bakery-saas",
+          "question": "A small bakery with no IT staff plans to replace accounting software installed on its office PC with a SaaS accounting package. Explain one advantage and one disadvantage of this change for the bakery. [4]",
+          "steps": [
+            "Advantage: what the provider now does, then why that matters to this bakery.",
+            "Disadvantage: what SaaS depends on, then what happens to the bakery if it fails."
+          ],
+          "answer": "The provider installs updates and security fixes on its own servers, so the bakery always runs the latest version. This suits a bakery with no IT staff, because nobody there has to maintain the software. However, the package can be reached only over the internet, so the bakery depends on its connection. If that connection fails, staff cannot record sales or pay suppliers until it returns.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: provider updates, suits no IT staff; disadvantage: needs internet, connection failure stops work",
+            "requires": [
+              [
+                "installs updates",
+                "updates"
+              ],
+              [
+                "no IT staff",
+                "nobody there"
+              ],
+              "internet",
+              [
+                "connection fails",
+                "if that connection fails"
+              ]
+            ],
+            "forbids": [
+              "works without the internet"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-iaas-game",
+          "question": "A small games studio is launching an online multiplayer game. Its game-server program needs a particular operating system set-up that common platforms do not offer. Player numbers are expected to be very high in the first week and then to fall. The studio has one experienced system administrator. Evaluate the use of infrastructure as a service (IaaS), rather than platform as a service (PaaS), to host the game server. [6]",
+          "steps": [
+            "Start with what the scenario forces: can PaaS run this game server at all?",
+            "Give the IaaS advantages for the launch: control, scaling and cost.",
+            "Weigh the drawbacks: the management work, and the studio has one administrator.",
+            "End with a judgement and the condition it depends on."
+          ],
+          "answer": "IaaS lets the studio install and configure its own operating system, so it can create the set-up the game server needs. PaaS offers only the set-ups its provider supports, so the game server might not run on it at all. With IaaS the studio can add virtual machines for the busy first week and release them as player numbers fall, paying only for what it uses. However, the studio must install security updates, watch the machines and set up the scaling itself, which takes time and skill. With only one system administrator, a fault during launch week could leave players unable to connect, whereas a PaaS provider would manage the platform. On balance, IaaS is the better choice, because PaaS cannot provide the required set-up, provided the administrator automates the scaling and someone else can cover if they are away.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "IaaS gives OS control the server needs, PaaS may not run it; scale VMs and pay for use; but updates, monitoring and scaling fall on one admin; judgement IaaS with conditions",
+            "requires": [
+              [
+                "configure its own operating system",
+                "install and configure"
+              ],
+              [
+                "might not run",
+                "cannot provide"
+              ],
+              "add virtual machines",
+              [
+                "paying only",
+                "pay only"
+              ],
+              "security updates",
+              [
+                "only one system administrator",
+                "one system administrator"
+              ],
+              "on balance"
+            ],
+            "forbids": [
+              "PaaS gives more control"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-iaas-unpatched",
+          "prompt": "A firm runs its website on IaaS. Attackers break in through a known operating system flaw that was never patched. Who should have installed the patch?",
+          "hint": "In IaaS, where does the provider's job stop?",
+          "options": [
+            {
+              "text": "the firm, because in IaaS the customer manages the operating system",
+              "correct": true
+            },
+            {
+              "text": "the provider, because it owns the physical servers",
+              "correct": false
+            },
+            {
+              "text": "the provider, because cloud providers manage all software",
+              "correct": false
+            },
+            {
+              "text": "the website's visitors, because they use the system",
+              "correct": false
+            }
+          ],
+          "explain": "In IaaS the provider manages the VMs and hardware; the customer manages the operating system. Owning the hardware does not make the provider responsible for the operating system.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the firm, because in IaaS the customer manages the operating system"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-saas-custom",
+          "prompt": "A charity's SaaS donation tool has no setting to add a question to its form. What can the charity most likely do?",
+          "hint": "How much of a SaaS application can the customer change?",
+          "options": [
+            {
+              "text": "ask the provider to add it, or accept the limit",
+              "correct": true
+            },
+            {
+              "text": "edit the tool's program code itself",
+              "correct": false
+            },
+            {
+              "text": "install a different operating system on the provider's servers",
+              "correct": false
+            },
+            {
+              "text": "add more virtual machines to its account",
+              "correct": false
+            }
+          ],
+          "explain": "SaaS gives the least control: only the settings offered. The charity cannot reach the code or the operating system, and more VMs add capacity, not features.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ask the provider to add it, or accept the limit"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "IaaS: the provider rents out virtual hardware (VMs, storage, networks); the customer installs and manages the operating system and everything above it. Of the three models, it gives the most control and flexibility, and the most management work."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "PaaS: the provider manages the hardware, operating system, runtime and tools; developers build and manage their own application and its data, using only the languages and tools the platform supports."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "SaaS: the provider hosts and runs a finished application, reached over the internet, usually in a browser on a subscription; the customer manages only its data, users and settings. Of the three models, it gives the least control and needs the least effort."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Cloud computing: using a provider's servers, storage, platforms or software over the internet, on demand and usually paid for by use. Scalability: adding or removing resources as the load changes, without redesigning the system."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Every cloud model depends on the internet connection and on the provider's service, and stores data on a third party's servers, which raises privacy concerns."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that cloud data is stored \"on the internet\". It sits on the provider's servers, reached over the internet.",
+    "Mixing up PaaS and IaaS. Ask who installs and updates the operating system: the customer in IaaS, the provider in PaaS. In IaaS an unpatched operating system is the customer's fault.",
+    "Writing \"the cloud is cheaper\" with no reason. Say why (no hardware to buy, pay only for use), and note it can cost more in the long run."
+  ],
+  "examTips": [
+    "\"Outline what is meant by\" a service model (Paper 1, section A): say what the provider supplies, then how it is reached or who manages what, one point per mark.",
+    "\"State one benefit\" or \"drawback\": give one specific point, such as updates installed by the provider or dependence on the internet. A bare \"easier\" or \"cheaper\" is too vague.",
+    "Evaluating a cloud choice in a case study (Paper 1, section B): tie each point to the scenario, weigh control against the work of managing it, and end with a justified judgement.",
+    "\"Distinguish\" or \"compare\" two models: name both models in every point, joined by \"whereas\"."
+  ],
+  "readingMinutes": 27
+}

@@ -1,0 +1,823 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "4.5",
+  "slug": "linear-regression",
+  "title": "Linear regression",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "[[linear-regression|Linear regression]] predicts a number, such as a delivery time, from another variable by fitting a straight line $\\hat{y} = mx + c$ through labelled past examples. The slope says how much the prediction changes per unit of the predictor, the intercept is the prediction when the predictor is 0, and $r^{2}$ says how much of the variation the line explains.",
+  "goals": [
+    {
+      "text": "Explain how [[linear-regression|linear regression]] predicts a continuous outcome, and identify the [[predictor-variable|predictor]] and [[response-variable|response variables]].",
+      "bullets": [
+        "A4.3.1"
+      ]
+    },
+    {
+      "text": "Use a regression line to make a prediction and find a residual.",
+      "bullets": [
+        "A4.3.1"
+      ]
+    },
+    {
+      "text": "Explain what the slope and the intercept mean in context.",
+      "bullets": [
+        "A4.3.1"
+      ]
+    },
+    {
+      "text": "Explain what [[r-squared-r2|r²]] measures, calculate it, and use it to compare two lines' fit.",
+      "bullets": [
+        "A4.3.1"
+      ]
+    },
+    {
+      "text": "Describe the steps to build and use linear regression, and evaluate it for a scenario, including extrapolation and [[outlier|outliers]].",
+      "bullets": [
+        "A4.3.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.1",
+    "4.3",
+    "4.4"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "linear regression machine learning",
+    "line of best fit",
+    "slope and intercept",
+    "r squared",
+    "predictor and response variables",
+    "least squares"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-labelled-data",
+      "prompt": "A program learns from past examples in which every input comes with its correct output. Which type of machine learning is this?",
+      "hint": "Think about what the examples come with.",
+      "options": [
+        {
+          "text": "supervised learning",
+          "correct": true
+        },
+        {
+          "text": "unsupervised learning",
+          "correct": false
+        },
+        {
+          "text": "reinforcement learning",
+          "correct": false
+        },
+        {
+          "text": "transfer learning",
+          "correct": false
+        }
+      ],
+      "explain": "Inputs paired with correct outputs are labelled data, which [[supervised-learning|supervised learning]] trains on. Unsupervised learning has no labels; reinforcement learning gets rewards. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "supervised learning"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-feature",
+      "prompt": "A dataset of flats records floor area, number of bedrooms and monthly rent, and rent is to be predicted. Which of these is a [[feature|feature]] used as an input?",
+      "hint": "A feature goes in; the prediction comes out.",
+      "options": [
+        {
+          "text": "floor area",
+          "correct": true
+        },
+        {
+          "text": "monthly rent",
+          "correct": false
+        },
+        {
+          "text": "the model's prediction",
+          "correct": false
+        },
+        {
+          "text": "the number of flats in the dataset",
+          "correct": false
+        }
+      ],
+      "explain": "Floor area is a measured input. Rent is predicted, so it is the output. Revise it in {{lesson:4.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "floor area"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-outlier",
+      "prompt": "In a table of house sizes, one house is recorded with 900 bedrooms. What is this value called?",
+      "hint": "It lies far from every other value.",
+      "options": [
+        {
+          "text": "an outlier",
+          "correct": true
+        },
+        {
+          "text": "a duplicate",
+          "correct": false
+        },
+        {
+          "text": "a missing value",
+          "correct": false
+        },
+        {
+          "text": "a label",
+          "correct": false
+        }
+      ],
+      "explain": "A value far from the rest is an outlier, here almost certainly a typing error. Revise it in {{lesson:4.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "an outlier"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "continuous",
+      "heading": "Predicting a number: predictor and response",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A food delivery app shows \"arriving in about 21 minutes\" before you order. It learned to make that estimate from thousands of past deliveries."
+        },
+        {
+          "type": "definition",
+          "term": "linear regression",
+          "statement": "A supervised machine learning method that predicts a continuous numerical outcome by fitting a straight line, $\\hat{y} = mx + c$, to labelled training data, then using that line to predict the outcome for new inputs.",
+          "plain": "Draw the best straight line through past data, then read predictions off it."
+        },
+        {
+          "type": "text",
+          "text": "Continuous means the outcome can take any value in a range: a time, a price, a mass or a temperature. If the outcome is a category instead, such as spam or not spam, the task is [[classification|classification]] ({{lesson:4.6}})."
+        },
+        {
+          "type": "definition",
+          "term": "predictor variable",
+          "statement": "The independent variable: the input whose value is known and is used to predict the response.",
+          "plain": "What you already know."
+        },
+        {
+          "type": "definition",
+          "term": "response variable",
+          "statement": "The dependent variable: the output being predicted, whose value depends on the predictor.",
+          "plain": "What you want to find out."
+        },
+        {
+          "type": "text",
+          "text": "In the delivery app, the distance is the [[predictor-variable|predictor variable]] and the delivery time is the [[response-variable|response variable]]. The predictor is one [[feature|feature]] of each delivery, and the time depends on it."
+        },
+        {
+          "type": "text",
+          "text": "This is [[supervised-learning|supervised learning]]: each training example is labelled with its true response, the time the delivery really took. The trained [[model|model]] is the line."
+        },
+        {
+          "type": "example",
+          "id": "ex-iced-tea-regression",
+          "question": "A café wants to predict the volume of iced tea, in litres, it will sell each day from that day's maximum temperature.\n(a) Identify the predictor variable and the response variable. [1]\n(b) Explain why linear regression, rather than classification, suits this prediction. [2]",
+          "steps": [
+            "(a) The predictor is what the café knows in advance; the response is what it wants to predict.",
+            "(b) Say what kind of value the response is, then link that to what each method outputs. Use \"whereas\" to name both methods."
+          ],
+          "answer": "The predictor variable is the maximum temperature, and the response variable is the volume of iced tea sold. Volume sold is continuous, because it can take any value in a range rather than one of a fixed set of categories. Linear regression outputs a number on a continuous scale, whereas classification would only output a category, such as high or low sales.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "predictor = temperature, response = volume sold; continuous outcome needs a numerical prediction, classification gives categories",
+            "requires": [
+              "predictor variable is the maximum temperature",
+              "response variable is the volume",
+              [
+                "continuous"
+              ],
+              [
+                "categories",
+                "category"
+              ],
+              "whereas"
+            ],
+            "forbids": [
+              "predictor variable is the volume",
+              "response variable is the maximum temperature"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-regression",
+          "prompt": "Which task suits linear regression?",
+          "hint": "Is the output a number on a scale, or a label?",
+          "options": [
+            {
+              "text": "predicting a flat's monthly energy use in kWh from its floor area",
+              "correct": true
+            },
+            {
+              "text": "deciding whether an email is spam or not spam",
+              "correct": false
+            },
+            {
+              "text": "grouping shoppers by what they buy, with no labels",
+              "correct": false
+            },
+            {
+              "text": "sorting photos into cats and dogs",
+              "correct": false
+            }
+          ],
+          "explain": "Energy use is a continuous number. Spam and cats-or-dogs are categories (classification); grouping unlabelled shoppers is clustering.",
+          "verify": {
+            "kind": "choice",
+            "truth": "predicting a flat's monthly energy use in kWh from its floor area"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-identify-response",
+          "prompt": "A website predicts the resale price of a used laptop from its battery health, as a percentage. Which is the response variable?",
+          "hint": "Which value does the website want to find out?",
+          "options": [
+            {
+              "text": "the resale price",
+              "correct": true
+            },
+            {
+              "text": "the battery health",
+              "correct": false
+            },
+            {
+              "text": "the laptop's age",
+              "correct": false
+            },
+            {
+              "text": "the website's model",
+              "correct": false
+            }
+          ],
+          "explain": "The price is predicted, so it is the response. Battery health is the known input, the predictor. Age is not part of this model.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the resale price"
+          }
+        }
+      ]
+    },
+    {
+      "id": "line",
+      "heading": "The regression line: slope and intercept",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Plot five past deliveries and the points rise roughly in a line: longer trips take longer. [[linear-regression|Linear regression]] finds the straight line that fits them best."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c} \\text{distance } x \\text{ (km)} & \\text{time } y \\text{ (min)} \\\\ \\hline 1 & 10 \\\\ 2 & 17 \\\\ 3 & 18 \\\\ 4 & 26 \\\\ 5 & 29 \\end{array}$"
+        },
+        {
+          "type": "formula",
+          "tex": "\\hat{y} = mx + c",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Here $x$ is the predictor, $\\hat{y}$ (\"y-hat\") is the predicted response, $m$ is the slope and $c$ is the intercept. The hat marks a prediction, not a measured value."
+        },
+        {
+          "type": "text",
+          "text": "Slope. The change in the predicted response for each increase of 1 in the predictor, in response units per predictor unit. Positive: the response rises as the predictor rises. Negative: it falls."
+        },
+        {
+          "type": "text",
+          "text": "Intercept. The predicted response when the predictor is 0. It is only a sensible prediction if 0 lies within, or close to, the range of predictor values in the training data."
+        },
+        {
+          "type": "text",
+          "text": "Residual. The actual value minus the predicted value, $y - \\hat{y}$. Points above the line have positive residuals; points below have negative ones."
+        },
+        {
+          "type": "text",
+          "text": "Least squares. Training picks the $m$ and $c$ that make the sum of the squared residuals as small as possible. Squaring stops positive and negative residuals cancelling, and makes large misses count far more."
+        },
+        {
+          "type": "figure",
+          "id": "4-5-delivery-regression",
+          "alt": "Scatter graph of delivery time against distance. The horizontal axis, labelled predictor, is distance x in kilometres; the vertical axis, labelled response, is time y in minutes; both start from 0. Five large points, the five deliveries in the table, rise from left to right. A straight regression line starts on the vertical axis and rises through the points to a box labelled y-hat equals 4.7x plus 5.9. A box labelled intercept c equals 5.9 has an arrow pointing to where the line meets the vertical axis. Near the left of the line, a small step has a horizontal leg labelled 1 km and a vertical leg labelled 4.7 min rising back to the line, so the slope is 4.7 minutes per kilometre. Dashed vertical lines join the points at 2, 3 and 4 km to small circles on the line; the one at 3 km is labelled residual. The points at 1 km and 5 km sit almost on the line.",
+          "caption": "The least-squares line for the five deliveries. Every extra kilometre adds 4.7 minutes to the prediction, and 5.9 minutes is the predicted time for a 0 km trip, roughly the time to prepare and hand over the order."
+        },
+        {
+          "type": "example",
+          "id": "ex-predict-delivery",
+          "question": "The delivery app's model is $\\hat{y} = 4.7x + 5.9$, where $x$ is the distance in km and $\\hat{y}$ is the predicted time in minutes. Calculate the predicted time for a 3.2 km delivery.",
+          "steps": [
+            "Substitute the predictor, $x = 3.2$, into the equation.",
+            "$4.7 \\times 3.2 = 15.04$, then add the intercept: $15.04 + 5.9$.",
+            "Sense check: 3.2 km lies between the 3 km and 4 km deliveries in the table, and the answer lies between their actual times of 18 and 26 minutes."
+          ],
+          "answer": "Predicted time in minutes $= 15.04 + 5.9 = 20.94$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "47/10*32/10 + 59/10"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-scooter-slope-intercept",
+          "question": "A resale website predicts the price of a used e-scooter, in euros, from its age in months, using $\\hat{y} = -6.5x + 420$. Explain the meaning of the slope and the intercept in this model. [4]",
+          "steps": [
+            "Slope: give its value, what happens per extra month, and what the sign tells you.",
+            "Intercept: give its value, what age it applies to, and when that prediction can be trusted."
+          ],
+          "answer": "The slope is −6.5, so the predicted price falls by 6.5 euros for each extra month of age. Its negative sign shows the response decreases as the predictor increases, so older scooters are predicted to sell for less. The intercept is 420, the predicted price in euros of a scooter that is 0 months old, a new scooter. This is only a sensible prediction if the training data included scooters close to 0 months old.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "slope: price falls 6.5 euros per extra month (negative relationship); intercept: predicted price 420 euros at age 0, valid only if age 0 is near the training data",
+            "requires": [
+              "6.5",
+              [
+                "each extra month",
+                "each additional month"
+              ],
+              [
+                "negative",
+                "decreases"
+              ],
+              "420",
+              [
+                "0 months",
+                "zero months"
+              ],
+              [
+                "training data"
+              ]
+            ],
+            "forbids": [
+              "slope is the price",
+              "intercept is the slope"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-predict-battery",
+          "prompt": "A model predicts a phone's battery life, in hours, from its screen brightness as a percentage: $\\hat{y} = -0.08x + 19$. What battery life does it predict at 60% brightness, in hours?",
+          "hint": "Substitute $x = 60$, and keep the minus sign of the slope.",
+          "answer": {
+            "value": 14.2,
+            "tolerance": 0
+          },
+          "explain": "$-0.08 \\times 60 = -4.8$ and $19 - 4.8 = 14.2$ hours. Adding 4.8 instead gives 23.8, which ignores the sign of the slope.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "-8/100*60 + 19",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-residual-sign",
+          "prompt": "Using the delivery model $\\hat{y} = 4.7x + 5.9$, a 2.6 km delivery actually took 15 minutes. What is its residual, in minutes? Include the sign.",
+          "hint": "Residual = actual − predicted.",
+          "answer": {
+            "value": -3.12,
+            "tolerance": 0
+          },
+          "explain": "Predicted: $4.7 \\times 2.6 + 5.9 = 18.12$. Residual: $15 - 18.12 = -3.12$. It is negative because the point lies below the line. Predicted minus actual gives the wrong sign.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "15 - (47/10*26/10 + 59/10)",
+            "dp": 2,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-heating-slope",
+          "prompt": "A model predicts a home's monthly heating cost, in euros, from the average outdoor temperature in °C: $\\hat{y} = -12x + 250$. What does −12 tell you?",
+          "hint": "Which number is multiplied by the predictor?",
+          "options": [
+            {
+              "text": "the predicted cost falls by 12 euros for each 1 °C rise in temperature",
+              "correct": true
+            },
+            {
+              "text": "the predicted cost is 12 euros when the temperature is 0 °C",
+              "correct": false
+            },
+            {
+              "text": "the predicted cost falls by 12% for each 1 °C rise in temperature",
+              "correct": false
+            },
+            {
+              "text": "the temperature falls by 12 °C for each extra euro spent",
+              "correct": false
+            }
+          ],
+          "explain": "−12 is the slope: euros of cost per °C. The cost at 0 °C is the intercept, 250 euros. The slope is an amount, not a percentage, and it predicts cost from temperature, not the other way round.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the predicted cost falls by 12 euros for each 1 °C rise in temperature"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fit",
+      "heading": "How well the line fits: r²",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two apps both draw a line through their data. One passes close to every point; the other misses most of them. [[r-squared-r2|R-squared]] is the number that says which fits better."
+        },
+        {
+          "type": "definition",
+          "term": "r-squared (r²)",
+          "statement": "A measure of how well a regression model fits its data: the proportion of the variation in the response variable that the model explains. For a least-squares line measured on the data it was fitted to, it lies between 0 and 1, and the closer it is to 1, the closer the points lie to the line.",
+          "plain": "How much of the ups and downs in the data the line accounts for."
+        },
+        {
+          "type": "formula",
+          "tex": "r^{2} = 1 - \\frac{SS_{\\text{res}}}{SS_{\\text{tot}}}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "$SS_{\\text{res}}$, the sum of the squared residuals, is the variation the line leaves unexplained. $SS_{\\text{tot}}$, the sum of the squared differences between each response and their mean $\\bar{y}$, is all the variation."
+        },
+        {
+          "type": "text",
+          "text": "$r^{2} = 1$: every point lies on the line. $r^{2} = 0$: the line predicts no better than always guessing the mean response. $r^{2} = 0.75$: the line explains 75% of the variation, and 25% is left unexplained."
+        },
+        {
+          "type": "figure",
+          "id": "4-5-fit-comparison",
+          "alt": "Two scatter graphs side by side, labelled Graph P and Graph Q. In both, the vertical axis is bike hires and starts from 0. Graph P's horizontal axis is temperature in degrees Celsius; Graph Q's is sunshine in hours; both start from 0. Each graph has eight points and a straight least-squares line rising from left to right. In Graph P the line is steeper, and the points lie far above and below it; a dashed vertical line, its residual, joins each point to a small circle on the line. In Graph Q the line is less steep, and every point sits on or almost on it, so its residuals are too small to draw.",
+          "caption": "Two models predicting the same response, daily bike hires, from different predictors. Each line is fitted by least squares to the same eight days."
+        },
+        {
+          "type": "text",
+          "text": "With one predictor, $r^{2}$ is the square of the correlation coefficient $r$. Squaring loses the sign, so $r^{2}$ never shows whether the response rises or falls; the sign of the slope does."
+        },
+        {
+          "type": "text",
+          "text": "A high $r^{2}$ doesn't prove the predictor causes the response, or that the relationship is straight: a gentle curve can still score well, so look for a pattern in the residuals. Training data can flatter a model, so measure $r^{2}$ on unseen test data too."
+        },
+        {
+          "type": "example",
+          "id": "ex-r2-delivery",
+          "question": "Calculate $r^{2}$ for the delivery model $\\hat{y} = 4.7x + 5.9$ on the five deliveries in the table above, and state what it shows. Give $r^{2}$ to 3 significant figures.",
+          "steps": [
+            "Find each residual $y - \\hat{y}$ and square it: $\\begin{array}{c|c|c|c|c} x & y & \\hat{y} & y - \\hat{y} & (y - \\hat{y})^{2} \\\\ \\hline 1 & 10 & 10.6 & -0.6 & 0.36 \\\\ 2 & 17 & 15.3 & 1.7 & 2.89 \\\\ 3 & 18 & 20 & -2 & 4 \\\\ 4 & 26 & 24.7 & 1.3 & 1.69 \\\\ 5 & 29 & 29.4 & -0.4 & 0.16 \\end{array}$",
+            "Add the squares: $SS_{\\text{res}} = 0.36 + 2.89 + 4 + 1.69 + 0.16 = 9.1$.",
+            "Mean time: $\\bar{y} = (10 + 17 + 18 + 26 + 29) \\div 5 = 20$. Square each difference from it: $\\begin{array}{c|c|c} y & y - \\bar{y} & (y - \\bar{y})^{2} \\\\ \\hline 10 & -10 & 100 \\\\ 17 & -3 & 9 \\\\ 18 & -2 & 4 \\\\ 26 & 6 & 36 \\\\ 29 & 9 & 81 \\end{array}$",
+            "Add them: $SS_{\\text{tot}} = 100 + 9 + 4 + 36 + 81 = 230$.",
+            "$r^{2} = 1 - 9.1 \\div 230 = 0.9604...$, so distance explains about 96% of the variation in delivery time in this data."
+          ],
+          "answer": "$r^{2} \\approx 0.960$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "1 - (91/10)/230",
+            "sf": 3
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-bakery-models",
+          "question": "A bakery predicts its daily bread sales, in kg, with two models. Model A uses the outdoor temperature as its predictor and has $r^{2} = 0.38$ on test days. Model B uses the number of pre-orders and has $r^{2} = 0.86$ on test days. Compare how well the two models fit. [3]",
+          "steps": [
+            "Turn each $r^{2}$ into a proportion of the variation explained, naming both models.",
+            "Say what that means for the points and the residuals.",
+            "Finish with which model to trust, and why."
+          ],
+          "answer": "Model B explains 86% of the variation in daily sales, whereas model A explains only 38%. So the points lie much closer to model B's line, with smaller residuals, whereas model A's points are widely scattered around its line. Model B fits better, so its predictions are likely to be more reliable.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "B explains 86% vs A 38% of variation; B's points closer to its line (smaller residuals); B better fit",
+            "requires": [
+              "86%",
+              "38%",
+              "variation",
+              "whereas",
+              [
+                "smaller residuals",
+                "closer to"
+              ],
+              [
+                "fits better",
+                "better fit"
+              ]
+            ],
+            "forbids": [
+              "86% of predictions",
+              "correct 86%",
+              "causes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-r2-from-sums",
+          "prompt": "A regression model has $SS_{\\text{res}} = 48$ and $SS_{\\text{tot}} = 200$. What is $r^{2}$?",
+          "hint": "Work out the unexplained fraction first.",
+          "answer": {
+            "value": 0.76,
+            "tolerance": 0
+          },
+          "explain": "$48 \\div 200 = 0.24$ of the variation is unexplained, so $r^{2} = 1 - 0.24 = 0.76$. Stopping at 0.24 gives the unexplained part, not $r^{2}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1 - 48/200",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-r2-meaning",
+          "prompt": "A model that predicts a runner's 5 km time from their weekly training distance has $r^{2} = 0.64$. Which statement is correct?",
+          "hint": "r² is about variation, not about individual predictions.",
+          "options": [
+            {
+              "text": "the model explains 64% of the variation in 5 km times",
+              "correct": true
+            },
+            {
+              "text": "64% of the model's predictions are exactly right",
+              "correct": false
+            },
+            {
+              "text": "training distance causes 64% of a runner's time",
+              "correct": false
+            },
+            {
+              "text": "the slope of the regression line is 0.64",
+              "correct": false
+            }
+          ],
+          "explain": "r² is the proportion of variation explained. It doesn't count right answers, prove cause, or give the slope.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the model explains 64% of the variation in 5 km times"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-r2-graphs",
+          "prompt": "Look again at Graphs P and Q above: two models predicting the same daily bike hires. Which model has the higher $r^{2}$, and why?",
+          "hint": "Compare how far the points sit from each line.",
+          "options": [
+            {
+              "text": "Q, because its points lie closer to its line, so it explains more of the variation in hires",
+              "correct": true
+            },
+            {
+              "text": "P, because its line is steeper",
+              "correct": false
+            },
+            {
+              "text": "Q, because its line is less steep",
+              "correct": false
+            },
+            {
+              "text": "P, because its hires are spread over a wider range",
+              "correct": false
+            }
+          ],
+          "explain": "Q's points almost sit on its line, so its residuals, and $SS_{\\text{res}}$, are tiny and $r^{2}$ is close to 1 (0.997 for these points). P's long residuals leave much of the variation unexplained ($r^{2} \\approx 0.44$). The slope says how fast hires change per unit of the predictor, not how well the line fits, so steepness picks neither model. P's wide spread is mostly scatter around its line, which is unexplained variation and lowers $r^{2}$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Q, because its points lie closer to its line, so it explains more of the variation in hires"
+          }
+        }
+      ]
+    },
+    {
+      "id": "using",
+      "heading": "Using and evaluating a regression model",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A gym app wants to tell you how many calories a ride will burn before you start. Linear regression is a cheap, explainable way to do it, within limits."
+        },
+        {
+          "type": "text",
+          "text": "1. Collect labelled data, such as ride lengths with the calories really burned."
+        },
+        {
+          "type": "text",
+          "text": "2. Clean it ({{lesson:4.3}}). Least squares squares each residual, so one far-off [[outlier|outlier]] can drag the whole line towards it."
+        },
+        {
+          "type": "text",
+          "text": "3. Split it into [[training-data|training data]] and test data. Fit the line to the training data by least squares."
+        },
+        {
+          "type": "text",
+          "text": "4. Measure $r^{2}$ on the test data. If it is poor, try another predictor or a method that isn't a straight line."
+        },
+        {
+          "type": "text",
+          "text": "5. Predict by putting a new predictor value into $\\hat{y} = mx + c$. Retrain as new data arrives."
+        },
+        {
+          "type": "text",
+          "text": "Limits. A straight line can't follow a curve, and one predictor can't capture every factor. Predicting outside the range of the training data is extrapolation: the line keeps going, but the real relationship may not."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-gym-calories",
+          "question": "A gym app wants to predict the calories a member will burn in a cycling session from the session's length in minutes. Explain how linear regression could be used to make this prediction. [4]",
+          "steps": [
+            "Start from the data: what is recorded, and why it counts as labelled.",
+            "Then how the line is fitted, how its fit is checked, and how a new prediction is made. One marking point per sentence."
+          ],
+          "answer": "The app collects past sessions in which both the length, the predictor, and the calories burned, the response, were recorded, so the data is labelled. It fits a straight line $\\hat{y} = mx + c$ by choosing the slope and intercept that minimise the sum of the squared residuals. It checks how well the line fits by calculating $r^{2}$ on test sessions that were not used for fitting. For a new session, it puts the length into the equation, and the line gives the predicted calories.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "labelled past sessions (length predictor, calories response); fit line by least squares; check r^2 on test data; substitute new length to predict",
+            "requires": [
+              "labelled",
+              "predictor",
+              "response",
+              [
+                "squared residuals"
+              ],
+              "r^2",
+              [
+                "test sessions",
+                "test data"
+              ],
+              [
+                "new session",
+                "new length"
+              ]
+            ],
+            "forbids": [
+              "no training",
+              "unlabelled"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-solar-farm",
+          "question": "A small solar farm predicts tomorrow's electricity output, in kWh, from the forecast hours of sunshine. Its linear regression model was trained on 400 past days and has $r^{2} = 0.82$ on test days. Evaluate the use of this model to decide how much electricity to sell in advance. [6]",
+          "steps": [
+            "Strengths: what the $r^{2}$ shows, and what the model gives the farm.",
+            "Limitations: what the model can't explain, what it depends on, and where the line may not hold.",
+            "End with a judgement for this scenario, with its condition."
+          ],
+          "answer": "The model explains 82% of the variation in output on test days it had not seen, so its predictions are usually close. It was trained on 400 labelled past days, and its slope shows the extra kWh to expect for each extra hour of sunshine, which is easy to explain to buyers. However, 18% of the variation is unexplained, for example by temperature or dirty panels, which a single predictor can't capture. Its predictions are only as good as the sunshine forecast, so a wrong forecast gives a wrong output. On days with more sunshine than any in the training data, the model extrapolates, and real output may level off at the panels' maximum while the line keeps rising. Overall, the model is suitable for planning sales if the farm sells a little less than predicted to leave a safety margin and retrains it as new days are recorded.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "strengths: r^2 0.82 on test data, labelled history, interpretable slope; limits: 18% unexplained, depends on forecast, extrapolation; judgement: suitable with a margin and retraining",
+            "requires": [
+              "82%",
+              "variation",
+              "labelled",
+              [
+                "18%"
+              ],
+              "forecast",
+              [
+                "extrapolates",
+                "extrapolation"
+              ],
+              [
+                "overall",
+                "on balance"
+              ]
+            ],
+            "forbids": [
+              "82% of predictions",
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-extrapolation",
+          "prompt": "The gym model was trained on sessions of 15 to 60 minutes. A member asks for a prediction for a 5-hour ride. What is the main problem?",
+          "hint": "Compare the new input with the training data.",
+          "options": [
+            {
+              "text": "5 hours is outside the training range, so the line may not hold there",
+              "correct": true
+            },
+            {
+              "text": "r² can't be calculated for one session",
+              "correct": false
+            },
+            {
+              "text": "the slope turns negative for long rides",
+              "correct": false
+            },
+            {
+              "text": "the model only accepts minutes, not hours",
+              "correct": false
+            }
+          ],
+          "explain": "This is extrapolation: the line was fitted to 15–60 minutes, and nothing shows it stays straight beyond. r² describes the model, not one ride; nothing suggests the slope changes sign; and 5 hours is just 300 minutes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "5 hours is outside the training range, so the line may not hold there"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-outlier-line",
+          "prompt": "One delivery in the training data was typed in as 300 minutes for a 2 km trip. The line is fitted by least squares without cleaning. What happens?",
+          "hint": "Think about what squaring does to a very large residual.",
+          "options": [
+            {
+              "text": "the line is pulled towards the error, whose huge squared residual dominates the sum",
+              "correct": true
+            },
+            {
+              "text": "the line ignores it because it is far from the other points",
+              "correct": false
+            },
+            {
+              "text": "only r² changes and the line stays the same",
+              "correct": false
+            },
+            {
+              "text": "the intercept becomes exactly 300",
+              "correct": false
+            }
+          ],
+          "explain": "One huge squared residual dominates the sum, so least squares tilts the line towards it, changing the slope and intercept. The method never ignores far-off points, and the intercept is the prediction at 0 km.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the line is pulled towards the error, whose huge squared residual dominates the sum"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Linear regression: supervised learning that predicts a continuous response from a predictor with the line $\\hat{y} = mx + c$, fitted by least squares (the slope and intercept that minimise the sum of squared residuals, residual = actual − predicted)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In $\\hat{y} = mx + c$, slope $m$ = change in the predicted response for each increase of 1 in the predictor $x$ (its sign gives the direction); intercept $c$ = predicted response when $x = 0$, sensible only if 0 lies near the training data's range."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$r^{2}$ = the proportion of the variation in the response that the model explains; for a least-squares line on its own training data it lies from 0 to 1, and closer to 1 means the points lie closer to the line. It doesn't prove cause or a straight-line relationship."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Predictor variable = the independent input that is known; response variable = the dependent output being predicted. Regression predicts a continuous number, whereas classification predicts a category."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Predicting outside the range of predictor values in the training data is extrapolation and may be unreliable, because the real relationship may stop being a straight line."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Reading r² as the share of predictions that are correct. It is the proportion of the variation in the response that the model explains.",
+    "Swapping the variables. The response is the one being predicted (dependent); the predictor is the known input (independent).",
+    "Trusting the intercept or any prediction far outside the training data's range. That is extrapolation, and the straight line may not hold there.",
+    "Saying a high r² proves the predictor causes the response. It shows how closely the points follow the line, not why."
+  ],
+  "examTips": [
+    "\"Explain how linear regression is used\" (Paper 1, section A): one point per sentence: labelled data with a named predictor and response, line fitted by minimising squared residuals, fit checked with r² on test data, new predictor value substituted to predict.",
+    "When you interpret a slope or intercept, quote its value with units, use \"for each extra …\" for the slope, and say what x = 0 means for the intercept.",
+    "\"Evaluate\" a regression model in a scenario (Paper 1, section A, or section B when the case study uses one): weigh what r² and the data show against limits such as unexplained variation, one predictor, outliers and extrapolation, then end with a judgement for that scenario."
+  ],
+  "readingMinutes": 29
+}

@@ -1,0 +1,960 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "3.8",
+  "slug": "sql-data-languages-and-single-table-queries",
+  "title": "SQL: data languages and single-table queries",
+  "level": "SL",
+  "topic": 3,
+  "summary": "[[sql|SQL]] is the language of [[relational-database|relational databases]]. Its [[data-definition-language|data definition language (DDL)]] builds and changes the [[table|tables]], and its [[data-manipulation-language|data manipulation language (DML)]] reads and changes the [[record|records]] in them. Paper 1 asks you to outline that difference, construct a [[query|query]] on one table and state what it returns.",
+  "goals": [
+    {
+      "text": "Outline the differences between DDL and DML, with an example statement of each.",
+      "bullets": [
+        "A3.3.1"
+      ]
+    },
+    {
+      "text": "Construct a [[select-statement|SELECT statement]] that returns chosen [[field|fields]] from one table, using DISTINCT to remove repeats.",
+      "bullets": [
+        "A3.3.2a"
+      ]
+    },
+    {
+      "text": "Filter records with a [[where-clause|WHERE clause]] using relational operators, AND, OR and NOT, with brackets where needed.",
+      "bullets": [
+        "A3.3.2a"
+      ]
+    },
+    {
+      "text": "Use BETWEEN for ranges and LIKE with the % wildcard for patterns.",
+      "bullets": [
+        "A3.3.2a"
+      ]
+    },
+    {
+      "text": "Sort with ORDER BY, ASC and DESC, and state the exact output of a query.",
+      "bullets": [
+        "A3.3.2a"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.1",
+    "3.4"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "sql select where",
+    "ddl vs dml",
+    "sql like wildcard",
+    "sql between inclusive",
+    "sql order by desc",
+    "sql distinct"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-record-field",
+      "prompt": "A table stores a library's books, one book per row. Which is one record?",
+      "hint": "A record is about one item; a field is about one property.",
+      "options": [
+        {
+          "text": "one row: all the details of one book",
+          "correct": true
+        },
+        {
+          "text": "one column: one detail for every book",
+          "correct": false
+        },
+        {
+          "text": "the whole table of books",
+          "correct": false
+        }
+      ],
+      "explain": "A record is one row about one item; a column is a field. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "one row: all the details of one book"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-primary-key",
+      "prompt": "A BIKE table has the fields FrameNumber, Colour, Model and OwnerName. No two bikes share a frame number. Which field should be the [[primary-key|primary key]]?",
+      "hint": "Which value can never repeat or be empty?",
+      "options": [
+        {
+          "text": "FrameNumber",
+          "correct": true
+        },
+        {
+          "text": "OwnerName",
+          "correct": false
+        },
+        {
+          "text": "Model",
+          "correct": false
+        },
+        {
+          "text": "Colour",
+          "correct": false
+        }
+      ],
+      "explain": "A primary key uniquely identifies each record; owners, models and colours can repeat. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "FrameNumber"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-index",
+      "prompt": "A database adds an index on a table's Surname field. What is the effect?",
+      "hint": "Think about searching, then about changing data.",
+      "options": [
+        {
+          "text": "searches on Surname get faster, but changes to the data get slower",
+          "correct": true
+        },
+        {
+          "text": "no two records can share a surname",
+          "correct": false
+        },
+        {
+          "text": "the records are stored again in surname order",
+          "correct": false
+        }
+      ],
+      "explain": "An index speeds up finding records but must be updated when data changes. It doesn't make values unique. Revise it in {{lesson:3.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "searches on Surname get faster, but changes to the data get slower"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "languages",
+      "heading": "SQL, DDL and DML",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A hiking park's app must first set up how a trail is stored. After that, it reads and changes the trails themselves."
+        },
+        {
+          "type": "definition",
+          "term": "SQL",
+          "statement": "Structured Query Language: the standard language for defining the structure of a relational database and for retrieving and changing the data stored in it.",
+          "plain": "The language you use to talk to a relational database."
+        },
+        {
+          "type": "definition",
+          "term": "query",
+          "statement": "A request to a database to retrieve data, or to change it, written in a language such as SQL.",
+          "plain": "A question or instruction sent to a database."
+        },
+        {
+          "type": "text",
+          "text": "[[sql|SQL]] statements fall into two groups: one builds the tables, the other works with what is in them."
+        },
+        {
+          "type": "definition",
+          "term": "data definition language (DDL)",
+          "statement": "The statements of SQL that define or change the structure of a database (its tables, fields, data types and keys), such as CREATE TABLE, ALTER TABLE and DROP TABLE.",
+          "plain": "The SQL that builds and changes the tables themselves."
+        },
+        {
+          "type": "definition",
+          "term": "data manipulation language (DML)",
+          "statement": "The statements of SQL that work with the data stored in the tables, retrieving, adding, changing or deleting records without changing the structure, such as SELECT, INSERT, UPDATE and DELETE.",
+          "plain": "The SQL that reads and changes the records."
+        },
+        {
+          "type": "text",
+          "text": "This [[data-definition-language|DDL]] builds the park's TRAIL table. Each line names a field and its [[data-type|data type]]: `CHAR(3)` is exactly three characters, `VARCHAR(40)` up to 40, `DECIMAL(4, 1)` a number such as 11.8, and `INTEGER` a whole number."
+        },
+        {
+          "type": "code",
+          "id": "code-create-trail",
+          "sql": "CREATE TABLE TRAIL (\n    TrailID CHAR(3) PRIMARY KEY,\n    TrailName VARCHAR(40) NOT NULL,\n    Region VARCHAR(10),\n    LengthKm DECIMAL(4, 1),\n    Climb INTEGER,\n    Difficulty VARCHAR(10)\n);",
+          "caption": "DDL: a table, its fields, their data types and its primary key."
+        },
+        {
+          "type": "text",
+          "text": "TrailID is the [[primary-key|primary key]], and `NOT NULL` means every trail must have a name. LengthKm is in kilometres; Climb is the height gained, in metres."
+        },
+        {
+          "type": "text",
+          "text": "`ALTER TABLE TRAIL ADD COLUMN Surface VARCHAR(12);` adds a field to the table. `DROP TABLE TRAIL;` deletes the table: its structure and every record in it. Both are DDL."
+        },
+        {
+          "type": "text",
+          "text": "[[data-manipulation-language|DML]] works inside the structure. `SELECT` retrieves records: it is the [[query|query]] the rest of this lesson builds. `INSERT`, `UPDATE` and `DELETE` add, change and remove records ({{lesson:3.10}})."
+        },
+        {
+          "type": "text",
+          "text": "Some books give SELECT its own group, a data query language. For IB answers, count it as DML: it works with the data, not the structure."
+        },
+        {
+          "type": "figure",
+          "id": "3-8-sql-languages",
+          "alt": "A dashed frame labelled SQL statements holds two boxes, one above the other. The top box reads DDL, defines the structure. An arrow labelled CREATE, ALTER, DROP points right from it to a box reading Structure: tables, fields, data types, keys. The bottom box reads DML, works with the data. An arrow labelled SELECT, INSERT, UPDATE, DELETE points right from it to a box reading Data: the records in the tables.",
+          "caption": "DDL acts on the structure; DML acts on the records inside it."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-ddl-dml",
+          "question": "Outline the differences between DDL and DML in SQL, giving an example statement of each. [4]",
+          "steps": [
+            "Name both in every sentence, joined by \"whereas\".",
+            "Say what each acts on, what its statements do, then give an example of each."
+          ],
+          "answer": "DDL defines the structure of the database (its tables, fields, data types and keys), whereas DML works with the data stored in that structure. DDL statements create, alter or remove tables, whereas DML statements retrieve, insert, update or delete records. For example, CREATE TABLE is DDL, whereas SELECT is DML. Running DDL changes the schema, whereas running DML leaves the schema as it is.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "DDL defines structure, DML works with the data; DDL creates/alters/drops tables, DML retrieves/inserts/updates/deletes records; example of each; DDL changes schema, DML leaves it",
+            "requires": [
+              "structure",
+              [
+                "works with the data",
+                "manipulates the data"
+              ],
+              "whereas",
+              [
+                "CREATE TABLE",
+                "ALTER TABLE",
+                "DROP TABLE"
+              ],
+              [
+                "SELECT",
+                "INSERT",
+                "UPDATE",
+                "DELETE"
+              ],
+              "schema"
+            ],
+            "forbids": [
+              "DDL changes records",
+              "DML defines",
+              "SELECT is a DDL"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-add-field",
+          "prompt": "The park wants a new field for each trail's surface. Which statement adds it?",
+          "hint": "Is this a change to the structure or to the values in records?",
+          "options": [
+            {
+              "text": "ALTER TABLE, which is DDL",
+              "correct": true
+            },
+            {
+              "text": "UPDATE, which is DML",
+              "correct": false
+            },
+            {
+              "text": "INSERT INTO, which is DML",
+              "correct": false
+            },
+            {
+              "text": "CREATE TABLE, which is DDL",
+              "correct": false
+            }
+          ],
+          "explain": "A new field changes the structure, and ALTER TABLE changes an existing table. UPDATE changes values in existing fields, INSERT INTO adds a record, and CREATE TABLE builds a new table.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ALTER TABLE, which is DDL"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-drop-delete",
+          "prompt": "A statement removes the TRAIL table from the database, with its fields and all its records. Which is it?",
+          "hint": "Afterwards, does an empty TRAIL table still exist?",
+          "options": [
+            {
+              "text": "DROP TABLE, a DDL statement",
+              "correct": true
+            },
+            {
+              "text": "DELETE, a DML statement",
+              "correct": false
+            },
+            {
+              "text": "ALTER TABLE, a DML statement",
+              "correct": false
+            }
+          ],
+          "explain": "DROP TABLE removes the structure, and the records go with it. DELETE removes records but leaves the empty table. ALTER TABLE is DDL, not DML.",
+          "verify": {
+            "kind": "choice",
+            "truth": "DROP TABLE, a DDL statement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "select",
+      "heading": "SELECT, FROM and DISTINCT",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The app's trail list shows only names, so it asks the database for that one field."
+        },
+        {
+          "type": "definition",
+          "term": "SELECT statement",
+          "statement": "An SQL statement that retrieves data: it returns the chosen fields of the records in a table that meet any condition given, without changing the data.",
+          "plain": "An SQL request that reads chosen columns from a table."
+        },
+        {
+          "type": "text",
+          "text": "Here is the TRAIL [[table|table]] this lesson queries: eight [[record|records]], six [[field|fields]]."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|r|r|l} \\text{TrailID} & \\text{TrailName} & \\text{Region} & \\text{LengthKm} & \\text{Climb} & \\text{Difficulty} \\\\ \\hline \\text{T01} & \\text{Fern Gully Loop} & \\text{North} & \\text{4.2} & \\text{120} & \\text{Easy} \\\\ \\text{T02} & \\text{Eagle Ridge} & \\text{North} & \\text{11.8} & \\text{640} & \\text{Hard} \\\\ \\text{T03} & \\text{Lakeside Path} & \\text{South} & \\text{6.5} & \\text{45} & \\text{Easy} \\\\ \\text{T04} & \\text{Old Mill Walk} & \\text{East} & \\text{3.1} & \\text{80} & \\text{Easy} \\\\ \\text{T05} & \\text{Ridgeback Trail} & \\text{South} & \\text{9.4} & \\text{410} & \\text{Moderate} \\\\ \\text{T06} & \\text{Cedar Ridge} & \\text{East} & \\text{13.6} & \\text{720} & \\text{Hard} \\\\ \\text{T07} & \\text{Heron Marsh Loop} & \\text{South} & \\text{7.6} & \\text{30} & \\text{Moderate} \\\\ \\text{T08} & \\text{Summit Steps} & \\text{North} & \\text{5.3} & \\text{505} & \\text{Hard} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "A [[select-statement|SELECT statement]] lists the fields you want after `SELECT`, in the order you want them, and names the table after `FROM`. A semicolon ends it. `SELECT *` returns every field."
+        },
+        {
+          "type": "code",
+          "id": "code-select-names",
+          "sql": "SELECT TrailName, Region\nFROM TRAIL;",
+          "caption": "Two fields from every record."
+        },
+        {
+          "type": "text",
+          "text": "With no condition, all eight records are returned. SQL promises a row order only when you use ORDER BY."
+        },
+        {
+          "type": "text",
+          "text": "`SELECT Region FROM TRAIL;` gives eight rows, with North three times. `SELECT DISTINCT Region FROM TRAIL;` keeps one copy of each different row: North, South, East."
+        },
+        {
+          "type": "examTip",
+          "text": "If a question says each value \"should appear only once\", write DISTINCT straight after SELECT. Mark schemes give a mark for it."
+        },
+        {
+          "type": "code",
+          "id": "code-distinct-pair",
+          "sql": "SELECT DISTINCT Region, Difficulty\nFROM TRAIL;",
+          "caption": "DISTINCT on two fields."
+        },
+        {
+          "type": "example",
+          "id": "ex-output-distinct-pair",
+          "question": "State the output of the query above on the TRAIL table. [2]",
+          "steps": [
+            "DISTINCT applies to the whole selected row. A row is dropped only if both its Region and its Difficulty match an earlier row.",
+            "Down the table, the first six rows are all new combinations. T07 (South Moderate) repeats T05, and T08 (North Hard) repeats T02, so both go."
+          ],
+          "answer": "The rows returned are: North Easy; North Hard; South Easy; East Easy; South Moderate; East Hard.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-distinct-pair",
+            "setup": "CREATE TABLE TRAIL (TrailID CHAR(3) PRIMARY KEY, TrailName VARCHAR(40) NOT NULL, Region VARCHAR(10), LengthKm DECIMAL(4, 1), Climb INTEGER, Difficulty VARCHAR(10));\nINSERT INTO TRAIL VALUES ('T01', 'Fern Gully Loop', 'North', 4.2, 120, 'Easy');\nINSERT INTO TRAIL VALUES ('T02', 'Eagle Ridge', 'North', 11.8, 640, 'Hard');\nINSERT INTO TRAIL VALUES ('T03', 'Lakeside Path', 'South', 6.5, 45, 'Easy');\nINSERT INTO TRAIL VALUES ('T04', 'Old Mill Walk', 'East', 3.1, 80, 'Easy');\nINSERT INTO TRAIL VALUES ('T05', 'Ridgeback Trail', 'South', 9.4, 410, 'Moderate');\nINSERT INTO TRAIL VALUES ('T06', 'Cedar Ridge', 'East', 13.6, 720, 'Hard');\nINSERT INTO TRAIL VALUES ('T07', 'Heron Marsh Loop', 'South', 7.6, 30, 'Moderate');\nINSERT INTO TRAIL VALUES ('T08', 'Summit Steps', 'North', 5.3, 505, 'Hard');"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-distinct-difficulty",
+          "sql": "SELECT DISTINCT Difficulty\nFROM TRAIL;",
+          "caption": "Each difficulty level once."
+        },
+        {
+          "type": "check",
+          "id": "check-distinct-difficulty",
+          "prompt": "What does the query above return?",
+          "hint": "Read the Difficulty values in table order and keep the first of each.",
+          "options": [
+            {
+              "text": "Easy, Hard, Moderate",
+              "correct": true
+            },
+            {
+              "text": "Easy, Hard, Easy, Easy, Moderate, Hard, Moderate, Hard",
+              "correct": false
+            },
+            {
+              "text": "Easy",
+              "correct": false
+            }
+          ],
+          "explain": "Easy first appears at T01, Hard at T02 and Moderate at T05. The long option ignores DISTINCT. DISTINCT keeps one row per different value, not one row in total.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-distinct-difficulty",
+            "setup": "CREATE TABLE TRAIL (TrailID CHAR(3) PRIMARY KEY, TrailName VARCHAR(40) NOT NULL, Region VARCHAR(10), LengthKm DECIMAL(4, 1), Climb INTEGER, Difficulty VARCHAR(10));\nINSERT INTO TRAIL VALUES ('T01', 'Fern Gully Loop', 'North', 4.2, 120, 'Easy');\nINSERT INTO TRAIL VALUES ('T02', 'Eagle Ridge', 'North', 11.8, 640, 'Hard');\nINSERT INTO TRAIL VALUES ('T03', 'Lakeside Path', 'South', 6.5, 45, 'Easy');\nINSERT INTO TRAIL VALUES ('T04', 'Old Mill Walk', 'East', 3.1, 80, 'Easy');\nINSERT INTO TRAIL VALUES ('T05', 'Ridgeback Trail', 'South', 9.4, 410, 'Moderate');\nINSERT INTO TRAIL VALUES ('T06', 'Cedar Ridge', 'East', 13.6, 720, 'Hard');\nINSERT INTO TRAIL VALUES ('T07', 'Heron Marsh Loop', 'South', 7.6, 30, 'Moderate');\nINSERT INTO TRAIL VALUES ('T08', 'Summit Steps', 'North', 5.3, 505, 'Hard');"
+          }
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "heading": "Filtering with WHERE, AND, OR and NOT",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A family wants only the gentle trails, so the database should skip the rest."
+        },
+        {
+          "type": "definition",
+          "term": "WHERE clause",
+          "statement": "The part of an SQL statement that gives a condition, so that only the records for which the condition is true are returned or changed.",
+          "plain": "The filter that decides which rows you get."
+        },
+        {
+          "type": "text",
+          "text": "The [[where-clause|WHERE clause]] comes after FROM. The condition is tested on each record, which is kept only if it is true."
+        },
+        {
+          "type": "text",
+          "text": "The relational operators are `=`, `<>` (not equal; many systems also accept `!=`), `<`, `>`, `<=` and `>=`. Text values go in single quotes (`Region = 'South'`); numbers don't (`Climb > 400`)."
+        },
+        {
+          "type": "code",
+          "id": "code-where-climb",
+          "sql": "SELECT TrailName, Climb\nFROM TRAIL\nWHERE Climb > 400;",
+          "caption": "Trails that climb more than 400 m."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|l} \\text{TrailID} & \\text{Climb} & \\text{Climb > 400?} \\\\ \\hline \\text{T01} & \\text{120} & \\text{no} \\\\ \\text{T02} & \\text{640} & \\text{yes} \\\\ \\text{T03} & \\text{45} & \\text{no} \\\\ \\text{T04} & \\text{80} & \\text{no} \\\\ \\text{T05} & \\text{410} & \\text{yes} \\\\ \\text{T06} & \\text{720} & \\text{yes} \\\\ \\text{T07} & \\text{30} & \\text{no} \\\\ \\text{T08} & \\text{505} & \\text{yes} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "It returns Eagle Ridge 640, Ridgeback Trail 410, Cedar Ridge 720 and Summit Steps 505. A climb of exactly 400 would fail `>`; `>=` would keep it."
+        },
+        {
+          "type": "text",
+          "text": "If the field in the condition has an [[index-database|index]] ({{lesson:3.4}}), the database can jump to the matching records instead of testing every one."
+        },
+        {
+          "type": "text",
+          "text": "AND keeps a record if both conditions are true, OR if at least one is, and NOT if the condition after it is false."
+        },
+        {
+          "type": "text",
+          "text": "SQL works out AND before OR, as multiplication comes before addition. Bracket an OR that should be worked out first."
+        },
+        {
+          "type": "code",
+          "id": "code-and-or-not",
+          "sql": "SELECT TrailName, LengthKm\nFROM TRAIL\nWHERE (Region = 'North' OR Region = 'East')\n    AND NOT Difficulty = 'Hard';",
+          "caption": "The brackets make the OR count first."
+        },
+        {
+          "type": "example",
+          "id": "ex-output-and-or-not",
+          "question": "State the output of the query above on the TRAIL table. [2]",
+          "steps": [
+            "Brackets first: the North or East trails are T01, T02, T04, T06 and T08.",
+            "NOT Difficulty = 'Hard' removes the Hard ones, T02, T06 and T08. Give TrailName and LengthKm for the rest."
+          ],
+          "answer": "The rows returned are: Fern Gully Loop 4.2; Old Mill Walk 3.1.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-and-or-not",
+            "setup": "CREATE TABLE TRAIL (TrailID CHAR(3) PRIMARY KEY, TrailName VARCHAR(40) NOT NULL, Region VARCHAR(10), LengthKm DECIMAL(4, 1), Climb INTEGER, Difficulty VARCHAR(10));\nINSERT INTO TRAIL VALUES ('T01', 'Fern Gully Loop', 'North', 4.2, 120, 'Easy');\nINSERT INTO TRAIL VALUES ('T02', 'Eagle Ridge', 'North', 11.8, 640, 'Hard');\nINSERT INTO TRAIL VALUES ('T03', 'Lakeside Path', 'South', 6.5, 45, 'Easy');\nINSERT INTO TRAIL VALUES ('T04', 'Old Mill Walk', 'East', 3.1, 80, 'Easy');\nINSERT INTO TRAIL VALUES ('T05', 'Ridgeback Trail', 'South', 9.4, 410, 'Moderate');\nINSERT INTO TRAIL VALUES ('T06', 'Cedar Ridge', 'East', 13.6, 720, 'Hard');\nINSERT INTO TRAIL VALUES ('T07', 'Heron Marsh Loop', 'South', 7.6, 30, 'Moderate');\nINSERT INTO TRAIL VALUES ('T08', 'Summit Steps', 'North', 5.3, 505, 'Hard');"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-south-low",
+          "question": "A ranger wants the name and climb of every trail in the South region that climbs less than 100 m. Construct an SQL query to list them. [3]",
+          "steps": [
+            "Fields after SELECT, table after FROM: one mark each.",
+            "Both conditions must hold, so join them with AND; South is text, so it goes in quotes. (1 mark)"
+          ],
+          "answer": "The query in the code block below selects TrailName and Climb from TRAIL, keeping a record only when Region = 'South' AND Climb < 100. It earns 3 marks: the fields, the table and both conditions joined by AND.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "SELECT TrailName, Climb FROM TRAIL WHERE Region = 'South' AND Climb < 100; 3 marks",
+            "requires": [
+              "TrailName and Climb",
+              "from TRAIL",
+              "Region = 'South'",
+              "Climb < 100",
+              "AND",
+              "3 marks"
+            ],
+            "forbids": [
+              "OR Climb",
+              "Climb <= 100"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-south-low",
+          "sql": "SELECT TrailName, Climb\nFROM TRAIL\nWHERE Region = 'South' AND Climb < 100;",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-south-low-output",
+          "prompt": "What does the answer query above return?",
+          "hint": "Find the South trails, then test each climb.",
+          "options": [
+            {
+              "text": "Lakeside Path 45, Heron Marsh Loop 30",
+              "correct": true
+            },
+            {
+              "text": "Lakeside Path 45, Ridgeback Trail 410, Heron Marsh Loop 30",
+              "correct": false
+            },
+            {
+              "text": "Lakeside Path 45, Old Mill Walk 80, Heron Marsh Loop 30",
+              "correct": false
+            }
+          ],
+          "explain": "The South trails are T03, T05 and T07; Ridgeback Trail climbs 410 m, so AND drops it. The third option forgets the region: Old Mill Walk is in the East.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-south-low",
+            "setup": "CREATE TABLE TRAIL (TrailID CHAR(3) PRIMARY KEY, TrailName VARCHAR(40) NOT NULL, Region VARCHAR(10), LengthKm DECIMAL(4, 1), Climb INTEGER, Difficulty VARCHAR(10));\nINSERT INTO TRAIL VALUES ('T01', 'Fern Gully Loop', 'North', 4.2, 120, 'Easy');\nINSERT INTO TRAIL VALUES ('T02', 'Eagle Ridge', 'North', 11.8, 640, 'Hard');\nINSERT INTO TRAIL VALUES ('T03', 'Lakeside Path', 'South', 6.5, 45, 'Easy');\nINSERT INTO TRAIL VALUES ('T04', 'Old Mill Walk', 'East', 3.1, 80, 'Easy');\nINSERT INTO TRAIL VALUES ('T05', 'Ridgeback Trail', 'South', 9.4, 410, 'Moderate');\nINSERT INTO TRAIL VALUES ('T06', 'Cedar Ridge', 'East', 13.6, 720, 'Hard');\nINSERT INTO TRAIL VALUES ('T07', 'Heron Marsh Loop', 'South', 7.6, 30, 'Moderate');\nINSERT INTO TRAIL VALUES ('T08', 'Summit Steps', 'North', 5.3, 505, 'Hard');"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-precedence",
+          "sql": "SELECT TrailName\nFROM TRAIL\nWHERE Region = 'North' OR Region = 'East' AND Climb > 500;",
+          "caption": "No brackets."
+        },
+        {
+          "type": "check",
+          "id": "check-precedence-output",
+          "prompt": "A developer wants northern or eastern trails that climb over 500 m, and writes the query above. What does it return?",
+          "hint": "AND goes first. What does Region = 'North' let through on its own?",
+          "options": [
+            {
+              "text": "Fern Gully Loop, Eagle Ridge, Cedar Ridge, Summit Steps",
+              "correct": true
+            },
+            {
+              "text": "Eagle Ridge, Cedar Ridge, Summit Steps",
+              "correct": false
+            },
+            {
+              "text": "Cedar Ridge",
+              "correct": false
+            }
+          ],
+          "explain": "It means North OR (East AND Climb > 500), so every North trail passes, even Fern Gully Loop at 120 m. The second option needs brackets round the OR. The third forgets that North passes on its own.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-precedence",
+            "setup": "CREATE TABLE TRAIL (TrailID CHAR(3) PRIMARY KEY, TrailName VARCHAR(40) NOT NULL, Region VARCHAR(10), LengthKm DECIMAL(4, 1), Climb INTEGER, Difficulty VARCHAR(10));\nINSERT INTO TRAIL VALUES ('T01', 'Fern Gully Loop', 'North', 4.2, 120, 'Easy');\nINSERT INTO TRAIL VALUES ('T02', 'Eagle Ridge', 'North', 11.8, 640, 'Hard');\nINSERT INTO TRAIL VALUES ('T03', 'Lakeside Path', 'South', 6.5, 45, 'Easy');\nINSERT INTO TRAIL VALUES ('T04', 'Old Mill Walk', 'East', 3.1, 80, 'Easy');\nINSERT INTO TRAIL VALUES ('T05', 'Ridgeback Trail', 'South', 9.4, 410, 'Moderate');\nINSERT INTO TRAIL VALUES ('T06', 'Cedar Ridge', 'East', 13.6, 720, 'Hard');\nINSERT INTO TRAIL VALUES ('T07', 'Heron Marsh Loop', 'South', 7.6, 30, 'Moderate');\nINSERT INTO TRAIL VALUES ('T08', 'Summit Steps', 'North', 5.3, 505, 'Hard');"
+          }
+        }
+      ]
+    },
+    {
+      "id": "between-like",
+      "heading": "Ranges and patterns: BETWEEN and LIKE",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Walkers ask for \"5 to 10 km\" or \"anything called Ridge\". SQL has a short form for each."
+        },
+        {
+          "type": "text",
+          "text": "`BETWEEN low AND high` includes both ends: `LengthKm BETWEEN 5 AND 10` means `LengthKm >= 5 AND LengthKm <= 10`. Put the smaller value first; `BETWEEN 10 AND 5` returns nothing."
+        },
+        {
+          "type": "text",
+          "text": "`LIKE` matches text to a pattern in which `%` stands for any run of characters, including none. Every other character must match exactly."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Pattern} & \\text{Matches names that} & \\text{Trails matched} \\\\ \\hline \\text{'Ridge\\%'} & \\text{start with Ridge} & \\text{Ridgeback Trail} \\\\ \\text{'\\%Loop'} & \\text{end with Loop} & \\text{Fern Gully Loop, Heron Marsh Loop} \\\\ \\text{'\\%Mill\\%'} & \\text{contain Mill} & \\text{Old Mill Walk} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Without a `%`, `LIKE 'Ridge'` matches only the exact name Ridge, and with `=` the `%` is an ordinary character. Whether LIKE ignores capital letters depends on the database system."
+        },
+        {
+          "type": "text",
+          "text": "NOT works with both: `NOT BETWEEN 5 AND 10` keeps values outside the range, and `NOT LIKE '%Loop'` keeps names that don't end in Loop."
+        },
+        {
+          "type": "code",
+          "id": "code-between-climb",
+          "sql": "SELECT TrailName, Climb\nFROM TRAIL\nWHERE Climb BETWEEN 120 AND 505;",
+          "caption": "BETWEEN with two values from the table."
+        },
+        {
+          "type": "example",
+          "id": "ex-output-between",
+          "question": "State the output of the query above on the TRAIL table. [2]",
+          "steps": [
+            "BETWEEN includes both ends: Climb >= 120 AND Climb <= 505.",
+            "The climbs 120 (the lower end), 410 and 505 (the upper end) pass; the others are below 120 or above 505."
+          ],
+          "answer": "The rows returned are: Fern Gully Loop 120; Ridgeback Trail 410; Summit Steps 505.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-between-climb",
+            "setup": "CREATE TABLE TRAIL (TrailID CHAR(3) PRIMARY KEY, TrailName VARCHAR(40) NOT NULL, Region VARCHAR(10), LengthKm DECIMAL(4, 1), Climb INTEGER, Difficulty VARCHAR(10));\nINSERT INTO TRAIL VALUES ('T01', 'Fern Gully Loop', 'North', 4.2, 120, 'Easy');\nINSERT INTO TRAIL VALUES ('T02', 'Eagle Ridge', 'North', 11.8, 640, 'Hard');\nINSERT INTO TRAIL VALUES ('T03', 'Lakeside Path', 'South', 6.5, 45, 'Easy');\nINSERT INTO TRAIL VALUES ('T04', 'Old Mill Walk', 'East', 3.1, 80, 'Easy');\nINSERT INTO TRAIL VALUES ('T05', 'Ridgeback Trail', 'South', 9.4, 410, 'Moderate');\nINSERT INTO TRAIL VALUES ('T06', 'Cedar Ridge', 'East', 13.6, 720, 'Hard');\nINSERT INTO TRAIL VALUES ('T07', 'Heron Marsh Loop', 'South', 7.6, 30, 'Moderate');\nINSERT INTO TRAIL VALUES ('T08', 'Summit Steps', 'North', 5.3, 505, 'Hard');"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-ridge",
+          "question": "Construct an SQL query to list the name and climb of every trail whose name contains Ridge and whose climb is from 400 m to 700 m inclusive. [4]",
+          "steps": [
+            "SELECT TrailName, Climb FROM TRAIL. (1 mark)",
+            "\"Contains\" means anything may come before or after Ridge: LIKE, with `%` at both ends. (1 mark each)",
+            "\"From 400 to 700 inclusive\" is BETWEEN 400 AND 700, joined with AND. (1 mark)"
+          ],
+          "answer": "The query in the code block below selects TrailName and Climb from TRAIL. It keeps a record only when TrailName LIKE '%Ridge%' AND Climb BETWEEN 400 AND 700. It earns 4 marks: the fields and table, LIKE, the % wildcards round Ridge, and the BETWEEN condition.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "SELECT TrailName, Climb FROM TRAIL WHERE TrailName LIKE '%Ridge%' AND Climb BETWEEN 400 AND 700; 4 marks",
+            "requires": [
+              "TrailName and Climb",
+              "LIKE '%Ridge%'",
+              "BETWEEN 400 AND 700",
+              "AND",
+              "4 marks"
+            ],
+            "forbids": [
+              "= '%Ridge%'",
+              "BETWEEN 700 AND 400",
+              "LIKE 'Ridge%'"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-ridge",
+          "sql": "SELECT TrailName, Climb\nFROM TRAIL\nWHERE TrailName LIKE '%Ridge%'\n    AND Climb BETWEEN 400 AND 700;",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-ridge-output",
+          "prompt": "What does the answer query above return?",
+          "hint": "Which names have Ridge anywhere in them? Then test each climb.",
+          "options": [
+            {
+              "text": "Eagle Ridge 640, Ridgeback Trail 410",
+              "correct": true
+            },
+            {
+              "text": "Eagle Ridge 640",
+              "correct": false
+            },
+            {
+              "text": "Eagle Ridge 640, Ridgeback Trail 410, Cedar Ridge 720",
+              "correct": false
+            }
+          ],
+          "explain": "Eagle Ridge, Ridgeback Trail and Cedar Ridge contain Ridge, but Cedar Ridge climbs 720 m, above 700. The second option reads `%Ridge%` as \"ends with Ridge\"; the third ignores BETWEEN.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-ridge",
+            "setup": "CREATE TABLE TRAIL (TrailID CHAR(3) PRIMARY KEY, TrailName VARCHAR(40) NOT NULL, Region VARCHAR(10), LengthKm DECIMAL(4, 1), Climb INTEGER, Difficulty VARCHAR(10));\nINSERT INTO TRAIL VALUES ('T01', 'Fern Gully Loop', 'North', 4.2, 120, 'Easy');\nINSERT INTO TRAIL VALUES ('T02', 'Eagle Ridge', 'North', 11.8, 640, 'Hard');\nINSERT INTO TRAIL VALUES ('T03', 'Lakeside Path', 'South', 6.5, 45, 'Easy');\nINSERT INTO TRAIL VALUES ('T04', 'Old Mill Walk', 'East', 3.1, 80, 'Easy');\nINSERT INTO TRAIL VALUES ('T05', 'Ridgeback Trail', 'South', 9.4, 410, 'Moderate');\nINSERT INTO TRAIL VALUES ('T06', 'Cedar Ridge', 'East', 13.6, 720, 'Hard');\nINSERT INTO TRAIL VALUES ('T07', 'Heron Marsh Loop', 'South', 7.6, 30, 'Moderate');\nINSERT INTO TRAIL VALUES ('T08', 'Summit Steps', 'North', 5.3, 505, 'Hard');"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-ends-ridge",
+          "sql": "SELECT TrailName\nFROM TRAIL\nWHERE TrailName LIKE '%Ridge';",
+          "caption": "The % is only in front."
+        },
+        {
+          "type": "check",
+          "id": "check-ends-ridge",
+          "prompt": "What does the query above return?",
+          "hint": "May anything come after Ridge?",
+          "options": [
+            {
+              "text": "Eagle Ridge, Cedar Ridge",
+              "correct": true
+            },
+            {
+              "text": "Eagle Ridge, Ridgeback Trail, Cedar Ridge",
+              "correct": false
+            },
+            {
+              "text": "Ridgeback Trail",
+              "correct": false
+            }
+          ],
+          "explain": "With `%` only in front, the name must end with Ridge, so Ridgeback Trail fails. The second option is `'%Ridge%'`, and the third is `'Ridge%'`.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-ends-ridge",
+            "setup": "CREATE TABLE TRAIL (TrailID CHAR(3) PRIMARY KEY, TrailName VARCHAR(40) NOT NULL, Region VARCHAR(10), LengthKm DECIMAL(4, 1), Climb INTEGER, Difficulty VARCHAR(10));\nINSERT INTO TRAIL VALUES ('T01', 'Fern Gully Loop', 'North', 4.2, 120, 'Easy');\nINSERT INTO TRAIL VALUES ('T02', 'Eagle Ridge', 'North', 11.8, 640, 'Hard');\nINSERT INTO TRAIL VALUES ('T03', 'Lakeside Path', 'South', 6.5, 45, 'Easy');\nINSERT INTO TRAIL VALUES ('T04', 'Old Mill Walk', 'East', 3.1, 80, 'Easy');\nINSERT INTO TRAIL VALUES ('T05', 'Ridgeback Trail', 'South', 9.4, 410, 'Moderate');\nINSERT INTO TRAIL VALUES ('T06', 'Cedar Ridge', 'East', 13.6, 720, 'Hard');\nINSERT INTO TRAIL VALUES ('T07', 'Heron Marsh Loop', 'South', 7.6, 30, 'Moderate');\nINSERT INTO TRAIL VALUES ('T08', 'Summit Steps', 'North', 5.3, 505, 'Hard');"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-not-like-between",
+          "sql": "SELECT TrailName\nFROM TRAIL\nWHERE TrailName NOT LIKE '%Loop'\n    AND Climb NOT BETWEEN 80 AND 505;",
+          "caption": "NOT with LIKE and with BETWEEN."
+        },
+        {
+          "type": "check",
+          "id": "check-not-like-between",
+          "prompt": "What does the query above return?",
+          "hint": "First drop the names ending in Loop. Is a climb of exactly 80 or 505 inside the range?",
+          "options": [
+            {
+              "text": "Eagle Ridge, Lakeside Path, Cedar Ridge",
+              "correct": true
+            },
+            {
+              "text": "Eagle Ridge, Lakeside Path, Old Mill Walk, Cedar Ridge, Summit Steps",
+              "correct": false
+            },
+            {
+              "text": "Old Mill Walk, Ridgeback Trail, Summit Steps",
+              "correct": false
+            },
+            {
+              "text": "Heron Marsh Loop",
+              "correct": false
+            }
+          ],
+          "explain": "The names not ending in Loop climb 640, 45, 80, 410, 720 and 505 m; only 640, 45 and 720 lie outside 80 to 505. The second option reads BETWEEN as leaving out its ends, so 80 and 505 count as outside. The third drops the NOT before BETWEEN, and the fourth drops the NOT before LIKE.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-not-like-between",
+            "setup": "CREATE TABLE TRAIL (TrailID CHAR(3) PRIMARY KEY, TrailName VARCHAR(40) NOT NULL, Region VARCHAR(10), LengthKm DECIMAL(4, 1), Climb INTEGER, Difficulty VARCHAR(10));\nINSERT INTO TRAIL VALUES ('T01', 'Fern Gully Loop', 'North', 4.2, 120, 'Easy');\nINSERT INTO TRAIL VALUES ('T02', 'Eagle Ridge', 'North', 11.8, 640, 'Hard');\nINSERT INTO TRAIL VALUES ('T03', 'Lakeside Path', 'South', 6.5, 45, 'Easy');\nINSERT INTO TRAIL VALUES ('T04', 'Old Mill Walk', 'East', 3.1, 80, 'Easy');\nINSERT INTO TRAIL VALUES ('T05', 'Ridgeback Trail', 'South', 9.4, 410, 'Moderate');\nINSERT INTO TRAIL VALUES ('T06', 'Cedar Ridge', 'East', 13.6, 720, 'Hard');\nINSERT INTO TRAIL VALUES ('T07', 'Heron Marsh Loop', 'South', 7.6, 30, 'Moderate');\nINSERT INTO TRAIL VALUES ('T08', 'Summit Steps', 'North', 5.3, 505, 'Hard');"
+          }
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "heading": "Sorting with ORDER BY",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Walkers want the shortest trails first. Since SQL promises no order, the query must ask for one."
+        },
+        {
+          "type": "text",
+          "text": "`ORDER BY` sorts the rows by a field: `ASC` ascending (smallest first, A to Z), which is the default, or `DESC` descending. `ORDER BY Region, Climb DESC` sorts by Region, then by Climb, largest first, within each region."
+        },
+        {
+          "type": "text",
+          "text": "The clauses always go `SELECT` (with any DISTINCT), `FROM`, `WHERE`, `ORDER BY`. Without DISTINCT, ORDER BY can use any field of the table, even one not selected."
+        },
+        {
+          "type": "figure",
+          "id": "3-8-query-steps",
+          "alt": "Four boxes stacked from top to bottom, each joined to the next by a downward arrow. Box 1: FROM, start with every record in the table. Box 2: WHERE, keep only the rows that pass the condition. Box 3: SELECT, keep only the listed fields; DISTINCT then drops repeated rows. Box 4: ORDER BY, sort the rows that are left.",
+          "caption": "How a single-table query is carried out. SELECT is written first but acts on the rows WHERE has kept."
+        },
+        {
+          "type": "code",
+          "id": "code-order-region",
+          "sql": "SELECT Region, TrailName\nFROM TRAIL\nWHERE Difficulty <> 'Easy'\nORDER BY Region, Climb DESC;",
+          "caption": "Sorted by Region, then by Climb."
+        },
+        {
+          "type": "example",
+          "id": "ex-output-order",
+          "question": "State the output of the query above on the TRAIL table. [3]",
+          "steps": [
+            "WHERE drops the Easy trails, leaving T02, T05, T06, T07 and T08.",
+            "By Region A to Z: East (T06), North (T02, T08), South (T05, T07).",
+            "Within a region, Climb largest first: T02 (640) before T08 (505), T05 (410) before T07 (30). Show Region, then TrailName."
+          ],
+          "answer": "The rows returned are: East Cedar Ridge; North Eagle Ridge; North Summit Steps; South Ridgeback Trail; South Heron Marsh Loop.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-order-region",
+            "setup": "CREATE TABLE TRAIL (TrailID CHAR(3) PRIMARY KEY, TrailName VARCHAR(40) NOT NULL, Region VARCHAR(10), LengthKm DECIMAL(4, 1), Climb INTEGER, Difficulty VARCHAR(10));\nINSERT INTO TRAIL VALUES ('T01', 'Fern Gully Loop', 'North', 4.2, 120, 'Easy');\nINSERT INTO TRAIL VALUES ('T02', 'Eagle Ridge', 'North', 11.8, 640, 'Hard');\nINSERT INTO TRAIL VALUES ('T03', 'Lakeside Path', 'South', 6.5, 45, 'Easy');\nINSERT INTO TRAIL VALUES ('T04', 'Old Mill Walk', 'East', 3.1, 80, 'Easy');\nINSERT INTO TRAIL VALUES ('T05', 'Ridgeback Trail', 'South', 9.4, 410, 'Moderate');\nINSERT INTO TRAIL VALUES ('T06', 'Cedar Ridge', 'East', 13.6, 720, 'Hard');\nINSERT INTO TRAIL VALUES ('T07', 'Heron Marsh Loop', 'South', 7.6, 30, 'Moderate');\nINSERT INTO TRAIL VALUES ('T08', 'Summit Steps', 'North', 5.3, 505, 'Hard');"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-family",
+          "question": "Construct an SQL query to list the TrailID, TrailName and LengthKm of every Easy or Moderate trail from 4 km to 8 km long inclusive, longest first. [4]",
+          "steps": [
+            "SELECT TrailID, TrailName, LengthKm FROM TRAIL. (1 mark)",
+            "Easy OR Moderate, in brackets because AND joins it to the length. (1 mark)",
+            "LengthKm BETWEEN 4 AND 8. (1 mark)",
+            "ORDER BY LengthKm DESC, last. (1 mark) `NOT Difficulty = 'Hard'` also works here, as every trail is Easy, Moderate or Hard."
+          ],
+          "answer": "The query in the code block below selects TrailID, TrailName and LengthKm from TRAIL. It keeps a record only when (Difficulty = 'Easy' OR Difficulty = 'Moderate'), in brackets, AND LengthKm BETWEEN 4 AND 8, then sorts with ORDER BY LengthKm DESC. It earns 4 marks: fields and table, difficulty, length and ordering.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "SELECT TrailID, TrailName, LengthKm FROM TRAIL WHERE (Difficulty = 'Easy' OR Difficulty = 'Moderate') AND LengthKm BETWEEN 4 AND 8 ORDER BY LengthKm DESC; 4 marks",
+            "requires": [
+              "TrailID, TrailName and LengthKm",
+              "OR",
+              "brackets",
+              "BETWEEN 4 AND 8",
+              "ORDER BY LengthKm DESC",
+              "4 marks"
+            ],
+            "forbids": [
+              "ORDER BY LengthKm ASC",
+              "BETWEEN 8 AND 4"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-family",
+          "sql": "SELECT TrailID, TrailName, LengthKm\nFROM TRAIL\nWHERE (Difficulty = 'Easy' OR Difficulty = 'Moderate')\n    AND LengthKm BETWEEN 4 AND 8\nORDER BY LengthKm DESC;",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-family-output",
+          "prompt": "What does the answer query above return?",
+          "hint": "Apply WHERE, then sort what is left.",
+          "options": [
+            {
+              "text": "T07 Heron Marsh Loop 7.6, T03 Lakeside Path 6.5, T01 Fern Gully Loop 4.2",
+              "correct": true
+            },
+            {
+              "text": "T01 Fern Gully Loop 4.2, T03 Lakeside Path 6.5, T07 Heron Marsh Loop 7.6",
+              "correct": false
+            },
+            {
+              "text": "T07 Heron Marsh Loop 7.6, T03 Lakeside Path 6.5, T01 Fern Gully Loop 4.2, T04 Old Mill Walk 3.1",
+              "correct": false
+            }
+          ],
+          "explain": "T01, T03 and T07 pass, and DESC puts 7.6 first. The second option is ascending. The third has no brackets: AND joins only Moderate to the length, so Old Mill Walk (Easy, 3.1 km) passes.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-family",
+            "setup": "CREATE TABLE TRAIL (TrailID CHAR(3) PRIMARY KEY, TrailName VARCHAR(40) NOT NULL, Region VARCHAR(10), LengthKm DECIMAL(4, 1), Climb INTEGER, Difficulty VARCHAR(10));\nINSERT INTO TRAIL VALUES ('T01', 'Fern Gully Loop', 'North', 4.2, 120, 'Easy');\nINSERT INTO TRAIL VALUES ('T02', 'Eagle Ridge', 'North', 11.8, 640, 'Hard');\nINSERT INTO TRAIL VALUES ('T03', 'Lakeside Path', 'South', 6.5, 45, 'Easy');\nINSERT INTO TRAIL VALUES ('T04', 'Old Mill Walk', 'East', 3.1, 80, 'Easy');\nINSERT INTO TRAIL VALUES ('T05', 'Ridgeback Trail', 'South', 9.4, 410, 'Moderate');\nINSERT INTO TRAIL VALUES ('T06', 'Cedar Ridge', 'East', 13.6, 720, 'Hard');\nINSERT INTO TRAIL VALUES ('T07', 'Heron Marsh Loop', 'South', 7.6, 30, 'Moderate');\nINSERT INTO TRAIL VALUES ('T08', 'Summit Steps', 'North', 5.3, 505, 'Hard');"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-order-default",
+          "sql": "SELECT TrailID\nFROM TRAIL\nWHERE Region = 'South'\nORDER BY LengthKm;",
+          "caption": "No ASC or DESC."
+        },
+        {
+          "type": "check",
+          "id": "check-order-default",
+          "prompt": "What does the query above return?",
+          "hint": "Which way does ORDER BY sort when no direction is written?",
+          "options": [
+            {
+              "text": "T03, T07, T05",
+              "correct": true
+            },
+            {
+              "text": "T05, T07, T03",
+              "correct": false
+            },
+            {
+              "text": "T03, T05, T07",
+              "correct": false
+            }
+          ],
+          "explain": "The South trails are 6.5 km (T03), 9.4 km (T05) and 7.6 km (T07); ascending is the default. The second option is descending, and the third is table order.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-order-default",
+            "setup": "CREATE TABLE TRAIL (TrailID CHAR(3) PRIMARY KEY, TrailName VARCHAR(40) NOT NULL, Region VARCHAR(10), LengthKm DECIMAL(4, 1), Climb INTEGER, Difficulty VARCHAR(10));\nINSERT INTO TRAIL VALUES ('T01', 'Fern Gully Loop', 'North', 4.2, 120, 'Easy');\nINSERT INTO TRAIL VALUES ('T02', 'Eagle Ridge', 'North', 11.8, 640, 'Hard');\nINSERT INTO TRAIL VALUES ('T03', 'Lakeside Path', 'South', 6.5, 45, 'Easy');\nINSERT INTO TRAIL VALUES ('T04', 'Old Mill Walk', 'East', 3.1, 80, 'Easy');\nINSERT INTO TRAIL VALUES ('T05', 'Ridgeback Trail', 'South', 9.4, 410, 'Moderate');\nINSERT INTO TRAIL VALUES ('T06', 'Cedar Ridge', 'East', 13.6, 720, 'Hard');\nINSERT INTO TRAIL VALUES ('T07', 'Heron Marsh Loop', 'South', 7.6, 30, 'Moderate');\nINSERT INTO TRAIL VALUES ('T08', 'Summit Steps', 'North', 5.3, 505, 'Hard');"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-clause-order",
+          "prompt": "Why does `SELECT TrailName FROM TRAIL ORDER BY Climb WHERE Region = 'North';` fail?",
+          "hint": "Recall the fixed order of the clauses.",
+          "options": [
+            {
+              "text": "ORDER BY must come after WHERE",
+              "correct": true
+            },
+            {
+              "text": "Climb is not a selected field",
+              "correct": false
+            },
+            {
+              "text": "North should not be in quotes",
+              "correct": false
+            }
+          ],
+          "explain": "ORDER BY is always the last clause. Sorting by a field that isn't selected is allowed, and text values need quotes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ORDER BY must come after WHERE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Single-table query: SELECT [DISTINCT] fields FROM table WHERE condition ORDER BY field ASC or DESC, in that order. ORDER BY is ascending unless DESC is written; without ORDER BY the row order isn't guaranteed."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "DDL defines or changes the structure (CREATE TABLE, ALTER TABLE, DROP TABLE), whereas DML works with the records (SELECT, INSERT, UPDATE, DELETE) and leaves the structure as it is."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "AND is worked out before OR, so bracket an OR joined to another condition: `WHERE (Region = 'North' OR Region = 'East') AND Climb > 500`. Each side of AND or OR is a full comparison."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "`BETWEEN a AND b` includes a and b, smaller value first. In LIKE, `%` is any run of characters, including none: `'R%'` starts with R, `'%R'` ends with R, `'%R%'` contains R."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "DISTINCT drops a row only when all its selected values together match an earlier row: one row per different combination of values."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing `Region = 'North' OR 'East'`. Each side of OR needs its own comparison: `Region = 'North' OR Region = 'East'`.",
+    "Leaving out the `%` in a LIKE pattern, or putting it on the wrong side. `'%Loop'` ends with Loop; `'%Loop%'` contains it.",
+    "Thinking BETWEEN leaves out its end values. Both ends are included, and the smaller comes first.",
+    "Calling DDL a way to change records. DDL changes the structure; changing records is DML."
+  ],
+  "examTips": [
+    "To \"construct\" a query, write every clause even if one part is shaky. Mark schemes give separate marks for parts of the query, such as DISTINCT, LIKE, the wildcard with its text, each condition and the ordering.",
+    "To \"state\" a query's output, give only the selected fields, in SELECT's order, with rows in ORDER BY order. With no ORDER BY, list them in table order, as the database usually returns them.",
+    "To \"outline the differences\" between DDL and DML (Paper 1, section A), name both in each point and give an example statement of each."
+  ],
+  "readingMinutes": 30
+}

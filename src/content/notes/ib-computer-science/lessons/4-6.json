@@ -1,0 +1,842 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "4.6",
+  "slug": "classification-k-nn-and-decision-trees",
+  "title": "Classification: K-NN and decision trees",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "[[classification|Classification]] predicts which category a new input belongs to, such as spam or not spam, from labelled past examples. [[k-nearest-neighbours|K-nearest neighbours (K-NN)]] copies the most common class among the K most similar stored examples, as recommendation systems do. A [[decision-tree|decision tree]] follows a chain of yes/no tests down to a class, as in suggesting a diagnosis from symptoms.",
+  "goals": [
+    {
+      "text": "Explain how [[classification|classification]] predicts a discrete class from labelled data, and distinguish it from regression and clustering.",
+      "bullets": [
+        "A4.3.2"
+      ]
+    },
+    {
+      "text": "Classify a new data point with [[k-nearest-neighbours|K-NN]], calculating Euclidean distances and choosing K.",
+      "bullets": [
+        "A4.3.2"
+      ]
+    },
+    {
+      "text": "Explain how K-NN collaborative filtering recommends items, and predict a rating from neighbours.",
+      "bullets": [
+        "A4.3.2"
+      ]
+    },
+    {
+      "text": "Classify a data point with a [[decision-tree|decision tree]], and explain how a tree is built from labelled data.",
+      "bullets": [
+        "A4.3.2"
+      ]
+    },
+    {
+      "text": "Explain and evaluate decision trees for medical diagnosis, and compare K-NN with decision trees.",
+      "bullets": [
+        "A4.3.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.1",
+    "4.3",
+    "4.4"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "k nearest neighbours",
+    "knn algorithm",
+    "decision tree classifier",
+    "collaborative filtering",
+    "classification machine learning",
+    "decision tree medical diagnosis"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-supervised",
+      "prompt": "A model learns from past emails, each marked spam or not spam by a person. Which type of machine learning is this?",
+      "hint": "What does each training example come with?",
+      "options": [
+        {
+          "text": "supervised learning",
+          "correct": true
+        },
+        {
+          "text": "unsupervised learning",
+          "correct": false
+        },
+        {
+          "text": "reinforcement learning",
+          "correct": false
+        },
+        {
+          "text": "transfer learning",
+          "correct": false
+        }
+      ],
+      "explain": "Examples that carry the correct answer are labelled data, which [[supervised-learning|supervised learning]] trains on. Unsupervised learning has no labels; reinforcement learning learns from rewards. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "supervised learning"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-feature",
+      "prompt": "A model predicts a car's body type from its engine size and its number of doors. What are engine size and number of doors?",
+      "hint": "They are the measured inputs.",
+      "options": [
+        {
+          "text": "features",
+          "correct": true
+        },
+        {
+          "text": "labels",
+          "correct": false
+        },
+        {
+          "text": "classes",
+          "correct": false
+        },
+        {
+          "text": "outliers",
+          "correct": false
+        }
+      ],
+      "explain": "Measured input properties are [[feature|features]]. The body type is the class, which training examples carry as their label. Revise it in {{lesson:4.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "features"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-normalise",
+      "prompt": "A feature ranges from 20 to 70 in the training data. Using min–max normalisation to the range 0 to 1, what does the value 45 become?",
+      "hint": "Subtract the minimum, then divide by the range.",
+      "answer": {
+        "value": 0.5,
+        "tolerance": 0
+      },
+      "explain": "$(45 - 20) \\div (70 - 20) = 25 \\div 50 = 0.5$. Dividing by the maximum instead gives about 0.64. Revise it in {{lesson:4.3}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "(45 - 20)/(70 - 20)",
+        "dp": 1
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "classify",
+      "heading": "Classification: predicting a category",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An email app moves each new message to Inbox or Spam. It has never seen that message before, but it has seen millions that people marked as spam or not spam."
+        },
+        {
+          "type": "definition",
+          "term": "classification",
+          "statement": "A supervised learning task in which a model, trained on labelled examples whose class is known, predicts which of a fixed set of discrete categories (classes) a new input belongs to.",
+          "plain": "Sorting new things into categories that are already named, by learning from examples."
+        },
+        {
+          "type": "text",
+          "text": "Discrete means one item from a fixed list: spam or not spam, or cat, dog or rabbit. If the outcome is a number on a continuous scale, such as a price, the task is regression instead ({{lesson:4.5}})."
+        },
+        {
+          "type": "text",
+          "text": "It is [[supervised-learning|supervised learning]]. Training: an algorithm learns how the [[feature|features]] of labelled examples relate to their classes. Prediction: the trained [[model|model]] outputs a class for a new data point."
+        },
+        {
+          "type": "text",
+          "text": "[[classification|Classification]] is not cluster analysis. [[clustering|Clustering]] is unsupervised: it finds groups in unlabelled data that nobody named in advance ({{lesson:4.8}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-classification-clustering",
+          "question": "An airline holds data on millions of past passengers. Compare classification and cluster analysis as techniques for finding patterns in this data. [4]",
+          "steps": [
+            "Name both techniques in every sentence and link them with \"whereas\".",
+            "Cover the data each one needs (labelled or not), what each one outputs, and what must be known in advance. Finish with one similarity."
+          ],
+          "answer": "Classification is supervised, so it is trained on passengers labelled with a known class, such as \"flew again\" or \"did not fly again\", whereas cluster analysis is unsupervised and works on unlabelled passenger data. Classification predicts which predefined class a new passenger belongs to, whereas clustering discovers groups of similar passengers that nobody defined beforehand. So classification needs the classes to be known in advance, whereas clustering does not. Both find patterns in the passengers' data, and both results can guide decisions such as which offers to send.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "classification: supervised, labelled, predicts predefined classes, needs classes in advance; clustering: unsupervised, unlabelled, discovers groups; both find patterns in the data",
+            "requires": [
+              "supervised",
+              "labelled",
+              "unlabelled",
+              [
+                "predefined class",
+                "known class"
+              ],
+              [
+                "discovers groups",
+                "finds groups"
+              ],
+              "whereas",
+              "both"
+            ],
+            "forbids": [
+              "clustering is supervised",
+              "classification is unsupervised"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-classification",
+          "prompt": "Which task is classification?",
+          "hint": "Is the output a label from a fixed list, and are the past examples labelled?",
+          "options": [
+            {
+              "text": "predicting whether a loan applicant will repay or default",
+              "correct": true
+            },
+            {
+              "text": "predicting the price a house will sell for",
+              "correct": false
+            },
+            {
+              "text": "grouping a shop's customers by buying habits, with no labels",
+              "correct": false
+            },
+            {
+              "text": "predicting tomorrow's maximum temperature in degrees",
+              "correct": false
+            }
+          ],
+          "explain": "Repay or default is a fixed set of classes. A price and a temperature are continuous (regression). Grouping unlabelled customers is clustering.",
+          "verify": {
+            "kind": "choice",
+            "truth": "predicting whether a loan applicant will repay or default"
+          }
+        }
+      ]
+    },
+    {
+      "id": "knn",
+      "heading": "K-nearest neighbours (K-NN)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A new song arrives on a music app with no genre tag. A sensible guess: find the songs that sound most like it, and copy the genre that most of them have."
+        },
+        {
+          "type": "definition",
+          "term": "K-nearest neighbours (K-NN)",
+          "statement": "A supervised classification algorithm that stores the labelled training data and classifies a new data point by finding the K training points nearest to it, measured by the distance between their feature values, and giving it the class that is most common among those K neighbours.",
+          "plain": "Things are usually like their closest neighbours, so let the nearest K vote."
+        },
+        {
+          "type": "text",
+          "text": "1. Store the labelled training data, each example a point whose coordinates are its feature values. There is no other training step."
+        },
+        {
+          "type": "text",
+          "text": "2. For a new point, calculate its distance to every stored point."
+        },
+        {
+          "type": "text",
+          "text": "3. Take the K smallest distances: these points are the K nearest neighbours."
+        },
+        {
+          "type": "text",
+          "text": "4. Count the classes among those K neighbours. The most common class, the majority vote, is the prediction."
+        },
+        {
+          "type": "formula",
+          "tex": "d = \\sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "This Euclidean distance is the straight-line distance between points $(x_1, y_1)$ and $(x_2, y_2)$, where $x$ and $y$ are two features. With more features, add one squared difference per feature."
+        },
+        {
+          "type": "figure",
+          "id": "4-6-knn-fruit",
+          "alt": "Scatter graph of crunchiness score against sweetness score, both axes from 0 to 10, with 5 and 10 marked on each axis. Three apples, circles labelled A, sit at sweetness 7 crunchiness 8, sweetness 8 crunchiness 9 and sweetness 6 crunchiness 7. Three pears, circles labelled P, sit at sweetness 6 crunchiness 3, sweetness 4 crunchiness 2 and sweetness 5 crunchiness 4. The new fruit, a circle labelled with a question mark, sits at sweetness 6 crunchiness 5. Dashed lines join the new fruit to its three nearest neighbours: the pear at 5, 4 (distance 1.41), the apple at 6, 7 (distance 2) and the pear at 6, 3 (distance 2). A key on the right reads: A apple, P pear, question mark new fruit, K = 3 gives 2 pears and 1 apple, so pear.",
+          "caption": "The fruit data from the example below, with the new fruit's three nearest neighbours."
+        },
+        {
+          "type": "example",
+          "id": "ex-knn-fruit",
+          "question": "A fruit-sorting machine scores each fruit from 0 to 10 for sweetness and for crunchiness. Its labelled training data is:\n$\\begin{array}{c|c|c|c} \\text{fruit} & \\text{sweetness} & \\text{crunchiness} & \\text{class} \\\\ \\hline F1 & 7 & 8 & \\text{apple} \\\\ F2 & 8 & 9 & \\text{apple} \\\\ F3 & 6 & 7 & \\text{apple} \\\\ F4 & 6 & 3 & \\text{pear} \\\\ F5 & 4 & 2 & \\text{pear} \\\\ F6 & 5 & 4 & \\text{pear} \\end{array}$\nA new fruit scores 6 for sweetness and 5 for crunchiness. Classify it using K-NN with K = 3 and Euclidean distance. Show your working. [4]",
+          "steps": [
+            "Use $d = \\sqrt{(s_1 - s_2)^2 + (c_1 - c_2)^2}$, where $s$ is sweetness and $c$ is crunchiness. For F1: $\\sqrt{(7 - 6)^2 + (8 - 5)^2} = \\sqrt{10} \\approx 3.16$.",
+            "Repeat for every fruit: $\\begin{array}{c|c|c} \\text{fruit} & d & \\text{class} \\\\ \\hline F1 & \\sqrt{10} \\approx 3.16 & \\text{apple} \\\\ F2 & \\sqrt{20} \\approx 4.47 & \\text{apple} \\\\ F3 & \\sqrt{4} = 2 & \\text{apple} \\\\ F4 & \\sqrt{4} = 2 & \\text{pear} \\\\ F5 & \\sqrt{13} \\approx 3.61 & \\text{pear} \\\\ F6 & \\sqrt{2} \\approx 1.41 & \\text{pear} \\end{array}$",
+            "The three smallest distances are F6 (1.41), F3 (2) and F4 (2), as the figure shows.",
+            "Vote: F6 and F4 are pears and F3 is an apple, so pear wins 2 to 1."
+          ],
+          "answer": "The three nearest neighbours are two pears and one apple, so the new fruit is classified as a pear.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "distances F6 1.41, F3 2, F4 2 nearest; 2 pears vs 1 apple; pear",
+            "requires": [
+              [
+                "two pears",
+                "2 pears"
+              ],
+              [
+                "one apple",
+                "1 apple"
+              ],
+              "classified as a pear"
+            ],
+            "forbids": [
+              "classified as an apple"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Choosing K. K is a [[hyperparameter|hyperparameter]], chosen before use. With K = 1, one mislabelled point decides the answer; a very large K drifts towards the most common class overall. With two classes, an odd K can't tie. Testing finds the best K ({{lesson:4.7}})."
+        },
+        {
+          "type": "text",
+          "text": "Scale the features. A feature measured in thousands swamps one measured in units, so [[normalization-data|normalise]] every feature to the same range first ({{lesson:4.3}})."
+        },
+        {
+          "type": "text",
+          "text": "Cost. K-NN compares every new point with every stored point, so it slows as the data grows and must keep all the data. With many features, distances mean less: the [[curse-of-dimensionality|curse of dimensionality]] ({{lesson:4.4}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-knn-describe",
+          "question": "A bank uses K-NN to label each new card payment \"genuine\" or \"fraud\" from features such as the amount and the time of day, using past payments whose class is known. Describe how K-NN classifies a new payment. [4]",
+          "steps": [
+            "One marking point per sentence: prepare the features, measure the distances, pick the neighbours, take the vote."
+          ],
+          "answer": "The new payment's features are normalised to the same scale as the stored payments, so the amount doesn't swamp the time of day. The distance from the new payment to every labelled payment in the training data is calculated. The K payments with the smallest distances are taken as its nearest neighbours. The new payment is given the class most common among those K neighbours, so it is flagged as fraud if most of them were fraud.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "normalise features; distance to every stored labelled payment; K smallest distances = neighbours; majority class",
+            "requires": [
+              [
+                "normalised",
+                "same scale"
+              ],
+              "distance",
+              [
+                "every labelled payment",
+                "every stored payment"
+              ],
+              [
+                "smallest distances",
+                "nearest neighbours"
+              ],
+              [
+                "most common",
+                "majority"
+              ]
+            ],
+            "forbids": [
+              "unlabelled",
+              "builds rules"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-knn-distance",
+          "prompt": "A music app stores each song as two features, (energy, tempo score). A stored song is at (2, 9) and a new song is at (5, 5). What is the Euclidean distance between them?",
+          "hint": "Square each difference, add, then take the square root.",
+          "answer": {
+            "value": 5,
+            "tolerance": 0
+          },
+          "explain": "$\\sqrt{(5 - 2)^2 + (5 - 9)^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5$. Stopping before the square root gives 25.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "sqrt((5 - 2)**2 + (5 - 9)**2)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-knn-vote",
+          "prompt": "A plant app classifies leaves as oak or maple. The five stored leaves nearest a new leaf are, from nearest to furthest: maple, oak, oak, maple, maple. With K = 3, how is the new leaf classified?",
+          "hint": "Only the first three leaves vote.",
+          "options": [
+            {
+              "text": "oak",
+              "correct": true
+            },
+            {
+              "text": "maple",
+              "correct": false
+            },
+            {
+              "text": "it can't be classified, because the vote ties",
+              "correct": false
+            }
+          ],
+          "explain": "The three nearest are maple, oak and oak, so oak wins 2 to 1. Maple is the answer for K = 1 or K = 5. An odd K with two classes can't tie.",
+          "verify": {
+            "kind": "choice",
+            "truth": "oak"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-knn-scale",
+          "prompt": "A K-NN model uses two unnormalised features: yearly income in dollars (20,000 to 90,000) and age in years (18 to 70). What goes wrong?",
+          "hint": "Compare the size of a typical difference in each feature.",
+          "options": [
+            {
+              "text": "income differences swamp the distance, so age barely counts",
+              "correct": true
+            },
+            {
+              "text": "age dominates the distance, because its values are smaller",
+              "correct": false
+            },
+            {
+              "text": "the vote always ties",
+              "correct": false
+            },
+            {
+              "text": "K-NN can't use more than one feature",
+              "correct": false
+            }
+          ],
+          "explain": "Incomes differ by tens of thousands, ages by at most 52, so income decides the distance almost alone.",
+          "verify": {
+            "kind": "choice",
+            "truth": "income differences swamp the distance, so age barely counts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recommend",
+      "heading": "K-NN in recommendation systems",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A podcast app shows \"Listeners like you also enjoyed…\". It doesn't need to know what any podcast is about. It only needs to know who liked what."
+        },
+        {
+          "type": "text",
+          "text": "Collaborative filtering recommends items to a user from the ratings of other users with similar taste. [[k-nearest-neighbours|K-NN]] treats each user as a point whose coordinates are their ratings."
+        },
+        {
+          "type": "text",
+          "text": "1. Represent each user by their ratings of items, such as 1 to 5 stars."
+        },
+        {
+          "type": "text",
+          "text": "2. Measure the distance between the target user and every other user, over the items both have rated. A small distance means similar taste."
+        },
+        {
+          "type": "text",
+          "text": "3. Take the K nearest users as the neighbours."
+        },
+        {
+          "type": "text",
+          "text": "4. For each item the target user hasn't rated, predict their rating as the mean of the neighbours' ratings of it. Recommend the items with the highest predicted ratings."
+        },
+        {
+          "type": "text",
+          "text": "Limits. A new user or item with no ratings can't be placed: the cold-start problem. Users rate few items, so two users may share little to compare, and comparing with millions of users is slow."
+        },
+        {
+          "type": "example",
+          "id": "ex-cf-predict",
+          "question": "A podcast app collects ratings from 1 to 5 stars. Mia has not listened to podcast D. The ratings are:\n$\\begin{array}{c|c|c|c|c} \\text{user} & A & B & C & D \\\\ \\hline \\text{Mia} & 5 & 1 & 4 & \\text{not rated} \\\\ \\text{Ravi} & 4 & 1 & 5 & 5 \\\\ \\text{Lena} & 1 & 5 & 2 & 1 \\\\ \\text{Tom} & 5 & 2 & 4 & 4 \\\\ \\text{Ana} & 2 & 4 & 1 & 2 \\end{array}$\nUse K-NN with K = 2 and Euclidean distance over podcasts A, B and C to find Mia's neighbours. Predict Mia's rating for D as the mean of her neighbours' ratings of D. [3]",
+          "steps": [
+            "Mia to Ravi over A, B and C: $\\sqrt{(5 - 4)^2 + (1 - 1)^2 + (4 - 5)^2} = \\sqrt{2} \\approx 1.41$.",
+            "The others the same way. Lena: $\\sqrt{16 + 16 + 4} = 6$. Tom: $\\sqrt{0 + 1 + 0} = 1$. Ana: $\\sqrt{9 + 9 + 9} = \\sqrt{27} \\approx 5.20$.",
+            "The two nearest users are Tom (1) and Ravi (1.41): their tastes match Mia's most closely. Lena and Ana, whose tastes are almost opposite to hers, are ignored.",
+            "Average Tom's and Ravi's ratings of D. The result is high on a 1 to 5 scale, so the app recommends D to Mia."
+          ],
+          "answer": "Predicted rating for D $= \\frac{4 + 5}{2} = 4.5$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(4 + 5)/2"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cf-distance",
+          "prompt": "A film app compares two users over the three films both have rated. User X rated them 3, 5 and 2; user Y rated them 5, 4 and 4. What is the Euclidean distance between X and Y?",
+          "hint": "Three squared differences go inside the square root.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "$\\sqrt{(3 - 5)^2 + (5 - 4)^2 + (2 - 4)^2} = \\sqrt{4 + 1 + 4} = \\sqrt{9} = 3$. Adding the differences without squaring them lets $-2$ and $+1$ cancel.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "sqrt((3 - 5)**2 + (5 - 4)**2 + (2 - 4)**2)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "trees",
+      "heading": "Decision trees",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A broadband helpline asks a chain of questions: is the router on? Is its light green? Each answer leads down a different path to a fix. A [[decision-tree|decision tree]] classifies data the same way."
+        },
+        {
+          "type": "definition",
+          "term": "decision tree",
+          "statement": "A supervised learning model for classification, learned from labelled data and shaped like an upside-down tree: each internal node tests one feature, each branch is one outcome of that test, and each leaf node gives a predicted class. A new data point is classified by following its test results from the root node down to a leaf.",
+          "plain": "A flowchart of questions about the features, learned from examples, that ends in an answer."
+        },
+        {
+          "type": "text",
+          "text": "Root node: the first test, where every data point starts. Internal node: a test on one feature, such as \"Storm forecast?\". Branch: one outcome of a test, such as Yes or No. Leaf node: the end of a path, holding the predicted class."
+        },
+        {
+          "type": "figure",
+          "id": "4-6-parcel-tree",
+          "alt": "Decision tree drawn top to bottom. The root node at the top asks: Storm forecast? Its Yes branch leads down-left to a node asking: Distance over 200 km? Its No branch leads down-right to a node asking: Weekend dispatch? From Distance over 200 km?, the Yes branch leads to a leaf labelled Late and the No branch to a leaf labelled On time. From Weekend dispatch?, the Yes branch leads to a leaf labelled Late and the No branch to a leaf labelled On time. A label on the left points to the root node, and the four leaves sit in a dashed frame labelled leaves.",
+          "caption": "A tree learned from past parcels labelled late or on time. Each root-to-leaf path is one rule: no storm and weekend dispatch → late."
+        },
+        {
+          "type": "text",
+          "text": "To classify a data point, start at the root, follow the branch that matches each test, and stop at a leaf: its class is the prediction. Only the features tested on that path are used."
+        },
+        {
+          "type": "text",
+          "text": "1. Training starts with all the labelled records at the root."
+        },
+        {
+          "type": "text",
+          "text": "2. Try every possible test and choose the one that splits the records into the purest groups, where each group is mostly one class."
+        },
+        {
+          "type": "text",
+          "text": "3. Repeat step 2 on each group, adding a branch for each outcome."
+        },
+        {
+          "type": "text",
+          "text": "4. Stop splitting a group when it is all one class, too small to split, or the tree has reached a set maximum depth. That group becomes a leaf, labelled with its most common class."
+        },
+        {
+          "type": "text",
+          "text": "A tree grown until every leaf is pure fits its training data perfectly, noise included, and then predicts new data badly: [[overfitting|overfitting]] ({{lesson:4.7}}). Setting a maximum depth reduces this."
+        },
+        {
+          "type": "example",
+          "id": "ex-tree-split",
+          "question": "An online shop has 12 labelled past parcels: 6 arrived late and 6 on time. It compares two possible first tests:\n$\\begin{array}{c|c|c} \\text{test} & \\text{Yes group} & \\text{No group} \\\\ \\hline \\text{Storm forecast?} & 5 \\text{ late}, 1 \\text{ on time} & 1 \\text{ late}, 5 \\text{ on time} \\\\ \\text{Courier B?} & 3 \\text{ late}, 3 \\text{ on time} & 3 \\text{ late}, 3 \\text{ on time} \\end{array}$\nExplain which test the tree-building algorithm should choose for the root node. [3]",
+          "steps": [
+            "A good split leaves each group mostly one class.",
+            "Compare the groups each test makes, naming both tests.",
+            "Conclude with the choice and the reason."
+          ],
+          "answer": "The storm test splits the parcels into groups that are each mostly one class: 5 of 6 late in one, and 5 of 6 on time in the other. The courier test leaves both groups half late and half on time, so it tells the tree nothing about lateness. The algorithm should choose the storm test for the root node, because it gives the purest groups.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "storm split gives mostly-one-class groups; courier split half and half; choose storm (purest)",
+            "requires": [
+              "mostly one class",
+              [
+                "half late",
+                "half and half"
+              ],
+              [
+                "purest",
+                "purer"
+              ],
+              "choose the storm test"
+            ],
+            "forbids": [
+              "choose the courier test"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-tree-describe",
+          "question": "A gym wants to predict which of its members are likely to cancel their membership next month. Describe how a decision tree could be trained and used to make this prediction. [4]",
+          "steps": [
+            "Give one point per sentence: the labelled records, the features, the splits into branches, the leaves, then how a new member is classified."
+          ],
+          "answer": "The gym collects records of past members, each labelled with whether they cancelled or stayed. It chooses features that may affect cancelling, such as visits per month, contract length and months as a member. During training, the tree repeatedly splits the records on the feature that best separates the two classes, giving a branch for each outcome of the test. Each leaf at the end of a path gives a class, such as likely to cancel or likely to stay. A current member's data is passed from the root down the branches that match it, and the class at the leaf reached is the prediction.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "labelled past records; features chosen; tree splits records on features into branches; each leaf gives a class; new member passed from root to leaf",
+            "requires": [
+              "labelled",
+              [
+                "features",
+                "feature"
+              ],
+              "splits the records",
+              "branch",
+              "leaf",
+              [
+                "from the root",
+                "root"
+              ]
+            ],
+            "forbids": [
+              "unlabelled",
+              "clusters"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tree-path",
+          "prompt": "Using the parcel tree, how is a parcel classified if a storm is forecast, it travels 150 km, and it is dispatched on a Sunday?",
+          "hint": "Follow the root's Yes branch, and use only the tests on that path.",
+          "options": [
+            {
+              "text": "on time",
+              "correct": true
+            },
+            {
+              "text": "late",
+              "correct": false
+            },
+            {
+              "text": "it can't be classified, because Sunday is never tested",
+              "correct": false
+            }
+          ],
+          "explain": "Storm: Yes, so test distance. 150 km is not over 200, so No: On time. Late comes from applying the weekend test, which is on the other branch. A path needn't test every feature.",
+          "verify": {
+            "kind": "choice",
+            "truth": "on time"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tree-errors",
+          "prompt": "Another shop tries a one-test tree, \"Fragile item?\", on 20 labelled past parcels. Yes group: 7 late, 2 on time. No group: 3 late, 8 on time. Each leaf predicts its group's most common class. How many of the 20 training parcels does this tree classify wrongly?",
+          "hint": "Find each leaf's class first, then count the parcels in that group that don't match it.",
+          "answer": {
+            "value": 5,
+            "tolerance": 0
+          },
+          "explain": "The Yes leaf predicts late, which is wrong for its 2 on-time parcels. The No leaf predicts on time, which is wrong for its 3 late parcels. $2 + 3 = 5$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Min(7, 2) + Min(3, 8)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "diagnosis",
+      "heading": "Decision trees in medical diagnosis, and choosing a classifier",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A patient has a fever and a cough: flu, a chest infection or a cold? A decision tree trained on past patients can suggest the likeliest answer and show why."
+        },
+        {
+          "type": "text",
+          "text": "Building it. Each past patient record holds symptoms as features and the confirmed diagnosis as the label. The tree learns which symptom to test first, such as a temperature above 38 °C, and which next on each branch."
+        },
+        {
+          "type": "text",
+          "text": "Using it. A new patient's symptoms are passed from the root to a leaf, which gives the likeliest diagnosis. The path is a readable list of reasons that a doctor can check."
+        },
+        {
+          "type": "text",
+          "text": "Strengths. A [[decision-tree|decision tree]] is transparent: anyone can follow the path, whereas K-NN only shows which past patients are similar. It is quick to use and needs no normalising, because each test looks at one feature."
+        },
+        {
+          "type": "text",
+          "text": "Limitations. It only knows the patient groups in its training records, so gaps or bias there give wrong suggestions. A deep tree can overfit, and a small change in the data can give a very different tree. Mistakes harm patients, so it supports a doctor rather than replacing one."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagnosis-evaluate",
+          "question": "A group of clinics plans to use a decision tree to suggest whether a patient with a sore throat has a bacterial or a viral infection, before a doctor sees them. The tree would be trained on 8,000 past patient records, each with symptoms and the infection type that a lab test later confirmed. Evaluate the use of a decision tree for this purpose. [6]",
+          "steps": [
+            "Strengths: the labelled records and the readable paths.",
+            "Limitations: gaps in the data, overfitting, the cost of a wrong suggestion. Then a judgement with its conditions."
+          ],
+          "answer": "The tree learns from 8,000 labelled records whose infection type a lab test confirmed, so its suggestions rest on real patterns. Each suggestion comes with a readable path of symptoms, such as fever and swollen glands, so a doctor can check the reasoning. However, if some patient groups, such as young children, are rare in the records, its suggestions for them may be inaccurate or biased. A very deep tree may overfit the training records and do worse on new patients, so it must be tested on records it has not seen. A wrong suggestion could leave a bacterial infection untreated or lead to unnecessary antibiotics. Overall, the tree is suitable as a decision-support tool if it is tested on unseen patients and a doctor makes the final diagnosis.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "strengths: labelled confirmed records, readable path; limits: rare groups biased, overfitting (test on unseen), cost of errors; judgement: support tool with doctor deciding",
+            "requires": [
+              "labelled",
+              [
+                "readable path",
+                "path of symptoms"
+              ],
+              [
+                "biased",
+                "inaccurate"
+              ],
+              "overfit",
+              [
+                "unseen",
+                "has not seen"
+              ],
+              [
+                "overall",
+                "on balance"
+              ],
+              "doctor makes the final diagnosis"
+            ],
+            "forbids": [
+              "replaces the doctor",
+              "always correct"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-knn-tree",
+          "question": "Compare K-NN and decision trees as techniques for classifying new data. [4]",
+          "steps": [
+            "Give a similarity, then differences in how each works, explains itself and treats features, naming both with \"whereas\"."
+          ],
+          "answer": "Both are supervised techniques that learn from labelled data and predict a discrete class for a new data point. K-NN simply stores the training data and does its work at prediction time, comparing the new point with every stored point, whereas a decision tree does its work during training and then classifies quickly by following one path. A decision tree's path of tests can be read as reasons for its prediction, whereas K-NN only shows which stored examples were nearest. K-NN needs its features normalised because it adds up differences across features, whereas a decision tree tests one feature at a time, so the features' scales don't matter.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both supervised, labelled, discrete class; K-NN work at prediction vs tree during training; tree explainable; K-NN needs normalising",
+            "requires": [
+              "both",
+              "labelled",
+              "whereas",
+              "prediction time",
+              "reasons",
+              "normalised"
+            ],
+            "forbids": [
+              "K-NN builds a tree",
+              "decision tree needs its features normalised"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-model",
+          "prompt": "A bank must give every rejected loan applicant the reasons for the decision. Which classification method suits this better?",
+          "hint": "Which method's output can be read as a list of reasons?",
+          "options": [
+            {
+              "text": "a decision tree, because its path of tests can be read out as reasons",
+              "correct": true
+            },
+            {
+              "text": "K-NN, because it stores every past applicant",
+              "correct": false
+            },
+            {
+              "text": "K-NN, because it needs no labelled data",
+              "correct": false
+            },
+            {
+              "text": "clustering, because the classes are known in advance",
+              "correct": false
+            }
+          ],
+          "explain": "The tree's path gives reasons, such as an income below a threshold. Storing applicants explains nothing, K-NN needs labelled data, and clustering has no known classes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a decision tree, because its path of tests can be read out as reasons"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-diagnosis-data",
+          "prompt": "A diagnosis tree was trained only on records of adult patients. It is then used for children. Why may its suggestions be unreliable?",
+          "hint": "What can a tree learn, and from where?",
+          "options": [
+            {
+              "text": "children's symptoms aren't represented in its training records",
+              "correct": true
+            },
+            {
+              "text": "decision trees can't use numeric symptoms",
+              "correct": false
+            },
+            {
+              "text": "the features must be normalised for children",
+              "correct": false
+            },
+            {
+              "text": "children need a larger value of K",
+              "correct": false
+            }
+          ],
+          "explain": "A tree only learns patterns in its training data, and children can show different symptoms. Trees handle numeric tests without normalising, and K belongs to K-NN.",
+          "verify": {
+            "kind": "choice",
+            "truth": "children's symptoms aren't represented in its training records"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "K-NN: store the labelled training data; for a new point, calculate its distance (usually Euclidean, with the features normalised) to every stored point, take the K nearest, and predict their most common class. With two classes, an odd K avoids a tied vote."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Decision tree (classification): each internal node tests one feature, each branch is one outcome of that test, and each leaf holds a predicted class; classify a new point by following its test results from the root to a leaf."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Classification: supervised learning that predicts which of a fixed set of discrete classes a new input belongs to, trained on labelled examples. Regression predicts a continuous number instead; clustering finds groups in unlabelled data."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Building a decision tree: at each node choose the test that splits the training records into the purest groups (each mostly one class), and repeat until a group is pure, too small or at the maximum depth. Growing every leaf until it is pure risks overfitting."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "K-NN collaborative filtering: find the K users whose ratings, over items both have rated, are nearest the target user's; predict the target's rating of an unrated item as the neighbours' mean and recommend the highest. It can't place a user or item with no ratings (cold start)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Running K-NN on raw features with very different ranges. The large-valued feature swamps the distance, so normalise every feature first.",
+    "Saying K-NN builds rules or a model during training. It only stores the labelled data, and all the distance work happens when a new point arrives.",
+    "Writing that a decision tree diagnoses patients on its own. It suggests a likely diagnosis, and a doctor confirms it."
+  ],
+  "examTips": [
+    "\"Compare\" classification and cluster analysis (Paper 1): name both in every point with \"whereas\" (labelled versus unlabelled, predefined classes versus discovered groups), and add one similarity.",
+    "\"Describe\" how K-NN or a decision tree classifies (Paper 1, section A): one step per sentence, in the scenario's words, ending with how the class is chosen.",
+    "\"Evaluate\" a classifier in a scenario (Paper 1, section B): weigh strengths (labelled data, readable reasons) against limits (biased data, overfitting, the cost of errors), then judge with conditions."
+  ],
+  "readingMinutes": 33
+}

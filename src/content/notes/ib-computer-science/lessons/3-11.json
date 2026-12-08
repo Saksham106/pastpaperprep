@@ -1,0 +1,762 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "3.11",
+  "slug": "sql-aggregate-functions",
+  "title": "SQL aggregate functions",
+  "level": "AHL",
+  "topic": 3,
+  "summary": "An [[aggregate-function|aggregate function]] turns many rows into one value: COUNT, SUM, AVG, MAX or MIN. With [[group-by|GROUP BY]] you get one value per group, such as the takings of each station, and HAVING keeps only the groups you want. Reports built this way summarise thousands of records so that someone can make a decision.",
+  "goals": [
+    {
+      "text": "Use COUNT, SUM, AVG, MAX and MIN to calculate one value from a table's rows, and say how each treats NULL.",
+      "bullets": [
+        "A3.3.4"
+      ]
+    },
+    {
+      "text": "Calculate aggregates for each group with GROUP BY, and keep only some groups with HAVING.",
+      "bullets": [
+        "A3.3.4"
+      ]
+    },
+    {
+      "text": "State the output of an aggregate query on a small table, group by group.",
+      "bullets": [
+        "A3.3.4"
+      ]
+    },
+    {
+      "text": "Construct report queries, including one across two joined tables, and explain how they support a decision.",
+      "bullets": [
+        "A3.3.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.8",
+    "3.9"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "sql count sum avg max min",
+    "aggregate functions sql",
+    "group by with count",
+    "sql average function",
+    "where vs having with count",
+    "sql totals for each group"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-where",
+      "prompt": "A table MEMBER has a Plan field. What does `SELECT FirstName FROM MEMBER WHERE Plan = 'Student';` return?",
+      "hint": "WHERE decides which rows stay in the result.",
+      "options": [
+        {
+          "text": "the first names of the members on the Student plan",
+          "correct": true
+        },
+        {
+          "text": "every member's first name, Student members first",
+          "correct": false
+        },
+        {
+          "text": "the number of members on the Student plan",
+          "correct": false
+        },
+        {
+          "text": "the Plan value of every member",
+          "correct": false
+        }
+      ],
+      "explain": "WHERE keeps only the rows whose Plan is Student, and SELECT shows their FirstName. Revise it in {{lesson:3.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the first names of the members on the Student plan"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-group-by",
+      "prompt": "A PAINT table has eight rows. Its Colour field holds red, blue, red, green, blue, red, green and red. How many rows does `SELECT Colour FROM PAINT GROUP BY Colour;` return?",
+      "hint": "GROUP BY makes one group for each different value.",
+      "options": [
+        {
+          "text": "three, one per different colour",
+          "correct": true
+        },
+        {
+          "text": "eight, one per row",
+          "correct": false
+        },
+        {
+          "text": "one, for the whole table",
+          "correct": false
+        },
+        {
+          "text": "four, one per red row",
+          "correct": false
+        }
+      ],
+      "explain": "The different colours are red, blue and green, so there are three groups and three result rows. Revise it in {{lesson:3.9}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "three, one per different colour"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "five-functions",
+      "heading": "The five aggregate functions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bike-share manager doesn't read every ride record to learn how the week went. She asks for a few numbers: how many rides, how much money, the longest ride."
+        },
+        {
+          "type": "definition",
+          "term": "aggregate function",
+          "statement": "An [[sql|SQL]] function that calculates a single value from a set of rows: COUNT counts rows or values, SUM adds the values in a column, AVG finds their mean, and MAX and MIN find the largest and smallest values.",
+          "plain": "A function that sums up many rows as one figure."
+        },
+        {
+          "type": "text",
+          "text": "Write each one in the SELECT list, with a column in brackets (or `*` for `COUNT(*)`). The set of rows is the whole table, the rows a WHERE clause keeps, or each group made by GROUP BY (next section)."
+        },
+        {
+          "type": "text",
+          "text": "COUNT. `COUNT(*)` counts rows. `COUNT(Minutes)` counts only the rows where Minutes holds a value."
+        },
+        {
+          "type": "text",
+          "text": "SUM and AVG. `SUM(Fee)` adds the values in a number column. `AVG(Fee)` is their mean: the sum divided by how many values there are. The guide calls this function AVERAGE, but SQL spells it AVG."
+        },
+        {
+          "type": "text",
+          "text": "MAX and MIN. `MAX(Minutes)` and `MIN(Minutes)` give the largest and smallest value. On text they compare alphabetically, as ORDER BY does."
+        },
+        {
+          "type": "text",
+          "text": "NULL. A field with no value stored holds NULL, which is not zero. Every aggregate except `COUNT(*)` skips NULLs. So AVG divides by the number of values present, not by the number of rows."
+        },
+        {
+          "type": "text",
+          "text": "AS. `SUM(Fee) AS Takings` names the result column, so a report shows Takings rather than SUM(Fee)."
+        },
+        {
+          "type": "text",
+          "text": "A small bike-share scheme stores each ride in a table RIDE. Fees are in whole dollars. Ride 7 hasn't been returned yet, so its Minutes and Fee are NULL. MemberID* is a [[foreign-key|foreign key]] to a MEMBER table, used in the last section."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|l|c|c} \\underline{\\text{RideID}} & \\text{MemberID*} & \\text{Station} & \\text{Minutes} & \\text{Fee} \\\\ \\hline 1 & 101 & \\text{Quay} & 12 & 3 \\\\ 2 & 102 & \\text{Park} & 35 & 7 \\\\ 3 & 103 & \\text{Quay} & 20 & 4 \\\\ 4 & 104 & \\text{Mill} & 8 & 2 \\\\ 5 & 102 & \\text{Park} & 42 & 8 \\\\ 6 & 101 & \\text{Quay} & 16 & 3 \\\\ 7 & 103 & \\text{Mill} & \\text{NULL} & \\text{NULL} \\\\ 8 & 104 & \\text{Park} & 26 & 5 \\\\ 9 & 101 & \\text{Park} & 30 & 6 \\end{array}$"
+        },
+        {
+          "type": "code",
+          "id": "code-overall",
+          "sql": "SELECT COUNT(*), SUM(Fee), MAX(Minutes), MIN(Minutes)\nFROM RIDE;"
+        },
+        {
+          "type": "example",
+          "id": "ex-overall-output",
+          "question": "Using the RIDE table above, state the output of the query in this block. [2]",
+          "steps": [
+            "`COUNT(*)` counts every row, including ride 7: 9 rows.",
+            "`SUM(Fee)` skips ride 7's NULL: 3 + 7 + 4 + 2 + 8 + 3 + 5 + 6 = 38.",
+            "`MAX(Minutes)` and `MIN(Minutes)` look only at the eight times present. The largest is 42 and the smallest is 8.",
+            "There is no GROUP BY, so the whole table is one set of rows and the query prints one row."
+          ],
+          "answer": "It prints 9 38 42 8.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-overall",
+            "setup": "CREATE TABLE MEMBER (MemberID INTEGER PRIMARY KEY, FirstName VARCHAR(20), Plan VARCHAR(10));\nINSERT INTO MEMBER VALUES (101, 'Ayla', 'Student');\nINSERT INTO MEMBER VALUES (102, 'Bruno', 'Standard');\nINSERT INTO MEMBER VALUES (103, 'Chidi', 'Student');\nINSERT INTO MEMBER VALUES (104, 'Dana', 'Standard');\nCREATE TABLE RIDE (RideID INTEGER PRIMARY KEY, MemberID INTEGER, Station VARCHAR(10), Minutes INTEGER, Fee INTEGER);\nINSERT INTO RIDE VALUES (1, 101, 'Quay', 12, 3);\nINSERT INTO RIDE VALUES (2, 102, 'Park', 35, 7);\nINSERT INTO RIDE VALUES (3, 103, 'Quay', 20, 4);\nINSERT INTO RIDE VALUES (4, 104, 'Mill', 8, 2);\nINSERT INTO RIDE VALUES (5, 102, 'Park', 42, 8);\nINSERT INTO RIDE VALUES (6, 101, 'Quay', 16, 3);\nINSERT INTO RIDE VALUES (7, 103, 'Mill', NULL, NULL);\nINSERT INTO RIDE VALUES (8, 104, 'Park', 26, 5);\nINSERT INTO RIDE VALUES (9, 101, 'Park', 30, 6);"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Add a [[where-clause|WHERE clause]] to summarise only some rows. WHERE keeps the matching rows first, and the aggregates then use only those rows."
+        },
+        {
+          "type": "code",
+          "id": "code-count-mill",
+          "sql": "SELECT COUNT(*), COUNT(Minutes)\nFROM RIDE\nWHERE Station = 'Mill';"
+        },
+        {
+          "type": "check",
+          "id": "check-count-mill",
+          "prompt": "Using the RIDE table, what does the query in this block print?",
+          "hint": "Which rows does WHERE keep? Then ask which of them have a value in Minutes.",
+          "options": [
+            {
+              "text": "2 1",
+              "correct": true
+            },
+            {
+              "text": "2 2",
+              "correct": false
+            },
+            {
+              "text": "1 1",
+              "correct": false
+            },
+            {
+              "text": "9 8",
+              "correct": false
+            }
+          ],
+          "explain": "WHERE keeps rides 4 and 7. `COUNT(*)` counts both rows, 2, but `COUNT(Minutes)` skips ride 7's NULL, 1. 2 2 counts the NULL as a value; 1 1 thinks `COUNT(*)` skips NULLs too; 9 8 ignores the WHERE clause.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-count-mill",
+            "setup": "CREATE TABLE MEMBER (MemberID INTEGER PRIMARY KEY, FirstName VARCHAR(20), Plan VARCHAR(10));\nINSERT INTO MEMBER VALUES (101, 'Ayla', 'Student');\nINSERT INTO MEMBER VALUES (102, 'Bruno', 'Standard');\nINSERT INTO MEMBER VALUES (103, 'Chidi', 'Student');\nINSERT INTO MEMBER VALUES (104, 'Dana', 'Standard');\nCREATE TABLE RIDE (RideID INTEGER PRIMARY KEY, MemberID INTEGER, Station VARCHAR(10), Minutes INTEGER, Fee INTEGER);\nINSERT INTO RIDE VALUES (1, 101, 'Quay', 12, 3);\nINSERT INTO RIDE VALUES (2, 102, 'Park', 35, 7);\nINSERT INTO RIDE VALUES (3, 103, 'Quay', 20, 4);\nINSERT INTO RIDE VALUES (4, 104, 'Mill', 8, 2);\nINSERT INTO RIDE VALUES (5, 102, 'Park', 42, 8);\nINSERT INTO RIDE VALUES (6, 101, 'Quay', 16, 3);\nINSERT INTO RIDE VALUES (7, 103, 'Mill', NULL, NULL);\nINSERT INTO RIDE VALUES (8, 104, 'Park', 26, 5);\nINSERT INTO RIDE VALUES (9, 101, 'Park', 30, 6);"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-avg-member",
+          "sql": "SELECT AVG(Fee)\nFROM RIDE\nWHERE MemberID = 103;"
+        },
+        {
+          "type": "check",
+          "id": "check-avg-member",
+          "prompt": "Using the RIDE table, what number does the query in this block print?",
+          "hint": "Find member 103's rides. How many of them have a fee stored?",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "Member 103 has rides 3 and 7. Ride 7's fee is NULL, so AVG skips it and divides 4 by 1, giving 4. Treating NULL as zero would give 2.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-avg-member",
+            "setup": "CREATE TABLE MEMBER (MemberID INTEGER PRIMARY KEY, FirstName VARCHAR(20), Plan VARCHAR(10));\nINSERT INTO MEMBER VALUES (101, 'Ayla', 'Student');\nINSERT INTO MEMBER VALUES (102, 'Bruno', 'Standard');\nINSERT INTO MEMBER VALUES (103, 'Chidi', 'Student');\nINSERT INTO MEMBER VALUES (104, 'Dana', 'Standard');\nCREATE TABLE RIDE (RideID INTEGER PRIMARY KEY, MemberID INTEGER, Station VARCHAR(10), Minutes INTEGER, Fee INTEGER);\nINSERT INTO RIDE VALUES (1, 101, 'Quay', 12, 3);\nINSERT INTO RIDE VALUES (2, 102, 'Park', 35, 7);\nINSERT INTO RIDE VALUES (3, 103, 'Quay', 20, 4);\nINSERT INTO RIDE VALUES (4, 104, 'Mill', 8, 2);\nINSERT INTO RIDE VALUES (5, 102, 'Park', 42, 8);\nINSERT INTO RIDE VALUES (6, 101, 'Quay', 16, 3);\nINSERT INTO RIDE VALUES (7, 103, 'Mill', NULL, NULL);\nINSERT INTO RIDE VALUES (8, 104, 'Park', 26, 5);\nINSERT INTO RIDE VALUES (9, 101, 'Park', 30, 6);",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-park",
+          "question": "Using the RIDE table, construct an SQL query to find the number of rides that started at Park and their average length in minutes. [3]",
+          "steps": [
+            "Which rows? Only Park's, so filter with `WHERE Station = 'Park'`. (1 mark)",
+            "The number of rides is `COUNT(*)`. (1 mark)",
+            "The average length is the aggregate on the Minutes field, `AVG(Minutes)`. (1 mark)",
+            "No GROUP BY is needed: you want one answer for one station. The query is in the block below."
+          ],
+          "answer": "The query selects `COUNT(*)` and `AVG(Minutes)` from RIDE with the condition `WHERE Station = 'Park'`, so only Park's rides are counted and averaged. It earns all 3 marks: COUNT, AVG on Minutes, and the WHERE condition.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "COUNT(*) and AVG(Minutes) from RIDE, WHERE Station = 'Park'; 3 marks",
+            "requires": [
+              "COUNT(*)",
+              "AVG(Minutes)",
+              "WHERE Station = 'Park'",
+              "3 marks"
+            ],
+            "forbids": [
+              "AVERAGE(Minutes)",
+              "GROUP BY Station"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-park-answer",
+          "sql": "SELECT COUNT(*), AVG(Minutes)\nFROM RIDE\nWHERE Station = 'Park';",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-park-output",
+          "prompt": "Using the RIDE table, what does the answer query print?",
+          "hint": "List Park's rides first, then count them and average their minutes.",
+          "options": [
+            {
+              "text": "4 33.25",
+              "correct": true
+            },
+            {
+              "text": "9 23.625",
+              "correct": false
+            },
+            {
+              "text": "4 133",
+              "correct": false
+            }
+          ],
+          "explain": "Park has rides 2, 5, 8 and 9, with 35 + 42 + 26 + 30 = 133 minutes, and 133 divided by 4 is 33.25. 9 23.625 ignores the WHERE clause; 4 133 gives the SUM, not the AVG.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-park-answer",
+            "setup": "CREATE TABLE MEMBER (MemberID INTEGER PRIMARY KEY, FirstName VARCHAR(20), Plan VARCHAR(10));\nINSERT INTO MEMBER VALUES (101, 'Ayla', 'Student');\nINSERT INTO MEMBER VALUES (102, 'Bruno', 'Standard');\nINSERT INTO MEMBER VALUES (103, 'Chidi', 'Student');\nINSERT INTO MEMBER VALUES (104, 'Dana', 'Standard');\nCREATE TABLE RIDE (RideID INTEGER PRIMARY KEY, MemberID INTEGER, Station VARCHAR(10), Minutes INTEGER, Fee INTEGER);\nINSERT INTO RIDE VALUES (1, 101, 'Quay', 12, 3);\nINSERT INTO RIDE VALUES (2, 102, 'Park', 35, 7);\nINSERT INTO RIDE VALUES (3, 103, 'Quay', 20, 4);\nINSERT INTO RIDE VALUES (4, 104, 'Mill', 8, 2);\nINSERT INTO RIDE VALUES (5, 102, 'Park', 42, 8);\nINSERT INTO RIDE VALUES (6, 101, 'Quay', 16, 3);\nINSERT INTO RIDE VALUES (7, 103, 'Mill', NULL, NULL);\nINSERT INTO RIDE VALUES (8, 104, 'Park', 26, 5);\nINSERT INTO RIDE VALUES (9, 101, 'Park', 30, 6);"
+          }
+        }
+      ]
+    },
+    {
+      "id": "grouped",
+      "heading": "Aggregates for each group",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One total for the whole scheme hides which station is busiest. The manager wants the same figures for each station."
+        },
+        {
+          "type": "text",
+          "text": "GROUP BY Station ({{lesson:3.9}}) collects the rows into one group per station. Each aggregate is then worked out separately inside each group, and the query returns one row per group."
+        },
+        {
+          "type": "text",
+          "text": "Grouping the RIDE rows by Station gives three groups:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l} \\text{Station} & \\text{RideIDs} & \\text{Minutes} & \\text{Fee} \\\\ \\hline \\text{Mill} & 4,\\ 7 & 8,\\ \\text{NULL} & 2,\\ \\text{NULL} \\\\ \\text{Park} & 2,\\ 5,\\ 8,\\ 9 & 35,\\ 42,\\ 26,\\ 30 & 7,\\ 8,\\ 5,\\ 6 \\\\ \\text{Quay} & 1,\\ 3,\\ 6 & 12,\\ 20,\\ 16 & 3,\\ 4,\\ 3 \\end{array}$"
+        },
+        {
+          "type": "code",
+          "id": "code-by-station",
+          "sql": "SELECT Station, COUNT(*) AS Rides, SUM(Fee) AS Takings\nFROM RIDE\nGROUP BY Station\nORDER BY Station;"
+        },
+        {
+          "type": "example",
+          "id": "ex-by-station-output",
+          "question": "Using the RIDE table, state the output of the query in this block. [3]",
+          "steps": [
+            "Mill: 2 rows. SUM skips ride 7's NULL, so the takings are 2.",
+            "Park: 4 rows, and 7 + 8 + 5 + 6 = 26.",
+            "Quay: 3 rows, and 3 + 4 + 3 = 10.",
+            "`ORDER BY Station` lists the groups A to Z. The AS names only head the columns, so each row shows the station, then its two figures."
+          ],
+          "answer": "It prints Mill 2 2, Park 4 26, Quay 3 10.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-by-station",
+            "setup": "CREATE TABLE MEMBER (MemberID INTEGER PRIMARY KEY, FirstName VARCHAR(20), Plan VARCHAR(10));\nINSERT INTO MEMBER VALUES (101, 'Ayla', 'Student');\nINSERT INTO MEMBER VALUES (102, 'Bruno', 'Standard');\nINSERT INTO MEMBER VALUES (103, 'Chidi', 'Student');\nINSERT INTO MEMBER VALUES (104, 'Dana', 'Standard');\nCREATE TABLE RIDE (RideID INTEGER PRIMARY KEY, MemberID INTEGER, Station VARCHAR(10), Minutes INTEGER, Fee INTEGER);\nINSERT INTO RIDE VALUES (1, 101, 'Quay', 12, 3);\nINSERT INTO RIDE VALUES (2, 102, 'Park', 35, 7);\nINSERT INTO RIDE VALUES (3, 103, 'Quay', 20, 4);\nINSERT INTO RIDE VALUES (4, 104, 'Mill', 8, 2);\nINSERT INTO RIDE VALUES (5, 102, 'Park', 42, 8);\nINSERT INTO RIDE VALUES (6, 101, 'Quay', 16, 3);\nINSERT INTO RIDE VALUES (7, 103, 'Mill', NULL, NULL);\nINSERT INTO RIDE VALUES (8, 104, 'Park', 26, 5);\nINSERT INTO RIDE VALUES (9, 101, 'Park', 30, 6);"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-avg-station",
+          "sql": "SELECT Station, AVG(Minutes)\nFROM RIDE\nGROUP BY Station\nORDER BY Station;"
+        },
+        {
+          "type": "check",
+          "id": "check-avg-station",
+          "prompt": "Using the RIDE table, what does the query in this block print? SQLite shows each average as a decimal.",
+          "hint": "Average each station's minutes separately. Which group has a ride with no time?",
+          "options": [
+            {
+              "text": "Mill 8.0 Park 33.25 Quay 16.0",
+              "correct": true
+            },
+            {
+              "text": "Mill 4.0 Park 33.25 Quay 16.0",
+              "correct": false
+            },
+            {
+              "text": "Mill NULL Park 33.25 Quay 16.0",
+              "correct": false
+            },
+            {
+              "text": "Quay 16.0 Park 33.25 Mill 8.0",
+              "correct": false
+            }
+          ],
+          "explain": "Mill's group holds 8 and NULL. AVG skips the NULL inside the group and divides 8 by 1, giving 8.0. Park gives 133 / 4 = 33.25 and Quay 48 / 3 = 16.0. Mill 4.0 treats the NULL as zero; Mill NULL thinks one NULL spoils the whole group; Quay first sorts Z to A.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-avg-station",
+            "setup": "CREATE TABLE MEMBER (MemberID INTEGER PRIMARY KEY, FirstName VARCHAR(20), Plan VARCHAR(10));\nINSERT INTO MEMBER VALUES (101, 'Ayla', 'Student');\nINSERT INTO MEMBER VALUES (102, 'Bruno', 'Standard');\nINSERT INTO MEMBER VALUES (103, 'Chidi', 'Student');\nINSERT INTO MEMBER VALUES (104, 'Dana', 'Standard');\nCREATE TABLE RIDE (RideID INTEGER PRIMARY KEY, MemberID INTEGER, Station VARCHAR(10), Minutes INTEGER, Fee INTEGER);\nINSERT INTO RIDE VALUES (1, 101, 'Quay', 12, 3);\nINSERT INTO RIDE VALUES (2, 102, 'Park', 35, 7);\nINSERT INTO RIDE VALUES (3, 103, 'Quay', 20, 4);\nINSERT INTO RIDE VALUES (4, 104, 'Mill', 8, 2);\nINSERT INTO RIDE VALUES (5, 102, 'Park', 42, 8);\nINSERT INTO RIDE VALUES (6, 101, 'Quay', 16, 3);\nINSERT INTO RIDE VALUES (7, 103, 'Mill', NULL, NULL);\nINSERT INTO RIDE VALUES (8, 104, 'Park', 26, 5);\nINSERT INTO RIDE VALUES (9, 101, 'Park', 30, 6);"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Each selected column must be in GROUP BY or inside an aggregate ({{lesson:3.9}}). A group has one Station but several Minutes values, so select `MAX(Minutes)` or another aggregate of Minutes, never Minutes alone."
+        },
+        {
+          "type": "text",
+          "text": "To keep only some groups, test an aggregate in a [[having-clause|HAVING clause]]. Groups and their totals don't exist yet when WHERE runs, so a condition on a total must go in HAVING. The order the clauses take effect is in {{lesson:3.9}}."
+        },
+        {
+          "type": "text",
+          "text": "A query can use both. WHERE first removes rows, GROUP BY groups what is left, the aggregates are worked out, and then HAVING removes groups."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-having",
+          "question": "Using the RIDE table, construct a query that lists each station whose rides have earned at least 10 dollars in fees altogether, with its total fees, largest total first. [4]",
+          "steps": [
+            "\"Each station\" means one row per station: `GROUP BY Station`. (1 mark)",
+            "The total is `SUM(Fee)`, selected beside Station. (1 mark)",
+            "\"At least 10 dollars\" is a condition on a group's total, so it goes in HAVING: `HAVING SUM(Fee) >= 10`. (1 mark)",
+            "Largest total first: `ORDER BY` the total with DESC. (1 mark)",
+            "The query is in the block below."
+          ],
+          "answer": "The query selects Station and `SUM(Fee) AS TotalFees` from RIDE, groups the rows with `GROUP BY Station`, keeps the groups with `HAVING SUM(Fee) >= 10`, and sorts by TotalFees with DESC. It earns all 4 marks: the selected columns, the GROUP BY, the HAVING condition and the descending sort.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Station and SUM(Fee), GROUP BY Station, HAVING SUM(Fee) >= 10, ORDER BY total DESC; 4 marks",
+            "requires": [
+              "SUM(Fee)",
+              "GROUP BY Station",
+              "HAVING SUM(Fee) >= 10",
+              "DESC",
+              "4 marks"
+            ],
+            "forbids": [
+              "WHERE SUM"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-having-answer",
+          "sql": "SELECT Station, SUM(Fee) AS TotalFees\nFROM RIDE\nGROUP BY Station\nHAVING SUM(Fee) >= 10\nORDER BY TotalFees DESC;",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-having-output",
+          "prompt": "Using the RIDE table, what does the answer query print?",
+          "hint": "Total each station's fees, drop the groups under 10, then sort.",
+          "options": [
+            {
+              "text": "Park 26 Quay 10",
+              "correct": true
+            },
+            {
+              "text": "Quay 10 Park 26",
+              "correct": false
+            },
+            {
+              "text": "Park 26",
+              "correct": false
+            },
+            {
+              "text": "Park 26 Quay 10 Mill 2",
+              "correct": false
+            }
+          ],
+          "explain": "The totals are Mill 2, Park 26 and Quay 10. HAVING keeps 26 and 10, since 10 is at least 10, and DESC puts 26 first. Quay first sorts the wrong way; Park alone treats at least as more than; listing Mill ignores HAVING.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-having-answer",
+            "setup": "CREATE TABLE MEMBER (MemberID INTEGER PRIMARY KEY, FirstName VARCHAR(20), Plan VARCHAR(10));\nINSERT INTO MEMBER VALUES (101, 'Ayla', 'Student');\nINSERT INTO MEMBER VALUES (102, 'Bruno', 'Standard');\nINSERT INTO MEMBER VALUES (103, 'Chidi', 'Student');\nINSERT INTO MEMBER VALUES (104, 'Dana', 'Standard');\nCREATE TABLE RIDE (RideID INTEGER PRIMARY KEY, MemberID INTEGER, Station VARCHAR(10), Minutes INTEGER, Fee INTEGER);\nINSERT INTO RIDE VALUES (1, 101, 'Quay', 12, 3);\nINSERT INTO RIDE VALUES (2, 102, 'Park', 35, 7);\nINSERT INTO RIDE VALUES (3, 103, 'Quay', 20, 4);\nINSERT INTO RIDE VALUES (4, 104, 'Mill', 8, 2);\nINSERT INTO RIDE VALUES (5, 102, 'Park', 42, 8);\nINSERT INTO RIDE VALUES (6, 101, 'Quay', 16, 3);\nINSERT INTO RIDE VALUES (7, 103, 'Mill', NULL, NULL);\nINSERT INTO RIDE VALUES (8, 104, 'Park', 26, 5);\nINSERT INTO RIDE VALUES (9, 101, 'Park', 30, 6);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-where-aggregate",
+          "prompt": "A student wants the stations with three or more rides and writes `SELECT Station, COUNT(*) FROM RIDE WHERE COUNT(*) >= 3 GROUP BY Station;` Which part is wrong?",
+          "hint": "When does WHERE run: before or after the groups are made?",
+          "options": [
+            {
+              "text": "the WHERE clause: a group's count belongs in HAVING",
+              "correct": true
+            },
+            {
+              "text": "the GROUP BY, which must be written before WHERE",
+              "correct": false
+            },
+            {
+              "text": "COUNT(*), which must name a column instead",
+              "correct": false
+            },
+            {
+              "text": "nothing, because WHERE can test any condition",
+              "correct": false
+            }
+          ],
+          "explain": "WHERE filters single rows before any group exists, so it can't test a group's count; write `HAVING COUNT(*) >= 3` after GROUP BY. GROUP BY is correctly written after WHERE, and `COUNT(*)` is the right way to count rows.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the WHERE clause: a group's count belongs in HAVING"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-long-rides",
+          "sql": "SELECT Station, COUNT(*)\nFROM RIDE\nWHERE Minutes > 15\nGROUP BY Station\nHAVING COUNT(*) >= 2\nORDER BY Station;"
+        },
+        {
+          "type": "check",
+          "id": "check-long-rides",
+          "prompt": "Using the RIDE table, what does the query in this block print?",
+          "hint": "Apply WHERE to single rows first, then group what is left, then apply HAVING.",
+          "options": [
+            {
+              "text": "Park 4 Quay 2",
+              "correct": true
+            },
+            {
+              "text": "Park 4 Quay 3",
+              "correct": false
+            },
+            {
+              "text": "Mill 2 Park 4 Quay 3",
+              "correct": false
+            },
+            {
+              "text": "Park 4",
+              "correct": false
+            }
+          ],
+          "explain": "WHERE keeps rides longer than 15 minutes: all four of Park's, and Quay's 20 and 16. Mill's 8 fails, and so does its NULL, because a comparison with NULL is never true. Park 4 and Quay 2 both pass HAVING. Quay 3 counts before WHERE; listing Mill ignores both filters; Park alone drops a group that has exactly 2.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-long-rides",
+            "setup": "CREATE TABLE MEMBER (MemberID INTEGER PRIMARY KEY, FirstName VARCHAR(20), Plan VARCHAR(10));\nINSERT INTO MEMBER VALUES (101, 'Ayla', 'Student');\nINSERT INTO MEMBER VALUES (102, 'Bruno', 'Standard');\nINSERT INTO MEMBER VALUES (103, 'Chidi', 'Student');\nINSERT INTO MEMBER VALUES (104, 'Dana', 'Standard');\nCREATE TABLE RIDE (RideID INTEGER PRIMARY KEY, MemberID INTEGER, Station VARCHAR(10), Minutes INTEGER, Fee INTEGER);\nINSERT INTO RIDE VALUES (1, 101, 'Quay', 12, 3);\nINSERT INTO RIDE VALUES (2, 102, 'Park', 35, 7);\nINSERT INTO RIDE VALUES (3, 103, 'Quay', 20, 4);\nINSERT INTO RIDE VALUES (4, 104, 'Mill', 8, 2);\nINSERT INTO RIDE VALUES (5, 102, 'Park', 42, 8);\nINSERT INTO RIDE VALUES (6, 101, 'Quay', 16, 3);\nINSERT INTO RIDE VALUES (7, 103, 'Mill', NULL, NULL);\nINSERT INTO RIDE VALUES (8, 104, 'Park', 26, 5);\nINSERT INTO RIDE VALUES (9, 101, 'Park', 30, 6);"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reports",
+      "heading": "Reports that support decisions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Each month the scheme decides where to put extra bikes and whether its student plan pays. Thousands of raw rides can't answer that; a short summary can."
+        },
+        {
+          "type": "text",
+          "text": "Aggregates on grouped data build that summary. Grouping turns many records into one row per station, plan or month, and the aggregates give each row figures to compare: counts for demand, sums for income, averages and maximums for typical and extreme use."
+        },
+        {
+          "type": "text",
+          "text": "The DBMS calculates the figures when the query runs, so the report always reflects the current data. Only the few summary rows go to the app, not every record."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-decision",
+          "question": "The scheme's manager must choose one station to receive extra bikes. Explain how a query using aggregate functions on grouped data could help her decide. [4]",
+          "steps": [
+            "Say how the rows are grouped.",
+            "Name an aggregate and what it shows for each station.",
+            "Say how the result is used to decide.",
+            "Say why the figures can be trusted."
+          ],
+          "answer": "The query groups the ride records with GROUP BY Station, so each station becomes one row. `COUNT(*)` in each group gives the number of rides from that station, which measures its demand. The manager can compare these few rows instead of reading every ride record, and choose the station with the highest demand. The DBMS calculates the counts from the current rides each time the query runs, so the decision uses up-to-date data.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "group by station; COUNT per group measures demand; compare few rows and pick the highest; computed from current data",
+            "requires": [
+              "GROUP BY Station",
+              "COUNT(*)",
+              [
+                "compare",
+                "comparing"
+              ],
+              [
+                "up-to-date",
+                "up to date",
+                "current"
+              ]
+            ],
+            "forbids": [
+              "WHERE COUNT"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Members are stored in MEMBER, and each ride's MemberID matches one member. So a [[join|join]] ({{lesson:3.9}}) can group the rides by plan."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|l} \\underline{\\text{MemberID}} & \\text{FirstName} & \\text{Plan} \\\\ \\hline 101 & \\text{Ayla} & \\text{Student} \\\\ 102 & \\text{Bruno} & \\text{Standard} \\\\ 103 & \\text{Chidi} & \\text{Student} \\\\ 104 & \\text{Dana} & \\text{Standard} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-plan-report",
+          "question": "Using the MEMBER and RIDE tables, construct a query that lists each plan with its number of rides and the total fees its members paid, in alphabetical order of plan. [5]",
+          "steps": [
+            "Plan is in MEMBER and Fee is in RIDE, so join the tables where the MemberIDs match. (1 mark)",
+            "\"Each plan\" means `GROUP BY MEMBER.Plan`. (1 mark)",
+            "Select the plan (1 mark), with `COUNT(*)` and `SUM(RIDE.Fee)` (1 mark).",
+            "Sort with `ORDER BY MEMBER.Plan`. (1 mark) The query is in the block below."
+          ],
+          "answer": "The query joins MEMBER and RIDE on `MEMBER.MemberID = RIDE.MemberID`, groups the joined rows with `GROUP BY MEMBER.Plan`, and selects the plan with `COUNT(*)` and `SUM(RIDE.Fee)`. It sorts with `ORDER BY MEMBER.Plan`. It earns all 5 marks: the join condition, the GROUP BY, the plan column, both aggregates and the sort.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "join on MemberID, GROUP BY Plan, select Plan, COUNT(*) and SUM(Fee), ORDER BY Plan; 5 marks",
+            "requires": [
+              "MEMBER.MemberID = RIDE.MemberID",
+              "GROUP BY MEMBER.Plan",
+              "COUNT(*)",
+              "SUM(RIDE.Fee)",
+              "5 marks"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-plan-report",
+          "sql": "SELECT MEMBER.Plan, COUNT(*) AS Rides, SUM(RIDE.Fee) AS Fees\nFROM MEMBER\nINNER JOIN RIDE ON MEMBER.MemberID = RIDE.MemberID\nGROUP BY MEMBER.Plan\nORDER BY MEMBER.Plan;",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "text",
+          "text": "The comma form, `FROM MEMBER, RIDE WHERE MEMBER.MemberID = RIDE.MemberID`, joins the tables just as well."
+        },
+        {
+          "type": "check",
+          "id": "check-plan-output",
+          "prompt": "Using the MEMBER and RIDE tables, what does the answer query print?",
+          "hint": "Find each member's plan, then share the nine rides out between the two plans.",
+          "options": [
+            {
+              "text": "Standard 4 22 Student 5 16",
+              "correct": true
+            },
+            {
+              "text": "Standard 4 22 Student 4 16",
+              "correct": false
+            },
+            {
+              "text": "Standard 2 22 Student 2 16",
+              "correct": false
+            },
+            {
+              "text": "Student 5 16 Standard 4 22",
+              "correct": false
+            }
+          ],
+          "explain": "Standard members 102 and 104 have rides 2, 5, 4 and 8, paying 7 + 8 + 2 + 5 = 22. Student members 101 and 103 have rides 1, 6, 9, 3 and 7, paying 16, with ride 7's NULL skipped by SUM but counted by `COUNT(*)`. So student members ride more but pay less in total. Student 4 drops the NULL ride from the count; 2 and 2 count members, not rides; Student first ignores the A to Z sort.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-plan-report",
+            "setup": "CREATE TABLE MEMBER (MemberID INTEGER PRIMARY KEY, FirstName VARCHAR(20), Plan VARCHAR(10));\nINSERT INTO MEMBER VALUES (101, 'Ayla', 'Student');\nINSERT INTO MEMBER VALUES (102, 'Bruno', 'Standard');\nINSERT INTO MEMBER VALUES (103, 'Chidi', 'Student');\nINSERT INTO MEMBER VALUES (104, 'Dana', 'Standard');\nCREATE TABLE RIDE (RideID INTEGER PRIMARY KEY, MemberID INTEGER, Station VARCHAR(10), Minutes INTEGER, Fee INTEGER);\nINSERT INTO RIDE VALUES (1, 101, 'Quay', 12, 3);\nINSERT INTO RIDE VALUES (2, 102, 'Park', 35, 7);\nINSERT INTO RIDE VALUES (3, 103, 'Quay', 20, 4);\nINSERT INTO RIDE VALUES (4, 104, 'Mill', 8, 2);\nINSERT INTO RIDE VALUES (5, 102, 'Park', 42, 8);\nINSERT INTO RIDE VALUES (6, 101, 'Quay', 16, 3);\nINSERT INTO RIDE VALUES (7, 103, 'Mill', NULL, NULL);\nINSERT INTO RIDE VALUES (8, 104, 'Park', 26, 5);\nINSERT INTO RIDE VALUES (9, 101, 'Park', 30, 6);"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-stored-total",
+          "question": "A developer suggests a TotalFees field in a STATION table, with each new fee added to it, instead of running `SUM(Fee)` for the report. Explain one disadvantage of storing the total. [2]",
+          "steps": [
+            "Say what the stored total repeats.",
+            "Say what can go wrong when the rides change, and contrast it with SUM."
+          ],
+          "answer": "The stored total repeats information that the RIDE rows already hold, so it is redundant data. If a fee is corrected or a ride is deleted without the total being changed too, the total no longer matches the rides, whereas `SUM(Fee)` is recalculated from the current rows every time the query runs.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "redundant copy of RIDE data; can become inconsistent when rides change, whereas SUM recalculates from current rows",
+            "requires": [
+              [
+                "redundant",
+                "repeats"
+              ],
+              [
+                "no longer matches",
+                "out of date",
+                "inconsistent"
+              ],
+              [
+                "every time",
+                "current rows"
+              ]
+            ],
+            "forbids": [
+              "SUM is always faster"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "A stored summary can still be worth it when a huge table makes the query slow. A [[materialized-view|materialized view]] keeps one on purpose ({{lesson:3.12}})."
+        },
+        {
+          "type": "check",
+          "id": "check-which-aggregate",
+          "prompt": "To check that the bike batteries last, the manager wants the longest single ride from each station. Which query part gives it?",
+          "hint": "Longest single ride, not all the rides added together. And one answer per what?",
+          "options": [
+            {
+              "text": "MAX(Minutes) with GROUP BY Station",
+              "correct": true
+            },
+            {
+              "text": "SUM(Minutes) with GROUP BY Station",
+              "correct": false
+            },
+            {
+              "text": "MAX(Minutes) with no GROUP BY",
+              "correct": false
+            },
+            {
+              "text": "COUNT(Minutes) with GROUP BY Station",
+              "correct": false
+            }
+          ],
+          "explain": "MAX gives the largest single value, and GROUP BY Station gives one per station. SUM adds every ride's minutes together; MAX with no GROUP BY gives one value for the whole scheme; COUNT counts rides rather than measuring them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "MAX(Minutes) with GROUP BY Station"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Aggregate functions COUNT, SUM, AVG (the guide's AVERAGE), MAX and MIN each return one value from a set of rows: the whole table, the rows WHERE keeps, or, with GROUP BY, each group."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "WHERE filters single rows before grouping, so it can't test a group's total; HAVING filters groups after their aggregates are calculated, as in `HAVING SUM(Fee) >= 10`."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "NULLs: `COUNT(*)` counts every row; `COUNT(column)`, SUM, AVG, MAX and MIN skip NULL values, so AVG divides by the number of values present, not the number of rows."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In a grouped query, each selected column is either listed in GROUP BY or inside an aggregate. Clauses are written SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Reports: aggregates on grouped data turn many records into a few comparable rows, calculated from the current data each time the query runs; a stored total is redundant and can go out of date."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Putting an aggregate in WHERE, as in `WHERE COUNT(*) >= 3`. Groups don't exist yet when WHERE runs, so test a group's total in HAVING.",
+    "Treating NULL as zero. AVG skips NULLs, so `AVG(Minutes)` divides by the number of rides with a time, not by every row.",
+    "Writing `AVERAGE(Fee)`. The guide names the function AVERAGE, but SQL spells it AVG.",
+    "Using `COUNT(column)` to count rows. It skips NULLs; `COUNT(*)` counts every row.",
+    "Leaving out GROUP BY when the question says \"for each\". Without it, the aggregate gives one figure for the whole table."
+  ],
+  "examTips": [
+    "\"Construct a query\" (Paper 1, section A): past mark schemes give a mark for the right aggregate on the right field, and separate marks for the tables, the conditions and the join condition. Write every clause, even if you are unsure of one. They accept a join written with `INNER JOIN ... ON` or in WHERE.",
+    "Turn the question's words into clauses: \"how many\" is COUNT, \"for each\" or \"per\" is GROUP BY that column, and \"only those whose total\" is HAVING.",
+    "\"State the output\": work out each group separately, write one row per group in the order ORDER BY sets, and skip NULLs in every aggregate except `COUNT(*)`."
+  ],
+  "readingMinutes": 27
+}

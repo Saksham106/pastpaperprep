@@ -2,31 +2,31 @@
   {
     "id": "interpreter",
     "term": "interpreter",
-    "definition": "TODO: Translates and executes source code one statement at a time, without producing a separate executable; errors appear at the point reached; slower to run.",
+    "definition": "A translator that takes a program's source code (or bytecode) one statement at a time, translating and executing each statement before the next; it makes no executable file, reports an error only when it reaches the statement containing it, and translates again on every run, so the program runs more slowly than compiled code.",
     "lesson": "1.17"
   },
   {
     "id": "compiler",
     "term": "compiler",
-    "definition": "TODO: Translates whole source code into machine code (an executable) before running; faster execution, reports all errors at once, output is platform-specific.",
+    "definition": "A translator that converts the whole of a program's source code into a lower-level form, usually machine code (sometimes bytecode), before the program runs, listing the syntax errors it finds anywhere in the program; compiled machine code runs fast without the compiler, but only on the platform it was compiled for.",
     "lesson": "1.17"
   },
   {
     "id": "source-code",
     "term": "source code",
-    "definition": "TODO: Program text written by a programmer in a high-level language, before translation.",
+    "definition": "The instructions of a program as the programmer writes them, in a programming language people can read (usually a high-level language), before they are translated into a form the computer can execute.",
     "lesson": "1.17"
   },
   {
     "id": "bytecode",
     "term": "bytecode",
-    "definition": "TODO: Intermediate, platform-independent code produced by a compiler and run by a virtual machine or interpreter (Java bytecode on the JVM).",
+    "definition": "Intermediate, platform-independent instructions that a compiler produces from source code; it is not tied to any one processor's machine code, and a virtual machine on each platform runs it by interpreting it, JIT-compiling it, or both (for example Java bytecode on the Java Virtual Machine).",
     "lesson": "1.17"
   },
   {
     "id": "just-in-time-compilation",
     "term": "just-in-time (JIT) compilation",
-    "definition": "TODO: Compiling bytecode to machine code while the program runs, to combine portability with speed.",
+    "definition": "Translating bytecode (or other intermediate code) into machine code while the program runs, usually for its most-used parts, and reusing that machine code, so those parts run at close to compiled speed while the program stays portable; the cost is a slower start.",
     "lesson": "1.17"
   }
 ]

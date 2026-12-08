@@ -1,0 +1,849 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "9.2",
+  "slug": "paper-2-code-and-algorithm-questions",
+  "title": "Paper 2: code and algorithm questions",
+  "level": "SL",
+  "topic": 9,
+  "summary": "Paper 2 tests theme B in the language you studied, Python or Java. You read code and say what it prints, trace it, find errors and write [[method|methods]], and one question asks for an algorithm with no code at all. Marks go to the separate parts of an algorithm, so a complete, carefully traced answer earns more than a clever one.",
+  "goals": [
+    {
+      "text": "Describe how Paper 2 is laid out and marked, and plan your time at about 1.5 minutes a mark.",
+      "bullets": [
+        "P2"
+      ]
+    },
+    {
+      "text": "Answer \"state the output\", trace-table and Big O questions by following code exactly as written.",
+      "bullets": [
+        "P2"
+      ]
+    },
+    {
+      "text": "Find an error in given code, and say where it is and how to correct it.",
+      "bullets": [
+        "P2"
+      ]
+    },
+    {
+      "text": "Construct a method that earns every mark, including when the question forbids a built-in such as `min` or `len`.",
+      "bullets": [
+        "P2"
+      ]
+    },
+    {
+      "text": "Describe an algorithm's steps without code, including the loop and when it stops.",
+      "bullets": [
+        "P2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "5.2",
+    "6.11",
+    "6.12",
+    "6.13"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "IB computer science paper 2",
+    "how to answer paper 2 computer science",
+    "IB CS construct question",
+    "paper 2 banned built-in functions",
+    "describe the steps algorithm question",
+    "IB computer science python or java exam"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-range-values",
+      "prompt": "Which values does `i` take in Python's `for i in range(2, 6)`, or Java's `for (int i = 2; i < 6; i++)`?",
+      "hint": "The loop stops before `i` reaches the end value.",
+      "options": [
+        {
+          "text": "from 2 up to 5",
+          "correct": true
+        },
+        {
+          "text": "from 2 up to 6",
+          "correct": false
+        },
+        {
+          "text": "from 3 up to 6",
+          "correct": false
+        },
+        {
+          "text": "from 0 up to 5",
+          "correct": false
+        }
+      ],
+      "explain": "Both loops start at 2 and stop once `i` would equal 6, so `i` takes 2, 3, 4 and 5. Including 6 or starting at 3 are the usual off-by-one slips. Revise it in {{lesson:6.11}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "from 2 up to 5"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-nested-loops",
+      "prompt": "An outer loop runs n times, and on each of its passes an inner loop also runs n times. Which is the time complexity?",
+      "hint": "How many times does the innermost line run altogether?",
+      "options": [
+        {
+          "text": "quadratic, O(n²)",
+          "correct": true
+        },
+        {
+          "text": "linear, O(n)",
+          "correct": false
+        },
+        {
+          "text": "logarithmic, O(log n)",
+          "correct": false
+        },
+        {
+          "text": "constant, O(1)",
+          "correct": false
+        }
+      ],
+      "explain": "The inner line runs n × n times, so the work grows with n², not n. O(n) would need a single pass. Revise it in {{lesson:6.13}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "quadratic, O(n²)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-return-print",
+      "prompt": "A Python [[function|function]] `total_of(values)` adds up a [[list|list]] and ends with `return total` (Java: `return total;`). A program runs the line `total_of(prices)` on its own. What appears on the screen?",
+      "hint": "Does `return` print anything?",
+      "options": [
+        {
+          "text": "nothing, because the value is returned, not printed",
+          "correct": true
+        },
+        {
+          "text": "the total of the prices",
+          "correct": false
+        },
+        {
+          "text": "the word total",
+          "correct": false
+        }
+      ],
+      "explain": "`return` hands the value back to the calling line, which here throws it away. Only `print` (Java: `System.out.println`) shows it. Revise it in {{lesson:6.12}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "nothing, because the value is returned, not printed"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "paper",
+      "heading": "What Paper 2 is, and how it is marked",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 2 covers theme B: computational thinking, programming and [[object-oriented-programming|object-oriented programming (OOP)]], topics 5 to 7 in these notes. Every question is compulsory, so there is no choice of questions."
+        },
+        {
+          "type": "text",
+          "text": "At SL it lasts 1 hour 15 minutes, carries 50 marks and is 35% of your grade. In the 2027 specimen it had three questions, each made of several short and long parts."
+        },
+        {
+          "type": "text",
+          "text": "The paper comes in two versions, called options: one in Python and one in Java. You answer every question in the option for the language you studied, and all your code must be in that language."
+        },
+        {
+          "type": "text",
+          "text": "The papers don't use pseudocode, so write real code whenever a question asks for code. If you answer both options, only the better one is counted, so the second costs you time and gains nothing."
+        },
+        {
+          "type": "text",
+          "text": "At HL, Paper 2 lasts 2 hours, carries 80 marks and is 40% of your grade. Two of its questions are repeated from the SL paper, one of them the no-code algorithm question. The rest are on HL-only content, such as [[recursion|recursion]], more object-oriented programming (OOP) and the [[data-structure|data structures]] of topic 8. The time works out the same as at SL: 120 minutes for 80 marks is 1.5 minutes a mark.",
+          "level": "AHL"
+        },
+        {
+          "type": "text",
+          "text": "The parts are short code-reading tasks and longer writing tasks. These are the kinds of part to expect:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Task} & \\text{Command terms} & \\text{What earns the marks} \\\\ \\hline \\text{say what code prints} & \\text{state} & \\text{each printed line, exactly} \\\\ \\text{trace code or a flowchart} & \\text{trace, copy and complete} & \\text{each variable's values in order, and the output} \\\\ \\text{give the time complexity} & \\text{state} & \\text{the Big O, such as } O(n^{2}) \\\\ \\text{find an error} & \\text{identify, outline} & \\text{where it is, and the corrected code} \\\\ \\text{write a method} & \\text{construct} & \\text{one mark per part of the algorithm} \\\\ \\text{steps without code} & \\text{describe} & \\text{one mark per step, loop and stop included} \\\\ \\text{give reasons} & \\text{explain, outline} & \\text{one linked point per mark} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Time plan. 75 minutes for 50 marks is 1.5 minutes per mark, so a 5-mark construct is worth about 7 or 8 minutes. If a part is taking twice its share, write what you have and move on."
+        },
+        {
+          "type": "text",
+          "text": "How it is marked. Each marking point is one line of the mark scheme, worth 1 mark. Schemes often list more points than the part's total, so there is more than one route to full marks."
+        },
+        {
+          "type": "text",
+          "text": "Examiners give credit for each correct point rather than taking marks off for errors. A point that contradicts another point in your answer earns nothing."
+        },
+        {
+          "type": "text",
+          "text": "A slip in one part costs marks only there. A later part that uses your wrong answer correctly still earns follow-through (FT) marks."
+        },
+        {
+          "type": "examTip",
+          "text": "Read the last line of every part twice. It tells you whether the method returns or outputs its result, and whether a built-in is forbidden."
+        },
+        {
+          "type": "check",
+          "id": "check-partial-marks",
+          "prompt": "A 5-mark construct answer has correct starting values, loop, comparison and update, but never returns the result. How is it marked?",
+          "hint": "Marks go to the separate parts of the algorithm.",
+          "options": [
+            {
+              "text": "It earns the marks for the parts it has and loses the return mark.",
+              "correct": true
+            },
+            {
+              "text": "It earns nothing, because the method does not work.",
+              "correct": false
+            },
+            {
+              "text": "It earns full marks, because the logic is right.",
+              "correct": false
+            },
+            {
+              "text": "It loses half the marks for an incomplete method.",
+              "correct": false
+            }
+          ],
+          "explain": "Each part of the algorithm is a separate marking point, so 4 of the 5 are earned. Marking is positive, so a method that doesn't run still keeps the marks for its correct parts, but the return mark needs a return. There is no halving rule.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It earns the marks for the parts it has and loses the return mark."
+          }
+        }
+      ]
+    },
+    {
+      "id": "reading-code",
+      "heading": "Reading code: output, trace tables, Big O and errors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Many parts give you code or a flowchart and ask what it does. Treat it the way the computer does: one line at a time, nothing skipped, nothing guessed."
+        },
+        {
+          "type": "text",
+          "text": "State the output. Write exactly what is printed, in order, one line per print, including any words the program prints. The specimen's scheme gave one mark per printed line."
+        },
+        {
+          "type": "text",
+          "text": "Four habits prevent the commonest slips:"
+        },
+        {
+          "type": "text",
+          "text": "1. Indexes start at 0 in both languages, and `range(n)` (Java: `i < n`) stops at n − 1."
+        },
+        {
+          "type": "text",
+          "text": "2. Whole-number division of positive numbers drops the remainder: `7 // 2` in Python and `7 / 2` on two `int` values in Java both give 3. Python's `7 / 2` gives 3.5."
+        },
+        {
+          "type": "text",
+          "text": "3. A `return` ends the method at once, so no line after it runs."
+        },
+        {
+          "type": "text",
+          "text": "4. Write each [[variable|variable]]'s value in a [[trace-table|trace table]] as it changes, one column per variable plus an Output column. Never work several lines out in your head at once."
+        },
+        {
+          "type": "code",
+          "id": "code-report-rises",
+          "python": "def report_rises(levels):\n    total = 0\n    count = 0\n    for i in range(1, len(levels)):\n        if levels[i] > levels[i - 1]:\n            total = total + levels[i]\n            count = count + 1\n    print(\"Rises:\", count)\n    print(\"Total:\", total)",
+          "java": "public static void reportRises(int[] levels) {\n    int total = 0;\n    int count = 0;\n    for (int i = 1; i < levels.length; i++) {\n        if (levels[i] > levels[i - 1]) {\n            total = total + levels[i];\n            count = count + 1;\n        }\n    }\n    System.out.println(\"Rises: \" + count);\n    System.out.println(\"Total: \" + total);\n}",
+          "caption": "Counts and adds up the readings that are higher than the one before."
+        },
+        {
+          "type": "example",
+          "id": "ex-state-output-rises",
+          "question": "A river sensor stores water levels in a list `levels` (Java: an [[array|array]]). Given `levels = [14, 9, 22, 7, 30]`, state the output of `report_rises(levels)` (Java: `reportRises(levels)`). [2]",
+          "steps": [
+            "The loop starts at `i = 1`, so each level is compared with the one before it. `count` and `total` start at 0.",
+            "$\\begin{array}{c|c|c|c|c|c|l} i & \\text{levels[i-1]} & \\text{levels[i]} & \\text{rise?} & \\text{count} & \\text{total} & \\text{Output} \\\\ \\hline  & & & & 0 & 0 & \\\\ 1 & 14 & 9 & \\text{no} & & & \\\\ 2 & 9 & 22 & \\text{yes} & 1 & 22 & \\\\ 3 & 22 & 7 & \\text{no} & & & \\\\ 4 & 7 & 30 & \\text{yes} & 2 & 52 & \\\\  & & & & & & \\text{\"Rises: 2\"} \\\\  & & & & & & \\text{\"Total: 52\"} \\end{array}$",
+            "Only 22 and 30 are higher than the level before them, so `count` ends at 2 and `total` at 22 + 30.",
+            "Write both lines with their words. Each print is one marking point."
+          ],
+          "answer": "It prints Rises: 2, Total: 52.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-report-rises",
+            "python": "levels = [14, 9, 22, 7, 30]\nreport_rises(levels)",
+            "java": "int[] levels = {14, 9, 22, 7, 30};\nreportRises(levels);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rises-new-data",
+          "prompt": "What does `report_rises([5, 8, 8, 12])` print? (Java: the same values in an `int` array.)",
+          "hint": "Is 8 higher than 8?",
+          "options": [
+            {
+              "text": "Rises: 2, Total: 20",
+              "correct": true
+            },
+            {
+              "text": "Rises: 3, Total: 28",
+              "correct": false
+            },
+            {
+              "text": "Rises: 2, Total: 13",
+              "correct": false
+            },
+            {
+              "text": "Rises: 4, Total: 33",
+              "correct": false
+            }
+          ],
+          "explain": "8 > 5 and 12 > 8 are rises, but 8 > 8 is false, so the total is 8 + 12. \"Rises: 3, Total: 28\" treats `>` as `>=`. \"Total: 13\" adds the earlier level of each pair instead of the later one, and \"Rises: 4, Total: 33\" uses `>=` and also counts the first item.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-report-rises",
+            "python": "report_rises([5, 8, 8, 12])",
+            "java": "reportRises(new int[]{5, 8, 8, 12});"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Flowcharts are traced the same way. Follow the arrows, and write a row each time you go round the loop."
+        },
+        {
+          "type": "figure",
+          "id": "9-2-divisor-flowchart",
+          "alt": "Flowchart of an algorithm that adds up the divisors of n. Start leads down to an input box, Input n, then to a process box, total = 0 and k = 1, then down to a decision, k <= n? Its No exit goes right to an output box, Output total, which leads down to End. Its Yes exit goes down to a second decision, k divides n exactly? That decision's Yes exit goes right to a process box, total = total + k, and a line runs from that box down and left into the right side of a process box, k = k + 1. Its No exit goes straight down to k = k + 1. From k = k + 1, a line runs out to the left and back up into the left side of k <= n?, so the loop repeats.",
+          "caption": "A flowchart that adds up every whole number that divides n exactly."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-flowchart",
+          "question": "Copy and complete a trace table for the flowchart when the input is 6, and state the output. [3]",
+          "steps": [
+            "`total` starts at 0 and `k` at 1. Each row is one pass round the loop, with the columns in the order the flowchart tests and changes them.",
+            "$\\begin{array}{c|c|c|c|c} k & k \\le n? & \\text{divides?} & \\text{total} & \\text{Output} \\\\ \\hline 1 & \\text{yes} & \\text{yes} & 1 & \\\\ 2 & \\text{yes} & \\text{yes} & 3 & \\\\ 3 & \\text{yes} & \\text{yes} & 6 & \\\\ 4 & \\text{yes} & \\text{no} & & \\\\ 5 & \\text{yes} & \\text{no} & & \\\\ 6 & \\text{yes} & \\text{yes} & 12 & \\\\ 7 & \\text{no} & & & 12 \\end{array}$",
+            "6 divides exactly by 1, 2, 3 and 6, so those are added. When `k` reaches 7, the test k <= n fails and the flowchart leaves the loop.",
+            "Marks for this kind of part go to the values of each variable and to the output, so fill in every column."
+          ],
+          "answer": "$\\text{Output} = 12$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "1 + 2 + 3 + 6"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-flowchart-ten",
+          "prompt": "Trace the flowchart with the input 10. What is output?",
+          "hint": "List every k from 1 to 10 that divides 10 with no remainder.",
+          "answer": {
+            "value": 18,
+            "tolerance": 0
+          },
+          "explain": "The divisors of 10 are 1, 2, 5 and 10, and 1 + 2 + 5 + 10 = 18. The loop stops when `k` becomes 11.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1 + 2 + 5 + 10",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Big O. [[big-o-notation|Big O notation]] describes how the work grows with the input size n, so count that, not the loops you can see. A loop inside a loop gives O(n²) when each loop runs about n times."
+        },
+        {
+          "type": "check",
+          "id": "check-fixed-inner-loop",
+          "prompt": "In Python, `for i in range(n):` holds `for j in range(4):`, which holds one addition. (Java: `j < 4` inside `i < n`.) Which is the time complexity?",
+          "hint": "How many times does the addition run when n doubles?",
+          "options": [
+            {
+              "text": "linear, O(n)",
+              "correct": true
+            },
+            {
+              "text": "quadratic, O(n²)",
+              "correct": false
+            },
+            {
+              "text": "constant, O(1)",
+              "correct": false
+            },
+            {
+              "text": "logarithmic, O(log n)",
+              "correct": false
+            }
+          ],
+          "explain": "The addition runs 4n times, and constants are dropped, so it is O(n). O(n²) comes from seeing two loops without checking that the inner one is fixed at 4. O(1) ignores the outer loop.",
+          "verify": {
+            "kind": "choice",
+            "truth": "linear, O(n)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Find and fix an error. Say where the error is and give the corrected line in your option's language. \"The loop is wrong\" alone rarely earns both marks."
+        },
+        {
+          "type": "code",
+          "id": "code-count-late",
+          "python": "def count_late(arrivals, start):\n    late = 0\n    for i in range(len(arrivals) - 1):\n        if arrivals[i] > start:\n            late = late + 1\n    return late",
+          "java": "public static int countLate(int[] arrivals, int start) {\n    int late = 0;\n    for (int i = 0; i < arrivals.length - 1; i++) {\n        if (arrivals[i] > start) {\n            late = late + 1;\n        }\n    }\n    return late;\n}",
+          "caption": "A method with one error."
+        },
+        {
+          "type": "example",
+          "id": "ex-fix-late",
+          "question": "A teacher stores how many minutes after the bell each student arrived in `arrivals`. `count_late(arrivals, start)` (Java: `countLate`) should return how many arrived more than `start` minutes after the bell. With `arrivals = [3, 12, 0, 9]` and `start = 5` it returns 1, not 2. Identify the error and write the corrected line. [2]",
+          "steps": [
+            "Trace the loop. `range(len(arrivals) - 1)` gives `i` = 0, 1, 2, so it checks 3, 12 and 0.",
+            "12 is late, but the last arrival, 9, is never compared, so the method returns 1.",
+            "The comparison and the counting are right; only the loop's end is wrong. Write the full corrected line, not a description of it."
+          ],
+          "answer": "The loop stops one item early, so the last arrival is never checked. The corrected line is `for i in range(len(arrivals)):` in Python, or `for (int i = 0; i < arrivals.length; i++)` in Java.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "loop stops one early so the last item is skipped; correct the bound to the full length",
+            "requires": [
+              [
+                "one item early",
+                "last arrival"
+              ],
+              [
+                "range(len(arrivals))",
+                "i < arrivals.length"
+              ]
+            ],
+            "forbids": [
+              "arrivals[i] >= start"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "construct",
+      "heading": "Construct questions: code that earns the marks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A construct part asks you to write a whole method. In the specimen these parts were worth 2 to 5 marks, among the largest parts on the paper."
+        },
+        {
+          "type": "text",
+          "text": "The mark scheme splits the method into the parts of its algorithm and gives a mark for each: typically the starting values, the loop, the test inside it, the update, and the return or output. A part that is right earns its mark even when another part is wrong."
+        },
+        {
+          "type": "text",
+          "text": "Before you write, read the question for four things:"
+        },
+        {
+          "type": "text",
+          "text": "1. The [[method-signature|method signature]]. Use the name and [[parameter|parameters]] it gives; some schemes give a mark for the parameters alone."
+        },
+        {
+          "type": "text",
+          "text": "2. Returns or outputs. \"Returns\" means `return`; \"outputs\" or \"prints\" means `print` (Java: `System.out.println`). Doing the other one loses that mark."
+        },
+        {
+          "type": "text",
+          "text": "3. Banned built-ins. A ban is printed in the part it applies to, such as \"`max()` must not be used\"."
+        },
+        {
+          "type": "text",
+          "text": "4. Sizes the question gives, such as 24 hours or 7 days. You may use them as loop bounds."
+        },
+        {
+          "type": "text",
+          "text": "Python's built-in functions `sort`, `pop`, `len`, `max` and `min` are encouraged in your IA, but some exam parts forbid one so that you show the algorithm behind it. Then write the loop it hides:"
+        },
+        {
+          "type": "text",
+          "text": "`max` or `min`. Keep the best value, or its index, found so far. Start it at the first item, then compare each later item with it."
+        },
+        {
+          "type": "text",
+          "text": "`len`. Use the size the question gives, or count the items with a loop."
+        },
+        {
+          "type": "text",
+          "text": "`sort`. Write a [[bubble-sort|bubble sort]] or a [[selection-sort|selection sort]] ({{lesson:6.15}})."
+        },
+        {
+          "type": "text",
+          "text": "In the specimen, the only ban was in the Python version. The Java version's mark scheme still gave its marks for the loop, the comparison and the update, so Java students write the same loop."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-coldest",
+          "question": "A weather station stores a day's hourly temperatures, in whole degrees Celsius, in a list `temps` (Java: an `int` array). Construct a method `coldest_hour(temps)` (Java: `coldestHour`) that returns the index of the lowest temperature. If two hours share it, return the earlier one. `min()` must not be used. [5]",
+          "steps": [
+            "Plan the parts the marks go to: a starting value, a loop, a comparison, an update and a return.",
+            "Keep the index of the coldest hour so far. Start it at 0, the index of the first item. A running lowest temperature started at a fixed value such as 0 would fail on a day when every reading is above 0. (1 mark: starting value)",
+            "Loop over the remaining indexes, from 1 to the last. `len` is allowed here, because only `min` is banned. (1 mark: the loop)",
+            "Compare `temps[i]` with the temperature at the coldest index so far. Use `<`, not `<=`, so a later tie doesn't replace the earlier hour. (1 mark: the comparison)",
+            "When the new reading is lower, store `i` as the coldest index. (1 mark: the update)",
+            "After the loop, return the index, not the temperature, and don't print it. (1 mark: the return)",
+            "The full method in both languages is in the code block below."
+          ],
+          "answer": "The method starts the coldest index at 0, loops over indexes 1 to the last, compares each temperature with the one at the coldest index so far using <, stores the new index when it is lower, and returns the index after the loop. It earns all 5 marks: starting value, loop, comparison, update and return.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "start at index 0; loop over the rest; compare with <; update the index; return after the loop; 5 marks",
+            "requires": [
+              [
+                "starts the coldest index at 0",
+                "index at 0"
+              ],
+              [
+                "loops over",
+                "loop over"
+              ],
+              [
+                "compares",
+                "compare"
+              ],
+              [
+                "stores the new index",
+                "update"
+              ],
+              [
+                "returns the index after the loop",
+                "after the loop"
+              ],
+              "5 marks"
+            ],
+            "forbids": [
+              "min(",
+              "returns the temperature"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-coldest-hour",
+          "python": "def coldest_hour(temps):\n    coldest = 0\n    for i in range(1, len(temps)):\n        if temps[i] < temps[coldest]:\n            coldest = i\n    return coldest",
+          "java": "public static int coldestHour(int[] temps) {\n    int coldest = 0;\n    for (int i = 1; i < temps.length; i++) {\n        if (temps[i] < temps[coldest]) {\n            coldest = i;\n        }\n    }\n    return coldest;\n}",
+          "caption": "Answer to the example above: the index of the lowest temperature, without min."
+        },
+        {
+          "type": "check",
+          "id": "check-coldest-tie",
+          "prompt": "What does `print(coldest_hour([7, 3, 3, 9]))` print? (Java: `System.out.println(coldestHour(new int[]{7, 3, 3, 9}));`)",
+          "hint": "Trace `coldest` as `i` goes from 1 to 3. Does the second 3 pass the `<` test?",
+          "options": [
+            {
+              "text": "1",
+              "correct": true
+            },
+            {
+              "text": "2",
+              "correct": false
+            },
+            {
+              "text": "3",
+              "correct": false
+            },
+            {
+              "text": "0",
+              "correct": false
+            }
+          ],
+          "explain": "At `i` = 1, 3 < 7, so `coldest` becomes 1. At `i` = 2, 3 < 3 is false, so it stays 1. \"2\" is what `<=` would give, \"3\" is the lowest temperature rather than its index, and \"0\" never updates.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-coldest-hour",
+            "python": "print(coldest_hour([7, 3, 3, 9]))",
+            "java": "System.out.println(coldestHour(new int[]{7, 3, 3, 9}));"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Writing code on paper. You have no editor to warn you, so build the habits it would enforce:"
+        },
+        {
+          "type": "text",
+          "text": "1. Indent with 4 spaces and line up each block. In Python, the indent decides what is inside the loop."
+        },
+        {
+          "type": "text",
+          "text": "2. In Java, give every variable a type, end statements with `;` and close every `{` you open. Compare [[string|strings]] with `.equals()`, never `==`."
+        },
+        {
+          "type": "text",
+          "text": "3. Use `==` to compare and `=` to assign. Mixing them up changes what the line does."
+        },
+        {
+          "type": "text",
+          "text": "4. Trace your finished method on a 3-item example before you move on. It catches loops that stop one item early."
+        },
+        {
+          "type": "check",
+          "id": "check-return-or-print",
+          "prompt": "A part asks for a method that returns the number of free seats. A student's method is correct but ends with `print(free)` instead of `return free`. How is it marked?",
+          "hint": "Which marking point does the last line carry?",
+          "options": [
+            {
+              "text": "It loses the return mark and keeps the others.",
+              "correct": true
+            },
+            {
+              "text": "It earns full marks, because the right number appears.",
+              "correct": false
+            },
+            {
+              "text": "It earns nothing, because nothing is returned.",
+              "correct": false
+            },
+            {
+              "text": "It loses every mark for the loop.",
+              "correct": false
+            }
+          ],
+          "explain": "Returning is its own marking point, and printing is a different action, so only that mark goes. The loop and test marks are separate, so they stay. One wrong part doesn't cancel the others.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It loses the return mark and keeps the others."
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-code",
+      "heading": "The algorithm question with no code",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One question, at SL and HL alike, asks you to work out an algorithm without reading or writing code. It may say \"describe the steps\", or give a flowchart to trace or complete."
+        },
+        {
+          "type": "text",
+          "text": "Its marks go to the steps a working algorithm needs: the starting values, what the loop goes through, the test, the update, when the loop stops, and the output. Opening and closing files count too, when the task uses them."
+        },
+        {
+          "type": "text",
+          "text": "Write numbered steps, one action each, in plain words. Name any variables you use, so each step is exact."
+        },
+        {
+          "type": "text",
+          "text": "Make the loop visible. End the loop's steps with \"repeat from step 2 until …\", so the examiner can award the loop and the stopping point."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-longest-run",
+          "question": "A fitness app stores a month's daily step counts, in date order, in a list `steps`. Without writing code, describe the steps of an algorithm that outputs the length of the longest run of consecutive days with more than 10,000 steps. [5]",
+          "steps": [
+            "Two values are needed: the length of the current run, and the longest run so far.",
+            "A day over 10,000 extends the current run. Any other day breaks it, so the current run goes back to 0.",
+            "Check the longest run each time the current run grows, so a run at the very end of the month still counts.",
+            "Number the steps and loop back to the step that takes the next day."
+          ],
+          "answer": "1. Start `run` at 0 and `best` at 0. 2. Take the next day's count, starting with the first day. 3. If the count is more than 10,000, add 1 to `run`; then, if `run` is greater than `best`, make `best` equal to `run`. 4. Otherwise, put `run` back to 0. 5. Repeat from step 2 until every day has been checked, then output `best`.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "run and best start at 0; take each day in order; over 10,000 adds 1 to run and updates best; otherwise run back to 0; repeat until every day checked; output best",
+            "requires": [
+              [
+                "at 0",
+                "to 0"
+              ],
+              [
+                "next day",
+                "each day"
+              ],
+              [
+                "add 1",
+                "adds 1"
+              ],
+              [
+                "greater than `best`",
+                "greater than best"
+              ],
+              [
+                "back to 0",
+                "reset"
+              ],
+              [
+                "repeat from step 2",
+                "repeat"
+              ],
+              [
+                "output `best`",
+                "output best"
+              ]
+            ],
+            "forbids": [
+              "max(",
+              "for count in"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "The same steps as code, to show that each step becomes a line or two:"
+        },
+        {
+          "type": "code",
+          "id": "code-longest-run",
+          "python": "def longest_run(steps):\n    run = 0\n    best = 0\n    for count in steps:\n        if count > 10000:\n            run = run + 1\n            if run > best:\n                best = run\n        else:\n            run = 0\n    print(best)",
+          "java": "public static void longestRun(int[] steps) {\n    int run = 0;\n    int best = 0;\n    for (int count : steps) {\n        if (count > 10000) {\n            run = run + 1;\n            if (run > best) {\n                best = run;\n            }\n        } else {\n            run = 0;\n        }\n    }\n    System.out.println(best);\n}",
+          "caption": "The longest-run steps as a method that prints the result."
+        },
+        {
+          "type": "check",
+          "id": "check-longest-run",
+          "prompt": "What does `longest_run` (Java: `longestRun`) print for the counts `[12000, 9000, 11000, 10500, 13000, 8000, 15000]`?",
+          "hint": "Write `run` after each day. Which days reset it to 0?",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "`run` goes 1, 0, 1, 2, 3, 0, 1, and `best` reaches 3 on the fifth day. The last day starts a new run of 1, which doesn't beat 3.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-longest-run",
+            "python": "longest_run([12000, 9000, 11000, 10500, 13000, 8000, 15000])",
+            "java": "longestRun(new int[]{12000, 9000, 11000, 10500, 13000, 8000, 15000});"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-missing-reset",
+          "prompt": "A student's answer to the step-count question has every step except step 4, the one that puts `run` back to 0. Which mark does it lose?",
+          "hint": "Without step 4, what happens to `run` on a day under 10,000?",
+          "options": [
+            {
+              "text": "the reset mark, because days on either side of a gap join into one run",
+              "correct": true
+            },
+            {
+              "text": "none, because the loop still checks every day",
+              "correct": false
+            },
+            {
+              "text": "the loop mark, because the loop can no longer stop",
+              "correct": false
+            },
+            {
+              "text": "the output mark, because best is never updated",
+              "correct": false
+            }
+          ],
+          "explain": "Without the reset, `run` counts every day over 10,000 in the month, gaps or not. The loop still stops and `best` is still updated and output, so those marks stay.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the reset mark, because days on either side of a gap join into one run"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-file-copy",
+          "question": "The text file `scores` holds one test score on each line. An algorithm reads it line by line and writes every score of 50 or more into a new text file, `passes`. Both files are currently closed. Describe the steps that would be followed by this algorithm. [5]",
+          "steps": [
+            "Both files start closed, so the first two steps open them. Say how: `scores` for reading and `passes` for writing. The specimen gave only 1 of its 2 opening marks when the modes were left out.",
+            "The number of lines isn't given, so the loop runs until the end of `scores`, not a fixed number of times.",
+            "Inside the loop: read a line, test it, and write it only when it passes.",
+            "Close both files after the loop, not inside it, or the next line can't be read."
+          ],
+          "answer": "1. Open `scores` for reading. 2. Open `passes` for writing. 3. Read the next line from `scores`. 4. If the score is 50 or more, write it to `passes`. 5. Repeat from step 3 until the end of `scores`. 6. Close both files.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "open scores for reading; open passes for writing; read the next line; write scores of 50 or more; repeat until the end of the file; close both files",
+            "requires": [
+              [
+                "`scores` for reading",
+                "scores for reading"
+              ],
+              [
+                "`passes` for writing",
+                "passes for writing"
+              ],
+              [
+                "next line"
+              ],
+              [
+                "50 or more"
+              ],
+              [
+                "until the end"
+              ],
+              [
+                "close both files"
+              ]
+            ],
+            "forbids": [
+              "open(",
+              "with open"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Construct marks: one for each part of the algorithm (starting values, loop, test, update, return or output). Use the given name and parameters; \"returns\" means `return`, \"outputs\" means print."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Describe-the-steps answers: numbered steps, one action each, with starting values, what the loop goes through, the test, the update, \"repeat from step … until …\" and the output."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Paper 2 at SL: 1 hour 15 minutes, 50 marks, 35%, every question compulsory, all code in your option's language (Python or Java). About 1.5 minutes a mark."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A forbidden built-in means writing the loop it hides: for `max` or `min`, a best-so-far value or index starting at the first item; for `len`, the size the question gives."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "State the output: every printed line in order, words included. Indexes start at 0, and `range(n)` or `i < n` stops at n − 1."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Printing when the question says \"returns\", or returning when it says \"outputs\". The two are separate marking points; do what the question says.",
+    "Using a built-in the part forbids, such as `max()` or `len()`. The marks are for the loop it hides, so write the loop.",
+    "Starting a running maximum or minimum at 0. It fails when every value is below 0 (maximum) or above 0 (minimum); start from the first item.",
+    "Leaving the loop or its stopping point out of a describe-the-steps answer. End with \"repeat from step … until …\".",
+    "Giving only the numbers of an output, or merging two printed lines into one. Copy each line exactly, with its words.",
+    "Comparing Java strings with `==`, which compares where the strings are stored, not their [[character|characters]]. Use `.equals()`."
+  ],
+  "examTips": [
+    "Construct: write every part of the method even if you are unsure of one, because each part earns its own mark.",
+    "State the output needs only what is printed. Trace needs every change, in order, in a trace table; a final value alone earns little.",
+    "On the no-code question, \"describe\" wants numbered steps in words, not code. Name your variables and finish with the loop-back and the stopping point.",
+    "Before leaving a construct part, trace your code on a 3-item example. It catches a loop that stops one item early before the examiner does."
+  ],
+  "readingMinutes": 31
+}

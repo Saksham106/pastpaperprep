@@ -1,0 +1,814 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "1.17",
+  "slug": "interpreters-and-compilers",
+  "title": "Interpreters and compilers",
+  "level": "AHL",
+  "topic": 1,
+  "summary": "The [[central-processing-unit|CPU]] can execute only [[machine-code|machine code]], so every program has to be translated. A [[compiler|compiler]] translates the whole program once, before it runs; an [[interpreter|interpreter]] translates and runs it one statement at a time. [[bytecode|Bytecode]] and [[just-in-time-compilation|JIT compilation]] sit in between, so one file can run on many platforms at close to compiled speed.",
+  "goals": [
+    {
+      "text": "Outline why [[source-code|source code]] must be translated, and describe how a compiler and an interpreter each translate it.",
+      "bullets": [
+        "A1.4.1"
+      ]
+    },
+    {
+      "text": "Distinguish compilers and interpreters by error detection, translation time, execution speed and portability.",
+      "bullets": [
+        "A1.4.1"
+      ]
+    },
+    {
+      "text": "Explain how bytecode and a virtual machine make a program portable, and how JIT compilation speeds it up.",
+      "bullets": [
+        "A1.4.1"
+      ]
+    },
+    {
+      "text": "Evaluate which translation approach suits rapid development and testing, performance-critical programs and cross-platform programs.",
+      "bullets": [
+        "A1.4.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "compiler vs interpreter",
+    "difference between compiler and interpreter",
+    "what is bytecode",
+    "just in time compilation",
+    "JIT compiler",
+    "translators in computer science"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-cpu-runs",
+      "prompt": "What kind of instructions can a CPU execute directly?",
+      "hint": "Think about what the control unit decodes during each cycle.",
+      "options": [
+        {
+          "text": "machine code, stored in binary",
+          "correct": true
+        },
+        {
+          "text": "any high-level language, such as Python",
+          "correct": false
+        },
+        {
+          "text": "English commands typed by the user",
+          "correct": false
+        },
+        {
+          "text": "flowcharts drawn by the programmer",
+          "correct": false
+        }
+      ],
+      "explain": "The CPU fetches, decodes and executes binary machine-code instructions only. Everything else has to be translated first. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "machine code, stored in binary"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-opcode",
+      "prompt": "A machine-code instruction is split into an [[opcode|opcode]] and an [[operand|operand]]. What does the opcode give?",
+      "hint": "One part says what to do; the other says what to do it to.",
+      "options": [
+        {
+          "text": "the operation to carry out",
+          "correct": true
+        },
+        {
+          "text": "the data, or the address of the data, to use",
+          "correct": false
+        },
+        {
+          "text": "the address of the next instruction",
+          "correct": false
+        },
+        {
+          "text": "the number of times to repeat the instruction",
+          "correct": false
+        }
+      ],
+      "explain": "The opcode names the operation, such as ADD. The data or its address is the operand, and the next instruction's address is in the PC. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the operation to carry out"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "compilers",
+      "heading": "Why translate, and how a compiler works",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A novel is translated into Spanish once, then printed many times. Readers in Madrid never meet the translator. A compiler treats a program the same way."
+        },
+        {
+          "type": "definition",
+          "term": "source code",
+          "statement": "The instructions of a program as the programmer writes them, in a programming language that people can read (usually a high-level language), before they are translated into a form the computer can execute.",
+          "plain": "The program as you type it."
+        },
+        {
+          "type": "text",
+          "text": "The [[central-processing-unit|CPU]] can execute only [[machine-code|machine code]]: binary instructions, each with an [[opcode|opcode]] and an [[operand|operand]]. Source code uses words and symbols for people, so it must be translated before the CPU can run it."
+        },
+        {
+          "type": "text",
+          "text": "Machine code is tied to a platform: one processor family's instruction set, and the operating system the program calls. Translated for one platform, a program won't run on another."
+        },
+        {
+          "type": "definition",
+          "term": "compiler",
+          "statement": "A translator that converts the whole of a program's source code into a lower-level form, usually machine code (sometimes bytecode), before the program runs. It reports the errors it detects anywhere in the program, and its output can be run again and again without translating it again.",
+          "plain": "Translate everything first, run later."
+        },
+        {
+          "type": "text",
+          "text": "A compiler works through the whole program in stages:"
+        },
+        {
+          "type": "text",
+          "text": "1. Lexical analysis. The source code is split into tokens: keywords, names, numbers and symbols."
+        },
+        {
+          "type": "text",
+          "text": "2. Syntax analysis. The tokens are checked against the language's grammar. Every [[syntax-error|syntax error]] found is listed, with its line number."
+        },
+        {
+          "type": "text",
+          "text": "3. Semantic analysis. The compiler checks meaning: is each name declared, and do the types fit together?"
+        },
+        {
+          "type": "text",
+          "text": "4. Optimisation and code generation. Seeing the whole program, the compiler makes the code faster and writes machine code for the target processor."
+        },
+        {
+          "type": "text",
+          "text": "5. Linking. Library code the program uses is joined in, giving one executable file."
+        },
+        {
+          "type": "text",
+          "text": "If stage 2 or 3 finds errors, no executable is made and nothing runs. Once compiled, the executable can be run again and again; users need neither the compiler nor the source code."
+        },
+        {
+          "type": "example",
+          "id": "ex-why-translate",
+          "question": "Outline why a program written in a high-level language has to be translated before a computer can run it. [2]",
+          "steps": [
+            "First mark: what the CPU can execute.",
+            "Second mark: why source code is not in that form, so it must be translated."
+          ],
+          "answer": "The CPU can only execute machine code, which is made of binary instructions. Source code in a high-level language is written for people to read, so it must be translated into machine code before the CPU can execute it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "CPU executes only machine code (binary); high-level source code is for people, so it must be translated into machine code",
+            "requires": [
+              [
+                "can only execute",
+                "only executes"
+              ],
+              "machine code",
+              "binary",
+              "translated into machine code"
+            ],
+            "forbids": [
+              "computer understands high-level"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-compiler",
+          "question": "Describe how a compiler turns source code into a program that a user can run. [4]",
+          "steps": [
+            "Start with how much of the program the compiler reads, and when.",
+            "Then the checking stage, the output, and what the user needs to run it."
+          ],
+          "answer": "The compiler reads the whole source code before any of it runs. It splits the code into tokens and checks them against the language's grammar, listing every syntax error it finds. If there are no errors, it generates machine code for the target processor, optimising it as it goes. The result is saved as an executable file that can be run many times without the compiler.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "reads whole program first; tokens and grammar check, lists syntax errors; generates (optimised) machine code; executable runs without the compiler",
+            "requires": [
+              "whole source code",
+              [
+                "grammar",
+                "syntax"
+              ],
+              "machine code",
+              "executable",
+              "without the compiler"
+            ],
+            "forbids": [
+              "one statement at a time",
+              "line by line"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-compile-time-error",
+          "prompt": "Which of these errors can a compiler report before the program runs at all?",
+          "hint": "The compiler sees the code, not the values a user will type in later.",
+          "options": [
+            {
+              "text": "a keyword spelt wrongly on the last line",
+              "correct": true
+            },
+            {
+              "text": "dividing by a number the user enters as zero",
+              "correct": false
+            },
+            {
+              "text": "a total that adds the wrong two variables",
+              "correct": false
+            },
+            {
+              "text": "opening a file that has since been deleted",
+              "correct": false
+            }
+          ],
+          "explain": "A misspelt keyword breaks the grammar, so syntax analysis catches it. A zero typed by the user and a deleted file only matter at run time, and adding the wrong variables is a valid but wrong program: a logic error.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a keyword spelt wrongly on the last line"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-executable",
+          "prompt": "A studio compiles its game for Windows on x86 processors and sells the executable. Which statement about running it is true?",
+          "hint": "What did the compiler produce, and for which platform?",
+          "options": [
+            {
+              "text": "players run it without needing the compiler or the source code",
+              "correct": true
+            },
+            {
+              "text": "it is translated again each time a player starts it",
+              "correct": false
+            },
+            {
+              "text": "it runs unchanged on any processor and operating system",
+              "correct": false
+            },
+            {
+              "text": "players need the source code to run it",
+              "correct": false
+            }
+          ],
+          "explain": "The executable already holds machine code, so it needs no translation and no source. That machine code suits Windows on x86 only, so it is not portable.",
+          "verify": {
+            "kind": "choice",
+            "truth": "players run it without needing the compiler or the source code"
+          }
+        }
+      ]
+    },
+    {
+      "id": "interpreters",
+      "heading": "How an interpreter works",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At a conference, an interpreter turns each sentence into French as the speaker says it. Nothing is written down, so every talk needs the interpreter again."
+        },
+        {
+          "type": "definition",
+          "term": "interpreter",
+          "statement": "A translator that takes a program's source code (or bytecode) one statement at a time, translating each statement and executing it before moving to the next. It produces no executable file, and it reports an error only when it reaches the statement that contains it.",
+          "plain": "Translate a line, run it, move on."
+        },
+        {
+          "type": "text",
+          "text": "A simple interpreter repeats one loop: 1. Read the next statement. 2. Check and translate it. 3. Execute it. 4. Go back to step 1 until the program ends or a statement fails."
+        },
+        {
+          "type": "figure",
+          "id": "1-17-two-routes",
+          "alt": "Two rows of boxes, each read left to right. The top row is in a dashed frame labelled Compiler. A box labelled source code has an arrow labelled whole program pointing right to a box labelled compiler. The compiler has an arrow pointing right to a box labelled executable file, machine code. That box has an arrow labelled runs many times pointing right to a box labelled CPU. The bottom row is in a dashed frame labelled Interpreter. A box labelled source code has an arrow labelled one statement at a time pointing right to a box labelled interpreter: translate one statement, run it, repeat. That box has an arrow labelled on every run pointing right to a box labelled CPU.",
+          "caption": "A compiler translates once and leaves an executable. An interpreter translates as it goes, on every run."
+        },
+        {
+          "type": "text",
+          "text": "Three things follow. First, the program starts at once, with no wait for compiling. Second, an error is found only when its statement is reached: the lines before it have already run, and a branch that never runs is never checked."
+        },
+        {
+          "type": "text",
+          "text": "Third, translation never stops. A statement inside a loop is translated again on every pass, so the program runs more slowly than if compiled. The source code and the interpreter are needed on every run."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-errors",
+          "question": "Distinguish between the way a compiler and the way an interpreter detect and report errors. [4]",
+          "steps": [
+            "Each sentence names both translators, joined by \"whereas\".",
+            "Cover when errors are found, how many are reported, whether any code runs first, and code that is never reached."
+          ],
+          "answer": "A compiler checks the whole program before any of it runs, whereas an interpreter finds an error only when it reaches the statement that contains it. A compiler reports all the syntax errors it finds together, whereas an interpreter stops at the first error and reports only that one. With a compiler, no part of the program runs until its syntax errors are fixed, whereas an interpreted program runs normally up to the faulty statement. A syntax error in a branch that never runs is still reported by a compiler, whereas an interpreter may never find it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "compiler checks whole program first, lists all errors, nothing runs; interpreter finds an error only when reached, stops at the first, runs up to it, may miss unreached code",
+            "requires": [
+              "whole program",
+              "only when it reaches",
+              "whereas",
+              [
+                "first error",
+                "stops at the first"
+              ],
+              [
+                "up to the faulty",
+                "runs normally"
+              ],
+              "never runs"
+            ],
+            "forbids": [
+              "interpreter reports all"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-compiled-faster",
+          "question": "Explain why a compiled program executes faster than the same program run by an interpreter. [4]",
+          "steps": [
+            "Give one distinct reason per mark, and name both translators in each sentence, joined by \"whereas\".",
+            "Cover when translation happens, its cost during the run, optimisation, and what else uses the CPU and memory."
+          ],
+          "answer": "Compiled code was translated into machine code in advance, whereas an interpreter translates each statement on the fly as the program runs. A compiled program spends none of its run time translating, whereas an interpreter must translate a statement again every time it executes it, including on every pass of a loop. A compiler sees the whole program, so it can optimise the machine code for the target processor, whereas an interpreter sees one statement at a time. Compiled code runs directly on the CPU, whereas an interpreted program shares CPU time and memory with the interpreter running alongside it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "compiled in advance vs interpreted on the fly; no translation during the run vs re-translating each time; compiler optimises using the whole program; interpreter uses CPU time and memory alongside the program",
+            "requires": [
+              "in advance",
+              "on the fly",
+              [
+                "every time it executes",
+                "every pass"
+              ],
+              "whole program",
+              [
+                "optimise",
+                "optimize"
+              ],
+              "CPU time and memory",
+              "whereas"
+            ],
+            "forbids": [
+              "interpreter translates the whole program",
+              "compiled code is portable"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-translation-count",
+          "prompt": "A simple interpreter translates a statement every time it runs it. A program has 3 statements, then a loop whose body of 4 statements runs 200 times, then 1 final statement. Ignoring the loop's own line, how many statement translations does one run of the program make?",
+          "hint": "The statements outside the loop run once each. How many times does each statement in the body run?",
+          "answer": {
+            "value": 804,
+            "tolerance": 0
+          },
+          "explain": "3 + 4 × 200 + 1 = 804. A compiler would translate each of the 8 statements once, before the run, which is why loops make interpreted programs slower.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3 + 4*200 + 1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-unreached-branch",
+          "prompt": "A 300-line script is run by a simple interpreter. Line 240 has a misspelt variable name, inside a branch that runs only when the user chooses Export. Today the user never chooses Export. What happens?",
+          "hint": "Does a simple interpreter ever look at a line it doesn't run?",
+          "options": [
+            {
+              "text": "the script runs to the end and the error is not reported",
+              "correct": true
+            },
+            {
+              "text": "the error is reported before line 1 runs",
+              "correct": false
+            },
+            {
+              "text": "the script stops when it reaches line 240",
+              "correct": false
+            },
+            {
+              "text": "the error is reported when the script finishes",
+              "correct": false
+            }
+          ],
+          "explain": "Line 240 is never reached, so it is never translated or checked. Reporting it before line 1 is what a compiler does; stopping at line 240 would happen only if Export were chosen. Nothing checks skipped lines at the end.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the script runs to the end and the error is not reported"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bytecode-jit",
+      "heading": "Bytecode interpreters and JIT compilation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One sheet of music works for a pianist in Tokyo and a violinist in Lima. Each musician turns the same notes into sound on their own instrument. Bytecode is the sheet music of programs."
+        },
+        {
+          "type": "definition",
+          "term": "bytecode",
+          "statement": "An intermediate, platform-independent set of instructions that a compiler produces from source code. It is not tied to any one processor's machine code; a virtual machine on each platform runs it, by interpreting it, by compiling it while it runs, or both. Java bytecode run by the Java Virtual Machine (JVM) is one example.",
+          "plain": "Half-translated code that any platform with the right virtual machine can run."
+        },
+        {
+          "type": "text",
+          "text": "Java works in two steps. The Java compiler turns source code into bytecode once, on the developer's computer. Each user's computer has a JVM built for its own processor and operating system, and the JVM runs that same bytecode file."
+        },
+        {
+          "type": "figure",
+          "id": "1-17-bytecode-jvm",
+          "alt": "Flow diagram read left to right. A dashed frame on the left, labelled once, on the developer's computer, holds three boxes in a row: Java source code, with an arrow pointing right to Java compiler, with an arrow pointing right to bytecode, class file. A dashed frame on the right, labelled on each user's computer, holds three boxes stacked from top to bottom: JVM for Windows, JVM for macOS and JVM for Linux, each also labelled interprets and JIT-compiles. Three arrows point from the bytecode box to the three JVM boxes, one to each; the middle arrow is labelled same file.",
+          "caption": "Compile once to bytecode; each platform needs only its own JVM."
+        },
+        {
+          "type": "text",
+          "text": "The JVM is a program, not a whole simulated computer like the cloud virtual machines in {{lesson:1.7}}. It is a bytecode interpreter: it translates and runs bytecode one instruction at a time. As the bytecode was compiled first, syntax and type errors are caught before it runs."
+        },
+        {
+          "type": "text",
+          "text": "The standard Python interpreter (CPython) is a bytecode interpreter too. It compiles a whole file to bytecode first, so a syntax error anywhere stops the file before any line runs. A misspelt variable name is still found only when its line runs, as a [[runtime-error|runtime error]]."
+        },
+        {
+          "type": "definition",
+          "term": "just-in-time (JIT) compilation",
+          "statement": "Translating bytecode (or other intermediate code) into machine code while the program is running, usually for the parts that run most often, then reusing that machine code, so that those parts run at close to compiled speed while the program stays portable.",
+          "plain": "Compile the busy parts during the run."
+        },
+        {
+          "type": "text",
+          "text": "A virtual machine with a JIT compiler usually starts by interpreting, and counts how often each part runs. A busy part, such as a method called thousands of times, is compiled into machine code for the processor in use and kept in memory, so later calls skip translation."
+        },
+        {
+          "type": "text",
+          "text": "Compiling on the user's computer, a JIT compiler can optimise for that exact processor. The costs are a slower start, called warm-up, and extra memory."
+        },
+        {
+          "type": "example",
+          "id": "ex-bytecode-portable",
+          "question": "A developer writes a program in Java. Explain how bytecode lets the same compiled program run on Windows, macOS and Linux computers. [3]",
+          "steps": [
+            "What does the Java compiler produce, and is it tied to one processor?",
+            "What does each computer need, and what does that do with the bytecode?"
+          ],
+          "answer": "The Java compiler translates the source code into bytecode, not into machine code for one processor. Bytecode is the same on every platform, so one compiled file can be given to all three kinds of computer. Each computer runs a JVM built for its own processor and operating system, which translates the bytecode into that computer's machine code as the program runs.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "compiler outputs platform-independent bytecode, one file for all; each platform's own JVM translates it to its machine code while running",
+            "requires": [
+              "bytecode",
+              [
+                "not into machine code",
+                "not machine code"
+              ],
+              [
+                "same on every platform",
+                "one compiled file"
+              ],
+              "JVM built for its own",
+              "as the program runs"
+            ],
+            "forbids": [
+              "bytecode is machine code",
+              "recompiled for each"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-jit-faster",
+          "question": "Explain how just-in-time (JIT) compilation makes a bytecode program run faster than a bytecode interpreter alone, and state one drawback. [4]",
+          "steps": [
+            "Begin with what slows the interpreter: repeated translation.",
+            "Then what the JIT compiler does, what is reused, and one cost."
+          ],
+          "answer": "A bytecode interpreter translates each instruction every time it runs, so a loop's body is translated again on every pass. A JIT compiler finds the parts of the bytecode that run most often and compiles them into machine code for the processor in use, while the program is running. This machine code is stored and reused, so later runs of those parts skip translation and run at close to compiled speed. One drawback is a slower start, because the program runs interpreted until its busy parts have been compiled.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "interpreter re-translates every run; JIT compiles often-run parts to machine code during the run; stored and reused so near compiled speed; drawback: slow start (warm-up)",
+            "requires": [
+              "every time it runs",
+              [
+                "run most often",
+                "busy parts"
+              ],
+              "machine code",
+              "while the program is running",
+              [
+                "stored and reused",
+                "reused"
+              ],
+              [
+                "slower start",
+                "warm-up"
+              ]
+            ],
+            "forbids": [
+              "before the program runs, the JIT"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-python-errors",
+          "prompt": "A Python file has a misspelt variable name on line 3 and a missing colon at the end of an if line on line 20. Run with CPython, which compiles the whole file to bytecode first, what happens?",
+          "hint": "Which error breaks the grammar, and when is the grammar checked?",
+          "options": [
+            {
+              "text": "the missing colon is reported before any line runs",
+              "correct": true
+            },
+            {
+              "text": "lines 1 and 2 run, then it stops at the misspelt name",
+              "correct": false
+            },
+            {
+              "text": "lines 1 to 19 run, then the colon is reported",
+              "correct": false
+            },
+            {
+              "text": "both errors are reported together before any line runs",
+              "correct": false
+            }
+          ],
+          "explain": "The missing colon is a syntax error, found while compiling to bytecode, so nothing runs. The misspelt name is a runtime error, so compiling doesn't report it; it would stop the program at line 3 only once the colon is fixed. Running lines 1 and 2 first is how a simple line-by-line interpreter would behave; CPython runs nothing while the file has a syntax error.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the missing colon is reported before any line runs"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-jit-warm-up",
+          "prompt": "In a JIT-compiled program, the first few calls of a method take far longer than later calls. Which explains this?",
+          "hint": "What happens to a method once the virtual machine sees it is busy?",
+          "options": [
+            {
+              "text": "early calls are interpreted; later calls reuse machine code compiled during the run",
+              "correct": true
+            },
+            {
+              "text": "the bytecode is downloaded again for each early call",
+              "correct": false
+            },
+            {
+              "text": "the whole program was compiled to machine code before it started",
+              "correct": false
+            },
+            {
+              "text": "the interpreter skips the method after its first call",
+              "correct": false
+            }
+          ],
+          "explain": "That speed-up is JIT warm-up. Nothing is downloaded again, compiling everything before the start is ahead-of-time compilation, and the method still runs on every call.",
+          "verify": {
+            "kind": "choice",
+            "truth": "early calls are interpreted; later calls reuse machine code compiled during the run"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choosing",
+      "heading": "Choosing a translation approach",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A carpenter grabs a hand saw for one quick cut and a power saw for a hundred. No translator wins everywhere."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l} & \\text{Compiler} & \\text{Interpreter} & \\text{Bytecode and JIT} \\\\ \\hline \\text{Errors} & \\text{syntax errors listed first} & \\text{found when reached} & \\text{syntax errors listed first} \\\\ \\text{Translation time} & \\text{recompile after every edit} & \\text{none before; some on every run} & \\text{short compile, then warm-up} \\\\ \\text{Execution speed} & \\text{fastest} & \\text{slowest} & \\text{close to compiled, once warm} \\\\ \\text{Portability} & \\text{one platform per executable} & \\text{any platform with the interpreter} & \\text{any platform with the VM} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "\"Recompile after every edit\": each change must be compiled again before it can be tested, though the finished executable then runs with no wait. Runtime and logic errors appear only when a program runs, whatever the approach."
+        },
+        {
+          "type": "text",
+          "text": "Rapid development and testing. Use an interpreter. Each change runs at once, with no compile step, and many interpreters let you try single lines in an interactive shell. An error stops the program at the faulty line, where you can inspect the values."
+        },
+        {
+          "type": "text",
+          "text": "Performance-critical programs. Compile ahead of time to machine code. Nothing is translated during the run, and the whole program is optimised for the target processor: game engines, operating systems, simulations."
+        },
+        {
+          "type": "text",
+          "text": "Cross-platform programs. Use bytecode and a virtual machine, or an interpreted language: one file runs anywhere the VM or interpreter exists, and [[just-in-time-compilation|JIT compilation]] recovers much of the speed. Or compile separately for each platform: full speed, but one executable to build and test per platform."
+        },
+        {
+          "type": "example",
+          "id": "ex-performance-critical",
+          "question": "A research lab runs a weather-forecasting simulation for several hours every night on its own computer cluster. Explain why the lab compiles the program to machine code ahead of time rather than running it with an interpreter. [4]",
+          "steps": [
+            "Translation: when it happens, and how much of the night it would take otherwise.",
+            "Then optimisation, and why portability doesn't matter for this lab."
+          ],
+          "answer": "The program is translated only once, before it runs, so none of the night's hours are spent translating statements. An interpreter would translate each loop's body again on every pass, and a simulation repeats its loops millions of times. The compiler sees the whole program, so it can optimise the machine code for the cluster's own processors. Being tied to one platform costs nothing here, because the program only ever runs on the lab's one cluster.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "translated once in advance so no translation during the run; interpreter re-translates loop bodies on every pass; compiler optimises for the cluster's processors; portability irrelevant on one cluster",
+            "requires": [
+              "only once",
+              "every pass",
+              [
+                "optimise",
+                "optimize"
+              ],
+              [
+                "one platform",
+                "one cluster"
+              ]
+            ],
+            "forbids": [
+              "compiled code is portable"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-study-app",
+          "question": "A three-person start-up is building a revision app. The team changes the code several times a day while testing ideas with students, and the app must run on laptops and phones that have different processors and operating systems. Evaluate the use of an interpreted or bytecode-based language for this app, rather than compiling to native machine code. [6]",
+          "steps": [
+            "Two advantages, each tied to the scenario: the daily changes, then the mix of devices.",
+            "Two limitations, each tied to the scenario.",
+            "End with a judgement for this app, and say why."
+          ],
+          "answer": "Each change can be run straight away with no compile step, so the team can test new ideas with students several times a day. One interpreted or bytecode version runs on every device that has the interpreter or virtual machine, so three people don't have to build and test a separate executable for each platform. However, the app will run more slowly than native machine code, and the interpreter or virtual machine uses extra memory and battery on phones. Some errors may also hide in parts of the app that testing never reaches, because they are found only when that code runs. A revision app does light work, where JIT compilation makes speed good enough. So the faster development and single cross-platform version outweigh the speed cost, and an interpreted or bytecode-based language is the better choice for this team.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantages: no compile step so fast testing; one version runs on all platforms with an interpreter or VM; limitations: slower than native, more memory and battery, errors hidden in unreached code; judgement: suits a light app built by a small team",
+            "requires": [
+              [
+                "no compile step",
+                "straight away"
+              ],
+              [
+                "every device",
+                "each platform"
+              ],
+              [
+                "more slowly",
+                "slower"
+              ],
+              [
+                "memory",
+                "battery"
+              ],
+              [
+                "never reaches",
+                "only when that code runs"
+              ],
+              [
+                "outweigh",
+                "better choice"
+              ]
+            ],
+            "forbids": [
+              "interpreted code runs faster"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-robot-club",
+          "prompt": "A robotics club edits its robot's test code every few minutes and wants to see each change run straight away. Which approach suits this best?",
+          "hint": "Which approach has no wait between editing and running?",
+          "options": [
+            {
+              "text": "an interpreter",
+              "correct": true
+            },
+            {
+              "text": "a compiler producing an optimised executable",
+              "correct": false
+            },
+            {
+              "text": "compiling separately for every platform",
+              "correct": false
+            },
+            {
+              "text": "writing the program directly in machine code",
+              "correct": false
+            }
+          ],
+          "explain": "An interpreter runs each edit at once. A compiler adds a wait after every edit, building for several platforms multiplies that wait, and hand-written machine code is slow to write and test.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an interpreter"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-one-download",
+          "prompt": "A photo-editing company wants one download that runs on Windows, macOS and Linux, and its filters must run fast once the app has started. Which approach meets both needs?",
+          "hint": "One option is portable but slow; two are fast but tied to one platform.",
+          "options": [
+            {
+              "text": "bytecode run by a virtual machine with JIT compilation",
+              "correct": true
+            },
+            {
+              "text": "a simple interpreter running the source code",
+              "correct": false
+            },
+            {
+              "text": "one native executable compiled for Windows",
+              "correct": false
+            },
+            {
+              "text": "a compiler producing machine code for one processor",
+              "correct": false
+            }
+          ],
+          "explain": "Bytecode gives one portable download, and JIT compilation makes the busy filter code run at close to compiled speed. A simple interpreter is portable but slow; the two native options are fast but run on one platform only.",
+          "verify": {
+            "kind": "choice",
+            "truth": "bytecode run by a virtual machine with JIT compilation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Compiler (to machine code): translates the whole source code before it runs and lists the syntax errors it finds anywhere in it; the executable then runs fast with no compiler, but only on the platform (processor and operating system) it was compiled for."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Interpreter: translates and executes one statement at a time and makes no executable; it starts at once, but finds an error only when it reaches that statement, re-translates on every run (slower), and runs on any platform that has the interpreter."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Bytecode: compiled once into platform-independent intermediate code, then run by a virtual machine built for each platform (Java bytecode on the JVM). JIT compilation: during the run, the VM compiles the most-used bytecode into machine code and reuses it, giving close to compiled speed after a warm-up."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Choosing: rapid development and testing, an interpreter; performance-critical, compile ahead of time to machine code; cross-platform, bytecode with a VM (or an interpreter), or a separate compiled executable per platform."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Translation is needed because the CPU executes only machine code (binary opcodes and operands). Runtime and logic errors appear only when the program runs, whichever translator is used."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Answering \"why translate?\" with \"the computer doesn't understand code\". Say the CPU can execute only machine code, so high-level source code must be translated into it first.",
+    "Writing that an interpreter translates the whole program first, or produces an executable. It translates and runs one statement at a time, and leaves no translated file.",
+    "Claiming a compiler finds every error. It finds syntax errors (and, in languages such as Java, type errors) before running; runtime and logic errors still appear only when the program runs.",
+    "Calling compiled machine code portable. An executable suits one processor and operating system; the portable forms are source code with an interpreter, or bytecode with a virtual machine.",
+    "Writing \"compilers are faster\" without saying which speed. Compiled programs execute faster, but compiling takes time before each new version can run."
+  ],
+  "examTips": [
+    "\"Distinguish\" or \"compare\" compilers and interpreters (Paper 1, section A): name both in every point, on one criterion at a time: when translation happens, how errors are reported, execution speed, portability, and what is needed to run the program.",
+    "\"Explain why compiled code runs faster\": the 2027 specimen mark scheme gives a mark per distinct reason, so give one reason per mark, each with its mechanism and naming both translators.",
+    "In a scenario or \"evaluate\" question, name the approach, tie each point to the scenario's need (rapid testing, speed or several platforms), weigh at least one drawback, and end with a justified choice."
+  ],
+  "readingMinutes": 33
+}

@@ -1,0 +1,850 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "1.5",
+  "slug": "secondary-storage",
+  "title": "Secondary storage",
+  "level": "SL",
+  "topic": 1,
+  "summary": "[[secondary-storage|Secondary storage]] keeps programs and files when the power is off, in far larger amounts than RAM can hold. Internal drives (SSD, HDD, eMMC) and external ones (portable drives, discs, flash drives, memory cards, NAS) trade speed, capacity, cost and toughness. Paper 1 asks you to describe them and pick one for a scenario.",
+  "goals": [
+    {
+      "text": "Explain why a computer needs secondary storage as well as RAM, and distinguish the two.",
+      "bullets": [
+        "A1.1.7"
+      ]
+    },
+    {
+      "text": "Use [[bit|bits]], [[byte|bytes]] and the units kB, MB, GB and TB to work out what fits on a drive.",
+      "bullets": [
+        "A1.1.7"
+      ]
+    },
+    {
+      "text": "Describe how an HDD, an SSD and eMMC store data, and compare and contrast their speed, capacity, cost and toughness.",
+      "bullets": [
+        "A1.1.7"
+      ]
+    },
+    {
+      "text": "Describe external storage: portable HDDs and SSDs, optical discs, flash drives, memory cards and NAS.",
+      "bullets": [
+        "A1.1.7"
+      ]
+    },
+    {
+      "text": "Choose a type of storage for a scenario, justify the choice and evaluate it.",
+      "bullets": [
+        "A1.1.7"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "SSD vs HDD",
+    "what is eMMC",
+    "network attached storage NAS",
+    "types of secondary storage",
+    "external storage devices",
+    "bits and bytes"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-ram-power",
+      "prompt": "A laptop's power fails while it is running. What happens to the contents of its RAM?",
+      "hint": "Is RAM volatile or non-volatile?",
+      "options": [
+        {
+          "text": "they are lost, because RAM is volatile",
+          "correct": true
+        },
+        {
+          "text": "they are kept, because RAM is non-volatile",
+          "correct": false
+        },
+        {
+          "text": "they are moved into the cache until power returns",
+          "correct": false
+        },
+        {
+          "text": "they are kept until the laptop is restarted",
+          "correct": false
+        }
+      ],
+      "explain": "RAM is volatile, so its contents are lost without power. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "they are lost, because RAM is volatile"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-cpu-fetches",
+      "prompt": "From where does the CPU fetch the instructions of a program that is running?",
+      "hint": "Which memory holds the programs in use right now?",
+      "options": [
+        {
+          "text": "from RAM, with copies of busy parts kept in the cache",
+          "correct": true
+        },
+        {
+          "text": "straight from the storage drive",
+          "correct": false
+        },
+        {
+          "text": "from ROM, where every program is kept",
+          "correct": false
+        },
+        {
+          "text": "from the registers, where whole programs are kept",
+          "correct": false
+        }
+      ],
+      "explain": "A running program is held in RAM; the cache keeps copies of its busiest parts. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "from RAM, with copies of busy parts kept in the cache"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-secondary",
+      "heading": "Why computers need secondary storage",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You type an essay for an hour, then the battery dies. If you saved it, it is still there tomorrow. The saved copy was in secondary storage, not in RAM."
+        },
+        {
+          "type": "definition",
+          "term": "secondary storage",
+          "statement": "Non-volatile storage that keeps programs and data when the power is off, with a much larger capacity than primary memory. The CPU does not access it directly: data is copied into RAM before it is used.",
+          "plain": "Where files and programs live when they are not being used."
+        },
+        {
+          "type": "text",
+          "text": "[[primary-memory|Primary memory]] is what the CPU works from: [[random-access-memory|RAM]], ROM, [[cache-memory|cache]] and registers ({{lesson:1.3}}). RAM is [[volatile-memory|volatile]], small and costly per gigabyte."
+        },
+        {
+          "type": "text",
+          "text": "Secondary storage is [[non-volatile-memory|non-volatile]], far larger and cheaper per gigabyte, but much slower."
+        },
+        {
+          "type": "text",
+          "text": "The CPU never runs a program straight from the drive. Opening an app or file copies it into RAM, where the CPU fetches it. Saving writes the new version back to the drive."
+        },
+        {
+          "type": "figure",
+          "id": "1-5-load-save",
+          "alt": "Three boxes stacked from top to bottom. At the top is the CPU, with its cache. In the middle is RAM, holding the programs and data in use now. At the bottom is a drum-shaped box for secondary storage, an SSD or HDD, holding every file and program, kept without power. A two-headed arrow joins the CPU and RAM, labelled fetch and store. A two-headed arrow joins RAM and secondary storage, labelled copied in when opened and written back when saved. No arrow joins the CPU to secondary storage.",
+          "caption": "The CPU reaches secondary storage only through RAM."
+        },
+        {
+          "type": "text",
+          "text": "So secondary storage keeps data permanently, holds far more than RAM, moves files between devices and keeps backups."
+        },
+        {
+          "type": "text",
+          "text": "When RAM is full, the operating system can also borrow drive space as [[virtual-memory|virtual memory]] ({{lesson:1.12}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-purpose",
+          "question": "Outline the purpose of secondary storage. [2]",
+          "steps": [
+            "State one purpose: that is the first mark.",
+            "Expand it in the same sentence with \"so\": what the purpose lets the user do."
+          ],
+          "answer": "Secondary storage keeps programs and data permanently, even when the power is switched off, so they can be opened and used again later.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "stores data permanently / non-volatile; so it can be used again after power off",
+            "requires": [
+              [
+                "permanently",
+                "non-volatile"
+              ],
+              "power is switched off",
+              [
+                "used again",
+                "opened and used again"
+              ]
+            ],
+            "forbids": [
+              "secondary storage is volatile",
+              "the CPU runs programs directly from"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-console",
+          "question": "A games console keeps its games on a 512 GB SSD and has 8 GB of RAM. Distinguish between the RAM and the SSD in this console. [3]",
+          "steps": [
+            "Pick three differences: what happens without power, how the CPU reaches each, and how much each holds.",
+            "Name both in every sentence, joined by \"whereas\". Tie each point to the console."
+          ],
+          "answer": "The RAM is volatile and loses its contents when the console is switched off, whereas the SSD is non-volatile and keeps the games. The CPU accesses the RAM directly, whereas a game on the SSD must be copied into RAM before the CPU can use it. The RAM holds only the game being played now, whereas the SSD has a much larger capacity and stores every installed game.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "RAM volatile, SSD non-volatile; CPU accesses RAM directly but SSD data is copied into RAM first; SSD has much larger capacity",
+            "requires": [
+              "RAM is volatile",
+              "SSD is non-volatile",
+              "whereas",
+              "accesses the RAM directly",
+              "copied into RAM",
+              "larger capacity"
+            ],
+            "forbids": [
+              "RAM is non-volatile",
+              "SSD is volatile",
+              "accesses the SSD directly"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-till-power-cut",
+          "prompt": "A shop's till saves each completed sale to its SSD. The power fails while a new sale is being typed in, so that sale is only in RAM. When the power returns, what is still stored?",
+          "hint": "Which of the two keeps data without power?",
+          "options": [
+            {
+              "text": "every completed sale, but not the one being typed in",
+              "correct": true
+            },
+            {
+              "text": "nothing, because a power cut wipes all storage",
+              "correct": false
+            },
+            {
+              "text": "every sale, including the one being typed in",
+              "correct": false
+            },
+            {
+              "text": "only the sale being typed in, because it was the newest",
+              "correct": false
+            }
+          ],
+          "explain": "The SSD is non-volatile, so saved sales survive; the sale in progress was only in volatile RAM, so it is lost.",
+          "verify": {
+            "kind": "choice",
+            "truth": "every completed sale, but not the one being typed in"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bigger-ssd",
+          "prompt": "A student says: \"If I buy a bigger SSD, my laptop can keep more programs open at once.\" What is wrong with this?",
+          "hint": "Where is an open program held while it runs?",
+          "options": [
+            {
+              "text": "open programs are held in RAM, so more RAM is what mainly helps",
+              "correct": true
+            },
+            {
+              "text": "nothing: open programs run straight from the SSD",
+              "correct": false
+            },
+            {
+              "text": "an SSD is volatile, so it cannot hold programs",
+              "correct": false
+            },
+            {
+              "text": "a bigger SSD makes the CPU run at a higher clock speed",
+              "correct": false
+            }
+          ],
+          "explain": "Running programs are held in RAM, so RAM limits how many stay open. An SSD is non-volatile, and drive size doesn't change the clock speed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "open programs are held in RAM, so more RAM is what mainly helps"
+          }
+        }
+      ]
+    },
+    {
+      "id": "units",
+      "heading": "Bits, bytes and capacity",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A phone is sold with \"256 GB\" of storage. Will your photos fit? You need the units."
+        },
+        {
+          "type": "definition",
+          "term": "bit",
+          "statement": "A single binary digit, 0 or 1: the smallest unit of data a computer stores.",
+          "plain": "One on-or-off switch."
+        },
+        {
+          "type": "definition",
+          "term": "byte",
+          "statement": "A group of 8 bits. Storage capacity and file sizes are measured in bytes and in multiples of bytes.",
+          "plain": "Enough bits to store one letter of plain text."
+        },
+        {
+          "type": "text",
+          "text": "[[bit|Bits]] are written b and [[byte|bytes]] B, so 8 b = 1 B. Drive makers use decimal prefixes: each step up is 1000 times bigger."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|l} \\text{Unit} & \\text{Symbol} & \\text{Size} \\\\ \\hline \\text{kilobyte} & \\text{kB} & 1000\\text{ B} \\\\ \\text{megabyte} & \\text{MB} & 1000\\text{ kB} = 10^{6}\\text{ B} \\\\ \\text{gigabyte} & \\text{GB} & 1000\\text{ MB} = 10^{9}\\text{ B} \\\\ \\text{terabyte} & \\text{TB} & 1000\\text{ GB} = 10^{12}\\text{ B} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Binary prefixes go up in steps of 1024: 1 KiB = 1024 B, 1 MiB = 1024 KiB, 1 GiB = 1024 MiB. Some operating systems use these, so a new drive looks smaller than its label."
+        },
+        {
+          "type": "text",
+          "text": "Use the system the question states for the whole calculation."
+        },
+        {
+          "type": "example",
+          "id": "ex-photos-on-card",
+          "question": "A drone camera saves each photo as a 6 MB file on a 64 GB memory card. Using 1 GB = 1000 MB, calculate how many photos fit on the card. [2]",
+          "steps": [
+            "Put both sizes in the same unit: 64 GB = 64 × 1000 = 64 000 MB.",
+            "Divide the card's capacity by the size of one photo: 64 000 ÷ 6 = 10 666.7 (to 1 d.p.).",
+            "Only whole photos can be saved, so round down, not to the nearest whole number."
+          ],
+          "answer": "$\\text{photos} = 10666$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "floor(64*1000/6)"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-terabyte-in-gib",
+          "question": "A laptop's SSD is sold as 1 TB, where 1 TB = $10^{12}$ B. The operating system shows sizes in GiB, where 1 GiB = $2^{30}$ B. Calculate the capacity the operating system shows, to the nearest GiB. [2]",
+          "steps": [
+            "Write the capacity in bytes: 1 TB = $10^{12}$ B.",
+            "Divide by the number of bytes in one GiB: $10^{12} \\div 2^{30} = 931.32\\ldots$",
+            "Round to the nearest whole number. The drive is not missing space: the same bytes are counted in bigger units."
+          ],
+          "answer": "$\\text{capacity} \\approx 931\\text{ GiB}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "10**12/2**30",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-nas-backups",
+          "prompt": "A school's NAS has 4 TB free. Each student's backup takes 2.5 GB. Using 1 TB = 1000 GB, how many student backups fit?",
+          "hint": "Change the terabytes to gigabytes first.",
+          "answer": {
+            "value": 1600,
+            "tolerance": 0
+          },
+          "explain": "4 TB = 4000 GB, and 4000 ÷ 2.5 = 1600 backups.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4*1000/2.5",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-log-bits",
+          "prompt": "A sensor's log file is 3 kB. Using 1 kB = 1000 B, how many bits does it hold?",
+          "hint": "Bytes first, then bits: how many bits are in each byte?",
+          "answer": {
+            "value": 24000,
+            "tolerance": 0
+          },
+          "explain": "3 kB = 3000 B, and each byte is 8 bits: 3000 × 8 = 24 000 bits.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3*1000*8",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "internal",
+      "heading": "Internal drives: HDD, SSD and eMMC",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A PC holds a box of spinning disks or a board of chips. A phone's storage is built into its circuit board."
+        },
+        {
+          "type": "definition",
+          "term": "hard disk drive (HDD)",
+          "statement": "A storage device that records data magnetically on rapidly spinning disks called platters. A read/write head on a moving arm reads and changes the magnetised areas.",
+          "plain": "A spinning magnetic disk with a moving head."
+        },
+        {
+          "type": "text",
+          "text": "To read a file, the arm moves the head to the right track, then waits for the data to spin underneath. These mechanical waits give a [[hard-disk-drive|hard disk drive (HDD)]] a much higher [[latency|latency]] than a drive made of chips."
+        },
+        {
+          "type": "text",
+          "text": "HDD strengths: lowest cost per gigabyte, very large capacities. Weaknesses: slow to reach data, noisy, power-hungry, and a knock while it spins can damage it."
+        },
+        {
+          "type": "definition",
+          "term": "flash memory",
+          "statement": "Non-volatile memory with no moving parts. It stores bits as electric charge trapped in tiny cells, which can be erased and rewritten electrically.",
+          "plain": "Memory chips that remember without power."
+        },
+        {
+          "type": "definition",
+          "term": "solid-state drive (SSD)",
+          "statement": "A storage device with no moving parts that stores data in flash memory chips, managed by a controller chip.",
+          "plain": "A drive made only of chips."
+        },
+        {
+          "type": "text",
+          "text": "A [[solid-state-drive|solid-state drive (SSD)]] reaches any cell electronically, with no head to move and no platter to wait for. So it finds data far faster than an HDD, and programs open quickly. It is also silent, light, low-power and survives knocks."
+        },
+        {
+          "type": "text",
+          "text": "Drawbacks: it costs more per gigabyte than an HDD, and each [[flash-memory|flash memory]] cell survives only a limited number of rewrites, so very heavy writing eventually wears it out."
+        },
+        {
+          "type": "definition",
+          "term": "embedded multimedia card (eMMC)",
+          "statement": "Flash memory and its controller packaged as one chip and soldered directly on to a device's main circuit board.",
+          "plain": "A small built-in flash chip in place of a separate drive."
+        },
+        {
+          "type": "text",
+          "text": "An [[embedded-multimedia-card-emmc|embedded multimedia card (eMMC)]] is cheap, tiny and low-power, so many phones, tablets and low-cost laptops use one. It is usually slower than an SSD and holds less."
+        },
+        {
+          "type": "text",
+          "text": "Soldered on, eMMC can't be replaced or upgraded: when it fills, delete files or add external storage."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c} & \\text{HDD} & \\text{SSD} & \\text{eMMC} \\\\ \\hline \\text{Stores data} & \\text{magnetically} & \\text{in flash memory} & \\text{in flash memory} \\\\ \\text{Moving parts} & \\text{yes} & \\text{no} & \\text{no} \\\\ \\text{Time to reach data} & \\text{longest} & \\text{shortest} & \\text{longer than an SSD} \\\\ \\text{Usual capacity} & \\text{largest} & \\text{large} & \\text{smallest} \\\\ \\text{Survives knocks} & \\text{poorly} & \\text{well} & \\text{well} \\\\ \\text{Replaceable} & \\text{yes} & \\text{usually} & \\text{no} \\\\ \\text{Typical use} & \\text{bulk storage, backups} & \\text{operating system, apps} & \\text{phones, tablets} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-hdd-ssd",
+          "question": "A video editor is choosing the internal drive for a new laptop that she carries to film shoots. Compare and contrast an HDD and an SSD for this laptop. [4]",
+          "steps": [
+            "\"Compare and contrast\" wants similarities and differences. Name both drives in every point.",
+            "Give three differences that matter to her (toughness, speed, cost per gigabyte) and one similarity."
+          ],
+          "answer": "An SSD has no moving parts, whereas an HDD has spinning platters and a moving head, so the SSD is more likely to survive the laptop being knocked on a shoot. An SSD reaches data faster than an HDD, so her editing software and video files open more quickly. An HDD costs less per gigabyte than an SSD, so the same money buys more space for her footage. Both are non-volatile, so either drive keeps her footage when the laptop is switched off.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "SSD no moving parts so survives knocks; SSD faster; HDD cheaper per gigabyte; both non-volatile",
+            "requires": [
+              "no moving parts",
+              "whereas",
+              "faster than an HDD",
+              [
+                "costs less per gigabyte",
+                "cheaper per gigabyte"
+              ],
+              "both are non-volatile"
+            ],
+            "forbids": [
+              "HDD has no moving parts",
+              "SSD costs less per gigabyte",
+              "SSD is volatile"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dropped-tablets",
+          "prompt": "A delivery firm gives its drivers tablets that often get dropped in the van. Which internal storage suits these tablets best?",
+          "hint": "What can break when a drive is dropped?",
+          "options": [
+            {
+              "text": "flash storage such as eMMC or an SSD, because it has no moving parts",
+              "correct": true
+            },
+            {
+              "text": "an HDD, because it has the lowest cost per gigabyte",
+              "correct": false
+            },
+            {
+              "text": "an HDD, because magnetic data can't be lost",
+              "correct": false
+            },
+            {
+              "text": "extra RAM in place of a drive, because RAM is fastest",
+              "correct": false
+            }
+          ],
+          "explain": "Flash storage has no head or platters to damage; a knock can wreck an HDD however cheap it is. RAM is volatile, so it can't replace a drive.",
+          "verify": {
+            "kind": "choice",
+            "truth": "flash storage such as eMMC or an SSD, because it has no moving parts"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-emmc-full",
+          "prompt": "A student's low-cost laptop has 64 GB of eMMC storage, and it is full. What limits their options?",
+          "hint": "How is eMMC fixed into the laptop?",
+          "options": [
+            {
+              "text": "the eMMC is soldered to the board, so it can't be swapped for a bigger drive",
+              "correct": true
+            },
+            {
+              "text": "eMMC is volatile, so files vanish at every shutdown",
+              "correct": false
+            },
+            {
+              "text": "eMMC has spinning parts that slow down as it fills",
+              "correct": false
+            },
+            {
+              "text": "eMMC can be read but never written to",
+              "correct": false
+            }
+          ],
+          "explain": "eMMC is soldered on. It is non-volatile, rewritable flash memory with no moving parts.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the eMMC is soldered to the board, so it can't be swapped for a bigger drive"
+          }
+        }
+      ]
+    },
+    {
+      "id": "external",
+      "heading": "External storage",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A photographer fills a camera card, copies it to a portable drive, and the studio shares it from a box on its network. All three are external storage."
+        },
+        {
+          "type": "text",
+          "text": "External HDD or SSD. The same drives in a small case with a USB cable. They move large files and hold backups that can be unplugged and stored safely. An external SSD is faster and tougher; an external HDD gives more space for the money."
+        },
+        {
+          "type": "definition",
+          "term": "optical storage",
+          "statement": "Storage on a disc, such as a CD, DVD or Blu-ray disc, that a laser reads from the light reflected by tiny pits and flat areas, or by marks a writer drive burns into a blank disc.",
+          "plain": "Discs read by light."
+        },
+        {
+          "type": "text",
+          "text": "[[optical-storage|Optical storage]] discs are read-only (films, software), recordable once (R) or rewritable (RW). They are cheap, and a recordable disc can't be overwritten by mistake. But they hold little: a CD under 1 GB, a DVD a few GB, a Blu-ray disc tens of GB. They are slow, scratch easily, and many laptops have no disc drive."
+        },
+        {
+          "type": "text",
+          "text": "Flash drive. A small USB stick of flash memory: cheap, powered by the port, and fits most computers, so it suits moving files. It is easy to lose, a risk for private files."
+        },
+        {
+          "type": "text",
+          "text": "Memory card. A thin flash card, such as SD or microSD, for cameras, drones and some phones. It is tiny and low-power, but easy to lose or damage, and usually slower than an SSD."
+        },
+        {
+          "type": "definition",
+          "term": "network-attached storage (NAS)",
+          "statement": "A storage device with one or more drives that connects directly to a network, not to one computer, so that every authorised user and device on the network can store and share files on it.",
+          "plain": "A shared drive that plugs into the office or home network."
+        },
+        {
+          "type": "text",
+          "text": "[[network-attached-storage|Network-attached storage (NAS)]] has its own simple operating system and is usually left on. Many hold two or more HDDs and copy every file on to two of them, so one failed drive loses nothing."
+        },
+        {
+          "type": "figure",
+          "id": "1-5-nas-lan",
+          "alt": "A small office network. A box labelled switch or router sits in the middle. Above it are three devices, a laptop on the left, a desktop PC in the centre and a phone on Wi-Fi on the right, each joined to the switch by a two-headed arrow. Below the switch, a drum-shaped box labelled NAS, shared drives, is joined to it by a two-headed arrow labelled network cable. To the right of the switch, a cloud labelled internet is joined to it by a two-headed arrow. The NAS connects to the network, not to any one computer.",
+          "caption": "Every device on the network reaches the same files on the NAS."
+        },
+        {
+          "type": "text",
+          "text": "A NAS is your own device on your own [[local-area-network|local area network]]. [[cloud-computing|Cloud]] storage is on a provider's servers, reached over the internet ({{lesson:1.7}})."
+        },
+        {
+          "type": "text",
+          "text": "Limits: a NAS costs more than one drive and must be set up and secured. It is only as fast as the network, and sits in one building, so it still needs a backup kept elsewhere."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-nas",
+          "question": "Describe how a NAS lets the six staff of a small design office share their files. [3]",
+          "steps": [
+            "Say where the NAS is connected.",
+            "Say how each computer reaches it, then what that means for the files."
+          ],
+          "answer": "The NAS is a storage device connected to the office network rather than to any one computer. Each member of staff reaches it from their own computer over the network, where it appears as a shared folder. Every authorised user can open and update the files saved there, so everyone works from one up-to-date copy.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "NAS connects to the office network; each computer reaches it over the network as a shared folder; authorised users share one up-to-date copy",
+            "requires": [
+              "connected to the office network",
+              "over the network",
+              "shared folder",
+              "authorised user",
+              "one up-to-date copy"
+            ],
+            "forbids": [
+              "plugged into one computer",
+              "only over the internet"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-family-backups",
+          "prompt": "A family wants every phone and laptop in the house to back up automatically to one place at home. Which storage suits this best?",
+          "hint": "Which option can every device reach at the same time?",
+          "options": [
+            {
+              "text": "a NAS on the home network",
+              "correct": true
+            },
+            {
+              "text": "a flash drive passed between the devices",
+              "correct": false
+            },
+            {
+              "text": "a stack of rewritable DVDs",
+              "correct": false
+            },
+            {
+              "text": "a memory card kept in one laptop",
+              "correct": false
+            }
+          ],
+          "explain": "Every device on the network reaches a NAS, so backups run automatically. A flash drive or card serves one device at a time; DVDs are small, slow and need a disc drive.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a NAS on the home network"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tour-dvd",
+          "prompt": "A museum wants to give visitors a 40 GB video tour on a disc. Why is a DVD unsuitable?",
+          "hint": "Compare the size of the tour with what each disc holds.",
+          "options": [
+            {
+              "text": "a DVD holds only a few gigabytes, far less than 40 GB",
+              "correct": true
+            },
+            {
+              "text": "a DVD is volatile, so the tour fades over time",
+              "correct": false
+            },
+            {
+              "text": "a DVD has no moving parts, so it can't be read",
+              "correct": false
+            },
+            {
+              "text": "a DVD can be read only on the computer that wrote it",
+              "correct": false
+            }
+          ],
+          "explain": "A DVD holds a few gigabytes; a Blu-ray disc or flash drive would fit the tour. Discs are non-volatile, spin in the drive, and any compatible drive reads them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a DVD holds only a few gigabytes, far less than 40 GB"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choosing",
+      "heading": "Choosing storage for a scenario",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A builder picks a van for the load, not the fastest car. Pick storage from what the scenario needs most."
+        },
+        {
+          "type": "text",
+          "text": "Ask: how much must it hold? Must data open at once? Will it be carried or dropped? Is the budget tight? Do several people share the files? Is the data private?"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Scenario} & \\text{Good choice} & \\text{Main reason} \\\\ \\hline \\text{laptop's operating system and apps} & \\text{internal SSD} & \\text{fast, survives knocks} \\\\ \\text{cheap phone or tablet} & \\text{eMMC} & \\text{small, cheap, low-power} \\\\ \\text{months of CCTV video} & \\text{HDD} & \\text{lowest cost per GB} \\\\ \\text{camera or drone} & \\text{memory card} & \\text{tiny, light, removable} \\\\ \\text{files between school and home} & \\text{flash drive} & \\text{pocket-sized, fits USB ports} \\\\ \\text{a large backup kept away from the PC} & \\text{external HDD or SSD} & \\text{big, unplugs and travels} \\\\ \\text{office or family file sharing} & \\text{NAS} & \\text{one shared copy on the network} \\\\ \\text{a copy that must not be changed} & \\text{recordable optical disc} & \\text{can't be overwritten} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-suggest-trail-camera",
+          "question": "A wildlife researcher leaves battery-powered cameras strapped to trees in a forest for a month. Suggest a suitable storage device for each camera and justify your choice. [4]",
+          "steps": [
+            "Name one device: that is the first mark.",
+            "Give one reason per sentence, each tied to the forest, the battery or collecting the footage."
+          ],
+          "answer": "A memory card is suitable for each camera. It uses flash memory with no moving parts, so it is not damaged when the camera is knocked or the tree sways. It needs very little power, so the camera's battery lasts the whole month. It is removable, so the researcher can swap in an empty card and take the full one away to copy the footage.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "memory card; no moving parts so survives knocks; low power so battery lasts; removable so cards can be swapped and copied",
+            "requires": [
+              "memory card",
+              "no moving parts",
+              "very little power",
+              "removable"
+            ],
+            "forbids": [
+              "hard disk drive",
+              "volatile"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-nas-studio",
+          "question": "An architecture firm of eight staff keeps its drawings on each person's laptop and passes files around on flash drives. The manager proposes buying a NAS instead. Evaluate this proposal. [6]",
+          "steps": [
+            "Give advantages for this firm: sharing, security of client files, backups.",
+            "Give limitations for this firm: cost and set-up, reaching files away from the office, one location.",
+            "End with a judgement that weighs the two sides and says what would make it work."
+          ],
+          "answer": "A NAS gives all eight staff one shared copy of each drawing on the office network, whereas flash drives leave several copies that may be out of date. Client drawings no longer travel on flash drives, which are easily lost, so confidential designs are safer. The NAS can back up every laptop automatically, so a failed laptop no longer loses work. However, the NAS costs more than flash drives and must be set up and secured, which a small firm may need to pay someone to do. Staff visiting clients cannot reach the files unless secure remote access is set up, and a network fault stops everyone from opening drawings. The NAS sits in the office, so a fire or theft could destroy it along with the laptops, and an off-site backup is still needed. On balance, the NAS is the better choice, because up-to-date shared drawings and automatic backups matter more to the firm than the one-off cost, provided an off-site backup is also kept.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantages: one shared up-to-date copy, no easily lost flash drives, automatic backups; limitations: cost and set-up, access away from office and network faults, single location needs off-site backup; judgement",
+            "requires": [
+              "one shared copy",
+              "easily lost",
+              "back up every laptop automatically",
+              "however",
+              "costs more",
+              "remote access",
+              "off-site backup",
+              "on balance"
+            ],
+            "forbids": [
+              "no disadvantages",
+              "never fails"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cctv-storage",
+          "prompt": "A shop must keep 90 days of video from eight security cameras, about 6 TB in all, on a tight budget. Which storage suits it best?",
+          "hint": "Huge capacity, small budget, and speed hardly matters.",
+          "options": [
+            {
+              "text": "HDDs, for the lowest cost per gigabyte at this size",
+              "correct": true
+            },
+            {
+              "text": "SSDs, because they reach data fastest",
+              "correct": false
+            },
+            {
+              "text": "eMMC, because it is the cheapest chip",
+              "correct": false
+            },
+            {
+              "text": "Blu-ray discs, because they can't be overwritten",
+              "correct": false
+            }
+          ],
+          "explain": "HDDs give the most space for the money. SSD speed isn't needed for recorded video, eMMC is small and built in, and discs hold too little each.",
+          "verify": {
+            "kind": "choice",
+            "truth": "HDDs, for the lowest cost per gigabyte at this size"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-conference-talk",
+          "prompt": "A teacher must run a 300 MB presentation on a conference hall's computer, which has no network or internet access. Which storage should she bring it on?",
+          "hint": "The hall's computer can't reach anything over a network.",
+          "options": [
+            {
+              "text": "a flash drive",
+              "correct": true
+            },
+            {
+              "text": "the school's NAS",
+              "correct": false
+            },
+            {
+              "text": "cloud storage",
+              "correct": false
+            },
+            {
+              "text": "her own laptop's eMMC",
+              "correct": false
+            }
+          ],
+          "explain": "A flash drive plugs straight in. A NAS and cloud storage need a network, and eMMC is soldered inside her laptop.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a flash drive"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Secondary storage is non-volatile, and much larger and cheaper per gigabyte than RAM, but slower. The CPU can't access it directly: programs and files are copied into RAM to be used."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "HDD: magnetic spinning platters and a moving head; cheapest per gigabyte and largest, but slower to reach data and easily damaged by a knock while spinning. SSD: flash memory, no moving parts; faster, silent and tough, but dearer per gigabyte, and its cells wear out after very many rewrites."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "eMMC: flash memory and its controller in one chip soldered on to the board; cheap, small and low-power, so used in many phones, tablets and low-cost laptops; usually slower and smaller than an SSD, and can't be replaced or upgraded."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "External storage: portable HDD or SSD for backups and big transfers; optical discs (read by laser) are cheap but small and slow; flash drives and memory cards are tiny flash storage, easily lost; a NAS is shared storage on the local network, not in the cloud."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Units: 8 bits (b) = 1 byte (B). kB, MB, GB and TB go up in steps of 1000; KiB, MiB and GiB go up in steps of 1024. Use one system for a whole calculation."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying the CPU runs programs straight from the SSD or HDD. They are copied into RAM first; the CPU works from primary memory.",
+    "Saying an SSD is faster \"because it is newer\". It is faster because it has no moving parts: no head to move, no platter to wait for.",
+    "Answering a scenario question with a general HDD-versus-SSD list. Every reason must link to the scenario given, such as tablets dropped in a van.",
+    "Treating a NAS as cloud storage. A NAS is your own device on your local network; cloud storage is on a provider's servers.",
+    "Mixing kB (1000 B) and KiB (1024 B) in one calculation. Use the system the question states throughout."
+  ],
+  "examTips": [
+    "\"Describe\" a type of storage (Paper 1, section A): say how it stores data (magnetically, in flash memory, or by laser), then give a typical use.",
+    "\"Distinguish between\" primary and secondary storage: one difference per sentence, naming both with \"whereas\": volatility, direct CPU access, capacity, speed, cost per gigabyte.",
+    "\"Suggest\" a device and justify it: name one device, then one reason per sentence, each tied to the scenario. \"It has no moving parts, so it survives being dropped in the van\", not just \"it is durable\".",
+    "\"Evaluate\" a storage choice, as section B may ask of the case study: advantages and limitations for that organisation, then a judgement that weighs them."
+  ],
+  "readingMinutes": 32
+}

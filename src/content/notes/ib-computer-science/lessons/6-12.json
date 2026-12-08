@@ -1,0 +1,852 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "6.12",
+  "slug": "functions-and-modularization",
+  "title": "Functions and modularization",
+  "level": "SL",
+  "topic": 6,
+  "summary": "A [[function|function]] is a named block of code you write once and call whenever you need it, with different inputs each time. Splitting a program into functions, called [[modularization|modularization]], makes it easier to reuse, test and change. You need to write functions with [[parameter|parameters]] and [[return-value|return values]] in Python or Java, trace which [[variable|variable]] a name refers to, and explain why modular code helps.",
+  "goals": [
+    {
+      "text": "Construct functions that take parameters and return a value, and call them with different arguments.",
+      "bullets": [
+        "B2.3.4"
+      ]
+    },
+    {
+      "text": "State a [[method-signature|method signature]] and tell a [[parameter|parameter]] from an argument.",
+      "bullets": [
+        "B2.3.4"
+      ]
+    },
+    {
+      "text": "Trace programs where [[local-variable|local variables]], parameters and a global share a name, and predict what a call can and can't change.",
+      "bullets": [
+        "B2.3.4"
+      ]
+    },
+    {
+      "text": "Split a program into functions that pass data through parameters and return values.",
+      "bullets": [
+        "B2.3.4"
+      ]
+    },
+    {
+      "text": "Describe the benefits of modularization, each with its reason, for a given programming scenario.",
+      "bullets": [
+        "B2.3.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "5.1",
+    "6.1",
+    "6.6",
+    "6.11"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "python functions",
+    "java methods",
+    "parameters and arguments",
+    "return statement",
+    "advantages of modularity",
+    "local and global scope functions"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-local-variable",
+      "prompt": "A variable `count` is declared inside a function. Where in the program can `count` be used?",
+      "hint": "Think about where the variable was declared.",
+      "options": [
+        {
+          "text": "only inside that function",
+          "correct": true
+        },
+        {
+          "text": "anywhere in the program",
+          "correct": false
+        },
+        {
+          "text": "only in the main program",
+          "correct": false
+        },
+        {
+          "text": "in any function called after it",
+          "correct": false
+        }
+      ],
+      "explain": "It is a local variable: only its own function can use it. \"Anywhere\" describes a global. Revise it in {{lesson:6.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "only inside that function"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-decomposition",
+      "prompt": "A team plans a quiz app by splitting it into \"ask a question\", \"check the answer\" and \"keep the score\". Which part of computational thinking is this?",
+      "hint": "They are breaking one big problem into smaller ones.",
+      "options": [
+        {
+          "text": "decomposition",
+          "correct": true
+        },
+        {
+          "text": "abstraction",
+          "correct": false
+        },
+        {
+          "text": "pattern recognition",
+          "correct": false
+        }
+      ],
+      "explain": "Splitting a problem into smaller parts is [[decomposition|decomposition]]; abstraction removes detail, and pattern recognition spots similarities. Revise it in {{lesson:5.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "decomposition"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-loop-passes",
+      "prompt": "A list `marks` holds 4 items. Which values does `i` take in `for i in range(len(marks)):` (Java: `for (int i = 0; i < marks.length; i++)`)?",
+      "hint": "`i` starts at 0 and the loop stops before `i` reaches the length.",
+      "options": [
+        {
+          "text": "0, 1, 2 and 3",
+          "correct": true
+        },
+        {
+          "text": "1, 2, 3 and 4",
+          "correct": false
+        },
+        {
+          "text": "0, 1, 2, 3 and 4",
+          "correct": false
+        }
+      ],
+      "explain": "`i` starts at 0 and stops before the length, 4: once per item. Revise it in {{lesson:6.11}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "0, 1, 2 and 3"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "functions",
+      "heading": "Functions and parameters",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A library charges a fee per day a book is late, up to a limit. The rule is the same for everyone; only the days and the rate change."
+        },
+        {
+          "type": "definition",
+          "term": "function",
+          "statement": "A named block of code that carries out one task. It runs only when it is called, can receive values through parameters, and can send a value back to the code that called it. In Java a function is written as a method inside a class.",
+          "plain": "A small named program you can run again and again with different inputs."
+        },
+        {
+          "type": "definition",
+          "term": "parameter",
+          "statement": "A variable named in a function's header that receives a value when the function is called. The value passed in the call is the argument.",
+          "plain": "The slot in the function; the argument is what you put in it."
+        },
+        {
+          "type": "text",
+          "text": "Python defines a function with `def`. A Java method gives its return type and each parameter's type. These examples use `static` methods, called by name alone."
+        },
+        {
+          "type": "code",
+          "id": "code-late-fee",
+          "python": "def late_fee(days_late, daily_rate):\n    fee = days_late * daily_rate\n    if fee > 20:\n        fee = 20\n    return fee",
+          "java": "public static int lateFee(int daysLate, int dailyRate) {\n    int fee = daysLate * dailyRate;\n    if (fee > 20) {\n        fee = 20;\n    }\n    return fee;\n}",
+          "caption": "A function with two parameters that returns the fee, capped at 20."
+        },
+        {
+          "type": "text",
+          "text": "Arguments go into parameters by position. Trace `print(late_fee(12, 2))`: 12 goes into `days_late` and 2 into `daily_rate`. Blank cells are unchanged."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c} \\text{days\\_late} & \\text{daily\\_rate} & \\text{fee} & \\text{Output} \\\\ \\hline 12 & 2 & & \\\\ & & 24 & \\\\ & & 20 & \\\\ & & & 20 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "24 is more than 20, so the `if` sets `fee` to 20, which is returned and printed."
+        },
+        {
+          "type": "definition",
+          "term": "method signature",
+          "statement": "A method's name together with its parameter list: the number, types and order of its parameters. The return type and access modifier are written in the header, but they are not part of the signature.",
+          "plain": "The name plus what goes in the brackets."
+        },
+        {
+          "type": "text",
+          "text": "The [[method-signature|signature]] of `lateFee` is `lateFee(int, int)`. Two Java methods in one class can share a name only if their parameter lists differ. Python declares no types, so a function is known by its name."
+        },
+        {
+          "type": "example",
+          "id": "ex-late-fee-two-calls",
+          "question": "Using `late_fee` (Java: `lateFee`) above, state what `print(late_fee(4, 3) + late_fee(9, 3))` outputs. [2]",
+          "steps": [
+            "Each call runs the function separately, with its own parameter values.",
+            "First call: `days_late` = 4 and `daily_rate` = 3, so `fee` = 12. That is not more than 20, so it returns 12.",
+            "Second call: `fee` = 9 × 3 = 27. That is more than 20, so it is capped and the call returns 20.",
+            "The two return values are added, 12 + 20 = 32, and that sum is printed."
+          ],
+          "answer": "It prints `32`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-late-fee",
+            "python": "print(late_fee(4, 3) + late_fee(9, 3))",
+            "java": "System.out.println(lateFee(4, 3) + lateFee(9, 3));"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-signature-is-free",
+          "question": "A booking system needs a Java method `isFree` that takes a room number (a whole number) and a day name (a string), and returns whether the room is free that day. Construct the method's header, then state its method signature. [3]",
+          "steps": [
+            "It answers true or false, so the return type is `boolean`. (1 mark)",
+            "Give both parameters with their types, in the question's order. (1 mark)",
+            "The signature leaves out the return type. (1 mark) In Python the header is `def is_free(room, day):`."
+          ],
+          "answer": "The header is `public static boolean isFree(int room, String day)`. The return type is boolean, because the method answers true or false. The method signature is the name and the parameter types in order, `isFree(int, String)`.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "header with boolean return type and int room, String day parameters; signature is name plus parameter types in order",
+            "requires": [
+              "boolean isFree(int room, String day)",
+              "isFree(int, String)",
+              [
+                "return type is boolean",
+                "boolean, because"
+              ]
+            ],
+            "forbids": [
+              "void isFree",
+              "isFree(String, int)"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-nested-call",
+          "prompt": "Using `late_fee` above, what does `print(late_fee(late_fee(2, 3), 4))` print? (Java: `System.out.println(lateFee(lateFee(2, 3), 4));`)",
+          "hint": "Work out the inner call first. Its return value becomes the first argument of the outer call.",
+          "answer": {
+            "value": 20,
+            "tolerance": 0
+          },
+          "explain": "The inner call returns 2 × 3 = 6. The outer call is then `late_fee(6, 4)`: 6 × 4 = 24, which is more than 20, so it returns 20.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-late-fee",
+            "python": "print(late_fee(late_fee(2, 3), 4))",
+            "java": "System.out.println(lateFee(lateFee(2, 3), 4));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-argument-position",
+          "prompt": "In the call `late_fee(5, 1)`, what is the `1`?",
+          "hint": "Arguments are matched to parameters by their position in the brackets.",
+          "options": [
+            {
+              "text": "an argument passed into daily_rate",
+              "correct": true
+            },
+            {
+              "text": "an argument passed into days_late",
+              "correct": false
+            },
+            {
+              "text": "the parameter daily_rate",
+              "correct": false
+            },
+            {
+              "text": "the return value",
+              "correct": false
+            }
+          ],
+          "explain": "The second argument goes into the second parameter, not the first. A parameter is the name in the header, not the value in the call, and the return value is what comes back.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an argument passed into daily_rate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "returning",
+      "heading": "Return values",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A shop's till works out a total and hands it back, so the receipt can show it and the day's takings can add it."
+        },
+        {
+          "type": "definition",
+          "term": "return value",
+          "statement": "The value a function sends back to the code that called it, using a `return` statement. The call is replaced by this value, so it can be stored, printed or used in an expression, and `return` ends the function at once.",
+          "plain": "The answer the function hands back."
+        },
+        {
+          "type": "text",
+          "text": "Printing is not returning: the caller can't store or add a printed value. A Java method that returns nothing is `void`; a Python function with no `return` gives back `None`."
+        },
+        {
+          "type": "code",
+          "id": "code-grade",
+          "python": "def grade(mark):\n    if mark >= 70:\n        return \"A\"\n    if mark >= 50:\n        return \"B\"\n    return \"C\"",
+          "java": "public static String grade(int mark) {\n    if (mark >= 70) {\n        return \"A\";\n    }\n    if (mark >= 50) {\n        return \"B\";\n    }\n    return \"C\";\n}",
+          "caption": "Three return statements: the first one reached ends the call."
+        },
+        {
+          "type": "text",
+          "text": "Trace `print(grade(64))`. `64 >= 70` is false. `64 >= 50` is true, so it returns `\"B\"` and the function ends; the last line never runs. No `elif` is needed: a mark of 70 or more has already left."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-count-above",
+          "question": "A weather station stores whole-number wind speeds in an array `speeds`. Construct a function `count_above(speeds, limit)` (Java: `countAbove`) that returns how many of the speeds are greater than `limit`. Don't use a built-in counting function. [4]",
+          "steps": [
+            "Header with both parameters (Java: return type `int` and parameter types). (1 mark)",
+            "A counter set to 0 before the loop. (1 mark)",
+            "A loop over every index that adds 1 when the speed is greater than `limit`. (1 mark)",
+            "Return the counter after the loop, not inside it. (1 mark) The code is below."
+          ],
+          "answer": "The function sets `count` to 0, then loops over every index of `speeds`. Each pass compares the speed with `limit` and adds 1 to `count` when the speed is greater. After the loop it returns `count`. It earns all 4 marks: the header with both parameters, the counter, the loop with the comparison, and the return after the loop.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "header with both parameters; count set to 0; loop comparing each speed with limit and adding 1; return count after the loop; 4 marks",
+            "requires": [
+              [
+                "`count` to 0",
+                "count to 0"
+              ],
+              [
+                "loops over every",
+                "loop over every"
+              ],
+              "greater",
+              "after the loop it returns",
+              "4 marks"
+            ],
+            "forbids": [
+              "prints `count`",
+              "inside the loop it returns"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-count-above",
+          "python": "def count_above(speeds, limit):\n    count = 0\n    for i in range(len(speeds)):\n        if speeds[i] > limit:\n            count = count + 1\n    return count",
+          "java": "public static int countAbove(int[] speeds, int limit) {\n    int count = 0;\n    for (int i = 0; i < speeds.length; i++) {\n        if (speeds[i] > limit) {\n            count = count + 1;\n        }\n    }\n    return count;\n}",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-grade-join",
+          "prompt": "Using `grade` above, what does `print(grade(49) + grade(70))` print? (Java: `System.out.println(grade(49) + grade(70));`)",
+          "hint": "Find each return value on its own, then join the two strings.",
+          "options": [
+            {
+              "text": "CA",
+              "correct": true
+            },
+            {
+              "text": "BA",
+              "correct": false
+            },
+            {
+              "text": "CB",
+              "correct": false
+            },
+            {
+              "text": "BB",
+              "correct": false
+            }
+          ],
+          "explain": "49 fails both tests, so `grade(49)` returns `\"C\"`. 70 passes `mark >= 70`, so `grade(70)` returns `\"A\"`. `+` joins the two strings. \"BA\" treats 49 as a pass, \"CB\" misses that `>=` includes 70, and \"BB\" makes both slips.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-grade",
+            "python": "print(grade(49) + grade(70))",
+            "java": "System.out.println(grade(49) + grade(70));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-count-above",
+          "prompt": "`speeds` holds `[12, 31, 25, 40, 25]`. What does `print(count_above(speeds, 25))` print?",
+          "hint": "The test is \"greater than\", not \"greater than or equal to\".",
+          "answer": {
+            "value": 2,
+            "tolerance": 0
+          },
+          "explain": "Only 31 and 40 are greater than 25. The two 25s are equal to the limit, so they are not counted.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-count-above",
+            "python": "speeds = [12, 31, 25, 40, 25]\nprint(count_above(speeds, 25))",
+            "java": "int[] speeds = {12, 31, 25, 40, 25};\nSystem.out.println(countAbove(speeds, 25));"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-count-above-bug",
+          "python": "def count_above(speeds, limit):\n    count = 0\n    for i in range(len(speeds)):\n        if speeds[i] > limit:\n            count = count + 1\n        return count",
+          "java": "public static int countAbove(int[] speeds, int limit) {\n    int count = 0;\n    for (int i = 0; i < speeds.length; i++) {\n        if (speeds[i] > limit) {\n            count = count + 1;\n        }\n        return count;\n    }\n}",
+          "caption": "A version with one bug."
+        },
+        {
+          "type": "check",
+          "id": "check-count-above-bug",
+          "prompt": "Which part of this `count_above` (Java: `countAbove`) is wrong?",
+          "hint": "Trace it with `[30, 40]` and a limit of 10. Which line runs straight after the first `if`?",
+          "options": [
+            {
+              "text": "return count is inside the loop",
+              "correct": true
+            },
+            {
+              "text": "count starts at 0",
+              "correct": false
+            },
+            {
+              "text": "the comparison should be greater than or equal to",
+              "correct": false
+            }
+          ],
+          "explain": "The `return` is indented inside the loop, so Python ends the function on the first pass and returns 0 or 1. Java won't even compile it: the method can reach its end without returning. Move `return count` after the loop. A counter must start at 0, and the question asks for speeds greater than the limit, so `>` is right.",
+          "verify": {
+            "kind": "choice",
+            "truth": "return count is inside the loop"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-fastest",
+          "question": "A function `fastest(times)` is passed a list of lap times and returns the smallest one. Without writing code, describe the steps the function follows. It must not use a built-in minimum function. [4]",
+          "steps": [
+            "Paper 2's algorithmic-thinking question asks for steps in words. Number them, one marking point each.",
+            "Include the loop and when it stops: mark schemes give a mark for each."
+          ],
+          "answer": "1. Set best to the first time in the list. 2. Take the next time and compare it with best; if it is smaller, set best to that time. 3. Repeat step 2 until every time in the list has been compared. 4. After the loop, return best to the code that called the function.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "best starts as the first time; compare each next time and keep the smaller; repeat until every time compared; return best after the loop",
+            "requires": [
+              "first time",
+              "smaller",
+              [
+                "repeat step 2 until",
+                "until every"
+              ],
+              [
+                "return best",
+                "returns best"
+              ]
+            ],
+            "forbids": [
+              "min(",
+              "print best"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "heading": "Scope inside functions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two classrooms can each have a student called Sam. Each teacher means the Sam in their own room."
+        },
+        {
+          "type": "text",
+          "text": "[[scope|Scope]], [[local-variable|local variables]] and [[global-variable|global variables]] are defined in {{lesson:6.1}}. With functions, three rules apply."
+        },
+        {
+          "type": "text",
+          "text": "1. Parameters are local. Each call creates its parameters and locals afresh, and they disappear when it ends."
+        },
+        {
+          "type": "text",
+          "text": "2. Inside a function, a local hides a global with the same name. Locals with one name in two functions are different variables."
+        },
+        {
+          "type": "text",
+          "text": "3. A function can't see another function's locals. Data moves through arguments and return values, or a global."
+        },
+        {
+          "type": "code",
+          "id": "code-bonus",
+          "python": "total = 100\n\ndef add_bonus(total):\n    total = total + 10\n    return total\n\ndef show():\n    total = 5\n    print(add_bonus(total))",
+          "java": "static int total = 100;\n\nstatic int addBonus(int total) {\n    total = total + 10;\n    return total;\n}\n\nstatic void show() {\n    int total = 5;\n    System.out.println(addBonus(total));\n}",
+          "caption": "Three different variables, all called total."
+        },
+        {
+          "type": "text",
+          "text": "Here the global `total` holds 100, `add_bonus`'s `total` is its parameter, and `show`'s `total` is a local holding 5."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-bonus",
+          "question": "The program above then runs `show()` and then `print(total)` (Java: `show();` then `System.out.println(total);`). State what it outputs. [2]",
+          "steps": [
+            "`show` creates its own local `total` = 5 and calls `add_bonus(total)`, passing the value 5.",
+            "`add_bonus` creates its parameter `total` = 5, changes it to 15 and returns 15, so `show` prints 15.",
+            "Neither function assigns to the global `total`, so the last line prints the global's value, 100."
+          ],
+          "answer": "It prints `15`, `100` on two lines.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-bonus",
+            "python": "show()\nprint(total)",
+            "java": "show();\nSystem.out.println(total);"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Assigning to a parameter changes only the function's own variable, never the caller's. To hand back a new value, return it and store it: `price = add_tax(price)`."
+        },
+        {
+          "type": "text",
+          "text": "A list or array passed in behaves differently. The function receives a reference to the caller's list or array, not a copy, so changing an item through the parameter changes the caller's list."
+        },
+        {
+          "type": "code",
+          "id": "code-clear-negatives",
+          "python": "def clear_negatives(readings):\n    for i in range(len(readings)):\n        if readings[i] < 0:\n            readings[i] = 0",
+          "java": "public static void clearNegatives(int[] readings) {\n    for (int i = 0; i < readings.length; i++) {\n        if (readings[i] < 0) {\n            readings[i] = 0;\n        }\n    }\n}",
+          "caption": "Changes items of the caller's list; returns nothing."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-capitalise",
+          "question": "A program has a string variable `name` holding `\"ola\"`. It calls `capitalise(name)`. Inside, the function assigns `\"Ola\"` to its parameter, but after the call `name` still holds `\"ola\"`. Explain why, and describe how to change the code so that `name` ends up holding `\"Ola\"`. [3]",
+          "steps": [
+            "Say where the assignment went and what happens to it when the call ends.",
+            "The fix has two parts: return the new string, and assign it in the caller."
+          ],
+          "answer": "The parameter is a separate local variable, so assigning `\"Ola\"` to it changes only the function's own variable. When the call ends, that local variable is discarded and `name` is never touched. To fix it, the function should return the new string, and the caller should store it with `name = capitalise(name)`.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "parameter is a separate local variable; local discarded when call ends, caller unchanged; return the new string and assign it to name",
+            "requires": [
+              [
+                "separate local variable",
+                "local copy"
+              ],
+              [
+                "discarded",
+                "disappears"
+              ],
+              [
+                "return the new string",
+                "returns the new string"
+              ],
+              "name = capitalise(name)"
+            ],
+            "forbids": [
+              "changes name directly",
+              "global name"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bonus-global",
+          "prompt": "Instead of `show()`, the program above runs `print(add_bonus(total) + total)` at the top level (Java: `System.out.println(addBonus(total) + total);`). What does that line print?",
+          "hint": "At the top level, `total` is the global. Does `add_bonus` change it?",
+          "answer": {
+            "value": 210,
+            "tolerance": 0
+          },
+          "explain": "`add_bonus` gets the global's value, 100, and returns 110. Its parameter is a separate variable, so the global still holds 100. The sum is 110 + 100 = 210.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-bonus",
+            "python": "print(add_bonus(total) + total)",
+            "java": "System.out.println(addBonus(total) + total);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-clear-negatives",
+          "prompt": "`data` holds `[4, -2, 7, -5]`. The program runs `clear_negatives(data)` and then `print(data[0] + data[1] + data[2])`. What does it print?",
+          "hint": "Does the function change a copy of the list, or the list `data` refers to?",
+          "answer": {
+            "value": 11,
+            "tolerance": 0
+          },
+          "explain": "The function changes the list `data` refers to, so it becomes `[4, 0, 7, 0]` and the sum is 11. Answering 9 assumes a copy.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-clear-negatives",
+            "python": "data = [4, -2, 7, -5]\nclear_negatives(data)\nprint(data[0] + data[1] + data[2])",
+            "java": "int[] data = {4, -2, 7, -5};\nclearNegatives(data);\nSystem.out.println(data[0] + data[1] + data[2]);"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A function that uses globals depends on the rest of the program, so it is harder to test alone or to move into another program. Prefer parameters in and `return` out."
+        }
+      ]
+    },
+    {
+      "id": "modular",
+      "heading": "Modularization and its benefits",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A car factory builds engines and doors on separate lines. A faulty door is fixed on the door line without stopping the engines."
+        },
+        {
+          "type": "definition",
+          "term": "modularization",
+          "statement": "Structuring a program as separate modules, such as functions, methods or classes, each carrying out one well-defined task. The modules pass data to each other through parameters and return values, and the main program calls them in order.",
+          "plain": "Building a program from small, self-contained parts."
+        },
+        {
+          "type": "text",
+          "text": "It is [[decomposition|decomposition]] ({{lesson:5.1}}) in code: each smaller problem becomes one function. The program below reports a student's average and grade, reusing `grade`."
+        },
+        {
+          "type": "code",
+          "id": "code-report",
+          "python": "def average(marks):\n    total = 0\n    for i in range(len(marks)):\n        total = total + marks[i]\n    return total // len(marks)\n\ndef report(name, marks):\n    avg = average(marks)\n    print(name, avg, grade(avg))",
+          "java": "public static int average(int[] marks) {\n    int total = 0;\n    for (int i = 0; i < marks.length; i++) {\n        total = total + marks[i];\n    }\n    return total / marks.length;\n}\n\npublic static void report(String name, int[] marks) {\n    int avg = average(marks);\n    System.out.println(name + \" \" + avg + \" \" + grade(avg));\n}",
+          "caption": "Two functions that call `grade`, each doing one job."
+        },
+        {
+          "type": "text",
+          "text": "`average` returns a whole number: for positive values like these, Python's `//` drops the fraction, as Java's `/` does on two `int` values. In the figure, `marks` holds 62, 75 and 81, so the total is 218 and the average 72."
+        },
+        {
+          "type": "figure",
+          "id": "6-12-report-calls",
+          "alt": "Diagram of the calls report makes. A box on the left reads report(name, marks). Two boxes on the right read average(marks), at the top, and grade(mark), at the bottom. A two-headed arrow joins report and average, labelled sends marks, gets back 72. A second two-headed arrow joins report and grade, labelled sends 72, gets back \"A\". Below report, an arrow points down from report to an output box that reads Output: Ana 72 A.",
+          "caption": "`report` passes data into `average` and `grade` and uses the values they return."
+        },
+        {
+          "type": "text",
+          "text": "Mark schemes give one mark for each benefit and one for its reason."
+        },
+        {
+          "type": "text",
+          "text": "1. Reuse. `grade` is written once and called from anywhere, here and in other programs, so no code is copied."
+        },
+        {
+          "type": "text",
+          "text": "2. Maintenance. A change, such as a new grade boundary, is made in one function, and every call picks it up."
+        },
+        {
+          "type": "text",
+          "text": "3. Testing and debugging. Each function can be tested alone with known inputs, so a fault is found in a small piece of code."
+        },
+        {
+          "type": "text",
+          "text": "4. Teamwork. Different programmers can write different modules at the same time, so the program is finished sooner."
+        },
+        {
+          "type": "text",
+          "text": "5. Readability. `report` reads as named steps, so others can follow it."
+        },
+        {
+          "type": "example",
+          "id": "ex-canteen-advantages",
+          "question": "Three students are building a school canteen app. One writes the menu functions, one the ordering functions and one the payment functions. Describe two advantages of modularization for this project. [4]",
+          "steps": [
+            "Give two different advantages, each followed by its own reason in the canteen app's context."
+          ],
+          "answer": "First, the three students can write their modules at the same time. Each module is self-contained, so the app is finished sooner than if one person wrote it all. Second, each module can be tested on its own with known inputs. A fault such as a wrong total can then be traced to the payment functions, instead of searched for across the whole app.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "modules written at the same time so finished sooner; each module tested on its own so faults traced to one module",
+            "requires": [
+              [
+                "at the same time",
+                "in parallel"
+              ],
+              [
+                "finished sooner",
+                "completed sooner"
+              ],
+              [
+                "tested on its own",
+                "tested separately"
+              ],
+              [
+                "traced",
+                "located"
+              ]
+            ],
+            "forbids": [
+              "runs faster",
+              "uses less memory"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-boundary-change",
+          "question": "The school moves the boundary for grade A from 70 to 75. The program calls `grade` from `report` and from four other places. Explain how modularization makes this change easier. [3]",
+          "steps": [
+            "Say where the boundary is written, what happens to the calls, and compare with copied code."
+          ],
+          "answer": "The boundary is written in only one place, inside `grade`. Changing 70 to 75 there updates every place that calls `grade`, because they all run the same function. There is no copied code to find and edit, so no part of the program can be left with the old boundary.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "boundary in one place inside grade; every call runs the same function so all update; no copies left with the old value",
+            "requires": [
+              [
+                "only one place",
+                "written once"
+              ],
+              [
+                "every place that calls",
+                "every call"
+              ],
+              [
+                "copied code",
+                "duplicate"
+              ]
+            ],
+            "forbids": [
+              "edit each call",
+              "change all five"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-report-mei",
+          "prompt": "What does `report(\"Mei\", [70, 69, 70])` print? (Java: `report(\"Mei\", new int[]{70, 69, 70});`)",
+          "hint": "Add the marks, then divide by 3 keeping only the whole-number part.",
+          "options": [
+            {
+              "text": "Mei 69 B",
+              "correct": true
+            },
+            {
+              "text": "Mei 70 A",
+              "correct": false
+            },
+            {
+              "text": "Mei 69 A",
+              "correct": false
+            }
+          ],
+          "explain": "The total is 209, and 209 divided by 3 is 69 with the fraction dropped, not rounded up to 70. `grade(69)` returns `\"B\"`. \"Mei 70 A\" rounds 69.67 up instead of dropping the fraction, and \"Mei 69 A\" treats 69 as reaching the A boundary of 70.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-report",
+            "uses": [
+              "code-grade"
+            ],
+            "python": "report(\"Mei\", [70, 69, 70])",
+            "java": "report(\"Mei\", new int[]{70, 69, 70});"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-most-reusable",
+          "prompt": "A team needs an average function they can copy into several programs. Which version is easiest to reuse?",
+          "hint": "What does each version depend on outside its own lines?",
+          "options": [
+            {
+              "text": "list as a parameter, returns the average",
+              "correct": true
+            },
+            {
+              "text": "reads a global list, prints the average",
+              "correct": false
+            },
+            {
+              "text": "reads a global list, stores the average in a global",
+              "correct": false
+            },
+            {
+              "text": "list as a parameter, prints the average",
+              "correct": false
+            }
+          ],
+          "explain": "Using only its parameters, it works in any program, and returning lets each caller use the value. A global ties it to one program's names; printing gives the caller nothing to store.",
+          "verify": {
+            "kind": "choice",
+            "truth": "list as a parameter, returns the average"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "`return` sends one value back to the caller and ends the function at once. Printing is not returning: the caller can't store a printed value (a Python function with no `return` gives `None`; a Java `void` method can't be used in an expression)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Benefits of modularization, each needing its reason: reuse (written once, called anywhere), maintenance (change one function, every call updates), testing (each module tested alone), teamwork (modules written in parallel), readability (named steps)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A parameter is the variable in the function's header; an argument is the value in the call. Arguments go into parameters by position."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Method signature: the name plus the number, types and order of the parameters, e.g. `lateFee(int, int)`. The return type is in the header but not in the signature."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Parameters and locals are created afresh on each call and vanish when it ends. Assigning to a parameter never changes the caller's variable, but changing an item of a list or array passed in does change the caller's list."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Printing inside a function when the question says \"return\". The caller gets nothing to use, and the return mark is lost.",
+    "Putting `return` inside the loop. The function ends the first time `return` is reached, before the loop has checked every item; return after the loop.",
+    "Expecting an assignment to a parameter to change the caller's variable. Return the new value and assign it: `name = capitalise(name)`.",
+    "Writing \"easier\" or \"faster\" as an advantage of modularity with no reason. Give the reason too: each module can be tested alone, or modules can be written in parallel.",
+    "Explaining one advantage with another's reason (\"reusable, because teams work at the same time\"). Each needs its own reason."
+  ],
+  "examTips": [
+    "When you \"construct\" a function on Paper 2, the header earns marks: give every parameter the question names, in its order, and in Java the return type and parameter types.",
+    "In \"describe two advantages of modularity\", write each as a pair: the advantage, then why it holds for the scenario. Mark schemes mark the two pairs separately.",
+    "In a \"state the output\" question, trace each call with its own fresh parameters and locals, and check whether a name means a local or a global."
+  ],
+  "readingMinutes": 30
+}

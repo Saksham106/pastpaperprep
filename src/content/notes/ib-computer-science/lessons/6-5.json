@@ -1,0 +1,783 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "6.5",
+  "slug": "static-and-dynamic-data-structures",
+  "title": "Static and dynamic data structures",
+  "level": "SL",
+  "topic": 6,
+  "summary": "A [[data-structure|data structure]] organises a group of values in memory. A [[static-data-structure|static data structure]], such as an array, gets all its memory once and never changes size. A [[dynamic-data-structure|dynamic data structure]], such as a Python list or a Java ArrayList, takes and frees memory as it grows and shrinks. You need to compare the two on memory allocation, resizing, speed, memory use and flexibility, and choose one for a scenario.",
+  "goals": [
+    {
+      "text": "Describe how a static data structure gets its memory, and why an array reaches any index directly.",
+      "bullets": [
+        "B2.2.1"
+      ]
+    },
+    {
+      "text": "Construct code that adds to a fixed-size array without overflowing it.",
+      "bullets": [
+        "B2.2.1"
+      ]
+    },
+    {
+      "text": "Describe how a dynamic data structure grows: by copying into a bigger block, or by linking new items.",
+      "bullets": [
+        "B2.2.1"
+      ]
+    },
+    {
+      "text": "Compare static and dynamic structures on memory allocation, resizing, speed, memory use and flexibility.",
+      "bullets": [
+        "B2.2.1"
+      ]
+    },
+    {
+      "text": "Choose a structure for a scenario and justify the choice.",
+      "bullets": [
+        "B2.2.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.3",
+    "6.1"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "static vs dynamic data structures",
+    "fixed size array vs arraylist",
+    "dynamic memory allocation",
+    "advantages of dynamic data structures",
+    "arraylist resizing",
+    "array memory address"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-ram",
+      "prompt": "Where does a running program keep its variables and data?",
+      "hint": "Which memory holds the programs and data in use right now?",
+      "options": [
+        {
+          "text": "in RAM",
+          "correct": true
+        },
+        {
+          "text": "in ROM",
+          "correct": false
+        },
+        {
+          "text": "only on the hard disk",
+          "correct": false
+        }
+      ],
+      "explain": "RAM holds the programs and data in use; ROM holds start-up instructions. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "in RAM"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-address",
+      "prompt": "How does the computer tell one location in RAM from another?",
+      "hint": "Think of a house number on a street.",
+      "options": [
+        {
+          "text": "each location has its own address",
+          "correct": true
+        },
+        {
+          "text": "each location has its own name",
+          "correct": false
+        },
+        {
+          "text": "each location has its own colour code",
+          "correct": false
+        }
+      ],
+      "explain": "Every RAM location has a unique numbered address. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "each location has its own address"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-int-type",
+      "prompt": "A program stores the number of laps a runner has done, such as 37. Which data type suits it?",
+      "hint": "Can you run part of a lap in this count?",
+      "options": [
+        {
+          "text": "integer",
+          "correct": true
+        },
+        {
+          "text": "string",
+          "correct": false
+        },
+        {
+          "text": "Boolean",
+          "correct": false
+        }
+      ],
+      "explain": "A count of whole laps is a whole number, so integer suits it. Revise it in {{lesson:6.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "integer"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "static",
+      "heading": "Data structures and static structures",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A car park has 40 numbered bays, painted on the day it was built. On quiet days bays sit empty; on busy days car 41 is turned away."
+        },
+        {
+          "type": "definition",
+          "term": "data structure",
+          "statement": "A way of organising and storing a group of data items in memory, with set ways to add, find and remove them, so a program can use the data efficiently.",
+          "plain": "A planned layout for many values, so the program can work with them quickly."
+        },
+        {
+          "type": "text",
+          "text": "It keeps many values, such as a runner's lap times, under one name. Its layout decides its memory use and speed."
+        },
+        {
+          "type": "definition",
+          "term": "static data structure",
+          "statement": "A data structure whose size is fixed when it is created. Memory for every slot is allocated once, at that moment, and the structure can't grow or shrink while the program runs. An array is the usual example.",
+          "plain": "Its size is decided up front and never changes, like the painted bays."
+        },
+        {
+          "type": "text",
+          "text": "In Java, `int[] laps = new int[5];` makes an [[array|array]] of exactly 5 whole numbers. Java allocates all 5 slots at once, fills them with 0, and the size never changes."
+        },
+        {
+          "type": "text",
+          "text": "Python has no fixed-size array type: every Python [[list|list]] can grow. To use one as a static structure, make it at full size, as in `laps = [0] * 5`, and never add to it."
+        },
+        {
+          "type": "text",
+          "text": "An array's memory is one continuous block of [[random-access-memory|RAM]], with equal-sized slots side by side. A Java `int` takes 4 bytes, so each slot of `laps` is 4 bytes."
+        },
+        {
+          "type": "figure",
+          "id": "6-5-array-addresses",
+          "alt": "Five boxes side by side with no gaps between them, for a Java int array called laps. From left to right they read: laps[0] = 52 at address 4000, laps[1] = 49 at address 4004, laps[2] = 50 at address 4008, laps[3] = 47 at address 4012, and laps[4] = 51 at address 4016. Above the first box, a rounded label reads start address 4000, with an arrow pointing down to the laps[0] box.",
+          "caption": "A Java `int` array in memory: one block, 4 bytes per slot, so each slot's address follows from its index."
+        },
+        {
+          "type": "text",
+          "text": "So the computer finds any slot with one calculation, without looking at the slots before it."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{address of item } i = \\text{start address} + i \\times \\text{item size}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Here $i$ is the [[index-array|index]], counting from 0, and the item size is in bytes. Reaching `laps[4]` takes as long as reaching `laps[0]`: O(1) in [[big-o-notation|Big O notation]]."
+        },
+        {
+          "type": "example",
+          "id": "ex-address-temps",
+          "question": "A Java array `temps` holds 6 values of type `int`, 4 bytes each. Its first slot is at address 7200. Calculate the address of `temps[4]`.",
+          "steps": [
+            "Indexes start at 0, so `temps[4]` has 4 slots before it: indexes 0, 1, 2 and 3.",
+            "Those 4 slots take up $4 \\times 4 = 16$ bytes.",
+            "Add that to the start address: $7200 + 16 = 7216$.",
+            "Check by counting up in 4s from `temps[0]`: 7200, 7204, 7208, 7212, 7216."
+          ],
+          "answer": "$\\text{address of temps[4]} = 7216$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "7200 + 4*4"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-address-last",
+          "prompt": "A Java array of 10 `double` values starts at address 3000. A `double` takes 8 bytes. What is the address of the last item?",
+          "hint": "Indexes start at 0. What is the last item's index?",
+          "answer": {
+            "value": 3072,
+            "tolerance": 0
+          },
+          "explain": "The last item has index 9, so its address is $3000 + 9 \\times 8 = 3072$. Index 10 would give 3080, past the end.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3000 + 9*8",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "A static array can fill up, so the program keeps a `count` of used slots, indexes 0 to `count - 1`. So `count` is the next free index, and the array is full when `count` equals its size."
+        },
+        {
+          "type": "text",
+          "text": "Adding to a full array is an overflow: index `count` is past the end, and both languages stop with an error (Python's `IndexError`, Java's `ArrayIndexOutOfBoundsException`). So check for room before storing."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-add-reading",
+          "question": "A greenhouse sensor keeps soil readings in an integer array `readings`, made at full size before any readings arrive. The used slots are indexes 0 to `count - 1`. Construct a method `add_reading(readings, count, value)` (Java: `addReading`) that stores `value` in the next free slot and returns the new count. If the array is full, it changes nothing and returns `count` as it was. [4]",
+          "steps": [
+            "The array can't grow, so test for room first: it is full when `count` equals its length. (1 mark: the full test)",
+            "If it is full, return `count` unchanged and store nothing. (1 mark: the full case)",
+            "Otherwise the next free slot is index `count`, because indexes start at 0. Store `value` there. (1 mark: storing in the right slot)",
+            "One more slot is now used, so return `count + 1`. (1 mark: the new count)",
+            "The full method, in both languages, is in the code block below."
+          ],
+          "answer": "The method first compares `count` with the array's length. If they are equal, the array is full, so it returns `count` unchanged. Otherwise it stores `value` at index `count`, the next free slot, and returns `count + 1`. It earns all 4 marks: the full test, the unchanged return, storing in the next free slot and returning the new count.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "compare count with the length; full: return count unchanged; store value at index count; return count + 1; 4 marks",
+            "requires": [
+              [
+                "compares `count` with the array's length",
+                "compares count with"
+              ],
+              [
+                "unchanged"
+              ],
+              [
+                "at index `count`",
+                "index count"
+              ],
+              [
+                "`count + 1`",
+                "count + 1"
+              ],
+              "4 marks"
+            ],
+            "forbids": [
+              "append",
+              "grows the array"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-add-reading",
+          "python": "def add_reading(readings, count, value):\n    if count == len(readings):\n        return count\n    readings[count] = value\n    return count + 1",
+          "java": "public static int addReading(int[] readings, int count, int value) {\n    if (count == readings.length) {\n        return count;\n    }\n    readings[count] = value;\n    return count + 1;\n}",
+          "caption": "Answer to the example above: store in the next free slot, unless the array is full."
+        },
+        {
+          "type": "check",
+          "id": "check-add-count",
+          "prompt": "`readings` has 3 slots and `count` starts at 0. The program runs `count = add_reading(readings, count, v)` for `v` = 14, 9, 22 and 17 in turn, then prints `count`. What does it print?",
+          "hint": "What does the method do on the fourth call, when `count` already equals 3?",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "The first three calls fill indexes 0 to 2, so `count` becomes 3. On the fourth call the array is full, so it returns 3 without storing 17.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-add-reading",
+            "python": "readings = [0] * 3\ncount = 0\ncount = add_reading(readings, count, 14)\ncount = add_reading(readings, count, 9)\ncount = add_reading(readings, count, 22)\ncount = add_reading(readings, count, 17)\nprint(count)",
+            "java": "int[] readings = new int[3];\nint count = 0;\ncount = addReading(readings, count, 14);\ncount = addReading(readings, count, 9);\ncount = addReading(readings, count, 22);\ncount = addReading(readings, count, 17);\nSystem.out.println(count);"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The version below works until the array is full, then crashes."
+        },
+        {
+          "type": "code",
+          "id": "code-add-bug",
+          "python": "def store_reading(readings, count, value):\n    if count > len(readings):\n        return count\n    readings[count] = value\n    return count + 1",
+          "java": "public static int storeReading(int[] readings, int count, int value) {\n    if (count > readings.length) {\n        return count;\n    }\n    readings[count] = value;\n    return count + 1;\n}",
+          "caption": "A version with one bug."
+        },
+        {
+          "type": "check",
+          "id": "check-add-bug",
+          "prompt": "Which part of `store_reading` (Java: `storeReading`) is wrong?",
+          "hint": "Trace it with a 3-slot array when `count` is 3. Does the `if` catch it?",
+          "options": [
+            {
+              "text": "the comparison in the if statement",
+              "correct": true
+            },
+            {
+              "text": "the slot the value is stored in",
+              "correct": false
+            },
+            {
+              "text": "the value returned after storing",
+              "correct": false
+            },
+            {
+              "text": "the value returned when the array is full",
+              "correct": false
+            }
+          ],
+          "explain": "When full, `count` is 3 and `count > 3` is false, so it writes to index 3, past the end, and crashes. The test must be `==` (or `>=`). Storing at index `count` and both return values are right.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the comparison in the if statement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dynamic",
+      "heading": "Dynamic structures: growing while the program runs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A party playlist starts empty. Friends add and remove songs all evening, and nobody knows how long it will get."
+        },
+        {
+          "type": "definition",
+          "term": "dynamic data structure",
+          "statement": "A data structure whose memory is allocated and freed while the program runs, so it can grow and shrink as items are added and removed. A Python list and a Java ArrayList are examples.",
+          "plain": "It takes more memory when it needs it, and gives memory back when it shrinks."
+        },
+        {
+          "type": "text",
+          "text": "The program below never sets a size: it adds and removes names freely."
+        },
+        {
+          "type": "code",
+          "id": "code-waiting-list",
+          "python": "waiting = []\nwaiting.append(\"Rui\")\nwaiting.append(\"Sela\")\nwaiting.append(\"Tomas\")\nwaiting.remove(\"Sela\")\nwaiting.append(\"Uma\")",
+          "java": "ArrayList<String> waiting = new ArrayList<>();\nwaiting.add(\"Rui\");\nwaiting.add(\"Sela\");\nwaiting.add(\"Tomas\");\nwaiting.remove(\"Sela\");\nwaiting.add(\"Uma\");",
+          "caption": "A dynamic list: it starts empty and changes size as names are added and removed."
+        },
+        {
+          "type": "text",
+          "text": "Removing \"Sela\" from the middle shifts every later name one place left: \"Tomas\" moves from index 2 to index 1."
+        },
+        {
+          "type": "check",
+          "id": "check-waiting-size",
+          "prompt": "After the code above runs, what does `print(len(waiting))` (Java: `System.out.println(waiting.size());`) print?",
+          "hint": "Count the adds and the removes.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "Four names were added and one removed, so 3 names are left: Rui, Tomas and Uma.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-waiting-list",
+            "python": "print(len(waiting))",
+            "java": "System.out.println(waiting.size());"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A dynamic structure grows in one of two ways. The first is a resizable list: how a Python list and a Java ArrayList work inside."
+        },
+        {
+          "type": "text",
+          "text": "It keeps its items in one block, like an array, with spare slots at the end. Adding an item usually just fills the next spare slot."
+        },
+        {
+          "type": "text",
+          "text": "When the block is full, the list allocates a bigger block, copies every item across, adds the new item and frees the old block. Each language picks how much bigger the new block is."
+        },
+        {
+          "type": "figure",
+          "id": "6-5-resize-copy",
+          "alt": "Two rows of cells with their indexes. The top row, labelled old block, full, has 4 cells, indexes 0 to 3, holding 5, 8, 2 and 9. The bottom row, labelled new block, has 8 cells, indexes 0 to 7. Its cells 0 to 3 hold the same values, 5, 8, 2 and 9, copied across in the same order. Cell 4 holds the new item, 6, and is highlighted. Cells 5 to 7 are empty and greyed out: spare room for later items.",
+          "caption": "Adding a fifth item to a full block of 4: a block of 8 is allocated, the four items are copied, then the new item goes in."
+        },
+        {
+          "type": "text",
+          "text": "Copying costs one step per stored item, but it is rare, because each new block is bigger by a share of its size, leaving room for many more items. The items stay side by side, so the list still reaches any index directly."
+        },
+        {
+          "type": "example",
+          "id": "ex-copy-count",
+          "question": "A resizable list starts empty with room for 4 items. Whenever it is full and another item is added, it allocates a block twice the size and copies every item across. 10 items are added, one at a time. Calculate the total number of item copies.",
+          "steps": [
+            "Items 1 to 4 fit in the first block: no copies.",
+            "Item 5 finds the block full. A block of 8 is made and 4 items are copied.",
+            "Items 6 to 8 fit. Item 9 finds the block of 8 full, so a block of 16 is made and 8 items are copied.",
+            "Item 10 fits. The total is $4 + 8 = 12$ copies.",
+            "So 10 adds cost 12 copies: the rare resizes are spread over many cheap adds."
+          ],
+          "answer": "$\\text{item copies} = 12$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "4 + 8"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-copy-count",
+          "prompt": "A resizable list starts empty with room for 3 items, and doubles its block each time it is full. 13 items are added, one at a time. How many item copies are made in all?",
+          "hint": "Find each add that meets a full block: the 4th, then the next one after the new block fills, and so on.",
+          "answer": {
+            "value": 21,
+            "tolerance": 0
+          },
+          "explain": "The 4th add copies 3 items (room becomes 6). The 7th copies 6 (room 12). The 13th copies 12 (room 24). In all, $3 + 6 + 12 = 21$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3 + 6 + 12",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "The second way stores each item in its own small piece of memory, made when the item is added. Each piece also holds the next item's address, a link, so items can sit anywhere in RAM."
+        },
+        {
+          "type": "figure",
+          "id": "6-5-linked-nodes",
+          "alt": "A dashed frame labelled RAM holds three item boxes at scattered positions, not side by side. A rounded box labelled start has an arrow to the first item, at address 2040, which holds the data Ana and the next address 3120. An arrow labelled link goes from it down to the second item, at address 3120, which holds Ben and the next address 2600. An arrow labelled link goes from that item to the third item, at address 2600, which holds Cy and next: none, so the chain ends there.",
+          "caption": "Items joined by links. To reach Cy, the program starts at Ana and follows two links."
+        },
+        {
+          "type": "text",
+          "text": "Adding an item makes one piece, gives it a link and redirects one existing link: nothing is copied or shifted. Removing one changes a link and frees that piece. But there are no indexes: to reach an item, the program follows links from the start."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you build these linked structures yourself, as linked lists and trees.",
+          "lesson": "8.2"
+        },
+        {
+          "type": "text",
+          "text": "In Python and Java, a garbage collector frees memory once nothing refers to it. Where programmers free memory by hand, forgetting to causes a memory leak."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-resize",
+          "question": "Without writing code, describe the steps a resizable list follows when a program adds an item and the list's block is already full. [5]",
+          "steps": [
+            "Paper 2's no-code question asks for steps like these: number them, one per mark.",
+            "Include the copying loop and when it stops: mark schemes give a mark for each."
+          ],
+          "answer": "1. Allocate a new, larger block of memory. 2. Copy the item at index 0 of the old block into index 0 of the new block. 3. Move to the next index and repeat step 2 until every item has been copied. 4. Store the new item in the first free slot after the copied items, and add 1 to the count. 5. Free the old block and use the new block from now on.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "allocate a larger block; copy each item to the same index; repeat until every item copied; store the new item in the next free slot and add 1 to the count; free the old block",
+            "requires": [
+              [
+                "larger block",
+                "bigger block"
+              ],
+              [
+                "copy",
+                "copied"
+              ],
+              [
+                "until every item",
+                "until all"
+              ],
+              "new item",
+              [
+                "add 1 to the count",
+                "count"
+              ],
+              [
+                "free the old block",
+                "old block"
+              ]
+            ],
+            "forbids": [
+              "same block",
+              "array is full so it fails",
+              "overflow"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "heading": "Comparing static and dynamic structures",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bus has 50 fixed seats; a trip's sign-up sheet just grows as names arrive."
+        },
+        {
+          "type": "text",
+          "text": "Compare [[static-data-structure|static]] and [[dynamic-data-structure|dynamic]] structures on these factors, naming both in every point."
+        },
+        {
+          "type": "text",
+          "text": "Memory allocation. A static structure gets all its memory once, when it is created, whereas a dynamic structure gets memory while the program runs, as items are added."
+        },
+        {
+          "type": "text",
+          "text": "Resizing. A static structure can never change size, so a full one overflows, whereas a dynamic structure grows and shrinks as needed, until the computer runs out of memory."
+        },
+        {
+          "type": "text",
+          "text": "Speed. A static array reaches any index in O(1) and never stops to allocate, whereas a dynamic structure spends time allocating while running, and a resizable list sometimes pauses to copy. A linked structure has no indexes, so reaching an item means following links from the start: O(n) in the worst case."
+        },
+        {
+          "type": "text",
+          "text": "Inserting or deleting in the middle. An array or resizable list shifts every later item, whereas a linked structure changes only a link once the position is found."
+        },
+        {
+          "type": "text",
+          "text": "Memory use. A static structure reserves its full size even when nearly empty, so a size set too large wastes memory, whereas a dynamic structure uses memory for what it holds, plus spare slots or one link per item. A static structure's memory use is known in advance; a dynamic one's is harder to predict."
+        },
+        {
+          "type": "text",
+          "text": "Flexibility. A static structure suits a known, fixed number of items, such as 12 monthly totals, whereas a dynamic structure suits a size that is unknown or changes, such as orders arriving in a shop."
+        },
+        {
+          "type": "text",
+          "text": "Ease of programming. A static array is simpler to code and less error-prone, whereas a linked structure you build yourself is harder to program: one wrong link loses items, and forgetting to free memory by hand causes a memory leak."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-memory",
+          "question": "Compare static and dynamic data structures in terms of memory allocation and memory use. [4]",
+          "steps": [
+            "\"Compare\" wants both kinds named in every point, joined by \"whereas\".",
+            "Give two points on allocation and two on memory use, one sentence each."
+          ],
+          "answer": "A static data structure gets all its memory once, when it is created, whereas a dynamic data structure gets memory while the program runs. A static structure's size can't change, whereas a dynamic one can grow and shrink. A static structure reserves its full size even when nearly empty, so memory can be wasted, whereas a dynamic one takes memory only as items are added. However, a dynamic structure needs extra memory for links or spare slots, whereas a static array's slots hold only the data.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "static: all memory once at creation vs dynamic: during run time; static fixed size vs dynamic grows and shrinks; static reserves full size and may waste vs dynamic only what it holds; dynamic extra memory for links or spare slots",
+            "requires": [
+              [
+                "when it is created",
+                "once"
+              ],
+              [
+                "while the program runs",
+                "during run time"
+              ],
+              [
+                "can't change",
+                "fixed"
+              ],
+              [
+                "grow and shrink",
+                "grow"
+              ],
+              [
+                "wasted",
+                "waste"
+              ],
+              [
+                "links or spare slots",
+                "links"
+              ],
+              "whereas"
+            ],
+            "forbids": [
+              "dynamic structures never waste",
+              "static structures can grow"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-dynamic-disadvantage",
+          "question": "Explain one disadvantage of using a dynamic data structure instead of a static one. [2]",
+          "steps": [
+            "Mark schemes give 1 mark for the disadvantage and 1 for why it happens, tied to how dynamic structures work.",
+            "State the disadvantage in one sentence, then the cause in the next."
+          ],
+          "answer": "Its memory use is hard to predict. It is allocated memory while the program runs and can keep growing, so the program can't know in advance how much it needs, and it can run out of memory.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "unpredictable memory use; because memory is allocated at run time as it grows, it may run out of memory",
+            "requires": [
+              [
+                "hard to predict",
+                "unpredictable"
+              ],
+              [
+                "while the program runs",
+                "at run time"
+              ],
+              [
+                "run out of memory",
+                "exceed"
+              ]
+            ],
+            "forbids": [
+              "fixed size",
+              "can't grow"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-trip-signups",
+          "prompt": "A school's app stores the names of students who sign up for a trip. Sign-ups stay open for a week, and nobody knows how many will come. Which structure suits it?",
+          "hint": "Is the number of names known when the program starts?",
+          "options": [
+            {
+              "text": "a dynamic structure, because the number of names is unknown",
+              "correct": true
+            },
+            {
+              "text": "a static array, because arrays are faster for every job",
+              "correct": false
+            },
+            {
+              "text": "a static array of 10 slots, because only a few students go on trips",
+              "correct": false
+            },
+            {
+              "text": "a static array, because its size can be increased when it fills up",
+              "correct": false
+            }
+          ],
+          "explain": "The size isn't known, so a structure that grows is right. Fast indexing doesn't help an array that overflows, and 10 slots is a guess that can. A static array's size can never be increased.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a dynamic structure, because the number of names is unknown"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-true-statement",
+          "prompt": "Which statement is true?",
+          "hint": "Test each one against a resizable list and a linked structure.",
+          "options": [
+            {
+              "text": "inserting an item in the middle of an array shifts every later item along",
+              "correct": true
+            },
+            {
+              "text": "a dynamic structure never uses more memory than its items need",
+              "correct": false
+            },
+            {
+              "text": "a Java ArrayList can't be accessed by index",
+              "correct": false
+            },
+            {
+              "text": "a static array can grow if the program needs more slots",
+              "correct": false
+            }
+          ],
+          "explain": "An array's items sit side by side, so a gap means moving every later item. Dynamic structures use extra memory for spare slots or links, an ArrayList reaches any index with `get(i)`, and a static array never changes size.",
+          "verify": {
+            "kind": "choice",
+            "truth": "inserting an item in the middle of an array shifts every later item along"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-thermostat",
+          "question": "A smart thermostat app records the room temperature every 10 minutes: exactly 144 readings a day, sent to a server at midnight. The same app keeps a list of the household's devices, which family members add and remove at any time. Evaluate using a static array or a dynamic data structure for each of these two sets of data. [6]",
+          "steps": [
+            "Take each set of data in turn and weigh both kinds of structure, asking: is the number of items known and fixed?",
+            "End with a judgement for each set."
+          ],
+          "answer": "The readings are fixed at 144 a day, so a static array of 144 slots fits exactly, with no wasted memory and no overflow. Its memory is allocated once, so no time goes on allocating while readings arrive. Each reading's slot is found directly, as its index is the number of 10-minute steps since midnight. A dynamic structure would work too, but its flexible size gains nothing and adds spare-slot or link overhead. The number of devices is unknown and changes, so a static array needs a guessed maximum that could overflow or waste memory. A dynamic structure grows and shrinks with the device list, and its occasional resizing costs little because devices change rarely. So the app should use a static array for the readings and a dynamic data structure for the devices.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "readings fixed at 144: static array, no waste, no overflow, allocated once, direct index; dynamic gains nothing; devices unknown and changing: static guess overflows or wastes; dynamic grows and shrinks, resize cost small; judgement for each",
+            "requires": [
+              [
+                "fixed at 144",
+                "144"
+              ],
+              [
+                "no wasted memory",
+                "no waste"
+              ],
+              [
+                "allocated once"
+              ],
+              [
+                "directly",
+                "index"
+              ],
+              [
+                "overflow"
+              ],
+              [
+                "grows and shrinks",
+                "grow"
+              ],
+              [
+                "should use"
+              ]
+            ],
+            "forbids": [
+              "dynamic structures never waste",
+              "static array can grow"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Static data structure (such as an array): all its memory is allocated once, when it is created, and its size can't change while the program runs. A full one overflows; one set too large wastes memory."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Dynamic data structure (such as a Python list or a Java ArrayList): memory is allocated and freed while the program runs, so it grows and shrinks. It costs extra memory (spare slots or links) and time allocating, and its memory use is harder to predict."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Choose a static structure when the number of items is known and fixed, and a dynamic one when it is unknown or changes while the program runs."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Array: items sit side by side, so item $i$ (indexes from 0) is at $\\text{start address} + i \\times \\text{item size}$ in bytes, reached in O(1). A resizable list keeps this direct access; a linked structure follows links from the start, O(n) worst case."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A full resizable list allocates a bigger block, copies every item across and frees the old block. Inserting into the middle of an array or a resizable list shifts every later item."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying every dynamic structure has slow access. A Python list or Java ArrayList still reaches any index directly; only a linked structure has to follow links from the start.",
+    "Saying a dynamic structure never wastes memory. A resizable list keeps spare slots, and a linked structure stores a link beside every item.",
+    "Storing into a full fixed-size array. Index `count` is past the end once `count` equals the array's length, so check for room before storing.",
+    "Thinking an array can be made bigger when full. Its size is fixed at creation; growing means a new array and copying every item, which a resizable list does for you."
+  ],
+  "examTips": [
+    "For \"explain an advantage\" or \"explain a disadvantage\", mark schemes give one mark for the point and one for why, tied to how the structure works: fixed size, allocation while running, or links.",
+    "To \"compare\" or \"distinguish\" the two kinds, name both in every point and join them with \"whereas\": \"an array's size is fixed when it is created, whereas an ArrayList can grow while the program runs\".",
+    "To choose a structure for a scenario, decide from whether the number of items is known and fixed, and say what would go wrong with the other choice: overflow or wasted memory.",
+    "In Paper 2 code with a fixed-size array, keep a count of used slots and test it against the size before storing. If the question forbids `len()` or `.length`, use the size it gives you."
+  ],
+  "readingMinutes": 30
+}

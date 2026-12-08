@@ -1,0 +1,905 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "2.5",
+  "slug": "servers",
+  "title": "Servers",
+  "level": "AHL",
+  "topic": 2,
+  "summary": "A [[server|server]] gives one service to many [[client|clients]] over a network. You need six types: [[domain-name-system|DNS]] servers turn names into IP addresses, DHCP servers hand out addresses, file servers share storage, mail servers carry email, [[web-server|web servers]] send pages and [[proxy-server|proxy servers]] stand between users and the internet. For each, you judge its [[scalability|scalability]], reliability and security.",
+  "goals": [
+    {
+      "text": "Describe how DNS servers turn a [[domain-name|domain name]] into an IP address.",
+      "bullets": [
+        "A2.2.2"
+      ]
+    },
+    {
+      "text": "Describe how a DHCP server sets devices up, and what happens if it fails.",
+      "bullets": [
+        "A2.2.2"
+      ]
+    },
+    {
+      "text": "Describe the function of file, mail, web and proxy servers.",
+      "bullets": [
+        "A2.2.2"
+      ]
+    },
+    {
+      "text": "Explain how each type of server is made scalable, reliable and secure.",
+      "bullets": [
+        "A2.2.2"
+      ]
+    },
+    {
+      "text": "Evaluate an organisation's servers and suggest improvements.",
+      "bullets": [
+        "A2.2.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.7",
+    "2.3"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "how does DNS work",
+    "what does a DHCP server do",
+    "proxy server caching",
+    "web server vs file server",
+    "mail server function",
+    "load balancer"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-which-is-server",
+      "prompt": "A bus app on your phone asks a remote computer for departure times, which it sends back. Which is the server?",
+      "hint": "Which one provides the service?",
+      "options": [
+        {
+          "text": "the remote computer that sends the times",
+          "correct": true
+        },
+        {
+          "text": "the phone",
+          "correct": false
+        },
+        {
+          "text": "the phone's app",
+          "correct": false
+        },
+        {
+          "text": "both, equally",
+          "correct": false
+        }
+      ],
+      "explain": "The server provides; the client asks. Revise it in {{lesson:1.7}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the remote computer that sends the times"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-web-protocol",
+      "prompt": "Which [[protocol|protocol]] does a browser use to request a web page and receive it?",
+      "hint": "The page's address usually starts with its name.",
+      "options": [
+        {
+          "text": "HTTP, or HTTPS when encrypted",
+          "correct": true
+        },
+        {
+          "text": "DHCP",
+          "correct": false
+        },
+        {
+          "text": "the domain name itself",
+          "correct": false
+        },
+        {
+          "text": "a MAC address",
+          "correct": false
+        }
+      ],
+      "explain": "DHCP hands out addresses; pages travel by HTTP or [[https|HTTPS]]. Revise it in {{lesson:2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "HTTP, or HTTPS when encrypted"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "four-factors",
+      "heading": "What servers do, and the four factors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school has one computer handing out network addresses, one storing pupils' work and one checking web requests: three servers, each with one job."
+        },
+        {
+          "type": "text",
+          "text": "A server provides a service to clients over a network ({{lesson:1.7}}). For each of the six types below, questions weigh four factors."
+        },
+        {
+          "type": "text",
+          "text": "Function. The service given, and its steps."
+        },
+        {
+          "type": "text",
+          "text": "Scalability. Whether it copes as users and requests grow. Scaling up gives one server a faster processor, more RAM or more storage. Scaling out adds more servers that share the work."
+        },
+        {
+          "type": "text",
+          "text": "Reliability. Whether the service keeps running when a part fails."
+        },
+        {
+          "type": "definition",
+          "term": "single point of failure",
+          "statement": "A component whose failure stops the whole service, because nothing else can take over its job.",
+          "plain": "The one part everything depends on."
+        },
+        {
+          "type": "text",
+          "text": "Redundancy removes it: a standby server, disks that copy each other, backups, spare power supplies."
+        },
+        {
+          "type": "text",
+          "text": "Security. Logins, limited access rights, encryption, updates and a firewall ({{lesson:2.12}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-scale-up-out",
+          "question": "Distinguish between scaling a server up and scaling it out. [2]",
+          "steps": [
+            "First difference: what each one adds.",
+            "Second difference: what each does to a single point of failure."
+          ],
+          "answer": "Scaling up gives one server more resources, such as a faster processor or more RAM, whereas scaling out adds more servers that share the work. Scaling up still leaves a single point of failure, whereas scaling out lets the other servers carry on if one fails.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "scale up = more resources in one server; scale out = more servers sharing the work; up keeps a single point of failure, out does not",
+            "requires": [
+              [
+                "more resources",
+                "faster processor",
+                "more RAM"
+              ],
+              "whereas",
+              [
+                "adds more servers",
+                "more servers"
+              ],
+              "single point of failure"
+            ],
+            "forbids": [
+              "scaling up adds more servers",
+              "scaling out gives one server"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-remove-spof",
+          "prompt": "A sports club's booking system runs on one server. Which change removes its single point of failure?",
+          "hint": "What keeps bookings running if the server dies?",
+          "options": [
+            {
+              "text": "a second server that takes over when the first one fails",
+              "correct": true
+            },
+            {
+              "text": "a faster processor in the existing server",
+              "correct": false
+            },
+            {
+              "text": "twice as much RAM in the existing server",
+              "correct": false
+            },
+            {
+              "text": "a longer administrator password",
+              "correct": false
+            }
+          ],
+          "explain": "Only a second server keeps it running. More processor or RAM scales up the same server; a password is security.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a second server that takes over when the first one fails"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dns",
+      "heading": "DNS servers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You type harbourrowing.org, but packets are addressed with numbers. Something must look the number up, as your phone does for a contact."
+        },
+        {
+          "type": "definition",
+          "term": "domain name system (DNS)",
+          "statement": "A hierarchical, distributed system of servers that translates domain names into the IP addresses computers use to reach each other.",
+          "plain": "The internet's address book."
+        },
+        {
+          "type": "text",
+          "text": "People remember a [[domain-name|domain name]]; routers deliver packets by [[ip-address|IP address]] ({{lesson:2.8}}). No server could hold every name, so DNS is split into levels."
+        },
+        {
+          "type": "text",
+          "text": "Root servers. They know where each top-level domain (TLD) server, such as .org or .uk, is."
+        },
+        {
+          "type": "text",
+          "text": "TLD servers. Each knows the servers for names ending in its TLD."
+        },
+        {
+          "type": "text",
+          "text": "Authoritative name servers. Each holds the records for its own domains and gives the final answer."
+        },
+        {
+          "type": "text",
+          "text": "Resolvers. The DNS server a device asks first, run by its school, company or internet provider. It searches for the device and caches (stores for a set time) the answers."
+        },
+        {
+          "type": "figure",
+          "id": "2-5-dns-lookup",
+          "alt": "Diagram of a DNS lookup. On the left, a box labelled laptop (browser) sits at the top and a box labelled web server sits below it. In the middle, level with the laptop, is a box labelled DNS resolver (with cache). On the right is a column of three boxes: root server at the top, TLD server for .org in the middle, and authoritative name server at the bottom. A two-headed arrow labelled 1 name, 5 IP address joins the laptop and the resolver. Two-headed arrows labelled 2, 3 and 4 join the resolver to the root server, the TLD server and the authoritative name server in turn. A two-headed arrow labelled 6 HTTP request joins the laptop to the web server below it.",
+          "caption": "The numbers match the steps below."
+        },
+        {
+          "type": "text",
+          "text": "1. The browser checks its own cache, then the computer's. If neither has a recent answer, the computer sends the name to its resolver."
+        },
+        {
+          "type": "text",
+          "text": "2. The resolver checks its cache. If the answer isn't there, it asks a root server, which replies with the address of a .org TLD server."
+        },
+        {
+          "type": "text",
+          "text": "3. The .org server replies with the address of harbourrowing.org's authoritative name server."
+        },
+        {
+          "type": "text",
+          "text": "4. That server replies with the IP address."
+        },
+        {
+          "type": "text",
+          "text": "5. The resolver caches the address and passes it on. If the name doesn't exist, an error comes back instead."
+        },
+        {
+          "type": "text",
+          "text": "6. The browser sends its [[hypertext-transfer-protocol|HTTP]] request to the [[web-server|web server]] at that address. DNS never sends the page."
+        },
+        {
+          "type": "text",
+          "text": "Scalability. Each level handles its own part, and caching keeps most queries away from root and TLD servers."
+        },
+        {
+          "type": "text",
+          "text": "Reliability. A domain normally has two or more authoritative name servers, and root servers are copied at many sites. But if a network's only resolver fails, its users can't reach sites by name."
+        },
+        {
+          "type": "text",
+          "text": "Security. In DNS spoofing (cache poisoning), an attacker plants a false record in a resolver's cache, so users typing the right name are sent to a fake site. Digitally signed records let resolvers reject forged answers."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-dns",
+          "question": "A pupil types citymuseum.org into a browser. No cache holds its IP address yet. Describe how DNS servers let the browser reach the site. [4]",
+          "steps": [
+            "Start with where the name goes first.",
+            "Follow the queries down the hierarchy, one server per sentence.",
+            "Finish with what the browser does with the answer."
+          ],
+          "answer": "The computer sends the domain name to its DNS resolver. The resolver asks a root server, which refers it to the server for the .org top-level domain. The .org server refers it to the museum's authoritative name server, which returns the IP address for the name. The resolver returns that address to the computer, and the browser requests the page from the web server at that address.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "name to resolver; root refers to .org TLD; TLD refers to authoritative server, which returns the IP address; resolver returns it and browser requests the page from that address",
+            "requires": [
+              "resolver",
+              "root server",
+              "authoritative name server",
+              "IP address",
+              [
+                "web server at that address",
+                "requests the page"
+              ]
+            ],
+            "forbids": [
+              "DNS sends the web page",
+              "DNS server sends the page",
+              "the web server translates"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dns-resolver-down",
+          "prompt": "A school's only DNS resolver crashes; the internet link still works. What do pupils notice?",
+          "hint": "What does a browser need before contacting a site by name?",
+          "options": [
+            {
+              "text": "sites typed by name won't load, but a server can still be reached by its IP address",
+              "correct": true
+            },
+            {
+              "text": "nothing, because root servers answer their computers instead",
+              "correct": false
+            },
+            {
+              "text": "the websites they visit go offline",
+              "correct": false
+            },
+            {
+              "text": "their own computers lose their IP addresses",
+              "correct": false
+            }
+          ],
+          "explain": "Names can't be looked up, but a typed address needs no lookup. Computers ask their resolver, not root servers; their own addresses come from DHCP.",
+          "verify": {
+            "kind": "choice",
+            "truth": "sites typed by name won't load, but a server can still be reached by its IP address"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dhcp",
+      "heading": "DHCP servers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A visitor joins a library's Wi-Fi and is online in seconds, typing no settings. A DHCP server set the laptop up."
+        },
+        {
+          "type": "definition",
+          "term": "DHCP server",
+          "statement": "A server that automatically gives each device joining a network an IP address and the other settings it needs, such as the subnet mask, the default gateway and the DNS resolver's address, for a limited time called a lease.",
+          "plain": "The network's receptionist, handing out addresses."
+        },
+        {
+          "type": "text",
+          "text": "The default gateway is the router to other networks; the subnet mask marks the network part of an address ({{lesson:2.7}}). The server uses the [[dynamic-host-configuration-protocol|Dynamic Host Configuration Protocol (DHCP)]] ({{lesson:2.3}}), in four messages."
+        },
+        {
+          "type": "figure",
+          "id": "2-5-dhcp-lease",
+          "alt": "Diagram of DHCP setting up a new device. At the top left is a box labelled new device (no IP address yet); at the bottom right is a box labelled DHCP server (address pool). An arrow runs from the right side of the new device across the top and down into the top of the DHCP server, labelled 1 discover (broadcast) and 3 request. A second arrow runs from the left side of the DHCP server across the bottom and up into the bottom of the new device, labelled 2 offer and 4 acknowledge."
+        },
+        {
+          "type": "text",
+          "text": "1. Discover. The new device, with no address yet, broadcasts a request for any DHCP server."
+        },
+        {
+          "type": "text",
+          "text": "2. Offer. A DHCP server offers a free address from its pool, with the other settings."
+        },
+        {
+          "type": "text",
+          "text": "3. Request. The device asks to take that offer."
+        },
+        {
+          "type": "text",
+          "text": "4. Acknowledge. The server confirms and records the lease. The device must renew the lease before it ends; otherwise the address returns to the pool."
+        },
+        {
+          "type": "text",
+          "text": "Scalability. A pool leases only as many addresses as it holds, so a growing network needs a bigger pool, or shorter leases so departed devices' addresses return sooner."
+        },
+        {
+          "type": "text",
+          "text": "Reliability. If the DHCP server fails, devices holding a lease work until it ends, but new devices can't join. A second server with part of the pool removes this single point of failure."
+        },
+        {
+          "type": "text",
+          "text": "Security. DHCP doesn't check who sends an offer. A rogue DHCP server can name itself as the gateway or DNS resolver, so victims' traffic passes through the attacker. Switches can block offers from any port but the real server's."
+        },
+        {
+          "type": "example",
+          "id": "ex-dhcp-fails",
+          "question": "A café's only DHCP server stops working at 2 pm and stays down. Leases last 8 hours. A laptop joined at 1 pm, and a phone arrives at 3 pm. Explain what happens to each device. [4]",
+          "steps": [
+            "The laptop's lease began at 1 pm: what keeps working, and until when?",
+            "The phone has no address: what does it send, and what comes back?"
+          ],
+          "answer": "The laptop already holds a lease, so it keeps its IP address and stays online. Its requests to renew get no answer, so it loses the address when the lease ends at 9 pm. The phone broadcasts a discover message, but no DHCP server answers with an offer. So the phone gets no usable IP address and can't use the café's network.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "laptop keeps its leased address until the lease ends at 9 pm, renewals fail; phone's discover gets no offer, so no usable address",
+            "requires": [
+              "already holds a lease",
+              "9 pm",
+              "discover",
+              [
+                "no usable IP address",
+                "can't use the café's network"
+              ]
+            ],
+            "forbids": [
+              "laptop goes offline at once",
+              "laptop loses its address immediately"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dhcp-pool",
+          "prompt": "A DHCP pool runs from 10.4.0.20 to 10.4.0.119, and every address in the range can be leased. How many devices can hold a lease at once?",
+          "hint": "Is the first address of the range in the pool?",
+          "answer": {
+            "value": 100,
+            "tolerance": 0
+          },
+          "explain": "Count both ends: 119 − 20 + 1 = 100. Subtracting alone gives 99.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "119 - 20 + 1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rogue-dhcp",
+          "prompt": "A rogue DHCP server names the attacker's laptop as the DNS resolver. What can the attacker now do to devices that accept?",
+          "hint": "What does each device now ask the attacker?",
+          "options": [
+            {
+              "text": "send them to fake sites when pupils type real site names",
+              "correct": true
+            },
+            {
+              "text": "read every file on the file server",
+              "correct": false
+            },
+            {
+              "text": "switch off the real DHCP server",
+              "correct": false
+            },
+            {
+              "text": "change passwords on the mail server",
+              "correct": false
+            }
+          ],
+          "explain": "Lookups go to the attacker, who can answer with a fake site's address. That gives no access to other servers and doesn't stop the real DHCP server.",
+          "verify": {
+            "kind": "choice",
+            "truth": "send them to fake sites when pupils type real site names"
+          }
+        }
+      ]
+    },
+    {
+      "id": "file-mail",
+      "heading": "File servers and mail servers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A design team needs one latest version of its drawings; emailed copies soon differ."
+        },
+        {
+          "type": "definition",
+          "term": "file server",
+          "statement": "A server that stores files centrally on a network and lets authorised users open, save and share them, with access rights that control who can read or change each file.",
+          "plain": "A shared filing cabinet with a lock on each drawer."
+        },
+        {
+          "type": "text",
+          "text": "Users log in, and the server checks their access rights: pupils may read a course folder; teachers may also change it."
+        },
+        {
+          "type": "text",
+          "text": "Scalability: add disks; quotas cap each user's space. Reliability: mirrored disks (each file written to two) and backups kept away from the server. Security: logins and access rights; with all work in one place, ransomware can encrypt a lot, so backups must be out of its reach."
+        },
+        {
+          "type": "definition",
+          "term": "mail server",
+          "statement": "A server that sends, receives and stores email for its users: it passes each message they send to the recipient's mail server, and keeps incoming messages in each user's mailbox until the user reads or downloads them.",
+          "plain": "The network's post office."
+        },
+        {
+          "type": "text",
+          "text": "1. Your email app sends the message to your organisation's mail server, which checks you are logged in."
+        },
+        {
+          "type": "text",
+          "text": "2. The server asks DNS which mail server handles the recipient's domain, and sends the message there."
+        },
+        {
+          "type": "text",
+          "text": "3. That server checks it for spam and malware, then stores it in the recipient's mailbox until their app collects it."
+        },
+        {
+          "type": "text",
+          "text": "Scalability: mailbox limits; users spread across servers. Reliability: if the recipient's server is unreachable, the message is queued and retried for hours or days. Security: spam and phishing filters, attachment scanning, encryption between servers, sending only for logged-in users."
+        },
+        {
+          "type": "example",
+          "id": "ex-mail-function",
+          "question": "Describe the function of the mail servers when a pupil at one school emails a teacher at another school. [4]",
+          "steps": [
+            "The pupil's server: what it checks, and how it finds the destination.",
+            "The teacher's server: what it checks, and where the message waits."
+          ],
+          "answer": "The pupil's mail server accepts the message once it has checked that the pupil is logged in. It uses DNS to find the mail server for the teacher's school domain and sends the message there. The teacher's mail server checks the message for spam and malware. It stores the message in the teacher's mailbox until the teacher's email app collects it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "sender's server checks login, finds recipient's mail server through DNS and forwards; recipient's server filters spam and malware and stores in the mailbox until collected",
+            "requires": [
+              "logged in",
+              "DNS",
+              [
+                "spam",
+                "malware"
+              ],
+              "mailbox"
+            ],
+            "forbids": [
+              "sent directly to the teacher's computer",
+              "straight to the teacher's computer"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-file-rights",
+          "prompt": "Pupils have read-only access to the Maths folder and full access to their own folder. A pupil edits a Maths worksheet and clicks Save. What happens?",
+          "hint": "What does read-only allow, and where may this pupil write?",
+          "options": [
+            {
+              "text": "the save is refused, but the pupil can save a copy in their own folder",
+              "correct": true
+            },
+            {
+              "text": "the worksheet is changed for every pupil",
+              "correct": false
+            },
+            {
+              "text": "the file server deletes the worksheet",
+              "correct": false
+            },
+            {
+              "text": "the edit is saved and the teacher is emailed",
+              "correct": false
+            }
+          ],
+          "explain": "Read-only allows opening, not saving over; the pupil's own folder allows writing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the save is refused, but the pupil can save a copy in their own folder"
+          }
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "heading": "Web servers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On results morning, thousands of students open the same page within minutes. One web server alone would slow down or crash."
+        },
+        {
+          "type": "definition",
+          "term": "web server",
+          "statement": "A server that stores a website's files and, when a client sends an HTTP or HTTPS request, sends back the requested resource, such as a page, image or script, or an error message if it can't.",
+          "plain": "The computer that hands out web pages."
+        },
+        {
+          "type": "text",
+          "text": "For each request it finds the file, or builds the page with a program, often from a database. It replies with a status code, such as 404 when nothing exists at that [[uniform-resource-locator|URL]]."
+        },
+        {
+          "type": "definition",
+          "term": "load balancer",
+          "statement": "A device or program that receives all the requests for a service and shares them among several identical servers, sending none to a server that has failed.",
+          "plain": "A traffic officer for servers."
+        },
+        {
+          "type": "figure",
+          "id": "2-5-load-balancer",
+          "alt": "Diagram of a load balancer. On the left, a box labelled visitors' browsers is joined by a two-headed arrow to a cloud labelled internet. The internet is joined by a two-headed arrow to a box labelled load balancer. To its right is a column of three boxes, web server 1, web server 2 and web server 3, and the load balancer is joined to each of them by a two-headed arrow. On the far right, each web server is joined by a two-headed arrow to a cylinder labelled shared database."
+        },
+        {
+          "type": "text",
+          "text": "Scalability. Servers are added behind the load balancer as traffic grows and removed when it falls; cloud hosting can do this automatically ({{lesson:1.7}})."
+        },
+        {
+          "type": "text",
+          "text": "Reliability. The load balancer checks each server regularly, and a failed server's requests go to the others. The load balancer is usually doubled too."
+        },
+        {
+          "type": "text",
+          "text": "Security. Anyone on the internet can reach a public web server. [[https|HTTPS]] with a digital certificate encrypts data and proves the site is genuine. A firewall lets in only web traffic, software is patched, and user input is checked ({{lesson:2.13}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-load-balancer",
+          "question": "An online ticket shop runs on three identical web servers behind a load balancer. Explain how this makes the shop more scalable and more reliable than one web server. [4]",
+          "steps": [
+            "Scalability: requests, then growth.",
+            "Reliability: one server fails, then the effect for customers."
+          ],
+          "answer": "The load balancer shares incoming requests among the three servers, so no single server is overloaded when many customers visit. As demand grows, more servers can be added behind the load balancer. If one server fails, the load balancer sends its requests to the other two. So the shop stays online, because no single web server is a single point of failure.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "requests shared so none overloaded; servers added as demand grows; failed server's requests go to others; no single point of failure",
+            "requires": [
+              "shares",
+              "overloaded",
+              "added",
+              "fails",
+              "single point of failure"
+            ],
+            "forbids": [
+              "load balancer stores the pages"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-scale-december",
+          "prompt": "A web shop's traffic triples each December. What copes without paying for idle capacity all year?",
+          "hint": "Which option can grow for one month and shrink again?",
+          "options": [
+            {
+              "text": "add web servers behind its load balancer for December, then remove them",
+              "correct": true
+            },
+            {
+              "text": "replace its web server with one big enough for December",
+              "correct": false
+            },
+            {
+              "text": "give its DHCP server a larger address pool",
+              "correct": false
+            },
+            {
+              "text": "put a proxy server in front of its staff computers",
+              "correct": false
+            }
+          ],
+          "explain": "Scaling out adds servers for one month only. A bigger server idles for eleven months; DHCP and proxy servers don't serve customers.",
+          "verify": {
+            "kind": "choice",
+            "truth": "add web servers behind its load balancer for December, then remove them"
+          }
+        }
+      ]
+    },
+    {
+      "id": "proxy",
+      "heading": "Proxy servers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Thirty pupils open one video. Without a go-between, it crosses the internet link 30 times."
+        },
+        {
+          "type": "definition",
+          "term": "proxy server",
+          "statement": "A server between clients and the internet that forwards each client's request on its behalf, using its own IP address, and passes the reply back; it can also cache, filter and log requests.",
+          "plain": "A go-between for web requests."
+        },
+        {
+          "type": "figure",
+          "id": "2-5-proxy",
+          "alt": "Diagram of a proxy server. On the left, a dashed frame labelled School LAN holds three boxes stacked one above the other, labelled laptop 1, laptop 2 and laptop 3, and to their right a box labelled proxy server (cache, filter, log). Each laptop is joined to the proxy server by a two-headed arrow. Outside the frame, a two-headed arrow labelled proxy's IP address joins the proxy server to a cloud labelled internet, and a two-headed arrow joins the internet to a box labelled web server on the far right."
+        },
+        {
+          "type": "text",
+          "text": "Caching. It keeps copies of what it fetches, and answers later requests for the same item from the cache while the copy is up to date: faster, and the internet link isn't used."
+        },
+        {
+          "type": "text",
+          "text": "Filtering and logging. It blocks banned sites and can record which sites each user visits."
+        },
+        {
+          "type": "text",
+          "text": "Hiding addresses. Websites see the proxy's IP address, not the client's, so inside devices are harder to target."
+        },
+        {
+          "type": "text",
+          "text": "Scalability: caching cuts internet traffic, but a busy proxy is a bottleneck. Reliability: if the only proxy fails, devices using it lose web access. Security: it sees every request, so it must be trusted and protected. With HTTPS (unless it decrypts traffic) it sees only the site name, so it can block a site but not filter inside it."
+        },
+        {
+          "type": "example",
+          "id": "ex-proxy-cache",
+          "question": "A school puts a caching proxy server between its 600 computers and its internet connection. Explain how this speeds up web browsing for pupils. [3]",
+          "steps": [
+            "What does the proxy keep after fetching an item?",
+            "What happens when a second pupil asks for the same item, and why is that faster?"
+          ],
+          "answer": "The proxy keeps a copy of each page and file it fetches from the internet. When another pupil requests the same item, the proxy sends its stored copy across the school's fast local network. This is quicker than fetching it again over the slower internet connection, which also leaves more capacity for other requests.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "proxy keeps copies; repeat requests served from the copy over the LAN; quicker than the internet connection and frees capacity",
+            "requires": [
+              "copy",
+              "same item",
+              [
+                "quicker",
+                "faster"
+              ],
+              "internet connection"
+            ],
+            "forbids": [
+              "proxy makes the internet connection faster"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-proxy-address",
+          "prompt": "A laptop (private address 10.1.4.27) visits a news site through the school's proxy (public address 203.0.113.9). Which address does the site see?",
+          "hint": "Who actually sends the request to the news site?",
+          "options": [
+            {
+              "text": "the proxy's address, 203.0.113.9",
+              "correct": true
+            },
+            {
+              "text": "the laptop's address, 10.1.4.27",
+              "correct": false
+            },
+            {
+              "text": "both addresses, side by side",
+              "correct": false
+            },
+            {
+              "text": "the school's DNS resolver's address",
+              "correct": false
+            }
+          ],
+          "explain": "The proxy forwards the request in its own name, so only its address reaches the site. The resolver only looks up names.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the proxy's address, 203.0.113.9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scenarios",
+      "heading": "Weighing servers in a scenario",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A case-study question asks you to judge an organisation's servers. Tie each point to its users: what happens to them if a server fails or is attacked?"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l} \\text{Server} & \\text{Function} & \\text{If it fails} & \\text{Main security risk} \\\\ \\hline \\text{DNS} & \\text{names to IP addresses} & \\text{sites unreachable by name} & \\text{false records, fake sites} \\\\ \\text{DHCP} & \\text{leases addresses, settings} & \\text{new devices can't join} & \\text{rogue server misdirects} \\\\ \\text{File} & \\text{shared central storage} & \\text{shared files unavailable} & \\text{unauthorised access, ransomware} \\\\ \\text{Mail} & \\text{sends, receives, stores email} & \\text{mail queues or bounces} & \\text{spam, phishing, malware} \\\\ \\text{Web} & \\text{answers HTTP(S) requests} & \\text{website offline} & \\text{open to the whole internet} \\\\ \\text{Proxy} & \\text{forwards, caches, filters} & \\text{no web access through it} & \\text{sees every request} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-clinic",
+          "question": "A clinic with 40 staff keeps patient records on its own file server. Its mail server, which receives email from the internet, runs on the same computer. Evaluate this arrangement for reliability and security, and suggest one improvement. [6]",
+          "steps": [
+            "Strength: who controls access.",
+            "Limitations: one computer for two services; an internet-facing mail server beside the records.",
+            "Judgement, then one improvement with its reason."
+          ],
+          "answer": "Keeping the records on its own file server lets the clinic set access rights, so each record is seen only by staff who need it. However, one computer running both services is a single point of failure: if it breaks, staff lose the records and email together. The mail server accepts connections from the internet, so an attacker who breaks in through it is already on the computer holding the records. Phishing emails and malware attachments are therefore a direct risk to patient data. On balance, the arrangement is too risky for confidential records. The clinic should move email to a separate server and add a mirrored second file server with off-site backups, so a fault or an email attack can't reach the records.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "control of access rights; single point of failure for both services; internet-facing mail server on the records' computer; phishing and malware; judgement and a separating improvement",
+            "requires": [
+              "access rights",
+              "single point of failure",
+              "internet",
+              [
+                "phishing",
+                "malware"
+              ],
+              "on balance",
+              "separate"
+            ],
+            "forbids": [
+              "no risks",
+              "completely secure"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hotel-dhcp",
+          "prompt": "In a hotel, guests already online browse normally, but guests arriving this evening can't connect: their phones get no IP address. Which server has most likely failed?",
+          "hint": "Which server hands out addresses, and why are earlier guests unaffected?",
+          "options": [
+            {
+              "text": "the DHCP server",
+              "correct": true
+            },
+            {
+              "text": "the DNS resolver",
+              "correct": false
+            },
+            {
+              "text": "the proxy server",
+              "correct": false
+            },
+            {
+              "text": "the web server",
+              "correct": false
+            }
+          ],
+          "explain": "Earlier guests still hold leases. A failed resolver or proxy would stop everyone's browsing, and a web server gives out no addresses.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the DHCP server"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "DNS turns domain names into IP addresses: on a cache miss the resolver asks a root server, a TLD server, then the authoritative name server, and returns the IP address, or an error if the name doesn't exist. DNS never sends the page."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Reliability: no single point of failure (a second server, mirrored disks, backups). Scalability: scale up (a more powerful server) or out (more servers sharing the work). Security: logins, access rights, encryption, patching, firewalls."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "DHCP server: leases each joining device an IP address, subnet mask, default gateway and DNS resolver address (discover, offer, request, acknowledge). If it fails, devices holding a lease work until it ends; new devices can't join."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "File server: central shared storage with access rights and backups. Mail server: sends for logged-in users, finds the recipient's mail server through DNS, filters spam and malware, stores mail in mailboxes, queues and retries if the other server is down."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Web server: returns the requested resource, or an error, for each HTTP or HTTPS request. A load balancer shares requests among identical web servers: add servers as traffic grows; a failed server's requests go to the others."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Proxy server: forwards clients' requests under its own IP address; caches repeated content, filters and logs requests, hides clients' addresses. A single proxy can become a bottleneck and is a single point of failure, and it sees every request."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that the DNS server sends the web page. It returns only the IP address; the browser then requests the page from the web server at that address.",
+    "Describing DNS as one server holding every name. Name the resolver, root, TLD and authoritative servers.",
+    "Saying a DHCP server gives a permanent address. It leases it for a set time.",
+    "Answering reliability with \"it is a powerful server\". Reliability comes from redundancy: a second server, mirrored disks, backups."
+  ],
+  "examTips": [
+    "\"Describe how a DNS server functions\" (Paper 1, section A): one step per sentence, in order: resolver, cache, root, TLD, authoritative server, IP address back to the browser, or an error.",
+    "For scalability, reliability or security, name the mechanism and its effect in the scenario: \"a second DHCP server holds part of the pool, so new devices can still join if one fails\", not \"it is more reliable\".",
+    "\"Evaluate\" an organisation's servers (Paper 1, section B): weigh benefits against limitations for its users, then give a judgement with a reason."
+  ],
+  "readingMinutes": 30
+}

@@ -1,0 +1,796 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "4.10",
+  "slug": "genetic-algorithms",
+  "title": "Genetic algorithms",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "A [[genetic-algorithm|genetic algorithm]] solves optimisation problems the way evolution does. It scores a population of candidate solutions with a [[fitness-function|fitness function]], breeds the fitter ones by selection, [[crossover|crossover]] and [[mutation|mutation]], and repeats over many generations until a termination condition is met. It finds very good, though not guaranteed best, answers to problems such as route planning.",
+  "goals": [
+    {
+      "text": "Describe what a genetic algorithm is, and identify the chromosome, population and fitness function in a given problem.",
+      "bullets": [
+        "A4.3.7"
+      ]
+    },
+    {
+      "text": "Describe the steps of a genetic algorithm, from the initial population to the termination condition.",
+      "bullets": [
+        "A4.3.7"
+      ]
+    },
+    {
+      "text": "Apply selection, crossover and mutation to small chromosomes, and explain why mutation is needed.",
+      "bullets": [
+        "A4.3.7"
+      ]
+    },
+    {
+      "text": "Describe how a genetic algorithm plans a route for the travelling salesperson problem, keeping every route valid.",
+      "bullets": [
+        "A4.3.7"
+      ]
+    },
+    {
+      "text": "Evaluate the use of a genetic algorithm in a real-world scenario.",
+      "bullets": [
+        "A4.3.7"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.9"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "genetic algorithm steps",
+    "fitness function",
+    "crossover and mutation",
+    "travelling salesperson problem genetic algorithm",
+    "roulette wheel selection",
+    "GA termination condition"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-rl-reward",
+      "prompt": "A reinforcement learning [[agent|agent]] controls a lift. After it moves the lift to a floor, what tells it how well that action worked?",
+      "hint": "The agent has no correct answers to copy; it only gets feedback after acting.",
+      "options": [
+        {
+          "text": "the reward it receives",
+          "correct": true
+        },
+        {
+          "text": "the label in its training data",
+          "correct": false
+        },
+        {
+          "text": "the policy it follows",
+          "correct": false
+        },
+        {
+          "text": "the state it starts in",
+          "correct": false
+        }
+      ],
+      "explain": "The environment returns a reward after each action. Labels belong to supervised learning, the policy chooses actions, and the state describes the situation. Revise it in {{lesson:4.9}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the reward it receives"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-count-orders",
+      "prompt": "In how many different orders can 3 books be placed on a shelf?",
+      "hint": "Count the choices for the first book, then the second, then the last.",
+      "answer": {
+        "value": 6,
+        "tolerance": 0
+      },
+      "explain": "3 choices for the first, 2 for the second and 1 for the last: 3 × 2 × 1 = 6.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "factorial(3)",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "idea",
+      "heading": "Evolving solutions: population and fitness",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A hiker can carry 9 kg, but six useful items weigh 15 kg. Six items give only $2^6 = 64$ choices to try; 60 items give more than $10^{18}$, far too many to check."
+        },
+        {
+          "type": "definition",
+          "term": "genetic algorithm",
+          "statement": "An optimisation method modelled on natural selection. It keeps a population of candidate solutions, scores each one with a fitness function, and breeds new candidates from the fitter ones by selection, crossover and mutation, generation after generation, until a termination condition is met.",
+          "plain": "Let good answers breed, keep the best children, and repeat."
+        },
+        {
+          "type": "text",
+          "text": "A [[genetic-algorithm|genetic algorithm]] borrows its words from biology. One candidate solution is an individual, and the way it is written down, often as a string of bits, numbers or letters, is its chromosome. Each position in the chromosome is a gene. The set of candidates the algorithm holds at one time is the population, and each new population is a generation."
+        },
+        {
+          "type": "text",
+          "text": "For the backpack, a chromosome has one bit per item: 1 means packed and 0 means left behind. Bit 1 is the leftmost bit."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|c|c} \\text{Bit} & \\text{Item} & \\text{Mass (kg)} & \\text{Usefulness} \\\\ \\hline 1 & \\text{water} & 4 & 9 \\\\ 2 & \\text{tent} & 5 & 8 \\\\ 3 & \\text{stove} & 2 & 4 \\\\ 4 & \\text{camera} & 1 & 2 \\\\ 5 & \\text{first-aid kit} & 1 & 6 \\\\ 6 & \\text{book} & 2 & 1 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "So the chromosome 101110 packs the water, the stove, the camera and the first-aid kit, and leaves the tent and the book."
+        },
+        {
+          "type": "definition",
+          "term": "fitness function",
+          "statement": "A function that gives every candidate solution a score for how well it solves the problem, so candidates can be compared and the fitter ones chosen more often as parents.",
+          "plain": "The judge that marks each answer."
+        },
+        {
+          "type": "text",
+          "text": "Here the fitness is the total usefulness of the packed items, but 0 if they weigh more than 9 kg. The first population might hold these four candidates:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c} \\text{Candidate} & \\text{Chromosome} & \\text{Mass (kg)} & \\text{Fitness} \\\\ \\hline \\text{A} & \\text{110010} & 10 & 0 \\\\ \\text{B} & \\text{101110} & 8 & 21 \\\\ \\text{C} & \\text{011010} & 8 & 18 \\\\ \\text{D} & \\text{100011} & 7 & 16 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "B packs 4 + 2 + 1 + 1 = 8 kg, so it is allowed, and its fitness is 9 + 4 + 2 + 6 = 21. A weighs 10 kg, so it breaks the limit and scores 0. A [[fitness-function|fitness function]] must reward exactly what the problem wants: if it ignored the mass, the algorithm would happily pack everything."
+        },
+        {
+          "type": "text",
+          "text": "Where they are used. Delivery routes, clash-free timetables, wing or antenna shapes scored in a simulation, game characters' behaviour, and the settings of other machine learning models. Each has a huge number of possible solutions, a way to score any one, and needs a very good answer rather than a proven best one."
+        },
+        {
+          "type": "text",
+          "text": "Unlike the [[agent|agent]] in {{lesson:4.9}}, which learns one policy by acting, a genetic algorithm improves a whole population of complete solutions at once."
+        },
+        {
+          "type": "example",
+          "id": "ex-fitness-role",
+          "question": "Explain how a genetic algorithm uses its fitness function. [3]",
+          "steps": [
+            "Say what the fitness function gives each candidate.",
+            "Say what the score measures.",
+            "Link the score to selection: what happens to fitter candidates and their features."
+          ],
+          "answer": "The fitness function gives every candidate solution in the population a score. The score measures how well that candidate solves the problem, such as how short a route is. Candidates with higher fitness are more likely to be selected as parents, so their features are passed on to the next generation.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "scores each candidate; measures how well it solves the problem; fitter candidates more likely selected so features passed on",
+            "requires": [
+              [
+                "a score",
+                "scores"
+              ],
+              [
+                "how well",
+                "how good",
+                "how close"
+              ],
+              [
+                "more likely to be selected",
+                "more likely to be chosen"
+              ],
+              [
+                "passed on",
+                "inherited"
+              ]
+            ],
+            "forbids": [
+              "randomly selected"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fitness-pack",
+          "prompt": "Using the same items, the 9 kg limit and the same fitness function, what is the fitness of the chromosome 010111?",
+          "hint": "Find the packed items, check their total mass first, then add their usefulness.",
+          "answer": {
+            "value": 17,
+            "tolerance": 0
+          },
+          "explain": "010111 packs the tent, camera, first-aid kit and book: 5 + 1 + 1 + 2 = 9 kg, which is within the limit. The fitness is 8 + 2 + 6 + 1 = 17.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "8 + 2 + 6 + 1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-seating-chromosome",
+          "prompt": "A genetic algorithm seats 40 wedding guests at 5 tables. It scores each seating plan by how many guests sit with friends. What does one chromosome hold?",
+          "hint": "A chromosome is one candidate solution, written down in full.",
+          "options": [
+            {
+              "text": "one whole seating plan, giving a table for every guest",
+              "correct": true
+            },
+            {
+              "text": "the number of guests who sit with friends",
+              "correct": false
+            },
+            {
+              "text": "every seating plan in the current generation",
+              "correct": false
+            },
+            {
+              "text": "the table chosen for one guest",
+              "correct": false
+            }
+          ],
+          "explain": "Each chromosome is one complete candidate: a table number for each of the 40 guests. The number of guests sitting with friends is its fitness score, every plan held at once is the population, and the table for one guest is a single gene.",
+          "verify": {
+            "kind": "choice",
+            "truth": "one whole seating plan, giving a table for every guest"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-suits-ga",
+          "prompt": "Which task suits a genetic algorithm best?",
+          "hint": "Does the task have one correct answer that a fast, exact method already finds?",
+          "options": [
+            {
+              "text": "building an exam timetable for 300 students with no clashes",
+              "correct": true
+            },
+            {
+              "text": "sorting 5000 names into alphabetical order",
+              "correct": false
+            },
+            {
+              "text": "finding the total of a shopping bill",
+              "correct": false
+            },
+            {
+              "text": "looking up a customer record by its ID",
+              "correct": false
+            }
+          ],
+          "explain": "The timetable has a vast number of arrangements, each scored by counting clashes. The other three tasks have fast exact methods that always give the one correct answer.",
+          "verify": {
+            "kind": "choice",
+            "truth": "building an exam timetable for 300 students with no clashes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "heading": "The genetic algorithm loop",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A plant breeder sows many seeds, keeps the plants that grow best, cross-pollinates them and sows their seeds the next year. A genetic algorithm does the same thing in seconds, and it needs a rule for when to stop."
+        },
+        {
+          "type": "definition",
+          "term": "termination condition",
+          "statement": "The test that ends a genetic algorithm, such as reaching a maximum number of generations or a time limit, a candidate reaching a target fitness, or the best fitness not improving for a set number of generations because the population has converged.",
+          "plain": "The rule for when to stop breeding."
+        },
+        {
+          "type": "figure",
+          "id": "4-10-ga-loop",
+          "alt": "Flowchart of a genetic algorithm. Start leads down to a process box, Create an initial population of candidate solutions, then down to Evaluate the fitness of every candidate, then down to a decision, Termination condition met? Yes goes down to an output box, Output the fittest candidate found, and then down to Stop. No goes right to Select parents (fitter ones more likely), then down to Crossover: combine pairs of parents into offspring, then down to Mutation: small random changes to the offspring. From the mutation box an arrow runs out to the right, up and back left into Evaluate the fitness of every candidate, so each new generation is evaluated and the loop repeats until the termination condition is met.",
+          "caption": "One pass round the loop makes one new generation."
+        },
+        {
+          "type": "text",
+          "text": "1. Initialisation. Create the first population. Random candidates are usual, because they spread across many different kinds of solution. Seeding the population with known good solutions can save generations, but it risks starting with too little variety."
+        },
+        {
+          "type": "text",
+          "text": "2. Evaluation. Use the [[fitness-function|fitness function]] to score every candidate."
+        },
+        {
+          "type": "text",
+          "text": "3. Termination check. If the termination condition is met, stop and output the fittest candidate found. Otherwise carry on."
+        },
+        {
+          "type": "text",
+          "text": "4. Selection. Choose candidates to be parents, with fitter candidates more likely to be chosen."
+        },
+        {
+          "type": "text",
+          "text": "5. [[crossover|Crossover]]. Combine pairs of parents to make offspring that inherit parts of both."
+        },
+        {
+          "type": "text",
+          "text": "6. [[mutation|Mutation]]. Make small random changes to a few genes of the offspring. The offspring form the new generation, replacing the old one, and the loop repeats from step 2."
+        },
+        {
+          "type": "text",
+          "text": "Elitism. Many genetic algorithms copy the best one or two candidates straight into the next generation, unchanged. Crossover and mutation can then never lose the best solution found so far."
+        },
+        {
+          "type": "text",
+          "text": "Population size. A larger population holds more variety, so a near-optimal solution is more likely, but each generation takes longer to score. Population size, mutation rate and the generation limit are [[hyperparameter|hyperparameters]], set before the run."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-steps",
+          "question": "Describe the steps a genetic algorithm takes to find a solution to an optimisation problem. [6]",
+          "steps": [
+            "Give the steps in order, one sentence each, and say what each step does.",
+            "Finish with the loop and when it stops: mark schemes give a mark for the repetition and the stopping condition."
+          ],
+          "answer": "An initial population of candidate solutions is created, often at random so that it is varied. A fitness function evaluates every candidate and gives it a score. Parents are selected, with fitter candidates more likely to be chosen. Crossover combines pairs of parents to make offspring that inherit features from both. Mutation makes small random changes to some offspring, which keeps variety in the population. The offspring form a new generation, and the steps are repeated from the evaluation until a termination condition is met, such as a maximum number of generations, when the fittest candidate found is output.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "initial population; fitness evaluation; selection; crossover; mutation; repeat until termination condition, output fittest",
+            "requires": [
+              "initial population",
+              "fitness function",
+              [
+                "are selected",
+                "selection"
+              ],
+              "crossover",
+              "mutation",
+              [
+                "repeated",
+                "repeats"
+              ],
+              "termination condition"
+            ],
+            "forbids": [
+              "always finds the optimal",
+              "guarantees the best"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-missing-step",
+          "prompt": "A student describes a genetic algorithm: create a random population; evaluate each candidate's fitness; apply crossover; apply mutation; repeat until 200 generations have run. Which step is missing?",
+          "hint": "Go round the loop in the flowchart and tick off each step the student gave.",
+          "options": [
+            {
+              "text": "selecting the parents",
+              "correct": true
+            },
+            {
+              "text": "a termination condition",
+              "correct": false
+            },
+            {
+              "text": "creating an initial population",
+              "correct": false
+            },
+            {
+              "text": "evaluating the fitness",
+              "correct": false
+            }
+          ],
+          "explain": "Nothing chooses which candidates breed, so fitness would have no effect on the next generation. The 200-generation limit is the termination condition, and the population and evaluation are both there.",
+          "verify": {
+            "kind": "choice",
+            "truth": "selecting the parents"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-population-size",
+          "prompt": "A team doubles the population size of a genetic algorithm and changes nothing else. What is the most likely effect?",
+          "hint": "Think about variety, and about how many candidates must be scored each generation.",
+          "options": [
+            {
+              "text": "more variety, but each generation takes longer to evaluate",
+              "correct": true
+            },
+            {
+              "text": "the best possible solution is now guaranteed",
+              "correct": false
+            },
+            {
+              "text": "each generation runs faster because there are more parents",
+              "correct": false
+            },
+            {
+              "text": "mutation is no longer needed",
+              "correct": false
+            }
+          ],
+          "explain": "More candidates mean more variety and more fitness scores per generation. Nothing guarantees the best solution, and mutation is still needed for gene values no candidate has.",
+          "verify": {
+            "kind": "choice",
+            "truth": "more variety, but each generation takes longer to evaluate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "operators",
+      "heading": "Selection, crossover and mutation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Children inherit a mix of their parents' features, plus the odd random change of their own. Crossover copies the first idea and mutation the second, and selection decides who the parents are."
+        },
+        {
+          "type": "text",
+          "text": "Roulette-wheel selection. Each candidate's chance of being picked is its fitness divided by the total fitness. In the backpack population the total is 0 + 21 + 18 + 16 = 55, so C is picked with probability $\\frac{18}{55} \\approx 0.33$, and A is never picked."
+        },
+        {
+          "type": "text",
+          "text": "Tournament selection. A few candidates are picked at random, and the fittest of them becomes a parent. Weaker candidates sometimes win, which keeps variety."
+        },
+        {
+          "type": "definition",
+          "term": "crossover",
+          "statement": "The step in a genetic algorithm that makes offspring by combining parts of two parent chromosomes, so each child inherits features from both parents.",
+          "plain": "Mixing two good answers to make new ones."
+        },
+        {
+          "type": "text",
+          "text": "Single-point crossover. Choose a point along the chromosome. Child 1 takes the genes before the point from parent 1 and the genes after it from parent 2; child 2 takes the opposite parts. Here B and C are crossed after bit 3:"
+        },
+        {
+          "type": "figure",
+          "id": "4-10-single-point",
+          "alt": "Four rows of six cells showing single-point crossover, with bit positions 1 to 6 written above the first row. Parent 1 holds 1, 0, 1, 1, 1, 0. Parent 2 holds 0, 1, 1, 0, 1, 0. The crossover point is after bit 3, and bits 4 to 6 are highlighted in every row. Child 1 holds 1, 0, 1, 0, 1, 0: bits 1 to 3 from parent 1 and highlighted bits 4 to 6 from parent 2. Child 2 holds 0, 1, 1, 1, 1, 0: bits 1 to 3 from parent 2 and highlighted bits 4 to 6 from parent 1.",
+          "caption": "The tails after the crossover point swap over."
+        },
+        {
+          "type": "text",
+          "text": "Child 1, 101010, packs water, stove and first-aid kit: 7 kg and fitness 19. Child 2, 011110, packs tent, stove, camera and first-aid kit: 9 kg and fitness 20. Neither beats B, which shows that crossover can make worse children as well as better ones; selection then favours whichever is fitter."
+        },
+        {
+          "type": "definition",
+          "term": "mutation",
+          "statement": "A small random change to an offspring's chromosome, such as flipping one bit or swapping two genes, made with a low probability to keep variety in the population.",
+          "plain": "An occasional random tweak."
+        },
+        {
+          "type": "text",
+          "text": "Bit-flip mutation changes a 0 to a 1 or a 1 to a 0. The mutation rate is kept low, perhaps 1 gene in 100. Too low a rate lets the population become all alike; too high a rate destroys good solutions and turns the search into random guessing."
+        },
+        {
+          "type": "text",
+          "text": "Why both are needed. Crossover only rearranges genes the parents already have: if every candidate has a 0 at bit 3, no crossover can pack the stove. The population can settle on a local optimum, better than its close neighbours but not the best overall. Mutation brings missing values back."
+        },
+        {
+          "type": "example",
+          "id": "ex-crossover-mutation",
+          "question": "Candidates D = 100011 and C = 011010 from the backpack population are selected as parents. Single-point crossover is applied after bit 4, and then mutation flips bit 3 of the first child. State the two children and their fitness, and the mutated first child and its fitness. [4]",
+          "steps": [
+            "Child 1: bits 1 to 4 of D (1000) and bits 5 and 6 of C (10) give 100010. It packs the water and the first-aid kit: 5 kg, fitness 9 + 6 = 15.",
+            "Child 2: bits 1 to 4 of C (0110) and bits 5 and 6 of D (11) give 011011. It packs the tent, stove, first-aid kit and book: 10 kg, over the limit, so its fitness is 0.",
+            "Mutation: bit 3 of 100010 changes from 0 to 1, giving 101010. The stove is added: 7 kg, fitness 9 + 4 + 6 = 19.",
+            "Check: each child has six bits, and each bit comes from the parent on that side of the point."
+          ],
+          "answer": "Child 1 is 100010 with fitness 15. Child 2 is 011011, which weighs 10 kg, so its fitness is 0. After mutation the first child is 101010, with fitness 19.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "children 100010 (15) and 011011 (0); mutated 101010 (19)",
+            "requires": [
+              "100010",
+              "011011",
+              "101010",
+              [
+                "fitness 19",
+                "fitness is 19"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-why-mutation",
+          "question": "Explain why a genetic algorithm uses mutation as well as crossover. [3]",
+          "steps": [
+            "Start with what crossover cannot do.",
+            "Say what goes wrong for the population without mutation.",
+            "Say how mutation fixes it."
+          ],
+          "answer": "Crossover only recombines genes that are already in the parents, so it cannot create a gene value that no candidate has. If a useful value is lost from every candidate, the population can converge on a local optimum and stop improving. Mutation makes small random changes that bring new values back into the population, which keeps it varied and lets the search escape the local optimum.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "crossover only recombines existing genes; population can converge on a local optimum; mutation adds random new values and variety",
+            "requires": [
+              [
+                "only recombines",
+                "already in the parents"
+              ],
+              "local optimum",
+              "random",
+              [
+                "varied",
+                "variety",
+                "diversity"
+              ]
+            ],
+            "forbids": [
+              "mutation combines"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-roulette",
+          "prompt": "A population has four candidates with fitness 12, 5, 9 and 14. With roulette-wheel selection, what is the probability that the candidate with fitness 14 is chosen in one spin? Give a decimal to 2 decimal places.",
+          "hint": "Its slice of the wheel is its fitness out of the total fitness.",
+          "answer": {
+            "value": 0.35,
+            "tolerance": 0.005
+          },
+          "explain": "The total fitness is 12 + 5 + 9 + 14 = 40, so the probability is $\\frac{14}{40} = 0.35$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "14/(12 + 5 + 9 + 14)",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-crossover-new",
+          "prompt": "Parents 110100 and 001011 undergo single-point crossover after bit 2. Which pair of children is produced?",
+          "hint": "Split both parents after the second bit, then swap the tails.",
+          "options": [
+            {
+              "text": "111011 and 000100",
+              "correct": true
+            },
+            {
+              "text": "110011 and 001100",
+              "correct": false
+            },
+            {
+              "text": "101011 and 010100",
+              "correct": false
+            },
+            {
+              "text": "110100 and 001011",
+              "correct": false
+            }
+          ],
+          "explain": "11 + 1011 gives 111011, and 00 + 0100 gives 000100. The second pair splits after bit 3, the third after bit 1, and the last is the parents unchanged.",
+          "verify": {
+            "kind": "choice",
+            "truth": "111011 and 000100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "routes",
+      "heading": "Route planning: the travelling salesperson problem",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bakery van leaves its depot D each morning, drops bread at four shops P, Q, R and S, and comes back. Every extra kilometre costs fuel and time, so the order of the stops matters."
+        },
+        {
+          "type": "definition",
+          "term": "travelling salesperson problem",
+          "statement": "The problem of finding the shortest route that visits every one of a set of locations exactly once and returns to the starting point.",
+          "plain": "The shortest round trip through every stop."
+        },
+        {
+          "type": "text",
+          "text": "With n shops and a fixed depot there are n! orders, counting each round trip in both directions: 4 shops give 24, 10 give $3\\,628\\,800$ and 20 about $2.4 \\times 10^{18}$. Checking every route soon becomes impossible."
+        },
+        {
+          "type": "text",
+          "text": "Distances between the depot and the shops, in km:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|ccccc} & \\text{D} & \\text{P} & \\text{Q} & \\text{R} & \\text{S} \\\\ \\hline \\text{D} & - & 4 & 6 & 7 & 5 \\\\ \\text{P} & 4 & - & 3 & 8 & 6 \\\\ \\text{Q} & 6 & 3 & - & 4 & 9 \\\\ \\text{R} & 7 & 8 & 4 & - & 3 \\\\ \\text{S} & 5 & 6 & 9 & 3 & - \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Chromosome. The order of the shops, such as P Q R S, which means D → P → Q → R → S → D. The depot is fixed at both ends, so it is not part of the chromosome."
+        },
+        {
+          "type": "text",
+          "text": "Fitness. The total distance, where shorter is fitter. P Q R S is 4 + 3 + 4 + 3 + 5 = 19 km. To make a higher score mean a better route, the fitness can be 1 ÷ distance, so this route scores $\\frac{1}{19}$."
+        },
+        {
+          "type": "text",
+          "text": "Crossover must keep routes valid. Single-point crossover of P Q R S and S P R Q after position 2 gives P Q R Q: Q twice and no S. Order crossover keeps the first part of parent 1, P Q, then adds the missing shops in parent 2's order: S before R, so the child is P Q S R (26 km)."
+        },
+        {
+          "type": "figure",
+          "id": "4-10-route-crossover",
+          "alt": "Four rows of four cells showing crossover on delivery routes, with positions 1 to 4 written above the first row. Parent 1 holds P, Q, R, S. Parent 2 holds S, P, R, Q. The row labelled single-point child holds P, Q, R, Q: P and Q from parent 1, then R and Q from parent 2, with both Q cells highlighted because Q appears twice and S is missing. The row labelled order crossover child holds P, Q, S, R: P and Q kept from parent 1, then S and R highlighted, the missing shops added in the order they appear in parent 2.",
+          "caption": "Order crossover keeps every shop exactly once."
+        },
+        {
+          "type": "text",
+          "text": "Mutation must keep routes valid too. Swap mutation exchanges two shops. Swapping S and R in P Q S R gives P Q R S, the 19 km route, so one mutation turned a poor child into the best route in this small example."
+        },
+        {
+          "type": "text",
+          "text": "What the answer is worth. The fittest route found is usually close to the shortest, but it is not proven shortest, and two runs can return different routes."
+        },
+        {
+          "type": "example",
+          "id": "ex-single-point-routes",
+          "question": "A genetic algorithm plans a delivery route, and each chromosome lists the shops in the order they are visited. Explain why single-point crossover cannot be used on these chromosomes. [3]",
+          "steps": [
+            "Start with the rule every valid route follows.",
+            "Say what single-point crossover copies from each parent, and what that does to the shops.",
+            "Say why the child cannot be used."
+          ],
+          "answer": "Each valid route must contain every shop exactly once. Single-point crossover copies the start of one parent and the end of the other, so a shop in the first part can appear again in the second part. The child then visits one shop twice and misses another, so it is not a valid route, and an order-based crossover is needed instead.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "a route visits each shop exactly once; single-point copies head of one parent and tail of the other; child repeats one shop and misses another, so invalid",
+            "requires": [
+              "exactly once",
+              [
+                "appear again",
+                "twice"
+              ],
+              [
+                "misses",
+                "missing"
+              ],
+              [
+                "not a valid route",
+                "invalid"
+              ]
+            ],
+            "forbids": [
+              "always valid"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-library",
+          "question": "A council's mobile library van visits 18 villages each week and returns to its depot. The council plans to use a genetic algorithm to choose the order of the visits. Evaluate this approach. [6]",
+          "steps": [
+            "Advantages first, linked to the van: the number of possible routes, speed, what the fitness can measure, rerunning when things change.",
+            "Then limitations: no guarantee of the shortest route, results that vary, settings to tune, crossover that must keep routes valid.",
+            "End with a judgement for this scenario, with a reason."
+          ],
+          "answer": "With 18 villages there are far too many possible orders to check every route, so a complete search is not practical. A genetic algorithm can find a short route in a reasonable time by improving a population of routes over many generations. Its fitness function can score total driving time rather than distance, which is what the council wants to save. It can be run again quickly when a village is added or a road is closed. However, it gives a near-optimal route and cannot guarantee the shortest one, and two runs may return different routes. Its settings, such as population size and mutation rate, must be tuned, and its crossover must keep every village exactly once in each route. On balance it suits the council, because a route close to the shortest saves most of the fuel and time, and no proven optimum is needed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantages: too many routes for a full search, good route in reasonable time, flexible fitness, easy to rerun; limits: near-optimal not guaranteed, varies, needs tuning and valid crossover; judgement",
+            "requires": [
+              [
+                "too many possible",
+                "far too many"
+              ],
+              "reasonable time",
+              "fitness function",
+              "near-optimal",
+              [
+                "cannot guarantee",
+                "not guaranteed"
+              ],
+              "exactly once",
+              [
+                "on balance",
+                "overall"
+              ]
+            ],
+            "forbids": [
+              "always finds the shortest",
+              "guarantees the shortest"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-route-length",
+          "prompt": "Using the distance table, what is the total length in km of the route R Q P S, that is D → R → Q → P → S → D?",
+          "hint": "Add five distances, including the return to the depot.",
+          "answer": {
+            "value": 25,
+            "tolerance": 0
+          },
+          "explain": "D to R is 7, R to Q is 4, Q to P is 3, P to S is 6 and S back to D is 5: 7 + 4 + 3 + 6 + 5 = 25 km.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "7 + 4 + 3 + 6 + 5",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-order-crossover",
+          "prompt": "Parent 1 is Q S P R and parent 2 is R P Q S. Order crossover keeps the first two shops of parent 1 and adds the missing shops in the order they appear in parent 2. Which child is produced?",
+          "hint": "Which two shops are missing after Q S, and which of them comes first in parent 2?",
+          "options": [
+            {
+              "text": "the route Q S R P",
+              "correct": true
+            },
+            {
+              "text": "the route Q S P R",
+              "correct": false
+            },
+            {
+              "text": "the route Q S Q S",
+              "correct": false
+            },
+            {
+              "text": "the route R P Q S",
+              "correct": false
+            }
+          ],
+          "explain": "Q S is kept; P and R are missing, and R comes first in parent 2, so the child is Q S R P. Q S P R uses parent 1's order, Q S Q S repeats shops, and R P Q S is parent 2.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the route Q S R P"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Genetic algorithm loop: create an initial population, evaluate each candidate's fitness, check the termination condition, select parents, apply crossover and mutation to make the new generation, and repeat from the evaluation until the condition is met; then output the fittest candidate."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Fitness function: scores how well each candidate solves the problem; fitter candidates are more likely to be selected as parents (roulette wheel: probability = fitness ÷ total fitness)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Crossover combines parts of two parents into offspring; mutation makes small random changes at a low rate, keeping variety so the population can escape a local optimum."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Termination conditions: a maximum number of generations, a time limit, a target fitness, or no improvement for a set number of generations (converged)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Route planning (travelling salesperson problem): the chromosome is the order of the stops, shorter total distance is fitter, and order crossover and swap mutation keep every stop exactly once. The result is near-optimal, not guaranteed shortest."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Mixing up crossover and mutation. Crossover combines two parents into offspring; mutation randomly changes one offspring's genes.",
+    "Writing that selection keeps only the fittest and throws the rest away. Fitter candidates are more likely to be chosen, but weaker ones can still be picked, which keeps variety.",
+    "Claiming a genetic algorithm finds the shortest route or the best solution. It finds a near-optimal one, with no guarantee, and two runs can give different answers.",
+    "Using single-point crossover on routes. The child can visit one stop twice and miss another; use order crossover, with swap mutation, so every stop appears exactly once.",
+    "Giving long routes a high fitness. In a minimising problem the fitness must favour the smaller value, for example fitness = 1 ÷ distance."
+  ],
+  "examTips": [
+    "\"Describe\" or \"outline\" the steps of a genetic algorithm (Paper 1, section A): name each step and say what it does in the same sentence (selection: fitter candidates are more likely to become parents). Naming the step alone earns less.",
+    "In a scenario question, including the case study in Paper 1 section B, say what one chromosome holds (the order of 18 villages) and what the fitness measures (total driving time). A definition with no link to the scenario earns less.",
+    "\"Evaluate\" a genetic algorithm: weigh its speed on huge search spaces against the lack of a guaranteed best answer and the tuning it needs, then end with a judgement for that scenario."
+  ],
+  "readingMinutes": 31
+}

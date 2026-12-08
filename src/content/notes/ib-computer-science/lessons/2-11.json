@@ -1,0 +1,808 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "2.11",
+  "slug": "static-and-dynamic-routing",
+  "title": "Static and dynamic routing",
+  "level": "AHL",
+  "topic": 2,
+  "summary": "When a [[packet|packet]] must leave its LAN, [[router|routers]] pass it on one hop at a time, each using its [[routing-table|routing table]]. Those tables are filled in one of two ways: typed in by an administrator ([[static-routing|static routing]]) or learned automatically from other routers ([[dynamic-routing|dynamic routing]]). Exams ask you to explain both and weigh them for a given network.",
+  "goals": [
+    {
+      "text": "Describe how a router uses its routing table to choose the next hop for a packet.",
+      "bullets": [
+        "A2.3.4"
+      ]
+    },
+    {
+      "text": "Explain how static routing works, and weigh its strengths and weaknesses.",
+      "bullets": [
+        "A2.3.4"
+      ]
+    },
+    {
+      "text": "Explain how dynamic routing works, including how the network converges after a link fails, and weigh its strengths and weaknesses.",
+      "bullets": [
+        "A2.3.4"
+      ]
+    },
+    {
+      "text": "Compare static and dynamic routing by configuration, maintenance, complexity, resource use, convergence, scalability and network size, and judge which suits a given network.",
+      "bullets": [
+        "A2.3.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.2",
+    "2.3",
+    "2.8",
+    "2.10"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "static vs dynamic routing",
+    "routing table",
+    "how routers choose a path",
+    "convergence in routing",
+    "advantages of dynamic routing",
+    "default route"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-which-device",
+      "prompt": "A school has two LANs, one per building. Which device forwards packets from one LAN to the other?",
+      "hint": "One of these reads [[ip-address|IP addresses]] and joins separate networks.",
+      "options": [
+        {
+          "text": "a router",
+          "correct": true
+        },
+        {
+          "text": "a switch",
+          "correct": false
+        },
+        {
+          "text": "a wireless access point",
+          "correct": false
+        },
+        {
+          "text": "a network interface card",
+          "correct": false
+        }
+      ],
+      "explain": "A router joins networks and forwards packets between them by destination IP address. A switch, a wireless access point and a NIC all work inside one LAN. Revise it in {{lesson:2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a router"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-packet-routes",
+      "prompt": "Two packets of the same file leave a laptop for a distant server. Which statement is true under [[packet-switching|packet switching]]?",
+      "hint": "Each packet is handled on its own by every router.",
+      "options": [
+        {
+          "text": "they may take different routes",
+          "correct": true
+        },
+        {
+          "text": "they must follow the same route",
+          "correct": false
+        },
+        {
+          "text": "the second waits until the first arrives",
+          "correct": false
+        },
+        {
+          "text": "they are joined into one before sending",
+          "correct": false
+        }
+      ],
+      "explain": "Each packet is forwarded independently, so packets of one file may take different routes and arrive out of order. Revise it in {{lesson:2.10}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "they may take different routes"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "routing-tables",
+      "heading": "Routing and routing tables",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On a long drive, the sign at each junction tells you which road to take for each town. You don't need the whole map; you follow one sign to the next junction. [[routing|Routing]] works the same way."
+        },
+        {
+          "type": "definition",
+          "term": "routing",
+          "statement": "The process of choosing the path that packets take from their source network to their destination network. Each router on the way reads a packet's destination IP address and chooses the next hop for it from its routing table.",
+          "plain": "Deciding, router by router, which way each packet goes next."
+        },
+        {
+          "type": "text",
+          "text": "Inside one LAN, a switch delivers frames and no router is needed. A packet for another network crosses one or more routers. Each router picks only the next hop, the neighbouring router to send it to, and that router picks the hop after."
+        },
+        {
+          "type": "definition",
+          "term": "routing table",
+          "statement": "A table stored in a router with one entry per destination network. Each entry gives the next hop (the neighbouring router to forward packets to, or the port to a directly connected network) and usually a cost, such as the number of hops.",
+          "plain": "The router's list of signposts: for each network, which neighbour to send packets to."
+        },
+        {
+          "type": "figure",
+          "id": "2-11-branch-network",
+          "alt": "Five routers, labelled A to E, joined by five links drawn as plain lines with no arrowheads. Each router box also names the LAN it connects: router A, LAN 10.20.1.0; router B, LAN 10.20.2.0; router C, LAN 10.20.3.0; router D, LAN 10.20.4.0; router E, LAN 10.20.5.0. Router A is on the left and router C on the right, with router B above between them and routers D and E below. The links are A to B, B to C, A to D, D to E and E to C, so there are two paths from A to C: through B, or through D and E.",
+          "caption": "A library service with five branches. Each branch router connects its own LAN and has links to two other routers."
+        },
+        {
+          "type": "text",
+          "text": "Router A's routing table below uses the routes with the fewest hops. A hop is one link between routers, so router C's LAN is 2 hops away through B."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|c} \\text{Destination network} & \\text{Next hop} & \\text{Hops} \\\\ \\hline \\text{10.20.1.0} & \\text{direct (own LAN)} & 0 \\\\ \\text{10.20.2.0} & \\text{router B} & 1 \\\\ \\text{10.20.3.0} & \\text{router B} & 2 \\\\ \\text{10.20.4.0} & \\text{router D} & 1 \\\\ \\text{10.20.5.0} & \\text{router D} & 2 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "How a router forwards a packet: 1. It reads the destination IP address in the packet's header."
+        },
+        {
+          "type": "text",
+          "text": "2. It finds the entry whose destination network holds that address. Address 10.20.3.77 is on network 10.20.3.0."
+        },
+        {
+          "type": "text",
+          "text": "3. It sends the packet out of the matching port to the next hop, here router B."
+        },
+        {
+          "type": "text",
+          "text": "4. If no entry matches, it uses the default route, if one is set: a catch-all entry for every packet with no better match. With no default route, it discards the packet."
+        },
+        {
+          "type": "text",
+          "text": "Where do the entries come from? A router adds its directly connected networks itself once its ports are set up. Every other entry is either typed in by a person (static routing) or learned from other routers (dynamic routing)."
+        },
+        {
+          "type": "mistake",
+          "text": "Writing the destination router as the next hop. For a network that isn't directly connected, the next hop is always a neighbouring router; for network 10.20.3.0, router A sends to B, not to C."
+        },
+        {
+          "type": "example",
+          "id": "ex-use-routing-table",
+          "question": "Describe how a router uses its routing table to forward a packet. [3]",
+          "steps": [
+            "Start with what the router reads from the packet.",
+            "Then say how it uses the table, and what it does with the packet."
+          ],
+          "answer": "The router reads the destination IP address in the packet's header. It looks up the entry in its routing table whose destination network matches that address. It forwards the packet to the next hop given by that entry, which is the neighbouring router on the route.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "reads destination IP; finds matching network in routing table; forwards to that entry's next hop",
+            "requires": [
+              "destination IP address",
+              "routing table",
+              [
+                "matches",
+                "matching"
+              ],
+              "next hop"
+            ],
+            "forbids": [
+              "MAC address"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-next-hop-d",
+          "prompt": "Using the figure, router D chooses the route with the fewest hops to each network. Which next hop does router D's table list for network 10.20.3.0?",
+          "hint": "Count the hops from D to C each way round the ring, then take the first router on the shorter path.",
+          "options": [
+            {
+              "text": "router E",
+              "correct": true
+            },
+            {
+              "text": "router A",
+              "correct": false
+            },
+            {
+              "text": "router C",
+              "correct": false
+            },
+            {
+              "text": "direct (own LAN)",
+              "correct": false
+            }
+          ],
+          "explain": "D to C through E is 2 hops; through A and B it is 3, so the next hop is E. Router C isn't a neighbour of D, so it can't be the next hop, and network 10.20.3.0 is C's LAN, not D's.",
+          "verify": {
+            "kind": "choice",
+            "truth": "router E"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-no-match",
+          "prompt": "Router A's table has no default route. A packet arrives for 172.16.8.9, which matches none of its entries. What does router A do?",
+          "hint": "A router only sends a packet where an entry tells it to.",
+          "options": [
+            {
+              "text": "it discards the packet",
+              "correct": true
+            },
+            {
+              "text": "it sends the packet to every neighbouring router",
+              "correct": false
+            },
+            {
+              "text": "it returns the packet to the switch it came from",
+              "correct": false
+            },
+            {
+              "text": "it keeps the packet until a matching entry is added",
+              "correct": false
+            }
+          ],
+          "explain": "With no matching entry and no default route, the router discards the packet. Routers don't flood packets to every neighbour, send them back or hold them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it discards the packet"
+          }
+        }
+      ]
+    },
+    {
+      "id": "static",
+      "heading": "Static routing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school bus follows a printed route sheet. If a road closes, the driver keeps to the sheet until the office prints a new one."
+        },
+        {
+          "type": "definition",
+          "term": "static routing",
+          "statement": "A method of routing in which a network administrator enters each route into each router's routing table by hand. The routes stay fixed until the administrator changes them, so the routers do not adapt to a change in the network, such as a failed link, by themselves.",
+          "plain": "Routes typed in by a person, which never change on their own."
+        },
+        {
+          "type": "text",
+          "text": "The process: 1. The administrator works out which networks exist and the best path to each one."
+        },
+        {
+          "type": "text",
+          "text": "2. On every router, the administrator types one entry for each network that router isn't directly connected to: the destination network and its next hop."
+        },
+        {
+          "type": "text",
+          "text": "3. Each router forwards packets using these fixed entries. Routers send no route information to each other."
+        },
+        {
+          "type": "text",
+          "text": "4. When the network changes, nothing happens until the administrator edits the tables on every router affected."
+        },
+        {
+          "type": "text",
+          "text": "Suppose the B–C link in the figure fails. Router A's entry still sends packets for 10.20.3.0 to B. B's only route to that network used the failed link, so it discards them. The path through D and E works, but no router uses it until someone edits the tables."
+        },
+        {
+          "type": "text",
+          "text": "Static entries add up fast. Each of the 5 routers needs an entry for the 4 LANs it isn't connected to, so $5 \\times 4 = 20$ entries, all typed by hand."
+        },
+        {
+          "type": "text",
+          "text": "Advantages. Static routing is simple to set up on a small network, and predictable: packets always take the path the administrator chose. Routers send no route updates, so no bandwidth goes on them and little processing or memory is needed. Routers also accept no route information, so an attacker can't feed them false routes."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages. Typing every route by hand is slow, and one wrong entry can send packets the wrong way or round in a loop. Routes don't adapt, so packets are lost after a link fails until someone edits the tables. Every change means editing many routers, so static routing is hard to maintain and scales badly."
+        },
+        {
+          "type": "example",
+          "id": "ex-static-process",
+          "question": "Describe the process of static routing. [3]",
+          "steps": [
+            "Say who creates the routes, and how.",
+            "Say what each entry holds.",
+            "Say what happens to the routes when the network changes."
+          ],
+          "answer": "A network administrator works out the routes and enters them by hand into each router's routing table. Each entry gives a destination network and the next hop to send its packets to. The routes stay fixed until the administrator edits them, so they don't change when the network changes.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "administrator enters routes by hand in each routing table; entry = destination network and next hop; routes fixed until edited",
+            "requires": [
+              "administrator",
+              [
+                "by hand",
+                "manually"
+              ],
+              "routing table",
+              "next hop",
+              [
+                "stay fixed",
+                "remain fixed"
+              ]
+            ],
+            "forbids": [
+              "automatically"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-static-disadvantages",
+          "question": "A logistics firm's network has 30 routers, with several paths between most of its sites. Explain two disadvantages of using static routing for this network. [4]",
+          "steps": [
+            "Pick two disadvantages that this network makes worse: its size and its several paths.",
+            "For each, state it, then explain the effect in a second sentence."
+          ],
+          "answer": "Every route must be entered by hand on each of the 30 routers, and any new site means editing many of them again. This is slow and leads to mistakes, so the network is hard to maintain as it grows. Static routes also don't adapt when a link fails. Packets keep going towards the failed link and are lost until an administrator changes the routes, even though another path exists.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "manual entry on 30 routers is slow and error-prone, hard to maintain; no adaptation to failure, packets lost although another path exists",
+            "requires": [
+              [
+                "by hand",
+                "manually"
+              ],
+              [
+                "mistakes",
+                "errors"
+              ],
+              "maintain",
+              [
+                "don't adapt",
+                "do not adapt"
+              ],
+              [
+                "lost",
+                "dropped"
+              ],
+              "another path"
+            ],
+            "forbids": [
+              "uses more bandwidth"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-static-advantage",
+          "question": "A small office has one router with a single link to its ISP. Explain one advantage of using static routing for this office. [2]",
+          "steps": [
+            "State one advantage.",
+            "Explain why it suits this office, with its one link."
+          ],
+          "answer": "The office router sends and receives no route updates, so none of the link's bandwidth and little processing goes on routing information. There is only one path to the ISP, so a fixed route loses nothing: there is no other path it could adapt to.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "no route updates, so no bandwidth or processing spent on them; only one path, so fixed routes lose nothing",
+            "requires": [
+              "route updates",
+              "bandwidth",
+              "only one path"
+            ],
+            "forbids": [
+              "adapts automatically"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-static-entries",
+          "prompt": "The library service in the figure uses static routing. It opens a sixth branch, whose router connects its own LAN and links to router E. Counting only LAN entries, how many new static entries must be typed in across all six routers?",
+          "hint": "Count the entries the five old routers each need for the new LAN, then the entries the new router needs.",
+          "answer": {
+            "value": 10,
+            "tolerance": 0
+          },
+          "explain": "Each of the 5 existing routers needs 1 entry for the new LAN: 5 entries. The new router needs an entry for each of the other 5 LANs: 5 more. That is 10 new entries.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "5*1 + 5",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-static-failure",
+          "prompt": "With static routing on the figure's network, the A–D link fails. What happens to the packets router A sends to network 10.20.5.0?",
+          "hint": "Router A's entry for that network names a next hop. Can it still reach it?",
+          "options": [
+            {
+              "text": "they are lost until an administrator changes the route",
+              "correct": true
+            },
+            {
+              "text": "router A sends them through B and C instead",
+              "correct": false
+            },
+            {
+              "text": "router D stores them until the link is repaired",
+              "correct": false
+            },
+            {
+              "text": "they reach router E one hop later than before",
+              "correct": false
+            }
+          ],
+          "explain": "Router A's only entry for that network points to D across the failed link, so the packets can't be delivered and are lost. Only dynamic routing or an edited table would send them through B and C.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they are lost until an administrator changes the route"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dynamic",
+      "heading": "Dynamic routing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A sat-nav with live traffic hears that a road has closed and plans a new route, without the driver doing anything."
+        },
+        {
+          "type": "definition",
+          "term": "dynamic routing",
+          "statement": "A method of routing in which routers run a routing protocol to share information about the networks they can reach with neighbouring routers. Each router builds and updates its own routing table automatically, choosing the best route to each network, and finds a new route when a link fails or the network changes.",
+          "plain": "Routers tell each other what they can reach and keep their own tables up to date."
+        },
+        {
+          "type": "text",
+          "text": "The process: 1. The administrator turns on the same routing protocol on every router. This is set up once, not route by route."
+        },
+        {
+          "type": "text",
+          "text": "2. Each router tells its neighbouring routers which networks it can reach, and at what cost, such as the number of hops."
+        },
+        {
+          "type": "text",
+          "text": "3. From these messages, each router works out the best route to every network and writes its next hop into its routing table."
+        },
+        {
+          "type": "text",
+          "text": "4. Routers keep exchanging messages. When a router stops hearing from a neighbour, or a link changes, the news spreads and each router recalculates its routes."
+        },
+        {
+          "type": "text",
+          "text": "You don't need to know how any named routing protocol, such as RIP or OSPF, works."
+        },
+        {
+          "type": "figure",
+          "id": "2-11-link-failure",
+          "alt": "The same five routers, A to E, after the link between routers B and C fails. The failed B to C link is drawn as a dashed line labelled link down, and the A to B link is still a plain line. Arrows show the new route from router A to router C: an arrow from A to D labelled new route, an arrow from D to E, and an arrow from E to C. Routers A, D, E and C on the new route are highlighted.",
+          "caption": "After the B–C link fails, dynamic routing moves router A's route to network 10.20.3.0 onto the path through D and E: 3 hops instead of 2."
+        },
+        {
+          "type": "text",
+          "text": "Take the same failure as before. Routers B and C detect that the B–C link is down. B tells A that it can no longer reach 10.20.3.0 that way, while D tells A that it can reach it in 2 hops through E. Router A rewrites one entry:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Destination network} & \\text{Before: next hop, hops} & \\text{After: next hop, hops} \\\\ \\hline \\text{10.20.2.0} & \\text{router B, 1} & \\text{router B, 1} \\\\ \\text{10.20.3.0} & \\text{router B, 2} & \\text{router D, 3} \\\\ \\text{10.20.4.0} & \\text{router D, 1} & \\text{router D, 1} \\\\ \\text{10.20.5.0} & \\text{router D, 2} & \\text{router D, 2} \\end{array}$"
+        },
+        {
+          "type": "definition",
+          "term": "convergence",
+          "statement": "In dynamic routing, the process in which routers exchange updates after a change in the network until all their routing tables agree and are correct again. The time this takes is the convergence time.",
+          "plain": "All the routers catching up with a change."
+        },
+        {
+          "type": "text",
+          "text": "Until the network has converged, some routers still use old routes. Packets sent along them can be lost or go round in a loop between routers."
+        },
+        {
+          "type": "text",
+          "text": "Advantages. Dynamic routing adapts by itself: when a link fails, routers find another path, so data keeps flowing. A new router or network needs no editing of the others, so it is easy to maintain and scales to large networks."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages. Route updates use bandwidth, and calculating routes uses processing power and memory. It is more complex to configure and troubleshoot, and paths are less predictable. Convergence takes time, and false route updates can mislead routers unless updates are checked."
+        },
+        {
+          "type": "example",
+          "id": "ex-dynamic-failure",
+          "question": "Explain how dynamic routing keeps data moving when a link between two routers fails. [4]",
+          "steps": [
+            "Follow the events in order: detect, tell, recalculate, use the new path.",
+            "Write one marking point per sentence."
+          ],
+          "answer": "The routers at each end of the link detect that it has failed. They send routing updates telling their neighbours that routes through that link are no longer available. Each router recalculates its best routes from the updates and changes its routing table to use another path. Once all the routing tables agree, the network has converged, and packets flow along the new route without an administrator doing anything.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "routers detect the failure; send updates to neighbours; each recalculates and updates its table to another path; after convergence packets use the new route",
+            "requires": [
+              "detect",
+              "updates",
+              "recalculates",
+              [
+                "another path",
+                "new route"
+              ],
+              "converged"
+            ],
+            "forbids": [
+              "administrator must"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-convergence-time",
+          "question": "Outline why a long convergence time is a problem in a network that uses dynamic routing. [2]",
+          "steps": [
+            "Say what is true of the routing tables before the network converges.",
+            "Then say what that does to packets."
+          ],
+          "answer": "Until the network converges, some routers still hold out-of-date routes. Packets sent along those routes can be lost or loop between routers, so the longer convergence takes, the more data is disrupted.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "before convergence some tables are out of date; packets lost or looping, more disruption the longer it takes",
+            "requires": [
+              [
+                "out-of-date",
+                "old routes"
+              ],
+              [
+                "lost",
+                "dropped"
+              ],
+              [
+                "loop",
+                "loops"
+              ]
+            ],
+            "forbids": [
+              "no packets are lost"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dynamic-new-route",
+          "prompt": "Dynamic routing runs on the figure's network with every link working. Then the A–D link fails. Once the network has converged, what does router A's table list for network 10.20.5.0?",
+          "hint": "Router A can now only leave through B. Count the links from A to E that way.",
+          "options": [
+            {
+              "text": "next hop router B, 3 hops",
+              "correct": true
+            },
+            {
+              "text": "next hop router D, 2 hops",
+              "correct": false
+            },
+            {
+              "text": "next hop router B, 2 hops",
+              "correct": false
+            },
+            {
+              "text": "no route to that network",
+              "correct": false
+            }
+          ],
+          "explain": "The only path left is A to B to C to E: 3 hops, with B as the next hop. The D entry is the old route through the failed link, 2 hops misses the C to E link, and a route still exists, so dynamic routing finds it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "next hop router B, 3 hops"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "heading": "Static or dynamic? Weighing the factors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A corner shop can plan its deliveries on paper; a national courier with thousands of vans can't. Choosing a routing method is like that."
+        },
+        {
+          "type": "text",
+          "text": "Configuration. Static routing needs every route typed by hand on every router, whereas dynamic routing needs a routing protocol set up once on each router, which then finds the routes."
+        },
+        {
+          "type": "text",
+          "text": "Maintenance. With static routing, every change to the network means editing tables by hand, whereas dynamic routing updates the tables automatically."
+        },
+        {
+          "type": "text",
+          "text": "Complexity. Static routing is simple to understand and check, whereas dynamic routing protocols are harder to set up and troubleshoot."
+        },
+        {
+          "type": "text",
+          "text": "Resource use. Static routing sends no route updates and needs little processing or memory, whereas dynamic routing uses bandwidth for updates and processing power and memory to calculate routes."
+        },
+        {
+          "type": "text",
+          "text": "Convergence. Static routing has no automatic recovery, so routes stay wrong after a failure until someone edits them, whereas dynamic routing recovers by itself, but only after the network converges."
+        },
+        {
+          "type": "text",
+          "text": "Scalability and network size. Static routing suits small, stable networks with few paths, whereas dynamic routing suits large or growing networks with several paths between places."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-resources",
+          "question": "Compare static routing and dynamic routing in terms of resource use and scalability. [4]",
+          "steps": [
+            "Make one sentence per factor, naming both methods with \"whereas\".",
+            "Give the reason in each half of the sentence."
+          ],
+          "answer": "Static routing uses few resources, because routers send no route updates, whereas dynamic routing uses bandwidth for updates and processing power and memory to calculate routes. Static routing scales badly, because every new network means entries typed on many routers, whereas dynamic routing scales well, because routers learn about new networks automatically.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "static: few resources, no updates, scales badly (manual entries); dynamic: bandwidth, processing, memory, scales well (learns automatically)",
+            "requires": [
+              "static routing",
+              "dynamic routing",
+              "whereas",
+              "bandwidth",
+              [
+                "processing power",
+                "CPU"
+              ],
+              "scales badly",
+              "scales well",
+              "automatically"
+            ],
+            "forbids": [
+              "static routing uses more"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-bus-depots",
+          "question": "A city bus company has 12 depots, each with its own LAN and router. Each depot router links to two others, so most depots can be reached by more than one path. Ticket machines upload sales to head office every few minutes, and new depots open each year. Evaluate the use of dynamic routing for this network. [6]",
+          "steps": [
+            "Find what the scenario stresses: 12 routers, several paths, constant uploads, yearly growth.",
+            "Give the advantages for this network, then the disadvantages.",
+            "End with a judgement that says which factors outweigh the others."
+          ],
+          "answer": "With 12 routers and several paths, static routes would mean many entries typed by hand, whereas dynamic routing builds the routing tables automatically. When a link fails, dynamic routing finds another path, so the ticket uploads keep reaching head office. New depots can be added without editing every router, so the network scales as the company grows. However, the routing updates use some bandwidth, and the routers need enough processing power and memory to calculate routes. The network is also more complex to configure and troubleshoot, so staff need the skills. During convergence after a failure, some packets may be lost and have to be resent. Overall, dynamic routing is the better choice, because the spare paths and yearly growth matter more here than its small costs in bandwidth and complexity.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantages: automatic tables, reroutes round failures, scales with growth; disadvantages: bandwidth, processing and memory, complexity, convergence losses; judgement: dynamic is better here",
+            "requires": [
+              "automatically",
+              "another path",
+              "scales",
+              "bandwidth",
+              [
+                "processing power",
+                "memory"
+              ],
+              "complex",
+              "convergence",
+              [
+                "Overall",
+                "On balance"
+              ]
+            ],
+            "forbids": [
+              "static routing adapts"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-suits",
+          "prompt": "A dental clinic has one LAN and one router, with a single link to its internet service provider. Which routing set-up suits it best?",
+          "hint": "Is there any other path that dynamic routing could switch to?",
+          "options": [
+            {
+              "text": "one static default route to the provider",
+              "correct": true
+            },
+            {
+              "text": "dynamic routing, so it can reroute after a failure",
+              "correct": false
+            },
+            {
+              "text": "static routes for every network on the internet",
+              "correct": false
+            },
+            {
+              "text": "dynamic routing, because it uses fewer resources",
+              "correct": false
+            }
+          ],
+          "explain": "With only one way out, there is no other path to switch to, so one static default route does the job with no update traffic. Listing every internet network by hand is impossible, and dynamic routing uses more resources, not fewer.",
+          "verify": {
+            "kind": "choice",
+            "truth": "one static default route to the provider"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-factor",
+          "prompt": "A network manager says: \"With static routing, each of our 400 routers would need hundreds of entries typed in, and every new office would mean editing all of them.\" Which factor is the manager's main argument for dynamic routing?",
+          "hint": "The worry grows with the number of routers and offices.",
+          "options": [
+            {
+              "text": "scalability",
+              "correct": true
+            },
+            {
+              "text": "convergence",
+              "correct": false
+            },
+            {
+              "text": "security",
+              "correct": false
+            },
+            {
+              "text": "predictability",
+              "correct": false
+            }
+          ],
+          "explain": "The problem grows with the size of the network, which is scalability. Convergence is how fast routers agree after a change, security is about false or exposed route information, and predictability favours static routing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "scalability"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Static routing: a network administrator enters every route by hand, and the routes stay fixed until edited, so they don't adapt to a failed link. It uses few resources and is simple and predictable, but scales badly; it suits small, stable networks with few paths."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Dynamic routing: routers run a routing protocol, share the networks they can reach with neighbours and update their routing tables automatically, finding a new route when a link fails. It scales well, but uses bandwidth, processing and memory and is more complex; it suits large networks with several paths."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A routing table holds one entry per destination network, with the next hop (a neighbouring router, not the final destination, or the port for a directly connected network) and usually a cost such as hops. If a default route is set, it catches packets that match no other entry; otherwise they are discarded."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Convergence (dynamic routing): after a change, routers exchange updates until all routing tables agree and are correct; until then packets may be lost or loop."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying a statically routed network finds a new path when a link fails. Static routes stay fixed; only an administrator can change them, so packets are lost until then.",
+    "Writing that dynamic routing needs no configuration. An administrator still sets up the routing protocol on each router; after that, the routes are learned automatically.",
+    "Calling dynamic routing always the better choice. It costs bandwidth, processing power and complexity, so a small network with one path out is better served by static routing.",
+    "Giving the destination as the next hop. The next hop is the neighbouring router a packet goes to next, not the final network or router.",
+    "Mixing up static and dynamic routing with static and dynamic IP addresses. Routing decides the paths between networks; IP addressing decides how a device gets its address."
+  ],
+  "examTips": [
+    "\"Compare\" static and dynamic routing (Paper 1, section A): use the guide's factors (configuration, maintenance, complexity, resource use, convergence, scalability, network size), and name both methods in every point, linked by \"whereas\".",
+    "\"Explain\" how dynamic routing handles a failed link: give the sequence, one point per sentence: routers detect the failure, send updates, recalculate, change their routing tables, and converge on the new route.",
+    "\"Evaluate\" or \"discuss\" a routing choice for a scenario: pick the factors the scenario stresses (number of routers, spare paths, growth, staff skills), weigh advantages against disadvantages for that network, and end with a justified judgement."
+  ],
+  "readingMinutes": 32
+}

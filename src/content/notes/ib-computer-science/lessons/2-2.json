@@ -1,0 +1,921 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "2.2",
+  "slug": "network-devices",
+  "title": "Network devices",
+  "level": "SL",
+  "topic": 2,
+  "summary": "A network is built from a few kinds of device. [[network-interface-card|NICs]], [[switch|switches]] and [[wireless-access-point|wireless access points]] connect devices inside a [[local-area-network|LAN]]. [[router|Routers]], [[modem|modems]] and [[gateway|gateways]] link it to other networks, and a hardware firewall guards the way in. Each device works at a layer of the [[tcp-ip-model|TCP/IP model]], set by what it reads and handles.",
+  "goals": [
+    {
+      "text": "Name the four layers of the TCP/IP model and state what each layer does.",
+      "bullets": [
+        "A2.1.3"
+      ]
+    },
+    {
+      "text": "Describe the function of a NIC, a switch and a wireless access point within a LAN.",
+      "bullets": [
+        "A2.1.3"
+      ]
+    },
+    {
+      "text": "Describe the function of a router, a modem and a gateway, and distinguish a switch from a router.",
+      "bullets": [
+        "A2.1.3"
+      ]
+    },
+    {
+      "text": "Describe what a hardware firewall does and how it differs from a software firewall.",
+      "bullets": [
+        "A2.1.3"
+      ]
+    },
+    {
+      "text": "Identify the TCP/IP layer each device works at, and choose the devices a network needs.",
+      "bullets": [
+        "A2.1.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.7",
+    "1.12",
+    "2.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "switch vs router",
+    "what does a modem do",
+    "network interface card NIC",
+    "wireless access point WAP",
+    "TCP/IP layers devices",
+    "what is a gateway"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-lan",
+      "prompt": "A firm's 30 computers in one building are linked, and the firm runs the network itself. What kind of network is it?",
+      "hint": "Think about the area it covers and who manages it.",
+      "options": [
+        {
+          "text": "a local area network (LAN)",
+          "correct": true
+        },
+        {
+          "text": "a wide area network (WAN)",
+          "correct": false
+        },
+        {
+          "text": "a personal area network (PAN)",
+          "correct": false
+        },
+        {
+          "text": "the internet",
+          "correct": false
+        }
+      ],
+      "explain": "One building, managed by one organisation, is a [[local-area-network|LAN]]. A [[wide-area-network|WAN]] covers cities or countries. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a local area network (LAN)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-server",
+      "prompt": "In a school network, one computer stores everyone's files and sends them to any computer that asks. What is it called?",
+      "hint": "Which one provides a service, and which one asks for it?",
+      "options": [
+        {
+          "text": "a server",
+          "correct": true
+        },
+        {
+          "text": "a client",
+          "correct": false
+        },
+        {
+          "text": "a printer",
+          "correct": false
+        },
+        {
+          "text": "a modem",
+          "correct": false
+        }
+      ],
+      "explain": "A [[server|server]] provides a service, such as storing files, to the clients that request it. Revise it in {{lesson:1.7}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a server"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "tcp-ip-layers",
+      "heading": "The TCP/IP model",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Posting a parcel takes several jobs done by different people: you write the address, the post office sorts it, and a van carries it. Network communication is split into jobs in the same way, called layers."
+        },
+        {
+          "type": "definition",
+          "term": "TCP/IP model",
+          "statement": "A model that divides network communication into four layers: application, transport, internet and network interface. Each layer does one job and passes data to the layer below when sending, or to the layer above when receiving, so each layer serves the one above it.",
+          "plain": "Four jobs, stacked, that every message passes through."
+        },
+        {
+          "type": "text",
+          "text": "[[application-layer|Application layer]]. The top layer, where programs such as web browsers and email apps use [[protocol|protocols]] like HTTP, HTTPS and DHCP to exchange data."
+        },
+        {
+          "type": "text",
+          "text": "[[transport-layer|Transport layer]]. Splits the data into segments and uses port numbers to deliver each one to the right program. With TCP it also puts segments back in order and resends lost ones; UDP skips those checks."
+        },
+        {
+          "type": "text",
+          "text": "[[internet-layer|Internet layer]]. Puts each segment in a [[packet|packet]] with the source and destination [[ip-address|IP addresses]], and routes packets from network to network."
+        },
+        {
+          "type": "text",
+          "text": "[[network-interface-layer|Network interface layer]]. The bottom layer. It puts each packet in a frame with MAC addresses and sends it as signals over the cable or radio link to the next device."
+        },
+        {
+          "type": "figure",
+          "id": "2-2-tcp-ip-layers",
+          "alt": "Four boxes stacked one above another, with a two-headed arrow joining each box to the one below it. From top to bottom: application layer, with HTTP, HTTPS and DHCP; transport layer, with segments and port numbers, TCP or UDP; internet layer, with packets and IP addresses; network interface layer, with frames, MAC addresses and signals.",
+          "caption": "Sending moves down the layers; receiving moves back up. {{lesson:2.3}} follows a message through all four."
+        },
+        {
+          "type": "text",
+          "text": "A computer or [[server|server]] runs all four layers. Most devices in between only need the lower layers, so each one can be placed at the highest layer it reads. That is what the rest of this lesson does."
+        },
+        {
+          "type": "example",
+          "id": "ex-internet-layer",
+          "question": "Outline the function of the internet layer of the TCP/IP model. [2]",
+          "steps": [
+            "First mark: what the layer adds to the data.",
+            "Second mark: what that address is used for, and by which device."
+          ],
+          "answer": "The internet layer puts the data into packets, each labelled with the source and destination IP addresses. Routers read the destination IP address to forward each packet from network to network towards its destination.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "packets carry source and destination IP addresses; routers use them to forward packets between networks",
+            "requires": [
+              [
+                "IP addresses",
+                "IP address"
+              ],
+              [
+                "forward",
+                "route",
+                "routes"
+              ],
+              [
+                "network to network",
+                "between networks",
+                "across networks"
+              ]
+            ],
+            "forbids": [
+              "MAC address"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-network-interface-layer",
+          "question": "Describe what the network interface layer does in the TCP/IP model. [2]",
+          "steps": [
+            "First mark (the point): the layer's job, sending the data physically to the next device.",
+            "Second mark (the expansion): how it does it, with frames, MAC addresses and the medium named."
+          ],
+          "answer": "The network interface layer handles the physical transmission of data from one device to the next one on the link. It packs each packet into a frame with the source and destination MAC addresses, then sends the bits as signals over the medium, such as an Ethernet cable or Wi-Fi.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "physically transmits data to the next device; frames carry MAC addresses and go as signals over a medium such as cable or Wi-Fi",
+            "requires": [
+              [
+                "physical transmission",
+                "physically"
+              ],
+              [
+                "frame",
+                "frames"
+              ],
+              [
+                "MAC address",
+                "MAC addresses"
+              ],
+              [
+                "cable",
+                "Wi-Fi"
+              ]
+            ],
+            "forbids": [
+              "IP address",
+              "routes packets"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-segments-order",
+          "prompt": "A video download arrives with its pieces out of order, and the receiving computer rebuilds them in the right order before the app sees them. Which layer does this?",
+          "hint": "Which layer splits data into segments in the first place?",
+          "options": [
+            {
+              "text": "the transport layer",
+              "correct": true
+            },
+            {
+              "text": "the application layer",
+              "correct": false
+            },
+            {
+              "text": "the internet layer",
+              "correct": false
+            },
+            {
+              "text": "the network interface layer",
+              "correct": false
+            }
+          ],
+          "explain": "The transport layer (with TCP) numbers segments and reorders them. The application layer only sees the finished data; the internet layer moves packets but doesn't reorder them; the network interface layer only sends frames to the next device.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the transport layer"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-next-layer",
+          "prompt": "A laptop is sending a web request. Its transport layer has just split the request into segments. Which layer handles the data next?",
+          "hint": "When sending, which direction does data move through the layers?",
+          "options": [
+            {
+              "text": "the internet layer",
+              "correct": true
+            },
+            {
+              "text": "the application layer",
+              "correct": false
+            },
+            {
+              "text": "the network interface layer",
+              "correct": false
+            },
+            {
+              "text": "the router",
+              "correct": false
+            }
+          ],
+          "explain": "Sending moves down one layer at a time, so the internet layer comes next. Data moves up to the application layer only when receiving, the network interface layer comes after the internet layer, and a router is a device, not a layer.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the internet layer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lan-devices",
+      "heading": "Inside the LAN: NICs, switches and wireless access points",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In an office, a desk phone needs a socket, the sockets need a central exchange, and cordless handsets need a base station. A LAN needs the same three things."
+        },
+        {
+          "type": "definition",
+          "term": "network interface card (NIC)",
+          "statement": "The hardware in a device, built in or added, that connects it to a network. It sends and receives the device's data as signals over a cable or radio link, and it holds the device's unique MAC address.",
+          "plain": "The device's own connection point to the network."
+        },
+        {
+          "type": "text",
+          "text": "Every device on a network needs a [[network-interface-card|NIC]]: a desktop, a laptop, a printer, a phone. A wireless NIC uses radio instead of a cable. The NIC's [[mac-address|MAC address]] is how other devices on the same LAN find it, so the NIC works at the network interface layer."
+        },
+        {
+          "type": "definition",
+          "term": "switch",
+          "statement": "A device that connects the devices of a LAN and forwards each frame only to the device it is addressed to, using the destination MAC address and a table of which device is on which port.",
+          "plain": "The LAN's sorting office."
+        },
+        {
+          "type": "text",
+          "text": "Each cable from a device plugs into a port on the [[switch|switch]]. The switch builds a MAC address table as frames arrive: when a frame comes in on a port, it records the frame's source MAC address against that port."
+        },
+        {
+          "type": "text",
+          "text": "To forward a frame, the switch reads its destination MAC address and looks it up in the table. If the address is there, the frame goes out of that one port only. If not, the switch sends it out of every port except the one it came in on, and the right device replies."
+        },
+        {
+          "type": "figure",
+          "id": "2-2-switch-office",
+          "alt": "A box labelled switch in the centre, joined by four cables without arrowheads to four devices. Top left, design PC, MAC M1, on the cable labelled port 1. Top right, laptop, MAC M2, on port 2. Bottom left, printer, MAC M3, on port 3. Bottom right, router, MAC M4, on port 4."
+        },
+        {
+          "type": "text",
+          "text": "Here is the studio switch's table after a few frames. It hasn't yet heard from the laptop or the router."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c} \\text{MAC address} & \\text{Port} \\\\ \\hline \\text{M1} & 1 \\\\ \\text{M3} & 3 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Because each frame goes only to its destination, other devices aren't disturbed and several pairs of devices can exchange data at once. An older device, the hub, copied every frame to every port, which wasted bandwidth. A switch reads MAC addresses only, so it works at the network interface layer."
+        },
+        {
+          "type": "definition",
+          "term": "wireless access point (WAP)",
+          "statement": "A device that connects wireless devices to a wired network, passing data between their radio signals and the network's cables.",
+          "plain": "The bridge between Wi-Fi devices and the wired LAN."
+        },
+        {
+          "type": "text",
+          "text": "A [[wireless-access-point|WAP]] is usually cabled to a switch. Large buildings use several WAPs so every room has a strong signal. Like a switch, it works at the network interface layer: it moves frames between radio and cable."
+        },
+        {
+          "type": "example",
+          "id": "ex-switch-forward",
+          "question": "Use the figure and the table above. The design PC sends a frame to the printer. Explain how the switch delivers the frame to the printer only. [4]",
+          "steps": [
+            "Start with what the switch learns from the incoming frame.",
+            "Then: which address it reads, where it looks, and which port the frame leaves by."
+          ],
+          "answer": "The switch reads the frame's source MAC address, M1, and records in its MAC address table that M1 is on port 1. It reads the destination MAC address, M3, from the frame. It looks M3 up in its table and finds that it is on port 3. It forwards the frame out of port 3 only, so the laptop and the router never receive it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "learns source MAC on port 1; reads destination MAC; looks it up in the table; forwards out of that port only",
+            "requires": [
+              "source MAC address",
+              "destination MAC address",
+              [
+                "table",
+                "MAC address table"
+              ],
+              [
+                "port 3 only",
+                "only"
+              ]
+            ],
+            "forbids": [
+              "IP address",
+              "every port"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-nic-purpose",
+          "question": "Outline why every computer and printer on a LAN needs a network interface card (NIC). [2]",
+          "steps": [
+            "What does the NIC physically do for the device?",
+            "What does it give the device that the network uses to find it?"
+          ],
+          "answer": "The NIC connects the device to the network medium, sending and receiving its data as signals over a cable or by radio. It holds the device's unique MAC address, so the switch can deliver frames to that device.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "connects the device to the medium and converts data to signals; holds a unique MAC address used to deliver frames",
+            "requires": [
+              [
+                "connects",
+                "connect"
+              ],
+              "signals",
+              "MAC address"
+            ],
+            "forbids": [
+              "IP address"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-switch-unknown",
+          "prompt": "Use the switch's table above. A frame arrives on port 2 from the laptop (M2), addressed to the router (M4). What does the switch do with it?",
+          "hint": "Is M4 in the table yet?",
+          "options": [
+            {
+              "text": "sends it out of ports 1, 3 and 4",
+              "correct": true
+            },
+            {
+              "text": "sends it out of all four ports, including port 2",
+              "correct": false
+            },
+            {
+              "text": "sends it out of port 4 only",
+              "correct": false
+            },
+            {
+              "text": "throws the frame away",
+              "correct": false
+            }
+          ],
+          "explain": "M4 isn't in the table, so the switch sends the frame out of every port except port 2, where it came in. It can't pick port 4 until it has heard from M4, and it doesn't throw away frames for unknown addresses.",
+          "verify": {
+            "kind": "choice",
+            "truth": "sends it out of ports 1, 3 and 4"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-switch-entries",
+          "prompt": "Carry on from the last question. The router (M4) then replies to the laptop. How many entries does the switch's table hold after the reply?",
+          "hint": "Each frame teaches the switch its source address, if it is new.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "The table started with M1 and M3. The laptop's frame added M2 on port 2, and the router's reply added M4 on port 4: 4 entries.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2 + 1 + 1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-wap-device",
+          "prompt": "A café's wired LAN has a switch and three tills. Customers' tablets have no network socket. Which device should the café add so the tablets can join the LAN?",
+          "hint": "The tablets can only use radio; the LAN uses cables.",
+          "options": [
+            {
+              "text": "a wireless access point",
+              "correct": true
+            },
+            {
+              "text": "a modem",
+              "correct": false
+            },
+            {
+              "text": "a hardware firewall",
+              "correct": false
+            },
+            {
+              "text": "a second switch",
+              "correct": false
+            }
+          ],
+          "explain": "A WAP joins wireless devices to a wired LAN. A modem links to the internet line, a firewall filters traffic, and a switch only has cable ports.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a wireless access point"
+          }
+        }
+      ]
+    },
+    {
+      "id": "edge-devices",
+      "heading": "Leaving the LAN: routers, modems and gateways",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A letter to another country passes through sorting offices that read only the country and city, never the house number. Routers work the same way, using the network part of an address."
+        },
+        {
+          "type": "definition",
+          "term": "router",
+          "statement": "A device that connects two or more networks and forwards packets between them. It reads each packet's destination IP address and uses its table of routes to send the packet on the best path towards that network.",
+          "plain": "The device that passes data from one network to the next."
+        },
+        {
+          "type": "text",
+          "text": "A home or school [[router|router]] joins the LAN to the [[internet|internet]]. On the internet, packets cross many routers, each choosing the next hop from its own table of known networks ({{lesson:2.10}}). A router reads IP addresses, so it works at the internet layer."
+        },
+        {
+          "type": "definition",
+          "term": "modem",
+          "statement": "A device that converts digital data into the signal a telephone, cable or fibre line carries (modulation), and converts the line's signal back into digital data (demodulation).",
+          "plain": "It translates between computer data and the line to your building."
+        },
+        {
+          "type": "text",
+          "text": "The [[modem|modem]] sits where the line enters the building, between the router and the internet service provider (ISP). It only turns data into signals and back, so it works at the network interface layer."
+        },
+        {
+          "type": "definition",
+          "term": "gateway",
+          "statement": "A device or node that connects two networks that use different protocols, translating data from one protocol to the other so they can communicate.",
+          "plain": "An interpreter between two networks that speak different languages."
+        },
+        {
+          "type": "text",
+          "text": "For most LANs, the router is the default [[gateway|gateway]]: the address that devices send everything for other networks to. A gateway that translates between different application protocols, such as two different email systems, has to unpack data up to the application layer. So a gateway can work at any layer, up to the application layer."
+        },
+        {
+          "type": "text",
+          "text": "Home broadband boxes often combine a modem, router, switch, WAP and firewall. The exam treats them as separate functions."
+        },
+        {
+          "type": "example",
+          "id": "ex-switch-vs-router",
+          "question": "Distinguish between a switch and a router. [4]",
+          "steps": [
+            "Compare the same feature of both in each sentence, joined by \"whereas\".",
+            "Use: what they connect, which address they read, and which layer they work at."
+          ],
+          "answer": "A switch connects devices within one LAN, whereas a router connects different networks, such as a LAN and the internet. A switch forwards frames using MAC addresses, whereas a router forwards packets using IP addresses. A switch sends each frame to the port its table gives for the destination, whereas a router chooses the best path towards the destination network. A switch works at the network interface layer, whereas a router works at the internet layer.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "switch: within a LAN, MAC addresses, network interface layer; router: between networks, IP addresses, internet layer",
+            "requires": [
+              "whereas",
+              [
+                "within one LAN",
+                "within a LAN"
+              ],
+              [
+                "different networks",
+                "between networks"
+              ],
+              "MAC addresses",
+              "IP addresses",
+              "network interface layer",
+              "internet layer"
+            ],
+            "forbids": [
+              "switch connects different networks",
+              "router uses MAC"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-modem-function",
+          "question": "A flat's broadband arrives over a cable TV line. Outline the function of the modem in the flat's network. [2]",
+          "steps": [
+            "One mark for each direction the data travels."
+          ],
+          "answer": "The modem converts the router's digital data into signals that the cable line can carry, which is called modulation. It converts the signals arriving on the line back into digital data for the network, which is demodulation.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "converts digital data to line signals and back (modulation and demodulation)",
+            "requires": [
+              "digital data",
+              "signals",
+              [
+                "modulation",
+                "modulates"
+              ],
+              [
+                "demodulation",
+                "demodulates",
+                "back into"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-router-reads",
+          "prompt": "A school computer sends a packet to a web server in another country. What does the school's router read to decide where to send the packet?",
+          "hint": "Which address names a network, not just a device on one LAN?",
+          "options": [
+            {
+              "text": "the destination IP address",
+              "correct": true
+            },
+            {
+              "text": "the destination MAC address",
+              "correct": false
+            },
+            {
+              "text": "the source IP address",
+              "correct": false
+            },
+            {
+              "text": "the port number",
+              "correct": false
+            }
+          ],
+          "explain": "Routers forward by the destination IP address. MAC addresses are used only within a LAN, the source address says where the packet came from, and the port number names a program, which the router doesn't need.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the destination IP address"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gateway-device",
+          "prompt": "A factory's machines report over an old industrial protocol, but the office network uses TCP/IP. Which device lets the machines' data reach the office computers?",
+          "hint": "The two networks use different protocols.",
+          "options": [
+            {
+              "text": "a gateway",
+              "correct": true
+            },
+            {
+              "text": "a switch",
+              "correct": false
+            },
+            {
+              "text": "a wireless access point",
+              "correct": false
+            },
+            {
+              "text": "a modem",
+              "correct": false
+            }
+          ],
+          "explain": "A gateway translates between networks with different protocols. A switch and a WAP only pass frames within one network, and a modem only converts signals for a line.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a gateway"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hardware-firewall",
+      "heading": "Hardware firewalls",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A building with a guard at the front door checks every visitor once, instead of each office checking its own visitors."
+        },
+        {
+          "type": "text",
+          "text": "A [[firewall|firewall]] checks the traffic between a network and the outside against a set of rules, and blocks what the rules don't allow. {{lesson:2.12}} teaches how the rules work."
+        },
+        {
+          "type": "text",
+          "text": "A hardware firewall is a separate device placed between the LAN and the internet, usually beside the router. All traffic in and out passes through it, so it protects every device on the LAN. A software firewall is a program on one computer, often part of its [[operating-system|operating system]], and protects only that computer."
+        },
+        {
+          "type": "text",
+          "text": "Most hardware firewalls read IP addresses (internet layer) and port numbers (transport layer), so they work at both layers. Some also inspect the contents, such as web requests, which takes them up to the application layer."
+        },
+        {
+          "type": "example",
+          "id": "ex-hardware-firewall",
+          "question": "A school has a software firewall on every staff laptop. Explain one advantage of also placing a hardware firewall between the school's LAN and the internet. [3]",
+          "steps": [
+            "Point: where the hardware firewall sits and what passes through it.",
+            "Mechanism and effect: which devices it protects that the laptops' firewalls don't."
+          ],
+          "answer": "A hardware firewall sits at the single connection between the LAN and the internet, so all traffic in and out passes through it. It filters that traffic before it reaches any device on the LAN. So devices with no firewall of their own, such as printers, cameras and visitors' phones, are also protected.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "single point all traffic passes; filters before reaching devices; protects devices without their own firewall",
+            "requires": [
+              [
+                "all traffic",
+                "every packet"
+              ],
+              [
+                "before it reaches",
+                "before reaching"
+              ],
+              [
+                "printers",
+                "devices with no firewall"
+              ]
+            ],
+            "forbids": [
+              "stops all attacks",
+              "blocks all malware"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-firewall-port",
+          "prompt": "A firewall rule blocks incoming traffic to port 3389 on every computer. Which layer's information does this rule read?",
+          "hint": "A port number picks out a program on a computer.",
+          "options": [
+            {
+              "text": "the transport layer",
+              "correct": true
+            },
+            {
+              "text": "the internet layer",
+              "correct": false
+            },
+            {
+              "text": "the network interface layer",
+              "correct": false
+            },
+            {
+              "text": "the application layer",
+              "correct": false
+            }
+          ],
+          "explain": "Port numbers are transport-layer information. IP addresses are the internet layer, MAC addresses the network interface layer, and message contents the application layer.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the transport layer"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-firewall-hardware-or-software",
+          "prompt": "A firm wants one set of filtering rules to protect its 60 desktops, two printers and its door-entry system. What should it use?",
+          "hint": "Can a printer or a door system run its own firewall program?",
+          "options": [
+            {
+              "text": "a hardware firewall between the LAN and the internet",
+              "correct": true
+            },
+            {
+              "text": "a software firewall on each desktop",
+              "correct": false
+            },
+            {
+              "text": "a second switch",
+              "correct": false
+            },
+            {
+              "text": "a wireless access point with a password",
+              "correct": false
+            }
+          ],
+          "explain": "A hardware firewall filters all traffic for the whole LAN at one point. Software firewalls would leave the printers and door system unprotected; a switch and a WAP don't filter traffic by rules.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a hardware firewall between the LAN and the internet"
+          }
+        }
+      ]
+    },
+    {
+      "id": "devices-and-layers",
+      "heading": "Putting the network together",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Follow a web request from a phone in a small office. It travels phone, WAP, switch, router, firewall, modem, then out to the ISP. Each device reads only as far up the layers as it needs."
+        },
+        {
+          "type": "figure",
+          "id": "2-2-small-network",
+          "alt": "A small network drawn as boxes joined by two-headed arrows. Every box except the phone and the cloud names a device and, in brackets, the TCP/IP layer it works at. Top left, a phone with a wireless NIC is joined by an arrow labelled radio to a wireless access point (network interface) on its right. Below the access point is a switch (network interface), joined to it by an arrow labelled cable. On the left of the switch, a PC with a NIC (network interface) is joined to it by a cable. To the right of the switch is a router (internet), and to the right of that a hardware firewall (internet and transport). Below the firewall is a modem (network interface). To the left of the modem is a cloud labelled ISP and the internet, joined to the modem by an arrow labelled telephone or cable line.",
+          "caption": "Each box shows the TCP/IP layer or layers the device works at. A device that reaches a higher layer also handles the layers below it."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Device} & \\text{TCP/IP layer} & \\text{What it reads or handles} \\\\ \\hline \\text{NIC} & \\text{network interface} & \\text{MAC address, signals} \\\\ \\text{switch} & \\text{network interface} & \\text{MAC addresses} \\\\ \\text{WAP} & \\text{network interface} & \\text{radio and cable frames} \\\\ \\text{modem} & \\text{network interface} & \\text{line signals} \\\\ \\text{router} & \\text{internet} & \\text{IP addresses} \\\\ \\text{hardware firewall} & \\text{internet and transport} & \\text{IP addresses, port numbers} \\\\ \\text{gateway} & \\text{up to application} & \\text{whichever protocols it translates} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-clinic-network",
+          "question": "A dental clinic is setting up a network. It has four desktop computers, a printer and tablets on which patients fill in forms, and its internet access arrives over a cable line. Describe the function of three devices the clinic needs, other than the computers, printer and tablets, and identify the TCP/IP layer each works at. [6]",
+          "steps": [
+            "For each device: one sentence on what it does in this clinic, one sentence on its layer.",
+            "Pick devices the scenario needs: cables for the desktops, wireless for the tablets, and the cable line to the internet.",
+            "A modem for the cable line (network interface layer) would also earn marks."
+          ],
+          "answer": "A switch connects the desktops and the printer, forwarding each frame only to its destination using MAC addresses. The switch works at the network interface layer. A wireless access point lets the tablets join the wired LAN by passing data between radio signals and the network's cables. The wireless access point also works at the network interface layer. A router forwards packets between the clinic's LAN and the internet using IP addresses. The router works at the internet layer.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "switch (network interface), WAP (network interface), router (internet), each with its function",
+            "requires": [
+              "switch",
+              "MAC addresses",
+              "wireless access point",
+              "tablets",
+              [
+                "router",
+                "modem"
+              ],
+              [
+                "internet layer",
+                "network interface layer"
+              ]
+            ],
+            "forbids": [
+              "router works at the network interface layer",
+              "switch works at the internet layer"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-device-internet-layer",
+          "prompt": "Which device works at the internet layer, but not above it?",
+          "hint": "Which device reads IP addresses and nothing higher?",
+          "options": [
+            {
+              "text": "a router",
+              "correct": true
+            },
+            {
+              "text": "a switch",
+              "correct": false
+            },
+            {
+              "text": "a modem",
+              "correct": false
+            },
+            {
+              "text": "a wireless access point",
+              "correct": false
+            }
+          ],
+          "explain": "A router reads IP addresses, an internet-layer job. Switches, modems and WAPs work only at the network interface layer.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a router"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-device-for-hotel",
+          "prompt": "A hotel cables every room to one central device, which reads MAC addresses to send each frame only to the right room. Which device is it?",
+          "hint": "It uses MAC addresses and stays within the hotel's LAN.",
+          "options": [
+            {
+              "text": "a switch",
+              "correct": true
+            },
+            {
+              "text": "a router",
+              "correct": false
+            },
+            {
+              "text": "a gateway",
+              "correct": false
+            },
+            {
+              "text": "a modem",
+              "correct": false
+            }
+          ],
+          "explain": "Forwarding frames by MAC address within a LAN is a switch's job. A router forwards by IP address between networks, a gateway translates protocols, and a modem converts signals for a line.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a switch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Layers of devices: NIC, switch, WAP and modem work at the network interface layer (MAC addresses, signals). A router works at the internet layer (IP addresses). A hardware firewall works at the internet and transport layers (IP addresses, port numbers), some also at the application layer. A gateway works up to the application layer when it translates application protocols."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Switch: connects devices within a LAN and forwards each frame only to the port of its destination MAC address, which it learns from source addresses; an unknown destination goes out of every port except the one it came in on. Router: connects networks and forwards packets by destination IP address."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "TCP/IP model, top to bottom: application (programs, HTTP, HTTPS, DHCP); transport (segments, port numbers, TCP or UDP); internet (packets, IP addresses, routing); network interface (frames, MAC addresses, signals)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "NIC: connects one device to a network and holds its MAC address. WAP: connects wireless devices to a wired network. Modem: converts digital data to and from the signal of a telephone, cable or fibre line. Gateway: connects networks that use different protocols, translating between them."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A hardware firewall is a separate device between the LAN and the internet, so it filters all traffic for every device on the LAN; a software firewall protects only the computer it runs on."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying a switch forwards data using IP addresses. A switch reads the destination MAC address in each frame; a router reads IP addresses.",
+    "Writing that a switch connects a LAN to the internet. A switch connects devices within one LAN; a router (with a modem) connects the LAN to other networks.",
+    "Describing a modem as \"the device that gives you internet\". Say what it does: it converts digital data into the line's signal and back.",
+    "Treating a wireless access point as a router. A WAP only joins wireless devices to the wired LAN; a home \"Wi-Fi router\" is several devices in one box.",
+    "Placing every device at one layer. Name the highest layer each reads: MAC addresses at the network interface layer, IP addresses at the internet layer, port numbers at the transport layer."
+  ],
+  "examTips": [
+    "\"Describe the function of\" a device (Paper 1, section A): say what it connects, which address or signal it uses, and what it does with the data, one point per sentence.",
+    "\"Distinguish between a switch and a router\": compare the same feature of both in each sentence with \"whereas\": what they connect, MAC versus IP addresses, and their layers.",
+    "\"State a device that connects a LAN to the internet\": the 2027 specimen mark scheme accepted router, modem or gateway.",
+    "When asked which TCP/IP layer a device works at, name the layer and the address it reads (\"internet layer, because it reads IP addresses\")."
+  ],
+  "readingMinutes": 32
+}

@@ -1,0 +1,800 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "4.11",
+  "slug": "neural-networks",
+  "title": "Neural networks",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "An [[neural-network|artificial neural network]] learns patterns from examples instead of following rules a programmer wrote. Its building block, the [[perceptron|perceptron]], multiplies each input by a [[weight|weight]], adds a bias and passes the total through an [[activation-function|activation function]]. Stacking perceptrons into input, hidden and output layers lets a network model patterns that no single straight-line rule can.",
+  "goals": [
+    {
+      "text": "Outline what an artificial neural network is, how it learns, and its uses: classification, regression and pattern recognition.",
+      "bullets": [
+        "A4.3.8"
+      ]
+    },
+    {
+      "text": "Sketch a [[perceptron|perceptron]] with its inputs, weights, bias, activation function and output, and calculate its output.",
+      "bullets": [
+        "A4.3.8"
+      ]
+    },
+    {
+      "text": "Sketch a multi-layer perceptron with its input, hidden and output layers.",
+      "bullets": [
+        "A4.3.8"
+      ]
+    },
+    {
+      "text": "Explain how hidden layers and non-linear activation functions let a network model complex patterns.",
+      "bullets": [
+        "A4.3.8"
+      ]
+    },
+    {
+      "text": "Apply a neural network to a scenario, including its training, [[hyperparameter|hyperparameters]] and [[overfitting|overfitting]].",
+      "bullets": [
+        "A4.3.8"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.1",
+    "4.7"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "artificial neural network",
+    "perceptron diagram",
+    "multi-layer perceptron MLP",
+    "hidden layer",
+    "activation function sigmoid ReLU",
+    "weights and bias"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-labelled",
+      "prompt": "A model is trained on thousands of photos of fruit, each tagged with the fruit's name. Which type of machine learning is this?",
+      "hint": "What comes with every training example?",
+      "options": [
+        {
+          "text": "supervised learning",
+          "correct": true
+        },
+        {
+          "text": "unsupervised learning",
+          "correct": false
+        },
+        {
+          "text": "reinforcement learning",
+          "correct": false
+        }
+      ],
+      "explain": "Every photo comes with the correct answer, its label, so this is supervised learning. Unsupervised learning has no labels, and reinforcement learning learns from rewards. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "supervised learning"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-overfitting",
+      "prompt": "A model scores 98% on its training data but 61% on new data. What is the most likely problem?",
+      "hint": "Compare the two scores.",
+      "options": [
+        {
+          "text": "overfitting",
+          "correct": true
+        },
+        {
+          "text": "underfitting",
+          "correct": false
+        },
+        {
+          "text": "too little computing power",
+          "correct": false
+        }
+      ],
+      "explain": "Fitting the training data far better than new data is overfitting. An underfitting model does badly on both. Revise it in {{lesson:4.7}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "overfitting"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "ann",
+      "heading": "What an artificial neural network is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Nobody could write rules that tell a cat from a fox in every possible photo. People learn the difference from examples, and an [[neural-network|artificial neural network]] learns the same way."
+        },
+        {
+          "type": "definition",
+          "term": "artificial neural network (ANN)",
+          "statement": "A machine learning model made of many simple processing units, called nodes or neurons, joined by weighted connections and usually arranged in layers. It learns from training data by adjusting the weights, so that it can classify inputs, predict values or recognise patterns.",
+          "plain": "A network of simple number-crunching units that learns a task from examples."
+        },
+        {
+          "type": "text",
+          "text": "Each node, a very simplified brain cell, combines the numbers it receives and passes one number on."
+        },
+        {
+          "type": "text",
+          "text": "The strength of each connection is a [[weight|weight]], a number. In the usual kind of training, [[supervised-learning|supervised learning]] ({{lesson:4.1}}), the network sees many labelled examples and nudges its weights whenever its answer is wrong. Nobody types in rules: what it learns is stored in the weights."
+        },
+        {
+          "type": "text",
+          "text": "What neural networks are used for:"
+        },
+        {
+          "type": "text",
+          "text": "[[classification|Classification]]. Choosing a category: is this card payment fraud or genuine, which of 30 bird species is singing."
+        },
+        {
+          "type": "text",
+          "text": "Regression. Predicting a number: tomorrow's electricity demand, or the rent of a flat."
+        },
+        {
+          "type": "text",
+          "text": "Pattern recognition. Finding a known shape in messy data: a face in a photo, a word in noisy audio, a handwritten letter."
+        },
+        {
+          "type": "example",
+          "id": "ex-why-ann-voice",
+          "question": "A smart speaker must recognise the spoken command \"lights off\" from thousands of different users. Explain why an artificial neural network is more suitable for this than a program of hand-written rules. [3]",
+          "steps": [
+            "Start with why fixed rules fail for this kind of input.",
+            "Then say where the ANN's knowledge comes from instead, and what that lets it do with a voice it has never heard."
+          ],
+          "answer": "Users say the command with different accents, pitch, speed and background noise, so no fixed set of rules could cover every version. An ANN is trained on many labelled recordings of the command and adjusts its weights until it recognises the pattern they share. It can then generalise, recognising the command from a new user whose voice was not in the training data.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "rules cannot cover every voice; ANN trained on labelled recordings adjusts weights; generalises to new voices",
+            "requires": [
+              [
+                "accent",
+                "pitch"
+              ],
+              "rules",
+              [
+                "labelled recordings",
+                "labelled examples"
+              ],
+              "weights",
+              [
+                "new user",
+                "not in the training data"
+              ]
+            ],
+            "forbids": [
+              "programmed with rules",
+              "memorises every voice"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-task-type",
+          "prompt": "A hospital wants a neural network that predicts how many days a patient will stay after an operation. Which kind of task is this?",
+          "hint": "Is the output a category or a number?",
+          "options": [
+            {
+              "text": "regression",
+              "correct": true
+            },
+            {
+              "text": "classification",
+              "correct": false
+            },
+            {
+              "text": "pattern recognition",
+              "correct": false
+            },
+            {
+              "text": "clustering",
+              "correct": false
+            }
+          ],
+          "explain": "A number of days is a numeric prediction: regression. Classification would choose a category, such as short or long stay; pattern recognition finds a known shape; clustering groups unlabelled data.",
+          "verify": {
+            "kind": "choice",
+            "truth": "regression"
+          }
+        }
+      ]
+    },
+    {
+      "id": "perceptron",
+      "heading": "The perceptron",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Deciding whether to cycle to school, you weigh a few things: is it raining, how far is it, is the bike fixed? Some count more than others, and you go if the total is high enough. A [[perceptron|perceptron]] decides in the same way."
+        },
+        {
+          "type": "definition",
+          "term": "perceptron",
+          "statement": "A single artificial neuron. It multiplies each input by its weight, adds the results and a bias to give a weighted sum, and passes that sum through an activation function to produce one output.",
+          "plain": "One node: weigh the inputs, add them up, decide."
+        },
+        {
+          "type": "figure",
+          "id": "4-11-perceptron",
+          "alt": "Diagram of a single perceptron, read from left to right. Three rounded boxes on the left, labelled input x1, input x2 and input x3, each have an arrow pointing right to one rounded box in the middle labelled weighted sum plus bias. The three arrows are labelled with their weights: w1, w2 and w3. A box above the middle box, labelled bias b, has an arrow pointing down into it. An arrow labelled z points right from the middle box to a box labelled activation function f. An arrow points right from that box to a box labelled output y = f(z).",
+          "caption": "A perceptron with three inputs. Each input is multiplied by the weight on its arrow before it reaches the sum. A sketch labels the five parts below."
+        },
+        {
+          "type": "text",
+          "text": "Inputs. The values fed in, $x_1, x_2, \\ldots$: [[feature|features]] of the data, such as a temperature or a pixel's brightness, or the outputs of earlier nodes."
+        },
+        {
+          "type": "text",
+          "text": "Weights. One per input, $w_1, w_2, \\ldots$. A large positive weight pushes the output up, a negative one pushes it down, and one near 0 makes its input hardly matter."
+        },
+        {
+          "type": "text",
+          "text": "Bias. One extra number, $b$, added to the sum. It moves the point at which the output switches on, whatever the inputs are."
+        },
+        {
+          "type": "text",
+          "text": "Activation function. Turns the weighted sum into the output."
+        },
+        {
+          "type": "text",
+          "text": "Output. The single value, $y$, passed on to the next nodes or given as the answer."
+        },
+        {
+          "type": "definition",
+          "term": "weight",
+          "statement": "A number on one connection in a neural network that multiplies the value passing along it, setting how strongly, and in which direction, that input affects the next node. Weights are learned during training.",
+          "plain": "How much the node listens to one input."
+        },
+        {
+          "type": "formula",
+          "tex": "z = w_1x_1 + w_2x_2 + \\cdots + w_nx_n + b, \\qquad y = f(z)",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Here $n$ is the number of inputs, $z$ is the weighted sum and $f$ is the activation function."
+        },
+        {
+          "type": "definition",
+          "term": "activation function",
+          "statement": "The function a neuron applies to its weighted sum to produce its output. A non-linear activation function lets a network of neurons model patterns that are not straight-line relationships.",
+          "plain": "The node's rule for turning its total into an answer."
+        },
+        {
+          "type": "text",
+          "text": "Three common [[activation-function|activation functions]]:"
+        },
+        {
+          "type": "text",
+          "text": "Step. Output 1 if $z \\ge 0$, otherwise 0: a yes-or-no decision."
+        },
+        {
+          "type": "text",
+          "text": "Sigmoid. Squashes any $z$ into a value between 0 and 1, which can be read as a probability."
+        },
+        {
+          "type": "text",
+          "text": "ReLU (rectified linear unit). Outputs 0 when $z$ is negative, and $z$ itself otherwise. It is quick to calculate, which suits large networks."
+        },
+        {
+          "type": "example",
+          "id": "ex-perceptron-vent",
+          "question": "A greenhouse vent opens when a perceptron outputs 1. Its inputs are $x_1$, degrees above the target temperature (here 2.5); $x_2$, humidity on a scale from 0 to 1 (here 0.6); and $x_3$, 1 if it is raining and 0 if not (here 1). The weights are $w_1 = 0.4$, $w_2 = 0.5$ and $w_3 = -1.2$, and the bias is $b = -0.3$. It uses the step activation function: output 1 if $z \\ge 0$, otherwise 0. Calculate the weighted sum $z$, and hence find the output.",
+          "steps": [
+            "Multiply each input by its weight: $0.4 \\times 2.5 = 1.0$, $0.5 \\times 0.6 = 0.3$ and $-1.2 \\times 1 = -1.2$.",
+            "Add these and the bias: $z = 1.0 + 0.3 - 1.2 - 0.3 = -0.2$.",
+            "Apply the step function: $-0.2 < 0$, so the output is 0 and the vent stays shut. The rain input's large negative weight outweighed the heat."
+          ],
+          "answer": "$\\text{output } y = 0$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "Heaviside(4/10*25/10 + 5/10*6/10 - 12/10*1 - 3/10)"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-sketch-perceptron",
+          "question": "Sketch a perceptron with two inputs. Label its weights, bias, activation function and output. [3]",
+          "steps": [
+            "Draw from left to right: inputs, the sum, the activation function, the output.",
+            "Put each label where it belongs: a weight on each input's arrow, the bias into the sum."
+          ],
+          "answer": "Draw two input nodes, $x_1$ and $x_2$, on the left, each with an arrow pointing to one node in the middle. Label the two arrows with their weights, $w_1$ and $w_2$. Draw a bias, $b$, with an arrow into the same node, which forms the weighted sum. Draw an arrow from the sum to a box labelled activation function, and an arrow out of that box labelled output $y$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "two inputs with arrows to one node; weights on the arrows; bias into the sum; activation function; output arrow",
+            "requires": [
+              "two input",
+              [
+                "arrow",
+                "arrows"
+              ],
+              "weights",
+              "bias",
+              "activation function",
+              "output"
+            ],
+            "forbids": [
+              "bias on each input"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-weighted-sum",
+          "prompt": "The greenhouse perceptron above now has inputs $x_1 = 1.5$, $x_2 = 0.8$ and $x_3 = 0$ (no rain), with the same weights and bias. What is its weighted sum $z$?",
+          "hint": "Multiply each input by its own weight, add the products, then add the bias.",
+          "answer": {
+            "value": 0.7,
+            "tolerance": 0
+          },
+          "explain": "$0.4 \\times 1.5 + 0.5 \\times 0.8 + (-1.2) \\times 0 - 0.3 = 0.6 + 0.4 + 0 - 0.3 = 0.7$. Leaving out the bias gives 1.0, and adding it with the wrong sign gives 1.3.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4/10*15/10 + 5/10*8/10 - 12/10*0 - 3/10",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bias-effect",
+          "prompt": "The greenhouse perceptron's bias is changed from −0.3 to −1.0, and the weights stay the same. What is the effect on the vent?",
+          "hint": "The bias is added to every weighted sum, whatever the inputs.",
+          "options": [
+            {
+              "text": "it needs a higher weighted input before it opens",
+              "correct": true
+            },
+            {
+              "text": "it opens more often than before",
+              "correct": false
+            },
+            {
+              "text": "the rain input now matters less",
+              "correct": false
+            },
+            {
+              "text": "its output can now be any value between 0 and 1",
+              "correct": false
+            }
+          ],
+          "explain": "Every weighted sum is now 0.7 lower, so the inputs must add up to more before $z$ reaches 0: it opens less often. The weights are unchanged, and the step function still outputs only 0 or 1.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it needs a higher weighted input before it opens"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mlp",
+      "heading": "Multi-layer perceptrons",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A sorting office splits its work: one team reads postcodes, another groups the letters by region, a third loads the vans. A multi-layer perceptron splits a task into layers in the same way."
+        },
+        {
+          "type": "text",
+          "text": "One perceptron splits its inputs into two classes along a single straight line. XOR ({{lesson:1.10}}) outputs 1 when exactly one input is 1, and no straight line separates its 1s from its 0s, so no single perceptron can learn it."
+        },
+        {
+          "type": "definition",
+          "term": "multi-layer perceptron (MLP)",
+          "statement": "A neural network with an input layer, at least one hidden layer and an output layer. Each node is joined to nodes in the next layer by weighted connections, and values flow forwards from the inputs to the outputs.",
+          "plain": "Perceptrons stacked in layers, each layer feeding the next."
+        },
+        {
+          "type": "figure",
+          "id": "4-11-mlp",
+          "alt": "Diagram of a multi-layer perceptron with three layers of nodes, read from left to right. A dashed frame labelled input layer holds three nodes, x1, x2 and x3. A dashed frame labelled hidden layer holds four nodes, h1, h2, h3 and h4. A dashed frame labelled output layer holds two nodes, y1 and y2. An arrow points right from every input node to every hidden node, 12 arrows in all, and an arrow points right from every hidden node to every output node, 8 arrows in all. All arrows point one way, from the input layer towards the output layer.",
+          "caption": "A multi-layer perceptron with 3 inputs, one hidden layer of 4 nodes and 2 outputs. Each arrow has its own weight, and each hidden and output node has its own bias."
+        },
+        {
+          "type": "text",
+          "text": "Input layer. One node per feature of the data. Input nodes do no calculating: each passes its value to every node in the next layer."
+        },
+        {
+          "type": "text",
+          "text": "Hidden layers. One or more layers between input and output, whose values are never seen directly. Each hidden node has its own weights, bias and activation function."
+        },
+        {
+          "type": "text",
+          "text": "Output layer. Gives the network's answer: usually one node per class for classification, where the highest value wins, or one node for a predicted number in regression."
+        },
+        {
+          "type": "text",
+          "text": "Values flow one way, from input to output, so every arrow in a sketch points forwards. The layers are usually fully connected: each node links to every node in the next layer."
+        },
+        {
+          "type": "text",
+          "text": "Why layers help. Each hidden node learns one simple boundary or feature, and the next layer combines them into curved or patchy regions. In a photo, early layers might respond to edges, later ones to shapes such as eyes, and the output to a whole face."
+        },
+        {
+          "type": "text",
+          "text": "This only works if the activation functions are non-linear. Without them, each layer is just a weighted sum. A weighted sum of weighted sums is still one weighted sum, so ten such layers would behave like one."
+        },
+        {
+          "type": "text",
+          "text": "Machine learning that uses networks with many hidden layers is [[deep-learning|deep learning]]. More layers can model more complex patterns, but they need more training data and computing power."
+        },
+        {
+          "type": "example",
+          "id": "ex-sketch-mlp",
+          "question": "A weather station classifies tomorrow as rain or dry from four readings: temperature, air pressure, humidity and wind speed. Sketch a multi-layer perceptron with one hidden layer that could do this. Label each layer. [3]",
+          "steps": [
+            "Decide how many nodes the input and output layers need from the question: one per reading, one per class.",
+            "Choose a hidden layer of a few nodes, join the layers fully, and make every arrow point forwards."
+          ],
+          "answer": "Draw an input layer of four nodes, one for each reading: temperature, pressure, humidity and wind speed. Draw a hidden layer of three nodes, with an arrow from every input node to every hidden node. Draw an output layer of two nodes, labelled rain and dry, with an arrow from every hidden node to every output node. Every arrow points forwards, from the input layer towards the output layer, and each layer is labelled with its name.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "input layer of 4 nodes; hidden layer; output layer of 2 nodes (rain, dry); fully connected; arrows forwards; layers labelled",
+            "requires": [
+              "input layer",
+              "four nodes",
+              "hidden layer",
+              "output layer",
+              "two nodes",
+              [
+                "every input node to every hidden node"
+              ],
+              "forwards",
+              "labelled"
+            ],
+            "forbids": [
+              "arrows in both directions"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Here is an MLP that solves XOR. It has two inputs, a hidden layer of two nodes and one output node, and every node uses the step function: output 1 if $z \\ge 0$, otherwise 0."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c|l} \\text{Node} & \\text{weight from first input} & \\text{weight from second input} & \\text{bias} & \\text{acts like} \\\\ \\hline h_1 & 1 & 1 & -0.5 & \\text{OR} \\\\ h_2 & -1 & -1 & 1.5 & \\text{NAND} \\\\ \\text{output} & 1 \\text{ (from } h_1) & 1 \\text{ (from } h_2) & -1.5 & \\text{AND} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "$h_1$ outputs 1 if either input is 1. $h_2$ outputs 1 unless both are 1. The output node outputs 1 only when both hidden nodes do, which is exactly XOR."
+        },
+        {
+          "type": "example",
+          "id": "ex-xor-forward",
+          "question": "Using the weights and biases in the table above, calculate the network's output when both inputs are 1.",
+          "steps": [
+            "Hidden node $h_1$: $z = 1 \\times 1 + 1 \\times 1 - 0.5 = 1.5$. Since $1.5 \\ge 0$, $h_1 = 1$.",
+            "Hidden node $h_2$: $z = -1 \\times 1 + (-1) \\times 1 + 1.5 = -0.5$. Since $-0.5 < 0$, $h_2 = 0$.",
+            "Output node: its inputs are $h_1$ and $h_2$, so $z = 1 \\times 1 + 1 \\times 0 - 1.5 = -0.5$, which is below 0.",
+            "So the output is 0, as XOR gives for two 1s."
+          ],
+          "answer": "$\\text{output} = 0$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "Heaviside(1*Heaviside(1*1 + 1*1 - 1/2) + 1*Heaviside(-1*1 - 1*1 + 3/2) - 3/2)"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-layers",
+          "question": "Explain how a multi-layer perceptron can model complex patterns in data that a single perceptron cannot. [4]",
+          "steps": [
+            "Start with the limit of one perceptron.",
+            "Then what the hidden nodes learn, how later layers use it, and why the activation function matters. One point per sentence."
+          ],
+          "answer": "A single perceptron can only separate its inputs with one straight line, so it cannot learn a pattern such as XOR. In a multi-layer perceptron, each hidden node learns its own simple boundary or feature from the inputs. The next layer combines these simple features into more complex ones, such as edges into shapes. Non-linear activation functions make this possible, because without them all the layers would reduce to a single weighted sum.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "one perceptron: one straight-line boundary; hidden nodes learn simple features; next layer combines them; non-linear activation needed",
+            "requires": [
+              "straight line",
+              "hidden node",
+              [
+                "combines",
+                "combine"
+              ],
+              "non-linear"
+            ],
+            "forbids": [
+              "more inputs always"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-count-weights",
+          "prompt": "A fully connected MLP has 5 input nodes, one hidden layer of 6 nodes and 3 output nodes. How many weights does it have?",
+          "hint": "Count the arrows between each pair of neighbouring layers.",
+          "answer": {
+            "value": 48,
+            "tolerance": 0
+          },
+          "explain": "Input to hidden: $5 \\times 6 = 30$ arrows. Hidden to output: $6 \\times 3 = 18$. That is 48; biases are counted separately. $5 \\times 6 \\times 3 = 90$ counts paths, not connections.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "5*6 + 6*3",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-xor-row",
+          "prompt": "In the same XOR network, both inputs are 0. What is the weighted sum $z$ of the output node?",
+          "hint": "Work out $h_1$ and $h_2$ first, then feed them into the output node.",
+          "answer": {
+            "value": -0.5,
+            "tolerance": 0
+          },
+          "explain": "$h_1 = 0$ (its $z$ is $-0.5$) and $h_2 = 1$ (its $z$ is $1.5$), so the output node's $z = 0 + 1 - 1.5 = -0.5$. Leaving out its bias gives 1; using the raw inputs instead of $h_1$ and $h_2$ gives $-1.5$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1*Heaviside(1*0 + 1*0 - 1/2) + 1*Heaviside(-1*0 - 1*0 + 3/2) - 3/2",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-no-activation",
+          "prompt": "A network has five hidden layers, but its nodes have no activation function: each node outputs its weighted sum. Which statement is true?",
+          "hint": "What do you get when you put a weighted sum into another weighted sum?",
+          "options": [
+            {
+              "text": "it can only model what a single layer could",
+              "correct": true
+            },
+            {
+              "text": "it models more complex patterns than one hidden layer",
+              "correct": false
+            },
+            {
+              "text": "it can learn XOR because it has hidden layers",
+              "correct": false
+            },
+            {
+              "text": "it cannot be trained at all",
+              "correct": false
+            }
+          ],
+          "explain": "Weighted sums of weighted sums collapse into one weighted sum, so the extra layers add nothing, and it can't learn XOR. It can still be trained, but only to what one layer could do.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it can only model what a single layer could"
+          }
+        }
+      ]
+    },
+    {
+      "id": "training",
+      "heading": "Training a network and using it",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A trainee chef tastes each dish, compares it with the head chef's, and adjusts the seasoning a little each time. A neural network learns by the same small corrections, repeated thousands of times."
+        },
+        {
+          "type": "text",
+          "text": "1. Start with small random weights and biases."
+        },
+        {
+          "type": "text",
+          "text": "2. Forward pass. Feed one labelled example into the input layer and let the values flow through the layers to an output."
+        },
+        {
+          "type": "text",
+          "text": "3. Measure the error: how far the output is from the correct label."
+        },
+        {
+          "type": "text",
+          "text": "4. Adjust. Working backwards from the output, change each weight and bias slightly to reduce the error. This is backpropagation; the learning rate sets the size of each change."
+        },
+        {
+          "type": "text",
+          "text": "5. Repeat from step 2 for every example, over the whole training set many times, until the error on validation data stops falling."
+        },
+        {
+          "type": "text",
+          "text": "The weights and biases are learned. Settings chosen before training are [[hyperparameter|hyperparameters]]: the number of hidden layers, the nodes in each, the activation function, the learning rate and the number of passes through the data."
+        },
+        {
+          "type": "text",
+          "text": "A network too large for its data, or trained for too many passes, can memorise the training examples: [[overfitting|overfitting]]. It then does well on training data and poorly on new data, so watch the validation score ({{lesson:4.7}})."
+        },
+        {
+          "type": "text",
+          "text": "Limits. Training needs a lot of labelled data and computing power, and any one answer is hard to explain, because what the network learned is spread across thousands of weights."
+        },
+        {
+          "type": "example",
+          "id": "ex-improve-mlp",
+          "question": "The weather station's multi-layer perceptron above often gives the wrong forecast for new days. Identify two ways the MLP could be changed to improve its performance. [2]",
+          "steps": [
+            "Look first at what goes into the network, then at its size.",
+            "One mark per change; a short reason makes each one clear."
+          ],
+          "answer": "Add more input features, such as cloud cover and wind direction, so the network has more information to decide from. Add more hidden layers, or more nodes in the hidden layer, so it can model more complex patterns.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "more input features; more hidden layers or more nodes",
+            "requires": [
+              [
+                "more input features",
+                "more features"
+              ],
+              [
+                "more hidden layers",
+                "more nodes"
+              ]
+            ],
+            "forbids": [
+              "fewer hidden layers",
+              "remove the hidden layer"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Both changes have a cost: a bigger network needs more labelled training data, or it overfits."
+        },
+        {
+          "type": "example",
+          "id": "ex-apply-fraud",
+          "question": "A bank wants to flag card payments that may be fraudulent. For each payment it records the amount, the time of day, the distance from the cardholder's home and whether the shop is new to the cardholder. Explain how a multi-layer perceptron could be designed and trained to flag fraudulent payments. [6]",
+          "steps": [
+            "Design: what each layer holds here.",
+            "Training: the data, how the weights change, and how the bank checks it on new payments. One point per sentence."
+          ],
+          "answer": "The input layer would have four nodes, one for each feature: amount, time of day, distance from home and whether the shop is new. One or more hidden layers would combine these features, so the network could learn patterns such as a large payment far from home late at night. The output layer would have two nodes, fraud and genuine, and the class with the higher value is the prediction. The network would be trained on past payments labelled as fraud or genuine, which is supervised learning. For each payment, the error between the output and the label is used to adjust the weights and biases by backpropagation, over many passes through the data. Hyperparameters such as the number of hidden nodes would be tuned on validation data, and the network tested on unseen payments to check that it is not overfitting.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "4 input nodes (features); hidden layers combine features; 2 output nodes; trained on labelled past payments; weights adjusted by backpropagation; hyperparameters tuned on validation data, tested for overfitting",
+            "requires": [
+              "input layer",
+              "four nodes",
+              "hidden",
+              [
+                "output layer"
+              ],
+              "labelled",
+              [
+                "weights and biases"
+              ],
+              "backpropagation",
+              "validation",
+              "overfitting"
+            ],
+            "forbids": [
+              "unlabelled payments"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-overfit-network",
+          "prompt": "A team doubles the number of hidden layers in its network. Training accuracy rises from 91% to 99%, but validation accuracy falls from 88% to 74%. What is most likely happening?",
+          "hint": "Compare what happened on data the network has seen with data it hasn't.",
+          "options": [
+            {
+              "text": "overfitting, so go back to the smaller network or add more training data",
+              "correct": true
+            },
+            {
+              "text": "underfitting, so add even more hidden layers",
+              "correct": false
+            },
+            {
+              "text": "the learning rate is too small, so train for longer",
+              "correct": false
+            },
+            {
+              "text": "the network has improved, because training accuracy rose",
+              "correct": false
+            }
+          ],
+          "explain": "Better on training data but worse on new data is overfitting. Underfitting would be poor on both, training for longer would make it worse, and training accuracy alone says nothing about new data.",
+          "verify": {
+            "kind": "choice",
+            "truth": "overfitting, so go back to the smaller network or add more training data"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-weight-direction",
+          "prompt": "During training, a perceptron outputs 0 for an example labelled 1. The first input of this example is positive. How should the weight on that input change?",
+          "hint": "Which way must the weighted sum move to get a 1?",
+          "options": [
+            {
+              "text": "increase it a little, so the weighted sum rises",
+              "correct": true
+            },
+            {
+              "text": "decrease it a little, so the weighted sum falls",
+              "correct": false
+            },
+            {
+              "text": "set it to zero, so the input is ignored",
+              "correct": false
+            },
+            {
+              "text": "leave it unchanged, because only the bias is trained",
+              "correct": false
+            }
+          ],
+          "explain": "The output was too low, so $z$ must rise. A positive input times a larger weight adds more to $z$. Decreasing it moves the wrong way, zeroing throws the input away, and weights are trained as well as the bias.",
+          "verify": {
+            "kind": "choice",
+            "truth": "increase it a little, so the weighted sum rises"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Perceptron: $z = w_1x_1 + \\cdots + w_nx_n + b$ and $y = f(z)$, where $x$ are the inputs, $w$ their weights, $b$ the bias and $f$ the activation function. A sketch labels inputs, weights, bias, activation function and output."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Multi-layer perceptron: an input layer (one node per feature, no calculating), one or more hidden layers and an output layer. In a fully connected network each node links to every node in the next layer, and values flow forwards only."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A single perceptron separates two classes only with a straight-line boundary, so it can't learn XOR. Hidden layers with non-linear activation functions combine simple features into complex patterns; with no non-linear activation, any number of layers acts like one."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Training (supervised): forward pass, measure the error against the label, adjust the weights and biases backwards through the network (backpropagation), and repeat over many passes. Layers, nodes per layer, learning rate and activation function are hyperparameters, chosen before training."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Neural networks do classification, regression and pattern recognition. Limits: they need large labelled data sets and computing power, are hard to explain, and overfit if too large for their data."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Drawing arrows both ways, or with no heads, in a multi-layer perceptron sketch. Values flow forwards, so every arrow points from the input layer towards the output layer.",
+    "Saying the input layer processes the data. Input nodes only pass the feature values on; the hidden and output nodes do the calculating.",
+    "Writing that the programmer sets the weights. Weights and biases are learned in training; the programmer chooses hyperparameters such as the number of hidden layers.",
+    "Assuming more hidden layers always give a better network. A bigger network needs more data and computing power, and it can overfit."
+  ],
+  "examTips": [
+    "\"Sketch a perceptron\" (Paper 1, section A): inputs with arrows into one node, a weight on each arrow, the bias, the activation function and an output arrow. Label all five parts.",
+    "\"Sketch a multi-layer perceptron\": label the input, hidden and output layers, use at least two input, three hidden and two output nodes, join each node to every node in the next layer, and point every arrow forwards. Past mark schemes rewarded the labels and the one-way arrows.",
+    "\"Outline how multi-layer networks model complex patterns\": one point per sentence. One perceptron gives one straight-line boundary; hidden nodes each learn a simple feature; later layers combine them; non-linear activation functions make that possible.",
+    "Case-study questions (Paper 1, section B): apply the network to the scenario: its inputs and outputs, the labelled data, how it is trained, and a limit such as overfitting or explainability."
+  ],
+  "readingMinutes": 32
+}

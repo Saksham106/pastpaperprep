@@ -1,0 +1,780 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "4.8",
+  "slug": "clustering-and-association-rules",
+  "title": "Clustering and association rules",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "[[clustering|Clustering]] and [[association-rule|association rules]] find patterns in data that nobody has labelled. Clustering puts similar records into groups, such as customers who shop in the same way, so an organisation can treat each group differently. Association rules find items or events that tend to occur together, and support and confidence say how common and how reliable each rule is.",
+  "goals": [
+    {
+      "text": "Describe how clustering groups unlabelled data by the similarity of its [[feature|features]], and how this is used to segment customers.",
+      "bullets": [
+        "A4.3.4"
+      ]
+    },
+    {
+      "text": "Carry out one round of k-means by hand: assign points to the nearest centroid, then move each centroid to the mean of its points.",
+      "bullets": [
+        "A4.3.4"
+      ]
+    },
+    {
+      "text": "Distinguish clustering from classification, and explain the limits of k-means: choosing k, starting centroids, feature scales and outliers.",
+      "bullets": [
+        "A4.3.4"
+      ]
+    },
+    {
+      "text": "Calculate the support and confidence of an association rule from a set of transactions.",
+      "bullets": [
+        "A4.3.5"
+      ]
+    },
+    {
+      "text": "Describe how association rules are mined, and interpret a rule's support and confidence for a given scenario.",
+      "bullets": [
+        "A4.3.5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.15",
+    "4.1",
+    "4.4"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "k-means clustering",
+    "cluster analysis",
+    "customer segmentation",
+    "market basket analysis",
+    "support and confidence",
+    "association rule mining"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-unlabelled",
+      "prompt": "A data set has customer records but no column saying which type of customer each one is. Which kind of learning can still find patterns in it?",
+      "hint": "Is there a known correct output for each record?",
+      "options": [
+        {
+          "text": "unsupervised learning",
+          "correct": true
+        },
+        {
+          "text": "supervised learning",
+          "correct": false
+        },
+        {
+          "text": "reinforcement learning",
+          "correct": false
+        },
+        {
+          "text": "transfer learning",
+          "correct": false
+        }
+      ],
+      "explain": "With no labels, the algorithm must find structure on its own: [[unsupervised-learning|unsupervised learning]]. Supervised learning needs a known output for every record, reinforcement learning needs rewards, and transfer learning reuses a trained model. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "unsupervised learning"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-feature",
+      "prompt": "A streaming service records each user's age, hours watched per week and favourite genre. What are these three columns, to a machine learning algorithm?",
+      "hint": "They are the measurable properties the model works from.",
+      "options": [
+        {
+          "text": "features, the input variables",
+          "correct": true
+        },
+        {
+          "text": "labels, the outputs to predict",
+          "correct": false
+        },
+        {
+          "text": "hyperparameters, set before training",
+          "correct": false
+        },
+        {
+          "text": "outliers, to be removed",
+          "correct": false
+        }
+      ],
+      "explain": "Each measurable property of a record is a feature. A label is a known output, a hyperparameter is a setting chosen before training, and an outlier is one unusual value. Revise it in {{lesson:4.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "features, the input variables"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-mining-task",
+      "prompt": "A supermarket wants to find products that are often bought in the same basket. Which [[data-mining|data mining]] technique does this?",
+      "hint": "Is it looking for groups of customers, or for items that occur together?",
+      "options": [
+        {
+          "text": "association rule discovery",
+          "correct": true
+        },
+        {
+          "text": "classification",
+          "correct": false
+        },
+        {
+          "text": "regression",
+          "correct": false
+        },
+        {
+          "text": "anomaly detection",
+          "correct": false
+        }
+      ],
+      "explain": "Items that occur together in one transaction are what association rules find. Classification predicts a known category, regression predicts a number, and anomaly detection flags unusual records. Revise it in {{lesson:3.15}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "association rule discovery"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "clustering",
+      "heading": "Clustering: grouping by similar features",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A gym has records of 5,000 members: when they come, how long they stay and which classes they book. Nobody has sorted the members into types, yet the gym wants to send each type a different offer."
+        },
+        {
+          "type": "definition",
+          "term": "clustering",
+          "statement": "An unsupervised learning technique that divides unlabelled data into groups, called clusters, so that records in the same cluster have similar feature values and records in different clusters have dissimilar ones.",
+          "plain": "Putting similar records together when nobody has said what the groups should be."
+        },
+        {
+          "type": "text",
+          "text": "Each record is described by its [[feature|features]], such as visits per week and minutes per visit. Two records are similar when their feature values are close. With two features, each record is a point on a graph, and similarity is the distance between points."
+        },
+        {
+          "type": "text",
+          "text": "No labels are needed: the algorithm is never told what the groups are. It only finds records that sit close together, which makes clustering [[unsupervised-learning|unsupervised learning]]."
+        },
+        {
+          "type": "text",
+          "text": "The output is a cluster number for each record, not a name. A person then studies each cluster's typical feature values and decides what it means, such as \"weekend swimmers\" or \"members who have stopped coming\"."
+        },
+        {
+          "type": "text",
+          "text": "Customer segmentation. A business clusters its customers by their purchasing data, such as how often they buy, how much they spend and what they buy. Each cluster becomes a segment, and the business plans products, prices and advertising for each segment."
+        },
+        {
+          "type": "text",
+          "text": "Other uses: grouping news articles by topic, patients by symptoms, or city areas by travel patterns."
+        },
+        {
+          "type": "text",
+          "text": "Clustering versus [[classification|classification]]. Classification needs labelled training data and puts each new record into one of a fixed set of known classes. Clustering needs no labels and discovers groups that were not known in advance. {{lesson:3.15}} has a full \"compare\" answer."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-segmentation",
+          "question": "A cinema chain stores each loyalty-card member's visits per month, average ticket price paid and number of snacks bought per visit. Describe how clustering could be used to segment its members. [4]",
+          "steps": [
+            "Say which data are used: the features of each member.",
+            "Say how the algorithm groups them: by similarity, with no labels.",
+            "Say what a person does with the clusters, then how the chain uses them."
+          ],
+          "answer": "Each member is described by the features visits per month, average ticket price and snacks per visit. A clustering algorithm groups members whose feature values are similar, with no labels given in advance. An analyst then examines each cluster's typical values and names the segment, such as frequent budget viewers or occasional premium viewers. The chain sends each segment its own offers, such as discount weekday tickets for one and snack bundles for another.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "features of each member; grouped by similarity with no labels; analyst interprets each cluster; targeted offers per segment",
+            "requires": [
+              [
+                "features",
+                "feature values"
+              ],
+              [
+                "similar",
+                "similarity"
+              ],
+              [
+                "no labels",
+                "unlabelled"
+              ],
+              [
+                "examines",
+                "interprets",
+                "names the segment"
+              ],
+              [
+                "offers",
+                "advertising",
+                "marketing"
+              ]
+            ],
+            "forbids": [
+              "labelled training data",
+              "predefined classes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cluster-or-classify",
+          "prompt": "A bank has 10 years of loan records, each marked \"repaid\" or \"defaulted\". It wants to predict which new applicants will default. Which technique fits?",
+          "hint": "Are the groups already known and labelled?",
+          "options": [
+            {
+              "text": "classification, because each record already has a label",
+              "correct": true
+            },
+            {
+              "text": "clustering, because the applicants form natural groups",
+              "correct": false
+            },
+            {
+              "text": "clustering, because the data set is very large",
+              "correct": false
+            },
+            {
+              "text": "association rules, because loans and defaults occur together",
+              "correct": false
+            }
+          ],
+          "explain": "The outcome is a known label, so a model learns from the labelled records: classification. Clustering suits data with no labels, whatever its size, and association rules find items that occur together in one transaction.",
+          "verify": {
+            "kind": "choice",
+            "truth": "classification, because each record already has a label"
+          }
+        }
+      ]
+    },
+    {
+      "id": "k-means",
+      "heading": "How k-means finds the clusters",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Plot seven coffee-shop customers as dots and your eye sees two groups at once. A computer needs a method; the most widely taught one is k-means."
+        },
+        {
+          "type": "definition",
+          "term": "centroid",
+          "statement": "The centre of a cluster: the point whose value for each feature is the mean of that feature over every record in the cluster.",
+          "plain": "The average position of a cluster's members."
+        },
+        {
+          "type": "text",
+          "text": "1. Choose k, the number of clusters you want."
+        },
+        {
+          "type": "text",
+          "text": "2. Place k starting centroids, for example at k records chosen at random."
+        },
+        {
+          "type": "text",
+          "text": "3. Assign every record to its nearest centroid."
+        },
+        {
+          "type": "text",
+          "text": "4. Move each centroid to the mean of the records now assigned to it."
+        },
+        {
+          "type": "text",
+          "text": "5. Repeat from step 3 until no record changes cluster. The clusters are then stable, and the algorithm stops."
+        },
+        {
+          "type": "figure",
+          "id": "4-8-k-means-loop",
+          "alt": "Flowchart of k-means clustering. Start leads down to Choose k, the number of clusters, then to Place k starting centroids, then to Assign each point to its nearest centroid, then to Move each centroid to the mean of its points, then to a decision, Did any point change cluster? Yes runs out to the right and back up into Assign each point to its nearest centroid, so those two steps repeat. No goes down to Stop: k clusters found.",
+          "caption": "Steps 3 and 4 repeat until the clusters stop changing."
+        },
+        {
+          "type": "text",
+          "text": "Nearest means the smallest distance. With two features, the straight-line distance between points $(x_1, y_1)$ and $(x_2, y_2)$ is $d = \\sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2}$."
+        },
+        {
+          "type": "text",
+          "text": "Here is one round, with k = 2. A coffee shop records each customer's visits per month and items bought per visit. The starting centroids are customer A, $c_1 = (2, 1)$, and customer D, $c_2 = (10, 8)$."
+        },
+        {
+          "type": "figure",
+          "id": "4-8-k-means-round",
+          "alt": "Scatter graph of items per visit against visits per month, both axes from 0, with 5 and 10 marked on each axis. Seven customers are circles. Cluster 1, in one colour inside a dashed frame labelled cluster 1, holds A at 2 visits 1 item, B at 3 visits 3 items and C at 4 visits 2 items. Cluster 2, in a second colour inside a dashed frame labelled cluster 2, holds D at 10 visits 8 items, E at 12 visits 9 items, F at 11 visits 6 items and G at 7 visits 5 items. A is labelled A = c1 and D is labelled D = c2: they are the two starting centroids. Dashed lines join G to both centroids: 6.40 to c1 and 4.24 to c2, so G joins cluster 2. A key at the top left reads: cluster 1 = A, B, C; cluster 2 = D, E, F, G; c1, c2 = starting centroids.",
+          "caption": "Each customer joins the nearer centroid: G is 4.24 from $c_2$ but 6.40 from $c_1$."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c|c} \\text{Customer} & \\text{(visits, items)} & \\text{distance to } c_1 & \\text{distance to } c_2 & \\text{Cluster} \\\\ \\hline \\text{A} & (2, 1) & 0 & 10.63 & 1 \\\\ \\text{B} & (3, 3) & 2.24 & 8.60 & 1 \\\\ \\text{C} & (4, 2) & 2.24 & 8.49 & 1 \\\\ \\text{D} & (10, 8) & 10.63 & 0 & 2 \\\\ \\text{E} & (12, 9) & 12.81 & 2.24 & 2 \\\\ \\text{F} & (11, 6) & 10.30 & 2.24 & 2 \\\\ \\text{G} & (7, 5) & 6.40 & 4.24 & 2 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Each customer joins the cluster with the smaller distance, so A, B and C form cluster 1 and D, E, F and G form cluster 2. G is nearer $c_2$, because $4.24 < 6.40$."
+        },
+        {
+          "type": "example",
+          "id": "ex-new-centroid",
+          "question": "Using the assignment in the table above, calculate the new centroid of cluster 2, which holds D (10, 8), E (12, 9), F (11, 6) and G (7, 5).",
+          "steps": [
+            "Average the first feature, visits per month: $(10 + 12 + 11 + 7) \\div 4 = 40 \\div 4 = 10$.",
+            "Average the second feature, items per visit: $(8 + 9 + 6 + 5) \\div 4 = 28 \\div 4 = 7$.",
+            "Cluster 1 moves in the same way, to $(3, 2)$.",
+            "Next round: every customer is still nearest its own centroid, for example G is 3.61 from $(10, 7)$ and 5.00 from $(3, 2)$. No customer changes cluster, so k-means stops."
+          ],
+          "answer": "$c_2 = (10, 7)$",
+          "video": null,
+          "verify": {
+            "kind": "point",
+            "truth": "((10 + 12 + 11 + 7)/4, (8 + 9 + 6 + 5)/4)"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-k-means",
+          "question": "A delivery company wants to group its 300 drop-off addresses into 6 areas, one for each van, using the address coordinates. Describe how the k-means algorithm would form the 6 groups. [4]",
+          "steps": [
+            "Start with k and the starting centroids.",
+            "Give the two repeated steps: assign to the nearest, then recalculate.",
+            "End with the repeat and when it stops."
+          ],
+          "answer": "k is set to 6 and six starting centroids are placed, for example at six addresses chosen at random. Each address is assigned to the centroid nearest to it. Each centroid is then moved to the mean position of the addresses assigned to it. The assign and move steps repeat until no address changes group, giving 6 areas of nearby addresses.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "k = 6 starting centroids; assign each address to nearest; move centroid to mean; repeat until no address changes group",
+            "requires": [
+              [
+                "six starting centroids",
+                "6 starting centroids"
+              ],
+              "nearest",
+              [
+                "mean",
+                "average"
+              ],
+              [
+                "repeat",
+                "repeated"
+              ],
+              [
+                "no address changes",
+                "until nothing changes",
+                "stop changing"
+              ]
+            ],
+            "forbids": [
+              "labelled"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Limitations. k must be chosen in advance, so analysts try several values and keep the one whose clusters are compact and useful. Different starting centroids can give different final clusters, so k-means is often run several times and the best result kept."
+        },
+        {
+          "type": "text",
+          "text": "Features on bigger scales dominate the distance. Spend in pence would swamp visits per month, so features are rescaled first by [[normalization-data|normalization]]. An [[outlier|outlier]] drags its centroid towards it, because a mean is pulled by extreme values."
+        },
+        {
+          "type": "check",
+          "id": "check-nearest-centroid",
+          "prompt": "After k-means stops, the coffee shop's centroids are $(3, 2)$ for cluster 1 and $(10, 7)$ for cluster 2. A new customer, H, visits 5 times a month and buys 6 items per visit. Which cluster does H join?",
+          "hint": "Work out both distances from (5, 6), or compare the squared distances.",
+          "options": [
+            {
+              "text": "cluster 1, because H is about 4.47 from its centroid",
+              "correct": true
+            },
+            {
+              "text": "cluster 2, because H is about 5.10 from its centroid",
+              "correct": false
+            },
+            {
+              "text": "cluster 2, because H buys more items than cluster 1's mean",
+              "correct": false
+            },
+            {
+              "text": "neither, because H was not in the original data",
+              "correct": false
+            }
+          ],
+          "explain": "Distance to (3, 2) is the square root of 4 + 16 = 20, about 4.47. Distance to (10, 7) is the square root of 25 + 1 = 26, about 5.10. The smaller one wins: cluster 1. Looking at one feature alone ignores the other, and any new point can be assigned to its nearest centroid.",
+          "verify": {
+            "kind": "choice",
+            "truth": "cluster 1, because H is about 4.47 from its centroid"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-centroid-x",
+          "prompt": "A cluster holds four records whose first features are 1, 3, 5 and 7, and whose second features are 4, 8, 6 and 2. What is the first coordinate of the cluster's new centroid?",
+          "hint": "A centroid's coordinate is a mean of that feature only.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "The mean of 1, 3, 5 and 7 is 16 ÷ 4 = 4. The second coordinate, the mean of 4, 8, 6 and 2, is 5.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(1 + 3 + 5 + 7)/4",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "heading": "Association rules: support and confidence",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A campsite shop sees people buy a torch and then walk back for batteries. If it knew which items go together, it could shelve them side by side."
+        },
+        {
+          "type": "definition",
+          "term": "association rule",
+          "statement": "A rule of the form A ⇒ B, found by mining a large set of transactions, stating that transactions containing item set A also tend to contain item set B, with its strength measured by support and confidence.",
+          "plain": "\"People who buy A often buy B too\", backed by the numbers."
+        },
+        {
+          "type": "text",
+          "text": "A is the antecedent (the \"if\" part) and B is the consequent (the \"then\" part). An itemset is any group of items, such as {torch, batteries}. A transaction can be a shopping basket, one patient's symptoms or one day's incident reports."
+        },
+        {
+          "type": "definition",
+          "term": "support",
+          "statement": "The fraction of all transactions that contain every item in both A and B.",
+          "plain": "How common the pattern is."
+        },
+        {
+          "type": "definition",
+          "term": "confidence",
+          "statement": "For the rule A ⇒ B, the fraction of the transactions containing A that also contain B.",
+          "plain": "How often the rule is right when A happens."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{support}(A \\Rightarrow B) = \\frac{\\text{transactions with A and B}}{\\text{all transactions}} \\qquad \\text{confidence}(A \\Rightarrow B) = \\frac{\\text{transactions with A and B}}{\\text{transactions with A}}"
+        },
+        {
+          "type": "text",
+          "text": "Here are 10 sales from the campsite shop."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l} \\text{Sale} & \\text{Items bought} \\\\ \\hline 1 & \\text{torch, batteries} \\\\ 2 & \\text{torch, batteries, matches} \\\\ 3 & \\text{marshmallows, matches} \\\\ 4 & \\text{torch, batteries} \\\\ 5 & \\text{marshmallows} \\\\ 6 & \\text{torch, matches} \\\\ 7 & \\text{batteries} \\\\ 8 & \\text{torch, batteries, marshmallows} \\\\ 9 & \\text{matches, marshmallows} \\\\ 10 & \\text{batteries, matches} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "A torch appears in sales 1, 2, 4, 6 and 8, so 5 sales. Batteries appear in 6 sales. Both appear together in sales 1, 2, 4 and 8, so 4 sales."
+        },
+        {
+          "type": "example",
+          "id": "ex-confidence-torch",
+          "question": "Using the 10 campsite sales, find the support of the rule {torch} ⇒ {batteries}, then calculate its confidence as a decimal.",
+          "steps": [
+            "Count the sales with both items: 1, 2, 4 and 8, so 4.",
+            "Support divides by all sales: $\\frac{4}{10} = 0.4$, so 40% of all sales contain both.",
+            "Confidence divides by the sales with the antecedent, a torch: there are 5 of them."
+          ],
+          "answer": "$\\text{confidence} = \\frac{4}{5} = 0.8$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "4/5"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-reverse-rule",
+          "question": "For the same 10 sales, calculate the confidence of the reverse rule {batteries} ⇒ {torch}, to 2 decimal places.",
+          "steps": [
+            "The sales with both items are still 4, so the support is still 0.4.",
+            "The antecedent is now batteries, which appear in 6 sales: 1, 2, 4, 7, 8 and 10.",
+            "Confidence is $\\frac{4}{6}$. It differs from 0.8 because the bottom is now the number of battery sales."
+          ],
+          "answer": "$\\text{confidence} = \\frac{4}{6} \\approx 0.67$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "4/6",
+            "dp": 2
+          }
+        },
+        {
+          "type": "text",
+          "text": "So support is the same in both directions, but confidence is not. A ⇒ B and B ⇒ A are different rules."
+        },
+        {
+          "type": "check",
+          "id": "check-support-marshmallow",
+          "prompt": "In the 10 campsite sales, what is the support of {marshmallows} ⇒ {matches}, as a percentage?",
+          "hint": "Find the sales that contain both items, then divide by every sale.",
+          "answer": {
+            "value": 20,
+            "tolerance": 0
+          },
+          "explain": "Both items appear in sales 3 and 9: 2 ÷ 10 = 0.2, or 20%. Dividing by the 4 marshmallow sales instead gives the confidence, 50%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2/10*100",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-confidence-matches",
+          "prompt": "In the 10 campsite sales, what is the confidence of {matches} ⇒ {batteries}, as a percentage?",
+          "hint": "Only the sales that contain matches count on the bottom.",
+          "answer": {
+            "value": 40,
+            "tolerance": 0
+          },
+          "explain": "Matches appear in sales 2, 3, 6, 9 and 10. Of these, sales 2 and 10 also have batteries: 2 ÷ 5 = 0.4, or 40%. Dividing by all 10 sales gives the support, 20%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2/5*100",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "mining",
+      "heading": "Mining rules and reading the results",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A large shop sells thousands of products, so there are millions of possible rules, most of them useless or due to chance. [[data-mining|Data mining]] keeps only the strong ones."
+        },
+        {
+          "type": "text",
+          "text": "The analyst sets two thresholds: a minimum support and a minimum confidence. Itemsets that appear too rarely are dropped first, which saves work. Rules are then formed from the itemsets that are left, and each rule is kept only if its confidence reaches the minimum."
+        },
+        {
+          "type": "figure",
+          "id": "4-8-rule-mining",
+          "alt": "Flowchart of association rule mining. Start leads down to an input box, Read all transactions, then to Set a minimum support and a minimum confidence, then to Keep only itemsets whose support reaches the minimum, then to Take the next candidate rule A implies B, then to a decision, Is the confidence at least the minimum? Yes goes down to Keep the rule. No goes right to Discard the rule, whose line runs down and joins Keep the rule's line into a second decision, Any rules left? Yes runs out to the left and back up into Take the next candidate rule, so the test repeats for every rule. No goes down to an output box, Report the kept rules with their support and confidence, then to Stop.",
+          "caption": "Rare itemsets are dropped before any rule is tested."
+        },
+        {
+          "type": "text",
+          "text": "Reading a rule. Say what each number means in the scenario's own words. Support says how often the pattern occurs, so whether it is worth acting on. Confidence says how often B follows when A occurs, so how far you can rely on it."
+        },
+        {
+          "type": "text",
+          "text": "A rule shows that items occur together, not that one causes the other. Both may share a hidden cause, such as hot weather raising sales of both ice cream and sun cream."
+        },
+        {
+          "type": "text",
+          "text": "Low support means the pattern rests on few transactions and may be chance. High confidence alone can also mislead: if B is in almost every transaction anyway, nearly any A ⇒ B will have high confidence."
+        },
+        {
+          "type": "text",
+          "text": "Beyond the syllabus: some tools report lift, the confidence divided by the fraction of all transactions containing B. Lift above 1 means A makes B more likely than usual. For {marshmallows} ⇒ {matches}, the confidence 0.5 equals the 0.5 share of sales with matches, so lift is 1 and marshmallows tell you nothing about matches."
+        },
+        {
+          "type": "example",
+          "id": "ex-interpret-council",
+          "question": "A city council mines a year of fault reports, where each transaction is one street's reports in one month. It finds the rule {blocked drain} ⇒ {road flooding} with support 6% and confidence 70%. Interpret this rule for the council. [4]",
+          "steps": [
+            "Explain the support in the scenario's words.",
+            "Explain the confidence, in the rule's direction.",
+            "Say what the rule does not prove.",
+            "Say how the council could act on it."
+          ],
+          "answer": "A support of 6% means that 6% of all street-months had both a blocked drain and road flooding reported. A confidence of 70% means that in 70% of street-months with a blocked drain, flooding was also reported. The rule shows that the two occur together, but it does not prove that the drains cause the flooding, since heavy rain could cause both. The council could clear blocked drains quickly, especially before storms, and check those streets for flooding.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "support: share of all street-months with both; confidence: share of blocked-drain street-months with flooding; co-occurrence not cause; act on drains",
+            "requires": [
+              "6%",
+              "all street-months",
+              "70%",
+              [
+                "with a blocked drain",
+                "street-months with a blocked drain"
+              ],
+              [
+                "does not prove",
+                "not prove",
+                "not necessarily cause"
+              ],
+              [
+                "clear blocked drains",
+                "clear the drains"
+              ]
+            ],
+            "forbids": [
+              "proves that the drains cause",
+              "70% of all street-months"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-library",
+          "question": "A public library wants to mine its members' loan records for association rules, and use them to recommend books (\"members who borrowed this also borrowed…\"). Evaluate this plan. [6]",
+          "steps": [
+            "Give the benefits for members and for the library.",
+            "Give the limitations: data needed, popular items, privacy.",
+            "End with a judgement for the library, with a condition."
+          ],
+          "answer": "Rules such as {first book of a series} ⇒ {second book} would recommend books that members are likely to enjoy, so members would find more to read. The library could also use strong rules to shelve related books together and buy more copies of books often borrowed as a pair. However, a rule is only reliable when its support is high enough, so new or rarely borrowed books would get few useful recommendations. Very popular books appear in many loans, so they could be recommended with high confidence whatever a member borrowed. Loan records are personal, so members' privacy must be protected by mining anonymised records and letting members opt out. Overall the plan is worthwhile, provided the library sets sensible minimum support and confidence values and protects members' loan data.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "benefits: recommendations and shelving; limits: low support for rare books, popular books, privacy; judgement with conditions",
+            "requires": [
+              [
+                "recommend",
+                "recommendations"
+              ],
+              [
+                "support"
+              ],
+              [
+                "popular"
+              ],
+              [
+                "privacy",
+                "anonymised"
+              ],
+              [
+                "overall",
+                "worthwhile"
+              ],
+              [
+                "provided",
+                "as long as"
+              ]
+            ],
+            "forbids": [
+              "proves that members"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rare-rule",
+          "prompt": "A shop finds the rule {fondue set} ⇒ {gruyère cheese} with confidence 95% but support 0.05%. What is the best reading?",
+          "hint": "Which number says how often the pattern occurs at all?",
+          "options": [
+            {
+              "text": "it is reliable when it happens, but it happens in very few sales",
+              "correct": true
+            },
+            {
+              "text": "it is weak, because the support is below the confidence",
+              "correct": false
+            },
+            {
+              "text": "almost every sale contains a fondue set and cheese",
+              "correct": false
+            },
+            {
+              "text": "buying a fondue set causes customers to buy cheese",
+              "correct": false
+            }
+          ],
+          "explain": "95% confidence means most fondue-set sales include the cheese, but 0.05% support means very few sales contain both, so acting on it has little effect. Support is always at most the confidence, so that comparison means nothing; high support would mean common; and no rule shows cause.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it is reliable when it happens, but it happens in very few sales"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-direction",
+          "prompt": "A rule {phone case} ⇒ {screen protector} has confidence 60%. What can you say about {screen protector} ⇒ {phone case}?",
+          "hint": "The two rules divide by different counts.",
+          "options": [
+            {
+              "text": "its confidence could be different, because the bottom is the number of screen-protector sales",
+              "correct": true
+            },
+            {
+              "text": "its confidence is also 60%, because the same items appear",
+              "correct": false
+            },
+            {
+              "text": "its confidence is 40%, because 100% − 60% = 40%",
+              "correct": false
+            },
+            {
+              "text": "its support must be lower than the first rule's",
+              "correct": false
+            }
+          ],
+          "explain": "Confidence divides by the transactions with the antecedent, which changes when the rule is reversed. Support counts transactions with both items, so it is the same for both directions, and 100% − 60% is the share of phone-case sales without a protector, not a confidence.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its confidence could be different, because the bottom is the number of screen-protector sales"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Clustering: unsupervised; groups unlabelled records so those in a cluster have similar feature values; outputs cluster numbers that a person interprets, as in customer segmentation from purchasing data."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Association rule A ⇒ B: support = transactions with A and B ÷ all transactions (how common); confidence = transactions with A and B ÷ transactions with A (how reliable). Reversing the rule keeps the support but can change the confidence."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "k-means: choose k; place k starting centroids; assign each record to its nearest centroid; move each centroid to the mean of its records; repeat the assign and move steps until no record changes cluster."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Classification needs labelled training data and fixed, known classes, whereas clustering needs no labels and discovers groups not known in advance."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "An association rule shows that items occur together, not that A causes B; low support may mean the pattern is chance."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying clustering learns from labelled examples. That is classification; clustering works on unlabelled data and finds its own groups.",
+    "Expecting clustering to name the groups. It only outputs which records belong together; a person interprets each cluster.",
+    "Swapping support and confidence. Support divides by all transactions; confidence divides only by the transactions containing A.",
+    "Assuming A ⇒ B and B ⇒ A have the same confidence. They share the support, but each divides by its own antecedent's count.",
+    "Reading an association rule as cause and effect. It shows only that items occur together; a third factor may drive both.",
+    "Clustering on raw features with very different scales. The largest-scale feature dominates the distance, so normalize the features first."
+  ],
+  "examTips": [
+    "\"Describe how clustering could be used\" (Paper 1, section A): name the scenario's features, say records are grouped by similarity with no labels, say a person interprets each cluster, then say how each group is used.",
+    "\"Compare cluster analysis and classification\": start with a likeness (both group data to find patterns), then make each difference a \"whereas\" sentence naming both: labelled versus unlabelled data, known versus discovered groups.",
+    "Interpreting a rule for a scenario: translate support and confidence into the scenario's words (\"70% of street-months with a blocked drain also had flooding\"), then say that the rule shows co-occurrence, not cause.",
+    "Case-study questions (Paper 1, section B): link each benefit and limitation to the organisation's own data and stakeholders, including privacy of personal records, and end with a judgement."
+  ],
+  "readingMinutes": 29
+}

@@ -1,0 +1,710 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "6.4",
+  "slug": "debugging-and-trace-tables",
+  "title": "Debugging and trace tables",
+  "level": "SL",
+  "topic": 6,
+  "summary": "[[debugging|Debugging]] means finding the errors in a program and fixing them. A [[logic-error|logic error]] gives no error message, so you have to watch the values: by hand in a [[trace-table|trace table]], with print statements, or with a [[breakpoint|breakpoint]] that pauses the program so you can step through it line by line. Paper 2 asks you to trace code, say why it doesn't work and fix it.",
+  "goals": [
+    {
+      "text": "Outline what debugging is, and follow a find, fix and re-test process until the program works.",
+      "bullets": [
+        "B2.1.4"
+      ]
+    },
+    {
+      "text": "Trace Python or Java code in a trace table to find the line where a logic error starts, then fix it.",
+      "bullets": [
+        "B2.1.4"
+      ]
+    },
+    {
+      "text": "Add labelled print statements to code and use their output to locate an error.",
+      "bullets": [
+        "B2.1.4"
+      ]
+    },
+    {
+      "text": "Use breakpoints, step over, step into and step out to watch a program run one line at a time.",
+      "bullets": [
+        "B2.1.4"
+      ]
+    },
+    {
+      "text": "Compare the debugging techniques and choose one for a task.",
+      "bullets": [
+        "B2.1.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "5.2",
+    "6.3"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "how to debug code",
+    "breakpoint debugging",
+    "step into step over step out",
+    "debug print statements",
+    "trace table for code",
+    "find and fix the error in code"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-trace-rows",
+      "prompt": "When you trace a loop in a trace table, when do you start a new row?",
+      "hint": "Think about what the table is a record of.",
+      "options": [
+        {
+          "text": "each pass of the loop, writing only the values that change",
+          "correct": true
+        },
+        {
+          "text": "only when something is output",
+          "correct": false
+        },
+        {
+          "text": "once for every line of code, even if nothing changes",
+          "correct": false
+        }
+      ],
+      "explain": "A trace table records values as they change, one row per pass, with unchanged cells left blank. Output-only rows hide the values, and a row per line adds empty rows. Revise it in {{lesson:5.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "each pass of the loop, writing only the values that change"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-error-kind",
+      "prompt": "A program runs to the end with no error message, but it prints a total of 40 when the total should be 45. Which kind of error is this?",
+      "hint": "Did the program refuse to start, stop part-way, or finish with a wrong result?",
+      "options": [
+        {
+          "text": "a logic error",
+          "correct": true
+        },
+        {
+          "text": "a runtime error",
+          "correct": false
+        },
+        {
+          "text": "a syntax error",
+          "correct": false
+        }
+      ],
+      "explain": "It ran to the end but gave the wrong result, so it is a logic error. A [[runtime-error|runtime error]] would stop it with a message, and a [[syntax-error|syntax error]] would stop it from running at all. Revise it in {{lesson:6.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a logic error"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "process",
+      "heading": "What debugging is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bus-pass app should charge students half price. It runs without a warning, yet charges every student the full fare, and nothing says where the fault is."
+        },
+        {
+          "type": "definition",
+          "term": "debugging",
+          "statement": "The process of finding the errors (bugs) in a program's source code, working out what causes each one and fixing it, then testing again to check that the program now gives the expected results.",
+          "plain": "Find what is wrong in the code, fix it, and check the fix worked."
+        },
+        {
+          "type": "text",
+          "text": "The three kinds of error from {{lesson:6.3}} need different amounts of work. A [[syntax-error|syntax error]] is reported before the program runs, with a line number. An unhandled [[runtime-error|runtime error]] stops the program with a message that names the line."
+        },
+        {
+          "type": "text",
+          "text": "A [[logic-error|logic error]] is the hard one. The program finishes, but a result is wrong, and no message points to the cause. To find it you compare what the values are with what they should be."
+        },
+        {
+          "type": "text",
+          "text": "1. Reproduce. Find a small input that gives a wrong result, and work out the correct result by hand."
+        },
+        {
+          "type": "text",
+          "text": "2. Locate. Follow the values with a trace table, print statements or breakpoints. The first point where a value differs from the one you expect is where the error is."
+        },
+        {
+          "type": "text",
+          "text": "3. Fix the cause. Change the faulty line itself; don't patch the final answer to look right."
+        },
+        {
+          "type": "text",
+          "text": "4. Re-test. Run the failing input again, plus inputs that worked before, because a fix can break something else. Repeat from step 2 until every test gives the expected result."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-debug-steps",
+          "question": "A method should return the mean of a list of test scores, but for some lists the value it returns is too low. Without writing code, describe the steps a programmer should follow to find and fix the error. [4]",
+          "steps": [
+            "Number the steps, one action each, in order.",
+            "Marks go for a small failing input checked by hand (1), finding the first wrong value with a named technique (1), fixing and re-testing (1), and the loop with its stopping condition (1)."
+          ],
+          "answer": "1. Choose a short list of scores that gives a mean that is too low, and work out the correct mean by hand. 2. Trace the method on that list in a trace table, or run it with breakpoints, recording each variable's value. 3. Find the first line where a value differs from the value expected by hand; that line holds the error. 4. Change that line to fix the cause. 5. Run the method again on the same list and on lists that worked before. 6. Repeat from step 2 until every test gives the expected mean.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "reproduce with a small input checked by hand; trace to the first wrong value; fix that line; re-test old and new inputs; repeat until all tests pass",
+            "requires": [
+              [
+                "by hand"
+              ],
+              [
+                "first line",
+                "first point"
+              ],
+              [
+                "fix the cause",
+                "change that line"
+              ],
+              [
+                "run the method again",
+                "test again"
+              ],
+              [
+                "repeat from step"
+              ],
+              [
+                "until every test"
+              ]
+            ],
+            "forbids": [
+              "change the returned value",
+              "add a number to the answer"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-best-input",
+          "prompt": "A method that totals a shopping basket gives the wrong total for some baskets. Which input is the best one to start debugging with?",
+          "hint": "You need to see the error happen, and to know the right answer at every step.",
+          "options": [
+            {
+              "text": "a basket of three items that gives a wrong total you can check by hand",
+              "correct": true
+            },
+            {
+              "text": "a basket of 500 items that gives a wrong total",
+              "correct": false
+            },
+            {
+              "text": "a basket of three items that gives the correct total",
+              "correct": false
+            },
+            {
+              "text": "any basket at all, since every input shows the error",
+              "correct": false
+            }
+          ],
+          "explain": "A small failing input shows the error and lets you check every value by hand. 500 items are too many to check, a correct total shows no error, and the question says only some baskets fail.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a basket of three items that gives a wrong total you can check by hand"
+          }
+        }
+      ]
+    },
+    {
+      "id": "trace",
+      "heading": "Debugging with a trace table",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A water-tracking app logs how many cups a user drinks each day of the week. It should print the week's total and the number of days on which the user drank at least `goal` cups. The totals look too small."
+        },
+        {
+          "type": "text",
+          "text": "You built [[trace-table|trace tables]] for a [[flowchart|flowchart]] in {{lesson:5.2}}, and the same table works on code (a dry run). To debug, work out the correct values first, then trace the code and find the first row where they differ."
+        },
+        {
+          "type": "code",
+          "id": "code-water-bug",
+          "python": "def water_summary(cups, goal):\n    total = 0\n    good_days = 0\n    for i in range(1, len(cups)):\n        total = total + cups[i]\n        if cups[i] > goal:\n            good_days = good_days + 1\n    print(total, good_days)",
+          "java": "public static void waterSummary(int[] cups, int goal) {\n    int total = 0;\n    int goodDays = 0;\n    for (int i = 1; i < cups.length; i++) {\n        total = total + cups[i];\n        if (cups[i] > goal) {\n            goodDays = goodDays + 1;\n        }\n    }\n    System.out.println(total + \" \" + goodDays);\n}",
+          "caption": "The method as written. It runs, but it contains two logic errors."
+        },
+        {
+          "type": "text",
+          "text": "Trace `water_summary([4, 9, 6], 7)` (Java: `waterSummary`). By hand, the total should be 4 + 9 + 6 = 19, and one day (9 cups) reaches the goal of 7. Indexes start at 0, but the loop starts `i` at 1."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c|c|c} i & \\text{cups[i]} & \\text{total} & \\text{cups[i] > goal?} & \\text{good\\_days} & \\text{Output} \\\\ \\hline  &  & 0 &  & 0 &  \\\\ 1 & 9 & 9 & \\text{TRUE} & 1 &  \\\\ 2 & 6 & 15 & \\text{FALSE} &  &  \\\\  &  &  &  &  & 15\\ 1 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "The output is 15 and 1, but 19 and 1 were expected. The first pass of the loop already has `i` = 1, so `cups[0]`, the 4 cups, is never added. That points straight at the loop's start value."
+        },
+        {
+          "type": "mistake",
+          "text": "Starting a trace from the value you think a loop should start at. Copy the start value from the code: here `range(1, len(cups))` starts at 1, even though indexes start at 0."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-water",
+          "question": "Trace `water_summary([5, 8, 2, 8, 6], 6)` in a trace table and state its output. [4]",
+          "steps": [
+            "`total` and `good_days` start at 0. The loop gives `i` the values 1, 2, 3 and 4, so `cups[0]` is skipped again.",
+            "Each pass adds `cups[i]` to `total`, then tests `cups[i] > goal`.",
+            "$\\begin{array}{c|c|c|c|c|c} i & \\text{cups[i]} & \\text{total} & \\text{cups[i] > goal?} & \\text{good\\_days} & \\text{Output} \\\\ \\hline  &  & 0 &  & 0 &  \\\\ 1 & 8 & 8 & \\text{TRUE} & 1 &  \\\\ 2 & 2 & 10 & \\text{FALSE} &  &  \\\\ 3 & 8 & 18 & \\text{TRUE} & 2 &  \\\\ 4 & 6 & 24 & \\text{FALSE} &  &  \\\\  &  &  &  &  & 24\\ 2 \\end{array}$",
+            "By hand, the method should print 29 and 3. The total is short by the skipped 5, and the row for `i` = 4 shows a second fault: 6 cups meets a goal of 6, but `6 > 6` is FALSE."
+          ],
+          "answer": "It prints 24 2.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-water-bug",
+            "python": "water_summary([5, 8, 2, 8, 6], 6)",
+            "java": "waterSummary(new int[]{5, 8, 2, 8, 6}, 6);"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-water-fix",
+          "question": "`water_summary(cups, goal)` (Java: `waterSummary`) should print the total of all the values in `cups`, then the number of values that are at least `goal`. Identify the two errors in the method, and construct a corrected method. [4]",
+          "steps": [
+            "From the traces: the first item is never added, so the loop's start value is wrong. (1 mark)",
+            "Fix: start the loop at index 0, `range(len(cups))` in Python or `int i = 0` in Java. (1 mark)",
+            "From the last trace: a day of exactly `goal` cups isn't counted, so the comparison is wrong. (1 mark)",
+            "Fix: use `>=`, which matches \"at least\". (1 mark)",
+            "The corrected method, in both languages, is in the code block below."
+          ],
+          "answer": "The loop starts at index 1, so the first value is never added; the corrected loop starts at index 0. The test uses `>`, so a day of exactly `goal` cups is not counted; the corrected test uses `>=`. The corrected method below earns all 4 marks: one for each error identified and one for each fix.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "loop starts at index 1 so the first value is skipped, start at 0; > misses values equal to goal, use >=; 4 marks",
+            "requires": [
+              [
+                "starts at index 1"
+              ],
+              [
+                "never added",
+                "skipped"
+              ],
+              [
+                "index 0"
+              ],
+              [
+                "exactly"
+              ],
+              "4 marks"
+            ],
+            "forbids": [
+              "syntax error",
+              "runtime error"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-water-fixed",
+          "python": "def water_summary(cups, goal):\n    total = 0\n    good_days = 0\n    for i in range(len(cups)):\n        total = total + cups[i]\n        if cups[i] >= goal:\n            good_days = good_days + 1\n    print(total, good_days)",
+          "java": "public static void waterSummary(int[] cups, int goal) {\n    int total = 0;\n    int goodDays = 0;\n    for (int i = 0; i < cups.length; i++) {\n        total = total + cups[i];\n        if (cups[i] >= goal) {\n            goodDays = goodDays + 1;\n        }\n    }\n    System.out.println(total + \" \" + goodDays);\n}",
+          "caption": "Answer to the example above: the loop starts at 0 and the test uses `>=`."
+        },
+        {
+          "type": "examTip",
+          "text": "When Paper 2 asks you to identify why code doesn't work, give each error as a separate point: the line and what is wrong, such as a loop condition that is never true or a counter that never changes."
+        },
+        {
+          "type": "check",
+          "id": "check-water-fixed",
+          "prompt": "What does the corrected `water_summary([8, 8, 7], 8)` print?",
+          "hint": "Every item is now added, and `8 >= 8` is true.",
+          "options": [
+            {
+              "text": "23 2",
+              "correct": true
+            },
+            {
+              "text": "15 1",
+              "correct": false
+            },
+            {
+              "text": "23 0",
+              "correct": false
+            },
+            {
+              "text": "15 0",
+              "correct": false
+            }
+          ],
+          "explain": "The total is 8 + 8 + 7 = 23, and two values reach 8. 15 1 is what you get if the loop still skips index 0, 23 0 if the test is still `>`, and 15 0 if both errors are left in.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-water-fixed",
+            "python": "water_summary([8, 8, 7], 8)",
+            "java": "waterSummary(new int[]{8, 8, 7}, 8);"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-countdown",
+          "python": "def countdown(start):\n    n = start\n    while n > 0:\n        print(n)\n    print(\"Go\")",
+          "java": "public static void countdown(int start) {\n    int n = start;\n    while (n > 0) {\n        System.out.println(n);\n    }\n    System.out.println(\"Go\");\n}",
+          "caption": "A countdown for a quiz timer. It should print 3, 2, 1, then Go for `countdown(3)`."
+        },
+        {
+          "type": "check",
+          "id": "check-countdown-bug",
+          "prompt": "What happens when the countdown method above runs with a start of 3?",
+          "hint": "Trace two passes of the loop. Which variable should change each time?",
+          "options": [
+            {
+              "text": "it prints 3 over and over and never reaches Go",
+              "correct": true
+            },
+            {
+              "text": "it prints 3, 2 and 1, then Go",
+              "correct": false
+            },
+            {
+              "text": "it stops at once with a runtime error",
+              "correct": false
+            },
+            {
+              "text": "it refuses to run because of a syntax error",
+              "correct": false
+            }
+          ],
+          "explain": "Nothing in the loop changes `n`, so `n > 0` stays true for ever: a logic error, with no message. Adding `n = n - 1` inside the loop fixes it. The code is valid and does nothing impossible, so there is no syntax or runtime error.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it prints 3 over and over and never reaches Go"
+          }
+        }
+      ]
+    },
+    {
+      "id": "prints",
+      "heading": "Print statements",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A fitness app reports a user's longest streak: the most days in a row with at least `goal` thousand steps. Whatever the data, it reports a streak of 1 or 0."
+        },
+        {
+          "type": "text",
+          "text": "A debug print statement is a temporary line that prints the values of variables at a chosen point while the program runs. Put a label on each value, such as `print(\"run =\", run)` in Python or `System.out.println(\"run = \" + run);` in Java, so you can tell the numbers apart."
+        },
+        {
+          "type": "text",
+          "text": "Inside a loop it prints once per pass, like a trace table the computer writes for you. Before and after a method call it shows what went in and what came out."
+        },
+        {
+          "type": "code",
+          "id": "code-streak-debug",
+          "python": "def longest_streak(steps, goal):\n    best = 0\n    for s in steps:\n        run = 0\n        if s >= goal:\n            run = run + 1\n        else:\n            run = 0\n        if run > best:\n            best = run\n        print(\"DEBUG s =\", s, \"run =\", run, \"best =\", best)\n    return best",
+          "java": "public static int longestStreak(int[] steps, int goal) {\n    int best = 0;\n    for (int s : steps) {\n        int run = 0;\n        if (s >= goal) {\n            run = run + 1;\n        } else {\n            run = 0;\n        }\n        if (run > best) {\n            best = run;\n        }\n        System.out.println(\"DEBUG s = \" + s + \" run = \" + run + \" best = \" + best);\n    }\n    return best;\n}",
+          "caption": "The streak method with one debug line added at the end of the loop body."
+        },
+        {
+          "type": "example",
+          "id": "ex-debug-output",
+          "question": "State the output of `print(longest_streak([6, 8, 9, 3], 5))` (Java: `System.out.println(longestStreak(new int[]{6, 8, 9, 3}, 5));`) for the method above. [3]",
+          "steps": [
+            "Each pass sets `run` to 0, then adds 1 if `s` is at least 5. So `run` is 1 for 6, 8 and 9, and 0 for 3.",
+            "`best` becomes 1 on the first pass and never changes after that.",
+            "The debug line runs at the end of every pass, so there are four DEBUG lines. The returned value, 1, is printed last."
+          ],
+          "answer": "It prints `DEBUG s = 6 run = 1 best = 1`, `DEBUG s = 8 run = 1 best = 1`, `DEBUG s = 9 run = 1 best = 1`, `DEBUG s = 3 run = 0 best = 1`, `1`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-streak-debug",
+            "python": "print(longest_streak([6, 8, 9, 3], 5))",
+            "java": "System.out.println(longestStreak(new int[]{6, 8, 9, 3}, 5));"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-debug-locate",
+          "question": "Use the debug output above to identify the error in `longest_streak`, and state how to fix it. [3]",
+          "steps": [
+            "The days 6, 8 and 9 all reach the goal, so `run` should go 1, 2, 3. The output shows it back at 1 on every pass.",
+            "The only line that sets `run` to 0 on every pass is `run = 0` at the top of the loop body."
+          ],
+          "answer": "The output shows that `run` is 1 after each of the days 6, 8 and 9, when it should reach 3, so `run` never counts more than one day. This is because `run = 0` is inside the loop, so `run` is reset at the start of every pass. The fix is to move `run = 0` to before the loop, next to `best = 0`.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "run never passes 1; run = 0 is inside the loop so it resets every pass; move it before the loop",
+            "requires": [
+              [
+                "never counts more than one",
+                "never goes above 1"
+              ],
+              [
+                "every pass"
+              ],
+              [
+                "before the loop"
+              ]
+            ],
+            "forbids": [
+              "syntax error",
+              "remove the debug line to fix"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-streak-fixed",
+          "python": "def longest_streak(steps, goal):\n    best = 0\n    run = 0\n    for s in steps:\n        if s >= goal:\n            run = run + 1\n        else:\n            run = 0\n        if run > best:\n            best = run\n    return best",
+          "java": "public static int longestStreak(int[] steps, int goal) {\n    int best = 0;\n    int run = 0;\n    for (int s : steps) {\n        if (s >= goal) {\n            run = run + 1;\n        } else {\n            run = 0;\n        }\n        if (run > best) {\n            best = run;\n        }\n    }\n    return best;\n}",
+          "caption": "The corrected method: `run = 0` is now above the loop, and the debug line has been removed."
+        },
+        {
+          "type": "text",
+          "text": "Print statements need no special tools and keep a record of every pass. But you must edit the code, decide in advance what to print and remove the lines afterwards, and a long loop can bury the line you need."
+        },
+        {
+          "type": "mistake",
+          "text": "Leaving debug prints in finished code. They change what the user sees, and the output no longer matches what the program should print. Delete them, or comment them out, once the bug is fixed."
+        },
+        {
+          "type": "check",
+          "id": "check-streak-fixed",
+          "prompt": "What does `print(longest_streak([9, 2, 7, 7, 8, 1, 6], 6))` print with the corrected method?",
+          "hint": "`run` now carries on between passes and drops to 0 only on a day below the goal.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "`run` goes 1, 0, 1, 2, 3, 0, 1, so `best` ends at 3 (the days 7, 7 and 8). The faulty version would return 1.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-streak-fixed",
+            "python": "print(longest_streak([9, 2, 7, 7, 8, 1, 6], 6))",
+            "java": "System.out.println(longestStreak(new int[]{9, 2, 7, 7, 8, 1, 6}, 6));"
+          }
+        }
+      ]
+    },
+    {
+      "id": "breakpoints",
+      "heading": "Breakpoints and stepping through code",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A sports replay freezes the action, then moves it on frame by frame. A debugger does the same to a program, one line at a time."
+        },
+        {
+          "type": "definition",
+          "term": "breakpoint",
+          "statement": "A marker set on a line of code in a debugger so that the program pauses just before that line runs, letting the programmer inspect the current values of the variables and then step through the code or continue.",
+          "plain": "A stop sign on a line: the program halts there so you can look at the values."
+        },
+        {
+          "type": "text",
+          "text": "You set a [[breakpoint|breakpoint]] in an IDE, usually by clicking beside a line, and run the program in debug mode. It runs until it reaches that line, then pauses before the line runs. A variables pane shows every variable's current value, and no code is changed."
+        },
+        {
+          "type": "text",
+          "text": "From a pause you can step: run one line and pause again, so you see each line's effect. Continue runs on to the next breakpoint, or to the end. A breakpoint inside a loop pauses once per pass; many debuggers can also pause only when a condition holds, such as `i` equal to 40."
+        },
+        {
+          "type": "text",
+          "text": "When the paused line calls a method, there are three ways to step. Step over runs the whole line, including the method, and pauses on the next line. Step into pauses on the first line inside the method. Step out runs the rest of the current method and pauses back in the code that called it."
+        },
+        {
+          "type": "figure",
+          "id": "6-4-step-commands",
+          "alt": "Diagram of three debugger stepping commands. On the left, inside a dashed frame labelled Calling code, the top box reads Paused here: a line that calls a method, and the box below it reads Next line, after the method returns. On the right, inside a dashed frame labelled The method, a box reads First line inside the method. An arrow labelled Step over points straight down from the paused line to the next line after the method returns. An arrow labelled Step into points right from the paused line to the first line inside the method. An arrow labelled Step out points down and to the left from the first line inside the method to the next line after the method returns.",
+          "caption": "The three stepping commands, starting from a line that calls a method."
+        },
+        {
+          "type": "example",
+          "id": "ex-breakpoint-pause",
+          "question": "In the corrected `water_summary` method, a breakpoint is set on the line `total = total + cups[i]`. The program calls `water_summary([3, 7, 5, 9], 6)`. When it pauses for the third time, what value does the variables pane show for `total`? [2]",
+          "steps": [
+            "A breakpoint inside the loop pauses once per pass. The third pause is the pass with `i` = 2, since indexes start at 0.",
+            "It pauses before the line runs, so `cups[2]`, the 5, has not been added yet.",
+            "Only the first two passes have added to `total`: 3 + 7."
+          ],
+          "answer": "$\\text{total} = 10$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "3 + 7"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-techniques",
+          "question": "Compare the use of print statements with the use of breakpoints for finding a logic error. [4]",
+          "steps": [
+            "\"Compare\" needs both techniques in every point, so each sentence names both and uses \"whereas\".",
+            "Cover four different ideas: changing the code, when you see the values, which values, and what each one needs."
+          ],
+          "answer": "Print statements must be added to the code and removed later, whereas a breakpoint is set in the debugger without changing the code. Print statements give a record of every pass that you read after the run, whereas a breakpoint shows the values only while the program is paused. A breakpoint lets you inspect every variable and step on line by line, whereas a print statement shows only the values you chose to print. Print statements work in any environment, whereas breakpoints need an IDE or other debugger.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "prints change the code, breakpoints don't; prints give a record of every pass, breakpoints show values at the pause; breakpoints show every variable and can step; prints work anywhere, breakpoints need a debugger",
+            "requires": [
+              "whereas",
+              [
+                "without changing the code"
+              ],
+              [
+                "every pass"
+              ],
+              [
+                "every variable"
+              ],
+              [
+                "any environment"
+              ],
+              [
+                "need an IDE",
+                "need a debugger"
+              ]
+            ],
+            "forbids": [
+              "breakpoints fix",
+              "print statements fix"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-step-into",
+          "prompt": "A program is paused on the line `price = add_tax(cost)` (Java: `price = addTax(cost);`). You think the error is inside `add_tax`. Which command should you use next?",
+          "hint": "You want the next pause to be inside the method, not after it.",
+          "options": [
+            {
+              "text": "step into",
+              "correct": true
+            },
+            {
+              "text": "step over",
+              "correct": false
+            },
+            {
+              "text": "step out",
+              "correct": false
+            },
+            {
+              "text": "continue",
+              "correct": false
+            }
+          ],
+          "explain": "Step into pauses on the first line of `add_tax`, so you can watch it work. Step over would run all of `add_tax` at once, step out would finish the method that contains this line, and continue would run on to the next breakpoint.",
+          "verify": {
+            "kind": "choice",
+            "truth": "step into"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pause-after-total",
+          "prompt": "In the corrected `water_summary`, the breakpoint is moved to the `if` line that compares `cups[i]` with `goal`. The program calls `water_summary([2, 6, 4, 7, 5], 5)`. What does the variables pane show for `total` at the fourth pause?",
+          "hint": "In each pass, which line runs first: the addition or the `if`?",
+          "answer": {
+            "value": 19,
+            "tolerance": 0
+          },
+          "explain": "The `if` comes after the addition, so at each pause the current item has already been added. At the fourth pause `total` is 2 + 6 + 4 + 7 = 19. Treating the pause as coming before the addition gives 12.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2 + 6 + 4 + 7",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-choose-technique",
+          "prompt": "A program's loop runs 5,000 times, with counter `i`. The total goes wrong only near pass 4,000, and you are working in an IDE. Which technique fits this task best?",
+          "hint": "Count how many passes, rows or lines each technique makes you go through before you reach the fault.",
+          "options": [
+            {
+              "text": "a conditional breakpoint",
+              "correct": true
+            },
+            {
+              "text": "a trace table on a small input",
+              "correct": false
+            },
+            {
+              "text": "a print statement on every pass",
+              "correct": false
+            },
+            {
+              "text": "step over from the first line",
+              "correct": false
+            }
+          ],
+          "explain": "A conditional breakpoint pauses only when `i` reaches the pass you set, such as 3,990, so you can inspect every variable and step on from there. A trace table on a small input never reaches the passes where the fault shows. A print on every pass gives 5,000 lines to search, with only the values you chose. Stepping over from the first line takes thousands of steps before the fault.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a conditional breakpoint"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A breakpoint pauses the program just before its line runs, so the variables pane shows the values from before that line. Inside a loop it pauses once per pass."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Stepping from a line that calls a method: step over runs the whole line and pauses on the next one; step into pauses on the method's first line; step out finishes the current method and pauses back in the caller. Continue runs on to the next breakpoint."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Debugging: finding the errors (bugs) in source code and fixing them, then re-testing with the failing input and inputs that worked before."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Trace-table debugging: work out the expected values by hand first, then trace the code exactly as written; the first row where they differ points to the faulty line."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Debug print statement: a temporary, labelled print such as `print(\"run =\", run)`. Inside a loop it prints once per pass. Remove it once the bug is fixed."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Thinking a breakpoint pauses after its line has run. It pauses just before, so that line's change isn't in the variables pane yet; step once to see it.",
+    "Fixing the symptom instead of the cause, for example adding the missing amount to the final answer. Find the line where the values first go wrong and change that line.",
+    "Tracing the loop you expect rather than the code on the page. Copy each start value, condition and comparison exactly, including `>` versus `>=`.",
+    "Writing a debug print with no label, such as `print(run)`. With several prints the numbers can't be told apart; label every value."
+  ],
+  "examTips": [
+    "To \"outline\" what debugging is, give both parts: finding the errors in the code and fixing them. Finding errors alone is only half the idea.",
+    "In a Paper 2 trace table, give one column per variable plus Output. When the code or flowchart has a loop condition, give it a column too and record TRUE or FALSE each time it is tested, including the final FALSE that ends the loop.",
+    "To \"compare\" debugging techniques, name both in every point (\"whereas\") and cover different ideas: changing the code, when you see the values, which values, and what tools are needed."
+  ],
+  "readingMinutes": 30
+}

@@ -1,0 +1,803 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "2.12",
+  "slug": "firewalls",
+  "title": "Firewalls",
+  "level": "SL",
+  "topic": 2,
+  "summary": "A [[firewall|firewall]] inspects the traffic going into and out of a network and allows or blocks each [[packet|packet]] according to its rules, often built as a [[whitelist|whitelist]] or a [[blacklist|blacklist]]. It stops most attacks from outside, but not threats already inside, routes that skip it, or harmful content on ports it must leave open. NAT adds a second layer by hiding the inside devices' addresses.",
+  "goals": [
+    {
+      "text": "Describe how a firewall inspects incoming and outgoing traffic and applies its rules in order.",
+      "bullets": [
+        "A2.4.1"
+      ]
+    },
+    {
+      "text": "Compare whitelists and blacklists, and choose one for a given system.",
+      "bullets": [
+        "A2.4.1"
+      ]
+    },
+    {
+      "text": "Distinguish packet filtering, stateful inspection and application-layer filtering.",
+      "bullets": [
+        "A2.4.1"
+      ]
+    },
+    {
+      "text": "Discuss the strengths and limitations of a firewall for a given network.",
+      "bullets": [
+        "A2.4.1"
+      ]
+    },
+    {
+      "text": "Explain how NAT adds to a network's security, and why NAT is not a firewall.",
+      "bullets": [
+        "A2.4.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.2",
+    "2.3",
+    "2.8",
+    "2.10"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "how does a firewall work",
+    "firewall rules",
+    "whitelist vs blacklist",
+    "firewall strengths and limitations",
+    "stateful inspection",
+    "NAT network security"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-port-number",
+      "prompt": "A packet arrives at a server. What does the port number in its [[header|header]] tell the server?",
+      "hint": "The [[ip-address|IP address]] has already found the right computer.",
+      "options": [
+        {
+          "text": "which program or service the data is for",
+          "correct": true
+        },
+        {
+          "text": "which computer on the network should receive it",
+          "correct": false
+        },
+        {
+          "text": "where the packet belongs in the whole message",
+          "correct": false
+        },
+        {
+          "text": "which route the packet took to get there",
+          "correct": false
+        }
+      ],
+      "explain": "The port picks the program; the IP address picks the computer. Revise it in {{lesson:2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "which program or service the data is for"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-nat-source",
+      "prompt": "A phone on a home network sends a request to a website. The home router uses NAT. Which source address does the website see?",
+      "hint": "The phone's own address is only valid inside the home.",
+      "options": [
+        {
+          "text": "the router's public IP address",
+          "correct": true
+        },
+        {
+          "text": "the phone's private IP address",
+          "correct": false
+        },
+        {
+          "text": "the phone's MAC address",
+          "correct": false
+        },
+        {
+          "text": "the website's own IP address",
+          "correct": false
+        }
+      ],
+      "explain": "NAT swaps the private address for the router's public one; MAC addresses never leave the LAN. Revise it in {{lesson:2.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the router's public IP address"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "rules",
+      "heading": "What a firewall does: rules",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A guard at an office door checks every visitor against a list, and checks the parcels going out too. A firewall does the same job for the data entering and leaving a network."
+        },
+        {
+          "type": "definition",
+          "term": "firewall",
+          "statement": "Hardware or software that inspects the network traffic coming into and going out of a network or a device, and allows or blocks each packet according to a set of security rules, so that unauthorised access is prevented.",
+          "plain": "A guard that decides which data may pass."
+        },
+        {
+          "type": "text",
+          "text": "A hardware firewall sits between the [[local-area-network|LAN]] and the internet, so it guards every device behind it. A software firewall runs on one computer, often as part of its [[operating-system|operating system]], and guards only that computer ({{lesson:2.2}}). It can also allow or block each program on that computer, for example stopping an unknown app from sending data out."
+        },
+        {
+          "type": "text",
+          "text": "It filters both ways. Incoming rules stop outsiders reaching inside devices. Outgoing rules stop inside devices sending data where they shouldn't, such as a hidden program sending files out."
+        },
+        {
+          "type": "text",
+          "text": "What it reads. Each [[packet|packet]]'s [[header|headers]] hold its source and destination [[ip-address|IP addresses]], its [[protocol|protocol]] (TCP or UDP) and a port number. The port names the service: 443 is HTTPS and 22 is remote login (SSH)."
+        },
+        {
+          "type": "text",
+          "text": "How rules work. Each rule says what to match and whether to allow or block it. Rules are checked from the top, and the first match decides. A packet matching no rule gets the default rule at the bottom."
+        },
+        {
+          "type": "figure",
+          "id": "2-12-rule-order",
+          "alt": "Flowchart of how a firewall checks a packet against its rules. Start: packet arrives. Process: note its addresses, port and direction. Process: take the first rule. Decision: matches this rule? Yes leads right to a process box: allow or block it, as the rule says, which then leads to the end. No leads down to a second decision: another rule left? Yes leads left to a process box: take the next rule, which loops back up to the decision matches this rule. No leads down to a process box: apply the default rule. Both this box and the allow-or-block box lead to the end terminal: packet passed on or dropped.",
+          "caption": "Rule order matters: once a rule matches, the rules below it are never read."
+        },
+        {
+          "type": "text",
+          "text": "A bus company runs a timetable web server at private address 10.0.0.5, plus staff PCs. Its firewall rules:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|l|l|l|l} \\text{Rule} & \\text{Direction} & \\text{From} & \\text{To} & \\text{Port} & \\text{Action} \\\\ \\hline 1 & \\text{in} & \\text{203.0.113.66} & \\text{any} & \\text{any} & \\text{block} \\\\ 2 & \\text{in} & \\text{any} & \\text{10.0.0.5} & \\text{443} & \\text{allow} \\\\ 3 & \\text{in} & \\text{192.0.2.14} & \\text{10.0.0.5} & \\text{22} & \\text{allow} \\\\ 4 & \\text{out} & \\text{any} & \\text{198.51.100.99} & \\text{any} & \\text{block} \\\\ 5 & \\text{out} & \\text{any} & \\text{any} & \\text{any} & \\text{allow} \\\\ \\text{default} & \\text{any} & \\text{any} & \\text{any} & \\text{any} & \\text{block} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Rule 1 blocks a known attacker. Rule 2 opens the web server to the public; rule 3 lets the IT contractor log in remotely. Rule 4 blocks one harmful site; rule 5 allows all other outgoing traffic. Replies to staff requests aren't in the table: a stateful firewall tracks them (see How deeply a firewall looks)."
+        },
+        {
+          "type": "text",
+          "text": "Two incoming packets. One from 203.0.113.66 to 10.0.0.5, port 443, matches rule 1 first, so it is blocked, although rule 2 would allow it. One from 192.0.2.80 to 10.0.0.5, port 22, matches no incoming rule, so the default blocks it."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-rule-check",
+          "question": "Describe how a firewall decides whether to let an incoming packet into a network. [3]",
+          "steps": [
+            "Start with what the firewall reads from the packet.",
+            "Then say how the rules are used, in order, and what happens when none matches."
+          ],
+          "answer": "The firewall reads the packet's header, including its source and destination IP addresses and its port number. It compares these details with its rules in order, starting from the first rule. The first rule that matches decides whether the packet is allowed or blocked. If no rule matches, the default rule applies, which usually blocks the packet.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "reads header (addresses, port); compares with rules in order; first match allows or blocks; default rule otherwise",
+            "requires": [
+              "header",
+              [
+                "IP addresses",
+                "port number"
+              ],
+              [
+                "in order",
+                "starting from the first rule"
+              ],
+              [
+                "first rule that matches"
+              ],
+              "default rule"
+            ],
+            "forbids": [
+              "encrypts the packet",
+              "every rule that matches"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rule-contractor-web",
+          "prompt": "Use the bus company's rules. A packet arrives from 192.0.2.14 for 10.0.0.5 on port 443. Which rule decides what happens to it?",
+          "hint": "Go down the rules from the top. Check direction, source, destination and port for each one.",
+          "options": [
+            {
+              "text": "rule 2, which allows it",
+              "correct": true
+            },
+            {
+              "text": "rule 3, which allows it",
+              "correct": false
+            },
+            {
+              "text": "rule 1, which blocks it",
+              "correct": false
+            },
+            {
+              "text": "the default rule, which blocks it",
+              "correct": false
+            }
+          ],
+          "explain": "Rule 1 doesn't match the source. Rule 2 matches any source to 10.0.0.5 on port 443, so it decides. Rule 3 needs port 22 and is never read.",
+          "verify": {
+            "kind": "choice",
+            "truth": "rule 2, which allows it"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rule-outgoing",
+          "prompt": "Use the bus company's rules. A staff PC sends a packet to 198.51.100.99 on port 443. What happens to it?",
+          "hint": "This packet is going out. Which outgoing rule comes first?",
+          "options": [
+            {
+              "text": "it is blocked by rule 4",
+              "correct": true
+            },
+            {
+              "text": "it is allowed by rule 5",
+              "correct": false
+            },
+            {
+              "text": "it is allowed by rule 2, because port 443 is open",
+              "correct": false
+            },
+            {
+              "text": "it is blocked by the default rule",
+              "correct": false
+            }
+          ],
+          "explain": "Rule 4 matches first, so it is blocked; rule 5 is lower down. Rule 2 is for incoming packets.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it is blocked by rule 4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lists",
+      "heading": "Whitelists and blacklists",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A private party admits only the guests on its list. A club admits everyone except those on its banned list. Firewalls use both ideas."
+        },
+        {
+          "type": "definition",
+          "term": "whitelist",
+          "statement": "A list of the addresses, ports, programs or websites that are allowed; anything not on the list is blocked by default.",
+          "plain": "Only named things get through."
+        },
+        {
+          "type": "definition",
+          "term": "blacklist",
+          "statement": "A list of the addresses, ports, programs or websites that are blocked; anything not on the list is allowed by default.",
+          "plain": "Everything gets through except named things."
+        },
+        {
+          "type": "text",
+          "text": "They are also called allowlist and blocklist. In a rule table, a [[whitelist|whitelist]] is allow rules above a default block; a [[blacklist|blacklist]] is block rules above a default allow."
+        },
+        {
+          "type": "text",
+          "text": "The bus company uses both. Incoming traffic follows a whitelist (rules 2 and 3 above the default block), with one known attacker blocked first. Outgoing traffic follows a blacklist (rules 4 and 5)."
+        },
+        {
+          "type": "text",
+          "text": "Whitelist. Safer: a new, unknown threat is blocked simply by not being listed. But every new legitimate service must be added before it works."
+        },
+        {
+          "type": "text",
+          "text": "Blacklist. Flexible: users reach anything not known to be harmful. But a new threat, or an attacker on a new address, gets through until it is listed."
+        },
+        {
+          "type": "text",
+          "text": "So whitelists suit systems with a fixed job, such as a web server or a ticket machine. Blacklists suit general use, such as staff browsing the web."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-lists",
+          "question": "Compare the use of a whitelist and a blacklist by a firewall. [4]",
+          "steps": [
+            "Each sentence names both lists, joined by \"whereas\".",
+            "Cover what each allows, what happens to a new threat, the upkeep, and the overall trade-off."
+          ],
+          "answer": "A whitelist allows only the traffic on the list, whereas a blacklist allows all traffic except what is on the list. A whitelist blocks a new, unknown threat by default, whereas a blacklist lets it through until it is added. A whitelist must be updated whenever a new legitimate service is needed, whereas a blacklist must be updated whenever a new threat is found. So a whitelist is more secure but more restrictive, whereas a blacklist is more flexible but less secure.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "whitelist allows only listed, blacklist blocks only listed; new threat blocked vs let through; upkeep; secure vs flexible",
+            "requires": [
+              "whereas",
+              "allows only",
+              [
+                "unknown threat",
+                "new threat"
+              ],
+              "more secure",
+              "flexible"
+            ],
+            "forbids": [
+              "a blacklist blocks everything",
+              "a whitelist allows everything"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-list-ticket-machine",
+          "prompt": "A museum's ticket machine only ever contacts its payment service and booking server. Which suits its firewall best?",
+          "hint": "Its job never changes. What should happen to traffic anywhere else?",
+          "options": [
+            {
+              "text": "a whitelist of the two servers",
+              "correct": true
+            },
+            {
+              "text": "a blacklist of known harmful websites",
+              "correct": false
+            },
+            {
+              "text": "a blacklist of the two servers",
+              "correct": false
+            },
+            {
+              "text": "no firewall, as nobody browses on it",
+              "correct": false
+            }
+          ],
+          "explain": "A whitelist lets the machine reach only its two servers and blocks everything else, even unseen threats. A blacklist lets unknown destinations through, blacklisting the two servers stops it working, and any networked machine can be attacked.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a whitelist of the two servers"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-list-new-site",
+          "prompt": "A school firewall blacklists harmful websites, updated nightly. This morning a new fake login page goes online. What happens when a student opens it?",
+          "hint": "Is the new page on the list yet?",
+          "options": [
+            {
+              "text": "it loads, as it is not listed yet",
+              "correct": true
+            },
+            {
+              "text": "it is blocked, as it is not listed",
+              "correct": false
+            },
+            {
+              "text": "it is blocked, as the firewall sees it is new",
+              "correct": false
+            },
+            {
+              "text": "it loads only if the student's device has a whitelist",
+              "correct": false
+            }
+          ],
+          "explain": "A blacklist allows everything not listed, so the page loads until tonight's update. Blocking unlisted items is how a whitelist works, and this firewall only checks its list.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it loads, as it is not listed yet"
+          }
+        }
+      ]
+    },
+    {
+      "id": "inspection",
+      "heading": "How deeply a firewall looks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A post-room clerk can read the envelope, remember which letters the office sent, or open the parcel. Firewalls inspect at these three depths."
+        },
+        {
+          "type": "text",
+          "text": "Packet filtering. Each packet's header is checked on its own against the rules. It is fast, but it remembers nothing between packets and never reads what they carry."
+        },
+        {
+          "type": "text",
+          "text": "Stateful inspection. The firewall also keeps a table of open connections. An incoming packet is allowed only if it belongs to a connection an inside device started, or a rule allows it. So replies to the bus company's staff get in, and unrequested packets are dropped."
+        },
+        {
+          "type": "text",
+          "text": "Application-layer filtering. The firewall reads the contents, such as the web address requested or the file sent. It can block one page, file uploads, or a banned app on an allowed port. It is the slowest, because it must reassemble the data to read it."
+        },
+        {
+          "type": "text",
+          "text": "Some do this as a proxy: they receive each request, check it and send it on in their own name, so outside servers never reach inside devices directly."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-filtering",
+          "question": "Distinguish between packet filtering and stateful inspection in a firewall. [4]",
+          "steps": [
+            "Each sentence names both methods, joined by \"whereas\".",
+            "Cover memory of earlier packets, how replies are handled, and the cost."
+          ],
+          "answer": "Packet filtering checks each packet's header against the rules on its own, whereas stateful inspection also keeps a record of the connections that are open. A packet filter has no memory of earlier packets, whereas a stateful firewall checks whether an incoming packet belongs to a connection started from inside. So a packet filter must leave ports open to let replies in, whereas a stateful firewall can drop every unrequested incoming packet. Packet filtering is faster, whereas stateful inspection uses more memory and processing to keep its table.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "packet filter checks each header alone; stateful tracks open connections and admits replies only; trade-off speed vs memory",
+            "requires": [
+              "whereas",
+              [
+                "on its own",
+                "each packet"
+              ],
+              "connections",
+              "started from inside",
+              "unrequested",
+              "faster"
+            ],
+            "forbids": [
+              "stateful inspection reads the contents",
+              "packet filtering tracks connections"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-depth-uploads",
+          "prompt": "A college lets staff download from a file-sharing site but wants to stop uploads to it. Which filtering can do this?",
+          "hint": "Uploads and downloads use the same address and port.",
+          "options": [
+            {
+              "text": "application-layer filtering",
+              "correct": true
+            },
+            {
+              "text": "packet filtering on the website's IP address",
+              "correct": false
+            },
+            {
+              "text": "stateful inspection of the connections",
+              "correct": false
+            },
+            {
+              "text": "a blacklist of the website's address",
+              "correct": false
+            }
+          ],
+          "explain": "Only application-layer filtering reads what the traffic does, so it can tell an upload from a download. Blocking the address, by packet filter or blacklist, stops downloads too. Stateful inspection only tracks connections.",
+          "verify": {
+            "kind": "choice",
+            "truth": "application-layer filtering"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-depth-unrequested",
+          "prompt": "The bus company's firewall is stateful. A packet from the internet arrives for port 443 of a staff PC. No staff device has contacted its sender. What happens?",
+          "hint": "Is it a reply? Does any incoming rule name this destination?",
+          "options": [
+            {
+              "text": "dropped: no open connection, no rule allows it",
+              "correct": true
+            },
+            {
+              "text": "allowed, as port 443 is web traffic",
+              "correct": false
+            },
+            {
+              "text": "allowed by rule 2, which opens port 443",
+              "correct": false
+            },
+            {
+              "text": "passed to the web server instead",
+              "correct": false
+            }
+          ],
+          "explain": "It isn't a reply, and rule 2 opens port 443 only on 10.0.0.5, so the default blocks it. Firewalls don't redirect packets elsewhere.",
+          "verify": {
+            "kind": "choice",
+            "truth": "dropped: no open connection, no rule allows it"
+          }
+        }
+      ]
+    },
+    {
+      "id": "strengths-limits",
+      "heading": "Strengths and limitations",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A locked front door keeps burglars out, but not a guest already inside, or anyone using an open window."
+        },
+        {
+          "type": "text",
+          "text": "One point of control. All traffic between the LAN and the internet passes one hardware firewall, so one set of rules protects every device, even printers and cameras."
+        },
+        {
+          "type": "text",
+          "text": "Blocks unauthorised access. Outsiders reach only the addresses and ports the rules open."
+        },
+        {
+          "type": "text",
+          "text": "Filters outgoing traffic. It stops users reaching harmful sites and hidden programs sending data out."
+        },
+        {
+          "type": "text",
+          "text": "Logs and limits. Its records help administrators spot and trace an attack, and it can cap the requests from one address to slow a flood."
+        },
+        {
+          "type": "figure",
+          "id": "2-12-what-it-misses",
+          "alt": "Diagram of what a boundary firewall can and cannot see. On the left, a cloud labelled internet is joined by a two-headed arrow labelled all traffic to a box labelled firewall. The firewall is joined by a two-headed arrow to a box labelled switch, inside a dashed frame labelled office LAN. Inside the frame, the switch is joined by two-headed arrows to three boxes on the right: laptop, desktop PC and file server. Above the firewall, outside the frame, a box labelled phone hotspot is joined to the internet and to the laptop by dashed two-headed arrows, a route that skips the firewall. On the far right, inside the frame, a box labelled infected USB stick has a dashed arrow pointing left into the desktop PC.",
+          "caption": "Dashed routes never cross the firewall, so its rules can't touch them."
+        },
+        {
+          "type": "text",
+          "text": "Threats already inside. Traffic between inside devices never crosses the boundary firewall, so an infected USB stick or a dishonest employee works behind it. [[network-segmentation|Network segmentation]] limits this ({{lesson:2.7}})."
+        },
+        {
+          "type": "text",
+          "text": "Routes around it. A laptop joined to a phone hotspot, or one used at home and brought back, skips the office firewall."
+        },
+        {
+          "type": "text",
+          "text": "Harm on allowed ports. Web and email must be let through, so a harmful attachment or fake login page arrives on an allowed port. HTTPS contents are encrypted, so only a firewall that decrypts them can check them."
+        },
+        {
+          "type": "text",
+          "text": "Only as good as its rules. A wrong rule or an old blacklist leaves a gap; over-strict rules block real work."
+        },
+        {
+          "type": "text",
+          "text": "Speed and failure. Inspection adds delay, most when contents are read. If the one firewall fails, the network is cut off or unprotected."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-limitations",
+          "question": "Outline two limitations of a firewall in protecting a network. [4]",
+          "steps": [
+            "Limitation 1: traffic that never passes through the firewall, with an example.",
+            "Limitation 2: harmful content inside traffic the firewall must allow."
+          ],
+          "answer": "A firewall only filters traffic that passes through it. Harmful software brought in on a USB stick, or a laptop joined to a phone hotspot, never crosses it, so the firewall cannot stop that attack. A firewall must also allow common traffic, such as web pages and email. A harmful attachment or a fake website arrives on an allowed port, so the firewall lets it through.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "only filters traffic passing through it (USB, hotspot); must allow web and email so harm on allowed ports gets through",
+            "requires": [
+              "passes through it",
+              [
+                "USB stick",
+                "hotspot"
+              ],
+              "must also allow",
+              "allowed port",
+              "lets it through"
+            ],
+            "forbids": [
+              "stops all attacks"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-accounting-firm",
+          "question": "An accounting firm has 12 staff. Its clients' tax records are on a file server in the office. Staff use email and the web, and two of them often work from home on company laptops. The owner plans to rely on one hardware firewall at the office's internet connection. Discuss the effectiveness of this plan. [6]",
+          "steps": [
+            "Strengths first, each tied to the firm: one control point, incoming whitelist, outgoing filtering.",
+            "Then limitations, each tied to the firm: home laptops, attachments on allowed ports, USB sticks.",
+            "End with a judgement and what to add."
+          ],
+          "answer": "The hardware firewall filters all traffic between the office LAN and the internet, so one set of rules protects the file server and every PC. A whitelist for incoming traffic blocks unrequested connections, so outsiders can't reach the tax records directly. Outgoing rules can block known harmful websites and stop data being sent to unknown servers. However, the laptops lose its protection at home, because their traffic never passes through the office firewall. A harmful email attachment arrives on an allowed port, so a member of staff could still open it inside the network. The firewall also cannot stop an employee copying records to a USB stick. So the firewall is effective against outside attacks but not enough on its own: the firm should add software firewalls on the laptops, a [[virtual-private-network|VPN]] for home working, and staff training.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "one control point protects server; whitelist blocks unrequested; outgoing filtering; but home laptops, attachments on allowed ports, USB; judgement: effective against outside, not enough alone",
+            "requires": [
+              "all traffic",
+              [
+                "unrequested",
+                "outsiders can't reach"
+              ],
+              "outgoing",
+              "However",
+              [
+                "at home",
+                "never passes"
+              ],
+              "allowed port",
+              "USB stick",
+              "not enough on its own",
+              "software firewalls"
+            ],
+            "forbids": [
+              "completely secure",
+              "stops all attacks"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-what-firewall-stops",
+          "prompt": "Which of these can a boundary firewall stop?",
+          "hint": "Does the traffic cross the firewall, and does a rule cover it?",
+          "options": [
+            {
+              "text": "an outside computer connecting to the file server on a closed port",
+              "correct": true
+            },
+            {
+              "text": "an employee copying client files to a USB stick",
+              "correct": false
+            },
+            {
+              "text": "staff typing a password into a brand-new fake login page",
+              "correct": false
+            },
+            {
+              "text": "a laptop infected at home spreading malware once back",
+              "correct": false
+            }
+          ],
+          "explain": "The outside connection crosses the firewall and no rule opens that port. The USB stick and the infected laptop never cross it, and the new fake page is normal web traffic on no list yet.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an outside computer connecting to the file server on a closed port"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you also study the attacks themselves, such as denial of service and SQL injection, and the countermeasures that work beside a firewall.",
+          "lesson": "2.13"
+        }
+      ]
+    },
+    {
+      "id": "nat",
+      "heading": "NAT as a security aid",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A firm's switchboard lets staff phone out, but outsiders can only ring the main number, never a desk directly."
+        },
+        {
+          "type": "text",
+          "text": "[[network-address-translation|Network address translation (NAT)]] lets a LAN's devices share one public IP address ({{lesson:2.8}}). Its purpose is saving addresses, but it also aids security in two ways."
+        },
+        {
+          "type": "text",
+          "text": "Hidden addresses. Outgoing packets carry the router's [[public-ip-address|public IP address]], never a device's [[private-ip-address|private IP address]], so outsiders can't target one device."
+        },
+        {
+          "type": "text",
+          "text": "Unrequested packets dropped. An incoming packet is forwarded only if it matches a NAT table entry, made when an inside device started the conversation. Anything else is dropped."
+        },
+        {
+          "type": "text",
+          "text": "NAT is not a firewall. It applies no rules and reads no contents. A reply to a connection started from inside gets through, even if a user was tricked into it, and outgoing traffic isn't filtered."
+        },
+        {
+          "type": "text",
+          "text": "Port forwarding, a fixed entry sending one public port to one inside device, opens that device to anyone who finds the port. So NAT and a firewall work together, often in one box: NAT hides the inside, the rules decide what passes."
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-nat-claim",
+          "question": "A café's router uses NAT, and its manager switches off the router's firewall. She says NAT already protects the café's tills and laptops. Discuss this claim. [4]",
+          "steps": [
+            "Give what NAT does protect: hidden addresses, unrequested packets.",
+            "Give what it doesn't, then a judgement."
+          ],
+          "answer": "NAT replaces the private IP addresses of the tills and laptops with the router's public IP address, so outsiders cannot address any device directly. An unrequested packet from the internet matches no entry in the NAT table, so the router drops it. However, NAT applies no rules and does not inspect what the traffic carries, so harmful replies to a connection started from inside, and all outgoing traffic, pass unchecked. So the claim is only partly true: NAT adds a layer of protection, but the firewall is still needed to filter traffic by its rules.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "NAT hides private addresses and drops unrequested packets; but no rules or inspection; claim partly true, firewall still needed",
+            "requires": [
+              "public IP address",
+              [
+                "cannot address",
+                "cannot reach"
+              ],
+              "NAT table",
+              "However",
+              [
+                "applies no rules",
+                "does not inspect"
+              ],
+              "still needed"
+            ],
+            "forbids": [
+              "NAT is a firewall",
+              "NAT encrypts"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-nat-port-forward",
+          "prompt": "A student sets up port forwarding on their home router so friends can join a game hosted on their PC. What does this change about the PC's security?",
+          "hint": "Who can now start a connection to that port?",
+          "options": [
+            {
+              "text": "anyone on the internet can send packets to that port of the PC",
+              "correct": true
+            },
+            {
+              "text": "nothing, because NAT still hides the PC",
+              "correct": false
+            },
+            {
+              "text": "the PC's private IP address is published on the internet",
+              "correct": false
+            },
+            {
+              "text": "every port of every device at home is now open",
+              "correct": false
+            }
+          ],
+          "explain": "Port forwarding sends one public port straight to the PC, so NAT no longer drops packets to it. The private address stays hidden, and only that port opens.",
+          "verify": {
+            "kind": "choice",
+            "truth": "anyone on the internet can send packets to that port of the PC"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Firewall: hardware or software that inspects incoming and outgoing traffic and allows or blocks each packet by its rules. Rules are checked from the top, the first match decides, and a packet matching none gets the default rule."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Whitelist: only listed items are allowed and everything else is blocked (safer, stricter). Blacklist: listed items are blocked and everything else is allowed (flexible, but a new threat gets through until listed)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Packet filtering checks each packet's header on its own. Stateful inspection also tracks open connections, admitting only replies to them or traffic a rule allows. Application-layer filtering reads the contents, such as web addresses and files."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A boundary firewall can't stop traffic that never crosses it (threats already inside, USB sticks, hotspots), harm arriving on ports it allows, or gaps left by wrong rules."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "NAT aids security by hiding private IP addresses behind one public address and dropping unrequested incoming packets. It is not a firewall: it applies no security rules and never inspects contents."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying a firewall checks only incoming traffic. It filters outgoing traffic too, such as data leaving for an unknown server.",
+    "Treating a firewall as complete protection. It can't stop threats already inside, routes that skip it, or harm arriving on an allowed port.",
+    "Swapping the lists. A whitelist allows only what is listed; a blacklist blocks only what is listed.",
+    "Ignoring rule order. The first matching rule decides, so an allow rule above a block rule wins.",
+    "Calling NAT a firewall. NAT hides addresses and drops unrequested packets, but it applies no security rules and never inspects contents."
+  ],
+  "examTips": [
+    "\"Discuss the effectiveness\" of a firewall (Paper 1, section A, or a case-study question in section B): give strengths and limitations tied to the scenario, then end with a judgement, such as \"effective against outside attacks, but not enough on its own\".",
+    "\"Describe\" a firewall's role: it inspects incoming and outgoing traffic, compares it with rules, and allows or blocks it. \"It protects the network\" alone earns nothing.",
+    "\"Outline two ways\" a firewall protects a network: name each method (packet filtering, stateful inspection, NAT), then say what it achieves. The specimen mark scheme gives one mark for the method and one for its expansion.",
+    "\"Compare\" whitelists and blacklists: name both lists in every point, joined by \"whereas\"."
+  ],
+  "readingMinutes": 29
+}

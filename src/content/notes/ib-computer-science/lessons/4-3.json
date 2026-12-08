@@ -1,0 +1,876 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "4.3",
+  "slug": "data-cleaning",
+  "title": "Data cleaning",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "A [[machine-learning|machine learning]] model is only as good as its [[training-data|training data]]. Data cleaning fixes duplicates, [[outlier|outliers]], and incorrect, irrelevant, badly formatted and missing values before training. Normalization or standardization then stops large-valued features drowning out small ones.",
+  "goals": [
+    {
+      "text": "Explain how [[data-quality|data quality]] affects a model's performance.",
+      "bullets": [
+        "A4.2.1"
+      ]
+    },
+    {
+      "text": "Handle outliers, and remove or consolidate duplicates.",
+      "bullets": [
+        "A4.2.1"
+      ]
+    },
+    {
+      "text": "Identify incorrect data, filter irrelevant data and transform badly formatted data.",
+      "bullets": [
+        "A4.2.1"
+      ]
+    },
+    {
+      "text": "Compare deletion, imputation and predictive modelling for missing data.",
+      "bullets": [
+        "A4.2.1"
+      ]
+    },
+    {
+      "text": "Normalize and standardize a value, and explain why scaling matters before training.",
+      "bullets": [
+        "A4.2.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "data preprocessing machine learning",
+    "how to handle missing data",
+    "imputation mean median",
+    "outliers in machine learning",
+    "min max normalization",
+    "standardization z score"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-labelled-data",
+      "prompt": "A model learns to predict a user's hours of sleep from past records that include the hours each user actually slept. Which type of machine learning is this?",
+      "hint": "Do the past records include the right answer?",
+      "options": [
+        {
+          "text": "supervised learning",
+          "correct": true
+        },
+        {
+          "text": "unsupervised learning",
+          "correct": false
+        },
+        {
+          "text": "reinforcement learning",
+          "correct": false
+        },
+        {
+          "text": "transfer learning",
+          "correct": false
+        }
+      ],
+      "explain": "The records are labelled with the answer, so this is [[supervised-learning|supervised learning]]; the others use no labels, rewards, or an earlier model. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "supervised learning"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-representative",
+      "prompt": "A model trained only on records from one school predicts poorly for students at another school. What is the most likely reason?",
+      "hint": "A model can only learn from what it was shown.",
+      "options": [
+        {
+          "text": "its training data did not represent the new students",
+          "correct": true
+        },
+        {
+          "text": "the model ran out of memory",
+          "correct": false
+        },
+        {
+          "text": "a trained model can only be used once",
+          "correct": false
+        },
+        {
+          "text": "the second school's data is stored in another format",
+          "correct": false
+        }
+      ],
+      "explain": "A model learns only from its training data, so students unlike those it saw get poorer predictions. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "its training data did not represent the new students"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "quality",
+      "heading": "Why data quality matters",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A sat-nav that learned its roads from an old map sends drivers down streets that no longer exist. A [[machine-learning|machine learning]] model can likewise only learn from the data it is given."
+        },
+        {
+          "type": "definition",
+          "term": "data quality",
+          "statement": "How fit a data set is for its purpose: how accurate, complete, consistent, relevant and up to date its values are.",
+          "plain": "How far you can trust the data."
+        },
+        {
+          "type": "definition",
+          "term": "data cleaning",
+          "statement": "Finding the errors, gaps and inconsistencies in a data set and correcting or removing them before the data is used.",
+          "plain": "Tidying the data before a model learns from it."
+        },
+        {
+          "type": "text",
+          "text": "A model learns patterns from its [[training-data|training data]]. It can't tell a real pattern from an error, so it learns both: \"garbage in, garbage out\"."
+        },
+        {
+          "type": "text",
+          "text": "An invented fitness app trains a model to predict a user's hours of sleep from their steps that day. Seven of its records:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|l|r|c} \\text{Row} & \\text{User} & \\text{Date} & \\text{Steps} & \\text{Sleep (h)} \\\\ \\hline 1 & \\text{U07} & \\text{2026-03-02} & 8420 & 7.5 \\\\ 2 & \\text{U07} & \\text{2026-03-02} & 8420 & 7.5 \\\\ 3 & \\text{U12} & \\text{03/02/2026} & 11\\,050 & 6.8 \\\\ 4 & \\text{U15} & \\text{2026-03-02} & -300 & 8.1 \\\\ 5 & \\text{U21} & \\text{2026-03-02} & 61\\,900 & 7.0 \\\\ 6 & \\text{U30} & \\text{2026-03-02} & \\text{(blank)} & 6.2 \\\\ 7 & \\text{TEST1} & \\text{2026-03-02} & 0 & 0.0 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Each row after the first lowers the [[data-quality|data quality]]. Row 2 repeats row 1. Row 3 uses another date format. Row 4 has impossible negative steps. Row 5 is far above the rest. Row 6 is blank. Row 7 is a test account, not a user."
+        },
+        {
+          "type": "text",
+          "text": "Errors. Wrong values and labels teach false patterns, so predictions are less accurate."
+        },
+        {
+          "type": "text",
+          "text": "Duplicates. A repeated record counts twice, so its pattern gets too much weight. A copy in both the training and test data makes the model look more accurate than it is."
+        },
+        {
+          "type": "text",
+          "text": "Gaps and mixed formats. Many algorithms can't use a blank or a date written two ways, so training fails or records are lost."
+        },
+        {
+          "type": "text",
+          "text": "Irrelevant data. It adds noise, and costs training time and computing power."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-quality",
+          "question": "A running club trains a model on members' weekly distances. Some distances were entered as negative numbers, and some members' weeks were entered twice. Explain how these two problems reduce the performance of the model. [4]",
+          "steps": [
+            "Say why data affects a model at all.",
+            "Then, for each problem, its effect on training and on the predictions or test result."
+          ],
+          "answer": "The model learns patterns from its training data, so it treats errors as if they were real values. A negative distance is impossible, so the model learns a false link between distance and the outcome, and its predictions become less accurate. A week entered twice is counted twice, so its pattern gets too much weight in training. If one copy ends up in the training data and the other in the test data, the test accuracy looks higher than the model's real accuracy on new members.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "model learns errors as patterns; impossible values give false links and less accurate predictions; duplicates over-weighted and can inflate test accuracy",
+            "requires": [
+              [
+                "learns patterns",
+                "learns from"
+              ],
+              [
+                "false link",
+                "false pattern",
+                "wrong pattern"
+              ],
+              [
+                "less accurate",
+                "inaccurate"
+              ],
+              [
+                "counted twice",
+                "too much weight"
+              ],
+              [
+                "test accuracy",
+                "looks higher"
+              ]
+            ],
+            "forbids": [
+              "improves the model",
+              "more accurate model"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-quality-labels",
+          "prompt": "In a plant-disease photo set, some healthy leaves are labelled diseased. What does this do to a model trained on it?",
+          "hint": "The model can only learn what the labels tell it.",
+          "options": [
+            {
+              "text": "it learns some false links between leaf features and disease",
+              "correct": true
+            },
+            {
+              "text": "none: the model ignores labels that disagree with the photos",
+              "correct": false
+            },
+            {
+              "text": "training stops with an error at the first wrong label",
+              "correct": false
+            },
+            {
+              "text": "training is slower, but predictions are unchanged",
+              "correct": false
+            }
+          ],
+          "explain": "Wrong labels teach false patterns, so it calls more healthy leaves diseased. A model can't spot a wrong label, so it neither ignores them nor stops; the harm is to accuracy.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it learns some false links between leaf features and disease"
+          }
+        }
+      ]
+    },
+    {
+      "id": "outliers-duplicates",
+      "heading": "Outliers and duplicates",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A class's test marks are mostly 50 to 90, and one is 4. A typing slip for 74, or a student who was ill?"
+        },
+        {
+          "type": "definition",
+          "term": "outlier",
+          "statement": "A value that lies far from the other values of the same feature. It may be an error, or a genuine but rare case.",
+          "plain": "A value that doesn't fit with the rest."
+        },
+        {
+          "type": "text",
+          "text": "Spot [[outlier|outliers]] with range checks (more than 24 hours of sleep in a day is impossible), with statistics (a common rule of thumb flags values more than three standard deviations from the mean), or on a box plot or scatter graph."
+        },
+        {
+          "type": "text",
+          "text": "One extreme value can pull a model towards itself, such as tilting a regression line ({{lesson:4.5}}), and fitting rare noisy points can make it [[overfitting|overfit]]: good on training data, worse on new data."
+        },
+        {
+          "type": "text",
+          "text": "First decide whether it is an error or genuine. Then correct it if the true value is known, or remove an error that can't be corrected. Cap it (replace it with a set limit) so it can't pull the model too far. Or keep it if it is genuine: a model trained with every real extreme removed fails on real unusual cases."
+        },
+        {
+          "type": "text",
+          "text": "Duplicate data. Exact duplicates are identical records, often from a form sent twice. Keep one copy."
+        },
+        {
+          "type": "text",
+          "text": "Near duplicates describe one thing in different ways: \"Sam Okafor, 12 Elm Rd\" and \"S. Okafor, 12 Elm Road\". Consolidate them into one record with the most complete, recent values, after checking several fields: two people can share a name."
+        },
+        {
+          "type": "example",
+          "id": "ex-handle-outlier",
+          "question": "In the fitness app's data, one user's record shows 61,900 steps in a day. The next highest value is 23,400. Describe how the developers should decide what to do with this outlier. [4]",
+          "steps": [
+            "First, how to find out what the value is.",
+            "Then the action for an error and for a genuine value, each with a reason, and the middle option."
+          ],
+          "answer": "The developers should first check whether the value is genuine, for example against the user's other days or the device's sensor log. If it is an error, such as a sensor fault, they should correct it from the original source or remove it, so the model does not learn from a false value. If it is genuine, such as a user who ran an ultramarathon, they should keep it, because the model must cope with real extreme days. Another option is to cap it at a set limit, so it still counts as very high but cannot pull the model too far.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "check if genuine; error: correct or remove; genuine: keep; or cap at a limit",
+            "requires": [
+              [
+                "check whether",
+                "check if"
+              ],
+              "error",
+              [
+                "correct",
+                "remove"
+              ],
+              "keep",
+              [
+                "cap",
+                "limit"
+              ]
+            ],
+            "forbids": [
+              "always remove",
+              "every outlier is an error"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-near-duplicate",
+          "prompt": "Two merged club lists hold \"Priya Nair, 10B, priya.n@school.org\" and \"P. Nair, 10B, priya.n@school.org\". What should cleaning do?",
+          "hint": "Do these describe one person or two? Look at every field.",
+          "options": [
+            {
+              "text": "merge them into one record, keeping the most complete details",
+              "correct": true
+            },
+            {
+              "text": "keep both, since more records always help a model",
+              "correct": false
+            },
+            {
+              "text": "delete both, since duplicated records are errors",
+              "correct": false
+            },
+            {
+              "text": "keep both, but mark one as an outlier",
+              "correct": false
+            }
+          ],
+          "explain": "Form and email match, so this is one person written two ways. Keeping both counts her twice, deleting both loses real data, and an outlier is an extreme value, not a repeat.",
+          "verify": {
+            "kind": "choice",
+            "truth": "merge them into one record, keeping the most complete details"
+          }
+        }
+      ]
+    },
+    {
+      "id": "incorrect-irrelevant-format",
+      "heading": "Incorrect, irrelevant and badly formatted data",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A class records heights in metres (1.62) and centimetres (158). Sorted, 1.62 looks like the shortest person."
+        },
+        {
+          "type": "text",
+          "text": "Incorrect data. Values in a valid format that are still wrong: negative steps, a birth year in the future, a healthy leaf labelled diseased."
+        },
+        {
+          "type": "text",
+          "text": "Identify it with validation rules: range checks, type and format checks, and consistency checks between fields (a sleep end time before its start). Cross-check with a trusted source, then correct the value, or remove it and treat it as missing."
+        },
+        {
+          "type": "text",
+          "text": "Irrelevant data. Records outside the problem, such as test accounts, and fields unrelated to the prediction, such as a user ID. Filter them out. Choosing which [[feature|features]] to keep is taught in {{lesson:4.4}}."
+        },
+        {
+          "type": "text",
+          "text": "Badly formatted data. One value written different ways: 03/02/2026 and 2026-03-02, metres and centimetres, \"Yes\", \"Y\" and \"yes\". Without the source, 03/02 could be 3 February or 2 March."
+        },
+        {
+          "type": "text",
+          "text": "Transform every value into one standard format and unit, and turn text such as \"7.5 h\" into numbers. In a data warehouse, this is the transform stage of ETL ({{lesson:3.15}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-format",
+          "question": "A network of weather sensors sends temperatures to one database. Some sensors report in degrees Celsius and others in Fahrenheit, and some send readings as text such as \"21.5C\". Describe how this data should be cleaned before a model is trained on it. [3]",
+          "steps": [
+            "Fix the units, then the text, then check the converted values.",
+            "Give each step its reason in the same sentence."
+          ],
+          "answer": "Every Fahrenheit reading, identified from its sensor's settings, is converted to Celsius, so all values use the same unit. Text readings are transformed into numbers by removing the unit letters, so the algorithm can do arithmetic on them. Each converted value is then given a range check, and any reading outside sensible limits is flagged as incorrect and corrected or removed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "convert to one unit; turn text into numbers; range-check the results",
+            "requires": [
+              [
+                "same unit",
+                "one unit"
+              ],
+              [
+                "into numbers",
+                "numeric"
+              ],
+              [
+                "range check",
+                "sensible limits"
+              ]
+            ],
+            "forbids": [
+              "delete every Fahrenheit reading"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-consistency",
+          "prompt": "A hospital record shows admission on 14 May and discharge on 9 May, both valid dates. Which check identifies this error?",
+          "hint": "Each date is fine on its own.",
+          "options": [
+            {
+              "text": "a consistency check between the two fields",
+              "correct": true
+            },
+            {
+              "text": "a range check on the discharge date",
+              "correct": false
+            },
+            {
+              "text": "a format check on each date",
+              "correct": false
+            },
+            {
+              "text": "a duplicate check across records",
+              "correct": false
+            }
+          ],
+          "explain": "Only comparing the fields shows discharge before admission. Each date passes range and format checks alone, and nothing is repeated.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a consistency check between the two fields"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-irrelevant",
+          "prompt": "A model predicts which library books a student will borrow next. Which field is irrelevant and should be filtered out?",
+          "hint": "Which field could not tell you anything about this student's reading?",
+          "options": [
+            {
+              "text": "the ID number of the staff member who scanned each loan",
+              "correct": true
+            },
+            {
+              "text": "the subjects of the books the student borrowed before",
+              "correct": false
+            },
+            {
+              "text": "the student's year group",
+              "correct": false
+            },
+            {
+              "text": "the dates of the student's past loans",
+              "correct": false
+            }
+          ],
+          "explain": "Who scanned a loan says nothing about the student's reading. The other three are linked to what they borrow next.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the ID number of the staff member who scanned each loan"
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "heading": "Missing data: deletion, imputation and prediction",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A survey with an optional question comes back with blanks. Most models need a value in every cell, so each gap is filled or its record dropped."
+        },
+        {
+          "type": "definition",
+          "term": "imputation",
+          "statement": "Replacing a missing value with an estimate worked out from the data, such as the mean, median or mode of that feature's known values.",
+          "plain": "Filling a gap with a sensible guess."
+        },
+        {
+          "type": "text",
+          "text": "Deletion. Remove each record with a gap, or a whole feature that is mostly missing. It adds no guesses but throws data away, and if gaps are commoner in one group, that group becomes under-represented."
+        },
+        {
+          "type": "text",
+          "text": "Imputation. It keeps every record, but the invented values make the data look less varied than it is. Use the median (middle value) when there are outliers, which drag the mean, and the mode (most common value) for categories."
+        },
+        {
+          "type": "text",
+          "text": "Predictive modelling. Train a model on the complete records to predict the missing value from the other features, such as steps from age and similar users' steps. It usually estimates better, but costs more work and computing time."
+        },
+        {
+          "type": "example",
+          "id": "ex-mean-impute",
+          "question": "Seven users' resting heart rates, in beats per minute (bpm), are 58, 64, (missing), 61, 70, 149 and 66. Calculate the value mean imputation puts in the gap. [2]",
+          "steps": [
+            "Use only the six known values.",
+            "Add them: 58 + 64 + 61 + 70 + 149 + 66 = 468.",
+            "Divide by the number of known values: 468 ÷ 6 = 78 bpm.",
+            "Check: 78 is above five of the six known values, because 149 drags the mean up. The median, (64 + 66) ÷ 2 = 65, is more typical."
+          ],
+          "answer": "$\\text{imputed value} = 78$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(58 + 64 + 61 + 70 + 149 + 66)/6"
+          }
+        },
+        {
+          "type": "text",
+          "text": "So handle outliers before imputing. Otherwise a value such as 149 bpm, if it is an error, feeds into every gap you fill."
+        },
+        {
+          "type": "check",
+          "id": "check-median-impute",
+          "prompt": "Delivery times, in minutes, are 32, 27, (missing), 41, 29, 35, 120, 30 and 38. The team fills the gap by median imputation. What value goes in the gap?",
+          "hint": "Sort the known values first. With an even number of them, the median is halfway between the middle two.",
+          "answer": {
+            "value": 33.5,
+            "tolerance": 0.05
+          },
+          "explain": "Sorted: 27, 29, 30, 32, 35, 38, 41, 120. The middle two are 32 and 35, so the median is 33.5. The 120 doesn't drag it.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(32 + 35)/2",
+            "dp": 1
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-missing",
+          "question": "A school's attendance model has a few student records with no travel time. Compare deletion and mean imputation as ways of handling these gaps. [4]",
+          "steps": [
+            "Make each point about both methods, joined by \"whereas\".",
+            "Cover what happens to the record, the values, the amount of data, and one risk."
+          ],
+          "answer": "Deletion removes the records that have no travel time, whereas mean imputation keeps them and fills each gap with the mean travel time. Deletion adds no invented values, whereas imputation adds estimates that may be wrong for that student. Deletion leaves fewer records to train on, whereas imputation keeps every record for the model to learn from. Deletion can also bias the data if, for example, the students who live furthest away are the ones who skipped the question, whereas imputation keeps them but understates their travel time.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "deletion removes records, imputation fills with the mean; no invented values vs estimates; fewer records vs all kept; deletion can bias",
+            "requires": [
+              "whereas",
+              [
+                "removes the records",
+                "deletion removes"
+              ],
+              [
+                "fills each gap",
+                "mean travel time"
+              ],
+              [
+                "invented",
+                "estimates"
+              ],
+              [
+                "fewer records",
+                "less data"
+              ],
+              "bias"
+            ],
+            "forbids": [
+              "imputation removes",
+              "deletion fills"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mostly-missing",
+          "prompt": "In a data set of 5,000 records, 85% of the values for one feature are missing. Which approach is most reasonable?",
+          "hint": "How much real information does that feature still hold?",
+          "options": [
+            {
+              "text": "remove that feature from the data set",
+              "correct": true
+            },
+            {
+              "text": "impute the mean of the known values into every gap",
+              "correct": false
+            },
+            {
+              "text": "delete every record that has a gap in that feature",
+              "correct": false
+            },
+            {
+              "text": "fill every gap with 0",
+              "correct": false
+            }
+          ],
+          "explain": "The feature holds little information. Imputing makes most of it invented, deleting records loses 85% of the data, and 0 is a real value that teaches a false pattern.",
+          "verify": {
+            "kind": "choice",
+            "truth": "remove that feature from the data set"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scaling",
+      "heading": "Normalization and standardization",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two users differ by 4,000 daily steps and 25 bpm resting heart rate. Add up the differences and it is almost all steps."
+        },
+        {
+          "type": "text",
+          "text": "Algorithms that measure distances between records, such as [[k-nearest-neighbours|K-nearest neighbours]] ({{lesson:4.6}}), let the large-valued feature dominate and almost ignore the small one. Algorithms that adjust weights step by step, such as neural networks ({{lesson:4.11}}), train slower and less reliably. Scaling features to similar ranges first prevents both."
+        },
+        {
+          "type": "definition",
+          "term": "normalization (data)",
+          "statement": "Rescaling a feature's values to a fixed range, usually 0 to 1, by subtracting the feature's minimum and dividing by its range (maximum minus minimum).",
+          "plain": "The smallest value becomes 0 and the largest becomes 1."
+        },
+        {
+          "type": "formula",
+          "tex": "x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Here $x$ is the value, and $x_{\\min}$ and $x_{\\max}$ are the smallest and largest values of that feature in the training data. This is not [[normalization|database normalization]] ({{lesson:3.5}}), which splits tables to remove redundancy."
+        },
+        {
+          "type": "definition",
+          "term": "standardization",
+          "statement": "Rescaling a feature so that its mean is 0 and its standard deviation is 1, by subtracting the mean from each value and dividing by the standard deviation.",
+          "plain": "Each value becomes \"how many standard deviations from the mean\"."
+        },
+        {
+          "type": "formula",
+          "tex": "z = \\frac{x - \\mu}{\\sigma}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Here $\\mu$ is the feature's mean and $\\sigma$ its standard deviation. A $z$ of 1.5 means 1.5 standard deviations above the mean, and a negative $z$ is below it. Standardized values have no fixed range."
+        },
+        {
+          "type": "text",
+          "text": "[[normalization-data|Normalization]] suits features that must stay in a fixed range, such as pixel brightness for a neural network. But one extreme value becomes the maximum and squashes the rest into a narrow band. Standardization has no fixed range, so it copes better with outliers, though they still shift the mean and standard deviation."
+        },
+        {
+          "type": "text",
+          "text": "Take the minimum, maximum, mean and standard deviation from the training data, and use those same numbers to scale test data and new inputs. So a new value can land outside 0 to 1."
+        },
+        {
+          "type": "example",
+          "id": "ex-normalize",
+          "question": "In a fitness app's training data, daily steps range from 2,000 to 18,000. Normalize a day with 11,600 steps to the range 0 to 1. [2]",
+          "steps": [
+            "Substitute into the formula: $x' = \\frac{11600 - 2000}{18000 - 2000}$.",
+            "Work out the top and the bottom: $\\frac{9600}{16000}$.",
+            "Divide: 0.6. Check: 11,600 is a bit above halfway between 2,000 and 18,000, and 0.6 is a bit above 0.5."
+          ],
+          "answer": "$x' = 0.6$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(11600 - 2000)/(18000 - 2000)"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-standardize",
+          "question": "In the same training data, resting heart rate has a mean of 64 bpm and a standard deviation of 6 bpm. Standardize a resting heart rate of 73 bpm. [2]",
+          "steps": [
+            "Subtract the mean: 73 − 64 = 9.",
+            "Divide by the standard deviation: 9 ÷ 6 = 1.5 standard deviations above the mean."
+          ],
+          "answer": "$z = 1.5$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(73 - 64)/6"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-normalize-new",
+          "prompt": "A new user of the app in the example above walks 20,000 steps in a day. Using the training data's minimum and maximum, what is the normalized value? Give your answer to 3 decimal places.",
+          "hint": "Use 2,000 and 18,000 even though 20,000 lies outside them.",
+          "answer": {
+            "value": 1.125,
+            "tolerance": 0.0005
+          },
+          "explain": "(20000 − 2000) ÷ (18000 − 2000) = 18000 ÷ 16000 = 1.125, above 1 because 20,000 is above the training maximum.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(20000 - 2000)/(18000 - 2000)",
+            "dp": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-z-meaning",
+          "prompt": "After standardization, one value of a feature is −2. What does this tell you?",
+          "hint": "What unit does a standardized value measure in?",
+          "options": [
+            {
+              "text": "it is 2 standard deviations below the feature's mean",
+              "correct": true
+            },
+            {
+              "text": "it is 2 units below the feature's mean",
+              "correct": false
+            },
+            {
+              "text": "it is an error, because scaled values lie from 0 to 1",
+              "correct": false
+            },
+            {
+              "text": "it is the smallest value of that feature",
+              "correct": false
+            }
+          ],
+          "explain": "It counts standard deviations, not the feature's units. Only normalization gives 0 to 1, and other values can be below −2.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it is 2 standard deviations below the feature's mean"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cleaning-plan",
+      "heading": "Putting it together: a cleaning plan",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Real data has several problems at once, so cleaning runs in steps."
+        },
+        {
+          "type": "figure",
+          "id": "4-3-cleaning-steps",
+          "alt": "Flow diagram of a typical data-cleaning order, with seven boxes joined by arrows in an S shape. Top row, left to right: a cylinder labelled raw data; an arrow right to box 1, remove duplicates and irrelevant rows; an arrow right to box 2, fix formats and incorrect values; an arrow right to box 3, handle outliers. An arrow points down from box 3 to box 4 at the right of the bottom row, handle missing values. Bottom row, right to left: an arrow points left from box 4 to box 5, scale features (normalize or standardize); an arrow points left from box 5 to a cylinder labelled clean training data.",
+          "caption": "A typical cleaning order. Each step works on the output of the one before."
+        },
+        {
+          "type": "text",
+          "text": "Scaling comes last, so the minimum, maximum, mean and standard deviation it uses come from clean data."
+        },
+        {
+          "type": "text",
+          "text": "The plan applied to the fitness app's seven rows from the start of the lesson:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|l|l} \\text{Row} & \\text{Before} & \\text{Step} & \\text{After} \\\\ \\hline 1 & \\text{no problem} & \\text{none} & \\text{kept} \\\\ 2 & \\text{copy of row 1} & \\text{1. remove duplicates} & \\text{dropped} \\\\ 3 & \\text{date 03/02/2026} & \\text{2. fix formats} & \\text{date 2026-03-02} \\\\ 4 & \\text{steps } {-300} & \\text{2. fix incorrect values} & \\text{blank, then } 11\\,050 \\\\ 5 & \\text{steps } 61\\,900 & \\text{3. handle outliers} & \\text{checked: kept if genuine, or capped} \\\\ 6 & \\text{steps blank} & \\text{4. impute the median} & 11\\,050 \\\\ 7 & \\text{test account} & \\text{1. filter irrelevant rows} & \\text{dropped} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Row 3 is read month first, as the app's export writes dates. Rows 4 and 6 get the median of the known steps (8,420, 11,050 and 61,900), not the mean of about 27,100, which row 5 drags up. Five clean rows are left for scaling."
+        },
+        {
+          "type": "example",
+          "id": "ex-scenario-plan",
+          "question": "A bus company trains a model to predict how late each bus will be. It combines GPS records from the buses with reports that drivers type in at the end of each shift. Describe three data-cleaning steps the company should take, and how each one improves the model. [6]",
+          "steps": [
+            "Look for problems the two sources create: overlap, typing, gaps.",
+            "Per step: one sentence for the action, one for how it helps."
+          ],
+          "answer": "The GPS records and the drivers' reports will both describe some of the same journeys, so duplicate and near-duplicate records should be merged into one record per journey. This stops some journeys being counted twice and over-weighted in training. Drivers will type times in different formats, such as 7.05 and 07:05, so every time should be transformed into one standard format. The algorithm can then compare times correctly, instead of treating one time as two different values or failing to read it. Journeys with gaps where a GPS unit lost its signal can be filled by imputation, such as the median delay for that route and time of day. This keeps those journeys in the training data instead of losing them.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "merge duplicate journeys (stops over-weighting); transform times to one format (compared correctly); impute GPS gaps with the median (journeys not lost)",
+            "requires": [
+              [
+                "duplicate",
+                "merged"
+              ],
+              [
+                "counted twice",
+                "over-weighted"
+              ],
+              [
+                "one standard format",
+                "standard format"
+              ],
+              [
+                "compare times correctly",
+                "correctly"
+              ],
+              [
+                "imputation",
+                "median"
+              ],
+              [
+                "instead of losing",
+                "keeps those journeys"
+              ]
+            ],
+            "forbids": [
+              "delete all the drivers' reports"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-order",
+          "prompt": "Why are features usually scaled after outliers have been handled, not before?",
+          "hint": "Which numbers does normalization take from the data?",
+          "options": [
+            {
+              "text": "an outlier would set the minimum or maximum and squash the other values",
+              "correct": true
+            },
+            {
+              "text": "scaling removes outliers automatically",
+              "correct": false
+            },
+            {
+              "text": "scaled data cannot contain outliers",
+              "correct": false
+            },
+            {
+              "text": "outlier rules only work on values from 0 to 1",
+              "correct": false
+            }
+          ],
+          "explain": "Normalization takes its range from the data, so one extreme value stretches it. Scaling removes nothing: a scaled outlier is still far from the rest, and outlier checks work on any scale.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an outlier would set the minimum or maximum and squash the other values"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Normalization (data): $x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}$, with minimum and maximum from the training data, so training values lie in 0 to 1 and new values can fall outside. Standardization: $z = \\frac{x - \\mu}{\\sigma}$, with mean $\\mu$ and standard deviation $\\sigma$ from the training data, giving mean 0, standard deviation 1 and no fixed range."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Missing data: delete the record (or a feature that is mostly missing), impute the feature's mean, median (if there are outliers) or mode (for categories), or predict the value from the other features with a model."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Data quality: a model learns errors as if they were patterns, so inaccurate, duplicated, inconsistent, irrelevant or missing training data lowers its accuracy."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Outlier: a value far from the rest of its feature. First check whether it is an error (correct or remove it) or genuine (keep it, or cap it at a limit)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Duplicates: delete exact copies, and consolidate near duplicates into one record with the most complete values. Badly formatted data: transform to one format and unit. Irrelevant data: filter out records and fields unrelated to the prediction."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that cleaning \"makes the model better\" and stopping. Name the problem and its effect: duplicates over-weight records, errors teach false patterns.",
+    "Mixing up the two normalizations. In machine learning it rescales a feature to a fixed range such as 0 to 1; in databases it splits tables to remove redundancy.",
+    "Thinking standardized values lie between 0 and 1. They have mean 0 and standard deviation 1, so −2 or 3.1 are possible."
+  ],
+  "examTips": [
+    "\"Describe the significance of data cleaning\" (Paper 1, section A): name a problem, the technique that fixes it and how the model improves, one point per sentence.",
+    "\"Identify one reason\" for data cleaning: one short, specific reason is enough, such as removing duplicates or handling missing values.",
+    "In section B, apply cleaning to the case study's own data: say which of its sources could hold duplicates, gaps or mixed formats, and what that would do to its model."
+  ],
+  "readingMinutes": 32
+}

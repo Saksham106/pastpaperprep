@@ -1,0 +1,815 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "1.15",
+  "slug": "multitasking-resource-allocation-deadlock",
+  "title": "Multitasking, resource allocation and deadlock",
+  "level": "AHL",
+  "topic": 1,
+  "summary": "An [[operating-system|operating system (OS)]] runs many [[process|processes]] on few cores by giving each a short turn and switching fast. It also shares memory, files and devices between them. The hard parts are switching without wasting time, sharing fairly, making processes wait for busy resources, and stopping them waiting for each other forever: [[deadlock|deadlock]].",
+  "goals": [
+    {
+      "text": "Explain how the OS makes [[multitasking|multitasking]] work on one core, using [[time-slice|time slices]] and context switches.",
+      "bullets": [
+        "A1.3.5"
+      ]
+    },
+    {
+      "text": "Explain the challenges of task [[scheduling|scheduling]]: switching overhead, responsiveness, fairness and starvation.",
+      "bullets": [
+        "A1.3.5"
+      ]
+    },
+    {
+      "text": "Explain how the OS allocates resources, and how it manages [[resource-contention|resource contention]] for printers, files and shared data.",
+      "bullets": [
+        "A1.3.5"
+      ]
+    },
+    {
+      "text": "Explain how deadlock occurs using its four conditions, and describe how an OS prevents, avoids or recovers from it.",
+      "bullets": [
+        "A1.3.5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.4",
+    "1.12",
+    "1.13",
+    "1.14"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "deadlock four conditions",
+    "what is resource contention",
+    "how does multitasking work",
+    "context switch",
+    "deadlock vs starvation",
+    "OS resource management techniques"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-process",
+      "prompt": "A game is installed on a laptop but not open. A music player on the same laptop is open and playing. Which of them is a process?",
+      "hint": "A process is a program while it is running.",
+      "options": [
+        {
+          "text": "only the music player",
+          "correct": true
+        },
+        {
+          "text": "only the game",
+          "correct": false
+        },
+        {
+          "text": "both of them",
+          "correct": false
+        },
+        {
+          "text": "neither of them",
+          "correct": false
+        }
+      ],
+      "explain": "A process is a program in execution, with its own memory; an installed program that isn't running is just a file. Revise it in {{lesson:1.12}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "only the music player"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-round-robin",
+      "prompt": "In [[round-robin|round robin]] scheduling, what happens to a process whose time slice ends before it finishes?",
+      "hint": "Think of a queue.",
+      "options": [
+        {
+          "text": "it goes to the back of the queue",
+          "correct": true
+        },
+        {
+          "text": "it runs until it finishes",
+          "correct": false
+        },
+        {
+          "text": "it is cancelled",
+          "correct": false
+        },
+        {
+          "text": "it moves to the front of the queue",
+          "correct": false
+        }
+      ],
+      "explain": "It waits for its next turn at the back of the queue. Revise it in {{lesson:1.13}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it goes to the back of the queue"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-interrupt",
+      "prompt": "When the CPU accepts an [[interrupt|interrupt]], what does it do before running the handler?",
+      "hint": "It must be able to come back to what it was doing.",
+      "options": [
+        {
+          "text": "saves the state of the current task",
+          "correct": true
+        },
+        {
+          "text": "deletes the current task",
+          "correct": false
+        },
+        {
+          "text": "restarts the computer",
+          "correct": false
+        },
+        {
+          "text": "waits for the current program to end",
+          "correct": false
+        }
+      ],
+      "explain": "It saves its registers so it can resume later, then runs the handler. Revise it in {{lesson:1.14}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "saves the state of the current task"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "multitasking",
+      "heading": "Multitasking on one CPU",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A cook with one hob makes soup, rice and sauce by moving between the pans every minute. No pan cooks without the cook, yet all three meals move forward together."
+        },
+        {
+          "type": "definition",
+          "term": "multitasking",
+          "statement": "The ability of an operating system to keep several processes in progress at once by switching the CPU between them so quickly that they appear to run at the same time.",
+          "plain": "Taking turns so fast that everything seems to happen together."
+        },
+        {
+          "type": "text",
+          "text": "A single [[central-processing-unit|CPU]] core executes one stream of instructions at a time. So on one core, [[multitasking|multitasking]] means processes take turns: only one runs at any instant, but each gets the CPU many times a second."
+        },
+        {
+          "type": "text",
+          "text": "The OS controls the turns. Each process is given a short [[time-slice|time slice]]. When it runs out, a timer [[interrupt|interrupt]] hands control back to the OS, even if the process has not finished."
+        },
+        {
+          "type": "text",
+          "text": "The OS then performs a context switch. It saves the running process's state, such as its register values and program counter, so the process can carry on later exactly where it stopped. It then loads the saved state of the next process and lets it run."
+        },
+        {
+          "type": "text",
+          "text": "A process waiting for an event, such as a key press, gets no turns until it happens, so the CPU isn't wasted on it."
+        },
+        {
+          "type": "figure",
+          "id": "1-15-time-slices",
+          "alt": "A single row of seven cells labelled CPU core, read from left to right as time passes. The cells hold A, OS, B, OS, C, OS, A. The three OS cells are shaded to stand out from the process cells.",
+          "caption": "Processes A, B and C take turns on one core, with time running left to right (not to scale: real switches are far shorter than slices). Each OS block is a context switch, the first cost of multitasking: while the OS saves and loads states, no user's program moves forward."
+        },
+        {
+          "type": "text",
+          "text": "On a multi-core processor, several processes or [[thread|threads]] really do run at the same moment, one per core. Each core still multitasks, as there are usually more processes than cores."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-multitasking",
+          "question": "Explain how an operating system lets several applications appear to run at the same time on a single-core processor. [4]",
+          "steps": [
+            "Start with the time slice, then say what ends it.",
+            "Say what the OS saves and loads at each switch.",
+            "Finish with why the user sees all the applications running."
+          ],
+          "answer": "The OS gives each process a short time slice of CPU time in turn. When a time slice ends, a timer interrupt returns control to the OS. The OS saves the state of the running process, such as its registers and program counter, and loads the saved state of the next process. These switches happen many times a second, so to the user every application seems to run continuously.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "time slices in turn; timer interrupt returns control; save and load state; fast switching looks simultaneous",
+            "requires": [
+              [
+                "time slice",
+                "time slices"
+              ],
+              "interrupt",
+              [
+                "saves the state",
+                "saves its state"
+              ],
+              [
+                "loads the saved state",
+                "loads the state"
+              ],
+              [
+                "many times a second",
+                "so quickly",
+                "so fast"
+              ]
+            ],
+            "forbids": [
+              "all run at the same time on one core",
+              "run simultaneously on the single core"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-what-ends-slice",
+          "prompt": "A video editor is still processing when its time slice runs out. What hands control of the CPU back to the OS?",
+          "hint": "The editor won't give up the CPU by itself, so something outside it must step in.",
+          "options": [
+            {
+              "text": "a timer interrupt",
+              "correct": true
+            },
+            {
+              "text": "the editor finishing its task",
+              "correct": false
+            },
+            {
+              "text": "the user switching to another window",
+              "correct": false
+            },
+            {
+              "text": "the next process asking for the CPU",
+              "correct": false
+            }
+          ],
+          "explain": "A hardware timer interrupts when the slice ends. Waiting for the editor to finish would stop multitasking; a window switch is just input; the next process isn't running, so it can't ask.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a timer interrupt"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-switch-share",
+          "prompt": "On one core, every process uses its full time slice of 18 ms, and each context switch takes 2 ms. What percentage of the core's time is spent on context switches?",
+          "hint": "Each turn takes 18 ms of work plus 2 ms of switching.",
+          "answer": {
+            "value": 10,
+            "tolerance": 0
+          },
+          "explain": "Each turn lasts 18 + 2 = 20 ms, and 2 of those are switching: 2 ÷ 20 × 100 = 10%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2/(18+2)*100",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "task-scheduling",
+      "heading": "The challenges of task scheduling",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A teacher with 30 students and one hour can't give everyone equal, long help. Short visits reach everyone sooner, but time is lost walking between desks."
+        },
+        {
+          "type": "text",
+          "text": "Task [[scheduling|scheduling]] is the OS choosing which process gets the CPU next and for how long. The methods ([[first-come-first-served|first-come first-served]], [[round-robin|round robin]], [[priority-scheduling|priority]] and [[multilevel-queue-scheduling|multilevel queues]]) are compared in {{lesson:1.13}}. Here the question is why the job is hard."
+        },
+        {
+          "type": "text",
+          "text": "Responsiveness against overhead. Short time slices let each process get a turn sooner, so interactive programs feel quick. But more turns means more context switches, so a larger share of CPU time is wasted."
+        },
+        {
+          "type": "text",
+          "text": "Fairness against priority. Urgent work, such as handling audio or input, should go first. But if high-priority processes keep arriving, a low-priority process may wait forever. This is called starvation."
+        },
+        {
+          "type": "text",
+          "text": "The usual fix for starvation is ageing: the OS slowly raises the priority of a process the longer it waits, so it is eventually chosen."
+        },
+        {
+          "type": "text",
+          "text": "Deadlines. Some processes, such as video playback, must finish each piece of work in time, and the scheduler must fit them in around everything else."
+        },
+        {
+          "type": "example",
+          "id": "ex-scheduling-challenges",
+          "question": "Explain two challenges an operating system faces when scheduling tasks on a busy computer. [4]",
+          "steps": [
+            "Challenge 1: the trade-off in choosing the time slice. Give the cause, then the effect.",
+            "Challenge 2: fairness when priorities differ. Name the problem and how the OS can avoid it."
+          ],
+          "answer": "Every context switch uses CPU time to save and load process states, so very short time slices waste a larger share of the CPU on switching. Longer time slices waste less, but each interactive program then waits longer for its turn and responds slowly. If higher-priority processes keep arriving, a low-priority process may never be given the CPU, which is called starvation. The OS can prevent this by ageing, raising a process's priority the longer it waits.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "short slices waste time switching, long slices respond slowly; starvation of low priority, fixed by ageing",
+            "requires": [
+              "context switch",
+              [
+                "waste",
+                "wasted"
+              ],
+              [
+                "responds slowly",
+                "respond slowly",
+                "slower to respond"
+              ],
+              "starvation",
+              [
+                "ageing",
+                "aging"
+              ]
+            ],
+            "forbids": [
+              "deadlock is when a process never gets the CPU"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-longest-wait",
+          "prompt": "Round robin shares one core between 5 processes, and every process always uses its full time slice. Each time slice is 10 ms and each context switch takes 1 ms. After a process's slice ends, how many milliseconds pass before it starts its next slice?",
+          "hint": "Count the other processes' slices, then count a switch after every slice, its own included.",
+          "answer": {
+            "value": 45,
+            "tolerance": 0
+          },
+          "explain": "There are 4 other slices of 10 ms, and a switch follows each of the 5 slices, including the switch away from it and the one back: 4 × 10 + 5 × 1 = 45 ms.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4*10 + 5*1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-shorter-slice",
+          "prompt": "An OS cuts its time slice from 50 ms to 5 ms. Context switches still take the same time. What is the main effect?",
+          "hint": "Think about both how often each process gets a turn and how often the OS switches.",
+          "options": [
+            {
+              "text": "programs get turns sooner, but more CPU time goes on switching",
+              "correct": true
+            },
+            {
+              "text": "programs get turns sooner, and less CPU time goes on switching",
+              "correct": false
+            },
+            {
+              "text": "every program finishes its work sooner",
+              "correct": false
+            },
+            {
+              "text": "nothing changes, because the total CPU time is the same",
+              "correct": false
+            }
+          ],
+          "explain": "Ten times as many turns means ten times as many switches, so overhead rises, and long jobs may finish later, not sooner. The total CPU time is the same, but more of it is switching.",
+          "verify": {
+            "kind": "choice",
+            "truth": "programs get turns sooner, but more CPU time goes on switching"
+          }
+        }
+      ]
+    },
+    {
+      "id": "resource-contention",
+      "heading": "Resource allocation and contention",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An office of twelve people shares one printer. If two people print at the same moment, the pages must not come out shuffled together."
+        },
+        {
+          "type": "definition",
+          "term": "resource allocation",
+          "statement": "The operating system deciding which process may use each resource, such as CPU time, memory, files and input/output devices, when and for how long, and taking resources back when a process no longer needs them.",
+          "plain": "The OS shares out the computer's parts between programs."
+        },
+        {
+          "type": "text",
+          "text": "For [[resource-allocation|resource allocation]], the OS keeps a record of every resource and which process holds it. It grants a request if the resource is free, makes the process wait if not, and reclaims everything when a process ends."
+        },
+        {
+          "type": "text",
+          "text": "It also protects them: [[memory-management|memory management]] gives each process its own memory that no other process may touch, and the [[file-system|file system]] checks who may open each file."
+        },
+        {
+          "type": "definition",
+          "term": "resource contention",
+          "statement": "A situation in which two or more processes need the same resource at the same time, so the OS must make some of them wait.",
+          "plain": "More demand than supply."
+        },
+        {
+          "type": "text",
+          "text": "[[resource-contention|Contention]] happens for every kind of resource. Processes compete for CPU time (solved by scheduling) and for RAM (when it runs out, [[virtual-memory|virtual memory]] lets the OS move pages to disk, but this is slow)."
+        },
+        {
+          "type": "text",
+          "text": "Printers. The OS spools print jobs: it stores each one on disk in a queue and sends the jobs to the printer one at a time, so pages never mix."
+        },
+        {
+          "type": "text",
+          "text": "Shared data. If two processes change the same file or value at once, one change can overwrite the other and be lost. The OS lets a process lock the file, so only that process may change it until it releases the lock. The other process waits."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-two-techniques",
+          "question": "Outline two operating system resource management techniques. [4]",
+          "steps": [
+            "Name each technique first; a description with no name earns nothing.",
+            "Then add one sentence on what it does."
+          ],
+          "answer": "Scheduling: the OS chooses which process in the ready queue is given the CPU next, and for how long. Virtual memory: when RAM is full, the OS uses part of secondary storage as extra memory, moving pages that are not needed yet out to disk, so more processes can run than fit in RAM.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "scheduling chooses which process gets the CPU next; virtual memory uses secondary storage as extra memory so more processes run than fit in RAM",
+            "requires": [
+              "Scheduling",
+              [
+                "which process",
+                "the next process"
+              ],
+              "Virtual memory",
+              "secondary storage",
+              [
+                "fit in RAM",
+                "more processes"
+              ]
+            ],
+            "forbids": [
+              "Memory allocation:"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-contention-shared-file",
+          "question": "A school's file server lets many students save to one shared spreadsheet file. Explain how resource contention could arise and how the operating system manages it. [4]",
+          "steps": [
+            "Cause: what do two processes try to do at once?",
+            "Effect if nothing stops it.",
+            "Mechanism the OS uses, then what the other process does."
+          ],
+          "answer": "Two students' processes may try to write to the same spreadsheet file at the same time. If both write at once, one student's changes could overwrite the other's and be lost. The OS lets the first process lock the file, so only that process can write to it. The second process must wait until the lock is released, then make its own change.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "two processes write the same file; one update lost; OS lock lets one write; other waits for release",
+            "requires": [
+              "same time",
+              [
+                "overwrite",
+                "be lost"
+              ],
+              "lock",
+              [
+                "wait",
+                "waits"
+              ]
+            ],
+            "forbids": [
+              "both write at the same time safely"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lost-update",
+          "prompt": "A shared counter holds 40. Processes X and Y each add 1 to it by reading the value, adding 1 and writing the result back. There is no lock, and both read the counter before either writes. What value does the counter hold after both writes?",
+          "hint": "What value did each process read, and so what does each write?",
+          "answer": {
+            "value": 41,
+            "tolerance": 0
+          },
+          "explain": "Both read 40, so both write 40 + 1 = 41. One update is lost; a lock would make Y wait and give 42.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "40 + 1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-printer-contention",
+          "prompt": "Three programs send documents to one printer at the same moment. How does the OS stop their pages mixing?",
+          "hint": "The printer can only handle one document at a time.",
+          "options": [
+            {
+              "text": "it spools the jobs to disk and sends them to the printer one at a time",
+              "correct": true
+            },
+            {
+              "text": "it prints one page from each program in turn",
+              "correct": false
+            },
+            {
+              "text": "it sends all three jobs at once and lets the printer sort them",
+              "correct": false
+            },
+            {
+              "text": "it cancels two of the jobs and asks the users to resend them",
+              "correct": false
+            }
+          ],
+          "explain": "Spooling queues whole jobs. Page-by-page turns would mix documents, the printer can't sort jobs, and cancelling them manages nothing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it spools the jobs to disk and sends them to the printer one at a time"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deadlock",
+      "heading": "Deadlock",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two people at a dinner table share two chopsticks. Each picks up one and waits, politely, for the other to put theirs down. Neither ever eats."
+        },
+        {
+          "type": "definition",
+          "term": "deadlock",
+          "statement": "A state in which two or more processes are each holding a resource while waiting for a resource held by another process in the group, so none of them can ever continue.",
+          "plain": "Everyone is waiting for someone else, forever."
+        },
+        {
+          "type": "text",
+          "text": "A typical [[deadlock|deadlock]]: process P has the printer and asks for a report file, while process Q has the report file and asks for the printer. Both wait forever."
+        },
+        {
+          "type": "figure",
+          "id": "1-15-deadlock-cycle",
+          "alt": "Four boxes at the corners of a square, joined by four arrows that form a closed loop. Top left: a rounded box, Process P. Top right: a rectangle, Printer. Bottom right: a rounded box, Process Q. Bottom left: a rectangle, Report file. An arrow labelled held by points left from Printer to Process P. An arrow labelled waits for points down from Process P to Report file. An arrow labelled held by points right from Report file to Process Q. An arrow labelled waits for points up from Process Q to Printer.",
+          "caption": "Follow the arrows: they come back to where they started. That closed loop of waiting is a deadlock."
+        },
+        {
+          "type": "text",
+          "text": "Deadlock can only happen when all four of these conditions hold:"
+        },
+        {
+          "type": "text",
+          "text": "1. Mutual exclusion. A resource can be used by only one process at a time, such as a printer or a locked file."
+        },
+        {
+          "type": "text",
+          "text": "2. Hold and wait. A process keeps what it holds while waiting for more."
+        },
+        {
+          "type": "text",
+          "text": "3. No pre-emption. The OS cannot take a resource away from a process; the process must release it."
+        },
+        {
+          "type": "text",
+          "text": "4. Circular wait. The waiting forms a closed loop: P waits for Q, and Q for P (or a longer loop)."
+        },
+        {
+          "type": "text",
+          "text": "The same thing can happen between threads of one program that lock shared data. Contention alone is not deadlock: with contention, the waiting process gets the resource once it is released."
+        },
+        {
+          "type": "example",
+          "id": "ex-deadlock-vs-starvation",
+          "question": "Distinguish between deadlock and starvation. [2]",
+          "steps": [
+            "Point 1: who is stuck, and why.",
+            "Point 2: whether the rest of the system keeps working."
+          ],
+          "answer": "In deadlock, a group of processes each wait for a resource held by another in the group, whereas in starvation one process keeps waiting because the OS keeps choosing other processes first. In deadlock none of the processes in the loop can ever continue, whereas in starvation the other processes carry on working, and ageing can let the starved process run.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "deadlock: circular wait, none can continue; starvation: one process passed over while others run",
+            "requires": [
+              [
+                "held by another",
+                "each wait"
+              ],
+              "whereas",
+              "starvation",
+              [
+                "none of the processes",
+                "none can"
+              ],
+              [
+                "carry on",
+                "keep running",
+                "continue working"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "The OS can handle deadlock in three ways."
+        },
+        {
+          "type": "text",
+          "text": "Prevention. Make one of the four conditions impossible. For example, a process must request all its resources at once before it starts (no hold and wait), or every process must request resources in the same numbered order (no circular wait)."
+        },
+        {
+          "type": "text",
+          "text": "Avoidance. The OS grants a request only if some order still exists in which every process can get what it needs and finish; otherwise the request waits. Each process must declare its maximum needs in advance."
+        },
+        {
+          "type": "text",
+          "text": "Detection and recovery. The OS lets deadlocks happen, checks regularly for a closed loop of waiting processes, then breaks it. It ends one process, or takes back its resources and restarts it from an earlier point."
+        },
+        {
+          "type": "text",
+          "text": "Some systems just let deadlock happen and leave the user to end the frozen program: cheap, but only sensible where deadlocks are rare and lost work is acceptable."
+        },
+        {
+          "type": "example",
+          "id": "ex-deal-with-deadlock",
+          "question": "Describe two ways an operating system can deal with deadlock. [4]",
+          "steps": [
+            "Name each method, then say how it works.",
+            "For prevention, say which condition it removes."
+          ],
+          "answer": "Prevention: the OS makes one of the necessary conditions impossible, for example by making every process request resources in the same fixed order. This means a circular wait can never form. Detection and recovery: the OS regularly checks for a closed loop of processes waiting for each other. When it finds one, it ends one of the processes or takes back its resources, so the others can continue.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "prevention removes a condition (fixed order stops circular wait); detection finds a loop and ends a process or takes resources back",
+            "requires": [
+              "Prevention",
+              [
+                "same fixed order",
+                "same order"
+              ],
+              "circular wait",
+              "Detection",
+              [
+                "ends one",
+                "terminates one"
+              ],
+              [
+                "takes back",
+                "pre-empts"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-cinema-deadlock",
+          "question": "On a cinema's booking server, a booking process locks a seat record, then the customer's account record. A refund process locks the account record, then the seat record. Neither releases a lock until it has finished. Explain how deadlock could occur and how it could be prevented. [6]",
+          "steps": [
+            "How it occurs: say exactly what each process holds and what it waits for, using the scenario's records.",
+            "Name the condition the scenario shows, and the effect on customers.",
+            "Prevention: a change to the order of locking, and why it works."
+          ],
+          "answer": "The booking process could lock a seat record just as a refund process for the same seat and customer locks the account record. The booking process then waits for the account record, which the refund process holds. The refund process waits for the seat record, which the booking process holds. Neither will release its lock until it finishes, so there is a circular wait and both wait forever, and the customer's booking and refund never complete. The system could make every process lock records in the same order, seat record first and then account record. A process holding the account would then always hold the seat already, so a circular wait can never form.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "booking holds seat waits for account; refund holds account waits for seat; neither releases, circular wait; fix: same lock order so no cycle",
+            "requires": [
+              [
+                "waits for the account",
+                "waits for the account record"
+              ],
+              [
+                "waits for seat",
+                "waits for the seat"
+              ],
+              [
+                "never release",
+                "will release",
+                "neither will release"
+              ],
+              "circular wait",
+              [
+                "same order",
+                "same fixed order"
+              ],
+              [
+                "can never form",
+                "cannot form"
+              ]
+            ],
+            "forbids": [
+              "restart the server"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-condition",
+          "prompt": "An OS numbers every resource and makes each process request resources only in increasing number order. Which deadlock condition does this remove?",
+          "hint": "Try drawing a loop of waiting processes when everyone must go up the numbers.",
+          "options": [
+            {
+              "text": "circular wait",
+              "correct": true
+            },
+            {
+              "text": "mutual exclusion",
+              "correct": false
+            },
+            {
+              "text": "hold and wait",
+              "correct": false
+            },
+            {
+              "text": "no pre-emption",
+              "correct": false
+            }
+          ],
+          "explain": "A loop would need some process to wait for a lower-numbered resource, which is banned. Holding while waiting, one-at-a-time use and no take-backs are all still allowed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "circular wait"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-is-it-deadlock",
+          "prompt": "Process R holds the disk and waits for the scanner. Process S holds the scanner and waits for the camera. Process T holds the camera and is running; it needs nothing else. Is this a deadlock?",
+          "hint": "Can any process finish now? What happens when it does?",
+          "options": [
+            {
+              "text": "no: T can finish and release the camera, then S, then R",
+              "correct": true
+            },
+            {
+              "text": "yes: every process holds a resource",
+              "correct": false
+            },
+            {
+              "text": "yes: R and S are both waiting",
+              "correct": false
+            },
+            {
+              "text": "no: deadlock needs exactly two processes",
+              "correct": false
+            }
+          ],
+          "explain": "T waits for nothing, so there is no closed loop. Holding or waiting alone isn't deadlock, and a loop can include any number of processes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "no: T can finish and release the camera, then S, then R"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Deadlock: two or more processes each hold a resource and wait for one held by another in the group, so none can ever continue. It needs all four of mutual exclusion, hold and wait, no pre-emption and circular wait; removing any one prevents it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Multitasking on one core: processes take turns in time slices; a timer interrupt returns control to the OS, which saves the running process's state (registers, program counter) and loads the next one's. Every context switch costs CPU time."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Scheduling trade-offs: shorter time slices give quicker response but a larger share of CPU time spent switching; strict priorities can starve low-priority processes, which ageing fixes."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Resource contention: several processes need the same resource at once, so some must wait. The OS queues requests, spools print jobs, and lets a process lock shared data so updates aren't lost."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Handling deadlock: prevention (remove a condition, e.g. request resources in one fixed order), avoidance (grant a request only if every process can still finish), detection and recovery (find the loop, end a process or take back its resources)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Describing a technique without naming it. In an \"outline two techniques\" answer, start each with the technique's name, then describe it; a description with no name earns nothing.",
+    "Saying processes run simultaneously on a single core. On one core they take turns so fast that they only appear simultaneous.",
+    "Calling any waiting a deadlock. A process waiting for a busy printer is contention: it gets the printer once it is released. Deadlock needs a closed loop of processes waiting for each other.",
+    "Mixing up deadlock and starvation. In starvation one process is passed over while others run; in deadlock none of the processes in the loop can run."
+  ],
+  "examTips": [
+    "\"Explain how deadlock could occur\" (Paper 1): name the actual resources from the scenario, state what each process holds and what it waits for, then say that neither releases its resource, so both wait forever.",
+    "\"State\" or \"outline\" OS resource management techniques (Paper 1): use names the mark schemes accept: scheduling, time slicing, multitasking, virtual memory, paging, interrupts, polling, policies. For \"outline\", add one sentence on what each does.",
+    "\"Explain the role of the OS in managing multitasking\": give the chain in order, one link per sentence: time slice, timer interrupt, save state, load next state, appears simultaneous.",
+    "When asked how to prevent deadlock in a scenario, name the condition your fix removes (\"so a circular wait cannot form\")."
+  ],
+  "readingMinutes": 30
+}

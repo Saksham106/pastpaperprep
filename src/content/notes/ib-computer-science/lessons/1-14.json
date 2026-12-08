@@ -1,0 +1,784 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "1.14",
+  "slug": "polling-and-interrupts",
+  "title": "Polling and interrupts",
+  "level": "SL",
+  "topic": 1,
+  "summary": "A device needs the [[central-processing-unit|CPU]] when a key is pressed or a packet arrives. With [[polling|polling]] the CPU keeps checking each device on a schedule; with an [[interrupt|interrupt]] the device signals the CPU itself. Which is better depends on how often events happen, the CPU time and battery each costs, and how fast and predictable the response must be.",
+  "goals": [
+    {
+      "text": "Describe how polling works, and how the CPU handles an interrupt step by step.",
+      "bullets": [
+        "A1.3.4"
+      ]
+    },
+    {
+      "text": "Explain why the CPU saves its state before running an interrupt handler, and how interrupt priorities work.",
+      "bullets": [
+        "A1.3.4"
+      ]
+    },
+    {
+      "text": "Compare polling and interrupts on event frequency, CPU overhead, power source, predictability, [[latency|latency]] and security.",
+      "bullets": [
+        "A1.3.4"
+      ]
+    },
+    {
+      "text": "Evaluate polling and interrupts for keyboards and mice, network cards, disks, embedded systems and real-time systems.",
+      "bullets": [
+        "A1.3.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.3",
+    "1.12",
+    "1.13"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "polling vs interrupts",
+    "interrupt handling",
+    "interrupt service routine",
+    "ISR",
+    "interrupt priority",
+    "how the CPU checks devices"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-pc-resume",
+      "prompt": "A program is halfway through running. Which register tells the CPU where to carry on?",
+      "hint": "Which register points at the next instruction?",
+      "options": [
+        {
+          "text": "the program counter (PC), which holds the address of the next instruction",
+          "correct": true
+        },
+        {
+          "text": "the instruction register (IR), which holds the address of the next instruction",
+          "correct": false
+        },
+        {
+          "text": "the memory data register (MDR), which holds the last value read",
+          "correct": false
+        },
+        {
+          "text": "the accumulator (AC), which holds the latest result",
+          "correct": false
+        }
+      ],
+      "explain": "The PC holds the address of the next instruction. The IR holds the current instruction itself, not an address. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the program counter (PC), which holds the address of the next instruction"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-time-slice",
+      "prompt": "In round robin [[scheduling|scheduling]], a process's [[time-slice|time slice]] ends before the process has finished. What happens to it?",
+      "hint": "Round robin is about taking turns.",
+      "options": [
+        {
+          "text": "it goes to the back of the queue and waits for its next turn",
+          "correct": true
+        },
+        {
+          "text": "it is stopped and its work so far is lost",
+          "correct": false
+        },
+        {
+          "text": "it keeps the CPU until it finishes",
+          "correct": false
+        },
+        {
+          "text": "it moves to the front of the queue",
+          "correct": false
+        }
+      ],
+      "explain": "The process is paused, keeps its progress, and rejoins the back of the queue. Revise it in {{lesson:1.13}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it goes to the back of the queue and waits for its next turn"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "polling",
+      "heading": "Polling: the CPU keeps checking",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Waiting for a parcel, you could check the front door every five minutes, or let the doorbell tell you. Polling is the first way. An interrupt is the doorbell."
+        },
+        {
+          "type": "definition",
+          "term": "polling",
+          "statement": "A method in which the CPU, running a program, checks the status of each device in turn, at intervals and in an order the program sets, to find out whether the device needs attention.",
+          "plain": "Asking every device, again and again, \"Do you need me?\""
+        },
+        {
+          "type": "text",
+          "text": "Each device has a status that shows whether it has data ready or has finished a job. A [[polling|polling]] loop reads that status. If the device needs attention, the program services it: it reads the data, or sends the next job. If not, the CPU does other work until the next poll is due."
+        },
+        {
+          "type": "figure",
+          "id": "1-14-polling-loop",
+          "alt": "Flowchart of a polling loop. Start leads down to a process box: read the device's status. An arrow leads down to a decision diamond: needs attention? The Yes exit points right to a process box: service the device. From there an arrow leads down, then left into the right side of a process box below the diamond: do other work until the next poll. The No exit of the diamond points straight down into the same box. From that box an arrow runs out to the left and back up into the read the device's status box, so the loop repeats.",
+          "caption": "One device's polling loop. With several devices, the program checks each one in turn, then starts the round again."
+        },
+        {
+          "type": "text",
+          "text": "Polling is synchronous: checks happen when the program chooses, not when the event happens. So an event waits for the next check, and a check that finds nothing wastes CPU time."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-polling-aquarium",
+          "question": "A home aquarium has a controller connected to a water thermometer, a water-level sensor and a filter-flow sensor. Describe how the controller could use polling to monitor the three sensors. [3]",
+          "steps": [
+            "Say who checks, and what it checks.",
+            "Say when, and in what order: intervals the program sets.",
+            "Say what happens when a sensor needs attention, tied to the aquarium."
+          ],
+          "answer": "The control program on the controller's CPU reads the status of each sensor in turn, in a fixed order: thermometer, then water level, then filter flow. It repeats this round at regular intervals that the program sets, such as once every two seconds. When a reading shows a problem, such as the water being too cold, the program services it by switching on the heater, then carries on with the round.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "program checks each sensor's status in a fixed order; at regular intervals it sets; services a sensor that needs attention (heater)",
+            "requires": [
+              [
+                "status of each sensor",
+                "each sensor in turn"
+              ],
+              [
+                "fixed order",
+                "in turn"
+              ],
+              "regular intervals",
+              [
+                "heater",
+                "too cold"
+              ]
+            ],
+            "forbids": [
+              "sensor sends a signal",
+              "sensor interrupts"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-wasted-polls",
+          "prompt": "A game controller is polled 125 times per second. A player presses a button about 4 times per second, and each press is found by one poll. On average, how many polls per second find no new press?",
+          "hint": "Every poll costs CPU time. How many of them find something?",
+          "answer": {
+            "value": 121,
+            "tolerance": 0
+          },
+          "explain": "Of the 125 polls each second, 4 find a press, so $125 - 4 = 121$ find nothing. That wasted CPU time is polling's overhead.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "125 - 4",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-poll-round",
+          "prompt": "A program polls four devices in a fixed order, A, B, C and D, then starts the round again. Device C needs attention just after it has been checked. What happens?",
+          "hint": "Polling only notices an event when that device's turn comes round.",
+          "options": [
+            {
+              "text": "C is serviced on the next round, after D, A and B",
+              "correct": true
+            },
+            {
+              "text": "C is serviced at once, before D is checked",
+              "correct": false
+            },
+            {
+              "text": "C is never serviced, because its turn has passed",
+              "correct": false
+            },
+            {
+              "text": "C signals the CPU so it is checked next",
+              "correct": false
+            }
+          ],
+          "explain": "C waits for its next turn. Being serviced at once, or signalling, would be an interrupt; and polling never skips a device, it comes back round.",
+          "verify": {
+            "kind": "choice",
+            "truth": "C is serviced on the next round, after D, A and B"
+          }
+        }
+      ]
+    },
+    {
+      "id": "interrupts",
+      "heading": "Interrupts: the device asks for attention",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A doorbell lets you ignore the door until someone is there. An interrupt does the same for the CPU."
+        },
+        {
+          "type": "definition",
+          "term": "interrupt",
+          "statement": "A signal sent to the CPU by a hardware device or by software, showing that an event needs attention, which makes the CPU pause its current task to deal with the event.",
+          "plain": "A device tapping the CPU on the shoulder."
+        },
+        {
+          "type": "text",
+          "text": "Hardware [[interrupt|interrupts]] come from devices: a key press, a finished disk read, a printer out of paper. Software interrupts come from programs: a request to the [[operating-system|operating system (OS)]] for a service, or an error such as dividing by zero."
+        },
+        {
+          "type": "text",
+          "text": "The interrupt signal reaches the CPU along the [[control-bus|control bus]]. The [[control-unit|control unit (CU)]] checks for a waiting device interrupt at the end of each [[fetch-decode-execute-cycle|fetch–decode–execute cycle]], so a key press or a finished disk read never cuts the instruction in progress off halfway. The CPU then handles the interrupt in five steps."
+        },
+        {
+          "type": "text",
+          "text": "1. Save the state. The contents of the [[program-counter|program counter (PC)]] and the other registers are saved on a [[stack|stack]] in memory."
+        },
+        {
+          "type": "text",
+          "text": "2. Find the handler. The address of the interrupt handler, also called the interrupt service routine (ISR), is loaded into the PC. A table in memory holds each handler's address."
+        },
+        {
+          "type": "text",
+          "text": "3. Run the handler. It deals with the event: for a key press, it stores the key's code for the waiting program."
+        },
+        {
+          "type": "text",
+          "text": "4. Restore the state. The saved register values and the saved PC are copied back from the stack."
+        },
+        {
+          "type": "text",
+          "text": "5. Resume. The cycle carries on from the address now in the PC, so the interrupted program continues exactly where it stopped."
+        },
+        {
+          "type": "figure",
+          "id": "1-14-interrupt-handling",
+          "alt": "Flowchart of how the CPU handles an interrupt. A process box: fetch, decode and execute one instruction. An arrow leads down to a decision diamond: interrupt waiting? The No exit runs out to the left and back up into the first box, so the CPU carries on with the next instruction. The Yes exit points right to a process box: save the PC and registers on a stack. An arrow leads down to a process box: load the handler's address into the PC. An arrow leads down to a subroutine box: run the interrupt handler. An arrow leads down to a process box: restore the registers and the PC. From there an arrow runs out to the right, up past the other boxes and left into the right side of the first box, so the interrupted program carries on.",
+          "caption": "The CPU checks for an interrupt after every instruction. The handler runs between two instructions of the interrupted program."
+        },
+        {
+          "type": "text",
+          "text": "Interrupts have priorities. A higher-priority interrupt can interrupt a running handler, whose state is saved in turn. One of lower or equal priority waits until the current handler finishes. A power failure outranks a key press."
+        },
+        {
+          "type": "text",
+          "text": "A hardware timer also sends interrupts at regular intervals. In round robin [[scheduling|scheduling]], the timer interrupt at the end of each [[time-slice|time slice]] is how the OS takes the CPU back from a process ({{lesson:1.13}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-interrupt-printer",
+          "question": "A student is typing an essay in a word processor while a document prints. The printer runs out of paper and sends an interrupt. Explain how the CPU handles this interrupt. [4]",
+          "steps": [
+            "Start with how the signal arrives and when the CPU notices it.",
+            "Then save, run the handler, restore: one step per sentence.",
+            "Finish with what happens to the word processor."
+          ],
+          "answer": "The printer's interrupt signal reaches the CPU along the control bus. The CPU finishes the instruction it is executing, then finds the waiting interrupt when it checks at the end of the cycle. It saves the contents of the PC and the other registers on a stack, so that the word processor can carry on later. It loads the address of the printer's interrupt handler into the PC and runs the handler, which displays an out-of-paper message. It then restores the saved registers and PC, so the word processor resumes exactly where it stopped.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "signal on control bus; finish current instruction; save PC and registers; load and run the handler; restore and resume",
+            "requires": [
+              "control bus",
+              [
+                "finishes the instruction",
+                "finishes the current instruction"
+              ],
+              [
+                "saves the contents of the PC",
+                "saves the PC"
+              ],
+              "interrupt handler",
+              "restores",
+              "resumes"
+            ],
+            "forbids": [
+              "abandons the instruction",
+              "stops immediately"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-save-pc",
+          "question": "Explain why the CPU saves the contents of the program counter (PC) before it runs an interrupt handler. [2]",
+          "steps": [
+            "What happens to the PC when the handler starts?",
+            "What does the saved copy let the CPU do afterwards?"
+          ],
+          "answer": "Running the handler means loading the handler's address into the PC, which overwrites the address of the interrupted program's next instruction. Saving the PC first lets the CPU copy that address back afterwards, so the program resumes at exactly the instruction where it stopped.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "loading the handler's address overwrites the PC; the saved copy lets the program resume where it stopped",
+            "requires": [
+              [
+                "overwrites",
+                "overwritten"
+              ],
+              "next instruction",
+              [
+                "resumes",
+                "carries on"
+              ]
+            ],
+            "forbids": [
+              "saves the instruction",
+              "PC holds the next instruction"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-when-handled",
+          "prompt": "A key is pressed while the CPU is halfway through executing an ADD instruction. When does the CPU begin to handle the key's interrupt?",
+          "hint": "When does the CU look for waiting interrupts?",
+          "options": [
+            {
+              "text": "after the ADD finishes, when it checks for interrupts",
+              "correct": true
+            },
+            {
+              "text": "at once, abandoning the ADD halfway",
+              "correct": false
+            },
+            {
+              "text": "only when the running program has finished",
+              "correct": false
+            },
+            {
+              "text": "at the next poll of the keyboard",
+              "correct": false
+            }
+          ],
+          "explain": "The CU checks for interrupts at the end of each cycle, so the ADD finishes first. It doesn't abandon it or wait for the program to end, and an interrupt needs no poll.",
+          "verify": {
+            "kind": "choice",
+            "truth": "after the ADD finishes, when it checks for interrupts"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-priority",
+          "prompt": "The CPU is running the handler for a mouse movement when the power supply signals that power is failing. The power-failure interrupt has the higher priority. What happens?",
+          "hint": "Priorities decide which handler may interrupt which.",
+          "options": [
+            {
+              "text": "the mouse handler is paused and the power-failure handler runs first",
+              "correct": true
+            },
+            {
+              "text": "the power-failure interrupt waits until the mouse handler finishes",
+              "correct": false
+            },
+            {
+              "text": "both handlers run at the same time on one core",
+              "correct": false
+            },
+            {
+              "text": "the power-failure interrupt is ignored until the next poll",
+              "correct": false
+            }
+          ],
+          "explain": "A higher priority interrupts the running handler, which finishes later. Only lower or equal priorities wait, one core runs one handler at a time, and interrupts aren't polled.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the mouse handler is paused and the power-failure handler runs first"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-priority-lower",
+          "prompt": "The CPU is running the handler for a finished disk transfer when a key is pressed. The keyboard interrupt has a lower priority than the disk interrupt. What happens to the key press?",
+          "hint": "Which priorities may interrupt a running handler?",
+          "options": [
+            {
+              "text": "it waits until the disk handler finishes, then its own handler runs",
+              "correct": true
+            },
+            {
+              "text": "it pauses the disk handler, and the keyboard handler runs first",
+              "correct": false
+            },
+            {
+              "text": "it is lost, because a handler is already running",
+              "correct": false
+            },
+            {
+              "text": "it is found at the next poll of the keyboard",
+              "correct": false
+            }
+          ],
+          "explain": "Only a higher priority can pause a running handler, so the key's interrupt waits until the disk handler finishes. A waiting interrupt isn't lost, and interrupts aren't polled.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it waits until the disk handler finishes, then its own handler runs"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you see how the OS uses interrupts and scheduling to run many processes at once, and what happens when processes compete for the same resource.",
+          "lesson": "1.15"
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "heading": "Comparing polling and interrupts",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school bell rings at fixed times; a fire alarm rings only when there is a fire. Each suits its job. Polling and interrupts are judged on six factors, and the scenario tells you which matter most."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Factor} & \\text{Polling} & \\text{Interrupts} \\\\ \\hline \\text{Event frequency} & \\text{suits frequent, regular events} & \\text{suits rare events} \\\\ \\text{CPU overhead} & \\text{every check costs time} & \\text{cost only per event, but more each} \\\\ \\text{Power source} & \\text{CPU keeps waking to check} & \\text{CPU can sleep until woken} \\\\ \\text{Predictability} & \\text{fixed, planned schedule} & \\text{suits unpredictable events} \\\\ \\text{Latency} & \\text{up to one polling interval} & \\text{usually very short} \\\\ \\text{Security} & \\text{short events can be missed} & \\text{floods and faulty handlers} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Event frequency. If events are rare, most polls find nothing, so interrupts suit better. If an event is ready at almost every check, polling wastes little."
+        },
+        {
+          "type": "text",
+          "text": "CPU overhead. Polling costs a little CPU time on every check, even when nothing has happened. An interrupt costs time only when an event happens, but each costs more, because the state is saved and restored. With very many events per second, interrupts can use more CPU time than polling."
+        },
+        {
+          "type": "text",
+          "text": "Power source. A polling CPU keeps waking to check, which drains a battery. With interrupts, the processor can sleep in a low-power state until an interrupt wakes it, so battery-powered devices favour them. On mains power, polling's energy matters less."
+        },
+        {
+          "type": "text",
+          "text": "Predictability. If events happen at known, regular times, the program can poll at exactly those times. Unpredictable events, such as key presses, suit interrupts, because there is no way to know when to look."
+        },
+        {
+          "type": "text",
+          "text": "Latency. An interrupt is answered once the current instruction ends and the state is saved, so [[latency|latency]] is usually tiny. With polling, an event waits up to one polling interval. That is longer, but it has a known upper limit, so it is easy to control. Interrupt latency is harder to bound when many arrive together, because a low-priority one waits behind the others."
+        },
+        {
+          "type": "text",
+          "text": "Security. With polling, the program decides when to look, so a faulty or hostile device can't force the CPU off its work, but a short event between two polls may be missed. With interrupts, the device reports the event itself, but a faulty or malicious one can flood the CPU with interrupts: a denial of service. Handlers also run with the OS's full privileges, so a flaw in one is a serious risk."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-polling-interrupts",
+          "question": "Distinguish between polling and interrupts as ways for the CPU to find out that a device needs attention. [4]",
+          "steps": [
+            "Make four differences: who starts the contact, when it happens, the CPU time used, and the order of service.",
+            "Name both methods in every sentence, joined by \"whereas\"."
+          ],
+          "answer": "With polling, the CPU starts the contact by checking each device's status, whereas with interrupts the device starts it by sending a signal to the CPU. Polling checks happen at regular intervals set by the program, whereas an interrupt is asynchronous: it can arrive at any time, when the event happens. Polling uses CPU time on every check, even when nothing needs attention, whereas interrupts use CPU time only when an event occurs. Polling services devices in a fixed order, whereas interrupts have priorities, so the most urgent event is handled first.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "polling: CPU checks, at regular intervals, costs time on every check, fixed order; interrupts: device signals, any time, costs time only per event, priorities",
+            "requires": [
+              "whereas",
+              [
+                "checking each device",
+                "checks each device"
+              ],
+              [
+                "sending a signal",
+                "sends a signal"
+              ],
+              "regular intervals",
+              "any time",
+              [
+                "even when nothing",
+                "even when no device"
+              ],
+              "only when an event",
+              "priorities"
+            ],
+            "forbids": [
+              "polling is always slower",
+              "interrupts waste"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-break-even",
+          "prompt": "Each poll of a sensor uses 2 microseconds of CPU time, and the sensor is polled 1200 times per second. Handling one interrupt from the same sensor uses 6 microseconds, including saving and restoring the state. At how many events per second would the two methods use the same CPU time?",
+          "hint": "Work out polling's CPU time per second first. It doesn't depend on the number of events.",
+          "answer": {
+            "value": 400,
+            "tolerance": 0
+          },
+          "explain": "Polling uses $2 \\times 1200 = 2400$ microseconds per second, whatever happens. At 6 microseconds per event, interrupts match that at $2400 \\div 6 = 400$ events per second; above it, polling is cheaper.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2*1200/6",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-average-wait",
+          "prompt": "A program polls a water-leak sensor every 300 milliseconds, at fixed times. A leak starts at a random moment. On average, how many milliseconds pass before a poll notices it? Ignore the time the poll itself takes.",
+          "hint": "The leak could start just before a poll or just after one.",
+          "answer": {
+            "value": 150,
+            "tolerance": 0
+          },
+          "explain": "The wait is anywhere from 0 to 300 milliseconds, so on average it is half the interval: $300 \\div 2 = 150$. The worst case is the full 300, which is the known upper limit.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "300/2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tamper",
+          "prompt": "A safe's tamper switch is polled every 200 milliseconds. A thief opens and closes it again within 40 milliseconds. What is the risk?",
+          "hint": "What does the program see if nothing is open at the moment it checks?",
+          "options": [
+            {
+              "text": "the switch may open and close between two polls, so it is never seen",
+              "correct": true
+            },
+            {
+              "text": "the switch floods the CPU with interrupts",
+              "correct": false
+            },
+            {
+              "text": "each poll is delayed by 40 milliseconds",
+              "correct": false
+            },
+            {
+              "text": "the next poll reads the switch twice and raises two alarms",
+              "correct": false
+            }
+          ],
+          "explain": "A 40 millisecond event fits between polls 200 milliseconds apart. Floods are an interrupt risk, and the event doesn't slow or repeat the polls.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the switch may open and close between two polls, so it is never seen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scenarios",
+      "heading": "Choosing in real systems",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A scenario's clues are how often events happen, whether there is a battery, and whether a deadline must always be met."
+        },
+        {
+          "type": "text",
+          "text": "Keyboard and mouse. Key presses and mouse clicks are rare by CPU standards and unpredictable, so they use interrupts: the CPU works between them yet responds at once. On USB, the controller hardware checks the keyboard and mouse many times a second and interrupts the CPU only when there is a key to report."
+        },
+        {
+          "type": "text",
+          "text": "Network communications. In light traffic, packets arrive unpredictably, so the card interrupts the CPU for each one. In heavy traffic, an interrupt per packet costs too much, so many drivers take one interrupt, switch the card's interrupts off, and poll it until no packets are left."
+        },
+        {
+          "type": "text",
+          "text": "Disk input/output. A disk read is slow compared with one instruction. The CPU asks for the data, runs other processes, and the disk interrupts when the transfer is complete. Some very fast SSDs are polled instead, because the wait is so short that an interrupt's overhead would be a large part of it."
+        },
+        {
+          "type": "text",
+          "text": "Embedded systems. An embedded system is a computer built into a larger device to do one job, such as a washing machine's controller. On a battery, as in a wireless doorbell, interrupts let the processor sleep between events. A mains-powered controller with a few inputs can just poll them, as its CPU has nothing else to do."
+        },
+        {
+          "type": "text",
+          "text": "Real-time systems. A real-time system must respond within a fixed deadline, such as a factory robot stopping when someone crosses its safety barrier. Urgent, unpredictable events get high-priority interrupts. Systems reading many sensors at fixed rates often poll on a strict schedule, so every response time is known in advance and can be tested."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-camera-trap",
+          "question": "A wildlife charity places camera traps in a remote forest. Each trap runs on batteries that must last for months, and its motion detector is triggered only a few times a day, at unpredictable times. The camera must start recording within a fraction of a second, or the animal is gone. Evaluate the use of interrupts, rather than polling, to detect motion in the camera traps. [6]",
+          "steps": [
+            "Pick out the clues: battery, rare and unpredictable events, a fast response.",
+            "Give an advantage of interrupts per clue, then a limitation and a judgement."
+          ],
+          "answer": "Motion happens only a few times a day, at unpredictable times, so polling would spend almost every check finding nothing. With interrupts, the detector signals the processor only when triggered, so no CPU time goes on empty checks. Between events the processor can sleep in a low-power state until the interrupt wakes it, so the batteries last far longer than with a polling loop. The processor responds as soon as the interrupt arrives, whereas polling adds a delay of up to one polling interval, and polling often enough to avoid that would drain the batteries. However, a faulty detector could send a stream of false interrupts, waking the processor again and again and draining the batteries, so the handler should ignore triggers that repeat too quickly. On balance, interrupts are the better choice, because the events are rare and unpredictable, and the trap depends on battery life and a fast response.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "rare unpredictable events waste polls; interrupts let the processor sleep so batteries last; fast response vs polling interval; limitation false interrupts; judgement interrupts",
+            "requires": [
+              [
+                "few times a day",
+                "rare"
+              ],
+              [
+                "finding nothing",
+                "empty checks"
+              ],
+              [
+                "low-power",
+                "sleep"
+              ],
+              [
+                "batteries last",
+                "battery life"
+              ],
+              "polling interval",
+              "However",
+              [
+                "false interrupts",
+                "stream of"
+              ],
+              "On balance"
+            ],
+            "forbids": [
+              "polling saves power",
+              "polling uses less battery"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-polling-bottling",
+          "question": "A mains-powered controller on a bottling line reads a fill-level sensor at fixed times, 500 times per second, and must finish each reading before the next one is due. Explain why polling suits this controller better than interrupts. [4]",
+          "steps": [
+            "Give one reason per clue: frequent, regular events; a deadline; mains power.",
+            "Add the cost interrupts would bring."
+          ],
+          "answer": "A new reading is ready at every check, so almost no polls are wasted. With an interrupt for each of the 500 readings per second, the CPU would also spend time saving and restoring its state every time. Polling at fixed times means every reading is taken on a known schedule, so the response time is predictable and the deadline can be checked in advance. The controller runs on mains power, so the energy used by checking all the time does not matter.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "every poll finds a reading; interrupts add save/restore cost each time; fixed schedule makes timing predictable; mains power",
+            "requires": [
+              [
+                "no polls are wasted",
+                "almost no polls"
+              ],
+              "saving and restoring",
+              "predictable",
+              "mains power"
+            ],
+            "forbids": [
+              "polling uses less power"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fitness-band",
+          "prompt": "A fitness band runs for a week on a small battery, and must react when the wearer taps its screen. What is the main reason to use an interrupt for the tap?",
+          "hint": "Think about what the processor does between taps.",
+          "options": [
+            {
+              "text": "the processor can sleep in a low-power state until the tap wakes it",
+              "correct": true
+            },
+            {
+              "text": "an interrupt makes the tap itself use less electricity",
+              "correct": false
+            },
+            {
+              "text": "polling cannot detect a tap at all",
+              "correct": false
+            },
+            {
+              "text": "an interrupt needs no handler code",
+              "correct": false
+            }
+          ],
+          "explain": "Sleeping between taps saves the battery. The tap costs the same either way, polling could detect it, and interrupts still need handlers.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the processor can sleep in a low-power state until the tap wakes it"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-network-flood",
+          "prompt": "During a busy period, a server's network card receives packets almost continuously. Which approach cuts the CPU time spent on them?",
+          "hint": "Which method wastes little when there is almost always work waiting?",
+          "options": [
+            {
+              "text": "turn off the card's interrupts and poll it while traffic stays heavy",
+              "correct": true
+            },
+            {
+              "text": "raise one interrupt for every packet, at a higher priority",
+              "correct": false
+            },
+            {
+              "text": "poll the card at a slow fixed rate, such as once a second",
+              "correct": false
+            },
+            {
+              "text": "give the network card's handler the lowest priority",
+              "correct": false
+            }
+          ],
+          "explain": "With packets always waiting, every poll finds work and no state is saved per packet. A higher priority still means one interrupt per packet, polling once a second lets packets pile up and be lost, and a low priority only delays them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "turn off the card's interrupts and poll it while traffic stays heavy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Handling an interrupt: the CPU finishes the current instruction, saves the PC and registers on a stack, loads the handler's address into the PC, runs the handler, then restores the registers and PC so the program resumes. A higher-priority interrupt can interrupt a handler."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Polling: the CPU checks each device's status in turn, at intervals the program sets, using CPU time on every check even when nothing has happened. Interrupt: a hardware or software signal that makes the CPU pause its task to deal with an event."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Interrupts tend to suit rare, unpredictable events, battery-powered devices (the processor sleeps until woken) and fast responses. Polling tends to suit frequent or regular events, mains-powered devices and systems whose response times must be known in advance."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Latency: polling waits up to one polling interval, a known upper limit; an interrupt is usually answered within one instruction plus saving the state, but a low-priority one can wait behind others."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "CPU overhead: each interrupt costs more than a poll (saving and restoring the state), so with very many events per second interrupts can cost more CPU time than polling."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that in polling a device \"tells the CPU when it is ready\". That is an interrupt. In polling, the CPU checks at intervals it chooses, whether or not anything has happened.",
+    "Saying the CPU stops halfway through an instruction when an interrupt arrives. It finishes the current instruction first, then checks for interrupts.",
+    "Leaving out saving the state. Without the saved PC and registers, the interrupted program couldn't resume where it stopped.",
+    "Claiming interrupts are always better. With very frequent events the save-and-restore cost adds up, and when response times must be known in advance, a fixed polling schedule is easier to guarantee."
+  ],
+  "examTips": [
+    "\"Evaluate\" polling or interrupts for a scenario (Paper 1, section A or B): pick out the clues it gives (battery or mains, how often events happen, any deadline), weigh both methods against them, and end with a justified judgement.",
+    "\"Describe how polling could be used\": the CPU checks each device's status, at regular intervals and in an order the program sets; say what it does when one needs attention, tied to the scenario.",
+    "\"Explain how the CPU handles an interrupt\": one step per sentence, in order: finish the instruction, save the PC and registers, load and run the handler, restore, resume.",
+    "\"Distinguish\" or \"compare\" polling and interrupts: name both in every point, joined by \"whereas\"."
+  ],
+  "readingMinutes": 31
+}

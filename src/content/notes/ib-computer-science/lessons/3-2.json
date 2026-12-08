@@ -1,0 +1,821 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "3.2",
+  "slug": "schemas-and-data-types",
+  "title": "Schemas and data types",
+  "level": "SL",
+  "topic": 3,
+  "summary": "A [[database-schema|database schema]] describes how a [[database|database]] is organised, not the data inside it. Designers describe it at three levels: conceptual (what is stored), logical ([[table|tables]], [[field|fields]] and keys) and physical (how one system stores it). Every field also needs the right [[data-type|data type]], used consistently, or sorting, calculations and links between tables go wrong.",
+  "goals": [
+    {
+      "text": "Describe what a database schema is and why a database is described at three levels.",
+      "bullets": [
+        "A3.2.1"
+      ]
+    },
+    {
+      "text": "Distinguish the conceptual, logical and physical schemas, and say which level a design detail belongs to.",
+      "bullets": [
+        "A3.2.1"
+      ]
+    },
+    {
+      "text": "Outline the main data types in [[relational-database|relational databases]] and choose one for a field, with a reason.",
+      "bullets": [
+        "A3.2.3"
+      ]
+    },
+    {
+      "text": "Explain why data type consistency matters and what choosing the wrong data type causes.",
+      "bullets": [
+        "A3.2.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "conceptual logical physical schema",
+    "database schema levels",
+    "SQL data types",
+    "VARCHAR vs CHAR",
+    "data type consistency",
+    "wrong data type effects"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-row-name",
+      "prompt": "In a table of gym members, what is one row, holding everything about one member, called?",
+      "hint": "Rows and columns have different names.",
+      "options": [
+        {
+          "text": "a record",
+          "correct": true
+        },
+        {
+          "text": "a field",
+          "correct": false
+        },
+        {
+          "text": "a primary key",
+          "correct": false
+        },
+        {
+          "text": "a schema",
+          "correct": false
+        }
+      ],
+      "explain": "A row is a record and a column is a field. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a record"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-pick-key",
+      "prompt": "Which field of a MEMBER table is the best choice for its primary key?",
+      "hint": "The value must be different for every member.",
+      "options": [
+        {
+          "text": "MemberID, a number given to each member once",
+          "correct": true
+        },
+        {
+          "text": "Surname",
+          "correct": false
+        },
+        {
+          "text": "FirstName",
+          "correct": false
+        },
+        {
+          "text": "JoinDate",
+          "correct": false
+        }
+      ],
+      "explain": "Two members can share a name or a join date. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "MemberID, a number given to each member once"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "schemas",
+      "heading": "Database schemas",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A building is planned as a sketch for the client, then floor plans, then wiring diagrams. A database is planned the same way, from a rough picture down to exact detail."
+        },
+        {
+          "type": "definition",
+          "term": "database schema",
+          "statement": "A description of the structure of a database: its tables, the fields in each table, their data types, the keys and the relationships between tables. It describes how the data is organised, not the data itself.",
+          "plain": "The blueprint of a database."
+        },
+        {
+          "type": "text",
+          "text": "It is like the headings of a form, not the filled-in forms. New records change the data, not the schema."
+        },
+        {
+          "type": "text",
+          "text": "Designers write the schema at three levels of detail. Each level is an abstraction: it shows what its readers need and hides the rest. The levels differ in how close they are to the database management system (DBMS), the software that stores the data and answers queries."
+        },
+        {
+          "type": "figure",
+          "id": "3-2-schema-levels",
+          "alt": "Three boxes stacked from top to bottom, joined by downward arrows. Top box, Conceptual schema: entities and relationships, what is stored. An arrow labelled add detail points down to the middle box, Logical schema: tables, fields, primary and foreign keys. A second arrow labelled add detail points down to the bottom box, Physical schema: exact data types, indexes, files on disk.",
+          "caption": "Each level is built from the one above it."
+        },
+        {
+          "type": "text",
+          "text": "Managers and users check the [[conceptual-schema|conceptual schema]], designers work from the [[logical-schema|logical schema]], and developers use the physical schema. Because the levels are separate, storage can change without changing the levels above it."
+        },
+        {
+          "type": "example",
+          "id": "ex-why-levels",
+          "question": "Explain why the structure of a database is described at more than one level of abstraction. [3]",
+          "steps": [
+            "Say who reads each level.",
+            "Say what each level hides, and why that helps.",
+            "Finish with what the separation lets you change."
+          ],
+          "answer": "Each level is written for different people: the conceptual schema for managers and users, the logical schema for designers, and the physical schema for developers and the database administrator. Each level hides the detail its readers don't need, so it is easier to understand and to check against what the organisation wants. Because the levels are separate, the physical storage can be changed, for example by adding an index, without changing the logical or conceptual schema.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "different readers per level; each hides unneeded detail; physical changes don't force changes above",
+            "requires": [
+              [
+                "different people",
+                "different readers",
+                "different groups"
+              ],
+              [
+                "hides",
+                "leaves out"
+              ],
+              [
+                "without changing",
+                "does not change"
+              ]
+            ],
+            "forbids": [
+              "schema stores the data"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-schema-or-data",
+          "prompt": "A gym changes the price of one workshop and adds three new members. What has changed?",
+          "hint": "Is the structure different, or only what is stored in it?",
+          "options": [
+            {
+              "text": "the data, but not the schema",
+              "correct": true
+            },
+            {
+              "text": "the schema, because new records were added",
+              "correct": false
+            },
+            {
+              "text": "the logical schema, because a price changed",
+              "correct": false
+            },
+            {
+              "text": "both the data and the physical schema",
+              "correct": false
+            }
+          ],
+          "explain": "Prices and members are data. The schema changes only when the structure does, such as a new field or table.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the data, but not the schema"
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-schemas",
+      "heading": "Conceptual, logical and physical schemas",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A climbing gym wants online booking for its workshops. Follow its design through the three levels."
+        },
+        {
+          "type": "definition",
+          "term": "conceptual schema",
+          "statement": "A high-level description of the whole database that shows the main entities, the relationships between them and often their main attributes. It has no tables, keys, data types or storage details, so it is independent of any database software.",
+          "plain": "What the database is about, in a picture the client can check."
+        },
+        {
+          "type": "text",
+          "text": "The gym has three [[entity|entities]]: a member makes bookings, and each booking is for one workshop. The client can check this without knowing about databases."
+        },
+        {
+          "type": "figure",
+          "id": "3-2-gym-conceptual",
+          "alt": "Conceptual schema for a climbing gym's bookings. Three boxes in a row: MEMBER on the left, BOOKING in the middle and WORKSHOP on the right. A line labelled makes joins MEMBER to BOOKING, marked 1 at MEMBER and M at BOOKING. A line labelled is for joins BOOKING to WORKSHOP, marked M at BOOKING and 1 at WORKSHOP.",
+          "caption": "The 1 and M show one-to-many [[relationship|relationships]]. You draw these diagrams in {{lesson:3.3}}."
+        },
+        {
+          "type": "definition",
+          "term": "logical schema",
+          "statement": "A more detailed description, developed from the conceptual schema, that sets out the tables, the fields in each table, the primary and foreign keys and the relationships between tables. It does not depend on which DBMS or hardware will store the data.",
+          "plain": "The database's tables on paper."
+        },
+        {
+          "type": "text",
+          "text": "Each entity becomes a [[table|table]] with named [[field|fields]], a [[primary-key|primary key]] and, where tables link, a [[foreign-key|foreign key]]."
+        },
+        {
+          "type": "figure",
+          "id": "3-2-gym-logical",
+          "alt": "Logical schema for the same gym: three table boxes, each listing its fields. MEMBER, on the left: MemberID (PK), FirstName, Surname, Phone, JoinDate. BOOKING, in the middle: BookingID (PK), MemberID (FK), WorkshopID (FK), BookedOn, Paid. WORKSHOP, on the right: WorkshopID (PK), Activity, StartTime, Places, Price. A line labelled MemberID joins BOOKING to MEMBER, marked M at BOOKING and 1 at MEMBER. A line labelled WorkshopID joins BOOKING to WORKSHOP, marked M at BOOKING and 1 at WORKSHOP."
+        },
+        {
+          "type": "text",
+          "text": "On paper the logical schema is often written with the primary key underlined and each foreign key starred:"
+        },
+        {
+          "type": "text",
+          "text": "$\\text{MEMBER}(\\underline{\\text{MemberID}}, \\text{FirstName}, \\text{Surname}, \\text{Phone}, \\text{JoinDate})$"
+        },
+        {
+          "type": "text",
+          "text": "$\\text{BOOKING}(\\underline{\\text{BookingID}}, \\text{MemberID*}, \\text{WorkshopID*}, \\text{BookedOn}, \\text{Paid})$"
+        },
+        {
+          "type": "text",
+          "text": "$\\text{WORKSHOP}(\\underline{\\text{WorkshopID}}, \\text{Activity}, \\text{StartTime}, \\text{Places}, \\text{Price})$"
+        },
+        {
+          "type": "definition",
+          "term": "physical schema",
+          "statement": "A description of how the database is actually built in one particular DBMS: the exact data types and field sizes, the indexes, the file organisation and where the data is stored.",
+          "plain": "The build instructions for one real system."
+        },
+        {
+          "type": "text",
+          "text": "Much of a physical schema is written in SQL. Here is the gym's, with an [[index-database|index]] that speeds up searches by surname ({{lesson:3.4}}):"
+        },
+        {
+          "type": "code",
+          "id": "code-gym-physical",
+          "sql": "CREATE TABLE Member (\n    MemberID INTEGER PRIMARY KEY,\n    FirstName VARCHAR(40) NOT NULL,\n    Surname VARCHAR(40) NOT NULL,\n    Phone VARCHAR(16),\n    JoinDate DATE NOT NULL\n);\n\nCREATE TABLE Workshop (\n    WorkshopID INTEGER PRIMARY KEY,\n    Activity VARCHAR(60) NOT NULL,\n    StartTime TIMESTAMP NOT NULL,\n    Places INTEGER NOT NULL,\n    Price DECIMAL(6, 2) NOT NULL\n);\n\nCREATE TABLE Booking (\n    BookingID INTEGER PRIMARY KEY,\n    MemberID INTEGER NOT NULL,\n    WorkshopID INTEGER NOT NULL,\n    BookedOn DATE NOT NULL,\n    Paid BOOLEAN NOT NULL,\n    FOREIGN KEY (MemberID) REFERENCES Member (MemberID),\n    FOREIGN KEY (WorkshopID) REFERENCES Workshop (WorkshopID)\n);\n\nCREATE INDEX idx_member_surname ON Member (Surname);",
+          "caption": "Part of the physical schema. Storage settings, such as which disk holds the files, are set in the DBMS, not shown here."
+        },
+        {
+          "type": "text",
+          "text": "A different DBMS might need different type names or sizes, so the same logical schema can lead to several physical schemas."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-conceptual-logical",
+          "question": "Distinguish between the conceptual schema and the logical schema of a database. [2]",
+          "steps": [
+            "Point 1: how detailed each is, and what the conceptual one shows.",
+            "Point 2: where the logical one comes from, and what it adds."
+          ],
+          "answer": "The conceptual schema is the high-level, least detailed view of the database, showing only the entities and the relationships between them, whereas the logical schema is more detailed. The logical schema is built from the conceptual one and names the tables, the fields in each and the primary and foreign keys, whereas the conceptual schema has no tables, fields or keys.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "conceptual: high-level, entities and relationships; logical: more detailed, developed from it, tables, fields, keys",
+            "requires": [
+              [
+                "high-level",
+                "least detailed"
+              ],
+              "entities",
+              "whereas",
+              "more detailed",
+              [
+                "built from",
+                "developed from"
+              ],
+              "tables",
+              "keys"
+            ],
+            "forbids": [
+              "conceptual schema shows the data types"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-move-dbms",
+          "question": "The climbing gym moves its booking database to a different DBMS on a new server with faster disks. The tables, fields and keys stay exactly the same. Explain which of the three schemas must be rewritten and which can stay unchanged. [4]",
+          "steps": [
+            "Which schema depends on the software and hardware? That one changes.",
+            "Give the reason each of the other two stays the same."
+          ],
+          "answer": "The physical schema must be rewritten, because it describes how one particular DBMS stores the data on particular hardware. Its data types, indexes and file locations are written again in the new system's form and for the new disks. The logical schema stays the same, because the tables, fields and keys do not depend on which DBMS stores them. The conceptual schema also stays the same, because the gym's entities and relationships have not changed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "physical rewritten (DBMS and hardware specific); logical and conceptual unchanged",
+            "requires": [
+              "physical schema must be rewritten",
+              [
+                "one particular DBMS",
+                "particular hardware"
+              ],
+              "logical schema stays the same",
+              "do not depend",
+              "conceptual schema also stays",
+              "entities and relationships"
+            ],
+            "forbids": [
+              "logical schema must be rewritten",
+              "conceptual schema must be rewritten"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-logical-detail",
+          "prompt": "Which detail belongs in the gym's logical schema but not in its conceptual schema?",
+          "hint": "Which level first has tables and keys, and which level has storage details?",
+          "options": [
+            {
+              "text": "BOOKING has a foreign key, MemberID",
+              "correct": true
+            },
+            {
+              "text": "a member makes bookings",
+              "correct": false
+            },
+            {
+              "text": "Surname is stored as VARCHAR(40) with an index",
+              "correct": false
+            },
+            {
+              "text": "the data files are kept on the new fast disks",
+              "correct": false
+            }
+          ],
+          "explain": "Keys first appear in the logical schema. \"A member makes bookings\" is already conceptual; types, indexes and disks are physical.",
+          "verify": {
+            "kind": "choice",
+            "truth": "BOOKING has a foreign key, MemberID"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-index-level",
+          "prompt": "Searches by first name are slow, so the database administrator adds an index on FirstName. Which schema changes?",
+          "hint": "Does an index change what is stored, or how it is stored and found?",
+          "options": [
+            {
+              "text": "only the physical schema",
+              "correct": true
+            },
+            {
+              "text": "the logical schema, because FirstName is a field",
+              "correct": false
+            },
+            {
+              "text": "the conceptual schema, because members are searched",
+              "correct": false
+            },
+            {
+              "text": "all three schemas",
+              "correct": false
+            }
+          ],
+          "explain": "An index changes how data is stored and found, not which tables or fields exist, so the levels above stay the same.",
+          "verify": {
+            "kind": "choice",
+            "truth": "only the physical schema"
+          }
+        }
+      ]
+    },
+    {
+      "id": "data-types",
+      "heading": "Data types in relational databases",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A paper form has a tick box, a date box and a box for an amount. Each field in a database also expects one kind of answer."
+        },
+        {
+          "type": "definition",
+          "term": "data type",
+          "statement": "The kind of value a field or variable can hold, such as whole numbers, decimals, text, dates or true/false. It fixes how the value is stored and which operations work on it, such as sorting, comparing and calculating.",
+          "plain": "What kind of value is allowed in the box."
+        },
+        {
+          "type": "text",
+          "text": "Every field gets a data type in the physical schema. These are the common types in a [[relational-database|relational database]]; names vary a little between systems."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Type} & \\text{Holds} & \\text{Example field} \\\\ \\hline \\text{INTEGER} & \\text{whole numbers} & \\text{Places} \\\\ \\text{DECIMAL(p, s)} & \\text{exact decimals: p digits, s after the point} & \\text{Price} \\\\ \\text{REAL or FLOAT} & \\text{approximate decimals} & \\text{a wall's height in metres} \\\\ \\text{CHAR(n)} & \\text{text of exactly n characters} & \\text{a two-letter country code} \\\\ \\text{VARCHAR(n)} & \\text{text of up to n characters} & \\text{Surname, Phone} \\\\ \\text{BOOLEAN} & \\text{TRUE or FALSE} & \\text{Paid} \\\\ \\text{DATE} & \\text{a calendar date} & \\text{JoinDate} \\\\ \\text{TIME, TIMESTAMP} & \\text{a time; a date with a time} & \\text{StartTime} \\\\ \\text{BLOB} & \\text{binary data, such as an image} & \\text{a profile photo} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "CHAR(n) pads a shorter value with spaces to n characters, so it suits values that are always the same length. VARCHAR(n) stores only the characters used. Many systems also have TEXT for long text with no fixed limit."
+        },
+        {
+          "type": "text",
+          "text": "DECIMAL stores decimal digits exactly. REAL and FLOAT store binary approximations, so a value such as 0.1 is not held exactly and money totals can drift by a cent. Use DECIMAL for money."
+        },
+        {
+          "type": "text",
+          "text": "To choose, ask three questions. Will you calculate with it? Are the digits really a label, which may start with 0 or hold + and spaces? How long or how precise can it be?"
+        },
+        {
+          "type": "example",
+          "id": "ex-state-types",
+          "question": "A climbing gym's sign-up form records (i) each climber's date of birth, (ii) whether they have passed the belay safety test, and (iii) their body mass in kilograms to one decimal place. State a suitable data type for each. [3]",
+          "steps": [
+            "(i) A calendar date has its own type.",
+            "(ii) Passed or not passed: only two values.",
+            "(iii) A measurement with a decimal part."
+          ],
+          "answer": "(i) DATE. (ii) BOOLEAN. (iii) DECIMAL, or REAL.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "DATE; BOOLEAN; DECIMAL or REAL",
+            "requires": [
+              "DATE",
+              "BOOLEAN",
+              [
+                "DECIMAL",
+                "REAL"
+              ]
+            ],
+            "forbids": [
+              "VARCHAR"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-phone",
+          "question": "Outline an appropriate data type for the Phone field in the gym's MEMBER table. [2]",
+          "steps": [
+            "Name a type.",
+            "Justify it from the data: how phone numbers are written, and whether you calculate with them."
+          ],
+          "answer": "VARCHAR, for example VARCHAR(16), is appropriate. A phone number is a label that can start with 0 or contain + and spaces, and no arithmetic is ever done on it, so storing it as text keeps every character.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "VARCHAR; label that can start with 0 or hold + and spaces, never calculated with",
+            "requires": [
+              "VARCHAR",
+              [
+                "start with 0",
+                "leading 0",
+                "leading zero"
+              ],
+              [
+                "no arithmetic",
+                "never calculated"
+              ]
+            ],
+            "forbids": [
+              "INTEGER is appropriate"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-type-places",
+          "prompt": "Places holds how many climbers a workshop can take, such as 8 or 12, and the system subtracts each booking from it. Which data type suits it?",
+          "hint": "Is it a whole number, and do you calculate with it?",
+          "options": [
+            {
+              "text": "INTEGER",
+              "correct": true
+            },
+            {
+              "text": "VARCHAR(3), because the value is short",
+              "correct": false
+            },
+            {
+              "text": "REAL, because it is a number",
+              "correct": false
+            },
+            {
+              "text": "BOOLEAN",
+              "correct": false
+            }
+          ],
+          "explain": "Places is a whole number used in arithmetic. Text can't be calculated with directly, REAL allows fractions of a climber, and BOOLEAN holds two values.",
+          "verify": {
+            "kind": "choice",
+            "truth": "INTEGER"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-type-price",
+          "prompt": "Price holds a fee in dollars and cents, and the gym adds up thousands of fees each month. Which data type keeps the totals exact?",
+          "hint": "Which types store decimal digits exactly?",
+          "options": [
+            {
+              "text": "DECIMAL with two places after the point",
+              "correct": true
+            },
+            {
+              "text": "REAL, a floating-point number",
+              "correct": false
+            },
+            {
+              "text": "INTEGER, storing whole dollars",
+              "correct": false
+            },
+            {
+              "text": "VARCHAR, storing the price as text",
+              "correct": false
+            }
+          ],
+          "explain": "DECIMAL holds cents exactly. REAL is approximate, so totals drift; INTEGER loses the cents; text must be converted before adding.",
+          "verify": {
+            "kind": "choice",
+            "truth": "DECIMAL with two places after the point"
+          }
+        }
+      ]
+    },
+    {
+      "id": "consistency",
+      "heading": "Consistency and the wrong data type",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "If one teacher records marks out of 20 and another uses letters, nobody can rank the class. A database has the same problem."
+        },
+        {
+          "type": "text",
+          "text": "Data type consistency has two parts."
+        },
+        {
+          "type": "text",
+          "text": "Within a field. Every value has the field's type and one format: every date is a DATE, never some dates as text."
+        },
+        {
+          "type": "text",
+          "text": "Across tables and programs. The same item of data has the same type everywhere. A foreign key has the same type as the primary key it refers to, and a program that reads the field uses a matching type."
+        },
+        {
+          "type": "text",
+          "text": "Consistent types let the DBMS compare, sort, calculate and join correctly. It can also reject a value of the wrong type before it is stored, which protects [[data-integrity|data integrity]] ({{lesson:3.4}})."
+        },
+        {
+          "type": "text",
+          "text": "The wrong data type causes problems of three kinds."
+        },
+        {
+          "type": "text",
+          "text": "Wrong kind. Numbers stored as text sort character by character and can't be calculated with directly. Labels stored as numbers lose leading zeros. Dates stored as text in a form such as DD/MM/YYYY sort by day, not by date, and money stored as REAL picks up rounding errors."
+        },
+        {
+          "type": "text",
+          "text": "Too small. A value that doesn't fit is cut short or rejected, depending on the DBMS. A 17-letter surname won't fit in VARCHAR(12)."
+        },
+        {
+          "type": "text",
+          "text": "Too large. A fixed-length field much longer than its values, such as CHAR(30) for short surnames, or a bigger number type than needed, wastes storage in every record, and every search has more data to read."
+        },
+        {
+          "type": "text",
+          "text": "The gym stores locker numbers in a VARCHAR(4) field:"
+        },
+        {
+          "type": "code",
+          "id": "code-locker-text",
+          "sql": "CREATE TABLE Locker (\n    LockerNo VARCHAR(4) PRIMARY KEY,\n    MemberID INTEGER\n);\n\nINSERT INTO Locker VALUES ('9', 31), ('100', 12), ('15', 47), ('2', 5);\n\nSELECT LockerNo FROM Locker ORDER BY LockerNo;"
+        },
+        {
+          "type": "example",
+          "id": "ex-locker-output",
+          "question": "The gym's lockers are numbered 2, 9, 15 and 100, and LockerNo is VARCHAR(4) in the block above. State the output of the query. [1]",
+          "steps": [
+            "VARCHAR makes every LockerNo text, so `ORDER BY` compares characters from the left, not values.",
+            "The first characters are 9, 1, 1 and 2. The two values starting with 1 go first, then 2, then 9.",
+            "Between 100 and 15, the second characters are 0 and 5, and 0 comes first. So 100 is listed before 15."
+          ],
+          "answer": "It prints 100, 15, 2, 9.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-locker-text"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Declared as INTEGER, the same query lists the lockers in number order."
+        },
+        {
+          "type": "text",
+          "text": "A developer stores phone numbers in an INTEGER field:"
+        },
+        {
+          "type": "code",
+          "id": "code-phone-integer",
+          "sql": "CREATE TABLE Contact (\n    MemberID INTEGER PRIMARY KEY,\n    FirstName VARCHAR(40),\n    Phone INTEGER\n);\n\nINSERT INTO Contact VALUES (7, 'Ines', '0491570006');\n\nSELECT FirstName, Phone FROM Contact;"
+        },
+        {
+          "type": "check",
+          "id": "check-phone-output",
+          "prompt": "What does the query in this block print?",
+          "hint": "What happens to the text when it goes into an INTEGER field?",
+          "options": [
+            {
+              "text": "Ines 491570006",
+              "correct": true
+            },
+            {
+              "text": "Ines 0491570006",
+              "correct": false
+            },
+            {
+              "text": "Ines NULL",
+              "correct": false
+            },
+            {
+              "text": "Ines 0491 570 006",
+              "correct": false
+            }
+          ],
+          "explain": "The INTEGER field turns the text into a whole number, which has no leading zero. The value is stored, not rejected, so it isn't NULL, and no spaces are added.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-phone-integer"
+          }
+        },
+        {
+          "type": "text",
+          "text": "An older version of the booking system stored dates as text in the form DD/MM/YYYY:"
+        },
+        {
+          "type": "code",
+          "id": "code-date-text",
+          "sql": "CREATE TABLE Booking (\n    BookingID INTEGER PRIMARY KEY,\n    BookedOn VARCHAR(10)\n);\n\nINSERT INTO Booking VALUES (1, '30/11/2026'), (2, '21/01/2027'), (3, '09/12/2026');\n\nSELECT BookedOn FROM Booking ORDER BY BookedOn;"
+        },
+        {
+          "type": "check",
+          "id": "check-date-order",
+          "prompt": "What does the query in this block print?",
+          "hint": "BookedOn is text. Compare the first characters of each value.",
+          "options": [
+            {
+              "text": "09/12/2026 21/01/2027 30/11/2026",
+              "correct": true
+            },
+            {
+              "text": "30/11/2026 09/12/2026 21/01/2027",
+              "correct": false
+            },
+            {
+              "text": "30/11/2026 21/01/2027 09/12/2026",
+              "correct": false
+            },
+            {
+              "text": "21/01/2027 09/12/2026 30/11/2026",
+              "correct": false
+            }
+          ],
+          "explain": "Text is sorted on its first characters, here the day: 0, 2 and 3. VARCHAR doesn't know these are dates, and insertion order doesn't matter after `ORDER BY`.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-date-text"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-date-text",
+          "question": "In the older system above, BookedOn is VARCHAR(10) holding dates written DD/MM/YYYY. Explain two problems this choice of data type causes. [4]",
+          "steps": [
+            "Problem 1: how text is sorted, and the effect on a list of bookings.",
+            "Problem 2: what the DBMS can't do with a date it sees as text, and the effect."
+          ],
+          "answer": "Values in a VARCHAR field are compared as text, character by character from the left. So sorting on BookedOn orders the bookings by day number first, and they are listed in the wrong order. The DBMS also can't treat the text as a date, so it can't do date arithmetic, such as finding the bookings made in the last seven days, without converting every value first. A DATE field would also reject an impossible date, but a VARCHAR(10) field accepts any text that fits, so invalid dates can be stored.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "sorted as text so wrong order; no date arithmetic without conversion; invalid dates accepted",
+            "requires": [
+              "character by character",
+              "wrong order",
+              "date arithmetic",
+              [
+                "invalid dates",
+                "impossible date"
+              ]
+            ],
+            "forbids": [
+              "sorted in date order"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fk-type",
+          "prompt": "MEMBER.MemberID is INTEGER. A developer declares BOOKING.MemberID as VARCHAR(10). What is the most likely problem?",
+          "hint": "A foreign key must match the primary key it refers to.",
+          "options": [
+            {
+              "text": "the linked fields have different types, so the link may be refused or matches may fail",
+              "correct": true
+            },
+            {
+              "text": "none, because the two fields have the same name",
+              "correct": false
+            },
+            {
+              "text": "the BOOKING table can now hold fewer records",
+              "correct": false
+            },
+            {
+              "text": "member numbers can no longer be sorted in the MEMBER table",
+              "correct": false
+            }
+          ],
+          "explain": "A foreign key needs the same type as the primary key it refers to; matching names don't make types match. Neither table's size nor sorting changes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the linked fields have different types, so the link may be refused or matches may fail"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-char-waste",
+          "prompt": "The gym stores 2000 surnames in a CHAR(30) field, which pads every value with spaces to 30 characters. The surnames average 8 characters, and each character takes 1 byte. How many bytes of padding are stored in all?",
+          "hint": "Find the padding in one average surname first.",
+          "answer": {
+            "value": 44000,
+            "tolerance": 0
+          },
+          "explain": "Each surname is padded by 30 − 8 = 22 bytes on average, and 22 × 2000 = 44000 bytes. VARCHAR(30) would store only the characters used.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(30 - 8)*2000",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Conceptual schema: high-level entities, relationships and often main attributes, with no tables, keys, types or storage. Logical schema: developed from it; tables, fields, primary and foreign keys, and relationships, independent of the DBMS. Physical schema: how one DBMS builds it, with exact data types and sizes, indexes, files and storage."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Choose a data type from how the value is used: INTEGER for whole numbers you count or calculate with, DECIMAL for money, REAL for approximate measurements, VARCHAR for text and for number-like labels such as phone numbers, DATE for dates, BOOLEAN for exactly two values."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Data type consistency: every value in a field has the field's type and one format, and the same data has the same type everywhere, so a foreign key has the same type as the primary key it refers to."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Wrong data type: numbers stored as text sort character by character (100 before 9) and can't be calculated with directly; labels stored as numbers lose leading zeros; dates stored as DD/MM/YYYY text sort by day, not date; too small a size cuts off or rejects values; an oversized fixed-length type such as CHAR wastes storage."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying a schema stores the data. It describes the structure (tables, fields, types, keys); the records are the data, and they change while the schema stays the same.",
+    "Putting data types, sizes or indexes in the conceptual schema. It shows only entities, relationships and main attributes; tables and keys arrive in the logical schema, exact types and indexes in the physical one.",
+    "Storing phone numbers, postcodes or codes that can start with 0 as INTEGER. The leading zero is lost; use VARCHAR for number-like labels you never calculate with.",
+    "Choosing REAL or FLOAT for money. Floating-point values are approximate, so totals can be off by a cent; use DECIMAL with two places after the point.",
+    "Writing only that consistency keeps data \"correct\". Say what is consistent: every value fits the field's declared type and format, and linked fields, such as a foreign key and its primary key, share one type."
+  ],
+  "examTips": [
+    "\"Describe the difference\" between two schemas (Paper 1, section A): make one point about each. The conceptual schema is the high-level view of entities and relationships; the logical schema is more detailed, developed from it, and names the tables, fields and keys.",
+    "\"Outline the role of the conceptual schema\" (Paper 1, section A): give its role and expand it. It is the global, high-level view of the whole database's entities, attributes and relationships, with no storage details, and it is the base the logical and physical schemas are developed from.",
+    "\"Outline an appropriate data type\": name a real type and justify it from the data in the question, such as BOOLEAN because the field has only two values. \"State the data type\" wants the type alone.",
+    "\"Explain the effects of the wrong data type\": chain cause to effect for the question's own field. Stored as text, so sorted character by character, so listed in the wrong order."
+  ],
+  "readingMinutes": 29
+}

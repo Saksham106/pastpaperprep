@@ -2,43 +2,43 @@
   {
     "id": "normalization",
     "term": "normalization",
-    "definition": "TODO: Organising tables to remove redundancy and anomalies; achieved by moving through 1NF, 2NF and 3NF.",
+    "definition": "Organising a relational database's data into tables so that each fact is stored in only one place, which reduces data redundancy and prevents update, insertion and deletion anomalies; it is done in stages, 1NF, then 2NF, then 3NF.",
     "lesson": "3.5"
   },
   {
     "id": "first-normal-form",
     "term": "first normal form (1NF)",
-    "definition": "TODO: Each field holds one atomic value, no repeating groups, and each record is unique.",
+    "definition": "The state of a table in which every field holds a single atomic value, there are no repeating groups of fields, and a primary key uniquely identifies each record.",
     "lesson": "3.5"
   },
   {
     "id": "second-normal-form",
     "term": "second normal form (2NF)",
-    "definition": "TODO: In 1NF and no partial dependency: every non-key attribute depends on the whole primary key.",
+    "definition": "The state of a table that is in 1NF and has no partial dependencies, so every non-key attribute depends on the whole primary key; a 1NF table whose primary key is a single field is always in 2NF.",
     "lesson": "3.5"
   },
   {
     "id": "third-normal-form",
     "term": "third normal form (3NF)",
-    "definition": "TODO: In 2NF and no transitive dependency: non-key attributes depend only on the key.",
+    "definition": "The state of a table that is in 2NF and has no transitive dependencies, so every non-key attribute depends directly on the primary key and on no other non-key attribute.",
     "lesson": "3.5"
   },
   {
     "id": "functional-dependency",
     "term": "functional dependency",
-    "definition": "TODO: One attribute determines another (student ID determines name).",
+    "definition": "A link between attributes in which each value of one attribute, or set of attributes, determines exactly one value of another, as a student ID determines the student's name; it is written A → B.",
     "lesson": "3.5"
   },
   {
     "id": "partial-dependency",
     "term": "partial dependency",
-    "definition": "TODO: Non-key attribute depends on only part of a composite key.",
+    "definition": "A dependency in which a non-key attribute is determined by only part of a composite primary key rather than by the whole key; it can occur only when the key has two or more fields.",
     "lesson": "3.5"
   },
   {
     "id": "transitive-dependency",
     "term": "transitive dependency",
-    "definition": "TODO: Non-key attribute depends on another non-key attribute rather than directly on the key.",
+    "definition": "A dependency in which a non-key attribute is determined by another non-key attribute, so it depends on the primary key only indirectly, through that other attribute.",
     "lesson": "3.5"
   }
 ]

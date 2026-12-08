@@ -1,0 +1,925 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "3.5",
+  "slug": "normal-forms",
+  "title": "Normal forms",
+  "level": "SL",
+  "topic": 3,
+  "summary": "[[normalization|Normalization]] splits a badly designed table into smaller linked tables, so that each fact is stored in one place. Each normal form removes one kind of problem: 1NF needs single values and a key for every row, 2NF removes [[field|fields]] that depend on only part of a [[composite-key|composite key]], and 3NF removes fields that depend on another non-key field.",
+  "goals": [
+    {
+      "text": "Explain the problems a badly designed table causes: duplication, missing data, update, insertion and deletion anomalies, and multi-valued dependencies.",
+      "bullets": [
+        "A3.2.5"
+      ]
+    },
+    {
+      "text": "Identify the functional dependencies in a table from the rules of its scenario, and use data to rule one out.",
+      "bullets": [
+        "A3.2.5"
+      ]
+    },
+    {
+      "text": "Explain what 1NF requires: atomic values, no repeating groups and unique identification of each [[record|record]].",
+      "bullets": [
+        "A3.2.5"
+      ]
+    },
+    {
+      "text": "Identify a [[partial-dependency|partial dependency]] and explain why a table is not in 2NF.",
+      "bullets": [
+        "A3.2.5"
+      ]
+    },
+    {
+      "text": "Identify a [[transitive-dependency|transitive dependency]], explain why a table is not in 3NF, and explain the difference between the three normal forms.",
+      "bullets": [
+        "A3.2.5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.6",
+    "3.1",
+    "3.3",
+    "3.4"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "normalisation 1NF 2NF 3NF",
+    "what is a partial dependency",
+    "what is a transitive dependency",
+    "functional dependency",
+    "update insertion deletion anomaly",
+    "why normalize a database"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-composite-key",
+      "prompt": "In a HIRE table, neither BoatID nor HireDate is unique on its own, but the pair never repeats. What is the pair called when it is used as the [[primary-key|primary key]]?",
+      "hint": "How many fields make up this key?",
+      "options": [
+        {
+          "text": "a composite key",
+          "correct": true
+        },
+        {
+          "text": "a foreign key",
+          "correct": false
+        },
+        {
+          "text": "a secondary key",
+          "correct": false
+        },
+        {
+          "text": "two separate primary keys",
+          "correct": false
+        }
+      ],
+      "explain": "Two or more fields that are unique only together form a composite key. A table has one primary key, a [[foreign-key|foreign key]] points to another table, and a secondary key is for searching. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a composite key"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-foreign-key",
+      "prompt": "A CLASS table has a field ChefID whose values match the primary key of a CHEF table. What is ChefID in CLASS?",
+      "hint": "Which kind of key points to a record in another table?",
+      "options": [
+        {
+          "text": "a foreign key",
+          "correct": true
+        },
+        {
+          "text": "the primary key of CLASS",
+          "correct": false
+        },
+        {
+          "text": "a composite key",
+          "correct": false
+        },
+        {
+          "text": "a secondary key",
+          "correct": false
+        }
+      ],
+      "explain": "A field whose values match another table's primary key is a foreign key; it links each class to one chef. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a foreign key"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "problems",
+      "heading": "Why normalize: duplication and anomalies",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A cookery school keeps every booking in one table, BOOKING. Each row is one student booked on one class, so Ana's name is typed for every class she books."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l|l|l|l} \\text{StudentID} & \\text{ClassID} & \\text{StudentName} & \\text{ClassDate} & \\text{ChefID} & \\text{ChefName} & \\text{Paid} \\\\ \\hline \\text{S1} & \\text{C10} & \\text{Ana Lopez} & \\text{2026-05-02} & \\text{F2} & \\text{Ravi} & \\text{Yes} \\\\ \\text{S2} & \\text{C10} & \\text{Ben Ito} & \\text{2026-05-02} & \\text{F2} & \\text{Ravi} & \\text{No} \\\\ \\text{S1} & \\text{C11} & \\text{Ana Lopez} & \\text{2026-05-09} & \\text{F5} & \\text{Mia} & \\text{Yes} \\\\ \\text{S3} & \\text{C12} & \\text{Cara Dunn} & \\text{2026-05-16} & \\text{F2} & \\text{Ravi} & \\text{Yes} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "A student books each class only once, so its primary key is the composite key StudentID and ClassID: BOOKING($\\underline{\\text{StudentID}}$, $\\underline{\\text{ClassID}}$, StudentName, ClassDate, ChefID, ChefName, Paid)."
+        },
+        {
+          "type": "definition",
+          "term": "normalization",
+          "statement": "The process of organising a database's data into tables so that each fact is stored in only one place, which reduces redundancy and prevents update, insertion and deletion anomalies. It is done in stages called normal forms: 1NF, then 2NF, then 3NF.",
+          "plain": "Splitting one messy table into several tidy, linked ones."
+        },
+        {
+          "type": "text",
+          "text": "In a [[relational-database|relational database]], [[normalization|normalization]] fixes the problems one big table causes. Learn each with its consequence."
+        },
+        {
+          "type": "text",
+          "text": "Data duplication. Ravi's name is stored three times and Ana's twice. The extra copies are [[data-redundancy|data redundancy]] and waste storage."
+        },
+        {
+          "type": "text",
+          "text": "Update anomaly. If Ravi's name is corrected, every row holding it must change. Miss one, and the table gives two different names for chef F2, so the data is inconsistent."
+        },
+        {
+          "type": "text",
+          "text": "Insertion anomaly. A new class, C13, can't be added until someone books it. StudentID is part of the primary key, and a key field can't be left empty."
+        },
+        {
+          "type": "text",
+          "text": "Deletion anomaly. If Cara cancels, her row is deleted. With it go the only record that class C12 runs on 2026-05-16 and the only record of Cara herself."
+        },
+        {
+          "type": "text",
+          "text": "Missing data. Both of those anomalies leave a fact with nowhere to be stored, so it goes missing."
+        },
+        {
+          "type": "text",
+          "text": "Multi-valued dependency. A chef has several specialities and several languages, two independent lists. In one table, CHEF_SKILL(ChefID, Speciality, Language), every speciality is paired with every language: 2 of each need 4 rows."
+        },
+        {
+          "type": "text",
+          "text": "The fix is one table per list: CHEF_SPECIALITY and CHEF_LANGUAGE. CHEF_SKILL passes the 1NF to 3NF tests, so spot this by asking whether two lists are independent."
+        },
+        {
+          "type": "example",
+          "id": "ex-booking-problems",
+          "question": "The cookery school stores every booking in the single BOOKING table above. Outline two problems this design causes. [4]",
+          "steps": [
+            "Find a fact that is stored many times, and say what goes wrong when it changes.",
+            "Find a fact that can't be stored, or is lost, because of the key. Name each anomaly, then give its consequence (two marks each)."
+          ],
+          "answer": "Chef F2's name is stored in three rows, so a change must be made to every copy, which is an update anomaly. If one copy is missed, the table holds two different names for the same chef, and the data becomes inconsistent. A new class can't be stored until a student books it, because StudentID is part of the primary key and can't be empty, which is an insertion anomaly. So the date and chef of a class with no bookings yet go missing.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "update anomaly: chef name in many rows, a missed copy makes data inconsistent; insertion anomaly: class can't be stored without a booking because StudentID is part of the key",
+            "requires": [
+              [
+                "every copy",
+                "every row"
+              ],
+              [
+                "update anomaly"
+              ],
+              [
+                "inconsistent"
+              ],
+              [
+                "part of the primary key",
+                "part of the key"
+              ],
+              [
+                "insertion anomaly"
+              ]
+            ],
+            "forbids": [
+              "deletes the whole table",
+              "saves storage space"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gym-anomaly",
+          "prompt": "A gym stores each visit in one table, with the member's address on every visit. A member moves house, and staff change the address on only some of the rows. Which problem has happened?",
+          "hint": "Was something added, deleted or changed?",
+          "options": [
+            {
+              "text": "an update anomaly",
+              "correct": true
+            },
+            {
+              "text": "an insertion anomaly",
+              "correct": false
+            },
+            {
+              "text": "a deletion anomaly",
+              "correct": false
+            },
+            {
+              "text": "a multi-valued dependency",
+              "correct": false
+            }
+          ],
+          "explain": "A fact stored many times was changed in only some copies, so they disagree. Nothing was added or deleted, and no independent lists are paired.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an update anomaly"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-garage-anomaly",
+          "prompt": "A garage's REPAIR table stores, for each job, the mechanic's name and phone number. JobNo is the primary key. A newly hired mechanic can't be recorded until they are given a job. Which problem is this?",
+          "hint": "What is the database unable to do?",
+          "options": [
+            {
+              "text": "an insertion anomaly",
+              "correct": true
+            },
+            {
+              "text": "an update anomaly",
+              "correct": false
+            },
+            {
+              "text": "a deletion anomaly",
+              "correct": false
+            },
+            {
+              "text": "a partial dependency",
+              "correct": false
+            }
+          ],
+          "explain": "The mechanic's details can only go into a job's row, which needs a JobNo. Nothing was changed or deleted, and a one-field key can't give a partial dependency.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an insertion anomaly"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dependencies",
+      "heading": "Functional dependencies and unique identification",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Knowing a StudentID tells you the name: S1 is always Ana Lopez. A name doesn't tell you the ID, because two students could share it."
+        },
+        {
+          "type": "definition",
+          "term": "functional dependency",
+          "statement": "A link between [[attribute|attributes]] in which each value of one attribute, or set of attributes, determines exactly one value of another. If A determines B, written A → B, any two records with the same value of A have the same value of B.",
+          "plain": "If you know A, you know B."
+        },
+        {
+          "type": "text",
+          "text": "The arrow $\\rightarrow$ means \"determines\"; the attribute on its left is the determinant."
+        },
+        {
+          "type": "text",
+          "text": "The [[functional-dependency|functional dependencies]] in BOOKING are $\\text{StudentID} \\rightarrow \\text{StudentName}$, $\\text{ClassID} \\rightarrow \\text{ClassDate}$, $\\text{ClassID} \\rightarrow \\text{ChefID}$ and $\\text{ChefID} \\rightarrow \\text{ChefName}$. Paid needs both fields of the key: (StudentID, ClassID) $\\rightarrow$ Paid."
+        },
+        {
+          "type": "text",
+          "text": "Unique identification. A primary key determines every other field in its table: know the key value and you know the whole record."
+        },
+        {
+          "type": "text",
+          "text": "Dependencies come from the scenario's rules, not from a few rows. Sample data can only rule one out: if F2 appeared once as Ravi and once as Mia, $\\text{ChefID} \\rightarrow \\text{ChefName}$ would be false."
+        },
+        {
+          "type": "figure",
+          "id": "3-5-booking-dependencies",
+          "alt": "Dependency diagram for the BOOKING table. On the left, a dashed frame labelled primary key holds two boxes, StudentID above ClassID. On the right are five boxes for the other fields. An arrow labelled partial points from StudentID to StudentName, at the top right. Two arrows point into Paid, in the middle right: one from StudentID and one from ClassID; the arrow from ClassID is labelled whole key. An arrow labelled partial points from ClassID to ClassDate, and another arrow labelled partial points from ClassID down to ChefID, at the bottom. An arrow labelled transitive points right from ChefID to ChefName, at the far bottom right.",
+          "caption": "BOOKING's dependencies. Only Paid needs the whole key; ChefName hangs off a non-key field."
+        },
+        {
+          "type": "text",
+          "text": "Three kinds show up. Paid depends on the whole key. StudentName, ClassDate and ChefID depend on one part of it. ChefName depends on ChefID, which isn't in the key at all."
+        },
+        {
+          "type": "example",
+          "id": "ex-fd-define",
+          "question": "Explain what is meant by a functional dependency, using an example from the BOOKING table. [2]",
+          "steps": [
+            "Give the meaning: one attribute's value fixes another's.",
+            "Give an example from the table, with a value that shows it."
+          ],
+          "answer": "A functional dependency means that each value of one attribute determines exactly one value of another attribute. For example, StudentID determines StudentName, because the ID S1 always goes with the name Ana Lopez.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "one attribute's value determines exactly one value of another; StudentID determines StudentName",
+            "requires": [
+              [
+                "determines"
+              ],
+              [
+                "exactly one",
+                "only one"
+              ],
+              [
+                "StudentID determines StudentName",
+                "ClassID determines ClassDate",
+                "ChefID determines ChefName"
+              ]
+            ],
+            "forbids": [
+              "StudentName determines StudentID"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "A school records which teacher used which room for which subject this week."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Room} & \\text{Teacher} & \\text{Subject} \\\\ \\hline \\text{R1} & \\text{Mr Hale} & \\text{Physics} \\\\ \\text{R2} & \\text{Ms Diaz} & \\text{Art} \\\\ \\text{R1} & \\text{Mr Okoro} & \\text{Physics} \\\\ \\text{R3} & \\text{Mr Hale} & \\text{Physics} \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-room-dependency",
+          "prompt": "Which of these functional dependencies can the data in the room table rule out?",
+          "hint": "Look for one left-hand value that appears with two different right-hand values.",
+          "options": [
+            {
+              "text": "Room determines Teacher",
+              "correct": true
+            },
+            {
+              "text": "Room determines Subject",
+              "correct": false
+            },
+            {
+              "text": "Teacher determines Subject",
+              "correct": false
+            },
+            {
+              "text": "none of them: the data fits all three",
+              "correct": false
+            }
+          ],
+          "explain": "R1 goes with Mr Hale and with Mr Okoro, so Room can't determine Teacher. The data fits the other two, though only the school's rules could prove them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Room determines Teacher"
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-normal-form",
+      "heading": "First normal form: atomic values and unique rows",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On a sign-up sheet, people write all their choices in one box. To find who booked class C11, every box must be read and split."
+        },
+        {
+          "type": "definition",
+          "term": "first normal form (1NF)",
+          "statement": "A table is in first normal form (1NF) when every field holds a single, atomic value, there are no repeating groups of fields, and each record is uniquely identified by a primary key.",
+          "plain": "One value per cell, no repeated columns, and a key for every row."
+        },
+        {
+          "type": "text",
+          "text": "Atomicity. A field is atomic when it holds one value that is not split up when the data is used. A list such as \"C10, C11\" in one field holds two values, so it is not atomic."
+        },
+        {
+          "type": "text",
+          "text": "Repeating groups. Fields such as Class1, Class2 and Class3 repeat one kind of value. They cap how many classes a student can book, and leave fields empty when they book fewer."
+        },
+        {
+          "type": "text",
+          "text": "Unique identification. Each record has a primary key value that no other record shares."
+        },
+        {
+          "type": "text",
+          "text": "Here is the school's first attempt, which breaks the atomic rule."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{StudentID} & \\text{StudentName} & \\text{Classes} \\\\ \\hline \\text{S1} & \\text{Ana Lopez} & \\text{C10, C11} \\\\ \\text{S2} & \\text{Ben Ito} & \\text{C10} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "To reach 1NF, give each value its own row: one row per student per class. StudentID now repeats, so the key becomes StudentID and ClassID together. Add the class and chef details and you have BOOKING: in [[first-normal-form|first normal form (1NF)]], anomalies and all."
+        },
+        {
+          "type": "mistake",
+          "text": "Replacing a list with Class1, Class2 and Class3 fields. That is a repeating group, which also breaks 1NF; give each value its own row instead."
+        },
+        {
+          "type": "text",
+          "text": "A dog groomer records appointments like this."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{PetName} & \\text{OwnerName} & \\text{Services} \\\\ \\hline \\text{Bella} & \\text{Jo Park} & \\text{wash, nail trim} \\\\ \\text{Max} & \\text{Raj Silva} & \\text{wash} \\\\ \\text{Bella} & \\text{Jo Park} & \\text{wash, nail trim} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-groomer-not-1nf",
+          "question": "Explain why the dog groomer's table is not in 1NF. [2]",
+          "steps": [
+            "Test each field: does it hold one value?",
+            "Test the rows: can any field, or set of fields, tell every row apart?"
+          ],
+          "answer": "The Services field is not atomic, because one field holds a list of services, such as wash and nail trim. No field or combination of fields uniquely identifies each record, because the first and third rows are identical, so the table has no primary key.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Services holds a list so is not atomic; rows 1 and 3 are identical so there is no primary key",
+            "requires": [
+              [
+                "not atomic"
+              ],
+              [
+                "list",
+                "more than one value"
+              ],
+              [
+                "uniquely identifies",
+                "unique"
+              ],
+              [
+                "no primary key"
+              ]
+            ],
+            "forbids": [
+              "the table is in 1NF"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-groomer-fix",
+          "prompt": "How should the services be stored to bring the groomer's data into 1NF?",
+          "hint": "Each cell may hold one value, and the number of services varies.",
+          "options": [
+            {
+              "text": "one row for each service on each appointment",
+              "correct": true
+            },
+            {
+              "text": "Service1, Service2 and Service3 fields",
+              "correct": false
+            },
+            {
+              "text": "all the services in one longer text field",
+              "correct": false
+            },
+            {
+              "text": "a separate table for each kind of service",
+              "correct": false
+            }
+          ],
+          "explain": "One service per row makes every value atomic and allows any number. Numbered fields are a repeating group, a longer text field is still a list, and a table per service scatters one kind of data.",
+          "verify": {
+            "kind": "choice",
+            "truth": "one row for each service on each appointment"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-team-1nf",
+          "prompt": "TEAM(TeamID, TeamName, Player1, Player2, Player3) has TeamID as its primary key, and each player field holds one name. Which 1NF rule does it break?",
+          "hint": "Each cell holds one value, and the key is unique. What else does 1NF forbid?",
+          "options": [
+            {
+              "text": "it has a repeating group",
+              "correct": true
+            },
+            {
+              "text": "a field is not atomic",
+              "correct": false
+            },
+            {
+              "text": "no field uniquely identifies each record",
+              "correct": false
+            },
+            {
+              "text": "none: it is in 1NF",
+              "correct": false
+            }
+          ],
+          "explain": "Player1 to Player3 repeat one kind of value, which is a repeating group. Each cell is atomic and TeamID is a unique key, so the other rules hold.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it has a repeating group"
+          }
+        }
+      ]
+    },
+    {
+      "id": "second-normal-form",
+      "heading": "Second normal form: no partial dependencies",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In BOOKING, the date of class C10 is stored once for every student on it. The date belongs to the class, not to the booking."
+        },
+        {
+          "type": "definition",
+          "term": "partial dependency",
+          "statement": "A dependency in which a non-key attribute is determined by only part of a composite primary key, rather than by the whole key.",
+          "plain": "A field that needs only half of the key."
+        },
+        {
+          "type": "definition",
+          "term": "second normal form (2NF)",
+          "statement": "A table is in second normal form (2NF) when it is in 1NF and has no partial dependencies: every non-key attribute depends on the whole primary key.",
+          "plain": "Every field is about the whole key, not part of it."
+        },
+        {
+          "type": "text",
+          "text": "In BOOKING, StudentName depends on StudentID alone, and ClassDate and ChefID depend on ClassID alone. These are [[partial-dependency|partial dependencies]] (also called partial-key dependencies), so BOOKING is in 1NF but not in [[second-normal-form|second normal form (2NF)]]. Only Paid depends on the whole key, because it is a fact about one student on one class."
+        },
+        {
+          "type": "text",
+          "text": "To reach 2NF, move each partly dependent field into a table keyed by the part it depends on. ChefName goes with ClassID, through ChefID."
+        },
+        {
+          "type": "text",
+          "text": "STUDENT($\\underline{\\text{StudentID}}$, StudentName), CLASS($\\underline{\\text{ClassID}}$, ClassDate, ChefID, ChefName) and BOOKING($\\underline{\\text{StudentID}}$, $\\underline{\\text{ClassID}}$, Paid)."
+        },
+        {
+          "type": "text",
+          "text": "Two anomalies have gone. A new class is stored in CLASS before anyone books it, and cancelling a booking deletes only the booking."
+        },
+        {
+          "type": "text",
+          "text": "A partial dependency needs a composite key. A table in 1NF whose primary key is one field has no part of a key to depend on, so it is already in 2NF."
+        },
+        {
+          "type": "example",
+          "id": "ex-festival-not-2nf",
+          "question": "A music festival stores SLOT(BandID, StageID, BandName, StageCapacity, StartTime). A band plays each stage at most once, so the primary key is BandID and StageID together. Explain why SLOT is not in 2NF. [3]",
+          "steps": [
+            "Say what kind of key SLOT has.",
+            "Test each non-key field: does it need both key fields, or one?",
+            "Name the dependency and conclude."
+          ],
+          "answer": "SLOT has a composite primary key made of BandID and StageID. BandName depends only on BandID, and StageCapacity depends only on StageID, not on the whole key. These are partial dependencies, so SLOT is not in 2NF.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "composite key; BandName depends on BandID only and StageCapacity on StageID only; partial dependencies so not 2NF",
+            "requires": [
+              [
+                "composite"
+              ],
+              [
+                "BandName depends only on BandID",
+                "BandName depends on BandID"
+              ],
+              [
+                "StageCapacity depends only on StageID",
+                "StageCapacity depends on StageID"
+              ],
+              [
+                "partial dependencies",
+                "partial dependency"
+              ],
+              [
+                "not in 2NF"
+              ]
+            ],
+            "forbids": [
+              "transitive",
+              "StartTime depends only on"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-prescription-partial",
+          "prompt": "PRESCRIPTION(PatientID, DrugCode, PatientName, DrugName, Dose) has the composite key PatientID and DrugCode. Each patient gets one dose of each drug. Which field is not partially dependent?",
+          "hint": "Which field needs to know both the patient and the drug?",
+          "options": [
+            {
+              "text": "Dose",
+              "correct": true
+            },
+            {
+              "text": "PatientName",
+              "correct": false
+            },
+            {
+              "text": "DrugName",
+              "correct": false
+            }
+          ],
+          "explain": "A dose belongs to one patient on one drug, so it depends on the whole key. PatientName needs only PatientID and DrugName needs only DrugCode, so both are partial dependencies.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Dose"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-vehicle-2nf",
+          "prompt": "VEHICLE(Reg, Make, Model, OwnerID, OwnerName) is in 1NF, its primary key is Reg, and an owner can have several vehicles. Is it in 2NF?",
+          "hint": "How many fields does the key have?",
+          "options": [
+            {
+              "text": "yes, because a single-field key can't have a partial dependency",
+              "correct": true
+            },
+            {
+              "text": "no, because OwnerName depends on OwnerID",
+              "correct": false
+            },
+            {
+              "text": "no, because Make depends on part of the key",
+              "correct": false
+            }
+          ],
+          "explain": "With a one-field key, no field can depend on part of it, so the 1NF table is in 2NF. OwnerName depending on OwnerID is a non-key dependency, which breaks 3NF, not 2NF, and Reg has no parts.",
+          "verify": {
+            "kind": "choice",
+            "truth": "yes, because a single-field key can't have a partial dependency"
+          }
+        }
+      ]
+    },
+    {
+      "id": "third-normal-form",
+      "heading": "Third normal form: no transitive dependencies",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In the 2NF CLASS table, chef F2's name is still stored once per class he teaches. The name belongs to the chef, not the class."
+        },
+        {
+          "type": "definition",
+          "term": "transitive dependency",
+          "statement": "A dependency in which a non-key attribute is determined by another non-key attribute, so it depends on the primary key only indirectly: if K is the key, K → B and B → C, then C depends transitively on K.",
+          "plain": "A field that hangs off another non-key field."
+        },
+        {
+          "type": "definition",
+          "term": "third normal form (3NF)",
+          "statement": "A table is in third normal form (3NF) when it is in 2NF and has no transitive dependencies: every non-key attribute depends directly on the primary key and on no other non-key attribute.",
+          "plain": "Every field is about the key and nothing else."
+        },
+        {
+          "type": "text",
+          "text": "In CLASS, $\\text{ClassID} \\rightarrow \\text{ChefID}$ and $\\text{ChefID} \\rightarrow \\text{ChefName}$. ChefName depends on ClassID only through ChefID, a non-key field. That [[transitive-dependency|transitive dependency]], also called a non-key dependency, keeps CLASS out of [[third-normal-form|third normal form (3NF)]]."
+        },
+        {
+          "type": "text",
+          "text": "To reach 3NF, move the dependent field into a table keyed by its determinant: CHEF($\\underline{\\text{ChefID}}$, ChefName). ChefID stays in CLASS as a foreign key, so each class still finds its chef."
+        },
+        {
+          "type": "figure",
+          "id": "3-5-booking-3nf",
+          "alt": "The cookery school's data as four tables in 3NF, joined by arrows. Top left, a box headed STUDENT lists StudentID (PK) and StudentName. Below it, a box headed BOOKING lists StudentID (PK, FK), ClassID (PK, FK) and Paid. An arrow labelled StudentID points up from BOOKING into STUDENT; it is marked M at the BOOKING end and 1 at the STUDENT end. To the right of BOOKING, a box headed CLASS lists ClassID (PK), ClassDate and ChefID (FK). An arrow labelled ClassID points right from BOOKING into CLASS, marked M at the BOOKING end and 1 at the CLASS end. Further right, a box headed CHEF lists ChefID (PK) and ChefName. An arrow labelled ChefID points right from CLASS into CHEF, marked M at the CLASS end and 1 at the CHEF end.",
+          "caption": "BOOKING in 3NF. Each fact is stored once; foreign keys link the tables. M means many."
+        },
+        {
+          "type": "text",
+          "text": "BOOKING is now a linking table between STUDENT and CLASS, which have a [[many-to-many-relationship|many-to-many relationship]] ({{lesson:3.3}}). Each fact is stored once, so there is no second copy to disagree with it, which protects [[data-integrity|data integrity]]."
+        },
+        {
+          "type": "text",
+          "text": "A stored calculation breaks 3NF too. In RENTAL($\\underline{\\text{RentalID}}$, Days, DailyRate, RentalCost), RentalCost is Days × DailyRate, so it depends on two non-key fields. Leave it out and calculate it in a query when it is needed."
+        },
+        {
+          "type": "text",
+          "text": "Each form builds on the one before, so a 3NF table is also in 2NF and 1NF. In one line: every non-key field depends on the key (1NF), the whole key (2NF), and nothing but the key (3NF)."
+        },
+        {
+          "type": "text",
+          "text": "You normalize real scenarios step by step in {{lesson:3.6}}. More tables mean more joins in queries; {{lesson:3.7}} weighs when that cost is worth undoing."
+        },
+        {
+          "type": "example",
+          "id": "ex-courier-not-3nf",
+          "question": "A cycle courier firm stores DELIVERY(DeliveryID, DeliveryDate, RiderID, RiderName, ZoneCode, ZoneName). Each rider makes many deliveries, and each zone gets many deliveries. DeliveryID is the primary key, and the table is in 1NF. Explain why DELIVERY is in 2NF but not in 3NF. [4]",
+          "steps": [
+            "2NF: look at the size of the key.",
+            "3NF: find each non-key field that is fixed by another non-key field.",
+            "Name the dependency and conclude."
+          ],
+          "answer": "DELIVERY is in 2NF because its primary key, DeliveryID, is a single field, so no attribute can depend on only part of the key. RiderName depends on RiderID, which is a non-key attribute. ZoneName also depends on a non-key attribute, ZoneCode. These are transitive dependencies, so DELIVERY is not in 3NF.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "single-field key so no partial dependency, so 2NF; RiderName depends on RiderID and ZoneName on ZoneCode, both non-key; transitive so not 3NF",
+            "requires": [
+              [
+                "single field"
+              ],
+              [
+                "part of the key"
+              ],
+              [
+                "RiderName depends on RiderID"
+              ],
+              [
+                "ZoneName"
+              ],
+              [
+                "transitive"
+              ],
+              [
+                "not in 3NF"
+              ]
+            ],
+            "forbids": [
+              "partial dependency on RiderID",
+              "is in 3NF because"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-difference-2nf-3nf",
+          "question": "Explain the difference between second normal form (2NF) and third normal form (3NF). [4]",
+          "steps": [
+            "Say what each form removes, naming both forms in each sentence.",
+            "Say what each kind of dependency is.",
+            "Finish with an effect and how the two forms are nested."
+          ],
+          "answer": "A table in 2NF has no partial dependencies, whereas a table in 3NF also has no transitive dependencies. A partial dependency is a non-key field that depends on only part of a composite key, whereas a transitive dependency is a non-key field that depends on another non-key field. So a 2NF table can still repeat a fact such as a chef's name on every class, whereas a 3NF table stores it once in its own table. Every table in 3NF is in 2NF, but a table in 2NF need not be in 3NF.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "2NF removes partial dependencies; 3NF also removes transitive ones; partial = part of composite key, transitive = via another non-key field; 3NF implies 2NF",
+            "requires": [
+              [
+                "partial dependencies",
+                "partial dependency"
+              ],
+              [
+                "transitive dependencies",
+                "transitive dependency"
+              ],
+              [
+                "part of a composite key",
+                "part of the key"
+              ],
+              [
+                "another non-key field",
+                "another non-key attribute"
+              ],
+              [
+                "whereas"
+              ],
+              [
+                "need not be in 3NF",
+                "not every"
+              ]
+            ],
+            "forbids": [
+              "3NF has partial dependencies",
+              "every table in 2NF is in 3NF"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-locker-highest",
+          "prompt": "LOCKER(LockerNo, StudentID, StudentName) is in 1NF. LockerNo is the primary key, and a student may rent several lockers. What is the highest normal form it reaches?",
+          "hint": "Check 2NF from the key's size, then look for a non-key field fixed by another non-key field.",
+          "options": [
+            {
+              "text": "second normal form (2NF)",
+              "correct": true
+            },
+            {
+              "text": "first normal form (1NF) only",
+              "correct": false
+            },
+            {
+              "text": "third normal form (3NF)",
+              "correct": false
+            }
+          ],
+          "explain": "A single-field key rules out partial dependencies, so it is in 2NF. StudentName depends on StudentID, a non-key field, which is a transitive dependency, so it is not in 3NF.",
+          "verify": {
+            "kind": "choice",
+            "truth": "second normal form (2NF)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-race-highest",
+          "prompt": "ENTRY(RunnerID, RaceID, RunnerName, FinishTime, MarshalID, MarshalPhone) is in 1NF, with the composite key RunnerID and RaceID. Each race has one marshal, and a marshal can cover several races. What is the highest normal form it reaches?",
+          "hint": "Test the forms in order: a table that fails one form can't reach the next.",
+          "options": [
+            {
+              "text": "first normal form (1NF) only",
+              "correct": true
+            },
+            {
+              "text": "second normal form (2NF)",
+              "correct": false
+            },
+            {
+              "text": "third normal form (3NF)",
+              "correct": false
+            }
+          ],
+          "explain": "RunnerName depends on RunnerID alone, and MarshalID on RaceID alone. These partial dependencies break 2NF, and a table not in 2NF can't be in 3NF, so it reaches 1NF only. MarshalPhone also depends on MarshalID, a non-key field. Choosing 2NF misses the partial dependencies, and choosing 3NF misses both kinds.",
+          "verify": {
+            "kind": "choice",
+            "truth": "first normal form (1NF) only"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stay-field",
+          "prompt": "STAY(StayID, GuestID, GuestEmail, Nights, NightlyRate, TotalCost) is in 2NF, with StayID as its primary key. A guest can have many stays, and TotalCost is stored as Nights multiplied by NightlyRate. What keeps STAY out of 3NF?",
+          "hint": "Look for non-key fields that are fixed by other non-key fields.",
+          "options": [
+            {
+              "text": "GuestEmail depends on GuestID, and TotalCost depends on Nights and NightlyRate",
+              "correct": true
+            },
+            {
+              "text": "Nights and NightlyRate depend on only part of the key",
+              "correct": false
+            },
+            {
+              "text": "GuestID is a foreign key",
+              "correct": false
+            },
+            {
+              "text": "nothing: every field depends on StayID",
+              "correct": false
+            }
+          ],
+          "explain": "Both depend on non-key fields, so both are transitive: move GuestEmail into a GUEST table and calculate TotalCost when needed. StayID is one field, so nothing depends on part of it, and foreign keys are allowed in 3NF.",
+          "verify": {
+            "kind": "choice",
+            "truth": "GuestEmail depends on GuestID, and TotalCost depends on Nights and NightlyRate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "1NF: every field atomic (one value, not a list), no repeating groups, and a primary key that uniquely identifies each record. 2NF: in 1NF and no partial dependency. 3NF: in 2NF and no transitive dependency."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Partial dependency: a non-key field depends on only part of a composite primary key, so it can't happen when the key is one field. Transitive dependency: a non-key field depends on another non-key field, so on the key only indirectly."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Functional dependency A → B (A determines B): each value of A goes with exactly one value of B. It comes from the scenario's rules; sample rows can rule one out but never prove it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Anomalies of a table not yet in 3NF: update (a fact stored many times is changed in only some copies, so the copies disagree), insertion (a fact can't be stored without an unrelated one), deletion (deleting one fact loses another)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Normalizing stores each fact in one place, linked by foreign keys: less redundancy, fewer anomalies, consistent data. The cost is more tables to join in queries."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying a table isn't in 2NF because a field depends on another non-key field. That is a transitive dependency, which breaks 3NF; a partial dependency needs part of a composite key.",
+    "Looking for partial dependencies when the primary key is one field. There is no part of the key to depend on, so a 1NF table with a single-field key is already in 2NF.",
+    "Naming an anomaly with no consequence. Say what goes wrong in the scenario.",
+    "Calling a table 3NF when it has no primary key. Every normal form builds on 1NF, and 1NF needs a key that uniquely identifies each record.",
+    "Deciding a dependency from a few sample rows. Use the scenario's rules; data can only show that a dependency is false."
+  ],
+  "examTips": [
+    "\"Outline why a table is not in 3NF\" (Paper 1, section A): name each kind of dependency and give a field from the table for it, such as \"ZoneName depends on ZoneCode, a non-key field\". If the table also fails 1NF or 2NF, say so, because it can't then be in 3NF.",
+    "\"Explain the difference between\" two normal forms: say what each one removes, name both forms in every sentence joined by \"whereas\", and back it with a dependency from the scenario.",
+    "\"Outline a problem caused by redundant data\": name the anomaly, then give its consequence in the scenario. Past mark schemes pair the problem with its consequence, so give both."
+  ],
+  "readingMinutes": 30
+}

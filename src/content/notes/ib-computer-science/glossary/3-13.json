@@ -2,31 +2,31 @@
   {
     "id": "transaction",
     "term": "transaction",
-    "definition": "TODO: Group of database operations that must all succeed or all fail as one unit.",
+    "definition": "A sequence of one or more database operations that the database management system (DBMS) processes as one logical unit of work, so either all of its changes are made or none of them are.",
     "lesson": "3.13"
   },
   {
     "id": "acid",
     "term": "ACID",
-    "definition": "TODO: Properties of a reliable transaction: atomicity, consistency, isolation, durability.",
+    "definition": "The four properties a database management system (DBMS) guarantees for every transaction so that transactions are processed reliably and data integrity is kept: atomicity, consistency, isolation and durability.",
     "lesson": "3.13"
   },
   {
     "id": "atomicity",
     "term": "atomicity",
-    "definition": "TODO: A transaction is all-or-nothing; if any step fails the whole is undone.",
+    "definition": "The ACID property that a transaction is indivisible: either all of its operations take effect or, if any part fails, none do and the database returns to its state before the transaction began.",
     "lesson": "3.13"
   },
   {
     "id": "isolation",
     "term": "isolation",
-    "definition": "TODO: Concurrent transactions do not affect each other; each behaves as if run alone.",
+    "definition": "The ACID property that concurrent transactions (ones running at the same time) do not interfere with each other, usually because the DBMS locks the records in use, so the result is the same as if they had run one after another.",
     "lesson": "3.13"
   },
   {
     "id": "durability",
     "term": "durability",
-    "definition": "TODO: Once committed, changes persist even after a crash.",
+    "definition": "The ACID property that once a transaction has been committed its changes are permanent, because they are written to non-volatile storage before the commit is confirmed, so they survive a later crash or power failure.",
     "lesson": "3.13"
   }
 ]

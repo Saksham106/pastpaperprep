@@ -79,7 +79,7 @@ Students use these notes to learn a topic from scratch and to revise before Pape
   - Use the precise wording mark schemes reward. The PC holds the *address of the next instruction*, not the instruction. A binary search needs *sorted* data. A primary key *uniquely identifies each record*.
 - **Definitions:** a "Define" is usually worth 1–2 marks. Every `definition` block and glossary entry gives the full meaning that earns them, as the pack's mark schemes show. Keep the CS term exact and the rest plain.
 - **Explanations:** cause → mechanism → effect, one link per sentence. Mark schemes award each link.
-- **Comparisons:** "compare" and "distinguish" answers name both items in every point ("RAM is volatile, whereas ROM keeps its contents without power").
+- **Comparisons.** Use the guide's meanings (`command-terms.json`). "Compare" asks for similarities ("both RAM and ROM are primary memory the CPU reads directly"). "Distinguish" asks for differences. "Compare and contrast" (the guide's own wording, e.g. A2.2.3) asks for both. Every point names both items ("RAM is volatile, whereas ROM keeps its contents without power"). Old past papers say "compare" loosely; write new questions with the term that fits the answer.
 - **Evaluation:** "evaluate", "discuss" and "to what extent" answers weigh advantages against limitations for the stated scenario, and end with a justified judgement. Paper 1's case-study section rewards this.
 - **Real-world claims:** describe how technologies work, not market facts. No live statistics (current speeds, prices, market shares) and no product claims that change. If a named event or law is used (a data-protection law, a well-known breach), check it against a primary source and put the URL in your writer notes.
 - **Neutral tone** on ethics: present the stakeholders and both sides, then judge from the scenario.
@@ -148,7 +148,7 @@ Each example and check carries `"verify": { "kind": …, "truth": …, …option
   - If the lesson shows the calling code as its own block, repeat those lines in `python`/`java` so the check runs what the student sees.
   - Tree answers (insert, delete, sketch): pin the shape with an `output` check on a traversal (pre-order fixes a BST's shape), and give a sketch example `explanation` phrases, one per parent–child link ("31 is the left child of 47").
   - Python and Java must print the same, so avoid output that the two languages format differently: floats, the way a whole list prints, and `True`/`true`.
-  - Java isn't run on this Mac yet (the gate warns); read your Java line by line.
+  - The gate compiles and runs the Java (OpenJDK) next to the Python and fails if they print differently. Code with no `output` check isn't run, so read that Java line by line.
 - **Number bases: `base`.** `"base": 2 | 8 | 10 | 16` is the base of the *answer*, with an optional `"bits"`. `truth` is the value computed from the question: `"128 + 32 + 16 + 4 + 2"`, `"11*16 + 6"`. When the question gives a decimal number to convert, write `"Integer(157)"`. The answer marks its base (`$1011\,0110_2$`).
 - **Boolean expressions: `boolean`.** `truth` is the question's expression or circuit in words: `"NOT (A AND B) OR C"`.
   - The answer must be logically equivalent to it.
@@ -233,7 +233,7 @@ Read the lesson blind, against the pack, the guide and this brief. Work out ever
 1. **Accuracy:**
    - every statement, step, answer, option, trace row, code line and figure is correct computer science;
    - each `verify.truth` matches the question;
-   - each program does what the text says in *both* languages. Read the Java line by line, because the gate can't run it yet: types, semicolons, `.equals()` for strings, `.length` versus `.size()`, integer division;
+   - each program does what the text says in *both* languages. The gate runs Java for `output` checks; read every Java block anyway, and any block with no `output` check line by line: types, semicolons, `.equals()` for strings, `.length` versus `.size()`, integer division;
    - each figure matches its alt text.
 2. **General statements.** For every definition, rule, cheat-sheet line, takeaway and exam tip, look for a counterexample or an unstated condition (errata rule 1). Check these classic errors explicitly:
    - **Hardware:**

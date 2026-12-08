@@ -1,0 +1,870 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "3.16",
+  "slug": "distributed-databases",
+  "title": "Distributed databases",
+  "level": "AHL",
+  "topic": 3,
+  "summary": "A [[distributed-database|distributed database]] stores one database at several sites linked by a network, yet users see a single database. Splitting and copying the data can make it faster, scalable and fault tolerant. The price is keeping every site consistent, so each [[transaction|transaction]] must still keep the [[acid|ACID]] properties at every site it touches.",
+  "goals": [
+    {
+      "text": "Describe a distributed database, and explain why keeping its data consistent is harder than in one central database.",
+      "bullets": [
+        "A3.4.4"
+      ]
+    },
+    {
+      "text": "Describe data [[partitioning|partitioning]] and [[replication|replication]], and compare them.",
+      "bullets": [
+        "A3.4.4"
+      ]
+    },
+    {
+      "text": "Explain how ACID, and two-phase commit for [[atomicity|atomicity]], keeps a transaction reliable when it changes data at several sites.",
+      "bullets": [
+        "A3.4.4"
+      ]
+    },
+    {
+      "text": "Explain how concurrency control stops transactions at two sites from losing each other's updates.",
+      "bullets": [
+        "A3.4.4"
+      ]
+    },
+    {
+      "text": "Describe distribution transparency, location transparency and global query processing.",
+      "bullets": [
+        "A3.4.4"
+      ]
+    },
+    {
+      "text": "Describe how a distributed database gives [[fault-tolerance|fault tolerance]], [[scalability|scalability]] and data security, and evaluate one for a scenario.",
+      "bullets": [
+        "A3.4.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.7",
+    "2.1",
+    "3.13"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "distributed database features",
+    "partitioning vs replication",
+    "two-phase commit",
+    "ACID in a distributed database",
+    "location transparency",
+    "horizontal and vertical fragmentation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-atomicity",
+      "prompt": "A transaction moves 40 points between two loyalty accounts. The server crashes after the debit but before the credit. What must happen on restart?",
+      "hint": "A transaction is all or nothing.",
+      "options": [
+        {
+          "text": "the half-done change is undone, so neither account has changed",
+          "correct": true
+        },
+        {
+          "text": "the second account is credited to finish the job",
+          "correct": false
+        },
+        {
+          "text": "the debit is kept, and the 40 points are lost",
+          "correct": false
+        },
+        {
+          "text": "nothing, until someone notices",
+          "correct": false
+        }
+      ],
+      "explain": "Atomicity makes a transaction all or nothing, so the debit is rolled back. Revise it in {{lesson:3.13}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the half-done change is undone, so neither account has changed"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-distributed-system",
+      "prompt": "Which of these is a [[distributed-system|distributed system]]?",
+      "hint": "Look for several computers working together as one.",
+      "options": [
+        {
+          "text": "a ride-booking service whose servers in several countries act as one",
+          "correct": true
+        },
+        {
+          "text": "a laptop running a word processor offline",
+          "correct": false
+        },
+        {
+          "text": "one web server with one large disk",
+          "correct": false
+        },
+        {
+          "text": "a phone with two apps open",
+          "correct": false
+        }
+      ],
+      "explain": "Only the ride-booking service runs on several networked computers that act as one. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a ride-booking service whose servers in several countries act as one"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-and-why",
+      "heading": "What a distributed database is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bike-hire company, Cyclo, runs in Dublin, Madrid and Oslo. Riders want quick answers, and Cyclo wants one set of records, not three."
+        },
+        {
+          "type": "definition",
+          "term": "distributed database",
+          "statement": "A single logical database whose data is stored at several sites (computers at different locations), linked by a network and managed by a distributed database management system (DDBMS), so that users see it as one database.",
+          "plain": "One database, kept in several places, that behaves as if it were in one place."
+        },
+        {
+          "type": "text",
+          "text": "It is a [[distributed-system|distributed system]] whose job is storing data. Each site has its own processor and storage and answers local queries itself. The DDBMS knows where every piece of data is held and passes requests between sites."
+        },
+        {
+          "type": "text",
+          "text": "A centralised database keeps everything on one server. The two compare like this, and \"evaluate a move to a distributed database\" answers weigh exactly these points:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Factor} & \\text{Centralised} & \\text{Distributed} \\\\ \\hline \\text{Access speed} & \\text{distant users wait on one server} & \\text{a nearby site answers most queries} \\\\ \\text{Effect of one failure} & \\text{everyone stops} & \\text{the other sites keep working} \\\\ \\text{Keeping data consistent} & \\text{one copy, so easy} & \\text{every copy updated across a network} \\\\ \\text{Security exposure} & \\text{one site to protect} & \\text{more sites and links to attack} \\\\ \\text{Cost and maintenance} & \\text{one server to run} & \\text{several servers to run and secure} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Data consistency. Every site, and every copy of a piece of data, must show the same correct value. In a distributed database, one change may have to reach several sites over a network that can be slow or fail."
+        },
+        {
+          "type": "text",
+          "text": "If it doesn't, the sites disagree: Dublin might still show a bike as free after Madrid has hired it out. Most features in this lesson exist to stop this."
+        },
+        {
+          "type": "figure",
+          "id": "3-16-sites",
+          "alt": "Three drum-shaped database servers joined through a cloud labelled network. Top left is the Dublin server, holding the Dublin rows of the Bikes table and a full copy of the Prices table. Top right is the Madrid server, holding the Madrid rows of Bikes and a full copy of Prices. At the bottom is the Oslo server, holding the Oslo rows of Bikes and a full copy of Prices. Each server is joined to the network cloud by a two-headed arrow. A dashed frame around everything is labelled one distributed database.",
+          "caption": "Cyclo's distributed database. The Bikes table is split by city; the small Prices table is copied to every site."
+        },
+        {
+          "type": "example",
+          "id": "ex-consistency-harder",
+          "question": "A hotel group is moving from one central database to a distributed database with a server in each of its five countries. Explain why keeping the data consistent will be harder after the move. [3]",
+          "steps": [
+            "Say what changes about where the data is held.",
+            "Cause and mechanism: updates have to travel between sites over a network.",
+            "Effect: what staff could see, with an example from the hotels."
+          ],
+          "answer": "In the distributed database the same data, such as room availability, may be held at several sites, so one update must reach every site that holds it. Updates travel between sites over a network, which adds delay and can fail, so for a time some sites may still hold the old value. Staff at different sites could then see different availability and book the same room twice, so the DDBMS must coordinate updates across the sites.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "same data at several sites; updates cross a network with delay or failure; sites may hold old values and disagree",
+            "requires": [
+              [
+                "several sites",
+                "more than one site"
+              ],
+              "network",
+              [
+                "old value",
+                "out-of-date"
+              ],
+              [
+                "coordinate",
+                "synchronise"
+              ]
+            ],
+            "forbids": [
+              "easier to keep consistent"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-price-mismatch",
+          "prompt": "Cyclo raises its hourly price. A rider in Oslo is quoted the new price, while a rider in Madrid is still quoted the old one. What has gone wrong?",
+          "hint": "Is the Prices table split up, or copied?",
+          "options": [
+            {
+              "text": "the update has not yet reached every copy, so the copies are inconsistent",
+              "correct": true
+            },
+            {
+              "text": "the Prices table is partitioned, so each site keeps its own prices",
+              "correct": false
+            },
+            {
+              "text": "the Madrid server has crashed and lost its data",
+              "correct": false
+            },
+            {
+              "text": "the Oslo server has applied the change twice",
+              "correct": false
+            }
+          ],
+          "explain": "Prices is replicated, and one copy is out of date. Partitioned data is stored once, so it can't disagree with itself. A crashed server couldn't quote any price, and applying the same new price twice gives the same price.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the update has not yet reached every copy, so the copies are inconsistent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "partition-replicate",
+      "heading": "Partitioning and replication",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A library network could keep each branch's loans at that branch, and give every branch a copy of the catalogue. Those are the two ways to place data."
+        },
+        {
+          "type": "definition",
+          "term": "data partitioning",
+          "statement": "Dividing a database's tables into parts, called partitions or fragments, and storing each part at a different site, usually the site whose users need it most.",
+          "plain": "Cut the data up and keep each piece where it is used."
+        },
+        {
+          "type": "text",
+          "text": "Horizontal [[partitioning|partitioning]] splits a table by rows. Cyclo keeps the Dublin bikes' rows on the Dublin server, and so on. Every partition has the same columns."
+        },
+        {
+          "type": "text",
+          "text": "Vertical partitioning splits a table by columns: Riders' contact details at one site, payment details at a better-protected one. Each part keeps the [[primary-key|primary key]], so rows can be joined back."
+        },
+        {
+          "type": "text",
+          "text": "Partitioned data is stored once. Local queries are fast; a query needing another site's partition fetches it over the network."
+        },
+        {
+          "type": "definition",
+          "term": "replication",
+          "statement": "Storing copies of the same data at more than one site, and updating every copy whenever the data changes.",
+          "plain": "Keep the same data in several places."
+        },
+        {
+          "type": "text",
+          "text": "Full replication puts a copy at every site; partial replication at only some. Cyclo copies its small Prices table everywhere, because every hire reads it and it rarely changes."
+        },
+        {
+          "type": "text",
+          "text": "[[replication|Replication]] is deliberate [[data-redundancy|data redundancy]]. Reads get faster, because the nearest copy can answer, and the data survives the loss of one site. Writes get slower, because every copy must be updated, and copies can drift apart."
+        },
+        {
+          "type": "text",
+          "text": "Synchronous replication updates every copy before confirming the change, so copies agree but writes wait for the slowest site. Asynchronous replication confirms first and updates the other copies soon after: faster, but a copy can briefly be out of date."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-partition-replicate",
+          "question": "Compare data partitioning and replication in a distributed database. [4]",
+          "steps": [
+            "Name both techniques in every sentence, joined by \"whereas\".",
+            "Cover four differences: how many copies, the cost of a write, the speed of a read, and what happens when a site fails."
+          ],
+          "answer": "Partitioning stores each part of the data at only one site, whereas replication stores copies of the same data at several sites. With partitioning a write updates a single copy, whereas with replication every copy must be updated, so writes are slower and copies can become inconsistent. Replication lets a read be answered from the nearest copy, whereas a partition held at a distant site must be fetched over the network. If one site fails, replicated data is still available from another copy, whereas a partition stored only at that site is unavailable until the site recovers.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "partition: one copy per part at one site; replication: copies at several sites; writes, reads, failure compared",
+            "requires": [
+              "whereas",
+              [
+                "only one site",
+                "one site"
+              ],
+              [
+                "every copy",
+                "all copies"
+              ],
+              [
+                "nearest copy",
+                "closest copy"
+              ],
+              [
+                "still available",
+                "available from another"
+              ],
+              "unavailable"
+            ],
+            "forbids": [
+              "partitioning stores copies",
+              "replication stores each part at only one site"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-placement",
+          "prompt": "Cyclo's Hires table grows by thousands of rows a day, and staff in each city only ever look at their own city's hires. How should the table be stored?",
+          "hint": "Who uses which rows?",
+          "options": [
+            {
+              "text": "horizontal partitioning by city",
+              "correct": true
+            },
+            {
+              "text": "full replication at every site",
+              "correct": false
+            },
+            {
+              "text": "vertical partitioning, one column per site",
+              "correct": false
+            },
+            {
+              "text": "one copy, on the Dublin server only",
+              "correct": false
+            }
+          ],
+          "explain": "Each city uses its own rows, so splitting by rows keeps them local. Full replication would send thousands of writes a day to every site. Splitting by columns separates fields that are always used together, and one Dublin copy makes Madrid and Oslo wait on the network.",
+          "verify": {
+            "kind": "choice",
+            "truth": "horizontal partitioning by city"
+          }
+        }
+      ]
+    },
+    {
+      "id": "acid",
+      "heading": "ACID across sites",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A journey with two train companies only works if both seats are reserved. One seat without the other is useless."
+        },
+        {
+          "type": "text",
+          "text": "A [[transaction|transaction]] may change data at several sites. [[acid|ACID]] ({{lesson:3.13}}) must still hold, so it is processed reliably even though the sites are separate computers."
+        },
+        {
+          "type": "definition",
+          "term": "distributed transaction",
+          "statement": "A transaction that reads or changes data at two or more sites, and must be committed at all of them or rolled back at all of them.",
+          "plain": "One unit of work that touches several sites."
+        },
+        {
+          "type": "text",
+          "text": "[[atomicity|Atomicity]]. The whole transaction is committed at every site, or rolled back at every site. If one site fails, the parts already done at the other sites are undone too."
+        },
+        {
+          "type": "text",
+          "text": "Consistency. Every site the transaction touches moves from one valid state to another, so the database's rules hold at every site."
+        },
+        {
+          "type": "text",
+          "text": "[[isolation|Isolation]]. Other transactions, at any site, can't see or change the data until this one finishes (concurrency control, next section)."
+        },
+        {
+          "type": "text",
+          "text": "[[durability|Durability]]. Committed changes are written to non-volatile storage at each site, so they survive a crash at any site."
+        },
+        {
+          "type": "text",
+          "text": "Two-phase commit. Sites can't just commit one after another, because a later site might fail after an earlier one committed. So a coordinator site runs two phases."
+        },
+        {
+          "type": "text",
+          "text": "1. Prepare phase. The coordinator asks every site to get ready. Each site logs the changes without making them permanent, then votes yes or no."
+        },
+        {
+          "type": "text",
+          "text": "2. Commit phase. If every site voted yes, the coordinator tells them all to commit. If any site voted no, or didn't reply in time, it tells them all to roll back."
+        },
+        {
+          "type": "figure",
+          "id": "3-16-two-phase-commit",
+          "alt": "Flowchart of two-phase commit. Start leads down to a process box, Coordinator sends PREPARE to every site. This leads down to Each site writes its changes to its log and votes Yes or No. This leads down to a decision, Every site voted Yes in time? Yes goes down to Coordinator sends COMMIT and every site makes its changes permanent, which leads down to End. No goes right to Coordinator sends ROLLBACK and every site undoes its changes, and a line from that box runs down and enters End from the right.",
+          "caption": "Two-phase commit. One no vote, or one site that doesn't answer, rolls the transaction back everywhere."
+        },
+        {
+          "type": "example",
+          "id": "ex-atomicity-sites",
+          "question": "A rider whose account is stored on Cyclo's Oslo server hires a bike in Dublin. One transaction marks the bike as hired on the Dublin server and charges the rider's account on the Oslo server. Describe how atomicity is kept for this transaction. [3]",
+          "steps": [
+            "State the all-or-nothing rule for both servers.",
+            "Say what happens if either server fails.",
+            "Say when the changes become permanent."
+          ],
+          "answer": "The hire is treated as one indivisible transaction across both servers, so it is completed on both the Dublin and the Oslo servers or on neither. If the update fails on either server, the transaction is rolled back on both, so the bike is never marked as hired without the rider being charged. Only when both servers have confirmed they are ready does the coordinator send the commit, and the changes then become permanent on both servers.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "one indivisible transaction; completed on both or neither; failure on either rolls back both; commit only after both are ready",
+            "requires": [
+              [
+                "indivisible",
+                "all or nothing"
+              ],
+              [
+                "on neither",
+                "not at all"
+              ],
+              "rolled back on both",
+              [
+                "confirmed they are ready",
+                "voted yes"
+              ],
+              "commit"
+            ],
+            "forbids": [
+              "one server at a time",
+              "commits on the Dublin server first"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-acid-role",
+          "question": "Explain how consistency, isolation and durability help a distributed database process transactions reliably. [3]",
+          "steps": [
+            "One sentence per property: what it guarantees across the sites, and how."
+          ],
+          "answer": "Consistency means each transaction moves every site it touches from one valid state to another, so rules such as unique keys hold at all sites. Isolation means concurrency control stops other transactions, at any site, from seeing or changing the data until the transaction has finished, so it behaves as if it ran alone. Durability means each site writes committed changes to non-volatile storage, so they survive a crash or power cut at any site.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "consistency: valid state at every site; isolation: concurrency control, as if alone; durability: committed changes on non-volatile storage survive crashes",
+            "requires": [
+              "valid state",
+              "concurrency control",
+              [
+                "as if it ran alone",
+                "as if run alone"
+              ],
+              "non-volatile",
+              [
+                "survive a crash",
+                "survives a crash"
+              ]
+            ],
+            "forbids": [
+              "durability means the transaction is fast"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-no-reply",
+          "prompt": "During the prepare phase of a transfer, the Madrid server votes yes, but the Oslo server doesn't reply before the time limit. What does the coordinator do?",
+          "hint": "The coordinator needs every site's answer before it can commit anything.",
+          "options": [
+            {
+              "text": "tells every site to roll back",
+              "correct": true
+            },
+            {
+              "text": "commits on Madrid only and retries Oslo later",
+              "correct": false
+            },
+            {
+              "text": "commits on both, since no site voted no",
+              "correct": false
+            },
+            {
+              "text": "waits for Oslo however long it takes, holding all the locks",
+              "correct": false
+            }
+          ],
+          "explain": "No reply counts as no, so the whole transaction is rolled back everywhere. Committing on Madrid alone breaks atomicity, and silence is not a yes vote. Waiting for ever would block every other transaction that needs the locked data.",
+          "verify": {
+            "kind": "choice",
+            "truth": "tells every site to roll back"
+          }
+        }
+      ]
+    },
+    {
+      "id": "concurrency",
+      "heading": "Concurrency control",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two ticket sellers at different counters sell the last seat at the same moment. Without a rule for taking turns, both sales go through."
+        },
+        {
+          "type": "definition",
+          "term": "concurrency control",
+          "statement": "The methods a DBMS uses to manage transactions that run at the same time, so that the result is the same as running them one after another and no update is lost.",
+          "plain": "Making simultaneous users take turns with the same data."
+        },
+        {
+          "type": "text",
+          "text": "Users at every site work at once, and an item may be replicated at several sites. So transactions at two sites can change the same item at the same moment."
+        },
+        {
+          "type": "text",
+          "text": "Lost update. A Dublin station has 9 e-bikes free. A Dublin clerk hires out 2 while a group booking made through the Madrid server takes 3. Both transactions read the value before either writes."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|l|c} \\text{Time} & \\text{Dublin clerk} & \\text{Madrid booking} & \\text{Bikes free} \\\\ \\hline 1 & \\text{reads 9} & & 9 \\\\ 2 & & \\text{reads 9} & \\\\ 3 & \\text{writes } 9 - 2 = 7 & & 7 \\\\ 4 & & \\text{writes } 9 - 3 = 6 & 6 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "The value should be $9 - 2 - 3 = 4$. Madrid's write overwrote Dublin's, so Dublin's update was lost. The database now says 6 bikes are free when only 4 are."
+        },
+        {
+          "type": "text",
+          "text": "Locking. Before reading an item it will change, a transaction locks it, on every copy if it is replicated. Other transactions that want the item wait until the lock is released at commit. Madrid would wait, then read 7 and write 4."
+        },
+        {
+          "type": "text",
+          "text": "Timestamps. Each transaction gets a timestamp, and conflicting operations run in timestamp order. One that would break the order is rolled back and restarted."
+        },
+        {
+          "type": "text",
+          "text": "Locks held across sites can cause [[deadlock|deadlock]]: two transactions each hold a lock the other needs. The DDBMS detects the cycle and rolls one transaction back ({{lesson:1.15}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-concurrency-need",
+          "question": "A concert-ticket company stores seat availability at sites in three cities. Explain why its distributed database needs concurrency control. [3]",
+          "steps": [
+            "Cause: customers at different sites act at the same moment.",
+            "Mechanism: what goes wrong without control.",
+            "Effect: what control does, with one method named."
+          ],
+          "answer": "Customers at different sites can try to book the same seat at the same moment, so two transactions may read and change the same data concurrently. Without control, both could read the seat as free and both bookings could be written, so one update overwrites the other and is lost. Concurrency control, such as locking the seat's record at every site until the first booking commits, makes the second transaction wait, so the result is the same as running them one after the other.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "simultaneous transactions at different sites; both read free, one update overwrites and is lost; locking makes the second wait so result equals serial order",
+            "requires": [
+              [
+                "same moment",
+                "concurrently"
+              ],
+              [
+                "overwrites",
+                "lost"
+              ],
+              [
+                "locking",
+                "lock"
+              ],
+              "wait",
+              "one after the other"
+            ],
+            "forbids": [
+              "concurrency control speeds up"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lost-update-value",
+          "prompt": "A sports shop's distributed database records 15 helmets in stock. A till at one branch sells 4 while the website, run from another site, sells 6. There is no concurrency control: both transactions read the stock before either writes, and the website writes last. What stock does the database then record?",
+          "hint": "Each transaction subtracts its own sale from the value it read. Whose write survives?",
+          "answer": {
+            "value": 9,
+            "tolerance": 0
+          },
+          "explain": "Both read 15. The till writes 11, then the website writes 15 − 6 = 9 over it, so the till's sale is lost. The true stock is 5.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "15 - 6",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "transparency-queries",
+      "heading": "Transparency and global queries",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When you send a message, you don't choose which data centre stores it. The system hides that."
+        },
+        {
+          "type": "definition",
+          "term": "distribution transparency",
+          "statement": "The property that users and programs can use a distributed database as if it were one centralised database, without needing to know that its data is split, copied or spread across sites.",
+          "plain": "The splitting and copying are hidden."
+        },
+        {
+          "type": "definition",
+          "term": "location transparency",
+          "statement": "A kind of distribution transparency in which a user can query any data without knowing, or stating, which site stores it, so the same query works wherever the data is held.",
+          "plain": "You ask for the data, not for the place."
+        },
+        {
+          "type": "text",
+          "text": "It also hides partitioning (users query whole tables) and replication (users never choose a copy). Programs stay simpler, and data can move between sites with no query rewritten."
+        },
+        {
+          "type": "definition",
+          "term": "global query processing",
+          "statement": "The way a DDBMS answers a query that needs data from more than one site: it splits the query into sub-queries, sends each to a site holding the data, and combines the partial results into one answer.",
+          "plain": "One question, answered by several sites together."
+        },
+        {
+          "type": "text",
+          "text": "1. Find which sites hold the data the query needs."
+        },
+        {
+          "type": "text",
+          "text": "2. Split the query into sub-queries and send one to each site."
+        },
+        {
+          "type": "text",
+          "text": "3. Each site runs its sub-query on its own data, in parallel."
+        },
+        {
+          "type": "text",
+          "text": "4. Combine the partial results into one answer for the user."
+        },
+        {
+          "type": "figure",
+          "id": "3-16-global-query",
+          "alt": "Diagram of a global query. At the top, a box labelled analyst in Madrid, one SQL query. A two-headed arrow labelled query down, combined result up joins it to a box below labelled distributed DBMS query processor. From the query processor, two-headed arrows labelled sub-query and rows run down-left to the Dublin server and down-right to the Oslo server, both drawn as drums.",
+          "caption": "A global query. The analyst writes one query; the DDBMS decides which sites to ask."
+        },
+        {
+          "type": "text",
+          "text": "Sending data between sites is the slowest part, so the processor filters and summarises at each site and sends only small results. For the number of long hires per city, each site sends back one count, not every hire."
+        },
+        {
+          "type": "example",
+          "id": "ex-global-query",
+          "question": "A supermarket chain's distributed database stores each region's sales at that region's site. A manager at head office asks for the total sales of one product across all regions. Describe how the DDBMS processes this global query. [4]",
+          "steps": [
+            "Follow the four steps: find the sites, split, run locally, combine.",
+            "Say what crosses the network, and what the manager sees."
+          ],
+          "answer": "The DDBMS's query processor finds which sites hold sales data for the product, which here is every regional site. It splits the query into sub-queries and sends one to each regional site. Each site totals the product's sales from its own partition, so only one small total per site is sent back across the network. The query processor adds the regional totals and returns a single figure to the manager, who never needs to know where the data is stored.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "find the sites; split into sub-queries; each site totals locally and sends a small result; combine into one answer",
+            "requires": [
+              [
+                "finds which sites",
+                "which sites hold"
+              ],
+              "sub-queries",
+              [
+                "its own partition",
+                "locally"
+              ],
+              [
+                "adds the regional totals",
+                "combines"
+              ],
+              [
+                "single figure",
+                "one answer"
+              ]
+            ],
+            "forbids": [
+              "sends all its sales rows"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-moved-table",
+          "prompt": "Cyclo moves the Riders table from its Madrid server to its Oslo server. The app's queries keep working without a single change. Which feature makes this possible?",
+          "hint": "The queries never said where the table was.",
+          "options": [
+            {
+              "text": "location transparency",
+              "correct": true
+            },
+            {
+              "text": "replication",
+              "correct": false
+            },
+            {
+              "text": "atomicity",
+              "correct": false
+            },
+            {
+              "text": "vertical partitioning",
+              "correct": false
+            }
+          ],
+          "explain": "The queries name the table, not its site, so moving it changes nothing for them. Replication makes copies, atomicity is about transactions, and vertical partitioning splits columns.",
+          "verify": {
+            "kind": "choice",
+            "truth": "location transparency"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reliability-scale-security",
+      "heading": "Fault tolerance, scalability and security",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A city with several bridges isn't cut off when one closes."
+        },
+        {
+          "type": "definition",
+          "term": "fault tolerance",
+          "statement": "The ability of a system to keep working, perhaps more slowly, when a component such as a server, disk or network link fails.",
+          "plain": "One failure doesn't stop the whole system."
+        },
+        {
+          "type": "text",
+          "text": "If one site fails, the other sites keep running, so no one server is a single point of failure. That is [[fault-tolerance|fault tolerance]]. Data replicated elsewhere can still be read from another copy."
+        },
+        {
+          "type": "text",
+          "text": "Data stored only at the failed site is unavailable until it recovers, so important partitions are replicated too. A returning site applies the committed changes it missed before serving users."
+        },
+        {
+          "type": "text",
+          "text": "[[scalability|Scalability]]. It grows by adding sites and spreading partitions across them, not by buying one ever-bigger server. If Cyclo opens in Lisbon, a Lisbon site keeps those riders fast."
+        },
+        {
+          "type": "text",
+          "text": "Data security. More sites and links mean more places to attack. Data moving between sites is encrypted, every site enforces the same access rights, and sites authenticate each other."
+        },
+        {
+          "type": "text",
+          "text": "Partitioning can help: sensitive data can stay at one well-protected site, or in the country whose data-protection laws apply."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-vets",
+          "question": "A chain of 30 veterinary clinics in four countries keeps all its records on one central server at its head office. It plans to switch to a distributed database with a server in each country. Evaluate this plan. [5]",
+          "steps": [
+            "Give two advantages, each tied to the clinics.",
+            "Give two disadvantages, each tied to the clinics.",
+            "End with a judgement that follows from what you weighed."
+          ],
+          "answer": "Each clinic would query a server in its own country, so looking up an animal's record would be faster than reaching the head office. If one country's server failed, the clinics elsewhere would keep working, and records replicated to another site would still be available, so the chain no longer has a single point of failure. However, keeping four servers consistent is harder: an animal treated in two countries needs updates at both sites, which needs two-phase commit and adds network delay. Four servers also give attackers more places to target, and each must be secured, backed up and maintained, which costs more than one server. On balance the plan is worthwhile, because clinics need fast access and must keep working during an outage, provided key records are replicated to a second site and the links between sites are encrypted.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "faster local access; no single point of failure; consistency harder; more to secure and maintain; justified judgement",
+            "requires": [
+              [
+                "faster",
+                "quicker"
+              ],
+              "single point of failure",
+              "consistent",
+              [
+                "attackers",
+                "secured"
+              ],
+              [
+                "costs more",
+                "more expensive"
+              ],
+              "On balance"
+            ],
+            "forbids": [
+              "has no disadvantages"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-site-down",
+          "prompt": "Cyclo's Madrid server fails. Which of these can riders in Dublin and Oslo still use?",
+          "hint": "Which table has copies at the other sites, and which is stored only once?",
+          "options": [
+            {
+              "text": "the Prices table, because full copies are held at their own sites",
+              "correct": true
+            },
+            {
+              "text": "the Madrid bikes' rows, because every site holds them too",
+              "correct": false
+            },
+            {
+              "text": "nothing, because the database is one system",
+              "correct": false
+            },
+            {
+              "text": "all the data, because a distributed database never loses access to any of it",
+              "correct": false
+            }
+          ],
+          "explain": "Prices is replicated at every site, so Dublin and Oslo still have it. The Madrid bike rows are partitioned to Madrid only, so they are unavailable until it recovers. The other sites keep working, so it isn't \"nothing\".",
+          "verify": {
+            "kind": "choice",
+            "truth": "the Prices table, because full copies are held at their own sites"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Distributed atomicity: a transaction commits at every site it touches or rolls back at all of them. Two-phase commit: COMMIT only if every site votes yes in the prepare phase; one no, or no reply in time, means rollback everywhere."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Partitioning stores each part of the data at one site only (horizontal: by rows; vertical: by columns), whereas replication stores copies at several sites. Replication speeds up reads and gives fault tolerance, but every write must reach every copy."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A distributed database is one logical database stored at several networked sites, which its DBMS presents to users as one database. Its hardest job is keeping every copy consistent."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Concurrency control (locking or timestamps) makes transactions that change the same data take turns. Without it, two that both read a value before either writes can lose one update."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Location transparency: a query names the data, not its site. Global query processing splits a query into sub-queries for the sites holding the data, runs them there and combines the results."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Fault tolerance: when one site fails, the others keep working and replicated data stays available; data stored only at the failed site is unavailable until it recovers."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Treating partitioning and replication as the same thing. Partitioning stores each part of the data once, at one site; replication stores copies of the same data at several sites.",
+    "Writing that atomicity means \"the transaction finishes\". Across sites it means all sites commit or all roll back.",
+    "Claiming replication makes everything faster. Reads get faster, but every write must update every copy, so writes get slower.",
+    "Saying a distributed database never loses access to data when a site fails. Only replicated data stays available; a partition stored only at the failed site is unavailable until it recovers.",
+    "Calling location transparency a security feature. It hides where data is stored to make queries simpler; it doesn't protect the data."
+  ],
+  "examTips": [
+    "\"Describe the features\" of a distributed database (Paper 1, section A): name each feature and say what it does in the same sentence (\"replication keeps copies at several sites, so the data survives one site failing\"). A list of names earns little.",
+    "\"Describe how atomicity\" works across sites: say it is all or nothing on every site, a failure at any site rolls it back everywhere, and changes become permanent only at commit. Each is a separate point.",
+    "\"Compare\" partitioning and replication: name both in every sentence, joined by \"whereas\".",
+    "\"Evaluate\" or \"discuss\" a move to a distributed database (Paper 1, especially the section B case study): weigh speed, fault tolerance and scalability against consistency, security and cost for that scenario, then give a supported judgement."
+  ],
+  "readingMinutes": 33
+}

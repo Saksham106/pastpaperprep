@@ -1,0 +1,846 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "4.4",
+  "slug": "feature-selection-and-dimensionality-reduction",
+  "title": "Feature selection and dimensionality reduction",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "A model trained on every column it can get can do worse, not better. [[feature-selection|Feature selection]] keeps the informative [[feature|features]], using filter, wrapper or embedded methods. [[dimensionality-reduction|Dimensionality reduction]] eases the [[curse-of-dimensionality|curse of dimensionality]]: sparse data, less meaningful distances, overfitting and high costs.",
+  "goals": [
+    {
+      "text": "Define a feature and describe the role of feature selection.",
+      "bullets": [
+        "A4.2.2"
+      ]
+    },
+    {
+      "text": "Describe filter, wrapper and embedded methods, and compare their strengths and limits.",
+      "bullets": [
+        "A4.2.2"
+      ]
+    },
+    {
+      "text": "Describe the steps of forward selection without code.",
+      "bullets": [
+        "A4.2.2"
+      ]
+    },
+    {
+      "text": "Explain the curse of dimensionality: sparsity, sample size, distances, overfitting, computation, memory and visualization.",
+      "bullets": [
+        "A4.2.3"
+      ]
+    },
+    {
+      "text": "Explain how reducing dimensions helps a model, and what it costs.",
+      "bullets": [
+        "A4.2.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.1",
+    "4.3"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "feature selection machine learning",
+    "filter wrapper embedded methods",
+    "curse of dimensionality",
+    "dimensionality reduction",
+    "forward selection backward elimination",
+    "too many features overfitting"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-label",
+      "prompt": "A model predicts a flat's rent from its floor area and bedrooms, trained on past lettings with their rents. What is the rent in this data?",
+      "hint": "Which value does the model learn to output?",
+      "options": [
+        {
+          "text": "the label the model learns to predict",
+          "correct": true
+        },
+        {
+          "text": "one of the input features",
+          "correct": false
+        },
+        {
+          "text": "an outlier to be removed",
+          "correct": false
+        },
+        {
+          "text": "a value the model ignores",
+          "correct": false
+        }
+      ],
+      "explain": "The known output is the label; floor area and bedrooms are inputs. Nothing marks rent as extreme or unused. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the label the model learns to predict"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-irrelevant",
+      "prompt": "A data set for predicting a student's exam grade includes a column of random student ID numbers. What should data cleaning do with it?",
+      "hint": "Could the ID number tell the model anything about the grade?",
+      "options": [
+        {
+          "text": "filter it out as irrelevant",
+          "correct": true
+        },
+        {
+          "text": "normalize it to the range 0 to 1",
+          "correct": false
+        },
+        {
+          "text": "impute the mean ID into any gaps",
+          "correct": false
+        },
+        {
+          "text": "keep it, since more columns always help",
+          "correct": false
+        }
+      ],
+      "explain": "A random ID has no link to the grade, so it is irrelevant. Scaling or imputing still keeps a useless column. Revise it in {{lesson:4.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "filter it out as irrelevant"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "features",
+      "heading": "Features and the role of feature selection",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An estate agent guessing a flat's rent looks at its floor area and location, not the colour of its front door. Some facts about a record help a prediction, and some don't."
+        },
+        {
+          "type": "definition",
+          "term": "feature",
+          "statement": "A measurable property of each record in a data set that a model uses as an input, such as a flat's floor area; also called an attribute or input variable.",
+          "plain": "One column of the data that the model learns from."
+        },
+        {
+          "type": "text",
+          "text": "In [[supervised-learning|supervised learning]], each record has [[feature|features]] (the inputs) and a label (the output to predict). A data set with 40 features describes each record by 40 values, so it has 40 dimensions."
+        },
+        {
+          "type": "text",
+          "text": "A feature is irrelevant when it has no link to the label, such as an account number, and redundant when it repeats another, such as height in inches beside height in centimetres."
+        },
+        {
+          "type": "definition",
+          "term": "feature selection",
+          "statement": "Choosing a subset of the most informative features in a data set, and removing irrelevant and redundant ones, leaving the kept features unchanged.",
+          "plain": "Keeping the useful columns and dropping the rest."
+        },
+        {
+          "type": "text",
+          "text": "Irrelevant features add noise, so the model may learn chance patterns: [[overfitting|overfitting]], good on its [[training-data|training data]] but worse on new data. Every extra feature also costs training time and memory, and fewer inputs make a model easier to explain."
+        },
+        {
+          "type": "example",
+          "id": "ex-role-selection",
+          "question": "A gym chain trains a model to predict which members will leave. Each member record has 65 features, including membership number, visits per week and the colour of the member's locker. Describe the role of feature selection for this model. [3]",
+          "steps": [
+            "Say what feature selection keeps and what it removes, with an example from the gym's data.",
+            "Then give two separate effects on the model, one per sentence."
+          ],
+          "answer": "Feature selection keeps the most informative features, such as visits per week, and removes irrelevant ones, such as membership number and locker colour. With fewer irrelevant features the model is less likely to learn chance patterns, so it overfits less and predicts better for new members. Training on fewer features also takes less time and memory.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "keeps the most informative features and removes irrelevant ones; less overfitting; less time and memory",
+            "requires": [
+              [
+                "most informative",
+                "most useful"
+              ],
+              [
+                "removes irrelevant",
+                "removes"
+              ],
+              [
+                "overfits less",
+                "less overfitting"
+              ],
+              [
+                "less time",
+                "faster"
+              ]
+            ],
+            "forbids": [
+              "always more accurate",
+              "adds features"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-redundant",
+          "prompt": "A model predicts a parcel's delivery cost from its mass in kilograms, its mass in grams, its distance in kilometres and the colour of its label. Which feature is redundant rather than irrelevant?",
+          "hint": "Irrelevant features say nothing about the cost. A redundant one says something useful, but nothing new.",
+          "options": [
+            {
+              "text": "the mass in grams",
+              "correct": true
+            },
+            {
+              "text": "the colour of the label",
+              "correct": false
+            },
+            {
+              "text": "the distance in kilometres",
+              "correct": false
+            },
+            {
+              "text": "none, since every feature adds information",
+              "correct": false
+            }
+          ],
+          "explain": "Mass in grams repeats mass in kilograms, so it is redundant. Label colour has no link to cost, so it is irrelevant, not redundant. Distance is informative and new. Repeating a feature adds no new information.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the mass in grams"
+          }
+        }
+      ]
+    },
+    {
+      "id": "filter",
+      "heading": "Filter methods",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A relay coach might time each runner alone and pick the four fastest. That is quick, but never tests them as a team."
+        },
+        {
+          "type": "definition",
+          "term": "filter method",
+          "statement": "A feature selection method that gives each feature a statistical score for how strongly it is related to the label, without training the model, and keeps the features with the best scores.",
+          "plain": "Score each column on its own, then keep the top ones."
+        },
+        {
+          "type": "text",
+          "text": "A common score is the correlation coefficient $r$ between a feature and the label. It runs from $-1$ to $+1$. A value near $+1$ or $-1$ means a strong straight-line link, and a value near 0 means almost none."
+        },
+        {
+          "type": "text",
+          "text": "The sign only gives the direction. A feature with $r = -0.8$ (the label falls as it rises) is as informative as one with $r = 0.8$, so a filter ranks features by the size of $r$, ignoring its sign."
+        },
+        {
+          "type": "text",
+          "text": "Correlation only measures straight-line links, so filters also use other scores, such as how much a feature varies: one with the same value in 99% of records usually tells the model little."
+        },
+        {
+          "type": "text",
+          "text": "Strengths. A filter is fast, because it computes one score per feature and trains nothing, and it works with any model. Limits. A basic filter judges each feature alone, so it can keep two redundant features and drop one that is useful only in combination with another."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-filter",
+          "question": "A music streaming service wants to predict whether a subscriber will cancel next month. It has 120 features for each subscriber. Describe how a filter method could be used to select the features for this model. [3]",
+          "steps": [
+            "Describe the score, then the ranking, then what happens to the model.",
+            "Say that no model is trained while selecting."
+          ],
+          "answer": "Each of the 120 features is given a statistical score, such as its correlation with whether the subscriber cancelled, without training the model. The features are ranked by their scores, and only the highest-scoring ones, or those above a chosen threshold, are kept. The model is then trained once, on the kept features only.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "score each feature with a statistic without training; rank and keep the best; train once on the kept features",
+            "requires": [
+              [
+                "statistical score",
+                "correlation"
+              ],
+              [
+                "without training",
+                "no model"
+              ],
+              [
+                "ranked",
+                "highest-scoring",
+                "threshold"
+              ],
+              [
+                "trained once",
+                "kept features"
+              ]
+            ],
+            "forbids": [
+              "trains the model on each subset"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-filter-keep",
+          "prompt": "A bike-hire company predicts daily rentals. The correlations of four features with rentals are: temperature $0.62$, rainfall $-0.55$, wind speed $-0.21$ and day of the month $0.04$. A filter keeps every feature whose correlation is at least $0.3$ in size. Which features does it keep?",
+          "hint": "Does a negative correlation mean a weak link?",
+          "options": [
+            {
+              "text": "temperature and rainfall",
+              "correct": true
+            },
+            {
+              "text": "temperature only",
+              "correct": false
+            },
+            {
+              "text": "temperature, rainfall and wind speed",
+              "correct": false
+            },
+            {
+              "text": "all four, since a filter keeps every feature",
+              "correct": false
+            }
+          ],
+          "explain": "The sizes are 0.62, 0.55, 0.21 and 0.04, so temperature and rainfall pass. Keeping only temperature ignores that rainfall's strong link is just negative. Wind speed is below 0.3 in size, and a filter exists to drop features.",
+          "verify": {
+            "kind": "choice",
+            "truth": "temperature and rainfall"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrapper",
+      "heading": "Wrapper methods",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The coach could instead race every possible team of four and keep the fastest. That takes many races."
+        },
+        {
+          "type": "definition",
+          "term": "wrapper method",
+          "statement": "A feature selection method that trains and tests the model on different subsets of the features, and keeps the subset that gives the best performance on validation data.",
+          "plain": "Try sets of columns in the real model, and keep the set that does best."
+        },
+        {
+          "type": "text",
+          "text": "Validation data is labelled data kept out of training to compare choices; test data is kept for the end ({{lesson:4.7}})."
+        },
+        {
+          "type": "text",
+          "text": "Trying every subset is rarely possible. With $n$ features there are $2^n - 1$ non-empty subsets: 3 features give 7, and 40 features give over a million million. Wrappers search step by step instead."
+        },
+        {
+          "type": "text",
+          "text": "Forward selection starts with no features and adds the most helpful one at a time. Backward elimination starts with all and removes the least helpful one at a time."
+        },
+        {
+          "type": "example",
+          "id": "ex-forward-steps",
+          "question": "Without writing code, describe the steps of forward selection for a model that has 8 candidate features. [4]",
+          "steps": [
+            "Start from the empty set, then one round of trials and which feature is added.",
+            "End with the loop and when it stops: mark schemes give a mark for each."
+          ],
+          "answer": "1. Start with no features selected. 2. For each feature not yet selected, train the model on the selected features plus that one, and score it on the validation data. 3. Add the feature that gave the best validation score to the selected set. 4. Repeat from step 2 until adding a feature no longer improves the validation score, or all 8 features are selected.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "start empty; try each unselected feature added, scored on validation data; add the best; repeat until no improvement or all selected",
+            "requires": [
+              [
+                "no features selected",
+                "no features"
+              ],
+              "validation",
+              [
+                "best validation score",
+                "best"
+              ],
+              [
+                "repeat from step 2",
+                "repeat"
+              ],
+              [
+                "no longer improves",
+                "stops improving"
+              ]
+            ],
+            "forbids": [
+              "test data"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Strengths. A wrapper judges features by how the real model performs with them, so it catches features that only help together. Limits. It trains the model many times, so it is slow, and a long search can overfit the choice to one validation set."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-filter-wrapper",
+          "question": "Compare filter methods and wrapper methods of feature selection. [4]",
+          "steps": [
+            "Each point names both methods, joined by \"whereas\".",
+            "Cover how features are judged, the cost, which model they suit, and features that work together."
+          ],
+          "answer": "A filter method scores each feature with a statistic such as correlation, whereas a wrapper method scores subsets of features by training the model on them. A filter method trains nothing while selecting, so it is fast, whereas a wrapper method trains the model many times, so it is slow. A filter method works with any model, whereas a wrapper method chooses features for the one model it trains. A basic filter method judges each feature alone, whereas a wrapper method can find features that are useful only together.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "statistic vs training on subsets; fast vs slow; any model vs one model; alone vs together",
+            "requires": [
+              "whereas",
+              [
+                "statistic",
+                "correlation"
+              ],
+              [
+                "training the model",
+                "trains the model"
+              ],
+              "fast",
+              "slow",
+              [
+                "any model",
+                "model-independent"
+              ],
+              [
+                "only together",
+                "together"
+              ]
+            ],
+            "forbids": [
+              "filter methods train the model"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-subsets",
+          "prompt": "A data set has 10 candidate features. How many non-empty subsets would a wrapper have to train and score to try every one?",
+          "hint": "Each feature is either in a subset or out of it. Then remove the empty subset.",
+          "answer": {
+            "value": 1023,
+            "tolerance": 0
+          },
+          "explain": "Each of the 10 features is in or out, giving $2^{10} = 1024$ subsets. Removing the empty one leaves 1023.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2**10 - 1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-forward-count",
+          "prompt": "Forward selection runs on 5 features and keeps going until all 5 are selected. How many times is the model trained?",
+          "hint": "Count the trials in each round. How many features are left to try in round 1, round 2, and so on?",
+          "answer": {
+            "value": 15,
+            "tolerance": 0
+          },
+          "explain": "Round 1 tries 5 features, round 2 tries the 4 left, then 3, 2 and 1: $5 + 4 + 3 + 2 + 1 = 15$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "5 + 4 + 3 + 2 + 1",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "embedded",
+      "heading": "Embedded methods",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A good coach also notices who pulls their weight during training itself, with no separate trials."
+        },
+        {
+          "type": "definition",
+          "term": "embedded method",
+          "statement": "A feature selection method in which selection happens while the model is trained: the learning algorithm gives weak features zero weight or never uses them, so the trained model shows which features matter.",
+          "plain": "The model picks its own features as it learns."
+        },
+        {
+          "type": "text",
+          "text": "Decision trees. A [[decision-tree|decision tree]] ({{lesson:4.6}}) chooses, at each split, the feature that best separates the labels. A feature never chosen is not used."
+        },
+        {
+          "type": "text",
+          "text": "A penalty on weights. Some linear models add a penalty for the size of each feature's weight during training (L1 regularization, also called lasso). The penalty can push a weak feature's weight to exactly 0, so it drops out."
+        },
+        {
+          "type": "text",
+          "text": "Strengths. Selection costs about one training run, far less than a wrapper, and still reflects how the model uses features together. Limits. Only some models can do it, and the chosen features suit that model."
+        },
+        {
+          "type": "figure",
+          "id": "4-4-three-strategies",
+          "alt": "Three dashed frames, each a column of boxes joined by downward arrows from a cylinder labelled All features. Filter method: Score each feature against the label (no model trained), then Keep the highest scorers, then Train the model once on the kept features. Wrapper method: Choose a subset of the features, then Train the model and score it on validation data, then an arrow right to Another subset to try? Its yes arrow goes up and left back into Choose a subset, a loop; its no arrow goes down to Keep the subset with the best score. Embedded method: Train the model; weak features get zero weight or are never used, then Keep the features the trained model uses.",
+          "caption": "The three strategies. Only the wrapper trains the model many times."
+        },
+        {
+          "type": "example",
+          "id": "ex-tree-embedded",
+          "question": "A clinic trains a decision tree to predict whether a patient needs a follow-up visit, from 30 features. The finished tree uses only 7 of them. Explain how the decision tree has performed embedded feature selection. [3]",
+          "steps": [
+            "Say what the tree does at each split.",
+            "Then what that means for the unused features, and why this counts as selection during training."
+          ],
+          "answer": "At each split, the tree chooses the feature that best separates patients who need a follow-up from those who do not. The other 23 features were never the best choice at any split, so the model does not use them. The selection happened while the model was being trained, with no separate selection step, which is what makes it an embedded method.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "each split chooses the best-separating feature; unchosen features unused; selection during training",
+            "requires": [
+              [
+                "each split",
+                "at every split"
+              ],
+              [
+                "best separates",
+                "best split"
+              ],
+              [
+                "does not use",
+                "not used",
+                "never"
+              ],
+              [
+                "while the model was being trained",
+                "during training"
+              ]
+            ],
+            "forbids": [
+              "before training",
+              "statistical score"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-method",
+          "prompt": "A team fits a linear model with a penalty on the size of its weights. After training, 12 of its 50 features have a weight of exactly 0. Which feature selection strategy is this?",
+          "hint": "When did the selection happen: before training, around many trainings, or inside one?",
+          "options": [
+            {
+              "text": "an embedded method",
+              "correct": true
+            },
+            {
+              "text": "a filter method",
+              "correct": false
+            },
+            {
+              "text": "a wrapper method",
+              "correct": false
+            },
+            {
+              "text": "backward elimination",
+              "correct": false
+            }
+          ],
+          "explain": "The weights reached 0 during one training run, so the selection is embedded. A filter scores features before any training. A wrapper, and backward elimination as one kind of wrapper, retrain the model on many subsets.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an embedded method"
+          }
+        }
+      ]
+    },
+    {
+      "id": "curse",
+      "heading": "The curse of dimensionality",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Twelve friends on one street have neighbours close by. Scatter them across a city and most are alone."
+        },
+        {
+          "type": "definition",
+          "term": "curse of dimensionality",
+          "statement": "The problems that grow as the number of features in a data set increases: for a fixed number of records the data becomes sparse, distances between points become less meaningful, models overfit more easily, and computation and memory costs rise.",
+          "plain": "Too many features for the records you have."
+        },
+        {
+          "type": "text",
+          "text": "Data sparsity. Split each feature's range into 4 bins. One feature makes 4 cells, two make $4^2 = 16$, and ten make $4^{10} = 1\\,048\\,576$. The records stay the same, so most cells end up empty. In the figure, each column of the grid is one feature 1 bin from the top row, split down the rows by feature 2 bin."
+        },
+        {
+          "type": "figure",
+          "id": "4-4-sparse-bins",
+          "alt": "12 records counted into bins. Top row, 1 feature in 4 bins: 3, 4, 3 and 2 records, no bin empty. Below, 2 features: a 4 by 4 grid, each column the same bin of the first feature as above, each row a bin of the second. Rows hold 1, 0, 0, 1; 0, 2, 1, 0; 2, 1, 0, 0; and 0, 1, 2, 1. The 7 zero cells are greyed out as empty.",
+          "caption": "The same 12 records fill every bin of one feature, but leave 7 of 16 cells empty with two features."
+        },
+        {
+          "type": "text",
+          "text": "Sample size. To keep the same number of records per cell, each added feature multiplies the records needed by the number of bins."
+        },
+        {
+          "type": "text",
+          "text": "Distance metrics. [[k-nearest-neighbours|K-nearest neighbours]] uses the closest records. Each irrelevant feature adds noise to every distance, and with many features the nearest and farthest records end up at similar distances."
+        },
+        {
+          "type": "text",
+          "text": "In one run of 200 random points, the farthest was about 28 times as far as the nearest in 2 dimensions, but only 1.1 times in 1,000."
+        },
+        {
+          "type": "text",
+          "text": "Overfitting. With few records per region, the model can fit almost every record, noise included, so it does well in training and poorly on new data."
+        },
+        {
+          "type": "text",
+          "text": "Computation and memory. More features mean more values to store and process per record, so training is slower and needs more memory."
+        },
+        {
+          "type": "text",
+          "text": "Visualization. People can plot only 2 or 3 features at once, so patterns in 200 features are hard to see."
+        },
+        {
+          "type": "example",
+          "id": "ex-curse-knn",
+          "question": "A plant nursery classifies seedlings as healthy or unhealthy with K-nearest neighbours. It adds 300 new sensor readings to the 6 features it used before, with the same 500 seedlings. Explain why the classifier's accuracy on new seedlings may fall. [4]",
+          "steps": [
+            "K-NN depends on distances, so start there.",
+            "Give the cause, the mechanism and the effect, one link per sentence."
+          ],
+          "answer": "With 306 features and only 500 seedlings, the data becomes sparse, so a seedling's nearest neighbours are no longer close to it. Many of the new readings are likely to be irrelevant, and each one adds noise to every distance, so the distances become less meaningful. The nearest and farthest seedlings end up at similar distances, so the neighbours chosen may not share the new seedling's health. The model can also fit noise in the training data, so it overfits and predicts worse for new seedlings.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "sparse data; irrelevant features add noise to distances; nearest and farthest similar; overfits",
+            "requires": [
+              "sparse",
+              [
+                "noise",
+                "irrelevant"
+              ],
+              [
+                "less meaningful",
+                "similar distances"
+              ],
+              [
+                "overfits",
+                "overfit"
+              ]
+            ],
+            "forbids": [
+              "more features always",
+              "more accurate"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-records-needed",
+          "prompt": "Each feature in a data set is split into 5 bins. With 4 features, how many records are needed for an average of 10 records in each cell?",
+          "hint": "First count the cells: one bin from each of the 4 features makes one cell.",
+          "answer": {
+            "value": 6250,
+            "tolerance": 0
+          },
+          "explain": "There are $5^4 = 625$ cells, and 10 records each need $10 \\times 625 = 6250$ records.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "10 * 5**4",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-overfit-cause",
+          "prompt": "A model trained on 300 records with 400 features scores 99% on its training data but 61% on new data. What is the most likely cause?",
+          "hint": "Compare the number of features with the number of records.",
+          "options": [
+            {
+              "text": "overfitting from too many features for the records available",
+              "correct": true
+            },
+            {
+              "text": "underfitting because the model is too simple",
+              "correct": false
+            },
+            {
+              "text": "the new data set was too large to test",
+              "correct": false
+            },
+            {
+              "text": "the features were not sorted into order",
+              "correct": false
+            }
+          ],
+          "explain": "More features than records lets the model fit noise: high training score, poor new score. Underfitting would score badly on both. The size of the new data and the order of features don't cause this gap.",
+          "verify": {
+            "kind": "choice",
+            "truth": "overfitting from too many features for the records available"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reduction",
+      "heading": "Why reducing dimensions helps",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A city guide doesn't list every street. It keeps only what a visitor needs."
+        },
+        {
+          "type": "definition",
+          "term": "dimensionality reduction",
+          "statement": "Reducing the number of features (dimensions) in a data set while keeping the information that matters for the task, either by selecting some of the original features or by combining them into fewer new ones.",
+          "plain": "Fewer columns, same useful information."
+        },
+        {
+          "type": "text",
+          "text": "[[feature-selection|Feature selection]] is one route: it keeps a subset of the original features, so each still means something, such as \"visits per week\". The other route combines many features into fewer new ones. Techniques for that, such as PCA and LDA, are beyond the course."
+        },
+        {
+          "type": "text",
+          "text": "Each benefit undoes part of the [[curse-of-dimensionality|curse of dimensionality]]: less sparse data and less overfitting, more meaningful distances, faster training, less memory, and plots of 2 or 3 features."
+        },
+        {
+          "type": "text",
+          "text": "The cost. A [[dimensionality-reduction|dimensionality reduction]] that removes useful information loses it, so cutting too far can make the model [[underfitting|underfit]]. Check the reduced model on validation data."
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-reduce",
+          "question": "An online clothes shop predicts whether an order will be returned. Each order has 900 features, mostly counts of clicks on different pages, and the shop has 8,000 past orders. A developer proposes reducing the data to about 50 features. Discuss whether the shop should do this. [5]",
+          "steps": [
+            "Give two advantages, each tied to the shop's data.",
+            "Give two limitations, each tied to the shop's data.",
+            "End with a judgement that follows from the scenario."
+          ],
+          "answer": "With 900 features and only 8,000 orders, the data is sparse, so reducing it lowers the risk that the model overfits to chance click patterns. Training and storing 50 features instead of 900 is much faster and uses far less memory, so the model can be retrained often as stock changes. However, some click counts that look weak on their own may predict returns when combined, and removing them loses that information. Choosing the 50 features also takes time, especially with a wrapper method, which trains the model many times. Overall, the shop should reduce the features, because 900 features is very many for 8,000 orders, but it should compare the reduced model with the full one on validation data before using it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantages: less overfitting (sparse), faster/less memory; limitations: lost information, selection cost; judgement: reduce, check on validation data",
+            "requires": [
+              "sparse",
+              [
+                "overfits",
+                "overfit"
+              ],
+              [
+                "faster",
+                "less memory"
+              ],
+              [
+                "loses",
+                "lost"
+              ],
+              [
+                "takes time",
+                "trains the model many times"
+              ],
+              [
+                "overall",
+                "should"
+              ],
+              "validation"
+            ],
+            "forbids": [
+              "always improves accuracy"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-memory-saved",
+          "prompt": "A data set holds 200,000 records with 600 features, each stored in 8 bytes. Reducing it to 40 features saves how many megabytes, where 1 MB is 1,000,000 bytes?",
+          "hint": "Find the bytes for the features removed: records times removed features times bytes each.",
+          "answer": {
+            "value": 896,
+            "tolerance": 0
+          },
+          "explain": "$200\\,000 \\times (600 - 40) \\times 8 = 896\\,000\\,000$ bytes, which is 896 MB.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "200000 * (600 - 40) * 8 / 10**6",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reduce-too-far",
+          "prompt": "A team cuts a model's features from 120 to 3. Its accuracy now falls on both the training data and new data. What has most likely happened?",
+          "hint": "Low scores on both sets is a sign of one particular problem.",
+          "options": [
+            {
+              "text": "features carrying useful information were removed, so it underfits",
+              "correct": true
+            },
+            {
+              "text": "the model now overfits the training data",
+              "correct": false
+            },
+            {
+              "text": "the curse of dimensionality has got worse",
+              "correct": false
+            },
+            {
+              "text": "the model is slower because of the reduction",
+              "correct": false
+            }
+          ],
+          "explain": "Poor scores on both sets mean the model can't capture the pattern: too much information was cut. Overfitting would score high in training. Fewer features ease the curse and speed training up.",
+          "verify": {
+            "kind": "choice",
+            "truth": "features carrying useful information were removed, so it underfits"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Feature selection keeps a subset of the most informative original features and removes irrelevant and redundant ones, which lowers the risk of overfitting and cuts training time and memory use."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Filter: scores each feature with a statistic, such as the size of its correlation with the label, and trains nothing; fast. Wrapper: trains and validates the model on many subsets; slow. Embedded: selects during one training run (a decision tree's splits, a penalty that sets weak weights to 0)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Curse of dimensionality: for a fixed number of records, more features make the data sparse, distances less meaningful, overfitting likelier, and computation and memory costs higher; to keep the same density, the records needed grow exponentially with the number of features."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Dimensionality reduction cuts the number of features while keeping the information relevant to the task, by selecting or combining features; cutting too far loses information and can cause underfitting."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying a filter method trains the model. A filter scores features with a statistic; the wrapper trains the model on many subsets.",
+    "Dropping a feature because its correlation is negative. A correlation of −0.8 is as strong as 0.8; rank features by the size of the correlation.",
+    "Thinking more features always help. For a fixed number of records, extra features make data sparse and overfitting likelier.",
+    "Choosing features by their score on the test data. The test score then flatters the model; compare subsets on validation data and test once at the end.",
+    "Writing that the curse of dimensionality means \"too much data\". It means too many features for the number of records."
+  ],
+  "examTips": [
+    "\"Describe the role of feature selection\" (Paper 1, section A): say what it keeps and removes, then one effect per sentence: less overfitting, faster training, easier to explain.",
+    "\"Compare\" two selection methods: name both in every point, joined by \"whereas\": how features are judged, the cost, and whether the choice suits one model or any.",
+    "For the curse of dimensionality, link each consideration to its effect, such as sparse data leading to overfitting. In section B, weigh the case study's features against its records."
+  ],
+  "readingMinutes": 31
+}

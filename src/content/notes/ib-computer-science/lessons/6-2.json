@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "6.2",
+  "slug": "strings-and-substrings",
+  "title": "Strings and substrings",
+  "level": "SL",
+  "topic": 6,
+  "summary": "A [[string|string]] is a sequence of [[character|characters]], each at an index counted from 0. You need to extract a [[substring|substring]], join strings by [[concatenation|concatenation]], and alter or replace text, in Python or Java. Strings can't be changed in place, so every change builds a new string.",
+  "goals": [
+    {
+      "text": "Use indexes and length to read any character of a string, in Python and in Java.",
+      "bullets": [
+        "B2.1.2"
+      ]
+    },
+    {
+      "text": "Extract a [[substring|substring]] with a slice or `substring`, using `find` or `indexOf` to decide where to cut.",
+      "bullets": [
+        "B2.1.2"
+      ]
+    },
+    {
+      "text": "Join strings and numbers by [[concatenation|concatenation]], and build a new string in a loop.",
+      "bullets": [
+        "B2.1.2"
+      ]
+    },
+    {
+      "text": "Alter and replace text with string methods, and by hand when built-ins are forbidden.",
+      "bullets": [
+        "B2.1.2"
+      ]
+    },
+    {
+      "text": "Trace string code in a trace table and state exactly what it prints.",
+      "bullets": [
+        "B2.1.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.9",
+    "6.1"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "string slicing python",
+    "java substring method",
+    "string concatenation",
+    "replace characters in a string",
+    "reverse a string python java",
+    "string methods ib computer science"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-data-type",
+      "prompt": "A program stores a library book's shelf code, such as `QA76-SUN`. Which data type should the [[variable|variable]] have?",
+      "hint": "The code mixes letters, digits and a hyphen, and has several symbols.",
+      "options": [
+        {
+          "text": "string",
+          "correct": true
+        },
+        {
+          "text": "integer",
+          "correct": false
+        },
+        {
+          "text": "character",
+          "correct": false
+        },
+        {
+          "text": "Boolean",
+          "correct": false
+        }
+      ],
+      "explain": "A string holds any sequence of characters. An integer holds whole numbers only, a character one symbol, a Boolean true or false. Revise it in {{lesson:6.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "string"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-ascii",
+      "prompt": "In [[ascii|ASCII]], capital A is stored as 65, and the capital letters follow in alphabetical order. Which code stores capital E?",
+      "hint": "E is four letters after A.",
+      "answer": {
+        "value": 69,
+        "tolerance": 0
+      },
+      "explain": "The codes go up by 1 per letter: A 65, B 66, C 67, D 68, E 69. Revise it in {{lesson:1.9}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "65 + 4",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "indexing",
+      "heading": "Characters, indexes and length",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A train ticket code such as `KX4719` is one string. The gate reader checks its first character for the line, and its length to catch typos."
+        },
+        {
+          "type": "text",
+          "text": "A [[string|string]] is a sequence of [[character|characters]]. Each character sits at a position number, its [[index-array|index]]. Indexes start at 0 in both Python and Java, so the last character's index is the length minus 1."
+        },
+        {
+          "type": "text",
+          "text": "Each character is stored as a code from [[ascii|ASCII]] or [[unicode|Unicode]] ({{lesson:1.9}}), so `K` and `k` are different characters. A space is a character too."
+        },
+        {
+          "type": "code",
+          "id": "code-ticket",
+          "python": "ticket = \"KX4719\"\nprint(len(ticket))\nprint(ticket[0])\nprint(ticket[len(ticket) - 1])",
+          "java": "String ticket = \"KX4719\";\nSystem.out.println(ticket.length());\nSystem.out.println(ticket.charAt(0));\nSystem.out.println(ticket.charAt(ticket.length() - 1));",
+          "caption": "Length, first character and last character of a string."
+        },
+        {
+          "type": "check",
+          "id": "check-ticket-output",
+          "prompt": "What does the code above print? Each value is on its own line.",
+          "hint": "Count the characters first. Then remember which index the first character has.",
+          "options": [
+            {
+              "text": "6 K 9",
+              "correct": true
+            },
+            {
+              "text": "5 K 9",
+              "correct": false
+            },
+            {
+              "text": "6 X 9",
+              "correct": false
+            }
+          ],
+          "explain": "Six characters, so the length is 6. Index 0 holds `K` and index 5, the last, holds `9`. 5 K 9 confuses the length with the last index; 6 X 9 starts at index 1.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-ticket"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The two languages write these differently. Python uses `len(ticket)` and `ticket[i]`. Java uses `ticket.length()`, with brackets because it is a method (an array's `.length` has none), and `ticket.charAt(i)`."
+        },
+        {
+          "type": "text",
+          "text": "Java's `charAt` returns a `char`, written in single quotes (`'K'`); a `String` uses double quotes. In Python, `ticket[0]` is a string of length 1."
+        },
+        {
+          "type": "mistake",
+          "text": "Using the length as an index. `ticket[6]` or `ticket.charAt(6)` stops the program with an index error, because the last index of a 6-character string is 5."
+        },
+        {
+          "type": "text",
+          "text": "Strings are immutable: their characters can't be changed. `ticket[0] = \"M\"` is an error in Python, and Java has no method for it. To alter text, you build a new string."
+        },
+        {
+          "type": "text",
+          "text": "To visit every character, loop over the indexes 0 to length − 1 ({{lesson:6.11}} covers loops). This method counts how often a character appears."
+        },
+        {
+          "type": "code",
+          "id": "code-count-char",
+          "python": "def count_char(text, target):\n    count = 0\n    for i in range(len(text)):\n        if text[i] == target:\n            count = count + 1\n    return count",
+          "java": "public static int countChar(String text, char target) {\n    int count = 0;\n    for (int i = 0; i < text.length(); i++) {\n        if (text.charAt(i) == target) {\n            count = count + 1;\n        }\n    }\n    return count;\n}",
+          "caption": "Counts the times a character appears, without a built-in method."
+        },
+        {
+          "type": "text",
+          "text": "In Java, `==` is right here because both sides are `char` values. Two `String` values need `.equals()` ({{lesson:6.1}})."
+        },
+        {
+          "type": "text",
+          "text": "Trace `print(count_char(\"COCOA\", \"O\"))` (Java: `countChar(\"COCOA\", 'O')`) in a [[trace-table|trace table]]. Blank cells mean the value didn't change."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c} i & \\text{text[i]} & \\text{count} & \\text{Output} \\\\ \\hline  &  & 0 &  \\\\ 0 & \\text{\"C\"} &  &  \\\\ 1 & \\text{\"O\"} & 1 &  \\\\ 2 & \\text{\"C\"} &  &  \\\\ 3 & \\text{\"O\"} & 2 &  \\\\ 4 & \\text{\"A\"} &  &  \\\\  &  &  & 2 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "The `O`s at indexes 1 and 3 make it print `2`."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-count-tattoo",
+          "question": "Trace `count_char(\"TATTOO\", \"T\")` in a trace table, then state what `print(count_char(\"TATTOO\", \"T\"))` outputs. [3]",
+          "steps": [
+            "The string has six characters, so `i` runs from 0 to 5.",
+            "$\\begin{array}{c|c|c|c} i & \\text{text[i]} & \\text{count} & \\text{Output} \\\\ \\hline  &  & 0 &  \\\\ 0 & \\text{\"T\"} & 1 &  \\\\ 1 & \\text{\"A\"} &  &  \\\\ 2 & \\text{\"T\"} & 2 &  \\\\ 3 & \\text{\"T\"} & 3 &  \\\\ 4 & \\text{\"O\"} &  &  \\\\ 5 & \\text{\"O\"} &  &  \\\\  &  &  & 3 \\end{array}$",
+            "The `T`s are at indexes 0, 2 and 3. The method returns the count after checking index 5."
+          ],
+          "answer": "It prints `3`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-count-char",
+            "python": "print(count_char(\"TATTOO\", \"T\"))",
+            "java": "System.out.println(countChar(\"TATTOO\", 'T'));"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-start-at-one",
+          "question": "A student starts the loop at 1: `for i in range(1, len(text)):` in Python, or `for (int i = 1; i < text.length(); i++)` in Java. Explain why `count_char(\"TATTOO\", \"T\")` then returns 2, not 3. [2]",
+          "steps": [
+            "Ask which indexes the new loop visits, and which one it misses.",
+            "Then find which `T` sits at the missed index."
+          ],
+          "answer": "Indexes start at 0, so a loop that starts at 1 never checks the character at index 0. The first `T` of `TATTOO` is at index 0, so it is never counted, and only the two at indexes 2 and 3 are.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "loop misses index 0; the T at index 0 is not counted",
+            "requires": [
+              [
+                "index 0",
+                "first character"
+              ],
+              [
+                "never checks",
+                "skips",
+                "misses"
+              ],
+              [
+                "never counted",
+                "not counted"
+              ]
+            ],
+            "forbids": [
+              "indexes start at 1"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-count-case",
+          "prompt": "What does `print(count_char(\"Banana\", \"b\"))` print? (Java: `countChar(\"Banana\", 'b')`.)",
+          "hint": "Compare each character exactly as it is stored. Is `B` the same character as `b`?",
+          "answer": {
+            "value": 0,
+            "tolerance": 0
+          },
+          "explain": "`B` (66 in ASCII) and `b` (98) are different characters, so nothing matches and the count stays 0.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-count-char",
+            "python": "print(count_char(\"Banana\", \"b\"))",
+            "java": "System.out.println(countChar(\"Banana\", 'b'));"
+          }
+        }
+      ]
+    },
+    {
+      "id": "substrings",
+      "heading": "Extracting substrings",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school's files have names such as `maths_hw.pdf`. A program that sorts files by type needs only the part after the dot."
+        },
+        {
+          "type": "definition",
+          "term": "substring",
+          "statement": "A run of consecutive characters taken from a string, identified by the index where it starts and the index where it stops. Extracting a substring makes a new string and leaves the original unchanged.",
+          "plain": "A piece cut out of a string, in order and with no gaps."
+        },
+        {
+          "type": "text",
+          "text": "Python extracts one with a slice, `text[start:end]`. Java uses the method `text.substring(start, end)`. Both include the character at `start` and stop just before `end`, so the [[substring|substring]] holds end − start characters."
+        },
+        {
+          "type": "text",
+          "text": "Leave out `end` to run to the end of the string: `text[start:]` or `text.substring(start)`."
+        },
+        {
+          "type": "figure",
+          "id": "6-2-slice-cells",
+          "alt": "Two rows of 12 cells holding the characters of the string maths_hw.pdf, one character per cell: m, a, t, h, s, underscore, h, w, full stop, p, d, f. The indexes 0 to 11 are written above the first row. In the first row, labelled name[0:5], the cells at indexes 0 to 4 (m, a, t, h, s) are highlighted; an arrow labelled start points up at index 0, and an arrow labelled end, excluded points up at index 5, the underscore, which is not highlighted. In the second row, labelled name[9:], the cells at indexes 9 to 11 (p, d, f) are highlighted and an arrow labelled start points up at index 9.",
+          "caption": "Top: `name[0:5]` keeps indexes 0 to 4; the end index 5 is left out. Bottom: `name[9:]` runs from index 9 to the end."
+        },
+        {
+          "type": "code",
+          "id": "code-slices",
+          "python": "name = \"maths_hw.pdf\"\nprint(name[0:5])\nprint(name[6:8])\nprint(name[9:])",
+          "java": "String name = \"maths_hw.pdf\";\nSystem.out.println(name.substring(0, 5));\nSystem.out.println(name.substring(6, 8));\nSystem.out.println(name.substring(9));",
+          "caption": "Three substrings of the same file name."
+        },
+        {
+          "type": "check",
+          "id": "check-slices-output",
+          "prompt": "What does the code above print? Each value is on its own line.",
+          "hint": "For each line, list the indexes from the start up to one less than the end.",
+          "options": [
+            {
+              "text": "maths hw pdf",
+              "correct": true
+            },
+            {
+              "text": "maths_ hw. pdf",
+              "correct": false
+            },
+            {
+              "text": "maths hw .pdf",
+              "correct": false
+            }
+          ],
+          "explain": "Indexes 0 to 4 give `maths`, 6 and 7 give `hw`, and 9 onwards gives `pdf`. maths_ hw. pdf keeps each end index; maths hw .pdf starts at the dot.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-slices"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Past the end, Java's `substring` throws a `StringIndexOutOfBoundsException`, while a Python slice just stops at the last character."
+        },
+        {
+          "type": "text",
+          "text": "To find where to cut, Python's `text.find(part)` and Java's `text.indexOf(part)` return the index where `part` first appears, or -1 if it is missing."
+        },
+        {
+          "type": "code",
+          "id": "code-extension",
+          "python": "def get_extension(file_name):\n    dot = file_name.find(\".\")\n    if dot == -1:\n        return \"none\"\n    return file_name[dot + 1:]",
+          "java": "public static String getExtension(String fileName) {\n    int dot = fileName.indexOf(\".\");\n    if (dot == -1) {\n        return \"none\";\n    }\n    return fileName.substring(dot + 1);\n}",
+          "caption": "Returns the part of a file name after its first dot."
+        },
+        {
+          "type": "mistake",
+          "text": "Cutting at the dot itself. `file_name[dot:]` keeps the dot and gives `.pdf`. Start one place later, at `dot + 1`."
+        },
+        {
+          "type": "example",
+          "id": "ex-extension-none",
+          "question": "State what `print(get_extension(\"README\"))` outputs, and explain how the method reaches it. [2]",
+          "steps": [
+            "`find` (Java: `indexOf`) looks for a dot. `README` has none, so it returns -1.",
+            "So `dot == -1` is true, and the method returns `none` before it reaches the slice."
+          ],
+          "answer": "It prints `none`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-extension",
+            "python": "print(get_extension(\"README\"))",
+            "java": "System.out.println(getExtension(\"README\"));"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-slice-expressions",
+          "question": "A ferry booking reference is stored as `ref = \"LDN-0915-K\"`. Construct the Python slice and the Java `substring` call that extract the four digits, and explain your indexes. [3]",
+          "steps": [
+            "Number the characters from 0: `L` 0, `D` 1, `N` 2, `-` 3, then the digits at 4, 5, 6 and 7, then `-` at 8.",
+            "The start index is the first digit. The end index is one past the last digit, because the end is excluded."
+          ],
+          "answer": "Python: `ref[4:8]`. Java: `ref.substring(4, 8)`. Counting from 0, the start index 4 is the first digit. The end index 8 is the second hyphen, which is excluded, so the substring stops at index 7.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ref[4:8] / ref.substring(4, 8); start 4 is first digit; end 8 excluded so last kept is 7",
+            "requires": [
+              "ref[4:8]",
+              "substring(4, 8)",
+              [
+                "first digit"
+              ],
+              [
+                "excluded",
+                "not included"
+              ]
+            ],
+            "forbids": [
+              "ref[4:7]",
+              "substring(4, 7)",
+              "ref[5:9]"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-extension-two-dots",
+          "prompt": "What does `print(get_extension(\"archive.tar.gz\"))` print?",
+          "hint": "Which dot does `find` (Java: `indexOf`) return: the first or the last?",
+          "options": [
+            {
+              "text": "tar.gz",
+              "correct": true
+            },
+            {
+              "text": "gz",
+              "correct": false
+            },
+            {
+              "text": ".tar.gz",
+              "correct": false
+            },
+            {
+              "text": "archive",
+              "correct": false
+            }
+          ],
+          "explain": "`find` returns the first dot, index 7, so the slice keeps everything from index 8: `tar.gz`. gz would need the last dot; .tar.gz forgets the + 1; archive is the part before it.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-extension",
+            "python": "print(get_extension(\"archive.tar.gz\"))",
+            "java": "System.out.println(getExtension(\"archive.tar.gz\"));"
+          }
+        }
+      ]
+    },
+    {
+      "id": "concatenation",
+      "heading": "Concatenating strings",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A cinema app joins a row letter and a seat number to print `Seat F12` on each ticket."
+        },
+        {
+          "type": "definition",
+          "term": "concatenation",
+          "statement": "Joining two or more strings end to end to make one new string. The characters of each string follow straight after the previous one, with no space added unless a space is part of a string.",
+          "plain": "Sticking strings together, one after another."
+        },
+        {
+          "type": "text",
+          "text": "Both languages use `+` for [[concatenation|concatenation]]: `\"Seat \" + \"F\"` gives `Seat F`. The space after `Seat` is there only because it is inside the first string."
+        },
+        {
+          "type": "text",
+          "text": "Numbers differ. In Python, `\"Seat \" + 12` is a `TypeError`, so convert with `str(12)`. In Java, if one side of `+` is a `String`, the other becomes text automatically."
+        },
+        {
+          "type": "code",
+          "id": "code-seat-label",
+          "python": "def seat_label(row, number):\n    return \"Seat \" + row + str(number)",
+          "java": "public static String seatLabel(String row, int number) {\n    return \"Seat \" + row + number;\n}",
+          "caption": "Joins text and a number into a seat label."
+        },
+        {
+          "type": "check",
+          "id": "check-seat-label",
+          "prompt": "What does `print(seat_label(\"C\", 7))` print? (Java: `seatLabel(\"C\", 7)`.)",
+          "hint": "Which spaces are written inside the strings being joined?",
+          "options": [
+            {
+              "text": "Seat C7",
+              "correct": true
+            },
+            {
+              "text": "Seat C 7",
+              "correct": false
+            },
+            {
+              "text": "SeatC7",
+              "correct": false
+            },
+            {
+              "text": "Seat 7C",
+              "correct": false
+            }
+          ],
+          "explain": "Only `\"Seat \"` holds a space, so `C` and `7` follow straight on. SeatC7 drops that space; Seat C 7 adds one that isn't there; Seat 7C swaps the order.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-seat-label",
+            "python": "print(seat_label(\"C\", 7))",
+            "java": "System.out.println(seatLabel(\"C\", 7));"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Joining two `char` values in Java: `'O' + 'K'` adds their character codes and gives the number 154. Start from a string so `+` joins text: `\"\" + 'O' + 'K'` gives `OK`."
+        },
+        {
+          "type": "text",
+          "text": "To build a string in a loop, start from the empty string `\"\"` and join a piece on each pass. This method reverses a string."
+        },
+        {
+          "type": "code",
+          "id": "code-reverse",
+          "python": "def reverse(text):\n    result = \"\"\n    for i in range(len(text)):\n        result = text[i] + result\n    return result",
+          "java": "public static String reverse(String text) {\n    String result = \"\";\n    for (int i = 0; i < text.length(); i++) {\n        result = text.charAt(i) + result;\n    }\n    return result;\n}",
+          "caption": "Reverses a string by building a new one, character by character."
+        },
+        {
+          "type": "text",
+          "text": "Trace `print(reverse(\"STAR\"))`. The first row shows `result` before the loop."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c} i & \\text{text[i]} & \\text{result} & \\text{Output} \\\\ \\hline  &  & \\text{\"\"} &  \\\\ 0 & \\text{\"S\"} & \\text{\"S\"} &  \\\\ 1 & \\text{\"T\"} & \\text{\"TS\"} &  \\\\ 2 & \\text{\"A\"} & \\text{\"ATS\"} &  \\\\ 3 & \\text{\"R\"} & \\text{\"RATS\"} &  \\\\  &  &  & \\text{RATS} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Order matters: `text[i] + result` puts each character in front, while `result + text[i]` would rebuild `STAR`."
+        },
+        {
+          "type": "code",
+          "id": "code-build-tag",
+          "python": "def build_tag(word, times):\n    tag = \"\"\n    count = 0\n    while count < times:\n        piece = word[count:count + 2]\n        tag = tag + piece\n        count = count + 1\n    return tag",
+          "java": "public static String buildTag(String word, int times) {\n    String tag = \"\";\n    int count = 0;\n    while (count < times) {\n        String piece = word.substring(count, count + 2);\n        tag = tag + piece;\n        count = count + 1;\n    }\n    return tag;\n}",
+          "caption": "Joins overlapping two-character pieces of a word."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-build-tag",
+          "question": "Copy and complete a trace table for `build_tag(\"PLANET\", 3)` (Java: `buildTag(\"PLANET\", 3)`), then state what `print(build_tag(\"PLANET\", 3))` outputs. [4]",
+          "steps": [
+            "Start with `tag` as the empty string and `count` at 0. The columns follow the order the loop body changes them: `piece`, `tag`, `count`.",
+            "$\\begin{array}{c|c|c|c} \\text{piece} & \\text{tag} & \\text{count} & \\text{Output} \\\\ \\hline  & \\text{\"\"} & 0 &  \\\\ \\text{\"PL\"} & \\text{\"PL\"} & 1 &  \\\\ \\text{\"LA\"} & \\text{\"PLLA\"} & 2 &  \\\\ \\text{\"AN\"} & \\text{\"PLLAAN\"} & 3 &  \\\\  &  &  & \\text{PLLAAN} \\end{array}$",
+            "Each piece starts at index `count` and stops before `count + 2`, so the pieces overlap by one letter.",
+            "After the third pass `count` is 3, so `count < times` is false and the loop stops."
+          ],
+          "answer": "It prints `PLLAAN`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-build-tag",
+            "python": "print(build_tag(\"PLANET\", 3))",
+            "java": "System.out.println(buildTag(\"PLANET\", 3));"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-java-left-to-right",
+          "question": "In Java, `int apples = 4;` and `int pears = 6;`. Explain why `System.out.println(\"Fruit: \" + apples + pears);` prints `Fruit: 46`, and state how to make it print the total. [3]",
+          "steps": [
+            "Work through the `+` signs one at a time, from the left. (In Python the line is a `TypeError`; use `str(apples + pears)`.)"
+          ],
+          "answer": "Java works through the `+` signs from left to right. `\"Fruit: \" + apples` joins a `String` and an `int`, so 4 is converted to text, giving `Fruit: 4`. That result is a `String`, so `+ pears` joins 6 as text instead of adding, giving `Fruit: 46`. Brackets round the sum, `\"Fruit: \" + (apples + pears)`, make Java add the numbers first, so it prints `Fruit: 10`.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "left to right; String + int converts to text; second + joins not adds; brackets make the addition happen first",
+            "requires": [
+              [
+                "left to right"
+              ],
+              [
+                "converted to text",
+                "converts"
+              ],
+              [
+                "instead of adding",
+                "joins"
+              ],
+              [
+                "brackets",
+                "(apples + pears)"
+              ]
+            ],
+            "forbids": [
+              "adds 4 and 6 first"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-output",
+          "prompt": "What does `print(reverse(\"LIVE\"))` print? (Java: `reverse(\"LIVE\")`.)",
+          "hint": "Each pass puts the next character in front of `result`.",
+          "options": [
+            {
+              "text": "EVIL",
+              "correct": true
+            },
+            {
+              "text": "LIVE",
+              "correct": false
+            },
+            {
+              "text": "EVI",
+              "correct": false
+            }
+          ],
+          "explain": "`result` grows `L`, `IL`, `VIL`, `EVIL`. `result + text[i]` would give LIVE; starting at index 1 would give EVI.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-reverse",
+            "python": "print(reverse(\"LIVE\"))",
+            "java": "System.out.println(reverse(\"LIVE\"));"
+          }
+        },
+        {
+          "type": "text",
+          "text": "For your IA, built-ins do these jobs in one line: Python's `text.count(\"O\")` and `text[::-1]`, and Java's `new StringBuilder(text).reverse().toString()`. Exams can forbid them, so learn the loops."
+        }
+      ]
+    },
+    {
+      "id": "altering",
+      "heading": "Altering text with string methods",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A sign-up form receives `  Ola.Diaz@Mail.TEST ` with stray spaces and capitals to tidy before storing."
+        },
+        {
+          "type": "text",
+          "text": "Strings are immutable, so every method that alters text returns a new string and leaves the original unchanged. Store the result, often in the same variable."
+        },
+        {
+          "type": "text",
+          "text": "Change case. Python: `s.upper()` and `s.lower()`. Java: `s.toUpperCase()` and `s.toLowerCase()`."
+        },
+        {
+          "type": "text",
+          "text": "Remove spaces at both ends. Python: `s.strip()`. Java: `s.trim()`. Spaces inside the string stay."
+        },
+        {
+          "type": "text",
+          "text": "Replace. `s.replace(old, new)` works the same in both languages: it swaps every occurrence of `old` for `new`, matching capitals exactly."
+        },
+        {
+          "type": "code",
+          "id": "code-tidy",
+          "python": "email = \"  Ola.Diaz@Mail.TEST \"\nemail = email.strip().lower()\nprint(email)\nprint(email.replace(\".\", \"_\"))\nprint(email)",
+          "java": "String email = \"  Ola.Diaz@Mail.TEST \";\nemail = email.trim().toLowerCase();\nSystem.out.println(email);\nSystem.out.println(email.replace(\".\", \"_\"));\nSystem.out.println(email);",
+          "caption": "Tidying an email address, then replacing characters."
+        },
+        {
+          "type": "example",
+          "id": "ex-tidy-output",
+          "question": "State the output of the code above. [3]",
+          "steps": [
+            "Line 2 removes the spaces at both ends, then makes every letter lower case, and stores the new string back in `email`.",
+            "Line 4 prints a new string with both dots replaced, but nothing stores it.",
+            "So line 5 prints `email` as line 2 left it."
+          ],
+          "answer": "It prints three lines: `ola.diaz@mail.test`, `ola_diaz@mail_test`, `ola.diaz@mail.test`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-tidy"
+          }
+        },
+        {
+          "type": "text",
+          "text": "To change one character, build a new string from the part before it, the new character and the part after it."
+        },
+        {
+          "type": "code",
+          "id": "code-set-char",
+          "python": "def set_char(text, i, letter):\n    return text[:i] + letter + text[i + 1:]",
+          "java": "public static String setChar(String text, int i, String letter) {\n    return text.substring(0, i) + letter + text.substring(i + 1);\n}",
+          "caption": "Returns a copy of text with the character at index i changed."
+        },
+        {
+          "type": "example",
+          "id": "ex-set-char-flight",
+          "question": "State what `print(set_char(\"FL1GHT\", 2, \"I\"))` outputs. (Java: `setChar(\"FL1GHT\", 2, \"I\")`.) [2]",
+          "steps": [
+            "The part before index 2 is `text[:2]`, which is `FL`.",
+            "The part after it starts at index 3: `text[3:]` is `GHT`.",
+            "Join them with the new letter between: `FL` + `I` + `GHT`."
+          ],
+          "answer": "It prints `FLIGHT`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-set-char",
+            "python": "print(set_char(\"FL1GHT\", 2, \"I\"))",
+            "java": "System.out.println(setChar(\"FL1GHT\", 2, \"I\"));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-set-char-bolt",
+          "prompt": "What does `print(set_char(\"BOLT\", 1, \"E\"))` print? (Java: `setChar(\"BOLT\", 1, \"E\")`.)",
+          "hint": "Write down `text[:1]` and `text[2:]` first.",
+          "options": [
+            {
+              "text": "BELT",
+              "correct": true
+            },
+            {
+              "text": "BEOLT",
+              "correct": false
+            },
+            {
+              "text": "EOLT",
+              "correct": false
+            },
+            {
+              "text": "BOELT",
+              "correct": false
+            }
+          ],
+          "explain": "The part before index 1 is `B` and the part after it is `LT`, so the result is `BELT`. BEOLT keeps the old character (the after-part started at `i`, not `i + 1`); EOLT changes index 0; BOELT inserts after the old character.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-set-char",
+            "python": "print(set_char(\"BOLT\", 1, \"E\"))",
+            "java": "System.out.println(setChar(\"BOLT\", 1, \"E\"));"
+          }
+        }
+      ]
+    },
+    {
+      "id": "by-hand",
+      "heading": "Replacing, removing and comparing characters with a loop",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "If a question forbids built-ins such as `replace`, loop over every character and build a new string, as `reverse` did."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-swap-char",
+          "question": "Construct a method `swap_char(text, old, new)` (Java: `swapChar(String text, char oldChar, char newChar)`) that returns a copy of `text` with every `old` character replaced by `new`. Don't use a built-in replace method. For example, `swap_char(\"rock and roll\", \" \", \"_\")` returns `rock_and_roll`. [5]",
+          "steps": [
+            "Plan the marks: an empty result, a loop over every index, a comparison with `old`, a concatenation for each case, and a return after the loop.",
+            "The full method, in both languages, is in the code block below."
+          ],
+          "answer": "The method sets `result` to an empty string, then loops over every index of `text`. Each pass compares the character at that index with `old`. On a match it concatenates `new` onto `result`; otherwise it concatenates the original character. After the loop it returns `result`. It earns all 5 marks: the empty result, the loop, the comparison, both concatenations and the return after the loop.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "empty result; loop over every index; compare with old; concatenate new or the original character; return after the loop; 5 marks",
+            "requires": [
+              "empty string",
+              [
+                "every index",
+                "loops over"
+              ],
+              [
+                "compares",
+                "compare"
+              ],
+              [
+                "otherwise",
+                "else"
+              ],
+              "after the loop",
+              "5 marks"
+            ],
+            "forbids": [
+              "replace(",
+              "returns inside the loop"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-swap-char",
+          "python": "def swap_char(text, old, new):\n    result = \"\"\n    for i in range(len(text)):\n        if text[i] == old:\n            result = result + new\n        else:\n            result = result + text[i]\n    return result",
+          "java": "public static String swapChar(String text, char oldChar, char newChar) {\n    String result = \"\";\n    for (int i = 0; i < text.length(); i++) {\n        if (text.charAt(i) == oldChar) {\n            result = result + newChar;\n        } else {\n            result = result + text.charAt(i);\n        }\n    }\n    return result;\n}",
+          "caption": "Answer to the example above: replaces every matching character, without a built-in method."
+        },
+        {
+          "type": "check",
+          "id": "check-swap-sassy",
+          "prompt": "What does `print(swap_char(\"Sassy\", \"s\", \"z\"))` print? (Java: `swapChar(\"Sassy\", 's', 'z')`.)",
+          "hint": "The comparison is exact. Check index 0 carefully.",
+          "options": [
+            {
+              "text": "Sazzy",
+              "correct": true
+            },
+            {
+              "text": "zazzy",
+              "correct": false
+            },
+            {
+              "text": "Sazsy",
+              "correct": false
+            }
+          ],
+          "explain": "Only the lower-case `s` at indexes 2 and 3 match, so they become `z`; the capital `S` at index 0 is a different character. zazzy ignores case; Sazsy stops after the first match.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-swap-char",
+            "python": "print(swap_char(\"Sassy\", \"s\", \"z\"))",
+            "java": "System.out.println(swapChar(\"Sassy\", 's', 'z'));"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-remove-spaces",
+          "question": "A warehouse scanner stores product codes typed with spaces, such as `QT 40 7R`. Without writing code, describe the steps of an algorithm that removes every space from a code. Don't use a built-in replace method. [5]",
+          "steps": [
+            "Paper 2's algorithmic-thinking question asks for numbered steps in words, one marking point each. Include the loop and when it stops: each earns a mark."
+          ],
+          "answer": "1. Set the result to an empty string. 2. Start at the first character, index 0. 3. If the character at the current index is not a space, concatenate it onto the end of the result. 4. Move to the next index and repeat from step 3 until every character up to the last index has been checked. 5. Output the result, which has no spaces.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "empty result; start at index 0; append each non-space character; repeat until the last index; output",
+            "requires": [
+              "empty string",
+              [
+                "index 0",
+                "first character"
+              ],
+              [
+                "not a space"
+              ],
+              [
+                "concatenate",
+                "join"
+              ],
+              [
+                "repeat"
+              ],
+              [
+                "last index",
+                "every character"
+              ],
+              [
+                "output",
+                "return"
+              ]
+            ],
+            "forbids": [
+              "replace("
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "A password rule may reject two identical characters side by side, such as `LL` in `HELLO`. Compare each character with the next one: `text[i]` with `text[i + 1]`. The last character has no next one, so the loop stops at index length − 2."
+        },
+        {
+          "type": "code",
+          "id": "code-has-double",
+          "python": "def has_double(text):\n    for i in range(len(text) - 1):\n        if text[i] == text[i + 1]:\n            return True\n    return False",
+          "java": "public static boolean hasDouble(String text) {\n    for (int i = 0; i < text.length() - 1; i++) {\n        if (text.charAt(i) == text.charAt(i + 1)) {\n            return true;\n        }\n    }\n    return false;\n}",
+          "caption": "Returns true as soon as two neighbouring characters match."
+        },
+        {
+          "type": "check",
+          "id": "check-has-double-bound",
+          "prompt": "A student writes the loop as `for i in range(len(text)):` (Java: `i < text.length()`). What happens when the method checks `CAT`?",
+          "hint": "List the values of `i`, then the index each pass reads with `i + 1`.",
+          "options": [
+            {
+              "text": "it crashes with an index error on the last pass",
+              "correct": true
+            },
+            {
+              "text": "it returns false, as the correct loop does",
+              "correct": false
+            },
+            {
+              "text": "it skips the last pair and returns false",
+              "correct": false
+            }
+          ],
+          "explain": "`i` now reaches 2, and `text[3]` (Java: `charAt(3)`) is past the end of a 3-character string, so the program stops with an index error. Returns false assumes the extra pass is harmless; skipping the last pair is what `len(text) - 2` would do.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it crashes with an index error on the last pass"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Substring: Python `s[start:end]`, Java `s.substring(start, end)`. It starts at index `start` and stops before `end`, so it holds end − start characters when `end` is at most the length. Leave out `end` to run to the end of the string."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "String indexes run from 0 to length − 1 in both languages. Python: `len(s)` and `s[i]`. Java: `s.length()` and `s.charAt(i)`, which returns a `char`."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Strings are immutable in Python and Java. `upper`/`toUpperCase`, `strip`/`trim` and `replace` return a new string, so store it: `s = s.replace(old, new)`. `replace` swaps every occurrence and matches capitals exactly."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Concatenation with `+` adds no spaces. Python needs `str(n)` to join a number to a string. Java turns a number into text when the other side of `+` is a `String`, working left to right, so `\"A\" + 1 + 2` gives `A12`."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Python `s.find(part)` and Java `s.indexOf(part)` give the index where `part` first appears, or -1 if it is not in `s`."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Taking the end index of a slice or `substring` as the last character kept. It is excluded: `s[2:5]` holds the characters at indexes 2, 3 and 4.",
+    "Calling `s.replace(\"a\", \"b\")` or `s.upper()` on a line of its own. Strings are immutable, so the new string is lost; store it with `s = s.replace(\"a\", \"b\")`.",
+    "Comparing two strings with `==` in Java. It compares references, so equal text can test false; use `first.equals(second)`. Two `char` values can use `==`.",
+    "Forgetting the spaces when concatenating: `\"Seat\" + row` gives `SeatF`. A space appears only if it is inside one of the strings."
+  ],
+  "examTips": [
+    "In a Paper 2 \"state the output\" question, count indexes from 0, leave out a slice's end index, and copy the printed text exactly, capitals and spaces included.",
+    "Paper 2 comes in a Python and a Java version. Use your version's real methods: `charAt`, `substring`, `length()` and `.equals()` in Java; indexes, slices and `len()` in Python.",
+    "If a question forbids built-in methods such as `replace`, loop over every index and build a new string: mark schemes give marks for the loop, the comparison and the concatenation."
+  ],
+  "readingMinutes": 32
+}

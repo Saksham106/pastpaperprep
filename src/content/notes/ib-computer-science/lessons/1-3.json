@@ -1,0 +1,723 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "1.3",
+  "slug": "primary-memory-and-cache",
+  "title": "Primary memory and cache",
+  "level": "SL",
+  "topic": 1,
+  "summary": "[[primary-memory|Primary memory]] is the memory the [[central-processing-unit|CPU]] reaches directly. RAM holds the programs and data in use, ROM holds the start-up program, and cache and [[register|registers]] keep the busiest values next to the processor. A [[cache-hit|cache hit]] saves a slow trip to RAM; a [[cache-miss|cache miss]] costs one.",
+  "goals": [
+    {
+      "text": "Describe what RAM and ROM hold, and distinguish them by volatility and use.",
+      "bullets": [
+        "A1.1.4"
+      ]
+    },
+    {
+      "text": "Describe L1, L2 and L3 cache and registers: where each sits, how big it is and how fast.",
+      "bullets": [
+        "A1.1.4"
+      ]
+    },
+    {
+      "text": "Explain what happens on a cache hit and a cache miss, and how each affects the time the CPU waits.",
+      "bullets": [
+        "A1.1.4"
+      ]
+    },
+    {
+      "text": "Explain how registers, cache and RAM work together so that programs run fast.",
+      "bullets": [
+        "A1.1.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "RAM vs ROM",
+    "what is cache memory",
+    "L1 L2 L3 cache",
+    "cache hit and cache miss",
+    "volatile and non-volatile memory",
+    "types of primary memory"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-mar-address",
+      "prompt": "The CPU is about to read a value from memory. Which register holds the address of the location it will read?",
+      "hint": "One register points at a location; another holds what comes back.",
+      "options": [
+        {
+          "text": "the memory address register (MAR)",
+          "correct": true
+        },
+        {
+          "text": "the memory data register (MDR)",
+          "correct": false
+        },
+        {
+          "text": "the instruction register (IR)",
+          "correct": false
+        },
+        {
+          "text": "the accumulator (AC)",
+          "correct": false
+        }
+      ],
+      "explain": "The [[memory-address-register|MAR]] holds the address. The [[memory-data-register|MDR]] receives the value that comes back. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the memory address register (MAR)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-bus-into-cpu",
+      "prompt": "Memory sends the value the CPU asked for. Which [[bus|bus]] carries it into the CPU?",
+      "hint": "What is travelling is the value itself, not where it lives.",
+      "options": [
+        {
+          "text": "the data bus",
+          "correct": true
+        },
+        {
+          "text": "the address bus",
+          "correct": false
+        },
+        {
+          "text": "the control bus",
+          "correct": false
+        }
+      ],
+      "explain": "Values travel on the [[data-bus|data bus]]. The [[address-bus|address bus]] only carries addresses, from the CPU to memory. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the data bus"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "ram-rom",
+      "heading": "Primary memory: RAM and ROM",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A phone must remember how to start itself every time it is switched on. It also juggles the apps open right now. Two jobs, two kinds of memory."
+        },
+        {
+          "type": "definition",
+          "term": "primary memory",
+          "statement": "Memory that the CPU can access directly: registers, cache, RAM and ROM. Compared with secondary storage, it is faster to access but holds much less and costs more per byte.",
+          "plain": "The memory the processor works from."
+        },
+        {
+          "type": "text",
+          "text": "[[secondary-storage|Secondary storage]], such as a solid-state drive, keeps programs and files while they are not in use ({{lesson:1.5}}). The CPU can't run a program from it until it is copied into RAM."
+        },
+        {
+          "type": "definition",
+          "term": "volatile memory",
+          "statement": "Memory that loses its contents when its power supply is removed. RAM, cache and registers are volatile.",
+          "plain": "Switch it off and it forgets."
+        },
+        {
+          "type": "definition",
+          "term": "non-volatile memory",
+          "statement": "Memory that keeps its contents when its power supply is removed, such as ROM and secondary storage.",
+          "plain": "It remembers without power."
+        },
+        {
+          "type": "definition",
+          "term": "random-access memory (RAM)",
+          "statement": "[[volatile-memory|Volatile]] primary memory that holds the programs and data currently in use. The CPU can read from and write to any location directly, in about the same time wherever it is.",
+          "plain": "The computer's working space."
+        },
+        {
+          "type": "definition",
+          "term": "read-only memory (ROM)",
+          "statement": "[[non-volatile-memory|Non-volatile]] primary memory whose contents are only read in normal use. It holds the firmware, including the boot program the CPU runs at switch-on.",
+          "plain": "The built-in instructions the computer starts from."
+        },
+        {
+          "type": "text",
+          "text": "At switch-on, [[random-access-memory|RAM]] is empty. The CPU runs the boot program in [[read-only-memory|ROM]], which checks the hardware and loads the operating system from secondary storage into RAM."
+        },
+        {
+          "type": "text",
+          "text": "Many devices keep their firmware in flash memory, which an update can rewrite. In normal use it is only read, so it does the job of ROM."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} & \\text{RAM} & \\text{ROM} \\\\ \\hline \\text{Volatile?} & \\text{yes} & \\text{no} \\\\ \\text{Written to in normal use?} & \\text{yes} & \\text{no, only read} \\\\ \\text{Holds} & \\text{programs and data in use} & \\text{firmware and the boot program} \\\\ \\text{Capacity} & \\text{large} & \\text{small} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-console-ram-rom",
+          "question": "A games console keeps its start-up program in ROM. It loads each game into RAM to play it. Distinguish between the console's RAM and its ROM. [3]",
+          "steps": [
+            "Make three differences, and name both memories in each sentence, joined by \"whereas\".",
+            "Use the console: what each one holds, and what happens to it when the power goes off."
+          ],
+          "answer": "RAM is volatile, so the game in use is lost when the console is switched off, whereas ROM is non-volatile and keeps the start-up program without power. The CPU both reads from and writes to RAM as the game runs, whereas ROM is only read in normal use. RAM holds the game and data currently in use, whereas ROM holds the fixed instructions the console needs to start up.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "RAM volatile vs ROM non-volatile; RAM read and written vs ROM only read; RAM holds what is in use vs ROM holds the start-up program",
+            "requires": [
+              "RAM is volatile",
+              "ROM is non-volatile",
+              "whereas",
+              [
+                "writes to",
+                "written"
+              ],
+              "only read",
+              [
+                "currently in use",
+                "in use"
+              ],
+              [
+                "start up",
+                "start-up",
+                "boot"
+              ]
+            ],
+            "forbids": [
+              "ROM is volatile",
+              "RAM is non-volatile",
+              "ROM holds the game"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-thermostat-memory",
+          "prompt": "A smart thermostat must start itself again after a power cut, but may forget the last hour of temperature readings. Where is each held?",
+          "hint": "Which of the two must survive with no power?",
+          "options": [
+            {
+              "text": "start-up program in ROM, readings in RAM",
+              "correct": true
+            },
+            {
+              "text": "start-up program in RAM, readings in ROM",
+              "correct": false
+            },
+            {
+              "text": "both in RAM, which is reloaded after the power cut",
+              "correct": false
+            },
+            {
+              "text": "both in cache, because it is the fastest",
+              "correct": false
+            }
+          ],
+          "explain": "The start-up program must survive without power, so it is in non-volatile ROM. The readings change constantly, so they are in RAM, which is written to and volatile. Cache is volatile too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "start-up program in ROM, readings in RAM"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cache-levels",
+      "heading": "Cache levels and registers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You keep the book you are reading on your desk, a few on a shelf and the rest in a library. The CPU keeps memory in levels the same way: the closer, the faster and smaller."
+        },
+        {
+          "type": "text",
+          "text": "A CPU carries out an instruction far faster than it can read a value from RAM. If every value came from RAM, it would spend most of its time waiting. [[cache-memory|Cache memory]] closes that gap."
+        },
+        {
+          "type": "definition",
+          "term": "cache memory",
+          "statement": "A small, fast, volatile memory between the CPU's registers and RAM. It holds copies of the data and instructions used most recently or most often, so the CPU can reach them without waiting for RAM.",
+          "plain": "A shortcut store right next to the processor."
+        },
+        {
+          "type": "text",
+          "text": "Cache uses faster, costlier memory cells than RAM, so it is kept small. In most modern CPUs every level sits on the CPU chip."
+        },
+        {
+          "type": "example",
+          "id": "ex-use-of-cache",
+          "question": "Explain the use of cache memory. [3]",
+          "steps": [
+            "Three marks, three sentences: what cache is and where it sits, what it holds, and the effect on the CPU.",
+            "\"Fast memory\" alone earns one mark at most."
+          ],
+          "answer": "Cache is a small, fast memory that sits between the CPU's registers and RAM. It holds copies of the data and instructions the CPU uses most often. The CPU reads these from the cache instead of RAM, so it waits less and programs run faster.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "small fast memory between registers and RAM; holds copies of often-used data and instructions; CPU waits less for RAM",
+            "requires": [
+              [
+                "small"
+              ],
+              [
+                "fast"
+              ],
+              [
+                "between the CPU's registers and RAM",
+                "between the registers and RAM"
+              ],
+              [
+                "copies"
+              ],
+              [
+                "data and instructions"
+              ],
+              [
+                "most often",
+                "often-used",
+                "frequently"
+              ],
+              [
+                "waits less",
+                "less waiting"
+              ]
+            ],
+            "forbids": [
+              "non-volatile",
+              "cache is secondary storage",
+              "slower than RAM"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "L1 cache. The smallest and fastest level. Each core has its own, often split into one cache for instructions and one for data."
+        },
+        {
+          "type": "text",
+          "text": "L2 cache. Larger and a little slower than L1. In most designs each core has its own."
+        },
+        {
+          "type": "text",
+          "text": "L3 cache. The largest and slowest cache level, but still much faster than RAM. It is usually shared by all the cores on the chip."
+        },
+        {
+          "type": "text",
+          "text": "[[register|Registers]] sit above the cache, inside each core, and are the fastest memory of all. They hold the few values the CPU is working on right now, such as an address in the [[memory-address-register|MAR]]. A value reaches a register from the L1 cache, so registers, cache and RAM form one chain."
+        },
+        {
+          "type": "figure",
+          "id": "1-3-memory-levels",
+          "alt": "Five boxes stacked from top to bottom, each joined to the next by a two-headed vertical arrow: registers (fastest, smallest), L1 cache (one per core), L2 cache (usually one per core), L3 cache (shared by all cores) and main memory (RAM, largest and slowest). A dashed frame labelled one core surrounds the registers, the L1 cache and the L2 cache. A larger dashed frame labelled CPU chip surrounds that frame and the L3 cache. The RAM box is below and outside the CPU chip frame.",
+          "caption": "Each level down is larger, slower and cheaper per byte."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-l1-l3",
+          "question": "A quad-core processor has its own L1 and L2 cache in each core, and one L3 cache that the four cores share. Distinguish between the L1 cache and the L3 cache in this processor. [3]",
+          "steps": [
+            "Three differences: who uses it, its size and its speed. Name both caches in each sentence.",
+            "Keep L3 faster than RAM: it is the slowest cache, not slow memory."
+          ],
+          "answer": "Each core has its own L1 cache, whereas the L3 cache is shared by all four cores. The L1 cache is the smallest level, whereas the L3 cache is the largest. The L1 cache is the fastest level of cache, whereas the L3 cache is the slowest level of cache, although it is still faster than RAM.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "L1 per core vs L3 shared; L1 smallest vs L3 largest; L1 fastest vs L3 slowest cache but faster than RAM",
+            "requires": [
+              "its own L1",
+              "shared",
+              "whereas",
+              "smallest",
+              "largest",
+              "fastest",
+              "slowest",
+              "faster than RAM"
+            ],
+            "forbids": [
+              "L3 is slower than RAM",
+              "L1 is shared"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fastest-order",
+          "prompt": "Which list puts these memories in order from fastest to slowest?",
+          "hint": "Start inside the core and move outwards.",
+          "options": [
+            {
+              "text": "registers, L1 cache, L3 cache, RAM",
+              "correct": true
+            },
+            {
+              "text": "L1 cache, registers, L3 cache, RAM",
+              "correct": false
+            },
+            {
+              "text": "registers, L3 cache, L1 cache, RAM",
+              "correct": false
+            },
+            {
+              "text": "RAM, L3 cache, L1 cache, registers",
+              "correct": false
+            }
+          ],
+          "explain": "Registers, inside the core, beat even L1. L3 is larger than L1 but slower, and the last list runs slowest to fastest.",
+          "verify": {
+            "kind": "choice",
+            "truth": "registers, L1 cache, L3 cache, RAM"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-shared-cache",
+          "prompt": "L1 and L2 belong to each core and L3 is shared. Two programs on different cores read the same table of prices. Which cache can both cores find it in?",
+          "hint": "Which level is not private to one core?",
+          "options": [
+            {
+              "text": "the L3 cache",
+              "correct": true
+            },
+            {
+              "text": "the L1 cache of either core",
+              "correct": false
+            },
+            {
+              "text": "the L2 cache of either core",
+              "correct": false
+            },
+            {
+              "text": "none: cores never share a cache",
+              "correct": false
+            }
+          ],
+          "explain": "L1 and L2 are private to one core. The shared L3 can hold one copy that both cores read.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the L3 cache"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hits-misses",
+      "heading": "Cache hits and cache misses",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "cache hit",
+          "statement": "The data or instruction the CPU requests is found in the cache, so it is read quickly without going to RAM.",
+          "plain": "It was already close by."
+        },
+        {
+          "type": "definition",
+          "term": "cache miss",
+          "statement": "The data or instruction the CPU requests is not in the cache, so it must be fetched from a slower cache level or from RAM. A copy is usually placed in the cache for next time.",
+          "plain": "It wasn't close by, so the CPU waits."
+        },
+        {
+          "type": "text",
+          "text": "1. The CPU checks the L1 cache for the address it needs, then L2, then L3."
+        },
+        {
+          "type": "text",
+          "text": "2. If every level misses, the value is read from RAM."
+        },
+        {
+          "type": "text",
+          "text": "3. A copy goes into the cache, with the values stored next to it, replacing values that haven't been used for a while."
+        },
+        {
+          "type": "text",
+          "text": "Hits are common because programs reuse the same instructions and data, as a loop does. They also tend to use values stored next to each other, like the items of an array."
+        },
+        {
+          "type": "text",
+          "text": "The share of requests that are hits is the hit rate. The higher it is, the less the CPU waits. A larger cache holds more, so it usually raises the hit rate."
+        },
+        {
+          "type": "definition",
+          "term": "latency",
+          "statement": "The delay between a request for data and the moment the data starts to arrive. It is different from bandwidth, the amount of data moved per second.",
+          "plain": "How long you wait before anything arrives."
+        },
+        {
+          "type": "text",
+          "text": "A hit has low [[latency|latency]]. A miss adds the latency of each slower level the request tries."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-miss",
+          "question": "The CPU requests an instruction that is not in any level of its cache. Explain what happens, and why the request is faster when the same instruction is needed again soon. [4]",
+          "steps": [
+            "Name the event: no level holds it, so it is a miss.",
+            "Say where it comes from, what is kept, and what the next request finds."
+          ],
+          "answer": "The CPU checks the L1, L2 and L3 caches in turn and does not find the instruction, so this is a cache miss. The instruction is fetched from RAM, which takes longer because RAM has a higher latency than cache. A copy of the instruction is placed in the cache as it is fetched. When it is needed again soon, the CPU finds it in the cache, a cache hit, so it avoids the slower trip to RAM.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "all levels miss; fetched from RAM with higher latency; copy kept in cache; next request is a hit that avoids RAM",
+            "requires": [
+              "cache miss",
+              "from RAM",
+              [
+                "latency",
+                "takes longer"
+              ],
+              [
+                "copy",
+                "copied"
+              ],
+              "cache hit",
+              [
+                "avoids",
+                "without going"
+              ]
+            ],
+            "forbids": [
+              "from ROM",
+              "hit means it was found in RAM"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-time-with-cache",
+          "question": "A program makes 400 memory reads. 360 of them are cache hits, which take 3 ns each. Every miss takes 80 ns, including the time spent checking the cache. Calculate the total time the 400 reads take, in nanoseconds.",
+          "steps": [
+            "Misses: $400 - 360 = 40$.",
+            "Hits take $360 \\times 3 = 1080$ ns; misses take $40 \\times 80 = 3200$ ns.",
+            "With no cache, the 400 reads would take roughly $400 \\times 80 = 32\\,000$ ns, about 7 times longer."
+          ],
+          "answer": "Total time in nanoseconds $= 1080 + 3200 = 4280$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "360*3 + (400 - 360)*80"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hit-rate",
+          "prompt": "A CPU makes 250 memory requests, and 225 of them are found in the cache. What is the hit rate, as a percentage?",
+          "hint": "Hits divided by all requests, times 100.",
+          "answer": {
+            "value": 90,
+            "tolerance": 0
+          },
+          "explain": "$225 \\div 250 \\times 100 = 90$, so 90% of requests are hits and the other 25 are misses.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "225/250*100",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-raise-hit-rate",
+          "prompt": "Which change is most likely to raise a CPU's cache hit rate when it runs the same program?",
+          "hint": "A hit depends on what the cache can hold.",
+          "options": [
+            {
+              "text": "a larger cache on the CPU chip",
+              "correct": true
+            },
+            {
+              "text": "more RAM",
+              "correct": false
+            },
+            {
+              "text": "a larger solid-state drive",
+              "correct": false
+            },
+            {
+              "text": "a higher clock speed",
+              "correct": false
+            }
+          ],
+          "explain": "A larger cache holds more of the program's values, so more requests hit. More RAM or a larger drive changes nothing in the cache, and a higher [[clock-speed|clock speed]] doesn't change which requests hit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a larger cache on the CPU chip"
+          }
+        }
+      ]
+    },
+    {
+      "id": "working-together",
+      "heading": "How the CPU uses memory to run fast",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Programs wait in secondary storage. When one starts, the operating system copies it into RAM. The instructions and data in use are copied into the cache, and the value the current instruction needs is loaded into a register for the ALU."
+        },
+        {
+          "type": "text",
+          "text": "Each level holds a smaller, busier part of the level below. Most requests are answered near the core, so the CPU seldom waits for RAM."
+        },
+        {
+          "type": "text",
+          "text": "RAM size matters when many programs are open. If they don't all fit, the operating system moves parts of them to secondary storage as [[virtual-memory|virtual memory]] ({{lesson:1.12}}). Reading them back is far slower than reading RAM, so the computer slows down."
+        },
+        {
+          "type": "text",
+          "text": "ROM doesn't speed programs up. Its job is to start the computer: without the boot program, nothing would load the operating system into RAM."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-photo-loop",
+          "question": "A photo-editing app brightens every pixel of an image. The CPU repeats the same short loop of instructions for each pixel. Explain how registers, cache and RAM work together so that the loop runs quickly. [4]",
+          "steps": [
+            "Where the image and the app are held.",
+            "What the cache gives on later passes, and for neighbouring pixels.",
+            "The register the ALU uses."
+          ],
+          "answer": "The image and the app's instructions are held in RAM while the app runs. The loop's instructions are copied into the cache on the first pass, so later passes are cache hits and don't wait for RAM. Pixel values are copied into the cache in blocks, so the neighbouring pixels are usually cache hits too. Each pixel value is loaded into a register, where the ALU brightens it without any further memory access.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "image and code in RAM; loop instructions cached so later passes hit; neighbouring pixels arrive in blocks so they hit; value in a register for the ALU",
+            "requires": [
+              "in RAM",
+              [
+                "copied into the cache",
+                "into the cache"
+              ],
+              "cache hits",
+              [
+                "neighbouring",
+                "next to"
+              ],
+              "register",
+              "ALU"
+            ],
+            "forbids": [
+              "registers hold the whole image",
+              "from ROM"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-upgrade",
+          "question": "A desktop computer becomes slow when a student has many browser tabs and a video call open at once. At these times its RAM is almost full. One friend suggests a new processor with a larger L3 cache. Another suggests doubling the RAM. Discuss which upgrade is more likely to help. [6]",
+          "steps": [
+            "Say what the operating system does when RAM is full, and why that is slow.",
+            "Weigh each upgrade against that cause.",
+            "End with a judgement tied to this computer."
+          ],
+          "answer": "When RAM is full, the operating system moves parts of the open programs to secondary storage as virtual memory. Each time those parts are needed, they are read back from storage, which is much slower than RAM, so the computer slows down. Doubling the RAM lets all the tabs and the call fit in RAM, so these slow transfers stop. A larger L3 cache would raise the hit rate of each program's busy loops and give some speed-up. But it cannot help when the data the CPU needs is not in RAM at all. So doubling the RAM is the better upgrade here, because the slowdown comes from RAM being full, not from cache misses.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "full RAM means virtual memory on storage, much slower; more RAM removes the transfers; bigger L3 raises hit rate a little but can't help data not in RAM; judge more RAM",
+            "requires": [
+              "virtual memory",
+              [
+                "much slower",
+                "far slower"
+              ],
+              "fit in RAM",
+              "hit rate",
+              "not in RAM",
+              [
+                "better upgrade",
+                "more likely to help"
+              ]
+            ],
+            "forbids": [
+              "more ROM",
+              "cache stores the tabs"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-no-drive-boot",
+          "prompt": "A laptop's only drive is removed. At switch-on it still shows \"no boot device found\". Which memory held the program that showed this?",
+          "hint": "RAM is empty at switch-on, and there is no drive to load from.",
+          "options": [
+            {
+              "text": "the ROM",
+              "correct": true
+            },
+            {
+              "text": "the RAM",
+              "correct": false
+            },
+            {
+              "text": "the L3 cache",
+              "correct": false
+            },
+            {
+              "text": "the hard disk drive",
+              "correct": false
+            }
+          ],
+          "explain": "The firmware in ROM runs first and looks for a drive to load the operating system from. RAM and cache are volatile, so they are empty, and the drive is gone.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the ROM"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Cache: small, fast, volatile memory between the registers and RAM that holds copies of often-used data and instructions, so the CPU waits less for RAM. Hit: found in the cache. Miss: fetched from a slower level or RAM, and usually copied into the cache."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "RAM is volatile, is read and written, and holds the programs and data currently in use; ROM is non-volatile, is only read in normal use, and holds the firmware and boot program."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Fastest first: registers, L1, L2, L3 cache, RAM, then secondary storage. Each level is larger and slower than the one before. L1, and in most designs L2, belongs to one core; L3 is usually shared by the cores."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Primary memory (registers, cache, RAM, ROM) is accessed directly by the CPU; secondary storage is not, so a program is copied into RAM before it runs."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A larger cache usually raises the hit rate. More RAM helps when RAM is full and the operating system is moving data to secondary storage as virtual memory."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying a PC's ROM holds the operating system. ROM holds the firmware and boot program; the operating system is loaded from secondary storage into RAM.",
+    "Writing that a cache hit means the data was found in RAM. A hit means it was found in the cache.",
+    "Calling cache non-volatile. Like RAM and registers, it loses its contents without power.",
+    "Assuming more RAM always speeds a computer up. It helps mainly when RAM is nearly full."
+  ],
+  "examTips": [
+    "\"Distinguish between two types of primary memory\": choose RAM and ROM, and join each point with \"whereas\": volatility, whether it is written to, what it holds. One past mark scheme gave no marks for cache here.",
+    "Upgrade questions: name the component and the improvement in the given scenario, such as more RAM ending slow virtual-memory transfers when many programs are open."
+  ],
+  "readingMinutes": 25
+}

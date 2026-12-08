@@ -1,0 +1,866 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "3.4",
+  "slug": "tables-and-keys",
+  "title": "Tables and keys",
+  "level": "SL",
+  "topic": 3,
+  "summary": "Related [[table|tables]] are linked by keys: each has a [[primary-key|primary key]], and a [[foreign-key|foreign key]] in one matches the primary key of another. Well-defined tables let the database enforce [[data-integrity|data integrity]], refusing repeated keys, links to missing data and values of the wrong kind.",
+  "goals": [
+    {
+      "text": "Construct related tables from a scenario, marking every primary and foreign key.",
+      "bullets": [
+        "A3.2.4"
+      ]
+    },
+    {
+      "text": "Place each foreign key correctly, adding a linking table for a [[many-to-many-relationship|many-to-many relationship]].",
+      "bullets": [
+        "A3.2.4"
+      ]
+    },
+    {
+      "text": "Choose a composite or concatenated key for a table, and distinguish between the two.",
+      "bullets": [
+        "A3.2.4"
+      ]
+    },
+    {
+      "text": "Explain why well-defined tables are important for data integrity, and what poorly defined tables cause.",
+      "bullets": [
+        "A3.2.4"
+      ]
+    },
+    {
+      "text": "Explain entity, referential and domain integrity, and how keys, constraints and indexes support them.",
+      "bullets": [
+        "A3.2.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.1",
+    "3.2",
+    "3.3"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "how to construct database tables",
+    "concatenated key vs composite key",
+    "what is referential integrity",
+    "what is data integrity",
+    "orphan records",
+    "database index"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-seat-key",
+      "prompt": "An airline's BOOKED table has the [[field|fields]] FlightNo, SeatNo and PassengerName. Every flight has a seat 14C, and each seat on a flight is booked once. Which is the best primary key?",
+      "hint": "Can either field repeat on its own?",
+      "options": [
+        {
+          "text": "FlightNo and SeatNo together",
+          "correct": true
+        },
+        {
+          "text": "FlightNo alone",
+          "correct": false
+        },
+        {
+          "text": "SeatNo alone",
+          "correct": false
+        },
+        {
+          "text": "PassengerName alone",
+          "correct": false
+        }
+      ],
+      "explain": "Each flight has many seats and each seat number appears on every flight, so only the pair is unique. Names repeat too. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "FlightNo and SeatNo together"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-many-many",
+      "prompt": "A student can join many clubs, and a club has many students. How is this [[relationship|relationship]] stored in a [[relational-database|relational database]]?",
+      "hint": "A foreign key field holds one value in each [[record|record]].",
+      "options": [
+        {
+          "text": "a linking table holding both primary keys as foreign keys",
+          "correct": true
+        },
+        {
+          "text": "a ClubID foreign key in the student table",
+          "correct": false
+        },
+        {
+          "text": "a StudentID foreign key in the club table",
+          "correct": false
+        },
+        {
+          "text": "fields Club1, Club2 and Club3 in the student table",
+          "correct": false
+        }
+      ],
+      "explain": "One foreign key field can link a record to only one other record, and numbered fields cap the clubs. A linking table splits it into two one-to-many relationships. Revise it in {{lesson:3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a linking table holding both primary keys as foreign keys"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "constructing",
+      "heading": "Constructing related tables",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A plant nursery sells plants online. A customer makes a sale, and one sale can include several plants. How does that become tables?"
+        },
+        {
+          "type": "text",
+          "text": "Constructing tables turns a design, usually an [[entity-relationship-diagram|entity relationship diagram (ERD)]], into a [[logical-schema|logical schema]]: each table's name and fields, with its keys marked. Follow five steps."
+        },
+        {
+          "type": "text",
+          "text": "1. Make one table for each [[entity|entity]], named in capitals, with one [[field|field]] for each attribute."
+        },
+        {
+          "type": "text",
+          "text": "2. Give each table a [[primary-key|primary key]]: a field whose value never repeats, or a new ID field."
+        },
+        {
+          "type": "text",
+          "text": "3. For each one-to-many [[relationship|relationship]], copy the primary key of the one side into the table on the many side, as a [[foreign-key|foreign key]]. (One-to-one: either table can hold it.)"
+        },
+        {
+          "type": "text",
+          "text": "4. For each many-to-many relationship, add a linking table holding both primary keys as foreign keys. Together they usually form its [[composite-key|composite key]], and facts about the pairing, such as a quantity, go here."
+        },
+        {
+          "type": "text",
+          "text": "5. Give each foreign key the same [[data-type|data type]] as the primary key it matches, and usually the same name."
+        },
+        {
+          "type": "text",
+          "text": "Here are the nursery's tables. Each primary key is underlined and each foreign key has a star (*)."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l} \\text{CUSTOMER}(\\underline{\\text{CustomerID}}, \\text{Name}, \\text{Postcode}) \\\\ \\text{SALE}(\\underline{\\text{SaleID}}, \\text{CustomerID*}, \\text{SaleDate}) \\\\ \\text{SALELINE}(\\underline{\\text{SaleID*}}, \\underline{\\text{PlantCode*}}, \\text{Quantity}) \\\\ \\text{PLANT}(\\underline{\\text{PlantCode}}, \\text{PlantName}, \\text{Price}) \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "A customer makes many sales, so CustomerID goes into SALE. A sale includes many plants and a plant is in many sales, so SALELINE links them. A plant is listed once per sale, so SaleID and PlantCode form a unique pair. Quantity describes one plant in one sale, so it sits in SALELINE."
+        },
+        {
+          "type": "figure",
+          "id": "3-4-nursery-tables",
+          "alt": "Four tables joined by three arrows. Top left, a box headed CUSTOMER lists CustomerID (PK), Name and Postcode. Top right, a box headed PLANT lists PlantCode (PK), PlantName and Price. Bottom left, a box headed SALE lists SaleID (PK), CustomerID (FK) and SaleDate. Bottom right, a box headed SALELINE lists SaleID (PK, FK), PlantCode (PK, FK) and Quantity. An arrow labelled CustomerID points up from SALE into CUSTOMER; it is marked M at the SALE end and 1 at the CUSTOMER end. An arrow labelled SaleID points left from SALELINE into SALE; it is marked M at the SALELINE end and 1 at the SALE end. An arrow labelled PlantCode points up from SALELINE into PLANT; it is marked M at the SALELINE end and 1 at the PLANT end.",
+          "caption": "The nursery's four tables. Each arrow runs from a foreign key to the primary key it matches. M means many."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-podcast",
+          "question": "A podcast network stores shows (title, genre), episodes (title, release date) and guests (name, email). Each episode belongs to one show, and a show has many episodes. A guest can appear on many episodes and an episode can have many guests, but a guest is recorded at most once per episode. Construct the tables, showing each primary key and foreign key. [5]",
+          "steps": [
+            "Give each entity a table with an ID field as its primary key. Show to episode is one-to-many, so ShowID goes into EPISODE as a foreign key.",
+            "Episode to guest is many-to-many, so add a linking table, APPEARANCE, holding EpisodeID and GuestID as foreign keys.",
+            "A guest is recorded at most once per episode, so that pair is unique and forms the composite key.",
+            "Marks, one each: SHOW with its primary key, GUEST with its primary key, EPISODE with foreign key ShowID, APPEARANCE with both foreign keys, and APPEARANCE's composite key."
+          ],
+          "answer": "SHOW(ShowID, Title, Genre), with primary key ShowID. EPISODE(EpisodeID, ShowID*, EpisodeTitle, ReleaseDate), with primary key EpisodeID and foreign key ShowID. GUEST(GuestID, GuestName, Email), with primary key GuestID. APPEARANCE(EpisodeID*, GuestID*), where both fields are foreign keys and together form the composite key.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "SHOW, EPISODE with FK ShowID, GUEST, linking table APPEARANCE with FKs EpisodeID and GuestID as composite key",
+            "requires": [
+              [
+                "primary key ShowID"
+              ],
+              [
+                "foreign key ShowID"
+              ],
+              [
+                "primary key GuestID"
+              ],
+              [
+                "APPEARANCE"
+              ],
+              [
+                "composite key"
+              ]
+            ],
+            "forbids": [
+              "GuestID* in EPISODE",
+              "EpisodeID* in SHOW"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-fk-wrong-side",
+          "question": "A vet practice's design has OWNER(OwnerID, OwnerName, Phone, PetID*) and PET(PetID, PetName, Species). An owner can have many pets, and each pet has one owner. Explain why PetID should not be a foreign key in OWNER. [3]",
+          "steps": [
+            "Start from what one field in one record can hold, then follow it to an owner with three pets.",
+            "End with where the foreign key should go."
+          ],
+          "answer": "A field holds one value in each record, so an OWNER record could link to only one pet. An owner with several pets would need their record repeated, but OwnerID, the primary key, can't repeat. Instead, OwnerID should be a foreign key in PET, on the many side.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "one value per field links one pet; owner record repeated per pet; OwnerID as FK in PET",
+            "requires": [
+              [
+                "one value"
+              ],
+              [
+                "repeated",
+                "duplicates"
+              ],
+              [
+                "foreign key in PET"
+              ]
+            ],
+            "forbids": [
+              "foreign key in OWNER is correct"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-harbour-link",
+          "prompt": "A marina stores HARBOUR(HarbourID, Town) and BERTH(BerthID, Length). Each harbour has many berths, and each berth is in one harbour. Which change links the tables correctly?",
+          "hint": "Which side can hold one value per record and still be right?",
+          "options": [
+            {
+              "text": "add HarbourID to BERTH as a foreign key",
+              "correct": true
+            },
+            {
+              "text": "add BerthID to HARBOUR as a foreign key",
+              "correct": false
+            },
+            {
+              "text": "add a linking table with HarbourID and BerthID",
+              "correct": false
+            },
+            {
+              "text": "make HarbourID the primary key of BERTH",
+              "correct": false
+            }
+          ],
+          "explain": "Each berth stores its one HarbourID. BerthID in HARBOUR holds only one of many berths, linking tables are for many-to-many, and HarbourID repeats in BERTH.",
+          "verify": {
+            "kind": "choice",
+            "truth": "add HarbourID to BERTH as a foreign key"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-playlist-link",
+          "prompt": "A music app links PLAYLIST and SONG, which are many-to-many. A song appears at most once in each playlist, at a numbered Position. Which key suits the linking table, ENTRY?",
+          "hint": "Which pair can never repeat, and does Position repeat across playlists?",
+          "options": [
+            {
+              "text": "PlaylistID and SongID, both foreign keys, as a composite key",
+              "correct": true
+            },
+            {
+              "text": "Position alone",
+              "correct": false
+            },
+            {
+              "text": "a new EntryID, with no foreign keys",
+              "correct": false
+            },
+            {
+              "text": "SongID alone",
+              "correct": false
+            }
+          ],
+          "explain": "A song is in each playlist at most once, so the pair is unique and links both tables. Position 1 is in every playlist, EntryID links nothing, and a song is in many playlists.",
+          "verify": {
+            "kind": "choice",
+            "truth": "PlaylistID and SongID, both foreign keys, as a composite key"
+          }
+        }
+      ]
+    },
+    {
+      "id": "composite-concatenated",
+      "heading": "Composite and concatenated keys",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A ferry ticket says deck C, cabin 12. Deck C has many cabins, and every deck has a cabin 12. Only the two together pick out one cabin."
+        },
+        {
+          "type": "text",
+          "text": "That is a [[composite-key|composite key]] from {{lesson:3.1}}: two or more fields that are unique only in combination. The guide also names concatenated keys."
+        },
+        {
+          "type": "definition",
+          "term": "concatenated key",
+          "statement": "A key made by joining (concatenating) the values of two or more fields into one value, such as deck C and cabin 12 joined as C12, so that the one value uniquely identifies each record.",
+          "plain": "Two values joined into one ID."
+        },
+        {
+          "type": "text",
+          "text": "Many textbooks treat concatenated key as another name for composite key. Where the two are told apart, a composite key keeps its fields separate, whereas a concatenated key joins their values into one field."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l} \\text{Composite: CABIN}(\\underline{\\text{Deck}}, \\underline{\\text{CabinNo}}, \\text{Berths}) \\\\ \\text{Concatenated: CABIN}(\\underline{\\text{CabinCode}}, \\text{Berths}) \\text{, where CabinCode is C12 for deck C, cabin 12} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "A concatenated key is one field, so a table that refers to it needs one foreign key field. But its parts are hidden: searching by deck means picking characters out of every code."
+        },
+        {
+          "type": "text",
+          "text": "Joined values must not clash: store 1 with till 23 gives 123, and so does store 12 with till 3. A separator (1-23, 12-3) or a fixed width for each part (0123, 1203) keeps them apart."
+        },
+        {
+          "type": "text",
+          "text": "When no combination is sure to be unique, add an ID field, such as TicketID."
+        },
+        {
+          "type": "example",
+          "id": "ex-departure-key",
+          "question": "A bus company stores DEPARTURE(RouteNo, DepartDate, DepartTime, BusReg, DriverID). Each route departs several times a day, but never twice at the same time on the same date. Suggest a primary key for DEPARTURE. [2]",
+          "steps": [
+            "Test single fields: RouteNo repeats every day, and DepartDate and DepartTime repeat across routes.",
+            "Use the rule in the question to find a combination that can't repeat, and state it as the justification."
+          ],
+          "answer": "The composite key RouteNo, DepartDate and DepartTime is suitable. No single field is unique, but a route never departs twice at the same time on the same date, so the combination is unique.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "composite key RouteNo + DepartDate + DepartTime; justified by the never-twice rule",
+            "requires": [
+              "RouteNo",
+              "DepartDate",
+              "DepartTime",
+              [
+                "composite key"
+              ],
+              [
+                "unique"
+              ]
+            ],
+            "forbids": [
+              "RouteNo alone is suitable"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-keys",
+          "question": "Distinguish between a composite key and a concatenated key. [2]",
+          "steps": [
+            "Make one point that names both keys, joined by \"whereas\".",
+            "Then say what they share. Textbooks differ, so describe what each one does, not just its name."
+          ],
+          "answer": "A composite key is made of two or more fields that stay as separate fields, whereas a concatenated key joins the values of those fields into one value held in a single field. In both, the combination of values must be unique, so the key identifies each record.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "composite: separate fields; concatenated: values joined into one field; both unique in combination",
+            "requires": [
+              [
+                "separate fields"
+              ],
+              [
+                "joins",
+                "joined"
+              ],
+              [
+                "single field",
+                "one field"
+              ],
+              [
+                "whereas"
+              ]
+            ],
+            "forbids": [
+              "a composite key is a single field"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-seat-clash",
+          "prompt": "A cinema joins ScreenNo and SeatNo with no separator to make a SeatCode. Which pair gives the same SeatCode as screen 2, seat 15?",
+          "hint": "Write each pair's digits next to each other.",
+          "options": [
+            {
+              "text": "screen 21, seat 5",
+              "correct": true
+            },
+            {
+              "text": "screen 15, seat 2",
+              "correct": false
+            },
+            {
+              "text": "screen 2, seat 51",
+              "correct": false
+            },
+            {
+              "text": "screen 25, seat 1",
+              "correct": false
+            }
+          ],
+          "explain": "Screen 2, seat 15 gives 215, and so does screen 21, seat 5. The others give 152, 251 and 251. A separator, such as 2-15, would stop the clash.",
+          "verify": {
+            "kind": "choice",
+            "truth": "screen 21, seat 5"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hotel-stay",
+          "prompt": "A hotel stores STAY(RoomNo, CheckInDate, GuestID, Nights). A guest can come back many times and may get the same room again, but no room has two stays starting on the same date. Which is the best primary key?",
+          "hint": "Which combination does the rule stop from repeating?",
+          "options": [
+            {
+              "text": "RoomNo and CheckInDate together",
+              "correct": true
+            },
+            {
+              "text": "GuestID and RoomNo together",
+              "correct": false
+            },
+            {
+              "text": "GuestID alone",
+              "correct": false
+            },
+            {
+              "text": "CheckInDate alone",
+              "correct": false
+            }
+          ],
+          "explain": "The rule makes the room and start date unique as a pair. A returning guest can repeat GuestID and RoomNo, one guest has many stays, and many rooms share a check-in date.",
+          "verify": {
+            "kind": "choice",
+            "truth": "RoomNo and CheckInDate together"
+          }
+        }
+      ]
+    },
+    {
+      "id": "well-defined",
+      "heading": "Well-defined tables and data integrity",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A dog-walking business keeps one table of walks, repeating the owner's phone number on every row. One owner changes number, but only one row is updated."
+        },
+        {
+          "type": "definition",
+          "term": "data integrity",
+          "statement": "The accuracy, completeness and consistency of data over its whole life, kept by rules that stop invalid, missing or contradictory data from being stored.",
+          "plain": "Data you can trust: correct, complete, and the same wherever it appears."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l|l} \\text{WalkDate} & \\text{DogName} & \\text{OwnerName} & \\text{OwnerPhone} & \\text{WalkerName} \\\\ \\hline \\text{2026-04-06} & \\text{Biscuit} & \\text{Hana Sato} & \\text{07700 900123} & \\text{Mo} \\\\ \\text{2026-04-06} & \\text{Pepper} & \\text{Luis Ortega} & \\text{07700 900456} & \\text{Mo} \\\\ \\text{2026-04-08} & \\text{Biscuit} & \\text{Hana Sato} & \\text{07700 900123} & \\text{Jess} \\\\ \\text{2026-04-10} & \\text{Biscuit} & \\text{Hana Sato} & \\text{07700 900789} & \\text{Mo} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Hana Sato now has two numbers, and nobody can tell which is right: [[data-integrity|data integrity]] has failed."
+        },
+        {
+          "type": "text",
+          "text": "A well-defined table has five features."
+        },
+        {
+          "type": "text",
+          "text": "One entity. Every field describes what the table is about; owner details go in an OWNER table."
+        },
+        {
+          "type": "text",
+          "text": "Primary key. The same record can't be entered twice."
+        },
+        {
+          "type": "text",
+          "text": "One value per field. A field never holds a list, so each value can be checked and searched."
+        },
+        {
+          "type": "text",
+          "text": "Links by key. Other tables store the primary key, not a copy of the details, so a change is made in one place."
+        },
+        {
+          "type": "text",
+          "text": "Declared rules. Each field has a suitable data type and rules, such as an allowed range, so bad values are rejected."
+        },
+        {
+          "type": "text",
+          "text": "Splitting data so each fact is stored once is normalization ({{lesson:3.5}}). Poorly defined tables cause three problems."
+        },
+        {
+          "type": "text",
+          "text": "Inconsistent copies. A fact stored in many rows must be changed in all of them, or the data contradicts itself."
+        },
+        {
+          "type": "text",
+          "text": "Missing data. A new owner can't be stored until their first walk, because each row is a walk."
+        },
+        {
+          "type": "text",
+          "text": "Lost data. Deleting an owner's only walk also deletes the only copy of their phone number."
+        },
+        {
+          "type": "example",
+          "id": "ex-walks-integrity",
+          "question": "The dog-walking business stores everything in one table: WALKS(WalkDate, DogName, OwnerName, OwnerPhone, WalkerName). Explain two ways in which replacing it with well-defined tables would improve data integrity. [4]",
+          "steps": [
+            "Pick two features of well-defined tables that fix problems in this table.",
+            "For each, say what changes in the design, then what that does for the data (two marks each)."
+          ],
+          "answer": "Each owner's phone number would be stored only once, in an OWNER table, and each walk would refer to its owner by OwnerID. So a new number is changed in one place, and no old copy can contradict it. Each table would also have a primary key, such as WalkID. So the database can reject a duplicate record, and each walk links to exactly one owner.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "owner details stored once and referenced by OwnerID, so one update and no contradictions; primary keys stop duplicates and FK links each walk to one owner",
+            "requires": [
+              [
+                "stored only once",
+                "stored once"
+              ],
+              [
+                "one place"
+              ],
+              [
+                "contradict",
+                "inconsistent"
+              ],
+              [
+                "primary key"
+              ],
+              [
+                "duplicate"
+              ]
+            ],
+            "forbids": [
+              "integrity means the data is encrypted"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-new-walker",
+          "prompt": "A new walker, Priya, joins the business above but hasn't done a walk yet. With only the WALKS table, what goes wrong?",
+          "hint": "What does each row of WALKS stand for?",
+          "options": [
+            {
+              "text": "Priya's details can't be stored until her first walk",
+              "correct": true
+            },
+            {
+              "text": "Priya's name is stored twice",
+              "correct": false
+            },
+            {
+              "text": "Mo's walks are deleted",
+              "correct": false
+            },
+            {
+              "text": "nothing, because a row with a blank WalkDate is fine",
+              "correct": false
+            }
+          ],
+          "explain": "Each row is a walk, so a walker with no walks has no row. Nothing is stored twice or deleted, and a blank walk row would be a fake record.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Priya's details can't be stored until her first walk"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-list-field",
+          "prompt": "A choir's MEMBER(MemberID, Name, Parts) table stores \"alto, tenor\" in Parts for a member who sings both. Which feature of a well-defined table does this break?",
+          "hint": "Look at what one field of one record holds.",
+          "options": [
+            {
+              "text": "one value per field",
+              "correct": true
+            },
+            {
+              "text": "a primary key",
+              "correct": false
+            },
+            {
+              "text": "one entity per table",
+              "correct": false
+            },
+            {
+              "text": "links by key",
+              "correct": false
+            }
+          ],
+          "explain": "Parts holds a list, so it can't be checked or searched value by value. MemberID is a primary key, the table is about members, and no link to another table is involved.",
+          "verify": {
+            "kind": "choice",
+            "truth": "one value per field"
+          }
+        }
+      ]
+    },
+    {
+      "id": "integrity-rules",
+      "heading": "Keys and rules that enforce integrity",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A courier's app gives a parcel to driver 41, but no driver 41 exists. Which van does it go in?"
+        },
+        {
+          "type": "text",
+          "text": "Keys and rules let the database management system (DBMS) refuse such data. Three kinds of integrity matter."
+        },
+        {
+          "type": "text",
+          "text": "Entity integrity. Every table has a primary key, and no record's primary key is null (empty) or repeated, so each record can be identified."
+        },
+        {
+          "type": "definition",
+          "term": "referential integrity",
+          "statement": "The rule that every foreign key value matches an existing primary key value in the table it refers to, or is null where the link is optional, so that no record refers to a record that does not exist.",
+          "plain": "Every link points to something real."
+        },
+        {
+          "type": "text",
+          "text": "A record whose foreign key points to a missing record is an orphan record. A DBMS that enforces [[referential-integrity|referential integrity]] stops orphans in two ways."
+        },
+        {
+          "type": "text",
+          "text": "On insert or update. It rejects a foreign key value with no match, such as driver 41."
+        },
+        {
+          "type": "text",
+          "text": "On delete or key change. It refuses to delete a record, or change its primary key, while other records still refer to it. The designer can instead choose a cascade: delete or update those records too."
+        },
+        {
+          "type": "text",
+          "text": "Domain integrity. Every value has its field's data type and lies within its allowed values, such as a quantity above 0 ({{lesson:3.2}})."
+        },
+        {
+          "type": "text",
+          "text": "Here is the nursery's design in SQL ({{lesson:3.8}}), with some data. The DBMS checks every constraint on every change."
+        },
+        {
+          "type": "code",
+          "id": "code-nursery-ddl",
+          "sql": "CREATE TABLE Customer (\n    CustomerID INTEGER PRIMARY KEY,\n    Name VARCHAR(60) NOT NULL,\n    Postcode VARCHAR(10)\n);\n\nCREATE TABLE Plant (\n    PlantCode CHAR(5) PRIMARY KEY,\n    PlantName VARCHAR(60) NOT NULL,\n    Price DECIMAL(6, 2) NOT NULL CHECK (Price > 0)\n);\n\nCREATE TABLE Sale (\n    SaleID INTEGER PRIMARY KEY,\n    CustomerID INTEGER NOT NULL,\n    SaleDate DATE NOT NULL,\n    FOREIGN KEY (CustomerID) REFERENCES Customer (CustomerID)\n);\n\nCREATE TABLE SaleLine (\n    SaleID INTEGER NOT NULL,\n    PlantCode CHAR(5) NOT NULL,\n    Quantity INTEGER NOT NULL CHECK (Quantity > 0),\n    PRIMARY KEY (SaleID, PlantCode),\n    FOREIGN KEY (SaleID) REFERENCES Sale (SaleID),\n    FOREIGN KEY (PlantCode) REFERENCES Plant (PlantCode)\n);\n\nCREATE INDEX idx_sale_customer ON Sale (CustomerID);\n\nINSERT INTO Customer VALUES (1, 'Ana Ruiz', 'N4 2BX'), (2, 'Kofi Mensah', 'E9 7LP');\nINSERT INTO Plant VALUES ('FERN1', 'Boston fern', 12.50), ('ROSE3', 'Climbing rose', 18.00), ('BAY02', 'Bay tree', 45.00);\nINSERT INTO Sale VALUES (101, 1, '2026-05-02'), (102, 2, '2026-05-09');\nINSERT INTO SaleLine VALUES (101, 'FERN1', 2), (101, 'ROSE3', 1), (102, 'FERN1', 4);",
+          "caption": "The nursery's tables with their constraints. Customer, Plant, Sale and SaleLine are the CUSTOMER, PLANT, SALE and SALELINE tables."
+        },
+        {
+          "type": "text",
+          "text": "`PRIMARY KEY` gives entity integrity: a repeated or null key is rejected. `FOREIGN KEY ... REFERENCES` gives referential integrity. Data types, `NOT NULL` and `CHECK` give domain integrity."
+        },
+        {
+          "type": "check",
+          "id": "check-reject-insert",
+          "prompt": "The tables in the block above hold the data its INSERT lines add. Which of these statements does the DBMS reject?",
+          "hint": "For each one, check every key value against the rows that exist.",
+          "options": [
+            {
+              "text": "INSERT INTO SaleLine VALUES (103, 'BAY02', 1);",
+              "correct": true
+            },
+            {
+              "text": "INSERT INTO SaleLine VALUES (102, 'ROSE3', 2);",
+              "correct": false
+            },
+            {
+              "text": "INSERT INTO Sale VALUES (103, 2, '2026-05-16');",
+              "correct": false
+            },
+            {
+              "text": "INSERT INTO Customer VALUES (3, 'Kofi Mensah', 'E9 7LP');",
+              "correct": false
+            }
+          ],
+          "explain": "Sale 103 doesn't exist, so that row would be an orphan. Sale 102 and ROSE3 exist and the pair is new, customer 2 exists, and customers may share a name: only CustomerID must be unique.",
+          "verify": {
+            "kind": "choice",
+            "truth": "INSERT INTO SaleLine VALUES (103, 'BAY02', 1);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-integrity-kind",
+          "prompt": "With the same data, the DBMS rejects `INSERT INTO SaleLine VALUES (101, 'FERN1', 3);`. Which kind of integrity does that rejection protect?",
+          "hint": "Find SaleLine's primary key, then compare this row with the lines that already exist.",
+          "options": [
+            {
+              "text": "entity integrity",
+              "correct": true
+            },
+            {
+              "text": "referential integrity",
+              "correct": false
+            },
+            {
+              "text": "domain integrity",
+              "correct": false
+            }
+          ],
+          "explain": "SaleLine's primary key is SaleID and PlantCode together, and sale 101 already has a FERN1 line, so the key would repeat. Referential is wrong: sale 101 and FERN1 both exist, so neither foreign key is an orphan. Domain is wrong: 3 is a whole number above 0. A new Quantity doesn't make a new record; only the key does.",
+          "verify": {
+            "kind": "choice",
+            "truth": "entity integrity"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-orphan-explain",
+          "question": "In the nursery's database, explain how referential integrity stops a SALELINE record from referring to a plant that does not exist. [3]",
+          "steps": [
+            "Name the foreign key and the primary key it refers to.",
+            "Say what the DBMS checks when a record is inserted.",
+            "Say what it does when someone deletes a plant."
+          ],
+          "answer": "PlantCode in SALELINE is a foreign key that refers to PlantCode, the primary key of PLANT. When a SALELINE record is inserted, the DBMS checks its PlantCode matches a record in PLANT, and rejects it if not. It also refuses to delete a plant that SALELINE records still refer to, so no orphan record is left.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "FK PlantCode refers to PLANT's PK; insert checked and rejected if no match; delete of a referenced plant refused",
+            "requires": [
+              [
+                "foreign key"
+              ],
+              [
+                "primary key of PLANT"
+              ],
+              [
+                "rejects"
+              ],
+              [
+                "delete"
+              ],
+              [
+                "orphan"
+              ]
+            ],
+            "forbids": [
+              "primary key of SALELINE is PlantCode"
+            ]
+          }
+        },
+        {
+          "type": "definition",
+          "term": "index (database)",
+          "statement": "A separate data structure, built from the values of one or more fields, that points to the records holding each value, so the DBMS can find them without reading the whole table. It must be updated whenever records are added, changed or deleted.",
+          "plain": "Like a book's index: look the value up, then go straight to the page."
+        },
+        {
+          "type": "text",
+          "text": "To check that a new key value is unique, the DBMS must find any match fast, so most DBMSs build an [[index-database|index]] on every primary key automatically."
+        },
+        {
+          "type": "text",
+          "text": "Designers often index a foreign key too, as the `CREATE INDEX` line does. The cost: every insert, update or delete must also update the index, which takes time and extra storage ({{lesson:3.10}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-index-tradeoff",
+          "question": "Staff at the nursery often search for sales by date. Outline one advantage and one disadvantage of adding an index on SaleDate. [4]",
+          "steps": [
+            "Advantage: what the DBMS no longer has to do when searching.",
+            "Disadvantage: what must happen on every change to SALE, and what it costs."
+          ],
+          "answer": "One advantage is that searches by date are faster. The DBMS looks the date up in the index and goes straight to the matching sales, instead of reading every record in SALE. One disadvantage is that adding, changing or deleting a sale is slower. Each change must also update the index, which takes extra storage too.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "faster date searches because no full scan; slower writes because the index must be updated, plus extra storage",
+            "requires": [
+              [
+                "faster"
+              ],
+              [
+                "every record"
+              ],
+              [
+                "slower"
+              ],
+              [
+                "update the index"
+              ],
+              [
+                "storage"
+              ]
+            ],
+            "forbids": [
+              "makes every operation faster"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Constructing related tables: one table per entity, each with a primary key. One-to-many: the primary key of the one side goes into the many side as a foreign key. Many-to-many: a linking table holds both primary keys as foreign keys, which usually form its composite key."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Referential integrity: every foreign key value matches an existing primary key value in the table it refers to, or is null where the link is optional. The DBMS rejects a foreign key with no match, and refuses to delete a record still referred to (unless set to cascade)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Entity integrity: every table has a primary key, and no record's key is null or repeated. Domain integrity: every value has its field's data type and lies within its allowed values, set by data types, NOT NULL and CHECK rules."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Composite key: two or more separate fields, unique only in combination. Concatenated key: the values of two or more fields joined into one value in one field, with a separator or fixed widths so joins can't clash. Many textbooks use the two names for the same thing."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Well-defined table: one entity, a primary key, one value per field, each fact stored once and linked by keys, declared types and rules. Without these: inconsistent copies, data that can't be stored, data lost on delete."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Index (database): a structure that lets the DBMS find records by a field's value without reading the whole table. It speeds up searches on that field, but slows inserts, updates and deletes, which must update it, and uses extra storage."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Putting the foreign key on the one side of a one-to-many relationship. A field holds one value per record, so it goes on the many side.",
+    "Writing that referential integrity means \"the keys are correct\". Say every foreign key value must match an existing primary key value in the table it refers to, or be null.",
+    "Concatenating values with no separator, so two different pairs give the same key. Use a separator or a fixed width for each part.",
+    "Leaving a linking table with no primary key. Mark its pair of foreign keys as a composite key, or add an ID field.",
+    "Claiming an index makes the database faster. It speeds up searches on its field but slows inserts, updates and deletes, which must update it."
+  ],
+  "examTips": [
+    "\"Construct\" the tables (Paper 1, section A): write each as NAME(fields), primary key underlined and foreign keys starred. The specimen mark scheme gives marks for each table's primary key, each foreign key, and the linking table's key.",
+    "\"Suggest a primary key\": name the field or fields and justify uniqueness from the scenario. For a table that links two others, the specimen mark scheme accepts a new ID field or a unique composite key.",
+    "\"Explain\" how a database keeps data integrity: chain cause to effect. The foreign key refers to a primary key, so the DBMS checks each new value, so no orphan record can be stored."
+  ],
+  "readingMinutes": 31
+}

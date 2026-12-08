@@ -1,0 +1,712 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "8.1",
+  "slug": "abstract-data-types",
+  "title": "Abstract data types",
+  "level": "AHL",
+  "topic": 8,
+  "summary": "An [[abstract-data-type|abstract data type (ADT)]] describes a kind of data by what you can do with it: its operations and the effect of each one. It says nothing about how the data is stored, so code that uses only the operations keeps working when the storage underneath changes.",
+  "goals": [
+    {
+      "text": "Explain what an ADT is: the data, the operations on it and what each operation does, with no implementation.",
+      "bullets": [
+        "B4.1.1",
+        "B4.1.6a"
+      ]
+    },
+    {
+      "text": "Identify the features of the [[stack|stack]], [[queue|queue]] and list ADTs, and tell an ADT apart from a data structure that implements it.",
+      "bullets": [
+        "B4.1.1"
+      ]
+    },
+    {
+      "text": "Write and describe code that uses an ADT through its operations only, so it works with any implementation.",
+      "bullets": [
+        "B4.1.6a"
+      ]
+    },
+    {
+      "text": "Explain and evaluate why programs use ADTs: abstraction, teamwork, reuse, safe changes and protected data.",
+      "bullets": [
+        "B4.1.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "6.8",
+    "6.9",
+    "7.1",
+    "7.8"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "ADT",
+    "what is an abstract data type",
+    "features of an ADT",
+    "ADT versus data structure",
+    "interface and implementation",
+    "why use abstract data types"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-stack-pop",
+      "prompt": "A stack starts empty. 4, then 9, then 2 are pushed. What does the next pop return?",
+      "hint": "Which end do items leave a stack from?",
+      "options": [
+        {
+          "text": "2, the last item pushed",
+          "correct": true
+        },
+        {
+          "text": "4, the first item pushed",
+          "correct": false
+        },
+        {
+          "text": "9, the middle item",
+          "correct": false
+        }
+      ],
+      "explain": "A stack is last in, first out, so pop returns 2. 4 would be the first in, first out rule of a queue. Revise it in {{lesson:6.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "2, the last item pushed"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-queue-front",
+      "prompt": "Lena, then Omar, then Priya join an empty queue. One dequeue runs. Who is at the front now?",
+      "hint": "Who left, and who was behind them?",
+      "options": [
+        {
+          "text": "Omar",
+          "correct": true
+        },
+        {
+          "text": "Priya",
+          "correct": false
+        },
+        {
+          "text": "Lena",
+          "correct": false
+        }
+      ],
+      "explain": "Dequeue removes Lena, the first to join, so Omar is now at the front. Priya is at the rear. Revise it in {{lesson:6.9}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Omar"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-abstract-class",
+      "prompt": "Which statement about an abstract class is true?",
+      "hint": "Can you create an object straight from it?",
+      "options": [
+        {
+          "text": "it can't be instantiated, and each child class writes its abstract methods",
+          "correct": true
+        },
+        {
+          "text": "it has no methods at all",
+          "correct": false
+        },
+        {
+          "text": "every method in it must be private",
+          "correct": false
+        }
+      ],
+      "explain": "An abstract class can't be instantiated; a child class must give a body to each abstract method before objects can be made from it. It can also hold ordinary methods, and they need not be private. Revise it in {{lesson:7.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it can't be instantiated, and each child class writes its abstract methods"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-adt",
+      "heading": "What an abstract data type is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A photo app needs an undo button. Its programmer needs two promises: each edit is saved, and the latest edit comes back first. How the edits are stored doesn't matter."
+        },
+        {
+          "type": "definition",
+          "term": "abstract data type (ADT)",
+          "statement": "A description of a kind of data and the operations that can be carried out on it, stating what each operation does (what it takes in, what it returns and how it changes the data) but not how the data is stored or how the operations are coded.",
+          "plain": "What it does, not how it does it."
+        },
+        {
+          "type": "text",
+          "text": "An [[abstract-data-type|ADT]] has two parts. The data: what kind of items it holds and how they are organised, such as \"the last item added comes out first\". The operations: each one's name, inputs, result and effect."
+        },
+        {
+          "type": "text",
+          "text": "The rules for awkward cases are part of the ADT too. Popping an empty [[stack|stack]] is an error, and so is dequeuing an empty [[queue|queue]]."
+        },
+        {
+          "type": "text",
+          "text": "What the ADT leaves out is the implementation: the [[data-structure|data structure]] that stores the items and the code inside each operation. That missing detail is what makes it abstract, the same [[abstraction|abstraction]] as in {{lesson:5.1}}."
+        },
+        {
+          "type": "text",
+          "text": "An ADT versus a data structure. The stack is an ADT. An array with a top index is one data structure that implements it; nodes linked by references are another. Figure 1 shows the two layers."
+        },
+        {
+          "type": "figure",
+          "id": "8-1-adt-layers",
+          "alt": "Three layers drawn from top to bottom. At the top is a box labelled Undo code, calls push, pop, isEmpty. An arrow labelled uses only the operations points down from it to the middle box, labelled Stack ADT (TextStack), push, pop, isEmpty. At the bottom, inside a dashed frame labelled implementation, hidden, are two boxes side by side: on the left ArrayStack, array + top index, and on the right LinkedStack, linked nodes + top reference. From each of the two boxes an arrow with a hollow triangle head, labelled implements, points up to the Stack ADT box.",
+          "caption": "Figure 1: the code that uses a stack sees only its operations. Either implementation can sit underneath."
+        },
+        {
+          "type": "text",
+          "text": "The ADTs in this course, each with its organisation and main operations. Later lessons build them: linked lists in {{lesson:8.2}}, sets in {{lesson:8.5}} and hash tables in {{lesson:8.6}}. $\\begin{array}{l|l|l} \\text{ADT} & \\text{organised as} & \\text{main operations} \\\\ \\hline \\text{stack} & \\text{last in, first out} & \\text{push, pop, peek, isEmpty} \\\\ \\text{queue} & \\text{first in, first out} & \\text{enqueue, dequeue, front, isEmpty} \\\\ \\text{list} & \\text{in order, by position} & \\text{add, insert, get, remove, size} \\\\ \\text{set} & \\text{unordered, no repeats} & \\text{add, remove, contains} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-define-adt",
+          "question": "Explain what is meant by an abstract data type. [3]",
+          "steps": [
+            "Say what it describes, then what defines each operation, then what it leaves out."
+          ],
+          "answer": "An abstract data type describes a kind of data together with the operations that can be carried out on it. Each operation is defined by what it does: its inputs, its result and how it changes the data. How the data is stored and how each operation is coded is hidden from the code that uses it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "data plus its operations; each operation defined by what it does; implementation hidden",
+            "requires": [
+              [
+                "operations that can be carried out",
+                "operations on it"
+              ],
+              [
+                "defined by what it does",
+                "what it does"
+              ],
+              [
+                "hidden",
+                "not stated"
+              ]
+            ],
+            "forbids": [
+              "it has methods",
+              "is a class"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-list-features",
+          "question": "Identify two features of the list ADT. [2]",
+          "steps": [
+            "Think about how a list's items are organised, then about its size."
+          ],
+          "answer": "A list keeps its items in order, each at a position (index) that operations such as get and insert use. Its size is dynamic: it can grow and shrink as items are added and removed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "items in order by position; size grows and shrinks",
+            "requires": [
+              [
+                "in order",
+                "ordered"
+              ],
+              [
+                "position",
+                "index"
+              ],
+              [
+                "grow and shrink",
+                "grows and shrinks"
+              ]
+            ],
+            "forbids": [
+              "fixed size"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-spec-line",
+          "prompt": "A team writes the specification of a print-queue ADT. Which line does not belong in it?",
+          "hint": "Which line would have to change if the team stored the jobs differently?",
+          "options": [
+            {
+              "text": "enqueue(job) adds a job at the rear",
+              "correct": false
+            },
+            {
+              "text": "dequeue() removes and returns the job at the front",
+              "correct": false
+            },
+            {
+              "text": "jobs are kept in a circular array of 40 slots",
+              "correct": true
+            },
+            {
+              "text": "dequeue() on an empty queue is an error",
+              "correct": false
+            }
+          ],
+          "explain": "The circular array is an implementation choice, so it stays out of the ADT. The two operations belong, and so does the empty-queue rule: what happens in an awkward case is part of what an operation does.",
+          "verify": {
+            "kind": "choice",
+            "truth": "jobs are kept in a circular array of 40 slots"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-adt",
+          "prompt": "A music app's Back button returns to the song played before the current one, then the one before that, and so on. Which ADT describes the history it needs?",
+          "hint": "Which song must come out of the history first?",
+          "options": [
+            {
+              "text": "stack, last in first out",
+              "correct": true
+            },
+            {
+              "text": "queue, first in first out",
+              "correct": false
+            },
+            {
+              "text": "set, unordered with no repeats",
+              "correct": false
+            }
+          ],
+          "explain": "The most recent song must come back first, so it is last in, first out: a stack. A queue would return the oldest song first, and a set has no order to go back through.",
+          "verify": {
+            "kind": "choice",
+            "truth": "stack, last in first out"
+          }
+        }
+      ]
+    },
+    {
+      "id": "operations-only",
+      "heading": "Using operations, not the implementation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two programmers build the photo app's undo history in different ways. The undo code should work with either, without knowing which it has been given."
+        },
+        {
+          "type": "text",
+          "text": "Below, the [[abstract-class|abstract class]] `TextStack` is the ADT written as code: it names the operations and holds no data. `ArrayStack` and `LinkedStack` are two implementations, and each writes every operation its own way."
+        },
+        {
+          "type": "code",
+          "id": "code-two-stacks",
+          "python": "from abc import ABC, abstractmethod\n\n\nclass TextStack(ABC):                  # the ADT: operations only, no data\n    @abstractmethod\n    def push(self, item):\n        pass\n\n    @abstractmethod\n    def pop(self):\n        pass\n\n    @abstractmethod\n    def is_empty(self):\n        pass\n\n\nclass ArrayStack(TextStack):           # implementation 1: an array and a top index\n    def __init__(self, capacity):\n        self._items = [\"\"] * capacity\n        self._top = -1                 # -1 means empty\n\n    def push(self, item):\n        self._top = self._top + 1\n        self._items[self._top] = item\n\n    def pop(self):\n        item = self._items[self._top]\n        self._top = self._top - 1\n        return item\n\n    def is_empty(self):\n        return self._top == -1\n\n\nclass Node:\n    def __init__(self, item, below):\n        self.item = item\n        self.below = below             # reference to the node underneath\n\n\nclass LinkedStack(TextStack):          # implementation 2: linked nodes\n    def __init__(self):\n        self._top = None               # None means empty\n\n    def push(self, item):\n        self._top = Node(item, self._top)\n\n    def pop(self):\n        item = self._top.item\n        self._top = self._top.below\n        return item\n\n    def is_empty(self):\n        return self._top is None\n",
+          "java": "abstract class TextStack {               // the ADT: operations only, no data\n    abstract void push(String item);\n    abstract String pop();\n    abstract boolean isEmpty();\n}\n\nclass ArrayStack extends TextStack {     // implementation 1: an array and a top index\n    private String[] items;\n    private int top;\n\n    ArrayStack(int capacity) {\n        items = new String[capacity];\n        top = -1;                        // -1 means empty\n    }\n\n    void push(String item) {\n        top = top + 1;\n        items[top] = item;\n    }\n\n    String pop() {\n        String item = items[top];\n        top = top - 1;\n        return item;\n    }\n\n    boolean isEmpty() {\n        return top == -1;\n    }\n}\n\nclass Node {\n    String item;\n    Node below;                          // reference to the node underneath\n\n    Node(String item, Node below) {\n        this.item = item;\n        this.below = below;\n    }\n}\n\nclass LinkedStack extends TextStack {    // implementation 2: linked nodes\n    private Node top = null;             // null means empty\n\n    void push(String item) {\n        top = new Node(item, top);\n    }\n\n    String pop() {\n        String item = top.item;\n        top = top.below;\n        return item;\n    }\n\n    boolean isEmpty() {\n        return top == null;\n    }\n}\n",
+          "caption": "One stack ADT, two implementations. To keep them short, neither checks for a full or empty stack; {{lesson:6.8}} shows those checks."
+        },
+        {
+          "type": "text",
+          "text": "In Java, `abstract` makes the compiler insist that `ArrayStack` and `LinkedStack` each write push, pop and isEmpty. In Python, the `ABC` base refuses to create an object of a [[class|class]] that leaves one out ({{lesson:7.8}})."
+        },
+        {
+          "type": "text",
+          "text": "Each stack class keeps its storage private: `private` in Java, and the `_` naming convention in Python, which has no true private. So other code can reach the items only through the operations."
+        },
+        {
+          "type": "code",
+          "id": "code-undo",
+          "python": "def record(history, actions):\n    for action in actions:\n        history.push(action)\n\n\ndef undo_all(history):\n    while not history.is_empty():\n        print(\"Undo \" + history.pop())\n",
+          "java": "static void record(TextStack history, String[] actions) {\n    for (String action : actions) {\n        history.push(action);\n    }\n}\n\nstatic void undoAll(TextStack history) {\n    while (!history.isEmpty()) {\n        System.out.println(\"Undo \" + history.pop());\n    }\n}\n",
+          "caption": "The undo code. It calls only push, pop and isEmpty, so it works with either implementation."
+        },
+        {
+          "type": "text",
+          "text": "Trace of `record(a, [\"crop\", \"blur\", \"tint\"])` then `undo_all(a)`, where `a` is an `ArrayStack(5)`. Indexes start at 0. $\\begin{array}{l|c|c|c|c|l} \\text{call} & \\text{top} & \\text{items[0]} & \\text{items[1]} & \\text{items[2]} & \\text{Output} \\\\ \\hline \\text{push} & 0 & \\text{\"crop\"} & & & \\\\ \\text{push} & 1 & & \\text{\"blur\"} & & \\\\ \\text{push} & 2 & & & \\text{\"tint\"} & \\\\ \\text{pop} & 1 & & & & \\text{Undo tint} \\\\ \\text{pop} & 0 & & & & \\text{Undo blur} \\\\ \\text{pop} & -1 & & & & \\text{Undo crop} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Popping only moves `top` down. The old strings stay in the array, but they are no longer part of the stack, and the next push overwrites them."
+        },
+        {
+          "type": "figure",
+          "id": "8-1-two-insides",
+          "alt": "Two dashed frames side by side show the two stacks after crop, blur and tint are pushed. The left frame, labelled ArrayStack(5), holds a column of five array slots, from top to bottom: items[4]: unused, items[3]: unused, items[2]: tint, items[1]: blur and items[0]: crop. A rounded box labelled top = 2 has an arrow pointing left to the slot items[2]. The right frame, labelled LinkedStack(), holds a rounded box labelled top with an arrow to a node holding tint. An arrow labelled below goes down from tint to a node holding blur, and another arrow labelled below goes down from blur to a node holding crop, which reads below = null.",
+          "caption": "Figure 2: inside each stack after the same three pushes. The undo code sees neither picture."
+        },
+        {
+          "type": "text",
+          "text": "A `LinkedStack` holds the same three strings in a different way (Figure 2), yet `undo_all` (Java: `undoAll`) prints the same three lines for it. The operations behave the same, so the code that uses them can't tell the difference."
+        },
+        {
+          "type": "check",
+          "id": "check-mixed-ops",
+          "prompt": "This runs, using the code above: `s = LinkedStack()` (Java: `TextStack s = new LinkedStack();`), then `record(s, [\"oak\", \"elm\"])`, then `s.pop()`, then `record(s, [\"ash\", \"yew\"])`, then `undo_all(s)`. What does it print?",
+          "hint": "Draw the stack after each line. The lone pop prints nothing.",
+          "options": [
+            {
+              "text": "Undo yew Undo ash Undo oak",
+              "correct": true
+            },
+            {
+              "text": "Undo yew Undo ash Undo elm Undo oak",
+              "correct": false
+            },
+            {
+              "text": "Undo oak Undo ash Undo yew",
+              "correct": false
+            },
+            {
+              "text": "Undo yew Undo ash Undo elm",
+              "correct": false
+            }
+          ],
+          "explain": "The lone pop removes elm, the top item, without printing it. Then ash and yew go on top of oak, and undo pops yew, ash, oak. Keeping elm forgets that pop removes it; oak first reads the stack as first in, first out; the last option pops oak instead of elm.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-undo",
+            "python": "s = LinkedStack()\nrecord(s, [\"oak\", \"elm\"])\ns.pop()\nrecord(s, [\"ash\", \"yew\"])\nundo_all(s)",
+            "java": "TextStack s = new LinkedStack();\nrecord(s, new String[] {\"oak\", \"elm\"});\ns.pop();\nrecord(s, new String[] {\"ash\", \"yew\"});\nundoAll(s);",
+            "uses": [
+              "code-two-stacks"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-swap",
+          "question": "The stack ADT above has push, pop and isEmpty only. Construct a function `swap_top_two(stack)` (Java: `static void swapTopTwo(TextStack stack)`) that swaps the top two items of a stack, using only these operations. A stack with fewer than two items must be left as it was. [5]",
+          "steps": [
+            "If the stack is empty, there is nothing to do.",
+            "Pop the top item into `first`. If the stack is now empty, push `first` back and stop.",
+            "Otherwise pop the next item into `second`. Push `first`, then `second`, so `second` ends on top. The answer is in the code block below."
+          ],
+          "answer": "The function returns at once on an empty stack. It pops the top item into first and, if the stack is then empty, pushes first back. Otherwise it pops the next item into second and pushes first, then second. Marks: 1 for the header, 1 for the empty-stack test, 1 for putting a lone item back, 1 for popping both items, 1 for pushing them back in swapped order.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "empty test; pop first; put a lone item back; pop second; push first then second",
+            "requires": [
+              [
+                "returns at once on an empty stack",
+                "empty-stack test"
+              ],
+              "pops the top item into first",
+              "pushes first back",
+              "pops the next item into second",
+              "pushes first, then second"
+            ],
+            "forbids": [
+              "pushes second, then first"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-swap",
+          "python": "def swap_top_two(stack):\n    if stack.is_empty():\n        return                         # no items: nothing to swap\n    first = stack.pop()\n    if stack.is_empty():\n        stack.push(first)              # one item: put it back\n        return\n    second = stack.pop()\n    stack.push(first)\n    stack.push(second)                 # second ends on top\n",
+          "java": "static void swapTopTwo(TextStack stack) {\n    if (stack.isEmpty()) {\n        return;                          // no items: nothing to swap\n    }\n    String first = stack.pop();\n    if (stack.isEmpty()) {\n        stack.push(first);               // one item: put it back\n        return;\n    }\n    String second = stack.pop();\n    stack.push(first);\n    stack.push(second);                  // second ends on top\n}\n",
+          "caption": "Answer to the example above. It uses only the operations, so it works on an `ArrayStack` and a `LinkedStack` alike."
+        },
+        {
+          "type": "check",
+          "id": "check-swap-output",
+          "prompt": "This runs, using the code above: `s = ArrayStack(4)` (Java: `TextStack s = new ArrayStack(4);`), then `record(s, [\"sand\", \"moss\", \"rust\"])`, then `swap_top_two(s)`, then `s.push(\"gold\")`, then `undo_all(s)`. What does it print?",
+          "hint": "Write the stack top first after each line. Which two items swap?",
+          "options": [
+            {
+              "text": "Undo gold Undo moss Undo rust Undo sand",
+              "correct": true
+            },
+            {
+              "text": "Undo gold Undo rust Undo moss Undo sand",
+              "correct": false
+            },
+            {
+              "text": "Undo moss Undo rust Undo sand Undo gold",
+              "correct": false
+            },
+            {
+              "text": "Undo gold Undo rust Undo sand Undo moss",
+              "correct": false
+            }
+          ],
+          "explain": "After the pushes the stack is rust, moss, sand (top first). The swap makes it moss, rust, sand, and gold goes on top. The second option forgets the swap, the third puts gold at the bottom, and the fourth swaps the bottom two.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-swap",
+            "python": "s = ArrayStack(4)\nrecord(s, [\"sand\", \"moss\", \"rust\"])\nswap_top_two(s)\ns.push(\"gold\")\nundo_all(s)",
+            "java": "TextStack s = new ArrayStack(4);\nrecord(s, new String[] {\"sand\", \"moss\", \"rust\"});\nswapTopTwo(s);\ns.push(\"gold\");\nundoAll(s);",
+            "uses": [
+              "code-two-stacks",
+              "code-undo"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-count",
+          "question": "A queue ADT offers enqueue, dequeue and isEmpty only. Without writing code, describe the steps to count the items in a queue `waiting`, so that afterwards `waiting` holds the same items in the same order. An empty queue `spare` may be used. [5]",
+          "steps": [
+            "There is no size operation, so each item must be taken out to be counted.",
+            "Items taken out go into `spare`; a queue keeps their order, so moving them all back restores `waiting`."
+          ],
+          "answer": "Set a counter to 0. Dequeue the front item of waiting, enqueue it onto spare and add 1 to the counter. Repeat this until waiting is empty. Then dequeue each item from spare and enqueue it onto waiting, repeating until spare is empty. Both queues are first in, first out, so waiting gets its items back in the original order. Output the counter.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "counter from 0; dequeue from waiting, enqueue onto spare, add 1; repeat until waiting is empty; move back until spare is empty; output the counter",
+            "requires": [
+              "counter to 0",
+              "enqueue it onto spare",
+              "add 1",
+              "until waiting is empty",
+              "until spare is empty",
+              "original order",
+              "output the counter"
+            ],
+            "forbids": [
+              "push",
+              "pop"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reach-inside",
+          "prompt": "To show the latest edit without removing it, a programmer adds `latest = history._items[history._top]` to the undo code (Java: `String latest = history.items[history.top];`). Why does this break the ADT principle?",
+          "hint": "What happens when `history` is a `LinkedStack`?",
+          "options": [
+            {
+              "text": "it relies on how ArrayStack stores items, so it fails for a LinkedStack",
+              "correct": true
+            },
+            {
+              "text": "it removes the latest edit from the stack",
+              "correct": false
+            },
+            {
+              "text": "it is slower than calling pop",
+              "correct": false
+            },
+            {
+              "text": "a stack can never return its top item without removing it",
+              "correct": false
+            }
+          ],
+          "explain": "A `LinkedStack` has no items array, so Python stops with an error. Java won't even compile: `TextStack` has no `items` field, and `ArrayStack`'s is private. Reading an array slot changes nothing and takes constant time. A stack can return its top item without removing it: the ADT way is to add peek to `TextStack` and write it in both classes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it relies on how ArrayStack stores items, so it fails for a LinkedStack"
+          }
+        }
+      ]
+    },
+    {
+      "id": "why-adts",
+      "heading": "Why programs use ADTs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Three students build a cinema booking app. One writes the waiting list for sold-out shows; the other two write the screens that use it, at the same time."
+        },
+        {
+          "type": "text",
+          "text": "Abstraction. You think about what the data does, not how it is stored, so a large program is easier to design and read."
+        },
+        {
+          "type": "text",
+          "text": "Teamwork. The operations are an agreement between programmers. Once they are fixed, the screens can be written against them before the waiting list is finished, as separate modules ({{lesson:6.12}})."
+        },
+        {
+          "type": "text",
+          "text": "Safe changes. Code that uses only the operations keeps working when the implementation is replaced, say a fixed array swapped for linked nodes so the list can grow without a fixed limit. Only the ADT's own class is edited."
+        },
+        {
+          "type": "text",
+          "text": "Protected data. Other code doesn't reach the storage (in Python, by the `_` convention), so it won't break the ADT's rules, such as taking someone from the middle of a queue. This is [[information-hiding|information hiding]] ({{lesson:7.5}})."
+        },
+        {
+          "type": "text",
+          "text": "Reuse and testing. One tested implementation serves many programs, and each operation can be tested against its specification on its own. Python's `list`, `dict` and `set`, and Java's `ArrayList`, `HashMap` and `HashSet`, are ready-made ADT implementations."
+        },
+        {
+          "type": "text",
+          "text": "Java's library works this way. `List` names the list operations, and both `ArrayList` and `LinkedList` implement it. So `List<String> names = new ArrayList<>();` can become `new LinkedList<>()`, and no code that uses `names` has to change."
+        },
+        {
+          "type": "text",
+          "text": "The limits. An ADT doesn't fix the speed of its operations: the implementation does. A list's get(i) takes constant time on an array but must walk node by node on linked nodes ({{lesson:8.2}}). An ADT also allows only its own operations, so a new need means adding an operation."
+        },
+        {
+          "type": "example",
+          "id": "ex-two-benefits",
+          "question": "Explain two benefits of using abstract data types when a team builds a large program. [4]",
+          "steps": [
+            "Give two benefits, each with the reason it helps: a benefit, then why."
+          ],
+          "answer": "Programmers who use an ADT need only know its operations, not how it is stored. So they can write their code before the implementation is finished, and the team works in parallel. The implementation can later be replaced, for example by a faster one. Code that uses only the operations keeps working, so the rest of the program doesn't need to be edited.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "users need only the operations, so work in parallel; implementation replaceable, so other code unchanged",
+            "requires": [
+              "need only know its operations",
+              "in parallel",
+              "replaced",
+              "doesn't need to be edited"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-waiting",
+          "question": "In the cinema app, people join a show's waiting list at the back, and the person at the front is offered the next returned ticket. The developer plans to write the waiting list as a queue ADT, so the screens call its operations instead of changing an array directly. Evaluate this plan. [6]",
+          "steps": [
+            "Link each point to the scenario: the fairness rule, the screens, a longer list later.",
+            "Weigh both sides, then give a judgement with its condition."
+          ],
+          "answer": "Enqueue and dequeue match the rule exactly: people join at the back and the front person is offered a ticket first. Because the screens call only these operations, none of them can skip someone or take a person from the middle by mistake. The storage can later change, for example from a fixed array to linked nodes for long lists, without editing the screens. However, the developer must write and test the queue class first, which is extra work for a small app. A plain queue also has no operation to remove someone who leaves the list, so one must be added to the ADT. Overall the plan is worth it, because the fairness rule is enforced in one place, provided a remove operation is added.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "matches the rule; screens can't break it; storage replaceable; extra work; needs a remove operation; judgement",
+            "requires": [
+              [
+                "enqueue and dequeue match",
+                "match the rule"
+              ],
+              [
+                "skip someone"
+              ],
+              [
+                "without editing the screens",
+                "screens unchanged"
+              ],
+              [
+                "extra work"
+              ],
+              [
+                "remove someone",
+                "remove operation"
+              ],
+              [
+                "overall",
+                "worth it"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-change",
+          "prompt": "Which change to the waiting list means the screens' code must change too?",
+          "hint": "Which change touches the operations the screens call, not just the storage?",
+          "options": [
+            {
+              "text": "replacing the array with linked nodes",
+              "correct": false
+            },
+            {
+              "text": "making the array twice as long",
+              "correct": false
+            },
+            {
+              "text": "renaming the private attribute that marks the front",
+              "correct": false
+            },
+            {
+              "text": "renaming dequeue to next_in_line",
+              "correct": true
+            }
+          ],
+          "explain": "The screens call dequeue by name, so renaming an operation breaks every call. The other three change only the hidden implementation, so the screens never notice.",
+          "verify": {
+            "kind": "choice",
+            "truth": "renaming dequeue to next_in_line"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-undo-bigo",
+          "prompt": "In both stack implementations, push, pop and isEmpty each take constant time. What is the time complexity of `undo_all` on a stack of n items?",
+          "hint": "How many times does the loop run, and how long does each pass take?",
+          "options": [
+            {
+              "text": "linear, O(n)",
+              "correct": true
+            },
+            {
+              "text": "constant, O(1)",
+              "correct": false
+            },
+            {
+              "text": "quadratic, O(n^2)",
+              "correct": false
+            },
+            {
+              "text": "logarithmic, O(log n)",
+              "correct": false
+            }
+          ],
+          "explain": "The loop pops once per item, n passes of constant work: O(n). O(1) ignores the loop, O(n^2) assumes each pop walks the whole stack, and O(log n) would need half the items gone each pass.",
+          "verify": {
+            "kind": "choice",
+            "truth": "linear, O(n)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "An abstract data type (ADT) describes a kind of data and its operations by what each operation does (inputs, result, effect, error cases), never by how the data is stored or the operations are coded."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "ADT versus data structure: the stack is an ADT (push, pop, peek, isEmpty; last in, first out); an array with a top index, or nodes linked by references, is a data structure that implements it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Code that calls only an ADT's operations keeps working when the implementation is replaced by another that provides the same operations; code that reads the storage directly breaks."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Why programs use ADTs: abstraction (what, not how); a team can code in parallel to agreed operations; implementations can be reused and replaced; hidden storage can't be misused; each operation can be tested on its own."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "An ADT doesn't fix the Big O of its operations; the implementation does. A list's get(i) is O(1) when the list is stored in an array, but O(n) in the worst case when it is stored as linked nodes."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Answering \"what is an ADT\" with \"it has methods\" or \"it is a class\". Say what it describes: data plus operations defined by what they do, with the implementation hidden.",
+    "Calling an array or linked nodes the ADT. The stack, queue or list is the ADT; the array or the linked nodes is the data structure that implements it.",
+    "Writing code that reads the storage behind an ADT, such as the array inside a stack. It breaks when the implementation changes; call the operations instead.",
+    "Using a built-in such as `len()` or an index when a question says \"using only the operations given\". Work with those operations alone, for example by moving items to a second stack or queue and back.",
+    "Leaving the stopping condition out of steps that empty a stack or queue. Write \"repeat until the queue is empty\"."
+  ],
+  "examTips": [
+    "\"Identify\" features of an ADT (Paper 2): give separate features. Mark schemes accept: its behaviour is defined by its operations; the data those operations act on; a standard set of operations, such as push and pop; the implementation is hidden; users need only know how to call the operations. \"It has methods\" on its own is refused.",
+    "\"Using only the operations\" questions (Paper 2): name each operation as the question writes it. Marks go to each correct step, including the loop and its stopping condition, such as \"repeat until isEmpty is true\".",
+    "In a two-part \"advantage and disadvantage\" answer, keep each point with its own reason. Mark schemes pair a claim with its reason and don't join halves from different points."
+  ],
+  "readingMinutes": 28
+}

@@ -1,0 +1,959 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "5.1",
+  "slug": "computational-thinking-and-problem-specifications",
+  "title": "Computational thinking and problem specifications",
+  "level": "SL",
+  "topic": 5,
+  "summary": "[[computational-thinking|Computational thinking]] turns a messy real problem into steps that a computer, or a person, can carry out. You first pin the problem down in a [[problem-specification|problem specification]], then use [[decomposition|decomposition]], [[pattern-recognition|pattern recognition]], [[abstraction|abstraction]] and algorithmic design to solve it. It often ends in code, but it doesn't have to.",
+  "goals": [
+    {
+      "text": "Construct a problem specification with all six parts, including measurable evaluation criteria.",
+      "bullets": [
+        "B1.1.1"
+      ]
+    },
+    {
+      "text": "Describe decomposition and pattern recognition, and turn repeated code into one method with a parameter.",
+      "bullets": [
+        "B1.1.2"
+      ]
+    },
+    {
+      "text": "Describe abstraction, and decide which details a model should keep or leave out.",
+      "bullets": [
+        "B1.1.2"
+      ]
+    },
+    {
+      "text": "Design an [[algorithm|algorithm]] as numbered steps with a loop and a stopping condition, then trace it in code.",
+      "bullets": [
+        "B1.1.2"
+      ]
+    },
+    {
+      "text": "Explain how computational thinking solves real problems, with or without code, in data analysis, software development, network security, database design and machine learning.",
+      "bullets": [
+        "B1.1.3"
+      ]
+    }
+  ],
+  "prerequisites": [],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "computational thinking",
+    "decomposition abstraction pattern recognition",
+    "problem specification",
+    "what is abstraction in computer science",
+    "algorithmic design",
+    "constraints and evaluation criteria"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-exact-instruction",
+      "prompt": "Which instruction could a machine follow exactly, with no guessing?",
+      "hint": "Could two people following it ever do different things?",
+      "options": [
+        {
+          "text": "add 1 to the counter until it reaches 10",
+          "correct": true
+        },
+        {
+          "text": "add a little salt",
+          "correct": false
+        },
+        {
+          "text": "wait a while",
+          "correct": false
+        },
+        {
+          "text": "tidy up the list nicely",
+          "correct": false
+        }
+      ],
+      "explain": "Only the counter instruction says exactly what to do and when to stop. The others need someone to guess.",
+      "verify": {
+        "kind": "choice",
+        "truth": "add 1 to the counter until it reaches 10"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-next-term",
+      "prompt": "What number comes next: 7, 11, 15, 19, …?",
+      "hint": "What happens between each number and the next?",
+      "answer": {
+        "value": 23,
+        "tolerance": 0
+      },
+      "explain": "Each number is 4 more than the last, so the next is 19 + 4 = 23.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "19 + 4",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "specification",
+      "heading": "Problem specifications",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school library wants to email students about overdue books. But how late is overdue, how often should it email, and what data does it have? A specification settles this before anyone designs a solution."
+        },
+        {
+          "type": "definition",
+          "term": "problem specification",
+          "statement": "A clear, agreed description of a problem to be solved. It sets out the problem statement, the constraints and limitations, the objectives and goals, the inputs, the outputs, and the evaluation criteria that a solution will be judged against.",
+          "plain": "The agreed brief for a solution, written before anyone builds it."
+        },
+        {
+          "type": "text",
+          "text": "Here are the six parts of a [[problem-specification|problem specification]] for the library."
+        },
+        {
+          "type": "text",
+          "text": "Problem statement. What is wrong now? Books come back weeks late, because students forget due dates and staff can't chase every loan."
+        },
+        {
+          "type": "text",
+          "text": "Constraints and limitations. What must the solution work within? It must run on the library's existing server, use only school email, and follow data-protection rules."
+        },
+        {
+          "type": "text",
+          "text": "Objectives and goals. What should it achieve? Students are reminded automatically, so fewer books come back late."
+        },
+        {
+          "type": "text",
+          "text": "Input specification. What goes in? Each loan's student ID, book title and due date, today's date, and each student's email address."
+        },
+        {
+          "type": "text",
+          "text": "Output specification. What comes out? One email per student listing each overdue book and its due date, and a weekly count of overdue loans for staff."
+        },
+        {
+          "type": "text",
+          "text": "Evaluation criteria. How will you judge success? With tests you can measure: every loan 3 or more days overdue gets a reminder within 24 hours, and no student gets more than one email a day."
+        },
+        {
+          "type": "text",
+          "text": "Evaluation criteria test the objectives. \"Easy to use\" can't be measured, so rewrite it as a test: \"a first-time user finds their overdue list in under a minute\"."
+        },
+        {
+          "type": "example",
+          "id": "ex-spec-climbing",
+          "question": "A climbing gym wants a program that lets members book a session in advance, so that the gym is never over its safe number of climbers. Construct a problem specification for this program. [6]",
+          "steps": [
+            "Use the six headings, one sentence each, all about this gym.",
+            "Keep constraints (limits on the solution) apart from objectives (what it must achieve), and make the evaluation criteria measurable."
+          ],
+          "answer": "Problem statement: at busy times members are turned away, or the gym risks having more climbers than is safe. Constraints and limitations: the program must work in a phone browser, run on the gym's existing computer and be ready within two months. Objectives and goals: members can book a session with space, and no session can be booked beyond the safe number. Input specification: the member's number, the chosen date and time, and the safe number set by staff. Output specification: a confirmation with a booking reference, or a message that the session is full. Evaluation criteria: no session ever holds more bookings than the safe number, and a member can finish a booking in under one minute.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "statement, constraints, objectives, inputs, outputs and measurable evaluation criteria, all about the gym",
+            "requires": [
+              "problem statement",
+              [
+                "constraints",
+                "limitations"
+              ],
+              [
+                "objectives",
+                "goals"
+              ],
+              "input specification",
+              "output specification",
+              "evaluation criteria",
+              [
+                "under one minute",
+                "never holds more"
+              ]
+            ],
+            "forbids": [
+              "user-friendly",
+              "easy to use"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-spec-measurable",
+          "question": "Explain why the evaluation criteria in a problem specification should be measurable. [2]",
+          "steps": [
+            "What do measurable criteria let you do, and why does that matter to the client?"
+          ],
+          "answer": "Measurable criteria can be tested objectively once the solution is built, for example by timing a booking. The client and the developer can then agree whether each objective has been met, rather than argue over opinions.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "can be tested objectively; shows whether each objective has been met",
+            "requires": [
+              [
+                "tested objectively",
+                "can be tested"
+              ],
+              [
+                "objective has been met",
+                "objectives have been met"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-spec-part",
+          "prompt": "The gym adds: \"Booking data must be stored in the gym's own country.\" Which part of the specification is this?",
+          "hint": "Does it say what the program must achieve, or limit how it may be built?",
+          "options": [
+            {
+              "text": "a constraint or limitation",
+              "correct": true
+            },
+            {
+              "text": "an objective or goal",
+              "correct": false
+            },
+            {
+              "text": "an output specification",
+              "correct": false
+            },
+            {
+              "text": "an evaluation criterion",
+              "correct": false
+            }
+          ],
+          "explain": "It limits where the solution may keep its data, so it is a constraint, not an aim, an output or a test of success.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a constraint or limitation"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-spec-criterion",
+          "prompt": "Which is the most useful evaluation criterion for the gym's booking program?",
+          "hint": "Could you run a test and get a clear pass or fail?",
+          "options": [
+            {
+              "text": "a full session refuses every further booking",
+              "correct": true
+            },
+            {
+              "text": "the program is easy to use",
+              "correct": false
+            },
+            {
+              "text": "the program is written in Java",
+              "correct": false
+            },
+            {
+              "text": "members feel happier with the gym",
+              "correct": false
+            }
+          ],
+          "explain": "Only the full-session test gives a clear pass or fail. \"Easy\" and \"happier\" can't be measured, and the language is a constraint.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a full session refuses every further booking"
+          }
+        }
+      ]
+    },
+    {
+      "id": "decomposition",
+      "heading": "Decomposition and pattern recognition",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school sports day is too big to plan in one go, so you split it into events, timetable, equipment and results."
+        },
+        {
+          "type": "definition",
+          "term": "computational thinking",
+          "statement": "A problem-solving approach that uses decomposition, pattern recognition, abstraction and algorithmic design to express the solution to a problem as steps that a computer, or a person, can carry out.",
+          "plain": "Thinking about a problem the way a programmer would, whether or not you write code."
+        },
+        {
+          "type": "definition",
+          "term": "decomposition",
+          "statement": "Breaking a complex problem or system down into smaller sub-problems, each simple enough to understand, solve and test on its own.",
+          "plain": "Split a big job into small ones."
+        },
+        {
+          "type": "text",
+          "text": "Keep splitting until each part is one clear task. In code, each part usually becomes its own [[function|function]] or method."
+        },
+        {
+          "type": "figure",
+          "id": "5-1-library-decomposition",
+          "alt": "Decomposition diagram with three levels of boxes. The top box reads Send overdue-book reminders. Three arrows point down from it to three boxes on the middle level: Find overdue loans, Look up each student's email, and Write and send each email. Two arrows point down from Find overdue loans to two boxes on the bottom level: Read each loan record, and Compare due date with today.",
+          "caption": "[[decomposition|Decomposition]] of the library's reminder system."
+        },
+        {
+          "type": "text",
+          "text": "Small parts are easier to design and test, different people can build them at the same time, and a finished part, such as \"send an email\", can be reused."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-decomposition",
+          "question": "A cinema wants a website that sells tickets online. Describe how decomposition could be used in designing the website. [3]",
+          "steps": [
+            "Say what is broken up, with sub-problems from this cinema, then what that allows."
+          ],
+          "answer": "The whole problem is broken into smaller sub-problems, such as choosing a film and time, choosing seats, taking payment and sending the e-ticket. Each sub-problem is small enough to be designed, coded and tested on its own, and is split again if it is still too complex. Different developers can then work on different sub-problems at the same time, and the finished parts are joined to make the website.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "broken into sub-problems from the cinema; each designed and tested separately; developers work in parallel",
+            "requires": [
+              [
+                "broken into",
+                "split into"
+              ],
+              "sub-problems",
+              [
+                "tested on its own",
+                "tested separately"
+              ],
+              [
+                "different developers",
+                "at the same time"
+              ]
+            ],
+            "forbids": [
+              "removes detail",
+              "removing detail"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-decomposition-scenario",
+          "prompt": "A team building a fitness app writes separate parts for logging workouts, drawing progress charts and linking to a smartwatch, then joins them. Which concept is the team mainly using?",
+          "hint": "Is the team leaving details out, or splitting the job up?",
+          "options": [
+            {
+              "text": "decomposition",
+              "correct": true
+            },
+            {
+              "text": "abstraction",
+              "correct": false
+            },
+            {
+              "text": "pattern recognition",
+              "correct": false
+            },
+            {
+              "text": "algorithmic design",
+              "correct": false
+            }
+          ],
+          "explain": "Splitting the app into parts is decomposition. Abstraction leaves details out; pattern recognition spots repeats.",
+          "verify": {
+            "kind": "choice",
+            "truth": "decomposition"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "pattern recognition",
+          "statement": "Finding similarities or repeated elements within a problem, or between it and problems already solved, so that one solution can be reused for every case.",
+          "plain": "Spot what repeats, and solve it once."
+        },
+        {
+          "type": "text",
+          "text": "A recipe app stores cooking times in minutes but shows them in hours and minutes. Its first version repeats two lines for every dish."
+        },
+        {
+          "type": "code",
+          "id": "code-repeated-times",
+          "python": "bread = 135\nprint(bread // 60, \"h\", bread % 60, \"min\")\nsoup = 50\nprint(soup // 60, \"h\", soup % 60, \"min\")\nstew = 200\nprint(stew // 60, \"h\", stew % 60, \"min\")",
+          "java": "int bread = 135;\nSystem.out.println(bread / 60 + \" h \" + bread % 60 + \" min\");\nint soup = 50;\nSystem.out.println(soup / 60 + \" h \" + soup % 60 + \" min\");\nint stew = 200;\nSystem.out.println(stew / 60 + \" h \" + stew % 60 + \" min\");",
+          "caption": "The same calculation, written out three times."
+        },
+        {
+          "type": "text",
+          "text": "Each pair does the same job: hours by whole-number division by 60, leftover minutes by the remainder. Only the minutes change, so the pattern can become one method with the minutes as a [[parameter|parameter]]."
+        },
+        {
+          "type": "text",
+          "text": "Python uses `//` for whole-number division. In Java, `/` on two `int` values already drops the remainder. Both use `%` for the remainder."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-show-time",
+          "question": "Construct a method `show_time(minutes)` (Java: `showTime`) that prints a whole number of minutes as hours and minutes, in the same form as the lines above, such as `2 h 15 min`. One call must replace each pair of repeated lines. [4]",
+          "steps": [
+            "The number that changes becomes the parameter. (1 mark: the header)",
+            "Hours: `minutes` divided by 60 as a whole number. (1 mark) Leftover minutes: `minutes % 60`. (1 mark)",
+            "Print both with the labels `h` and `min`. (1 mark) The full method is in the code block below."
+          ],
+          "answer": "The method takes the minutes as its one parameter. It works out the hours by whole-number division by 60 and the leftover minutes as the remainder, then prints both with the labels h and min. It earns all 4 marks: the header with a parameter, the hours, the leftover minutes and the output.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "one parameter; hours by whole-number division by 60; leftover minutes as remainder; print both; 4 marks",
+            "requires": [
+              "parameter",
+              [
+                "whole-number division",
+                "integer division"
+              ],
+              "remainder",
+              "prints",
+              "4 marks"
+            ],
+            "forbids": [
+              "decimal division"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-show-time",
+          "python": "def show_time(minutes):\n    hours = minutes // 60\n    left = minutes % 60\n    print(hours, \"h\", left, \"min\")",
+          "java": "public static void showTime(int minutes) {\n    int hours = minutes / 60;\n    int left = minutes % 60;\n    System.out.println(hours + \" h \" + left + \" min\");\n}",
+          "caption": "Answer to the example above. Each repeated pair becomes one call, such as `show_time(135)`."
+        },
+        {
+          "type": "check",
+          "id": "check-show-time-output",
+          "prompt": "What does `show_time(75)` (Java: `showTime(75)`) print?",
+          "hint": "Work out `75 // 60` and `75 % 60` separately.",
+          "options": [
+            {
+              "text": "1 h 15 min",
+              "correct": true
+            },
+            {
+              "text": "1.25 h 15 min",
+              "correct": false
+            },
+            {
+              "text": "1 h 75 min",
+              "correct": false
+            },
+            {
+              "text": "0 h 75 min",
+              "correct": false
+            }
+          ],
+          "explain": "75 // 60 is 1 and 75 % 60 is 15. \"1.25\" comes from Python's `/`, which gives a decimal. Both \"75 min\" options print all the minutes instead of the remainder, and \"0 h\" also gets the whole-number division wrong.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-show-time",
+            "python": "show_time(75)",
+            "java": "showTime(75);"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Patterns also link problems: the steps that find the highest exam mark also find the hottest day."
+        },
+        {
+          "type": "mistake",
+          "text": "Describing [[pattern-recognition|pattern recognition]] only as recognising pictures or faces. Here it means spotting what repeats, so that one solution can be reused."
+        }
+      ]
+    },
+    {
+      "id": "abstraction",
+      "heading": "Abstraction",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A metro map shows the lines, the stations and the order of the stops. It leaves out streets, buildings and true distances, because a rider doesn't need them to plan a journey."
+        },
+        {
+          "type": "definition",
+          "term": "abstraction",
+          "statement": "Removing or hiding the details that don't matter for a problem and keeping only its essential features, so that the problem or system is simpler to understand and to model.",
+          "plain": "Keep what matters; leave out the rest."
+        },
+        {
+          "type": "text",
+          "text": "[[abstraction|Abstraction]] in a model. A program keeps only what the problem needs: a football game stores each player's position, speed and skill, not their shoe size. Less detail makes a model quicker to build and run."
+        },
+        {
+          "type": "text",
+          "text": "Leave out too much and it gives wrong answers: a route planner that ignored one-way streets would mislead drivers. So ask of each detail: does it change the result?"
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-abstraction-running",
+          "question": "A running app estimates the energy a user burns on each run. Explain how abstraction is used in designing the model behind this estimate. [3]",
+          "steps": [
+            "Name details it keeps (they change the energy used) and details it leaves out (they don't).",
+            "Say what this gains, and the risk of dropping a detail that matters."
+          ],
+          "answer": "The model keeps only the details that affect the energy used, such as the distance, the time taken, the runner's body mass and how steep the route is. It leaves out details that don't change the result, such as the street names along the route or the colour of the runner's shoes. This makes the model simpler to build and quicker to calculate, although leaving out a detail that does matter would make its estimates less accurate.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "keeps details that affect energy; leaves out irrelevant ones; simpler model, but less accurate if a relevant detail is dropped",
+            "requires": [
+              [
+                "keeps only",
+                "essential"
+              ],
+              [
+                "leaves out",
+                "removes"
+              ],
+              [
+                "simpler",
+                "less complex"
+              ]
+            ],
+            "forbids": [
+              "breaks the problem into"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-abstraction-lift",
+          "prompt": "A program simulates a lift in a 12-storey block to test a rule for choosing its next floor. Which detail is best left out?",
+          "hint": "Which detail could change which floor the lift visits next?",
+          "options": [
+            {
+              "text": "the colour of the lift's walls",
+              "correct": true
+            },
+            {
+              "text": "the floor the lift is on now",
+              "correct": false
+            },
+            {
+              "text": "which floors have pressed the call button",
+              "correct": false
+            },
+            {
+              "text": "how many people the lift can carry",
+              "correct": false
+            }
+          ],
+          "explain": "Wall colour can't affect the next floor. The current floor, the calls and the capacity all can.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the colour of the lift's walls"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Abstraction in code. You call `show_time(95)` without reading its body: the details are hidden behind its name, as they are for `print`."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-method-abstraction",
+          "question": "Outline why a method such as `show_time` (Java: `showTime`) is an example of abstraction. [2]",
+          "steps": [
+            "Say how the caller uses the method, then what the caller doesn't need to see. One mark each."
+          ],
+          "answer": "`show_time` is a named block of code for one task, and the program calls it by its identifier. The caller doesn't need to know how the hours and minutes are worked out, because those details are hidden inside the method.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "named block of code called by its identifier; caller doesn't need the details, which are hidden inside the method",
+            "requires": [
+              [
+                "identifier",
+                "by its name",
+                "by name"
+              ],
+              [
+                "hidden",
+                "without knowing",
+                "doesn't need to know"
+              ]
+            ],
+            "forbids": [
+              "sub-problems",
+              "leaves out details"
+            ]
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you meet abstract classes in object-oriented programming. That is a different use of the word \"abstract\".",
+          "lesson": "7.8"
+        }
+      ]
+    },
+    {
+      "id": "algorithms",
+      "heading": "Algorithmic design",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Directions to a friend's house work only if every turn is clear and they end at the door. \"Go on a bit further\" won't do."
+        },
+        {
+          "type": "definition",
+          "term": "algorithm",
+          "statement": "A finite sequence of precise, unambiguous steps, carried out in a set order, that solves a problem or completes a task.",
+          "plain": "A step-by-step method that always finishes."
+        },
+        {
+          "type": "text",
+          "text": "Algorithmic design means working out those steps. Each step must be unambiguous, the [[algorithm|algorithm]] must always stop, and it must give the right result for every valid input, including awkward ones such as an empty [[list|list]]."
+        },
+        {
+          "type": "text",
+          "text": "Steps are built from three structures: sequence (one step after another), [[selection|selection]] (a decision) and [[iteration|iteration]] (a loop). You can write them as numbered steps, as a [[flowchart|flowchart]] ({{lesson:5.2}}) or as code."
+        },
+        {
+          "type": "text",
+          "text": "A rain barrel holds 120 litres. Given the litres it collects each day, in order, on which day is it first full? The steps:"
+        },
+        {
+          "type": "text",
+          "text": "1. Set the total to 0 and the day count to 0."
+        },
+        {
+          "type": "text",
+          "text": "2. If no days are left, output 0 (the barrel never filled) and stop. Otherwise, add the next day's rainfall to the total, and add 1 to the day count."
+        },
+        {
+          "type": "text",
+          "text": "3. If the total has reached the barrel's capacity, output the day count and stop."
+        },
+        {
+          "type": "text",
+          "text": "4. Otherwise, repeat from step 2."
+        },
+        {
+          "type": "examTip",
+          "text": "In a described algorithm, every loop needs its stopping condition: \"repeat from step 2 until…\". Mark schemes give marks for the loop and for when it ends."
+        },
+        {
+          "type": "code",
+          "id": "code-day-full",
+          "python": "def day_full(rain, capacity):\n    total = 0\n    day = 0\n    while day < len(rain):\n        total = total + rain[day]\n        day = day + 1\n        if total >= capacity:\n            return day\n    return 0",
+          "java": "public static int dayFull(int[] rain, int capacity) {\n    int total = 0;\n    int day = 0;\n    while (day < rain.length) {\n        total = total + rain[day];\n        day = day + 1;\n        if (total >= capacity) {\n            return day;\n        }\n    }\n    return 0;\n}",
+          "caption": "The same algorithm in code: returns the day the barrel first fills, or 0."
+        },
+        {
+          "type": "text",
+          "text": "Trace `print(day_full(rain, 120))` with `rain = [30, 0, 45, 25, 40, 10]`. [[index-array|Indexes]] start at 0, but `day` goes up just after `rain[day]` is read, so it holds the day number counted from 1. One row per pass; blank cells are unchanged."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c} \\text{total} & \\text{day} & \\text{Output} \\\\ \\hline 0 & 0 & \\\\ 30 & 1 & \\\\ & 2 & \\\\ 75 & 3 & \\\\ 100 & 4 & \\\\ 140 & 5 & 5 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "On pass 5 the total reaches 140, at least 120, so it returns 5. Day 6 is never read."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-day-full",
+          "question": "Using `day_full` above, trace `day_full([15, 40, 0, 35, 20], 90)` in a [[trace-table|trace table]], then state what `print(day_full([15, 40, 0, 35, 20], 90))` outputs. [3]",
+          "steps": [
+            "Start with `total` = 0 and `day` = 0, then add one row per pass of the loop.",
+            "$\\begin{array}{c|c|c} \\text{total} & \\text{day} & \\text{Output} \\\\ \\hline 0 & 0 & \\\\ 15 & 1 & \\\\ 55 & 2 & \\\\ & 3 & \\\\ 90 & 4 & 4 \\end{array}$",
+            "Pass 3 adds 0, so `total` doesn't change and its cell stays blank.",
+            "On pass 4 the total is exactly 90. The test is `>=`, so 90 counts as full and the method returns the day number."
+          ],
+          "answer": "It prints `4`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-day-full",
+            "python": "print(day_full([15, 40, 0, 35, 20], 90))",
+            "java": "System.out.println(dayFull(new int[]{15, 40, 0, 35, 20}, 90));"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-steps-walking",
+          "question": "A phone app stores the number of steps a user walked on each day of a month, in order, in an [[array|array]] `walks`. Without writing code, describe the steps of an algorithm that outputs the day number of the first day with fewer than 2000 steps, or a message if there was no such day. [5]",
+          "steps": [
+            "Number the steps, one marking point each. Days count from 1 but indexes from 0, so say where you start.",
+            "Include the loop and both ways it ends: a day is found, or every item has been checked."
+          ],
+          "answer": "1. Set the day number to 1 and start at the first item of walks, at index 0. 2. Compare the current item with 2000. 3. If it is fewer than 2000, output the day number and stop. 4. Otherwise, add 1 to the day number, move to the next item and repeat from step 2 until every item has been checked. 5. If no item was fewer than 2000, output a message that there was no such day.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "start at day 1 / index 0; compare with 2000; output and stop if fewer; else next item, repeat until all checked; message if none",
+            "requires": [
+              [
+                "day number to 1",
+                "first item"
+              ],
+              [
+                "compare",
+                "fewer than 2000"
+              ],
+              "stop",
+              "repeat from step 2",
+              "every item has been checked",
+              "no such day"
+            ],
+            "forbids": [
+              "sort the array"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-day-full-never",
+          "prompt": "What does `print(day_full([25, 10, 30], 100))` print?",
+          "hint": "Does the total ever reach 100? What does the method return if it doesn't?",
+          "options": [
+            {
+              "text": "0",
+              "correct": true
+            },
+            {
+              "text": "3",
+              "correct": false
+            },
+            {
+              "text": "65",
+              "correct": false
+            },
+            {
+              "text": "-1",
+              "correct": false
+            }
+          ],
+          "explain": "The total only reaches 65, so the loop ends after day 3 and the method returns 0, its value for \"never full\".",
+          "verify": {
+            "kind": "output",
+            "truth": "code-day-full",
+            "python": "print(day_full([25, 10, 30], 100))",
+            "java": "System.out.println(dayFull(new int[]{25, 10, 30}, 100));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-day-full-next-row",
+          "prompt": "You trace `day_full([50, 20, 60, 5], 120)`. After the start row come `total` = 50, `day` = 1 and `total` = 70, `day` = 2. What is `total` in the next row?",
+          "hint": "Which item does pass 3 read? Indexes start at 0.",
+          "answer": {
+            "value": 130,
+            "tolerance": 0
+          },
+          "explain": "Pass 3 reads `rain[2]`, which is 60, so `total` becomes 70 + 60 = 130.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "50 + 20 + 60",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-day-full-bug",
+          "prompt": "A student writes the loop condition as `while day <= len(rain):` (Java: `day <= rain.length`). What goes wrong when the barrel never fills?",
+          "hint": "If `rain` has 3 items, what is its last index, and what does the loop try to read next?",
+          "options": [
+            {
+              "text": "it reads past the last item and crashes",
+              "correct": true
+            },
+            {
+              "text": "it returns 0 a pass too early",
+              "correct": false
+            },
+            {
+              "text": "it never stops looping",
+              "correct": false
+            },
+            {
+              "text": "it returns the last day, not 0",
+              "correct": false
+            }
+          ],
+          "explain": "With 3 items the last index is 2, but `<=` lets the loop run again with `day` = 3. `rain[3]` doesn't exist, so the program crashes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it reads past the last item and crashes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "applying",
+      "heading": "Applying computational thinking, with or without code",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A recycling centre has long queues every Saturday. Fixing that needs no program, but the four concepts still help."
+        },
+        {
+          "type": "text",
+          "text": "[[computational-thinking|Computational thinking]] is a toolkit for any problem. Its result may be a program, a plan, a set of rules, a flowchart or a database design."
+        },
+        {
+          "type": "text",
+          "text": "Software development. Decompose the product into modules for different developers, reuse code where a pattern repeats, hide each module's details behind its methods, and turn evaluation criteria into tests."
+        },
+        {
+          "type": "text",
+          "text": "Data analysis. Split the work into collecting, cleaning, summarising and presenting data. [[pattern-recognition|Pattern recognition]] finds trends, such as sales rising every December; [[abstraction|abstraction]] keeps only the columns that matter."
+        },
+        {
+          "type": "text",
+          "text": "Machine learning. A [[model|model]] learns patterns from [[training-data|training data]], so pattern recognition is at its core. Abstraction decides which measurements the model is given."
+        },
+        {
+          "type": "text",
+          "text": "Database design. Abstraction decides what to store and which [[attribute|attributes]] each item needs. [[decomposition|Decomposition]] splits the data into linked tables. Details such as a customer's address copied into many rows are a pattern showing they belong in a table of their own."
+        },
+        {
+          "type": "text",
+          "text": "Network security. Monitoring tools compare traffic with the known patterns of attacks, and flag activity that doesn't fit the network's usual pattern. Abstraction lets them track summaries, such as requests per minute, not every message."
+        },
+        {
+          "type": "example",
+          "id": "ex-apply-recycling",
+          "question": "A recycling centre has long queues on Saturday mornings. The council wants to cut waiting times without writing a new program. Explain how computational thinking could be applied to this problem. [6]",
+          "steps": [
+            "Give each concept a job in this scenario, then say how the result is evaluated."
+          ],
+          "answer": "Decomposition splits the problem into parts: when cars arrive, how long each takes to unload, and how many bays are open. Pattern recognition in a month of arrival counts could show the queue peaking at the same hour every Saturday. Abstraction keeps only what affects waiting, such as arrival and unloading times, and ignores details such as the make of each car. Algorithmic design gives a clear rule: drivers book 10-minute arrival slots, and a slot closes once it holds as many cars as there are bays. The rule is evaluated against a measurable goal, such as the average wait falling below 10 minutes. None of this needs a program, so the result is a plan and a rule, not code.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "decomposition into arrivals, unloading, bays; pattern of peak hour; abstraction keeps times, drops car make; algorithmic rule for slots; measurable evaluation; no program needed",
+            "requires": [
+              "decomposition",
+              "pattern recognition",
+              "abstraction",
+              "algorithmic design",
+              [
+                "measurable goal",
+                "average wait"
+              ],
+              [
+                "needs a program",
+                "not code"
+              ]
+            ],
+            "forbids": [
+              "must write a program"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-concept-payment",
+          "prompt": "A bank's system holds back a card payment because it is far larger than the customer's usual spending and comes from a country they have never paid from. Which concept is the system mainly using?",
+          "hint": "What is the payment being compared with?",
+          "options": [
+            {
+              "text": "pattern recognition",
+              "correct": true
+            },
+            {
+              "text": "decomposition",
+              "correct": false
+            },
+            {
+              "text": "abstraction",
+              "correct": false
+            },
+            {
+              "text": "algorithmic design",
+              "correct": false
+            }
+          ],
+          "explain": "It compares the payment with the customer's usual pattern and flags what doesn't fit. Nothing is split up or left out.",
+          "verify": {
+            "kind": "choice",
+            "truth": "pattern recognition"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-concept-database",
+          "prompt": "Designing a school database, a developer stores each student's ID, name and form group, but not their height or favourite food. Which concept is the developer using?",
+          "hint": "Is something being split up, or left out?",
+          "options": [
+            {
+              "text": "abstraction",
+              "correct": true
+            },
+            {
+              "text": "decomposition",
+              "correct": false
+            },
+            {
+              "text": "pattern recognition",
+              "correct": false
+            },
+            {
+              "text": "algorithmic design",
+              "correct": false
+            }
+          ],
+          "explain": "Leaving out details the school doesn't need is abstraction. Nothing is split up or spotted as repeating.",
+          "verify": {
+            "kind": "choice",
+            "truth": "abstraction"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A problem specification states the problem, its constraints and limitations, its objectives and goals, its inputs and outputs, and its evaluation criteria: measurable tests of the objectives."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Decomposition splits a problem into smaller sub-problems that can be solved and tested separately. Abstraction removes the details that don't affect the problem and keeps the essential ones."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Pattern recognition spots what repeats, within a problem or between problems, so that one solution, often one method with parameters, handles every case."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "An algorithm is a finite sequence of unambiguous steps in a set order. When you describe one in words, state each loop and the condition that stops it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Computational thinking doesn't require programming: its result can be a plan, a set of rules, a flowchart or a database design, as well as code."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing evaluation criteria that can't be measured, such as \"user-friendly\". Write a test with a clear pass or fail.",
+    "Mixing up constraints and objectives. A constraint limits how the problem may be solved (budget, hardware, law); an objective says what the solution must achieve.",
+    "Swapping abstraction and decomposition. Decomposition splits a problem into parts; abstraction leaves out the details that don't matter.",
+    "Describing a loop with no end, such as \"keep checking the items\". Say when it stops: \"until every item has been checked\".",
+    "Writing that computational thinking means programming. Code is only one possible result."
+  ],
+  "examTips": [
+    "\"Construct a problem specification\": use the six headings and write each about the question's scenario, not about software in general.",
+    "\"Describe\" a concept of computational thinking: say what it does, then show it working in the question's scenario.",
+    "\"Explain how computational thinking is applied\": for each concept, say what it does in the scenario and why it helps. Listing the names is not an explanation.",
+    "Paper 2's no-code algorithmic-thinking question: number your steps and name the values you track."
+  ],
+  "readingMinutes": 34
+}

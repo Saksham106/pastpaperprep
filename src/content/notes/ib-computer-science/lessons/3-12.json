@@ -1,0 +1,775 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "3.12",
+  "slug": "database-views",
+  "title": "Database views",
+  "level": "AHL",
+  "topic": 3,
+  "summary": "A [[view|view]] is a saved [[query|query]] that users can treat like a table. A virtual view builds its rows from the base tables every time, so it is always current; a [[materialized-view|materialized view]] stores its rows, so it is fast to read but can go out of date. Views hide complex [[join|joins]], show each user only the data they should see, and keep applications working when tables change.",
+  "goals": [
+    {
+      "text": "Describe virtual and materialized (snapshot) views: what each stores and how current it is.",
+      "bullets": [
+        "A3.3.5"
+      ]
+    },
+    {
+      "text": "Create a view with CREATE VIEW and state the output of a query that uses it.",
+      "bullets": [
+        "A3.3.5"
+      ]
+    },
+    {
+      "text": "Explain why databases use views: hiding complexity, simpler queries, security, data independence, consistency and performance.",
+      "bullets": [
+        "A3.3.5"
+      ]
+    },
+    {
+      "text": "Explain why some views are read-only and others updatable, and choose a view type for a scenario.",
+      "bullets": [
+        "A3.3.5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.8",
+    "3.9"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "sql create view",
+    "virtual view vs materialized view",
+    "snapshot view database",
+    "why use views in a database",
+    "updatable view sql",
+    "views and database security"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-select-where",
+      "prompt": "A table BOOK has the fields Title, Genre and Pages. What does `SELECT Title FROM BOOK WHERE Pages > 300;` return?",
+      "hint": "SELECT picks the columns; WHERE picks the rows.",
+      "options": [
+        {
+          "text": "the titles of the books with more than 300 pages",
+          "correct": true
+        },
+        {
+          "text": "every field of the books with more than 300 pages",
+          "correct": false
+        },
+        {
+          "text": "the number of books with more than 300 pages",
+          "correct": false
+        },
+        {
+          "text": "the title of every book, longest first",
+          "correct": false
+        }
+      ],
+      "explain": "WHERE keeps the rows with Pages over 300, and SELECT shows only Title. Every field needs `SELECT *`, a number needs COUNT, and sorting needs ORDER BY. Revise it in {{lesson:3.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the titles of the books with more than 300 pages"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-join",
+      "prompt": "A table ORDERS holds OrderDate and a foreign key CustID; a table CUSTOMER holds CustID and Name. A report needs each order's date beside the customer's name. Why does its query use INNER JOIN?",
+      "hint": "The date and the name are in different tables. What links a row of one to a row of the other?",
+      "options": [
+        {
+          "text": "to pair each order row with the customer row whose key matches",
+          "correct": true
+        },
+        {
+          "text": "to copy the customer names into the order table for good",
+          "correct": false
+        },
+        {
+          "text": "to sort the orders into customer name order",
+          "correct": false
+        },
+        {
+          "text": "to delete orders that have no customer",
+          "correct": false
+        }
+      ],
+      "explain": "A join pairs rows where ORDERS.CustID equals CUSTOMER.CustID, in the result only. It changes no stored data, and sorting needs ORDER BY. Revise it in {{lesson:3.9}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "to pair each order row with the customer row whose key matches"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "virtual-views",
+      "heading": "What a view is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A climbing centre's front desk wants each visit listed with the climber's name. Names and visits are in different tables, so every list needs the same join."
+        },
+        {
+          "type": "definition",
+          "term": "view",
+          "statement": "A named [[query|query]] saved in the database whose result is presented as a virtual table: users select from it as if it were a table, but a virtual view stores no rows of its own, so its rows are built from the base tables each time it is used.",
+          "plain": "A saved query that looks and behaves like a table."
+        },
+        {
+          "type": "text",
+          "text": "The base tables are the real tables that store the data. Create a view on them with `CREATE VIEW name AS` and a SELECT statement. Like CREATE TABLE, this is [[sql|SQL]] [[data-definition-language|data definition language]]: it stores the view's definition, not data."
+        },
+        {
+          "type": "text",
+          "text": "The climbing centre's two base tables are below. ClimberID is the primary key of CLIMBER, and ClimberID* in VISIT is a foreign key to it."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|l|l} \\underline{\\text{ClimberID}} & \\text{FirstName} & \\text{Phone} & \\text{Level} \\\\ \\hline 1 & \\text{Rosa} & \\text{555-0142} & \\text{Beginner} \\\\ 2 & \\text{Tariq} & \\text{555-0187} & \\text{Advanced} \\\\ 3 & \\text{Mei} & \\text{555-0123} & \\text{Advanced} \\\\ 4 & \\text{Jonas} & \\text{555-0165} & \\text{Beginner} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|l|c} \\underline{\\text{VisitID}} & \\text{ClimberID*} & \\text{Wall} & \\text{Minutes} \\\\ \\hline 1 & 1 & \\text{Slab} & 45 \\\\ 2 & 2 & \\text{Cave} & 70 \\\\ 3 & 3 & \\text{Cave} & 55 \\\\ 4 & 1 & \\text{Tower} & 30 \\\\ 5 & 4 & \\text{Slab} & 40 \\\\ 6 & 2 & \\text{Tower} & 65 \\\\ 7 & 3 & \\text{Slab} & 50 \\end{array}$"
+        },
+        {
+          "type": "code",
+          "id": "code-create-visit-list",
+          "sql": "CREATE VIEW VISIT_LIST AS\nSELECT VISIT.VisitID, CLIMBER.FirstName, VISIT.Wall, VISIT.Minutes\nFROM VISIT\nINNER JOIN CLIMBER ON VISIT.ClimberID = CLIMBER.ClimberID;",
+          "caption": "The view VISIT_LIST joins the two tables once, in its definition."
+        },
+        {
+          "type": "text",
+          "text": "Now anyone can write `SELECT * FROM VISIT_LIST;` with no [[join|join]]. When a query names the view, the DBMS runs the view's saved query on the base tables and passes its rows on."
+        },
+        {
+          "type": "text",
+          "text": "Always current. Because nothing is stored, a virtual view can never disagree with its base tables. A visit added to VISIT appears in VISIT_LIST the next time anyone uses the view."
+        },
+        {
+          "type": "code",
+          "id": "code-cave",
+          "sql": "SELECT FirstName, Minutes\nFROM VISIT_LIST\nWHERE Wall = 'Cave'\nORDER BY VisitID;"
+        },
+        {
+          "type": "example",
+          "id": "ex-cave-output",
+          "question": "VISIT_LIST is the view created above. State the output of the query in this block. [2]",
+          "steps": [
+            "The DBMS runs the view's query: each VISIT row is paired with the CLIMBER row that has the same ClimberID.",
+            "WHERE keeps the joined rows whose Wall is Cave: visit 2 (climber 2, Tariq, 70 minutes) and visit 3 (climber 3, Mei, 55 minutes).",
+            "SELECT shows FirstName and Minutes, and ORDER BY VisitID puts visit 2 first."
+          ],
+          "answer": "It prints Tariq 70, Mei 55.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-cave",
+            "setup": "CREATE TABLE CLIMBER (ClimberID INTEGER PRIMARY KEY, FirstName VARCHAR(20) NOT NULL, Phone VARCHAR(12), Level VARCHAR(10));\nINSERT INTO CLIMBER VALUES (1, 'Rosa', '555-0142', 'Beginner');\nINSERT INTO CLIMBER VALUES (2, 'Tariq', '555-0187', 'Advanced');\nINSERT INTO CLIMBER VALUES (3, 'Mei', '555-0123', 'Advanced');\nINSERT INTO CLIMBER VALUES (4, 'Jonas', '555-0165', 'Beginner');\nCREATE TABLE VISIT (VisitID INTEGER PRIMARY KEY, ClimberID INTEGER, Wall VARCHAR(10), Minutes INTEGER);\nINSERT INTO VISIT VALUES (1, 1, 'Slab', 45);\nINSERT INTO VISIT VALUES (2, 2, 'Cave', 70);\nINSERT INTO VISIT VALUES (3, 3, 'Cave', 55);\nINSERT INTO VISIT VALUES (4, 1, 'Tower', 30);\nINSERT INTO VISIT VALUES (5, 4, 'Slab', 40);\nINSERT INTO VISIT VALUES (6, 2, 'Tower', 65);\nINSERT INTO VISIT VALUES (7, 3, 'Slab', 50);\nCREATE VIEW VISIT_LIST AS\nSELECT VISIT.VisitID, CLIMBER.FirstName, VISIT.Wall, VISIT.Minutes\nFROM VISIT\nINNER JOIN CLIMBER ON VISIT.ClimberID = CLIMBER.ClimberID;"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-new-visit",
+          "sql": "INSERT INTO VISIT VALUES (8, 1, 'Cave', 25);\nSELECT COUNT(*)\nFROM VISIT_LIST\nWHERE FirstName = 'Rosa';"
+        },
+        {
+          "type": "check",
+          "id": "check-new-visit",
+          "prompt": "Starting from the tables above with VISIT_LIST created, the block adds a row to the base table VISIT and then counts Rosa's rows in the view. What number does it print?",
+          "hint": "Find Rosa's ClimberID first. Does the view see a row added after it was created?",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "Rosa is climber 1, with visits 1 and 4, and the new visit 8 is hers. The view rebuilds its rows from VISIT each time, so it counts 3. Answering 2 treats the view as a stored copy.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-new-visit",
+            "setup": "CREATE TABLE CLIMBER (ClimberID INTEGER PRIMARY KEY, FirstName VARCHAR(20) NOT NULL, Phone VARCHAR(12), Level VARCHAR(10));\nINSERT INTO CLIMBER VALUES (1, 'Rosa', '555-0142', 'Beginner');\nINSERT INTO CLIMBER VALUES (2, 'Tariq', '555-0187', 'Advanced');\nINSERT INTO CLIMBER VALUES (3, 'Mei', '555-0123', 'Advanced');\nINSERT INTO CLIMBER VALUES (4, 'Jonas', '555-0165', 'Beginner');\nCREATE TABLE VISIT (VisitID INTEGER PRIMARY KEY, ClimberID INTEGER, Wall VARCHAR(10), Minutes INTEGER);\nINSERT INTO VISIT VALUES (1, 1, 'Slab', 45);\nINSERT INTO VISIT VALUES (2, 2, 'Cave', 70);\nINSERT INTO VISIT VALUES (3, 3, 'Cave', 55);\nINSERT INTO VISIT VALUES (4, 1, 'Tower', 30);\nINSERT INTO VISIT VALUES (5, 4, 'Slab', 40);\nINSERT INTO VISIT VALUES (6, 2, 'Tower', 65);\nINSERT INTO VISIT VALUES (7, 3, 'Slab', 50);\nCREATE VIEW VISIT_LIST AS\nSELECT VISIT.VisitID, CLIMBER.FirstName, VISIT.Wall, VISIT.Minutes\nFROM VISIT\nINNER JOIN CLIMBER ON VISIT.ClimberID = CLIMBER.ClimberID;",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-long-visits",
+          "question": "Using the CLIMBER and VISIT tables, construct the SQL to create a view LONG_VISITS that shows the first name, wall and minutes of every visit lasting 60 minutes or more. Then write a query on the view that lists those visits, longest first. [4]",
+          "steps": [
+            "Start with `CREATE VIEW LONG_VISITS AS` and a SELECT of the three fields. (1 mark)",
+            "FirstName is in CLIMBER and the rest is in VISIT, so join them on ClimberID. (1 mark)",
+            "Keep only the long visits with `WHERE VISIT.Minutes >= 60`. (1 mark)",
+            "Query the view like a table, with `ORDER BY Minutes DESC` for longest first. (1 mark) The SQL is in the block below."
+          ],
+          "answer": "The statement creates LONG_VISITS from VISIT joined to CLIMBER on ClimberID, keeping the rows WHERE VISIT.Minutes >= 60. The second query selects from LONG_VISITS with ORDER BY Minutes DESC. It earns all 4 marks: CREATE VIEW with the three fields, the join, the condition, and the query on the view.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "CREATE VIEW LONG_VISITS AS SELECT FirstName, Wall, Minutes from VISIT joined to CLIMBER on ClimberID WHERE Minutes >= 60; then SELECT from LONG_VISITS ORDER BY Minutes DESC; 4 marks",
+            "requires": [
+              "CREATE VIEW",
+              "ClimberID",
+              "VISIT.Minutes >= 60",
+              "ORDER BY Minutes DESC",
+              "4 marks"
+            ],
+            "forbids": [
+              "CREATE TABLE LONG_VISITS",
+              "Minutes > 60"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-long-visits-answer",
+          "sql": "CREATE VIEW LONG_VISITS AS\nSELECT CLIMBER.FirstName, VISIT.Wall, VISIT.Minutes\nFROM VISIT\nINNER JOIN CLIMBER ON VISIT.ClimberID = CLIMBER.ClimberID\nWHERE VISIT.Minutes >= 60;\nSELECT FirstName, Wall, Minutes\nFROM LONG_VISITS\nORDER BY Minutes DESC;",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-long-visits-output",
+          "prompt": "Using the original CLIMBER and VISIT tables, what does the answer block print?",
+          "hint": "Which visits last at least 60 minutes? Whose are they?",
+          "options": [
+            {
+              "text": "Tariq Cave 70, Tariq Tower 65",
+              "correct": true
+            },
+            {
+              "text": "Tariq Tower 65, Tariq Cave 70",
+              "correct": false
+            },
+            {
+              "text": "Tariq Cave 70",
+              "correct": false
+            },
+            {
+              "text": "Tariq Cave 70, Tariq Tower 65, Mei Cave 55",
+              "correct": false
+            }
+          ],
+          "explain": "Only visits 2 and 6 reach 60 minutes, both Tariq's, and DESC puts the longer first. The reversed order ignores DESC, one row alone reads >= as >, and adding Mei ignores WHERE.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-long-visits-answer",
+            "setup": "CREATE TABLE CLIMBER (ClimberID INTEGER PRIMARY KEY, FirstName VARCHAR(20) NOT NULL, Phone VARCHAR(12), Level VARCHAR(10));\nINSERT INTO CLIMBER VALUES (1, 'Rosa', '555-0142', 'Beginner');\nINSERT INTO CLIMBER VALUES (2, 'Tariq', '555-0187', 'Advanced');\nINSERT INTO CLIMBER VALUES (3, 'Mei', '555-0123', 'Advanced');\nINSERT INTO CLIMBER VALUES (4, 'Jonas', '555-0165', 'Beginner');\nCREATE TABLE VISIT (VisitID INTEGER PRIMARY KEY, ClimberID INTEGER, Wall VARCHAR(10), Minutes INTEGER);\nINSERT INTO VISIT VALUES (1, 1, 'Slab', 45);\nINSERT INTO VISIT VALUES (2, 2, 'Cave', 70);\nINSERT INTO VISIT VALUES (3, 3, 'Cave', 55);\nINSERT INTO VISIT VALUES (4, 1, 'Tower', 30);\nINSERT INTO VISIT VALUES (5, 4, 'Slab', 40);\nINSERT INTO VISIT VALUES (6, 2, 'Tower', 65);\nINSERT INTO VISIT VALUES (7, 3, 'Slab', 50);"
+          }
+        }
+      ]
+    },
+    {
+      "id": "materialized-views",
+      "heading": "Materialized (snapshot) views",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A chain of climbing centres wants a dashboard of minutes climbed on each wall. VISIT holds millions of rows, so adding them up on every opening is slow."
+        },
+        {
+          "type": "definition",
+          "term": "materialized view",
+          "statement": "A view whose query result is computed and stored in the database as rows, also called a snapshot view. Reading it is fast because the query is not rerun, but its rows show the base data as it was at the last refresh, so they can be out of date until it is refreshed again.",
+          "plain": "A saved copy of a query's result that is updated from time to time."
+        },
+        {
+          "type": "text",
+          "text": "Refresh. Refreshing reruns the view's query and replaces the stored rows: on a schedule, on request, or in some DBMSs whenever a base table changes."
+        },
+        {
+          "type": "text",
+          "text": "Syntax. PostgreSQL and Oracle write `CREATE MATERIALIZED VIEW name AS` followed by a SELECT; PostgreSQL refreshes one with `REFRESH MATERIALIZED VIEW name;`. Some DBMSs, such as SQLite, have no materialized views."
+        },
+        {
+          "type": "figure",
+          "id": "3-12-two-views",
+          "alt": "Diagram of two kinds of view. On the left, a cylinder labelled base tables CLIMBER and VISIT. Top route: an arrow labelled query runs on every use goes from the base tables to a box labelled virtual view, stores only its query; an arrow labelled always current goes from that box to a box labelled user's query. Bottom route: an arrow labelled refresh copies the result goes from the base tables to a box labelled materialized view, stores its result rows; an arrow labelled may be out of date goes from that box to a second box labelled user's query.",
+          "caption": "A virtual view reads the base tables on every use; a materialized view reads its own stored copy."
+        },
+        {
+          "type": "text",
+          "text": "Trade-off. A materialized view swaps up-to-date data for speed. It suits a heavy query whose result is read often and can be a little old."
+        },
+        {
+          "type": "text",
+          "text": "A stored copy in action. SQLite has no materialized views, so the block below imitates one: `CREATE TABLE ... AS SELECT` stores the query's result rows once, as a snapshot does. Then a new visit is added to VISIT."
+        },
+        {
+          "type": "code",
+          "id": "code-snapshot-totals",
+          "sql": "CREATE TABLE WALL_TOTALS AS\nSELECT Wall, SUM(Minutes) AS Total\nFROM VISIT\nGROUP BY Wall;\nINSERT INTO VISIT VALUES (8, 4, 'Cave', 35);\nSELECT Total\nFROM WALL_TOTALS\nWHERE Wall = 'Cave';"
+        },
+        {
+          "type": "check",
+          "id": "check-snapshot-total",
+          "prompt": "Using the original CLIMBER and VISIT tables, what number does the block print?",
+          "hint": "When were the totals worked out: before or after the new visit was added?",
+          "answer": {
+            "value": 125,
+            "tolerance": 0
+          },
+          "explain": "WALL_TOTALS was filled before the insert, when Cave had 70 + 55 = 125 minutes. The stored copy isn't recalculated, so it still prints 125. A virtual view would rerun the SUM and print 160; a refresh would bring the snapshot up to 160 too.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-snapshot-totals",
+            "setup": "CREATE TABLE CLIMBER (ClimberID INTEGER PRIMARY KEY, FirstName VARCHAR(20) NOT NULL, Phone VARCHAR(12), Level VARCHAR(10));\nINSERT INTO CLIMBER VALUES (1, 'Rosa', '555-0142', 'Beginner');\nINSERT INTO CLIMBER VALUES (2, 'Tariq', '555-0187', 'Advanced');\nINSERT INTO CLIMBER VALUES (3, 'Mei', '555-0123', 'Advanced');\nINSERT INTO CLIMBER VALUES (4, 'Jonas', '555-0165', 'Beginner');\nCREATE TABLE VISIT (VisitID INTEGER PRIMARY KEY, ClimberID INTEGER, Wall VARCHAR(10), Minutes INTEGER);\nINSERT INTO VISIT VALUES (1, 1, 'Slab', 45);\nINSERT INTO VISIT VALUES (2, 2, 'Cave', 70);\nINSERT INTO VISIT VALUES (3, 3, 'Cave', 55);\nINSERT INTO VISIT VALUES (4, 1, 'Tower', 30);\nINSERT INTO VISIT VALUES (5, 4, 'Slab', 40);\nINSERT INTO VISIT VALUES (6, 2, 'Tower', 65);\nINSERT INTO VISIT VALUES (7, 3, 'Slab', 50);",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-views",
+          "question": "Distinguish between a virtual view and a materialized view. [4]",
+          "steps": [
+            "Compare what each one stores, naming both in the sentence.",
+            "Compare when the rows are built, and so how current they are.",
+            "Compare the cost of reading each one, and what the faster one costs in return."
+          ],
+          "answer": "A virtual view stores only its query, whereas a materialized view stores its result rows as well. A virtual view builds its rows from the base tables every time it is used, so it always shows current data, whereas a materialized view's rows are only as current as its last refresh. Reading a materialized view is faster because the query is not rerun, whereas a virtual view takes as long as its query. A materialized view needs extra storage for its copy and time to refresh it, whereas a virtual view needs almost none.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "virtual stores only the query, materialized stores rows; virtual always current, materialized as at last refresh; materialized faster to read; materialized needs storage and refreshing",
+            "requires": [
+              [
+                "stores only its query",
+                "only the query"
+              ],
+              [
+                "result rows",
+                "stores its rows"
+              ],
+              [
+                "current"
+              ],
+              [
+                "last refresh"
+              ],
+              [
+                "faster"
+              ],
+              [
+                "storage"
+              ]
+            ],
+            "forbids": [
+              "virtual view stores a copy",
+              "materialized view is always current"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-dashboard-materialized",
+          "question": "A chain of climbing centres shows managers a dashboard of the total minutes climbed per centre per day. The figures come from a VISIT table of several million rows, and the dashboard is opened hundreds of times a day. Explain why a materialized view refreshed each night suits this dashboard better than a virtual view. [4]",
+          "steps": [
+            "Say what a virtual view would do on every opening, and why that is a problem here.",
+            "Say what the materialized view does instead.",
+            "Name its drawback, then explain why the drawback doesn't matter for daily totals."
+          ],
+          "answer": "A virtual view would rerun the aggregate over millions of rows every time the dashboard opens, repeating the same heavy work hundreds of times a day. A materialized view runs the query once a night and stores the totals, so each opening reads a few stored rows and loads faster. Its figures can be out of date between refreshes. But a finished day's totals don't change, so a nightly refresh keeps them accurate enough.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "virtual view reruns the aggregate on every opening, slow; materialized stores the totals, reads are faster; out of date between refreshes; daily totals only need a nightly refresh",
+            "requires": [
+              [
+                "rerun",
+                "runs the query every time"
+              ],
+              [
+                "stores the totals",
+                "stores"
+              ],
+              [
+                "faster"
+              ],
+              [
+                "out of date",
+                "stale"
+              ],
+              [
+                "nightly refresh",
+                "once a night"
+              ]
+            ],
+            "forbids": [
+              "virtual view stores",
+              "always up to date"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-choose-view",
+          "prompt": "A theatre's booking app shows which seats are still free for tonight's show, and seats are sold every few seconds. Which kind of view should the app read from?",
+          "hint": "How bad would it be to show a seat that was sold a minute ago?",
+          "options": [
+            {
+              "text": "a virtual view, so every request sees the seats sold so far",
+              "correct": true
+            },
+            {
+              "text": "a materialized view refreshed each night, so pages load faster",
+              "correct": false
+            },
+            {
+              "text": "a materialized view refreshed weekly, to save storage",
+              "correct": false
+            },
+            {
+              "text": "no view at all, because views can't hold seat data",
+              "correct": false
+            }
+          ],
+          "explain": "The app needs current data, and a virtual view rebuilds its rows on every request. A nightly or weekly snapshot would offer seats already sold, and a view can show any data its query selects.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a virtual view, so every request sees the seats sold so far"
+          }
+        }
+      ]
+    },
+    {
+      "id": "why-views",
+      "heading": "Why databases use views",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Coaches, front-desk staff and app developers all use the same tables. Each needs a different slice, and coaches shouldn't see phone numbers."
+        },
+        {
+          "type": "text",
+          "text": "Hiding complexity. A view hides the joins, conditions and calculations inside its definition. Users see one simple table, such as VISIT_LIST, not how the base tables link."
+        },
+        {
+          "type": "text",
+          "text": "Simpler queries. A complicated query is written, tested and named once. Everyone else writes a short SELECT on the view, which saves time and avoids mistakes in the join."
+        },
+        {
+          "type": "text",
+          "text": "Security. A DBMS can give a user permission to use a view but not its base tables. The user then sees only the columns and rows the view selects. In SQL this is done with GRANT, such as `GRANT SELECT ON COACH_LIST TO coaches;`."
+        },
+        {
+          "type": "text",
+          "text": "Data independence. If the designers restructure the base tables (they split a table or rename a column), they change the view's definition so that it still returns the same columns. Applications and users that query the view need no change."
+        },
+        {
+          "type": "text",
+          "text": "Data consistency. Everyone uses one saved definition, so a figure such as minutes per wall is calculated the same way in every report. A virtual view also always agrees with its base tables."
+        },
+        {
+          "type": "text",
+          "text": "Performance. A materialized view answers an expensive query quickly by reading stored rows. A virtual view on its own doesn't make a query faster: its query runs in full every time."
+        },
+        {
+          "type": "code",
+          "id": "code-create-coach-list",
+          "sql": "CREATE VIEW COACH_LIST AS\nSELECT FirstName, Level\nFROM CLIMBER;",
+          "caption": "COACH_LIST shows coaches each climber's name and level, with no phone numbers."
+        },
+        {
+          "type": "example",
+          "id": "ex-security-coach",
+          "question": "The climbing centre's coaches need each climber's first name and level, but must not see their phone numbers. Explain how a view could protect the phone numbers. [3]",
+          "steps": [
+            "Say what the view selects and what it leaves out.",
+            "Say what access the coaches get, and what they don't get.",
+            "Link the two to the result: what coaches can and can't see."
+          ],
+          "answer": "A view such as COACH_LIST selects only FirstName and Level from CLIMBER and leaves out the Phone column. The coaches are given permission to query the view but no permission on the CLIMBER base table. So they can see every climber's name and level, but have no way to read the phone numbers.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "view selects only FirstName and Level, leaving out Phone; coaches get access to the view and not the base table; so they can't read the phone numbers",
+            "requires": [
+              [
+                "leaves out",
+                "left out",
+                "excludes"
+              ],
+              [
+                "permission",
+                "access"
+              ],
+              [
+                "base table"
+              ],
+              [
+                "can't read",
+                "cannot read",
+                "no way to read"
+              ]
+            ],
+            "forbids": [
+              "encrypts",
+              "views make the data secure on their own"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-coach-beginners",
+          "sql": "SELECT *\nFROM COACH_LIST\nWHERE Level = 'Beginner';"
+        },
+        {
+          "type": "check",
+          "id": "check-coach-output",
+          "prompt": "COACH_LIST is the view created above, on the original CLIMBER table. What does the query in this block print?",
+          "hint": "`SELECT *` on a view means every column of the view, not of the base table.",
+          "options": [
+            {
+              "text": "Rosa Beginner, Jonas Beginner",
+              "correct": true
+            },
+            {
+              "text": "1 Rosa 555-0142 Beginner, 4 Jonas 555-0165 Beginner",
+              "correct": false
+            },
+            {
+              "text": "Rosa, Jonas",
+              "correct": false
+            },
+            {
+              "text": "Tariq Advanced, Mei Advanced",
+              "correct": false
+            }
+          ],
+          "explain": "The view has only FirstName and Level, so `SELECT *` returns those for the Beginner rows. Phone numbers aren't in the view; the names alone forget Level; Tariq and Mei are Advanced.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-coach-beginners",
+            "setup": "CREATE TABLE CLIMBER (ClimberID INTEGER PRIMARY KEY, FirstName VARCHAR(20) NOT NULL, Phone VARCHAR(12), Level VARCHAR(10));\nINSERT INTO CLIMBER VALUES (1, 'Rosa', '555-0142', 'Beginner');\nINSERT INTO CLIMBER VALUES (2, 'Tariq', '555-0187', 'Advanced');\nINSERT INTO CLIMBER VALUES (3, 'Mei', '555-0123', 'Advanced');\nINSERT INTO CLIMBER VALUES (4, 'Jonas', '555-0165', 'Beginner');\nCREATE TABLE VISIT (VisitID INTEGER PRIMARY KEY, ClimberID INTEGER, Wall VARCHAR(10), Minutes INTEGER);\nINSERT INTO VISIT VALUES (1, 1, 'Slab', 45);\nINSERT INTO VISIT VALUES (2, 2, 'Cave', 70);\nINSERT INTO VISIT VALUES (3, 3, 'Cave', 55);\nINSERT INTO VISIT VALUES (4, 1, 'Tower', 30);\nINSERT INTO VISIT VALUES (5, 4, 'Slab', 40);\nINSERT INTO VISIT VALUES (6, 2, 'Tower', 65);\nINSERT INTO VISIT VALUES (7, 3, 'Slab', 50);\nCREATE VIEW COACH_LIST AS\nSELECT FirstName, Level\nFROM CLIMBER;"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-benefit",
+          "prompt": "The developers split CLIMBER into two tables, one for names and levels and one for contact details. They rewrite COACH_LIST's definition to read from the new tables, and the coaches' app keeps working with no change to its code. Which benefit of views does this show?",
+          "hint": "What changed, and what did not have to change?",
+          "options": [
+            {
+              "text": "data independence",
+              "correct": true
+            },
+            {
+              "text": "security",
+              "correct": false
+            },
+            {
+              "text": "performance from a stored copy",
+              "correct": false
+            },
+            {
+              "text": "updatable data",
+              "correct": false
+            }
+          ],
+          "explain": "The tables changed but the view still returns the same columns, so the app is unaffected. Security is about who sees what, no stored copy is involved, and no data is changed through the view.",
+          "verify": {
+            "kind": "choice",
+            "truth": "data independence"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-permits",
+          "question": "A city council's parking database stores permit holders' names, addresses, car registrations, zones, expiry dates and payments. Traffic wardens use handheld devices to check whether a parked car has a valid permit. The finance team produce monthly income reports from several years of payments. Evaluate the use of views for these two groups of users. [6]",
+          "steps": [
+            "Wardens: which view type, what it shows, and which benefits that brings.",
+            "Finance: which view type, and why.",
+            "Limitations: what each choice costs, and what a view can't do on its own.",
+            "Finish with a judgement for this council."
+          ],
+          "answer": "For wardens, a virtual view could show only the registration, zone and expiry date, so names and addresses stay hidden, which improves security if wardens have no access to the base tables. A virtual view is always current, so a permit bought minutes ago shows as valid, which avoids unfair fines. For finance, a materialized view of monthly totals refreshed each night lets reports read stored rows, which is faster than adding up years of payments each time. However, the materialized view takes extra storage and is out of date until the next refresh. A view also protects data only if base-table permissions are set correctly. Overall, views suit this council: wardens get current, minimal data, and nightly staleness doesn't matter for monthly reports.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "wardens: virtual view hides personal data (security) and is always current; finance: materialized view of totals is faster; limits: storage, out of date until refresh, permissions needed; judgement",
+            "requires": [
+              [
+                "security"
+              ],
+              [
+                "always current",
+                "current"
+              ],
+              [
+                "materialized view"
+              ],
+              [
+                "faster"
+              ],
+              [
+                "storage"
+              ],
+              [
+                "out of date",
+                "stale"
+              ],
+              [
+                "permissions"
+              ],
+              [
+                "Overall",
+                "In conclusion"
+              ]
+            ],
+            "forbids": [
+              "views encrypt",
+              "materialized view is always current"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "updatable-views",
+      "heading": "Read-only and updatable views",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A receptionist using a view of beginners sees that Jonas is now Advanced. Can she correct his level through the view?"
+        },
+        {
+          "type": "text",
+          "text": "Read-only view. It can only be queried: the DBMS refuses INSERT, UPDATE and DELETE through it. Designers may choose this on purpose, granting only SELECT on a report view so figures can't be altered."
+        },
+        {
+          "type": "text",
+          "text": "Updatable view. It passes an INSERT, UPDATE or DELETE through to its base table, so every query sees the change."
+        },
+        {
+          "type": "text",
+          "text": "When can a view be updated? Generally, when each row of the view comes from exactly one row of one base table, so the DBMS knows which stored row to change. In practice that means one base table and no GROUP BY, no aggregate function and no DISTINCT. An INSERT also needs the view to include every column that must have a value and has no default."
+        },
+        {
+          "type": "text",
+          "text": "So the receptionist can, where the DBMS allows it: each row of the beginners view comes from one CLIMBER row, so her UPDATE goes through to Jonas's CLIMBER row. He then no longer matches `Level = 'Beginner'`, so he drops out of the view."
+        },
+        {
+          "type": "text",
+          "text": "Usually read-only. A view with GROUP BY or an aggregate shows values that no single stored row holds. Many DBMSs also refuse changes through a join view, or allow them for one of its tables only. Rules differ: in SQLite, every view is read-only."
+        },
+        {
+          "type": "text",
+          "text": "Materialized views. A materialized view is normally read-only too: you change the base tables and refresh the view."
+        },
+        {
+          "type": "example",
+          "id": "ex-why-read-only",
+          "question": "A view WALL_SUMMARY shows each wall and `SUM(Minutes) AS Total` for it, grouped by Wall. A manager tries to change Cave's Total from 125 to 150 through the view. Explain why the DBMS refuses the change. [2]",
+          "steps": [
+            "Where does Total come from?",
+            "What would the DBMS have to change, and can it decide?"
+          ],
+          "answer": "Total is calculated by SUM from several VISIT rows, so no single stored row holds it. The DBMS can't tell which visits to change, or by how much, to make the total 150, so the view is read-only.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Total is an aggregate of many rows, no single stored row holds it; the DBMS can't tell which base rows to change, so the view is read-only",
+            "requires": [
+              [
+                "calculated",
+                "aggregate",
+                "SUM"
+              ],
+              [
+                "no single",
+                "not stored"
+              ],
+              [
+                "which visits",
+                "which rows"
+              ],
+              [
+                "read-only"
+              ]
+            ],
+            "forbids": [
+              "views are always read-only",
+              "the view stores the total"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-updatable",
+          "prompt": "Four views are defined on the CLIMBER and VISIT tables. Which one is most likely to be updatable?",
+          "hint": "For each view, can the DBMS point to exactly one stored row behind every row of the view?",
+          "options": [
+            {
+              "text": "ClimberID, FirstName and Level from CLIMBER, where Level is Beginner",
+              "correct": true
+            },
+            {
+              "text": "each Level with COUNT of its climbers, grouped by Level",
+              "correct": false
+            },
+            {
+              "text": "the DISTINCT walls that appear in VISIT",
+              "correct": false
+            },
+            {
+              "text": "climbers' names joined to their visits' minutes",
+              "correct": false
+            }
+          ],
+          "explain": "Each row of the first view comes from one CLIMBER row, key included, so a change can reach that row. Counts per level and distinct walls have no single base row behind them. A join view mixes two tables, so many DBMSs make it read-only.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ClimberID, FirstName and Level from CLIMBER, where Level is Beginner"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A view is a named, saved query that users select from like a table. A virtual view stores only its query, so its rows are built from the base tables each time it is used and are always current. Create one with `CREATE VIEW name AS SELECT ...`."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A materialized (snapshot) view stores its query's result rows: reading it is fast because the query isn't rerun, but its rows are only as current as its last refresh, and the copy takes storage."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Views hide joins and calculations, simplify queries, give security (when users get the view but not the base tables), give data independence (redefine the view when tables change; applications keep working), keep one shared definition, and, if materialized, speed up heavy queries."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A view is usually updatable only when each of its rows comes from exactly one row of one base table (no GROUP BY, aggregate or DISTINCT); views with these are read-only, as are many join views. The exact rules vary between DBMSs."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying every view stores a copy of the data. A virtual view stores only its query and builds its rows from the base tables each time it is used; only a materialized view stores result rows.",
+    "Claiming that views make queries faster. A virtual view runs its full query every time; only a materialized view, which reads stored rows, is faster.",
+    "Describing what a query does when the question asks about a view. Say what the view adds: it hides joins, limits what users see, or keeps applications working when tables change.",
+    "Assuming any view can be updated. A view built with GROUP BY, an aggregate or DISTINCT has no single base row behind each of its rows, so the DBMS makes it read-only; many join views are read-only too.",
+    "Writing that a view keeps data secure on its own. It protects data only when users are given access to the view and not to the base tables."
+  ],
+  "examTips": [
+    "\"Describe\" a kind of view (Paper 1, section A): say what it stores, when its rows are built, and what follows: always current, or fast but possibly out of date.",
+    "\"Explain why a view is used\" in a scenario: name the benefit, then link it to the scenario's users and data, such as which columns the view hides from whom. Mark schemes give a mark for each linked point.",
+    "Choosing a view type: weigh how current the data must be against how often, and how heavy, the query is. Give your choice's cost too: staleness and storage, or slower reads."
+  ],
+  "readingMinutes": 30
+}

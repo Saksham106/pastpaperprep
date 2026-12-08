@@ -1,0 +1,980 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "2.14",
+  "slug": "network-countermeasures",
+  "title": "Network countermeasures",
+  "level": "AHL",
+  "topic": 2,
+  "summary": "No single tool keeps a network safe, so it is defended in layers. [[multi-factor-authentication|Multi-factor authentication]] keeps impostors out, [[input-validation|input validation]] and content security policies protect web forms, IDS and IPS watch the traffic, and encrypted [[protocol|protocols]] protect data in transit. Updates, testing and training keep every layer working. For each one, know what it stops and its limit.",
+  "goals": [
+    {
+      "text": "Describe how password policies, MFA and wireless [[mac-address|MAC address]] filtering control who and what joins a network.",
+      "bullets": [
+        "A2.4.3"
+      ]
+    },
+    {
+      "text": "Explain how input validation and a content security policy protect a web application from [[sql-injection|SQL injection]] and XSS.",
+      "bullets": [
+        "A2.4.3"
+      ]
+    },
+    {
+      "text": "Distinguish between an IDS and an IPS, and describe DDoS mitigation tools and email filtering.",
+      "bullets": [
+        "A2.4.3"
+      ]
+    },
+    {
+      "text": "Describe how encrypted protocols, [[ssl-tls-certificate|SSL/TLS certificates]] and VPNs protect data in transit.",
+      "bullets": [
+        "A2.4.3"
+      ]
+    },
+    {
+      "text": "Explain why updates, regular security testing and staff training are needed, and suggest countermeasures for a scenario.",
+      "bullets": [
+        "A2.4.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.8",
+    "2.12",
+    "2.13"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "network security measures",
+    "IDS vs IPS",
+    "what is multi-factor authentication",
+    "how to prevent SQL injection",
+    "content security policy",
+    "SSL TLS certificate"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-name-xss",
+      "prompt": "A forum comment hides a script, which runs in the browser of every visitor who views it. Which attack is this?",
+      "hint": "Does the harmful code run on the server's database or in visitors' browsers?",
+      "options": [
+        {
+          "text": "cross-site scripting",
+          "correct": true
+        },
+        {
+          "text": "SQL injection",
+          "correct": false
+        },
+        {
+          "text": "a man-in-the-middle attack",
+          "correct": false
+        },
+        {
+          "text": "a denial of service attack",
+          "correct": false
+        }
+      ],
+      "explain": "A script injected into a page and run in other users' browsers is cross-site scripting; SQL injection targets the database. Revise it in {{lesson:2.13}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "cross-site scripting"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-https-adds",
+      "prompt": "What does [[https|HTTPS]] add to HTTP?",
+      "hint": "What makes a connection secure?",
+      "options": [
+        {
+          "text": "encryption of the data between browser and web server",
+          "correct": true
+        },
+        {
+          "text": "faster loading of web pages",
+          "correct": false
+        },
+        {
+          "text": "a guarantee that the website is honest",
+          "correct": false
+        },
+        {
+          "text": "blocking of every malware download",
+          "correct": false
+        }
+      ],
+      "explain": "HTTPS encrypts the traffic between browser and server; it doesn't speed pages up, vouch for the site or scan downloads. Revise it in {{lesson:2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "encryption of the data between browser and web server"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "access",
+      "heading": "Passwords, MFA and wireless MAC filtering",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A copied house key opens the door. A bank vault also wants a code from the manager's phone, so a copied key alone opens nothing."
+        },
+        {
+          "type": "text",
+          "text": "Complex password policy. Every password must follow rules: a minimum length, such as 12 characters; mixed-case letters, digits and symbols; no dictionary words or personal details; no reuse. Each extra character multiplies the possible passwords, so a brute-force attack, which tries every combination, takes far longer."
+        },
+        {
+          "type": "text",
+          "text": "Account lockout after a few wrong attempts also stops online guessing. But a password that is phished or leaked works however complex it is."
+        },
+        {
+          "type": "definition",
+          "term": "multi-factor authentication (MFA)",
+          "statement": "An authentication method that grants access only after two or more factors of different kinds are given: something the user knows (a password or PIN), something they have (a phone or security key) and something they are (a fingerprint or face).",
+          "plain": "A password plus a different kind of proof."
+        },
+        {
+          "type": "text",
+          "text": "The kinds must differ. A password and a memorable word are both something you know, so they count as one factor. With [[multi-factor-authentication|MFA]], a stolen password alone opens nothing, because the attacker also needs the phone or the fingerprint. The cost is a slower login."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-mfa",
+          "question": "A climbing club's members log in to its booking website with a password. Explain how multi-factor authentication (MFA) protects a member whose password has been stolen. [3]",
+          "steps": [
+            "Say what MFA asks for after the password, and of which kind.",
+            "Say what the attacker lacks, then the effect on the login."
+          ],
+          "answer": "With MFA, after the password the website asks for a second factor of a different kind, such as a one-time code from an app on the member's phone. The attacker has the password but not the member's phone, so they cannot supply the code. The login is refused, so the stolen password alone cannot open the account.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "MFA demands a second factor of a different kind (the phone); the attacker lacks it, so the login is refused",
+            "requires": [
+              [
+                "second factor",
+                "two or more factors"
+              ],
+              [
+                "phone",
+                "something the member has"
+              ],
+              [
+                "cannot supply",
+                "can't supply",
+                "but not"
+              ],
+              [
+                "login is refused",
+                "access is refused",
+                "access is denied"
+              ]
+            ],
+            "forbids": [
+              "MFA encrypts the password",
+              "changes the password"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Anyone in range of a [[wireless-access-point|wireless access point (WAP)]] can try to join its network. So the Wi-Fi link is encrypted with WPA2 or WPA3, and the WAP can also filter devices by their [[mac-address|MAC address]], the hardware address of each network interface."
+        },
+        {
+          "type": "text",
+          "text": "Media access control (MAC) address filtering. With a [[whitelist|whitelist]], only listed devices may connect; with a [[blacklist|blacklist]], listed devices are refused and all others allowed. Its limit: MAC addresses travel unencrypted in every frame, so an attacker can copy an allowed one onto their own device. This is MAC spoofing."
+        },
+        {
+          "type": "example",
+          "id": "ex-secure-wireless",
+          "question": "An accountancy office's laptops connect to its network through a wireless access point (WAP). Describe two ways to secure the office's wireless network. [4]",
+          "steps": [
+            "Two measures, two marks each: name the measure, then say what it stops."
+          ],
+          "answer": "WPA2 or WPA3 encryption: the WAP and the laptops encrypt all data sent over the wireless link. An attacker in range who captures the frames cannot read them. MAC address whitelisting: the WAP keeps a list of the MAC addresses of the office's own laptops. Only registered devices can join the network, so an outsider's device is refused.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "WPA2/WPA3 encrypts the wireless link so captured frames can't be read; a MAC whitelist on the WAP lets only registered devices join",
+            "requires": [
+              [
+                "WPA2",
+                "WPA3"
+              ],
+              "encrypt",
+              [
+                "cannot read",
+                "can't read"
+              ],
+              [
+                "whitelist",
+                "whitelisting"
+              ],
+              "MAC address",
+              [
+                "only registered devices",
+                "only listed devices"
+              ]
+            ],
+            "forbids": [
+              "MAC filtering encrypts",
+              "WPA2 blocks every device"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mfa-factors",
+          "prompt": "Which of these logins uses multi-factor authentication?",
+          "hint": "Sort each piece of proof into know, have or are.",
+          "options": [
+            {
+              "text": "a password, then a code from an app on the user's phone",
+              "correct": true
+            },
+            {
+              "text": "a password, then the answer to a security question",
+              "correct": false
+            },
+            {
+              "text": "a long password with symbols, digits and capitals",
+              "correct": false
+            },
+            {
+              "text": "a password typed twice to confirm it",
+              "correct": false
+            }
+          ],
+          "explain": "Password plus phone is know plus have. A security question is also something you know, and a complex or repeated password is still one factor.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a password, then a code from an app on the user's phone"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mac-list",
+          "prompt": "A library's WAP should let only its own 24 tablets connect and refuse every other device. Which setting does that?",
+          "hint": "Should the list name the devices allowed, or the ones refused?",
+          "options": [
+            {
+              "text": "a whitelist of the tablets' MAC addresses",
+              "correct": true
+            },
+            {
+              "text": "a blacklist of the tablets' MAC addresses",
+              "correct": false
+            },
+            {
+              "text": "a blacklist of the MAC addresses of visitors' phones",
+              "correct": false
+            },
+            {
+              "text": "a whitelist of the tablets' IP addresses",
+              "correct": false
+            }
+          ],
+          "explain": "A whitelist admits only listed devices. Blacklisting the tablets refuses them; blacklisting phones lets unlisted devices in. DHCP-assigned IP addresses can change.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a whitelist of the tablets' MAC addresses"
+          }
+        }
+      ]
+    },
+    {
+      "id": "web-input",
+      "heading": "Input validation and content security policies",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Whatever is typed into a web form reaches the server. That is the door SQL injection and [[cross-site-scripting|cross-site scripting (XSS)]] come through ({{lesson:2.13}})."
+        },
+        {
+          "type": "definition",
+          "term": "input validation",
+          "statement": "Checking that data entered into a system is acceptable, for example in type, length, range and format, before it is processed or stored, and rejecting it if it is not.",
+          "plain": "Check the input before you trust it."
+        },
+        {
+          "type": "text",
+          "text": "Filtering removes or neutralises known dangerous characters, such as quote marks or the angle brackets of an HTML tag. It is a blacklist approach, so it catches only what it lists."
+        },
+        {
+          "type": "text",
+          "text": "Whitelisting accepts only input that matches an allowed pattern, such as a postcode box that takes letters, digits and one space, up to 8 characters. It is safer, because an attacker can't use a character the developer forgot to block."
+        },
+        {
+          "type": "text",
+          "text": "[[input-validation|Input validation]] must run on the server, because an attacker can skip the web page and send data to the server directly. Beyond the syllabus: parameterised queries, which keep input apart from the SQL command, back validation up."
+        },
+        {
+          "type": "example",
+          "id": "ex-validation-sqli",
+          "question": "A cinema's website puts the text from its film search box into an SQL query. Explain how input validation using whitelisting reduces the risk of SQL injection through this box. [3]",
+          "steps": [
+            "Say what whitelisting accepts.",
+            "Say which characters an injection needs and what happens to them, then the effect on the database."
+          ],
+          "answer": "The server accepts only input that matches an allowed pattern, such as letters, digits and spaces up to a set length. An SQL injection in a text box needs characters such as quote marks to break out of the quoted search text and semicolons to add a command, so input containing them is rejected. The attacker's SQL never reaches the database, so it cannot be run to read or change data.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "only input matching an allowed pattern is accepted; the quote marks and semicolons injection needs are rejected; the SQL never reaches the database",
+            "requires": [
+              [
+                "matches an allowed pattern",
+                "only input that matches"
+              ],
+              [
+                "quote marks",
+                "semicolons"
+              ],
+              "rejected",
+              [
+                "never reaches the database",
+                "cannot be run"
+              ]
+            ],
+            "forbids": [
+              "encrypts the input",
+              "encrypts the search"
+            ]
+          }
+        },
+        {
+          "type": "definition",
+          "term": "content security policy (CSP)",
+          "statement": "A set of rules a web server sends to the browser with each page, listing the sources from which the page may load scripts, styles, images and other content; the browser refuses to load or run content from any other source.",
+          "plain": "The page's guest list for scripts."
+        },
+        {
+          "type": "text",
+          "text": "A [[content-security-policy|CSP]] can also forbid scripts written inside the page itself. So a script injected through XSS, or loaded from the attacker's server, is blocked by the visitor's browser. It doesn't fix the flaw that let the script in, so validation is still needed."
+        },
+        {
+          "type": "check",
+          "id": "check-csp-effect",
+          "prompt": "A recipe site's CSP allows scripts only from its own domain and forbids scripts inside pages. A comment that slipped past validation loads a script from the attacker's server. What happens when someone views the comment?",
+          "hint": "Who enforces a CSP, and is the attacker's server on the list?",
+          "options": [
+            {
+              "text": "the browser refuses to load the attacker's script",
+              "correct": true
+            },
+            {
+              "text": "the server deletes the comment before saving it",
+              "correct": false
+            },
+            {
+              "text": "the script runs, because it is on the site's own page",
+              "correct": false
+            },
+            {
+              "text": "the browser refuses to show the whole page",
+              "correct": false
+            }
+          ],
+          "explain": "The browser checks each script's source; the attacker's server isn't listed, so only that script is blocked. A CSP doesn't filter what the server saves.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the browser refuses to load the attacker's script"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-validation-where",
+          "prompt": "A shop checks its checkout form with JavaScript in the browser, and its server accepts whatever arrives. Why is this weak?",
+          "hint": "Must an attacker use the shop's page to send data?",
+          "options": [
+            {
+              "text": "an attacker can send data straight to the server, skipping the browser's checks",
+              "correct": true
+            },
+            {
+              "text": "JavaScript cannot check text fields",
+              "correct": false
+            },
+            {
+              "text": "checks in the browser encrypt the data, so the server can't read it",
+              "correct": false
+            },
+            {
+              "text": "checks in the browser block honest customers",
+              "correct": false
+            }
+          ],
+          "explain": "Browser checks run on the attacker's own machine, so they can be bypassed. JavaScript can check text, and browser checks neither encrypt data nor block honest users.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an attacker can send data straight to the server, skipping the browser's checks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ids-ips",
+      "heading": "Intrusion detection and prevention systems",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[firewall|firewall]] ({{lesson:2.12}}) applies fixed rules, mostly to packet headers and connections, so an attack hidden inside traffic it allows, such as a harmful request to an open web port, can still get through. An [[intrusion-detection-system|IDS]] works like a burglar alarm and an [[intrusion-prevention-system|IPS]] like a guard on the door."
+        },
+        {
+          "type": "definition",
+          "term": "intrusion detection system (IDS)",
+          "statement": "A system that monitors network traffic or activity for signs of an attack or a breach of policy, logs what it finds and alerts an administrator, but does not block the traffic itself.",
+          "plain": "A burglar alarm for the network."
+        },
+        {
+          "type": "definition",
+          "term": "intrusion prevention system (IPS)",
+          "statement": "A system that monitors traffic like an IDS but sits in line, so that all traffic passes through it, and automatically blocks traffic it judges to be an attack, for example by dropping its packets or blocking its source address.",
+          "plain": "A guard that stops intruders, not just reports them."
+        },
+        {
+          "type": "text",
+          "text": "Both spot attacks in two ways. Signature-based detection matches traffic against known attack patterns, so it misses new attacks. Anomaly-based detection flags traffic unlike normal, such as a PC suddenly sending huge amounts of data at 3 a.m. It catches new attacks but raises more false alarms."
+        },
+        {
+          "type": "figure",
+          "id": "2-14-ids-ips-placement",
+          "alt": "Network diagram showing where an IPS and an IDS sit. Along the top, left to right: a cloud labelled Internet, a box labelled Firewall, a box labelled IPS, in line: can block, and a box labelled Switch, joined in a chain by two-headed arrows, so every packet between the internet and the switch passes through the firewall and the IPS. A two-headed arrow joins the switch to a box below it labelled Office PCs and servers. A one-way arrow labelled copy of traffic points from the switch down and left to a box labelled IDS, watches a copy: alerts only. A one-way arrow labelled alert points left from the IDS to a box labelled Network administrator.",
+          "caption": "Every packet passes through the IPS. The IDS sees only a copy, so it can warn but not block."
+        },
+        {
+          "type": "text",
+          "text": "An IDS can't slow the network, but harm may be done before a person responds to its alert. An IPS acts at once, but its false positives block real users. If it is overloaded or fails, it slows or cuts the whole connection."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-ids-ips",
+          "question": "Distinguish between an intrusion detection system (IDS) and an intrusion prevention system (IPS). [4]",
+          "steps": [
+            "Cover where each sits, what each does on detection, how fast an attack is stopped and what a false positive costs.",
+            "Use \"whereas\" in every sentence."
+          ],
+          "answer": "An IDS monitors a copy of the network traffic, whereas an IPS sits in line, so all traffic passes through it. When it detects suspicious activity an IDS only logs it and alerts an administrator, whereas an IPS automatically blocks the traffic, for example by dropping its packets. So an IDS cannot stop an attack until a person responds, whereas an IPS stops it straight away. A false positive from an IDS causes only an unneeded alert, whereas a false positive from an IPS blocks legitimate users.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "IDS watches a copy and alerts; IPS sits in line and blocks automatically; IDS waits for a person; IPS false positives block real users",
+            "requires": [
+              "whereas",
+              [
+                "copy of the network traffic",
+                "copy of the traffic"
+              ],
+              "in line",
+              "alerts an administrator",
+              "automatically blocks",
+              "false positive"
+            ],
+            "forbids": [
+              "an IDS blocks",
+              "an IPS only alerts"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ids-or-ips",
+          "prompt": "A streaming company must never cut off paying viewers by mistake, but wants its security team told about suspicious traffic. Which should it install?",
+          "hint": "Which system can never block a real viewer?",
+          "options": [
+            {
+              "text": "an IDS, because it alerts the team and never blocks traffic",
+              "correct": true
+            },
+            {
+              "text": "an IPS, because it blocks attacks automatically",
+              "correct": false
+            },
+            {
+              "text": "an IDS, because it blocks attacks faster than an IPS",
+              "correct": false
+            },
+            {
+              "text": "neither, because a firewall already inspects all traffic content",
+              "correct": false
+            }
+          ],
+          "explain": "An IDS only alerts, so a false alarm cuts no one off; an IPS's false positives could. A firewall applies its rules but doesn't watch for suspicious patterns and report them to a team.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an IDS, because it alerts the team and never blocks traffic"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-new-attack",
+          "prompt": "Attackers use a technique that no security company has recorded yet. Which detection method has a chance of spotting it?",
+          "hint": "One method needs a record of the attack; the other needs only a picture of normal traffic.",
+          "options": [
+            {
+              "text": "anomaly-based detection",
+              "correct": true
+            },
+            {
+              "text": "signature-based detection",
+              "correct": false
+            },
+            {
+              "text": "a blacklist of known attackers' IP addresses",
+              "correct": false
+            },
+            {
+              "text": "a whitelist of MAC addresses on the WAP",
+              "correct": false
+            }
+          ],
+          "explain": "Only anomaly-based detection compares with normal behaviour. Signatures and blacklists need the attack or attacker to be known, and MAC filtering only controls who joins the Wi-Fi.",
+          "verify": {
+            "kind": "choice",
+            "truth": "anomaly-based detection"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ddos-email",
+      "heading": "DDoS mitigation and email filtering",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A shop can turn away one troublemaker, but not ten thousand strangers who each look like customers. In a [[ddos-attack|DDoS attack]], thousands of compromised devices flood a server with requests, so blocking one address barely helps. DDoS mitigation tools work at that scale."
+        },
+        {
+          "type": "text",
+          "text": "Rate limiting accepts only a set number of requests per second from each address and drops the rest. Traffic scrubbing routes all traffic through a high-capacity service that filters out attack traffic. Load balancers and content delivery networks spread requests over many servers."
+        },
+        {
+          "type": "text",
+          "text": "None of them can guarantee service. A big enough flood still exceeds capacity, and filters sometimes drop real users' requests."
+        },
+        {
+          "type": "example",
+          "id": "ex-ddos-tools",
+          "question": "An online ticket seller expects attackers to flood its website when festival tickets go on sale. Describe two DDoS mitigation tools it could use. [4]",
+          "steps": [
+            "Two tools, two marks each: name the tool, then say how it keeps the site working for buyers."
+          ],
+          "answer": "Rate limiting: the web server or firewall accepts only a set number of requests per second from each IP address. Requests above that limit are dropped, so no single attacking device can use up the server's capacity. Traffic scrubbing: all incoming traffic is first routed through a mitigation service with very large capacity. The service filters out the attack traffic and passes only genuine buyers' requests on to the website.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "rate limiting caps requests per address and drops the excess; scrubbing filters attack traffic and passes genuine requests",
+            "requires": [
+              "rate limiting",
+              "requests per second",
+              "dropped",
+              "scrubbing",
+              "filters out the attack traffic",
+              "genuine"
+            ],
+            "forbids": [
+              "backup",
+              "back up"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Email filtering. [[phishing|Phishing]] and [[malware|malware]] often arrive by email. A filter checks the sender's reputation and whether its server may send for that domain, compares links with lists of harmful sites and scans attachments. Suspicious messages are blocked, quarantined or labelled, though a well-made phishing email can still get through."
+        },
+        {
+          "type": "check",
+          "id": "check-rate-limit-fails",
+          "prompt": "During a flood, a ticket site's logs show 40,000 addresses, each sending only as many requests per second as a keen real buyer. Why may rate limiting alone fail here?",
+          "hint": "Rate limiting counts each address separately.",
+          "options": [
+            {
+              "text": "each address stays under the limit, so its requests get through",
+              "correct": true
+            },
+            {
+              "text": "rate limiting works only on email, not web traffic",
+              "correct": false
+            },
+            {
+              "text": "rate limiting blocks every request once switched on",
+              "correct": false
+            },
+            {
+              "text": "the attack uses MAC addresses, which rate limiting can't read",
+              "correct": false
+            }
+          ],
+          "explain": "No address hits the limit, yet together they swamp the server, so scrubbing or spreading the load is needed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "each address stays under the limit, so its requests get through"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-email-filter",
+          "prompt": "Which threat is an email filter best placed to stop?",
+          "hint": "What travels inside an email?",
+          "options": [
+            {
+              "text": "a message with a malware attachment and a link to a fake login page",
+              "correct": true
+            },
+            {
+              "text": "a flood of web requests from thousands of devices",
+              "correct": false
+            },
+            {
+              "text": "an attacker copying an allowed MAC address to join the Wi-Fi",
+              "correct": false
+            },
+            {
+              "text": "an SQL command typed into a website's search box",
+              "correct": false
+            }
+          ],
+          "explain": "Email filters scan attachments and links. A flood needs DDoS mitigation, MAC spoofing is a Wi-Fi problem, and SQL typed into a website needs input validation.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a message with a malware attachment and a link to a fake login page"
+          }
+        }
+      ]
+    },
+    {
+      "id": "encrypted",
+      "heading": "Encrypted protocols, SSL/TLS certificates and VPNs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Anyone who handles a postcard can read it. Insecure protocols send data, passwords included, as plain text, so anyone who captures the packets can read them. Each has an encrypted replacement."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Insecure} & \\text{Encrypted replacement} & \\text{What it protects} \\\\ \\hline \\text{HTTP} & \\text{HTTPS} & \\text{web pages and forms} \\\\ \\text{Telnet} & \\text{SSH} & \\text{remote login to devices} \\\\ \\text{FTP} & \\text{SFTP} & \\text{file transfers} \\\\ \\text{open Wi-Fi or WEP} & \\text{WPA2 or WPA3} & \\text{the wireless link} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Encryption doesn't stop interception; it stops the interceptor reading the data. How the keys work is in {{lesson:2.15}}."
+        },
+        {
+          "type": "definition",
+          "term": "SSL/TLS certificate",
+          "statement": "A digital certificate, issued and signed by a trusted certificate authority, that links a website's domain name to its public key, so that a browser can confirm it has reached the genuine server before it sets up an encrypted TLS connection.",
+          "plain": "A website's ID card, checked before the connection is encrypted."
+        },
+        {
+          "type": "text",
+          "text": "SSL is the older, weaker protocol, so connections now use TLS, but the certificates are often still called SSL certificates. The browser checks that a trusted certificate authority signed the [[ssl-tls-certificate|certificate]], that it is in date and that it matches the domain. This defeats a [[man-in-the-middle-attack|man-in-the-middle attack]] by an impostor, who can't get a valid certificate for a domain they don't control."
+        },
+        {
+          "type": "text",
+          "text": "A certificate proves who controls a domain, not that they are honest. A phishing site can hold one for its own look-alike domain."
+        },
+        {
+          "type": "text",
+          "text": "A [[virtual-private-network|VPN]] ({{lesson:2.1}}) protects staff working away from the office. It authenticates the user and encrypts all their traffic to the organisation's network, so data captured on café Wi-Fi can't be read."
+        },
+        {
+          "type": "example",
+          "id": "ex-tls-certificate",
+          "question": "Explain how an SSL/TLS certificate helps to protect a customer who logs in to an online bookshop. [4]",
+          "steps": [
+            "Say what the server sends, what the browser checks and what a passed check proves.",
+            "Finish with the encrypted connection and its effect on the password."
+          ],
+          "answer": "When the customer's browser connects, the bookshop's server sends its SSL/TLS certificate. The browser checks that the certificate was signed by a trusted certificate authority, is in date and matches the bookshop's domain name. This shows the customer is talking to the genuine bookshop, not an attacker pretending to be it. The certificate's public key is then used to set up an encrypted TLS connection, so the customer's password can't be read even if it is intercepted.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "browser checks CA signature, date and domain; proves the genuine server; key sets up encrypted TLS so intercepted data can't be read",
+            "requires": [
+              "trusted certificate authority",
+              [
+                "in date",
+                "not expired"
+              ],
+              "domain name",
+              "genuine",
+              "encrypted",
+              [
+                "can't be read",
+                "cannot be read"
+              ]
+            ],
+            "forbids": [
+              "prevents interception",
+              "stops interception",
+              "proves the site is honest"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-padlock",
+          "prompt": "A link in a text message opens a site at a misspelt version of a bank's domain. The browser shows a padlock and a valid certificate. What does the certificate prove?",
+          "hint": "A certificate is checked against the domain in the address bar.",
+          "options": [
+            {
+              "text": "the connection is encrypted to whoever controls the misspelt domain",
+              "correct": true
+            },
+            {
+              "text": "the site belongs to the real bank",
+              "correct": false
+            },
+            {
+              "text": "the site contains no malware",
+              "correct": false
+            },
+            {
+              "text": "the data sent to the site cannot be intercepted",
+              "correct": false
+            }
+          ],
+          "explain": "The certificate matches the misspelt domain, whose owner may be a phisher. It says nothing about the real bank or malware, and encrypted data can still be intercepted, just not read.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the connection is encrypted to whoever controls the misspelt domain"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-protocol-replace",
+          "prompt": "An office manages its routers remotely with Telnet, which sends the administrator's password as plain text. Which change is the countermeasure?",
+          "hint": "Find the encrypted replacement for remote login.",
+          "options": [
+            {
+              "text": "replace Telnet with SSH",
+              "correct": true
+            },
+            {
+              "text": "replace Telnet with FTP",
+              "correct": false
+            },
+            {
+              "text": "replace Telnet with HTTP",
+              "correct": false
+            },
+            {
+              "text": "keep Telnet but make the password longer",
+              "correct": false
+            }
+          ],
+          "explain": "SSH gives the same remote login but encrypts it. FTP and HTTP also send plain text, and a longer password can still be read by anyone who captures it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "replace Telnet with SSH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keeping-current",
+      "heading": "Updates, security testing and staff training",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A lock that was safe last year may have a well-known trick for opening it today. Defences need updating and checking, and people need to know how to use them."
+        },
+        {
+          "type": "text",
+          "text": "Updating software. Patches fix vulnerabilities once they are known, and unpatched software is a common way in. Install updates promptly, automatically where possible. Updates can't stop a [[zero-day-exploit|zero-day exploit]], because no patch exists yet."
+        },
+        {
+          "type": "text",
+          "text": "Regular security testing. A vulnerability scan is an automated check for known weaknesses, such as missing patches or open ports. A penetration test is an authorised, simulated attack by testers who then report how they got in. Both must be repeated, because new devices, software and vulnerabilities keep appearing."
+        },
+        {
+          "type": "text",
+          "text": "Staff training. Many breaches start with a person clicking a phishing link or reusing a password. Training teaches staff to spot phishing, follow the password policy and report problems fast."
+        },
+        {
+          "type": "text",
+          "text": "Backups are not a countermeasure in this sense. They help you recover after an attack, but they don't prevent it."
+        },
+        {
+          "type": "example",
+          "id": "ex-testing-training",
+          "question": "Explain why an organisation needs both regular security testing and staff training. [4]",
+          "steps": [
+            "Testing: what it finds, and why once is not enough.",
+            "Training: the weakness testing can't fix, and its effect."
+          ],
+          "answer": "Regular security testing finds technical weaknesses, such as missing patches or open ports, before an attacker does. It must be repeated, because new devices, software and vulnerabilities keep appearing, so a network that passed last year may not pass now. Training targets human weaknesses that testing the equipment can't fix, such as staff clicking phishing links or reusing passwords. Trained staff recognise phishing and report it quickly, so fewer attacks succeed through people.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "testing finds technical weaknesses before attackers and must repeat as things change; training fixes human weaknesses such as phishing",
+            "requires": [
+              "weaknesses",
+              "before an attacker",
+              "keep appearing",
+              "human",
+              "phishing",
+              "report"
+            ],
+            "forbids": [
+              "backup"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-bakery-countermeasures",
+          "question": "A family-run bakery takes cake orders through its website, whose software was last updated two years ago. The manager logs in to the order system from home with only a password. Last month a member of staff opened a fake invoice attached to an email, and it installed malware. Suggest three countermeasures for the bakery, justifying each one. [6]",
+          "steps": [
+            "Find one weakness per detail: old software, a password-only login, a harmful email.",
+            "For each, name a countermeasure (one mark) and say how it stops that threat here (one mark)."
+          ],
+          "answer": "The bakery should update the website's software and turn on automatic updates. It is two years out of date, so attackers can use publicly known vulnerabilities to break in to the order system. It should add MFA to the manager's login, such as a code from an app on the manager's phone. Then a stolen or guessed password alone cannot open the order system. It should use email filtering that scans attachments and links before they reach staff. A fake invoice like last month's would then be quarantined before anyone opens it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "update the out-of-date software (known vulnerabilities); MFA on the remote login (password alone not enough); email filtering (the fake invoice is quarantined)",
+            "requires": [
+              [
+                "update",
+                "updates"
+              ],
+              "known vulnerabilities",
+              "MFA",
+              [
+                "password alone",
+                "stolen or guessed password"
+              ],
+              "email filtering",
+              "fake invoice"
+            ],
+            "forbids": [
+              "backup",
+              "back up"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-patch-covers",
+          "prompt": "A vendor announces a flaw in its web server software today and releases a patch. A second flaw, unknown to the vendor, is already being used by attackers. Which flaw does installing today's update fix?",
+          "hint": "A patch can only fix a flaw the vendor knows about.",
+          "options": [
+            {
+              "text": "only the announced flaw",
+              "correct": true
+            },
+            {
+              "text": "both flaws",
+              "correct": false
+            },
+            {
+              "text": "only the unknown flaw",
+              "correct": false
+            },
+            {
+              "text": "neither, because updates only add new features",
+              "correct": false
+            }
+          ],
+          "explain": "The patch fixes the known flaw. The unknown one is a zero-day, so other layers must cover it until a patch exists.",
+          "verify": {
+            "kind": "choice",
+            "truth": "only the announced flaw"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-prevent-ransomware",
+          "prompt": "An architect's office backs up its files every night. One morning a receptionist opens an email attachment, and ransomware encrypts the office's files. Which measure would most likely have prevented the attack?",
+          "hint": "Prevent, not recover. How did the malware get in?",
+          "options": [
+            {
+              "text": "training staff to recognise suspicious attachments",
+              "correct": true
+            },
+            {
+              "text": "the nightly backup of the files",
+              "correct": false
+            },
+            {
+              "text": "MAC address filtering on the office Wi-Fi",
+              "correct": false
+            },
+            {
+              "text": "a content security policy on the office website",
+              "correct": false
+            }
+          ],
+          "explain": "A person opening an attachment was the way in, so training targets it. The backup only helps restore the files, and MAC filtering and a CSP guard other doors.",
+          "verify": {
+            "kind": "choice",
+            "truth": "training staff to recognise suspicious attachments"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "IDS versus IPS: an IDS watches a copy of the traffic and alerts an administrator but never blocks; an IPS sits in line and blocks suspected attacks automatically, so its false positives block real users."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "MFA needs two or more factors of different kinds: something you know, have or are. A password plus a security question is still one factor."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Input validation checks type, length, range and format on the server; whitelisting allowed patterns beats filtering known bad characters. A CSP lists the sources a browser may load scripts from, which limits XSS."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Encrypted protocols (HTTPS, SSH, SFTP, WPA2 or WPA3) stop intercepted data being read, not intercepted. A valid SSL/TLS certificate, signed by a trusted certificate authority, proves who controls the domain, not that the site is honest."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Updates patch known vulnerabilities, not zero-day ones; security testing must be regular as networks and threats change; training cuts human errors such as clicking phishing links. Backups aid recovery but prevent nothing."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "MAC filtering: a whitelist admits only listed devices, a blacklist refuses listed ones; an allowed MAC address can be spoofed. DDoS mitigation: rate limiting, traffic scrubbing, spreading the load."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Offering a backup as a countermeasure. It helps you recover after an attack but doesn't prevent it.",
+    "Saying an IDS blocks attacks. It only logs and alerts; an IPS blocks.",
+    "Calling a password plus a PIN multi-factor. Both are something you know; MFA needs factors of different kinds.",
+    "Writing that encryption or HTTPS stops interception. Data can still be captured; encryption stops it being read.",
+    "Naming a countermeasure with no link to the threat. Say what it stops and how: \"MAC filtering, so only registered devices can join the WAP\"."
+  ],
+  "examTips": [
+    "\"Suggest\" or \"describe\" two measures to protect a network (Paper 1, section A): name each countermeasure, then say how it stops a threat in that scenario. Mark schemes, including the 2027 specimen's, give one mark for naming a measure and one for its expansion.",
+    "\"Distinguish between an IDS and an IPS\": use \"whereas\" in every sentence, covering where each sits and whether it alerts or blocks.",
+    "Case-study questions (Paper 1, section B): choose countermeasures that fit the scenario's weaknesses, weigh their limits (cost, inconvenience, false positives), then give a justified judgement."
+  ],
+  "readingMinutes": 35
+}

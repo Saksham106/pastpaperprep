@@ -1,0 +1,746 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "2.6",
+  "slug": "client-server-and-peer-to-peer",
+  "title": "Client–server and peer-to-peer",
+  "level": "SL",
+  "topic": 2,
+  "summary": "Central [[server|servers]] provide a service and [[client|clients]] request it: this [[client-server-model|client–server model]] keeps control, security and backups in one place, but the server can fail or be overloaded. In a [[peer-to-peer|peer-to-peer (P2P)]] network, equal devices share resources directly with no server: cheap and resilient, but hard to control and secure. Every online service picks one model, or mixes both, for reasons you can explain.",
+  "goals": [
+    {
+      "text": "Describe the client–server model: what clients and servers each do, and how a request is answered.",
+      "bullets": [
+        "A2.2.3"
+      ]
+    },
+    {
+      "text": "Describe the peer-to-peer model, and explain how peers share a file with no server.",
+      "bullets": [
+        "A2.2.3"
+      ]
+    },
+    {
+      "text": "Compare and contrast the two models for control, security, backups, cost, reliability and performance as users grow.",
+      "bullets": [
+        "A2.2.3"
+      ]
+    },
+    {
+      "text": "Explain which model suits web browsing, email, online banking, file sharing, VoIP and blockchain, and evaluate a model for a scenario.",
+      "bullets": [
+        "A2.2.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.5",
+    "1.7",
+    "2.1",
+    "2.4"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "client server vs peer to peer",
+    "P2P network advantages and disadvantages",
+    "what is a client server network",
+    "peer to peer file sharing",
+    "is blockchain peer to peer",
+    "client server examples"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-which-client",
+      "prompt": "Your phone asks a website for a page, and a computer at the website sends it back. Which is the client?",
+      "hint": "Which device asks, and which one provides?",
+      "options": [
+        {
+          "text": "your phone",
+          "correct": true
+        },
+        {
+          "text": "the computer at the website",
+          "correct": false
+        },
+        {
+          "text": "the router between them",
+          "correct": false
+        },
+        {
+          "text": "both of them equally",
+          "correct": false
+        }
+      ],
+      "explain": "The client sends the request and uses the reply; the server provides the service. Revise it in {{lesson:1.7}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "your phone"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-lan",
+      "prompt": "Which description fits a [[local-area-network|local area network (LAN)]]?",
+      "hint": "Think about the area it covers and who runs it.",
+      "options": [
+        {
+          "text": "one building or site, usually run by one organisation",
+          "correct": true
+        },
+        {
+          "text": "offices in several countries, over leased links",
+          "correct": false
+        },
+        {
+          "text": "one person's devices, within a few metres",
+          "correct": false
+        },
+        {
+          "text": "any network that uses the internet",
+          "correct": false
+        }
+      ],
+      "explain": "A LAN covers one building or site and is usually run by one organisation. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "one building or site, usually run by one organisation"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-star",
+      "prompt": "In a [[star-topology|star topology]], how are the devices connected?",
+      "hint": "Picture the shape the cables make.",
+      "options": [
+        {
+          "text": "each device has its own link to a central switch",
+          "correct": true
+        },
+        {
+          "text": "all devices share one cable",
+          "correct": false
+        },
+        {
+          "text": "each device joins its two neighbours in a ring",
+          "correct": false
+        },
+        {
+          "text": "every device links directly to every other",
+          "correct": false
+        }
+      ],
+      "explain": "In a star, every device has its own cable to the central switch. Revise it in {{lesson:2.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "each device has its own link to a central switch"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "client-server",
+      "heading": "The client–server model",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A restaurant kitchen cooks for every table: diners order, and the kitchen cooks and sends the food out."
+        },
+        {
+          "type": "definition",
+          "term": "client–server model",
+          "statement": "A network model in which one or more central servers provide a service or resources, such as files, web pages, email or account data, and client devices send requests to a server and use the responses it sends back.",
+          "plain": "Clients ask; a central server answers."
+        },
+        {
+          "type": "text",
+          "text": "A [[client|client]] is the device or program that asks. A [[server|server]] is the computer or program that provides. A [[client-server-model|client–server]] exchange follows a request–response pattern:"
+        },
+        {
+          "type": "text",
+          "text": "1. The client sends a request across the network, such as \"send me my history essay\"."
+        },
+        {
+          "type": "text",
+          "text": "2. The server checks the request: is this user logged in, and allowed to open that file?"
+        },
+        {
+          "type": "text",
+          "text": "3. The server does the work and sends back a response: the file, a web page or an error message."
+        },
+        {
+          "type": "figure",
+          "id": "2-6-client-server",
+          "alt": "Client-server model. A box at the top is labelled server: files, accounts, backups. Below it are three boxes labelled client: laptop, client: desktop PC and client: tablet. Each client is joined to the server by its own two-headed arrow; the laptop's arrow is labelled request and response. The clients are not joined to each other.",
+          "caption": "Every client talks to the server, never to another client."
+        },
+        {
+          "type": "text",
+          "text": "In a school [[local-area-network|LAN]], clients and server are usually joined in a [[star-topology|star topology]] through a switch. A small office may use a [[network-attached-storage|NAS]] box as a simple file server."
+        },
+        {
+          "type": "text",
+          "text": "Benefits. One administrator manages accounts, access rights and updates on the server for every client. Security is easier to enforce, because the server checks every log-in and request. Data is backed up in one place, and everyone uses the same up-to-date copy. Clients need less storage and processing power."
+        },
+        {
+          "type": "text",
+          "text": "Drawbacks. The server is a single point of failure: if it stops, no client gets its service. Many requests at once can overload it, so every response slows down. Servers, and the skilled staff to run them, cost money. A central server is also one obvious target for attackers."
+        },
+        {
+          "type": "text",
+          "text": "Growing. To serve more clients, the owner upgrades the server or adds servers that share the requests. This [[scalability|scalability]] costs money at each step ({{lesson:1.7}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-school-advantages",
+          "question": "A secondary school with 900 students is choosing a network model. Outline two advantages of a client–server network for the school. [4]",
+          "steps": [
+            "Each advantage earns 2 marks: name it, then develop it for the school.",
+            "Two strong choices: central security with access rights, and central backups."
+          ],
+          "answer": "The server controls security centrally: it checks every student's log-in and decides which folders each student can open. The technician sets these access rights once on the server, instead of on each of the school's computers. All work is also stored on the server, so it can be backed up from one place every night. If a student deletes an essay or loses a laptop, the work can be restored from the backup.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "central security: log-ins and access rights set once on the server; central backups so lost work can be restored",
+            "requires": [
+              [
+                "log-in",
+                "login"
+              ],
+              "access rights",
+              [
+                "once on the server",
+                "centrally"
+              ],
+              "backed up",
+              [
+                "one place",
+                "restored"
+              ]
+            ],
+            "forbids": [
+              "no single point of failure"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-server-down",
+          "prompt": "A school's only file server fails, but the switches and laptops still work. What can students do?",
+          "hint": "What is stored on the server, and is there another copy anywhere?",
+          "options": [
+            {
+              "text": "use their laptops, but not open files on the server",
+              "correct": true
+            },
+            {
+              "text": "open their files from copies on other laptops",
+              "correct": false
+            },
+            {
+              "text": "carry on, because a laptop takes over as server",
+              "correct": false
+            },
+            {
+              "text": "nothing, because the whole network has stopped",
+              "correct": false
+            }
+          ],
+          "explain": "The server is a single point of failure for its service. Laptops hold no shared copies and don't take over by themselves, and the network itself still works.",
+          "verify": {
+            "kind": "choice",
+            "truth": "use their laptops, but not open files on the server"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-results-day",
+          "prompt": "On results day, thousands of students open a results website within minutes, and its pages load very slowly. What is the most likely cause?",
+          "hint": "Where does all the work happen in this model?",
+          "options": [
+            {
+              "text": "the server is overloaded by too many requests at once",
+              "correct": true
+            },
+            {
+              "text": "the students' devices are too slow to show a page",
+              "correct": false
+            },
+            {
+              "text": "students' devices are uploading the page to each other",
+              "correct": false
+            },
+            {
+              "text": "the website has no server, so pages pass between students",
+              "correct": false
+            }
+          ],
+          "explain": "Every request goes to the server, so a sudden crowd overloads it. Showing a page needs little power, and students don't upload to each other.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the server is overloaded by too many requests at once"
+          }
+        }
+      ]
+    },
+    {
+      "id": "peer-to-peer",
+      "heading": "The peer-to-peer model",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Friends on a camping trip share their food: everyone gives, everyone takes, and nobody runs a shop."
+        },
+        {
+          "type": "definition",
+          "term": "peer-to-peer (P2P)",
+          "statement": "A network model with no central server, in which every device, called a peer, has equal status and shares its own resources, such as files, storage or processing power, directly with other peers, so each peer acts as both a client and a server.",
+          "plain": "Everyone is both customer and shop."
+        },
+        {
+          "type": "text",
+          "text": "A [[peer-to-peer|P2P]] network is decentralised: each peer decides what it shares and who may use it. There is no central administrator, no central storage and no central backup."
+        },
+        {
+          "type": "text",
+          "text": "Small P2P networks. Two or three home computers can share folders and a printer directly."
+        },
+        {
+          "type": "text",
+          "text": "Large P2P networks share a file in pieces. File-sharing protocols such as BitTorrent work like this:"
+        },
+        {
+          "type": "text",
+          "text": "1. The file is split into many small pieces."
+        },
+        {
+          "type": "text",
+          "text": "2. A new peer finds other peers that hold the file, and downloads different pieces from several of them at the same time."
+        },
+        {
+          "type": "text",
+          "text": "3. As soon as it holds a piece, it uploads that piece to other peers that still need it."
+        },
+        {
+          "type": "text",
+          "text": "4. When it has every piece, it joins them back into the whole file, and it can keep uploading to others."
+        },
+        {
+          "type": "figure",
+          "id": "2-6-p2p-pieces",
+          "alt": "Peer-to-peer file sharing with no server. Three boxes along the top are labelled peer A, peer B and peer C. Below them in the middle is a box labelled peer D (new). Arrows point from peer A, peer B and peer C down to peer D, labelled piece 1, piece 2 and piece 3. Below peer D is a box labelled peer E, and an arrow labelled piece 1 points down from peer D to peer E. There is no server anywhere in the diagram.",
+          "caption": "Peer D downloads three pieces at once and already uploads piece 1 to peer E: it is client and server at once."
+        },
+        {
+          "type": "text",
+          "text": "Peers that download also upload, so the capacity to send the file grows as peers join. A popular file spreads faster, not slower. Some P2P systems use a small server only to help peers find each other; the file itself never passes through it."
+        },
+        {
+          "type": "text",
+          "text": "Benefits. There is no server to buy or manage, so a P2P network is cheap and quick to set up. There is no single point of failure: if one peer leaves, the others carry on. The load is spread across many peers instead of falling on one machine."
+        },
+        {
+          "type": "text",
+          "text": "Drawbacks. Nobody controls security centrally, so each user must protect their own device, and a shared file may carry a virus. There is no central backup, and a file is available only while a peer holding it is online. A peer slows down while others download from it. Public file sharing is also used to copy films and music illegally."
+        },
+        {
+          "type": "example",
+          "id": "ex-p2p-characteristics",
+          "question": "Identify two characteristics of a peer-to-peer network. [2]",
+          "steps": [
+            "\"Identify\" needs no explanation: one characteristic per sentence, one mark each.",
+            "Use the mark-scheme words: decentralised, equal status, shares directly, client and server at once."
+          ],
+          "answer": "The network is decentralised, with no central server or authority in control. Every peer has equal status and shares its resources directly with other peers, acting as both a client and a server.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "decentralised with no central authority; peers are equals that share resources directly, each both client and server",
+            "requires": [
+              [
+                "decentralised",
+                "no central server"
+              ],
+              [
+                "equal status",
+                "equals"
+              ],
+              "directly",
+              "both a client and a server"
+            ],
+            "forbids": [
+              "central server controls",
+              "peer-to-peer has a central server"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-server-update-time",
+          "prompt": "One download server sends a 1500 MB game update. It can send 50 MB per second in total, shared among everyone downloading. 200 players start at the same moment. At least how many seconds until every player has the whole update?",
+          "hint": "First work out how much data the server must send in total.",
+          "answer": {
+            "value": 6000,
+            "tolerance": 0
+          },
+          "explain": "The server must send 200 × 1500 = 300 000 MB in total, at 50 MB per second: 300 000 ÷ 50 = 6000 seconds. In a P2P swarm, players who already hold pieces would send them on and share that load.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "200*1500/50",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-p2p-popular-file",
+          "question": "Explain why a peer-to-peer file-sharing network can deliver a popular file to new users faster than a single server could. [3]",
+          "steps": [
+            "Start with the single server's limit, then give the P2P mechanism, then its effect.",
+            "One link of the chain per sentence."
+          ],
+          "answer": "A single server must send the whole file to every user itself, so its connection is shared among all of them and each download slows as users are added. In a P2P network, every peer that downloads pieces of the file also uploads them to other peers. So each new user adds upload capacity as well as demand, and can download different pieces from many peers at once.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "one server's connection is shared by all users; P2P peers also upload, so each new user adds capacity and pieces come from many peers at once",
+            "requires": [
+              [
+                "single server",
+                "one server"
+              ],
+              "shared among",
+              [
+                "also uploads",
+                "also upload"
+              ],
+              "adds upload capacity",
+              [
+                "many peers at once",
+                "several peers at once"
+              ]
+            ],
+            "forbids": [
+              "peer-to-peer has a central server"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-peer-offline",
+          "prompt": "In an office P2P network, only Lena's PC holds the price list. She switches it off and goes home. What happens?",
+          "hint": "Where is the only copy, and is anything backing it up?",
+          "options": [
+            {
+              "text": "nobody can open the price list until her PC is back on",
+              "correct": true
+            },
+            {
+              "text": "the others open the backup copy on the server",
+              "correct": false
+            },
+            {
+              "text": "the whole network stops working",
+              "correct": false
+            },
+            {
+              "text": "another PC copies the folder automatically first",
+              "correct": false
+            }
+          ],
+          "explain": "In P2P a file is available only while a peer holding it is online. There is no server or central backup, nothing copies the folder, and the other peers keep working.",
+          "verify": {
+            "kind": "choice",
+            "truth": "nobody can open the price list until her PC is back on"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "heading": "Comparing the two models",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A library has staff, rules and a catalogue. A book swap is free, but nobody checks what is on the table."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} & \\text{Client-server} & \\text{Peer-to-peer} \\\\ \\hline \\text{Who provides} & \\text{central servers} & \\text{every peer} \\\\ \\text{Control and security} & \\text{central, by an administrator} & \\text{each user, for their own device} \\\\ \\text{Backups} & \\text{one central backup} & \\text{none central} \\\\ \\text{Cost} & \\text{servers and skilled staff} & \\text{little or none} \\\\ \\text{One machine fails} & \\text{server: the service is lost} & \\text{one peer: only its files are unavailable} \\\\ \\text{More users} & \\text{server may overload; add servers} & \\text{each new peer adds capacity} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "A \"compare\" answer also needs similarities. Both models connect devices so they can share resources such as files and printers. Both run over the same network hardware and TCP/IP protocols, and either can run on a LAN or across the internet."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-contrast",
+          "question": "Compare and contrast the client–server and peer-to-peer models. [4]",
+          "steps": [
+            "Give one similarity first.",
+            "Then give differences, naming both models in every sentence and joining them with \"whereas\"."
+          ],
+          "answer": "Both models connect devices so that they can share resources such as files and printers. In the client–server model a central server provides the resources and clients request them, whereas in the peer-to-peer model every peer both provides and requests resources. A client–server network is controlled and secured centrally by an administrator, whereas in a peer-to-peer network each user controls the security of their own device. If the server fails, no client gets its service, whereas if one peer fails, only the resources on that peer become unavailable.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "similarity: both share resources over a network; differences: central server vs every peer provides; central vs per-user security; server failure stops the service vs one peer loses only its own resources",
+            "requires": [
+              [
+                "both models",
+                "both"
+              ],
+              "central server",
+              "every peer",
+              "whereas",
+              [
+                "centrally",
+                "administrator"
+              ],
+              "server fails",
+              "one peer fails"
+            ],
+            "forbids": [
+              "peer-to-peer model has a central server"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-flat-printer",
+          "prompt": "Four flatmates want to share a printer and some photo folders, with no money for extra hardware and nobody to manage a network. Which model suits them, and why?",
+          "hint": "Which model needs nothing extra to buy or run?",
+          "options": [
+            {
+              "text": "peer-to-peer, because it needs no server and little set-up",
+              "correct": true
+            },
+            {
+              "text": "client-server, because a server needs no maintenance",
+              "correct": false
+            },
+            {
+              "text": "client-server, because a server costs nothing to run",
+              "correct": false
+            },
+            {
+              "text": "peer-to-peer, because it backs everything up centrally",
+              "correct": false
+            }
+          ],
+          "explain": "P2P needs no server, so it is free and quick for a few devices. A server costs money and needs looking after, and P2P has no central backup.",
+          "verify": {
+            "kind": "choice",
+            "truth": "peer-to-peer, because it needs no server and little set-up"
+          }
+        }
+      ]
+    },
+    {
+      "id": "applications",
+      "heading": "Real-world applications",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For each app, ask: who must control the data, and how many users must it serve?"
+        },
+        {
+          "type": "text",
+          "text": "Web browsing: client–server. Your browser is the client. It requests a page, and the website's server sends back the page's files over HTTP or [[https|HTTPS]] ({{lesson:2.3}})."
+        },
+        {
+          "type": "text",
+          "text": "Email: client–server. Your email app sends a message to your provider's mail server. That server passes it to the recipient's mail server, which stores it until the recipient's app collects it. So the recipient's device doesn't need to be switched on when you send."
+        },
+        {
+          "type": "text",
+          "text": "Online banking: client–server. The bank's servers hold the only official record of every account. They check each customer's identity, let each customer see only their own accounts, and log every payment."
+        },
+        {
+          "type": "text",
+          "text": "File sharing: either model. A cloud storage service or a school file server is client–server, with one managed copy and access rights. Public file sharing with torrents is P2P, so a huge or popular file spreads without one server's [[bandwidth|bandwidth]] limiting it."
+        },
+        {
+          "type": "text",
+          "text": "VoIP (voice over IP) calls: often both. A server signs users in and finds the person being called, which is client–server. The voice packets may then travel directly between the two devices, peer-to-peer, which cuts [[latency|latency]]; if no direct path is possible, a server relays them."
+        },
+        {
+          "type": "text",
+          "text": "Blockchain: P2P. Many nodes each keep a full copy of the ledger and pass new transactions to each other, so no bank or company is in charge ({{lesson:2.1}}). The price is speed: the nodes must agree before a record is added."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you study the servers behind these services, such as web, mail, file and proxy servers, and how each is made scalable, reliable and secure.",
+          "lesson": "2.5"
+        },
+        {
+          "type": "example",
+          "id": "ex-banking",
+          "question": "Explain why online banking uses the client–server model rather than peer-to-peer. [4]",
+          "steps": [
+            "Give the reasons a bank needs central control: one correct record, checked identities, monitored payments.",
+            "Finish with why P2P would fail the bank."
+          ],
+          "answer": "The bank's central servers hold the only official record of every account, so every customer sees the same, correct balance. The servers check each customer's identity before any request is answered, so only account holders can see or move their money. Because every payment passes through the bank's servers, the bank can log and monitor each one for fraud. In a peer-to-peer model, records would sit on customers' own devices, which the bank could neither secure nor back up.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "one official record on the bank's servers; identity checked on every request; payments logged and monitored; P2P would put records on devices the bank can't secure or back up",
+            "requires": [
+              [
+                "only official record",
+                "one official record"
+              ],
+              "identity",
+              [
+                "monitor",
+                "log"
+              ],
+              [
+                "neither secure",
+                "cannot secure"
+              ]
+            ],
+            "forbids": [
+              "peer-to-peer is more secure"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-travel-agency",
+          "question": "A travel agency has seven staff in one office. Each employee keeps customer bookings in folders on their own PC and shares them with colleagues over a peer-to-peer network. The owner is thinking of buying a server so that all bookings are stored centrally. Evaluate this change. [6]",
+          "steps": [
+            "Give benefits for this agency, then drawbacks, then a judgement that follows from them.",
+            "Tie every point to the scenario: bookings, seven staff, one office."
+          ],
+          "answer": "A server would hold every booking in one place, so staff could open any customer's booking even when the colleague who made it is away and their PC is off. The owner could set access rights centrally, for example letting only managers change payments, instead of relying on seven people to secure their own PCs. All bookings could be backed up from the server every night, so a failed PC would no longer mean lost bookings. However, the agency must pay for the server and for someone to set it up and maintain it, which is a large cost for a seven-person business. The server would also be a single point of failure: if it broke, nobody could reach any booking until it was fixed, whereas now one failed PC loses only its own folders. On balance the change is worth it, because bookings are the agency's most important data, and central backups and access control matter more than the cost of one small server.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "benefits: bookings in one place, central access rights, nightly central backups; drawbacks: cost of server and maintenance, single point of failure; judgement: worth it",
+            "requires": [
+              [
+                "in one place",
+                "centrally"
+              ],
+              "access rights",
+              "backed up",
+              [
+                "pay for",
+                "cost"
+              ],
+              "single point of failure",
+              [
+                "on balance",
+                "overall"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-digital-currency",
+          "prompt": "A digital currency's record of payments must survive any one organisation shutting down. Which design fits?",
+          "hint": "If any one organisation can stop it, the design fails the test.",
+          "options": [
+            {
+              "text": "a peer-to-peer network where every node keeps a copy of the record",
+              "correct": true
+            },
+            {
+              "text": "one company's server holding the only record",
+              "correct": false
+            },
+            {
+              "text": "a central server that clients ask for balances",
+              "correct": false
+            },
+            {
+              "text": "each user keeping only their own payments",
+              "correct": false
+            }
+          ],
+          "explain": "Copies on many peers survive any one owner closing. Any central server stops with its owner, and private records give no shared record that others can check.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a peer-to-peer network where every node keeps a copy of the record"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-voip-model",
+          "prompt": "A video-calling app's server signs both users in and connects the call; the video then goes straight between the two devices. Which describes the app?",
+          "hint": "Look at the set-up and the call separately.",
+          "options": [
+            {
+              "text": "a hybrid: client-server to set up, peer-to-peer for the call",
+              "correct": true
+            },
+            {
+              "text": "purely client-server, because a server is used",
+              "correct": false
+            },
+            {
+              "text": "purely peer-to-peer, because the video goes directly",
+              "correct": false
+            },
+            {
+              "text": "neither model, because video is not a file",
+              "correct": false
+            }
+          ],
+          "explain": "Set-up is client–server and the video goes device to device (P2P), so it is a hybrid. One server step doesn't make the whole app client–server, and the models apply to any data, not only files.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a hybrid: client-server to set up, peer-to-peer for the call"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Client–server: central servers provide a service or resources and clients request them. Benefits: central control, security and backups, and one up-to-date copy of the data. Drawbacks: the server is a single point of failure, can be overloaded by many requests, and costs money and skilled staff."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Peer-to-peer (P2P): decentralised, with no central server; every peer shares its own resources directly and acts as both client and server. Benefits: cheap, no single point of failure, capacity grows as peers join. Drawbacks: no central security or backup, and a file is available only while a peer holding it is online."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Typical uses: client–server for web browsing, email and online banking; P2P for public file sharing with torrents and for blockchain. VoIP often mixes them: a server sets up the call, then the voice may travel directly between the devices."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Choosing: client–server when data must be controlled, secured and backed up centrally (banks, schools, firms); P2P when cost must stay low, or a file must reach many users without one server's bandwidth limiting it."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying a server failure \"stops the network\". The network still works; the clients lose that server's service.",
+    "Writing that P2P has no single point of failure and stopping there. Add the catch: a file is available only while a peer holding it is online.",
+    "Writing \"client–server is more secure\" with no reason. Say why: the server checks every log-in and request, and one administrator sets the access rights.",
+    "Treating P2P as illegal. It is a network design; sharing copyrighted files without permission is the illegal part."
+  ],
+  "examTips": [
+    "\"Compare and contrast\" the two models (Paper 1, section A): give a similarity, then differences naming both models in each sentence, joined by \"whereas\".",
+    "\"Outline one advantage\": name it, then develop it with an effect (\"central backups, so a lost laptop loses no work\"). A bare \"more secure\" is too vague.",
+    "Case-study questions (Paper 1, section B): choose the model from what the scenario needs, such as central backups or low cost, and end an \"evaluate\" with a judgement for that organisation."
+  ],
+  "readingMinutes": 27
+}

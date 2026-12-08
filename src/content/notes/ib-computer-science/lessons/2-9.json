@@ -1,0 +1,779 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "2.9",
+  "slug": "transmission-media",
+  "title": "Transmission media",
+  "level": "SL",
+  "topic": 2,
+  "summary": "Network data travels over three kinds of medium: [[twisted-pair-cable|twisted pair cable]] carries electrical signals in copper, [[fibre-optic-cable|fibre optic cable]] carries light in glass, and [[wireless-transmission|wireless transmission]] sends radio waves through the air. None is best at everything. Exam answers compare them factor by factor, then choose the one that fits the scenario.",
+  "goals": [
+    {
+      "text": "Describe how twisted pair cable, fibre optic cable and wireless transmission carry data.",
+      "bullets": [
+        "A2.3.2"
+      ]
+    },
+    {
+      "text": "Compare the three media on [[bandwidth|bandwidth]], range, attenuation and interference.",
+      "bullets": [
+        "A2.3.2"
+      ]
+    },
+    {
+      "text": "Compare them on complexity of installation, cost, reliability and security.",
+      "bullets": [
+        "A2.3.2"
+      ]
+    },
+    {
+      "text": "Choose a medium for a scenario, and evaluate it by weighing its advantages against its disadvantages.",
+      "bullets": [
+        "A2.3.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "2.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "fibre vs copper",
+    "wired vs wireless",
+    "transmission media",
+    "fiber optic advantages",
+    "what is attenuation",
+    "twisted pair cable"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-bandwidth",
+      "prompt": "A network link is sold as having a bandwidth of 500 Mbps. What does that figure describe?",
+      "hint": "Mbps means megabits per second.",
+      "options": [
+        {
+          "text": "the most data the link can carry each second",
+          "correct": true
+        },
+        {
+          "text": "the delay before the first data arrives",
+          "correct": false
+        },
+        {
+          "text": "how far the signal can travel",
+          "correct": false
+        },
+        {
+          "text": "how many devices can join the link",
+          "correct": false
+        }
+      ],
+      "explain": "Bandwidth is the maximum amount of data per second. The delay before data arrives is [[latency|latency]]. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the most data the link can carry each second"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-latency",
+      "prompt": "A video call between two continents has a sharp picture, but every reply arrives about a second late. What is high on this link?",
+      "hint": "The picture is fine, so the amount of data getting through is fine.",
+      "options": [
+        {
+          "text": "latency",
+          "correct": true
+        },
+        {
+          "text": "bandwidth",
+          "correct": false
+        },
+        {
+          "text": "compression",
+          "correct": false
+        },
+        {
+          "text": "resolution",
+          "correct": false
+        }
+      ],
+      "explain": "A delay before data arrives is latency. Low bandwidth would blur or freeze the picture instead. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "latency"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "wired",
+      "heading": "Wired media: twisted pair and fibre optic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Plug a laptop into a wall socket at school and its data leaves along a cable. Inside is either copper wire or glass, and that choice decides how fast, how far and how safely the data travels."
+        },
+        {
+          "type": "definition",
+          "term": "twisted pair cable",
+          "statement": "A cable made of pairs of insulated copper wires, each pair twisted together, that carries data as electrical signals; the twisting reduces interference from outside electrical noise and from the other pairs.",
+          "plain": "The ordinary network cable that plugs into a laptop or a wall socket."
+        },
+        {
+          "type": "text",
+          "text": "Each pair sends the signal as the difference in voltage between its two wires. Outside noise, from a power cable or a motor, reaches both twisted wires almost equally. The receiver reads only the difference, so most of the noise cancels out."
+        },
+        {
+          "type": "text",
+          "text": "Twisting also stops neighbouring pairs picking up each other's signals. Shielded twisted pair (STP) adds a metal shield for electrically noisy places."
+        },
+        {
+          "type": "definition",
+          "term": "fibre optic cable",
+          "statement": "A cable that carries data as pulses of light along thin strands of glass or plastic; each strand has a core that carries the light and a cladding around it that reflects the light back into the core.",
+          "plain": "A cable that sends data as flashes of light."
+        },
+        {
+          "type": "text",
+          "text": "At one end, a laser or LED transmitter turns electrical signals into flashes of light: in the simplest scheme, on for 1 and off for 0. The light reflects along the core, and a detector at the far end turns it back into electrical signals."
+        },
+        {
+          "type": "text",
+          "text": "Glass does not conduct electricity, so the light inside it is untouched by electrical noise around the cable."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-wired-signals",
+          "question": "Compare and contrast how data is carried by a twisted pair cable and by a fibre optic cable. [4]",
+          "steps": [
+            "\"Compare and contrast\" wants at least one similarity as well as the differences.",
+            "Each difference names both cables, joined by \"whereas\".",
+            "Cover the form of the signal, the material, how the signal is protected, and what happens at each end."
+          ],
+          "answer": "Both are wired media, so each carries data along a physical cable between two connected devices. A twisted pair cable carries data as electrical signals, whereas a fibre optic cable carries data as pulses of light. The electrical signals travel along copper wires, whereas the light travels along a thin strand of glass or plastic. In twisted pair, the wires of each pair are twisted together so that electrical noise cancels out, whereas in fibre the cladding reflects the light back into the core. A twisted pair link sends and reads voltages directly, whereas a fibre link needs a transmitter to turn electrical signals into light and a detector to turn the light back.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both wired, data along a physical cable; electrical signals in copper vs light pulses in glass; twisting vs cladding; fibre needs light transmitter and detector",
+            "requires": [
+              "Both",
+              "electrical signals",
+              [
+                "pulses of light",
+                "light pulses"
+              ],
+              "whereas",
+              "copper",
+              "glass",
+              "twisted together",
+              [
+                "transmitter",
+                "detector"
+              ]
+            ],
+            "forbids": [
+              "fibre carries electrical",
+              "light travels faster"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-untwisted-pairs",
+          "prompt": "A cheap network cable has its copper pairs laid straight, side by side, instead of twisted. It runs next to a mains power cable. What is most likely to happen?",
+          "hint": "What does the twisting do to noise that reaches a pair?",
+          "options": [
+            {
+              "text": "more electrical noise corrupts the data, causing errors",
+              "correct": true
+            },
+            {
+              "text": "the data travels more slowly along the straight wires",
+              "correct": false
+            },
+            {
+              "text": "nothing changes, because copper is not affected by noise",
+              "correct": false
+            },
+            {
+              "text": "the signal can travel further before it fades",
+              "correct": false
+            }
+          ],
+          "explain": "Untwisted wires pick up the noise unequally, so it no longer cancels. Laying the wires straight doesn't slow the signal or let it travel further, and copper is affected by noise.",
+          "verify": {
+            "kind": "choice",
+            "truth": "more electrical noise corrupts the data, causing errors"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wireless",
+      "heading": "Wireless transmission",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A phone on a train, a laptop in a café and a games controller all send data with no cable at all. The air itself is the medium."
+        },
+        {
+          "type": "definition",
+          "term": "wireless transmission",
+          "statement": "Sending data through the air as electromagnetic waves, usually radio waves, between devices that have no cable between them, such as a laptop and a wireless access point.",
+          "plain": "Data sent through the air instead of along a cable."
+        },
+        {
+          "type": "text",
+          "text": "Each device has a wireless network card with an antenna that turns data into radio waves. A [[wireless-access-point|wireless access point]] receives them and passes the data on to the wired network, and sends replies back the same way."
+        },
+        {
+          "type": "text",
+          "text": "The radio waves spread out in all directions. They pass through windows and most walls, losing strength at each one. All the devices joined to one access point share its radio channel, so they take turns to send."
+        },
+        {
+          "type": "text",
+          "text": "Wi-Fi, Bluetooth and mobile networks all use wireless transmission. Wi-Fi typically reaches tens of metres indoors from one access point."
+        },
+        {
+          "type": "example",
+          "id": "ex-wireless-interception",
+          "question": "A shop's card readers send data to its network by wireless transmission. Explain why this data could be intercepted by someone outside the shop. [3]",
+          "steps": [
+            "Start with how the data travels, then where the signal goes.",
+            "Finish with what an outsider needs to capture it."
+          ],
+          "answer": "The card readers and the access point send data as radio waves, which spread out in all directions. The waves pass through walls and windows, so the signal reaches the street outside the shop. Anyone in range with a wireless receiver can capture the transmissions, with no physical connection to the network.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "radio waves spread in all directions; pass through walls to outside; anyone in range captures them without a physical connection",
+            "requires": [
+              "radio waves",
+              "all directions",
+              [
+                "pass through walls",
+                "through walls"
+              ],
+              "in range",
+              "physical connection"
+            ],
+            "forbids": [
+              "cannot be intercepted"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Writing that encryption stops wireless data being intercepted. Anyone in range can still capture it; [[encryption|encryption]] only stops them reading what they capture ({{lesson:2.15}})."
+        },
+        {
+          "type": "check",
+          "id": "check-shared-channel",
+          "prompt": "Twenty-five laptops in a classroom share one access point. Every student starts a large download at once. What happens?",
+          "hint": "How many radio channels do the laptops have between them?",
+          "options": [
+            {
+              "text": "each laptop gets a smaller share of the bandwidth, so the downloads slow down",
+              "correct": true
+            },
+            {
+              "text": "each laptop still gets the access point's full bandwidth",
+              "correct": false
+            },
+            {
+              "text": "the radio waves travel more slowly through the crowded room",
+              "correct": false
+            },
+            {
+              "text": "only the laptops furthest away slow down",
+              "correct": false
+            }
+          ],
+          "explain": "The laptops share one channel, so the bandwidth is split between them and every download slows, near or far. Radio waves don't slow down in a crowd.",
+          "verify": {
+            "kind": "choice",
+            "truth": "each laptop gets a smaller share of the bandwidth, so the downloads slow down"
+          }
+        }
+      ]
+    },
+    {
+      "id": "performance",
+      "heading": "Bandwidth, range, attenuation and interference",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Call across a playground and your friend hears you faintly; call during a football match and the crowd drowns you out. Network signals suffer both problems."
+        },
+        {
+          "type": "definition",
+          "term": "attenuation",
+          "statement": "The loss of a signal's strength as it travels through a medium; the further it goes, or the more obstacles it passes through, the weaker it gets, until the receiver can no longer read the data reliably.",
+          "plain": "A signal fading as it travels."
+        },
+        {
+          "type": "definition",
+          "term": "interference",
+          "statement": "Unwanted signals from another source that mix with the data signal and corrupt it, causing errors in the data received.",
+          "plain": "Noise that scrambles the data."
+        },
+        {
+          "type": "text",
+          "text": "A repeater, or a [[switch|switch]] along the way, receives a weakened signal and sends it on at full strength. So attenuation sets the range of a medium: how far one run can reach before the signal must be regenerated."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l} \\text{Factor} & \\text{Twisted pair} & \\text{Fibre optic} & \\text{Wireless} \\\\ \\hline \\text{Bandwidth} & \\text{high} & \\text{highest} & \\text{usually lower, shared} \\\\ \\text{Range of one run} & \\text{about 100 m} & \\text{many km} & \\text{tens of metres indoors} \\\\ \\text{Attenuation} & \\text{moderate} & \\text{very low} & \\text{high: distance, walls} \\\\ \\text{Interference} & \\text{some: electrical noise} & \\text{none from electrical noise} & \\text{high: other radio devices} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Bandwidth. Fibre has the highest. Copper loses strength faster as the signal changes faster, which limits twisted pair, although it is still high. Wireless bandwidth is usually lower, and it is shared by every device on the access point."
+        },
+        {
+          "type": "text",
+          "text": "Range and attenuation. A twisted pair Ethernet run is limited to about 100 m. Fibre loses so little light that one run can reach many kilometres. Wi-Fi reaches tens of metres indoors, and less through thick walls."
+        },
+        {
+          "type": "text",
+          "text": "Interference. Twisted pair can be disturbed by strong electrical noise, from motors or power cables, although twisting and shielding reduce it. Fibre carries light, so electrical noise has no effect on it. Wireless suffers most: other Wi-Fi networks, Bluetooth devices and microwave ovens all use similar radio frequencies."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-attenuation-range",
+          "question": "A college wants to link two buildings that are 800 m apart. Distinguish between twisted pair cable and fibre optic cable for this link in terms of attenuation and range. [4]",
+          "steps": [
+            "Point 1: how quickly each one loses signal strength.",
+            "Point 2: how far one run of each can reach.",
+            "Points 3 and 4: what that means for an 800 m link, still naming both."
+          ],
+          "answer": "Twisted pair suffers more attenuation, whereas fibre optic cable loses very little signal strength over distance. One twisted pair run is limited to about 100 m before the signal must be regenerated, whereas one fibre run can reach many kilometres. So an 800 m twisted pair link would need several repeaters along the way, whereas a single fibre run covers the whole distance. On these two factors, fibre is the better choice for this link.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "twisted pair more attenuation, about 100 m per run, needs repeaters; fibre very low attenuation, many km, one run",
+            "requires": [
+              "whereas",
+              "attenuation",
+              "100 m",
+              "many kilometres",
+              "repeaters",
+              "single fibre run"
+            ],
+            "forbids": [
+              "fibre has more attenuation"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-wireless-speed-varies",
+          "question": "Students in a library find the wireless connection fast at desks near the access point, but slow in a corner room behind two brick walls, especially at lunchtime. Explain two reasons why the speed varies. [4]",
+          "steps": [
+            "Reason 1 comes from where the students sit: cause, then effect on the data.",
+            "Reason 2 comes from when they use it.",
+            "The question is about wireless only, so don't compare it with a cable."
+          ],
+          "answer": "Radio signals weaken with distance and as they pass through obstacles such as brick walls. In the corner room the signal is weaker, so data is sent more slowly or has to be resent after errors. The access point's bandwidth is shared among all the devices joined to it. At lunchtime many more students connect, so each device gets a smaller share and its connection slows.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "distance and walls attenuate the signal, so slower rate and resends; bandwidth shared, more users at lunchtime give each a smaller share",
+            "requires": [
+              [
+                "weaken",
+                "attenuate"
+              ],
+              [
+                "walls",
+                "obstacles"
+              ],
+              [
+                "more slowly",
+                "resent"
+              ],
+              "shared",
+              "smaller share"
+            ],
+            "forbids": [
+              "cable",
+              "wired"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-repeaters",
+          "prompt": "A workshop is 340 m of cable away from the main switch. The link uses twisted pair, and one run can be at most 100 m before a repeater must regenerate the signal. What is the smallest number of repeaters needed along the cable?",
+          "hint": "First find how many runs of at most 100 m it takes to cover 340 m. Repeaters go at the joins.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "340 m needs 4 runs (100 + 100 + 100 + 40), which meet at 3 joins, one repeater each.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "ceiling(340/100) - 1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lift-motor",
+          "prompt": "A twisted pair cable runs past a lift's large electric motor, and the link keeps losing data whenever the lift moves. Which change best fixes this?",
+          "hint": "Is this a problem of distance or of noise?",
+          "options": [
+            {
+              "text": "replace that run with fibre optic cable",
+              "correct": true
+            },
+            {
+              "text": "replace it with a longer twisted pair cable",
+              "correct": false
+            },
+            {
+              "text": "add a repeater to the same cable",
+              "correct": false
+            },
+            {
+              "text": "change the link to wireless, which has no wires to pick up noise",
+              "correct": false
+            }
+          ],
+          "explain": "The motor causes electrical interference, which can't affect light in glass. A longer cable only adds attenuation, a repeater treats fading, not noise, and radio links suffer interference too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "replace that run with fibre optic cable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practical",
+      "heading": "Installation, cost, reliability and security",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A builder choosing pipes weighs price, fitting skill and lifespan, not only how much water they carry. Network media are chosen the same way."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l} \\text{Factor} & \\text{Twisted pair} & \\text{Fibre optic} & \\text{Wireless} \\\\ \\hline \\text{Installation} & \\text{easy, flexible} & \\text{specialist skills} & \\text{no cable runs} \\\\ \\text{Cost} & \\text{low} & \\text{high} & \\text{lowest to extend} \\\\ \\text{Reliability} & \\text{steady} & \\text{steady} & \\text{varies with the signal} \\\\ \\text{Security} & \\text{must reach the cable} & \\text{hardest to tap} & \\text{anyone in range} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Installation. Twisted pair bends easily round corners, and its plugs can be fitted with a simple hand tool. Joining fibres needs trained installers and special equipment, and a sharp bend can let light escape or crack the glass. Wireless needs no cable runs, only access points placed so that their signals cover the area."
+        },
+        {
+          "type": "text",
+          "text": "Cost. Twisted pair is the cheapest cable. Fibre costs more for the cable, connectors, light transmitters and skilled labour. Wireless is the cheapest way to add devices or reach awkward places, although each access point still needs power and a cable link."
+        },
+        {
+          "type": "text",
+          "text": "Reliability. A cable gives a steady connection, because nothing between its two ends changes. Wireless reliability varies with distance, walls, interference and the number of users. Any cable can still fail if it is cut, crushed or unplugged."
+        },
+        {
+          "type": "text",
+          "text": "Security. To tap a cable, an attacker must get to the cable itself. Fibre is the hardest to tap: no signal leaks out of the glass, and tapping means bending or cutting the strand, which usually causes a loss of light that can be detected. Wireless signals leave the building, so anyone in range can capture them. That is why wireless traffic is protected by [[encryption|encryption]] ({{lesson:2.15}}) and by passwords that control who can join."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-security",
+          "question": "A law firm is choosing between fibre optic cable and wireless transmission for the network in its offices. Distinguish between the two in terms of security. [4]",
+          "steps": [
+            "Name both media in every sentence, joined by \"whereas\".",
+            "Cover where each signal goes, what an attacker needs, whether tapping can be noticed, and the protection each one needs."
+          ],
+          "answer": "Wireless signals spread beyond the office walls, whereas fibre optic cable keeps its light inside the glass. Anyone within range can capture wireless transmissions without touching the network, whereas tapping fibre needs physical access to the cable. Capturing radio waves leaves no trace, whereas tapping a fibre usually means bending or cutting it, which causes a loss of light that can be detected. So wireless traffic must be encrypted so that captured data cannot be read, whereas fibre is much harder to intercept in the first place.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "wireless spreads beyond walls, captured in range with no trace, needs encryption; fibre keeps light inside, needs physical access, tapping causes detectable loss of light",
+            "requires": [
+              "whereas",
+              [
+                "beyond the office walls",
+                "beyond the walls"
+              ],
+              [
+                "within range",
+                "in range"
+              ],
+              "physical access",
+              "loss of light",
+              "encrypted"
+            ],
+            "forbids": [
+              "fibre cannot be tapped",
+              "encryption stops interception"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-wireless-protect",
+          "prompt": "A clinic's tablets send patient notes over its wireless network. Which measure stops someone outside the building from reading notes they capture?",
+          "hint": "Capturing the signal and understanding it are two different things.",
+          "options": [
+            {
+              "text": "encrypting the wireless traffic",
+              "correct": true
+            },
+            {
+              "text": "backing up the notes every night",
+              "correct": false
+            },
+            {
+              "text": "hiding the network's name from the list of networks",
+              "correct": false
+            },
+            {
+              "text": "turning the access point's power down a little",
+              "correct": false
+            }
+          ],
+          "explain": "Encrypted data can be captured but not read without the key. A backup only recovers lost notes, a hidden network can still be found, and a weaker signal still leaks outside.",
+          "verify": {
+            "kind": "choice",
+            "truth": "encrypting the wireless traffic"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reliable-desktops",
+          "prompt": "A design studio's desktop computers never move, but their wireless connections drop whenever the office next door is busy. Which change makes their connections most reliable?",
+          "hint": "Which medium keeps a steady connection whatever the neighbours do?",
+          "options": [
+            {
+              "text": "connect the desktops to the switch with twisted pair cable",
+              "correct": true
+            },
+            {
+              "text": "back up every file to a server each night",
+              "correct": false
+            },
+            {
+              "text": "give the wireless network a longer password",
+              "correct": false
+            },
+            {
+              "text": "join more devices to the same access point",
+              "correct": false
+            }
+          ],
+          "explain": "The neighbours' radio traffic interferes with the wireless signal; a cable avoids it. A backup or a password doesn't change the connection, and more devices make it worse.",
+          "verify": {
+            "kind": "choice",
+            "truth": "connect the desktops to the switch with twisted pair cable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choosing",
+      "heading": "Choosing a medium for a scenario",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "No medium wins on every factor, so real networks mix all three, each where its strengths matter."
+        },
+        {
+          "type": "figure",
+          "id": "2-9-school-media",
+          "alt": "A school network that uses all three media. On the left, a dashed frame labelled main building holds five boxes: a router at the top, a switch below it, desktop PCs to the left of the switch, a wireless access point below the switch, and a laptop to the left of the access point. Outside the frame, top left, a cloud labelled ISP and the internet is joined to the router by a two-headed arrow labelled fibre optic. Two-headed arrows labelled twisted pair join the router to the switch, the switch to the desktop PCs, and the switch to the access point. A dashed two-headed arrow labelled radio waves joins the access point to the laptop. On the right, a dashed frame labelled sports hall, 600 m away holds a second switch with a scoreboard PC below it. A two-headed arrow labelled fibre optic runs from the main building's switch across to the sports hall switch, and a two-headed arrow labelled twisted pair joins that switch to the scoreboard PC.",
+          "caption": "Fibre where distance or bandwidth matters, twisted pair to fixed equipment, wireless for devices that move."
+        },
+        {
+          "type": "text",
+          "text": "In the figure, the internet link and the 600 m run to the sports hall use fibre: twisted pair can't cover 600 m in one run, and fibre has the bandwidth for everyone's traffic. Desks and the access point use cheap, steady twisted pair. Laptops use wireless because they move."
+        },
+        {
+          "type": "text",
+          "text": "For an \"evaluate\" or \"justify\" question about a medium, plan your answer from the scenario."
+        },
+        {
+          "type": "text",
+          "text": "1. Note what the scenario needs: distance, moving devices, amount of data, budget, noisy machines or sensitive data."
+        },
+        {
+          "type": "text",
+          "text": "2. Give the medium's advantages that meet those needs, each with its effect."
+        },
+        {
+          "type": "text",
+          "text": "3. Give its limitations, and how each could be reduced."
+        },
+        {
+          "type": "text",
+          "text": "4. End with a judgement that weighs them for this scenario."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-wireless-office",
+          "question": "An architecture firm rents one open-plan office floor. Staff carry laptops between their desks and the meeting rooms, and the firm takes on new staff every few months. Outline two advantages of wireless transmission for this office. [4]",
+          "steps": [
+            "Outline: each advantage earns one mark for the point and one for its expansion.",
+            "Write the point in one sentence, then tie it to this office in the next."
+          ],
+          "answer": "Devices can move around the office without losing their connection. Staff stay connected as they carry laptops from their desks into meeting rooms. New devices can join the network without new cabling. When new staff arrive, their laptops connect to the existing access points, so no cable has to be run to their desks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "devices can move, so staff stay connected between desks and meeting rooms; new devices join without new cabling, through the existing access points",
+            "requires": [
+              "move",
+              "stay connected",
+              [
+                "without new cabling",
+                "no new cabling"
+              ],
+              "access points"
+            ],
+            "forbids": [
+              "more secure",
+              "faster than"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-museum",
+          "question": "A small museum in an old stone building wants visitors to carry tablets that show information about each exhibit as they walk round. The walls are thick stone, and the museum does not want holes drilled in them. Evaluate the use of wireless transmission, rather than twisted pair cable, to connect the tablets. [6]",
+          "steps": [
+            "Needs: devices that move, no drilling, thick walls, many visitors at once.",
+            "Advantages first, tied to those needs; then limitations with a way to reduce each.",
+            "Finish with a judgement for this museum."
+          ],
+          "answer": "Wireless transmission lets the tablets stay connected as visitors carry them from room to room, which a cable cannot do. It needs no cable to each exhibit, so the museum avoids drilling holes in its historic walls. Extra tablets need no new cabling, so the system is cheap to extend. However, thick stone walls attenuate radio waves strongly, so the museum will need several access points, each with power and a cable link, though far fewer than one cable per exhibit. On a busy day many tablets share each access point's bandwidth, so pages may load more slowly, although short exhibit pages need little data. Radio signals also reach outside the building, so the network must be encrypted to stop captured data being read. Overall, wireless is the better choice, because the tablets must move with visitors, and well-placed access points and encryption deal with its main limitations.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantages: mobility, no drilling, easy to add tablets; limitations: walls attenuate so several access points, shared bandwidth, interception so encrypt; judgement: wireless, because tablets move",
+            "requires": [
+              "move",
+              "drilling",
+              [
+                "attenuate",
+                "weaken"
+              ],
+              "several access points",
+              "share",
+              "encrypted",
+              "Overall"
+            ],
+            "forbids": [
+              "wireless is more secure"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-festival",
+          "prompt": "A three-day outdoor food festival needs card readers at 40 stalls spread across a field, set up the morning before it opens. Which medium suits the stalls best?",
+          "hint": "Think about set-up time, distances and cables in a crowded field.",
+          "options": [
+            {
+              "text": "wireless transmission",
+              "correct": true
+            },
+            {
+              "text": "fibre optic cable to every stall",
+              "correct": false
+            },
+            {
+              "text": "twisted pair cable to every stall",
+              "correct": false
+            },
+            {
+              "text": "shielded twisted pair, to block noise from the crowd's phones",
+              "correct": false
+            }
+          ],
+          "explain": "Wireless is quick to set up and take down, with no cables where crowds walk. Fibre would be costly and slow to install, and twisted pair runs across a field may pass 100 m and trip people, shielded or not.",
+          "verify": {
+            "kind": "choice",
+            "truth": "wireless transmission"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-home-desktop",
+          "prompt": "A desktop PC sits 6 m from the home router, in the same room, and is used for large game downloads and online matches. Which medium gives a fast, steady connection at the lowest cost?",
+          "hint": "Over 6 m, which medium's weaknesses don't matter, and which is cheapest?",
+          "options": [
+            {
+              "text": "twisted pair cable",
+              "correct": true
+            },
+            {
+              "text": "fibre optic cable, because it is always the fastest",
+              "correct": false
+            },
+            {
+              "text": "wireless transmission",
+              "correct": false
+            }
+          ],
+          "explain": "Over 6 m, twisted pair is fast, steady and cheapest. Fibre costs more for no gain here, and wireless is shared and varies with interference.",
+          "verify": {
+            "kind": "choice",
+            "truth": "twisted pair cable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Fibre optic: light pulses in glass. Highest bandwidth, very low attenuation (one run reaches many km), immune to electrical interference, hardest to tap; but the most costly, and installing it needs specialist skills."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Wireless: radio waves through the air. Devices can move, and it is cheap to extend with no cable runs; but bandwidth is shared and usually lower, walls and distance weaken it, other radio devices interfere, and anyone in range can capture it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Twisted pair: electrical signals on twisted copper pairs. Cheap, easy to fit, high bandwidth and steady; but one Ethernet run is limited to about 100 m, and strong electrical noise can still corrupt it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Attenuation is a signal weakening as it travels, which sets a medium's range; interference is unwanted signals corrupting the data."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Encryption doesn't stop wireless data being captured; it stops captured data being read. A backup secures nothing: it only lets you recover lost data."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Answering a question about one medium with a comparison. \"Explain why wireless speed varies\" wants wireless reasons (distance, walls, sharing, interference); a line about cable earns nothing.",
+    "Saying fibre is faster because light travels faster than electricity. Signals in both cables travel at broadly similar speeds; fibre's advantage is its far higher bandwidth and lower attenuation.",
+    "Calling fibre immune to everything. It is immune to electrical interference, but it can still be cut, crushed or broken by a sharp bend.",
+    "Offering a backup as a way to secure a network. A backup lets you recover lost data; it doesn't stop anyone capturing or reading it.",
+    "Mixing up attenuation and interference. Attenuation is the signal weakening with distance or through walls; interference is unwanted signals corrupting it."
+  ],
+  "examTips": [
+    "\"Distinguish\" (Paper 1, section A) wants differences: name both media in every sentence, joined by \"whereas\", and keep to the factor the question names, such as reliability or security. \"Compare and contrast\" also wants at least one similarity; \"Compare\" alone asks how they are alike.",
+    "\"Identify\" or \"List\" characteristics of a medium: make each point about a different factor (bandwidth, range, interference, cost); \"fast\" and \"high bandwidth\" are one idea. \"Outline\" adds one sentence per point tying it to the scenario.",
+    "\"Explain\" a problem such as slow wireless: give the cause, how it affects the signal or the data, and what the user notices. Each link in that chain is a marking point.",
+    "Scenario questions, including the Paper 1 section B case study: tie each advantage and limitation to a scenario detail, then end with a judgement."
+  ],
+  "readingMinutes": 31
+}

@@ -1,0 +1,781 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "7.9",
+  "slug": "composition-and-aggregation",
+  "title": "Composition and aggregation",
+  "level": "AHL",
+  "topic": 7,
+  "summary": "Big objects are built from smaller ones: a robot has motors, a playlist has songs. In [[aggregation|aggregation]] the parts live on their own and can be shared; in [[composition|composition]] the whole makes and owns its parts, and they go when it goes.",
+  "goals": [
+    {
+      "text": "Build a class from component objects that it stores as attributes and calls to do its work, in Python and Java.",
+      "bullets": [
+        "B3.2.4"
+      ]
+    },
+    {
+      "text": "Distinguish aggregation from composition by whether the parts can exist outside the whole.",
+      "bullets": [
+        "B3.2.4"
+      ]
+    },
+    {
+      "text": "Trace code in which a whole object uses its parts, including parts shared by reference, and construct a method that loops over them.",
+      "bullets": [
+        "B3.2.4"
+      ]
+    },
+    {
+      "text": "Identify the relationship in a scenario or UML class diagram, justify it, and tell has-a apart from is-a.",
+      "bullets": [
+        "B3.2.4"
+      ]
+    },
+    {
+      "text": "Outline the advantages and disadvantages of each relationship for a given design.",
+      "bullets": [
+        "B3.2.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.2",
+    "7.3"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "has-a relationship",
+    "aggregation vs composition",
+    "UML diamond aggregation composition",
+    "composition in Java",
+    "aggregation in Python",
+    "whole-part relationship"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-uml-attribute",
+      "prompt": "A UML class diagram shows `- volume: int` in the middle compartment of a class box. What does that line describe?",
+      "hint": "The middle compartment lists one kind of member; the sign in front is about access.",
+      "options": [
+        {
+          "text": "a private attribute called volume, of type int",
+          "correct": true
+        },
+        {
+          "text": "a public attribute called volume, of type int",
+          "correct": false
+        },
+        {
+          "text": "a private method called volume that returns an int",
+          "correct": false
+        },
+        {
+          "text": "an attribute whose value is subtracted from the total",
+          "correct": false
+        }
+      ],
+      "explain": "The middle compartment holds attributes, and a minus sign marks private access, so this is a private attribute of type int. Public would be a plus sign, methods sit in the bottom compartment, and the minus sign never means subtraction. Revise it in {{lesson:7.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a private attribute called volume, of type int"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-reference",
+      "prompt": "Python: `a = Lamp()`, then `b = a`, then `b.switch_on()`. (Java: `Lamp a = new Lamp(); Lamp b = a; b.switchOn();`) How many Lamp objects exist, and is the lamp `a` names switched on?",
+      "hint": "Count the constructor calls. What does `b = a` copy?",
+      "options": [
+        {
+          "text": "one object, and it is switched on",
+          "correct": true
+        },
+        {
+          "text": "two objects, and only the second is switched on",
+          "correct": false
+        },
+        {
+          "text": "two objects, and both are switched on",
+          "correct": false
+        },
+        {
+          "text": "one object, and it is still off",
+          "correct": false
+        }
+      ],
+      "explain": "Only one constructor call runs, so there is one object. `b = a` copies the reference, so a and b name the same lamp and switching it on through b shows through a. Revise it in {{lesson:7.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "one object, and it is switched on"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "component-objects",
+      "heading": "Building objects from smaller objects",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A delivery robot isn't one solid lump. It is built from motors, a battery and sensors, and each part is made and tested on its own. Programs build big objects the same way."
+        },
+        {
+          "type": "definition",
+          "term": "has-a relationship",
+          "statement": "A relationship between two classes in which an object of one class (the whole) holds references to one or more objects of the other class (its parts) as attributes, and can call their methods to do its own work.",
+          "plain": "The whole keeps its parts as attributes and gets them to do jobs."
+        },
+        {
+          "type": "text",
+          "text": "An attribute's type can be another [[class|class]]. Robot below has two attributes of type Motor. Each robot [[object|object]] therefore holds references to two Motor objects, its component objects."
+        },
+        {
+          "type": "text",
+          "text": "Delegation. Robot doesn't change the distances itself. Its `forward` [[method|method]] asks each motor to `run`, and each motor updates its own distance. Each class does one job."
+        },
+        {
+          "type": "code",
+          "id": "robot-classes",
+          "python": "class Motor:\n    def __init__(self):\n        self._distance = 0\n\n    def run(self, cm):\n        self._distance = self._distance + cm\n\n    def get_distance(self):\n        return self._distance\n\n\nclass Robot:\n    def __init__(self, name):\n        self._name = name\n        self._left = Motor()     # the robot makes its own parts\n        self._right = Motor()\n\n    def forward(self, cm):\n        self._left.run(cm)\n        self._right.run(cm)\n\n    def turn_right(self, cm):\n        self._left.run(cm)\n\n    def report(self):\n        return self._name + \" \" + str(self._left.get_distance()) + \" \" + str(self._right.get_distance())",
+          "java": "public class Motor {\n    private int distance;\n\n    public Motor() {\n        distance = 0;\n    }\n\n    public void run(int cm) {\n        distance = distance + cm;\n    }\n\n    public int getDistance() {\n        return distance;\n    }\n}\n\npublic class Robot {\n    private String name;\n    private Motor left;\n    private Motor right;\n\n    public Robot(String name) {\n        this.name = name;\n        left = new Motor();     // the robot makes its own parts\n        right = new Motor();\n    }\n\n    public void forward(int cm) {\n        left.run(cm);\n        right.run(cm);\n    }\n\n    public void turnRight(int cm) {\n        left.run(cm);\n    }\n\n    public String report() {\n        return name + \" \" + left.getDistance() + \" \" + right.getDistance();\n    }\n}",
+          "caption": "A Motor class, and a Robot class built from two Motor objects."
+        },
+        {
+          "type": "text",
+          "text": "Read Robot's [[constructor|constructor]]. It calls the Motor constructor twice (`Motor()` in Python, `new Motor()` in Java), so every new robot gets two new motors of its own."
+        },
+        {
+          "type": "text",
+          "text": "Only `turn_right` (Java `turnRight`) differs from `forward`: it runs the left motor alone, so the right motor's distance doesn't change."
+        },
+        {
+          "type": "text",
+          "text": "This driver code uses the two classes:"
+        },
+        {
+          "type": "code",
+          "id": "robot-driver",
+          "python": "rex = Robot(\"Rex\")\nrex.forward(30)\nrex.turn_right(12)\nrex.forward(5)\nprint(rex.report())",
+          "java": "Robot rex = new Robot(\"Rex\");\nrex.forward(30);\nrex.turnRight(12);\nrex.forward(5);\nSystem.out.println(rex.report());",
+          "caption": "Driver code: one robot, three moves."
+        },
+        {
+          "type": "text",
+          "text": "Trace of the driver code. A blank cell means no change:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|l} \\text{Line} & \\text{left distance} & \\text{right distance} & \\text{Output} \\\\ \\hline 1 & 0 & 0 & \\\\ 2 & 30 & 30 & \\\\ 3 & 42 & & \\\\ 4 & 47 & 35 & \\\\ 5 & & & \\text{\"Rex 47 35\"} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-robot-output",
+          "question": "State the output of the driver code. [2]",
+          "steps": [
+            "Line 1 makes the robot, and its constructor makes two motors, each at distance 0.",
+            "Line 2: `forward(30)` runs both motors, so both reach 30.",
+            "Line 3: `turn_right(12)` runs only the left motor, so left is 42 and right stays 30.",
+            "Line 4: `forward(5)` adds 5 to both: left 47, right 35. Line 5 joins the name and the two distances with spaces."
+          ],
+          "answer": "It prints Rex 47 35.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "robot-driver",
+            "uses": [
+              "robot-classes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-robot-ada",
+          "prompt": "New driver code: `bot = Robot(\"Ada\")`, then `bot.turn_right(8)`, `bot.forward(10)`, `bot.turn_right(8)`, then `print(bot.report())`. (Java: the same calls, with `turnRight` and `System.out.println`.) What is printed?",
+          "hint": "Keep two running totals. Which motor does each call run?",
+          "options": [
+            {
+              "text": "Ada 26 10",
+              "correct": true
+            },
+            {
+              "text": "Ada 26 26",
+              "correct": false
+            },
+            {
+              "text": "Ada 10 26",
+              "correct": false
+            },
+            {
+              "text": "Ada 18 10",
+              "correct": false
+            }
+          ],
+          "explain": "Left runs on all three calls: 8 + 10 + 8 = 26. Right runs only on `forward`: 10. \"Ada 26 26\" runs both motors on every call; \"Ada 10 26\" swaps left and right; \"Ada 18 10\" misses one of the turns.",
+          "verify": {
+            "kind": "output",
+            "truth": "robot-classes",
+            "python": "bot = Robot(\"Ada\")\nbot.turn_right(8)\nbot.forward(10)\nbot.turn_right(8)\nprint(bot.report())",
+            "java": "Robot bot = new Robot(\"Ada\");\nbot.turnRight(8);\nbot.forward(10);\nbot.turnRight(8);\nSystem.out.println(bot.report());"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-why-components",
+          "question": "Outline one advantage of building the Robot class from Motor objects, rather than storing both motors' distances as attributes of Robot. [2]",
+          "steps": [
+            "Name the advantage: what is written once and used again?",
+            "Elaborate in this context: say what it saves or protects for Robot. \"Easier\" on its own earns nothing."
+          ],
+          "answer": "The Motor class is written and tested once and reused for both motors, and in any other class that needs a motor, such as a drone. A change to how a motor works is made in Motor alone, so Robot's code does not change and is less likely to gain errors.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Motor written and tested once, reused; changes stay inside Motor",
+            "requires": [
+              [
+                "tested once",
+                "written and tested once"
+              ],
+              [
+                "reused",
+                "reuse"
+              ],
+              [
+                "in Motor alone",
+                "only in Motor"
+              ]
+            ],
+            "forbids": [
+              "Robot inherits from Motor"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Answering \"easier to code\" or \"faster\" with nothing more. Say what is reused or kept separate, for example that Motor is written and tested once and then used by every robot."
+        }
+      ]
+    },
+    {
+      "id": "aggregation-composition",
+      "heading": "Aggregation and composition",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Delete a playlist and its songs are still in your music library. Scrap a robot and its built-in motors go with it. Both are has-a relationships, but the parts' lives differ."
+        },
+        {
+          "type": "definition",
+          "term": "aggregation",
+          "statement": "A has-a relationship in which the whole holds references to part objects that exist independently of it: the parts are typically created outside the whole and passed in, can belong to other objects too, and remain when the whole is deleted.",
+          "plain": "The whole uses parts it doesn't own."
+        },
+        {
+          "type": "definition",
+          "term": "composition",
+          "statement": "A has-a relationship in which the whole creates and owns its part objects: the parts are tightly coupled to it, are not shared, and cannot exist outside it, so they are removed when the whole is.",
+          "plain": "The parts belong to the whole and live and die with it."
+        },
+        {
+          "type": "text",
+          "text": "Robot and Motor are [[composition|composition]]. Robot's constructor makes its motors, and no code outside the robot holds a reference to them."
+        },
+        {
+          "type": "text",
+          "text": "Playlist and Song are [[aggregation|aggregation]]. The songs are made first, by other code, then passed to `add`. The playlist stores references to them, not copies."
+        },
+        {
+          "type": "code",
+          "id": "song-class",
+          "python": "class Song:\n    def __init__(self, title, seconds):\n        self._title = title\n        self._seconds = seconds\n        self._plays = 0\n\n    def play(self):\n        self._plays = self._plays + 1\n\n    def get_title(self):\n        return self._title\n\n    def get_seconds(self):\n        return self._seconds\n\n    def get_plays(self):\n        return self._plays",
+          "java": "public class Song {\n    private String title;\n    private int seconds;\n    private int plays;\n\n    public Song(String title, int seconds) {\n        this.title = title;\n        this.seconds = seconds;\n        this.plays = 0;\n    }\n\n    public void play() {\n        plays = plays + 1;\n    }\n\n    public String getTitle() {\n        return title;\n    }\n\n    public int getSeconds() {\n        return seconds;\n    }\n\n    public int getPlays() {\n        return plays;\n    }\n}",
+          "caption": "The Song class: a title, a length in seconds and a play count."
+        },
+        {
+          "type": "code",
+          "id": "playlist-class",
+          "python": "class Playlist:\n    def __init__(self, name):\n        self._name = name\n        self._songs = []        # references to Song objects made elsewhere\n\n    def add(self, song):\n        self._songs.append(song)\n\n    def play_all(self):\n        for song in self._songs:\n            song.play()",
+          "java": "public class Playlist {\n    private String name;\n    private ArrayList<Song> songs;     // references to Song objects made elsewhere\n\n    public Playlist(String name) {\n        this.name = name;\n        songs = new ArrayList<Song>();\n    }\n\n    public void add(Song song) {\n        songs.add(song);\n    }\n\n    public void playAll() {\n        for (Song song : songs) {\n            song.play();\n        }\n    }\n}",
+          "caption": "The Playlist class aggregates Song objects."
+        },
+        {
+          "type": "text",
+          "text": "Java stores the references in an `ArrayList<Song>`, because a playlist grows; Python uses a list. Neither constructor calls `Song(...)`: the playlist never makes a song."
+        },
+        {
+          "type": "figure",
+          "id": "7-9-lifetimes",
+          "alt": "Objects in memory after two Song objects are put in the library list, the playlist gym adds Echo, and the robot rex is created, shown in two dashed frames. The left frame, labelled Aggregation, holds a box for the list library, a Playlist object gym with name Gym, and two Song objects: Rain and Echo. Arrows run from library to Rain and from library to Echo. A third arrow runs from gym to Echo, so Echo is shared by the list and the playlist. The right frame, labelled Composition, holds a Robot object rex with name Rex and two Motor objects, each with distance 0. An arrow labelled left runs from rex to the first Motor and an arrow labelled right runs from rex to the second Motor. No other arrow reaches either Motor.",
+          "caption": "Left: the song Echo is shared by the library and the playlist. Right: only the robot can reach its motors."
+        },
+        {
+          "type": "text",
+          "text": "Lifetimes. An object stays in memory while some variable or object still refers to it. Once nothing does, the garbage collector can remove it."
+        },
+        {
+          "type": "text",
+          "text": "Set `gym = None` (Java `gym = null;`) in Figure 1, and nothing refers to the playlist, so it can go. Echo is still referred to by `library`, so it stays: the part outlives the whole."
+        },
+        {
+          "type": "text",
+          "text": "Set `rex = None` (Java `rex = null;`), and the robot's motors go too, because the only references to them were inside the robot."
+        },
+        {
+          "type": "text",
+          "text": "Composition is a promise the design keeps: the whole never hands out its parts. Java's `private` stops outside code reaching `left`; Python's leading underscore in `_left` only asks it not to ({{lesson:7.5}})."
+        },
+        {
+          "type": "code",
+          "id": "playlist-driver",
+          "python": "rain = Song(\"Rain\", 200)\necho = Song(\"Echo\", 230)\nlibrary = [rain, echo]\ngym = Playlist(\"Gym\")\ngym.add(echo)\ngym.play_all()\ngym = None\nprint(library[1].get_title() + \" \" + str(library[1].get_plays()))",
+          "java": "Song rain = new Song(\"Rain\", 200);\nSong echo = new Song(\"Echo\", 230);\nSong[] library = {rain, echo};\nPlaylist gym = new Playlist(\"Gym\");\ngym.add(echo);\ngym.playAll();\ngym = null;\nSystem.out.println(library[1].getTitle() + \" \" + library[1].getPlays());",
+          "caption": "Driver code: a song is played through a playlist, then the playlist is dropped."
+        },
+        {
+          "type": "check",
+          "id": "check-playlist-driver",
+          "prompt": "State what the driver code above prints. Indexes start at 0 in both languages.",
+          "hint": "Is the Echo in the playlist a copy, or the same object as the Echo in the library?",
+          "options": [
+            {
+              "text": "Echo 1",
+              "correct": true
+            },
+            {
+              "text": "Echo 0",
+              "correct": false
+            },
+            {
+              "text": "Rain 1",
+              "correct": false
+            },
+            {
+              "text": "Rain 0",
+              "correct": false
+            }
+          ],
+          "explain": "`library[1]` is Echo (index 0 is Rain). The playlist stored a reference to that same object, so `play_all` raised its plays to 1, and dropping the playlist didn't delete it. \"Echo 0\" treats the playlist's song as a copy; the Rain options count indexes from 1, and Rain was never played, so its count is 0.",
+          "verify": {
+            "kind": "output",
+            "truth": "playlist-driver",
+            "uses": [
+              "song-class",
+              "playlist-class"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-aggregation",
+          "question": "Explain why the relationship between Playlist and Song is aggregation, not composition. [3]",
+          "steps": [
+            "Look for where the Song objects are created.",
+            "Ask whether a song can belong to anything else.",
+            "Ask what happens to the songs when the playlist is deleted."
+          ],
+          "answer": "The Song objects are created outside the playlist and passed to `add`, so the playlist only stores references to them. The same song can be in the library and in several playlists at once. When a playlist is deleted, its songs still exist, because other references keep them, so the parts are independent of the whole.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "songs created outside and passed in; shared; survive the playlist",
+            "requires": [
+              [
+                "created outside",
+                "made outside"
+              ],
+              [
+                "several playlists",
+                "shared"
+              ],
+              [
+                "still exist",
+                "remain"
+              ]
+            ],
+            "forbids": [
+              "songs are deleted with the playlist",
+              "stores copies"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-total",
+          "question": "Construct the method `total_seconds()` (Java: `public int totalSeconds()`) for the Playlist class. It returns the total length, in seconds, of all the songs in the playlist. Don't use `sum`. [4]",
+          "steps": [
+            "The song lengths are private attributes of Song, so read each one through `get_seconds()` (Java `getSeconds()`).",
+            "Start a total at 0 before the loop, and add one song's length on each pass.",
+            "Java: an `ArrayList` uses `size()` and `get(i)`, not `.length` and `[i]`.",
+            "Return the total after the loop ends. The full answer is the code block below."
+          ],
+          "answer": "The block below earns all 4 marks: 1 for a total set to 0 before the loop; 1 for a loop over every song in the list; 1 for adding each song's length through its accessor `get_seconds()` (Java `getSeconds()`); 1 for returning the total after the loop.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "total from 0, loop over every song, add each through the accessor, return after the loop",
+            "requires": [
+              [
+                "set to 0",
+                "total set to 0"
+              ],
+              [
+                "every song",
+                "each song"
+              ],
+              [
+                "get_seconds()",
+                "getSeconds()"
+              ],
+              [
+                "returning the total",
+                "return the total"
+              ]
+            ],
+            "forbids": [
+              "sum("
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "playlist-total",
+          "python": "class Playlist:\n    def __init__(self, name):\n        self._name = name\n        self._songs = []\n\n    def add(self, song):\n        self._songs.append(song)\n\n    def total_seconds(self):\n        total = 0\n        for song in self._songs:\n            total = total + song.get_seconds()\n        return total",
+          "java": "public class Playlist {\n    private String name;\n    private ArrayList<Song> songs;\n\n    public Playlist(String name) {\n        this.name = name;\n        songs = new ArrayList<Song>();\n    }\n\n    public void add(Song song) {\n        songs.add(song);\n    }\n\n    public int totalSeconds() {\n        int total = 0;\n        for (int i = 0; i < songs.size(); i++) {\n            total = total + songs.get(i).getSeconds();\n        }\n        return total;\n    }\n}",
+          "caption": "Answer to the example above (Playlist shown with only `add` and the new method)."
+        },
+        {
+          "type": "check",
+          "id": "check-total-run",
+          "prompt": "Using the answer above: a playlist gets three songs, of 200, 230 and 185 seconds, in that order. What does `total_seconds()` (Java `totalSeconds()`) return?",
+          "hint": "Follow the total through three passes of the loop.",
+          "answer": {
+            "value": 615,
+            "tolerance": 0
+          },
+          "explain": "The total goes 0, 200, 430, 615, and is returned after the third pass.",
+          "verify": {
+            "kind": "output",
+            "truth": "playlist-total",
+            "uses": [
+              "song-class"
+            ],
+            "python": "run = Playlist(\"Run\")\nrun.add(Song(\"Rain\", 200))\nrun.add(Song(\"Echo\", 230))\nrun.add(Song(\"Dawn\", 185))\nprint(run.total_seconds())",
+            "java": "Playlist run = new Playlist(\"Run\");\nrun.add(new Song(\"Rain\", 200));\nrun.add(new Song(\"Echo\", 230));\nrun.add(new Song(\"Dawn\", 185));\nSystem.out.println(run.totalSeconds());"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-shared-plays",
+          "prompt": "With Song and Playlist from the first two code blocks: `wave = Song(\"Wave\", 210)`; playlists `a` and `b` each `add(wave)`; then `a.play_all()`, `b.play_all()` and `a.play_all()` run (Java: `playAll`). What does `wave.get_plays()` (Java `wave.getPlays()`) return?",
+          "hint": "How many Song objects called Wave exist?",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "There is one Wave object, and both playlists hold a reference to it. Each `play_all` call plays it once, so its count reaches 3. Thinking each playlist holds its own copy gives 0.",
+          "verify": {
+            "kind": "output",
+            "truth": "playlist-class",
+            "uses": [
+              "song-class"
+            ],
+            "python": "wave = Song(\"Wave\", 210)\na = Playlist(\"A\")\nb = Playlist(\"B\")\na.add(wave)\nb.add(wave)\na.play_all()\nb.play_all()\na.play_all()\nprint(wave.get_plays())",
+            "java": "Song wave = new Song(\"Wave\", 210);\nPlaylist a = new Playlist(\"A\");\nPlaylist b = new Playlist(\"B\");\na.add(wave);\nb.add(wave);\na.playAll();\nb.playAll();\na.playAll();\nSystem.out.println(wave.getPlays());"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-motors-passed-in",
+          "prompt": "A programmer changes Robot so that its constructor takes two Motor objects as parameters, made by the main program, and stores them. The main program also keeps its own references to the motors. What is the Robot–Motor relationship now?",
+          "hint": "Where are the motors created now, and can they outlive the robot?",
+          "options": [
+            {
+              "text": "aggregation",
+              "correct": true
+            },
+            {
+              "text": "composition",
+              "correct": false
+            },
+            {
+              "text": "inheritance",
+              "correct": false
+            },
+            {
+              "text": "no relationship",
+              "correct": false
+            }
+          ],
+          "explain": "The motors are created outside the robot and are still referred to by the main program, so they can outlive it: that is aggregation. Composition needs the whole to create and own its parts. Inheritance would mean a robot is a kind of motor. The robot still has Motor attributes, so a relationship does exist.",
+          "verify": {
+            "kind": "choice",
+            "truth": "aggregation"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Thinking a whole object holds copies of its parts. It holds references, so a change made to a part through one whole shows everywhere else that part is referred to."
+        }
+      ]
+    },
+    {
+      "id": "choosing",
+      "heading": "Choosing and showing the relationship",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school app links departments to teachers, and a timetable to its lesson slots. Before writing code, decide for each link whether the part can live on its own."
+        },
+        {
+          "type": "text",
+          "text": "Three questions decide it. 1. Is it has-a (the whole uses a part), not is-a (one class is a kind of another)? 2. Does the whole create the part, or is the part passed in? 3. Can the part be shared, or outlive the whole?"
+        },
+        {
+          "type": "text",
+          "text": "If the part is created elsewhere and can be shared or outlive the whole, it is aggregation. If only the whole makes and uses it, and it means nothing without the whole, it is composition."
+        },
+        {
+          "type": "text",
+          "text": "Trade-offs. Composition keeps the parts hidden inside the whole, so no other code can change them and their lifetime is easy to follow; but a part can't be shared, so two wholes that need the same data each hold their own. Aggregation stores a shared part once and lets many wholes use it; but any object holding it can change it, and the whole depends on a part it doesn't control."
+        },
+        {
+          "type": "text",
+          "text": "In a [[unified-modeling-language-class-diagram|UML class diagram]] ({{lesson:7.2}}), both are a line between the two classes with a diamond at the whole's end. The diamond is hollow for aggregation and filled for composition."
+        },
+        {
+          "type": "text",
+          "text": "Multiplicities go at each end of the line. Robot to Motor is 1 to 2. Playlist to Song is 0..* to 0..*, because a song can sit in many playlists. In composition the whole's end is at most 1 (usually exactly 1), because a part belongs to only one whole."
+        },
+        {
+          "type": "text",
+          "text": "Has-a versus is-a. [[inheritance|Inheritance]] ({{lesson:7.6}}) is is-a: a child class is a kind of its parent and reuses its code by extending it. Aggregation and composition reuse a class by using its objects as attributes. UML draws inheritance as a hollow triangle at the parent's end."
+        },
+        {
+          "type": "example",
+          "id": "ex-cinema-relationships",
+          "question": "A cinema's booking system has the classes Screen, Seat, Booking and Customer. A Screen object creates its Seat objects in its constructor, and no other object uses those seats. A Booking stores a reference to the Customer who made it; customers are kept in the cinema's customer list, and one customer can make many bookings. Identify the relationship between Screen and Seat and between Booking and Customer, justifying each. [4]",
+          "steps": [
+            "Screen and Seat: the screen creates the seats, and nothing else refers to them.",
+            "Booking and Customer: the customer is created elsewhere, kept in the list and shared by many bookings.",
+            "One mark for each relationship, one for each justification."
+          ],
+          "answer": "Screen and Seat is composition. The seats are created inside the Screen and are never shared, so they cannot exist outside it and are removed with it. Booking and Customer is aggregation. The Customer object exists independently in the customer list and is shared by several bookings, so it remains when a booking is deleted.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Screen-Seat composition (created inside, not shared); Booking-Customer aggregation (independent, shared, outlives a booking)",
+            "requires": [
+              "Screen and Seat is composition",
+              [
+                "created inside the Screen",
+                "created by the Screen"
+              ],
+              "Booking and Customer is aggregation",
+              [
+                "exists independently",
+                "shared by several bookings"
+              ]
+            ],
+            "forbids": [
+              "Seat inherits",
+              "Booking and Customer is composition"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-booking-pros-cons",
+          "question": "Outline one advantage and one disadvantage of the Booking class aggregating Customer objects, rather than storing its own copy of each customer's details. [4]",
+          "steps": [
+            "Advantage: think about where the customer's details are stored, and what happens when they change.",
+            "Disadvantage: think about who else can change a shared object.",
+            "Each point needs its reason in this scenario for the second mark."
+          ],
+          "answer": "Advantage: each customer's details are stored once, in one Customer object that every booking refers to. So an update, such as a new email address, reaches all of that customer's bookings at once, with no copies to keep in step. Disadvantage: the Customer object is shared, so any code holding a reference to it can change it. A mistaken change made for one booking then shows in every booking for that customer, and Booking also breaks if the Customer class's public methods change.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: stored once, updates reach every booking; disadvantage: shared object can be changed by other code, errors spread, Booking depends on Customer's methods",
+            "requires": [
+              [
+                "stored once"
+              ],
+              [
+                "reaches all",
+                "every booking"
+              ],
+              [
+                "can change it",
+                "shared"
+              ],
+              [
+                "shows in every booking",
+                "depends on"
+              ]
+            ],
+            "forbids": [
+              "deleted with the booking"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-uml-filled",
+          "prompt": "A UML class diagram shows a line between Timetable and Slot, with a filled diamond at the Timetable end and 0..40 at the Slot end. What does it show?",
+          "hint": "Which class has the diamond, and is it filled or hollow?",
+          "options": [
+            {
+              "text": "each Slot is part of one Timetable and cannot exist without it",
+              "correct": true
+            },
+            {
+              "text": "Slot objects exist on their own and can be shared by timetables",
+              "correct": false
+            },
+            {
+              "text": "Slot is a child class that inherits from Timetable",
+              "correct": false
+            },
+            {
+              "text": "each Timetable is part of one Slot",
+              "correct": false
+            }
+          ],
+          "explain": "The diamond sits at the whole's end, and filled means composition: up to 40 slots that belong to one timetable. Shared, independent slots would be aggregation, a hollow diamond. Inheritance is a hollow triangle. Reading the diamond end as the part reverses the whole and the part.",
+          "verify": {
+            "kind": "choice",
+            "truth": "each Slot is part of one Timetable and cannot exist without it"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-has-or-is",
+          "prompt": "A school app has Teacher, HeadOfDepartment (a teacher with extra duties) and Department, which holds the teachers who work in it. Teachers move between departments. Which pair of relationships is right?",
+          "hint": "Ask \"is a kind of\" for one pair and \"can it exist without\" for the other.",
+          "options": [
+            {
+              "text": "HeadOfDepartment inherits from Teacher; Department aggregates Teacher",
+              "correct": true
+            },
+            {
+              "text": "HeadOfDepartment aggregates Teacher; Department inherits from Teacher",
+              "correct": false
+            },
+            {
+              "text": "HeadOfDepartment inherits from Teacher; Department is composed of Teacher",
+              "correct": false
+            },
+            {
+              "text": "Department inherits from HeadOfDepartment; Teacher aggregates Department",
+              "correct": false
+            }
+          ],
+          "explain": "A head of department is a kind of teacher (is-a), so inheritance. A department has teachers who exist independently and move between departments, so aggregation, not composition. A department is not a kind of teacher or of head of department, so it inherits from neither, and a teacher doesn't hold departments.",
+          "verify": {
+            "kind": "choice",
+            "truth": "HeadOfDepartment inherits from Teacher; Department aggregates Teacher"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-inheritance-vs-aggregation",
+          "question": "Outline two differences between inheritance and aggregation. [4]",
+          "steps": [
+            "Each difference earns 2 marks: 1 for the inheritance side and 1 for the aggregation side.",
+            "Name both relationships in every point and join them with \"whereas\". A point about one relationship alone earns 1 mark at most.",
+            "Other differences mark schemes accept: inheritance builds a class hierarchy, whereas aggregation builds a whole–part structure."
+          ],
+          "answer": "Inheritance is an is-a relationship, in which the child class is a new, specialised type of its parent (a HeadOfDepartment is a Teacher), whereas aggregation is a has-a relationship, in which the whole stores objects of another class as attributes (a Department has Teachers). With inheritance a child class can override its parent's methods to change how it behaves, whereas with aggregation the whole can only call its parts' public methods and cannot change how they behave.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "inheritance is-a, new specialised type, can override; aggregation has-a, stores objects as attributes, only calls their public methods",
+            "requires": [
+              [
+                "is-a relationship"
+              ],
+              [
+                "specialised type",
+                "specialized type"
+              ],
+              [
+                "has-a relationship"
+              ],
+              [
+                "objects of another class as attributes",
+                "stores objects"
+              ],
+              [
+                "override"
+              ],
+              [
+                "public methods"
+              ]
+            ],
+            "forbids": [
+              "aggregation is an is-a",
+              "inheritance is a has-a",
+              "Department is a Teacher"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Making Robot inherit from Motor because a robot uses motors. A robot is not a kind of motor: give it Motor attributes (has-a) and keep inheritance for is-a."
+        },
+        {
+          "type": "mistake",
+          "text": "Putting the diamond at the part's end. It always sits against the whole, the class that has the parts."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Aggregation: a has-a relationship in which the whole stores references to parts that exist independently. The parts are typically made elsewhere and passed in, can be shared, and remain when the whole is deleted. UML: hollow diamond at the whole's end."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Composition: a has-a relationship in which the whole creates and owns its parts. They are not shared and cannot exist outside it, so they are removed with it. UML: filled diamond at the whole's end."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Has-a versus is-a: aggregation and composition reuse a class by holding its objects as attributes (a robot has motors); inheritance reuses it by extending it (a head of department is a teacher)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A whole object holds references to its parts, not copies: a change made to a shared part through one whole shows wherever else that part is referred to."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling a relationship composition just because one class stores objects of another. Ask whether the parts can exist without the whole: if they can, it is aggregation.",
+    "Using inheritance for a has-a link, such as Robot extends Motor. Inheritance is only for \"is a kind of\".",
+    "Thinking that deleting a whole deletes every part it refers to. An aggregated part stays as long as anything else still refers to it; only parts nothing else can reach go with the whole.",
+    "Reading a part's private attribute directly in a construct answer, such as `song._seconds` (Python) or `song.seconds` (Java, which won't compile from Playlist). Call the accessor: `get_seconds()` or `getSeconds()`.",
+    "Drawing the diamond at the part's end, or using a hollow diamond for composition. Filled is composition, hollow is aggregation, and both sit at the whole."
+  ],
+  "examTips": [
+    "Paper 2, \"State the relationship\": one word, aggregation or composition; mark schemes have also accepted \"has a\" where the answer is aggregation. \"Outline the relationship\": name it, then give the reason from the code or scenario: where the parts are created, and whether they can exist outside the whole.",
+    "\"Construct\" a method of the whole: loop over every part, read each through its accessor (the attributes are private) and return after the loop. In Java, a fixed-size array of parts can hold null in unused places, so check for null before calling a method on an element.",
+    "\"Distinguish\" or \"describe the difference\" between inheritance and aggregation: name both in every point, for example \"inheritance is an is-a relationship, whereas aggregation is a has-a relationship\".",
+    "When you draw the relationship, put the diamond at the whole's end (hollow for aggregation, filled for composition) and write the multiplicity at each end."
+  ],
+  "readingMinutes": 31
+}

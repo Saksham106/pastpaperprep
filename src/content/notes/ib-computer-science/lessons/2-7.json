@@ -1,0 +1,690 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "2.7",
+  "slug": "network-segmentation",
+  "title": "Network segmentation",
+  "level": "SL",
+  "topic": 2,
+  "summary": "[[network-segmentation|Network segmentation]] splits one network into smaller parts, so local traffic stays local and an attack in one part struggles to reach the rest. [[subnet|Subnets]] divide a network by IP address range, with a [[router|router]] between them. [[virtual-lan|VLANs]] divide it inside the [[switch|switches]], so devices can be grouped by role wherever they sit.",
+  "goals": [
+    {
+      "text": "Explain how network segmentation reduces congestion, improves performance and helps manage network resources.",
+      "bullets": [
+        "A2.2.4"
+      ]
+    },
+    {
+      "text": "Explain how segmentation improves security by containing an attack, and state its limits.",
+      "bullets": [
+        "A2.2.4"
+      ]
+    },
+    {
+      "text": "Describe how subnetting divides a network into address ranges joined by a router, and explain why broadcasts stay inside a subnet.",
+      "bullets": [
+        "A2.2.4"
+      ]
+    },
+    {
+      "text": "Describe how a VLAN groups devices on shared switches wherever they are, and explain its benefits and limits.",
+      "bullets": [
+        "A2.2.4"
+      ]
+    },
+    {
+      "text": "Distinguish a subnet from a VLAN, and evaluate a segmentation plan for an organisation.",
+      "bullets": [
+        "A2.2.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.7",
+    "1.12",
+    "2.1",
+    "2.2"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "network segmentation",
+    "what is a subnet",
+    "subnetting",
+    "VLAN virtual LAN",
+    "why split a network",
+    "subnet vs VLAN"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-router-switch",
+      "prompt": "Which device forwards data between two separate networks, using IP addresses?",
+      "hint": "One device works inside a LAN; another joins networks together.",
+      "options": [
+        {
+          "text": "a router",
+          "correct": true
+        },
+        {
+          "text": "a switch",
+          "correct": false
+        },
+        {
+          "text": "a wireless access point",
+          "correct": false
+        },
+        {
+          "text": "a modem",
+          "correct": false
+        }
+      ],
+      "explain": "A router forwards packets between networks by IP address. A switch works inside one LAN, a wireless access point only connects wireless devices to a LAN, and a modem converts signals for the line. Revise it in {{lesson:2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a router"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-virtualization",
+      "prompt": "One physical server runs three virtual machines, each with its own operating system. What is this called?",
+      "hint": "The machines exist in software, on shared hardware.",
+      "options": [
+        {
+          "text": "virtualization",
+          "correct": true
+        },
+        {
+          "text": "multitasking",
+          "correct": false
+        },
+        {
+          "text": "cloud storage",
+          "correct": false
+        },
+        {
+          "text": "clustering",
+          "correct": false
+        }
+      ],
+      "explain": "Software makes one physical computer act as several separate ones. Multitasking runs several programs on one operating system, cloud storage keeps files on remote servers, and clustering joins several machines to act as one. Revise it in {{lesson:1.12}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "virtualization"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-segment",
+      "heading": "Why segment a network?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A ship's hull is divided by watertight walls. If one compartment floods, the others stay dry and the ship stays afloat. Networks are divided for the same reason."
+        },
+        {
+          "type": "definition",
+          "term": "network segmentation",
+          "statement": "Dividing a network into smaller, separate parts called segments, so that traffic between segments must pass through a device that controls it, such as a router or firewall. It reduces congestion, improves performance and security, and limits how far a fault or an attack can spread.",
+          "plain": "Splitting one big network into smaller ones that are kept apart."
+        },
+        {
+          "type": "text",
+          "text": "A network with no segments is flat: every device can reach every other one directly."
+        },
+        {
+          "type": "text",
+          "text": "Physical segmentation gives each part its own switches and cables. Logical segmentation shares the hardware but keeps the traffic apart, with subnets or VLANs (next two sections)."
+        },
+        {
+          "type": "text",
+          "text": "Performance. Fewer devices share each segment, so less traffic competes for the same links. Traffic between two devices in one segment never crosses the rest of the network. So there is less congestion: the build-up of traffic that slows a network down."
+        },
+        {
+          "type": "text",
+          "text": "Security. An attacker or a worm that gets into one segment can't reach the others directly. Traffic between segments passes through a router or [[firewall|firewall]] with rules, such as \"card readers may talk only to the payment server\" ({{lesson:2.12}}). Sensitive data can sit in a segment that only the staff who need it can reach."
+        },
+        {
+          "type": "text",
+          "text": "Managing resources. Each segment can have its own rules and share of the bandwidth, so video lessons can be given priority over guest downloads. A fault is easier to find, because it stays in one segment. A new department gets its own segment without redesigning the rest, which helps [[scalability|scalability]]."
+        },
+        {
+          "type": "text",
+          "text": "Limits. Segmentation doesn't stop the first break-in; it limits how far an attack spreads afterwards. More devices and rules must be configured and maintained, which costs time and money. A wrong rule can block needed traffic, or leave a gap for an attacker."
+        },
+        {
+          "type": "example",
+          "id": "ex-segment-security",
+          "question": "A city library runs its public-access PCs, its staff PCs and its self-service book kiosks on one flat network. Explain two ways in which segmenting the network would improve its security. [4]",
+          "steps": [
+            "Point 1: what happens to an attacker on a public PC, then why that matters for the library.",
+            "Point 2: what the device between the segments can do, then its effect on the kiosks."
+          ],
+          "answer": "If a public-access PC is infected or misused, the attacker is confined to the public segment. So they cannot reach the staff PCs, which hold members' records, directly. Traffic between segments must pass through a router or firewall that applies rules. So the library can let the kiosks reach only the loans server and block every other connection.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "attacker confined to the public segment so staff PCs unreachable; traffic between segments filtered by rules at a router or firewall, so kiosks reach only the loans server",
+            "requires": [
+              [
+                "confined",
+                "contained",
+                "limited to"
+              ],
+              [
+                "cannot reach",
+                "can't reach"
+              ],
+              [
+                "router or firewall",
+                "firewall"
+              ],
+              "rules"
+            ],
+            "forbids": [
+              "stops all attacks",
+              "prevents every attack"
+            ]
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you weigh segmentation against other countermeasures, such as intrusion detection and multi-factor authentication.",
+          "lesson": "2.14"
+        },
+        {
+          "type": "check",
+          "id": "check-worm-contained",
+          "prompt": "A café has separate guest Wi-Fi and till segments. A guest's laptop, already infected with a worm, joins the guest Wi-Fi. What does the segmentation do?",
+          "hint": "Segmentation acts on traffic between segments, not on the laptop itself.",
+          "options": [
+            {
+              "text": "it stops the worm reaching the tills, unless the rules between segments allow it",
+              "correct": true
+            },
+            {
+              "text": "it removes the worm from the laptop",
+              "correct": false
+            },
+            {
+              "text": "it stops the laptop becoming infected in the first place",
+              "correct": false
+            },
+            {
+              "text": "it encrypts the guest traffic so the worm cannot read it",
+              "correct": false
+            }
+          ],
+          "explain": "Segmentation contains the worm. It doesn't clean devices or prevent infection, and it encrypts nothing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it stops the worm reaching the tills, unless the rules between segments allow it"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subnetting",
+      "heading": "Subnetting",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A postcode's first part names the area and the rest the street. An [[ip-address|IP address]] can be read the same way."
+        },
+        {
+          "type": "definition",
+          "term": "subnet",
+          "statement": "A logical subdivision of an IP network: a group of devices whose IP addresses all share the same first part, the network part, so the group has its own range of addresses. Devices in one subnet communicate directly; traffic to another subnet passes through a router.",
+          "plain": "One block of addresses, and the devices that use it."
+        },
+        {
+          "type": "text",
+          "text": "An IPv4 address is four numbers, such as 10.40.2.15 ({{lesson:2.8}}). In the school below, the first three numbers name the subnet and the last names the device. So 10.40.2.15 is device 15 in subnet 10.40.2.x: the addresses that start 10.40.2."
+        },
+        {
+          "type": "text",
+          "text": "Subnetting divides one network's addresses into several subnets, usually one per group of users or devices. Other networks split addresses at other points, so subnets can be larger or smaller."
+        },
+        {
+          "type": "figure",
+          "id": "2-7-subnets",
+          "alt": "Diagram of one network divided into three subnets. Three dashed frames sit side by side. The left frame, labelled Subnet 10.40.1.x: office, holds an office PC and a printer at the top and a switch below them. The middle frame, labelled Subnet 10.40.2.x: classrooms, holds two laptops at the top and a switch below them. The right frame, labelled Subnet 10.40.3.x: CCTV, holds two cameras at the top and a switch below them. In each frame, a two-headed arrow joins each device to its switch. Below the frames, in the centre, is a router, and a two-headed arrow joins each of the three switches to it.",
+          "caption": "One router joins three subnets. Each subnet has its own switch and its own address range."
+        },
+        {
+          "type": "text",
+          "text": "Inside a subnet, devices reach each other through a [[switch|switch]], which forwards frames by MAC address. Traffic for another subnet goes to the [[router|router]], which forwards it by IP address. The router is each subnet's default [[gateway|gateway]]: its way out to every other network."
+        },
+        {
+          "type": "text",
+          "text": "Broadcasts. Some messages go to every device on the local network at once, such as a new laptop's DHCP request for an address ({{lesson:2.3}}). Switches pass a broadcast to every device in the subnet, but a router does not pass it on. So each broadcast stays in its own subnet."
+        },
+        {
+          "type": "text",
+          "text": "This is why subnetting reduces congestion. On a flat network of 800 devices, each device must handle the broadcasts of the other 799. Split into eight subnets of 100, each device hears the broadcasts of only 99 others, and every link carries less."
+        },
+        {
+          "type": "text",
+          "text": "Problems are trapped too. A broadcast storm, where broadcasts multiply out of control, or a faulty device flooding the network, stays in one subnet."
+        },
+        {
+          "type": "example",
+          "id": "ex-subnet-congestion",
+          "question": "A sixth-form college has 900 laptops, PCs and printers on one flat LAN. When lessons start, hundreds of laptops join the network at once and it slows down. Explain how dividing the LAN into subnets would reduce this congestion. [4]",
+          "steps": [
+            "Make a point, then expand it with its effect. Do this twice.",
+            "Point 1: where each broadcast goes. Point 2: what happens to a problem in one subnet."
+          ],
+          "answer": "After subnetting, each broadcast sent by a joining laptop stays inside its own subnet, because the router does not pass it on. So each device receives far fewer broadcasts, which frees bandwidth for real data. A problem such as a broadcast storm or an overloaded link is also isolated within one subnet. So the other subnets are not slowed down and keep working at normal speed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "broadcasts stay inside their subnet because the router does not pass them on; fewer broadcasts per device frees bandwidth; problems isolated in one subnet so the others keep working",
+            "requires": [
+              [
+                "stays inside its own subnet",
+                "stay inside",
+                "confined"
+              ],
+              "fewer broadcasts",
+              [
+                "frees bandwidth",
+                "free bandwidth"
+              ],
+              [
+                "isolated",
+                "contained"
+              ],
+              "other subnets"
+            ],
+            "forbids": [
+              "adds bandwidth",
+              "more bandwidth to the network"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-router-role",
+          "question": "Describe the role of the router in a network that is divided into subnets. [3]",
+          "steps": [
+            "What does the router join, and what does it read to forward data?",
+            "What does it refuse to pass on? What else can it control?"
+          ],
+          "answer": "The router connects the subnets and forwards packets from one subnet to another using the destination IP address. It does not pass broadcasts on, so each broadcast stays in the subnet where it was sent. It can also apply rules that decide which traffic may pass between subnets, such as blocking the CCTV subnet from the office subnet.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "connects subnets and forwards by IP address; does not pass broadcasts on; applies rules on traffic between subnets",
+            "requires": [
+              "forwards packets",
+              "IP address",
+              [
+                "does not pass broadcasts",
+                "broadcasts on"
+              ],
+              "rules"
+            ],
+            "forbids": [
+              "by MAC address",
+              "passes broadcasts to every subnet"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-subnet-path",
+          "prompt": "In the school in the figure, a laptop at 10.40.2.31 prints on a printer at 10.40.1.8. Which devices does the print job pass through on its way?",
+          "hint": "Compare the first three numbers of the two addresses.",
+          "options": [
+            {
+              "text": "the classroom switch, the router, then the office switch",
+              "correct": true
+            },
+            {
+              "text": "the classroom switch only",
+              "correct": false
+            },
+            {
+              "text": "the router only, without passing through any switch",
+              "correct": false
+            },
+            {
+              "text": "the office switch only",
+              "correct": false
+            }
+          ],
+          "explain": "10.40.2 and 10.40.1 are different subnets, so the job crosses the router between the two switches. A switch alone can't link subnets, and each device reaches the router through its own switch.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the classroom switch, the router, then the office switch"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-broadcast-count",
+          "prompt": "A warehouse has 240 computers and scanners on one flat LAN. It is split into 6 subnets of 40 machines each, joined by a router. One scanner sends a broadcast. How many other machines receive it now?",
+          "hint": "Which machines share a subnet with the scanner?",
+          "answer": {
+            "value": 39,
+            "tolerance": 0
+          },
+          "explain": "The router stops the broadcast at the subnet's edge, so 40 − 1 = 39 machines receive it, not 239.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "240/6 - 1",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "vlans",
+      "heading": "Virtual LANs (VLANs)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A firm's sales staff and designers sit mixed together on two floors. It wants them on separate networks, without moving desks or laying cables."
+        },
+        {
+          "type": "definition",
+          "term": "virtual LAN (VLAN)",
+          "statement": "A group of devices, set up by configuring switch ports, that behaves as a separate LAN even though it shares the same physical switches and cables as other VLANs, whatever the devices' physical location. Traffic between VLANs must pass through a router, or a switch that can also route.",
+          "plain": "A separate network made in software on shared switches."
+        },
+        {
+          "type": "text",
+          "text": "A [[virtual-lan|VLAN]] is a kind of [[virtualization|virtualization]]: one physical switch acts as several separate ones, each with its own [[local-area-network|LAN]]."
+        },
+        {
+          "type": "text",
+          "text": "How it works. An administrator gives each switch port a VLAN number, such as 10 for sales and 20 for design. The switch forwards a frame only to ports in the same VLAN as the port it arrived on, including any link to another switch that carries that VLAN. So a broadcast reaches only its own VLAN."
+        },
+        {
+          "type": "text",
+          "text": "Two switches can share one cable for all the VLANs. Each frame on it carries a tag with its VLAN number, so the far switch knows which ports may receive it."
+        },
+        {
+          "type": "figure",
+          "id": "2-7-vlans",
+          "alt": "Diagram of two VLANs across two floors. A dashed frame on the left, labelled Floor 1, holds a sales PC marked VLAN 10 and a design PC marked VLAN 20 at the top, each joined by a two-headed arrow to a switch below them. A dashed frame on the right, labelled Floor 2, holds the same: a sales PC marked VLAN 10 and a design PC marked VLAN 20, each joined by a two-headed arrow to a switch below them. The two switches are joined by a single two-headed arrow labelled tagged frames. Below the Floor 1 frame, a router is joined to the Floor 1 switch by a two-headed arrow labelled traffic between VLANs. The two sales PCs are drawn in one colour and the two design PCs in another.",
+          "caption": "The sales PCs form one VLAN and the design PCs another, although each floor's PCs share one switch."
+        },
+        {
+          "type": "text",
+          "text": "Devices in different VLANs can't exchange frames directly, even on one switch. Their traffic goes through a router, which can filter it. Each VLAN usually has its own subnet, so the router tells the groups apart by IP address."
+        },
+        {
+          "type": "text",
+          "text": "Benefits. Grouping is by role, not by where people sit. When someone moves desk, their port's VLAN is changed in software, with no rewiring. One switch serves several groups, so fewer switches are needed. Broadcasts stay contained and access between groups is controlled, as with any segmentation."
+        },
+        {
+          "type": "text",
+          "text": "Limits. VLANs need configurable switches and skilled staff. A port set to the wrong VLAN puts a device in the wrong group, which can expose data. The VLANs share hardware, so a failed switch, or a busy cable between switches, affects every VLAN on it."
+        },
+        {
+          "type": "example",
+          "id": "ex-vlan-advantages",
+          "question": "An architecture firm on three floors regroups its staff into new project teams every few months. Each team needs its own network. Explain two advantages of using VLANs rather than separate switches and cabling for each team. [4]",
+          "steps": [
+            "Advantage 1: how a team is regrouped, then the effect on time and cost.",
+            "Advantage 2: where team members can sit, or how much hardware is needed, then the effect."
+          ],
+          "answer": "VLAN membership is set in the switches' software, so a team is regrouped by changing which VLAN each port belongs to. No cables need to be moved or laid, so each reorganisation is quick and cheap. A VLAN groups devices wherever they are, so team members on different floors can share one network. The same switches serve every team, so the firm needs fewer switches than it would for one physical network per team.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "membership set in switch software so regrouping needs no rewiring, quick and cheap; devices grouped wherever they are, and shared switches mean fewer switches",
+            "requires": [
+              [
+                "software",
+                "configuring"
+              ],
+              [
+                "no cables",
+                "no rewiring"
+              ],
+              [
+                "wherever",
+                "different floors"
+              ],
+              "fewer switches"
+            ],
+            "forbids": [
+              "new cables for each team"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-vlan-broadcast",
+          "prompt": "An 8-port switch, linked to no other switch, has ports 1 to 4 in VLAN 10 and ports 5 to 8 in VLAN 20. The PC on port 2 sends a broadcast. Which ports does it go out of?",
+          "hint": "A broadcast stays inside the VLAN it came from.",
+          "options": [
+            {
+              "text": "ports 1, 3 and 4",
+              "correct": true
+            },
+            {
+              "text": "every port except port 2",
+              "correct": false
+            },
+            {
+              "text": "ports 5 to 8",
+              "correct": false
+            },
+            {
+              "text": "none, because switches never forward broadcasts",
+              "correct": false
+            }
+          ],
+          "explain": "Port 2 is in VLAN 10, so only the other VLAN 10 ports get it. Every other port would be right only without VLANs, VLAN 20 never sees it, and switches do forward broadcasts, but only within the VLAN.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ports 1, 3 and 4"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-vlan-same-switch",
+          "prompt": "On one switch that cannot route, a PC on a port in VLAN 10 sends a file to a printer on a port in VLAN 20. How does the file reach the printer?",
+          "hint": "Can a switch pass frames from one VLAN to another?",
+          "options": [
+            {
+              "text": "through a router, then back through the switch",
+              "correct": true
+            },
+            {
+              "text": "straight across the switch, because both devices are on it",
+              "correct": false
+            },
+            {
+              "text": "it cannot reach the printer by any route",
+              "correct": false
+            },
+            {
+              "text": "through the wireless access point",
+              "correct": false
+            }
+          ],
+          "explain": "The switch keeps the VLANs apart, so the frames can't cross it directly; the traffic goes via a router, which links them if its rules allow. Separate VLANs can still talk through the router, and a wireless access point doesn't join VLANs.",
+          "verify": {
+            "kind": "choice",
+            "truth": "through a router, then back through the switch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compared",
+      "heading": "Subnets and VLANs compared",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A car park can be split by painted lines or by walls. Both make separate areas, in different ways."
+        },
+        {
+          "type": "text",
+          "text": "Subnets and VLANs both divide a network logically, but they work at different layers of the [[tcp-ip-model|TCP/IP model]] ({{lesson:2.2}})."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} & \\text{Subnet} & \\text{VLAN} \\\\ \\hline \\text{Groups devices by} & \\text{IP address range} & \\text{switch port settings} \\\\ \\text{TCP/IP layer} & \\text{internet} & \\text{network interface} \\\\ \\text{Groups kept apart by} & \\text{a router} & \\text{the switches} \\\\ \\text{Moving a device to a group} & \\text{give it an address in the range} & \\text{change its port's VLAN} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "They work together: most organisations give each VLAN its own subnet. The switches keep the groups apart; the router controls what passes between them."
+        },
+        {
+          "type": "text",
+          "text": "Physical segmentation, with separate switches and cables, separates most strongly: no wrong VLAN setting can join the parts. It costs most and is hardest to change, so it suits the most sensitive systems."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-subnet-vlan",
+          "question": "Distinguish between a subnet and a VLAN. [4]",
+          "steps": [
+            "Each sentence names both, joined by \"whereas\".",
+            "Cover what each groups by, its layer, how a device joins, and what keeps the groups apart."
+          ],
+          "answer": "A subnet groups devices by a range of IP addresses, whereas a VLAN groups devices by the switch ports they are connected to. A subnet works at the internet layer, whereas a VLAN works at the network interface layer, inside the switches. A device's subnet comes from the IP address it is given, whereas its VLAN is set on its switch port, so it can be moved without changing the device. Subnets are kept apart by a router, whereas VLANs are kept apart inside the switches, which forward each frame only to ports in its VLAN.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "IP address range vs switch ports; internet layer vs network interface layer; address setting vs port setting; router vs switches keep them apart",
+            "requires": [
+              "range of IP addresses",
+              "switch ports",
+              "whereas",
+              "internet layer",
+              "network interface layer",
+              [
+                "kept apart by a router",
+                "router"
+              ]
+            ],
+            "forbids": [
+              "VLAN needs its own switches",
+              "separate cables for each VLAN"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-hotel",
+          "question": "A hotel runs its guest Wi-Fi, its front-desk PCs and its card-payment terminals on one flat network. It plans to put each group in its own VLAN with its own subnet, with rules at the router between them. Evaluate this plan. [6]",
+          "steps": [
+            "Give benefits for this hotel: security for card data, and performance for staff.",
+            "Give limitations: configuration and its risks, and what segmentation can't do.",
+            "End with a judgement for the hotel, with a reason."
+          ],
+          "answer": "Guests' devices can't be trusted, so keeping them in their own VLAN stops an infected guest laptop reaching the payment terminals or front-desk PCs directly. The router's rules can let the payment terminals talk only to the payment provider, which protects card data even if another group is attacked. Broadcasts from hundreds of guest devices stay in the guest VLAN, so the front-desk PCs and terminals face less congestion and stay responsive. The VLANs share the hotel's existing switches and cables, so the plan needs no rewiring and costs less than separate physical networks. However, it needs configurable switches and skilled staff, and a port set to the wrong VLAN could put a guest device among the payment terminals. Segmentation also does not stop the first infection, so the hotel still needs updates, strong passwords and staff training. On balance, the plan suits the hotel, because protecting card data and keeping the front desk responsive outweigh the cost of configuring and checking the VLANs carefully.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "benefits: guests contained, payment terminals limited by rules, guest broadcasts contained, no rewiring; limits: skills and misconfiguration risk, doesn't stop first infection; judgement",
+            "requires": [
+              "own VLAN",
+              "payment terminals",
+              "rules",
+              "Broadcasts",
+              "no rewiring",
+              "However",
+              "wrong VLAN",
+              [
+                "does not stop",
+                "doesn't stop"
+              ],
+              "On balance"
+            ],
+            "forbids": [
+              "stops all attacks",
+              "makes the network secure"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-strongest-separation",
+          "prompt": "A bank branch's cash-machine controllers must stay separate from the staff PCs, even if someone mistypes a switch setting. Which approach suits it best?",
+          "hint": "Which kind of separation doesn't depend on any switch setting?",
+          "options": [
+            {
+              "text": "physical segmentation, with separate switches and cables",
+              "correct": true
+            },
+            {
+              "text": "a VLAN on the shared switches",
+              "correct": false
+            },
+            {
+              "text": "a separate subnet on the shared switches",
+              "correct": false
+            },
+            {
+              "text": "a flat network with strong passwords",
+              "correct": false
+            }
+          ],
+          "explain": "Only separate hardware survives a wrong switch setting. Groups on shared switches can be joined by one mistake; a flat network isn't segmented.",
+          "verify": {
+            "kind": "choice",
+            "truth": "physical segmentation, with separate switches and cables"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Network segmentation: separate segments, with traffic between them passing through a router or firewall. It reduces congestion, contains faults and limits how far an attack spreads, but does not stop the first break-in."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Subnet: devices whose IP addresses share the same network part. A switch forwards traffic within a subnet; a router forwards traffic between subnets and does not pass broadcasts on, so each broadcast stays in its own subnet."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "VLAN: switch ports configured to act as a separate LAN on shared switches, wherever the devices are. A switch forwards a frame only to ports in the same VLAN, or to a link to another switch that carries it; traffic between VLANs needs a router or a switch that can route."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Subnet versus VLAN: a subnet groups by IP address range, at the internet layer, kept apart by a router; whereas a VLAN groups by switch port, at the network interface layer, kept apart inside the switches. Each VLAN usually has its own subnet."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Limits: more devices and rules to configure and maintain; a wrong setting can block needed traffic or expose data; VLANs sharing a switch all fail if it fails."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that segmentation prevents attacks. It limits how far an attack spreads once inside; the first break-in still needs other defences.",
+    "Saying a switch passes traffic between subnets or VLANs. An ordinary switch forwards traffic inside one group; between groups it goes through a router (or a switch that can route), which can filter it.",
+    "Thinking a VLAN needs its own switches and cables. VLANs share the same hardware, and devices on different floors can be in one VLAN.",
+    "Claiming subnetting adds bandwidth. It adds no capacity; it keeps broadcasts and local traffic inside each subnet, so less traffic competes on each link.",
+    "Writing only \"it makes the network faster\". Give cause and effect: broadcasts stay in one subnet, so each device receives fewer."
+  ],
+  "examTips": [
+    "\"Explain how subnetting reduces congestion\" (Paper 1, section A): make two points, each with its expansion. The 2027 specimen mark scheme accepts, among others: broadcasts stay in one subnet, so each device receives fewer and bandwidth is freed; a broadcast storm stays in one subnet, so the rest keep working; each department's traffic is kept apart, so different types of data don't compete; quality of service (QoS) rules prioritise critical traffic, so it isn't slowed by less critical traffic.",
+    "\"Distinguish\" a subnet from a VLAN: name both in every sentence, joined by \"whereas\" (IP address range versus switch ports).",
+    "\"Evaluate\" segmentation for a case study (Paper 1, section B): weigh containment and performance against cost, complexity and the fact that it doesn't stop the first breach. Then judge for that organisation's users and data."
+  ],
+  "readingMinutes": 28
+}

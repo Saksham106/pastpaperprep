@@ -1,0 +1,875 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "6.16",
+  "slug": "recursion",
+  "title": "Recursion",
+  "level": "AHL",
+  "topic": 6,
+  "summary": "[[recursion|Recursion]] solves a problem by having a [[function|function]] call itself on a smaller version of the same problem, until it reaches a [[base-case|base case]] it can answer directly. It gives short solutions to problems made of smaller copies of themselves, such as [[quicksort|quicksort]], binary trees and fractals, but every call takes memory on the call stack.",
+  "goals": [
+    {
+      "text": "Define recursion and the base case, and trace a recursive function.",
+      "bullets": [
+        "B2.4.4"
+      ]
+    },
+    {
+      "text": "Explain how the call stack stores each call, and why deep recursion can overflow.",
+      "bullets": [
+        "B2.4.4"
+      ]
+    },
+    {
+      "text": "Describe quicksort, trace its partition and construct its recursive method.",
+      "bullets": [
+        "B2.4.4"
+      ]
+    },
+    {
+      "text": "Weigh recursion against a loop, including quicksort's time and memory.",
+      "bullets": [
+        "B2.4.4"
+      ]
+    },
+    {
+      "text": "Explain why fractals, binary tree traversal and sorting suit recursion.",
+      "bullets": [
+        "B2.4.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "6.8",
+    "6.12",
+    "6.13",
+    "6.15"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "recursive function",
+    "base case",
+    "quicksort python",
+    "quicksort java",
+    "recursion vs iteration",
+    "stack overflow recursion"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-nested-calls",
+      "prompt": "Python: `def triple(x): return x * 3`. Java: `static int triple(int x) { return x * 3; }`. What does `print(triple(triple(2)))` print?",
+      "hint": "The inner call runs first.",
+      "answer": {
+        "value": 18,
+        "tolerance": 0
+      },
+      "explain": "`triple(2)` returns 6, and `triple(6)` returns 18. Revise it in {{lesson:6.12}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "3*(3*2)",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-stack-pop",
+      "prompt": "5, then 8, then 2 are pushed onto an empty stack. One item is then popped. Which?",
+      "hint": "A stack is last in, first out.",
+      "options": [
+        {
+          "text": "the last item pushed, 2",
+          "correct": true
+        },
+        {
+          "text": "the first item pushed, 5",
+          "correct": false
+        },
+        {
+          "text": "the middle item, 8",
+          "correct": false
+        }
+      ],
+      "explain": "Pop removes the top item, the one pushed last. Revise it in {{lesson:6.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the last item pushed, 2"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-nested-big-o",
+      "prompt": "A loop runs n times, and inside it another loop runs n times. Which Big O describes the time complexity?",
+      "hint": "Count how often the inner body runs.",
+      "options": [
+        {
+          "text": "quadratic, O(n²)",
+          "correct": true
+        },
+        {
+          "text": "linear, O(n)",
+          "correct": false
+        },
+        {
+          "text": "logarithmic, O(log n)",
+          "correct": false
+        }
+      ],
+      "explain": "The inner body runs n × n times: O(n²). Revise it in {{lesson:6.13}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "quadratic, O(n²)"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "what",
+      "heading": "What recursion is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To count the people ahead of you in a queue, ask the person in front how many are ahead of them, then add one. They ask the next person, and so on, to the front."
+        },
+        {
+          "type": "definition",
+          "term": "recursion",
+          "statement": "A technique in which a function (a method in Java) calls itself to solve a smaller version of the same problem. Each call moves closer to the base case, where the calls stop.",
+          "plain": "Solve a problem by first solving a smaller copy of it."
+        },
+        {
+          "type": "definition",
+          "term": "base case",
+          "statement": "The case of a recursive function that returns its answer directly, without calling itself again, so the chain of calls stops.",
+          "plain": "The smallest version of the problem, answered straight away."
+        },
+        {
+          "type": "text",
+          "text": "The other part is the recursive case. It calls the function again with a [[parameter|parameter]] closer to the base case, then uses that call's [[return-value|return value]] to build its own answer."
+        },
+        {
+          "type": "text",
+          "text": "The digit sum of 4072 is 4 + 0 + 7 + 2 = 13: the last digit, 2, plus the digit sum of 407. A one-digit number is its own digit sum, so that is the base case."
+        },
+        {
+          "type": "code",
+          "id": "code-digit-sum",
+          "python": "def digit_sum(n):\n    if n < 10:\n        return n\n    return n % 10 + digit_sum(n // 10)",
+          "java": "public static int digitSum(int n) {\n    if (n < 10) {\n        return n;\n    }\n    return n % 10 + digitSum(n / 10);\n}",
+          "caption": "A recursive digit sum. The base case is a one-digit number."
+        },
+        {
+          "type": "text",
+          "text": "`n % 10` is the last digit, and `n // 10` drops it. In Java, `n / 10` does the same, because both values are `int`."
+        },
+        {
+          "type": "text",
+          "text": "Trace `print(digit_sum(4072))`. Read the calls downwards, then the returns upwards."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|l|c} \\text{call} & n & n < 10? & \\text{returns} & \\text{Output} \\\\ \\hline \\text{digit\\_sum(4072)} & 4072 & \\text{no} & 2 + 11 = 13 & \\\\ \\text{digit\\_sum(407)} & 407 & \\text{no} & 7 + 4 = 11 & \\\\ \\text{digit\\_sum(40)} & 40 & \\text{no} & 0 + 4 = 4 & \\\\ \\text{digit\\_sum(4)} & 4 & \\text{yes} & 4 & \\\\  & & & & 13 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "The base case, `digit_sum(4)`, returns 4 first. Each waiting call then adds its digit and returns: 4, 11, then 13, which is printed."
+        },
+        {
+          "type": "example",
+          "id": "ex-digit-sum-output",
+          "question": "Using `digit_sum` (Java: `digitSum`) above, trace `print(digit_sum(90518))` and state its output. [3]",
+          "steps": [
+            "Each call splits off the last digit and calls itself on the rest, until one digit is left.",
+            "$\\begin{array}{l|c|c|l|c} \\text{call} & n & n < 10? & \\text{returns} & \\text{Output} \\\\ \\hline \\text{digit\\_sum(90518)} & 90518 & \\text{no} & 8 + 15 = 23 & \\\\ \\text{digit\\_sum(9051)} & 9051 & \\text{no} & 1 + 14 = 15 & \\\\ \\text{digit\\_sum(905)} & 905 & \\text{no} & 5 + 9 = 14 & \\\\ \\text{digit\\_sum(90)} & 90 & \\text{no} & 0 + 9 = 9 & \\\\ \\text{digit\\_sum(9)} & 9 & \\text{yes} & 9 & \\\\  & & & & 23 \\end{array}$",
+            "The base case returns 9, and the returns build up: 9, 14, 15, 23. Check: 9 + 0 + 5 + 1 + 8 = 23."
+          ],
+          "answer": "It prints 23.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-digit-sum",
+            "python": "print(digit_sum(90518))",
+            "java": "System.out.println(digitSum(90518));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-digit-sum-zeros",
+          "prompt": "What does `print(digit_sum(6006))` print?",
+          "hint": "A zero digit still makes a call; it just adds 0.",
+          "answer": {
+            "value": 12,
+            "tolerance": 0
+          },
+          "explain": "The calls are on 6006, 600, 60 and 6. The base case returns 6, then 0 + 6, 0 + 6 and 6 + 6 = 12.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-digit-sum",
+            "python": "print(digit_sum(6006))",
+            "java": "System.out.println(digitSum(6006));"
+          }
+        }
+      ]
+    },
+    {
+      "id": "call-stack",
+      "heading": "The call stack: how recursion uses memory",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A recipe says \"make the sauce on page 40\". You keep a finger in the recipe, cook from page 40, then come back to where you stopped."
+        },
+        {
+          "type": "text",
+          "text": "A program keeps its place on a [[stack|stack]] in memory, the call stack. Each call pushes a stack frame holding its parameters, local variables and return address: the point in the calling code to carry on from."
+        },
+        {
+          "type": "figure",
+          "id": "6-16-call-stack",
+          "alt": "A call stack drawn as a column of four boxes, read from the bottom up. Bottom: digit_sum(4072): waits to add 2. Above it: digit_sum(407): waits to add 7. Above that: digit_sum(40): waits to add 0. Top, highlighted: digit_sum(4): base case, returns 4. An arrow labelled top points at the top box.",
+          "caption": "Figure 1. The call stack at its deepest point during `digit_sum(4072)` (Java: `digitSum`). Only the top frame is running."
+        },
+        {
+          "type": "text",
+          "text": "When a call returns, its frame is popped and its value goes to the frame below, which carries on. Frames leave in reverse order: last in, first out."
+        },
+        {
+          "type": "text",
+          "text": "Memory. The stack holds a frame for every call still waiting, so `digit_sum` on a d-digit number needs d frames: its [[space-complexity|space complexity]] is O(d). A loop reuses the same few variables: O(1)."
+        },
+        {
+          "type": "text",
+          "text": "Stack overflow. The call stack has a fixed size. Recursion that goes too deep, or never reaches its [[base-case|base case]], runs out of room: Python stops with a `RecursionError` (by default after about 1000 nested calls), and Java throws a `StackOverflowError`."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-stack",
+          "question": "Explain how a stack is used when a recursive method runs. [4]",
+          "steps": [
+            "Follow the calls: what is pushed, when the pushing stops, and what is popped, in which order."
+          ],
+          "answer": "Each time the method is called, a frame holding its parameters, local variables and return address is pushed onto the call stack. Each recursive call pushes a new frame on top of the calls still waiting. When the base case is reached, that call returns and its frame is popped. The waiting calls then finish and are popped in reverse order, last in first out, each passing its return value to the call below.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "frame pushed per call; recursive calls stack up; base case returns and is popped; others popped in reverse order (LIFO)",
+            "requires": [
+              "pushed",
+              "return address",
+              "base case",
+              "popped",
+              [
+                "reverse order",
+                "last in first out"
+              ]
+            ],
+            "forbids": [
+              "first in first out"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Work after the recursive call happens on the way back, as frames are popped. In this method, a one-digit number is the base case."
+        },
+        {
+          "type": "code",
+          "id": "code-show-digits",
+          "python": "def show_digits(n):\n    if n >= 10:\n        show_digits(n // 10)\n    print(n % 10)",
+          "java": "public static void showDigits(int n) {\n    if (n >= 10) {\n        showDigits(n / 10);\n    }\n    System.out.println(n % 10);\n}",
+          "caption": "Prints each digit on its own line. The print comes after the recursive call."
+        },
+        {
+          "type": "check",
+          "id": "check-show-digits",
+          "prompt": "What does `show_digits(318)` (Java: `showDigits(318)`) print? The options list the printed lines in order.",
+          "hint": "Which call prints first: the one on 318, or the one on 3?",
+          "options": [
+            {
+              "text": "3 1 8",
+              "correct": true
+            },
+            {
+              "text": "8 1 3",
+              "correct": false
+            },
+            {
+              "text": "318",
+              "correct": false
+            },
+            {
+              "text": "8",
+              "correct": false
+            }
+          ],
+          "explain": "318 calls 31, which calls 3. The base case prints 3 first; then the frames for 31 and 318 print 1 and 8. 8 1 3 needs the print before the call; every frame prints one digit.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-show-digits",
+            "python": "show_digits(318)",
+            "java": "showDigits(318);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-frames",
+          "prompt": "During `digit_sum(5038216)`, how many `digit_sum` frames are on the call stack at its deepest point?",
+          "hint": "One frame for every call still waiting, down to the base case.",
+          "answer": {
+            "value": 7,
+            "tolerance": 0
+          },
+          "explain": "One call per digit, on 5038216, 503821, 50382, 5038, 503, 50 and 5.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "floor(log(5038216, 10)) + 1",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "quicksort",
+      "heading": "Quicksort",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A teacher sorting test papers by mark picks one paper, puts lower marks on its left and the rest on its right, then sorts each smaller pile the same way."
+        },
+        {
+          "type": "definition",
+          "term": "quicksort",
+          "statement": "A recursive sorting algorithm. It chooses a pivot and partitions the list: items smaller than the pivot go before it and the rest after it, which puts the pivot in its final position. It then quicksorts each part. A part with fewer than two items is the base case.",
+          "plain": "Pick a pivot, split the list around it, then sort each side the same way."
+        },
+        {
+          "type": "text",
+          "text": "After one partition the pivot never moves again. Each side is a smaller list of the same kind, so the same method sorts it."
+        },
+        {
+          "type": "figure",
+          "id": "6-16-partition",
+          "alt": "Two rows of seven array cells with the indexes 0 to 6 written above the first row. The row labelled before holds 38, 81, 14, 63, 59, 27 and 46; the last cell, 46, is highlighted and an arrow labelled pivot points up at index 6. The row labelled after holds 38, 14, 27, 46, 59, 81 and 63; the cell at index 3, holding 46, is highlighted and an arrow labelled pivot, p = 3 points up at it. The three values before it, 38, 14 and 27, are all smaller than 46, and the three after it, 59, 81 and 63, are all larger.",
+          "caption": "Figure 2. One partition, with the last item, 46, as the pivot. 46 ends in its final place, index 3; indexes 0 to 2 and 4 to 6 still need sorting."
+        },
+        {
+          "type": "figure",
+          "id": "6-16-quicksort-calls",
+          "alt": "A tree of the calls quicksort makes to sort 38, 81, 14, 63, 59, 27, 46, with an arrow from each call down to each call it makes. The top box, 38 81 14 63 59 27 46 with pivot 46, has arrows to two boxes: 38 14 27 with pivot 27 on the left, and 59 81 63 with pivot 63 on the right. The box 38 14 27 has arrows to two boxes, 14 and 38. The box 59 81 63 has arrows to two boxes, 59 and 81. These four bottom boxes hold one item each, are labelled base case and are highlighted; they make no further calls.",
+          "caption": "Figure 3. Every call quicksort makes for this list. Calls on one item are base cases."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-quicksort",
+          "question": "Without writing code, describe the steps quicksort follows to sort a list. [5]",
+          "steps": [
+            "Paper 2's algorithmic-thinking question wants numbered steps in words. Mark schemes give a mark for the base case and for the repeat."
+          ],
+          "answer": "1. If the part being sorted has fewer than two items, stop, because it is already sorted. 2. Otherwise, choose a pivot, such as the last item of the part. 3. Partition the part: move every item smaller than the pivot before it and every other item after it, so the pivot is in its final position. 4. Repeat from step 1 for the part before the pivot. 5. Repeat from step 1 for the part after the pivot; when every part has fewer than two items, the whole list is sorted.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "base case fewer than two items; choose pivot; partition smaller before, rest after, pivot in final position; repeat on each part",
+            "requires": [
+              [
+                "fewer than two items",
+                "one item"
+              ],
+              "choose a pivot",
+              "smaller than the pivot",
+              "final position",
+              "part before the pivot",
+              "part after the pivot"
+            ],
+            "forbids": [
+              "adjacent",
+              "middle item"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "In code, the partition works in place. `pivot` is the part's last item, and `wall` is the index where the next item smaller than the pivot goes. The loop swaps each smaller item to `wall` and moves `wall` right; finally the pivot is swapped into position `wall`."
+        },
+        {
+          "type": "code",
+          "id": "code-partition",
+          "python": "def swap(items, a, b):\n    temp = items[a]\n    items[a] = items[b]\n    items[b] = temp\n\ndef partition(items, low, high):\n    pivot = items[high]\n    wall = low\n    for i in range(low, high):\n        if items[i] < pivot:\n            swap(items, i, wall)\n            wall = wall + 1\n    swap(items, wall, high)\n    return wall",
+          "java": "public static void swap(int[] items, int a, int b) {\n    int temp = items[a];\n    items[a] = items[b];\n    items[b] = temp;\n}\n\npublic static int partition(int[] items, int low, int high) {\n    int pivot = items[high];\n    int wall = low;\n    for (int i = low; i < high; i++) {\n        if (items[i] < pivot) {\n            swap(items, i, wall);\n            wall = wall + 1;\n        }\n    }\n    swap(items, wall, high);\n    return wall;\n}",
+          "caption": "Partition with the last item as the pivot. It returns the pivot's final index."
+        },
+        {
+          "type": "text",
+          "text": "Trace `print(partition(items, 0, 6))` for `items = [38, 81, 14, 63, 59, 27, 46]`, the list in Figure 2. Indexes start at 0; the items column shows the list only when it changes."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|l|c|c}i & \\text{items[i]} & \\text{items[i] < 46?} & \\text{items} & \\text{wall} & \\text{Output} \\\\ \\hline  & & & \\text{[38, 81, 14, 63, 59, 27, 46]} & 0 &  \\\\ 0 & 38 & \\text{yes} & & 1 &  \\\\ 1 & 81 & \\text{no} & & &  \\\\ 2 & 14 & \\text{yes} & \\text{[38, 14, 81, 63, 59, 27, 46]} & 2 &  \\\\ 3 & 63 & \\text{no} & & &  \\\\ 4 & 59 & \\text{no} & & &  \\\\ 5 & 27 & \\text{yes} & \\text{[38, 14, 27, 63, 59, 81, 46]} & 3 &  \\\\  & & & \\text{[38, 14, 27, 46, 59, 81, 63]} & & 3\\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "At `i` = 0, 38 swaps with itself, as `wall` is also 0. The final swap moves 46 to index 3."
+        },
+        {
+          "type": "example",
+          "id": "ex-partition-trace",
+          "question": "`marks` holds `[34, 87, 12, 65, 23, 50]`. Trace `partition(marks, 0, 5)` in a trace table, then state what `print(partition(marks, 0, 5))` outputs. [4]",
+          "steps": [
+            "The pivot is 50 and `wall` starts at 0. One row per pass; blank cells are unchanged.",
+            "$\\begin{array}{c|c|c|l|c|c}i & \\text{items[i]} & \\text{items[i] < 50?} & \\text{items} & \\text{wall} & \\text{Output} \\\\ \\hline  & & & \\text{[34, 87, 12, 65, 23, 50]} & 0 &  \\\\ 0 & 34 & \\text{yes} & & 1 &  \\\\ 1 & 87 & \\text{no} & & &  \\\\ 2 & 12 & \\text{yes} & \\text{[34, 12, 87, 65, 23, 50]} & 2 &  \\\\ 3 & 65 & \\text{no} & & &  \\\\ 4 & 23 & \\text{yes} & \\text{[34, 12, 23, 65, 87, 50]} & 3 &  \\\\  & & & \\text{[34, 12, 23, 50, 87, 65]} & & 3\\end{array}$",
+            "34, 12 and 23 are smaller than 50, so `wall` ends at 3 and the final swap moves 50 there."
+          ],
+          "answer": "It prints 3.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-partition",
+            "python": "marks = [34, 87, 12, 65, 23, 50]\nprint(partition(marks, 0, 5))",
+            "java": "int[] marks = {34, 87, 12, 65, 23, 50};\nSystem.out.println(partition(marks, 0, 5));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-partition-result",
+          "prompt": "`times` holds `[71, 26, 93, 48, 15, 55]`. After `partition(times, 0, 5)`, what does `times` hold, from index 0?",
+          "hint": "Only items smaller than 55 move to the front, in the order the loop finds them.",
+          "options": [
+            {
+              "text": "26 48 15 55 93 71",
+              "correct": true
+            },
+            {
+              "text": "15 26 48 55 71 93",
+              "correct": false
+            },
+            {
+              "text": "15 26 48 55 93 71",
+              "correct": false
+            },
+            {
+              "text": "26 48 15 55 71 93",
+              "correct": false
+            }
+          ],
+          "explain": "26, 48 and 15 move to indexes 0 to 2 in the order found, then 55 swaps with 71, at index 3. One partition sorts neither part, so 15 26 48 and 71 93 are wrong.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-partition",
+            "python": "times = [71, 26, 93, 48, 15, 55]\npartition(times, 0, 5)\nfor t in times:\n    print(t)",
+            "java": "int[] times = {71, 26, 93, 48, 15, 55};\npartition(times, 0, 5);\nfor (int t : times) {\n    System.out.println(t);\n}"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-quicksort",
+          "question": "Using `partition` above, construct a recursive method `quicksort(items, low, high)` (Java: `static void quicksort(int[] items, int low, int high)`) that sorts `items` from index `low` to index `high`. A list of n items is sorted by `quicksort(items, 0, n - 1)`. [4]",
+          "steps": [
+            "One mark each: the base case test, the partition call, and the two recursive calls, which leave out the pivot because it is already in place.",
+            "The full method is in the code block below."
+          ],
+          "answer": "The method does nothing unless `low` is less than `high`, so a part with fewer than two items is the base case. Otherwise it calls `partition(items, low, high)` and stores the pivot's index in `p`. It then makes a recursive call on the part from `low` to `p - 1`, and another on the part from `p + 1` to `high`. It earns all 4 marks: the base case test, the partition call and each recursive call.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "base case when low is not less than high; partition and store p; recurse on low to p - 1 and p + 1 to high; 4 marks",
+            "requires": [
+              "base case",
+              "stores the pivot",
+              "p - 1",
+              "p + 1",
+              "4 marks"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-quicksort",
+          "python": "def quicksort(items, low, high):\n    if low < high:\n        p = partition(items, low, high)\n        quicksort(items, low, p - 1)\n        quicksort(items, p + 1, high)",
+          "java": "public static void quicksort(int[] items, int low, int high) {\n    if (low < high) {\n        int p = partition(items, low, high);\n        quicksort(items, low, p - 1);\n        quicksort(items, p + 1, high);\n    }\n}",
+          "caption": "Answer to the example above: quicksort, using `partition` and `swap` from the earlier block."
+        },
+        {
+          "type": "check",
+          "id": "check-quicksort-part",
+          "prompt": "`scores` holds `[57, 12, 88, 40, 26]`. After `quicksort(scores, 1, 3)`, what does `scores` hold, from index 0?",
+          "hint": "`low` and `high` are indexes, and indexes start at 0. Which items are inside the part?",
+          "options": [
+            {
+              "text": "57 12 40 88 26",
+              "correct": true
+            },
+            {
+              "text": "12 26 40 57 88",
+              "correct": false
+            },
+            {
+              "text": "12 57 88 40 26",
+              "correct": false
+            },
+            {
+              "text": "57 12 26 40 88",
+              "correct": false
+            }
+          ],
+          "explain": "Indexes 1 to 3 hold 12, 88 and 40, so only those are sorted; 57 and 26 stay put. Sorting all five ignores `low` and `high`; 12 57 88 counts indexes from 1; 12 26 40 88 runs on to the end.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-quicksort",
+            "uses": [
+              "code-partition"
+            ],
+            "python": "scores = [57, 12, 88, 40, 26]\nquicksort(scores, 1, 3)\nfor s in scores:\n    print(s)",
+            "java": "int[] scores = {57, 12, 88, 40, 26};\nquicksort(scores, 1, 3);\nfor (int s : scores) {\n    System.out.println(s);\n}"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-quicksort-bug",
+          "prompt": "A student writes the first recursive call as `quicksort(items, low, p)`. What happens when it sorts the list in Figure 2?",
+          "hint": "After the first partition, `p` is 3. Which part does that call get, and where is its pivot?",
+          "options": [
+            {
+              "text": "it calls itself on the same part again and again until the stack overflows",
+              "correct": true
+            },
+            {
+              "text": "it sorts the list correctly, only more slowly",
+              "correct": false
+            },
+            {
+              "text": "it sorts the list but loses the pivot 46",
+              "correct": false
+            },
+            {
+              "text": "it sorts the list correctly but makes one extra call",
+              "correct": false
+            }
+          ],
+          "explain": "The call gets indexes 0 to 3, which end with 46, the largest item there. Partitioning leaves 46 at index 3, so the next call is on 0 to 3 again: the part never shrinks, so it never finishes and nothing is sorted.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it calls itself on the same part again and again until the stack overflows"
+          }
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Advantages, limits and complexity",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Advantages. Recursive code follows the shape of the problem, so it is often shorter and easier to check, as quicksort shows. The call stack also remembers the work still to do; a loop version of quicksort or a tree traversal usually has to keep its own stack."
+        },
+        {
+          "type": "text",
+          "text": "Limitations. Memory grows with the depth of recursion, and too deep a recursion overflows the stack. Each call and return takes time, so recursion is usually slower than an equivalent loop. It is also harder to trace and debug."
+        },
+        {
+          "type": "text",
+          "text": "Repeated work. Suppose `spread(n)` returns 1 when n is 0, and otherwise `spread(n - 1) + spread(n - 1)`. The calls double at each level: O(2ⁿ) time."
+        },
+        {
+          "type": "check",
+          "id": "check-spread-calls",
+          "prompt": "How many calls of `spread` does `spread(4)` make in total, counting the first call?",
+          "hint": "Count level by level: 1 call on 4, 2 on 3, and so on.",
+          "answer": {
+            "value": 31,
+            "tolerance": 0
+          },
+          "explain": "1 + 2 + 4 + 8 + 16 = 31. Storing `spread(n - 1)` once and doubling it would need just 5 calls.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2**(4 + 1) - 1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Quicksort's [[time-complexity|time complexity]]. Each level of the call tree partitions up to n items in all: O(n) per level. If each pivot lands near the middle, the parts halve, giving about log₂ n levels and O(n log n). This is its best case; on data in random order, the average is also O(n log n)."
+        },
+        {
+          "type": "text",
+          "text": "Worst case. If every pivot is the smallest or largest item of its part, one side is empty and the other only one item shorter. That gives about n levels and O(n²). With the last item as pivot, an already sorted list does this."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c|c} \\text{algorithm} & \\text{best} & \\text{average} & \\text{worst} & \\text{extra memory} \\\\ \\hline \\text{quicksort} & O(n \\log n) & O(n \\log n) & O(n^{2}) & O(\\log n) \\text{ to } O(n) \\\\ \\text{bubble sort (early exit)} & O(n) & O(n^{2}) & O(n^{2}) & O(1) \\\\ \\text{selection sort} & O(n^{2}) & O(n^{2}) & O(n^{2}) & O(1) \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Memory. Quicksort sorts in place, but its call stack holds a frame per level: about log₂ n on average, up to n in the worst case. Bubble and selection sort ({{lesson:6.15}}) need only O(1) extra memory but take O(n²) time on average."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-limits",
+          "question": "Outline two limitations of using recursion rather than a loop. [4]",
+          "steps": [
+            "\"Outline\" with [4]: two limitations, each with one sentence of expansion. Take one about memory and one about time."
+          ],
+          "answer": "Recursion uses more memory than a loop. Each call pushes a new stack frame, so a deep recursion can cause a stack overflow. Recursion is also usually slower than an equivalent loop. Every call and return adds overhead, such as creating and removing a frame, which a loop avoids.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "more memory, a frame per call, stack overflow; slower, call overhead",
+            "requires": [
+              "more memory",
+              "stack frame",
+              "stack overflow",
+              "slower",
+              "overhead"
+            ],
+            "forbids": [
+              "infinite loop"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-quicksort-worst",
+          "question": "A list of n items is already in ascending order. It is sorted with the quicksort above, using the last item as the pivot. Explain why this takes O(n²) time. [3]",
+          "steps": [
+            "Work out where each pivot lands, then count the levels and the work at each level."
+          ],
+          "answer": "Because the list is sorted, each pivot is the largest item of its part. So every partition leaves the part after the pivot empty and the part before it only one item shorter. The recursion therefore goes about n levels deep, with up to n comparisons at each level, so the time is O(n²).",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "pivot is the largest; one side empty, other one item shorter; n levels of up to n comparisons; O(n²)",
+            "requires": [
+              "largest item",
+              "empty",
+              "one item shorter",
+              "n levels",
+              "O(n²)"
+            ],
+            "forbids": [
+              "O(n log n)"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-quicksort-best",
+          "prompt": "A quicksort's pivots always split each part into two equal halves. Which describes its time complexity?",
+          "hint": "How many levels does the call tree have, and how much work is done on each?",
+          "options": [
+            {
+              "text": "linearithmic, O(n log n)",
+              "correct": true
+            },
+            {
+              "text": "logarithmic, O(log n)",
+              "correct": false
+            },
+            {
+              "text": "quadratic, O(n²)",
+              "correct": false
+            },
+            {
+              "text": "linear, O(n)",
+              "correct": false
+            }
+          ],
+          "explain": "About log₂ n levels, each partitioning up to n items: O(n log n). O(log n) forgets the work per level; O(n²) is the worst case; O(n) is one level.",
+          "verify": {
+            "kind": "choice",
+            "truth": "linearithmic, O(n log n)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uses",
+      "heading": "Problems that suit recursion",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A folder holds files and more folders, which hold files and more folders. Listing everything in one folder is the same job, repeated on each folder inside it."
+        },
+        {
+          "type": "text",
+          "text": "[[recursion|Recursion]] suits a problem that breaks into smaller problems of the same kind, with an easy smallest case. It works best when the recursion stays shallow, as when each step halves the problem."
+        },
+        {
+          "type": "text",
+          "text": "Fractals. A fractal is a shape made of smaller copies of itself, like a tree whose branches look like smaller trees. A drawing function draws one branch, then calls itself to draw two shorter branches from its tip; a branch too short to draw is the base case."
+        },
+        {
+          "type": "code",
+          "id": "code-branch",
+          "python": "def draw_branch(length):\n    if length < 10:\n        return\n    print(length)\n    draw_branch(length // 2)\n    draw_branch(length // 2)",
+          "java": "public static void drawBranch(int length) {\n    if (length < 10) {\n        return;\n    }\n    System.out.println(length);\n    drawBranch(length / 2);\n    drawBranch(length / 2);\n}",
+          "caption": "A fractal tree, with a print standing in for drawing each branch. A real version also turns the pen left before the first call and right before the second."
+        },
+        {
+          "type": "check",
+          "id": "check-branch-output",
+          "prompt": "What does `draw_branch(40)` (Java: `drawBranch(40)`) print? The options list the printed lines in order.",
+          "hint": "The first recursive call finishes completely before the second starts.",
+          "options": [
+            {
+              "text": "40 20 10 10 20 10 10",
+              "correct": true
+            },
+            {
+              "text": "40 20 10",
+              "correct": false
+            },
+            {
+              "text": "40 20 20 10 10 10 10",
+              "correct": false
+            },
+            {
+              "text": "10 10 20 10 10 20 40",
+              "correct": false
+            }
+          ],
+          "explain": "40 prints, then its first call prints 20, 10, 10 (calls on 5 stop at once), then its second call does the same. 40 20 10 forgets the second calls; recursion doesn't run level by level; the reversed order needs the print after the calls.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-branch",
+            "python": "draw_branch(40)",
+            "java": "drawBranch(40);"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Binary trees. Each [[node|node]] of a binary tree has a left and a right subtree, and each subtree is itself a binary tree. A [[tree-traversal|tree traversal]] visits the left subtree, the node and the right subtree in a set order; an empty subtree is the base case ({{lesson:8.4}})."
+        },
+        {
+          "type": "text",
+          "text": "Sorting and searching. [[quicksort|Quicksort]] sorts a list by sorting two smaller lists. A binary search ({{lesson:6.14}}) can also call itself on the half that is left."
+        },
+        {
+          "type": "text",
+          "text": "When a loop is better. Totalling, counting or searching a list item by item needs one recursive call per item, so a long list risks a stack overflow, for no gain in clarity."
+        },
+        {
+          "type": "example",
+          "id": "ex-fractal-explain",
+          "question": "Explain why drawing a fractal tree suits a recursive solution. [3]",
+          "steps": [
+            "Link the shape to the method, then say what stops the calls."
+          ],
+          "answer": "A fractal tree is made of smaller copies of itself, because each branch carries two smaller branches. So drawing one branch and everything on it is the same task as drawing the whole tree, on a smaller scale, and the function can call itself for each smaller branch. A branch too short to draw is a simple base case that stops the calls.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "made of smaller copies; each branch is the same task, so the function calls itself; a short branch is the base case",
+            "requires": [
+              "smaller copies",
+              "same task",
+              [
+                "call itself",
+                "calls itself"
+              ],
+              "base case"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-steps",
+          "question": "A fitness app stores 250,000 daily step counts in a list. A developer totals them recursively: an empty list totals 0, and any other list totals its first count plus the total of the rest. Evaluate this design compared with a loop. [4]",
+          "steps": [
+            "Weigh the advantage against the limits for this list, then judge."
+          ],
+          "answer": "The recursive function is short and matches the definition of a total, so it is easy to check. However, it makes one call per count, so about 250,000 frames would be on the call stack at once. That is far more than Python allows by default (about 1000 nested calls) or a Java stack normally holds, so it would fail with a stack overflow. A loop keeps one running total, needing only O(1) extra memory and no call overhead. So the developer should use a loop for this simple pass through a long list.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "short and matches the definition; one frame per count, 250,000 frames; stack overflow; loop keeps a running total, O(1) memory; judgement: use a loop",
+            "requires": [
+              "short",
+              "frames",
+              "stack overflow",
+              "running total",
+              "O(1)",
+              "should use a loop"
+            ],
+            "forbids": [
+              "recursion is faster"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-suits-recursion",
+          "prompt": "Which task suits a recursive solution best?",
+          "hint": "Look for a task whose parts are smaller versions of the whole task.",
+          "options": [
+            {
+              "text": "listing every file inside a folder and all of its subfolders",
+              "correct": true
+            },
+            {
+              "text": "adding up the prices in a shopping list",
+              "correct": false
+            },
+            {
+              "text": "reading a text file line by line",
+              "correct": false
+            },
+            {
+              "text": "finding the highest of 10,000 temperature readings",
+              "correct": false
+            }
+          ],
+          "explain": "Each subfolder is a smaller folder, so listing it is the same task. The others are single passes through a sequence, where a loop is simpler.",
+          "verify": {
+            "kind": "choice",
+            "truth": "listing every file inside a folder and all of its subfolders"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Quicksort: choose a pivot; partition so smaller items go before it and the rest after, leaving the pivot in its final place; quicksort each part. Base case: fewer than two items. O(n log n) best and average; O(n²) worst, when every pivot is the smallest or largest of its part (as with sorted data and the last item as pivot)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Recursion: a function calls itself on a smaller version of the problem. It needs a base case, answered without another call, and every recursive call must move closer to it, or the calls never stop."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Each call pushes a stack frame (parameters, local variables, return address) onto the call stack; frames are popped in reverse order (LIFO) as calls return. Memory grows with the depth of recursion; too deep a recursion causes a stack overflow."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Recursion suits problems made of smaller copies of themselves: fractals, binary tree traversal, quicksort. For a single pass through a list (total, count, search), a loop is better: O(1) extra memory and no call overhead."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Leaving out the base case, or a recursive call that doesn't move towards it. The calls never stop and the stack overflows.",
+    "Making a recursive call without returning its result. Mark schemes give a mark for returning the recursive call's value in every branch, even where the current item adds nothing.",
+    "Saying recursion is faster than a loop or saves memory. Each call adds a stack frame and overhead; the gain is clearer code.",
+    "Including the pivot in a recursive call, as in `quicksort(items, low, p)`. The pivot is already in place: use `p - 1` and `p + 1`, or a part may never shrink.",
+    "Saying quicksort is always O(n log n). Its worst case is O(n²), when every pivot is the smallest or largest item of its part."
+  ],
+  "examTips": [
+    "\"Define\" recursion (Paper 2): the method calls itself, with changed parameters on a smaller problem, until it reaches a base case. Any two of those three points earn the 2 marks.",
+    "\"Construct\" a recursive method: separate marks go to the base case and its return, a recursive call whose parameter moves towards the base case, and, in a method that returns a value, returning that call's result.",
+    "\"Outline\" a limitation: name it, then expand it (\"uses more memory; each call adds a stack frame, so deep recursion can overflow the stack\"). Two limitations earn two pairs of marks.",
+    "If a question says \"do not write code\", code earns nothing: give numbered steps in words, including the base case and when the process stops."
+  ],
+  "readingMinutes": 34
+}

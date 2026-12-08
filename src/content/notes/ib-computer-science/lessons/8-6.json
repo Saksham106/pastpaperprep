@@ -1,0 +1,923 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "8.6",
+  "slug": "hash-tables",
+  "title": "Hash tables",
+  "level": "AHL",
+  "topic": 8,
+  "summary": "A [[hash-table|hash table]] finds a key by calculating where it must be, with a [[hash-function|hash function]], instead of searching. Chaining or probing handles two keys that want the same slot, and a low [[load-factor|load factor]] keeps lookups O(1) on average. Python's dict and [[set|set]] and Java's HashMap and HashSet are built this way.",
+  "goals": [
+    {
+      "text": "Explain how a hash table uses a hash function to place and find keys.",
+      "bullets": [
+        "B4.1.6b"
+      ]
+    },
+    {
+      "text": "Resolve collisions by chaining and by linear probing, by hand and in code.",
+      "bullets": [
+        "B4.1.6b"
+      ]
+    },
+    {
+      "text": "Calculate a load factor and explain its effect on speed and resizing.",
+      "bullets": [
+        "B4.1.6b"
+      ]
+    },
+    {
+      "text": "Use Python's dict and set and Java's HashMap and HashSet, and explain how a set is stored.",
+      "bullets": [
+        "B4.1.6b"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "6.13",
+    "8.1",
+    "8.2",
+    "8.5"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "hashing",
+    "hash map",
+    "linear probing",
+    "chaining collision",
+    "load factor",
+    "HashMap HashSet dict set"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-adt",
+      "prompt": "An [[abstract-data-type|abstract data type (ADT)]] describes…",
+      "hint": "Is it about what you can do with the data, or how it is coded?",
+      "options": [
+        {
+          "text": "the exact code of each operation",
+          "correct": false
+        },
+        {
+          "text": "the data and the operations on it, not how they are coded",
+          "correct": true
+        },
+        {
+          "text": "how the data is laid out in memory",
+          "correct": false
+        }
+      ],
+      "explain": "An ADT says what the operations do, not how they are built. Revise it in {{lesson:8.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the data and the operations on it, not how they are coded"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-set-repeat",
+      "prompt": "The values 4, 9, 4, 7 and 9 are added in turn to an empty set. How many elements does the set hold?",
+      "hint": "What does a set do with a value it already holds?",
+      "options": [
+        {
+          "text": "three, as repeats are not stored",
+          "correct": true
+        },
+        {
+          "text": "five, one for each value added",
+          "correct": false
+        },
+        {
+          "text": "two, as both repeated values are removed",
+          "correct": false
+        }
+      ],
+      "explain": "A set holds unique elements, so it ends with 4, 9 and 7. Revise it in {{lesson:8.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "three, as repeats are not stored"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-bigo-linear",
+      "prompt": "A search compares the target with each of n items in turn. What is its worst-case time complexity?",
+      "hint": "In the worst case, how many items are compared?",
+      "options": [
+        {
+          "text": "constant, O(1)",
+          "correct": false
+        },
+        {
+          "text": "linear, O(n)",
+          "correct": true
+        },
+        {
+          "text": "logarithmic, O(log n)",
+          "correct": false
+        }
+      ],
+      "explain": "In the worst case all n items are compared, so it is O(n). Revise it in {{lesson:6.13}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "linear, O(n)"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "hashing",
+      "heading": "Hash tables and hash functions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A parcel depot scans a parcel number and must find that parcel's shelf at once, without checking shelf after shelf: a job for a [[hash-table|hash table]]."
+        },
+        {
+          "type": "definition",
+          "term": "hash table",
+          "statement": "A data structure that stores keys, or key–value pairs, in an array of slots, using a hash function to calculate each key's slot.",
+          "plain": "The key itself tells you where to look."
+        },
+        {
+          "type": "text",
+          "text": "The array's positions are slots (or buckets), numbered from 0. To store a key, the table calculates its slot and puts it there; to find it, it calculates the same slot and looks only there."
+        },
+        {
+          "type": "definition",
+          "term": "hash function",
+          "statement": "A function that takes a key and returns a slot index from 0 to size − 1, where size is the number of slots in the table. It must always return the same index for the same key.",
+          "plain": "It turns a key into a place in the table."
+        },
+        {
+          "type": "text",
+          "text": "For whole-number keys, the simplest [[hash-function|hash function]] is the remainder after dividing by the table size: $h(k) = k \\bmod \\text{size}$. In code this is `key % size`, in Python and Java alike."
+        },
+        {
+          "type": "text",
+          "text": "A table of 7 slots stores parcels 15, 30, 48 and 11 in slots 1, 2, 6 and 4, since $15 \\bmod 7 = 1$ and so on (Figure 1). A search for 48 calculates slot 6 and checks only that slot."
+        },
+        {
+          "type": "figure",
+          "id": "8-6-home-slots",
+          "alt": "A row of seven cells, the slots of a hash table, with the indexes 0 to 6 written above them. Slot 1 holds 15, slot 2 holds 30, slot 4 holds 11 and slot 6 holds 48. Slots 0, 3 and 5 are empty.",
+          "caption": "Figure 1: four parcel numbers stored with $h(k) = k \\bmod 7$."
+        },
+        {
+          "type": "example",
+          "id": "ex-mod-index",
+          "question": "A hash table has 13 slots and uses the hash function $h(k) = k \\bmod 13$. Calculate the slot for the key 2024. [2]",
+          "steps": [
+            "Divide by the table size and keep the remainder: $13 \\times 155 = 2015$, and $2024 - 2015 = 9$.",
+            "The remainder is between 0 and 12, so it is a valid slot."
+          ],
+          "answer": "$h(2024) = 9$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "Mod(2024, 13)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Strings as keys. A simple way adds up the character codes, then takes the remainder. Python's `ord(ch)` gives a character's code; in Java, adding a `char` to an `int` adds its code."
+        },
+        {
+          "type": "code",
+          "id": "hash-string",
+          "python": "def hash_index(key, size):\n    total = 0\n    for ch in key:\n        total = total + ord(ch)\n    return total % size\n",
+          "java": "static int hashIndex(String key, int size) {\n    int total = 0;\n    for (int i = 0; i < key.length(); i++) {\n        total = total + key.charAt(i);\n    }\n    return total % size;\n}\n",
+          "caption": "A hash function for string keys."
+        },
+        {
+          "type": "text",
+          "text": "Trace of `print(hash_index(\"OWL\", 10))`, where O, W and L have codes 79, 87 and 76: $\\begin{array}{c|c|c} \\text{ch} & \\text{total} & \\text{Output} \\\\ \\hline & 0 & \\\\ \\text{\"O\"} & 79 & \\\\ \\text{\"W\"} & 166 & \\\\ \\text{\"L\"} & 242 & \\\\ & & 2 \\end{array}$ The last line returns $242 \\bmod 10 = 2$."
+        },
+        {
+          "type": "example",
+          "id": "ex-good-hash",
+          "question": "Describe three features of a good hash function. [3]",
+          "steps": [
+            "Think about finding a key again, collisions and speed."
+          ],
+          "answer": "It is deterministic: the same key always gives the same index, so a stored key can be found again. It spreads the keys evenly over the slots, so few keys share a slot. It is fast to calculate, keeping the table fast.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "same key always same index; spreads keys evenly; fast to calculate",
+            "requires": [
+              [
+                "same key always gives the same index",
+                "same index for the same key"
+              ],
+              [
+                "evenly",
+                "spreads"
+              ],
+              [
+                "fast",
+                "quick"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hash-fox",
+          "prompt": "The character codes of F, O and X are 70, 79 and 88. What does `print(hash_index(\"FOX\", 8))` print?",
+          "hint": "Add the three codes, then find the remainder after dividing by 8.",
+          "answer": {
+            "value": 5,
+            "tolerance": 0
+          },
+          "explain": "$70 + 79 + 88 = 237 = 8 \\times 29 + 5$, so it prints 5. Answering 237 forgets the `% size` step.",
+          "verify": {
+            "kind": "output",
+            "truth": "hash-string",
+            "python": "print(hash_index(\"FOX\", 8))",
+            "java": "System.out.println(hashIndex(\"FOX\", 8));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-anagram",
+          "prompt": "With `hash_index` above, which pair of keys always ends up in the same slot, whatever the table size?",
+          "hint": "The function only adds the codes. What doesn't it notice?",
+          "options": [
+            {
+              "text": "STOP and SHOP",
+              "correct": false
+            },
+            {
+              "text": "STOP and POTS",
+              "correct": true
+            },
+            {
+              "text": "STOP and STOPS",
+              "correct": false
+            }
+          ],
+          "explain": "POTS has the same letters, so the same total. SHOP and STOPS have different totals, so they share a slot only for some sizes. Better hash functions also use each character's position.",
+          "verify": {
+            "kind": "choice",
+            "truth": "STOP and POTS"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chaining",
+      "heading": "Collisions and chaining",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The depot adds parcel 22 to the table in Figure 1. $22 \\bmod 7 = 1$, but slot 1 already holds 15."
+        },
+        {
+          "type": "text",
+          "text": "Two different keys with the same hash index cause a collision. There are far more possible keys than slots, so collisions can't always be avoided."
+        },
+        {
+          "type": "definition",
+          "term": "collision resolution",
+          "statement": "The method a hash table uses to store and find a key whose slot is already taken by a different key. The two main strategies are chaining and open addressing.",
+          "plain": "The table's plan for two keys that want the same slot."
+        },
+        {
+          "type": "text",
+          "text": "Chaining. Each slot holds a list of the entries that hash to it, often a linked list ({{lesson:8.2}}). A new key joins its slot's list (here at the end), so one slot can hold any number of keys."
+        },
+        {
+          "type": "figure",
+          "id": "8-6-chaining",
+          "alt": "A hash table with seven slots that uses chaining, drawn as a column of boxes labelled slot 0 to slot 6. An arrow points right from each slot that holds keys to the first key in its list, and an arrow points from each key to the next key in the same list. Slot 1 leads to 15, then 22, then 29. Slot 2 leads to 30, then 37. Slot 4 leads to 11. Slot 6 leads to 48. Slots 0, 3 and 5 have no arrow: their lists are empty.",
+          "caption": "Figure 2: keys 15, 30, 48, 11, 22, 37 and 29 added in that order, with chaining and $h(k) = k \\bmod 7$."
+        },
+        {
+          "type": "text",
+          "text": "To search, hash the key, then walk along that slot's list only. Reaching the end of the list means the key isn't in the table. To delete, remove the entry from its list."
+        },
+        {
+          "type": "example",
+          "id": "ex-chain-place",
+          "question": "A hash table has 11 slots, uses $h(k) = k \\bmod 11$ and resolves collisions by chaining, adding each key at the end of its slot's list. The keys 8, 19, 41, 26 and 60 are added in that order. Describe where each key is stored. [3]",
+          "steps": [
+            "Hash each key: $8 \\bmod 11 = 8$, $19 \\bmod 11 = 8$, $41 \\bmod 11 = 8$, $26 \\bmod 11 = 4$ and $60 \\bmod 11 = 5$.",
+            "Three keys collide at slot 8, so they form one list in the order they arrived."
+          ],
+          "answer": "Slot 8's list holds 8, then 19, then 41. Slot 4's list holds 26 alone. Slot 5's list holds 60 alone. Every other slot's list is empty.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "slot 8: 8, 19, 41 in order; slot 4: 26; slot 5: 60",
+            "requires": [
+              "Slot 8's list holds 8, then 19, then 41",
+              "Slot 4's list holds 26",
+              "Slot 5's list holds 60"
+            ],
+            "forbids": [
+              "slot 9",
+              "slot 10"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-chain-search",
+          "prompt": "A search of the table in Figure 2 looks for 36. Which keys does it compare 36 with?",
+          "hint": "Hash 36 first. Which list does that lead to?",
+          "options": [
+            {
+              "text": "15 only, then it reports not found",
+              "correct": false
+            },
+            {
+              "text": "15, 22 and 29, then it reports not found",
+              "correct": true
+            },
+            {
+              "text": "30 and 37, as 36 lies between them",
+              "correct": false
+            },
+            {
+              "text": "every key in the table",
+              "correct": false
+            }
+          ],
+          "explain": "$36 \\bmod 7 = 1$, so the search walks slot 1's whole list: 15, 22, 29, then the end. Stopping after 15 would miss keys further along; other slots are never touched.",
+          "verify": {
+            "kind": "choice",
+            "truth": "15, 22 and 29, then it reports not found"
+          }
+        }
+      ]
+    },
+    {
+      "id": "open-addressing",
+      "heading": "Open addressing and linear probing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Open addressing, the other [[collision-resolution|collision resolution]] strategy, keeps every key in the array itself: a key whose home slot is taken goes into another, empty slot."
+        },
+        {
+          "type": "text",
+          "text": "Linear probing is the simplest kind. Start at the key's home slot, $h(k)$. If it is taken, try the next slot, then the next, wrapping round from the last slot to slot 0, until an empty slot is found."
+        },
+        {
+          "type": "code",
+          "id": "probe-insert",
+          "python": "EMPTY = -1    # marks an empty slot, so keys must be 0 or more\n\n\ndef insert(table, key):\n    size = len(table)\n    index = key % size                 # the key's home slot\n    for attempt in range(size):\n        if table[index] == EMPTY:\n            table[index] = key\n            return index\n        index = (index + 1) % size     # next slot, wrapping round to 0\n    return -1                          # every slot is taken\n",
+          "java": "static final int EMPTY = -1;    // marks an empty slot, so keys must be 0 or more\n\nstatic int insert(int[] table, int key) {\n    int size = table.length;\n    int index = key % size;                 // the key's home slot\n    for (int attempt = 0; attempt < size; attempt++) {\n        if (table[index] == EMPTY) {\n            table[index] = key;\n            return index;\n        }\n        index = (index + 1) % size;         // next slot, wrapping round to 0\n    }\n    return -1;                              // every slot is taken\n}\n",
+          "caption": "Insertion with linear probing. It returns the slot used, or -1 if the table is full; it doesn't check for a key already stored."
+        },
+        {
+          "type": "text",
+          "text": "The table starts as 7 empty slots (Python: `table = [EMPTY] * 7`), and `insert` is called for 15, 30, 48, 11, 22 and 37 in turn. 22's home slot is 1, which holds 15, and slot 2 holds 30, so 22 lands in slot 3 (Figure 3)."
+        },
+        {
+          "type": "text",
+          "text": "Trace of `print(insert(table, 37))`, the sixth key. Its home slot is $37 \\bmod 7 = 2$: $\\begin{array}{c|c|c|c} \\text{attempt} & \\text{index} & \\text{table[index]} & \\text{Output} \\\\ \\hline 0 & 2 & 30 & \\\\ 1 & 3 & 22 & \\\\ 2 & 4 & 11 & \\\\ 3 & 5 & \\text{EMPTY} & 5 \\end{array}$"
+        },
+        {
+          "type": "figure",
+          "id": "8-6-linear-probing",
+          "alt": "A row of seven cells, the slots of a hash table, with the indexes 0 to 6 written above them. Slot 0 is empty. Slot 1 holds 15, slot 2 holds 30, slot 3 holds 22, slot 4 holds 11, slot 5 holds 37 and slot 6 holds 48. The cells holding 22 and 37 are highlighted in a second colour. An arrow labelled home of 22 points up at slot 1, and an arrow labelled home of 37 points up at slot 2.",
+          "caption": "Figure 3: six keys inserted with linear probing into 7 slots. 22 and 37 are not in their home slots."
+        },
+        {
+          "type": "check",
+          "id": "check-insert-29",
+          "prompt": "The table in Figure 3 is built as above. What does `print(insert(table, 29))` print?",
+          "hint": "Start at 29's home slot. What comes after slot 6?",
+          "answer": {
+            "value": 0,
+            "tolerance": 0
+          },
+          "explain": "$29 \\bmod 7 = 1$, and slots 1 to 6 are all taken. `(6 + 1) % 7` wraps round to slot 0, which is empty, so 29 goes there. Answering -1 forgets the wrap-round.",
+          "verify": {
+            "kind": "output",
+            "truth": "probe-insert",
+            "python": "table = [EMPTY] * 7\nfor key in [15, 30, 48, 11, 22, 37]:\n    insert(table, key)\nprint(insert(table, 29))",
+            "java": "int[] table = new int[7];\nfor (int i = 0; i < table.length; i++) {\n    table[i] = EMPTY;\n}\nint[] keys = {15, 30, 48, 11, 22, 37};\nfor (int key : keys) {\n    insert(table, key);\n}\nSystem.out.println(insert(table, 29));"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-insert-steps",
+          "question": "Without writing code, describe the steps to insert a key into a hash table that uses linear probing. [5]",
+          "steps": [
+            "Cover the hash, the test, the move with wrap-round, the loop and both ways it can stop."
+          ],
+          "answer": "Calculate the key's home slot with the hash function. If that slot is empty, store the key there and stop. Otherwise move to the next slot, wrapping round to slot 0 after the last slot. Repeat until an empty slot is found, and store the key there. If every slot has been checked, report that the table is full.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "hash to home slot; store if empty; else next slot with wrap-round; repeat until empty; full if all checked",
+            "requires": [
+              "hash function",
+              "home slot",
+              [
+                "store the key",
+                "store it"
+              ],
+              "next slot",
+              [
+                "wrapping round",
+                "wrap"
+              ],
+              [
+                "Repeat",
+                "repeat"
+              ],
+              "until an empty slot is found",
+              "table is full"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Searching follows the same path: from the home slot, step forward until you reach the key (found) or an empty slot (not there). The key can't be past an empty slot, as its insertion would have stopped there."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-search",
+          "question": "Construct a function `search(table, key)` (Java: `static int search(int[] table, int key)`) that returns the index of the slot holding `key` in a table filled by `insert`, or -1 if `key` is not in the table. Empty slots hold `EMPTY`. [6]",
+          "steps": [
+            "Loop at most `size` times from the home slot, so a full table can't loop for ever. The answer is in the code block below."
+          ],
+          "answer": "The function calculates the home slot with the hash function and loops at most once per slot. It returns the index when the slot holds the key. It returns -1 when it reaches an empty slot. Otherwise it moves to the next slot, wrapping round to slot 0. It returns -1 if every slot has been checked. Each of these earns a mark.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "home slot; at most size passes; return index on match; return -1 at empty; next slot with wrap; -1 after the loop",
+            "requires": [
+              "home slot",
+              "once per slot",
+              "returns the index",
+              "empty slot",
+              "next slot",
+              "wrapping round",
+              "every slot has been checked"
+            ]
+          },
+          "check": {
+            "type": "check",
+            "id": "check-delete-gap",
+            "prompt": "The table in Figure 3 is built. Then 22 is deleted by emptying its slot: `table[3] = EMPTY`. What does `search(table, 37)` return now?",
+            "hint": "Start at 37's home slot. Where does the search stop?",
+            "answer": {
+              "value": -1,
+              "tolerance": 0
+            },
+            "explain": "37's home slot, 2, holds 30. Slot 3 is now empty, so the search stops and returns -1, although 37 is still in slot 5.",
+            "verify": {
+              "kind": "output",
+              "truth": "probe-search",
+              "python": "table = [EMPTY] * 7\nfor key in [15, 30, 48, 11, 22, 37]:\n    insert(table, key)\ntable[3] = EMPTY\nprint(search(table, 37))",
+              "java": "int[] table = new int[7];\nfor (int i = 0; i < table.length; i++) {\n    table[i] = EMPTY;\n}\nint[] keys = {15, 30, 48, 11, 22, 37};\nfor (int key : keys) {\n    insert(table, key);\n}\ntable[3] = EMPTY;\nSystem.out.println(search(table, 37));",
+              "uses": [
+                "probe-insert"
+              ]
+            }
+          }
+        },
+        {
+          "type": "code",
+          "id": "probe-search",
+          "python": "def search(table, key):\n    size = len(table)\n    index = key % size                 # start at the home slot\n    for attempt in range(size):\n        if table[index] == key:\n            return index               # found\n        if table[index] == EMPTY:\n            return -1                  # an empty slot ends the search\n        index = (index + 1) % size\n    return -1                          # every slot checked\n",
+          "java": "static int search(int[] table, int key) {\n    int size = table.length;\n    int index = key % size;                 // start at the home slot\n    for (int attempt = 0; attempt < size; attempt++) {\n        if (table[index] == key) {\n            return index;                   // found\n        }\n        if (table[index] == EMPTY) {\n            return -1;                      // an empty slot ends the search\n        }\n        index = (index + 1) % size;\n    }\n    return -1;                              // every slot checked\n}\n",
+          "caption": "Answer to the example above: search with linear probing. It uses `EMPTY` from the insertion code."
+        },
+        {
+          "type": "text",
+          "text": "Deleting. As the check shows, an emptied slot cuts the path to keys that probed past it. So a deleted slot gets a special \"deleted\" marker (a tombstone) instead: a search steps over it, and an insertion may reuse it."
+        },
+        {
+          "type": "text",
+          "text": "Clustering. Linear probing bunches taken slots into runs, like slots 1 to 6 in Figure 3. A key whose home slot is inside a run joins its end, so runs and probes grow. Quadratic probing, which tries 1, 4, 9, … slots on from the home slot, reduces this."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare",
+          "question": "Distinguish between chaining and linear probing as ways of resolving collisions. [4]",
+          "steps": [
+            "Name both methods in every point."
+          ],
+          "answer": "Chaining stores colliding keys in a list at their shared slot, whereas linear probing stores each colliding key in the next empty slot of the array. Chaining can hold more keys than there are slots, whereas linear probing can hold at most one key per slot. Chaining needs extra memory for the list nodes and their references, whereas linear probing uses only the array. Linear probing suffers from clustering, which lengthens probes for many keys, whereas with chaining a collision only lengthens one slot's list.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "list at the slot vs next empty slot; can exceed slots vs one per slot; extra memory vs array only; clustering vs one longer list",
+            "requires": [
+              [
+                "list at their shared slot",
+                "list at the slot"
+              ],
+              "next empty slot",
+              "more keys than there are slots",
+              "one key per slot",
+              "extra memory",
+              "clustering"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-no-wrap",
+          "prompt": "A student's `insert` uses `index = index + 1` in place of `index = (index + 1) % size`. What happens when 29 is inserted into the table in Figure 3?",
+          "hint": "Follow the index from 29's home slot. What comes after 6?",
+          "options": [
+            {
+              "text": "29 is stored in slot 0",
+              "correct": false
+            },
+            {
+              "text": "29 overwrites 48 in slot 6",
+              "correct": false
+            },
+            {
+              "text": "the program crashes with an index out of range error",
+              "correct": true
+            },
+            {
+              "text": "it returns -1, as if the table were full",
+              "correct": false
+            }
+          ],
+          "explain": "The index runs 1, 2, …, 6, then 7, past the last index, so Python raises an IndexError and Java an ArrayIndexOutOfBoundsException. Nothing is overwritten, as the code tests for `EMPTY` first.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the program crashes with an index out of range error"
+          }
+        }
+      ]
+    },
+    {
+      "id": "load-factor",
+      "heading": "Load factor and resizing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "As the depot's table fills, collisions become more frequent and searches slow down. The [[load-factor|load factor]] measures how full it is."
+        },
+        {
+          "type": "definition",
+          "term": "load factor",
+          "statement": "The number of items stored in a hash table divided by the number of slots in it.",
+          "plain": "How full the table is, as a fraction."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{load factor} = \\frac{\\text{number of items stored}}{\\text{number of slots}}"
+        },
+        {
+          "type": "text",
+          "text": "Figure 3 holds 6 keys in 7 slots, a load factor of about 0.86."
+        },
+        {
+          "type": "text",
+          "text": "Effect. The higher the load factor, the more likely a key's home slot is taken, so chains or probe runs get longer. Open addressing is full at a load factor of 1; chaining can go above 1."
+        },
+        {
+          "type": "text",
+          "text": "Resizing. When the load factor would pass a set threshold, the table creates a bigger array, usually about twice the size, and inserts every key again. Java's `HashMap` uses 0.75 as its default threshold."
+        },
+        {
+          "type": "text",
+          "text": "Every key is re-hashed, not copied across, because its index depends on the table size. 11 is in slot 4 of a 7-slot table ($11 \\bmod 7 = 4$) but in slot 11 of a 14-slot table ($11 \\bmod 14 = 11$)."
+        },
+        {
+          "type": "text",
+          "text": "Big O. With a good hash function and a low load factor, search, insertion and deletion are O(1) on average. If many keys collide, a search checks them one by one: O(n) in the worst case. A resize is O(n) but rare, so insertion stays O(1) on average."
+        },
+        {
+          "type": "example",
+          "id": "ex-why-rehash",
+          "question": "A hash table is resized from 7 slots to 14. Explain why each key must be inserted again with the hash function, not copied to the same index. [3]",
+          "steps": [
+            "Ask where a later search would look for a copied key."
+          ],
+          "answer": "The hash function uses the table size, so a key's index changes when the size changes. A search in the new table calculates the index with the new size. A key copied to its old index is usually not where the search looks, so the search would miss it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "index depends on the size; searches use the new size; a copied key is missed",
+            "requires": [
+              "table size",
+              "index changes",
+              "new size",
+              [
+                "miss it",
+                "not be found"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-threshold",
+          "prompt": "A hash table has 64 slots and resizes as soon as its load factor would go above 0.75. What is the largest number of keys it can hold before resizing?",
+          "hint": "Which number of keys divided by 64 gives exactly 0.75?",
+          "answer": {
+            "value": 48,
+            "tolerance": 0
+          },
+          "explain": "$64 \\times 0.75 = 48$, a load factor of exactly 0.75, which is not above it. A 49th key gives about 0.77.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "64*3/4",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-worst-case",
+          "prompt": "A hash table of 101 slots uses chaining. A poor hash function sends every one of its n keys to slot 0. What is the worst-case time complexity of a search?",
+          "hint": "How many keys might a search compare with?",
+          "options": [
+            {
+              "text": "constant, O(1)",
+              "correct": false
+            },
+            {
+              "text": "logarithmic, O(log n)",
+              "correct": false
+            },
+            {
+              "text": "linear, O(n)",
+              "correct": true
+            },
+            {
+              "text": "quadratic, O(n²)",
+              "correct": false
+            }
+          ],
+          "explain": "All n keys are in one list, so a search may compare with every one: O(n). O(1) needs keys spread out, nothing halves the list, and each key is compared only once.",
+          "verify": {
+            "kind": "choice",
+            "truth": "linear, O(n)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "maps-sets",
+      "heading": "Dictionaries and sets in Python and Java",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school canteen app keeps a count of each snack in stock and looks it up by name, using a [[dictionary|dictionary]]."
+        },
+        {
+          "type": "definition",
+          "term": "dictionary",
+          "statement": "A collection of key–value pairs in which each key is unique and is used to look up its value. Python's `dict` and Java's `HashMap` are dictionaries built on hash tables.",
+          "plain": "Look up a value by its key, as you look up a word in a printed dictionary."
+        },
+        {
+          "type": "text",
+          "text": "The key is hashed to find a slot, and the value is stored with it. Putting a key that is already there replaces its value, so keys stay unique."
+        },
+        {
+          "type": "code",
+          "id": "dict-basics",
+          "python": "stock = {}\nstock[\"pear\"] = 14\nstock[\"plum\"] = 30\nstock[\"kiwi\"] = 9\nstock[\"plum\"] = 26                 # same key: the value is replaced\ndel stock[\"kiwi\"]\nprint(len(stock))\nprint(stock[\"plum\"])\nprint(stock.get(\"kiwi\", 0))        # 0 when the key is missing\nif \"pear\" in stock:\n    stock[\"pear\"] = stock[\"pear\"] - 4\nprint(stock[\"pear\"])\n",
+          "java": "HashMap<String, Integer> stock = new HashMap<>();\nstock.put(\"pear\", 14);\nstock.put(\"plum\", 30);\nstock.put(\"kiwi\", 9);\nstock.put(\"plum\", 26);                  // same key: the value is replaced\nstock.remove(\"kiwi\");\nSystem.out.println(stock.size());\nSystem.out.println(stock.get(\"plum\"));\nSystem.out.println(stock.getOrDefault(\"kiwi\", 0));    // 0 when the key is missing\nif (stock.containsKey(\"pear\")) {\n    stock.put(\"pear\", stock.get(\"pear\") - 4);\n}\nSystem.out.println(stock.get(\"pear\"));\n",
+          "caption": "A dictionary of snack counts in Python (`dict`) and Java (`HashMap`)."
+        },
+        {
+          "type": "text",
+          "text": "A missing key. Python's `stock[k]` raises a `KeyError`, and Java's `get` returns `null`; `get(k, 0)` and `getOrDefault(k, 0)` give 0 instead."
+        },
+        {
+          "type": "text",
+          "text": "Order and keys. Python's `dict` keeps keys in the order they were added; Java's `HashMap` promises no order. A key's hash must never change, so Python keys are values such as strings, numbers or tuples, never lists; Java keys need matching `equals()` and `hashCode()`, as `String` and `Integer` have."
+        },
+        {
+          "type": "check",
+          "id": "check-dict-output",
+          "prompt": "What does the snack-count program above print?",
+          "hint": "Which keys are left after the delete, and what does plum hold?",
+          "options": [
+            {
+              "text": "3 30 9 10",
+              "correct": false
+            },
+            {
+              "text": "2 26 0 10",
+              "correct": true
+            },
+            {
+              "text": "2 30 0 14",
+              "correct": false
+            },
+            {
+              "text": "3 26 0 10",
+              "correct": false
+            }
+          ],
+          "explain": "Pear and plum are left (size 2), plum's 30 was replaced by 26, the missing kiwi gives 0, and pear becomes 14 − 4 = 10.",
+          "verify": {
+            "kind": "output",
+            "truth": "dict-basics"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-dict",
+          "question": "A sports centre gives each member a unique membership ID, such as \"M2741\", and a locker. Describe how a dictionary (Java: `HashMap`) could be set up and used to return a member's locker number when their membership ID is passed to it. [3]",
+          "steps": [
+            "One sentence each: the pairs, the key and value, the lookup."
+          ],
+          "answer": "The dictionary is set up with one key–value pair for each member. The key is the membership ID and the value is that member's locker number. When a membership ID is passed to the dictionary, as in `lockers[\"M2741\"]` (Java: `lockers.get(\"M2741\")`), it returns the matching locker number.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "key-value pair per member; key = membership ID, value = locker number; passing the ID returns the matching locker number",
+            "requires": [
+              "key–value pair",
+              [
+                "key is the membership ID",
+                "membership ID as the key"
+              ],
+              [
+                "value is that member's locker number",
+                "locker number as the value"
+              ],
+              [
+                "returns the matching locker number",
+                "returns the locker number"
+              ]
+            ],
+            "forbids": [
+              "key is the locker number"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "How sets are stored. A [[set|set]] ({{lesson:8.5}}) is usually a hash table holding keys with no values. Python's `set` and Java's `HashSet` work this way; Java's `HashSet` is built on a `HashMap`."
+        },
+        {
+          "type": "text",
+          "text": "To test membership, the set hashes the item and looks in one place, so `x in s` (Java: `s.contains(x)`) is O(1) on average, against O(n) for a list."
+        },
+        {
+          "type": "text",
+          "text": "To add an item, the set hashes it; if an equal item is already there, nothing is added (Java's `add` returns `false`). So a set never holds duplicates. Its items have no index and no guaranteed order."
+        },
+        {
+          "type": "code",
+          "id": "set-basics",
+          "python": "sign_ins = [\"kai\", \"ruth\", \"kai\", \"omar\", \"ruth\", \"kai\"]\nstudents = set()\nfor name in sign_ins:\n    students.add(name)        # a repeat is not added again\n",
+          "java": "String[] signIns = {\"kai\", \"ruth\", \"kai\", \"omar\", \"ruth\", \"kai\"};\nHashSet<String> students = new HashSet<>();\nfor (String name : signIns) {\n    students.add(name);       // a repeat is not added again\n}\n",
+          "caption": "Collecting the different names from a list of sign-ins."
+        },
+        {
+          "type": "text",
+          "text": "The set ends with kai, ruth and omar: 3 different names."
+        },
+        {
+          "type": "example",
+          "id": "ex-set-unique",
+          "question": "A library's loan log lists the username of each student every time they borrow a book, so names repeat. Outline how a set can be used to find how many different students borrowed books. [2]",
+          "steps": [
+            "Say what goes into the set, and why its size answers the question."
+          ],
+          "answer": "Add every username in the log to an empty set. The set stores each value only once, so repeated usernames are not added again, and its size is the number of different students.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "add every username to a set; stores each value once, so size = different students",
+            "requires": [
+              [
+                "Add every username",
+                "add each username"
+              ],
+              [
+                "only once",
+                "unique",
+                "no duplicates"
+              ],
+              "size"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-count",
+          "question": "A class votes for a mascot, and each vote is a name in a list. Construct a function `count_votes(votes)` (Java: `static HashMap<String, Integer> countVotes(String[] votes)`) that returns a dictionary mapping each name in `votes` to the number of times it appears. [5]",
+          "steps": [
+            "For each name: if it is already a key, add 1 to its value; otherwise store it with the value 1. The answer is in the code block below."
+          ],
+          "answer": "The function creates an empty dictionary. It loops through every name in the list. If the name is already a key, it adds 1 to that key's value. Otherwise it stores the name as a new key with the value 1. It returns the dictionary. Each step earns a mark.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "empty dictionary; loop over names; add 1 if key exists; else store with 1; return",
+            "requires": [
+              "empty dictionary",
+              "every name",
+              "already a key",
+              "adds 1",
+              "new key with the value 1",
+              "returns the dictionary"
+            ]
+          },
+          "check": {
+            "type": "check",
+            "id": "check-count-size",
+            "prompt": "What does `print(len(count_votes([\"lynx\", \"owl\", \"lynx\", \"hare\", \"lynx\", \"owl\"])))` print? (Java: the `size()` of the `HashMap` that `countVotes` returns for the same names.)",
+            "hint": "How many keys does the dictionary end up with?",
+            "answer": {
+              "value": 3,
+              "tolerance": 0
+            },
+            "explain": "Keys are unique, so there is one key per different name: lynx, owl and hare. Answering 6 counts the votes, not the keys.",
+            "verify": {
+              "kind": "output",
+              "truth": "dict-count",
+              "python": "print(len(count_votes([\"lynx\", \"owl\", \"lynx\", \"hare\", \"lynx\", \"owl\"])))",
+              "java": "String[] votes = {\"lynx\", \"owl\", \"lynx\", \"hare\", \"lynx\", \"owl\"};\nSystem.out.println(countVotes(votes).size());"
+            }
+          }
+        },
+        {
+          "type": "code",
+          "id": "dict-count",
+          "python": "def count_votes(votes):\n    counts = {}\n    for name in votes:\n        if name in counts:\n            counts[name] = counts[name] + 1\n        else:\n            counts[name] = 1\n    return counts\n",
+          "java": "static HashMap<String, Integer> countVotes(String[] votes) {\n    HashMap<String, Integer> counts = new HashMap<>();\n    for (String name : votes) {\n        if (counts.containsKey(name)) {\n            counts.put(name, counts.get(name) + 1);\n        } else {\n            counts.put(name, 1);\n        }\n    }\n    return counts;\n}\n",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-set-remove",
+          "prompt": "The sign-in code above runs. Then `students.remove(\"ruth\")` and `students.add(\"omar\")` run (the same in both languages), and the set's size is printed. What is printed?",
+          "hint": "Which names are in the set before these two lines?",
+          "answer": {
+            "value": 2,
+            "tolerance": 0
+          },
+          "explain": "Removing ruth leaves kai and omar. Omar is already there, so adding it changes nothing. Answering 3 counts omar twice.",
+          "verify": {
+            "kind": "output",
+            "truth": "set-basics",
+            "python": "students.remove(\"ruth\")\nstudents.add(\"omar\")\nprint(len(students))",
+            "java": "students.remove(\"ruth\");\nstudents.add(\"omar\");\nSystem.out.println(students.size());"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Hash table: a hash function calculates each key's slot, such as $h(k) = k \\bmod \\text{size}$. Search, insertion and deletion are O(1) on average with a good hash function and a low load factor; O(n) in the worst case, when many keys collide."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Linear probing: if a key's home slot is taken, try the next slot, wrapping from the last slot to slot 0, until one is empty. A search stops at the key or an empty slot, so a deleted slot is marked, not emptied."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Chaining keeps every key that hashes to a slot in that slot's list, so it can hold more keys than slots. Open addressing, such as linear probing, puts each key in its own slot of the array: at most one key per slot."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Load factor = number of items stored ÷ number of slots. Past a set threshold (0.75 by default in Java's HashMap), a resizable table grows and re-hashes every key, as each index depends on the table size."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Python's dict and Java's HashMap store key–value pairs with unique keys; Python's set and Java's HashSet store unique items, with no values and no guaranteed order. All four find a key in O(1) on average, against O(n) for a list."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Searching only the home slot under linear probing. A key may have moved on, so probe until you reach the key or an empty slot.",
+    "Deleting from an open-addressing table by emptying the slot. Later searches stop at the gap; mark it as deleted.",
+    "Forgetting to wrap round. The slot after the last one is slot 0, so the code is `(index + 1) % size`, not `index + 1`.",
+    "Saying a hash table search is always O(1). That is the average with a good hash function and a low load factor; if the keys collide it is O(n)."
+  ],
+  "examTips": [
+    "\"Trace\" a hash table insertion (Paper 2): show each key's hash calculation and every slot probed, wrapping to slot 0 after the last."
+  ],
+  "readingMinutes": 35
+}

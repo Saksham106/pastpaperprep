@@ -1,0 +1,869 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "2.3",
+  "slug": "network-protocols-and-tcp-ip-model",
+  "title": "Network protocols and the TCP/IP model",
+  "level": "SL",
+  "topic": 2,
+  "summary": "Devices can only exchange data if both follow the same rules, called [[protocol|protocols]]. [[transmission-control-protocol|TCP]] delivers data complete and in order, while [[user-datagram-protocol|UDP]] gives up those guarantees for speed. [[hypertext-transfer-protocol|HTTP]] and [[https|HTTPS]] fetch web pages, and [[dynamic-host-configuration-protocol|DHCP]] gives each new device an IP address.",
+  "goals": [
+    {
+      "text": "Define a protocol and explain why devices need shared protocols to communicate.",
+      "bullets": [
+        "A2.1.4"
+      ]
+    },
+    {
+      "text": "Describe how TCP and UDP send data, distinguish between them and choose one for a scenario.",
+      "bullets": [
+        "A2.1.4"
+      ]
+    },
+    {
+      "text": "Describe how HTTP fetches a web page and how HTTPS secures it, and name the parts of a URL.",
+      "bullets": [
+        "A2.1.4"
+      ]
+    },
+    {
+      "text": "Describe how DHCP gives a device an IP address when it joins a network.",
+      "bullets": [
+        "A2.1.4"
+      ]
+    },
+    {
+      "text": "Describe the role of each TCP/IP layer and how the layers work together to deliver data reliably.",
+      "bullets": [
+        "A2.1.5"
+      ],
+      "level": "AHL"
+    }
+  ],
+  "prerequisites": [
+    "2.1",
+    "2.2"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "TCP vs UDP",
+    "what is DHCP",
+    "HTTP vs HTTPS",
+    "parts of a URL",
+    "three-way handshake",
+    "TCP/IP layers encapsulation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-router-role",
+      "prompt": "A home network connects to the [[internet|internet]]. Which device forwards data between the home network and the internet?",
+      "hint": "Which device moves data between different networks?",
+      "options": [
+        {
+          "text": "a router",
+          "correct": true
+        },
+        {
+          "text": "a switch",
+          "correct": false
+        },
+        {
+          "text": "a wireless access point",
+          "correct": false
+        },
+        {
+          "text": "a network interface card",
+          "correct": false
+        }
+      ],
+      "explain": "A [[router|router]] forwards data between networks; a switch only moves it within one LAN. Revise it in {{lesson:2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a router"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-internet-web",
+      "prompt": "Which statement about the internet and the [[world-wide-web|World Wide Web]] is right?",
+      "hint": "One is hardware and links; the other is a service that runs on them.",
+      "options": [
+        {
+          "text": "the web is a service of linked pages that runs on the internet",
+          "correct": true
+        },
+        {
+          "text": "the internet and the web are two names for the same thing",
+          "correct": false
+        },
+        {
+          "text": "the internet is a service that runs on the web",
+          "correct": false
+        },
+        {
+          "text": "the web is the cables and routers that link networks",
+          "correct": false
+        }
+      ],
+      "explain": "The internet is the global network of networks; the web is one service on it. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the web is a service of linked pages that runs on the internet"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "protocols",
+      "heading": "Protocols: shared rules",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "People on a phone call share a language, take turns and say \"pardon?\" when they mishear. Computers exchanging data need the same kind of agreement, written down exactly."
+        },
+        {
+          "type": "definition",
+          "term": "protocol",
+          "statement": "A set of rules that devices must follow to communicate over a network. It fixes the format of the data, the order in which messages are sent, and how errors are detected and dealt with.",
+          "plain": "An agreed language and etiquette for machines."
+        },
+        {
+          "type": "text",
+          "text": "Both ends must follow the same [[protocol|protocol]], so a browser from one company understands a web server from another. Without one, a device could split data in the wrong places or miss a lost message."
+        },
+        {
+          "type": "text",
+          "text": "Large data is cut into [[packet|packets]], and each one crosses the network on its own."
+        },
+        {
+          "type": "definition",
+          "term": "packet",
+          "statement": "A small unit of data sent across a network on its own. It has a header holding control information, such as the source and destination addresses, and a payload holding part of the data being sent.",
+          "plain": "One envelope among many, each carrying part of the letter."
+        },
+        {
+          "type": "text",
+          "text": "A lost packet can be sent again on its own, and packets from many users can share the same links ({{lesson:2.10}})."
+        },
+        {
+          "type": "text",
+          "text": "In the [[tcp-ip-model|TCP/IP model]] ({{lesson:2.2}}), [[transmission-control-protocol|TCP]] and [[user-datagram-protocol|UDP]] work at the [[transport-layer|transport layer]]: they move data between programs on two devices. HTTP, HTTPS and DHCP work at the [[application-layer|application layer]]: each does one particular job, such as fetching web pages or handing out addresses."
+        },
+        {
+          "type": "example",
+          "id": "ex-why-protocols",
+          "question": "A messaging app runs on phones made by many different companies. Explain why the phones must use protocols to exchange messages. [3]",
+          "steps": [
+            "Mark 1: say what a protocol is.",
+            "Mark 2: link it to the different companies.",
+            "Mark 3: say what would go wrong without one."
+          ],
+          "answer": "A protocol is a set of rules that every phone must follow, fixing how messages are formatted, sent and received. Because phones from different companies follow the same rules, each one can understand the messages the others send. Without a shared protocol, a phone could misread where a message ends, and a lost message would go unnoticed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "rules all devices follow; lets different manufacturers' devices understand each other; without them messages misread or lost unnoticed",
+            "requires": [
+              "set of rules",
+              [
+                "different companies",
+                "different manufacturers"
+              ],
+              [
+                "understand",
+                "interpret"
+              ],
+              [
+                "misread",
+                "lost message"
+              ]
+            ],
+            "forbids": [
+              "a protocol is a program",
+              "a protocol is a cable"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-app-layer",
+          "prompt": "A video-call app uses its own protocol, which sets out how a call is started, answered and ended. At which TCP/IP layer does this protocol work?",
+          "hint": "Does it serve one application, or move any data?",
+          "options": [
+            {
+              "text": "the application layer",
+              "correct": true
+            },
+            {
+              "text": "the transport layer",
+              "correct": false
+            },
+            {
+              "text": "the internet layer",
+              "correct": false
+            },
+            {
+              "text": "the network interface layer",
+              "correct": false
+            }
+          ],
+          "explain": "It serves one application, so it is an application-layer protocol. The lower layers only carry, route and transmit its data.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the application layer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tcp-udp",
+      "heading": "TCP and UDP",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Signed-for post is slow, but you know the letter arrived. Shouting across a busy room is fast, but some words get lost. [[transmission-control-protocol|TCP]] and [[user-datagram-protocol|UDP]] are these two choices."
+        },
+        {
+          "type": "definition",
+          "term": "Transmission Control Protocol (TCP)",
+          "statement": "A connection-oriented transport-layer protocol that delivers data reliably and in order. It sets up a connection before sending, numbers each segment, and resends any segment the receiver does not acknowledge.",
+          "plain": "Tracked delivery: slower, but nothing goes missing unnoticed."
+        },
+        {
+          "type": "text",
+          "text": "A segment is TCP's name for one of its packets. Five features make TCP reliable."
+        },
+        {
+          "type": "text",
+          "text": "1. Handshake. Before any data, the devices exchange three messages, SYN, SYN-ACK and ACK, to set up a connection. That is what connection-oriented means."
+        },
+        {
+          "type": "text",
+          "text": "2. Sequence numbers. Each segment is numbered, so the receiver can put segments back in order however they arrive."
+        },
+        {
+          "type": "text",
+          "text": "3. Acknowledgements. The receiver sends an acknowledgement (ACK) for the data it receives."
+        },
+        {
+          "type": "text",
+          "text": "4. Resending. If no acknowledgement comes back before a timer runs out, the sender resends the segment. A segment that fails its checksum (a value worked out from the data to detect damage) is discarded and never acknowledged, so it is resent too."
+        },
+        {
+          "type": "text",
+          "text": "5. Flow control. The receiver says how much data it can take, so a fast sender doesn't swamp it."
+        },
+        {
+          "type": "figure",
+          "id": "2-3-tcp-exchange",
+          "alt": "Message diagram of a TCP exchange, in eight rows read from top to bottom. Each row has a box labelled laptop on the left and a box labelled web server on the right, joined by one arrow. Row 1: arrow from laptop to web server, labelled 1. SYN. Row 2: arrow from web server to laptop, labelled 2. SYN-ACK. Row 3: arrow from laptop to web server, labelled 3. ACK. Row 4: arrow from web server to laptop, labelled 4. Segment 1. Row 5: arrow from laptop to web server, labelled 5. ACK for segment 1. Row 6 has no laptop box: a dashed arrow labelled 6. Segment 2 leaves the web server and ends at a rounded box labelled lost, partway across. Row 7: arrow from web server to laptop, labelled 7. No ACK, so segment 2 resent. Row 8: arrow from laptop to web server, labelled 8. ACK for segment 2.",
+          "caption": "The handshake comes first. A segment that is never acknowledged is sent again."
+        },
+        {
+          "type": "definition",
+          "term": "User Datagram Protocol (UDP)",
+          "statement": "A connectionless transport-layer protocol that sends each datagram on its own, with no handshake, no acknowledgements and no resending. Data may arrive out of order or not at all, but the delay and overhead are low.",
+          "plain": "Shouting across the room: fast, with no promise anyone heard."
+        },
+        {
+          "type": "text",
+          "text": "Connectionless means no set-up: each datagram is addressed and sent independently, at once. Mark schemes also accept \"stateless\". UDP can still detect a damaged datagram with a checksum and drop it; it never asks for it again."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} & \\text{TCP} & \\text{UDP} \\\\ \\hline \\text{Set-up} & \\text{handshake first (connection-oriented)} & \\text{none (connectionless)} \\\\ \\text{Delivery} & \\text{guaranteed: unacknowledged data resent} & \\text{not guaranteed: nothing resent} \\\\ \\text{Order} & \\text{rebuilt from sequence numbers} & \\text{may arrive out of order} \\\\ \\text{Speed} & \\text{slower, larger header} & \\text{faster, smaller header} \\\\ \\text{Suits} & \\text{data that must all arrive: web, email, files} & \\text{data useless if late: calls, games; short messages such as DHCP} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-identify-tcp",
+          "question": "Identify three characteristics of TCP. [3]",
+          "steps": [
+            "Identify needs one short fact per mark, with no reasons.",
+            "Pick three of the five features: handshake, sequence numbers, acknowledgements with resending."
+          ],
+          "answer": "TCP is connection-oriented, setting up a connection with a handshake before it sends data. Each segment carries a sequence number, so the receiver can put the segments back in order. The receiver acknowledges the data it receives, and the sender resends any segment that is not acknowledged.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "connection-oriented with a handshake; sequence numbers keep segments in order; acknowledgements, unacknowledged segments resent",
+            "requires": [
+              "connection-oriented",
+              "handshake",
+              "sequence number",
+              "in order",
+              "acknowledges",
+              [
+                "resends",
+                "resent"
+              ]
+            ],
+            "forbids": [
+              "TCP is faster",
+              "connectionless"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-tcp-udp",
+          "question": "Distinguish between TCP and UDP. [4]",
+          "steps": [
+            "Four differences: set-up, delivery, order, speed.",
+            "Name both protocols in every sentence, joined by \"whereas\"."
+          ],
+          "answer": "TCP is connection-oriented, setting up a connection with a handshake before it sends data, whereas UDP is connectionless and sends data straight away. TCP guarantees delivery by resending any segment that is not acknowledged, whereas UDP sends no acknowledgements and never resends lost datagrams. TCP uses sequence numbers to put segments back in order, whereas UDP datagrams may arrive out of order. TCP is slower and has a larger header, whereas UDP is faster with less overhead.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "TCP connection-oriented vs UDP connectionless; TCP acknowledges and resends vs UDP doesn't; TCP orders by sequence number vs UDP may be out of order; TCP slower vs UDP faster",
+            "requires": [
+              "connection-oriented",
+              "connectionless",
+              "acknowledged",
+              [
+                "resending",
+                "resends"
+              ],
+              "sequence numbers",
+              "whereas",
+              [
+                "less overhead",
+                "faster"
+              ]
+            ],
+            "forbids": [
+              "UDP is reliable",
+              "TCP is faster",
+              "UDP guarantees"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-game-udp",
+          "question": "An online racing game sends each car's position to every player 30 times a second. Explain why the game sends these updates with UDP rather than TCP. [4]",
+          "steps": [
+            "How long is one position update useful for?",
+            "What would TCP do with a lost update, and what would that cost?",
+            "Why does losing one update do little harm?"
+          ],
+          "answer": "Each position update is out of date within a fraction of a second, because a newer one follows straight after it. With TCP, a lost update would be resent, and the updates behind it would be held back until it arrived, so the cars would lag and jump. UDP never waits for acknowledgements or resends, so the newest positions arrive with the least delay. Losing an occasional update does little harm, because the next update replaces it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "updates soon out of date; TCP resending holds later updates back, causing lag; UDP doesn't wait so less delay; a lost update is replaced by the next",
+            "requires": [
+              "out of date",
+              [
+                "resent",
+                "resends"
+              ],
+              [
+                "lag",
+                "held back"
+              ],
+              [
+                "least delay",
+                "less delay"
+              ],
+              "replaces it"
+            ],
+            "forbids": [
+              "UDP is reliable",
+              "UDP guarantees"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tcp-lost-segment",
+          "prompt": "A web server sends a page to a browser over TCP in segments 1 to 6. Segment 4 is lost on the way, and the others arrive. What happens next?",
+          "hint": "Which segment does the browser never acknowledge?",
+          "options": [
+            {
+              "text": "the server resends segment 4, because the browser never acknowledges it",
+              "correct": true
+            },
+            {
+              "text": "the browser shows the page with segment 4's part missing",
+              "correct": false
+            },
+            {
+              "text": "the browser rebuilds segment 4 from segments 3 and 5",
+              "correct": false
+            },
+            {
+              "text": "nothing, because TCP doesn't track which segments arrived",
+              "correct": false
+            }
+          ],
+          "explain": "Segment 4 is never acknowledged, so the server resends it. A gap is what UDP might leave, other segments can't rebuild a lost one, and TCP tracks every segment by number.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the server resends segment 4, because the browser never acknowledges it"
+          }
+        }
+      ]
+    },
+    {
+      "id": "http-https",
+      "heading": "HTTP, HTTPS and URLs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Type an address, and a page appears, because your browser and a web server follow fixed rules."
+        },
+        {
+          "type": "definition",
+          "term": "uniform resource locator (URL)",
+          "statement": "The full address of a resource on the web: the protocol to use, the name of the server that holds the resource, and the path to the resource on that server, sometimes with a port number and a query.",
+          "plain": "A full postal address, down to the room."
+        },
+        {
+          "type": "definition",
+          "term": "domain name",
+          "statement": "A human-readable name for a server or group of servers on the internet, such as example.org, which a directory service called DNS translates into the server's IP address.",
+          "plain": "The name you remember instead of the number."
+        },
+        {
+          "type": "text",
+          "text": "Take the [[uniform-resource-locator|URL]] `https://tickets.example.org/concerts/june?day=sat`. The protocol is `https`, and the [[domain-name|domain name]] is `tickets.example.org`. The path, `/concerts/june`, names the resource on that server. The query, `day=sat`, passes extra data to the server."
+        },
+        {
+          "type": "definition",
+          "term": "Hypertext Transfer Protocol (HTTP)",
+          "statement": "An application-layer protocol that sets the rules for a client, such as a web browser, to request a resource, such as a web page, from a web server, and for the server to send it back in a response. Its messages are sent unencrypted.",
+          "plain": "The question-and-answer rules of the web."
+        },
+        {
+          "type": "text",
+          "text": "[[hypertext-transfer-protocol|HTTP]] works by request and response. The request names a method, such as GET (send me this) or POST (here is form data). The reply carries a status code, such as 200 (OK) or 404 (not found), and the resource."
+        },
+        {
+          "type": "text",
+          "text": "HTTP is stateless: the server treats each request on its own. It normally runs over TCP, because a page must arrive complete, and uses port 80 by default: a port number picks out which program on the server gets the data."
+        },
+        {
+          "type": "text",
+          "text": "Its weakness: HTTP sends everything as readable text. Anyone who intercepts the packets, say on café Wi-Fi, can read passwords and card numbers, or change them."
+        },
+        {
+          "type": "definition",
+          "term": "HTTPS",
+          "statement": "HTTP sent over a secure connection set up with Transport Layer Security (TLS). TLS encrypts the requests and responses, detects any change made to them on the way, and lets the browser confirm the server's identity from its digital certificate.",
+          "plain": "HTTP in a locked, sealed envelope."
+        },
+        {
+          "type": "text",
+          "text": "[[https|HTTPS]] starts with a TLS handshake. The server sends its [[digital-certificate|digital certificate]], and the browser checks it. The two agree a new session key, and every later message is encrypted with [[symmetric-encryption|symmetric encryption]] using that key. HTTPS uses port 443 by default."
+        },
+        {
+          "type": "text",
+          "text": "[[encryption|Encryption]] doesn't stop interception: captured packets just can't be read without the key. The padlock proves only that the connection is secure; a scam site can have a certificate too."
+        },
+        {
+          "type": "example",
+          "id": "ex-url-parts",
+          "question": "A cyclist opens `https://maps.example.net/routes/coast?from=pier`. Identify the protocol, the domain name and the path in this URL. [3]",
+          "steps": [
+            "The protocol is the part before `://`.",
+            "The domain name runs from after `://` to the next `/`.",
+            "The path runs from that `/` up to the `?`, which starts the query."
+          ],
+          "answer": "The protocol is HTTPS. The domain name is maps.example.net. The path is /routes/coast.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "protocol HTTPS; domain name maps.example.net; path /routes/coast",
+            "requires": [
+              "protocol is HTTPS",
+              "domain name is maps.example.net",
+              "path is /routes/coast"
+            ],
+            "forbids": [
+              "domain name is https"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-https-checkout",
+          "question": "An online bakery takes card payments on its checkout page. Explain why the page should use HTTPS rather than HTTP. [4]",
+          "steps": [
+            "What happens to the card details under HTTP, and who could read them?",
+            "What does HTTPS change for an attacker?",
+            "Add the second protection: the certificate."
+          ],
+          "answer": "With HTTP, the card details travel as unencrypted, readable text. Anyone who intercepts the packets on the way, for example on public Wi-Fi, could read the details and use the card. HTTPS encrypts the data with TLS, so intercepted packets can't be read without the key. The browser also checks the bakery's digital certificate, so the customer knows the details are going to the real bakery and not to an impostor.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "HTTP unencrypted so intercepted details readable; HTTPS encrypts so intercepted data unreadable; certificate authenticates the bakery",
+            "requires": [
+              "unencrypted",
+              "intercepts",
+              [
+                "encrypts",
+                "encrypted"
+              ],
+              [
+                "can't be read",
+                "cannot be read"
+              ],
+              "certificate"
+            ],
+            "forbids": [
+              "stops interception",
+              "prevents interception",
+              "cannot be intercepted",
+              "can't be intercepted"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-https-capture",
+          "prompt": "A shopper logs in to a site over HTTPS on public Wi-Fi. An attacker on the same Wi-Fi captures all the shopper's packets. Can the attacker read the password inside them?",
+          "hint": "Capturing packets and reading them are different things.",
+          "options": [
+            {
+              "text": "no, because the packets are encrypted and the attacker lacks the key",
+              "correct": true
+            },
+            {
+              "text": "no, because HTTPS stops the packets from being captured",
+              "correct": false
+            },
+            {
+              "text": "yes, because HTTPS only checks the server's identity",
+              "correct": false
+            },
+            {
+              "text": "yes, because only card numbers are encrypted",
+              "correct": false
+            }
+          ],
+          "explain": "Captured packets are unreadable without the session key. HTTPS can't stop the capture itself, and it encrypts all the data, not only card numbers.",
+          "verify": {
+            "kind": "choice",
+            "truth": "no, because the packets are encrypted and the attacker lacks the key"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dhcp",
+      "heading": "DHCP: an IP address on arrival",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A new games console is plugged into a home router and is online seconds later, though nobody typed an address into it. [[dynamic-host-configuration-protocol|DHCP]] did the work."
+        },
+        {
+          "type": "text",
+          "text": "Every device on a network needs an [[ip-address|IP address]] ({{lesson:2.8}}). Setting each one by hand is slow, and two devices given the same address clash."
+        },
+        {
+          "type": "definition",
+          "term": "Dynamic Host Configuration Protocol (DHCP)",
+          "statement": "An application-layer protocol that automatically gives a device joining a network an IP address for a limited time, called a lease, together with the other settings it needs: the subnet mask, the default gateway and the address of a DNS server.",
+          "plain": "A receptionist who hands each new arrival a room key for the night."
+        },
+        {
+          "type": "text",
+          "text": "The subnet mask shows which part of an address names the local network; the default gateway is the router for traffic to other networks. Getting an address takes four messages."
+        },
+        {
+          "type": "text",
+          "text": "1. Discover. The new device has no IP address yet and doesn't know where the DHCP server is, so it broadcasts to every device on the local network."
+        },
+        {
+          "type": "text",
+          "text": "2. Offer. A DHCP server picks a free address from its pool, the range of addresses it can lend, and offers it with the other settings."
+        },
+        {
+          "type": "text",
+          "text": "3. Request. The device broadcasts that it accepts the offer, so any other server that made an offer knows it wasn't chosen."
+        },
+        {
+          "type": "text",
+          "text": "4. Acknowledge. The server confirms, and the device uses the address for the length of the lease."
+        },
+        {
+          "type": "figure",
+          "id": "2-3-dhcp-steps",
+          "alt": "Message diagram of DHCP's four messages, in four rows read from top to bottom. Each row has a box labelled new device on the left and a box labelled DHCP server on the right, joined by one arrow. Row 1: arrow from new device to DHCP server, labelled 1. Discover (broadcast). Row 2: arrow from DHCP server to new device, labelled 2. Offer: 192.168.1.37, lease 8 hours. Row 3: arrow from new device to DHCP server, labelled 3. Request 192.168.1.37 (broadcast). Row 4: arrow from DHCP server to new device, labelled 4. Acknowledge.",
+          "caption": "Discover, offer, request, acknowledge. Messages 1 and 3 are broadcasts."
+        },
+        {
+          "type": "text",
+          "text": "Leases. A device renews its lease before it ends. A device that has left stops renewing, and its address returns to the pool when the lease ends. So an address can change from day to day: it is a [[dynamic-ip-address|dynamic IP address]]."
+        },
+        {
+          "type": "text",
+          "text": "Benefits: no manual set-up, no two devices sharing an address, and reused addresses, so a small pool serves many visitors. Limitation: printers and servers must keep one address, so they get a [[static-ip-address|static IP address]] or a reserved one."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you also weigh up DHCP servers' scalability, reliability and security.",
+          "lesson": "2.5"
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-dhcp",
+          "question": "A visitor's tablet joins a museum's Wi-Fi network. Describe how DHCP gives the tablet an IP address. [4]",
+          "steps": [
+            "One mark per message, in order: discover, offer, request, acknowledge.",
+            "Say who sends each one, and whether it is a broadcast."
+          ],
+          "answer": "The tablet broadcasts a discover message to the whole network, looking for a DHCP server. A DHCP server replies with an offer of a free IP address from its pool, with the subnet mask, default gateway and DNS server address. The tablet broadcasts a request to accept the offered address. The server sends an acknowledgement, and the tablet uses the address for the length of the lease.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "tablet broadcasts discover; server offers a free address from its pool; tablet requests it; server acknowledges and the address is leased",
+            "requires": [
+              "broadcasts a discover",
+              "offer",
+              "pool",
+              "request",
+              "acknowledgement",
+              "lease"
+            ],
+            "forbids": [
+              "permanent address",
+              "chooses its own address"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lease-end",
+          "prompt": "A café's DHCP pool is fully lent out. A phone left at 11:00 without sending any message, and its lease ends at 12:30. When can its address go to someone else?",
+          "hint": "Does the server know the phone has gone?",
+          "options": [
+            {
+              "text": "at 12:30, when the lease ends unrenewed",
+              "correct": true
+            },
+            {
+              "text": "at 11:00, as soon as the phone leaves",
+              "correct": false
+            },
+            {
+              "text": "never, because the phone keeps the address for good",
+              "correct": false
+            },
+            {
+              "text": "only when a member of staff frees it by hand",
+              "correct": false
+            }
+          ],
+          "explain": "The server isn't told the phone left, so the address stays lent until the lease ends unrenewed. Leases are never for good, and the server frees the address itself.",
+          "verify": {
+            "kind": "choice",
+            "truth": "at 12:30, when the lease ends unrenewed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tcp-ip-layers",
+      "heading": "How the four TCP/IP layers work together",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sending a parcel abroad: you write the letter, the post office packs and labels it, depots route it, and vans and planes carry it. Each stage does one job. The [[tcp-ip-model|TCP/IP model]] splits network communication the same way, into the four layers from {{lesson:2.2}}."
+        },
+        {
+          "type": "text",
+          "text": "[[application-layer|Application layer]]. Holds the protocols applications use, such as HTTP and DHCP. It puts the data into the right form, such as an HTTP request, and passes it down."
+        },
+        {
+          "type": "text",
+          "text": "[[transport-layer|Transport layer]]. Links a program on one device to a program on the other. It splits the data into segments and adds a header with port numbers, which pick out the receiving program, such as the web server. With TCP it also numbers segments, acknowledges them and resends what is lost."
+        },
+        {
+          "type": "text",
+          "text": "[[internet-layer|Internet layer]]. Adds a header with the source and destination [[ip-address|IP addresses]], making each segment a packet. [[router|Routers]] read it to forward the packet from network to network. Delivery is best effort: a lost packet isn't resent here."
+        },
+        {
+          "type": "text",
+          "text": "[[network-interface-layer|Network interface layer]]. Puts each packet into a frame, with the [[mac-address|MAC addresses]] of this link's sender and receiver and an error check. It sends the frame as signals over the medium, such as a cable or Wi-Fi. The receiving end uses the error check to detect a damaged frame, and discards it."
+        },
+        {
+          "type": "text",
+          "text": "Encapsulation. Going down at the sender, each layer wraps what it receives in its own header. Going up at the receiver, each layer reads and removes its own header. Because each layer handles only its own header, one layer can change without the others: Wi-Fi can replace a cable with no change to HTTP."
+        },
+        {
+          "type": "figure",
+          "id": "2-3-encapsulation",
+          "alt": "Diagram of encapsulation with two stacks of four boxes. On the left, a dashed frame labelled laptop (sender) holds, from top to bottom: application layer, HTTP request equals data; transport layer, adds TCP header, segment equals TCP header plus data; internet layer, adds IP header, packet equals IP header plus segment; network interface layer, adds frame, frame equals MAC header plus packet plus check. Arrows point down from each box to the one below it. On the right, a dashed frame labelled web server (receiver) holds, from top to bottom: application layer, web server gets the request; transport layer, removes TCP header, acknowledges, puts segments in order; internet layer, removes IP header; network interface layer, checks frame, removes MAC header and check. Arrows point up from each box to the one above it. An arrow labelled cable or Wi-Fi runs from the sender's network interface layer box to the receiver's network interface layer box.",
+          "caption": "Each layer adds its header on the way down and removes it on the way up."
+        },
+        {
+          "type": "text",
+          "text": "A router unwraps each frame only as far as the internet layer, reads the destination IP address, and puts the packet into a new frame for the next link. So the destination IP address normally stays the same all the way, but the MAC addresses change at every link."
+        },
+        {
+          "type": "text",
+          "text": "Reliability comes from the layers together. The network interface layer drops damaged frames, and the internet layer may lose packets. TCP resends any segment that is never acknowledged and rebuilds the order from sequence numbers, so the application at the far end gets all the data, in order."
+        },
+        {
+          "type": "example",
+          "id": "ex-layers-request",
+          "question": "A student's browser requests a web page from a server in another country, using HTTPS over TCP. Describe how the four layers of the TCP/IP model work together to deliver the request reliably. [6]",
+          "steps": [
+            "Go down the layers at the sender: what does each one add?",
+            "Then the receiver: what does each layer do with its header?",
+            "Finish with what makes it reliable."
+          ],
+          "answer": "At the application layer, the browser forms an HTTPS request for the page. The transport layer splits the request into TCP segments and adds port numbers and sequence numbers. The internet layer adds the source and destination IP addresses to make each segment a packet, and routers use the destination address to forward it between networks. The network interface layer puts each packet into a frame with MAC addresses and an error check, and sends it as signals over the cable or Wi-Fi. At the server, damaged frames are discarded, and each layer removes its own header and passes the rest up. The server's TCP acknowledges the segments it receives, the browser's TCP resends any that are not acknowledged, and sequence numbers put them back in order before the request reaches the web server.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "application forms request; transport segments, ports, sequence numbers; internet IP addresses and routing; network interface frames, MAC, error check, signals; receiver removes headers; TCP acknowledges, resends, reorders",
+            "requires": [
+              "application layer",
+              "transport layer",
+              "port numbers",
+              "sequence numbers",
+              "internet layer",
+              "IP addresses",
+              "network interface layer",
+              "MAC addresses",
+              "removes its own header",
+              [
+                "resends",
+                "resent"
+              ]
+            ],
+            "forbids": [
+              "internet layer resends",
+              "MAC addresses to forward it between networks"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-port-layer",
+          "prompt": "A server runs both a web server program and a mail server program. A segment arrives for the mail server. Which header tells the server which program should get the data?",
+          "hint": "Both programs are on the same device, with the same IP and MAC addresses.",
+          "options": [
+            {
+              "text": "the transport-layer header, through its port number",
+              "correct": true
+            },
+            {
+              "text": "the internet-layer header, through its IP address",
+              "correct": false
+            },
+            {
+              "text": "the network-interface-layer header, through its MAC address",
+              "correct": false
+            },
+            {
+              "text": "the application-layer data, through the URL",
+              "correct": false
+            }
+          ],
+          "explain": "The port number picks out the program. The IP and MAC addresses only reach the device, which both programs share, and a URL belongs to web requests, not mail.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the transport-layer header, through its port number"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hop-changes",
+          "prompt": "A packet crosses three routers between a laptop and a server. What changes each time it is passed to the next link?",
+          "hint": "Which addresses matter for one link only?",
+          "options": [
+            {
+              "text": "the MAC addresses in the frame header",
+              "correct": true
+            },
+            {
+              "text": "the destination IP address in the packet header",
+              "correct": false
+            },
+            {
+              "text": "the port numbers in the segment header",
+              "correct": false
+            },
+            {
+              "text": "the sequence numbers in the segment header",
+              "correct": false
+            }
+          ],
+          "explain": "Each router builds a new frame with the next link's MAC addresses. The destination IP address stays the same, so each router can keep forwarding the packet towards the server, and routers leave the transport-layer header alone.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the MAC addresses in the frame header"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "TCP: connection-oriented (handshake first); numbers, acknowledges and resends segments, so data arrives complete and in order; slower. UDP: connectionless; no acknowledgements or resending, so data may be lost or reordered; faster, less overhead."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Use TCP when every part must arrive (web pages, email, files); use UDP when late data is useless (calls, games) or for short broadcasts such as DHCP's."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "HTTP: unencrypted, stateless request–response between a client and a web server. HTTPS: HTTP over TLS, which encrypts the data and authenticates the server by its digital certificate; packets can still be intercepted, but not read."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "DHCP: discover (broadcast), offer, request, acknowledge. It lends an IP address, subnet mask, default gateway and DNS server address for a lease; an address whose lease ends unrenewed returns to the pool."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A URL holds the protocol, the domain name and the path (sometimes a port and a query). The domain name is only the server's name, which DNS turns into an IP address."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL",
+          "text": "TCP/IP layers, top down: application (data, e.g. an HTTP request); transport (segments, port numbers; TCP adds sequence numbers, acknowledgements, resending); internet (IP addresses, routing, best effort); network interface (frames, MAC addresses, error check, signals). Headers are added going down and removed going up."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Defining a protocol as \"a way of communicating\". It is a set of rules both devices must follow: the data's format, the order of messages and error handling.",
+    "Writing that UDP has no error checking. It can detect a damaged datagram with a checksum; what it lacks is acknowledgements and resending.",
+    "Claiming HTTPS stops interception. Packets can still be captured; encryption means they can't be read.",
+    "Calling a whole URL a domain name. The domain name is one part; the URL also gives the protocol and the path.",
+    "Saying DHCP gives a permanent address. It lends one for a lease, and the address returns to the pool if the lease ends unrenewed.",
+    "HL: Mixing up the layers' addresses. Port numbers belong to the transport layer, IP addresses to the internet layer and MAC addresses to the network interface layer."
+  ],
+  "examTips": [
+    "\"Identify two characteristics\" of TCP, UDP, HTTP or HTTPS (Paper 1, section A): one short fact per mark, such as \"connection-oriented\" or \"encrypts the data\".",
+    "\"Distinguish between TCP and UDP\": name both in every point, joined by \"whereas\".",
+    "\"Explain why\" a scenario uses UDP or TCP: link the protocol's feature to an effect in that scenario. For a call: no resending means no waiting, and a late sound is useless anyway.",
+    "HL: \"Describe the function\" of a TCP/IP layer: the 2027 specimen mark scheme gives a mark for what it does and one for expanding how, such as the addresses it adds and who reads them."
+  ],
+  "readingMinutes": 34
+}

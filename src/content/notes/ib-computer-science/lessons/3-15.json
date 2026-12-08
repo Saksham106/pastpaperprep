@@ -1,0 +1,924 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "3.15",
+  "slug": "data-warehouses-olap-and-data-mining",
+  "title": "Data warehouses, OLAP and data mining",
+  "level": "AHL",
+  "topic": 3,
+  "summary": "A [[data-warehouse|data warehouse]] gathers data from many systems into one integrated, time-stamped store built for analysis, not daily transactions. [[online-analytical-processing|OLAP]] lets managers summarise and explore it, and [[data-mining|data mining]] searches it automatically for patterns. Together they turn records into business intelligence.",
+  "goals": [
+    {
+      "text": "Explain why organisations keep a data warehouse, and how ETL integrates data from many sources.",
+      "bullets": [
+        "A3.4.2"
+      ]
+    },
+    {
+      "text": "Explain the role of subject-oriented, integrated, time-variant, non-volatile, append-only and query-optimized data.",
+      "bullets": [
+        "A3.4.2"
+      ]
+    },
+    {
+      "text": "Explain how OLAP's roll-up, drill-down, slice, dice and pivot help managers.",
+      "bullets": [
+        "A3.4.3"
+      ]
+    },
+    {
+      "text": "Describe six data mining techniques (classification, regression, clustering, association rules, sequential patterns, anomaly detection) and match each to a business question.",
+      "bullets": [
+        "A3.4.3"
+      ]
+    },
+    {
+      "text": "Apply OLAP and data mining to a scenario, and evaluate them for business intelligence.",
+      "bullets": [
+        "A3.4.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.7",
+    "3.12"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "what is a data warehouse",
+    "ETL extract transform load",
+    "time-variant non-volatile data",
+    "OLAP roll-up drill-down slice dice",
+    "data mining techniques",
+    "business intelligence"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-materialized-view",
+      "prompt": "A morning report runs the same slow join every day. Which object stores the query's result, so the report can read it at once?",
+      "hint": "One kind of view recalculates its rows on every use; the other keeps them.",
+      "options": [
+        {
+          "text": "a materialized view",
+          "correct": true
+        },
+        {
+          "text": "a virtual view",
+          "correct": false
+        },
+        {
+          "text": "a foreign key",
+          "correct": false
+        },
+        {
+          "text": "a composite key",
+          "correct": false
+        }
+      ],
+      "explain": "A [[materialized-view|materialized view]] stores its result. A virtual view reruns its query each time, and keys store no results. Revise it in {{lesson:3.12}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a materialized view"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-denormalize",
+      "prompt": "Why might a system that is read far more often than it is updated store some data twice?",
+      "hint": "What slows down reading a normalized design?",
+      "options": [
+        {
+          "text": "so queries need fewer joins and run faster",
+          "correct": true
+        },
+        {
+          "text": "so the data takes less storage space",
+          "correct": false
+        },
+        {
+          "text": "so an update changes only one copy",
+          "correct": false
+        },
+        {
+          "text": "so every table reaches third normal form",
+          "correct": false
+        }
+      ],
+      "explain": "Denormalizing trades extra storage and harder updates for faster reads. Revise it in {{lesson:3.7}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "so queries need fewer joins and run faster"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "purpose",
+      "heading": "What a data warehouse is for",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A chain of 40 cafés has tills, an ordering app and a loyalty scheme. Each system knows what one customer just bought. None can say which drinks sell best across all the cafés in cold weeks."
+        },
+        {
+          "type": "definition",
+          "term": "data warehouse",
+          "statement": "A large central store of integrated, time-stamped current and historical data, copied from many source systems and organised for analysis and reporting rather than for day-to-day transactions.",
+          "plain": "One tidy archive of everything the organisation has recorded, kept for asking questions."
+        },
+        {
+          "type": "text",
+          "text": "The databases that run the business are operational databases. They handle many small [[transaction|transactions]] on mostly current data: online transaction processing (OLTP)."
+        },
+        {
+          "type": "text",
+          "text": "Analysis gets its own store for two reasons. A trend query scans millions of rows, which would slow down the live tills. And many questions need data from several systems at once."
+        },
+        {
+          "type": "definition",
+          "term": "business intelligence (BI)",
+          "statement": "The processes and tools that turn an organisation's stored data into information, such as reports, trends and forecasts, that managers use to make decisions.",
+          "plain": "Using your own data to make better decisions."
+        },
+        {
+          "type": "text",
+          "text": "Data reaches the warehouse through extract, transform, load (ETL), usually run on a schedule such as every night."
+        },
+        {
+          "type": "text",
+          "text": "Extract. Copy the needed data out of each source system."
+        },
+        {
+          "type": "text",
+          "text": "Transform. Clean the data and convert it to one standard format: one date format, one currency, one code per product. Remove duplicates, fix or flag missing values, and often summarise detail into totals."
+        },
+        {
+          "type": "text",
+          "text": "Load. Add the transformed rows to the warehouse, each with a timestamp."
+        },
+        {
+          "type": "figure",
+          "id": "3-15-etl-flow",
+          "alt": "Data flow diagram, read from left to right. On the left, a dashed frame labelled operational databases holds three drum-shaped boxes, one above another: café tills, online ordering app and loyalty scheme. An arrow points from each of the three into a box in the middle labelled ETL: extract, transform, load, run every night. An arrow labelled load points right from the ETL box into a larger drum-shaped box labelled data warehouse, with the note integrated, time-stamped history. From the data warehouse, one arrow points up and right to a rounded box labelled OLAP reports and dashboards, and another points down and right to a rounded box labelled data mining. No arrow goes back from the warehouse to the operational databases.",
+          "caption": "Data flows one way: from the operational databases, through ETL, into the warehouse, where OLAP and data mining read it."
+        },
+        {
+          "type": "example",
+          "id": "ex-why-transform",
+          "question": "A regional bus company is building a data warehouse from its ticket machines, its mobile ticket app and its contactless card system. Explain why the data must be transformed during ETL, before the warehouse receives it. [3]",
+          "steps": [
+            "Cause: the sources were built separately. Give a concrete difference.",
+            "Mechanism: what transforming does. Effect: what clean, standard data allows."
+          ],
+          "answer": "Each source system stores data in its own format, for example the ticket machines record dates as day/month/year while the app uses year-month-day. Transforming converts all the data to one standard format and removes duplicates and invalid values. The journeys from all three systems can then be combined and compared accurately, so the analysis is reliable.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "sources use different formats; transform standardises and cleans; so data can be combined and compared accurately",
+            "requires": [
+              [
+                "its own format",
+                "different formats"
+              ],
+              [
+                "standard format",
+                "consistent format"
+              ],
+              [
+                "duplicates",
+                "invalid",
+                "missing"
+              ],
+              [
+                "combined",
+                "compared"
+              ]
+            ],
+            "forbids": [
+              "transformed to make it secure",
+              "encrypt"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-etl-stage",
+          "prompt": "During ETL, prices recorded in euros by one café and in pounds by another are all converted to pounds. Which stage is this?",
+          "hint": "Which stage changes the data, rather than moving it?",
+          "options": [
+            {
+              "text": "the transform stage",
+              "correct": true
+            },
+            {
+              "text": "the extract stage",
+              "correct": false
+            },
+            {
+              "text": "the load stage",
+              "correct": false
+            },
+            {
+              "text": "the OLAP stage",
+              "correct": false
+            }
+          ],
+          "explain": "Converting to one standard is transforming. Extract only copies data out, load only adds it, and OLAP isn't part of ETL.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the transform stage"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-warehouse-or-live",
+          "prompt": "Which task belongs on the café chain's data warehouse rather than a café's operational database?",
+          "hint": "Which task needs years of data from many systems?",
+          "options": [
+            {
+              "text": "finding each drink's average weekly sales over three years",
+              "correct": true
+            },
+            {
+              "text": "recording a payment at the till",
+              "correct": false
+            },
+            {
+              "text": "checking whether a café has oat milk in stock now",
+              "correct": false
+            },
+            {
+              "text": "updating a customer's delivery address",
+              "correct": false
+            }
+          ],
+          "explain": "Long-term averages need every café's history, which the warehouse holds. The other three are day-to-day transactions on current data.",
+          "verify": {
+            "kind": "choice",
+            "truth": "finding each drink's average weekly sales over three years"
+          }
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "heading": "The properties of warehouse data",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A newspaper archive never rewrites yesterday's paper; it files today's beside it. A warehouse treats its data the same way. Learn each property with the job it does."
+        },
+        {
+          "type": "text",
+          "text": "Subject-oriented. Data is organised around what the business analyses, such as customers, products and sales, not around the program that collected it."
+        },
+        {
+          "type": "text",
+          "text": "Integrated. ETL makes data from every source consistent: the same formats, units, codes and names. So figures from different systems can be combined and compared fairly."
+        },
+        {
+          "type": "text",
+          "text": "Time-variant. Every record carries a timestamp or period, and years of history are kept, not just the latest value. So analysts can compare periods and find trends."
+        },
+        {
+          "type": "text",
+          "text": "Non-volatile. Loaded data is not changed or deleted by everyday use; users only read it. So a report on last year gives the same result whenever it runs."
+        },
+        {
+          "type": "text",
+          "text": "Append-only. New data arrives as new rows with new timestamps, and old rows are never overwritten. When a price changes, a row with the new price and its date is added, and the old price stays."
+        },
+        {
+          "type": "text",
+          "text": "Optimized for query performance. Reading fast matters more than updating fast. Tables are often [[denormalization|denormalized]] ({{lesson:3.7}}) so queries need fewer joins, totals are stored in advance, as in a [[materialized-view|materialized view]], and extra [[index-database|indexes]] are added. Indexes slow writing, but a warehouse is written mostly in scheduled batches, not by every sale."
+        },
+        {
+          "type": "text",
+          "text": "Non-volatile and append-only data together mean nothing old is lost or altered, so the history that time-variant analysis needs is always there."
+        },
+        {
+          "type": "mistake",
+          "text": "Reading \"non-volatile\" as \"keeps its data without power\". For a warehouse it means loaded data is not changed or deleted; it has nothing to do with RAM and ROM."
+        },
+        {
+          "type": "example",
+          "id": "ex-timestamps",
+          "question": "A video streaming service loads its viewing records into a data warehouse every night, and every record is timestamped. Explain why the timestamps are needed for the service's analysis. [3]",
+          "steps": [
+            "Say what the warehouse holds, so why each record must show when it happened.",
+            "Say what timestamps let analysts do, with a streaming example, then what the service can decide. A general description of timestamps, with no link to the scenario, misses marks."
+          ],
+          "answer": "The warehouse holds both current and historical viewing records, so each record must show when the viewing happened. Timestamps let analysts compare periods, for example how often a series was watched in the week after a new season was released against the week before. This reveals trends, such as a genre growing in popularity, which help the service decide which shows to make next.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "warehouse holds current and historical data; timestamps allow periods to be compared; reveals trends for decisions, tied to streaming",
+            "requires": [
+              [
+                "current and historical",
+                "historical"
+              ],
+              [
+                "compare",
+                "compared"
+              ],
+              [
+                "trend",
+                "trends"
+              ],
+              [
+                "series",
+                "season",
+                "genre",
+                "shows"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-property",
+          "prompt": "A supermarket's warehouse keeps every product's weekly price for the last ten years, not just today's. Which property does this show most directly?",
+          "hint": "Which property is about data from many points in time?",
+          "options": [
+            {
+              "text": "time-variant data",
+              "correct": true
+            },
+            {
+              "text": "subject-oriented data",
+              "correct": false
+            },
+            {
+              "text": "integrated data",
+              "correct": false
+            },
+            {
+              "text": "data optimized for query performance",
+              "correct": false
+            }
+          ],
+          "explain": "Dated values over years are time-variant data. Subject-oriented is grouping by business subject, integrated is one consistent format, and query optimization is about read speed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "time-variant data"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-moved-region",
+          "prompt": "A customer moves from the north region to the south region in June. In an append-only warehouse, which region's sales do her March purchases count towards?",
+          "hint": "Is her old record overwritten, or kept with its dates?",
+          "options": [
+            {
+              "text": "the north region",
+              "correct": true
+            },
+            {
+              "text": "the south region",
+              "correct": false
+            },
+            {
+              "text": "both regions",
+              "correct": false
+            },
+            {
+              "text": "neither region, because the old row is deleted",
+              "correct": false
+            }
+          ],
+          "explain": "The move adds a new row from June, and the old row keeps its dates, so March counts for the north. Overwriting would wrongly move past sales south, and nothing is deleted.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the north region"
+          }
+        }
+      ]
+    },
+    {
+      "id": "olap",
+      "heading": "OLAP: exploring summaries fast",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A manager asks how much tea each region sold last winter, and which month was worst. She wants the answer in seconds, then wants to dig into that month."
+        },
+        {
+          "type": "definition",
+          "term": "online analytical processing (OLAP)",
+          "statement": "Software that lets users analyse warehouse data quickly across several dimensions at once, such as time, product and region, by summarising measures such as sales and moving between levels of detail.",
+          "plain": "A fast way to look at the same figures from many angles."
+        },
+        {
+          "type": "text",
+          "text": "OLAP treats the data as a cube. Dimensions are the ways to split it: time, product, region. Measures are the numbers totalled: units sold, takings, profit. Each cell holds one measure for one combination, such as tea sold in the north in January."
+        },
+        {
+          "type": "text",
+          "text": "For speed, OLAP often works out totals at many levels in advance (month, quarter, year) and stores them, so a query reads a ready-made total."
+        },
+        {
+          "type": "text",
+          "text": "Cups of tea sold by the café chain. Fixing the product as tea has already cut this slice from a three-dimensional cube."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r|r} \\text{Region} & \\text{Jan} & \\text{Feb} & \\text{Mar} \\\\ \\hline \\text{North} & 420 & 380 & 310 \\\\ \\text{South} & 260 & 290 & 335 \\\\ \\text{East} & 305 & 270 & 240 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Roll-up. Summarise to a higher level: months into quarters, or regions into the whole chain."
+        },
+        {
+          "type": "text",
+          "text": "Drill-down. Go to more detail: a quarter into months, then weeks. Drilling into North's March figure might show one week with almost no sales."
+        },
+        {
+          "type": "text",
+          "text": "Slice. Fix one dimension at a single value, such as only January."
+        },
+        {
+          "type": "text",
+          "text": "Dice. Pick a sub-cube by choosing several values on two or more dimensions, such as tea and coffee, North and East, January and February."
+        },
+        {
+          "type": "text",
+          "text": "Pivot. Rotate the view, such as moving regions from rows to columns."
+        },
+        {
+          "type": "text",
+          "text": "OLAP is user-driven: a person picks each question and reads the summaries. It shows what happened, where and when."
+        },
+        {
+          "type": "example",
+          "id": "ex-olap-cinema",
+          "question": "A cinema chain's managers use OLAP on the chain's data warehouse. Explain how drill-down and slicing could help them find out why ticket sales fell in the third quarter of the year. [4]",
+          "steps": [
+            "For each operation, say what it does, then what it reveals here.",
+            "Use the cinema's own dimensions: time, cinema, type of film."
+          ],
+          "answer": "Drill-down moves from the quarterly total to more detailed levels, such as months and then weeks. This shows which month or week caused the fall in ticket sales. Slicing fixes one dimension at one value, such as only the city-centre cinemas or only family films. Comparing these slices shows whether the fall came from one location or one type of film, so managers can act on that cause.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "drill-down shows when the fall happened; slicing isolates one value of a dimension to show where or which films",
+            "requires": [
+              [
+                "drill-down",
+                "drill down"
+              ],
+              [
+                "more detailed",
+                "months",
+                "weeks"
+              ],
+              [
+                "slicing",
+                "slice"
+              ],
+              [
+                "one value",
+                "one dimension"
+              ],
+              [
+                "location",
+                "type of film"
+              ]
+            ],
+            "forbids": [
+              "drill-down adds up",
+              "slicing deletes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-roll-up-feb",
+          "prompt": "Use the tea table. Roll up the region dimension for February. How many cups did the whole chain sell that month?",
+          "hint": "Rolling up regions combines every region's figure for the same month.",
+          "answer": {
+            "value": 940,
+            "tolerance": 0
+          },
+          "explain": "February's column is 380, 290 and 270, so 380 + 290 + 270 = 940 cups.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "380 + 290 + 270",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dice",
+          "prompt": "An analyst keeps only coffee and tea, only North and East, and only January and February. Which OLAP operation is this?",
+          "hint": "How many dimensions are restricted, and to how many values each?",
+          "options": [
+            {
+              "text": "dice",
+              "correct": true
+            },
+            {
+              "text": "slice",
+              "correct": false
+            },
+            {
+              "text": "roll-up",
+              "correct": false
+            },
+            {
+              "text": "pivot",
+              "correct": false
+            }
+          ],
+          "explain": "Several values on more than one dimension is a dice. A slice fixes one dimension at one value, a roll-up summarises, and a pivot only rotates the view.",
+          "verify": {
+            "kind": "choice",
+            "truth": "dice"
+          }
+        }
+      ]
+    },
+    {
+      "id": "predict-and-group",
+      "heading": "Data mining: classification, clustering and regression",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "OLAP answers the questions a manager thinks to ask. Data mining looks for patterns nobody thought to ask about, such as which customers are about to leave."
+        },
+        {
+          "type": "definition",
+          "term": "data mining",
+          "statement": "Using automated algorithms to find hidden patterns, relationships and unusual records in large data sets, for example by classification, regression, clustering, association rules, sequential patterns and anomaly detection.",
+          "plain": "Letting software dig through huge amounts of data for useful patterns."
+        },
+        {
+          "type": "text",
+          "text": "It uses statistics and [[machine-learning|machine learning]] ({{lesson:4.1}}). Some techniques predict something about new data; others describe patterns in existing data."
+        },
+        {
+          "type": "text",
+          "text": "[[classification|Classification]]. Puts each item into one of a set of predefined classes, using a model trained on past items whose class is known ([[supervised-learning|supervised learning]]). A bank trains on past loans labelled repaid or defaulted, then classifies new applicants ({{lesson:4.6}})."
+        },
+        {
+          "type": "text",
+          "text": "[[clustering|Clustering]]. Splits items into groups whose members are similar to each other and different from other groups. There are no labels or groups decided in advance ([[unsupervised-learning|unsupervised learning]]). An analyst then interprets the groups, such as weekend families and weekday commuters ({{lesson:4.8}})."
+        },
+        {
+          "type": "text",
+          "text": "Regression. Predicts a continuous numeric value from other variables, by fitting a relationship to past data. A power company predicts tomorrow's demand from the forecast temperature ({{lesson:4.5}})."
+        },
+        {
+          "type": "text",
+          "text": "Quick test: a category known in advance means classification, groups not yet known mean clustering, and a number means regression."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-classify-cluster",
+          "question": "Compare and contrast classification and clustering as data mining techniques. [4]",
+          "steps": [
+            "One similarity first, starting with \"Both\".",
+            "Then differences, naming both techniques in each sentence with \"whereas\": the groups, the data needed, the use."
+          ],
+          "answer": "Both classification and clustering place data items into groups based on their attributes, to find patterns in large data sets. Classification assigns items to predefined classes, whereas clustering discovers groups that were not defined beforehand. Classification needs labelled training data, so it is supervised, whereas clustering works on unlabelled data, so it is unsupervised. Classification predicts the class of a new item, such as whether a loan will be repaid, whereas clustering describes the structure of existing data, such as customer segments.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both group items; classification uses predefined classes and labelled data (supervised) whereas clustering finds new groups in unlabelled data (unsupervised)",
+            "requires": [
+              "both",
+              "predefined",
+              "whereas",
+              "labelled",
+              "unlabelled",
+              "supervised",
+              "unsupervised"
+            ],
+            "forbids": [
+              "clustering needs labelled",
+              "classification is unsupervised",
+              "clustering is supervised"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-predict-number",
+          "prompt": "An energy supplier wants to predict how many kilowatt-hours each household will use next month. Which technique fits best?",
+          "hint": "Is the answer a category, a group or a number?",
+          "options": [
+            {
+              "text": "regression",
+              "correct": true
+            },
+            {
+              "text": "classification",
+              "correct": false
+            },
+            {
+              "text": "clustering",
+              "correct": false
+            },
+            {
+              "text": "association rule discovery",
+              "correct": false
+            }
+          ],
+          "explain": "A continuous number calls for regression. Classification gives a category, clustering finds groups, and association rules find items that occur together.",
+          "verify": {
+            "kind": "choice",
+            "truth": "regression"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-find-groups",
+          "prompt": "A charity has unlabelled donor records and wants to find natural groups of donors, so that each group gets a different appeal letter. Which technique fits best?",
+          "hint": "Are the groups known before the analysis starts?",
+          "options": [
+            {
+              "text": "clustering",
+              "correct": true
+            },
+            {
+              "text": "classification",
+              "correct": false
+            },
+            {
+              "text": "regression",
+              "correct": false
+            },
+            {
+              "text": "anomaly detection",
+              "correct": false
+            }
+          ],
+          "explain": "No labels and no groups in advance means clustering. Classification needs predefined labelled classes, regression predicts a number, and anomaly detection looks for unusual single records.",
+          "verify": {
+            "kind": "choice",
+            "truth": "clustering"
+          }
+        }
+      ]
+    },
+    {
+      "id": "patterns",
+      "heading": "Data mining: association rules, sequences and anomalies",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Shoppers who buy pasta often buy sauce too. A card suddenly spends at 3 a.m. in another country. Both patterns hide among millions of records."
+        },
+        {
+          "type": "text",
+          "text": "[[association-rule|Association rule]] discovery. Finds rules such as \"if a transaction contains A, it probably contains B\", written A ⇒ B. It looks at items in the same transaction, with no order in time. Like clustering it is unsupervised, needing no labels, but it outputs rules A ⇒ B, whereas clustering outputs groups of similar items. Uses: placing products together, bundles and \"customers also bought\" suggestions ({{lesson:4.8}})."
+        },
+        {
+          "type": "text",
+          "text": "Support is the fraction of all transactions containing both A and B: how common the pattern is. Confidence is the fraction of transactions containing A that also contain B: how reliable the rule is."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{support} = \\frac{\\text{transactions with A and B}}{\\text{all transactions}} \\qquad \\text{confidence} = \\frac{\\text{transactions with A and B}}{\\text{transactions with A}}"
+        },
+        {
+          "type": "text",
+          "text": "Sequential pattern discovery. Finds events that tend to happen in a particular order over time for the same customer. Buyers of a tent often buy a sleeping bag within two weeks, then boots. Order and timing matter, so records need timestamps. Uses: timing offers and predicting the next purchase."
+        },
+        {
+          "type": "text",
+          "text": "Anomaly detection, also called deviation detection. Finds records far from the normal pattern, in four steps."
+        },
+        {
+          "type": "text",
+          "text": "1. Build a model of normal behaviour from historical data, such as a cardholder's usual amounts, places and times."
+        },
+        {
+          "type": "text",
+          "text": "2. Set a threshold: how far from normal counts as unusual."
+        },
+        {
+          "type": "text",
+          "text": "3. Compare each new record with the model."
+        },
+        {
+          "type": "text",
+          "text": "4. Flag every record beyond the threshold for a person to investigate."
+        },
+        {
+          "type": "text",
+          "text": "An anomaly is an [[outlier|outlier]], not proof of wrongdoing: it may be fraud, a data error or a genuine new trend. Uses: fraud detection, faulty equipment and network intrusions."
+        },
+        {
+          "type": "example",
+          "id": "ex-anomaly-water",
+          "question": "A water company's smart meters send each home's water use every hour to its data warehouse. Describe how anomaly detection could be used to find leaking pipes. [4]",
+          "steps": [
+            "Follow the four steps, naming the scenario's data in each: hourly readings, homes, night-time use.",
+            "End with what happens to flagged homes, since an anomaly is not always a leak."
+          ],
+          "answer": "Historical hourly readings are used to build a model of each home's normal water use, such as almost no use overnight. A threshold is set for how far a reading may differ from that normal pattern. New readings are compared with the model, and a home whose use stays above the threshold, such as a steady flow all night, is flagged as an anomaly. The flagged homes are then investigated, because the cause could be a leak, a faulty meter or a genuine change such as a new resident.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "model of normal use from historical readings; threshold; new readings compared; homes beyond it flagged and investigated",
+            "requires": [
+              "historical",
+              "normal",
+              "threshold",
+              [
+                "compared",
+                "compare"
+              ],
+              "flagged",
+              "investigated"
+            ],
+            "forbids": [
+              "proves a leak",
+              "always a leak"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-confidence",
+          "prompt": "An online bookshop's warehouse holds 2000 orders. 400 contain a cookbook, and 120 contain both a cookbook and an apron. What is the confidence of the rule cookbook ⇒ apron, as a percentage?",
+          "hint": "Confidence looks only at the orders containing the first item.",
+          "answer": {
+            "value": 30,
+            "tolerance": 0
+          },
+          "explain": "120 of the 400 cookbook orders have an apron: 120 ÷ 400 = 0.3, or 30%. Dividing by all 2000 orders gives the support, 6%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "120/400*100",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sequence-or-rule",
+          "prompt": "Customers who open a savings account often take out a loan within the following year. Which technique finds this kind of pattern?",
+          "hint": "One transaction, or one event after another?",
+          "options": [
+            {
+              "text": "sequential pattern discovery",
+              "correct": true
+            },
+            {
+              "text": "association rule discovery",
+              "correct": false
+            },
+            {
+              "text": "clustering",
+              "correct": false
+            },
+            {
+              "text": "regression",
+              "correct": false
+            }
+          ],
+          "explain": "The loan follows the account, so order in time matters: a sequential pattern. Association rules look within one transaction, clustering finds groups, and regression predicts a number.",
+          "verify": {
+            "kind": "choice",
+            "truth": "sequential pattern discovery"
+          }
+        }
+      ]
+    },
+    {
+      "id": "business-intelligence",
+      "heading": "Using OLAP and data mining for business intelligence",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A chart helps only if someone acts on it. Business intelligence links the [[data-warehouse|data warehouse]], [[online-analytical-processing|OLAP]] and [[data-mining|data mining]] to decisions."
+        },
+        {
+          "type": "text",
+          "text": "OLAP shows what happened, where and when, through summaries a person explores. Data mining searches automatically for patterns no one asked about, and its models can predict what may happen next. Mining finds a pattern, OLAP checks it in the figures, and managers decide."
+        },
+        {
+          "type": "text",
+          "text": "Limits. Results are only as good as the data, so poor ETL misleads. Two things occurring together doesn't show one causes the other. Mining personal data raises privacy concerns, so people must be told how it is used. And a warehouse is costly to build, and only as fresh as its last load."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-garden",
+          "question": "A chain of 60 garden centres plans to build a data warehouse from its tills, website and loyalty cards, then use OLAP and data mining to decide which plants to stock at each centre. Evaluate this plan. [6]",
+          "steps": [
+            "Advantages linked to the garden centres: one from OLAP, one from a mining technique.",
+            "Limitations linked to the scenario: cost and data quality, privacy, how far the past predicts the future.",
+            "End with a judgement that weighs both sides and states a condition."
+          ],
+          "answer": "OLAP lets managers drill down from regions to single centres and weeks, so they can see which plants sell where and when. Each centre can then be stocked for its own demand. Association rule discovery could show that customers who buy compost often buy seed trays too, so the two can be placed together or sold as a bundle. However, the warehouse is expensive to set up, because data from three systems must be extracted, cleaned and standardised before it can be trusted. Loyalty-card data is personal, so mining it raises privacy concerns, and customers must be told how it is used. Plant sales also depend on the weather, so past patterns may not predict a cold spring. Overall, the plan is worthwhile, because better stock decisions across 60 centres reduce the waste of unsold plants, provided the data is cleaned well and personal data is protected.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantages: OLAP drill-down for local stock, association rules for bundles; limitations: cost of ETL, privacy, weather; judgement with a condition",
+            "requires": [
+              [
+                "roll up",
+                "drill down"
+              ],
+              "association",
+              [
+                "expensive",
+                "cost"
+              ],
+              "privacy",
+              "weather",
+              "Overall",
+              "provided"
+            ],
+            "forbids": [
+              "no disadvantages",
+              "always accurate"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mining-not-olap",
+          "prompt": "Which task needs data mining rather than OLAP?",
+          "hint": "Which task looks for a pattern nobody has defined yet?",
+          "options": [
+            {
+              "text": "finding groups of customers that nobody had defined",
+              "correct": true
+            },
+            {
+              "text": "showing last quarter's sales for each region",
+              "correct": false
+            },
+            {
+              "text": "comparing this March with last March",
+              "correct": false
+            },
+            {
+              "text": "breaking a yearly total into months",
+              "correct": false
+            }
+          ],
+          "explain": "Finding new groups is clustering, a mining technique. The other three are summaries a manager chooses to look at, which OLAP gives: totals at quarter level, two chosen periods side by side, and a drill-down into months.",
+          "verify": {
+            "kind": "choice",
+            "truth": "finding groups of customers that nobody had defined"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Data warehouse: integrated, time-stamped current and historical data copied from many sources by ETL (extract, transform, load), kept for analysis, not day-to-day transactions."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Warehouse data: subject-oriented (organised by business subject), integrated (one consistent format), time-variant (timestamped history), non-volatile (not changed once loaded), append-only (new rows added, old kept), query-optimized (denormalized, stored totals, extra indexes)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "OLAP: roll-up summarises to a higher level, drill-down shows more detail, slice fixes one dimension at one value, dice picks several values on two or more dimensions, pivot rotates the view."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Data mining: classification (predefined classes, labelled data), clustering (new groups, unlabelled data), regression (predicts a number), association rules (unsupervised like clustering, but rules A ⇒ B from items in one transaction), sequential patterns (events in time order), anomaly detection (records far from normal, then investigated)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Association rule A ⇒ B: support = fraction of all transactions containing A and B; confidence = fraction of transactions containing A that also contain B."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Describing timestamps only in general. Say why time matters for the scenario's data, and that it lets periods be compared to find trends.",
+    "Answering \"why transform the data?\" with \"to clean it\" alone. Say the sources use different formats, give an example such as dates or units, and say standard data can be combined and compared.",
+    "Mixing up classification and clustering. Classification uses classes known in advance and labelled data; clustering finds new groups in unlabelled data.",
+    "Treating an association rule as a sequence, or an anomaly as proof of fraud. Association rules look within one transaction; sequences need time order. An anomaly is only unusual, so it is investigated."
+  ],
+  "examTips": [
+    "\"Explain the role of\" a warehouse property (Paper 1, section A): say what it means, what it lets analysts do, and give an example from the scenario.",
+    "\"Compare and contrast\" two mining techniques: give a similarity, then name both techniques in each difference with \"whereas\": the groups or output, the data needed and the use.",
+    "\"Evaluate\" a warehouse or mining plan: weigh advantages against limits such as cost, data quality and privacy, each tied to the scenario, then end with a justified judgement."
+  ],
+  "readingMinutes": 30
+}

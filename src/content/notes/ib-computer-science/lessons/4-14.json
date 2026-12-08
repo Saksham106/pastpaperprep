@@ -1,0 +1,850 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "4.14",
+  "slug": "technology-in-daily-life-ethics",
+  "title": "Technology in daily life: ethics",
+  "level": "SL",
+  "topic": 4,
+  "summary": "New technologies reach daily life faster than the rules written for them, so ethical guidelines must be reviewed again and again. This lesson covers [[quantum-computing|quantum computing]], augmented and virtual reality, and everyday [[artificial-intelligence|artificial intelligence]], and their effects on society, individual rights, [[privacy|privacy]] and equity. Paper 1 asks you to discuss them in a scenario and reach a justified judgement.",
+  "goals": [
+    {
+      "text": "Explain why ethical guidelines must be reassessed as technology advances, and how this is done.",
+      "bullets": [
+        "A4.4.2"
+      ]
+    },
+    {
+      "text": "Explain how quantum computing could affect privacy, security and equity.",
+      "bullets": [
+        "A4.4.2"
+      ]
+    },
+    {
+      "text": "Distinguish [[augmented-reality|augmented reality (AR)]] from [[virtual-reality|virtual reality (VR)]], and explain their ethical effects.",
+      "bullets": [
+        "A4.4.2"
+      ]
+    },
+    {
+      "text": "Explain how the pervasive use of AI affects society, individual rights, privacy and equity.",
+      "bullets": [
+        "A4.4.2"
+      ]
+    },
+    {
+      "text": "Discuss an emerging technology in a scenario, weighing benefits and harms for each stakeholder, and reach a justified judgement.",
+      "bullets": [
+        "A4.4.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.1",
+    "4.13"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "ethics of emerging technologies",
+    "quantum computing and encryption",
+    "augmented reality vs virtual reality",
+    "AR and VR privacy issues",
+    "pervasive AI ethics",
+    "reassessing ethical guidelines"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-which-ai",
+      "prompt": "Which of these is an example of artificial intelligence at work?",
+      "hint": "Which task needs judgement learned from examples?",
+      "options": [
+        {
+          "text": "a phone app that names the plant in your photo",
+          "correct": true
+        },
+        {
+          "text": "a calculator adding two numbers",
+          "correct": false
+        },
+        {
+          "text": "a spreadsheet sorting names alphabetically",
+          "correct": false
+        },
+        {
+          "text": "a website showing every visitor the same page",
+          "correct": false
+        }
+      ],
+      "explain": "Naming a plant needs judgement learned from many labelled photos. The others follow fixed rules. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a phone app that names the plant in your photo"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-bias-cause",
+      "prompt": "A face-matching system makes far more errors for one group of people than for others. What is the most likely cause?",
+      "hint": "Where does a model learn what faces look like?",
+      "options": [
+        {
+          "text": "its training data held few faces from that group",
+          "correct": true
+        },
+        {
+          "text": "its camera records too few frames each second",
+          "correct": false
+        },
+        {
+          "text": "its stored faces were encrypted",
+          "correct": false
+        },
+        {
+          "text": "it was trained on too many faces overall",
+          "correct": false
+        }
+      ],
+      "explain": "A group rare in the training data is learned poorly. Frame rate and encryption affect everyone alike, and more data doesn't cause a gap. Revise it in {{lesson:4.13}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "its training data held few faces from that group"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "reassessing-guidelines",
+      "heading": "Why ethical guidelines must keep changing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school's phone rules were written when phones could only call and text. Then phones gained cameras, and the rules said nothing about filming in class."
+        },
+        {
+          "type": "definition",
+          "term": "ethical guidelines",
+          "statement": "Principles and rules that say how a technology should and should not be developed and used, such as laws, professional codes of conduct and an organisation's own policies, so that it respects people's rights and wellbeing.",
+          "plain": "The written rules for using a technology responsibly."
+        },
+        {
+          "type": "text",
+          "text": "Guidelines are written for the technology of their time. Four things make them go out of date."
+        },
+        {
+          "type": "text",
+          "text": "New capabilities. A rule about storing photos says nothing about software that can name every face in them."
+        },
+        {
+          "type": "text",
+          "text": "New scale. One person noting car number plates is a hobby; cameras logging every plate in a city are mass surveillance."
+        },
+        {
+          "type": "text",
+          "text": "New uses and users. A technology built for one purpose is used for another, or reaches groups, such as children, its rules never considered."
+        },
+        {
+          "type": "text",
+          "text": "The pace gap. A law can take years to pass, while an app can reach millions in months. Until rules catch up, harms can go unchecked."
+        },
+        {
+          "type": "text",
+          "text": "So guidelines need reviewing continually, on a schedule and whenever a major new capability appears: assess a system's likely harms before release, ask the people it affects, and monitor it afterwards."
+        },
+        {
+          "type": "text",
+          "text": "Laws are reassessed too. The European Union's AI Act came into force in August 2024. It sorts uses of AI by their risk to people's safety and rights, with stricter rules for higher risks, and bans a few, such as social scoring."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-school-policy",
+          "question": "A secondary school wrote its technology policy eight years ago. Students now use AI chatbots, and some wear AR glasses that can record video. Explain why the school should reassess its policy. [4]",
+          "steps": [
+            "Cause: what was the policy written for?",
+            "Two new capabilities, each with the harm the old rules miss.",
+            "The effect of not acting, and what to do."
+          ],
+          "answer": "The policy was written for the technology of eight years ago, so it doesn't mention chatbots or recording glasses. Glasses can film classmates and teachers without them noticing, so the rules on phones no longer protect their privacy. A chatbot can write a student's essay, and the plagiarism rules may not say whether that counts as cheating. Without updated rules, staff can't act consistently, so the school should review the policy now and then regularly.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "policy written for old technology; glasses film people without them noticing, so privacy is unprotected; chatbots raise unanswered cheating questions; review now and regularly",
+            "requires": [
+              "written for",
+              [
+                "without them noticing",
+                "without consent"
+              ],
+              "privacy",
+              [
+                "cheating",
+                "plagiarism"
+              ],
+              [
+                "regularly",
+                "regular"
+              ]
+            ],
+            "forbids": [
+              "never need to change"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-why-reassess-cctv",
+          "prompt": "A city's rule lets police view CCTV footage of a crime after it is reported. The city then adds software that identifies every face on all its cameras as people walk past. Why does the old rule need reassessing?",
+          "hint": "What can the system now do that the rule's authors never pictured?",
+          "options": [
+            {
+              "text": "the software tracks everyone at a scale the rule never considered",
+              "correct": true
+            },
+            {
+              "text": "the rule is old, and old rules must always be replaced",
+              "correct": false
+            },
+            {
+              "text": "the cameras now record sharper pictures",
+              "correct": false
+            },
+            {
+              "text": "the software costs more than the old cameras",
+              "correct": false
+            }
+          ],
+          "explain": "Naming every passer-by is a new capability at a new scale; the old rule covered only footage after a crime. Age, sharper pictures and cost raise no new ethical question.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the software tracks everyone at a scale the rule never considered"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reassess-step",
+          "prompt": "A company will soon launch an AI tool that summarises patients' medical notes for doctors. Which step best reassesses its ethical guidelines?",
+          "hint": "Who could be harmed, and have they been asked?",
+          "options": [
+            {
+              "text": "an impact assessment that asks patients and doctors about possible harms",
+              "correct": true
+            },
+            {
+              "text": "a test of how fast the tool runs",
+              "correct": false
+            },
+            {
+              "text": "reusing its last product's guidelines unchanged",
+              "correct": false
+            },
+            {
+              "text": "waiting until a law about such tools is passed",
+              "correct": false
+            }
+          ],
+          "explain": "Asking the people affected finds new harms early. Speed isn't an ethical check, old guidelines may miss new risks, and waiting leaves the pace gap open.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an impact assessment that asks patients and doctors about possible harms"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quantum-computing",
+      "heading": "Quantum computing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Your bank messages are protected by maths that today's computers can't undo in any practical time. A large enough quantum computer could undo some of it."
+        },
+        {
+          "type": "definition",
+          "term": "quantum computing",
+          "statement": "Computing with qubits, which can be in a superposition (a combination) of 0 and 1 until measured and can be entangled, so that a large enough quantum computer could solve certain problems, such as factorising very large numbers, far faster than a classical computer.",
+          "plain": "Much faster at a few special problems, not at everything."
+        },
+        {
+          "type": "text",
+          "text": "A bit is 0 or 1; a qubit can be a combination of both until it is read. This speeds up only a few kinds of problem. For everyday tasks a quantum computer is no faster, so it won't replace your laptop."
+        },
+        {
+          "type": "text",
+          "text": "Privacy and security. Much [[asymmetric-encryption|public-key encryption]] ({{lesson:2.15}}) relies on problems, such as factorising very large numbers, that classical computers can't solve in a practical time. A large enough quantum computer could, so encrypted messages and records could be read, ending their [[privacy|privacy]]."
+        },
+        {
+          "type": "text",
+          "text": "Harvest now, decrypt later. An attacker can copy encrypted data today and store it until such a computer exists. Data that must stay secret for decades is already at risk."
+        },
+        {
+          "type": "text",
+          "text": "The response is post-quantum encryption, built on problems quantum computers are not known to solve quickly. The US National Institute of Standards and Technology (NIST) published its first three standards for it in August 2024. Organisations must find where they use vulnerable encryption and plan to replace it."
+        },
+        {
+          "type": "text",
+          "text": "Society and equity. Quantum computers could speed up the discovery of medicines and materials by simulating molecules. But they are very expensive, so only large companies and wealthy governments can build them, and those owners could decrypt others' data or gain a commercial lead."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-harvest",
+          "question": "A national health service stores patients' records, protected by public-key encryption, for 50 years. Explain why quantum computing threatens these patients' privacy, even if a large enough quantum computer is many years away. [4]",
+          "steps": [
+            "What does the encryption rely on, and what could a quantum computer do?",
+            "Why does the threat start now, and why does 50 years matter?"
+          ],
+          "answer": "The encryption relies on problems, such as factorising very large numbers, that classical computers can't solve in a practical time. A large enough quantum computer could solve them and so decrypt the records. An attacker could copy the encrypted records now and store them until such a computer exists. The records stay sensitive for 50 years, so they could still harm patients when read, and their privacy is already at risk.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "encryption relies on factorising being impractical; a large quantum computer could decrypt; records copied and stored now; still sensitive within 50 years",
+            "requires": [
+              "factorising",
+              "decrypt",
+              [
+                "copy",
+                "store"
+              ],
+              "50 years"
+            ],
+            "forbids": [
+              "tries every key at once",
+              "already broken"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-quantum-claims",
+          "prompt": "Which claim about quantum computers is accurate?",
+          "hint": "Which claim limits the speed-up to particular problems?",
+          "options": [
+            {
+              "text": "they are far faster only at certain problems, such as factorising",
+              "correct": true
+            },
+            {
+              "text": "they are faster at every task, so they will replace laptops",
+              "correct": false
+            },
+            {
+              "text": "they work by trying every possible answer at once",
+              "correct": false
+            },
+            {
+              "text": "their speed comes from a faster clock than a normal CPU",
+              "correct": false
+            }
+          ],
+          "explain": "Only some problems speed up, with special algorithms. \"Trying every answer at once\" is a myth (reading the qubits gives one result), and the gain comes from qubits, not clock speed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they are far faster only at certain problems, such as factorising"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-harvest-risk",
+          "prompt": "An eavesdropper stores four kinds of encrypted traffic for 20 years. Which is most at risk from harvest now, decrypt later?",
+          "hint": "Which data would still matter once it can be read?",
+          "options": [
+            {
+              "text": "medical records that must stay private for life",
+              "correct": true
+            },
+            {
+              "text": "one-time login codes that expire after a minute",
+              "correct": false
+            },
+            {
+              "text": "tomorrow's weather forecast",
+              "correct": false
+            },
+            {
+              "text": "a football result already shown on television",
+              "correct": false
+            }
+          ],
+          "explain": "Medical records stay sensitive for decades. The codes expire, and the forecast and result are public or out of date long before they could be decrypted.",
+          "verify": {
+            "kind": "choice",
+            "truth": "medical records that must stay private for life"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ar-vr",
+      "heading": "Augmented and virtual reality",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Point a phone at a street and arrows appear on the pavement: that is augmented reality. Put on a headset and the street vanishes: that is virtual reality."
+        },
+        {
+          "type": "definition",
+          "term": "augmented reality (AR)",
+          "statement": "Technology that places computer-generated content, such as labels, images or directions, on top of a live view of the real world, through a phone screen, smart glasses or a headset, so the user still sees and moves in their real surroundings.",
+          "plain": "The real world with digital extras added."
+        },
+        {
+          "type": "definition",
+          "term": "virtual reality (VR)",
+          "statement": "Technology that replaces the user's view of the real world with a fully computer-generated, interactive 3D environment, usually through a headset that tracks head and hand movements, so the user feels present inside it.",
+          "plain": "A complete digital world that shuts out the real one."
+        },
+        {
+          "type": "figure",
+          "id": "4-14-ar-vr-spectrum",
+          "alt": "Three boxes in a row, from left to right. Left box: Real world, no digital content. Middle box: Augmented reality (AR), real view plus digital content. Right box: Virtual reality (VR), fully computer-generated world. An arrow labelled add digital content points right from the Real world box to the AR box. An arrow labelled replace the real view points right from the AR box to the VR box.",
+          "caption": "AR adds to what you see; VR replaces it."
+        },
+        {
+          "type": "text",
+          "text": "Both depend on sensors. [[augmented-reality|AR]] glasses scan the wearer's surroundings to place content. [[virtual-reality|VR]] headsets track the head, the hands and often the eyes. This data causes most of the ethical issues."
+        },
+        {
+          "type": "text",
+          "text": "Benefits. Trainee surgeons and pilots practise risky procedures safely in VR. AR shows a mechanic the next repair step on the engine itself. People with limited mobility can visit places they couldn't reach."
+        },
+        {
+          "type": "text",
+          "text": "Privacy. AR glasses can film bystanders who don't know it. VR movement data is personal too: in a 2023 study, researchers identified most of over 50,000 users from under two minutes of head and hand movement. Eye tracking reveals what holds someone's attention."
+        },
+        {
+          "type": "text",
+          "text": "Individual rights. Bystanders never consented to being recorded. In shared virtual spaces users can be harassed, and it is often unclear whose rules apply."
+        },
+        {
+          "type": "text",
+          "text": "Society and safety. An AR user may walk into traffic, VR can cause motion sickness, and heavy use can cut people off from face-to-face contact."
+        },
+        {
+          "type": "text",
+          "text": "Equity. Headsets are expensive, so teaching through VR can leave poorer students behind. Some people can't use them comfortably, such as those prone to motion sickness."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-museum",
+          "question": "A museum is choosing between AR glasses that label its real exhibits and VR headsets that show a reconstructed ancient city. Distinguish between AR and VR in this context. [2]",
+          "steps": [
+            "Name both technologies in each sentence, joined by \"whereas\": first what happens to the view, then whether the real room stays visible."
+          ],
+          "answer": "AR adds digital labels on top of the visitor's view of the real exhibits, whereas VR replaces the museum around the visitor with a fully computer-generated city. With AR the visitor still sees and walks among the real exhibits, whereas in VR they can't see the real room around them.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "AR adds labels to the real view, whereas VR replaces it with a computer-generated city; AR keeps the real exhibits visible, VR hides the room",
+            "requires": [
+              "whereas",
+              [
+                "adds",
+                "on top of"
+              ],
+              [
+                "replaces",
+                "fully computer-generated"
+              ],
+              "real exhibits"
+            ],
+            "forbids": [
+              "VR adds digital labels",
+              "AR replaces"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-delivery-glasses",
+          "question": "A delivery company gives its drivers AR glasses that show the route and the next address. The glasses also record video so that managers can check deliveries. Explain two ethical concerns about privacy or individual rights in this use. [4]",
+          "steps": [
+            "Concern 1: who else is filmed, and did they agree?",
+            "Concern 2: what does the video reveal about the drivers?"
+          ],
+          "answer": "The glasses film everyone the driver passes, such as customers at their doors. These bystanders never agreed to being filmed, so their right to consent is ignored and they don't know who will watch the video. The drivers are recorded for their whole shift, including every stop and conversation. Managers could use it to monitor breaks and private calls, which intrudes on the drivers' privacy far beyond checking deliveries.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "bystanders such as customers are filmed without agreeing; drivers recorded all shift, so managers could monitor them beyond the stated purpose",
+            "requires": [
+              [
+                "bystanders",
+                "customers"
+              ],
+              [
+                "never agreed",
+                "consent"
+              ],
+              "drivers",
+              [
+                "monitor",
+                "intrudes"
+              ]
+            ],
+            "forbids": [
+              "no privacy issue"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ar-or-vr",
+          "prompt": "Which of these is augmented reality rather than virtual reality?",
+          "hint": "In which can the user still see their real surroundings?",
+          "options": [
+            {
+              "text": "a phone app showing a new sofa in your real living room",
+              "correct": true
+            },
+            {
+              "text": "a headset game set inside a computer-drawn castle",
+              "correct": false
+            },
+            {
+              "text": "a flight simulator headset showing only a computer-generated cockpit",
+              "correct": false
+            },
+            {
+              "text": "a 3D film watched on a cinema screen",
+              "correct": false
+            }
+          ],
+          "explain": "The sofa app adds a digital object to a live view of your room. The game and simulator replace the real world (VR); a film doesn't respond to you, so it is neither.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a phone app showing a new sofa in your real living room"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-vr-equity",
+          "prompt": "A school replaces its field trips with VR lessons and asks each family to buy a headset. Which concern does this raise most directly?",
+          "hint": "Who might be left out, and why?",
+          "options": [
+            {
+              "text": "equity: students whose families can't afford a headset miss out",
+              "correct": true
+            },
+            {
+              "text": "privacy: bystanders on the field trip are filmed",
+              "correct": false
+            },
+            {
+              "text": "security: quantum computers could break the headsets' encryption",
+              "correct": false
+            },
+            {
+              "text": "safety: students may walk into traffic while using AR",
+              "correct": false
+            }
+          ],
+          "explain": "Making families pay shuts out poorer students. There are no field trips, so no bystanders; quantum computing is irrelevant; and these are VR lessons, not AR on a street.",
+          "verify": {
+            "kind": "choice",
+            "truth": "equity: students whose families can't afford a headset miss out"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pervasive-ai",
+      "heading": "The pervasive use of AI",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In one morning, AI may choose your news, unlock your phone with your face, plan your bus route and sort your job application, mostly unnoticed."
+        },
+        {
+          "type": "definition",
+          "term": "pervasive AI",
+          "statement": "The use of artificial intelligence in so many everyday devices, services and decisions that people rely on it constantly, often without knowing it is there.",
+          "plain": "AI everywhere, mostly unseen."
+        },
+        {
+          "type": "text",
+          "text": "Judge its effects through four lenses: society, individual rights, privacy and equity. Equity means benefits and harms are shared fairly, with extra help for those who start behind; it is not the same as equality."
+        },
+        {
+          "type": "text",
+          "text": "Society. AI takes over routine tasks, such as answering customer queries, removing some jobs and creating others. People may trust its outputs without checking, and fake text, images and video become cheap."
+        },
+        {
+          "type": "text",
+          "text": "Individual rights. AI shapes decisions about loans, jobs and benefits, and a person may never learn why they were refused or have a human to appeal to. Face recognition at protests may put people off exercising their right to protest."
+        },
+        {
+          "type": "text",
+          "text": "Privacy. AI devices collect data constantly. A smart speaker listens for its wake word, and a false trigger can record a private conversation. Models can also infer facts a person never shared."
+        },
+        {
+          "type": "text",
+          "text": "Equity. Devices, fast internet and digital skills are unevenly spread, so people without them fall further behind: the digital divide. Online-only services can shut them out, and [[algorithmic-bias|algorithmic bias]] ({{lesson:4.13}}) can make AI work worse for groups already disadvantaged."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-council-chatbot",
+          "question": "A town council closes its phone helpline and front desk, and residents must now contact it through an AI chatbot on its website. Explain how this could affect equity. [4]",
+          "steps": [
+            "Who can't reach the chatbot, and who struggles to use it?",
+            "Who might it understand less well? Then sum up who gains and who loses."
+          ],
+          "answer": "Residents without a computer, smartphone or internet access, often older or poorer people, can no longer reach the council at all. Residents with low digital skills or difficulty reading may struggle to type questions the chatbot understands. If it was trained mostly on one form of English, it may serve residents who speak other languages or dialects less accurately. So the groups who most need council services get worse access, while confident internet users gain a faster service.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "residents without devices or internet lose access; low digital skills struggle; other languages or dialects served less accurately; those most in need get worse access",
+            "requires": [
+              "internet access",
+              "digital skills",
+              [
+                "other languages",
+                "dialects"
+              ],
+              [
+                "worse access",
+                "most need"
+              ]
+            ],
+            "forbids": [
+              "everyone benefits equally"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-lens-housing",
+          "prompt": "An AI system decides which families get council housing. Refused families aren't told why and can't ask a person to review it. Which lens does this concern most directly?",
+          "hint": "What does anyone expect when a decision goes against them?",
+          "options": [
+            {
+              "text": "individual rights: a fair hearing and a way to challenge it",
+              "correct": true
+            },
+            {
+              "text": "privacy: the families' data is stored on a server",
+              "correct": false
+            },
+            {
+              "text": "society: automation removes council jobs",
+              "correct": false
+            },
+            {
+              "text": "security: the system could be hacked",
+              "correct": false
+            }
+          ],
+          "explain": "The missing reason and missing appeal are about the right to a fair hearing. Storage, jobs and hacking aren't raised by the scenario.",
+          "verify": {
+            "kind": "choice",
+            "truth": "individual rights: a fair hearing and a way to challenge it"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-insurer-equity",
+          "prompt": "A car insurer's app uses AI to score driving from a phone's location and motion sensors. Drivers without the app pay more. Which group is treated unfairly on equity grounds?",
+          "hint": "Who has no real choice about the higher price?",
+          "options": [
+            {
+              "text": "drivers with no smartphone, who can't get the lower price",
+              "correct": true
+            },
+            {
+              "text": "careful drivers who install the app",
+              "correct": false
+            },
+            {
+              "text": "the insurer's staff who built the app",
+              "correct": false
+            },
+            {
+              "text": "drivers already paying the lowest price",
+              "correct": false
+            }
+          ],
+          "explain": "Drivers without a smartphone pay more for a reason unrelated to their driving. The other groups are not disadvantaged.",
+          "verify": {
+            "kind": "choice",
+            "truth": "drivers with no smartphone, who can't get the lower price"
+          }
+        }
+      ]
+    },
+    {
+      "id": "discuss-scenario",
+      "heading": "Discussing an emerging technology",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 often ends a scenario with \"Discuss\", \"Evaluate\" or \"To what extent\". Section B asks the same about the pre-seen case study."
+        },
+        {
+          "type": "text",
+          "text": "1. Name the stakeholders: the users, people affected who aren't users, the organisation and wider society."
+        },
+        {
+          "type": "text",
+          "text": "2. Give benefits, each tied to a stakeholder in this scenario."
+        },
+        {
+          "type": "text",
+          "text": "3. Give harms the same way, using the four lenses: society, individual rights, privacy and equity."
+        },
+        {
+          "type": "text",
+          "text": "4. Suggest a safeguard that reduces the main harm."
+        },
+        {
+          "type": "text",
+          "text": "5. Conclude: answer the question, say which points weigh most and why, and state any condition."
+        },
+        {
+          "type": "text",
+          "text": "Paper 1 marks a [5] discussion in levels. The labels in the stadium answer below show the band each sentence reaches."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l} \\text{Marks} & \\text{What the answer gives} \\\\ \\hline \\text{1–2} & \\text{a list of general points} \\\\ \\text{3–4} & \\text{balanced points linked to the scenario} \\\\ \\text{5} & \\text{a conclusion that follows from the analysis} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-stadium",
+          "question": "A football club plans to replace paper and phone tickets with face recognition at its stadium gates. Fans would register a photo, and cameras at the gates would match each face on entry. Discuss whether the club should introduce this system. [5]",
+          "steps": [
+            "Stakeholders: fans, unregistered people near the gates, the club. Benefits: faster entry, no forged tickets.",
+            "Harms: biometric data (privacy), scanning without consent (rights), bias and exclusion (equity). Then a safeguard and a conclusion."
+          ],
+          "answer": "Entry would be faster, because fans no longer need to find a ticket (3–4, benefit). Tickets could not be forged or resold, because each is tied to a registered face (3–4, benefit). However, the club would hold a database of fans' faces, which is biometric data; if it were breached, fans couldn't change their faces as they would a password (3–4, harm). The cameras could also scan unregistered people near the gates without their consent (3–4, harm). If the system has algorithmic bias, it may fail to match some fans' faces more often, so they are unfairly held up (3–4, harm). Fans who refuse to give a photo, or have no device to register with, could be shut out (3–4, harm). On balance, the club should not make face recognition the only way in, because faster queues do not outweigh the privacy risk to every fan (5, judgement). It could offer it as an option, keep paper tickets, scan only registered fans and delete the face data each season (5, condition).",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "benefits: faster entry, no forged tickets; harms: biometric data breach, scanning without consent, bias, exclusion; judgement: not the only way in, offer as an option with safeguards",
+            "requires": [
+              [
+                "faster",
+                "shortens queues"
+              ],
+              "forged",
+              "biometric",
+              "breached",
+              "consent",
+              "algorithmic bias",
+              "on balance",
+              "option"
+            ],
+            "forbids": [
+              "there are no disadvantages"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-scenario-sentence",
+          "prompt": "A school plans to use VR headsets in history lessons. Which sentence would earn a mark in a discussion of this plan?",
+          "hint": "Which sentence ties a point to these students?",
+          "options": [
+            {
+              "text": "Students can walk through a rebuilt Roman town, which helps them remember its layout.",
+              "correct": true
+            },
+            {
+              "text": "VR is a fully computer-generated environment.",
+              "correct": false
+            },
+            {
+              "text": "Technology has advantages and disadvantages.",
+              "correct": false
+            },
+            {
+              "text": "VR headsets are used in many industries.",
+              "correct": false
+            }
+          ],
+          "explain": "Only the first gives a benefit and its effect on these students. The second is a definition, and the others are general, with no link to the scenario.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Students can walk through a rebuilt Roman town, which helps them remember its layout."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-best-conclusion",
+          "prompt": "A student discusses AR glasses guiding warehouse workers to each item, giving two benefits (fewer picking errors, faster training) and two harms (workers filmed all day, headaches). Which conclusion earns the conclusion mark?",
+          "hint": "A conclusion judges, using the points already made.",
+          "options": [
+            {
+              "text": "On balance the warehouse should use them, because fewer errors outweigh the harms, provided recording stops during breaks.",
+              "correct": true
+            },
+            {
+              "text": "There are advantages and disadvantages, so it depends.",
+              "correct": false
+            },
+            {
+              "text": "AR glasses are an exciting new technology.",
+              "correct": false
+            },
+            {
+              "text": "The warehouse should use them, because new technology always improves work.",
+              "correct": false
+            }
+          ],
+          "explain": "The first weighs the student's points and adds a condition. \"It depends\" makes no judgement, the third states no view, and the fourth rests on a general claim.",
+          "verify": {
+            "kind": "choice",
+            "truth": "On balance the warehouse should use them, because fewer errors outweigh the harms, provided recording stops during breaks."
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Discuss an emerging technology through four lenses (society, individual rights, privacy, equity). Tie each point to a stakeholder in the scenario, and end with a judgement that follows from them."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Ethical guidelines (laws, codes of conduct, policies) are written for the technology of their time. Reassess them continually: new capabilities, scale and uses, and laws lagging behind products, create harms old rules miss."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Quantum computing: qubits can be in a superposition of 0 and 1. A large enough quantum computer could factorise huge numbers far faster, breaking widely used public-key encryption, but it is no faster at everyday tasks. Data harvested now can be decrypted later."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "AR adds digital content to a live view of the real world, whereas VR replaces it with a fully computer-generated one. Their sensors raise privacy and consent issues for users and bystanders; headset cost raises equity issues."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Pervasive AI affects jobs and trust (society), automated decisions and surveillance (individual rights), constant data collection (privacy), and the digital divide and algorithmic bias (equity)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Listing issues such as \"privacy\" or \"cost\" with no link to the scenario. Say who in the scenario is affected and how.",
+    "Ending a discussion with \"it depends\". State which side wins for this scenario and why, with any condition.",
+    "Saying quantum computers are faster at everything, or have already broken internet encryption. Only certain problems speed up, and breaking public-key encryption needs a large enough machine; stored data is at risk because it can be decrypted later.",
+    "Mixing up AR and VR. AR adds to the real world in view, whereas VR replaces it completely.",
+    "Treating equity as equality. Equity means benefits and harms are shared fairly, which can need extra support for some."
+  ],
+  "examTips": [
+    "\"Discuss\", \"Evaluate\" or \"To what extent\" (Paper 1 section A, and the case study in section B): benefits and harms tied to named stakeholders, a safeguard, then a conclusion that follows from them.",
+    "\"Explain\" an effect of a technology: feature, what it makes possible, effect on a named group, one link per sentence. Recording AR glasses film bystanders without their consent."
+  ],
+  "readingMinutes": 31
+}

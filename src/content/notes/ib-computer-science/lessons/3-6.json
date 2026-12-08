@@ -1,0 +1,706 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "3.6",
+  "slug": "normalizing-to-3nf",
+  "title": "Normalizing to 3NF",
+  "level": "SL",
+  "topic": 3,
+  "summary": "To [[normalization|normalize]] a real scenario, you start from the unnormalized data and remove one problem at a time: repeating groups (1NF), then [[partial-dependency|partial dependencies]] (2NF), then [[transitive-dependency|transitive dependencies]] ([[third-normal-form|3NF]]). In the finished design, every determinant is the primary key of its own table, and foreign keys link the tables.",
+  "goals": [
+    {
+      "text": "Normalize data from a scenario to 3NF in order: remove repeating groups, then partial dependencies, then transitive dependencies.",
+      "bullets": [
+        "A3.2.6"
+      ]
+    },
+    {
+      "text": "Find the functional dependencies from a scenario's rules, and use them to decide each table and its primary key.",
+      "bullets": [
+        "A3.2.6"
+      ]
+    },
+    {
+      "text": "Choose a primary key for a linking table that stays unique, and place each foreign key and each fact about a pairing in the right table.",
+      "bullets": [
+        "A3.2.6"
+      ]
+    },
+    {
+      "text": "Turn a printed data extract into fields, leaving out derived fields, before normalizing it.",
+      "bullets": [
+        "A3.2.6"
+      ]
+    },
+    {
+      "text": "Check a 3NF design for lost fields, missing keys and leftover dependencies, and correct it.",
+      "bullets": [
+        "A3.2.6"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.3",
+    "3.5"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "normalise to third normal form",
+    "normalization worked example",
+    "UNF to 3NF",
+    "construct a 3NF database",
+    "normalization steps",
+    "linking table primary key"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-partial",
+      "prompt": "MODULEMARK(StudentID, ModuleCode, StudentName, Mark) has the composite key StudentID and ModuleCode. Each student gets one mark per module. Which field is partially dependent on the key?",
+      "hint": "Which field needs only one key field?",
+      "options": [
+        {
+          "text": "StudentName",
+          "correct": true
+        },
+        {
+          "text": "Mark",
+          "correct": false
+        },
+        {
+          "text": "ModuleCode",
+          "correct": false
+        },
+        {
+          "text": "none of the fields",
+          "correct": false
+        }
+      ],
+      "explain": "StudentName depends on StudentID alone, part of the key. Mark needs both fields of the key, and ModuleCode is part of the key itself. Revise it in {{lesson:3.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "StudentName"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-transitive",
+      "prompt": "BIKE(BikeID, Colour, DockID, DockStreet) has BikeID as its primary key. Each bike is at one dock, and each dock is on one street. Which dependency is transitive?",
+      "hint": "Look for a non-key field that decides another non-key field.",
+      "options": [
+        {
+          "text": "DockStreet depends on DockID",
+          "correct": true
+        },
+        {
+          "text": "Colour depends on BikeID",
+          "correct": false
+        },
+        {
+          "text": "DockID depends on BikeID",
+          "correct": false
+        },
+        {
+          "text": "BikeID depends on DockStreet",
+          "correct": false
+        }
+      ],
+      "explain": "DockStreet depends on DockID, a non-key field, so it depends on BikeID only through DockID. Colour and DockID depend directly on the key, and a street doesn't determine one bike. Revise it in {{lesson:3.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "DockStreet depends on DockID"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-link",
+      "prompt": "At a college, a teacher teaches many courses and a course has many teachers. How is this stored in tables?",
+      "hint": "A foreign key field holds one value per record.",
+      "options": [
+        {
+          "text": "a linking table holding both foreign keys",
+          "correct": true
+        },
+        {
+          "text": "a TeacherID field in COURSE",
+          "correct": false
+        },
+        {
+          "text": "a CourseID field in TEACHER",
+          "correct": false
+        },
+        {
+          "text": "fields Course1, Course2 and Course3 in TEACHER",
+          "correct": false
+        }
+      ],
+      "explain": "A linking table holds one record per teacher–course pair. One foreign key in COURSE or TEACHER allows only one partner, and numbered fields are a repeating group. Revise it in {{lesson:3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a linking table holding both foreign keys"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "method",
+      "heading": "From unnormalized data to 3NF, step by step",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A town library keeps a paper card for each member, listing every book they have borrowed. Moving them into a database means [[normalization|normalizing]] them: turning each card into linked tables."
+        },
+        {
+          "type": "text",
+          "text": "Here is one member's card: her details once, then a line per loan."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l|l|l|l|l|l} \\text{MemberID} & \\text{MemberName} & \\text{BranchCode} & \\text{BranchName} & \\text{BookID} & \\text{Title} & \\text{AuthorName} & \\text{DateOut} & \\text{DateReturned} \\\\ \\hline \\text{M204} & \\text{Priya Nair} & \\text{RV} & \\text{Riverside} & \\text{B55} & \\text{Salt Roads} & \\text{Ada Kim} & \\text{2026-03-02} & \\text{2026-03-16} \\\\  &  &  &  & \\text{B77} & \\text{Night Trains} & \\text{Tom Reyes} & \\text{2026-03-02} & \\text{2026-03-20} \\\\  &  &  &  & \\text{B55} & \\text{Salt Roads} & \\text{Ada Kim} & \\text{2026-04-10} &  \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "In notation, curly brackets mark the repeating group: $\\text{CARD}(\\text{MemberID}, \\text{MemberName}, \\text{BranchCode}, \\text{BranchName}, \\{\\text{BookID}, \\text{Title}, \\text{AuthorName}, \\text{DateOut}, \\text{DateReturned}\\})$. In every design below, a [[primary-key|primary key]] is underlined and a [[foreign-key|foreign key]] has a star (*)."
+        },
+        {
+          "type": "text",
+          "text": "The library's rules: each member has one home branch. The library owns one copy of each book, and each book has one listed author. A member may borrow the same book again later, but not twice on one day."
+        },
+        {
+          "type": "text",
+          "text": "1. Write the data as one relation and mark the repeating group."
+        },
+        {
+          "type": "text",
+          "text": "2. Reach [[first-normal-form|1NF]]. Give each repeating value its own row, copy the single values onto it, and choose a primary key that is unique for every row."
+        },
+        {
+          "type": "text",
+          "text": "3. List the [[functional-dependency|functional dependencies]] from the rules. For each field, ask which field or fields decide its value."
+        },
+        {
+          "type": "text",
+          "text": "4. Reach [[second-normal-form|2NF]]. Move each field that depends on only part of a [[composite-key|composite key]] into a new table keyed by that part."
+        },
+        {
+          "type": "text",
+          "text": "5. Reach [[third-normal-form|3NF]]. Move each field that depends on a non-key field into a new table keyed by that field. Leave that field behind as a foreign key."
+        },
+        {
+          "type": "text",
+          "text": "6. Check. Every table has a primary key, no calculated field is stored, and every other original field appears once (keys may repeat as foreign keys)."
+        },
+        {
+          "type": "text",
+          "text": "Steps 1 and 2 on the card. Each loan becomes a row. MemberID repeats on every row, and MemberID with BookID repeats when Priya borrows B55 again. Only MemberID, BookID and DateOut together are unique: $\\text{LOAN}(\\underline{\\text{MemberID}}, \\underline{\\text{BookID}}, \\underline{\\text{DateOut}}, \\text{MemberName}, \\text{BranchCode}, \\text{BranchName}, \\text{Title}, \\text{AuthorName}, \\text{DateReturned})$."
+        },
+        {
+          "type": "text",
+          "text": "Step 3. The rules give $\\text{MemberID} \\rightarrow \\text{MemberName}, \\text{BranchCode}$, $\\text{BranchCode} \\rightarrow \\text{BranchName}$, $\\text{BookID} \\rightarrow \\text{Title}, \\text{AuthorName}$ and $(\\text{MemberID}, \\text{BookID}, \\text{DateOut}) \\rightarrow \\text{DateReturned}$."
+        },
+        {
+          "type": "text",
+          "text": "Step 4. Member fields depend on MemberID alone and book fields on BookID alone. These [[partial-dependency|partial dependencies]] move out. Only DateReturned needs the whole key. The 2NF tables are $\\text{MEMBER}(\\underline{\\text{MemberID}}, \\text{MemberName}, \\text{BranchCode}, \\text{BranchName})$, $\\text{BOOK}(\\underline{\\text{BookID}}, \\text{Title}, \\text{AuthorName})$ and $\\text{LOAN}(\\underline{\\text{MemberID*}}, \\underline{\\text{BookID*}}, \\underline{\\text{DateOut}}, \\text{DateReturned})$."
+        },
+        {
+          "type": "text",
+          "text": "Step 5. In MEMBER, BranchName depends on BranchCode, a non-key field. This [[transitive-dependency|transitive dependency]] moves to $\\text{BRANCH}(\\underline{\\text{BranchCode}}, \\text{BranchName})$, and BranchCode stays in MEMBER as a foreign key: $\\text{MEMBER}(\\underline{\\text{MemberID}}, \\text{MemberName}, \\text{BranchCode*})$."
+        },
+        {
+          "type": "figure",
+          "id": "3-6-library-3nf",
+          "alt": "The library's data as four tables in 3NF, joined by arrows. Top row, left: a box headed BRANCH lists BranchCode (PK) and BranchName. Top row, right: a box headed MEMBER lists MemberID (PK), MemberName and BranchCode (FK). An arrow labelled BranchCode points left from MEMBER into BRANCH; it is marked M at the MEMBER end and 1 at the BRANCH end. Bottom row, below MEMBER: a box headed LOAN lists MemberID (PK, FK), BookID (PK, FK), DateOut (PK) and DateReturned. An arrow labelled MemberID points up from LOAN into MEMBER, marked M at the LOAN end and 1 at the MEMBER end. Bottom row, right of LOAN: a box headed BOOK lists BookID (PK), Title and AuthorName. An arrow labelled BookID points right from LOAN into BOOK, marked M at the LOAN end and 1 at the BOOK end.",
+          "caption": "The library's cards in 3NF: four tables, each linked by a foreign key on the many side."
+        },
+        {
+          "type": "text",
+          "text": "Step 6. All nine fields are present, and each determinant from step 3 now keys one table."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-steps",
+          "question": "Describe the steps needed to normalize unnormalized data to third normal form (3NF). [4]",
+          "steps": [
+            "One marking point per sentence: what each stage removes and where the moved fields go."
+          ],
+          "answer": "First, remove the repeating groups so that every field holds one atomic value, and choose a primary key that uniquely identifies each record, which gives 1NF. Next, find the functional dependencies from the scenario's rules. Then move each field that depends on only part of a composite key into a new table keyed by that part, which removes partial dependencies and gives 2NF. Finally, move each field that depends on a non-key field into a new table keyed by that field, leaving that field behind as a foreign key, which removes transitive dependencies and gives 3NF.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "remove repeating groups and choose a key (1NF); find dependencies; move partial dependencies (2NF); move transitive dependencies, keep FK (3NF)",
+            "requires": [
+              [
+                "repeating groups"
+              ],
+              [
+                "atomic"
+              ],
+              [
+                "primary key"
+              ],
+              [
+                "functional dependencies"
+              ],
+              [
+                "part of a composite key"
+              ],
+              [
+                "depends on a non-key field"
+              ],
+              [
+                "foreign key"
+              ]
+            ],
+            "forbids": [
+              "transitive dependencies and gives 2NF",
+              "partial dependencies and gives 3NF"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-studio-3nf",
+          "question": "A design studio records the time its staff spend on projects as $\\text{STAFFHOURS}(\\text{StaffID}, \\text{StaffName}, \\text{JobTitle}, \\{\\text{ProjectCode}, \\text{ProjectName}, \\text{ClientID}, \\text{ClientName}, \\text{Hours}\\})$. Each member of staff has one job title. A project is for one client, and a client can have many projects. Staff work on many projects, and each project has many staff. Hours is the total time one member of staff has logged on one project. Normalize this data to 3NF. [8]",
+          "steps": [
+            "1NF: one row per member of staff per project. Each person logs one total per project, so the key is StaffID and ProjectCode.",
+            "Dependencies: $\\text{StaffID} \\rightarrow \\text{StaffName}, \\text{JobTitle}$, $\\text{ProjectCode} \\rightarrow \\text{ProjectName}, \\text{ClientID}$, $\\text{ClientID} \\rightarrow \\text{ClientName}$ and $(\\text{StaffID}, \\text{ProjectCode}) \\rightarrow \\text{Hours}$.",
+            "2NF: StaffName and JobTitle move to a STAFF table, and ProjectName, ClientID and ClientName move to a PROJECT table. Hours stays, because it needs the whole key.",
+            "3NF: in PROJECT, ClientName depends on ClientID, a non-key field. It moves to a CLIENT table, and ClientID stays in PROJECT as a foreign key.",
+            "Marks: one for each table with the right fields, and one for each correct primary key."
+          ],
+          "answer": "The 3NF design is $\\text{STAFF}(\\underline{\\text{StaffID}}, \\text{StaffName}, \\text{JobTitle})$, $\\text{PROJECT}(\\underline{\\text{ProjectCode}}, \\text{ProjectName}, \\text{ClientID*})$, $\\text{CLIENT}(\\underline{\\text{ClientID}}, \\text{ClientName})$ and $\\text{ASSIGNMENT}(\\underline{\\text{StaffID*}}, \\underline{\\text{ProjectCode*}}, \\text{Hours})$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "STAFF(StaffID, StaffName, JobTitle); PROJECT(ProjectCode, ProjectName, ClientID*); CLIENT(ClientID, ClientName); ASSIGNMENT(StaffID*, ProjectCode*, Hours)",
+            "requires": [
+              [
+                "STAFF(StaffID, StaffName, JobTitle)"
+              ],
+              [
+                "PROJECT(ProjectCode, ProjectName, ClientID*)"
+              ],
+              [
+                "CLIENT(ClientID, ClientName)"
+              ],
+              [
+                "ASSIGNMENT(StaffID*, ProjectCode*, Hours)"
+              ]
+            ],
+            "forbids": [
+              "ClientID*, ClientName",
+              "JobTitle, Hours"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hire-tables",
+          "prompt": "A car-hire firm stores HIRE(HireNo, HireDate, CustomerID, CustomerName, CarReg, ModelName, Seats), with HireNo as its primary key. Each hire is of one car by one customer. Each car is one model, and the number of seats depends on the model. How many tables does the 3NF design have?",
+          "hint": "List every determinant, including non-key ones.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "HireNo decides HireDate, CustomerID and CarReg; CustomerID decides CustomerName; CarReg decides ModelName; ModelName decides Seats. Each determinant keys one table: HIRE, CUSTOMER, CAR and MODEL. Three leaves Seats in CAR, where it still depends on ModelName.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1 + 3",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bakery-2nf",
+          "prompt": "A bakery's 1NF table is CAKEORDER(OrderNo, CakeCode, OrderDate, CakeName, Qty), with the composite key OrderNo and CakeCode. Each cake code names one cake. Where does CakeName go in the 2NF design?",
+          "hint": "Which part of the key is enough to know a cake's name?",
+          "options": [
+            {
+              "text": "a table keyed by CakeCode",
+              "correct": true
+            },
+            {
+              "text": "a table keyed by OrderNo",
+              "correct": false
+            },
+            {
+              "text": "it stays with the whole key",
+              "correct": false
+            },
+            {
+              "text": "a table keyed by CakeName",
+              "correct": false
+            }
+          ],
+          "explain": "CakeName depends on CakeCode alone, so it moves to a table keyed by CakeCode. OrderNo decides OrderDate, not the cake's name. Qty is the field that stays, because it needs both the order and the cake. A table keyed by CakeName turns the dependency the wrong way round.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a table keyed by CakeCode"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keys-links",
+      "heading": "Choosing keys and placing the links",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An online shop's order lists several products, and each product turns up on many orders. Where do the keys and shared facts go?"
+        },
+        {
+          "type": "text",
+          "text": "Linking tables. When two entities have a [[many-to-many-relationship|many-to-many relationship]], normalizing leaves a linking table that holds both [[foreign-key|foreign keys]], as in {{lesson:3.3}}."
+        },
+        {
+          "type": "text",
+          "text": "A unique key. A [[primary-key|primary key]] must stay unique for every record the table will ever hold. Use the two foreign keys alone only when each pair can occur once. If a pair can repeat, add the field that tells the repeats apart, such as a date, or give the table a new ID field."
+        },
+        {
+          "type": "text",
+          "text": "Facts about the pairing. A field that depends on both sides goes in the linking table, such as the quantity of one product on one order."
+        },
+        {
+          "type": "text",
+          "text": "Facts that change. A product's current price depends on the product, but the price a customer paid depends on the order and the product, because prices change. Store each with its determinant."
+        },
+        {
+          "type": "text",
+          "text": "Foreign keys. In a one-to-many relationship, the foreign key goes on the many side: one client has many projects, so ClientID sits in PROJECT."
+        },
+        {
+          "type": "example",
+          "id": "ex-shop-3nf",
+          "question": "An online shop's order confirmations hold $\\text{CONFIRMATION}(\\text{OrderNo}, \\text{OrderDate}, \\text{CustomerID}, \\text{CustomerName}, \\text{Email}, \\{\\text{ProductCode}, \\text{ProductName}, \\text{CurrentPrice}, \\text{Quantity}, \\text{PricePaid}\\})$. Each order is placed by one customer. CurrentPrice is a product's price today, and PricePaid is the price of one unit when the order was placed. A product appears at most once on an order. Normalize this data to 3NF. [6]",
+          "steps": [
+            "1NF: one row per product per order. A product appears once on an order, so the key is OrderNo and ProductCode.",
+            "Partial dependencies: OrderDate, CustomerID, CustomerName and Email depend on OrderNo alone; ProductName and CurrentPrice depend on ProductCode alone. They move to PURCHASE and PRODUCT.",
+            "Quantity and PricePaid depend on the order and the product together, so they stay in the linking table, ORDERLINE.",
+            "Transitive dependency: in PURCHASE, CustomerName and Email depend on CustomerID, a non-key field. They move to CUSTOMER, and CustomerID stays as a foreign key.",
+            "Marks, as in the 2027 specimen: one each for CUSTOMER, PURCHASE and PRODUCT with the correct primary key, one each for OrderNo and ProductCode as foreign keys in ORDERLINE, and one for ORDERLINE's key (OrderNo and ProductCode together, or a new ID field)."
+          ],
+          "answer": "The 3NF design is $\\text{CUSTOMER}(\\underline{\\text{CustomerID}}, \\text{CustomerName}, \\text{Email})$, $\\text{PURCHASE}(\\underline{\\text{OrderNo}}, \\text{OrderDate}, \\text{CustomerID*})$, $\\text{PRODUCT}(\\underline{\\text{ProductCode}}, \\text{ProductName}, \\text{CurrentPrice})$ and $\\text{ORDERLINE}(\\underline{\\text{OrderNo*}}, \\underline{\\text{ProductCode*}}, \\text{Quantity}, \\text{PricePaid})$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "CUSTOMER(CustomerID, CustomerName, Email); PURCHASE(OrderNo, OrderDate, CustomerID*); PRODUCT(ProductCode, ProductName, CurrentPrice); ORDERLINE(OrderNo*, ProductCode*, Quantity, PricePaid)",
+            "requires": [
+              [
+                "CUSTOMER(CustomerID, CustomerName, Email)"
+              ],
+              [
+                "PURCHASE(OrderNo, OrderDate, CustomerID*)"
+              ],
+              [
+                "PRODUCT(ProductCode, ProductName, CurrentPrice)"
+              ],
+              [
+                "ORDERLINE(OrderNo*, ProductCode*, Quantity, PricePaid)"
+              ]
+            ],
+            "forbids": [
+              "CurrentPrice, PricePaid",
+              "CurrentPrice, Quantity",
+              "CustomerName, Email, OrderDate"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-loan-key",
+          "question": "Explain why MemberID and BookID together are not a suitable primary key for the library's LOAN table, and suggest a suitable primary key. [3]",
+          "steps": [
+            "Test the key against the rules, not the sample rows: a member may borrow the same book again.",
+            "A suggested key earns its mark only if you say what makes it unique."
+          ],
+          "answer": "A member can borrow the same book again on a later day. The two loans then have the same MemberID and BookID, so this pair does not uniquely identify each record. A suitable primary key is MemberID, BookID and DateOut together, because a member can't borrow the same book twice on one day, or a new LoanID field.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "the same member can borrow the same book again, so the pair repeats; add DateOut or use LoanID",
+            "requires": [
+              [
+                "same book again"
+              ],
+              [
+                "does not uniquely identify"
+              ],
+              [
+                "DateOut",
+                "LoanID"
+              ]
+            ],
+            "forbids": [
+              "MemberID alone"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lesson-key",
+          "prompt": "A driving school stores LESSON(LearnerID, InstructorID, LessonDate, StartTime, Route). A learner has many lessons with the same instructor, sometimes two on one day, but never two at the same time. Which primary key is suitable?",
+          "hint": "Test each option against the rules: could two lessons share its values?",
+          "options": [
+            {
+              "text": "LearnerID, LessonDate and StartTime",
+              "correct": true
+            },
+            {
+              "text": "LearnerID and InstructorID",
+              "correct": false
+            },
+            {
+              "text": "LearnerID and LessonDate",
+              "correct": false
+            },
+            {
+              "text": "InstructorID alone",
+              "correct": false
+            }
+          ],
+          "explain": "A learner never has two lessons at once, so learner, date and start time pick out one lesson. LearnerID and InstructorID repeat for every lesson with that instructor, LearnerID and LessonDate repeat on a two-lesson day, and one instructor teaches many lessons.",
+          "verify": {
+            "kind": "choice",
+            "truth": "LearnerID, LessonDate and StartTime"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-seat-band",
+          "prompt": "A theatre stores SEATBOOKING(PerformanceID, SeatNo, CustomerID, PriceBand), with the composite key PerformanceID and SeatNo. Each seat is always in the same price band. Where does PriceBand belong in 3NF?",
+          "hint": "Does the band need the performance, or only the seat?",
+          "options": [
+            {
+              "text": "in a SEAT table keyed by SeatNo",
+              "correct": true
+            },
+            {
+              "text": "in SEATBOOKING, with the whole key",
+              "correct": false
+            },
+            {
+              "text": "in a PERFORMANCE table",
+              "correct": false
+            },
+            {
+              "text": "in the CUSTOMER table",
+              "correct": false
+            }
+          ],
+          "explain": "PriceBand depends on SeatNo alone, part of the key: a partial dependency, so it moves to a SEAT table. In SEATBOOKING it repeats for every performance, and neither a performance nor a customer decides a seat's band.",
+          "verify": {
+            "kind": "choice",
+            "truth": "in a SEAT table keyed by SeatNo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extracts",
+      "heading": "Working from a data extract",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Exam questions often show a printed report of sample rows, not a relation. Turn it into fields first."
+        },
+        {
+          "type": "text",
+          "text": "Each column heading is a field. Repeated values hint at a [[functional-dependency|functional dependency]], but the rules decide ({{lesson:3.5}}). A derived field, such as a total or an age, is worked out from other data: leave it out and calculate it in a query."
+        },
+        {
+          "type": "text",
+          "text": "A homeware company prints this stock report from its spreadsheet."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l|l|l|l|l} \\text{ItemCode} & \\text{ItemName} & \\text{SupplierID} & \\text{SupplierName} & \\text{WarehouseCode} & \\text{Town} & \\text{Qty} & \\text{ItemTotal} \\\\ \\hline \\text{K10} & \\text{Kettle} & \\text{S4} & \\text{Brightline} & \\text{W1} & \\text{Leeds} & \\text{40} & \\text{55} \\\\ \\text{K10} & \\text{Kettle} & \\text{S4} & \\text{Brightline} & \\text{W2} & \\text{Derby} & \\text{15} & \\text{55} \\\\ \\text{T22} & \\text{Toaster} & \\text{S4} & \\text{Brightline} & \\text{W1} & \\text{Leeds} & \\text{22} & \\text{22} \\\\ \\text{L31} & \\text{Desk lamp} & \\text{S9} & \\text{Northglow} & \\text{W2} & \\text{Derby} & \\text{60} & \\text{60} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "The rules: each item comes from one supplier. An item can be stocked in several warehouses, and each warehouse is in one town. Qty is the number of units of one item in one warehouse, and ItemTotal is that item's units across all warehouses."
+        },
+        {
+          "type": "example",
+          "id": "ex-stock-3nf",
+          "question": "Normalize the homeware company's stock data to 3NF. [7]",
+          "steps": [
+            "Fields: ItemCode, ItemName, SupplierID, SupplierName, WarehouseCode, Town, Qty and ItemTotal. ItemTotal is the sum of an item's Qty values, a derived field, so it is not stored.",
+            "Every cell already holds one value, and each item–warehouse pair appears once, so the data is in 1NF with the key ItemCode and WarehouseCode.",
+            "Dependencies: $\\text{ItemCode} \\rightarrow \\text{ItemName}, \\text{SupplierID}$, $\\text{SupplierID} \\rightarrow \\text{SupplierName}$, $\\text{WarehouseCode} \\rightarrow \\text{Town}$ and $(\\text{ItemCode}, \\text{WarehouseCode}) \\rightarrow \\text{Qty}$.",
+            "2NF: the item fields move to ITEM and Town moves to WAREHOUSE. Qty stays with the whole key.",
+            "3NF: in ITEM, SupplierName depends on SupplierID, a non-key field. It moves to SUPPLIER, and SupplierID stays as a foreign key."
+          ],
+          "answer": "ItemTotal is derived, so it is not stored. The 3NF design is $\\text{SUPPLIER}(\\underline{\\text{SupplierID}}, \\text{SupplierName})$, $\\text{ITEM}(\\underline{\\text{ItemCode}}, \\text{ItemName}, \\text{SupplierID*})$, $\\text{WAREHOUSE}(\\underline{\\text{WarehouseCode}}, \\text{Town})$ and $\\text{STOCK}(\\underline{\\text{ItemCode*}}, \\underline{\\text{WarehouseCode*}}, \\text{Qty})$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "SUPPLIER(SupplierID, SupplierName); ITEM(ItemCode, ItemName, SupplierID*); WAREHOUSE(WarehouseCode, Town); STOCK(ItemCode*, WarehouseCode*, Qty); ItemTotal not stored",
+            "requires": [
+              [
+                "SUPPLIER(SupplierID, SupplierName)"
+              ],
+              [
+                "ITEM(ItemCode, ItemName, SupplierID*)"
+              ],
+              [
+                "WAREHOUSE(WarehouseCode, Town)"
+              ],
+              [
+                "STOCK(ItemCode*, WarehouseCode*, Qty)"
+              ],
+              [
+                "not stored"
+              ]
+            ],
+            "forbids": [
+              "ItemTotal)",
+              "Qty, ItemTotal",
+              "Town, Qty"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-trip-critique",
+          "question": "A school stores places on trips. Each trip has one teacher in charge, and a student can go on many trips. A student's 3NF answer is $\\text{TRIP}(\\underline{\\text{TripID}}, \\text{Destination}, \\text{TeacherID}, \\text{TeacherName})$ and $\\text{PLACE}(\\underline{\\text{TripID}}, \\underline{\\text{StudentID}}, \\text{StudentName}, \\text{Paid})$. Explain why this design is not in 3NF, and correct it. [4]",
+          "steps": [
+            "Test each table: does every non-key field depend on the whole key, and on nothing but the key?",
+            "Each fix moves a field to a table keyed by its determinant, which stays behind as a foreign key."
+          ],
+          "answer": "In TRIP, TeacherName depends on TeacherID, a non-key field, which is a transitive dependency. In PLACE, StudentName depends on StudentID only, part of the composite key, which is a partial dependency, so PLACE is not even in 2NF. The corrected design is $\\text{TRIP}(\\underline{\\text{TripID}}, \\text{Destination}, \\text{TeacherID*})$, $\\text{TEACHER}(\\underline{\\text{TeacherID}}, \\text{TeacherName})$, $\\text{STUDENT}(\\underline{\\text{StudentID}}, \\text{StudentName})$ and $\\text{PLACE}(\\underline{\\text{TripID*}}, \\underline{\\text{StudentID*}}, \\text{Paid})$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "TeacherName transitive via TeacherID; StudentName partial on StudentID; split into TRIP, TEACHER, STUDENT, PLACE",
+            "requires": [
+              [
+                "transitive dependency"
+              ],
+              [
+                "partial dependency"
+              ],
+              [
+                "TEACHER(TeacherID, TeacherName)"
+              ],
+              [
+                "STUDENT(StudentID, StudentName)"
+              ],
+              [
+                "PLACE(TripID*, StudentID*, Paid)"
+              ],
+              [
+                "TRIP(TripID, Destination, TeacherID*)"
+              ]
+            ],
+            "forbids": [
+              "StudentName, Paid"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hotel-nf",
+          "prompt": "A hotel's report gives STAY(GuestID, RoomNo, ArrivalDate, GuestName, RoomType, Nights), with the composite key GuestID, RoomNo and ArrivalDate. Each room has one type. What is the highest normal form STAY is in?",
+          "hint": "Check the non-key fields against each part of the key.",
+          "options": [
+            {
+              "text": "1NF but not 2NF",
+              "correct": true
+            },
+            {
+              "text": "2NF but not 3NF",
+              "correct": false
+            },
+            {
+              "text": "fully in 3NF",
+              "correct": false
+            },
+            {
+              "text": "not even in 1NF",
+              "correct": false
+            }
+          ],
+          "explain": "GuestName depends on GuestID alone, and RoomType on RoomNo alone: both are partial dependencies, so STAY fails 2NF. It is in 1NF, because each field holds one value and the key is unique.",
+          "verify": {
+            "kind": "choice",
+            "truth": "1NF but not 2NF"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-member-age",
+          "prompt": "A gym's member report shows MemberID, MemberName, DateOfBirth, Age and PlanCode. Age is worked out from DateOfBirth and today's date. What should the 3NF design do with Age?",
+          "hint": "Would a stored Age stay correct for a whole year?",
+          "options": [
+            {
+              "text": "leave it out and calculate it in a query",
+              "correct": true
+            },
+            {
+              "text": "store it in the member table",
+              "correct": false
+            },
+            {
+              "text": "store it in a table keyed by Age",
+              "correct": false
+            },
+            {
+              "text": "make it part of the primary key",
+              "correct": false
+            }
+          ],
+          "explain": "Age is a derived field, calculated from DateOfBirth, so a stored copy in MEMBER goes out of date on each birthday. A table keyed by Age, or a key containing it, doesn't identify members.",
+          "verify": {
+            "kind": "choice",
+            "truth": "leave it out and calculate it in a query"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Normalizing to 3NF: (1) 1NF: remove repeating groups (one row per value) and choose a unique primary key; (2) list the functional dependencies from the scenario's rules; (3) 2NF: move fields that depend on part of a composite key to a table keyed by that part; (4) 3NF: move fields that depend on a non-key field to a table keyed by that field, which stays as a foreign key."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "3NF check: every table has a primary key, each determinant in your dependency list is the primary key of one table, derived fields such as totals and ages are not stored, and every other original field appears once (keys may also appear as foreign keys)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Linking table: a many-to-many relationship becomes a table holding both foreign keys. The two keys together are its primary key only if each pair can occur once; if a pair can repeat, add a field such as a date, or a new ID."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Placing fields: a field that depends on both sides of a many-to-many pair (quantity ordered, price paid, hours logged) goes in the linking table; in a one-to-many relationship, the foreign key goes in the table on the many side."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Dropping the foreign key when you split a table. When BranchName moves to BRANCH, BranchCode must stay in MEMBER, or no member can be matched to a branch.",
+    "Giving a linking table a key that can repeat. If the same pair can happen twice, such as a member borrowing a book again, add a date or a new ID field.",
+    "Storing a derived field, such as a total or an age. It goes out of date; calculate it in a query instead.",
+    "Losing a field. Tick off every original field at the end: each appears in one table, apart from keys copied as foreign keys and derived fields left out.",
+    "Putting a fact about a pairing in one side's table. Quantity ordered needs both the order and the product, so it goes in the linking table."
+  ],
+  "examTips": [
+    "\"Construct\" a database in 3NF (Paper 1, section A): past mark schemes gave marks for each table with the right fields, each correct primary key and the foreign keys. Write each table in notation, with primary keys underlined and foreign keys starred (*).",
+    "Table names don't earn marks; the fields in each table do. Past mark schemes accepted either a new ID field or a composite key for a linking table, as long as it is unique.",
+    "A correct 2NF design still earns part of the marks: one past mark scheme gave 5 of 8 for it. Finish with the 3NF check: every determinant keys its own table."
+  ],
+  "readingMinutes": 26
+}

@@ -2,37 +2,37 @@
   {
     "id": "scheduling",
     "term": "scheduling",
-    "definition": "TODO: The OS deciding which process uses the CPU, when and for how long, to share CPU time and keep it busy.",
+    "definition": "The way the operating system decides which ready process gets the CPU next, when and for how long, so that CPU time is shared between processes and the system performs well.",
     "lesson": "1.13"
   },
   {
     "id": "first-come-first-served",
     "term": "first-come first-served (FCFS)",
-    "definition": "TODO: Scheduling in which processes run to completion in order of arrival; simple but short jobs can wait behind long ones.",
+    "definition": "A non-preemptive scheduling approach in which processes get the CPU in the order they arrive and each runs until it finishes or waits for input or output; simple, but short processes can wait behind long ones.",
     "lesson": "1.13"
   },
   {
     "id": "round-robin",
     "term": "round robin",
-    "definition": "TODO: Scheduling in which each process gets a fixed time slice in turn and goes to the back of the queue if unfinished; fair, but a poor choice of time slice costs efficiency.",
+    "definition": "A preemptive scheduling approach in which each ready process gets the CPU in turn for at most one fixed time slice, going to the back of the queue if unfinished; fair, but too short a slice wastes time on context switches.",
     "lesson": "1.13"
   },
   {
     "id": "multilevel-queue-scheduling",
     "term": "multilevel queue scheduling",
-    "definition": "TODO: Processes are split into separate queues (such as system, interactive, batch), each with its own scheduling method; the queues themselves have priorities.",
+    "definition": "A scheduling approach in which ready processes are split by type into separate queues (such as system, interactive and batch), each with its own scheduling approach; the queues are ranked by priority, or given set shares of CPU time, to decide which is served.",
     "lesson": "1.13"
   },
   {
     "id": "priority-scheduling",
     "term": "priority scheduling",
-    "definition": "TODO: The process with the highest priority runs first; low-priority processes may starve.",
+    "definition": "A scheduling approach in which the CPU goes to the ready process with the highest priority, preemptively or not; urgent work runs first, but a low-priority process can starve while higher-priority ones keep arriving.",
     "lesson": "1.13"
   },
   {
     "id": "time-slice",
     "term": "time slice",
-    "definition": "TODO: Fixed short period of CPU time given to a process in round robin before it is switched out.",
+    "definition": "The fixed, short amount of CPU time a process may use in one turn under round robin before the OS switches to the next process; also called a time quantum.",
     "lesson": "1.13"
   }
 ]

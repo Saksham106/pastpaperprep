@@ -1,0 +1,839 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "6.13",
+  "slug": "big-o-notation",
+  "title": "Big O notation",
+  "level": "SL",
+  "topic": 6,
+  "summary": "[[time-complexity|Time complexity]] and [[space-complexity|space complexity]] describe how an [[algorithm|algorithm]]'s steps and memory grow as its input grows. [[big-o-notation|Big O notation]] keeps only the fastest-growing part, so a loop over n items is O(n) and a loop inside a loop is O(n²). You need to work it out from code, and use it to choose an algorithm that copes with large data.",
+  "goals": [
+    {
+      "text": "Explain why efficiency is measured in steps, and write a step count in [[big-o-notation|Big O notation]].",
+      "bullets": [
+        "B2.4.1"
+      ]
+    },
+    {
+      "text": "Calculate the [[time-complexity|time complexity]] of code with single, nested, consecutive and halving loops.",
+      "bullets": [
+        "B2.4.1"
+      ]
+    },
+    {
+      "text": "Work out an algorithm's [[space-complexity|space complexity]] and tell it apart from its time complexity.",
+      "bullets": [
+        "B2.4.1"
+      ]
+    },
+    {
+      "text": "Predict how the running time changes when the input grows, from the Big O.",
+      "bullets": [
+        "B2.4.1"
+      ]
+    },
+    {
+      "text": "Choose and justify an algorithm for a scenario from its scalability and efficiency needs.",
+      "bullets": [
+        "B2.4.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "5.1",
+    "6.11",
+    "6.12"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "big o",
+    "time complexity",
+    "space complexity",
+    "algorithm efficiency",
+    "nested loop O(n^2)",
+    "big o python java"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-loop-passes",
+      "prompt": "How many times does the body of Python's `for k in range(2, 9)` run? In Java the loop is `for (int k = 2; k < 9; k++)`.",
+      "hint": "The loop starts at 2 and stops before `k` reaches 9.",
+      "answer": {
+        "value": 7,
+        "tolerance": 0
+      },
+      "explain": "`k` takes 2, 3, 4, 5, 6, 7 and 8: seven values. Revise it in {{lesson:6.11}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "9 - 2",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-return",
+      "prompt": "Python `def triple(x): return 3 * x` (Java: `static int triple(int x) { return 3 * x; }`). What does `triple(triple(2))` return?",
+      "hint": "Work out the inner call first, then pass its result to the outer one.",
+      "answer": {
+        "value": 18,
+        "tolerance": 0
+      },
+      "explain": "The inner call returns 6, and `triple(6)` returns 18. Revise it in {{lesson:6.12}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "3*(3*2)",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-algorithm",
+      "prompt": "Which describes an algorithm?",
+      "hint": "Think about whether it depends on a programming language, and whether it must finish.",
+      "options": [
+        {
+          "text": "a finite set of precise steps that solves a problem",
+          "correct": true
+        },
+        {
+          "text": "a program written in Python or Java",
+          "correct": false
+        },
+        {
+          "text": "any list of instructions, even one that never stops",
+          "correct": false
+        }
+      ],
+      "explain": "An algorithm is a finite sequence of precise steps; it exists before it is coded in any language. Revise it in {{lesson:5.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a finite set of precise steps that solves a problem"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "steps",
+      "heading": "Time complexity: counting steps",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school's attendance app answers at once for a class of 30, but may take hours for every pupil in a country. You want to know how the work grows before that happens."
+        },
+        {
+          "type": "definition",
+          "term": "time complexity",
+          "statement": "How the number of steps an algorithm carries out, and so its running time, grows as the size of its input, n, grows.",
+          "plain": "How much slower it gets as the data gets bigger."
+        },
+        {
+          "type": "text",
+          "text": "Timing a program in seconds is a poor measure. The same algorithm runs faster on a quicker [[central-processing-unit|central processing unit (CPU)]], and slower when other programs share it."
+        },
+        {
+          "type": "text",
+          "text": "So count steps instead. A step is one basic action: an assignment, a comparison or one arithmetic operation. Write the count in terms of n, the number of items the algorithm works on."
+        },
+        {
+          "type": "code",
+          "id": "code-total-marks",
+          "python": "def total_marks(marks):\n    total = 0\n    for mark in marks:\n        total = total + mark\n    return total",
+          "java": "public static int totalMarks(int[] marks) {\n    int total = 0;\n    for (int mark : marks) {\n        total = total + mark;\n    }\n    return total;\n}",
+          "caption": "Adds up a list of marks with one loop."
+        },
+        {
+          "type": "text",
+          "text": "For a list of n marks, `total = 0` runs once, the loop body runs n times and `return` runs once. That is n + 2 steps. Double n and the steps nearly double."
+        },
+        {
+          "type": "definition",
+          "term": "Big O notation",
+          "statement": "A way of writing an algorithm's time or space complexity that keeps only the term that grows fastest as n grows and drops its constant factor, for example O(n) or O(n²). It usually describes the worst case.",
+          "plain": "The shape of the growth, without the small print."
+        },
+        {
+          "type": "text",
+          "text": "Why drop the smaller terms? Take an algorithm that carries out $3n^{2} + 40n + 100$ steps."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{r|r|r|r|r} n & 3n^{2} & 40n & 100 & \\text{total steps} \\\\ \\hline 10 & 300 & 400 & 100 & 800 \\\\ 1000 & 3\\,000\\,000 & 40\\,000 & 100 & 3\\,040\\,100 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "At n = 10 the 40n term is the largest. At n = 1000 the $3n^{2}$ term is almost 99% of the total, and it grows faster than the others for ever after. So the algorithm is O(n²), read \"order n squared\"."
+        },
+        {
+          "type": "text",
+          "text": "The constant 3 is dropped too, because it depends on what you count as one step, not on how the work grows. In the same way, n + 2 steps is O(n)."
+        },
+        {
+          "type": "text",
+          "text": "Big O usually describes the worst case. Some algorithms finish early on lucky input: a linear search ({{lesson:6.14}}) takes one comparison at best, O(1), and n at worst, O(n). Say which case you mean."
+        },
+        {
+          "type": "example",
+          "id": "ex-simplify-steps",
+          "question": "An algorithm carries out $5n^{2} + 60n + 8$ steps for an input of n items. State its time complexity in Big O notation, and explain how you reached it. [2]",
+          "steps": [
+            "Find the term that grows fastest as n grows: $5n^{2}$ beats $60n$ and 8 once n is large.",
+            "Drop the other terms, then drop the constant factor 5."
+          ],
+          "answer": "The $5n^{2}$ term grows fastest, so it dominates the 60n and 8 terms for large n, and they are dropped. Big O also ignores the constant factor 5, so the time complexity is O(n²).",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "5n^2 dominates for large n; drop lower terms and constant factor; O(n^2)",
+            "requires": [
+              [
+                "grows fastest",
+                "dominates"
+              ],
+              [
+                "dropped",
+                "ignores",
+                "ignore"
+              ],
+              "constant factor",
+              "O(n²)"
+            ],
+            "forbids": [
+              "O(5n²)",
+              "O(n² + n)"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-why-count-steps",
+          "question": "Explain why an algorithm's efficiency is described by counting its steps rather than by timing it in seconds. [2]",
+          "steps": [
+            "One mark for what makes seconds unreliable, one for what counting steps shows instead."
+          ],
+          "answer": "The time in seconds depends on the hardware, such as the speed of the CPU, and on what else the computer is running. Counting steps in terms of n depends only on the algorithm, so it shows how the time grows with the input on any computer.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "seconds depend on hardware/other programs; step count depends only on algorithm and shows growth with n",
+            "requires": [
+              [
+                "hardware",
+                "CPU"
+              ],
+              [
+                "depends only on the algorithm",
+                "only on the algorithm"
+              ],
+              [
+                "grows",
+                "growth"
+              ]
+            ],
+            "forbids": [
+              "counting steps gives the time in seconds"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dominant-term",
+          "prompt": "An algorithm carries out $2n + 500$ steps. Which describes its time complexity?",
+          "hint": "Imagine n is a million. Which part of the count matters then?",
+          "options": [
+            {
+              "text": "linear, O(n)",
+              "correct": true
+            },
+            {
+              "text": "constant, O(1)",
+              "correct": false
+            },
+            {
+              "text": "quadratic, O(n²)",
+              "correct": false
+            },
+            {
+              "text": "logarithmic, O(log n)",
+              "correct": false
+            }
+          ],
+          "explain": "For large n, 2n dwarfs 500, and the factor 2 is dropped: O(n). O(1) takes the big constant for the main term; O(n²) and O(log n) don't grow in proportion to n.",
+          "verify": {
+            "kind": "choice",
+            "truth": "linear, O(n)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "from-code",
+      "heading": "Calculating Big O from code",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Greeting each of n guests at a party takes n handshakes. If every guest shakes hands with every other guest, the handshakes grow much faster than the guests."
+        },
+        {
+          "type": "text",
+          "text": "Instead of counting every step, look at the loops: how many times does each run as n grows?"
+        },
+        {
+          "type": "text",
+          "text": "1. Steps with no loop or call that depends on n: O(1), constant."
+        },
+        {
+          "type": "text",
+          "text": "2. One loop that runs n times, with a fixed amount of work each pass: O(n), linear."
+        },
+        {
+          "type": "text",
+          "text": "3. Loops one after another: add their counts, then keep the largest. O(n) followed by O(n) is O(n)."
+        },
+        {
+          "type": "text",
+          "text": "4. A loop inside a loop, both over the n items: multiply the counts. n × n gives O(n²), quadratic."
+        },
+        {
+          "type": "text",
+          "text": "5. A loop that halves what is left on every pass, with fixed work per pass: O(log n), logarithmic."
+        },
+        {
+          "type": "text",
+          "text": "A gift shop wants to know how many pairs of items cost exactly the value of a gift card. The method below checks every pair once: `j` starts at `i + 1`, so no pair is checked twice."
+        },
+        {
+          "type": "code",
+          "id": "code-count-pairs",
+          "python": "def count_pairs(prices, card):\n    count = 0\n    for i in range(len(prices)):\n        for j in range(i + 1, len(prices)):\n            if prices[i] + prices[j] == card:\n                count = count + 1\n    return count",
+          "java": "public static int countPairs(int[] prices, int card) {\n    int count = 0;\n    for (int i = 0; i < prices.length; i++) {\n        for (int j = i + 1; j < prices.length; j++) {\n            if (prices[i] + prices[j] == card) {\n                count = count + 1;\n            }\n        }\n    }\n    return count;\n}",
+          "caption": "Counts the pairs of prices that add up to the card's value."
+        },
+        {
+          "type": "text",
+          "text": "Trace `print(count_pairs(prices, 15))` with `prices = [4, 9, 6, 11]`. Indexes start at 0. Blank cells mean the value didn't change."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c|c} i & j & \\text{prices[i] + prices[j]} & \\text{count} & \\text{Output} \\\\ \\hline 0 & 1 & 13 & 0 & \\\\ & 2 & 10 & & \\\\ & 3 & 15 & 1 & \\\\ 1 & 2 & 15 & 2 & \\\\ & 3 & 20 & & \\\\ 2 & 3 & 17 & & \\\\ 3 & & & & \\\\ & & & & 2 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "When `i` is 3, `j` would start at 4, beyond the end, so the inner loop doesn't run. Two pairs add up to 15, so it prints `2`."
+        },
+        {
+          "type": "text",
+          "text": "Now count the comparisons. With 4 prices the `if` line ran 3 + 2 + 1 = 6 times. With n prices it runs $(n - 1) + (n - 2) + \\dots + 1 = \\tfrac{1}{2}n(n - 1)$ times."
+        },
+        {
+          "type": "text",
+          "text": "That is $\\tfrac{1}{2}n^{2} - \\tfrac{1}{2}n$. Keep the fastest-growing term and drop the factor $\\tfrac{1}{2}$: `count_pairs` is O(n²)."
+        },
+        {
+          "type": "mistake",
+          "text": "Thinking that starting the inner loop at `i + 1` makes a nested loop faster than O(n²). It halves the work, but that only changes the constant factor, which Big O drops."
+        },
+        {
+          "type": "example",
+          "id": "ex-pairs-count",
+          "question": "The gift shop calls `count_pairs` on a list of 12 prices. Calculate how many times the `if` comparison runs.",
+          "steps": [
+            "For each `i`, the inner loop runs once for every index after `i`: 11 times, then 10, down to 0.",
+            "Add them: $11 + 10 + \\dots + 1 = \\tfrac{1}{2} \\times 12 \\times 11$.",
+            "Check with the trace above: n = 4 gave $\\tfrac{1}{2} \\times 4 \\times 3 = 6$, as counted."
+          ],
+          "answer": "$\\text{comparisons} = 66$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "12*11/2"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Now a loop that halves. `halvings(n)` counts how many times n can be halved, with whole-number division, before it reaches 1. Python's `//` and Java's `/` on two `int` values both drop the remainder."
+        },
+        {
+          "type": "code",
+          "id": "code-halvings",
+          "python": "def halvings(n):\n    steps = 0\n    while n > 1:\n        n = n // 2\n        steps = steps + 1\n    return steps",
+          "java": "public static int halvings(int n) {\n    int steps = 0;\n    while (n > 1) {\n        n = n / 2;\n        steps = steps + 1;\n    }\n    return steps;\n}",
+          "caption": "Counts how many halvings take n down to 1."
+        },
+        {
+          "type": "text",
+          "text": "For n = 100, n goes 100, 50, 25, 12, 6, 3, 1: six passes. For n = 1000 it takes nine, and for a million only 19. The passes grow like $\\log_{2} n$, so the loop is O(log n). A binary search ({{lesson:6.14}}) halves its list in the same way."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-halving",
+          "question": "Explain why `halvings` has a time complexity of O(log n). [2]",
+          "steps": [
+            "One mark for what each pass does to n, one for linking the number of passes to $\\log_{2} n$."
+          ],
+          "answer": "Each pass of the loop halves n, so the loop runs as many times as n can be halved before it reaches 1. That number is about $\\log_{2} n$, so doubling n adds only one more pass, and the time complexity is O(log n).",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "each pass halves n; passes = number of halvings to reach 1 = about log2 n; doubling n adds one pass",
+            "requires": [
+              [
+                "halves n",
+                "halved"
+              ],
+              [
+                "log"
+              ],
+              [
+                "one more pass",
+                "adds only one"
+              ]
+            ],
+            "forbids": [
+              "O(n)",
+              "runs n times"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-halvings-output",
+          "prompt": "What does `print(halvings(200))` print?",
+          "hint": "Write the values of n down until you reach 1, and count the passes.",
+          "answer": {
+            "value": 7,
+            "tolerance": 0
+          },
+          "explain": "n goes 200, 100, 50, 25, 12, 6, 3, 1: seven passes, so it prints 7.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-halvings",
+            "python": "print(halvings(200))",
+            "java": "System.out.println(halvings(200));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-spread-big-o",
+          "prompt": "A method finds the lowest of n readings with one loop, then the highest with a second loop placed after the first. What is its time complexity, in simplest form?",
+          "hint": "Is the second loop inside the first, or after it?",
+          "options": [
+            {
+              "text": "linear, O(n)",
+              "correct": true
+            },
+            {
+              "text": "quadratic, O(n²)",
+              "correct": false
+            },
+            {
+              "text": "constant, O(1)",
+              "correct": false
+            },
+            {
+              "text": "linear, O(2n)",
+              "correct": false
+            }
+          ],
+          "explain": "The loops run one after the other: n + n = 2n steps, which is O(n). O(n²) needs one loop inside the other, O(2n) keeps a constant factor, and O(1) ignores the loops.",
+          "verify": {
+            "kind": "choice",
+            "truth": "linear, O(n)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The method below puts the halving loop inside a loop that runs n times."
+        },
+        {
+          "type": "code",
+          "id": "code-batch-halvings",
+          "python": "def batch_halvings(n):\n    steps = 0\n    for i in range(n):\n        size = n\n        while size > 1:\n            size = size // 2\n            steps = steps + 1\n    return steps",
+          "java": "public static int batchHalvings(int n) {\n    int steps = 0;\n    for (int i = 0; i < n; i++) {\n        int size = n;\n        while (size > 1) {\n            size = size / 2;\n            steps = steps + 1;\n        }\n    }\n    return steps;\n}",
+          "caption": "Runs a halving loop once for each of n passes."
+        },
+        {
+          "type": "check",
+          "id": "check-batch-big-o",
+          "prompt": "State the time complexity of `batch_halvings` in Big O notation.",
+          "hint": "How many passes does the inner loop make each time, and how many times does the outer loop start it?",
+          "options": [
+            {
+              "text": "linearithmic, O(n log n)",
+              "correct": true
+            },
+            {
+              "text": "quadratic, O(n²)",
+              "correct": false
+            },
+            {
+              "text": "logarithmic, O(log n)",
+              "correct": false
+            },
+            {
+              "text": "linear, O(n)",
+              "correct": false
+            }
+          ],
+          "explain": "The inner loop halves `size` from n, so it makes about log₂ n passes, and the outer loop runs it n times: n × log n, O(n log n). O(n²) treats the inner loop as running n times; O(log n) ignores the outer loop; O(n) ignores the inner loop.",
+          "verify": {
+            "kind": "choice",
+            "truth": "linearithmic, O(n log n)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "space",
+      "heading": "Space complexity",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A phone app that copies a whole photo library before sorting it can run out of memory long before it runs out of time."
+        },
+        {
+          "type": "definition",
+          "term": "space complexity",
+          "statement": "How the amount of memory an algorithm needs grows as the size of its input, n, grows, written in Big O notation.",
+          "plain": "How much more memory it needs as the data gets bigger."
+        },
+        {
+          "type": "text",
+          "text": "Count what the algorithm creates. A fixed number of variables is O(1). A new list of n items is O(n). An n × n table is O(n²)."
+        },
+        {
+          "type": "text",
+          "text": "Answers often count only the extra memory an algorithm needs beyond its input, because the input has to be stored anyway. Say which you mean."
+        },
+        {
+          "type": "text",
+          "text": "Both methods below reverse a list of n numbers, and both visit each item about once, so both take O(n) time. They differ in memory."
+        },
+        {
+          "type": "code",
+          "id": "code-reversed-copy",
+          "python": "def reversed_copy(items):\n    result = []\n    for i in range(len(items)):\n        result.append(items[len(items) - 1 - i])\n    return result",
+          "java": "public static int[] reversedCopy(int[] items) {\n    int[] result = new int[items.length];\n    for (int i = 0; i < items.length; i++) {\n        result[i] = items[items.length - 1 - i];\n    }\n    return result;\n}",
+          "caption": "Builds a new, reversed list of n items."
+        },
+        {
+          "type": "code",
+          "id": "code-reverse-in-place",
+          "python": "def reverse_in_place(items):\n    left = 0\n    right = len(items) - 1\n    while left < right:\n        temp = items[left]\n        items[left] = items[right]\n        items[right] = temp\n        left = left + 1\n        right = right - 1",
+          "java": "public static void reverseInPlace(int[] items) {\n    int left = 0;\n    int right = items.length - 1;\n    while (left < right) {\n        int temp = items[left];\n        items[left] = items[right];\n        items[right] = temp;\n        left = left + 1;\n        right = right - 1;\n    }\n}",
+          "caption": "Reverses the list where it is, by swapping the two ends and moving inwards."
+        },
+        {
+          "type": "text",
+          "text": "`reversed_copy` builds a second list as long as the first: O(n) extra space. `reverse_in_place` only ever creates `left`, `right` and `temp`, whatever n is: O(1) extra space."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-space",
+          "question": "Compare the space complexity of `reversed_copy` and `reverse_in_place`. [3]",
+          "steps": [
+            "Name both methods in every point.",
+            "Say what each one creates, then give each one's Big O."
+          ],
+          "answer": "`reversed_copy` creates a new list of n items, whereas `reverse_in_place` creates only three variables, `left`, `right` and `temp`. So `reversed_copy` needs O(n) extra memory, which grows with the list, whereas `reverse_in_place` needs O(1) extra memory, whatever n is. Both have the same time complexity, O(n), because each visits every item about once.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "copy creates new list of n items, in place creates 3 variables; copy O(n) extra space, in place O(1); both O(n) time",
+            "requires": [
+              "new list",
+              [
+                "three variables",
+                "temp"
+              ],
+              "O(n) extra",
+              "O(1) extra",
+              "whereas"
+            ],
+            "forbids": [
+              "reverse_in_place needs O(n) extra"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-in-place-output",
+          "prompt": "`nums = [3, 8, 1, 6, 2]`. After `reverse_in_place(nums)`, what does `print(nums[1], nums[3])` print? (Java: `System.out.println(nums[1] + \" \" + nums[3]);`)",
+          "hint": "Trace the swaps: first the two ends, then the next pair in. Indexes start at 0.",
+          "options": [
+            {
+              "text": "6 8",
+              "correct": true
+            },
+            {
+              "text": "8 6",
+              "correct": false
+            },
+            {
+              "text": "2 1",
+              "correct": false
+            }
+          ],
+          "explain": "The swaps give [2, 8, 1, 6, 3], then [2, 6, 1, 8, 3], and `left` and `right` meet at index 2. So it prints 6 8. The option 8 6 reads the original list, and 2 1 counts indexes from 1.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-reverse-in-place",
+            "python": "nums = [3, 8, 1, 6, 2]\nreverse_in_place(nums)\nprint(nums[1], nums[3])",
+            "java": "int[] nums = {3, 8, 1, 6, 2};\nreverseInPlace(nums);\nSystem.out.println(nums[1] + \" \" + nums[3]);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sort-space",
+          "prompt": "A method sorts a list of n numbers where it is, with a loop inside a loop. Apart from the list, it creates only `i`, `j` and `temp`. What is its extra space complexity?",
+          "hint": "Count what the method creates, not how often its loops run.",
+          "options": [
+            {
+              "text": "constant, O(1)",
+              "correct": true
+            },
+            {
+              "text": "quadratic, O(n²)",
+              "correct": false
+            },
+            {
+              "text": "linear, O(n)",
+              "correct": false
+            }
+          ],
+          "explain": "Three variables take the same memory whatever n is: O(1) extra space. O(n²) is its time, not its space, and O(n) counts the list it was given.",
+          "verify": {
+            "kind": "choice",
+            "truth": "constant, O(1)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scalability",
+      "heading": "Scalability: choosing an algorithm",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A method that sorts a class register of 30 names in a blink may be hopeless for an exam board's 300,000 results."
+        },
+        {
+          "type": "text",
+          "text": "An algorithm scales well when its steps grow slowly as n grows. The table gives rough step counts for the common classes, using logarithms to base 2."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r|r} \\text{Big O} & n = 10 & n = 1000 & n = 1\\,000\\,000 \\\\ \\hline O(1) & 1 & 1 & 1 \\\\ O(\\log_{2} n) & 3 & 10 & 20 \\\\ O(n) & 10 & 1000 & 1\\,000\\,000 \\\\ O(n \\log_{2} n) & 33 & 10\\,000 & 20\\,000\\,000 \\\\ O(n^{2}) & 100 & 1\\,000\\,000 & 10^{12} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "At n = 10 all are small. At a million, an O(n²) method needs about 50,000 times as many steps as an O(n log n) one."
+        },
+        {
+          "type": "text",
+          "text": "[[big-o-notation|Big O notation]] lets you predict. When n doubles, an O(n) time roughly doubles, an O(n²) time goes up about four times, and an O(log n) count goes up by about one step. An O(1) time doesn't change."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{O}(n^{2})\\text{: new time} \\approx \\text{old time} \\times \\left(\\frac{\\text{new } n}{\\text{old } n}\\right)^{2}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-predict-time",
+          "question": "A program uses an O(n²) method that takes 3 seconds to process 2,000 records. Estimate how long, in seconds, it takes to process 6,000 records.",
+          "steps": [
+            "The input grows by a factor of $6000 \\div 2000 = 3$.",
+            "For O(n²), the time grows by the square of that factor: $3^{2} = 9$.",
+            "So the new time is about $3 \\times 9$ seconds. It is an estimate, because Big O ignores the smaller terms."
+          ],
+          "answer": "$\\text{time in seconds} = 27$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "3*(6000/2000)**2"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Steps aren't the only cost. Also weigh how often the algorithm runs, the memory available, whether the data is already sorted, and the worst case users might meet."
+        },
+        {
+          "type": "text",
+          "text": "For small n, a simple O(n²) method can be the sensible choice: quick to write and check, and fast enough. Big O matters when n is large or will grow."
+        },
+        {
+          "type": "text",
+          "text": "A cinema keeps tonight's show start times, in minutes after midnight, in a list sorted from earliest to latest. Comparing every pair with nested loops would be O(n²). Because the list is sorted, equal times sit side by side, so one pass is enough."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-repeats",
+          "question": "The cinema's list `times` holds start times in minutes after midnight, sorted in ascending order. Construct a method `count_repeats(times)` (Java: `countRepeats`) that returns how many shows start at the same time as the show just before them in the list. Your method must have time complexity O(n). [4]",
+          "steps": [
+            "Equal times sit side by side, so compare each item only with the one before it.",
+            "Set a counter to 0. (1 mark)",
+            "Loop from index 1 to the last index, so that `i - 1` is always a valid index. (1 mark)",
+            "Compare `times[i]` with `times[i - 1]`, and add 1 to the counter when they are equal. (1 mark)",
+            "Return the counter after the loop. (1 mark) One loop gives O(n). The full method is in the code block below."
+          ],
+          "answer": "The method sets a counter to 0, loops from index 1 to the end, adds 1 whenever `times[i]` equals `times[i - 1]`, and returns the counter after the loop. It is O(n) and earns all 4 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "counter 0; loop from index 1; compare with previous item and add 1; return after loop; O(n); 4 marks",
+            "requires": [
+              "counter to 0",
+              "index 1",
+              [
+                "times[i - 1]",
+                "previous"
+              ],
+              "after the loop",
+              "O(n)",
+              "4 marks"
+            ],
+            "forbids": [
+              "nested loop",
+              "O(n²)"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-count-repeats",
+          "python": "def count_repeats(times):\n    count = 0\n    for i in range(1, len(times)):\n        if times[i] == times[i - 1]:\n            count = count + 1\n    return count",
+          "java": "public static int countRepeats(int[] times) {\n    int count = 0;\n    for (int i = 1; i < times.length; i++) {\n        if (times[i] == times[i - 1]) {\n            count = count + 1;\n        }\n    }\n    return count;\n}",
+          "caption": "Answer to the example above: one pass over a sorted list."
+        },
+        {
+          "type": "check",
+          "id": "check-repeats-output",
+          "prompt": "`times = [1080, 1080, 1140, 1200, 1200, 1200]`. What does `print(count_repeats(times))` print?",
+          "hint": "Compare each time with the one just before it, from index 1.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "Index 1 repeats 1080, and indexes 4 and 5 each repeat 1200, so the count is 3.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-count-repeats",
+            "python": "times = [1080, 1080, 1140, 1200, 1200, 1200]\nprint(count_repeats(times))",
+            "java": "int[] times = {1080, 1080, 1140, 1200, 1200, 1200};\nSystem.out.println(countRepeats(times));"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-usernames",
+          "question": "A school app must check that no two students share a username. Method A compares every pair of usernames: O(n²) time and O(1) extra space. Method B sorts a copy of the list with a sort that takes O(n log n) time, then compares neighbours: O(n log n) time and O(n) extra space. The app is used by one school of 800 students now, and will be used by 2 million students across a country next year. Evaluate the two methods for this app. [6]",
+          "steps": [
+            "Method A at 800: $\\tfrac{1}{2} \\times 800 \\times 799 = 319\\,600$ comparisons. At 2 million: about $2 \\times 10^{12}$.",
+            "Method B at 2 million: $\\log_{2} (2\\,000\\,000) \\approx 21$, so about $2\\,000\\,000 \\times 21 \\approx 4 \\times 10^{7}$ steps.",
+            "Weigh time against memory, then end with a judgement."
+          ],
+          "answer": "For one school, method A is acceptable: 800 usernames need about 320,000 comparisons, which is a small job for a computer, and it needs no extra memory. At 2 million usernames, method A's O(n²) time means about $2 \\times 10^{12}$ comparisons, so the check would become far too slow. Method B's O(n log n) time means about $4 \\times 10^{7}$ steps at 2 million, so it scales much better as the app grows. Its drawback is space: the sorted copy needs O(n) extra memory, whereas method A needs only O(1). A copy of 2 million usernames fits easily in a server's memory, so the extra space is a fair price. So method B should be chosen, because the app must keep working at the national size.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "A fine at 800 and O(1) space; A O(n^2) ~2e12 at 2m too slow; B O(n log n) ~4e7 scales better; B O(n) extra space vs A O(1); memory affordable; judgement B",
+            "requires": [
+              [
+                "acceptable",
+                "fine"
+              ],
+              "O(n²)",
+              "O(n log n)",
+              [
+                "scales",
+                "scale"
+              ],
+              "O(n) extra memory",
+              [
+                "should be chosen",
+                "should be used"
+              ]
+            ],
+            "forbids": [
+              "always faster",
+              "method A scales better"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-predict-quadratic",
+          "prompt": "An O(n²) method takes 5 seconds for 1,000 items. Estimate how many seconds it takes for 4,000 items.",
+          "hint": "By what factor does n grow, and what does O(n²) do to that factor?",
+          "answer": {
+            "value": 80,
+            "tolerance": 0
+          },
+          "explain": "n grows 4 times, so the time grows $4^{2} = 16$ times: $5 \\times 16 = 80$ seconds. Multiplying by 4 alone treats it as O(n).",
+          "verify": {
+            "kind": "numeric",
+            "truth": "5*(4000/1000)**2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you meet quicksort, a recursive sort that takes O(n log n) time on average, but O(n²) in its worst case.",
+          "lesson": "6.16"
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Big O keeps only the fastest-growing term of the step count and drops its constant factor: $3n^{2} + 40n + 100$ steps is O(n²). It usually describes the worst case; say which case you mean."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Big O from code: no loop or call that depends on n, O(1). One loop over n items with fixed work per pass, O(n). Loops one after another add: keep the largest. A loop over n items inside another over n items, O(n²), even if the inner one starts at `i + 1`. A loop that halves what is left each pass, with fixed work per pass, O(log n)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Space complexity is how memory grows with n: a fixed number of variables O(1), a new list of n items O(n), an n × n table O(n²). Say whether you count only the extra memory beyond the input."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "When n doubles, for large n: an O(1) time stays the same, an O(log n) count rises by about one step, an O(n) time roughly doubles and an O(n²) time goes up about four times."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Choosing an algorithm: weigh its time and space complexity against how large n will get, how often it runs, the memory available and whether the data is sorted. For small n a simple O(n²) method can be good enough."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Multiplying the counts of loops that run one after another. Two separate loops over n items take 2n steps, which is O(n); only a loop inside a loop multiplies.",
+    "Calling every nested loop O(n²). If the inner loop runs a fixed number of times, such as 7 days, the total is 7n steps: O(n).",
+    "Writing O(2n) or O(n² + n). Drop constants and smaller terms: O(n) and O(n²).",
+    "Giving the time complexity when the question asks for space. A nested loop can take O(n²) time but only O(1) extra space.",
+    "Reading Big O as a time in seconds. It describes how the work grows with n."
+  ],
+  "examTips": [
+    "When Paper 2 asks for the Big O of some code, give the simplified form, such as O(n²). Nested loops over the data multiply; loops one after another add.",
+    "To explain a Big O, link each loop to how many times it runs as n grows, then name the dominant term.",
+    "In an evaluate question on choosing an algorithm, compare both algorithms' time and space for the scenario's n, now and as it grows, and end with a justified judgement."
+  ],
+  "readingMinutes": 32
+}

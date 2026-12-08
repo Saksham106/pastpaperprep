@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img" aria-labelledby="t" font-family="inherit" font-size="15">
+  <title id="t">Diagram of encapsulation with two stacks of four boxes. On the left, a dashed frame labelled laptop (sender) holds, from top to bottom: application layer, HTTP request equals data; transport layer, adds TCP header, segment equals TCP header plus data; internet layer, adds IP header, packet equals IP header plus segment; network interface layer, adds frame, frame equals MAC header plus packet plus check. Arrows point down from each box to the one below it. On the right, a dashed frame labelled web server (receiver) holds, from top to bottom: application layer, web server gets the request; transport layer, removes TCP header, acknowledges, puts segments in order; internet layer, removes IP header; network interface layer, checks frame, removes MAC header and check. Arrows point up from each box to the one above it. An arrow labelled cable or Wi-Fi runs from the sender&#x27;s network interface layer box to the receiver&#x27;s network interface layer box.</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker><marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0 L12 6 L0 12 z" fill="var(--bg, #fff)" stroke="currentColor" stroke-width="1.2"/></marker></defs>
+  <rect x="20" y="40" width="360" height="380" rx="10" fill="none" stroke="var(--muted)" stroke-dasharray="5 4" stroke-width="1.4"/>
+  <text x="30" y="58" fill="var(--muted)" font-weight="600">Laptop (sender)</text>
+  <rect x="520" y="40" width="360" height="380" rx="10" fill="none" stroke="var(--muted)" stroke-dasharray="5 4" stroke-width="1.4"/>
+  <text x="530" y="58" fill="var(--muted)" font-weight="600">Web server (receiver)</text>
+  <path d="M200.0 141.0 L200.0 171.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M200.0 229.0 L200.0 259.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M200.0 317.0 L200.0 347.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M370.0 376.0 L530.0 376.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="450.0" y="368.0" text-anchor="middle" fill="var(--muted)" font-size="13">cable or Wi-Fi</text>
+  <path d="M700.0 347.0 L700.0 317.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M700.0 259.0 L700.0 229.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M700.0 171.0 L700.0 141.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="30.0" y="83.0" width="340.0" height="58.0" rx="6" fill="var(--t1-ink)" fill-opacity="0.12" stroke="var(--t1-ink)" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="200.0" y="107.8">Application layer</tspan><tspan x="200.0" y="126.8">HTTP request = data</tspan></text>
+  <rect x="30.0" y="171.0" width="340.0" height="58.0" rx="6" fill="var(--t2-ink)" fill-opacity="0.12" stroke="var(--t2-ink)" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="200.0" y="195.8">Transport layer: adds TCP header</tspan><tspan x="200.0" y="214.8">segment = TCP header + data</tspan></text>
+  <rect x="30.0" y="259.0" width="340.0" height="58.0" rx="6" fill="var(--t3-ink)" fill-opacity="0.12" stroke="var(--t3-ink)" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="200.0" y="283.8">Internet layer: adds IP header</tspan><tspan x="200.0" y="302.8">packet = IP header + segment</tspan></text>
+  <rect x="30.0" y="347.0" width="340.0" height="58.0" rx="6" fill="var(--t4-ink)" fill-opacity="0.12" stroke="var(--t4-ink)" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="200.0" y="371.8">Network interface layer: adds frame</tspan><tspan x="200.0" y="390.8">frame = MAC header + packet + check</tspan></text>
+  <rect x="530.0" y="83.0" width="340.0" height="58.0" rx="6" fill="var(--t1-ink)" fill-opacity="0.12" stroke="var(--t1-ink)" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="700.0" y="107.8">Application layer</tspan><tspan x="700.0" y="126.8">web server gets the request</tspan></text>
+  <rect x="530.0" y="171.0" width="340.0" height="58.0" rx="6" fill="var(--t2-ink)" fill-opacity="0.12" stroke="var(--t2-ink)" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="700.0" y="195.8">Transport layer: removes TCP header,</tspan><tspan x="700.0" y="214.8">acknowledges, puts segments in order</tspan></text>
+  <rect x="530.0" y="259.0" width="340.0" height="58.0" rx="6" fill="var(--t3-ink)" fill-opacity="0.12" stroke="var(--t3-ink)" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="700.0" y="293.2">Internet layer: removes IP header</tspan></text>
+  <rect x="530.0" y="347.0" width="340.0" height="58.0" rx="6" fill="var(--t4-ink)" fill-opacity="0.12" stroke="var(--t4-ink)" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="700.0" y="371.8">Network interface layer: checks frame,</tspan><tspan x="700.0" y="390.8">removes MAC header and check</tspan></text>
+</svg>

@@ -1,0 +1,768 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "7.2",
+  "slug": "designing-classes-with-uml",
+  "title": "Designing classes with UML",
+  "level": "SL",
+  "topic": 7,
+  "summary": "Before you code a [[class|class]], you decide what it must remember and what it must do. A [[unified-modeling-language-class-diagram|UML class diagram]] records that design as labelled boxes and lines. You'll turn requirements into classes, draw the diagram, and code from it.",
+  "goals": [
+    {
+      "text": "Turn requirements into classes: attributes with data types, [[method|methods]] with parameters, return types and behaviour.",
+      "bullets": [
+        "B3.1.2"
+      ]
+    },
+    {
+      "text": "Construct a UML class diagram for one class, with + for public and - for private.",
+      "bullets": [
+        "B3.1.2"
+      ]
+    },
+    {
+      "text": "Construct a class in Python or Java from its UML diagram, and a UML diagram from a class's code.",
+      "bullets": [
+        "B3.1.2"
+      ]
+    },
+    {
+      "text": "Show associations with multiplicities, and inheritance, between classes.",
+      "bullets": [
+        "B3.1.2"
+      ]
+    },
+    {
+      "text": "Describe, without code, a design change for a new requirement, and outline how UML helps planning.",
+      "bullets": [
+        "B3.1.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "6.12",
+    "7.1"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "UML class diagram",
+    "how to draw a class diagram",
+    "designing a class from requirements",
+    "UML plus and minus symbols",
+    "UML multiplicity",
+    "UML inheritance arrow"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-class-object",
+      "prompt": "A cinema app has a `Screening` class. Tonight it stores 14 screenings. How many classes and how many [[object|objects]] is that?",
+      "hint": "The template is written once; each screening is made from it.",
+      "options": [
+        {
+          "text": "one class and 14 objects",
+          "correct": true
+        },
+        {
+          "text": "14 classes and one object",
+          "correct": false
+        },
+        {
+          "text": "14 classes and 14 objects",
+          "correct": false
+        },
+        {
+          "text": "one class and one object",
+          "correct": false
+        }
+      ],
+      "explain": "`Screening` is one class, the template; each of the 14 screenings is an object made from it. Revise it in {{lesson:7.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "one class and 14 objects"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-return-type",
+      "prompt": "In the Java method header `public int countSeats(String row)`, what does the word `int` tell you?",
+      "hint": "Look at what comes before the method name, not inside the brackets.",
+      "options": [
+        {
+          "text": "the type of the value it returns",
+          "correct": true
+        },
+        {
+          "text": "the type of its parameter",
+          "correct": false
+        },
+        {
+          "text": "the number of parameters",
+          "correct": false
+        },
+        {
+          "text": "that the method is private",
+          "correct": false
+        }
+      ],
+      "explain": "The type before the method name is the return type; `String row` is the parameter. Revise it in {{lesson:6.12}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the type of the value it returns"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "requirements-to-classes",
+      "heading": "From requirements to classes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school club lends board games. Before anyone codes, someone decides what the program stores about each game and what it can do with it."
+        },
+        {
+          "type": "text",
+          "text": "Requirements are statements of what the program must do, agreed with the client. Design turns them into [[class|classes]]: what each [[object|object]] must remember becomes its attributes, and what it must do becomes its [[method|methods]]."
+        },
+        {
+          "type": "text",
+          "text": "The club's requirements. Each game has a title and a smallest and largest number of players. Staff check whether a game suits a group of a given size. A game on the shelf can be lent; one already on loan can't. Returned games go back on the shelf. Each game shows a one-line status."
+        },
+        {
+          "type": "text",
+          "text": "1. Find the things: each kind of thing with its own data becomes a class. Here: BoardGame."
+        },
+        {
+          "type": "text",
+          "text": "2. Find what each object must remember: these are attributes, each with a data type and a starting value. Here: title (String), minPlayers and maxPlayers (int), and onLoan (boolean), which starts false."
+        },
+        {
+          "type": "text",
+          "text": "3. Find what each object must do or answer: these are methods. For each, decide its parameters, its return type and its behaviour: what it changes and returns, including when the action isn't allowed."
+        },
+        {
+          "type": "text",
+          "text": "Behaviour of BoardGame. `suits(groupSize)` returns true when the size is between the two limits, inclusive. `lend()` returns false and changes nothing if the game is on loan; otherwise it sets onLoan to true and returns true. `giveBack()` sets onLoan to false. `status()` returns the title and \"on loan\" or \"on shelf\"."
+        },
+        {
+          "type": "text",
+          "text": "4. Check the design against the requirements: each one is met by some attribute or method, and nothing is added without a requirement behind it."
+        },
+        {
+          "type": "text",
+          "text": "The design as code. UML and Java write `minPlayers`; Python writes `min_players`."
+        },
+        {
+          "type": "code",
+          "id": "boardgame-class",
+          "python": "class BoardGame:\n    def __init__(self, title, min_players, max_players):\n        self._title = title\n        self._min_players = min_players\n        self._max_players = max_players\n        self._on_loan = False\n\n    def suits(self, group_size):\n        return group_size >= self._min_players and group_size <= self._max_players\n\n    def lend(self):\n        if self._on_loan:\n            return False\n        self._on_loan = True\n        return True\n\n    def give_back(self):\n        self._on_loan = False\n\n    def status(self):\n        if self._on_loan:\n            return self._title + \" on loan\"\n        return self._title + \" on shelf\"",
+          "java": "public class BoardGame {\n    private String title;\n    private int minPlayers;\n    private int maxPlayers;\n    private boolean onLoan;\n\n    public BoardGame(String title, int minPlayers, int maxPlayers) {\n        this.title = title;\n        this.minPlayers = minPlayers;\n        this.maxPlayers = maxPlayers;\n        this.onLoan = false;\n    }\n\n    public boolean suits(int groupSize) {\n        return groupSize >= minPlayers && groupSize <= maxPlayers;\n    }\n\n    public boolean lend() {\n        if (onLoan) {\n            return false;\n        }\n        onLoan = true;\n        return true;\n    }\n\n    public void giveBack() {\n        onLoan = false;\n    }\n\n    public String status() {\n        if (onLoan) {\n            return title + \" on loan\";\n        }\n        return title + \" on shelf\";\n    }\n}",
+          "caption": "The BoardGame class, built from the design."
+        },
+        {
+          "type": "text",
+          "text": "The trace of this driver code follows onLoan and the two values `lend` returns. It writes true and false; Python shows True and False."
+        },
+        {
+          "type": "code",
+          "id": "boardgame-driver",
+          "python": "game = BoardGame(\"Tidepool\", 2, 5)\nfirst = game.lend()\nsecond = game.lend()\nprint(game.status())\ngame.give_back()\nprint(game.status())",
+          "java": "BoardGame game = new BoardGame(\"Tidepool\", 2, 5);\nboolean first = game.lend();\nboolean second = game.lend();\nSystem.out.println(game.status());\ngame.giveBack();\nSystem.out.println(game.status());",
+          "caption": "Driver code for one BoardGame object."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c|l} \\text{Line} & \\text{onLoan} & \\text{first} & \\text{second} & \\text{Output} \\\\ \\hline 1 & \\text{false} & & & \\\\ 2 & \\text{true} & \\text{true} & & \\\\ 3 & & & \\text{false} & \\\\ 4 & & & & \\text{\"Tidepool on loan\"} \\\\ 5 & \\text{false} & & & \\\\ 6 & & & & \\text{\"Tidepool on shelf\"} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-boardgame-output",
+          "question": "State the output of the driver code above. [2]",
+          "steps": [
+            "Line 2: the game starts on the shelf, so the loan succeeds and onLoan becomes true.",
+            "Line 3: the game is now on loan, so `lend` returns false and changes nothing.",
+            "Line 5 puts the game back, so the second status differs from the first."
+          ],
+          "answer": "It prints two lines: Tidepool on loan, Tidepool on shelf.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "boardgame-class",
+            "python": "game = BoardGame(\"Tidepool\", 2, 5)\nfirst = game.lend()\nsecond = game.lend()\nprint(game.status())\ngame.give_back()\nprint(game.status())",
+            "java": "BoardGame game = new BoardGame(\"Tidepool\", 2, 5);\nboolean first = game.lend();\nboolean second = game.lend();\nSystem.out.println(game.status());\ngame.giveBack();\nSystem.out.println(game.status());"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-design-step-counter",
+          "question": "A fitness app counts one user's steps for a day. The daily goal is set when the counter is created, and the count starts at 0. The app adds steps, reports the count, and says whether the goal is reached. Identify the attributes, with data types, and the methods, with parameters and return types. [4]",
+          "steps": [
+            "To remember: the count and the goal, both whole numbers.",
+            "To do or answer: add steps, report the count, say yes or no about the goal. A yes-or-no answer is a boolean return value."
+          ],
+          "answer": "Attributes: steps, an int that starts at 0, and dailyGoal, an int set from the constructor's parameter. Method addSteps takes an int n, adds it to steps and returns void. Method getSteps returns steps as an int. Method goalReached returns a boolean: true when steps is at least dailyGoal.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "attributes steps and dailyGoal as ints; addSteps(n) void; getSteps returns int; goalReached returns boolean",
+            "requires": [
+              "steps",
+              "dailyGoal",
+              [
+                "addSteps takes an int",
+                "addSteps"
+              ],
+              "getSteps",
+              [
+                "returns a boolean",
+                "boolean"
+              ]
+            ],
+            "forbids": [
+              "goalReached is an attribute"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-times-lent",
+          "question": "The club now wants to know how often each game is borrowed, and to see that number in the status line. Describe, without writing code, the changes needed to the BoardGame class. [4]",
+          "steps": [
+            "One point per change: the new attribute, where it starts, which method updates it and which shows it.",
+            "Decide exactly when the count goes up: a refused loan is not a borrowing."
+          ],
+          "answer": "Add a private int attribute timesLent to BoardGame. Set timesLent to 0 in the constructor, not from a parameter. In lend, add 1 to timesLent only on the path that sets onLoan to true, so refused loans don't count. Change status so its string also shows timesLent.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "new private int timesLent; set to 0 in constructor; incremented in lend only when the loan succeeds; status shows it",
+            "requires": [
+              "timesLent",
+              [
+                "to 0 in the constructor",
+                "0 in the constructor"
+              ],
+              [
+                "in lend",
+                "lend"
+              ],
+              [
+                "only on the path",
+                "only when"
+              ],
+              "status"
+            ],
+            "forbids": [
+              "add a getter only"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-count-suits",
+          "prompt": "Using the BoardGame class, the code makes `game2 = BoardGame(\"Lantern\", 3, 6)` (Java: `new BoardGame(\"Lantern\", 3, 6)`). It then counts how many group sizes from 2 to 7 inclusive the game suits, and prints the count. What does it print?",
+          "hint": "Test each size from 2 to 7 against `suits`, taking care at exactly 3 and exactly 6.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "Sizes 3, 4, 5 and 6 are inside the limits; 2 and 7 aren't. Treating the limits as exclusive gives 2.",
+          "verify": {
+            "kind": "output",
+            "truth": "boardgame-class",
+            "python": "game2 = BoardGame(\"Lantern\", 3, 6)\ncount = 0\nfor size in range(2, 8):\n    if game2.suits(size):\n        count = count + 1\nprint(count)",
+            "java": "BoardGame game2 = new BoardGame(\"Lantern\", 3, 6);\nint count = 0;\nfor (int size = 2; size <= 7; size++) {\n    if (game2.suits(size)) {\n        count = count + 1;\n    }\n}\nSystem.out.println(count);"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uml-class-box",
+      "heading": "UML class diagrams",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A house is planned on paper before it is built, so everyone works to one plan. Software teams plan classes the same way."
+        },
+        {
+          "type": "definition",
+          "term": "Unified Modeling Language (UML) class diagram",
+          "statement": "A diagram of a program's classes and how they are related. Each class is a box with three compartments: the class name, the attributes with their data types, and the methods with their parameters and return types. A + marks a public member, a - marks a private one, and lines between the boxes show the relationships between classes.",
+          "plain": "A labelled plan of the classes that anyone can read, whatever language they code in."
+        },
+        {
+          "type": "figure",
+          "id": "7-2-boardgame-uml",
+          "alt": "UML class diagram of the BoardGame class: one box with three compartments. The top compartment holds the class name, BoardGame. The middle compartment lists four private attributes, each marked with a minus sign: title of type String, minPlayers of type int, maxPlayers of type int, and onLoan of type boolean. The bottom compartment lists five public methods, each marked with a plus sign: the constructor BoardGame, taking title as a String, minPlayers as an int and maxPlayers as an int; suits, taking groupSize as an int and returning boolean; lend, returning boolean; giveBack, returning void; and status, returning String.",
+          "caption": "The BoardGame design from the first section as a UML class box."
+        },
+        {
+          "type": "text",
+          "text": "Top compartment. The class name, starting with a capital letter."
+        },
+        {
+          "type": "text",
+          "text": "Middle compartment. One attribute per line: visibility, name, a colon, then the [[data-type|data type]], as in `- onLoan: boolean`. UML puts the type after the name, the opposite of Java's `private boolean onLoan;`."
+        },
+        {
+          "type": "text",
+          "text": "Bottom compartment. One method per line: visibility, name, the [[parameter|parameters]] in brackets each written `name: type`, then a colon and the return type, as in `+ suits(groupSize: int): boolean`. A method that returns nothing ends `: void`. The constructor has the class name and no return type."
+        },
+        {
+          "type": "text",
+          "text": "Visibility. In a normal design every attribute is private (-) and the methods other classes call are public (+). This is [[encapsulation|encapsulation]], taught in full in {{lesson:7.5}}. Python has no private keyword: a leading underscore, as in `self._balance`, marks an attribute private by convention, and the diagram still shows it with -."
+        },
+        {
+          "type": "text",
+          "text": "This class was coded without a diagram; the example draws one. Amounts are in cents."
+        },
+        {
+          "type": "code",
+          "id": "lunchcard-class",
+          "python": "class LunchCard:\n    def __init__(self, owner, balance):\n        self._owner = owner\n        self._balance = balance\n\n    def top_up(self, amount):\n        self._balance = self._balance + amount\n\n    def pay(self, cost):\n        if cost > self._balance:\n            return False\n        self._balance = self._balance - cost\n        return True\n\n    def get_balance(self):\n        return self._balance",
+          "java": "public class LunchCard {\n    private String owner;\n    private int balance;\n\n    public LunchCard(String owner, int balance) {\n        this.owner = owner;\n        this.balance = balance;\n    }\n\n    public void topUp(int amount) {\n        balance = balance + amount;\n    }\n\n    public boolean pay(int cost) {\n        if (cost > balance) {\n            return false;\n        }\n        balance = balance - cost;\n        return true;\n    }\n\n    public int getBalance() {\n        return balance;\n    }\n}",
+          "caption": "The LunchCard class."
+        },
+        {
+          "type": "example",
+          "id": "ex-uml-from-lunchcard",
+          "question": "Construct a UML class diagram for the LunchCard class above. [3]",
+          "steps": [
+            "One box, three compartments, the class name at the top.",
+            "Attributes as `- name: type`; in Python, read each type from how the value is used.",
+            "Methods as `+ name(parameter: type): returnType`, including the constructor."
+          ],
+          "answer": "The box's top compartment holds LunchCard. The middle compartment holds `- owner: String` and `- balance: int`. The bottom compartment holds `+ LunchCard(owner: String, balance: int)`, `+ topUp(amount: int): void`, `+ pay(cost: int): boolean` and `+ getBalance(): int`. Marks: 1 for the box with three compartments and the class name, 1 for both attributes and the methods with their types, 1 for - on the attributes and + on the methods.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "LunchCard box: - owner: String, - balance: int; + constructor, + topUp(amount: int): void, + pay(cost: int): boolean, + getBalance(): int",
+            "requires": [
+              "three compartments",
+              "- owner: String",
+              "- balance: int",
+              "+ pay(cost: int): boolean",
+              "+ getBalance(): int"
+            ],
+            "forbids": [
+              "+ owner: String"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lunchcard",
+          "prompt": "Using the LunchCard class: a card is made for \"Rhea\" with a balance of 500. Then `pay(320)` is called, then `pay(250)`, then `top_up(100)` (Java: `topUp(100)`). What does `get_balance()` (Java: `getBalance()`) return?",
+          "hint": "Write the balance after each call, and read the `if` in `pay` before each payment.",
+          "answer": {
+            "value": 280,
+            "tolerance": 0
+          },
+          "explain": "500 − 320 leaves 180. The cost 250 is more than 180, so that payment is refused and the balance stays 180. Topping up 100 gives 280. Answering 30 means the refused payment was taken anyway.",
+          "verify": {
+            "kind": "output",
+            "truth": "lunchcard-class",
+            "python": "card = LunchCard(\"Rhea\", 500)\ncard.pay(320)\ncard.pay(250)\ncard.top_up(100)\nprint(card.get_balance())",
+            "java": "LunchCard card = new LunchCard(\"Rhea\", 500);\ncard.pay(320);\ncard.pay(250);\ncard.topUp(100);\nSystem.out.println(card.getBalance());"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The other direction: given a diagram, write the class. This is the step-counter design from the first section."
+        },
+        {
+          "type": "figure",
+          "id": "7-2-stepcounter-uml",
+          "alt": "UML class diagram of the StepCounter class: one box with three compartments. The top compartment holds the class name, StepCounter. The middle compartment lists two private attributes, each marked with a minus sign: steps of type int and dailyGoal of type int. The bottom compartment lists four public methods, each marked with a plus sign: the constructor StepCounter, taking dailyGoal as an int; addSteps, taking n as an int and returning void; goalReached, returning boolean; and getSteps, returning int.",
+          "caption": "The StepCounter design as a UML class box."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-stepcounter",
+          "question": "Construct the StepCounter class from its UML diagram, in Python or Java. [5]",
+          "steps": [
+            "Make each - attribute private (Java) or create it with `self._` in the constructor (Python).",
+            "The constructor takes only dailyGoal; steps starts at 0 in the body.",
+            "Write each method with the parameters and return type the diagram gives."
+          ],
+          "answer": "The code block below earns all 5 marks: 1 for the two attributes, private in Java or created with `self._` in Python; 1 for the constructor setting dailyGoal from its parameter and steps to 0; 1 for addSteps adding n to steps; 1 for goalReached returning whether steps is at least dailyGoal; 1 for getSteps returning steps.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "two private attributes; constructor sets dailyGoal from parameter and steps to 0; addSteps adds n; goalReached returns steps >= dailyGoal; getSteps returns steps",
+            "requires": [
+              [
+                "private in Java",
+                "private"
+              ],
+              [
+                "steps to 0"
+              ],
+              "addSteps",
+              [
+                "at least dailyGoal"
+              ],
+              "getSteps"
+            ],
+            "forbids": [
+              "steps as a parameter"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "stepcounter-class",
+          "python": "class StepCounter:\n    def __init__(self, daily_goal):\n        self._steps = 0\n        self._daily_goal = daily_goal\n\n    def add_steps(self, n):\n        self._steps = self._steps + n\n\n    def goal_reached(self):\n        return self._steps >= self._daily_goal\n\n    def get_steps(self):\n        return self._steps",
+          "java": "public class StepCounter {\n    private int steps;\n    private int dailyGoal;\n\n    public StepCounter(int dailyGoal) {\n        this.steps = 0;\n        this.dailyGoal = dailyGoal;\n    }\n\n    public void addSteps(int n) {\n        steps = steps + n;\n    }\n\n    public boolean goalReached() {\n        return steps >= dailyGoal;\n    }\n\n    public int getSteps() {\n        return steps;\n    }\n}",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-stepcounter",
+          "prompt": "Using the StepCounter answer: a counter is made with a daily goal of 8000. Then 4500 steps are added, then 3000. The code prints \"met\" if the goal is reached and otherwise prints the step count. What does it print?",
+          "hint": "Add the steps, then compare with the goal: at least means greater than or equal.",
+          "answer": {
+            "value": 7500,
+            "tolerance": 0
+          },
+          "explain": "4500 + 3000 = 7500, which is less than 8000, so `goalReached` returns false and the code prints the count, 7500.",
+          "verify": {
+            "kind": "output",
+            "truth": "stepcounter-class",
+            "python": "c = StepCounter(8000)\nc.add_steps(4500)\nc.add_steps(3000)\nif c.goal_reached():\n    print(\"met\")\nelse:\n    print(c.get_steps())",
+            "java": "StepCounter c = new StepCounter(8000);\nc.addSteps(4500);\nc.addSteps(3000);\nif (c.goalReached()) {\n    System.out.println(\"met\");\n} else {\n    System.out.println(c.getSteps());\n}"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-uml-line",
+          "prompt": "A class has the Java method `public boolean hasSeat(String row, int number)`. Which line belongs in its UML bottom compartment?",
+          "hint": "Check three things in turn: the visibility symbol, the parameters, the return type.",
+          "options": [
+            {
+              "text": "+ hasSeat(row: String, number: int): boolean",
+              "correct": true
+            },
+            {
+              "text": "- hasSeat(row: String, number: int): boolean",
+              "correct": false
+            },
+            {
+              "text": "+ hasSeat(): boolean",
+              "correct": false
+            },
+            {
+              "text": "+ hasSeat(row: String, number: int): void",
+              "correct": false
+            }
+          ],
+          "explain": "Public is +, each parameter is name then type, and the return type follows the colon. The other lines make it private, drop the parameters, or say it returns nothing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "+ hasSeat(row: String, number: int): boolean"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-uml-aids-planning",
+          "question": "Outline two ways a UML class diagram aids the design and planning of a program. [4]",
+          "steps": [
+            "Each way earns 1 mark, and its expansion a second mark.",
+            "Think about the time before any code exists, and about a team of several people."
+          ],
+          "answer": "It shows every class with its attributes and methods before any code is written. So the team can check it against the requirements and fix a missing attribute or method early, when it is cheap to change. It also lets the work be divided between programmers. Each builds a class to the agreed method headers, knowing how other classes will call it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "shows classes before coding so gaps are found early; divides the work because method headers are agreed",
+            "requires": [
+              [
+                "before any code",
+                "before coding"
+              ],
+              [
+                "early",
+                "cheap to change"
+              ],
+              [
+                "divided",
+                "divide"
+              ],
+              [
+                "agreed method headers",
+                "agreed"
+              ]
+            ],
+            "forbids": [
+              "makes the program run faster"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "uml-relationships",
+      "heading": "Relationships between classes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A shop's customers place orders, and a wholesale customer is a customer with a discount. A class diagram shows both kinds of link."
+        },
+        {
+          "type": "figure",
+          "id": "7-2-shop-relationships",
+          "alt": "UML class diagram with three classes. Customer, top left, has private attributes name of type String and email of type String, and a public method getName returning String. Order, top right, has private attributes orderNumber of type int and total of type int, and public methods addItem, taking price as an int and returning void, and summary, returning String. A plain line labelled places joins Customer to Order, with the multiplicity 1 at the Customer end and 0..* at the Order end. WholesaleCustomer, below Customer, has a private attribute discountPercent of type int and a public method getDiscount returning int. A line runs up from WholesaleCustomer to Customer and ends in a hollow triangle at Customer.",
+          "caption": "Three classes and two kinds of relationship."
+        },
+        {
+          "type": "text",
+          "text": "Association (has-a). A plain line between two boxes means objects of one class are linked to objects of the other. A verb on the line, such as \"places\", says how."
+        },
+        {
+          "type": "text",
+          "text": "Multiplicity. A number at each end of an association says how many objects at that end are linked to one object at the other end: `1` exactly one, `0..1` none or one, `0..*` any number including none, `1..*` at least one."
+        },
+        {
+          "type": "text",
+          "text": "Read each end from the far class. The `0..*` beside Order means one customer places zero or more orders. The `1` beside Customer means each order is placed by exactly one customer."
+        },
+        {
+          "type": "text",
+          "text": "[[inheritance|Inheritance]] (is-a). A line from the more specific class ends in a hollow triangle at the general class it inherits from. WholesaleCustomer is a Customer, so it gets name, email and getName without listing them. Its box shows only what it adds: discountPercent and getDiscount. Revise the idea in {{lesson:7.1}}."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you also write inheritance in code (Java `extends`, a Python class in brackets) and use # for protected members.",
+          "lesson": "7.6"
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL a has-a link can be drawn more precisely: a hollow diamond for aggregation and a filled diamond for composition.",
+          "lesson": "7.9"
+        },
+        {
+          "type": "text",
+          "text": "In code, an association usually becomes an attribute holding a reference to another object. Order keeps the Customer who placed it, so it can ask for the name. The diagram shows this as the line; some diagrams also list `- customer: Customer` in the box."
+        },
+        {
+          "type": "code",
+          "id": "shop-classes",
+          "python": "class Customer:\n    def __init__(self, name, email):\n        self._name = name\n        self._email = email\n\n    def get_name(self):\n        return self._name\n\n\nclass Order:\n    def __init__(self, order_number, customer):\n        self._order_number = order_number\n        self._customer = customer\n        self._total = 0\n\n    def add_item(self, price):\n        self._total = self._total + price\n\n    def summary(self):\n        return str(self._order_number) + \" for \" + self._customer.get_name() + \": \" + str(self._total)",
+          "java": "class Customer {\n    private String name;\n    private String email;\n\n    public Customer(String name, String email) {\n        this.name = name;\n        this.email = email;\n    }\n\n    public String getName() {\n        return name;\n    }\n}\n\nclass Order {\n    private int orderNumber;\n    private Customer customer;\n    private int total;\n\n    public Order(int orderNumber, Customer customer) {\n        this.orderNumber = orderNumber;\n        this.customer = customer;\n        this.total = 0;\n    }\n\n    public void addItem(int price) {\n        total = total + price;\n    }\n\n    public String summary() {\n        return orderNumber + \" for \" + customer.getName() + \": \" + total;\n    }\n}",
+          "caption": "Customer and Order: the association becomes the customer attribute of Order."
+        },
+        {
+          "type": "check",
+          "id": "check-order-summary",
+          "prompt": "Using these two classes, the code runs `c = Customer(\"Noor\", \"noor@mail.test\")`, `o = Order(57, c)`, `o.add_item(250)` and `o.add_item(90)` (Java: the same with `new`, and `addItem`). What does printing `o.summary()` show?",
+          "hint": "`summary` asks the stored Customer object for its name, then adds the total.",
+          "options": [
+            {
+              "text": "57 for Noor: 340",
+              "correct": true
+            },
+            {
+              "text": "57 for Noor: 90",
+              "correct": false
+            },
+            {
+              "text": "57 for noor@mail.test: 340",
+              "correct": false
+            },
+            {
+              "text": "Noor for 57: 340",
+              "correct": false
+            }
+          ],
+          "explain": "The order asks its stored Customer for the name, not the email. The total goes 0, 250, 340, after the order number.",
+          "verify": {
+            "kind": "output",
+            "truth": "shop-classes",
+            "python": "c = Customer(\"Noor\", \"noor@mail.test\")\no = Order(57, c)\no.add_item(250)\no.add_item(90)\nprint(o.summary())",
+            "java": "Customer c = new Customer(\"Noor\", \"noor@mail.test\");\nOrder o = new Order(57, c);\no.addItem(250);\no.addItem(90);\nSystem.out.println(o.summary());"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-patient-class-change",
+          "question": "A clinic app's Appointment class stores each patient as a private int patientId. Its constructor takes patientId and a time, getPatientId returns the id, and describe returns a string showing the id and the time. The clinic now wants each patient's name and phone number kept in a new Patient class. Outline the changes needed to the Appointment class. [3]",
+          "steps": [
+            "Find every place the int is used: the attribute, the constructor's parameter and each method that reads it. One mark per place changed.",
+            "The link becomes an attribute holding a Patient object, as Order holds its Customer above."
+          ],
+          "answer": "Replace the int attribute patientId with a private attribute patient of type Patient. Change the constructor so its parameter is a Patient object instead of an int, and store that object in patient. Replace getPatientId with getPatient, which returns the Patient object, and change describe to ask that object for the details it shows through Patient's accessor methods, such as getName.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "int patientId attribute replaced by an attribute of type Patient; constructor takes a Patient object instead of an int; getPatientId replaced by getPatient and describe reads details through Patient's accessors",
+            "requires": [
+              "of type Patient",
+              [
+                "parameter is a Patient object",
+                "takes a Patient"
+              ],
+              "getPatient",
+              [
+                "describe"
+              ],
+              [
+                "accessor"
+              ]
+            ],
+            "forbids": [
+              "inherits from"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-read-shop-diagram",
+          "question": "Using the shop class diagram, state the relationship between WholesaleCustomer and Customer, and outline what the multiplicities on the places line mean. [3]",
+          "steps": [
+            "The hollow triangle sits at Customer: which class inherits from which?",
+            "Read each multiplicity from the class at the other end of the line."
+          ],
+          "answer": "WholesaleCustomer inherits from Customer: it is an is-a relationship, so a wholesale customer is a customer with an added discount. One customer places zero or more orders. Each order is placed by exactly one customer.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "inheritance, is-a, WholesaleCustomer from Customer; one customer 0..* orders; each order exactly one customer",
+            "requires": [
+              [
+                "inherits from Customer",
+                "inheritance"
+              ],
+              "is-a",
+              [
+                "zero or more orders",
+                "0..*"
+              ],
+              "exactly one customer"
+            ],
+            "forbids": [
+              "Customer inherits from WholesaleCustomer"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-orchestra-diagram",
+          "question": "An orchestra app stores sections, such as brass. Each section has a name and any number of musicians, and can add and count them; each musician belongs to exactly one section. A musician has a name and an instrument, and the instrument can be read. A section leader is a musician who also records the rehearsals they have led. Construct a UML class diagram for Section, Musician and SectionLeader. [5]",
+          "steps": [
+            "Section has musicians: an association, 1 at the Section end and 0..* at the Musician end.",
+            "A section leader is a musician: inheritance, with the hollow triangle at Musician. SectionLeader lists only what it adds."
+          ],
+          "answer": "The figure below earns the marks: 1 for three boxes, each with the class name and three compartments; 1 for Musician's private name and instrument with getInstrument; 1 for Section's sectionName with addMusician and countMusicians; 1 for the association line with 1 at the Section end and 0..* at the Musician end; 1 for the inheritance line from SectionLeader with the hollow triangle at the Musician end.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "three boxes; Musician attrs; Section methods; association 1 to 0..*; inheritance SectionLeader to Musician with triangle at Musician",
+            "requires": [
+              "three compartments",
+              [
+                "1 at the Section end"
+              ],
+              "0..* at the Musician end",
+              "hollow triangle",
+              [
+                "at the Musician end"
+              ]
+            ],
+            "forbids": [
+              "triangle at the SectionLeader end"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "7-2-orchestra-answer",
+          "alt": "UML class diagram answering the orchestra example, with three classes. Section, top left, has a private attribute sectionName of type String and public methods addMusician, taking m as a Musician and returning void, and countMusicians, returning int. Musician, top right, has private attributes name of type String and instrument of type String, and a public method getInstrument returning String. A plain line labelled has joins Section to Musician, with the multiplicity 1 at the Section end and 0..* at the Musician end. SectionLeader, below Musician, has a private attribute rehearsalsLed of type int and a public method addRehearsal returning void. A line runs up from SectionLeader to Musician and ends in a hollow triangle at Musician.",
+          "caption": "Answer to the orchestra example."
+        },
+        {
+          "type": "mistake",
+          "text": "Drawing the inheritance triangle at the child's end. The hollow triangle always touches the general class the others inherit from, so the arrow points from SectionLeader up to Musician."
+        },
+        {
+          "type": "check",
+          "id": "check-multiplicity",
+          "prompt": "A diagram links Library to Book: 1 at the Library end, 1..* at the Book end. Which statement matches?",
+          "hint": "Read each number from the class at the other end of the line.",
+          "options": [
+            {
+              "text": "a library has at least one book; a book has one library",
+              "correct": true
+            },
+            {
+              "text": "a book has at least one library; a library has one book",
+              "correct": false
+            },
+            {
+              "text": "a library may have no books at all",
+              "correct": false
+            },
+            {
+              "text": "a library has exactly one book",
+              "correct": false
+            }
+          ],
+          "explain": "1..* beside Book: one library has at least one book. 1 beside Library: each book has exactly one library. The others swap the ends or misread 1..*.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a library has at least one book; a book has one library"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "UML class box: three compartments. Top: class name. Middle: attributes as `- name: type`. Bottom: methods as `+ name(param: type): returnType`, with `: void` for no return value. - is private, + is public."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Designing from requirements: each kind of thing with its own data becomes a class; what an object must remember becomes an attribute with a data type and starting value; what it must do or answer becomes a method with parameters, a return type and stated behaviour."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "UML association: a plain line between two classes, labelled with a verb, with a multiplicity at each end (1, 0..1, 0..*, 1..*). Read each number from one object of the class at the other end."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "UML inheritance (is-a): a line from the specific class with a hollow triangle touching the general class; the specific class's box lists only the attributes and methods it adds."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A UML class diagram aids planning because it fixes the design before coding: missing attributes or methods show up early, it is language-independent, and agreed method headers let a team split the classes."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Leaving out a compartment or the class name. Every class box has all three compartments.",
+    "Swapping + and - or leaving them off. Attributes are normally private (-); the methods other classes call are public (+).",
+    "In a \"describe the changes\" answer, only adding getters and setters, or writing \"easier\" or \"faster\" with no reason. Name the new attribute, where it starts, and the method logic that updates it."
+  ],
+  "examTips": [
+    "Paper 2, \"Construct a UML class diagram\": name the question's classes; marks go for named boxes with three compartments, the attributes and at least one method per class with types, the + and - symbols, and each relationship line with the right ending.",
+    "\"Describe, without writing code, the changes\": one point per change: the new attribute and its type, where it starts, which method updates it and when, and which output shows it.",
+    "\"Construct the class from the diagram\": every - attribute and + method in the diagram must appear, with its parameters and return type, and the constructor sets each attribute from a parameter or a fixed starting value."
+  ],
+  "readingMinutes": 31
+}

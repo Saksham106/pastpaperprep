@@ -2,31 +2,31 @@
   {
     "id": "hash-table",
     "term": "hash table",
-    "definition": "TODO: Structure storing key-value pairs by turning the key into an array index with a hash function; average O(1) lookup.",
+    "definition": "A data structure that stores keys, or key–value pairs, in an array of slots, using a hash function to calculate each key's slot; search, insertion and deletion take O(1) time on average with a good hash function and a low load factor, but O(n) in the worst case, when many keys collide.",
     "lesson": "8.6"
   },
   {
     "id": "hash-function",
     "term": "hash function",
-    "definition": "TODO: Function turning a key into an index.",
+    "definition": "A function that turns a key into a slot index from 0 to one less than the number of slots in a hash table, always giving the same index for the same key; a good one is fast to calculate and spreads keys evenly over the slots.",
     "lesson": "8.6"
   },
   {
     "id": "collision-resolution",
     "term": "collision resolution",
-    "definition": "TODO: Handling two keys with the same index (chaining or open addressing).",
+    "definition": "The method a hash table uses to store and find a key whose slot is already taken by a different key: chaining keeps a list of entries at each slot, while open addressing (such as linear probing) stores the key in another, empty slot of the array.",
     "lesson": "8.6"
   },
   {
     "id": "load-factor",
     "term": "load factor",
-    "definition": "TODO: Number of items divided by table size; high values cause more collisions.",
+    "definition": "The number of items stored in a hash table divided by the number of slots in it; the higher it is, the more often keys collide and the slower operations become, so a resizable table grows and re-hashes every key once its load factor passes a set threshold.",
     "lesson": "8.6"
   },
   {
     "id": "dictionary",
     "term": "dictionary",
-    "definition": "TODO: Key-value collection (Python dict, Java HashMap) usually built on a hash table.",
+    "definition": "A collection of key–value pairs in which each key is unique and is used to look up its value; Python's dict and Java's HashMap are dictionaries built on hash tables.",
     "lesson": "8.6"
   }
 ]
