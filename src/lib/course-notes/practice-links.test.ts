@@ -8,7 +8,7 @@ import { parseExplorerState } from "@/lib/explorer-state";
 import { filterQuestions } from "@/lib/question-filter";
 import { publicMetadataToQuestion, type PublicBankIndex } from "@/lib/question-index";
 import { getCourse } from "./course";
-import { groupPracticeHref, groupQuestionCounts, itemPracticeHref, itemQuestionCount, lessonPractice, officialCode, topicQuestionTotals } from "./practice";
+import { FEW_QUESTIONS, groupPracticeHref, groupQuestionCounts, itemPracticeHref, itemQuestionCount, lessonPractice, officialCode, topicQuestionTotals } from "./practice";
 
 const groups = taxonomy.groups as { id: string; studentFacingName: string }[];
 const BANKS = { SL: "ib-sl", HL: "ib-hl" } as const;
@@ -19,6 +19,29 @@ function loadIndex(bank: (typeof BANKS)[keyof typeof BANKS] | "igcse") {
   const index = JSON.parse(readFileSync(file, "utf8")) as PublicBankIndex;
   return index.questions.map((question) => publicMetadataToQuestion(question, bank));
 }
+
+describe("AA lessons with few tagged questions", () => {
+  it("also link their whole taxonomy group, only in the views where the item is thin", () => {
+    const course = getCourse("ib-math-aa")!;
+    let widened = 0;
+    for (const lesson of course.lessons) {
+      const practice = lessonPractice(course, lesson.item);
+      if (!practice) continue;
+      const extra = practice.more?.[0];
+      for (const view of ["base", "extension"] as const) {
+        const level = view === "base" ? "SL" : "HL";
+        const group = groupQuestionCounts(practice.group)[level];
+        const thin = practice.counts[view] < FEW_QUESTIONS && group > practice.counts[view];
+        expect(extra?.counts[view] ?? 0, `${lesson.item} ${view}`).toBe(thin ? group : 0);
+        if (thin) {
+          widened += 1;
+          expect(extra!.hrefs[view]).toBe(groupPracticeHref(practice.group, level));
+        }
+      }
+    }
+    expect(widened).toBeGreaterThan(20);
+  });
+});
 
 describe("practice links match the counts they advertise", () => {
   const indexes = { SL: loadIndex("ib-sl"), HL: loadIndex("ib-hl") };

@@ -134,6 +134,8 @@ export function officialCodeHref(practice: CodesPractice, code: string): string 
 // --- Per course: what the lesson and topic pages show --------------------------------------------------------------
 
 const AA_LEVEL: Record<ViewLevel, PracticeLevel> = { base: "SL", extension: "HL" };
+/** Below this many questions on its own item, an AA lesson also links its whole taxonomy group. */
+export const FEW_QUESTIONS = 10;
 const perView = <T,>(make: (view: ViewLevel) => T): PerView<T> => ({ base: make("base"), extension: make("extension") });
 
 export type PracticeInfo = {
@@ -158,7 +160,14 @@ export function lessonPractice(course: Course, item: string): PracticeInfo | und
     const group = practiceGroupForItem(item);
     if (!group) return undefined;
     const stored = course.items.items.find((entry) => entry.item === item);
-    return { group: group.id, items: item, counts: perView((view) => itemQuestionCount(item, AA_LEVEL[view])), hrefs: perView((view) => itemPracticeHref(item, AA_LEVEL[view])), extensionOnly: !!stored && isExtension(course, stored.level) };
+    const counts = perView((view) => itemQuestionCount(item, AA_LEVEL[view]));
+    // A thinly tagged item (under FEW_QUESTIONS in a view) also offers its whole taxonomy group there, so the band never ends at 1–9 questions.
+    const wider = perView((view) => {
+      const total = groupQuestionCounts(group.id)[AA_LEVEL[view]];
+      return counts[view] < FEW_QUESTIONS && total > counts[view] ? total : 0;
+    });
+    const more = wider.base || wider.extension ? [{ name: group.studentFacingName, counts: wider, hrefs: perView((view) => groupPracticeHref(group.id, AA_LEVEL[view])) }] : [];
+    return { group: group.id, items: item, counts, hrefs: perView((view) => itemPracticeHref(item, AA_LEVEL[view])), extensionOnly: !!stored && isExtension(course, stored.level), ...(more.length ? { more } : {}) };
   }
   if (practice.kind === "bank-subtopics") {
     const entry = course.items.items.find((candidate) => candidate.item === item);
