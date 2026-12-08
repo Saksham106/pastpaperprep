@@ -8,7 +8,7 @@ import { HELPER_BOARDS, helperBoard } from "@/lib/helper/config";
 import { accountNote, asksAboutBilling, billingNote, creditsLine, guestNote, planLine } from "@/lib/helper/account-note";
 import { formatCredits, helperCreditCost, type HelperCredits, HELPER_DAILY_CREDIT_GUARD, HELPER_FREE_WEEKLY_MESSAGES, HELPER_GUEST_WEEKLY_MESSAGES } from "@/lib/helper/credits";
 import { consumeHelperGuest, guestCookieHeader, guestIdFrom, HELPER_GUEST_COOKIE, helperGuestKeys, releaseHelperGuest, requestNetwork, type HelperGuestCharge, type HelperGuestKeys } from "@/lib/helper/guest";
-import { HelperAccessError, loadHelperContext, type HelperContext } from "@/lib/helper/context";
+import { authorizeHelperContext, fetchHelperContext, HelperAccessError, type HelperContext, type HelperContextAccess } from "@/lib/helper/context";
 import { fullPaperLink, resolveNamedQuestion, type NamedQuestion } from "@/lib/helper/named-question";
 import { upgradeHref } from "@/lib/upgrade-copy";
 import { ANALYTICS_CONSENT_COOKIE, ANALYTICS_CONSENT_REQUIRED, parseAnalyticsConsent } from "@/lib/analytics-consent";
@@ -92,9 +92,9 @@ async function handlePOST(request: Request) {
   const supabase = await createClient();
   const { data: claimsData } = await supabase.auth.getClaims();
   const userId = typeof claimsData?.claims?.sub === "string" ? claimsData.claims.sub : null;
-  // Signed-out visitors get Pepper for the site (questions about it, finding things) and the free-year questions they
-  // name or have open (the rules attach those below); Ask Pepper on a question card and photos stay behind an account.
-  if (!userId && (parsed.image || (question && !parsed.named))) return jsonError("Sign in required", 401);
+  // Signed-out visitors get Pepper for the site (questions about it, finding things) and for the questions they can open
+  // (Ask Pepper on a free question, or one they name): loadHelperContext refuses the rest. Photos stay behind an account.
+  if (!userId && parsed.image) return jsonError("Sign in required", 401);
 
   let entitlements: AccessEntitlement[] = [];
   if (userId) {
@@ -112,6 +112,7 @@ async function handlePOST(request: Request) {
       after(captureHelperGenerations({
         userId,
         browserConsent,
+        ...(parsed.analyticsId ? { guestAnalyticsId: parsed.analyticsId } : {}),
         rounds: [{ round: 0, model: "rules", stopReason: "end_turn", inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, latencyMs: 0, error: false }],
         meta: { surface: "site", mode: parsed.mode, navigated: Boolean(navigation), creditsReserved: 0, creditsSpent: 0, rules: true, guest: !userId, ...(userId ? {} : { tier: "guest" }), ...(parsed.chat ? { chat: parsed.chat } : {}) },
         conversation: { input: parsed.messages, output },
@@ -146,11 +147,12 @@ async function handlePOST(request: Request) {
   const billing = userId && asksAboutBilling(latest) ? billingNote(userId) : Promise.resolve(null);
 
   let data: SiteData;
-  let context: HelperContext | null = null;
+  // Access is checked here, cheaply; the crops download only after the message is charged (below).
+  let access: HelperContextAccess | null = null;
   try {
-    [data, context] = await Promise.all([
+    [data, access] = await Promise.all([
       loadSiteData(),
-      question ? loadHelperContext(question.bank, question.questionId, entitlements) : Promise.resolve(null),
+      question ? authorizeHelperContext(question.bank, question.questionId, entitlements) : Promise.resolve(null),
     ]);
   } catch (error) {
     if (error instanceof HelperAccessError && named) {
@@ -216,6 +218,18 @@ async function handlePOST(request: Request) {
   }
   const giveBack = () => charge.kind === "account" ? releaseHelperCredits(charge.userId, charge.charge) : releaseHelperGuest(charge.keys, charge.charge);
 
+  // Only a charged message downloads crops, so a student who is out of credits never costs a storage read.
+  let context: HelperContext | null = null;
+  if (access) {
+    try {
+      context = await fetchHelperContext(access);
+    } catch (error) {
+      await giveBack();
+      console.error(JSON.stringify({ event: "helper_context_failed", bank: access.bank, error: error instanceof Error ? error.message.slice(0, 200) : "unknown" }));
+      return jsonError("The question could not load. Try again.", 503, {}, responseHeaders);
+    }
+  }
+
   // Model-call analytics: counts collected per round, plus the message text below, sent after the response has finished.
   const rounds: HelperRoundStats[] = [];
   const outcome = { refused: false, navigated: false, creditsSpent: userId ? cost : 0 };
@@ -230,6 +244,7 @@ async function handlePOST(request: Request) {
     after(analyticsDone.then(() => captureHelperGenerations({
       userId,
       browserConsent,
+      ...(parsed.analyticsId ? { guestAnalyticsId: parsed.analyticsId } : {}),
       rounds,
       meta: { surface, mode: parsed.mode, photo: Boolean(parsed.image), ...(question ? { bank: question.bank } : {}), refused: outcome.refused, navigated: outcome.navigated, creditsReserved: userId ? cost : 0, creditsSpent: outcome.creditsSpent, tier, guest: !userId, ...(named ? { named: true } : {}), ...(parsed.chat ? { chat: parsed.chat } : {}) },
       conversation,

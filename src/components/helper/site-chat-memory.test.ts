@@ -109,4 +109,18 @@ describe("Pepper chat history", () => {
     memory = await reload();
     expect(memory.chatSessionId("u1")).not.toBe(account);
   });
+
+  it("keeps a guest's site chat and each question's chat apart, in memory only", async () => {
+    const memory = await reload();
+    const thread = memory.questionThread("igcse", "q1");
+    memory.rememberGuestChat([{ role: "user", text: "site" }]);
+    memory.rememberGuestChat([{ role: "user", text: "question" }], thread);
+    expect(memory.recallGuestChat()).toEqual([{ role: "user", text: "site" }]);
+    expect(memory.recallGuestChat(thread)).toEqual([{ role: "user", text: "question" }]);
+    expect(memory.chatSessionId(null, thread)).not.toBe(memory.chatSessionId(null));
+    vi.runAllTimers();
+    expect(stored()).toEqual([]);
+    memory.forgetGuestChat();
+    expect(memory.recallGuestChat(thread)).toEqual([]);
+  });
 });

@@ -63,6 +63,21 @@ describe("helper LLM analytics", () => {
     expect(event.properties.user_id).toBe("u1");
   });
 
+  it("links a guest's events to their browser's analytics id only when the browser allows analytics", async () => {
+    const id = "0192f6a4-1c2b-7d3e-8f40-123456789abc";
+    await captureHelperGenerations({ userId: null, browserConsent: true, guestAnalyticsId: id, rounds: [round], meta });
+    expect(sent().batch[0]).toMatchObject({ distinct_id: id, properties: { $process_person_profile: false } });
+    for (const input of [
+      { userId: null, browserConsent: false, guestAnalyticsId: id },
+      { userId: null, browserConsent: true, guestAnalyticsId: "account:u1" },
+      { userId: "u1", browserConsent: true, guestAnalyticsId: id },
+    ]) {
+      fetchMock.mockClear();
+      await captureHelperGenerations({ ...input, rounds: [round], meta });
+      expect(sent().batch[0].distinct_id, JSON.stringify(input)).toMatch(/^anon:[0-9a-f-]{36}$/);
+    }
+  });
+
   it("counts a reply the student stopped as cancelled, not as a model error", () => {
     const p = buildGenerationProperties("t", { ...round, error: false, cancelled: true }, 1, { ...meta, creditsSpent: 20 }, false);
     expect(p).toMatchObject({ $ai_is_error: false, cancelled: true, credits_reserved: 20, credits_spent: 20 });

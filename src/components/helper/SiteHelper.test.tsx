@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const creditsClient = vi.hoisted(() => ({ load: vi.fn(async (): Promise<unknown> => null) }));
 vi.mock("@/lib/helper/credits-client", () => ({ loadHelperCredits: creditsClient.load }));
-vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: vi.fn() }));
+vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: vi.fn(), browserGuestAnalyticsId: () => undefined }));
 vi.mock("next/navigation", () => ({ usePathname: () => "/banks/igcse" }));
 vi.mock("@/lib/helper/config", async (importOriginal) => ({ ...(await importOriginal<typeof import("@/lib/helper/config")>()), helperConfigured: () => true }));
 // The panel itself is tested in PepperPanel tests; here only which question it was opened with matters.

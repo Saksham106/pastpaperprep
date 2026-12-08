@@ -4,13 +4,14 @@ import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const track = vi.hoisted(() => vi.fn());
+const guestAnalyticsId = vi.hoisted(() => vi.fn((): string | undefined => undefined));
 const auth = vi.hoisted(() => ({
   user: { id: "u1" } as { id: string } | null,
   listeners: [] as Array<(event: string, session: { user: { id: string } } | null) => void>,
 }));
 const creditsClient = vi.hoisted(() => ({ load: vi.fn(async (): Promise<unknown> => null) }));
 vi.mock("@/lib/helper/credits-client", () => ({ loadHelperCredits: creditsClient.load }));
-vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: track }));
+vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: track, browserGuestAnalyticsId: guestAnalyticsId }));
 // A plain anchor, like the AA snapshot test: navigation is observed through the click it receives.
 vi.mock("next/link", () => ({
   default: ({ href, children, ...rest }: { href: string; children: ReactNode }) => <a href={href} {...rest}>{children}</a>,

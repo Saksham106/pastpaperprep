@@ -1,6 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { stableAnalyticsDistinctId } from "@/lib/analytics-consent";
+import { GUEST_ANALYTICS_ID, stableAnalyticsDistinctId } from "@/lib/analytics-consent";
 import { CHAT_ID } from "@/lib/helper/pepper-request";
 import { hasCurrentConsent } from "@/lib/server-conversion-analytics";
 
@@ -130,7 +130,7 @@ export function buildGenerationProperties(
  * consent cookie accepts AND the account's stored acceptance is current; otherwise a random per-trace anonymous id.
  * Either way each event carries the account id as `user_id`.
  */
-export async function captureHelperGenerations(input: { userId: string | null; browserConsent: boolean; rounds: HelperRoundStats[]; meta: HelperTraceMeta; conversation?: HelperConversation }): Promise<void> {
+export async function captureHelperGenerations(input: { userId: string | null; browserConsent: boolean; guestAnalyticsId?: string; rounds: HelperRoundStats[]; meta: HelperTraceMeta; conversation?: HelperConversation }): Promise<void> {
   try {
     const token = process.env.POSTHOG_PROJECT_TOKEN ?? process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
     if (!token || !input.rounds.length) return;
@@ -139,7 +139,9 @@ export async function captureHelperGenerations(input: { userId: string | null; b
     // Linked to the account only like browser analytics: this browser opted in AND the account's acceptance is current.
     const consented = input.browserConsent === true && input.userId ? await hasCurrentConsent(input.userId) : false;
     const traceId = randomUUID();
-    const distinctId = (consented ? stableAnalyticsDistinctId(input.userId) : null) ?? `anon:${randomUUID()}`;
+    // A guest whose browser analytics are on keeps its own anonymous browser id, so the chat sits with its page views.
+    const guestId = !input.userId && input.browserConsent === true && input.guestAnalyticsId && GUEST_ANALYTICS_ID.test(input.guestAnalyticsId) ? input.guestAnalyticsId : null;
+    const distinctId = (consented ? stableAnalyticsDistinctId(input.userId) : null) ?? guestId ?? `anon:${randomUUID()}`;
     const timestamp = new Date().toISOString();
     const last = input.rounds.length - 1;
     const batch = input.rounds.map((round, index) => ({

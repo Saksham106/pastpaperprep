@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
   adminRpc: vi.fn(),
   fetchAccessEntitlements: vi.fn(),
   loadHelperContext: vi.fn(),
+  fetchHelperContext: vi.fn(async (access: unknown) => access),
   stream: vi.fn(),
   after: vi.fn(),
   capture: vi.fn<(input: unknown) => Promise<void>>(async () => {}),
@@ -23,7 +24,8 @@ vi.mock("@/lib/helper/account-note", async (importOriginal) => ({ ...(await impo
 vi.mock("@/lib/custom-bundle-access", () => ({ fetchAccessEntitlements: mocks.fetchAccessEntitlements }));
 vi.mock("@/lib/helper/context", () => {
   class HelperAccessError extends Error {}
-  return { HelperAccessError, loadHelperContext: mocks.loadHelperContext };
+  // The access check stands in for the whole load: what it resolves is what the download returns.
+  return { HelperAccessError, authorizeHelperContext: (...args: unknown[]) => mocks.loadHelperContext(...args), fetchHelperContext: mocks.fetchHelperContext };
 });
 vi.mock("@/lib/helper/site-tools", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/helper/site-tools")>();
@@ -99,16 +101,30 @@ describe("POST /api/helper (one Pepper for every surface)", () => {
     expect(mocks.getClaims).not.toHaveBeenCalled();
   });
 
-  it("needs a sign-in for a question or a photo, and answer access for an attached question", async () => {
+  it("needs a sign-in for a photo, and answer access for an attached question", async () => {
     mocks.getClaims.mockResolvedValue({ data: { claims: null } });
-    expect((await POST(request(questionBody()))).status).toBe(401);
+    const photo = `data:image/jpeg;base64,${"A".repeat(40)}`;
+    expect((await POST(request({ ...questionBody("mark", ""), image: photo }))).status).toBe(401);
+    expect(mocks.loadHelperContext).not.toHaveBeenCalled();
     mocks.getClaims.mockResolvedValue({ data: { claims: { sub: "user-1" } } });
     mocks.loadHelperContext.mockRejectedValueOnce(new HelperAccessError("no"));
     expect((await POST(request(questionBody()))).status).toBe(403);
     expect(mocks.adminRpc).not.toHaveBeenCalled();
   });
 
-  it("uses one shared cached prefix: the same system prompt and tools with or without a question", async () => {
+  it("downloads crops only after the message is charged, and gives the credits back when the download fails", async () => {
+    consumeWith({ status: "limit", reason: "week", plan_left: 0, pack_left: 0, week_start: "2026-11-23" });
+    expect((await POST(request(questionBody()))).status).toBe(429);
+    expect(mocks.fetchHelperContext).not.toHaveBeenCalled();
+    consumeWith(charged);
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    mocks.fetchHelperContext.mockRejectedValueOnce(new Error("Asset fetch failed: 500"));
+    expect((await POST(request(questionBody()))).status).toBe(503);
+    expect(mocks.adminRpc).toHaveBeenCalledWith("release_helper_credits", { p_user_id: "user-1", p_charge_id: CHARGE });
+    expect(mocks.stream).not.toHaveBeenCalled();
+  });
+
+  it("uses one shared cached prefix:the same system prompt and tools with or without a question", async () => {
     await (await POST(request(siteBody()))).text();
     await (await POST(request(questionBody()))).text();
     const [site, question] = mocks.stream.mock.calls.map(([params]) => params as Record<string, unknown>);
@@ -125,7 +141,8 @@ describe("POST /api/helper (one Pepper for every surface)", () => {
   it("streams a question reply with the mode instruction and the credits left", async () => {
     const response = await POST(request(questionBody("hint")));
     expect(response.headers.get("X-Helper-Free-Preview")).toBe("1");
-    expect(await events(response)).toEqual([{ type: "text", text: "Try " }, { type: "text", text: "expanding." }, { type: "done", credits: credits("free", 300), cost: 10 }]);
+    // The opening line is held back until it's whole (so a stray placeholder token never shows), then streams.
+    expect(await events(response)).toEqual([{ type: "text", text: "Try expanding." }, { type: "done", credits: credits("free", 300), cost: 10 }]);
     const messages = mocks.stream.mock.calls[0][0].messages as Array<{ role: string; content: unknown }>;
     expect(String(messages.at(-1)!.content)).toContain(HELPER_MODE_INSTRUCTIONS.hint);
   });

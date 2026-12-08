@@ -1,6 +1,7 @@
 import "server-only";
 import { hasBankAccess, type AccessEntitlement } from "@/lib/access";
 import { getEntitlementBanks } from "@/lib/banks";
+import { HELPER_NAME } from "@/lib/helper/config";
 import { HELPER_FREE_WEEKLY_MESSAGES, HELPER_GUEST_WEEKLY_MESSAGES, type HelperCredits } from "@/lib/helper/credits";
 import { findPaymentFailedNotice, type PaymentFailedNotice, type SubscriptionLike } from "@/lib/payment-failed-notice";
 import { createStripeClient } from "@/lib/stripe";
@@ -44,7 +45,7 @@ export function creditsLine(credits: HelperCredits): string {
 }
 
 export function guestNote(left: number): string {
-  return `The student is not signed in. Guests get ${HELPER_GUEST_WEEKLY_MESSAGES} messages a week and have ${left} left after this one; a free account gets ${HELPER_FREE_WEEKLY_MESSAGES} a week and saves progress. Without an account you can't build practice sets or help with a specific question's mark scheme: say a free account (/login) unlocks that when it comes up.`;
+  return `The student is not signed in. Guests get ${HELPER_GUEST_WEEKLY_MESSAGES} messages a week and have ${left} left after this one; a free account gets ${HELPER_FREE_WEEKLY_MESSAGES} a week and saves progress. You can help them with free questions (Ask ${HELPER_NAME} on the question, or they name it here), but without an account you can't build practice sets or mark a photo of their working: say a free account (/login) unlocks that when it comes up.`;
 }
 
 type Raw = SubscriptionLike & { cancel_at_period_end?: unknown; cancel_at?: unknown; items?: { data?: { current_period_end?: unknown; price?: { recurring?: { interval?: unknown } | null } | null }[] } };

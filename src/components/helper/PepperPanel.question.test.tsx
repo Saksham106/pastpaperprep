@@ -3,10 +3,11 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const track = vi.hoisted(() => vi.fn());
+const guestAnalyticsId = vi.hoisted(() => vi.fn((): string | undefined => undefined));
 const auth = vi.hoisted(() => ({ user: { id: "u1" } as { id: string } | null }));
 const creditsClient = vi.hoisted(() => ({ load: vi.fn(async (): Promise<unknown> => null) }));
 vi.mock("@/lib/helper/credits-client", () => ({ loadHelperCredits: creditsClient.load }));
-vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: track }));
+vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: track, browserGuestAnalyticsId: guestAnalyticsId }));
 vi.mock("@/lib/supabase/browser", () => ({
   createClient: () => ({
     auth: {
@@ -48,11 +49,32 @@ describe("PepperPanel with a question attached", () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
-  it("asks signed-out students to sign in", async () => {
+  it("helps signed-out students with the question, and asks them to sign up only to mark a photo", async () => {
     auth.user = null;
+    guestAnalyticsId.mockReturnValue("0192f6a4-1c2b-7d3e-8f40-123456789abc");
+    fetchMock.mockResolvedValueOnce(streamResponse(["Look at the gradient first."]));
     render(<HelperPanel {...props} />);
-    expect(await screen.findByRole("link", { name: "Create free account" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /^Give me a hint/ })).not.toBeInTheDocument();
+    await userEvent.click(await screen.findByRole("button", { name: /^Give me a hint/ }));
+    expect(await screen.findByText("Look at the gradient first.")).toBeInTheDocument();
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body as string);
+    expect(body).toMatchObject({ question: { bank: "igcse", questionId: "q1" }, mode: "hint", analyticsId: "0192f6a4-1c2b-7d3e-8f40-123456789abc" });
+    expect(screen.queryByRole("link", { name: "Create free account" })).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Attach a photo of your working" }));
+    expect(await screen.findByText("Marking a photo comes with a free account.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Create free account" })).toBeInTheDocument();
+    expect(track).toHaveBeenCalledWith("helper_photo_gate", expect.objectContaining({ guest: true }));
+    await userEvent.click(screen.getByRole("button", { name: "Not now" }));
+    expect(screen.queryByText("Marking a photo comes with a free account.")).not.toBeInTheDocument();
+  });
+
+  it("never sends an analytics id for a signed-in student", async () => {
+    guestAnalyticsId.mockReturnValue("0192f6a4-1c2b-7d3e-8f40-123456789abc");
+    fetchMock.mockResolvedValueOnce(streamResponse(["Sure."]));
+    render(<HelperPanel {...props} />);
+    await userEvent.click(await screen.findByRole("button", { name: /^Give me a hint/ }));
+    await screen.findByText("Sure.");
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body as string)).not.toHaveProperty("analyticsId");
   });
 
   it("stops the reply the moment it is closed", async () => {

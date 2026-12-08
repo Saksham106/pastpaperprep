@@ -19,9 +19,9 @@ import { parseMarkLine } from "@/lib/helper/marking";
 import { HELPER_OPENED_NOTE } from "@/lib/helper/pepper-prompt";
 import { recentQuestionFor } from "@/lib/helper/recent-question";
 import { BANK_OPEN_EVENT, HELPER_GUEST_STARTERS, HELPER_SITE_STARTERS, type BankOpenDetail } from "@/lib/helper/site-config";
-import { streamPepper } from "@/lib/helper/site-events";
+import { HELPER_STREAM_CUT_OFF, streamPepper } from "@/lib/helper/site-events";
 import { helperPageContext, helperPageKind } from "@/lib/helper/site-paths";
-import { trackProductEvent } from "@/lib/product-analytics";
+import { browserGuestAnalyticsId, trackProductEvent } from "@/lib/product-analytics";
 import { createClient } from "@/lib/supabase/browser";
 import styles from "./helper.module.css";
 import { RESULT_SAVED_EVENT, type ResultSavedDetail } from "@/lib/practice-results";
@@ -121,6 +121,8 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
   const [credits, setCredits] = useState<HelperCredits | null>(null);
   // Signed-out visitors: whether they have to sign in to go on.
   const [guestStop, setGuestStop] = useState<"limit" | "unavailable" | null>(null);
+  // A signed-out visitor tried to send a photo: marking a photo comes with a free account.
+  const [photoGate, setPhotoGate] = useState(false);
   const [qr, setQr] = useState<{ open: boolean; src?: string }>({ open: false });
   // Bumped when a reply lands, so the face gives a small hop.
   const [hop, setHop] = useState(0);
@@ -149,7 +151,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
     setTurnState((current) => {
       const next = typeof update === "function" ? update(current) : update;
       if (userRef.current) rememberSiteChat(userRef.current, next, thread);
-      else if (thread === siteThread) rememberGuestChat(next);
+      else rememberGuestChat(next, thread);
       return next;
     });
   }, [thread]);
@@ -180,9 +182,10 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
       userRef.current = userId;
       if (!userId) forgetSiteChat();
       else forgetGuestChat();
-      setTurnState(userId ? recallSiteChat(userId, thread) : thread === siteThread ? recallGuestChat() : []);
+      setTurnState(userId ? recallSiteChat(userId, thread) : recallGuestChat(thread));
       setCredits(null);
       setGuestStop(null);
+      setPhotoGate(false);
       setError("");
       setDraft("");
       setPhoto(null);
@@ -220,9 +223,10 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
     const list = listRef.current;
     if (list) list.scrollTop = list.scrollHeight;
   }, [turns]);
-  // Signed out: Pepper answers questions about the site and finds pages; help with a question needs an account.
+  // Signed out: Pepper answers questions about the site, finds pages and helps with the questions a guest can open
+  // (hints, explanations, typed working). Marking a photo needs an account.
   const guest = identity.status === "signed-out";
-  const canChat = identity.status === "user" || (guest && !question && guestStop !== "unavailable");
+  const canChat = identity.status === "user" || (guest && guestStop !== "unavailable");
   // Typing comes first: the message box takes focus on open (not on touch screens, where it would pop the keyboard).
   useEffect(() => {
     if (canChat && window.matchMedia?.("(pointer: fine)").matches) inputRef.current?.focus();
@@ -247,6 +251,8 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
     // The site chat carries a question its rules attached; otherwise it says which question the student was just on.
     const attachedNow = question ? null : attachedQuestion(turns);
     const recent = question || attachedNow ? null : recentQuestionFor(window.location.pathname);
+    // Signed out: the browser's anonymous analytics id, so this chat joins the visitor's page views in analytics.
+    const guestAnalyticsId = userRef.current ? undefined : browserGuestAnalyticsId();
     const history = turns.filter((turn) => turn.text || turn.opened?.length).slice(-HELPER_MAX_TURNS).map((turn) => ({ role: turn.role, text: historyText(turn) }));
     const replyIndex = turns.length + 1;
     setTurns((existing) => [...existing, { role: "user", text, ...(image ? { photo: image } : {}) }, { role: "assistant", text: "" }]);
@@ -274,6 +280,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
         ...(recent ? { recent } : {}),
         ...(image ? { image } : {}),
         chat: chatSessionId(userRef.current, thread),
+        ...(guestAnalyticsId ? { analyticsId: guestAnalyticsId } : {}),
       }, (event) => {
         if (!current()) return;
         if (event.type === "text") { reply += event.text; update(); }
@@ -316,6 +323,15 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
     } catch (caught) {
       if (controller.signal.aborted || !current()) return;
       const status = caught instanceof HelperRequestError ? caught.status : 0;
+      if (reply || opened.length) {
+        // The connection dropped part-way: keep what arrived, say it was cut off, and put the message back to resend.
+        reply += reply ? `\n\n_${HELPER_STREAM_CUT_OFF}_` : "";
+        update();
+        setDraft((Object.values(HELPER_CHIP_PROMPTS) as string[]).includes(text) ? "" : text);
+        setError(HELPER_STREAM_CUT_OFF);
+        trackProductEvent("helper_error", { ...analytics, mode, code: status, partial: true });
+        return;
+      }
       // Drop the failed exchange so the next message isn't sent with a half-finished history.
       setTurns((existing) => existing.slice(0, -2));
       setDraft((Object.values(HELPER_CHIP_PROMPTS) as string[]).includes(text) ? "" : text);
@@ -342,6 +358,11 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
   };
 
   const choosePhoto = (mode: HelperMode | null) => {
+    if (guest) {
+      setPhotoGate(true);
+      trackProductEvent("helper_photo_gate", { ...analytics, guest: true });
+      return;
+    }
     pendingMode.current = mode;
     fileRef.current?.click();
   };
@@ -541,9 +562,16 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
           {error && <p className={styles.error} role="alert">{error}</p>}
           {guest && guestStop === "limit" && (
             <div className={styles.guestStop}>
-              <p><b>Want to keep going?</b> A free account gets {HELPER_FREE_WEEKLY_MESSAGES} messages a week, plus hints and marking on every question.</p>
+              <p><b>Want to keep going?</b> A free account gets {HELPER_FREE_WEEKLY_MESSAGES} messages a week, plus marking from a photo of your working.</p>
               <a className="button primary" href={`/login?mode=sign-up&next=${encodeURIComponent(returnPath)}`} onClick={() => trackProductEvent("helper_signin_click", { ...analytics, action: "sign_up", guest: true })}>Create free account</a>
               <p className={styles.muted}>Have an account? <a href={`/login?next=${encodeURIComponent(returnPath)}`} onClick={() => trackProductEvent("helper_signin_click", { ...analytics, action: "sign_in", guest: true })}>Sign in</a></p>
+            </div>
+          )}
+          {guest && photoGate && guestStop !== "limit" && (
+            <div className={styles.guestStop}>
+              <p><b>Marking a photo comes with a free account.</b> You can still type your working here and I&apos;ll check it.</p>
+              <a className="button primary" href={`/login?mode=sign-up&next=${encodeURIComponent(returnPath)}`} onClick={() => trackProductEvent("helper_signin_click", { ...analytics, action: "sign_up", guest: true, from: "photo" })}>Create free account</a>
+              <p className={styles.muted}>Have an account? <a href={`/login?next=${encodeURIComponent(returnPath)}`} onClick={() => trackProductEvent("helper_signin_click", { ...analytics, action: "sign_in", guest: true, from: "photo" })}>Sign in</a> · <button type="button" className={styles.textButton} onClick={() => setPhotoGate(false)}>Not now</button></p>
             </div>
           )}
           {credits && creditsLeft(credits) < (photo ? helperCreditCost(true) : HELPER_CREDIT_COST.message) && <OutOfCredits credits={credits} surface={analytics.surface} />}
@@ -568,7 +596,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
                 aria-label={`Message ${HELPER_NAME}`}
                 disabled={!canChat || (guest && guestStop !== null)}
               />
-              {question && <button type="button" className={styles.iconButton} aria-label="Attach a photo of your working" disabled={busy || identity.status !== "user"} onClick={() => choosePhoto(null)}><Camera weight="bold" /></button>}
+              {question && <button type="button" className={styles.iconButton} aria-label="Attach a photo of your working" disabled={busy || identity.status === "loading"} onClick={() => choosePhoto(null)}><Camera weight="bold" /></button>}
               <button type="submit" className={styles.send} aria-label="Send" disabled={busy || (!draft.trim() && !photo) || !canChat || (guest && guestStop !== null)}><ArrowUp weight="bold" /></button>
             </div>
             <p className={styles.footnote}>{question || attached ? "The mark scheme has the final say." : `${HELPER_NAME} can make mistakes.`}</p>

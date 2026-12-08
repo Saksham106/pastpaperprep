@@ -2,6 +2,7 @@ import {
   HELPER_MAX_IMAGE_CHARS, HELPER_MAX_RAW_TURN_TEXT, HELPER_MAX_TEXT, HELPER_MAX_TURNS, HELPER_MODES, historyText, type HelperMode,
 } from "@/lib/helper/config";
 import type { HelperImage, HelperTurn } from "@/lib/helper/request";
+import { GUEST_ANALYTICS_ID } from "@/lib/analytics-consent";
 
 /** One message to Pepper, from any surface. A question is attached when Pepper was opened from that question. */
 export type PepperRequest = {
@@ -21,6 +22,8 @@ export type PepperRequest = {
   recent?: { bank: string; questionId: string };
   /** The attached question came from the site chat's rules, not an Ask Pepper button: naming another one replaces it. */
   named?: boolean;
+  /** A signed-out visitor's anonymous PostHog id, so their chat joins their page views. Ignored for accounts. */
+  analyticsId?: string;
 };
 
 const PAGE = /^\/[A-Za-z0-9\-._~%/?&=+]{0,599}$/;
@@ -34,7 +37,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> => Boolean(v
 /** Validates the browser's request body. Returns null for anything malformed; the route answers 400. */
 export function parsePepperRequest(body: unknown): PepperRequest | null {
   if (!isRecord(body)) return null;
-  const { messages, page, question, mode = "chat", image, chat, recent, named } = body;
+  const { messages, page, question, mode = "chat", image, chat, recent, named, analyticsId } = body;
   if (typeof page !== "string" || !PAGE.test(page)) return null;
   if (typeof mode !== "string" || !(HELPER_MODES as readonly string[]).includes(mode)) return null;
 
@@ -83,6 +86,7 @@ export function parsePepperRequest(body: unknown): PepperRequest | null {
     ...(parsedImage ? { image: parsedImage } : {}),
     ...(typeof chat === "string" && CHAT_ID.test(chat) ? { chat } : {}),
     ...(attached && named === true ? { named: true } : {}),
+    ...(typeof analyticsId === "string" && GUEST_ANALYTICS_ID.test(analyticsId) ? { analyticsId } : {}),
     // A hint, so anything malformed is dropped rather than refused.
     ...(!attached && isRecord(recent) && typeof recent.bank === "string" && ID.test(recent.bank) && typeof recent.questionId === "string" && ID.test(recent.questionId)
       ? { recent: { bank: recent.bank, questionId: recent.questionId } } : {}),

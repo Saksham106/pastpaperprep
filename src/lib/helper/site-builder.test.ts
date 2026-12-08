@@ -5,7 +5,10 @@ vi.mock("server-only", () => ({}));
 import type { BuilderQuestion } from "@/lib/builder-topics";
 import { parseBuilderState } from "@/lib/builder-url";
 import { runSiteAgent } from "@/lib/helper/site-agent";
-import { loadBuilderQuestions, planPracticeSet } from "@/lib/helper/site-builder";
+import { buildTopicIndex, selectionMatcher } from "@/lib/builder-topics";
+import { deriveCourseRoute, matchesCourseRoute } from "@/lib/course-route";
+import { allocatePerUnit, loadBuilderQuestions, planPracticeSet, type Unit } from "@/lib/helper/site-builder";
+import { reconcileDraft } from "@/lib/paper-draft";
 import { buildPracticeSetTool, siteDestinations, type SiteData } from "@/lib/helper/site-tools";
 
 // The real IGCSE Maths public index (written by `npm run generate:bank-index`, which pretest runs).
@@ -80,6 +83,84 @@ describe("planPracticeSet (the paper builder's own logic)", () => {
     expect(planPracticeSet(questions, { bank: "igcse", topics: [], subtopics: [], route: "all", size: { kind: "questions", amount: 51 }, seed: 1 }, "x").ok).toBe(false);
     expect(planPracticeSet(questions, { bank: "igcse", topics: [], subtopics: [], route: "all", size: { kind: "marks", amount: 201 }, seed: 1 }, "x").ok).toBe(false);
     expect(planPracticeSet(questions, { bank: "igcse", topics: [], subtopics: [], route: "extended", paper: 1, size: { kind: "marks", amount: 20 }, seed: 1 }, "x")).toMatchObject({ ok: false, error: expect.stringContaining("no Paper 1") });
+  });
+});
+
+describe("planPracticeSet with bank-page names and per-unit counts", () => {
+  const byId = () => new Map(questions.map((question) => [question.id, question]));
+  const keyword: Record<string, RegExp> = { "3D trigonometry": /trigonometry|3d/i, "Circle theorems": /circle/i, Surds: /surd/i };
+  const about = (question: BuilderQuestion | undefined, name: string) => [...(question?.subtopics ?? []), question?.primaryTopic ?? ""].some((label) => keyword[name].test(label));
+
+  it("accepts a subtopic name from the bank page that the builder files under another label", () => {
+    for (const name of ["3D trigonometry", "Circle theorems", "Surds"]) {
+      const set = planPracticeSet(questions, { bank: "igcse", topics: [], subtopics: [name], route: "all", size: { kind: "questions", amount: 5 }, seed: 3 }, "IGCSE Maths 0580");
+      expect(set, name).toMatchObject({ ok: true, questions: 5 });
+      if (!set.ok) continue;
+      const ids = parseBuilderState(new URL(set.path, "https://x").searchParams).ids;
+      const lookup = byId();
+      expect(ids.every((id) => about(lookup.get(id), name)), name).toBe(true);
+      expect(set.label).toContain(name);
+    }
+  });
+
+  it("opens in the builder as exactly the set Pepper describes (review of #625: Circle theorems lost two questions)", () => {
+    const lookup = byId();
+    for (const [name, seed] of [["Circle theorems", 3], ["Circle theorems", 11], ["Surds", 7], ["3D trigonometry", 5]] as const) {
+      const set = planPracticeSet(questions, { bank: "igcse", topics: [], subtopics: [name], route: "all", size: { kind: "questions", amount: 5 }, seed }, "IGCSE Maths 0580");
+      expect(set, name).toMatchObject({ ok: true });
+      if (!set.ok) continue;
+      // What the builder page does with the link on load (PaperBuilder: route and years, topic filters, reconcile).
+      const state = parseBuilderState(new URL(set.path, "https://x").searchParams);
+      const index = buildTopicIndex(questions, "igcse");
+      const match = selectionMatcher(index, new Set(state.selection), "main");
+      const pool = questions.filter((question) => (state.route === "all" || matchesCourseRoute(deriveCourseRoute("igcse", question.paper), state.route)) && match(question.id));
+      const shown = reconcileDraft(state.ids, pool, state.target, state.seed ?? 0, false);
+      expect(new Set(shown.ids), `${name} ${seed}`).toEqual(new Set(state.ids));
+      expect(shown.totalMarks, `${name} ${seed}`).toBe(set.marks);
+      expect(set.label).toContain(`${set.marks} marks`);
+      expect(shown.ids.every((id) => about(lookup.get(id), name)), `${name} ${seed}`).toBe(true);
+    }
+  });
+
+  it("shares questions out jointly, so the order units are named in never decides", () => {
+    const q = (id: string, marks: number) => ({ id, marks, paper: 2, year: 2024 }) as BuilderQuestion;
+    const pool = [q("both", 3), q("a-only", 3)];
+    const a: Unit = { label: "Circle theorems", keys: [], match: () => true };
+    const b: Unit = { label: "Angles and polygons", keys: [], match: (question) => question.id === "both" };
+    for (const units of [[a, b], [b, a]]) {
+      for (const kind of ["questions", "marks"] as const) {
+        const result = allocatePerUnit(units, pool, kind, kind === "questions" ? 1 : 3, 1);
+        expect(result, `${units[0].label} first, ${kind}`).toMatchObject({ ok: true });
+        if (result.ok) expect(new Set(result.draft.ids)).toEqual(new Set(["both", "a-only"]));
+      }
+    }
+    // A real shortage is still reported, naming the unit that runs short.
+    expect(allocatePerUnit([a, b], pool, "questions", 2, 1)).toMatchObject({ ok: false });
+  });
+
+  it("takes N from each listed unit in one set", () => {
+    const units = ["Circle theorems", "Surds", "3D trigonometry"];
+    const set = planPracticeSet(questions, { bank: "igcse", topics: [], subtopics: units, route: "all", size: { kind: "questions", amount: 12 }, perUnit: 4, seed: 5 }, "IGCSE Maths 0580");
+    expect(set).toMatchObject({ ok: true, questions: 12 });
+    if (!set.ok) return;
+    const ids = parseBuilderState(new URL(set.path, "https://x").searchParams).ids;
+    expect(new Set(ids).size).toBe(12);
+    const lookup = byId();
+    for (const unit of units) {
+      expect(ids.filter((id) => about(lookup.get(id), unit)).length, unit).toBeGreaterThanOrEqual(4);
+    }
+  });
+
+  it("refuses per-unit counts that don't fit", () => {
+    const input = { bank: "igcse" as const, topics: [], route: "all" as const, size: { kind: "questions" as const, amount: 5 }, seed: 1 };
+    expect(planPracticeSet(questions, { ...input, subtopics: ["Surds"], perUnit: 5 }, "x").ok).toBe(false);
+    expect(planPracticeSet(questions, { ...input, subtopics: ["Surds", "Circle theorems"], perUnit: 30 }, "x").ok).toBe(false);
+    expect(planPracticeSet(questions, { ...input, subtopics: ["Surds", "Circle theorems"], paper: 2, perUnit: 3 }, "x").ok).toBe(false);
+  });
+
+  it("lists real subtopic names when one is unknown", () => {
+    const set = planPracticeSet(questions, { bank: "igcse", topics: [], subtopics: ["Stem-and-leaf wizardry"], route: "all", size: { kind: "questions", amount: 5 }, seed: 1 }, "x");
+    expect(set).toMatchObject({ ok: false, error: expect.stringContaining("Stem-and-leaf wizardry") });
   });
 });
 
