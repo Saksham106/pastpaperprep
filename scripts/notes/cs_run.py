@@ -3,6 +3,9 @@
 A code block holds `python` and `java` (the exam's two versions of one program) or `sql`. A verify block
 { kind: "output", truth: "<code block id>", python?: "...", java?: "...", setup?: "..." } adds the question's own lines:
   python / java  statements run after the block's code (calls such as print(search(names, "Ola")));
+  uses           ids of earlier code blocks in this lesson run first, in order (a class or helper shown once, so
+                 later blocks needn't repeat it). In Java each block keeps its own form: class declarations go beside
+                 Main, static methods inside it, statements in main() before the verify's java lines.
   setup          SQL that builds the tables the question shows (CREATE TABLE ... ; INSERT ...).
 
 Python runs in a fresh `python3 -I` process in an empty temporary folder (10 s limit).
@@ -90,16 +93,31 @@ def java_source(code, extra=""):
     return header + f"class Main {{\n    public static void main(String[] args) throws Exception {{\n{_indent(code, 8)}\n{_indent(body, 8)}\n    }}\n}}\n", "Main"
 
 
+def java_combined(codes, extra=""):
+    """java_source for several blocks run together (verify `uses`): classes beside Main, static methods in it,
+    statements in main(). A single block, or any block with its own main(), goes through java_source as written."""
+    if len(codes) == 1 or any(re.search(r"static\s+void\s+main\s*\(", code) for code in codes):
+        return java_source("\n\n".join(codes), extra)
+    header = "import java.util.*;\nimport java.io.*;\n\n"
+    classes = [re.sub(r"^public\s+(?=(?:abstract\s+|final\s+)*(?:class|interface|enum|record)\b)", "", code, flags=re.M) for code in codes if TOP_DECLARATION.search(code)]
+    statics = [code for code in codes if not TOP_DECLARATION.search(code) and STATIC_MEMBER.search(code)]
+    statements = [code for code in codes if not TOP_DECLARATION.search(code) and not STATIC_MEMBER.search(code)] + ([extra.strip()] if extra.strip() else [])
+    body = "\n\n".join(_indent(code, 4) for code in statics)
+    main = "\n".join(_indent(code, 8) for code in statements)
+    return header + "\n\n".join(classes) + ("\n\n" if classes else "") + f"class Main {{\n{body}\n\n    public static void main(String[] args) throws Exception {{\n{main}\n    }}\n}}\n", "Main"
+
+
 def _indent(text, n):
     return "\n".join((" " * n + line) if line.strip() else "" for line in text.splitlines())
 
 
 def run_java(code, extra=""):
+    """`code` is one block's Java, or a list of blocks run together (verify `uses`)."""
     tools = java_tools()
     if tools is None:
         return None
     javac, java = tools
-    source, main = java_source(code, extra)
+    source, main = java_combined(code, extra) if isinstance(code, list) else java_source(code, extra)
     with tempfile.TemporaryDirectory(prefix="notes-java-") as folder:
         with open(os.path.join(folder, "Main.java"), "w") as handle:
             handle.write(source)
@@ -131,9 +149,19 @@ def output(lesson, verify):
     block = code_blocks(lesson).get(verify["truth"])
     if block is None:
         raise ValueError(f"no code block {verify['truth']!r} in this lesson")
+    blocks = code_blocks(lesson)
+    used = []
+    for ref in verify.get("uses", []):
+        if ref not in blocks:
+            raise ValueError(f"uses: no code block {ref!r} in this lesson")
+        used.append(blocks[ref])
     if block.get("sql") is not None:
+        if used:
+            raise ValueError("uses is for Python/Java blocks; SQL takes setup")
         return {"sql": run_sql(block["sql"], verify.get("setup", ""))}
-    return {"python": run_python(block["python"], verify.get("python", "")), "java": run_java(block["java"], verify.get("java", ""))}
+    python = "\n\n".join([b["python"].rstrip() for b in used] + [block["python"]])
+    java = [b["java"] for b in used] + [block["java"]] if used else block["java"]
+    return {"python": run_python(python, verify.get("python", "")), "java": run_java(java, verify.get("java", ""))}
 
 
 # ------------------------------------------------------------------------------------------------ comparing output

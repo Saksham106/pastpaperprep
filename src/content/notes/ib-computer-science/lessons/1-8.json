@@ -1,0 +1,732 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "1.8",
+  "slug": "binary-and-hexadecimal",
+  "title": "Binary and hexadecimal",
+  "level": "SL",
+  "topic": 1,
+  "summary": "Computers store every integer in [[binary|binary]]: base 2, using only the digits 0 and 1. People often write those [[bit|bits]] in [[hexadecimal|hexadecimal]] (base 16), where one digit stands for exactly four bits. This lesson shows how both work, and how to convert between binary, hexadecimal and [[decimal-denary|decimal]], a skill Paper 1 asks for.",
+  "goals": [
+    {
+      "text": "Describe how integers are represented in binary and hexadecimal, using place values.",
+      "bullets": [
+        "A1.2.1"
+      ]
+    },
+    {
+      "text": "Convert binary and hexadecimal integers to decimal.",
+      "bullets": [
+        "A1.2.1"
+      ]
+    },
+    {
+      "text": "Convert decimal integers to binary and hexadecimal, by place values or by repeated division.",
+      "bullets": [
+        "A1.2.1"
+      ]
+    },
+    {
+      "text": "Convert between binary and hexadecimal by grouping bits in fours, and explain why hexadecimal is used.",
+      "bullets": [
+        "A1.2.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.5"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "denary to binary",
+    "hex to binary",
+    "binary to decimal conversion",
+    "base 16 number system",
+    "convert decimal to hexadecimal",
+    "number bases computer science"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-bit",
+      "prompt": "What is a bit?",
+      "hint": "Think of the smallest piece of data a computer can store.",
+      "options": [
+        {
+          "text": "a single binary digit, 0 or 1",
+          "correct": true
+        },
+        {
+          "text": "a group of eight binary digits",
+          "correct": false
+        },
+        {
+          "text": "one decimal digit stored in memory",
+          "correct": false
+        }
+      ],
+      "explain": "A bit is one binary digit, 0 or 1. A group of 8 bits is a byte. Revise it in {{lesson:1.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a single binary digit, 0 or 1"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-byte",
+      "prompt": "How many bits make one byte?",
+      "hint": "It is the unit storage sizes are counted in.",
+      "options": [
+        {
+          "text": "8 bits",
+          "correct": true
+        },
+        {
+          "text": "4 bits",
+          "correct": false
+        },
+        {
+          "text": "1024 bits",
+          "correct": false
+        }
+      ],
+      "explain": "One byte is 8 bits. Revise it in {{lesson:1.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "8 bits"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "number-bases",
+      "heading": "Decimal, binary and hexadecimal",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A light switch is either on or off. A computer's memory is billions of tiny switches like it, so every number it stores is written with just two digits."
+        },
+        {
+          "type": "definition",
+          "term": "decimal (denary)",
+          "statement": "The base-10 number system, which uses the ten digits 0 to 9. Each place value is 10 times the one to its right: 1, 10, 100, 1000 and so on.",
+          "plain": "The everyday way of writing numbers."
+        },
+        {
+          "type": "definition",
+          "term": "binary",
+          "statement": "The base-2 number system, which uses only the digits 0 and 1. Each place value is 2 times the one to its right: 1, 2, 4, 8, 16 and so on.",
+          "plain": "Numbers written with two digits, which a computer can store as two electrical states."
+        },
+        {
+          "type": "definition",
+          "term": "hexadecimal",
+          "statement": "The base-16 number system, which uses the digits 0 to 9 and the letters A to F for the values 10 to 15. Each place value is 16 times the one to its right: 1, 16, 256, 4096 and so on.",
+          "plain": "A short way for people to write binary: one hex digit stands for four bits."
+        },
+        {
+          "type": "text",
+          "text": "All three work the same way. A number is the sum of each digit times its place value. In decimal, $472 = 4 \\times 100 + 7 \\times 10 + 2 \\times 1$."
+        },
+        {
+          "type": "text",
+          "text": "Binary works because each [[bit|bit]] only needs two states, such as a high or low voltage. Those are easy for hardware to store and tell apart reliably."
+        },
+        {
+          "type": "text",
+          "text": "Place values of a [[byte|byte]], from the right: $\\begin{array}{c|c|c|c|c|c|c|c} 2^7 & 2^6 & 2^5 & 2^4 & 2^3 & 2^2 & 2^1 & 2^0 \\\\ \\hline 128 & 64 & 32 & 16 & 8 & 4 & 2 & 1 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "With 8 bits the largest value is all 1s: $1111\\,1111_2 = 255$. So a byte holds the 256 values 0 to 255. How bit count limits what can be stored is in {{lesson:1.9}}."
+        },
+        {
+          "type": "text",
+          "text": "A subscript shows the base: $1101_2$ is binary and $1101_{10}$ is decimal. Group binary digits in fours from the right, as in $1101\\,0011_2$, so they are easy to read. In Python and Java code, the prefixes `0b` and `0x` mark binary and hexadecimal, as in `0b1101` and `0x1A4`."
+        },
+        {
+          "type": "text",
+          "text": "Hexadecimal needs 16 single-digit symbols, so after 9 it uses letters. Learn this table: it does most of the work in this lesson."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c} \\text{Decimal} & \\text{Binary (4 bits)} & \\text{Hexadecimal} \\\\ \\hline 0 & 0000 & 0 \\\\ 1 & 0001 & 1 \\\\ 2 & 0010 & 2 \\\\ 3 & 0011 & 3 \\\\ 4 & 0100 & 4 \\\\ 5 & 0101 & 5 \\\\ 6 & 0110 & 6 \\\\ 7 & 0111 & 7 \\\\ 8 & 1000 & 8 \\\\ 9 & 1001 & 9 \\\\ 10 & 1010 & A \\\\ 11 & 1011 & B \\\\ 12 & 1100 & C \\\\ 13 & 1101 & D \\\\ 14 & 1110 & E \\\\ 15 & 1111 & F \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-hex",
+          "question": "Describe how integers are represented in hexadecimal. [3]",
+          "steps": [
+            "Give the base and the digits, then how place values work, then how the value is found. One marking point per sentence."
+          ],
+          "answer": "Hexadecimal is base 16, so it has 16 digit symbols: 0 to 9, then A to F for the values 10 to 15. Each place value is 16 times the one to its right: 1, 16, 256 and so on. An integer's value is the sum of each digit multiplied by its place value, for example $2B_{16} = 2 \\times 16 + 11 = 43$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "base 16; digits 0-9 and A-F for 10-15; place values are powers of 16; value is the sum of digit times place value",
+            "requires": [
+              [
+                "base 16",
+                "base-16"
+              ],
+              "A to F",
+              "10 to 15",
+              "16 times",
+              "place value"
+            ],
+            "forbids": [
+              "16 bits"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hex-digit",
+          "prompt": "Which hexadecimal digit has the value 12?",
+          "hint": "Count on from A, which is 10.",
+          "options": [
+            {
+              "text": "$C_{16}$",
+              "correct": true
+            },
+            {
+              "text": "$B_{16}$",
+              "correct": false
+            },
+            {
+              "text": "$12_{16}$",
+              "correct": false
+            },
+            {
+              "text": "$D_{16}$",
+              "correct": false
+            }
+          ],
+          "explain": "A = 10, B = 11, C = 12. Writing $12_{16}$ would mean 1 sixteen and 2 ones, which is 18.",
+          "verify": {
+            "kind": "base",
+            "truth": "10 + 2",
+            "base": 16
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-top-bit",
+          "prompt": "In the 8-bit binary integer $1000\\,0000_2$, what is the 1 worth in decimal?",
+          "hint": "Count the place values from 1 on the right, doubling each time.",
+          "answer": {
+            "value": 128,
+            "tolerance": 0
+          },
+          "explain": "The leftmost bit of a byte has place value $2^7 = 128$, so $1000\\,0000_2 = 128$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2**7",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "to-decimal",
+      "heading": "Binary and hexadecimal to decimal",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A games console saves your high score as the bits 1101 0011. To show it on screen, it has to turn them into a decimal number you can read."
+        },
+        {
+          "type": "text",
+          "text": "1. Write the place values above the digits, starting from 1 on the right."
+        },
+        {
+          "type": "text",
+          "text": "2. Multiply each digit by its place value. In [[binary|binary]] that just means keeping the place values under a 1."
+        },
+        {
+          "type": "text",
+          "text": "3. Add them up."
+        },
+        {
+          "type": "example",
+          "id": "ex-binary-211",
+          "question": "Calculate the decimal value of the binary integer $1101\\,0011_2$. Show your working. [2]",
+          "steps": [
+            "Write the place values above the bits: $\\begin{array}{c|c|c|c|c|c|c|c} 128 & 64 & 32 & 16 & 8 & 4 & 2 & 1 \\\\ \\hline 1 & 1 & 0 & 1 & 0 & 0 & 1 & 1 \\end{array}$",
+            "Add the place values that have a 1 under them: $128 + 64 + 16 + 2 + 1 = 211$.",
+            "Check the size: the top bit is 1, so the answer must be at least 128 and at most 255. It is."
+          ],
+          "answer": "$1101\\,0011_2 = 211_{10}$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "128 + 64 + 16 + 2 + 1",
+            "base": 10
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-hex-420",
+          "question": "Calculate the decimal value of the hexadecimal integer $1A4_{16}$. Show your working. [2]",
+          "steps": [
+            "Write the place values above the digits: $\\begin{array}{c|c|c} 256 & 16 & 1 \\\\ \\hline 1 & A & 4 \\end{array}$",
+            "Replace A with its value, 10, then multiply and add: $1 \\times 256 + 10 \\times 16 + 4 \\times 1 = 256 + 160 + 4 = 420$."
+          ],
+          "answer": "$1A4_{16} = 420_{10}$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "1*256 + 10*16 + 4",
+            "base": 10
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Using tens as place values in hexadecimal. In $5C_{16}$ the 5 is worth $5 \\times 16$, not $5 \\times 10$."
+        },
+        {
+          "type": "check",
+          "id": "check-binary-174",
+          "prompt": "Convert the binary integer $1010\\,1110_2$ to decimal.",
+          "hint": "Write 128, 64, 32, … above the bits and add the ones under a 1.",
+          "answer": {
+            "value": 174,
+            "tolerance": 0
+          },
+          "explain": "$128 + 32 + 8 + 4 + 2 = 174$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "128 + 32 + 8 + 4 + 2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hex-5c",
+          "prompt": "What is $5C_{16}$ in decimal?",
+          "hint": "The left digit counts sixteens. What is C worth?",
+          "options": [
+            {
+              "text": "$92$",
+              "correct": true
+            },
+            {
+              "text": "$62$",
+              "correct": false
+            },
+            {
+              "text": "$17$",
+              "correct": false
+            }
+          ],
+          "explain": "$5 \\times 16 + 12 = 92$. 62 comes from using 10 as the place value; 17 just adds the digits.",
+          "verify": {
+            "kind": "base",
+            "truth": "5*16 + 12",
+            "base": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "from-decimal",
+      "heading": "Decimal to binary and hexadecimal",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A step counter adds 1 for every step you take. Its memory holds only bits, so each new [[decimal-denary|decimal]] total has to be stored in binary."
+        },
+        {
+          "type": "text",
+          "text": "There are two methods. Use whichever you find quicker; both earn the marks if you show the working."
+        },
+        {
+          "type": "text",
+          "text": "Method 1, place values. Work from the largest place value that fits. Where it fits into what is left, write 1 and subtract it. Where it doesn't, write 0."
+        },
+        {
+          "type": "example",
+          "id": "ex-157-binary",
+          "question": "Convert the decimal integer 157 to an 8-bit binary integer. Show your working. [2]",
+          "steps": [
+            "List the 8-bit place values: 128, 64, 32, 16, 8, 4, 2, 1.",
+            "Go left to right, writing 1 and subtracting where the place value fits into what is left: $\\begin{array}{l|c|c|c|c|c|c|c|c} \\text{Place value} & 128 & 64 & 32 & 16 & 8 & 4 & 2 & 1 \\\\ \\hline \\text{Left before} & 157 & 29 & 29 & 29 & 13 & 5 & 1 & 1 \\\\ \\text{Bit} & 1 & 0 & 0 & 1 & 1 & 1 & 0 & 1 \\end{array}$",
+            "Check by adding back the place values under each 1: $128 + 16 + 8 + 4 + 1 = 157$."
+          ],
+          "answer": "$157_{10} = 1001\\,1101_2$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "Integer(157)",
+            "base": 2,
+            "bits": 8
+          }
+        },
+        {
+          "type": "text",
+          "text": "Method 2, repeated division. Divide by the base (2 for [[binary|binary]], 16 for [[hexadecimal|hexadecimal]]) and keep the remainder. Divide the quotient again, and repeat until the quotient is 0. The remainders, read from the last to the first, are the digits."
+        },
+        {
+          "type": "text",
+          "text": "The first remainder is the rightmost digit, because it counts the ones. That is why you read the remainders upwards."
+        },
+        {
+          "type": "example",
+          "id": "ex-237-hex",
+          "question": "Convert the decimal integer 237 to hexadecimal. Show your working. [2]",
+          "steps": [
+            "Divide by 16: $237 \\div 16 = 14$ remainder $13$.",
+            "Divide the quotient by 16: $14 \\div 16 = 0$ remainder $14$. The quotient is 0, so stop.",
+            "Read the remainders from the last to the first, as hex digits: 14 is E and 13 is D.",
+            "Check: $14 \\times 16 + 13 = 224 + 13 = 237$."
+          ],
+          "answer": "$237_{10} = ED_{16}$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "Integer(237)",
+            "base": 16
+          }
+        },
+        {
+          "type": "text",
+          "text": "Repeated division is an algorithm, so it can be written as code. `to_base(n, base)` builds the digits as a string, adding each new one on the left."
+        },
+        {
+          "type": "code",
+          "id": "to-base",
+          "python": "def to_base(n, base):\n    digits = \"0123456789ABCDEF\"\n    if n == 0:\n        return \"0\"\n    result = \"\"\n    while n > 0:\n        remainder = n % base\n        result = digits[remainder] + result\n        n = n // base\n    return result",
+          "java": "static String toBase(int n, int base) {\n    String digits = \"0123456789ABCDEF\";\n    if (n == 0) {\n        return \"0\";\n    }\n    String result = \"\";\n    while (n > 0) {\n        int remainder = n % base;\n        result = digits.charAt(remainder) + result;\n        n = n / base;\n    }\n    return result;\n}",
+          "caption": "Repeated division: each remainder becomes the next digit on the left. It works for base 2 and base 16."
+        },
+        {
+          "type": "text",
+          "text": "Two language differences matter here. Python's `n // base` is integer division; Java's `n / base` does the same only because both are `int`. Python reads a character with `digits[remainder]`, Java with `digits.charAt(remainder)`."
+        },
+        {
+          "type": "text",
+          "text": "A trace of `print(to_base(43, 2))`, one row per pass of the loop (`digits` never changes, so it has no column): $\\begin{array}{c|c|c|c} \\text{remainder} & \\text{result} & \\text{n} & \\text{Output} \\\\ \\hline & \\text{\"\"} & 43 & \\\\ 1 & \\text{\"1\"} & 21 & \\\\ 1 & \\text{\"11\"} & 10 & \\\\ 0 & \\text{\"011\"} & 5 & \\\\ 1 & \\text{\"1011\"} & 2 & \\\\ 0 & \\text{\"01011\"} & 1 & \\\\ 1 & \\text{\"101011\"} & 0 & \\\\ & & & 101011 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "For the IA, both languages have built-ins: Python's `bin()`, `hex()` and `int(text, 2)`, and Java's `Integer.toBinaryString()`, `Integer.toHexString()` and `Integer.parseInt(text, 2)`. Exam questions can forbid them, so know the loop."
+        },
+        {
+          "type": "check",
+          "id": "check-trace-n",
+          "prompt": "Trace `to_base(100, 2)`. What value does `n` hold after the third pass of the loop?",
+          "hint": "Each pass replaces `n` with `n // 2`.",
+          "answer": {
+            "value": 12,
+            "tolerance": 0
+          },
+          "explain": "100 → 50 → 25 → 12, so `n` is 12 after three passes. Integer division drops the remainder: `25 // 2` is 12, not 12.5.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "100//2//2//2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-to-base-90",
+          "prompt": "What does `print(to_base(90, 16))` output?",
+          "hint": "Trace it: what is $90 \\div 16$, and its remainder?",
+          "options": [
+            {
+              "text": "5A",
+              "correct": true
+            },
+            {
+              "text": "A5",
+              "correct": false
+            },
+            {
+              "text": "510",
+              "correct": false
+            }
+          ],
+          "explain": "$90 \\div 16 = 5$ remainder $10$, and $5 \\div 16 = 0$ remainder $5$. The remainder 10 becomes A and is added first; 5 is then added on its left, so it prints 5A. A5 reads the remainders in the wrong order; 510 forgets to turn 10 into A.",
+          "verify": {
+            "kind": "output",
+            "truth": "to-base",
+            "python": "print(to_base(90, 16))",
+            "java": "System.out.println(toBase(90, 16));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-89-bits",
+          "prompt": "Which is 89 as an 8-bit binary integer?",
+          "hint": "Try the place values from 128 down, or divide by 2 and read the remainders upwards.",
+          "options": [
+            {
+              "text": "$0101\\,1001_2$",
+              "correct": true
+            },
+            {
+              "text": "$0100\\,1101_2$",
+              "correct": false
+            },
+            {
+              "text": "$1011\\,0010_2$",
+              "correct": false
+            }
+          ],
+          "explain": "$89 = 64 + 16 + 8 + 1$, so it is $0101\\,1001_2$. Reading the remainders downwards gives $0100\\,1101_2$ (77); adding the padding zero on the right gives $1011\\,0010_2$ (178).",
+          "verify": {
+            "kind": "base",
+            "truth": "Integer(89)",
+            "base": 2,
+            "bits": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "binary-hex",
+      "heading": "Binary to hexadecimal and back",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A designer types the colour #3C9F4A into a web page. Those six characters are three [[byte|bytes]] written in [[hexadecimal|hexadecimal]]: one byte each for red, green and blue."
+        },
+        {
+          "type": "text",
+          "text": "Since $16 = 2^4$, one hexadecimal digit stands for exactly four [[bit|bits]]. So you can convert between binary and hexadecimal one group of four at a time, without going through decimal."
+        },
+        {
+          "type": "text",
+          "text": "Binary to hexadecimal. Split the bits into groups of four, starting from the right. If the leftmost group is short, add zeros on its left. Then turn each group into one hex digit using the table."
+        },
+        {
+          "type": "figure",
+          "id": "1-8-bits-to-hex",
+          "alt": "The 10-bit number 10 1101 0111 converted to hexadecimal. A dashed frame labelled 12 bits, two zeros added on the left, holds three boxes in a row, left to right: 0010, 1101 and 0111. The first box is highlighted because its two leading zeros are padding. An arrow points down from each box to one hexadecimal digit: from 0010, labelled value 2, to 2; from 1101, labelled value 13, to D; and from 0111, labelled value 7, to 7. The three digits read 2D7.",
+          "caption": "Group from the right, then pad the leftmost group."
+        },
+        {
+          "type": "example",
+          "id": "ex-bin-hex-2d7",
+          "question": "Convert the binary integer $10\\,1101\\,0111_2$ to hexadecimal. [2]",
+          "steps": [
+            "Split into groups of four from the right: 10, 1101, 0111.",
+            "The left group has only two bits, so add two zeros on its left: 0010.",
+            "Convert each group: $0010_2 = 2$, $1101_2 = 8 + 4 + 1 = 13$, which is D, and $0111_2 = 4 + 2 + 1 = 7$."
+          ],
+          "answer": "$10\\,1101\\,0111_2 = 2D7_{16}$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "512 + 128 + 64 + 16 + 4 + 2 + 1",
+            "base": 16
+          }
+        },
+        {
+          "type": "text",
+          "text": "Hexadecimal to binary. Write each hex digit as exactly four bits, keeping its zeros. Leading zeros of the whole number may be dropped unless the question fixes the width."
+        },
+        {
+          "type": "example",
+          "id": "ex-hex-bin-9f",
+          "question": "State the binary equivalent of the hexadecimal integer $9F_{16}$. [1]",
+          "steps": [
+            "9 is $8 + 1$, so it is 1001.",
+            "F is 15, which is $8 + 4 + 2 + 1$, so it is 1111.",
+            "Join the groups in the same order."
+          ],
+          "answer": "$9F_{16} = 1001\\,1111_2$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "9*16 + 15",
+            "base": 2,
+            "bits": 8
+          }
+        },
+        {
+          "type": "text",
+          "text": "Why hexadecimal? A byte is eight bits but only two hex digits, so values are a quarter of the length, easier to read and harder to copy wrongly. Colour codes, MAC addresses and memory addresses are written in hex for this reason."
+        },
+        {
+          "type": "example",
+          "id": "ex-colour-byte",
+          "question": "The colour #3FA2C8 holds three bytes: red, green and blue. Calculate the green byte in decimal. [2]",
+          "steps": [
+            "The pairs are 3F (red), A2 (green) and C8 (blue). Each byte is from 0 to 255.",
+            "A is 10, so $A2_{16} = 10 \\times 16 + 2 = 162$."
+          ],
+          "answer": "$A2_{16} = 162_{10}$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "10*16 + 2",
+            "base": 10
+          }
+        },
+        {
+          "type": "text",
+          "text": "Hexadecimal is only for people. The computer stores exactly the same bits whichever way they are written, so hex saves no memory."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-hex",
+          "question": "Explain why binary values are often written in hexadecimal. [3]",
+          "steps": [
+            "Start from the link between the bases, then give what it makes easy, then the benefit to people.",
+            "Don't claim hex saves memory: the computer still stores binary."
+          ],
+          "answer": "Each hexadecimal digit stands for exactly four bits, because $16 = 2^4$. So a binary value converts to hexadecimal, and back, one group of four bits at a time. The hexadecimal form is a quarter of the length, so it is easier to read and fewer errors are made copying it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "one hex digit is four bits; direct group conversion; shorter, easier to read, fewer errors",
+            "requires": [
+              [
+                "four bits",
+                "4 bits"
+              ],
+              [
+                "one group of four",
+                "groups of four"
+              ],
+              [
+                "easier to read"
+              ],
+              [
+                "fewer errors",
+                "less likely to be copied wrongly"
+              ]
+            ],
+            "forbids": [
+              "less memory",
+              "saves memory",
+              "less storage"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-6e-bits",
+          "prompt": "Which is $6E_{16}$ as an 8-bit binary integer?",
+          "hint": "Write each hex digit as its own group of four bits.",
+          "options": [
+            {
+              "text": "$0110\\,1110_2$",
+              "correct": true
+            },
+            {
+              "text": "$110\\,1110_2$",
+              "correct": false
+            },
+            {
+              "text": "$1110\\,0110_2$",
+              "correct": false
+            }
+          ],
+          "explain": "6 is 0110 and E (14) is 1110, so it is $0110\\,1110_2$. Writing 110 for the 6 leaves only 7 bits; swapping the groups gives $1110\\,0110_2$.",
+          "verify": {
+            "kind": "base",
+            "truth": "6*16 + 14",
+            "base": 2,
+            "bits": 8
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mac-digits",
+          "prompt": "A MAC address is 48 bits long. How many hexadecimal digits does it take to write it?",
+          "hint": "How many bits does one hex digit stand for?",
+          "answer": {
+            "value": 12,
+            "tolerance": 0
+          },
+          "explain": "Each hex digit is 4 bits, so $48 \\div 4 = 12$ digits.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "48/4",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-why-hex",
+          "prompt": "Why do programmers write memory addresses in hexadecimal rather than decimal?",
+          "hint": "Think about how each number base relates to the bits underneath.",
+          "options": [
+            {
+              "text": "each hex digit maps to exactly four bits",
+              "correct": true
+            },
+            {
+              "text": "computers store numbers in hexadecimal",
+              "correct": false
+            },
+            {
+              "text": "hexadecimal values take up less memory",
+              "correct": false
+            }
+          ],
+          "explain": "Each hex digit maps to exactly four bits, so the bits can be read straight off. Decimal digits don't line up with bits, and the computer stores binary whichever way the value is written.",
+          "verify": {
+            "kind": "choice",
+            "truth": "each hex digit maps to exactly four bits"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Binary to hexadecimal: split the bits into groups of four from the right, pad the leftmost group with zeros, and turn each group into one hex digit ($16 = 2^4$). Hexadecimal to binary: write each hex digit as exactly four bits."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Binary or hexadecimal to decimal: multiply each digit by its place value and add. Place values from the right are 1, 2, 4, 8, 16, … in binary and 1, 16, 256, 4096, … in hexadecimal."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Decimal to binary or hexadecimal: divide by the base (2 or 16) until the quotient is 0; the remainders, read from the last to the first, are the digits. Or subtract the largest place values that fit."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Hexadecimal digits are 0 to 9, then A = 10, B = 11, C = 12, D = 13, E = 14, F = 15. Two hex digits make one byte: unsigned, $00_{16}$ to $FF_{16}$ is 0 to 255."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Hexadecimal is for people: it is shorter than binary and converts to it directly. The computer still stores binary, so writing a value in hex saves no memory."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Reading the remainders from first to last. Repeated division gives the rightmost digit first, so read them from the last one up: 43 is 101011, not 110101.",
+    "Grouping bits in fours from the left. Group from the right and pad the leftmost group with zeros: 10 1101 0111 is 2D7, not B53.",
+    "Using tens as hexadecimal place values. In $5C_{16}$ the 5 is worth $5 \\times 16$, so the value is 92, not 62.",
+    "Writing a hex digit above 9 as two digits. The value 12 is the single digit C; 12 in a hex answer means 1 sixteen and 2 ones, which is 18.",
+    "Dropping leading zeros when the width is given. As an 8-bit integer, 9 is $0000\\,1001_2$, not $1001_2$.",
+    "Saying hexadecimal saves memory. The computer stores the same bits either way; hex only makes them shorter for people."
+  ],
+  "examTips": [
+    "\"Calculate\" a conversion (Paper 1 section A): show the place-value table or the divisions with their remainders. Past mark schemes gave a mark for the working as well as one for the answer.",
+    "\"State\" the binary or hexadecimal equivalent: no working is needed, but if the question fixes a width, such as an 8-bit integer, write every bit, leading zeros included.",
+    "Check a conversion by converting back. $ED_{16} = 14 \\times 16 + 13 = 237$ takes seconds and catches digits written in the wrong order.",
+    "\"Explain\" why hexadecimal is used: link each hex digit to exactly four bits, then give the benefit to people (shorter, easier to read, fewer copying errors). Don't say it saves memory."
+  ],
+  "readingMinutes": 25
+}

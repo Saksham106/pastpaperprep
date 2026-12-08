@@ -1,0 +1,636 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "7.3",
+  "slug": "classes-objects-and-constructors",
+  "title": "Classes, objects and constructors",
+  "level": "SL",
+  "topic": 7,
+  "summary": "A [[class|class]] is the template; an [[object|object]] is one thing made from it. You'll write a class in Python and Java, create objects from it, and write the [[constructor|constructor]] that gives every new object its starting values.",
+  "goals": [
+    {
+      "text": "Define a class with attributes, a constructor and [[method|methods]], in Python and in Java.",
+      "bullets": [
+        "B3.1.4"
+      ]
+    },
+    {
+      "text": "Create objects by [[instantiation|instantiation]] and call their methods with dot notation.",
+      "bullets": [
+        "B3.1.4"
+      ]
+    },
+    {
+      "text": "Distinguish a class from an object, including how each uses memory while a program runs.",
+      "bullets": [
+        "B3.1.4"
+      ]
+    },
+    {
+      "text": "Construct a constructor that sets every attribute from a [[parameter|parameter]] or a fixed starting value, and list what happens when it runs.",
+      "bullets": [
+        "B3.1.4"
+      ]
+    },
+    {
+      "text": "Find and fix the usual constructor bugs: a missing `self.` or `this.`, a missing `self` parameter, a constructor with a return type.",
+      "bullets": [
+        "B3.1.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "6.12",
+    "7.1"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "how to create an object",
+    "constructor Python __init__",
+    "instantiate a class in Java",
+    "new keyword Java",
+    "self and this",
+    "class vs object"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-parameter",
+      "prompt": "In the Python [[function|function]] `def area(width, depth):`, or the Java method `static int area(int width, int depth)`, what are `width` and `depth`?",
+      "hint": "They sit in the header, waiting for values.",
+      "options": [
+        {
+          "text": "parameters",
+          "correct": true
+        },
+        {
+          "text": "arguments",
+          "correct": false
+        },
+        {
+          "text": "return values",
+          "correct": false
+        },
+        {
+          "text": "global variables",
+          "correct": false
+        }
+      ],
+      "explain": "They are parameters: names in the header that receive the values a call passes in. In the call `area(4, 7)`, the values 4 and 7 are the arguments. Revise it in {{lesson:6.12}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "parameters"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-class-object",
+      "prompt": "A music app has a `Song` class and stores 5000 songs. Which statement is right?",
+      "hint": "One template, many things made from it.",
+      "options": [
+        {
+          "text": "Song is the class and each stored song is an object",
+          "correct": true
+        },
+        {
+          "text": "each stored song is a class and Song is an object",
+          "correct": false
+        },
+        {
+          "text": "Song is both the class and its only object",
+          "correct": false
+        },
+        {
+          "text": "the app needs one class for every song",
+          "correct": false
+        }
+      ],
+      "explain": "`Song` is written once as the template. Each of the 5000 songs is an object made from it, with its own title and artist. Revise it in {{lesson:7.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Song is the class and each stored song is an object"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "defining-a-class",
+      "heading": "Defining a class",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A garden centre's app tracks hundreds of plants. Each one has a name and a height, and each one grows. One class describes them all, instead of hundreds of loose variables."
+        },
+        {
+          "type": "text",
+          "text": "A [[class|class]] is the template: it lists the attributes (the data) every object will hold and the [[method|methods]] (the actions) every object can do. An [[object|object]] is one plant built from that template. Revise both in {{lesson:7.1}}."
+        },
+        {
+          "type": "text",
+          "text": "Here is the design for the class as a UML class diagram ({{lesson:7.2}}). A minus sign marks a private attribute and a plus sign a public method."
+        },
+        {
+          "type": "figure",
+          "id": "7-3-plant-uml",
+          "alt": "UML class diagram of the Plant class: one box with three compartments. The top compartment holds the class name, Plant. The middle compartment lists three private attributes, each marked with a minus sign: name of type String, height of type int, and weeks of type int. The bottom compartment lists four public methods, each marked with a plus sign: the constructor Plant, taking name as a String and height as an int; grow, taking cm as an int and returning void; getHeight, returning int; and describe, returning String.",
+          "caption": "The Plant class: name, attributes, then methods."
+        },
+        {
+          "type": "text",
+          "text": "And here is that design as code. Pick your language tab: you only need the version your Paper 2 uses."
+        },
+        {
+          "type": "code",
+          "id": "plant-class",
+          "python": "class Plant:\n    def __init__(self, name, height):\n        self._name = name\n        self._height = height\n        self._weeks = 0\n\n    def grow(self, cm):\n        self._height = self._height + cm\n        self._weeks = self._weeks + 1\n\n    def get_height(self):\n        return self._height\n\n    def describe(self):\n        return self._name + \" \" + str(self._height) + \"cm\"",
+          "java": "public class Plant {\n    private String name;\n    private int height;\n    private int weeks;\n\n    public Plant(String name, int height) {\n        this.name = name;\n        this.height = height;\n        this.weeks = 0;\n    }\n\n    public void grow(int cm) {\n        height = height + cm;\n        weeks = weeks + 1;\n    }\n\n    public int getHeight() {\n        return height;\n    }\n\n    public String describe() {\n        return name + \" \" + height + \"cm\";\n    }\n}",
+          "caption": "The Plant class."
+        },
+        {
+          "type": "text",
+          "text": "Header. `class Plant:` in Python, `public class Plant` in Java. Class names start with a capital letter, by convention in both languages."
+        },
+        {
+          "type": "text",
+          "text": "Attributes. Java declares each attribute at the top of the class, with its type: `private int height;`. Python has no declarations: an attribute exists once it is assigned, normally in the constructor, as in `self._height = height`."
+        },
+        {
+          "type": "text",
+          "text": "[[constructor|Constructor]]. `__init__` in Python, and in Java the method named `Plant` with no return type. It runs once for each new object and sets its starting values. The last section covers it in full."
+        },
+        {
+          "type": "text",
+          "text": "self and this. Inside a method, `self` (Python) or `this` (Java) means the object the method was called on. Python lists `self` as the first parameter of each of these methods. Java passes `this` without listing it."
+        },
+        {
+          "type": "text",
+          "text": "Private. In Java, `private` stops code outside the class reaching an attribute directly. Python has no true private: the leading underscore in `_height` is only a convention meaning \"don't touch from outside\". {{lesson:7.5}} covers private access in full."
+        },
+        {
+          "type": "text",
+          "text": "Methods. `grow` changes the object's attributes. `get_height` (Java `getHeight`) and `describe` only return a value. Python needs `str(self._height)` to join a number to text; Java's `+` converts the `int` for you."
+        },
+        {
+          "type": "example",
+          "id": "ex-fix-grow-header",
+          "question": "A student copies the header of `grow` wrongly. Python version: `def grow(cm):`. Java version: `public void grow(cm) {`. Identify the error in your language's version and correct it. [2]",
+          "steps": [
+            "Python: compare the header with the other methods. What does each one list first?",
+            "Java: compare it with the other headers. What does every parameter carry?"
+          ],
+          "answer": "Python: the method has no `self` parameter, but Python passes the object in automatically, so `grow` receives one argument too many and the call fails; the fix is `def grow(self, cm):`. Java: the parameter has no type, so the class will not compile; the fix is `public void grow(int cm) {`.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Python header lacks self; Java parameter lacks its type",
+            "requires": [
+              "self",
+              [
+                "def grow(self, cm)",
+                "grow(self, cm)"
+              ],
+              [
+                "int cm",
+                "grow(int cm)"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-aloe-height",
+          "prompt": "A plant is created with `aloe = Plant(\"Aloe\", 7)` (Java: `Plant aloe = new Plant(\"Aloe\", 7);`). It then calls `grow(4)` and `grow(2)`. What does `get_height()` (Java: `getHeight()`) return?",
+          "hint": "Each call of `grow` adds its argument to the height.",
+          "answer": {
+            "value": 13,
+            "tolerance": 0
+          },
+          "explain": "The height starts at 7, becomes 11, then 13. The weeks count changes too, but `get_height` returns only the height.",
+          "verify": {
+            "kind": "output",
+            "truth": "plant-class",
+            "python": "aloe = Plant(\"Aloe\", 7)\naloe.grow(4)\naloe.grow(2)\nprint(aloe.get_height())",
+            "java": "Plant aloe = new Plant(\"Aloe\", 7);\naloe.grow(4);\naloe.grow(2);\nSystem.out.println(aloe.getHeight());"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-state-method",
+          "prompt": "Which of Plant's methods, apart from the constructor, change the values stored in the object?",
+          "hint": "Look for an assignment to an attribute inside each method.",
+          "options": [
+            {
+              "text": "grow only",
+              "correct": true
+            },
+            {
+              "text": "describe only",
+              "correct": false
+            },
+            {
+              "text": "grow and describe",
+              "correct": false
+            },
+            {
+              "text": "every method",
+              "correct": false
+            }
+          ],
+          "explain": "Only `grow` assigns to attributes (height and weeks). `describe` and `get_height` read them and return a value, so the object is unchanged.",
+          "verify": {
+            "kind": "choice",
+            "truth": "grow only"
+          }
+        }
+      ]
+    },
+    {
+      "id": "creating-objects",
+      "heading": "Creating objects",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One house plan can build a whole street. Painting one front door red changes no other house. Objects made from one class behave the same way."
+        },
+        {
+          "type": "definition",
+          "term": "instantiation",
+          "statement": "Creating a new object (an instance) from a class: memory is allocated for the object's own attributes, and the constructor runs to give them their starting values.",
+          "plain": "Making one real thing from the template."
+        },
+        {
+          "type": "text",
+          "text": "Java writes the type, the variable and `new`: `Plant fern = new Plant(\"Fern\", 12);`. Python calls the class like a function: `fern = Plant(\"Fern\", 12)`. In both, the arguments go to the [[constructor|constructor]] in the order of its [[parameter|parameters]]. You never pass `self` yourself."
+        },
+        {
+          "type": "text",
+          "text": "Dot notation calls a method on one object: `fern.grow(3)` runs `grow` with `self` (or `this`) set to `fern`, so only fern's attributes change."
+        },
+        {
+          "type": "text",
+          "text": "This driver code uses the Plant class from the first section."
+        },
+        {
+          "type": "code",
+          "id": "garden-driver",
+          "python": "fern = Plant(\"Fern\", 12)\nmint = Plant(\"Mint\", 5)\nfern.grow(3)\nmint.grow(4)\nmint.grow(2)\nprint(fern.describe())\nprint(mint.describe())",
+          "java": "Plant fern = new Plant(\"Fern\", 12);\nPlant mint = new Plant(\"Mint\", 5);\nfern.grow(3);\nmint.grow(4);\nmint.grow(2);\nSystem.out.println(fern.describe());\nSystem.out.println(mint.describe());",
+          "caption": "Driver code: two Plant objects."
+        },
+        {
+          "type": "text",
+          "text": "A trace shows that the two objects keep separate attributes. A blank cell means no change:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c|c|l} \\text{Line} & \\text{fern height} & \\text{fern weeks} & \\text{mint height} & \\text{mint weeks} & \\text{Output} \\\\ \\hline 1 & 12 & 0 & & & \\\\ 2 & & & 5 & 0 & \\\\ 3 & 15 & 1 & & & \\\\ 4 & & & 9 & 1 & \\\\ 5 & & & 11 & 2 & \\\\ 6 & & & & & \\text{\"Fern 15cm\"} \\\\ 7 & & & & & \\text{\"Mint 11cm\"} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Memory. Each object is stored on the heap, the area of memory for data created while a program runs, and holds only its own attribute values. The class, with its method code, is held once, however many objects there are."
+        },
+        {
+          "type": "figure",
+          "id": "7-3-objects-memory",
+          "alt": "Two Plant objects in memory after the driver code runs. On the left are two variables, fern and mint. An arrow labelled reference runs from fern to the first object box, which holds name Fern, height 15 and weeks 1. A second arrow labelled reference runs from mint to the second object box, which holds name Mint, height 11 and weeks 2. Both object boxes sit inside a dashed frame labelled Heap. On the right is one box for the Plant class, stored once, holding the code of the constructor and the methods grow, getHeight and describe. A dashed arrow labelled instance of runs from each object box to the Plant class box.",
+          "caption": "Each object has its own attribute values on the heap; the class is stored once."
+        },
+        {
+          "type": "example",
+          "id": "ex-garden-output",
+          "question": "State the output of the driver code.",
+          "steps": [
+            "Follow each object separately: fern starts at 12 and grows once by 3; mint starts at 5 and grows by 4, then by 2.",
+            "`describe` joins the name, a space, the height and `cm`."
+          ],
+          "answer": "It prints two lines: Fern 15cm, Mint 11cm.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "plant-class",
+            "python": "fern = Plant(\"Fern\", 12)\nmint = Plant(\"Mint\", 5)\nfern.grow(3)\nmint.grow(4)\nmint.grow(2)\nprint(fern.describe())\nprint(mint.describe())",
+            "java": "Plant fern = new Plant(\"Fern\", 12);\nPlant mint = new Plant(\"Mint\", 5);\nfern.grow(3);\nmint.grow(4);\nmint.grow(2);\nSystem.out.println(fern.describe());\nSystem.out.println(mint.describe());"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-create-cactus",
+          "question": "Construct code to create a Plant object called `cactus` with the name \"Cactus\" and a height of 20 cm, then make it grow by 2 cm. [4]",
+          "steps": [
+            "Check the constructor's parameter order: name first, then height.",
+            "Create the object, then call `grow` on that object."
+          ],
+          "answer": "Java: `Plant cactus = new Plant(\"Cactus\", 20);` then `cactus.grow(2);`. Python: `cactus = Plant(\"Cactus\", 20)` then `cactus.grow(2)`. Marks: 1 for the variable (in Java, declared with type Plant), 1 for calling the constructor (`new Plant(...)` in Java, `Plant(...)` in Python), 1 for the arguments in the constructor's order, name then height, and 1 for calling `grow` with 2 on cactus.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "declare cactus, call the constructor with name then height, call grow on it",
+            "requires": [
+              "new Plant",
+              "Plant(\"Cactus\", 20)",
+              "cactus.grow(2)",
+              [
+                "parameter order",
+                "constructor's order"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-class-object-memory",
+          "question": "Distinguish between the Plant class and a Plant object in terms of memory use while the program runs. [2]",
+          "steps": [
+            "Say what the class holds and how many times it is stored.",
+            "Say what each object holds, and where and when its memory is allocated."
+          ],
+          "answer": "The Plant class is stored once, holding the code of the constructor and methods that every Plant object shares. Each Plant object is allocated its own memory on the heap when it is instantiated, holding its own values of name, height and weeks, so two Plant objects take two separate blocks of memory.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "class stored once with shared method code; each object gets its own memory on the heap for its attribute values",
+            "requires": [
+              "stored once",
+              "on the heap",
+              [
+                "own values",
+                "its own values"
+              ]
+            ],
+            "forbids": [
+              "the class stores every object's values"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Thinking `b = a` copies an object. It copies the reference, so `a` and `b` then name the same object, and a change made through `b` shows through `a`. Only a constructor call makes a new object."
+        },
+        {
+          "type": "check",
+          "id": "check-two-basils",
+          "prompt": "Driver code: `a = Plant(\"Basil\", 10)`, then `b = Plant(\"Basil\", 10)`, then `b.grow(5)`. (Java: the same with `new`.) What does `a.get_height()` (Java: `a.getHeight()`) return?",
+          "hint": "How many times is the constructor called?",
+          "answer": {
+            "value": 10,
+            "tolerance": 0
+          },
+          "explain": "Two constructor calls make two separate objects. `b.grow(5)` changes only b, so a still has height 10.",
+          "verify": {
+            "kind": "output",
+            "truth": "plant-class",
+            "python": "a = Plant(\"Basil\", 10)\nb = Plant(\"Basil\", 10)\nb.grow(5)\nprint(a.get_height())",
+            "java": "Plant a = new Plant(\"Basil\", 10);\nPlant b = new Plant(\"Basil\", 10);\nb.grow(5);\nSystem.out.println(a.getHeight());"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-alias-basil",
+          "prompt": "Now the driver code is `a = Plant(\"Basil\", 10)`, then `b = a`, then `b.grow(5)`. (Java: `Plant b = a;`.) What does `a.get_height()` (Java: `a.getHeight()`) return?",
+          "hint": "How many times is the constructor called this time?",
+          "answer": {
+            "value": 15,
+            "tolerance": 0
+          },
+          "explain": "Only one object exists. `b = a` copies the reference, so a and b both name it, and `b.grow(5)` raises its height to 15.",
+          "verify": {
+            "kind": "output",
+            "truth": "plant-class",
+            "python": "a = Plant(\"Basil\", 10)\nb = a\nb.grow(5)\nprint(a.get_height())",
+            "java": "Plant a = new Plant(\"Basil\", 10);\nPlant b = a;\nb.grow(5);\nSystem.out.println(a.getHeight());"
+          }
+        }
+      ]
+    },
+    {
+      "id": "constructors",
+      "heading": "Constructors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A new phone sets itself up the moment you switch it on: a language, a clock, an empty contacts list. A constructor does that set-up for every new object."
+        },
+        {
+          "type": "definition",
+          "term": "constructor",
+          "statement": "A special method that runs automatically, once, when an object is instantiated, and sets the starting values of the object's attributes (its initial state), usually from the parameters passed in. In Java it has the same name as the class and no return type; in Python it is the method `__init__`.",
+          "plain": "The set-up code each new object runs once, as it is made."
+        },
+        {
+          "type": "text",
+          "text": "When `Plant fern = new Plant(\"Fern\", 12);` (Python: `fern = Plant(\"Fern\", 12)`) runs: 1. memory is allocated for a new Plant object; 2. the Plant constructor is called with \"Fern\" and 12; 3. it sets name to \"Fern\", height to 12 and weeks to 0; 4. a reference to the new object is stored in `fern`."
+        },
+        {
+          "type": "text",
+          "text": "Parameter or fixed value. An attribute can start from a [[parameter|parameter]] (name, height) or from a fixed value (weeks starts at 0 for every new plant). If a question says an attribute \"starts at\" a value, set it in the body; don't add a parameter for it."
+        },
+        {
+          "type": "text",
+          "text": "Same names. In Java, a parameter called `name` hides the attribute `name` inside the constructor. `this.name = name;` copies the parameter into the object's attribute. `name = name;` copies the parameter onto itself, and the attribute keeps its default. With a different parameter name, such as `String n`, `name = n;` works without `this.`; mark schemes accept both."
+        },
+        {
+          "type": "text",
+          "text": "Python works differently. `_name = name` without `self.` makes a local variable that disappears when `__init__` ends, so the object never gets the attribute. Always assign with `self.`."
+        },
+        {
+          "type": "text",
+          "text": "No constructor written. Java then supplies an empty one with no parameters, and any attribute declared without a starting value gets a default: 0 for number types, false for boolean, null for objects such as String. Writing any constructor removes that free one. In Python, a class with no `__init__` gives objects that start with no attributes of their own."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL, a Java class can have several constructors with different parameter lists (constructor overloading).",
+          "lesson": "7.7"
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-locker",
+          "question": "A school needs a class Locker. Each locker has a number and an owner's name, both given when the object is created, and a count of the times it has been opened, which starts at 0. Construct the class with its attributes and constructor. [4]",
+          "steps": [
+            "Pick the parameters: only the number and the owner are given at creation.",
+            "Set both attributes from the parameters, with `this.` or `self.`.",
+            "Set the count to 0 in the body. The full answer is in the code block below; its `open_door` (Java `openDoor`) and `report` methods are extra, so you can test it."
+          ],
+          "answer": "The code block below earns all 4 marks: 1 for declaring the three private attributes with their types (Java) or creating all three with `self.` in `__init__` (Python); 1 for the constructor header with the two parameters and no return type (Java `public Locker(int number, String owner)`, Python `def __init__(self, number, owner):`); 1 for setting number and owner from the parameters with `this.` or `self.`; 1 for setting the times-opened count to 0 rather than taking it as a parameter.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "header with number and owner, both assigned with this/self, count set to 0",
+            "requires": [
+              "public Locker(int number, String owner)",
+              "def __init__(self, number, owner)",
+              [
+                "this.",
+                "self."
+              ],
+              [
+                "to 0",
+                "count to 0"
+              ]
+            ],
+            "forbids": [
+              "public void Locker"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "locker-class",
+          "python": "class Locker:\n    def __init__(self, number, owner):\n        self._number = number\n        self._owner = owner\n        self._times_opened = 0\n\n    def open_door(self):\n        self._times_opened = self._times_opened + 1\n\n    def report(self):\n        return str(self._number) + \" \" + self._owner + \" \" + str(self._times_opened)",
+          "java": "public class Locker {\n    private int number;\n    private String owner;\n    private int timesOpened;\n\n    public Locker(int number, String owner) {\n        this.number = number;\n        this.owner = owner;\n        this.timesOpened = 0;\n    }\n\n    public void openDoor() {\n        timesOpened = timesOpened + 1;\n    }\n\n    public String report() {\n        return number + \" \" + owner + \" \" + timesOpened;\n    }\n}",
+          "caption": "Answer to the worked example, with two methods added for testing."
+        },
+        {
+          "type": "check",
+          "id": "check-locker-report",
+          "prompt": "Using the Locker class above: `box = Locker(31, \"Ines\")` (Java: `Locker box = new Locker(31, \"Ines\");`), then `open_door()` is called on box twice (Java: `openDoor()`). What does printing `box.report()` show?",
+          "hint": "The count starts at 0 in the constructor; each call adds 1.",
+          "options": [
+            {
+              "text": "31 Ines 2",
+              "correct": true
+            },
+            {
+              "text": "31 Ines 0",
+              "correct": false
+            },
+            {
+              "text": "31 Ines 1",
+              "correct": false
+            },
+            {
+              "text": "Ines 31 2",
+              "correct": false
+            }
+          ],
+          "explain": "The constructor sets the number to 31, the owner to Ines and the count to 0. Two calls raise the count to 2, and `report` joins number, owner and count with spaces.",
+          "verify": {
+            "kind": "output",
+            "truth": "locker-class",
+            "python": "box = Locker(31, \"Ines\")\nbox.open_door()\nbox.open_door()\nprint(box.report())",
+            "java": "Locker box = new Locker(31, \"Ines\");\nbox.openDoor();\nbox.openDoor();\nSystem.out.println(box.report());"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-locker-operations",
+          "question": "List the operations that happen when `Locker box = new Locker(31, \"Ines\");` (Python: `box = Locker(31, \"Ines\")`) runs. [4]",
+          "steps": [
+            "No code is needed: describe the steps in the order they happen.",
+            "One marking point per operation."
+          ],
+          "answer": "Memory is allocated for a new Locker object. The Locker constructor is called with the arguments 31 and \"Ines\". It sets number to 31 and owner to \"Ines\" from the parameters, and sets the times-opened count to 0. A reference to the new object is stored in the variable box.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "memory allocated; constructor called with the arguments; attributes set, count to 0; reference stored in box",
+            "requires": [
+              "memory is allocated",
+              "constructor is called",
+              "count to 0",
+              "reference to the new object"
+            ],
+            "forbids": [
+              "copy of the class"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "The class below has one bug in its constructor."
+        },
+        {
+          "type": "code",
+          "id": "ticket-bug",
+          "python": "class Ticket:\n    def __init__(self, seat, price):\n        self._seat = seat\n        _price = price\n\n    def get_price(self):\n        return self._price",
+          "java": "public class Ticket {\n    private String seat;\n    private int price;\n\n    public Ticket(String seat, int price) {\n        this.seat = seat;\n        price = price;\n    }\n\n    public int getPrice() {\n        return price;\n    }\n}",
+          "caption": "A Ticket class with a constructor bug."
+        },
+        {
+          "type": "check",
+          "id": "check-ticket-bug",
+          "prompt": "A ticket is made with seat \"C4\" and price 9, and then its price is asked for. What goes wrong?",
+          "hint": "Look at the line that handles the price in the constructor. Where does the value end up?",
+          "options": [
+            {
+              "text": "the price is never stored in the object",
+              "correct": true
+            },
+            {
+              "text": "the seat is never stored in the object",
+              "correct": false
+            },
+            {
+              "text": "the constructor needs a return type",
+              "correct": false
+            },
+            {
+              "text": "nothing: the price returned is 9",
+              "correct": false
+            }
+          ],
+          "explain": "Java: `price = price;` copies the parameter onto itself, so the attribute stays 0 and `getPrice()` returns 0. Python: `_price = price` makes a local variable, so `get_price()` crashes because the object has no `_price`. Fix: `this.price = price;` or `self._price = price`.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the price is never stored in the object"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Giving a Java constructor a return type, as in `public void Plant(...)`. That makes it an ordinary method, so `new Plant(\"Fern\", 12)` no longer compiles. A constructor has no return type, not even `void`."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A constructor runs automatically, once, when an object is instantiated, and sets the starting values of the object's attributes, each from a parameter or a fixed value. Java: same name as the class, no return type. Python: `def __init__(self, ...)`."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Class versus object: the class is the template, stored once with the method code; each object is one instance, allocated its own memory on the heap for its own attribute values."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Creating an object: Java `Plant p = new Plant(\"Fern\", 12);`, Python `p = Plant(\"Fern\", 12)`. Arguments go in the constructor's parameter order; never pass `self`."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "When a Java constructor's parameter has the attribute's name, `this.name = name;` sets the attribute and `name = name;` sets nothing. In a Python method, an assignment without `self.` makes a local variable, not an attribute."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A Java class with no constructor written gets an empty no-parameter one, with attributes declared without a value at 0, false or null; writing any constructor removes it."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing `name = name;` (Java) or `_name = name` (Python) in a constructor. The attribute is never set: write `this.name = name;` or `self._name = name`.",
+    "Answering \"construct a constructor that initialises all attributes\" with an empty constructor. Take each given value as a parameter and set every attribute, including those with a fixed starting value.",
+    "Leaving `self` out of a Python method header. Python passes the object in automatically, so the call gets one argument too many.",
+    "Thinking `b = a` makes a second object. Both variables then refer to the same object; only a constructor call makes a new one.",
+    "Putting the arguments in a different order from the constructor's parameters. They are matched by position, so the values land in the wrong attributes or the code fails."
+  ],
+  "examTips": [
+    "Paper 2, \"Construct the constructor\": marks go for the header (Java: the class name, no return type; Python: `def __init__(self, ...)`), the parameters the question gives, and setting every attribute, including fixed starting values.",
+    "\"Construct code to create an object\": in Java write the type, the variable, `new` and the arguments in the constructor's order; in Python the variable and the class call. Use the exact values in the question.",
+    "\"Distinguish between a class and an object\": say what each is and how each uses memory, and name the question's class. Mark schemes have capped answers that never mention it.",
+    "\"List the operations\" when an object is created: one point each, in order: memory allocated, constructor called with the arguments, attributes set, reference stored in the variable."
+  ],
+  "readingMinutes": 25
+}

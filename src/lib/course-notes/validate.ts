@@ -58,7 +58,7 @@ export const VERIFY_KINDS: Record<string, KindSpec> = {
   // Computer science: the printed output of a code block in this lesson (truth: its id; python / java / setup are
   // the question's own extra lines: calls, or the SQL that builds the tables shown), a number in another base, and
   // a Boolean expression or truth-table column.
-  output: { optional: ["python", "java", "setup", "dp"], on: ["example", "choice", "numeric"] },
+  output: { optional: ["python", "java", "setup", "dp", "uses"], on: ["example", "choice", "numeric"] },
   base: { required: ["base"], optional: ["bits"], on: ANSWER },
   boolean: { optional: ["minimal", "column", "vars"], on: ANSWER },
 };
@@ -266,6 +266,13 @@ export function validateLesson(lesson: Lesson, ctx: ValidationContext): string[]
     if (code.sql !== undefined && ("python" in verify || "java" in verify)) fail(path, `${id}: an SQL code block takes setup (the tables), not python / java calls`);
     if (code.sql === undefined && "setup" in verify) fail(path, `${id}: setup is for SQL code blocks`);
     if (code.sql === undefined && ("python" in verify) !== ("java" in verify)) fail(path, `${id}: give the extra lines in both languages (python and java) or in neither`);
+    if ("uses" in verify) {
+      const uses = (verify as { uses?: unknown }).uses;
+      if (code.sql !== undefined) fail(path, `${id}: uses is for Python/Java blocks; SQL takes setup`);
+      else if (!Array.isArray(uses) || !uses.length || uses.some((ref) => typeof ref !== "string" || ref === verify.truth || !codeBlocks.get(ref) || codeBlocks.get(ref)!.sql !== undefined)) {
+        fail(path, `${id}: verify output uses must list other Python/Java code blocks in this lesson, run first in order (got ${JSON.stringify(uses)})`);
+      }
+    }
   };
 
   lesson.sections.forEach((section, s) => section.blocks.forEach((block, b) => {

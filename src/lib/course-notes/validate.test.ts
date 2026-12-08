@@ -254,6 +254,11 @@ describe("verify blocks", () => {
     expect(withBlocks(code, example({ kind: "output", truth: "code-sum", setup: "CREATE TABLE t (x);" }))).toEqual([expect.stringContaining("setup is for SQL")]);
     expect(withBlocks(sql, example({ kind: "output", truth: "code-q", setup: "CREATE TABLE Student (name TEXT);" }))).toEqual([]);
     expect(withBlocks(sql, example({ kind: "output", truth: "code-q", python: "x", java: "y" }))).toEqual([expect.stringContaining("takes setup")]);
+    const node = { type: "code", id: "code-node", python: "class Node:\n    pass", java: "class Node {\n}" } as Block;
+    expect(withBlocks(node, code, example({ kind: "output", truth: "code-sum", uses: ["code-node"] }))).toEqual([]);
+    expect(withBlocks(node, code, example({ kind: "output", truth: "code-sum", uses: ["code-missing"] }))).toEqual([expect.stringContaining("uses must list")]);
+    expect(withBlocks(code, sql, example({ kind: "output", truth: "code-sum", uses: ["code-q"] }))).toEqual([expect.stringContaining("uses must list")]);
+    expect(withBlocks(node, sql, example({ kind: "output", truth: "code-q", uses: ["code-node"] }))).toEqual([expect.stringContaining("uses is for Python/Java")]);
     expect(withBlocks({ type: "code", id: "code-one", python: "x = 1" } as Block)).toEqual([expect.stringContaining("python and java together")]);
     expect(withBlocks({ type: "code", id: "code-two", python: "", java: "int x;" } as Block)).toEqual([expect.stringContaining("python is empty")]);
     expect(withBlocks({ type: "code", id: "code-three", python: "if x:\n\ty = 1", java: "int x;" } as Block)).toEqual([expect.stringContaining("tab characters")]);

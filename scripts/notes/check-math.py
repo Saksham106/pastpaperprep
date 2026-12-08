@@ -196,6 +196,10 @@ def required_half_unit(value, precision):
 
 
 def main():
+    if sys.argv[1:2] in (["--help"], ["-h"]):
+        print("usage: check-math.py [--course <slug>] [<item> ...]\n"
+              "       check-math.py [--course <slug>] --verify <item> <id> '<answer>'")
+        return 0
     slug, argv = take_course(sys.argv[1:])
     use_course(slug)
     if argv[:1] == ["--verify"] and len(argv) == 4:

@@ -1,0 +1,885 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "8.4",
+  "slug": "binary-search-trees",
+  "title": "Binary search trees",
+  "level": "AHL",
+  "topic": 8,
+  "summary": "A [[binary-search-tree|binary search tree (BST)]] keeps values in order as they arrive: smaller values go left and larger values go right, at every [[node|node]]. Search, insertion and deletion each follow one path down from the root.",
+  "goals": [
+    {
+      "text": "Describe how a BST organises data: nodes with left and right [[reference|references]], smaller values left and larger right.",
+      "bullets": [
+        "B4.1.4"
+      ]
+    },
+    {
+      "text": "Insert values into a BST, and sketch the tree a given input order builds.",
+      "bullets": [
+        "B4.1.4"
+      ]
+    },
+    {
+      "text": "Search a BST, trace the search, and give its Big O for a balanced tree and a chain.",
+      "bullets": [
+        "B4.1.4"
+      ]
+    },
+    {
+      "text": "Traverse a BST in-order, pre-order and post-order, in code and by hand.",
+      "bullets": [
+        "B4.1.4"
+      ]
+    },
+    {
+      "text": "Delete a leaf, a node with one child and a node with two children.",
+      "bullets": [
+        "B4.1.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "6.6",
+    "6.14",
+    "6.16",
+    "8.1",
+    "8.2"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "BST",
+    "binary tree insertion",
+    "in-order pre-order post-order",
+    "delete a node from a binary search tree",
+    "sketch a binary search tree"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-sorted",
+      "prompt": "A [[binary-search|binary search]] of a list only works if the list is…",
+      "hint": "Each step throws away half the list. When is that safe?",
+      "options": [
+        {
+          "text": "stored in a linked list",
+          "correct": false
+        },
+        {
+          "text": "sorted into order",
+          "correct": true
+        },
+        {
+          "text": "made of whole numbers only",
+          "correct": false
+        }
+      ],
+      "explain": "Discarding half is only safe in sorted data. Revise it in {{lesson:6.14}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "sorted into order"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-base-case",
+      "prompt": "What stops a recursive method calling itself forever?",
+      "hint": "Which case can the method answer straight away?",
+      "options": [
+        {
+          "text": "a base case that returns without another call",
+          "correct": true
+        },
+        {
+          "text": "a loop around the recursive call",
+          "correct": false
+        },
+        {
+          "text": "the method's return type",
+          "correct": false
+        }
+      ],
+      "explain": "A base case returns without calling again. Revise it in {{lesson:6.16}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a base case that returns without another call"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-list-node",
+      "prompt": "In a singly linked list, what does each node hold?",
+      "hint": "How does one node lead to the next?",
+      "options": [
+        {
+          "text": "data only, stored beside the next node",
+          "correct": false
+        },
+        {
+          "text": "an index and the data",
+          "correct": false
+        },
+        {
+          "text": "data and a reference to the next node",
+          "correct": true
+        }
+      ],
+      "explain": "Data plus a reference to the next node. Revise it in {{lesson:8.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "data and a reference to the next node"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "structure",
+      "heading": "How a BST organises data",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A gym's app holds thousands of member numbers, and members join every day. A sorted array searches fast, but each new number means shifting others along; a binary search tree needs no shifting."
+        },
+        {
+          "type": "text",
+          "text": "A tree is made of nodes joined by links, each from a parent down to a child. The top node is the root; a node with no children is a leaf; a node together with everything below it is a subtree. In a binary tree, each node has at most two children, a left child and a right child."
+        },
+        {
+          "type": "definition",
+          "term": "binary search tree (BST)",
+          "statement": "A binary tree in which, for every node, all values in its left subtree are smaller than the node's value and all values in its right subtree are larger.",
+          "plain": "Smaller to the left, larger to the right, at every node."
+        },
+        {
+          "type": "figure",
+          "id": "8-4-member-tree",
+          "alt": "A binary search tree of nine numbers, drawn with the root at the top and a line from each parent down to each child. The root is 52. Its left child is 29 and its right child is 74. 29 has left child 17 and right child 41. 41 has only a left child, 35. 74 has left child 63 and right child 86. 63 has only a right child, 68. The leaves are 17, 35, 68 and 86.",
+          "caption": "Figure 1: nine member numbers in a BST, used throughout the lesson."
+        },
+        {
+          "type": "text",
+          "text": "At the root, 52's left subtree holds only smaller values and its right subtree only larger ones. The same is true at every node."
+        },
+        {
+          "type": "text",
+          "text": "Each node stores the data, a reference to its left child and a reference to its right child. A missing child's reference is `None` in Python or `null` in Java. The `Node` class is in the next section's code."
+        },
+        {
+          "type": "text",
+          "text": "Why use one. A search follows one path down, a new value is linked in as a leaf without shifting, and the values can be listed in order at any time. So it suits data that is searched and changed often."
+        },
+        {
+          "type": "example",
+          "id": "ex-node-structure",
+          "question": "Describe what each node of a binary search tree stores. [3]",
+          "steps": [
+            "Name what the node holds, then what each reference leads to."
+          ],
+          "answer": "Each node holds a data item, such as a record or a number. It holds a reference to its left child, the root of the subtree of smaller values. It holds a reference to its right child, the root of the subtree of larger values. A reference is null when that child is missing.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "data, a reference to the left child, a reference to the right child, null when a child is missing",
+            "requires": [
+              "data",
+              "reference to its left child",
+              "reference to its right child",
+              "null"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-left-of-63",
+          "prompt": "63 in Figure 1 has no left child yet. Which value could go there and keep the tree a BST?",
+          "hint": "That spot is in 63's left subtree and also in 52's right subtree.",
+          "options": [
+            {
+              "text": "48, as it is smaller than 63",
+              "correct": false
+            },
+            {
+              "text": "66, as it is close to 63",
+              "correct": false
+            },
+            {
+              "text": "57, as it is between 52 and 63",
+              "correct": true
+            },
+            {
+              "text": "70, as it is smaller than 74",
+              "correct": false
+            }
+          ],
+          "explain": "It must be smaller than 63 and, being in 52's right subtree, larger than 52. Only 57 fits; 48 breaks the rule at the root.",
+          "verify": {
+            "kind": "choice",
+            "truth": "57, as it is between 52 and 63"
+          }
+        }
+      ]
+    },
+    {
+      "id": "insert",
+      "heading": "Inserting values and sketching a BST",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Figure 1 was built by adding 52, 29, 74, 17, 41, 63, 86, 35, 68, one at a time. Each value starts at the root and goes left if smaller, right if larger, until the child it needs is empty. It is attached there as a new leaf."
+        },
+        {
+          "type": "text",
+          "text": "Trace: adding 35, the eighth value. $\\begin{array}{c|c|c} \\text{node} & \\text{35 < node?} & \\text{next} \\\\ \\hline 52 & \\text{yes} & \\text{left: } 29 \\\\ 29 & \\text{no} & \\text{right: } 41 \\\\ 41 & \\text{yes} & \\text{left is empty: attach } 35 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "No existing node moves. Here a value already in the tree is ignored; a question that allows duplicates gives a rule such as \"equal values go right\"."
+        },
+        {
+          "type": "code",
+          "id": "bst-insert",
+          "python": "class Node:\n    def __init__(self, value):\n        self.value = value\n        self.left = None    # reference to the left child\n        self.right = None   # reference to the right child\n\n\nclass BST:\n    def __init__(self):\n        self.root = None\n\n    def add(self, value):\n        self.root = self.insert(self.root, value)\n\n    def insert(self, node, value):\n        if node is None:              # base case: an empty subtree\n            return Node(value)        # the new node goes here, as a leaf\n        if value < node.value:\n            node.left = self.insert(node.left, value)\n        elif value > node.value:\n            node.right = self.insert(node.right, value)\n        return node                   # a duplicate value is ignored\n",
+          "java": "class Node {\n    int value;\n    Node left;    // reference to the left child\n    Node right;   // reference to the right child\n\n    Node(int value) {\n        this.value = value;\n        this.left = null;\n        this.right = null;\n    }\n}\n\nclass BST {\n    Node root = null;\n\n    void add(int value) {\n        root = insert(root, value);\n    }\n\n    Node insert(Node node, int value) {\n        if (node == null) {               // base case: an empty subtree\n            return new Node(value);       // the new node goes here, as a leaf\n        }\n        if (value < node.value) {\n            node.left = insert(node.left, value);\n        } else if (value > node.value) {\n            node.right = insert(node.right, value);\n        }\n        return node;                      // a duplicate value is ignored\n    }\n}\n",
+          "caption": "Insertion. `add` starts at the root; `insert` does the work."
+        },
+        {
+          "type": "text",
+          "text": "`insert` is [[recursion|recursive]]: it calls itself on the left or right subtree until it reaches the base case, an empty subtree, where it creates the node. Each call returns its subtree's root, which links the new leaf to its parent."
+        },
+        {
+          "type": "example",
+          "id": "ex-insert-recursive",
+          "question": "A BST has root 40, with left child 22 and right child 61; 22 has a right child, 30. Explain why inserting 27 into this tree is recursive. [3]",
+          "steps": [
+            "Trace 27: left at 40, right at 22, left at 30, whose left child is empty.",
+            "Any three of the four sentences below earn the marks."
+          ],
+          "answer": "The insertion starts at the root, 40. It compares 27 with the node's value and picks a subtree: 27 is smaller, so the left subtree, rooted at 22. It then calls itself on that subtree, so the steps repeat at 22 and 30. It stops at an empty subtree, the base case, where 27 is attached as 30's left child.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "starts at the root; compares and picks a subtree; calls itself on that subtree; stops at an empty subtree, the base case",
+            "requires": [
+              "starts at the root",
+              "picks a subtree",
+              "calls itself",
+              "empty subtree",
+              "base case"
+            ],
+            "forbids": [
+              "right child of 30",
+              "replaces"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Sketching a BST. Add the values in the order given, each from the root; the first is the root. Order matters: values added in increasing order all go right, making a chain (Figure 2)."
+        },
+        {
+          "type": "figure",
+          "id": "8-4-chain",
+          "alt": "A binary search tree shaped like a chain, drawn with a line from each parent down to its child. The root is 14. 14 has only a right child, 26; 26 has only a right child, 37; 37 has only a right child, 48; and 48 has only a right child, 59, which is the only leaf. No node has a left child.",
+          "caption": "Figure 2: 14, 26, 37, 48 and 59 added in increasing order make a chain."
+        },
+        {
+          "type": "example",
+          "id": "ex-sketch-names",
+          "question": "These names are added, in this order, to an empty BST ordered alphabetically: Mira, Femi, Tariq, Cleo, Jun, Sana, Zoe, Hugo. Sketch the tree. [3]",
+          "steps": [
+            "Mira is first, so it is the root. Femi goes left of Mira and Tariq right.",
+            "Cleo goes left of Femi and Jun right of Femi. Sana goes left of Tariq and Zoe right of Tariq.",
+            "Hugo: left at Mira, right at Femi, left at Jun. Figure 3 shows the sketch."
+          ],
+          "answer": "Mira is the root. Femi is the left child of Mira and Tariq is the right child of Mira. Cleo is the left child of Femi and Jun is the right child of Femi. Sana is the left child of Tariq and Zoe is the right child of Tariq. Hugo is the left child of Jun.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "root Mira; Femi, Tariq; Cleo, Jun under Femi; Sana, Zoe under Tariq; Hugo left of Jun",
+            "requires": [
+              "Mira is the root",
+              "Femi is the left child of Mira",
+              "Tariq is the right child of Mira",
+              "Cleo is the left child of Femi",
+              "Jun is the right child of Femi",
+              "Sana is the left child of Tariq",
+              "Zoe is the right child of Tariq",
+              "Hugo is the left child of Jun"
+            ],
+            "forbids": [
+              "Hugo is the right child",
+              "Hugo is the left child of Femi"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "8-4-names-tree",
+          "alt": "A binary search tree of eight names in alphabetical order, drawn with a line from each parent down to each child. The root is Mira. Its left child is Femi and its right child is Tariq. Femi has left child Cleo and right child Jun. Jun has only a left child, Hugo. Tariq has left child Sana and right child Zoe. The leaves are Cleo, Hugo, Sana and Zoe.",
+          "caption": "Figure 3: the names tree from the example."
+        },
+        {
+          "type": "example",
+          "id": "ex-insert-steps",
+          "question": "Without writing code, describe the steps to insert a new value into a binary search tree. [5]",
+          "steps": [
+            "Cover the empty tree, then the walk down, then where the node goes."
+          ],
+          "answer": "Create a new node holding the value, with empty left and right references. If the tree is empty, make the new node the root. Otherwise, start at the root and compare the new value with the current node's value. If it is smaller, move to the left child; if larger, to the right child. Repeat until the child you need to move to is empty. Attach the new node in that place.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "new node; empty tree gives the root; start at root; smaller left, larger right; repeat until empty; attach",
+            "requires": [
+              "new node",
+              "make the new node the root",
+              "start at the root",
+              "smaller",
+              "left child",
+              "larger",
+              "right child",
+              "until the child you need to move to is empty",
+              "attach the new node"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ivy",
+          "prompt": "Ivy is added to the names tree in Figure 3. Where does it go?",
+          "hint": "Start at Mira and compare alphabetically at each node.",
+          "options": [
+            {
+              "text": "left child of Jun",
+              "correct": false
+            },
+            {
+              "text": "right child of Femi",
+              "correct": false
+            },
+            {
+              "text": "right child of Hugo",
+              "correct": true
+            },
+            {
+              "text": "left child of Hugo",
+              "correct": false
+            }
+          ],
+          "explain": "Ivy goes left at Mira, right at Femi, left at Jun and right at Hugo, whose right child is empty. A new value never replaces a node.",
+          "verify": {
+            "kind": "choice",
+            "truth": "right child of Hugo"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-add-45",
+          "prompt": "The tree in Figure 1 is built, then `tree.add(45)` runs. Which reference now leads to the new node?",
+          "hint": "Compare 45 with each node from 52 down until a child is empty.",
+          "options": [
+            {
+              "text": "tree.root.left.right",
+              "correct": false
+            },
+            {
+              "text": "tree.root.left.right.right",
+              "correct": true
+            },
+            {
+              "text": "tree.root.left.right.left.right",
+              "correct": false
+            },
+            {
+              "text": "tree.root.left.left.right",
+              "correct": false
+            }
+          ],
+          "explain": "45 goes left at 52, right at 29 and right at 41, whose right child is empty: `tree.root.left.right.right`.",
+          "verify": {
+            "kind": "choice",
+            "truth": "tree.root.left.right.right"
+          }
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "heading": "Searching a BST",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Member 68 taps in at the door, and the app must find 68 at once."
+        },
+        {
+          "type": "text",
+          "text": "To search, start at the root. If the target equals the node's value, it is found; if smaller, move left; if larger, move right. Reaching an empty child means it isn't in the tree."
+        },
+        {
+          "type": "figure",
+          "id": "8-4-search-path",
+          "alt": "The same nine-number binary search tree: root 52; 52 has left child 29 and right child 74; 29 has left child 17 and right child 41; 41 has left child 35; 74 has left child 63 and right child 86; 63 has right child 68. The nodes 52, 74, 63 and 68 and the three lines joining them are highlighted in a second colour: the path a search for 68 follows from the root, going right at 52, left at 74 and right at 63.",
+          "caption": "Figure 4: a search for 68 visits 52, 74, 63 and 68."
+        },
+        {
+          "type": "code",
+          "id": "bst-search",
+          "python": "def search(root, target):\n    current = root\n    while current is not None:\n        if target == current.value:\n            return True\n        if target < current.value:\n            current = current.left\n        else:\n            current = current.right\n    return False",
+          "java": "static boolean search(Node root, int target) {\n    Node current = root;\n    while (current != null) {\n        if (target == current.value) {\n            return true;\n        }\n        if (target < current.value) {\n            current = current.left;\n        } else {\n            current = current.right;\n        }\n    }\n    return false;\n}",
+          "caption": "Search, given the root, as in `search(tree.root, 68)`. It uses the `Node` and `BST` classes from the insertion code."
+        },
+        {
+          "type": "text",
+          "text": "Trace of `search(tree.root, 68)` on Figure 1. $\\begin{array}{c|c|c|c} \\text{current} & \\text{68 = current?} & \\text{68 < current?} & \\text{returns} \\\\ \\hline 52 & \\text{no} & \\text{no} & \\\\ 74 & \\text{no} & \\text{yes} & \\\\ 63 & \\text{no} & \\text{no} & \\\\ 68 & \\text{yes} & & \\text{true} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Big O. A search makes at most one comparison per level. A balanced tree has about $\\log_2 n$ levels, so a search is O(log n); 20 levels hold over a million values. A chain (Figure 2) has $n$ levels, so the worst case is O(n). Insertion and deletion follow the same path, so they share these Big Os."
+        },
+        {
+          "type": "text",
+          "text": "This is binary search ({{lesson:6.14}}) built into the structure."
+        },
+        {
+          "type": "example",
+          "id": "ex-search-38",
+          "question": "Trace `search(tree.root, 38)` on the tree in Figure 1. State the values 38 is compared with, and what the function returns. [3]",
+          "steps": [
+            "Compare at each node and go left or right until the child needed is empty: $\\begin{array}{c|c|c|c} \\text{current} & \\text{38 = current?} & \\text{38 < current?} & \\text{returns} \\\\ \\hline 52 & \\text{no} & \\text{yes} & \\\\ 29 & \\text{no} & \\text{no} & \\\\ 41 & \\text{no} & \\text{yes} & \\\\ 35 & \\text{no} & \\text{no} & \\\\ \\text{empty} & & & \\text{false} \\end{array}$"
+          ],
+          "answer": "38 is compared with 52, 29, 41 and 35. The search then reaches an empty child, so it returns false (False in Python).",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "compared with 52, 29, 41, 35; returns false",
+            "requires": [
+              "52, 29, 41 and 35",
+              "empty",
+              "returns false"
+            ],
+            "forbids": [
+              "returns true"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-bst-vs-list",
+          "question": "Explain why a balanced binary search tree of n values can be searched with far fewer comparisons than a linked list of the same values. [4]",
+          "steps": [
+            "Give the list's search method and worst case, then what one BST comparison achieves."
+          ],
+          "answer": "A linked list can only be followed node by node from the head, so its search is sequential: in the worst case all n nodes are checked, which is O(n). In a BST, each comparison decides left or right, so a whole subtree is skipped. In a balanced tree each comparison roughly halves the values left. So about log2 n comparisons are needed: O(log n).",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "list sequential, O(n) worst case; BST comparison skips a subtree, halves, O(log n) when balanced",
+            "requires": [
+              "sequential",
+              "worst case",
+              "O(n)",
+              "subtree is skipped",
+              "halves",
+              "O(log n)"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-search-count",
+          "prompt": "The tree in Figure 1 is built. `search(tree.root, target)` is called with 35, 36, 68 and 70 in turn. How many calls return true?",
+          "hint": "A call returns false when it reaches an empty child.",
+          "answer": {
+            "value": 2,
+            "tolerance": 0
+          },
+          "explain": "35 and 68 are found. 36 ends at 35's empty right child, and 70 at 68's empty right child.",
+          "verify": {
+            "kind": "output",
+            "truth": "bst-search",
+            "python": "tree = BST()\nfor value in [52, 29, 74, 17, 41, 63, 86, 35, 68]:\n    tree.add(value)\nfound = 0\nfor target in [35, 36, 68, 70]:\n    if search(tree.root, target):\n        found = found + 1\nprint(found)",
+            "java": "BST tree = new BST();\nint[] values = {52, 29, 74, 17, 41, 63, 86, 35, 68};\nfor (int value : values) {\n    tree.add(value);\n}\nint found = 0;\nint[] targets = {35, 36, 68, 70};\nfor (int target : targets) {\n    if (search(tree.root, target)) {\n        found = found + 1;\n    }\n}\nSystem.out.println(found);",
+            "uses": [
+              "bst-insert"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-chain-bigo",
+          "prompt": "A BST is built from n customer numbers that arrive in increasing order. What is the worst-case time complexity of searching it?",
+          "hint": "What shape does increasing input make (Figure 2)?",
+          "options": [
+            {
+              "text": "O(log n), because each comparison halves the tree",
+              "correct": false
+            },
+            {
+              "text": "O(n), because the tree is a chain",
+              "correct": true
+            },
+            {
+              "text": "O(1), because the root is checked first",
+              "correct": false
+            },
+            {
+              "text": "O(n log n), because the data is sorted",
+              "correct": false
+            }
+          ],
+          "explain": "Every value goes right, so the tree is a chain, and a search may compare with all n nodes: O(n). Halving needs a balanced tree.",
+          "verify": {
+            "kind": "choice",
+            "truth": "O(n), because the tree is a chain"
+          }
+        }
+      ]
+    },
+    {
+      "id": "traversal",
+      "heading": "Traversing a BST",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Each month the gym prints every member number in order, visiting every node once."
+        },
+        {
+          "type": "definition",
+          "term": "tree traversal",
+          "statement": "Visiting every node of a tree exactly once, in a set order. A binary tree has three standard orders: in-order, pre-order and post-order.",
+          "plain": "A route that calls at every node once."
+        },
+        {
+          "type": "text",
+          "text": "Unlike an array's [[traversal|traversal]] ({{lesson:6.6}}), a [[tree-traversal|tree traversal]] has no single next item. The order says when a node is visited relative to its subtrees."
+        },
+        {
+          "type": "text",
+          "text": "In-order: left subtree, then the node, then the right subtree. Pre-order: the node, then left, then right. Post-order: left, then right, then the node."
+        },
+        {
+          "type": "text",
+          "text": "Each subtree follows the same rule, so the traversals are recursive; the base case is an empty subtree. Only the print line moves."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-post",
+          "question": "Construct a recursive function `post_order(node)` (Java: `static void postOrder(Node node)`) that prints the values of the subtree rooted at `node` in post-order. [5]",
+          "steps": [
+            "Base case: if `node` is empty, print nothing.",
+            "Otherwise call `post_order` on the left child, then on the right child, then print the value. The answer is in the code block below."
+          ],
+          "answer": "The function tests whether the node is empty, the base case. If not, it makes a recursive call on the left child, then a recursive call on the right child, and prints the node's value after both calls. Marks go to the header, the empty test, each call and the print's position.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "base case empty test; recursive call left, recursive call right, then print the node",
+            "requires": [
+              "base case",
+              "recursive call on the left child",
+              "recursive call on the right child",
+              "prints the node's value",
+              "after both calls"
+            ]
+          },
+          "check": {
+            "type": "check",
+            "id": "check-postorder",
+            "prompt": "The tree in Figure 1 is built. What does `post_order(tree.root)` (Java: `postOrder(tree.root)`) print?",
+            "hint": "Post-order prints a node after both of its subtrees, so the root comes last.",
+            "options": [
+              {
+                "text": "52 29 17 41 35 74 63 68 86",
+                "correct": false
+              },
+              {
+                "text": "17 29 35 41 52 63 68 74 86",
+                "correct": false
+              },
+              {
+                "text": "17 35 41 29 68 63 86 74 52",
+                "correct": true
+              },
+              {
+                "text": "86 68 63 74 35 41 17 29 52",
+                "correct": false
+              }
+            ],
+            "explain": "Left subtree: 17, 35, 41, 29. Right subtree: 68, 63, 86, 74. Then the root, 52. The others are pre-order, in-order and pre-order reversed.",
+            "verify": {
+              "kind": "output",
+              "truth": "bst-traverse",
+              "python": "tree = BST()\nfor value in [52, 29, 74, 17, 41, 63, 86, 35, 68]:\n    tree.add(value)\npost_order(tree.root)\nprint()",
+              "java": "BST tree = new BST();\nint[] values = {52, 29, 74, 17, 41, 63, 86, 35, 68};\nfor (int value : values) {\n    tree.add(value);\n}\npostOrder(tree.root);\nSystem.out.println();",
+              "uses": [
+                "bst-insert"
+              ]
+            }
+          }
+        },
+        {
+          "type": "code",
+          "id": "bst-traverse",
+          "python": "def in_order(node):\n    if node is not None:\n        in_order(node.left)\n        print(node.value, end=\" \")\n        in_order(node.right)\n\n\ndef pre_order(node):\n    if node is not None:\n        print(node.value, end=\" \")\n        pre_order(node.left)\n        pre_order(node.right)\n\n\ndef post_order(node):\n    if node is not None:\n        post_order(node.left)\n        post_order(node.right)\n        print(node.value, end=\" \")",
+          "java": "static void inOrder(Node node) {\n    if (node != null) {\n        inOrder(node.left);\n        System.out.print(node.value + \" \");\n        inOrder(node.right);\n    }\n}\n\nstatic void preOrder(Node node) {\n    if (node != null) {\n        System.out.print(node.value + \" \");\n        preOrder(node.left);\n        preOrder(node.right);\n    }\n}\n\nstatic void postOrder(Node node) {\n    if (node != null) {\n        postOrder(node.left);\n        postOrder(node.right);\n        System.out.print(node.value + \" \");\n    }\n}",
+          "caption": "Answer to the example above: `post_order` (Java: `postOrder`), with the other two traversals. Call each with the root, as in `in_order(tree.root)`."
+        },
+        {
+          "type": "text",
+          "text": "In-order on Figure 1 prints 17 29 35 41 52 63 68 74 86. A BST's in-order output is always ascending, because each node prints after its smaller left subtree and before its larger right subtree."
+        },
+        {
+          "type": "text",
+          "text": "By hand: trace a line anticlockwise around the tree from the root, hugging every node. Pre-order lists a node as you pass its left side, in-order underneath it, post-order on its right side."
+        },
+        {
+          "type": "text",
+          "text": "Uses. In-order lists a BST in ascending order. Pre-order puts parents before children, so re-adding its output to an empty BST rebuilds the same tree. Post-order puts children first, so it suits deleting a whole tree. Every traversal is O(n)."
+        },
+        {
+          "type": "example",
+          "id": "ex-preorder-output",
+          "question": "The tree in Figure 1 is built. State the output of `pre_order(tree.root)` (Java: `preOrder(tree.root)`). [2]",
+          "steps": [
+            "Print 52, then its left subtree in pre-order (29, 17, 41, 35), then its right subtree (74, 63, 68, 86)."
+          ],
+          "answer": "It prints 52 29 17 41 35 74 63 68 86.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "bst-traverse",
+            "python": "tree = BST()\nfor value in [52, 29, 74, 17, 41, 63, 86, 35, 68]:\n    tree.add(value)\npre_order(tree.root)\nprint()",
+            "java": "BST tree = new BST();\nint[] values = {52, 29, 74, 17, 41, 63, 86, 35, 68};\nfor (int value : values) {\n    tree.add(value);\n}\npreOrder(tree.root);\nSystem.out.println();",
+            "uses": [
+              "bst-insert"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rebuild",
+          "prompt": "The tree in Figure 1 is printed with `in_order` (Java: `inOrder`). The printed values are then added, in that order, to an empty BST. What shape is the new tree?",
+          "hint": "Which value is printed first, and is each later value larger or smaller?",
+          "options": [
+            {
+              "text": "the same shape as Figure 1",
+              "correct": false
+            },
+            {
+              "text": "a chain from 17 down to 86, every link to a right child",
+              "correct": true
+            },
+            {
+              "text": "a chain from 86 down to 17, every link to a left child",
+              "correct": false
+            },
+            {
+              "text": "a balanced tree with 52 at the root",
+              "correct": false
+            }
+          ],
+          "explain": "In-order output is ascending, so 17 is the root and each later value goes right: a chain. Descending input would chain left, and pre-order output would rebuild Figure 1.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a chain from 17 down to 86, every link to a right child"
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete",
+      "heading": "Deleting a node",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A member leaves, and the tree must stay a BST without their number. Find the node; what happens next depends on its children."
+        },
+        {
+          "type": "text",
+          "text": "Leaf. Set its parent's reference to null: deleting 17 from Figure 1 sets 29's left reference to null."
+        },
+        {
+          "type": "text",
+          "text": "One child. Link the parent straight to that child, so the child's subtree moves up a level. Deleting 63 sets 74's left reference to 68."
+        },
+        {
+          "type": "text",
+          "text": "Two children. Find the in-order successor, the smallest value in the right subtree: go right once, then left until there is no left child. Copy its value into the node, then delete the successor from the right subtree, an easy case as it has no left child."
+        },
+        {
+          "type": "text",
+          "text": "The in-order predecessor (the largest value in the left subtree) works too, and mark schemes accept either; say which you use."
+        },
+        {
+          "type": "code",
+          "id": "bst-delete",
+          "python": "def remove(node, value):\n    if node is None:                         # value not in the tree\n        return None\n    if value < node.value:\n        node.left = remove(node.left, value)\n    elif value > node.value:\n        node.right = remove(node.right, value)\n    else:                                    # this is the node to delete\n        if node.left is None:                # a leaf, or a right child only\n            return node.right\n        if node.right is None:               # a left child only\n            return node.left\n        successor = node.right               # two children: find the\n        while successor.left is not None:    # smallest value on the right\n            successor = successor.left\n        node.value = successor.value\n        node.right = remove(node.right, successor.value)\n    return node",
+          "java": "static Node remove(Node node, int value) {\n    if (node == null) {                      // value not in the tree\n        return null;\n    }\n    if (value < node.value) {\n        node.left = remove(node.left, value);\n    } else if (value > node.value) {\n        node.right = remove(node.right, value);\n    } else {                                 // this is the node to delete\n        if (node.left == null) {             // a leaf, or a right child only\n            return node.right;\n        }\n        if (node.right == null) {            // a left child only\n            return node.left;\n        }\n        Node successor = node.right;         // two children: find the\n        while (successor.left != null) {     // smallest value on the right\n            successor = successor.left;\n        }\n        node.value = successor.value;\n        node.right = remove(node.right, successor.value);\n    }\n    return node;\n}",
+          "caption": "Deletion with the in-order successor. `remove` returns the subtree's new root, as `insert` does, so call it as `tree.root = remove(tree.root, 52)`."
+        },
+        {
+          "type": "example",
+          "id": "ex-delete-root",
+          "question": "The tree in Figure 1 is built, then `tree.root = remove(tree.root, 52)` deletes the root using the in-order successor. Sketch the new tree and state the output of `pre_order(tree.root)` (Java: `preOrder(tree.root)`). [4]",
+          "steps": [
+            "52 has two children. Go right to 74, then left to 63, which has no left child: 63 is the successor.",
+            "Copy 63 into the root, then delete the old 63. It has one child, 68, so 74's left reference now leads to 68.",
+            "Read the new tree (Figure 5) in pre-order."
+          ],
+          "answer": "It prints 63 29 17 41 35 74 68 86.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "bst-delete",
+            "python": "tree = BST()\nfor value in [52, 29, 74, 17, 41, 63, 86, 35, 68]:\n    tree.add(value)\ntree.root = remove(tree.root, 52)\npre_order(tree.root)\nprint()",
+            "java": "BST tree = new BST();\nint[] values = {52, 29, 74, 17, 41, 63, 86, 35, 68};\nfor (int value : values) {\n    tree.add(value);\n}\ntree.root = remove(tree.root, 52);\npreOrder(tree.root);\nSystem.out.println();",
+            "uses": [
+              "bst-insert",
+              "bst-traverse"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "8-4-after-delete",
+          "alt": "The binary search tree after 52 is deleted, drawn with a line from each parent down to each child. The root is now 63. Its left child is 29 and its right child is 74. 29 has left child 17 and right child 41, and 41 has only a left child, 35. 74 has left child 68 and right child 86. The leaves are 17, 35, 68 and 86. The two nodes that changed place, 63 at the root and 68 under 74, are highlighted in a second colour.",
+          "caption": "Figure 5: Figure 1's tree after deleting 52."
+        },
+        {
+          "type": "example",
+          "id": "ex-why-successor",
+          "question": "Explain why replacing a deleted node's value with its in-order successor keeps the tree a binary search tree. [3]",
+          "steps": [
+            "Compare the successor with the values on each side of the deleted node."
+          ],
+          "answer": "The successor comes from the deleted node's right subtree, so it is larger than every value in the left subtree. It is the smallest value in the right subtree, so it is smaller than every value that stays in the right subtree. So the BST rule still holds at that node.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "successor larger than all of the left subtree, smaller than the rest of the right subtree, so the rule holds",
+            "requires": [
+              "right subtree",
+              "larger than every value in the left subtree",
+              "smallest value in the right subtree",
+              "smaller than every value",
+              "rule still holds"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-delete-29",
+          "prompt": "29 in Figure 1 has two children. It is deleted using the in-order successor. Which value takes its place?",
+          "hint": "Go right once from 29, then left as far as you can.",
+          "options": [
+            {
+              "text": "41, its right child",
+              "correct": false
+            },
+            {
+              "text": "35, the smallest value in its right subtree",
+              "correct": true
+            },
+            {
+              "text": "17, its left child",
+              "correct": false
+            },
+            {
+              "text": "52, its parent",
+              "correct": false
+            }
+          ],
+          "explain": "Right to 41, then left to 35. Using 41 would leave the smaller 35 in its right subtree.",
+          "verify": {
+            "kind": "choice",
+            "truth": "35, the smallest value in its right subtree"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-delete-74",
+          "prompt": "The tree in Figure 1 is built. Then `tree.root = remove(tree.root, 74)` runs, followed by `pre_order(tree.root)` (Java: `preOrder`). What is printed?",
+          "hint": "74 has two children. Find the smallest value in its right subtree.",
+          "options": [
+            {
+              "text": "52 29 17 41 35 63 68",
+              "correct": false
+            },
+            {
+              "text": "52 29 17 41 35 86 63 68",
+              "correct": true
+            },
+            {
+              "text": "17 29 35 41 52 63 68 86",
+              "correct": false
+            },
+            {
+              "text": "52 29 17 41 35 86 68",
+              "correct": false
+            }
+          ],
+          "explain": "The successor, 86, replaces 74 and the old 86 leaf goes; 63 and 68 stay on its left.",
+          "verify": {
+            "kind": "output",
+            "truth": "bst-delete",
+            "python": "tree = BST()\nfor value in [52, 29, 74, 17, 41, 63, 86, 35, 68]:\n    tree.add(value)\ntree.root = remove(tree.root, 74)\npre_order(tree.root)\nprint()",
+            "java": "BST tree = new BST();\nint[] values = {52, 29, 74, 17, 41, 63, 86, 35, 68};\nfor (int value : values) {\n    tree.add(value);\n}\ntree.root = remove(tree.root, 74);\npreOrder(tree.root);\nSystem.out.println();",
+            "uses": [
+              "bst-insert",
+              "bst-traverse"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A binary search tree (BST) is a binary tree in which, at every node, all values in the left subtree are smaller and all values in the right subtree are larger. Its in-order traversal lists the values in ascending order."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "BST search, insertion and deletion each follow one path down from the root: O(log n) when the tree is balanced, O(n) in the worst case (a chain, as built from sorted input)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "BST insert: from the root, go left if the new value is smaller and right if it is larger, until the child you need is empty; attach the new node there as a leaf."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Binary tree traversals: in-order is left subtree, node, right subtree; pre-order is node, left, right; post-order is left, right, node. Each is O(n). Adding a BST's pre-order output to an empty BST rebuilds the same tree."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "BST delete: unlink a leaf; replace a node that has one child with that child; give a node with two children the value of its in-order successor (the smallest value in its right subtree), then delete the successor."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Checking a new value against its parent only. It must fit every node above it, so always walk down from the root.",
+    "Saying a BST search is always O(log n). That needs a balanced tree; a chain built from sorted input is O(n).",
+    "Deleting a node with two children by moving a child up into its place. Copy in the in-order successor (or predecessor), then delete that node.",
+    "Putting the print in the wrong place in a traversal: before both recursive calls is pre-order, between them in-order, after both post-order."
+  ],
+  "examTips": [
+    "\"Sketch\" a BST (Paper 2): add the values one at a time from the root, each child clearly left or right of its parent. Most nodes placed correctly still earns partial credit, so place every value.",
+    "\"Construct\" a recursive tree method (Paper 2): marks go to the test for an empty node, a recursive call on each child, and the node's own work in the right place."
+  ],
+  "readingMinutes": 33
+}

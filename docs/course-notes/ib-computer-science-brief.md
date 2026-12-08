@@ -64,12 +64,12 @@ Students use these notes to learn a topic from scratch and to revise before Pape
    - a figure, a code block or a table where it helps;
    - for an algorithm, a trace on a small input;
    - a check.
-2. **Theory lessons (theme A)** teach the "describe / explain / compare / evaluate" answers Paper 1 asks for. Worked examples are `explanation` answers that match their marks: one marking point per sentence. Where the topic suits the case study (emerging technology, ethics, networks, ML), add one short 4–6 mark "apply to a scenario" example on an invented scenario.
+2. **Theory lessons (theme A)** teach the "describe / explain / compare / evaluate" answers Paper 1 asks for. Worked examples are `explanation` answers that match their marks: one marking point per sentence. Descriptive sections take one worked example each; keep a theory lesson to about 5–7 examples in all. Where the topic suits the case study (emerging technology, ethics, networks, ML), add one short 4–6 mark "apply to a scenario" example on an invented scenario.
 3. **Programming lessons (theme B)** teach code that runs:
    - each algorithm is a code block, traced on a small input in a trace table;
    - then checks that ask what it prints, what a variable holds after a line, which line has the bug, or what the Big O is;
-   - at least one worked example per lesson is a "construct" task (write the method), with a full answer in both languages and the marks it would earn.
-4. **The exam's no-code question.** Paper 2 always has one algorithmic-thinking question with no code ("describe the steps", "complete the flowchart"). In programming lessons where it fits, include one "describe the steps without code" example.
+   - at least one worked example per lesson is a "construct" task (write the method), with a full answer in both languages and the marks it would earn (layout under Answers).
+4. **The exam's no-code question.** Paper 2 always has one algorithmic-thinking question with no code ("describe the steps", "complete the flowchart"). In programming lessons where it fits, include one "describe the steps without code" example. Its steps must include the loop and when it stops ("repeat from step 2 until…"); mark schemes give a mark for each.
 5. **Content owned elsewhere** is linked with `{{lesson:x.y}}`, not re-taught.
 
 ## Computer science writing
@@ -108,8 +108,8 @@ Students use these notes to learn a topic from scratch and to revise before Pape
   - `ArrayList` uses `.size()`, `.get(i)` and `.add(x)`;
   - Python has no `++`.
 - **Inline code** goes in backticks in any prose: `` `total = total + n` ``. Don't put a backtick or a `$` inside code.
-- **Trace tables** are a KaTeX `array` in a text block or a check prompt. Use one column per variable plus an "Output" column, and one row each time a value changes, in execution order. Leave unchanged cells blank, as the mark schemes do. Write strings in quotes inside `\text{}`.
-- **Truth tables** are KaTeX arrays too. Put inputs first, rows counting up in binary (000, 001, …), then the output column.
+- **Trace tables** are a KaTeX `array` in a text block or a check prompt. Use one column per variable plus an "Output" column, in execution order. Give one row each time a value changes, or, for a loop, one row per pass with the columns in the order the loop body changes them. Leave unchanged cells blank, as the mark schemes do. The traced line must be exactly what the Output column shows (trace `print(f(x))`, not `f(x)`). Write strings in quotes inside `\text{}`.
+- **Truth tables** are KaTeX arrays too. Put inputs first, rows counting up in binary (000, 001, …), then the output column. Row labels and 3-bit inputs are written plainly, not grouped in fours. A truth-table construct is worth one mark per two correct rows (8 rows = [4]).
 
 ## Figures
 
@@ -119,8 +119,10 @@ Students use these notes to learn a topic from scratch and to revise before Pape
   - Render it with `python3 -I R/scripts/cs_diagrams.py <spec> src/content/notes/ib-computer-science/figures/<figure id>.svg`.
   - Look at it: `R/scripts/preview_svg.sh /tmp/cs-<item> <svg>` writes a PNG you can Read. Check that nothing overlaps, every box and arrow is labelled, and the picture matches the text.
   - Fix every `WARNING:` it prints.
-- **Logic circuits** must give `"expression"`. The renderer fails unless the circuit computes it, so a circuit and its expression can't disagree. Use the standard gate shapes (the helper draws them). The guide names AND, OR, NOT, NAND, NOR, XOR and XNOR.
+- **Logic circuits** must give `"expression"`. The renderer fails unless the circuit computes it, so a circuit and its expression can't disagree. Wires tangle when a later gate reads an input directly; feed inputs to the first column of gates where you can, and try input orders until the preview is clean. Use the standard gate shapes (the helper draws them). The guide names AND, OR, NOT, NAND, NOR, XOR and XNOR.
 - **Trees** with `"bst": true` are checked for order.
+- **K-maps** use the `kmap` form: Gray-code labels, values and group loops (wrap-around groups drawn open at the edge). The helper checks each group and, given `expression`, that the groups give it.
+- **Arrays being searched or sorted** use `cells`; grey out discarded parts with `dim`.
 - **Flowcharts** use the standard symbols: terminal, process, decision, input/output, subroutine. Label decision exits Yes/No.
 - **The figure block's `alt` is exactly the spec's `alt`.** It becomes the SVG `<title>`, and `python3 -I R/scripts/check_figures.py . <item>` checks it.
 - **Alt text** describes exactly what the SVG shows: every box, arrow and label, and the direction of each arrow (errata rules 33 and 43).
@@ -140,20 +142,28 @@ Each example and check carries `"verify": { "kind": …, "truth": …, …option
 - **What code prints: `output`.** `truth` is the id of a code block in this lesson.
   - Add `python` and `java` lines (both or neither) to run after the block, such as the call the question makes: `"python": "print(find(scores, 42))"`, `"java": "System.out.println(find(scores, 42));"`.
   - For SQL, add `setup` (the `CREATE TABLE` and `INSERT` lines that build the question's table) instead.
-  - The gate runs the code. An example's ANSWER must state the output and no other numbers ("It prints 3 7 11."). A multiple-choice option must be exactly the output. A numeric check's value must equal the printed number.
+  - The gate runs the code. An example's ANSWER is the bare output, with no other numbers ("It prints 3 7 11."; put line numbers and reasons in the steps). A multiple-choice option must be exactly the output (output options are exempt from the 3-letter-word rule). A numeric check's value must equal the printed number.
+  - Code that crashes fails the gate, so a "find the bug" check is a `choice` about the block ("the loop condition"), never an `output` check on buggy code.
+  - `"uses": ["code-node", "code-insert"]` runs earlier code blocks first, in order. Show a class or helper once and let later blocks use it; never repeat it in every block. In Java each block keeps its own form (classes, static methods, or statements).
+  - If the lesson shows the calling code as its own block, repeat those lines in `python`/`java` so the check runs what the student sees.
+  - Tree answers (insert, delete, sketch): pin the shape with an `output` check on a traversal (pre-order fixes a BST's shape), and give a sketch example `explanation` phrases, one per parent–child link ("31 is the left child of 47").
   - Python and Java must print the same, so avoid output that the two languages format differently: floats, the way a whole list prints, and `True`/`true`.
   - Java isn't run on this Mac yet (the gate warns); read your Java line by line.
-- **Number bases: `base`.** `"base": 2 | 8 | 10 | 16`, with an optional `"bits"`. `truth` is the value computed from the question: `"128 + 32 + 16 + 4 + 2"`, `"11*16 + 6"`. The answer marks its base (`$1011\,0110_2$`).
+- **Number bases: `base`.** `"base": 2 | 8 | 10 | 16` is the base of the *answer*, with an optional `"bits"`. `truth` is the value computed from the question: `"128 + 32 + 16 + 4 + 2"`, `"11*16 + 6"`. When the question gives a decimal number to convert, write `"Integer(157)"`. The answer marks its base (`$1011\,0110_2$`).
 - **Boolean expressions: `boolean`.** `truth` is the question's expression or circuit in words: `"NOT (A AND B) OR C"`.
   - The answer must be logically equivalent to it.
-  - `"minimal": true` also requires the simplest form; use it for simplification and K-map answers.
-  - `"column": true` (with `"vars": "A B C"`) checks a truth-table output column written as 0s and 1s.
-- **Calculations** (file sizes, transmission times, Big O counts, bits needed): `exact`, `rounded` or `numeric`, with `unit` where it matters.
-- **Word answers in multiple choice:** `choice`, with options as words or short phrases. Write distractors from real misconceptions: the pack's mark-scheme lines and the verifier list below.
+  - `"minimal": true` also requires the simplest form; use it for simplification and K-map answers. It compares against the simplest AND/OR/NOT form, so write minimal answers with AND, OR and NOT only.
+  - `"column": true` (with `"vars": "A B C"`) checks a truth-table output column written as 0s and 1s. Write columns in maths, `$0\ 1\ 1\ 0$`, so reading time counts them as one item, not one word per digit.
+  - For a word problem ("the alarm sounds when at least two sensors…"), `truth` is your reading of the words as an expression. The gate can't check that reading, so state it in the steps.
+- **Calculations** (file sizes, transmission times, Big O counts, bits needed, a trace value): `numeric` with `dp` (0 for whole numbers) and `unit` where it matters, e.g. `{"kind": "numeric", "truth": "48/4", "dp": 0}`. The validator rejects `exact` on numeric checks.
+- **Answer endings.** The checkers read the value after the answer's last `=` or `:`, so an ANSWER ends with the value, column or expression and nothing after it.
+- **Word answers in multiple choice:** `choice`, with options as words or short phrases. Write distractors from real misconceptions: the pack's mark-scheme lines and the verifier list below. A Big O option leads with a word: "logarithmic, O(log n)". Each check's `explain` names the mistake behind every wrong option.
 - **Prose answers in worked examples** ("Define", "Describe", "Explain", "Compare", "Evaluate", "Discuss", "Construct" with code): `explanation`.
   - `requires` lists the marking points as phrases the answer must contain. An entry can be a list of alternatives.
   - `forbids` lists misconception phrases.
-  - Write the full answer, one marking point per sentence, sized to the marks. A "construct" answer puts the method in a code block in the steps, and the ANSWER says what it does and the marks it earns. Check that code with an `output` check on the same block.
+  - Write the full answer, one marking point per sentence, sized to the marks.
+  - Example: "Explain why a binary search needs sorted data. [2]" → `{"kind": "explanation", "truth": "compares with the middle; sorted order lets it discard a half", "requires": [["sorted", "in order"], ["discard", "eliminate", "half"]], "forbids": ["faster on unsorted"]}`, with the answer "It compares the target with the middle item. Only sorted data lets it discard the half that can't hold the target."
+  - **Construct layout.** Steps are text and can't hold code, so the answer's code goes in a `code` block straight after the example, with a caption ("Answer to the example above"). The ANSWER says what the code does and the marks it earns. Give that block its own `output` check. The question must state every value the answer uses (errata rule 28).
 - **Checks** are multiple choice or numeric only. Test exam skill, not the sentence just read:
   - what a code fragment prints;
   - a variable's value after a loop;
@@ -167,6 +177,8 @@ Each example and check carries `"verify": { "kind": …, "truth": …, …option
   - which ML algorithm suits a scenario.
 
   Hints nudge without giving the answer away. Every check that asks about code points to a code block with an `output` check, or is a `choice` about the code. At least one check per programming section must make the student run code in their head.
+
+  Never a check answerable by reading the trace table, example or definition just above it (use a new input or a new case), and no definition-recall multiple choice that restates the block above.
 - **`truth` is computed, never typed back in.** For `output`, the code is the truth. For a file size, write `"1920*1080*24/8/10**6"`. A check's key must follow from what the question states (errata rule 28).
 
 ## Originality, glossary, length
@@ -176,19 +188,21 @@ Each example and check carries `"verify": { "kind": …, "truth": …, …option
   - A lint fails any block that shares 3+ numbers with a pack question (2 of them not round), and any 8-word run copied from the pack (including the guide).
   - Pack code is old IB pseudocode; never translate a pack algorithm line by line into Python or Java.
   - Standard algorithms (linear search, bubble sort, a BST insert) are common knowledge. Write your own version with your own names.
+  - The lint also catches standard textbook phrases the guide uses ("the address bus carries the address of the memory location"). Reword them in your own sentence.
 - **Glossary links:**
   - The first prose use of every planned term you own or use must be a `[[id|label]]` link.
-  - `validate-lesson.mjs --fix` adds the links and never links inside code. Afterwards, read your goals and definition blocks and remove any duplicate or crowded links it added: one link per term per section, at most two in a goal line.
+  - `validate-lesson.mjs --fix` adds the links and never links inside code. It links the first exact match only, sometimes inside a worked answer or a goal, and misses other forms ("index" for "indexes"). Afterwards read the lesson: move links to the first prose use, add the ones it missed by hand, and remove duplicate or crowded ones: one link per term per section, at most two in a goal line.
   - Link to terms other items own; never define them.
+  - A longer term that contains a shorter one ("binary search tree (BST)" contains "binary search") is matched only as written in the plan. Write it in full at its first use, or `--fix` links the shorter term inside it.
   - In SL content, don't link a term owned by an AHL lesson: explain it in plain words.
 - **Prerequisites:** start from the pack's `prerequisites`.
 - **Sections and examples:**
   - Group related understandings into few teaching sections: 1 understanding → 2–3 sections; 2–3 → 3–4; more → 4–6. Count an understanding whose bullets list many separate items as several.
-  - Two worked examples in a section that teaches an algorithm, a calculation or a conversion; one in a short descriptive section. AHL examples don't count towards an SL section's number.
+  - Two worked examples in a section that teaches an algorithm, a calculation or a conversion; one in a short descriptive section. In a lesson with four or more algorithm sections (an ADT's operations), one worked example plus a code-tracing check per section is enough. AHL examples don't count towards an SL section's number.
   - Every section has at least one check.
 - **Length:**
   - Run `validate-lesson.mjs --fix`, which sets `readingMinutes`; code counts towards it.
-  - Aim for 15–25 minutes, up to 30 for code-heavy lessons and exam-skills lessons.
+  - Aim for 15–25 minutes, up to 30 for code-heavy lessons, theory lessons covering four or more understandings or bullets, and exam-skills lessons.
   - In an SL lesson with HL content, the SL path is the binding limit (≤ 25 min), and the HL blocks may take the total to 30.
   - Never more than 35 minutes. Cut repetition and wordy prose before examples, and record any overrun in writer notes.
 - **Interactives:** none for this course.
@@ -223,7 +237,10 @@ Read the lesson blind, against the pack, the guide and this brief. Work out ever
    - each figure matches its alt text.
 2. **General statements.** For every definition, rule, cheat-sheet line, takeaway and exam tip, look for a counterexample or an unstated condition (errata rule 1). Check these classic errors explicitly:
    - **Hardware:**
-     - the PC holds the address of the next instruction;
+     - the PC holds the address of the next instruction, and is incremented during the fetch (a jump overwrites it later);
+     - the PC's address goes to the MAR along the address bus (mark schemes give a mark for naming it);
+     - the ALU does arithmetic and logic (calculations, comparisons), not loads or stores;
+     - clock speed counts pulses, not fetch–decode–execute cycles;
      - the MAR holds an address and the MDR holds data or an instruction;
      - the address bus is one-way (CPU to memory) and the data bus two-way;
      - cache is faster and smaller than RAM, and hit/miss is explained correctly;
@@ -242,7 +259,8 @@ Read the lesson blind, against the pack, the guide and this brief. Work out ever
      - NAND and NOR are universal;
      - XOR is 1 when the inputs differ;
      - De Morgan's laws stated correctly;
-     - K-map groups are powers of 2 and can wrap around.
+     - K-map groups are powers of 2 and can wrap around;
+     - a word problem's expression: re-derive it from the words by hand, because the gate only checks the answer against the writer's expression.
    - **Networks:**
      - the order of the TCP/IP layers and each protocol's layer;
      - IP addresses are logical and MAC addresses physical;
@@ -264,7 +282,8 @@ Read the lesson blind, against the pack, the guide and this brief. Work out ever
      - classification versus regression versus clustering.
    - **Programming:**
      - off-by-one errors in loop bounds (`range(n)` stops at n − 1);
-     - binary search needs sorted data;
+     - binary search needs sorted data (on unsorted data it can still hit the target by chance, so say "may miss", not "always fails");
+     - a "describe the steps" answer includes the loop and the stopping condition;
      - Big O cases named (best, worst, average);
      - bubble sort's early exit makes its best case O(n);
      - selection sort is O(n²) in every case;
@@ -276,7 +295,11 @@ Read the lesson blind, against the pack, the guide and this brief. Work out ever
      - encapsulation means private attributes reached through methods;
      - inheritance is an "is-a" relationship and aggregation "has-a";
      - overloading (same name, different parameters) versus overriding (a subclass redefines);
-     - Python has no true private, only the `_name` / `__name` conventions. Say so when you compare it with Java.
+     - Python has no true private, only the `_name` / `__name` conventions. Say so when you compare it with Java;
+     - Java's defaults (0, false, null) apply only to fields declared without a starting value;
+     - static and class methods take no `self`; any assignment to `self.x` creates an attribute, not only the constructor;
+     - mark schemes accept `this.x = x` and a constructor whose parameter has a different name;
+     - memory answers name the heap: objects are stored on the heap, the class once.
    - **ADTs (HL):**
      - stack LIFO, queue FIFO;
      - BST in-order traversal gives sorted order;
@@ -298,7 +321,8 @@ Read the lesson blind, against the pack, the guide and this brief. Work out ever
    - a stuck 16-year-old could follow it;
    - each trace table is complete and right;
    - checks test exam skill and their hints help;
-   - figures match the text.
+   - figures match the text;
+   - every owned glossary term is linked at least once in prose outside its definition block (the gate misses a term that only appears as a definition's term).
 7. **Originality:** no pack or specimen set-up, scenario, data or code reused, and no guide wording.
 
 Then:
@@ -335,7 +359,7 @@ CHECKS: validate-lesson <PASS/FAIL>; check_figures <PASS/FAIL>; wrong-answer pro
 - **`choice` options** are words: each needs a word of 3+ letters and no maths. A code-output option is an `output` check, not a `choice`.
 - **No markdown bold or italics** in text blocks: the renderer doesn't draw them. Start a line with a label word and a full stop ("Base case. …") instead.
 - **Code inside JSON:** newlines are `\n`, quotes are `\"`, and backslashes are doubled. Read the rendered block back with `node scripts/notes/validate-lesson.mjs`; a code block that doesn't parse fails it.
-- **`papers`** comes from the pack's `paperCounts` at both levels.
+- **`papers`** follows the 2027 papers, not the pack's old-exam counts: theme A (topics 1–4) → Paper 1, theme B (topics 5–8) → Paper 2, at both levels: `["P1"]` or `["P2"]`.
 - **A term owned by another item** gets a glossary link and, if needed, a one-line reminder, never a `definition` block.
 
 ## Exam-skills lessons (9.1–9.2)

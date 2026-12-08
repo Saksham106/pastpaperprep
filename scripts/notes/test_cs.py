@@ -107,6 +107,12 @@ LESSON = {"sections": [{"blocks": [
      "java": "static int total(int[] items) {\n    int t = 0;\n    for (int n : items) {\n        t = t + n;\n    }\n    return t;\n}"},
     {"type": "code", "id": "code-avg", "python": "print(7 / 2)", "java": "System.out.println(7 / 2.0);"},
     {"type": "code", "id": "code-bad", "python": "print(1 / 0)", "java": "System.out.println(1 / 0);"},
+    {"type": "code", "id": "code-node", "python": "class Node:\n    def __init__(self, value):\n        self.value = value\n        self.next = None",
+     "java": "class Node {\n    int value;\n    Node next;\n\n    Node(int value) {\n        this.value = value;\n    }\n}"},
+    {"type": "code", "id": "code-chain", "python": "def chain(values):\n    head = None\n    for v in values:\n        n = Node(v)\n        n.next = head\n        head = n\n    return head",
+     "java": "static Node chain(int[] values) {\n    Node head = null;\n    for (int v : values) {\n        Node n = new Node(v);\n        n.next = head;\n        head = n;\n    }\n    return head;\n}"},
+    {"type": "code", "id": "code-walk", "python": "node = chain([1, 2, 3])\nwhile node is not None:\n    print(node.value)\n    node = node.next",
+     "java": "Node node = chain(new int[]{1, 2, 3});\nwhile (node != null) {\n    System.out.println(node.value);\n    node = node.next;\n}"},
     {"type": "code", "id": "code-sql", "sql": "SELECT name FROM Student WHERE age > 16 ORDER BY name;"},
 ]}]}
 SETUP = "CREATE TABLE Student (name TEXT, age INTEGER); INSERT INTO Student VALUES ('Ola', 17), ('Ben', 15), ('Amy', 18);"
@@ -168,11 +174,23 @@ def test_java_wrapping():
     assert main == "Demo"
 
 
+def test_uses_runs_earlier_blocks_first():
+    vk.check_spec({"kind": "output", "truth": "code-walk", "uses": ["code-node", "code-chain"]})
+    outputs = out("code-walk", uses=["code-node", "code-chain"])
+    assert cs_run.tokens(outputs["python"]) == ["3", "2", "1"]
+    fails(lambda: out("code-walk"), ValueError)
+    fails(lambda: out("code-walk", uses=["code-missing"]), ValueError)
+    fails(lambda: out("code-sql", setup=SETUP, uses=["code-node"]), ValueError)
+    source, main = cs_run.java_combined([LESSON["sections"][0]["blocks"][i]["java"] for i in (3, 4, 5)])
+    assert main == "Main" and source.index("class Node") < source.index("class Main") < source.index("static Node chain") < source.index("public static void main") < source.index("Node node = chain")
+
+
 def test_java_runs_when_a_jdk_is_installed():
     if cs_run.java_tools() is None:
         raise Skip("no JDK")
     outputs = out("code-sum", python="print(total([3, 4, 5]))", java="System.out.println(total(new int[]{3, 4, 5}));")
     assert outputs["java"].strip() == "12"
+    assert cs_run.tokens(out("code-walk", uses=["code-node", "code-chain"])["java"]) == ["3", "2", "1"]
 
 
 if __name__ == "__main__":

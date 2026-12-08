@@ -107,7 +107,7 @@ KINDS = {
     "formula": {"optional": ["match", "given"], "on": ["example", "choice"]},
     "explanation": {"required": ["requires"], "optional": ["forbids"], "on": ["example"]},
     # Computer science (see k_output, k_base, k_boolean).
-    "output": {"optional": ["python", "java", "setup", "dp"], "on": ["example", "choice", "numeric"]},
+    "output": {"optional": ["python", "java", "setup", "dp", "uses"], "on": ["example", "choice", "numeric"]},
     "base": {"required": ["base"], "optional": ["bits"], "on": ["example", "choice"]},
     "boolean": {"optional": ["minimal", "column", "vars"], "on": ["example", "choice"]},
 }
@@ -1193,13 +1193,13 @@ _DIGITS = {2: "01", 8: "0-7", 10: "0-9", 16: "0-9A-Fa-f"}
 
 def _numerals(text, base):
     """[(digits, marked)] for each numeral in `text` readable in `base`; marked = it carries the base as a subscript
-    (_2, _{16}, ₁₆) or a prefix (0b, 0o, 0x). Digit groups split by single spaces (1011 0110, B6 3F, 65 535) join up."""
+    (_2, _{16}, ₁₆) or a prefix (0b, 0o, 0x). Digit groups split by single spaces (1011 0110, 1001 111, B6 3F, 65 535) join up."""
     text = str(text).replace("$", " ").replace("\\,", " ").replace("\\;", " ").replace("\\ ", " ").replace("~", " ")
     text = re.sub(r"\\(?:text|mathrm|texttt)\s*\{([^{}]*)\}", r"\1", text)
     text = re.sub("[₀-₉]+", lambda m: "_{" + "".join(_SUBSCRIPT[ch] for ch in m.group(0)) + "}", text)
     digits = _DIGITS[base]
     prefix = {2: "0b", 8: "0o", 16: "0x"}.get(base, "")
-    group = {2: "{4}", 8: "{3}", 10: "{3}", 16: "{2,4}"}[base]
+    group = {2: "{1,4}", 8: "{1,3}", 10: "{3}", 16: "{1,4}"}[base]
     pattern = re.compile(
         rf"(?<![\w.])({prefix})?([{digits}]+(?: [{digits}]{group})*)(_\{{?{base}\}}?)?(?![\w.])" if prefix
         else rf"(?<![\w.])()([{digits}]+(?: [{digits}]{group})*)(_\{{?{base}\}}?)?(?![\w.])"
