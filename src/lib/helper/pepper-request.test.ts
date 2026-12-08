@@ -37,11 +37,12 @@ describe("parsePepperRequest files", () => {
     ]);
   });
 
-  it("refuses too many, too big, too long, fake or mixed-with-marking files rather than trimming them", () => {
+  it("refuses too many, too big, fake or mixed-with-marking files rather than trimming them", () => {
     const one = { name: "a.jpg", dataUrl: photo };
     expect(parsePepperRequest({ ...body, files: [one, one, one, one] })).toBeNull();
     expect(parsePepperRequest({ ...body, files: [{ name: "big.jpg", dataUrl: `data:image/jpeg;base64,${"A".repeat(HELPER_MAX_FILES_CHARS)}` }] })).toBeNull();
-    expect(parsePepperRequest({ ...body, files: [{ name: "long.pdf", dataUrl: pdf(HELPER_MAX_PDF_PAGES + 1) }] })).toBeNull();
+    // Pages are the route's job (pdf-pages.ts): the parser only checks the file is a PDF at all.
+    expect(parsePepperRequest({ ...body, files: [{ name: "long.pdf", dataUrl: pdf(HELPER_MAX_PDF_PAGES + 1) }] })?.files).toHaveLength(1);
     expect(parsePepperRequest({ ...body, files: [{ name: "x.pdf", dataUrl: `data:application/pdf;base64,${Buffer.from("<html>").toString("base64")}` }] })).toBeNull();
     expect(parsePepperRequest({ ...body, files: [{ name: "x.gif", dataUrl: "data:image/gif;base64,R0lG" }] })).toBeNull();
     expect(parsePepperRequest({ ...body, files: [] })).toBeNull();

@@ -34,14 +34,3 @@ export function helperFilesNote(files: readonly HelperFileNote[]): string {
   const names = files.map((file) => file.kind === "pdf" ? `the PDF "${file.name}"` : `a photo ("${file.name}")`);
   return `[I attached ${names.join(", ")} with this message.]`;
 }
-
-/**
- * Best-effort page count read from the PDF's bytes: each page object is marked "/Type /Page". PDFs that pack their
- * objects into compressed streams hide the marker and count as 0; the size cap and the model's own page limit bound
- * those. The browser counts exactly before upload.
- */
-export function roughPdfPages(bytes: Uint8Array): number {
-  let text = "";
-  for (let index = 0; index < bytes.length; index += 1) text += String.fromCharCode(bytes[index]);
-  return text.match(/\/Type\s*\/Page(?![A-Za-z])/g)?.length ?? 0;
-}
