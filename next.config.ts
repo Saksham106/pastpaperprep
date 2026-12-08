@@ -22,6 +22,9 @@ const nextConfig: NextConfig = {
   // built-in redirect off and redirect trailing slashes ourselves for everything except the
   // analytics relay (first entry in redirects() below), so page URLs behave exactly as before.
   skipTrailingSlashRedirect: true,
+  // Pepper counts uploaded PDF pages on the server with pdf.js (src/lib/helper/pdf-pages.ts): loaded from node_modules
+  // as Node runs it rather than bundled, so its Node-only branches and worker import stay intact.
+  serverExternalPackages: ["pdfjs-dist"],
   experimental: {
     // Vercel exposes two build cores. Using both keeps static-generation workers
     // below the per-worker heap ceiling as the question corpus grows.
