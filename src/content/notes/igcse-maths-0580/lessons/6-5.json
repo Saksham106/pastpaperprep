@@ -35,6 +35,7 @@
   ],
   "prerequisites": [
     "4.1",
+    "4.3",
     "6.2",
     "6.3"
   ],
@@ -353,6 +354,21 @@
           "text": "Which rule? A side and the angle across from it: sine rule. Two sides and the angle between them, or three sides: cosine rule."
         },
         {
+          "type": "example",
+          "id": "ex-bearing-journey",
+          "question": "A ship sails $14$ km from port A on a bearing of $050^{\\circ}$ to B. It then sails $9$ km on a bearing of $130^{\\circ}$ to C. Work out the distance AC, to 3 s.f., and the bearing of C from A, to 1 d.p.",
+          "steps": [
+            "Sketch the journey with a north line at A and at B. The angle at B comes from the bearings.",
+            "The bearing of A from B is the back bearing $050^{\\circ} + 180^{\\circ} = 230^{\\circ}$. So angle $ABC = 230^{\\circ} - 130^{\\circ} = 100^{\\circ}$.",
+            "Two sides and the angle between them: cosine rule. $AC^{2} = 14^{2} + 9^{2} - 2 \\times 14 \\times 9 \\times \\cos 100^{\\circ} = 320.759\\ldots$, so $AC = 17.909\\ldots$ km.",
+            "Now $AC$ and angle $B$, across from it, are a matching pair. Sine rule for angle $BAC$, across from $BC = 9$: $\\sin BAC = \\dfrac{9\\sin 100^{\\circ}}{17.909\\ldots} = 0.49488\\ldots$",
+            "$BAC = \\sin^{-1}(0.49488\\ldots) = 29.662\\ldots^{\\circ}$. Angle $B$ is already obtuse, so $BAC$ must be acute.",
+            "Seen from A, C is clockwise from B, so add: bearing $= 050^{\\circ} + 29.662\\ldots^{\\circ} = 079.662\\ldots^{\\circ}$."
+          ],
+          "answer": "$AC \\approx 17.9\\text{ km}, \\; \\text{bearing} \\approx 079.7^{\\circ}$",
+          "video": null
+        },
+        {
           "type": "check",
           "id": "check-cosine-side",
           "prompt": "A triangle has sides $7$ cm and $10$ cm with an angle of $118^{\\circ}$ between them. Work out the third side in cm, to 3 s.f.",
@@ -396,6 +412,37 @@
             "kind": "angle",
             "truth": "acos((6**2 + 8**2 - 12**2)/(2*6*8))*180/pi",
             "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-walkers-bearings",
+          "prompt": "Ann and Ben leave camp C together. Ann walks $6.5$ km on a bearing of $035^{\\circ}$. Ben walks $4.2$ km on a bearing of $140^{\\circ}$. How far apart are they now?",
+          "hint": "Sketch both paths from one north line at C. Find the angle between the paths, then decide which rule fits what you know.",
+          "options": [
+            {
+              "text": "$d \\approx 7.74\\text{ km}$",
+              "correct": false
+            },
+            {
+              "text": "$d \\approx 8.60\\text{ km}$",
+              "correct": true
+            },
+            {
+              "text": "$d \\approx 6.76\\text{ km}$",
+              "correct": false
+            },
+            {
+              "text": "$d \\approx 10.1\\text{ km}$",
+              "correct": false
+            }
+          ],
+          "explain": "Both paths start at C, so the angle between them is $140^{\\circ} - 35^{\\circ} = 105^{\\circ}$. Two sides and the angle between them: cosine rule. $d^{2} = 6.5^{2} + 4.2^{2} - 2 \\times 6.5 \\times 4.2 \\times \\cos 105^{\\circ} = 74.02\\ldots$, so $d \\approx 8.60$ km. $7.74$ km treats the angle as $90^{\\circ}$ and uses Pythagoras, $6.76$ km uses $75^{\\circ}$, and $10.1$ km uses Ben's bearing, $140^{\\circ}$, as the angle.",
+          "verify": {
+            "kind": "rounded",
+            "truth": "sqrt(6.5**2 + 4.2**2 - 2*6.5*4.2*cos(105*pi/180))",
+            "sf": 3,
+            "unit": "km"
           }
         },
         {
@@ -584,5 +631,5 @@
     "Without a calculator, use exact values such as $\\sin 30^{\\circ} = \\tfrac{1}{2}$ and $\\cos 60^{\\circ} = \\tfrac{1}{2}$, and show them in your working.",
     "When a later part uses an earlier answer, use the unrounded value. A wrong earlier answer used correctly can still earn the later marks."
   ],
-  "readingMinutes": 17
+  "readingMinutes": 19
 }

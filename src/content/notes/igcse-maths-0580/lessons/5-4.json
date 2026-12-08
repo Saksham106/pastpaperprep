@@ -445,18 +445,22 @@
           "text": "A pyramid's surface area is its base plus its triangular faces. For each triangle, use $\\frac{1}{2} \\times$ base $\\times$ the height of that face, its [[slant-height|slant height]], not the pyramid's height."
         },
         {
+          "type": "mistake",
+          "text": "Using the pyramid's sloping edge, from the apex to a corner of the base, as a face's height. A face's [[slant-height|slant height]] is the height of that triangle: from the apex, at right angles to a base edge."
+        },
+        {
           "type": "check",
           "id": "check-pyramid-surface",
-          "prompt": "A pyramid has a square base of side $6$ cm. Each triangular face has slant height $5$ cm. Work out its total surface area, in $\\text{cm}^{2}$.",
-          "hint": "One square base, plus four triangles each $\\frac{1}{2} \\times 6 \\times 5$.",
+          "prompt": "A pyramid has a square base of side $6$ cm. Each of its four sloping edges, from the apex to a corner of the base, is $5$ cm long. Work out its total surface area, in $\\text{cm}^{2}$.",
+          "hint": "Find the height of one triangular face first: split the face into two right-angled triangles.",
           "answer": {
-            "value": 96,
+            "value": 84,
             "tolerance": 0
           },
-          "explain": "Base $6 \\times 6 = 36$. Each triangle is $\\frac{1}{2} \\times 6 \\times 5 = 15$, and four make $60$. Total $96\\text{ cm}^{2}$.",
+          "explain": "Each face is a triangle with sides $5$, $5$ and $6$. Its height splits the base in half, so the slant height is $\\sqrt{5^{2} - 3^{2}} = 4$ cm. Base $6 \\times 6 = 36$. Each face is $\\frac{1}{2} \\times 6 \\times 4 = 12$, and four make $48$. Total $84\\text{ cm}^{2}$. Using the edge $5$ as the face height gives $96$.",
           "verify": {
             "kind": "numeric",
-            "truth": "6*6 + 4*Rational(1, 2)*6*5",
+            "truth": "6*6 + 4*Rational(1, 2)*6*sqrt(5**2 - (6/2)**2)",
             "dp": 0
           }
         },
@@ -673,6 +677,40 @@
             "truth": "cbrt(3*500/(4*pi))",
             "sf": 3
           }
+        },
+        {
+          "type": "example",
+          "id": "ex-ball-water-rise",
+          "question": "A cylinder of radius $5$ cm stands upright and holds some water. A ball of radius $3$ cm is dropped in. It sinks, the water covers it completely and none spills. Work out how far the water level rises.",
+          "steps": [
+            "The water rises by the ball's volume, because the ball is completely covered.",
+            "Ball: $V = \\frac{4}{3} \\times \\pi \\times 3^{3} = 36\\pi\\text{ cm}^{3}$.",
+            "The extra depth $h$ is a cylinder of radius $5$: $\\pi \\times 5^{2} \\times h = 25\\pi h$.",
+            "Set the volumes equal: $25\\pi h = 36\\pi$, so $h = 36 \\div 25 = 1.44$."
+          ],
+          "answer": "$\\text{rise} = 1.44\\text{ cm}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "Rational(4, 3)*pi*3**3/(pi*5**2)",
+            "unit": "cm"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-recast-cones",
+          "prompt": "A solid metal sphere of radius $6$ cm is melted down. The metal is made into solid cones, each with radius $2$ cm and perpendicular height $5$ cm. No metal is lost. Work out the greatest number of whole cones that can be made.",
+          "hint": "Compare the volume of metal you have with the volume one cone needs.",
+          "answer": {
+            "value": 43,
+            "tolerance": 0
+          },
+          "explain": "The sphere has $\\frac{4}{3}\\pi \\times 6^{3} = 288\\pi\\text{ cm}^{3}$ of metal. Each cone needs $\\frac{1}{3}\\pi \\times 2^{2} \\times 5 = \\frac{20}{3}\\pi\\text{ cm}^{3}$. $288\\pi \\div \\frac{20}{3}\\pi = 43.2$, so $43$ whole cones. Rounding up to $44$ would need more metal than the sphere has.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "floor((Rational(4, 3)*pi*6**3)/(Rational(1, 3)*pi*2**2*5))",
+            "dp": 0
+          }
         }
       ]
     },
@@ -724,5 +762,5 @@
     "Write the formula with your numbers in before working it out. That line can earn a method mark.",
     "On Papers 3 and 4, use the $\\pi$ key or $3.142$, and give 3 significant figures unless told otherwise."
   ],
-  "readingMinutes": 19
+  "readingMinutes": 22
 }

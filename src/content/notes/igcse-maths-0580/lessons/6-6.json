@@ -30,7 +30,8 @@
   "prerequisites": [
     "4.1",
     "6.1",
-    "6.2"
+    "6.2",
+    "6.5"
   ],
   "papers": [
     "P2",
@@ -376,6 +377,24 @@
           "video": null
         },
         {
+          "type": "text",
+          "text": "Some triangles inside a solid have no right angle, such as one made of three face diagonals. Then use the sine or cosine rule from {{lesson:6.5}}, and $\\tfrac{1}{2}ab\\sin C$ for its area."
+        },
+        {
+          "type": "example",
+          "id": "ex-face-diagonals",
+          "question": "Cuboid $ABCDEFGH$ has base $ABCD$, with $AB = 8$ cm, $BC = 6$ cm and $CG = 4$ cm. Work out angle $CAF$, to 1 d.p., and the area of triangle $ACF$, to 3 s.f.",
+          "steps": [
+            "Each side of triangle $ACF$ is a diagonal of a rectangular face, so use Pythagoras on each face.",
+            "$AC^{2} = 8^{2} + 6^{2} = 100$, $AF^{2} = 8^{2} + 4^{2} = 80$ and $CF^{2} = 6^{2} + 4^{2} = 52$.",
+            "The largest square, $100$, is not $80 + 52$, so triangle $ACF$ has no right angle. Three sides are known: cosine rule.",
+            "Angle $CAF$ is across from $CF$: $\\cos CAF = \\dfrac{100 + 80 - 52}{2 \\times 10 \\times \\sqrt{80}} = 0.71554\\ldots$, so $CAF = 44.312\\ldots^{\\circ}$.",
+            "Area $= \\tfrac{1}{2} \\times AC \\times AF \\times \\sin CAF = \\tfrac{1}{2} \\times 10 \\times \\sqrt{80} \\times \\sin 44.312\\ldots^{\\circ} = 31.240\\ldots$"
+          ],
+          "answer": "$CAF \\approx 44.3^{\\circ}, \\; \\text{area} \\approx 31.2\\text{ cm}^{2}$",
+          "video": null
+        },
+        {
           "type": "check",
           "id": "check-field-pole",
           "prompt": "A flat field is a rectangle $PQRS$ with $PQ = 16$ m and $QR = 12$ m. A vertical pole $9$ m tall stands at $R$. Work out the angle of elevation of the top of the pole from $P$, in degrees, to 1 d.p.",
@@ -414,6 +433,22 @@
           "verify": {
             "kind": "angle",
             "truth": "atan(5/sqrt(5**2 + 5**2))*180/pi"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-diagonals-cross",
+          "prompt": "Cuboid $ABCDEFGH$ has base $ABCD$, with $AB = 12$ cm, $BC = 4$ cm and height $CG = 6$ cm. The space diagonals $AG$ and $BH$ cross at $X$. Work out angle $AXB$, in degrees, to 1 d.p.",
+          "hint": "$X$ is the midpoint of both space diagonals. Work out $XA$ and $XB$ first.",
+          "answer": {
+            "value": 118.0,
+            "tolerance": 0.05
+          },
+          "explain": "$AG = \\sqrt{12^{2} + 4^{2} + 6^{2}} = 14$, so $XA = XB = 7$. Triangle $AXB$ has three known sides and no right angle: $\\cos AXB = \\frac{7^{2} + 7^{2} - 12^{2}}{2 \\times 7 \\times 7} = -\\frac{46}{98}$, so $AXB = 117.99\\ldots \\approx 118.0^{\\circ}$. Using the whole diagonals, $14$ and $14$, instead of the halves gives $50.8^{\\circ}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "acos((2*(sqrt(12**2 + 4**2 + 6**2)/2)**2 - 12**2)/(2*(sqrt(12**2 + 4**2 + 6**2)/2)**2))*180/pi",
+            "dp": 1
           }
         },
         {
@@ -465,5 +500,5 @@
     "Angles to 1 d.p. and lengths to 3 s.f., unless the question says otherwise.",
     "On Paper 2, leave lengths as surds in simplest form, such as $4\\sqrt{3}$ rather than $\\sqrt{48}$. On Paper 4, store the base diagonal in your calculator and use it unrounded."
   ],
-  "readingMinutes": 17
+  "readingMinutes": 20
 }

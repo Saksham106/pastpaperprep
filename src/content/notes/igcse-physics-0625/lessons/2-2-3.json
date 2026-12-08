@@ -297,6 +297,41 @@
         },
         {
           "type": "example",
+          "id": "ex-cooling-curve-freezing",
+          "question": "A boiling tube of a pure substance is heated until it has all melted, then left to cool in the air. A student records its temperature every minute. $\\begin{array}{c|ccccccccc} t\\ /\\ \\text{min} & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\\\ \\hline \\theta\\ /\\ \\text{°C} & 86 & 76 & 70 & 68 & 68 & 68 & 68 & 63 & 58 \\end{array}$ State the freezing point of the substance. Explain why its temperature stays the same for several minutes, although it is still losing energy to the room.",
+          "steps": [
+            "The freezing point is the temperature of the flat part of the readings, where the liquid turns to solid.",
+            "For the explanation, say what the particles do as the substance solidifies, and what that does to the energy and the temperature."
+          ],
+          "answer": "The freezing point is $68\\ \\text{°C}$, the temperature of the flat part of the readings. While the readings stay at $68\\ \\text{°C}$, the liquid is solidifying. Attractive forces pull the particles into fixed positions, and as they settle, energy is given out. This energy makes up for the energy lost to the room, so the average kinetic energy of the particles stays the same. So the temperature stays at $68\\ \\text{°C}$ until all the substance is solid.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "freezing point 68 °C (flat section); solidifying: particles settle into fixed positions and energy is given out; this replaces the energy lost to the room; average kinetic energy unchanged; temperature constant until all solid",
+            "requires": [
+              "freezing point is $68\\ \\text{°C}$",
+              "solidifying",
+              "fixed positions",
+              [
+                "energy is given out",
+                "gives out energy"
+              ],
+              [
+                "makes up for the energy lost",
+                "replaces the energy lost"
+              ],
+              "average kinetic energy of the particles stays the same"
+            ],
+            "forbids": [
+              "stops losing energy",
+              "particles stop moving",
+              "freezing point is $58\\ \\text{°C}$",
+              "freezing point is $86\\ \\text{°C}$"
+            ]
+          }
+        },
+        {
+          "type": "example",
           "id": "ex-condense-windscreen",
           "question": "On a cold morning, droplets of water form on the inside of a car windscreen. Describe, in terms of particles, how the droplets form.",
           "steps": [
@@ -380,6 +415,35 @@
           "verify": {
             "kind": "choice",
             "truth": "energy is given out to the surroundings"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cooling-table-melts",
+          "prompt": "The table shows the temperature of a pure substance as it cools from a liquid. Which statement about the substance is correct? $\\begin{array}{c|cccccccc} t\\ /\\ \\text{min} & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\\\ \\hline \\theta\\ /\\ \\text{°C} & 63.0 & 56.5 & 51.0 & 47.5 & 47.5 & 47.5 & 47.5 & 42.0 \\end{array}$",
+          "hint": "Find the readings where the temperature stops changing. Which change of state is happening there, and when does it finish?",
+          "options": [
+            {
+              "text": "it melts at 47.5 °C",
+              "correct": true
+            },
+            {
+              "text": "it freezes at 42.0 °C",
+              "correct": false
+            },
+            {
+              "text": "it is all solid at 4 min",
+              "correct": false
+            },
+            {
+              "text": "its particles stop moving at 4 min",
+              "correct": false
+            }
+          ],
+          "explain": "The temperature stays at $47.5\\ \\text{°C}$ while the liquid solidifies, so that is its freezing point, and a pure substance melts at the same temperature as it freezes. At $4\\ \\text{min}$ it is still a mixture of solid and liquid, and its particles still move. The fall to $42.0\\ \\text{°C}$ comes after freezing has finished, so $42.0\\ \\text{°C}$ is not the freezing point.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it melts at 47.5 °C"
           }
         }
       ]
@@ -776,5 +840,5 @@
     "\"Explain\" why evaporation cools: one linked step per sentence. The faster particles leave the surface; those remaining have a lower average kinetic energy; this lowers the temperature.",
     "\"Describe the differences\" between boiling and evaporation (Extended): compare both in each point, such as \"boiling happens throughout the liquid, but evaporation happens only at the surface\"."
   ],
-  "readingMinutes": 23
+  "readingMinutes": 26
 }

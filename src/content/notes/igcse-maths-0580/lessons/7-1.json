@@ -192,11 +192,7 @@
             "Across: $-4 - 2 = -6$. Up: $1 - (-3) = 4$.",
             "Translation by $\\begin{pmatrix}-6\\\\4\\end{pmatrix}$."
           ],
-          "answer": "$\\text{vector} = \\begin{pmatrix}-6\\\\4\\end{pmatrix}$",
-          "verify": {
-            "kind": "vector",
-            "truth": "(-4 - 2, 1 - (-3))"
-          },
+          "answer": "Translation by $\\begin{pmatrix}-6\\\\4\\end{pmatrix}$",
           "video": null
         },
         {
@@ -287,11 +283,7 @@
             "Halfway between $y = 5$ and $y = -1$: $\\frac{5 + (-1)}{2} = 2$. The pair $(-1, 7)$, $(-1, -3)$ agrees.",
             "Reflection in the line $y = 2$."
           ],
-          "answer": "$y = 2$",
-          "verify": {
-            "kind": "equation",
-            "truth": "Eq(y, (5 + (-1))/2)"
-          },
+          "answer": "Reflection in the line $y = 2$",
           "video": null
         },
         {
@@ -462,8 +454,47 @@
           }
         },
         {
+          "type": "example",
+          "id": "ex-describe-quarter-turn",
+          "question": "Triangle $A$ has corners $(3, 2)$, $(3, 5)$ and $(5, 2)$. They map onto the corners $(3, 2)$, $(6, 2)$ and $(3, 0)$ of triangle $B$. Describe fully the single transformation that maps $A$ onto $B$.",
+          "steps": [
+            "Same size, but turned: a rotation.",
+            "The corner $(3, 2)$ is in both triangles, so it does not move. It is the centre.",
+            "Centre to $(3, 5)$ is 0 across, 3 up. Centre to its image $(6, 2)$ is 3 across, 0 up. Up has turned to right: a quarter turn clockwise.",
+            "Check the third corner. Centre to $(5, 2)$ is 2 across, 0 up. Turned clockwise: 0 across, 2 down. That gives $(3, 0)$, as it should.",
+            "Rotation, $90^{\\circ}$ clockwise, centre $(3, 2)$."
+          ],
+          "answer": "Rotation, $90^{\\circ}$ clockwise, centre $(3, 2)$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-describe-vertex-turn",
+          "prompt": "Triangle $Q$ has corners $(-1, 2)$, $(2, 2)$ and $(2, 4)$. Triangle $R$ has corners $(-3, 5)$, $(-1, 5)$ and $(-1, 2)$. Which description of the single transformation that maps $Q$ onto $R$ scores full marks?",
+          "hint": "Look for a corner that is in both triangles. Then turn the move from it to another corner of $Q$.",
+          "options": [
+            {
+              "text": "Rotation, 90° clockwise, centre (−1, 2)",
+              "correct": false
+            },
+            {
+              "text": "Rotation, 90° anticlockwise, centre (−1, 2)",
+              "correct": true
+            },
+            {
+              "text": "Rotation, 90° anticlockwise, centre (0, 0)",
+              "correct": false
+            },
+            {
+              "text": "Rotation, 90° anticlockwise, centre (2, 2)",
+              "correct": false
+            }
+          ],
+          "explain": "$(-1, 2)$ is in both triangles, so it is the centre. The move to $(2, 2)$ is 3 across, 0 up; it turns to 0 across, 3 up, which reaches $(-1, 5)$. Right has turned to up: anticlockwise. Clockwise would send $(2, 2)$ to $(-1, -1)$, which is not a corner of $R$. Neither the origin nor $(2, 2)$ is in both triangles."
+        },
+        {
           "type": "text",
-          "text": "The centre can be any point; count moves from it as before. A half turn's centre is the midpoint of any point and its image. For a quarter turn, test likely centres with tracing paper.",
+          "text": "The centre can be any point; count moves from it as before. A half turn's centre is the midpoint of any point and its image. For a quarter turn, test a likely centre: turn the move from it to one corner, and check that you reach the matching corner of the image.",
           "level": "Extended"
         },
         {
@@ -528,7 +559,7 @@
           "type": "definition",
           "term": "Enlargement",
           "statement": "An [[enlargement|enlargement]] with centre $C$ and scale factor $k$ multiplies the move from $C$ to each point by $k$.",
-          "plain": "Lengths are multiplied by $k$, ignoring any minus sign; angles stay the same. A scale factor between $0$ and $1$ makes the shape smaller."
+          "plain": "Lengths are multiplied by $k$; angles stay the same. A scale factor between $0$ and $1$ makes the shape smaller. Extended: for a negative $k$, lengths are multiplied by $k$ without its minus sign."
         },
         {
           "type": "text",
@@ -568,11 +599,7 @@
             "The line through $(3, 7)$ and $(3, 4)$ is $x = 3$. The line through $(-5, 7)$ and $(-1, 4)$ goes 4 right, 3 down per step, reaching $(3, 1)$ on $x = 3$.",
             "Enlargement, scale factor $\\frac{1}{2}$, centre $(3, 1)$."
           ],
-          "answer": "$\\text{centre} = (3, 1)$",
-          "verify": {
-            "kind": "point",
-            "truth": "(2*3 - 3, 2*4 - 7)"
-          },
+          "answer": "Enlargement, scale factor $\\frac{1}{2}$, centre $(3, 1)$",
           "video": null
         },
         {
@@ -697,11 +724,7 @@
             "The centre is the midpoint of a corner and its image: $\\left(\\frac{1 + 7}{2}, \\frac{2 + 4}{2}\\right) = (4, 3)$, the midpoint of an edge of $A$.",
             "Rotation, $180^{\\circ}$, centre $(4, 3)$."
           ],
-          "answer": "$\\text{centre} = (4, 3)$",
-          "verify": {
-            "kind": "point",
-            "truth": "((1 + 7)/2, (2 + 4)/2)"
-          },
+          "answer": "Rotation, $180^{\\circ}$, centre $(4, 3)$",
           "video": null
         },
         {
@@ -748,11 +771,7 @@
             "Each $(x, y)$ has gone to $(-x, -y)$: a half turn. The midpoint of $(2, 1)$ and $(-2, -1)$ is $(0, 0)$.",
             "Rotation, $180^{\\circ}$, centre $(0, 0)$."
           ],
-          "answer": "$\\text{centre} = (0, 0)$",
-          "verify": {
-            "kind": "point",
-            "truth": "((2 + (-2))/2, (1 + (-1))/2)"
-          },
+          "answer": "Rotation, $180^{\\circ}$, centre $(0, 0)$",
           "video": null,
           "level": "Extended"
         },
@@ -828,5 +847,5 @@
     "\"Describe fully\": name the transformation, then its details. Translation: vector. Reflection: mirror line. Rotation: centre, angle, direction. Enlargement: centre, scale factor.",
     "\"Draw the image\": work out each corner's coordinates, then join them with a ruler."
   ],
-  "readingMinutes": 26
+  "readingMinutes": 29
 }

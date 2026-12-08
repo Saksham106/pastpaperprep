@@ -121,31 +121,18 @@
         },
         {
           "type": "check",
-          "id": "check-pendulum-arrow",
-          "prompt": "You draw a pendulum and add an arrow for its length. Where should the lower end of the arrow be?",
-          "hint": "Look at the figure above.",
-          "options": [
-            {
-              "text": "at the centre of the bob",
-              "correct": true
-            },
-            {
-              "text": "at the bottom of the bob",
-              "correct": false
-            },
-            {
-              "text": "at the top of the bob",
-              "correct": false
-            },
-            {
-              "text": "at the bench",
-              "correct": false
-            }
-          ],
-          "explain": "A pendulum's length runs from the point where the string is held to the centre of the bob.",
+          "id": "check-pendulum-length",
+          "prompt": "A student measures a pendulum from the point where the clamp holds the string down to the bottom of the bob, and gets $51.0\\ \\text{cm}$. The bob has a diameter of $2.0\\ \\text{cm}$. What is the length $l$ of the pendulum, in cm?",
+          "hint": "Decide where on the bob the length $l$ ends, then how far that point is from the bottom of the bob.",
+          "answer": {
+            "value": 50.0,
+            "tolerance": 0.05
+          },
+          "explain": "The length $l$ runs to the centre of the bob, which is half a diameter, $1.0\\ \\text{cm}$, above its bottom: $51.0 - 1.0 = 50.0\\ \\text{cm}$. Taking off the whole diameter gives $49.0\\ \\text{cm}$, the length to the top of the bob.",
           "verify": {
-            "kind": "choice",
-            "truth": "at the centre of the bob"
+            "kind": "numeric",
+            "truth": "51.0 - 2.0/2",
+            "dp": 1
           }
         },
         {
@@ -313,26 +300,26 @@
           "type": "check",
           "id": "check-wire-diameter",
           "prompt": "A student needs the diameter of a wire about $0.5\\ \\text{mm}$ thick. She has only a $30\\ \\text{cm}$ ruler marked in mm. Which method is best?",
-          "hint": "One strand is smaller than one division on the ruler.",
+          "hint": "Compare the width you would actually measure with the smallest division on the ruler.",
           "options": [
             {
               "text": "wind 20 turns side by side round a pencil, measure their total width and divide by 20",
               "correct": true
             },
             {
-              "text": "lay one strand across the ruler and read its width",
+              "text": "wind 2 turns side by side round a pencil, measure their total width and divide by 2",
               "correct": false
             },
             {
-              "text": "measure the length of the wire and divide by 20",
+              "text": "lay one strand across the ruler and judge its width to the nearest half millimetre",
               "correct": false
             },
             {
-              "text": "use a thicker wire, which is easier to measure",
+              "text": "wind 20 turns round a pencil with small gaps between them, measure the width and divide by 20",
               "correct": false
             }
           ],
-          "explain": "Twenty turns make a width of about $10\\ \\text{mm}$, which the ruler can measure well. Dividing gives one diameter.",
+          "explain": "Twenty touching turns make about $10\\ \\text{mm}$, large next to the $1\\ \\text{mm}$ division, so dividing by 20 gives a good diameter. Two turns make only about $1\\ \\text{mm}$, one division, so they are no better than one strand. Gaps between the turns add to the width, so the answer comes out too big.",
           "verify": {
             "kind": "choice",
             "truth": "wind 20 turns side by side round a pencil, measure their total width and divide by 20"

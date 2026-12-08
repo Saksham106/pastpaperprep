@@ -137,17 +137,18 @@
         },
         {
           "type": "example",
-          "id": "ex-power-difference",
-          "question": "Work out $2^{6} - 6^{2}$.",
+          "id": "ex-find-index",
+          "question": "Find the value of $n$ when $3^{n} = 9^{2}$.",
           "steps": [
-            "Work out each power first: $2^{6} = 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 = 64$.",
-            "$6^{2} = 6 \\times 6 = 36$.",
-            "Subtract: $64 - 36 = 28$. Here, swapping the base and the index gives a different value."
+            "The bases are different, so you can't compare the indices yet.",
+            "Work out the right side: $9^{2} = 81$.",
+            "Write $81$ as a power of $3$: $3 \\times 3 = 9$, $9 \\times 3 = 27$, $27 \\times 3 = 81$. That is four $3$s, so $81 = 3^{4}$.",
+            "Now both sides are powers of $3$: $3^{n} = 3^{4}$, so $n = 4$, not $2$."
           ],
-          "answer": "$2^{6} - 6^{2} = 28$",
+          "answer": "$n = 4$",
           "verify": {
             "kind": "exact",
-            "truth": "2**6 - 6**2"
+            "truth": "log(9**2, 3)"
           },
           "video": null
         },

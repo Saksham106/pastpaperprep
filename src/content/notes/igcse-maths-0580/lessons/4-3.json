@@ -197,6 +197,40 @@
           }
         },
         {
+          "type": "example",
+          "id": "ex-map-scale-to-map",
+          "question": "A map has scale $1 : 50\\,000$. Two towns are $3.5\\text{ km}$ apart. How far apart are they on the map, in centimetres?",
+          "steps": [
+            "Both parts of the scale are in the same unit, so change the real distance to centimetres first.",
+            "$3.5\\text{ km} = 3.5 \\times 1000 = 3500\\text{ m}$, and $3500 \\times 100 = 350\\,000\\text{ cm}$.",
+            "Going from real life to the map, divide by $50\\,000$: $350\\,000 \\div 50\\,000 = 7$.",
+            "Check: $1\\text{ cm}$ on the map is $50\\,000\\text{ cm} = 0.5\\text{ km}$, and $3.5 \\div 0.5 = 7$."
+          ],
+          "answer": "$\\text{map distance} = 7\\text{ cm}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "Rational(35, 10)*1000*100/50000",
+            "unit": "cm"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-map-scale-n",
+          "prompt": "On a map, two towns that are $6\\text{ km}$ apart are $24\\text{ cm}$ apart. The scale of the map is $1 : n$. Find $n$.",
+          "hint": "Write both lengths in the same unit, then work out how many real centimetres one map centimetre stands for.",
+          "answer": {
+            "value": 25000,
+            "tolerance": 0
+          },
+          "explain": "$6\\text{ km} = 600\\,000\\text{ cm}$, and $600\\,000 \\div 24 = 25\\,000$, so the scale is $1 : 25\\,000$. Changing km only to metres gives $6000 \\div 24 = 250$, which is too small by a factor of $100$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "6*1000*100/24",
+            "dp": 0
+          }
+        },
+        {
           "type": "mistake",
           "text": "Giving the length you measured as the answer. Multiply by the scale, then write the unit the question asks for, such as km."
         }
@@ -421,6 +455,24 @@
           }
         },
         {
+          "type": "example",
+          "id": "ex-bearing-turn",
+          "question": "A ship sails from port $A$ to port $B$ on a bearing of $065^{\\circ}$. It then sails from $B$ to port $C$, which is further south than $B$. Angle $ABC = 110^{\\circ}$. Find the bearing of $C$ from $B$.",
+          "steps": [
+            "Draw a north line at $B$. It is parallel to the north line at $A$, so you can turn the bearing round.",
+            "Bearing of $A$ from $B$: $65^{\\circ}$ is less than $180^{\\circ}$, so $065^{\\circ} + 180^{\\circ} = 245^{\\circ}$.",
+            "Angle $ABC$ is the turn from the line $BA$ to the line $BC$. Turning $110^{\\circ}$ clockwise from $BA$ gives $245^{\\circ} + 110^{\\circ} = 355^{\\circ}$, which points north of $B$. $C$ is further south, so turn anticlockwise instead.",
+            "Bearing of $C$ from $B$: $245^{\\circ} - 110^{\\circ} = 135^{\\circ}$.",
+            "Check: $135^{\\circ}$ is between east and south, so $C$ is south-east of $B$."
+          ],
+          "answer": "$\\text{bearing} = 135^{\\circ}$",
+          "verify": {
+            "kind": "bearing",
+            "truth": "65 + 180 - 110"
+          },
+          "video": null
+        },
+        {
           "type": "mistake",
           "text": "Measuring at the wrong point. For the bearing of A from B, the protractor goes on B, the point after \"from\"."
         }
@@ -475,5 +527,5 @@
     "\"Work out the actual distance\": write down the length you measured, then multiply by the scale. The measurement on its own can earn a mark.",
     "\"Mark the position\": rule a line on the right bearing, mark the point at the scaled length, and label it with its letter. Use a ruler for every straight line."
   ],
-  "readingMinutes": 17
+  "readingMinutes": 21
 }

@@ -606,7 +606,7 @@
           "type": "check",
           "id": "check-satellite-region",
           "prompt": "Which region of the electromagnetic spectrum is mainly used to communicate with artificial satellites?",
-          "hint": "It must pass easily through the atmosphere and is also used by mobile phones.",
+          "hint": "The signal must get through the whole atmosphere, day and night, in any weather.",
           "options": [
             {
               "text": "microwaves",
@@ -625,7 +625,7 @@
               "correct": false
             }
           ],
-          "explain": "Satellite links mainly use microwaves. X-rays and ultraviolet are largely absorbed by the atmosphere.",
+          "explain": "Satellite links mainly use microwaves, which pass through the atmosphere and through cloud. Visible light gets through a clear sky but is blocked by cloud. X-rays and ultraviolet are largely absorbed by the atmosphere.",
           "verify": {
             "kind": "choice",
             "truth": "microwaves"
@@ -634,30 +634,30 @@
         {
           "type": "check",
           "id": "check-satellite-orbit",
-          "prompt": "Which kind of satellite do some satellite phones use, besides geostationary ones?",
-          "hint": "One kind stays over one spot; the other is much nearer the ground.",
+          "prompt": "During a long call, a walker's satellite phone switches from one satellite to another, because each satellite is overhead for only about ten minutes. Which kind of satellite does the phone use, and which waves carry the call?",
+          "hint": "Decide from how the satellite moves across the sky, then recall how satellite links are made.",
           "options": [
             {
-              "text": "low orbit satellites",
+              "text": "low orbit satellites, using microwaves",
               "correct": true
             },
             {
-              "text": "satellites that use gamma rays",
+              "text": "geostationary satellites, using microwaves",
               "correct": false
             },
             {
-              "text": "satellites that use infrared",
+              "text": "low orbit satellites, using radio waves",
               "correct": false
             },
             {
-              "text": "no other kind",
+              "text": "geostationary satellites, using radio waves",
               "correct": false
             }
           ],
-          "explain": "Some satellite phones use low orbit satellites; others, like satellite TV, use geostationary ones. Both use microwaves.",
+          "explain": "A satellite that crosses the sky in minutes is in a low orbit. A geostationary satellite stays above one point, so the phone would never need to switch. Communication with satellites is mainly by microwaves, whichever kind of orbit they are in.",
           "verify": {
             "kind": "choice",
-            "truth": "low orbit satellites"
+            "truth": "low orbit satellites, using microwaves"
           }
         },
         {
@@ -977,5 +977,5 @@
     "\"Describe\" a harmful effect: name the cells damaged and the result, such as \"damages surface cells of the skin, leading to skin cancer\".",
     "\"Explain\" the benefits of digital signals (Paper 4): give a higher data rate, then link the greater range to accurate regeneration because there are only two values."
   ],
-  "readingMinutes": 28
+  "readingMinutes": 29
 }

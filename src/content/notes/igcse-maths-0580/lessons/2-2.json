@@ -633,6 +633,36 @@
           "video": null
         },
         {
+          "type": "check",
+          "id": "check-group",
+          "prompt": "Factorise $xy + 5x - 2y - 10$.",
+          "hint": "Pair the first two terms and the last two. Take out a factor from each pair so the brackets match.",
+          "options": [
+            {
+              "text": "$(x + 2)(y - 5)$",
+              "correct": false
+            },
+            {
+              "text": "$(x + 5)(y - 2)$",
+              "correct": false
+            },
+            {
+              "text": "$(x - 2)(y + 5)$",
+              "correct": true
+            },
+            {
+              "text": "$(x - 2)(y - 5)$",
+              "correct": false
+            }
+          ],
+          "explain": "$x(y + 5) - 2(y + 5) = (x - 2)(y + 5)$. Taking $-2$ out of $-2y - 10$ leaves $+5$, so $(x - 2)(y - 5)$ comes from writing $-2(y - 5)$. $(x + 5)(y - 2)$ expands to $xy - 2x + 5y - 10$: the numbers are in the wrong brackets.",
+          "verify": {
+            "kind": "expression",
+            "truth": "x*y + 5*x - 2*y - 10",
+            "form": "factorised"
+          }
+        },
+        {
           "type": "text",
           "text": "Difference of two squares: expand $(a + b)(a - b)$ and the $ab$ and $-ab$ cancel, leaving $a^{2} - b^{2}$. So one square minus another always factorises."
         },
@@ -760,6 +790,24 @@
         {
           "type": "text",
           "text": "Perfect square: $a^{2} + 2ab + b^{2} = (a + b)^{2}$ and $a^{2} - 2ab + b^{2} = (a - b)^{2}$. Spot it when the first and last terms are squares and the middle term is twice their product. The sign of the middle term goes in the bracket."
+        },
+        {
+          "type": "example",
+          "id": "ex-perfect-square",
+          "question": "Factorise $9x^{2} - 12x + 4$.",
+          "steps": [
+            "The first and last terms are squares: $9x^{2} = (3x)^{2}$ and $4 = 2^{2}$.",
+            "Twice their product is $2 \\times 3x \\times 2 = 12x$, which matches the middle term. So it is a perfect square.",
+            "The middle term is negative, so the bracket has a minus: $(3x - 2)^{2}$.",
+            "Check: $(3x - 2)(3x - 2) = 9x^{2} - 6x - 6x + 4 = 9x^{2} - 12x + 4$."
+          ],
+          "answer": "$(3x - 2)^{2}$",
+          "verify": {
+            "kind": "expression",
+            "truth": "9*x**2 - 12*x + 4",
+            "form": "factorised"
+          },
+          "video": null
         },
         {
           "type": "check",
@@ -1003,5 +1051,5 @@
     "“Expand and simplify”: write the products, then collect. If one term is wrong, the right ones can still earn a mark.",
     "Expand your factorised answer back in your head. It takes seconds and catches sign slips."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 27
 }

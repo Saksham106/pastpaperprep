@@ -202,6 +202,26 @@
           }
         },
         {
+          "type": "text",
+          "text": "Ages in whole years, such as $20$–$29$, include everyone up to their $30$th birthday. So that class runs from $20$ to $30$, and its width is $10$, not $9$."
+        },
+        {
+          "type": "check",
+          "id": "check-fd-age-class",
+          "prompt": "The ages of people at a concert, in whole years, are grouped as $10$–$29$, $30$–$49$ and $50$–$79$. The class $30$–$49$ has frequency $36$. Work out its frequency density.",
+          "hint": "Decide where the class really starts and ends before you find its width.",
+          "answer": {
+            "value": 1.8,
+            "tolerance": 0
+          },
+          "explain": "The class runs from age $30$ up to the $50$th birthday, so its width is $50 - 30 = 20$. Frequency density $= 36 \\div 20 = 1.8$. Using $49 - 30 = 19$ gives $36 \\div 19 = 1.89$, which is wrong.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "36/Integer(50 - 30)",
+            "dp": 1
+          }
+        },
+        {
           "type": "check",
           "id": "check-tallest",
           "prompt": "A table has classes $0 < x \\le 6$, $6 < x \\le 21$ and $21 < x \\le 28$, with frequencies $15$, $33$ and $14$. How tall is the tallest bar on its histogram?",
@@ -488,5 +508,5 @@
     "When heights are in centimetres, first work out the centimetres for 1 unit of frequency density from the bar you know. Show that step, as it is usually worth a method mark.",
     "After you read frequencies from a histogram, check that they add to any total the question gives."
   ],
-  "readingMinutes": 17
+  "readingMinutes": 18
 }

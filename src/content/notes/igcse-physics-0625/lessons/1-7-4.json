@@ -423,6 +423,26 @@
           "lesson": "1.7.3"
         },
         {
+          "type": "example",
+          "level": "Extended",
+          "id": "ex-motor-efficiency-time",
+          "question": "A motor has an input power of $800\\ \\text{W}$ and an efficiency of $75\\%$. It lifts a crate of mass $40\\ \\text{kg}$ at a steady speed through a height of $6.0\\ \\text{m}$. Calculate the time this takes. Take $g = 9.8\\ \\text{N/kg}$.",
+          "steps": [
+            "Useful power output: $\\frac{75}{100} \\times 800 = 600\\ \\text{W}$.",
+            "Useful energy transferred, the gain in gravitational potential energy: $\\Delta E_\\text{p} = mg\\Delta h = 40 \\times 9.8 \\times 6.0 = 2352\\ \\text{J}$.",
+            "Rearrange $P = \\frac{\\Delta E}{t}$: $t = \\frac{\\Delta E}{P} = \\frac{2352}{600} = 3.92$, in s.",
+            "Give 2 significant figures, like the data. Using the input power, $800\\ \\text{W}$, would give $2.9\\ \\text{s}$: too short, because only $75\\%$ of it lifts the crate."
+          ],
+          "answer": "$t \\approx 3.9\\ \\text{s}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "40*g*6.0/(0.75*800)",
+            "sf": 2,
+            "unit": "s"
+          }
+        },
+        {
           "type": "check",
           "id": "check-drill-energy",
           "prompt": "An electric drill with a power of $650\\ \\text{W}$ runs for $12\\ \\text{s}$. How much energy does it transfer, in J?",
@@ -466,6 +486,23 @@
             "kind": "exact",
             "truth": "360*1000/(1.5*1000)",
             "unit": "s"
+          }
+        },
+        {
+          "type": "check",
+          "level": "Extended",
+          "id": "check-car-kinetic-power",
+          "prompt": "A car of mass $1100\\ \\text{kg}$ speeds up from rest to $12\\ \\text{m/s}$ in $8.0\\ \\text{s}$ on a level road. Ignore friction and air resistance. What is the average useful power output of its engine, in kW? Give 2 significant figures.",
+          "hint": "Find the energy the car gains, then divide by the time.",
+          "answer": {
+            "value": 9.9,
+            "tolerance": 0.05
+          },
+          "explain": "$E_\\text{k} = \\frac{1}{2}mv^2 = \\frac{1}{2} \\times 1100 \\times 12^2 = 79\\,200\\ \\text{J}$, so $P = \\frac{79\\,200}{8.0} = 9900\\ \\text{W} = 9.9\\ \\text{kW}$. Leaving out the $\\frac{1}{2}$ gives $19.8\\ \\text{kW}$, and forgetting to square the speed gives about $0.8\\ \\text{kW}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(1, 2)*1100*12**2/8.0/1000",
+            "sf": 2
           }
         }
       ]
@@ -513,5 +550,5 @@
     "\"Calculate\" a power: write $P = \\frac{W}{t}$ or $P = \\frac{\\Delta E}{t}$, then the equation with your numbers in (time in s), then the answer with its unit, W.",
     "Paper 1/2 multiple choice: when machines do the same work, the shortest time means the greatest power. Otherwise work out the energy per second for each, with every value in the same units (for example, change kW to W)."
   ],
-  "readingMinutes": 16
+  "readingMinutes": 18
 }

@@ -282,6 +282,23 @@
           "text": "Losing a factor. $\\sqrt{5} \\times 3\\sqrt{5}$ is $3 \\times 5 = 15$, not $3\\sqrt{5}$."
         },
         {
+          "type": "example",
+          "id": "ex-multiply-surds",
+          "question": "Simplify $3\\sqrt{2} \\times 2\\sqrt{6}$.",
+          "steps": [
+            "Multiply the whole numbers: $3 \\times 2 = 6$.",
+            "Multiply the surds: $\\sqrt{2} \\times \\sqrt{6} = \\sqrt{12}$.",
+            "So far this is $6\\sqrt{12}$. $12$ has the square factor $4$, so $\\sqrt{12} = 2\\sqrt{3}$.",
+            "$6 \\times 2\\sqrt{3} = 12\\sqrt{3}$. Stopping at $6\\sqrt{12}$ is not the simplest form."
+          ],
+          "answer": "$3\\sqrt{2} \\times 2\\sqrt{6} = 12\\sqrt{3}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "3*sqrt(2)*2*sqrt(6)"
+          },
+          "video": null
+        },
+        {
           "type": "text",
           "text": "To [[expand|expand]] brackets with surds, multiply every term by every term, as in algebra. Then use $\\sqrt{a} \\times \\sqrt{a} = a$ and collect."
         },
@@ -333,6 +350,35 @@
         },
         {
           "type": "check",
+          "id": "check-multiply-surds",
+          "prompt": "Simplify $\\sqrt{6} \\times 2\\sqrt{15}$.",
+          "hint": "Multiply the numbers and the surds separately, then look for a square factor under the root.",
+          "options": [
+            {
+              "text": "$18\\sqrt{10}$",
+              "correct": false
+            },
+            {
+              "text": "$2\\sqrt{21}$",
+              "correct": false
+            },
+            {
+              "text": "$6\\sqrt{10}$",
+              "correct": true
+            },
+            {
+              "text": "$3\\sqrt{10}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "sqrt(6)*2*sqrt(15)"
+          },
+          "explain": "$\\sqrt{6} \\times \\sqrt{15} = \\sqrt{90} = \\sqrt{9} \\times \\sqrt{10} = 3\\sqrt{10}$, and $2 \\times 3\\sqrt{10} = 6\\sqrt{10}$. $18\\sqrt{10}$ takes out $9$ instead of $\\sqrt{9} = 3$, and $3\\sqrt{10}$ drops the $2$. $2\\sqrt{21}$ adds under the root."
+        },
+        {
+          "type": "check",
           "id": "check-square-bracket",
           "prompt": "Expand and simplify $(4 + \\sqrt{3})^2$.",
           "hint": "Write it as $(4 + \\sqrt{3})(4 + \\sqrt{3})$ and find all four terms.",
@@ -358,7 +404,7 @@
             "kind": "exact",
             "truth": "(4 + sqrt(3))**2"
           },
-          "explain": "$16 + 4\\sqrt{3} + 4\\sqrt{3} + 3 = 19 + 8\\sqrt{3}$. Squaring each term alone gives $19$ and loses the middle terms."
+          "explain": "$16 + 4\\sqrt{3} + 4\\sqrt{3} + 3 = 19 + 8\\sqrt{3}$. $19 + 4\\sqrt{3}$ finds only one of the two middle terms. $16 + 9\\sqrt{3}$ takes $\\sqrt{3} \\times \\sqrt{3}$ as $\\sqrt{3}$ instead of $3$. Squaring each term alone gives $19$ and loses the middle terms."
         },
         {
           "type": "check",
@@ -556,5 +602,5 @@
     "In **rationalise the denominator**, write the multiplication by the changed-sign bracket over itself. That line earns the method mark. Then cancel any common factor, as the question usually says **and simplify**.",
     "Surd questions are set without a calculator. Check a simplified surd by squaring it: $(6\\sqrt{2})^2 = 72$."
   ],
-  "readingMinutes": 15
+  "readingMinutes": 16
 }

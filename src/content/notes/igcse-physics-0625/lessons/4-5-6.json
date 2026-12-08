@@ -100,26 +100,30 @@
     {
       "type": "check",
       "id": "before-what-is-ac",
-      "prompt": "What is an [[alternating-current|alternating current]] (a.c.)?",
-      "hint": "Compare a.c. with the current from a battery.",
+      "prompt": "Each option describes a graph of current against time. Which graph shows an [[alternating-current|alternating current]] (a.c.)?",
+      "hint": "On these graphs, being above or below the time axis shows the direction of the current.",
       "options": [
         {
-          "text": "a current that keeps reversing its direction",
+          "text": "a smooth wave that goes above the time axis, then below it, again and again",
           "correct": true
         },
         {
-          "text": "a current that always flows the same way",
+          "text": "a wave that rises and falls but always stays above the time axis",
           "correct": false
         },
         {
-          "text": "a current that keeps getting bigger",
+          "text": "a horizontal line above the time axis",
+          "correct": false
+        },
+        {
+          "text": "a straight line that slopes upwards from zero",
           "correct": false
         }
       ],
-      "explain": "An alternating current keeps changing direction, back and forth. A battery gives direct current, which flows one way only. Revise it in {{lesson:4.2.2}}.",
+      "explain": "Crossing the time axis means the current reverses, and an alternating current keeps reversing. A wave that stays above the axis changes size but always flows the same way, so it is still direct current. Revise it in {{lesson:4.2.2}}.",
       "verify": {
         "kind": "choice",
-        "truth": "a current that keeps reversing its direction"
+        "truth": "a smooth wave that goes above the time axis, then below it, again and again"
       }
     },
     {
@@ -218,26 +222,30 @@
         {
           "type": "check",
           "id": "check-step-type",
-          "prompt": "The primary coil of a transformer has 2000 turns and the secondary has 150 turns. What type of transformer is it?",
-          "hint": "Compare the turns on the output coil with the turns on the input coil.",
+          "prompt": "A transformer changes the $230\\ \\text{V}$ mains to $9.0\\ \\text{V}$ for a radio. Which statement about it is correct?",
+          "hint": "Compare the output voltage with the input voltage first. Then use the link between voltage and number of turns.",
           "options": [
             {
-              "text": "step-down",
+              "text": "it is step-down, and the primary coil has more turns",
               "correct": true
             },
             {
-              "text": "step-up",
+              "text": "it is step-down, and the secondary coil has more turns",
               "correct": false
             },
             {
-              "text": "neither: the numbers of turns make no difference",
+              "text": "it is step-up, and the primary coil has more turns",
+              "correct": false
+            },
+            {
+              "text": "it is step-up, and the secondary coil has more turns",
               "correct": false
             }
           ],
-          "explain": "The secondary (output) coil has fewer turns than the primary, so the output voltage is smaller. That is a step-down transformer.",
+          "explain": "The output, $9.0\\ \\text{V}$, is smaller than the input, so it steps the voltage down. The voltages are in the same ratio as the turns, so the coil with the smaller voltage, the secondary, has fewer turns, and the primary has more. Giving the secondary more turns mixes up which coil is the output.",
           "verify": {
             "kind": "choice",
-            "truth": "step-down"
+            "truth": "it is step-down, and the primary coil has more turns"
           }
         },
         {
@@ -504,6 +512,26 @@
           "verify": {
             "kind": "exact",
             "truth": "4.0*11.5/230",
+            "unit": "A"
+          },
+          "level": "Extended"
+        },
+        {
+          "type": "example",
+          "id": "ex-turns-then-current",
+          "question": "A doorbell transformer, which is 100% efficient, is plugged into a $240\\ \\text{V}$ a.c. supply. Its input coil has 1800 turns and its output coil has 90. The bell draws $2.0\\ \\text{A}$ from the output coil. Calculate the current in the input coil.",
+          "steps": [
+            "The input coil is the primary and the output coil is the secondary. The question gives turns, not the output voltage, so find $V_\\text{s}$ first with $\\frac{V_\\text{p}}{V_\\text{s}} = \\frac{N_\\text{p}}{N_\\text{s}}$.",
+            "$V_\\text{s} = V_\\text{p} \\times \\frac{N_\\text{s}}{N_\\text{p}} = 240 \\times \\frac{90}{1800} = 12\\ \\text{V}$.",
+            "Now use $I_\\text{p}V_\\text{p} = I_\\text{s}V_\\text{s}$, rearranged: $I_\\text{p} = \\frac{I_\\text{s}V_\\text{s}}{V_\\text{p}}$.",
+            "Substitute: $I_\\text{p} = \\frac{2.0 \\times 12}{240} = 0.10\\ \\text{A}$.",
+            "Check: the voltage is stepped down, so the primary current is smaller than the secondary current. It is."
+          ],
+          "answer": "$I_\\text{p} = 0.10\\ \\text{A}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "2.0*(240*90/1800)/240",
             "unit": "A"
           },
           "level": "Extended"
@@ -847,5 +875,5 @@
     "\"State\" the advantages of sending electricity at high voltage as two separate points, such as less energy wasted heating the cables and thinner, cheaper cables.",
     "\"Explain\" how a transformer works (Extended): link every step: a.c. in the primary, changing magnetic field, core links it to the secondary, e.m.f. induced in the secondary."
   ],
-  "readingMinutes": 27
+  "readingMinutes": 29
 }

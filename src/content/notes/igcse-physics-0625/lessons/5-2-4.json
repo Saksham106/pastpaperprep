@@ -236,6 +236,36 @@
         },
         {
           "type": "check",
+          "id": "check-curve-later-start",
+          "prompt": "Use the decay curve. Start from the reading at $30$ min. At what time will the count rate have fallen to a quarter of that reading?",
+          "hint": "Work out how many half-lives it takes to reach a quarter, then turn that into a time on the graph's axis.",
+          "options": [
+            {
+              "text": "$70\\ \\text{min}$",
+              "correct": true
+            },
+            {
+              "text": "$40\\ \\text{min}$",
+              "correct": false
+            },
+            {
+              "text": "$50\\ \\text{min}$",
+              "correct": false
+            },
+            {
+              "text": "$60\\ \\text{min}$",
+              "correct": false
+            }
+          ],
+          "explain": "The half-life is $20$ min. A quarter is two halvings, so $2 \\times 20 = 40$ min after the start. The clock then reads $30 + 40 = 70$ min. $40$ min is the time taken, not the time on the axis. $50$ min halves only once, and $60$ min doubles the starting time instead of halving the count rate.",
+          "verify": {
+            "kind": "exact",
+            "truth": "30 + 2*20",
+            "unit": "min"
+          }
+        },
+        {
+          "type": "check",
           "id": "check-half-life-amount",
           "prompt": "Sample A holds $2$ g of an isotope. Sample B holds $10$ g of the same isotope. How do their half-lives compare?",
           "hint": "Does halving take longer when there is more to halve?",
@@ -276,6 +306,10 @@
         {
           "type": "text",
           "text": "After $1$, $2$, $3$ and $4$ half-lives, the fraction left is $\\frac{1}{2}$, $\\frac{1}{4}$, $\\frac{1}{8}$ and $\\frac{1}{16}$."
+        },
+        {
+          "type": "text",
+          "text": "Some questions ask how much has decayed, not how much is left. Find the amount left first, then subtract it from the starting amount: fraction decayed $= 1 -$ fraction left. After $3$ half-lives, $\\frac{1}{8}$ is left, so $\\frac{7}{8}$ has decayed."
         },
         {
           "type": "example",
@@ -359,6 +393,36 @@
             "kind": "numeric",
             "truth": "2400/2**(20/5.0)",
             "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mass-decayed",
+          "prompt": "A sample contains $64$ g of a radioactive isotope with a half-life of $8.0$ days. Calculate the mass of the isotope that has decayed after $32$ days.",
+          "hint": "Find the mass left with a halving chain first. What happened to the rest of the isotope?",
+          "options": [
+            {
+              "text": "$60\\ \\text{g}$",
+              "correct": true
+            },
+            {
+              "text": "$4\\ \\text{g}$",
+              "correct": false
+            },
+            {
+              "text": "$56\\ \\text{g}$",
+              "correct": false
+            },
+            {
+              "text": "$62\\ \\text{g}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\frac{32}{8.0} = 4$ half-lives: $64 \\to 32 \\to 16 \\to 8 \\to 4$ g left. The mass decayed is $64 - 4 = 60$ g. $4$ g is the mass left, not the mass decayed. $56$ g stops the chain one halving early, at $8$ g.",
+          "verify": {
+            "kind": "exact",
+            "truth": "64 - 64/2**(32/8.0)",
+            "unit": "g"
           }
         },
         {
@@ -679,5 +743,5 @@
     "Paper 5/6: when you plot count rate against time, draw one smooth curve of best fit, not straight lines from point to point. Decay is random, so the points scatter a little about the curve.",
     "Extended: to \"explain\" a choice of isotope, make two separate points: the type of radiation with a penetration reason, and the half-life with a reason."
   ],
-  "readingMinutes": 23
+  "readingMinutes": 24
 }

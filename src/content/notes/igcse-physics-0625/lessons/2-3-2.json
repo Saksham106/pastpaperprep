@@ -319,6 +319,35 @@
             "kind": "choice",
             "truth": "cooler and denser"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-tank-outlet",
+          "prompt": "A tank of water is heated by a coil near the bottom. A pipe takes hot water from the tank to the taps. Where should the pipe join the tank so that the water from the taps is as hot as possible?",
+          "hint": "Follow the water the coil heats: what happens to its density, and where does it go?",
+          "options": [
+            {
+              "text": "at the top",
+              "correct": true
+            },
+            {
+              "text": "at the bottom, beside the coil",
+              "correct": false
+            },
+            {
+              "text": "halfway up the side",
+              "correct": false
+            },
+            {
+              "text": "anywhere, as all the water is equally hot",
+              "correct": false
+            }
+          ],
+          "explain": "Water heated by the coil expands, becomes less dense and rises, so the hottest water collects at the top. Cooler, denser water sinks to the bottom, so a pipe beside the coil would draw off the coolest water, even though it is next to the heater.",
+          "verify": {
+            "kind": "choice",
+            "truth": "at the top"
+          }
         }
       ]
     },
@@ -542,5 +571,5 @@
     "\"Explain\" convection: give the full chain, heated, expands, less dense, rises, cooler and denser fluid sinks to replace it, and name the convection current.",
     "\"Describe an experiment\": state the set-up (dye at the bottom, heat under it) and what you observe (the coloured water rising, spreading, sinking and returning)."
   ],
-  "readingMinutes": 18
+  "readingMinutes": 19
 }

@@ -180,27 +180,31 @@
         },
         {
           "type": "check",
-          "id": "check-two-s-poles",
-          "prompt": "The S pole of one bar magnet is pushed towards the S pole of another. What happens?",
-          "hint": "Are these like poles or unlike poles?",
+          "id": "check-three-rods",
+          "prompt": "A student brings each end of three metal rods, P, Q and R, in turn near the N pole of a bar magnet. Both ends of P are attracted. One end of Q is attracted and the other end is repelled. R is neither attracted nor repelled. Which conclusion is correct?",
+          "hint": "For each rod, decide what its result can prove and what it cannot.",
           "options": [
             {
-              "text": "they repel",
+              "text": "Q is a magnet, and P is unmagnetised magnetic material",
               "correct": true
             },
             {
-              "text": "they attract",
+              "text": "P and Q are both magnets",
               "correct": false
             },
             {
-              "text": "there is no force between them",
+              "text": "Q is a magnet, and R is unmagnetised iron",
+              "correct": false
+            },
+            {
+              "text": "P is a magnet, and Q is unmagnetised magnetic material",
               "correct": false
             }
           ],
-          "explain": "S and S are like poles, and like poles repel.",
+          "explain": "Only a magnet can be repelled, so Q is a magnet. A magnet would also repel one end of P, but both ends of P are attracted, so P is unmagnetised magnetic material. Attraction alone does not prove a magnet. R is not attracted at all, so it is non-magnetic, such as copper, not unmagnetised iron.",
           "verify": {
             "kind": "choice",
-            "truth": "they repel"
+            "truth": "Q is a magnet, and P is unmagnetised magnetic material"
           }
         },
         {
@@ -316,31 +320,31 @@
         },
         {
           "type": "check",
-          "id": "check-iron-steel-row",
-          "prompt": "Which description fits soft iron?",
-          "hint": "Soft iron makes a temporary magnet.",
+          "id": "check-core-material",
+          "prompt": "A student tests four materials as the core of an electromagnet for a scrap-yard crane. She counts the paper clips the core holds with the current on, then with the current off. $\\begin{array}{c|c|c} \\text{material} & \\text{clips, current on} & \\text{clips, current off} \\\\ \\hline \\text{W} & 12 & 0 \\\\ \\text{X} & 8 & 7 \\\\ \\text{Y} & 0 & 0 \\\\ \\text{Z} & 9 & 4 \\end{array}$ Which material is best for the crane's core?",
+          "hint": "Think about what the crane must do when it reaches the place to drop its load, as well as how strongly it lifts.",
           "options": [
             {
-              "text": "easy to magnetise and easy to demagnetise",
+              "text": "material W",
               "correct": true
             },
             {
-              "text": "easy to magnetise and hard to demagnetise",
+              "text": "material X",
               "correct": false
             },
             {
-              "text": "hard to magnetise and hard to demagnetise",
+              "text": "material Y",
               "correct": false
             },
             {
-              "text": "hard to magnetise and easy to demagnetise",
+              "text": "material Z",
               "correct": false
             }
           ],
-          "explain": "Soft iron gains and loses magnetism easily. Steel is harder to magnetise but keeps its magnetism.",
+          "explain": "The crane must let go of its load when the current is switched off, so the core must lose its magnetism: W and Y both hold 0 clips with the current off. W also holds the most clips with the current on, so it behaves like soft iron. X and Z still hold clips when switched off: they stay magnetised, like steel, so the crane would not drop all its load. X keeping the most clips is a reason to reject it, not choose it. Y is not magnetised at all.",
           "verify": {
             "kind": "choice",
-            "truth": "easy to magnetise and easy to demagnetise"
+            "truth": "material W"
           }
         }
       ]
@@ -675,26 +679,30 @@
         {
           "type": "check",
           "id": "check-spacing-strength",
-          "prompt": "On a field-line diagram, the lines near point L are much closer together than the lines near point M. Which statement is correct?",
-          "hint": "Line spacing shows field strength.",
+          "prompt": "On a field-line diagram of a magnet, the lines near point L are much closer together than the lines near point M. A small unmagnetised iron nail is placed first at L, then at M. How does the force on the nail compare?",
+          "hint": "What does the spacing of the lines tell you about the field? Then think about what the field does to the nail.",
           "options": [
             {
-              "text": "the field is stronger at L than at M",
+              "text": "the force is larger at L",
               "correct": true
             },
             {
-              "text": "the field is stronger at M than at L",
+              "text": "the force is larger at M",
               "correct": false
             },
             {
-              "text": "the field has the same strength at L and M",
+              "text": "the force is the same at L and at M",
+              "correct": false
+            },
+            {
+              "text": "there is no force at either point, as the nail is unmagnetised",
               "correct": false
             }
           ],
-          "explain": "Closer lines mean a stronger field.",
+          "explain": "Closer lines mean a stronger field, so the field is stronger at L than at M. The field induces magnetism in the nail, and the stronger field pulls it harder at L. An unmagnetised nail still feels a force, because the magnet makes it into a magnet.",
           "verify": {
             "kind": "choice",
-            "truth": "the field is stronger at L than at M"
+            "truth": "the force is larger at L"
           }
         },
         {
@@ -801,5 +809,5 @@
     "\"Explain\" why iron is attracted to a magnet: magnetism is induced in it, the near end becomes the opposite pole, and unlike poles attract.",
     "\"State\" the field's direction: the direction of the force on an N pole. Saying \"on a magnet\" does not name the pole."
   ],
-  "readingMinutes": 26
+  "readingMinutes": 28
 }

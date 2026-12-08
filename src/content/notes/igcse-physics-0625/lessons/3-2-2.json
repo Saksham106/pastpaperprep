@@ -317,6 +317,10 @@
           "text": "Semicircular block: aim the ray at the centre of the flat face, through the curved face. It enters along a radius, which is a normal, so it bends only at the flat face."
         },
         {
+          "type": "text",
+          "text": "Optics pins can replace the ray box. Stick two pins upright on a line drawn at an angle to one face. Look at them through the opposite face and push in two more pins so that all four appear in one straight line. The pins on each side mark the ray going in and the ray coming out."
+        },
+        {
           "type": "example",
           "id": "ex-tracing-method",
           "question": "Describe an experiment to show how a ray of light is refracted by a transparent block. Include how you would measure the angles.",
@@ -383,6 +387,10 @@
         {
           "type": "examTip",
           "text": "Paper 5/6: use a narrow ray and a sharp pencil, put the crosses far apart, and measure angles from the normal with a protractor to the nearest degree."
+        },
+        {
+          "type": "examTip",
+          "text": "Paper 5/6 with optics pins: put the two pins on each side at least $5\\ \\text{cm}$ apart, keep them upright, and line up the bottoms of the pins when you look through the block."
         }
       ]
     },
@@ -557,7 +565,7 @@
         },
         {
           "type": "text",
-          "text": "Here $i$ is the angle in air and $r$ the angle in the material, both measured from the normal."
+          "text": "Here $i$ is the angle in air and $r$ the angle in the material, both measured from the normal. This holds whichever way the light travels: when light leaves glass, the angle in the air still goes on top."
         },
         {
           "type": "example",
@@ -600,6 +608,26 @@
           "verify": {
             "kind": "angle",
             "truth": "asind(1/2.42)",
+            "sf": 3
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-glass-to-air",
+          "question": "A ray of light travels inside a glass block of refractive index $1.50$. It meets the boundary with the air at $30^\\circ$ to the normal. Calculate the angle the ray makes with the normal in the air.",
+          "steps": [
+            "Check that light gets out: $\\sin c = \\frac{1}{1.50}$, so $c = 41.8^\\circ$. The $30^\\circ$ is below this, so the ray refracts into the air.",
+            "In $n = \\frac{\\sin i}{\\sin r}$, the angle in air goes on top. Here the $30^\\circ$ is the angle in the glass, so it goes on the bottom.",
+            "$1.50 = \\frac{\\sin \\theta}{\\sin 30^\\circ}$, where $\\theta$ is the angle in air.",
+            "$\\sin \\theta = 1.50 \\times \\sin 30^\\circ = 1.50 \\times 0.500 = 0.750$",
+            "$\\theta = \\sin^{-1} 0.750 = 48.6^\\circ$",
+            "Check: the ray speeds up as it leaves, so it bends away from the normal, and $48.6^\\circ$ is bigger than $30^\\circ$. Putting $30^\\circ$ on top gives $19.5^\\circ$, a ray bending the wrong way."
+          ],
+          "answer": "The angle in air is $\\theta \\approx 48.6^{\\circ}$",
+          "video": null,
+          "verify": {
+            "kind": "angle",
+            "truth": "asind(1.50*sind(30))",
             "sf": 3
           }
         },
@@ -805,5 +833,5 @@
     "Ray diagrams: use a ruler, put arrows on the rays, draw the normal dashed and at $90^\\circ$ to the surface, and label angles between the ray and the normal.",
     "For total internal reflection, the reflected ray must make the same angle with the normal as the incident ray, with no ray drawn out into the air."
   ],
-  "readingMinutes": 26
+  "readingMinutes": 29
 }

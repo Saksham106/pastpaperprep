@@ -202,6 +202,35 @@
           "video": null
         },
         {
+          "type": "check",
+          "id": "check-magnitude-k-root5",
+          "prompt": "$\\mathbf{v} = \\begin{pmatrix}-6\\\\12\\end{pmatrix}$. Without a calculator, $|\\mathbf{v}|$ can be written as $k\\sqrt{5}$, where $k$ is an integer. What is $k$?",
+          "hint": "Square, add and write the square root. Then split the number under the root into the largest square number times $5$.",
+          "options": [
+            {
+              "text": "$k = 3$",
+              "correct": false
+            },
+            {
+              "text": "$k = 36$",
+              "correct": false
+            },
+            {
+              "text": "$k = 6$",
+              "correct": true
+            },
+            {
+              "text": "$k = 2$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "sqrt((-6)**2 + 12**2) / sqrt(5)"
+          },
+          "explain": "$(-6)^2 + 12^2 = 36 + 144 = 180$, and $180 = 36 \\times 5$. So $|\\mathbf{v}| = \\sqrt{36} \\times \\sqrt{5} = 6\\sqrt{5}$. $k = 36$ forgets to take the square root of $36$. $k = 3$ and $k = 2$ come from $3\\sqrt{20}$ and $2\\sqrt{45}$, which are not fully simplified."
+        },
+        {
           "type": "text",
           "text": "Paper 4 allows a calculator. Put each negative component in brackets before you square it, and round only the final answer."
         },

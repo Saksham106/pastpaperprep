@@ -739,6 +739,55 @@
             "truth": "2**n + (5 - 2**1)"
           },
           "explain": "$2^n$ gives $2, 4, 8, 16, 32$, and each term is $3$ more. $2n + 3$ fits only the first two terms."
+        },
+        {
+          "type": "example",
+          "id": "ex-cubic-plus-linear",
+          "question": "Find the nth term of $2, 10, 30, 68, 130, \\ldots$",
+          "steps": [
+            "The differences are $8, 20, 38, 62$, then $12, 18, 24$, then $6, 6$. The third differences are equal, so compare with $n^3$.",
+            "$n^3$ gives $1, 8, 27, 64, 125$.",
+            "Subtract: $2 - 1 = 1$, $10 - 8 = 2$, $30 - 27 = 3$, $68 - 64 = 4$, $130 - 125 = 5$.",
+            "What's left, $1, 2, 3, 4, 5$, is $n$. So the nth term is $n^3 + n$.",
+            "Check with $n = 4$: $64 + 4 = 68$."
+          ],
+          "answer": "$n^3 + n$",
+          "verify": {
+            "kind": "expression",
+            "truth": "interpolate([2, 10, 30, 68, 130], n)",
+            "form": "expanded"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-power-plus-n",
+          "prompt": "Find the nth term of $3, 6, 11, 20, 37, \\ldots$",
+          "hint": "Find the gaps first. Then write a simple sequence under the terms and look at what is left.",
+          "options": [
+            {
+              "text": "$n^2 + 2$",
+              "correct": false
+            },
+            {
+              "text": "$2^n + n$",
+              "correct": true
+            },
+            {
+              "text": "$3 \\times 2^{n-1}$",
+              "correct": false
+            },
+            {
+              "text": "$2^n + 1$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "expression",
+            "truth": "2**n + n",
+            "form": "expanded"
+          },
+          "explain": "The gaps $3, 5, 9, 17$ nearly double, so compare with $2^n$: $2, 4, 8, 16, 32$. What's left is $1, 2, 3, 4, 5$, which is $n$. $n^2 + 2$ fits the first three terms but gives $18$, not $20$. $2^n + 1$ uses only the first leftover."
         }
       ]
     },
@@ -805,5 +854,5 @@
     "Check your nth term by putting in $n = 1$, $2$ and $3$. If you don't get the first three terms, find the slip before you move on.",
     "To **explain** whether a number is in a sequence, show the equation, the value of $n$, and whether it is a whole number."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 27
 }

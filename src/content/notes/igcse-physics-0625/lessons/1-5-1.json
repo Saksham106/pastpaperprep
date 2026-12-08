@@ -424,6 +424,21 @@
           "text": "Mixing units, such as a $k$ in N/cm with an extension in m. Make them match first: $0.75\\ \\text{N/cm} = 75\\ \\text{N/m}$."
         },
         {
+          "type": "example",
+          "id": "ex-spring-results-table",
+          "question": "A student hangs loads on a spring and measures its extension. $\\begin{array}{l|ccccccc} \\text{load / N} & 0 & 1.0 & 2.0 & 3.0 & 4.0 & 5.0 & 6.0 \\\\ \\hline \\text{extension / cm} & 0 & 2.0 & 4.0 & 6.0 & 8.0 & 10.6 & 14.0 \\end{array}$ Determine the load at the limit of proportionality, and calculate the spring constant in N/m.",
+          "steps": [
+            "Divide each extension by its load. Up to $4.0\\ \\text{N}$ it is $2.0\\ \\text{cm}$ for every newton, so the extension is proportional to the load.",
+            "At $5.0\\ \\text{N}$ a proportional spring would stretch $10.0\\ \\text{cm}$, but this one stretches $10.6\\ \\text{cm}$. Plotted, the straight line through the origin ends at the $4.0\\ \\text{N}$ point.",
+            "So the limit of proportionality is at a load of about $4.0\\ \\text{N}$.",
+            "For $k$, use a point on the straight part: $F = 4.0\\ \\text{N}$ and $x = 8.0\\ \\text{cm} = 0.080\\ \\text{m}$.",
+            "$k = \\frac{F}{x} = \\frac{4.0}{0.080} = 50$, in N/m.",
+            "The last row gives $\\frac{6.0}{0.140} \\approx 43\\ \\text{N/m}$, which is wrong: that point is past the limit."
+          ],
+          "answer": "The limit of proportionality is at a load of about $4.0\\ \\text{N}$, and $k = 50\\ \\text{N/m}$.",
+          "video": null
+        },
+        {
           "type": "check",
           "id": "check-k-in-newtons-per-metre",
           "prompt": "A load of $0.80\\ \\text{N}$ stretches a spring by $2.5\\ \\text{cm}$, below its limit of proportionality. What is the spring constant, in N/m?",
@@ -466,6 +481,22 @@
           "verify": {
             "kind": "choice",
             "truth": "it curves and becomes less steep"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-k-from-curved-graph",
+          "prompt": "A load–extension graph for a spring has load on the vertical axis. It is a straight line from the origin to the point where the extension is $4.5\\ \\text{cm}$ and the load is $3.6\\ \\text{N}$. After that it curves and becomes less steep, ending at an extension of $9.0\\ \\text{cm}$ and a load of $5.0\\ \\text{N}$. What is the spring constant, in N/m?",
+          "hint": "Which part of the graph does $k = \\frac{F}{x}$ hold for? Then change the extension to metres.",
+          "answer": {
+            "value": 80,
+            "tolerance": 0.5
+          },
+          "explain": "$k = \\frac{F}{x}$ holds only on the straight part, up to the limit of proportionality: $k = \\frac{3.6}{0.045} = 80\\ \\text{N/m}$. The end point gives $\\frac{5.0}{0.090} \\approx 56\\ \\text{N/m}$, but it is past the limit. Leaving the extension in cm gives $0.80$, which is in N/cm.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3.6/(4.5/100)",
+            "sf": 2
           }
         }
       ]
@@ -1018,5 +1049,5 @@
     "\"Describe\" an experiment (Paper 5/6) in order: what you set up, what you measure first, what you change, and how you work out the result.",
     "\"Sketch\" a load–extension graph: label both axes with units, and draw a straight line from the origin for the proportional part."
   ],
-  "readingMinutes": 33
+  "readingMinutes": 35
 }

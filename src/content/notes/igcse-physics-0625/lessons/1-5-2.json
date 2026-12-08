@@ -350,6 +350,25 @@
           "text": "A uniform beam's own weight acts at the middle of the beam. If the beam is not pivoted there, its weight has a moment too."
         },
         {
+          "type": "example",
+          "id": "ex-plank-own-weight",
+          "question": "A uniform plank is $3.0\\ \\text{m}$ long. It rests on a pivot $1.0\\ \\text{m}$ from its left end. A load of $150\\ \\text{N}$ hangs from the left end, and the plank balances level. Calculate the weight of the plank.",
+          "steps": [
+            "The plank is uniform, so its weight acts at its middle, $1.5\\ \\text{m}$ from the left end.",
+            "That is $1.5 - 1.0 = 0.50\\ \\text{m}$ to the right of the pivot, so the plank's weight $W$ has a clockwise moment: $0.50W$.",
+            "Moment of the load, $1.0\\ \\text{m}$ left of the pivot, anticlockwise: $150 \\times 1.0 = 150\\ \\text{N m}$.",
+            "Principle of moments: $0.50W = 150$, so $W = \\frac{150}{0.50} = 300$, in N.",
+            "Measuring the weight's distance from the end ($1.5\\ \\text{m}$) instead of from the pivot would give $100\\ \\text{N}$."
+          ],
+          "answer": "$W = 300\\ \\text{N}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "150*1.0/(3.0/2 - 1.0)",
+            "unit": "N"
+          }
+        },
+        {
           "type": "check",
           "id": "check-rule-own-weight",
           "prompt": "A uniform metre rule weighs $1.2\\ \\text{N}$. It balances on a pivot at its $35\\ \\text{cm}$ mark when a weight hangs at its $5\\ \\text{cm}$ mark. What is that weight, in N?",
@@ -464,5 +483,5 @@
     "\"State\" the conditions for equilibrium: both of them, no resultant force and no resultant moment.",
     "\"Describe\" an experiment (Extended): say what you set up, what you measure, how you calculate the moments, and what result shows there is no resultant moment."
   ],
-  "readingMinutes": 20
+  "readingMinutes": 22
 }

@@ -409,8 +409,8 @@
         {
           "type": "check",
           "id": "check-trapezium",
-          "prompt": "A quadrilateral has exactly one pair of parallel sides. Name it.",
-          "hint": "Count the pairs of parallel sides.",
+          "prompt": "Quadrilateral $PQRS$ has $PQ$ parallel to $SR$, with $PQ = 8$ cm and $SR = 5$ cm. Write down its mathematical name.",
+          "hint": "Check each shape's facts about its opposite sides.",
           "options": [
             {
               "text": "Trapezium",
@@ -429,7 +429,7 @@
               "correct": false
             }
           ],
-          "explain": "One pair makes a trapezium. A parallelogram needs two.",
+          "explain": "$PQ$ and $SR$ are parallel but not equal. A parallelogram's opposite sides are equal, so $PS$ and $QR$ can't be parallel too. Exactly one pair of parallel sides makes a trapezium. Parallelogram comes from seeing parallel sides and stopping there.",
           "verify": {
             "kind": "choice",
             "truth": "Trapezium"
@@ -715,16 +715,16 @@
         },
         {
           "type": "check",
-          "id": "check-sector",
-          "prompt": "Which part of a circle is the region between two radii and an arc?",
-          "hint": "What cuts off a segment?",
+          "id": "check-segment-cut",
+          "prompt": "A round cake is cut with one straight cut that does not pass through the centre. Name the shape of the top of the smaller piece.",
+          "hint": "Which lines form its edges: two radii, or a chord?",
           "options": [
             {
-              "text": "Sector",
+              "text": "Segment",
               "correct": true
             },
             {
-              "text": "Segment",
+              "text": "Sector",
               "correct": false
             },
             {
@@ -732,14 +732,14 @@
               "correct": false
             },
             {
-              "text": "Chord",
+              "text": "Arc",
               "correct": false
             }
           ],
-          "explain": "Two radii cut off a sector. A chord cuts off a segment.",
+          "explain": "The cut is a chord, and the piece lies between the chord and an arc: a segment. A sector needs two cuts from the centre, and a semicircle needs the cut to pass through the centre. An arc is only the curved edge, not the region.",
           "verify": {
             "kind": "choice",
-            "truth": "Sector"
+            "truth": "Segment"
           }
         },
         {

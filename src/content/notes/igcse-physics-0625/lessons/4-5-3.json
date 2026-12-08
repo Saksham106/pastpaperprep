@@ -255,27 +255,31 @@
         },
         {
           "type": "check",
-          "id": "check-inside-solenoid",
-          "prompt": "Which describes the field lines inside a current-carrying solenoid, away from its ends?",
-          "hint": "Follow one loop in the figure through the inside of the coil.",
+          "id": "check-solenoid-compass-end",
+          "prompt": "A solenoid lies along a bench, from left to right. Looking at its left-hand end, you see the conventional current flow clockwise round the turns. A plotting compass sits on the solenoid's axis, just beyond its left-hand end. Which statement is correct?",
+          "hint": "First name the pole at the left-hand end, using the end-on rule or the grip rule. Then follow a field line just outside that end.",
           "options": [
             {
-              "text": "straight and parallel, running from the S end to the N end",
+              "text": "the left end is S, so the needle's N end points right, towards the solenoid",
               "correct": true
             },
             {
-              "text": "straight and parallel, running from the N end to the S end",
+              "text": "the left end is N, so the needle's N end points left, away from the solenoid",
               "correct": false
             },
             {
-              "text": "there are no field lines inside the solenoid",
+              "text": "the left end is S, so the needle's N end points left, away from the solenoid",
+              "correct": false
+            },
+            {
+              "text": "the left end is N, so the needle's N end points right, towards the solenoid",
               "correct": false
             }
           ],
-          "explain": "Each line is a closed loop. It leaves the N end, goes round the outside into the S end, and returns through the inside from S to N.",
+          "explain": "Seen from an end, clockwise current makes that end an S pole. Outside a magnet, field lines go into the S pole, so just beyond the left end the field points right, into the solenoid, and the needle's N end points that way. Calling the left end N comes from swapping the end-on rule.",
           "verify": {
             "kind": "choice",
-            "truth": "straight and parallel, running from the S end to the N end"
+            "truth": "the left end is S, so the needle's N end points right, towards the solenoid"
           }
         }
       ]
@@ -673,5 +677,5 @@
     "\"Describe\" an experiment: name the apparatus, give the steps in order, and say how you find the direction (the N end of a compass needle).",
     "\"Explain\" how a relay or loudspeaker works as a chain: current, magnetic field, force or attraction, movement. Each linked step is usually a mark."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 26
 }

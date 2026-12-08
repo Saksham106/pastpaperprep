@@ -476,30 +476,30 @@
         {
           "type": "check",
           "id": "check-within-accuracy",
-          "prompt": "Two density values for the same metal differ by 4%. Which conclusion is best?",
-          "hint": "Compare 4% with the ±10% rule.",
+          "prompt": "Two methods give the resistance of the same resistor as $43\\ \\Omega$ and $47\\ \\Omega$. Which conclusion is correct?",
+          "hint": "Turn the difference into something you can compare with the rule for experimental accuracy.",
           "options": [
             {
-              "text": "they agree within experimental accuracy",
+              "text": "they agree within experimental accuracy, because the difference is about 8.5% of 47 Ω",
               "correct": true
             },
             {
-              "text": "they are different, because they are not the same",
+              "text": "they do not agree, because they differ by 4 Ω",
               "correct": false
             },
             {
-              "text": "they are exactly equal",
+              "text": "they do not agree, because the difference is about 91% of 47 Ω",
               "correct": false
             },
             {
-              "text": "no conclusion is possible",
+              "text": "no conclusion is possible, because about 8.5% is too close to the 10% limit",
               "correct": false
             }
           ],
-          "explain": "4% is less than 10%, so they agree within experimental accuracy, though not exactly.",
+          "explain": "$\\frac{47 - 43}{47} \\times 100 \\approx 8.5\\%$, which is less than 10%, so the values agree within experimental accuracy. A difference in ohms can't be compared with the rule on its own, and 91% is $43 \\div 47$, the ratio rather than the difference. Being close to 10% makes the conclusion less certain, but the values still agree.",
           "verify": {
             "kind": "choice",
-            "truth": "they agree within experimental accuracy"
+            "truth": "they agree within experimental accuracy, because the difference is about 8.5% of 47 Ω"
           }
         }
       ]
@@ -605,6 +605,69 @@
           "text": "A conclusion carries more [[uncertainty|uncertainty]] with few readings, a small [[range|range]], widely scattered points, or values close to the 10% limit."
         },
         {
+          "type": "text",
+          "text": "Uncertainty also comes from the readings themselves, when a value is hard to judge. Common causes: an object seen only for an instant, such as the top of a bounce or the end of a swing; a thick pin or a wide ray, so its exact position is unclear; a reading that flickers; or a reading taken while the value is still changing."
+        },
+        {
+          "type": "example",
+          "id": "ex-bounce-difficulty",
+          "question": "A student drops a ball beside a vertical metre rule and measures how high it bounces. Suggest two reasons why it is difficult to measure the bounce height accurately.",
+          "steps": [
+            "Think about how long the ball is at its highest point.",
+            "Then think about where the student's eye is compared with the ball and the scale."
+          ],
+          "answer": "The ball is at its highest point for only an instant and is moving, so it is hard to judge its position against the rule. The ball is not touching the rule and the eye may not be level with the top of the bounce, so there is likely to be a parallax error.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ball at its highest point only for an instant and moving; parallax error because the eye is not level with the top of the bounce",
+            "requires": [
+              [
+                "only for an instant",
+                "for only an instant"
+              ],
+              [
+                "moving"
+              ],
+              [
+                "parallax"
+              ]
+            ],
+            "forbids": [
+              "be more careful"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ray-uncertainty",
+          "prompt": "A student traces a ray of light through a glass block by marking crosses along the ray with a pencil, then measures the angle of refraction. Which is a cause of uncertainty in her angle?",
+          "hint": "Look for the part of the method where she has to judge a position by eye.",
+          "options": [
+            {
+              "text": "the ray is wide, so it is hard to see exactly where its centre is",
+              "correct": true
+            },
+            {
+              "text": "she marks the two crosses on each ray far apart",
+              "correct": false
+            },
+            {
+              "text": "the ray bends towards the normal as it enters the glass",
+              "correct": false
+            },
+            {
+              "text": "she measures the angle from the normal, not from the surface of the block",
+              "correct": false
+            }
+          ],
+          "explain": "A wide ray makes it hard to place each cross on its exact centre, so the line she draws may be slightly off. Crosses far apart reduce that error rather than cause it. Bending towards the normal is the refraction she is measuring, a true statement that doesn't answer the question, and the angle should be measured from the normal.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the ray is wide, so it is hard to see exactly where its centre is"
+          }
+        },
+        {
           "type": "check",
           "id": "check-scatter-error",
           "prompt": "Three readings of the same time are $2.31\\ \\text{s}$, $2.45\\ \\text{s}$ and $2.38\\ \\text{s}$. What does the scatter show?",
@@ -688,7 +751,7 @@
             "One oscillation: $\\frac{31.4}{20} = 1.57\\ \\text{s}$.",
             "Reaction time adds perhaps $0.2\\ \\text{s}$ to a hand-timed reading. Over 20 oscillations, that is only about $0.01\\ \\text{s}$ per oscillation."
           ],
-          "answer": "$T = 1.57\\ \\text{s}$",
+          "answer": "Timing 20 oscillations gives a much larger time to measure. The reaction-time error of about 0.2 s is then a much smaller fraction of it. That is only about 0.01 s per oscillation. The period is $T = 1.57\\ \\text{s}$",
           "video": null,
           "verify": {
             "kind": "exact",
@@ -734,18 +797,31 @@
         },
         {
           "type": "check",
-          "id": "check-spring-oscillation",
-          "prompt": "A mass on a spring makes 10 complete up-and-down oscillations in $8.6\\ \\text{s}$. What is the time for one oscillation, in s?",
-          "hint": "Divide the total time by the number of oscillations.",
-          "answer": {
-            "value": 0.86,
-            "tolerance": 0.005
-          },
-          "explain": "$\\frac{8.6}{10} = 0.86\\ \\text{s}$.",
+          "id": "check-pendulum-improvement",
+          "prompt": "A student investigates how the length of a pendulum affects its period. She uses lengths of 20 cm, 22 cm and 24 cm, timing 20 oscillations once at each length with a stopwatch. Which change most improves her investigation?",
+          "hint": "Which weakness limits what her results can show about a pattern?",
+          "options": [
+            {
+              "text": "use at least five lengths, spread over a much wider range",
+              "correct": true
+            },
+            {
+              "text": "use a stopwatch that reads to 0.001 s instead of 0.01 s",
+              "correct": false
+            },
+            {
+              "text": "time 5 oscillations at each length instead of 20",
+              "correct": false
+            },
+            {
+              "text": "use a heavier bob so that it keeps swinging for longer",
+              "correct": false
+            }
+          ],
+          "explain": "Three lengths only 4 cm apart are too few, over too small a range, to show a pattern, so more lengths over a wider range help most. A finer stopwatch doesn't help, because reaction time (about 0.2 s) is far bigger than 0.01 s. Timing fewer oscillations makes that reaction-time error a larger fraction of the time, and a heavier bob fixes neither weakness.",
           "verify": {
-            "kind": "numeric",
-            "truth": "8.6/10",
-            "dp": 2
+            "kind": "choice",
+            "truth": "use at least five lengths, spread over a much wider range"
           }
         },
         {
@@ -846,5 +922,5 @@
     "\"Comment\" on agreement: quote both values, give the difference as a percentage of one value (the predicted one, or else the larger one), compare with 10%, then conclude.",
     "\"Suggest\" an improvement: name the change and what it improves."
   ],
-  "readingMinutes": 26
+  "readingMinutes": 31
 }

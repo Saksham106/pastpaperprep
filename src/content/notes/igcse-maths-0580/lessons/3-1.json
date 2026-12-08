@@ -357,6 +357,35 @@
             "kind": "point",
             "truth": "Tuple(11*Rational(1, 2), 3*Rational(10, 2))"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-plot-scaled",
+          "prompt": "On a graph, the $x$-axis is labelled $0, 2, 4, 6, 8, 10$, with $4$ small squares between labels. The $y$-axis is labelled $0, 50, 100, 150$, with $5$ small squares between labels. To plot the point $P(5, 70)$, how many small squares do you move from the origin?",
+          "hint": "Work out what one small square stands for on each axis. Then divide each coordinate by it.",
+          "options": [
+            {
+              "text": "20 right, then 7 up",
+              "correct": false
+            },
+            {
+              "text": "10 right, then 7 up",
+              "correct": true
+            },
+            {
+              "text": "10 right, then 14 up",
+              "correct": false
+            },
+            {
+              "text": "7 right, then 10 up",
+              "correct": false
+            }
+          ],
+          "explain": "$x$-axis: one square is $2 \\div 4 = 0.5$, so $5 \\div 0.5 = 10$ squares right. $y$-axis: one square is $50 \\div 5 = 10$, so $70 \\div 10 = 7$ squares up. $20$ right takes one square as $\\frac{1}{4}$, but the labels go up in $2$s, not $1$s.",
+          "verify": {
+            "kind": "choice",
+            "truth": "10 right, then 7 up"
+          }
         }
       ]
     },
@@ -528,5 +557,5 @@
     "Plot a point with a small, neat cross exactly on it. On a scaled axis, find the value of one square before you plot.",
     "Find a missing corner by writing the move you used, then check the shape on the grid. The letters must go round the shape in order."
   ],
-  "readingMinutes": 17
+  "readingMinutes": 18
 }

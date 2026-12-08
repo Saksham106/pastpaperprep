@@ -65,6 +65,7 @@ Add a line whenever a review finds a new class of error. Each line is the genera
 50. **Recompute a reviewer's suggested key before using it.** Review fixes proposed wrong keys and wrong distractor arithmetic (Physics 5.3, AI 4.11, 4.14), and some reused a past-paper set-up word for word.
 51. **A numeric check's answer must separate the right route from common slips.** $s_n$ and $s_{n-1}$, or the booklet $h$ and a calculator's $h$, must not round to the same published value. Say which sign or constant is expected (a percentage decrease, `signed: true`), and use the data booklet's constants (it prints $h$, $c$ and $e$, not $hc$) (AI 4.x, Physics 5.2).
 52. **Gate quirks to plan around.** The `choice` verify kind rejects options containing `$maths$` or `\ce{}`, so write word options in plain text with Unicode (mol dm⁻³, −1) or use a maths kind or sidecar. `rounded` and `exact` read the value after the last `=`, so prose goes before the maths. A glossary term in a check's text can move the term's first link there under `--fix`.
+53. **A wrong option must have a different value from the key.** An unsimplified form of the right answer ($6\sqrt{12}$ for $12\sqrt{3}$) is accepted by the `exact` kind, so it can't be a distractor unless a sidecar checks the form. Before calling a distractor filler, check it against the lesson's own mistake blocks: it may be the named slip (0580 1.18).
 
 ## Rules for the answer gate
 
