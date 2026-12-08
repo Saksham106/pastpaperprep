@@ -88,7 +88,7 @@ describe("PepperPanel from the floating button (no question)", () => {
       { type: "done", guest: { left: 4, limit: 15 } },
     ]));
     render(panel());
-    await userEvent.click(await screen.findByRole("button", { name: "What's free?" }));
+    await userEvent.click(await screen.findByRole("button", { name: /^What's free\?/ }));
     expect(await screen.findByText("Every past paper is free.")).toBeInTheDocument();
     expect(JSON.parse(fetchMock.mock.calls[0][1].body as string).messages).toEqual([{ role: "user", text: "What can I use for free?" }]);
     expect(screen.queryByText(/free messages/)).not.toBeInTheDocument();
@@ -147,15 +147,25 @@ describe("PepperPanel from the floating button (no question)", () => {
     second.unmount();
     auth.user = { id: "u1" };
     render(panel());
-    expect(await screen.findByRole("button", { name: "Make a practice set" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: /^Make a practice set/ })).toBeInTheDocument();
     expect(screen.queryByText("Hello guest.")).not.toBeInTheDocument();
   });
 
   it("fills the box from a starter without sending", async () => {
     render(panel());
-    await userEvent.click(await screen.findByRole("button", { name: "Find a past paper" }));
-    expect(screen.getByRole("textbox")).toHaveValue("Open the past paper for ");
+    await userEvent.click(await screen.findByRole("button", { name: /^Find questions or a paper/ }));
+    expect(screen.getByRole("textbox")).toHaveValue("Find me ");
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("opens the file picker from Check my working", async () => {
+    const click = vi.spyOn(HTMLInputElement.prototype, "click").mockImplementation(() => {});
+    render(panel());
+    await userEvent.click(await screen.findByRole("button", { name: /^Check my working/ }));
+    expect(screen.getByRole("textbox")).toHaveValue("Check my working.");
+    expect(click).toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
+    click.mockRestore();
   });
 
   it("streams the reply and opens the page by clicking its card, so link guards apply", async () => {
@@ -270,7 +280,7 @@ describe("PepperPanel from the floating button (no question)", () => {
 
     await userEvent.click(screen.getByRole("button", { name: "New chat" }));
     expect(screen.queryByText("AA HL calculus")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Find questions" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Find questions or a paper/ })).toBeInTheDocument();
     watch.stop();
   });
 

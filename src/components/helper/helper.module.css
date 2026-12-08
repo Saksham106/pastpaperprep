@@ -132,14 +132,14 @@
 .greet { margin: 0; font: 400 1.6rem/1.18 var(--font-serif); letter-spacing: -.01em; }
 .greet em { color: var(--cobalt-strong); font-style: normal; }
 
-.tiles { display: grid; gap: 10px; }
+.tiles { display: grid; gap: 8px; }
 .tile {
   display: grid;
-  grid-template-columns: 44px 1fr;
+  grid-template-columns: 40px 1fr;
   gap: 12px;
   align-items: center;
   width: 100%;
-  padding: 13px 14px;
+  padding: 10px 12px;
   text-align: left;
   color: var(--ink);
   background: var(--surface-raised);
@@ -151,17 +151,17 @@
 }
 .tile:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--cobalt); box-shadow: var(--shadow-sm); }
 .tile:disabled { opacity: .55; cursor: default; }
-.tile b { display: block; font-size: .98rem; font-weight: 650; }
+.tile b { display: block; font-size: .95rem; font-weight: 650; }
 .tile span span { display: block; margin-top: 1px; color: var(--muted); font-size: .8rem; line-height: 1.35; }
 .tileIcon {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   color: var(--cobalt-strong);
   background: var(--cobalt-faint);
-  border-radius: 12px;
-  font-size: 1.3rem;
+  border-radius: 11px;
+  font-size: 1.2rem;
 }
 
 .phone {
@@ -468,6 +468,14 @@
 
 @media (max-width: 640px) {
   .sheet { width: 100vw; border-radius: 0; }
+  /* The half-height phone sheet fits every starter row: one line each, smaller icons, no hint. */
+  .list { padding-top: 12px; }
+  .start { gap: 10px; }
+  .greet { font-size: 1.25rem; }
+  .tiles { gap: 5px; }
+  .tile { grid-template-columns: 32px 1fr; gap: 10px; padding: 7px 10px; border-radius: 12px; }
+  .tileIcon { width: 32px; height: 32px; border-radius: 9px; font-size: 1.05rem; }
+  .tile span span { display: none; }
 }
 
 @media (pointer: coarse) {

@@ -29,20 +29,20 @@ export const HELPER_CONTINUE_TEXT = "Continue where you left off.";
 /** Pages Pepper may open for one message. */
 export const HELPER_SITE_MAX_NAVIGATIONS = 1;
 
-/** Starters under the greeting. They fill the box rather than send, because each needs the student's subject. */
+/** Rows under the greeting. They fill the box rather than send, because each needs the student's subject; "Check my working" opens the file picker. */
 export const HELPER_SITE_STARTERS = [
-  { id: "set", label: "Make a practice set", fill: "Make me a 10-question set on " },
-  { id: "questions", label: "Find questions", fill: "Find me questions on " },
-  { id: "paper", label: "Find a past paper", fill: "Open the past paper for " },
-  { id: "explain", label: "Explain a topic", fill: "Explain " },
+  { id: "set", label: "Make a practice set", hint: "Pick topics, years and length", fill: "Make me a 10-question set on " },
+  { id: "explain", label: "Explain a topic", hint: "With a diagram if it helps", fill: "Explain " },
+  { id: "find", label: "Find questions or a paper", hint: "By topic, year or paper", fill: "Find me " },
+  { id: "check", label: "Check my working", hint: "Send a photo or PDF", attach: "Check my working." },
 ] as const;
 
-/** Signed-out visitors: questions about the site send straight away; finding things fills the box. */
+/** Signed-out visitors: questions about the site send straight away; the rest fill the box. */
 export const HELPER_GUEST_STARTERS = [
-  { id: "free", label: "What's free?", send: "What can I use for free?" },
-  { id: "price", label: "How much is it?", send: "How much does a plan cost?" },
-  { id: "paper", label: "Find a past paper", fill: "Open the past paper for " },
-  { id: "questions", label: "Find questions", fill: "Find me questions on " },
+  { id: "free", label: "What's free?", hint: "No card needed", send: "What can I use for free?" },
+  { id: "price", label: "How much is it?", hint: "Plans and prices", send: "How much does a plan cost?" },
+  { id: "paper", label: "Find a past paper", hint: "Free, with mark schemes", fill: "Open the past paper for " },
+  { id: "explain", label: "Explain a topic", hint: "Any subject we cover", fill: "Explain " },
 ] as const;
 
 /** Paths where the site helper's button never shows. */

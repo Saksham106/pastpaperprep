@@ -52,8 +52,8 @@ describe("helper config", () => {
     expect(HELPER_BOARDS).toEqual({ igcse: true, "a-level": true, ib: true, cbse: true });
   });
 
-  it("offers the owner's three chips", () => {
-    expect(HELPER_CHIPS.map((chip) => chip.label)).toEqual(["Explain the whole answer", "Mark my photo", "Give me a hint"]);
+  it("offers the question rows, least help first", () => {
+    expect(HELPER_CHIPS.map((chip) => chip.label)).toEqual(["Guide me through it", "Give me a hint", "Explain the whole answer", "Mark my working"]);
   });
 });
 

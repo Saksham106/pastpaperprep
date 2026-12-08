@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ArrowSquareOut, ArrowsInSimple, ArrowsOutSimple, ArrowUp, Camera, Check, DeviceMobile, FilePdf, Image as ImageIcon, Lightbulb, NotePencil, PencilSimpleLine, Plus, Question, X, type Icon as PhosphorIcon } from "@phosphor-icons/react";
+import { ArrowRight, ArrowSquareOut, ArrowsInSimple, ArrowsOutSimple, ArrowUp, Camera, Check, DeviceMobile, FilePdf, FileText, Gift, Image as ImageIcon, Lightbulb, ListChecks, MagnifyingGlass, NotePencil, Path, PencilSimpleLine, Plus, Question, Tag, X, type Icon as PhosphorIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type SetStateAction } from "react";
@@ -18,7 +18,7 @@ import { addPendingFiles, HelperRequestError, photoToDataUrl, type PendingFile }
 import { HELPER_MAX_FILES, helperFilesNote } from "@/lib/helper/files";
 import { HELPER_CREDIT_COST, HELPER_FREE_WEEKLY_MESSAGES, helperCreditCost, type HelperCredits } from "@/lib/helper/credits";
 import { loadHelperCredits } from "@/lib/helper/credits-client";
-import { HELPER_CHIP_PROMPTS, HELPER_CHIPS, HELPER_MAX_TEXT, HELPER_MAX_TURNS, HELPER_NAME, HELPER_PHOTO_NOTE, helperPhonePath, type HelperMode } from "@/lib/helper/config";
+import { HELPER_CHIP_PROMPTS, HELPER_CHIPS, HELPER_GUIDE_PROMPT, HELPER_MAX_TEXT, HELPER_MAX_TURNS, HELPER_NAME, HELPER_PHOTO_NOTE, helperPhonePath, type HelperChip, type HelperMode } from "@/lib/helper/config";
 import { parseMarkLine } from "@/lib/helper/marking";
 import { HELPER_OPENED_NOTE } from "@/lib/helper/pepper-prompt";
 import { recentQuestionFor, visibleQuestionIds } from "@/lib/helper/recent-question";
@@ -37,12 +37,22 @@ import { RESULT_SAVED_EVENT, type ResultSavedDetail } from "@/lib/practice-resul
 export type { PepperQuestion } from "@/lib/helper/site-config";
 import type { PepperQuestion } from "@/lib/helper/site-config";
 
-const CHIP_ICONS: Readonly<Record<Exclude<HelperMode, "chat">, PhosphorIcon>> = { mark: Camera, hint: Lightbulb, explain: PencilSimpleLine };
-const CHIP_HINTS: Readonly<Record<Exclude<HelperMode, "chat">, string>> = {
-  mark: "Snap your working, get it marked point by point",
-  hint: "A nudge, not the answer",
-  explain: "Every mark, step by step",
+/** One icon per starter row, by its id (question rows, then site and guest rows). */
+const ROW_ICONS: Readonly<Record<string, PhosphorIcon>> = {
+  guide: Path, hint: Lightbulb, explain: PencilSimpleLine, mark: Camera,
+  set: ListChecks, find: MagnifyingGlass, check: Camera, free: Gift, price: Tag, paper: FileText,
 };
+
+/** A starter row: the same look whether Pepper opened on a question or from the corner button. */
+function StartRow({ id, label, hint, disabled, onClick }: { id: string; label: string; hint: string; disabled?: boolean; onClick: () => void }) {
+  const Icon = ROW_ICONS[id] ?? Lightbulb;
+  return (
+    <button type="button" className={styles.tile} disabled={disabled} onClick={onClick}>
+      <span className={styles.tileIcon}><Icon weight="fill" aria-hidden="true" /></span>
+      <span><b>{label}</b><span>{hint}</span></span>
+    </button>
+  );
+}
 
 const toneFor = (bank: string) => {
   const catalog = getCatalogBank(bank as never);
@@ -264,7 +274,9 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;
-    if (turns.at(-1)?.role === "user" || !turns.length) stickRef.current = true;
+    // An empty chat starts at the top, so the greeting shows even when the rows don't all fit (phone sheet).
+    if (!turns.length && !error) { stickRef.current = false; list.scrollTop = 0; return; }
+    if (turns.at(-1)?.role === "user") stickRef.current = true;
     if (stickRef.current) list.scrollTop = list.scrollHeight;
   }, [turns, busy, error]);
   // Signed out: Pepper answers questions about the site, finds pages and helps with the questions a guest can open
@@ -449,7 +461,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
       const dataUrl = await photoToDataUrl(file);
       const mode = pendingMode.current;
       pendingMode.current = null;
-      // The "Mark my photo" tile sends straight away; the camera button attaches the photo to the next message.
+      // The "Mark my working" row sends straight away; the camera button attaches the photo to the next message.
       if (mode === "mark") void send("mark", HELPER_CHIP_PROMPTS.mark, dataUrl);
       else { setPhoto(dataUrl); inputRef.current?.focus(); }
     } catch (caught) {
@@ -477,15 +489,16 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
   // One photo waiting on a question is its marking photo, as the camera button's was.
   const markPhoto = photo ?? (question && files.length === 1 && files[0].kind === "image" ? files[0].dataUrl : null);
 
-  const pickChip = (mode: Exclude<HelperMode, "chat">) => {
-    trackProductEvent("helper_chip", { ...analytics, chip: mode });
-    if (mode === "mark") {
+  const pickChip = (chip: HelperChip) => {
+    trackProductEvent("helper_chip", { ...analytics, chip: chip.id });
+    if (chip.mode === "chat") { void send("chat", HELPER_GUIDE_PROMPT, null); return; }
+    if (chip.mode === "mark") {
       if (markPhoto) { setFiles([]); void send("mark", draft.trim() || HELPER_CHIP_PROMPTS.mark, markPhoto); }
       else if (draft.trim()) void send("mark", draft.trim(), null);
       else choosePhoto("mark");
       return;
     }
-    void send(mode, HELPER_CHIP_PROMPTS[mode], null);
+    void send(chip.mode, HELPER_CHIP_PROMPTS[chip.mode], null);
   };
 
   const submit = (event: FormEvent) => {
@@ -609,7 +622,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
         <div className={styles.signin}>
           {question
             ? <><p className={styles.greet}>Stuck on this one? <em>I can help.</em></p><p className={styles.muted}>Hints, full explanations, and marking from a photo of your working. Free with an account.</p></>
-            : <><p className={styles.greet}>Tell me what to practise. <em>I&apos;ll take you there.</em></p><p className={styles.muted}>Questions by topic and year, full past papers, practice sets and quick explanations. Free with an account.</p></>}
+            : <><p className={styles.greet}>Ask me anything. <em>I&apos;ll find it or explain it.</em></p><p className={styles.muted}>Questions by topic and year, full past papers, practice sets and quick explanations. Free with an account.</p></>}
           <a className="button primary" href={`/login?mode=sign-up&next=${encodeURIComponent(returnPath)}`} onClick={() => trackProductEvent("helper_signin_click", { ...analytics, action: "sign_up" })}>Create free account</a>
           <p className={styles.muted}>Have an account? <a href={`/login?next=${encodeURIComponent(returnPath)}`} onClick={() => trackProductEvent("helper_signin_click", { ...analytics, action: "sign_in" })}>Sign in</a></p>
         </div>
@@ -620,13 +633,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
               <div className={styles.start}>
                 <p className={styles.greet}>I&apos;ve read this question <em>and its mark scheme.</em></p>
                 <div className={styles.tiles}>
-                  {HELPER_CHIPS.map((chip) => {
-                    const Icon = CHIP_ICONS[chip.mode];
-                    return <button key={chip.mode} type="button" className={styles.tile} disabled={busy} onClick={() => pickChip(chip.mode)}>
-                      <span className={styles.tileIcon}><Icon weight="fill" aria-hidden="true" /></span>
-                      <span><b>{chip.label}</b><span>{CHIP_HINTS[chip.mode]}</span></span>
-                    </button>;
-                  })}
+                  {HELPER_CHIPS.map((chip) => <StartRow key={chip.id} id={chip.id} label={chip.label} hint={chip.hint} disabled={busy} onClick={() => pickChip(chip)} />)}
                 </div>
                 {variant === "sheet" && <button type="button" className={styles.phone} aria-expanded={qr.open} onClick={toggleQr}><DeviceMobile weight="bold" aria-hidden="true" />On a laptop? <span>Use your phone&apos;s camera</span></button>}
                 {qr.open && (
@@ -638,22 +645,25 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
               </div>
             ) : (
               <div className={styles.start}>
-                {guest
-                  ? <p className={styles.greet}>Questions about the site? <em>Ask me.</em></p>
-                  : <p className={styles.greet}>What do you want to practise? <em>I&apos;ll open it.</em></p>}
-                <div className={styles.starters}>
+                <p className={styles.greet}>Ask me anything. <em>{guest ? "I'll find it or explain it." : "I'll find it, explain it or mark it."}</em></p>
+                <div className={styles.tiles}>
                   {guest ? HELPER_GUEST_STARTERS.map((starter) => (
-                    <button key={starter.id} type="button" className={styles.starter} disabled={busy} onClick={() => {
+                    <StartRow key={starter.id} id={starter.id} label={starter.label} hint={starter.hint} disabled={busy} onClick={() => {
                       trackProductEvent("helper_chip", { ...analytics, chip: starter.id, guest: true });
                       if ("send" in starter) void send("chat", starter.send, null);
                       else { setDraft(starter.fill); inputRef.current?.focus(); }
-                    }}>{starter.label}</button>
+                    }} />
                   )) : HELPER_SITE_STARTERS.map((starter) => (
-                    <button key={starter.id} type="button" className={styles.starter} onClick={() => {
+                    <StartRow key={starter.id} id={starter.id} label={starter.label} hint={starter.hint} onClick={() => {
                       trackProductEvent("helper_chip", { ...analytics, chip: starter.id });
+                      if ("attach" in starter) {
+                        if (!draft.trim()) setDraft(starter.attach);
+                        filesRef.current?.click();
+                        return;
+                      }
                       setDraft(starter.fill);
                       inputRef.current?.focus();
-                    }}>{starter.label}</button>
+                    }} />
                   ))}
                 </div>
               </div>
@@ -753,7 +763,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
                 className={styles.input}
                 rows={1}
                 maxLength={HELPER_MAX_TEXT}
-                placeholder={photo || files.length ? "Add a note, or just send" : !empty ? "Ask a follow-up" : question ? "Ask anything about this question" : guest ? "e.g. How do I cancel my plan?" : "e.g. 2023 Paper 2 vectors questions"}
+                placeholder={photo || files.length ? "Add a note, or just send" : !empty ? "Ask a follow-up" : question ? "Ask anything about this question" : "Ask anything"}
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
                 onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); event.currentTarget.form?.requestSubmit(); } }}
