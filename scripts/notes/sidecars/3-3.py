@@ -15,7 +15,7 @@ import re
 import sys
 from pathlib import Path
 
-from sympy import Matrix, N, Rational, atan, atan2, cos, pi, simplify, sin, sqrt, tan
+from sympy import Matrix, N, Rational, Symbol, atan, atan2, cos, pi, simplify, sin, solve, sqrt, tan
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from mathparse import check_numeric, check_rounded, parse_answer, parse_approx, parse_with_unit  # noqa: E402
@@ -161,6 +161,15 @@ def tower_car(tex):
     check_rounded(tex, 60 / tan(deg(4)), sf=3, unit="m")
 
 
+def two_elevations():
+    """Walk 60 m towards a lighthouse: elevation 18 degrees, then 31 degrees. Coordinates, not the sine rule: the
+    foot is at the origin, B is x from it and A is x + 60. tan 31 = h / x and tan 18 = h / (x + 60) fix x and h."""
+    xx, hh = Symbol("xx", positive=True), Symbol("hh", positive=True)
+    sol = solve([hh - xx * tan(deg(31)), hh - (xx + 60) * tan(deg(18))], [xx, hh], dict=True)
+    assert len(sol) == 1, sol
+    return sol[0][hh]
+
+
 # ---------------------------------------------------------------------------------------------------------- bearings
 
 def ship_bearing(tex):
@@ -216,6 +225,7 @@ CHECKS = {
     "check-drone-angle": drone_angle,
     "ex-elevation-buildings": buildings_height,
     "check-tower-car": tower_car,
+    "check-two-elevations": lambda v, tolerance: check_numeric(v, two_elevations(), sf=3, tolerance=tolerance),
     "ex-bearing-right-angle": ship_bearing,
     "check-back-bearing": back_bearing,
     "ex-bearing-cosine": yacht_bearing,
@@ -227,6 +237,7 @@ NUMERIC = {
     "before-sine-rule": {"sf": 3},
     "check-bearing-angle": {"sf": 3},
     "check-ladder": {"sf": 3},
+    "check-two-elevations": {"sf": 3},
 }
 
 

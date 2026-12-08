@@ -419,7 +419,7 @@
               "correct": true
             },
             {
-              "text": "$f(x) = x^{3} + \\frac{5}{x} - 0.75$",
+              "text": "$f(x) = x^{3} + \\frac{2.5}{x} + 0.75$",
               "correct": false
             },
             {
@@ -431,7 +431,7 @@
               "correct": false
             }
           ],
-          "explain": "$-5x^{-2}$ integrates to $5x^{-1}$, so $f(x) = x^{3} + \\frac{5}{x} + C$. Then $8 + 2.5 + C = 10$ gives $C = -0.5$. Using $f'(2)$ gives $-0.75$, and a sign slip on $5x^{-1}$ gives $4.5$.",
+          "explain": "$-5x^{-2}$ integrates to $\\frac{-5x^{-1}}{-1} = 5x^{-1}$, so $f(x) = x^{3} + \\frac{5}{x} + C$. Then $8 + 2.5 + C = 10$ gives $C = -0.5$. Dividing by the old power, $-2$, instead of the new power, $-1$, gives $\\frac{2.5}{x}$ and $C = 0.75$. Losing the minus sign gives $-\\frac{5}{x}$ and $C = 4.5$.",
           "verify": {
             "kind": "expression",
             "truth": "10 + integrate(3*u**2 - 5/u**2, (u, 2, x))"

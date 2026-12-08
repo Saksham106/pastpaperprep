@@ -263,31 +263,31 @@
         },
         {
           "type": "check",
-          "id": "check-oxygen-groups",
-          "prompt": "Which group of organisms does not release oxygen as a by-product of photosynthesis?",
-          "hint": "Which group does not photosynthesize?",
+          "id": "check-labelled-co2",
+          "prompt": "Algae are given carbon dioxide containing a heavy oxygen isotope, with ordinary water, and kept in the light. Which result is expected?",
+          "hint": "Follow the oxygen atoms: which molecule is split to give oxygen gas, and what is built from carbon dioxide?",
           "options": [
             {
-              "text": "fungi",
+              "text": "The sugars are labelled, but the oxygen gas released is not.",
               "correct": true
             },
             {
-              "text": "algae",
+              "text": "The oxygen gas released is labelled, but the sugars are not.",
               "correct": false
             },
             {
-              "text": "cyanobacteria",
+              "text": "Both the sugars and the oxygen gas released are labelled.",
               "correct": false
             },
             {
-              "text": "flowering plants",
+              "text": "Neither is labelled, because carbon dioxide is not split.",
               "correct": false
             }
           ],
-          "explain": "Fungi are not photosynthetic.",
+          "explain": "Oxygen gas comes from photolysis of water, so it carries no label. Carbon dioxide is reduced to sugar, so its oxygen atoms end up in the sugars. Expecting labelled oxygen gas assumes the oxygen comes from carbon dioxide.",
           "verify": {
             "kind": "choice",
-            "truth": "fungi"
+            "truth": "The sugars are labelled, but the oxygen gas released is not."
           }
         }
       ]
@@ -436,13 +436,32 @@
           "id": "ex-co2-uptake-rate",
           "question": "A leaf is sealed in a clear chamber with a carbon dioxide sensor and lit with red light of 670 nm. The carbon dioxide concentration falls from 420 ppm to 357 ppm in 15 minutes. Calculate the rate of carbon dioxide uptake.",
           "steps": [
-            "Rate $= \\dfrac{420 - 357}{15} = 4.2$ ppm per minute. Repeat at other wavelengths to build the action spectrum."
+            "Rate $= \\dfrac{420 - 357}{15} = 4.2$ ppm per minute. Repeat at other wavelengths to build the action spectrum, as in the next example."
           ],
           "answer": "$\\text{rate} = 4.2\\text{ ppm min}^{-1}$",
           "video": null,
           "verify": {
             "kind": "exact",
             "truth": "(420-357)/15"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-action-spectrum-rates",
+          "question": "A pondweed shoot is lit with light of one wavelength at a time, all at the same intensity, and the oxygen it releases in 5 minutes is collected. $\\begin{array}{c|cccccc} \\text{wavelength / nm} & 450 & 500 & 550 & 600 & 650 & 700 \\\\ \\hline \\text{oxygen / cm}^{3} & 3.1 & 2.0 & 0.6 & 1.2 & 2.8 & 0.4 \\end{array}$ Calculate the rate of oxygen release at each wavelength, in cm³ min⁻¹.",
+          "steps": [
+            "Rate = volume ÷ time, so divide each volume by 5 minutes.",
+            "450 nm: $3.1 \\div 5 = 0.62$. 500 nm: $2.0 \\div 5 = 0.40$. 550 nm: $0.6 \\div 5 = 0.12$.",
+            "600 nm: $1.2 \\div 5 = 0.24$. 650 nm: $2.8 \\div 5 = 0.56$. 700 nm: $0.4 \\div 5 = 0.08$.",
+            "Plot rate against wavelength: this is the action spectrum. It peaks in blue (450 nm) and red (650 nm), is lowest in green (550 nm) but not zero, and falls sharply in far red (700 nm).",
+            "Read it against the absorption spectrum: the peaks match chlorophyll's, so absorbed light drives photosynthesis. The fairly high rate at 500 nm comes from carotenoids, which absorb blue-green light."
+          ],
+          "answer": "$\\text{rate}_{450} = 0.62, \\; \\text{rate}_{500} = 0.40, \\; \\text{rate}_{550} = 0.12, \\; \\text{rate}_{600} = 0.24, \\; \\text{rate}_{650} = 0.56, \\; \\text{rate}_{700} = 0.08$",
+          "video": null,
+          "verify": {
+            "kind": "list",
+            "truth": "[3.1/5, 2.0/5, 0.6/5, 1.2/5, 2.8/5, 0.4/5]",
+            "dp": 2
           }
         },
         {
@@ -531,6 +550,35 @@
           "verify": {
             "kind": "choice",
             "truth": "A photon is absorbed only if its energy matches the gap needed to excite an electron in the pigment."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-action-spectrum-data",
+          "prompt": "Use the pondweed results in the action spectrum example. Which conclusion do they support?",
+          "hint": "Compare the rate at 550 nm with the other rates, then think about which pigments absorb at each wavelength.",
+          "options": [
+            {
+              "text": "Green light drives photosynthesis, but more slowly than blue or red light.",
+              "correct": true
+            },
+            {
+              "text": "Green light is not used in photosynthesis, because leaves reflect it.",
+              "correct": false
+            },
+            {
+              "text": "Red light gives the fastest rate, because its photons carry the most energy.",
+              "correct": false
+            },
+            {
+              "text": "The rate at each wavelength depends only on light absorbed by chlorophyll a.",
+              "correct": false
+            }
+          ],
+          "explain": "The rate in green light is low, not zero, so some green light is absorbed and used. Blue photons carry more energy than red ones, and the blue rate is the highest here. Carotenoids also absorb, which is why the rate at 500 nm is higher than chlorophyll a alone predicts.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Green light drives photosynthesis, but more slowly than blue or red light."
           }
         }
       ]
@@ -730,11 +778,11 @@
         {
           "type": "check",
           "id": "check-face-control",
-          "prompt": "Which would be a controlled variable when comparing FACE rings with control rings?",
-          "hint": "Which factor must be the same in both kinds of ring?",
+          "prompt": "A FACE trial compares wheat in rings releasing extra carbon dioxide with wheat in control rings, over three growing seasons. Which can the researchers keep the same in both kinds of ring?",
+          "hint": "Which factors can people set, and which does the trial measure or vary on purpose?",
           "options": [
             {
-              "text": "the plant species and variety grown in the rings",
+              "text": "the wheat variety, ring size and irrigation",
               "correct": true
             },
             {
@@ -742,14 +790,18 @@
               "correct": false
             },
             {
-              "text": "the final mass of the crop",
+              "text": "the grain yield at harvest",
+              "correct": false
+            },
+            {
+              "text": "the rainfall and temperature in each season",
               "correct": false
             }
           ],
-          "explain": "Carbon dioxide is the independent variable and crop mass a dependent variable.",
+          "explain": "Variety, ring size and watering are set by the researchers. Carbon dioxide is the independent variable and yield a dependent variable. Weather is the same for nearby rings but can't be controlled: it varies between seasons, a limitation of FACE.",
           "verify": {
             "kind": "choice",
-            "truth": "the plant species and variety grown in the rings"
+            "truth": "the wheat variety, ring size and irrigation"
           }
         }
       ]
@@ -809,5 +861,5 @@
     "On limiting-factor graphs (Paper 1A), compare curves at the same point on the horizontal axis: if another curve that differs in only one factor is higher there, that factor limits the lower curve.",
     "In Paper 1B and Paper 2 data questions, give rates with units, such as cm³ min⁻¹, and identify the independent, dependent and controlled variables by precise names."
   ],
-  "readingMinutes": 26
+  "readingMinutes": 30
 }

@@ -218,27 +218,13 @@
         {
           "type": "check",
           "id": "check-split-x",
-          "prompt": "Express $\\frac{8}{x^{2} - 4x}$ in partial fractions.",
-          "hint": "Factorise the bottom as $x(x - 4)$. The top is a constant, so $p = 0$ here.",
-          "options": [
-            {
-              "text": "$\\frac{2}{x} - \\frac{2}{x - 4}$",
-              "correct": false
-            },
-            {
-              "text": "$\\frac{8}{x - 4} - \\frac{8}{x}$",
-              "correct": false
-            },
-            {
-              "text": "$\\frac{2}{x - 4} - \\frac{2}{x}$",
-              "correct": true
-            },
-            {
-              "text": "$\\frac{2}{x - 4} + \\frac{2}{x}$",
-              "correct": false
-            }
-          ],
-          "explain": "$8 \\equiv A(x - 4) + Bx$, with $A$ over $x$ and $B$ over $x - 4$. $x = 0$ gives $8 = -4A$, so $A = -2$. $x = 4$ gives $8 = 4B$, so $B = 2$."
+          "prompt": "Given that $\\frac{8}{x^{2} - 4x} \\equiv \\frac{A}{x} + \\frac{B}{x - 4}$, find the value of $A$.",
+          "hint": "Factorise the bottom and multiply through. Which value of $x$ removes the $B$ term?",
+          "answer": {
+            "value": -2,
+            "tolerance": 0
+          },
+          "explain": "$x^{2} - 4x = x(x - 4)$, so $8 \\equiv A(x - 4) + Bx$. Put $x = 0$: $8 = -4A$, so $A = -2$. (Then $x = 4$ gives $B = 2$.) Getting $2$ means the sign of $x - 4$ at $x = 0$ was lost."
         },
         {
           "type": "text",
@@ -357,27 +343,13 @@
         {
           "type": "check",
           "id": "check-given-form",
-          "prompt": "Express $\\frac{5x}{(x + 1)(4 - x)}$ in the form $\\frac{A}{x + 1} + \\frac{B}{4 - x}$.",
-          "hint": "Multiply through to get $5x \\equiv A(4 - x) + B(x + 1)$. Keep the bracket $4 - x$ as it is.",
-          "options": [
-            {
-              "text": "$-\\frac{1}{x + 1} - \\frac{4}{4 - x}$",
-              "correct": false
-            },
-            {
-              "text": "$-\\frac{1}{x + 1} + \\frac{4}{4 - x}$",
-              "correct": true
-            },
-            {
-              "text": "$\\frac{4}{x + 1} - \\frac{1}{4 - x}$",
-              "correct": false
-            },
-            {
-              "text": "$\\frac{1}{x + 1} + \\frac{4}{4 - x}$",
-              "correct": false
-            }
-          ],
-          "explain": "$x = -1$ gives $-5 = 5A$, so $A = -1$. $x = 4$ gives $20 = 5B$, so $B = 4$."
+          "prompt": "Given that $\\frac{5x}{(x + 1)(4 - x)} \\equiv \\frac{A}{x + 1} + \\frac{B}{4 - x}$, find the value of $B$.",
+          "hint": "Multiply through, keeping the bracket $4 - x$ exactly as the question writes it.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "$5x \\equiv A(4 - x) + B(x + 1)$. Put $x = 4$: $20 = 5B$, so $B = 4$. (And $x = -1$ gives $A = -1$.) Turning $4 - x$ into $x - 4$ without flipping a sign gives $-4$."
         }
       ]
     },

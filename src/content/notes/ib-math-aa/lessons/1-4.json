@@ -457,6 +457,19 @@
           "video": null
         },
         {
+          "type": "example",
+          "id": "ex-compare-options",
+          "question": "Use your calculator. Zara has $10\\,000$ euros to invest for $10$ years. Option A pays $5\\%$ per year, compounded yearly. Option B pays $4.9\\%$ nominal interest per year, compounded monthly. Which option is worth more after $10$ years, and by how much? Give your answer to the nearest cent.",
+          "steps": [
+            "Option A: $k = 1$ and $n = 10$, so $FV_{A} = 10\\,000 \\times 1.05^{10} = 16\\,288.946\\ldots$ euros.",
+            "Option B: $k = 12$, so there are $kn = 120$ periods. $FV_{B} = 10\\,000 \\times \\left(1 + \\frac{4.9}{1200}\\right)^{120} = 16\\,306.884\\ldots$ euros.",
+            "Keep the full values and subtract: $16\\,306.884\\ldots - 16\\,288.946\\ldots = 17.938\\ldots$",
+            "Option B is worth more, by $17.94$ euros. Its rate is lower, but interest is added $12$ times a year, and that outweighs the $0.1\\%$."
+          ],
+          "answer": "$FV_{B} - FV_{A} \\approx 17.94\\text{ euros}$",
+          "video": null
+        },
+        {
           "type": "check",
           "id": "check-tvm-n",
           "prompt": "Money is invested for $9$ years with interest compounded monthly. You set $P/Y = C/Y = 12$ on the finance solver. What value of $N$ do you enter?",

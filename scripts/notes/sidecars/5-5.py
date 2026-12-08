@@ -75,6 +75,15 @@ def positive_on(f, a, b):
     return f
 
 
+def upper_limit_for(f, lower, value):
+    """The upper limit k > lower with integral_lower^k f dx = value. f is positive there, so the integral increases
+    with k and the real root above `lower` is unique."""
+    k = symbols("k", real=True)
+    roots = [r for r in solve(integrate(f, (x, lower, k)) - value, k) if r.is_real and r > lower]
+    assert len(roots) == 1, roots
+    return roots[0]
+
+
 CHECKS = {
     # Before you start (5.3)
     "before-differentiate-poly": lambda tex: derivative_is(tex, 4 * x**3 - 5 * x + 2),
@@ -95,7 +104,7 @@ CHECKS = {
     # No elementary antiderivative: evaluate numerically to 30 digits.
     "ex-definite-gdc-only": lambda tex: check_rounded(tex, Integral(sqrt(x**3 + 1), (x, 0, 2)).evalf(30), sf=3),
     "check-definite-value": lambda v, tolerance: check_numeric(v, integrate(x**3 - 3 * x**2 + 5, (x, -1, 2)), sf=3, tolerance=tolerance),
-    "check-definite-swapped": lambda tex: check_rounded(tex, integrate(x**2 + 1, (x, 1, 3)), sf=3),
+    "check-definite-find-limit": lambda v, tolerance: check_numeric(v, upper_limit_for(x**2 + 1, 1, 10), sf=3, tolerance=tolerance),
     # Area
     "ex-area-link": lambda tex: same(tex, integrate(positive_on(x**2, Rational(1, 100), 2), (x, 0, 2))),
     "ex-area-enclosed": lambda tex: check_rounded(tex, area_between_roots(3 + 2 * x - x**2 / 2), sf=3),
@@ -106,6 +115,7 @@ CHECKS = {
 NUMERIC = {
     "check-find-constant": {"sf": 3},
     "check-definite-value": {"sf": 3},
+    "check-definite-find-limit": {"sf": 3},
     "check-area-gdc": {"sf": 3},
 }
 

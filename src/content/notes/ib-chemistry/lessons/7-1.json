@@ -219,26 +219,26 @@
           "type": "check",
           "id": "check-toxic-gas-control",
           "prompt": "A reaction gives off chlorine, a toxic gas. Which control measure deals with this hazard?",
-          "hint": "The hazard is breathing the gas in.",
+          "hint": "Ask how the gas would harm you, then which control stops that route.",
           "options": [
             {
               "text": "carry out the reaction in a fume cupboard",
               "correct": true
             },
             {
-              "text": "wear gloves",
+              "text": "wear a dust mask over the nose and mouth",
               "correct": false
             },
             {
-              "text": "use a larger beaker",
+              "text": "wear eye protection and gloves",
               "correct": false
             },
             {
-              "text": "wear a lab coat",
+              "text": "heat with a water bath, not a naked flame",
               "correct": false
             }
           ],
-          "explain": "A fume cupboard carries the gas away. Gloves and a lab coat protect skin, not lungs.",
+          "explain": "Chlorine harms you when breathed in, and a fume cupboard draws it away. A dust mask filters particles, not gases. Eye protection and gloves protect eyes and skin, not lungs, and a water bath controls a fire hazard, which chlorine is not.",
           "verify": {
             "kind": "choice",
             "truth": "carry out the reaction in a fume cupboard"
@@ -289,7 +289,7 @@
         },
         {
           "type": "text",
-          "text": "For volume, pipettes and volumetric flasks give one fixed volume very precisely. A burette gives any volume; a burette marked every $\\pu{0.1 cm3}$ is read to $\\pu{0.05 cm3}$. Measuring cylinders are quick but much less precise."
+          "text": "For volume, pipettes and volumetric flasks give one fixed volume very precisely. A burette gives any volume; a burette marked every $\\pu{0.1 cm3}$ is read to $\\pu{0.05 cm3}$. Measuring cylinders are quick but much less precise. For a gas, collect it in a gas syringe, or over water in an upturned measuring cylinder or burette."
         },
         {
           "type": "text",
@@ -436,7 +436,7 @@
         },
         {
           "type": "text",
-          "text": "In a [[titration|titration]], one solution is added from a burette to a pipetted volume of another. Do a rough titre, then accurate ones, adding dropwise near the [[end-point|end point]] and swirling over a white tile."
+          "text": "In a [[titration|titration]], one solution is added from a burette to a pipetted volume of another. Rinse the burette and pipette with the solution each will hold, and the conical flask with deionized water. Do a rough titre, then accurate ones, adding dropwise near the [[end-point|end point]] and swirling over a white tile."
         },
         {
           "type": "text",
@@ -533,6 +533,35 @@
             "truth": "(22.15 + 22.25)/2",
             "dp": 2
           }
+        },
+        {
+          "type": "check",
+          "id": "check-burette-rinse",
+          "prompt": "A student rinses a burette with deionized water only, then fills it with $\\pu{0.100 mol dm-3}$ sodium hydroxide. This is titrated against a pipetted volume of hydrochloric acid. What is the effect on the calculated concentration of the acid?",
+          "hint": "Follow the effect on the titre, then on the calculation, which still uses $\\pu{0.100 mol dm-3}$.",
+          "options": [
+            {
+              "text": "too high, because a larger titre is needed",
+              "correct": true
+            },
+            {
+              "text": "too low, because the diluted alkali neutralizes less acid",
+              "correct": false
+            },
+            {
+              "text": "no effect, because water does not change the amount of alkali",
+              "correct": false
+            },
+            {
+              "text": "cannot tell without the volume of water left in the burette",
+              "correct": false
+            }
+          ],
+          "explain": "Water left in the burette dilutes the alkali below $\\pu{0.100 mol dm-3}$, so a larger titre is needed to neutralize the same acid. The calculation multiplies $0.100$ by this larger titre, so the acid concentration comes out too high. \"No effect\" is true for water in the conical flask, not in the burette: rinse the burette with the alkali.",
+          "verify": {
+            "kind": "choice",
+            "truth": "too high, because a larger titre is needed"
+          }
         }
       ]
     },
@@ -558,7 +587,7 @@
         },
         {
           "type": "text",
-          "text": "[[recrystallization|Recrystallization]] purifies a solid. Choose a solvent that dissolves it well when hot but poorly when cold. Dissolve it in the minimum of hot solvent, and let it cool slowly. The product crystallizes while soluble impurities stay dissolved. Filter, wash with a little cold solvent, and dry."
+          "text": "[[recrystallization|Recrystallization]] purifies a solid. Choose a solvent that dissolves it well when hot but poorly when cold. Dissolve it in the minimum of hot solvent. If insoluble impurities are present, filter the hot solution quickly to remove them. Then let it cool slowly. The product crystallizes while soluble impurities stay dissolved. Filter, wash with a little cold solvent, and dry."
         },
         {
           "type": "text",
@@ -674,6 +703,35 @@
             "truth": "3.6/8.0",
             "dp": 2
           }
+        },
+        {
+          "type": "check",
+          "id": "check-purify-sandy-solid",
+          "prompt": "A crude solid product contains some sand and a little of a soluble impurity. The product dissolves well in hot ethanol but poorly in cold ethanol. Which method gives the purest product?",
+          "hint": "Each impurity needs its own step: one is removed while the solution is hot, the other must stay dissolved.",
+          "options": [
+            {
+              "text": "dissolve in the minimum of hot ethanol, filter hot, cool, filter off the crystals",
+              "correct": true
+            },
+            {
+              "text": "dissolve in the minimum of hot ethanol, cool, filter off the crystals",
+              "correct": false
+            },
+            {
+              "text": "dissolve in hot ethanol, filter hot, evaporate the filtrate to dryness",
+              "correct": false
+            },
+            {
+              "text": "dissolve in the minimum of hot ethanol, filter hot, cool, distil off the ethanol",
+              "correct": false
+            }
+          ],
+          "explain": "Hot filtration removes the sand, and the soluble impurity stays in the cold ethanol when the crystals are filtered off. Without hot filtration the sand ends up in the crystals. Evaporating to dryness or distilling off the solvent leaves the soluble impurity in the solid.",
+          "verify": {
+            "kind": "choice",
+            "truth": "dissolve in the minimum of hot ethanol, filter hot, cool, filter off the crystals"
+          }
         }
       ]
     },
@@ -732,5 +790,5 @@
     "\"Outline\" a method: give the steps in order, name the apparatus (volumetric flask, pipette, burette) and the key detail, such as making up to the mark with deionized water.",
     "Record each reading to the instrument's precision, with its unit. Trailing zeros count: $\\pu{25.00 cm3}$ from a pipette, not $\\pu{25 cm3}$."
   ],
-  "readingMinutes": 26
+  "readingMinutes": 28
 }

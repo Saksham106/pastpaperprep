@@ -734,6 +734,36 @@
         },
         {
           "type": "check",
+          "id": "check-pipe-edge-angle",
+          "prompt": "In the shipping container ($12$ m by $2.4$ m by $2.6$ m high), the longest pipe and a $12$ m floor edge start from the same bottom corner. Find the angle between them, to 1 d.p.",
+          "hint": "The pipe, the $12$ m edge and the line from the edge's far end up to the pipe's top corner make a triangle. Where is its right angle?",
+          "options": [
+            {
+              "text": "$\\theta \\approx 16.4^{\\circ}$",
+              "correct": true
+            },
+            {
+              "text": "$\\theta \\approx 12.0^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$\\theta \\approx 12.2^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$\\theta \\approx 73.6^{\\circ}$",
+              "correct": false
+            }
+          ],
+          "explain": "The right angle is at the far end of the $12$ m edge, so the edge is next to the angle and the pipe, $\\sqrt{156.52} = 12.510\\ldots$ m, is the hypotenuse. $\\cos\\theta = \\frac{12}{12.510\\ldots}$, so $\\theta \\approx 16.4^{\\circ}$. $12.0^{\\circ}$ is the angle with the floor, $12.2^{\\circ}$ uses only the $2.6$ m height as the opposite side, and $73.6^{\\circ}$ is the other angle of the triangle.",
+          "verify": {
+            "kind": "angle",
+            "truth": "acos(12/sqrt(12**2 + 2.4**2 + 2.6**2))*180/pi",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
           "id": "check-tent-pole-angle",
           "prompt": "For the tent (base side $2.8$ m, poles $2.5$ m), find the angle between a pole and the ground, in degrees, to 1 d.p.",
           "hint": "XC is the pole's projection on the ground. In triangle VXC you know the hypotenuse VC and the side XC next to the angle.",
@@ -812,5 +842,5 @@
     "Draw the right-angled triangle you use on its own, with the right angle and known sides marked.",
     "\"Comment\" on a model: say how the real object differs from the shape, such as a sagging cable or thick walls, and which way that moves the answer."
   ],
-  "readingMinutes": 28
+  "readingMinutes": 29
 }

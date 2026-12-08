@@ -62,6 +62,18 @@ def roots_are(tex, truths):
         raise AssertionError(f"published {published}, truth {truths}")
 
 
+def roots_are_any(tex, truths):
+    """Like roots_are, but a single published value (one root offered where there are two) is read, then judged."""
+    try:
+        published = parse_list(tex)
+    except ValueError:
+        published = [parse_answer(tex)]
+    published = sorted(published, key=lambda r: float(r))
+    truths = sorted(truths, key=lambda r: float(r))
+    if len(published) != len(truths) or not all(simplify(p - t) == 0 for p, t in zip(published, truths)):
+        raise AssertionError(f"published {published}, truth {truths}")
+
+
 # Before you start --------------------------------------------------------------------------------------------------
 
 def before_log_form(tex):
@@ -109,6 +121,8 @@ CHECKS = {
     "ex-combine-single-log": lambda tex: same(tex, 2 * log(10) - log(4) + log(R(1, 5))),
     "ex-log-in-terms": lambda tex: same(tex, ex_log_in_terms_truth()),
     "ex-log-equation-laws": lambda tex: same(tex, only(solve(Eq(log(x, 2) + log(x + 6, 2), 4), x))),
+    # ln(x^2) = 4 over the reals: x is any non-zero real here, not only a positive one
+    "check-log-square": lambda tex: roots_are_any(tex, real_solutions(Eq(log(xr**2), 4), xr)),
     "check-combine-logs": lambda tex: same(tex, log(20, 3) - 2 * log(2, 3) + log(R(9, 5), 3)),
     "check-log-in-terms": lambda v, tolerance: check_numeric(v, check_log_in_terms_truth(), sf=3, tolerance=tolerance),
     # Change of base

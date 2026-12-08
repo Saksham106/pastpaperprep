@@ -63,7 +63,7 @@
       "prompt": "On a straight road, take the direction of travel as positive. A cyclist moves at $\\pu{+8.0 m s-1}$ and a bus overtakes her at $\\pu{+14.0 m s-1}$, both relative to the road. What is the cyclist's velocity relative to the bus, in $\\pu{m s-1}$?",
       "hint": "Use Galilean velocity addition, $u' = u - v$, where $v$ is the bus's velocity relative to the road.",
       "answer": {
-        "value": -6.0,
+        "value": -6,
         "tolerance": 0.05
       },
       "explain": "$u' = u - v = 8.0 - 14.0 = \\pu{-6.0 m s-1}$. The minus sign means the bus sees the cyclist moving backwards. Revise it in {{lesson:1.15}}.",
@@ -562,6 +562,10 @@
         },
         {
           "type": "text",
+          "text": "So $(\\Delta s)^{2}$ can be positive, zero or negative. If $\\Delta x > c\\Delta t$ it is negative. That is not an error: compare and conserve $(\\Delta s)^{2}$ itself, and don't take its square root."
+        },
+        {
+          "type": "text",
           "text": "On a space–time diagram, curves of constant interval set the scale of each observer's axes ({{lesson:1.18}})."
         },
         {
@@ -655,6 +659,22 @@
             "truth": "sqrt((c*4.0*10**-6)**2 - (1.2*10**3)**2)",
             "unit": "m"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-negative-interval",
+          "prompt": "In frame S, two events are $\\pu{2.4 km}$ apart and $\\pu{5.0 \\mu s}$ apart in time. Another inertial observer measures them $\\pu{3.0 km}$ apart. What time separates them for this observer, in $\\mu$s? Give 2 significant figures.",
+          "hint": "Find $(\\Delta s)^{2}$ in S first and keep its sign. Then use its invariance in the other frame.",
+          "answer": {
+            "value": 7.8,
+            "tolerance": 0.05
+          },
+          "explain": "In S, $c\\Delta t = \\pu{1500 m}$, so $(\\Delta s)^{2} = 1500^{2} - 2400^{2} = \\pu{-3.51e6 m2}$: negative, because $\\Delta x > c\\Delta t$. In the other frame, $(c\\Delta t')^{2} = -3.51 \\times 10^{6} + 3000^{2} = \\pu{5.49e6 m2}$, so $c\\Delta t' = \\pu{2343 m}$ and $\\Delta t' = 7.8\\ \\mu\\text{s}$. Dropping the minus sign gives $(c\\Delta t')^{2} = \\pu{1.25e7 m2}$ and $11.8\\ \\mu\\text{s}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "sqrt((c*5.0*10**-6)**2 - 2400**2 + 3000**2)/c*10**6",
+            "sf": 2
+          }
         }
       ]
     },
@@ -723,5 +743,5 @@
     "Velocity addition: state your positive direction and write $u$ and $v$ with signs before substituting. A speed above $c$ means a sign slip.",
     "Paper 1A: reject any option with $\\gamma < 1$, an object with mass reaching $c$, or a $\\Delta s$ that changes between frames."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 26
 }

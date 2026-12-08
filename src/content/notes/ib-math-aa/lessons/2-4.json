@@ -168,24 +168,28 @@
         },
         {
           "type": "check",
-          "id": "check-y-intercept",
-          "prompt": "What is the $y$-intercept of the graph of $y = (x - 4)(2x + 3)$?",
-          "hint": "The $y$-intercept is where $x = 0$.",
+          "id": "check-axes-exponential",
+          "prompt": "Where does the graph of $y = 3^{x} - 9$ meet the axes?",
+          "hint": "Put $x = 0$ for the $y$-axis, and $y = 0$ for the $x$-axis.",
           "options": [
             {
-              "text": "$(0, -12)$",
+              "text": "$(0, -8) \\text{ and } (2, 0)$",
               "correct": true
             },
             {
-              "text": "$(0, 12)$",
+              "text": "$(0, -9) \\text{ and } (2, 0)$",
               "correct": false
             },
             {
-              "text": "$(4, 0)$",
+              "text": "$(0, -8) \\text{ and } (3, 0)$",
+              "correct": false
+            },
+            {
+              "text": "$(-8, 0) \\text{ and } (0, 2)$",
               "correct": false
             }
           ],
-          "explain": "At $x = 0$, $y = (-4)(3) = -12$, so the point is $(0, -12)$. The point $(4, 0)$ is an $x$-intercept, not the $y$-intercept."
+          "explain": "At $x = 0$, $y = 3^{0} - 9 = 1 - 9 = -8$. At $y = 0$, $3^{x} = 9 = 3^{2}$, so $x = 2$. Taking $3^{0}$ as $0$ gives $-9$, and $3x = 9$ gives $x = 3$, but $3^{x}$ is a power, not a product."
         },
         {
           "type": "check",

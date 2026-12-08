@@ -228,6 +228,22 @@
           }
         },
         {
+          "type": "check",
+          "id": "check-cheese-perimeter",
+          "prompt": "A wedge of cheese, seen from above, is a sector of radius $8.5$ cm with an angle of $38^{\\circ}$. A wax strip goes all the way round its edge. Find the length of the strip, in cm, to 3 s.f.",
+          "hint": "Which lines make up the whole edge of a sector?",
+          "answer": {
+            "value": 22.6,
+            "tolerance": 0.05
+          },
+          "explain": "Arc: $\\frac{38}{360} \\times 2\\pi \\times 8.5 = 5.637\\ldots$ cm. Perimeter $= 5.637\\ldots + 2 \\times 8.5 = 22.637\\ldots \\approx 22.6$ cm. The arc alone, $5.64$ cm, misses the two straight edges.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(38, 360)*2*pi*8.5 + 2*8.5",
+            "sf": 3
+          }
+        },
+        {
           "type": "text",
           "text": "Two radii split a circle into two sectors. The smaller is the minor sector, with angle $\\theta$. The larger is the major sector, and its angle is the rest of the turn, $360^{\\circ} - \\theta$."
         },

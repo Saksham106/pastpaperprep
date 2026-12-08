@@ -180,31 +180,31 @@
         },
         {
           "type": "check",
-          "id": "check-row-meaning",
-          "prompt": "In the adjacency matrix of a directed graph, rows are “from”. What does the sum of row Q give?",
-          "hint": "Every entry in row Q counts edges that start at Q.",
+          "id": "check-dead-end",
+          "prompt": "A directed graph has adjacency matrix $\\begin{pmatrix}0 & 1 & 1 & 0\\\\1 & 0 & 1 & 0\\\\0 & 0 & 0 & 0\\\\1 & 1 & 1 & 0\\end{pmatrix}$, with rows “from” in the order A, B, C, D. Which statement is correct?",
+          "hint": "Which sum counts the edges leaving a vertex: a row or a column?",
           "options": [
             {
-              "text": "The out-degree of Q",
+              "text": "C is a dead end: no edge leaves C",
               "correct": true
             },
             {
-              "text": "The in-degree of Q",
+              "text": "D is a dead end: no edge leaves D",
               "correct": false
             },
             {
-              "text": "The degree of Q, counted twice",
+              "text": "No edge arrives at C",
               "correct": false
             },
             {
-              "text": "The number of vertices that can reach Q",
+              "text": "C has the greatest out-degree",
               "correct": false
             }
           ],
-          "explain": "Row Q counts the edges leaving Q, so it adds up to the out-degree. Column Q gives the in-degree.",
+          "explain": "Row C is all $0$, so C's out-degree is $0$: a dead end. Column C adds to $3$, so three edges arrive at C. Column D is all $0$: nothing reaches D, but D has out-degree $3$, so it is not a dead end.",
           "verify": {
             "kind": "choice",
-            "truth": "The out-degree of Q"
+            "truth": "C is a dead end: no edge leaves C"
           }
         }
       ]
@@ -307,11 +307,11 @@
               "correct": false
             },
             {
-              "text": "No: there is no arrow from P to S",
+              "text": "Yes: P reaches S in 3 steps, so it can in 4",
               "correct": false
             }
           ],
-          "explain": "Walks from P to S are in row P, column S, which is $0$. Row S, column P counts walks from S to P. A missing direct arrow says nothing about walks of length $4$.",
+          "explain": "Walks from P to S are in row P, column S of $M^{4}$, which is $0$. Row S, column P counts walks from S to P. P–Q–R–S reaches S in $3$ steps, but that is entry (P, S) of $M^{3}$: it says nothing about exactly $4$.",
           "verify": {
             "kind": "choice",
             "truth": "No: row P, column S is 0"

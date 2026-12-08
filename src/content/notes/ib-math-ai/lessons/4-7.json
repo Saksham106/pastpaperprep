@@ -598,27 +598,18 @@
         },
         {
           "type": "check",
-          "id": "check-wheel-verdict",
-          "prompt": "A prize wheel has $8$ equal sectors. One go costs $3$ tokens. One sector pays $10$ tokens, two sectors pay $5$ tokens each, and the rest pay nothing. Which statement is true?",
-          "hint": "Find the expected prize, then take off the $3$ tokens you paid.",
-          "options": [
-            {
-              "text": "Players lose on average",
-              "correct": true
-            },
-            {
-              "text": "The game is fair",
-              "correct": false
-            },
-            {
-              "text": "Players gain on average",
-              "correct": false
-            }
-          ],
-          "explain": "The expected prize is $10 \\times \\frac{1}{8} + 5 \\times \\frac{2}{8} = 2.5$ tokens. The expected gain is $2.5 - 3 = -0.5$ tokens, which is below $0$.",
+          "id": "check-wheel-gain",
+          "prompt": "A prize wheel has $8$ equal sectors. One go costs $3$ tokens. One sector pays $10$ tokens, two sectors pay $5$ tokens each, and the rest pay nothing. Let $X$ be a player's gain in tokens. Find $\\mathrm{E}(X)$.",
+          "hint": "Write the gain for each kind of sector, remembering that the cost comes off every prize, including $0$. Then use $\\sum x\\,\\mathrm{P}(X = x)$.",
+          "answer": {
+            "value": -0.5,
+            "tolerance": 0
+          },
+          "explain": "The gains are $7$, $2$ and $-3$ tokens, with probabilities $\\frac{1}{8}$, $\\frac{2}{8}$ and $\\frac{5}{8}$. $\\mathrm{E}(X) = 7 \\times \\frac{1}{8} + 2 \\times \\frac{2}{8} - 3 \\times \\frac{5}{8} = -0.5$ tokens, so the game is not fair: players lose half a token per go on average. Using the prizes $10$ and $5$ without taking off the cost gives $2.5$, the expected prize, not the gain.",
           "verify": {
-            "kind": "choice",
-            "truth": "Players lose on average"
+            "kind": "numeric",
+            "truth": "7*Rational(1, 8) + 2*Rational(2, 8) + (-3)*Rational(5, 8)",
+            "sf": 3
           }
         },
         {
@@ -738,5 +729,5 @@
     "Determine whether a game is fair: define $X$ as the gain, find $\\mathrm{E}(X)$, write its value, and state whether it equals $0$.",
     "Interpret $\\mathrm{E}(X)$: say it is a long-run average per trial, in the context's units, such as \"a player loses \\$0.76 per go on average\"."
   ],
-  "readingMinutes": 28
+  "readingMinutes": 29
 }

@@ -384,6 +384,17 @@
             }
           ],
           "explain": "$6 = 0.4r$, so $r = 15$, and $A = \\frac{1}{2} \\times 15^{2} \\times 0.4 = 45$. Leaving out the $\\frac{1}{2}$ gives $90$. Taking $r = 6 \\times 0.4 = 2.4$ gives $1.152$."
+        },
+        {
+          "type": "check",
+          "id": "check-perimeter-area",
+          "prompt": "A sector has perimeter $22$ cm and area $18\\text{ cm}^{2}$. Its angle $\\theta$ is in radians, with $0 < \\theta < 2\\pi$. Find $\\theta$, to 3 s.f.",
+          "hint": "Write one equation for the perimeter, counting both straight edges, and one for the area. Eliminate $\\theta$, then test each root against $0 < \\theta < 2\\pi$.",
+          "answer": {
+            "value": 0.444,
+            "tolerance": 0.0005
+          },
+          "explain": "$2r + r\\theta = 22$ and $\\frac{1}{2}r^{2}\\theta = 18$, so $r\\theta = \\frac{36}{r}$ and $2r + \\frac{36}{r} = 22$. That gives $r^{2} - 11r + 18 = 0$, so $r = 2$ or $r = 9$. With $r = 2$, $\\theta = \\frac{36}{4} = 9 > 2\\pi$, so reject it. With $r = 9$, $\\theta = \\frac{36}{81} = \\frac{4}{9} \\approx 0.444$."
         }
       ]
     },

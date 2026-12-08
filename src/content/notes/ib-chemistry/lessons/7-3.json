@@ -146,7 +146,7 @@
         },
         {
           "type": "text",
-          "text": "To test a table, check whether $\\frac{y}{x}$ or $xy$ is constant. A straight line that misses the origin, such as $y = 3x + 2$, is linear but not [[direct-proportionality|directly proportional]]."
+          "text": "To test a table, check whether $\\frac{y}{x}$ or $xy$ is constant. To test with a graph, plot $y$ against $\\frac{1}{x}$: inverse proportionality gives a straight line through the origin, with gradient $k$. A straight line that misses the origin, such as $y = 3x + 2$, is linear but not [[direct-proportionality|directly proportional]]."
         },
         {
           "type": "text",
@@ -165,6 +165,7 @@
           "steps": [
             "$V$ falls as $P$ rises. $\\frac{V}{P}$ is $4.7$ then $2.6$, so it is not direct proportionality.",
             "$PV$: $40 \\times 189 = 7560$, $54 \\times 140 = 7560$, $70 \\times 108 = 7560$, $108 \\times 70.0 = 7560$. Constant, so $V$ is inversely proportional to $P$.",
+            "On a graph, $V$ against $\\frac{1}{P}$ is a straight line through the origin, with gradient $\\pu{7560 kPa cm3}$.",
             "At $\\pu{126 kPa}$: $V = \\frac{7560}{126} = \\pu{60.0 cm3}$."
           ],
           "answer": "$V = \\pu{60.0 cm3}$",
@@ -248,6 +249,35 @@
           "verify": {
             "kind": "choice",
             "truth": "a negative correlation"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-linearise-inverse",
+          "prompt": "The time, $t$, for a cloudy precipitate to hide a mark is measured at several thiosulfate concentrations, $c$. A student thinks $t$ is inversely proportional to $c$. Which graph would be a straight line through the origin if this is true?",
+          "hint": "Write the relationship as $t = \\frac{k}{c}$ and compare it with $y = kx$.",
+          "options": [
+            {
+              "text": "time against 1/concentration",
+              "correct": true
+            },
+            {
+              "text": "time against concentration",
+              "correct": false
+            },
+            {
+              "text": "1/time against 1/concentration",
+              "correct": false
+            },
+            {
+              "text": "time against concentration squared",
+              "correct": false
+            }
+          ],
+          "explain": "$t = k \\times \\frac{1}{c}$ has the form $y = kx$ with $x = \\frac{1}{c}$, so it is straight through the origin with gradient $k$. $t$ against $c$ is the falling curve of inverse proportion. Inverting both gives $\\frac{1}{t} = \\frac{c}{k}$, which is a curve against $\\frac{1}{c}$. ($\\frac{1}{t}$ against $c$ would also work.)",
+          "verify": {
+            "kind": "choice",
+            "truth": "time against 1/concentration"
           }
         }
       ]
@@ -365,26 +395,30 @@
         {
           "type": "check",
           "id": "check-best-fit",
-          "prompt": "Which describes a correct line of best fit?",
-          "hint": "It shows the trend, not each result.",
+          "prompt": "A student plots the solubility of a salt at five temperatures. Four points lie close to a rising straight line; the point at the fourth temperature lies well below it. The salt is soluble at $\\pu{0 °C}$. Which line of best fit should be drawn?",
+          "hint": "Decide first what the low point is, then whether $(0, 0)$ is a real result.",
           "options": [
             {
-              "text": "one smooth line with points evenly on both sides",
+              "text": "a straight line balanced on the four close points only",
               "correct": true
             },
             {
-              "text": "a line joining each point to the next",
+              "text": "a straight line balanced on all five points",
               "correct": false
             },
             {
-              "text": "a straight line through the first and last points",
+              "text": "a straight line from the origin, balanced on the four close points",
+              "correct": false
+            },
+            {
+              "text": "a smooth curve that dips to pass near the low point",
               "correct": false
             }
           ],
-          "explain": "A line of best fit balances all the good points, with about as many above it as below.",
+          "explain": "The low point is anomalous: circle it and leave it out, or it drags the line down. The salt dissolves at $\\pu{0 °C}$, so the line must not be forced through the origin. Bending a curve to reach one point is joining the dots.",
           "verify": {
             "kind": "choice",
-            "truth": "one smooth line with points evenly on both sides"
+            "truth": "a straight line balanced on the four close points only"
           }
         }
       ]
@@ -501,31 +535,31 @@
         },
         {
           "type": "check",
-          "id": "check-best-r-squared",
-          "prompt": "Four trend lines are fitted to the same data, giving $R^2$ values of $0.899$, $0.950$, $0.991$ and $0.919$. Which value shows the best fit?",
-          "hint": "Which is closest to 1?",
+          "id": "check-r-squared-model",
+          "prompt": "Six standard solutions are used for an absorbance–concentration calibration, which theory predicts is a straight line through the origin. A straight line through the origin gives $R^2 = 0.986$. A wavy curve that passes through all six points gives $R^2 = 1.000$. Which is the best conclusion?",
+          "hint": "$R^2$ only compares how closely lines fit; first ask which shape the chemistry predicts.",
           "options": [
             {
-              "text": "$0.991$",
+              "text": "Use the straight line: it has the expected shape, and the curve follows random scatter.",
               "correct": true
             },
             {
-              "text": "$0.950$",
+              "text": "Use the curve: its R² is closer to 1, so it is the better model.",
               "correct": false
             },
             {
-              "text": "$0.919$",
+              "text": "Use the curve: an R² of 1.000 shows the results are accurate.",
               "correct": false
             },
             {
-              "text": "$0.899$",
+              "text": "Use neither: an R² below 0.99 shows the straight line is the wrong shape.",
               "correct": false
             }
           ],
-          "explain": "$0.991$ is closest to 1, so those points lie closest to their line.",
+          "explain": "A curve through every point joins the dots: it fits the random scatter, not the trend, so its $R^2$ of 1 says nothing. Compare $R^2$ only between trend lines of a sensible shape. $0.986$ is close to 1 for the expected straight line, and no $R^2$ shows accuracy.",
           "verify": {
-            "kind": "exact",
-            "truth": "Max(0.899, 0.950, 0.991, 0.919)"
+            "kind": "choice",
+            "truth": "Use the straight line: it has the expected shape, and the curve follows random scatter."
           }
         }
       ]
@@ -559,7 +593,7 @@
         },
         {
           "type": "text",
-          "text": "The area under a graph is the $y$ quantity times the $x$ quantity, added up. Under a [[maxwell-boltzmann-distribution|Maxwell–Boltzmann distribution]] curve it is the total number of particles."
+          "text": "The area under a graph is the $y$ quantity times the $x$ quantity, added up, so its unit is the $y$ unit times the $x$ unit. Under a [[maxwell-boltzmann-distribution|Maxwell–Boltzmann distribution]] curve it is the total number of particles."
         },
         {
           "type": "example",
@@ -653,6 +687,35 @@
           "verify": {
             "kind": "choice",
             "truth": "The reaction has stopped."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-area-rate-time",
+          "prompt": "A graph shows the rate of formation of a product, in $\\pu{mol dm-3 s-1}$, against time, in $\\pu{s}$. What does the area under the curve from $\\pu{0 s}$ to $\\pu{20 s}$ represent?",
+          "hint": "Multiply the units on the two axes, then name that quantity.",
+          "options": [
+            {
+              "text": "the increase in product concentration, in mol dm⁻³",
+              "correct": true
+            },
+            {
+              "text": "the average rate over the 20 s, in mol dm⁻³ s⁻¹",
+              "correct": false
+            },
+            {
+              "text": "the change in rate per second, in mol dm⁻³ s⁻²",
+              "correct": false
+            },
+            {
+              "text": "the increase in product concentration, in mol dm⁻³ s⁻¹",
+              "correct": false
+            }
+          ],
+          "explain": "$\\pu{mol dm-3 s-1} \\times \\pu{s} = \\pu{mol dm-3}$: rate times time, added up, is the total increase in concentration. A unit with $\\pu{s-2}$ comes from dividing by time, which is the gradient, not the area.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the increase in product concentration, in mol dm⁻³"
           }
         }
       ]
@@ -858,5 +921,5 @@
     "\"Determine\" a rate: show the two points used and the subtraction, then the value with its unit.",
     "In Paper 1B data questions, say whether the line passes through the uncertainty bars, and name any anomaly."
   ],
-  "readingMinutes": 29
+  "readingMinutes": 32
 }

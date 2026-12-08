@@ -430,6 +430,26 @@
           }
         },
         {
+          "type": "example",
+          "id": "ex-support-pay",
+          "question": "Requests to an IT helper arrive at an average rate of $2.4$ per hour, following a Poisson distribution. For a $3$-hour shift the helper is paid \\$20, plus \\$6 for each request handled. Let $C$ be the pay, in dollars, for one shift. (a) Find $\\mathrm{E}(C)$ and $\\mathrm{Var}(C)$. (b) Give one reason why $C$ does not follow a Poisson distribution.",
+          "steps": [
+            "Let $X$ be the number of requests in a shift. The rate is $2.4$ per hour, so for $3$ hours $X \\sim \\mathrm{Po}(3 \\times 2.4) = \\mathrm{Po}(7.2)$, and $C = 20 + 6X$.",
+            "For a Poisson count, $\\mathrm{E}(X) = \\mathrm{Var}(X) = 7.2$.",
+            "(a) $\\mathrm{E}(C) = 20 + 6\\,\\mathrm{E}(X) = 20 + 6 \\times 7.2 = 63.2$ dollars.",
+            "$\\mathrm{Var}(C) = 6^{2}\\,\\mathrm{Var}(X) = 36 \\times 7.2 = 259.2$. The fixed \\$20 shifts the pay but doesn't change its spread.",
+            "(b) $\\mathrm{E}(C) = 63.2$ but $\\mathrm{Var}(C) = 259.2$. A Poisson variable has its mean equal to its variance, so $C$ is not Poisson.",
+            "Another reason: $C$ takes only the values $20, 26, 32, \\ldots$, not every whole number from $0$, so it isn't a count of events."
+          ],
+          "answer": "$\\mathrm{E}(C) = 63.2, \\; \\mathrm{Var}(C) = 259.2$",
+          "video": null,
+          "verify": {
+            "kind": "list",
+            "truth": "[20 + 6*3*Rational(24, 10), 6**2*3*Rational(24, 10)]",
+            "dp": 1
+          }
+        },
+        {
           "type": "mistake",
           "text": "Treating $2X$ as the count for $2$ hours. $2X$ takes only even values, and its variance $4m$ isn't its mean $2m$. The count for $2$ hours is a sum of two independent hours, $\\mathrm{Po}(2m)$."
         },
@@ -642,5 +662,5 @@
     "Explain why a Poisson model suits a situation: independence or a uniform average rate, in context. From data: the sample mean and variance are about equal.",
     "A switch from \"in an interval\" to \"on how many of the days\" usually means a binomial, with the Poisson probability as $p$."
   ],
-  "readingMinutes": 24
+  "readingMinutes": 26
 }

@@ -179,6 +179,39 @@
         },
         {
           "type": "example",
+          "id": "ex-deduce-frameshift",
+          "question": "The start of the coding part of an mRNA reads 5′-AUGAACGGAAUGACU-3′. A mutation in the gene deletes the fourth base of this mRNA, an A. Using the table, deduce the amino acid sequence before and after the deletion, and the likely effect on the polypeptide. $\\begin{array}{c|c} \\text{codon} & \\text{amino acid} \\\\ \\hline \\text{AUG} & \\text{methionine} \\\\ \\text{AAC} & \\text{asparagine} \\\\ \\text{GGA} & \\text{glycine} \\\\ \\text{ACU} & \\text{threonine} \\\\ \\text{ACG} & \\text{threonine} \\\\ \\text{GAA} & \\text{glutamic acid} \\\\ \\text{UGA} & \\text{stop} \\end{array}$ [3]",
+          "steps": [
+            "Split the original into codons from the start codon: AUG AAC GGA AUG ACU.",
+            "Translate: methionine, asparagine, glycine, methionine, threonine.",
+            "Remove the fourth base and split again from AUG: AUG ACG GAA UGA CU.",
+            "Translate: methionine, threonine, glutamic acid, then UGA, a stop codon."
+          ],
+          "answer": "Before the deletion the sequence is methionine, asparagine, glycine, methionine, threonine. After it the mRNA reads AUG ACG GAA UGA, so the sequence is methionine, threonine, glutamic acid, and then a stop codon. The deletion causes a frameshift, so every codon after it changes. The new stop codon cuts the polypeptide short, so it is very unlikely to function.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "before: Met Asn Gly Met Thr; after: AUG ACG GAA UGA = Met Thr Glu stop; frameshift changes every later codon; early stop codon, short polypeptide, unlikely to function",
+            "requires": [
+              "methionine, asparagine, glycine, methionine, threonine",
+              "AUG ACG GAA UGA",
+              "methionine, threonine, glutamic acid",
+              "stop codon",
+              "frameshift",
+              [
+                "cuts the polypeptide short",
+                "shorter polypeptide"
+              ]
+            ],
+            "forbids": [
+              "only one amino acid",
+              "no effect on the polypeptide",
+              "asparagine is replaced"
+            ]
+          }
+        },
+        {
+          "type": "example",
           "id": "ex-compare-substitution-deletion",
           "question": "Compare and contrast the likely effects on a polypeptide of a base substitution and of the deletion of one nucleotide near the start of the coding sequence of a gene. [4]",
           "steps": [
@@ -262,6 +295,35 @@
             "kind": "choice",
             "truth": "three adjacent nucleotides"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-insertion-stop",
+          "prompt": "The start of the coding part of an mRNA reads 5′-AUGGCUAAGGGGGCA-3′. A mutation inserts an extra G between the fourth and fifth bases. $\\begin{array}{c|c} \\text{codon} & \\text{amino acid} \\\\ \\hline \\text{AUG} & \\text{methionine} \\\\ \\text{GCU} & \\text{alanine} \\\\ \\text{AAG} & \\text{lysine} \\\\ \\text{GGG} & \\text{glycine} \\\\ \\text{GCA} & \\text{alanine} \\\\ \\text{GGC} & \\text{glycine} \\\\ \\text{UAA} & \\text{stop} \\end{array}$ Which amino acids does the mutated mRNA code for?",
+          "hint": "Write out the new sequence, then split it into triplets again from the start codon before you use the table.",
+          "options": [
+            {
+              "text": "methionine and glycine, then translation stops",
+              "correct": true
+            },
+            {
+              "text": "methionine, glycine, lysine, glycine and alanine",
+              "correct": false
+            },
+            {
+              "text": "methionine, glycine, alanine, lysine, glycine and alanine",
+              "correct": false
+            },
+            {
+              "text": "methionine, alanine, lysine, glycine and alanine",
+              "correct": false
+            }
+          ],
+          "explain": "The new mRNA reads AUG GGC UAA GGG GGC A. GGC is glycine and UAA is a stop codon, so the polypeptide ends after two amino acids. Changing only the second amino acid, or adding one, would be true only if the later triplets stayed in frame, but an insertion of one base shifts them all.",
+          "verify": {
+            "kind": "choice",
+            "truth": "methionine and glycine, then translation stops"
+          }
         }
       ]
     },
@@ -327,30 +389,30 @@
         {
           "type": "check",
           "id": "check-chemical-mutagen",
-          "prompt": "Which of these is a chemical mutagen?",
-          "hint": "Two of the options are not mutagens at all, and one is radiation.",
+          "prompt": "Which pair contains one chemical mutagen and one form of mutagenic radiation?",
+          "hint": "Sort each agent into chemical or radiation, and check that each one really changes the base sequence of DNA.",
           "options": [
             {
-              "text": "benzo[a]pyrene in tobacco smoke",
+              "text": "benzo[a]pyrene and gamma rays",
               "correct": true
             },
             {
-              "text": "ultraviolet light",
+              "text": "nitrosamines and mustard gas",
               "correct": false
             },
             {
-              "text": "glucose",
+              "text": "ultraviolet light and X-rays",
               "correct": false
             },
             {
-              "text": "sodium chloride",
+              "text": "nitrosamines and visible light",
               "correct": false
             }
           ],
-          "explain": "Benzo[a]pyrene is a chemical that changes DNA bases. UV light is a mutagen too, but it is radiation, not a chemical.",
+          "explain": "Benzo[a]pyrene is a chemical that changes DNA bases, and gamma rays are mutagenic radiation. Nitrosamines and mustard gas are both chemicals; UV and X-rays are both radiation. Visible light, unlike UV, is not a mutagen.",
           "verify": {
             "kind": "choice",
-            "truth": "benzo[a]pyrene in tobacco smoke"
+            "truth": "benzo[a]pyrene and gamma rays"
           }
         },
         {
@@ -576,5 +638,5 @@
     "In Paper 1A sequence questions, split both sequences into triplets from the same start, then find the first triplet that differs.",
     "To \"explain\" whether a mutation is inherited, name the cell type: in humans, only mutations in germ cells reach gametes and offspring."
   ],
-  "readingMinutes": 18
+  "readingMinutes": 22
 }

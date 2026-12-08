@@ -160,8 +160,8 @@
         {
           "type": "check",
           "id": "check-genetic-diversity",
-          "prompt": "A conservation project protects one large meadow. Botanists find that its cowslip plants differ widely in flower colour, flowering time and drought tolerance. Which level of biodiversity does this variation show?",
-          "hint": "The plants are all one species.",
+          "prompt": "A conservation project protects one large meadow. Botanists find that its cowslip plants carry inherited differences in flower colour, flowering time and drought tolerance. Which level of biodiversity does this variation show?",
+          "hint": "Is the variation between ecosystems, between species, or within one species?",
           "options": [
             {
               "text": "genetic diversity",
@@ -174,9 +174,13 @@
             {
               "text": "ecosystem diversity",
               "correct": false
+            },
+            {
+              "text": "none: it is variation caused by the meadow's environment",
+              "correct": false
             }
           ],
-          "explain": "All the plants are cowslips, so the variation is within one species: genetic diversity. Species diversity compares different species, and ecosystem diversity compares different ecosystems.",
+          "explain": "All the plants are cowslips and the differences are inherited, so this is variation in alleles within one species: genetic diversity. Variation caused only by the environment is not inherited, so the stem rules it out. Species diversity compares different species, and ecosystem diversity compares different ecosystems.",
           "verify": {
             "kind": "choice",
             "truth": "genetic diversity"
@@ -253,25 +257,29 @@
           "type": "check",
           "id": "check-anthropogenic-loss",
           "prompt": "Which loss of a wetland ecosystem is anthropogenic?",
-          "hint": "Anthropogenic means caused, directly or indirectly, by humans.",
+          "hint": "Trace each loss back to its first cause.",
           "options": [
             {
-              "text": "draining a marsh to create farmland",
+              "text": "a marsh drying out after its river is diverted to irrigate farms",
               "correct": true
             },
             {
-              "text": "a volcanic eruption burying a marsh in ash",
+              "text": "a marsh buried in ash after a volcanic eruption nearby",
               "correct": false
             },
             {
-              "text": "a river naturally changing course away from a marsh",
+              "text": "a marsh drying out when its river naturally changes course",
+              "correct": false
+            },
+            {
+              "text": "a marsh drying out in a long drought with no human cause",
               "correct": false
             }
           ],
-          "explain": "Drainage for farming is a human action. A volcanic eruption and a river changing course on its own are natural events.",
+          "explain": "Diverting a river is a human action, so the loss is indirectly anthropogenic, as with the Aral Sea. Volcanic eruptions, natural changes of course and natural droughts are not caused by humans.",
           "verify": {
             "kind": "choice",
-            "truth": "draining a marsh to create farmland"
+            "truth": "a marsh drying out after its river is diverted to irrigate farms"
           }
         }
       ]
@@ -404,22 +412,26 @@
           "type": "check",
           "id": "check-citizen-science",
           "prompt": "A national butterfly count relies on thousands of volunteers. Which is a methodological concern specific to data recorded by volunteers?",
-          "hint": "Think about who is doing the identifying, and where.",
+          "hint": "Which problem would go away if experts did the same count?",
           "options": [
             {
               "text": "some species may be misidentified",
               "correct": true
             },
             {
-              "text": "the data cover too many sites",
+              "text": "only a sample of sites is counted, not the whole country",
               "correct": false
             },
             {
-              "text": "the counts are too cheap to be valid",
+              "text": "one year's count is only a snapshot",
+              "correct": false
+            },
+            {
+              "text": "numbers vary with each summer's weather",
               "correct": false
             }
           ],
-          "explain": "Volunteers vary in skill, so misidentification is a real concern, along with uneven effort and coverage. Many sites and low cost are benefits of citizen science, not problems.",
+          "explain": "Volunteers vary in skill, so misidentification is a concern specific to them, along with uneven effort and coverage. Counting only a sample of sites, a single year being a snapshot, and weather changing numbers affect expert surveys just as much.",
           "verify": {
             "kind": "choice",
             "truth": "some species may be misidentified"
@@ -540,30 +552,30 @@
         {
           "type": "check",
           "id": "check-edge",
-          "prompt": "Which species would score highest for EDGE priority?",
-          "hint": "It needs both scores to be high.",
+          "prompt": "A conservation fund can support only one of these species. Which one best fits EDGE priority?",
+          "hint": "EDGE combines two scores. Check each species against both.",
           "options": [
             {
-              "text": "a critically endangered lizard with no close living relatives",
+              "text": "an endangered tortoise, the only living species in its family",
               "correct": true
             },
             {
-              "text": "a common lizard with no close living relatives",
+              "text": "a critically endangered frog, one of 80 species in its genus",
               "correct": false
             },
             {
-              "text": "a critically endangered lizard with many close relatives",
+              "text": "a lizard of least concern, the only living species in its order",
               "correct": false
             },
             {
-              "text": "a common lizard with many close relatives",
+              "text": "an endangered big cat, one of several species in its genus",
               "correct": false
             }
           ],
-          "explain": "EDGE priority needs both high evolutionary distinctiveness (few or no close relatives) and a high risk of extinction. Only the first lizard has both.",
+          "explain": "The tortoise is high on both scores: it is endangered and carries a long branch of evolutionary history alone. The frog is more endangered but has many close relatives, so little unique history would be lost. The lizard is evolutionarily distinct but not threatened. The big cat may draw more donations, but EDGE ranks distinctness and threat, not popularity.",
           "verify": {
             "kind": "choice",
-            "truth": "a critically endangered lizard with no close living relatives"
+            "truth": "an endangered tortoise, the only living species in its family"
           }
         }
       ]
@@ -619,5 +631,5 @@
     "In Paper 1B or Paper 2 Section A survey data, comment on richness and evenness separately, and quote the change with numbers and units.",
     "\"Describe\" the EDGE programme: mention both parts, evolutionary distinctiveness (few close relatives) and global endangerment."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 26
 }

@@ -562,17 +562,17 @@
         {
           "type": "check",
           "id": "check-ev-gap",
-          "prompt": "An absorption spectrum has a dark line at $\\pu{470 nm}$. Calculate the energy difference between the two levels involved, in eV, to 3 significant figures.",
+          "prompt": "An absorption spectrum has a dark line at $\\pu{470 nm}$. Calculate the energy difference between the two levels involved, in eV, to 2 significant figures.",
           "hint": "Use $\\Delta E = \\dfrac{hc}{\\lambda}$, then divide by $1.60 \\times 10^{-19}$.",
           "answer": {
-            "value": 2.64,
-            "tolerance": 0.005
+            "value": 2.6,
+            "tolerance": 0.05
           },
-          "explain": "$\\Delta E = \\dfrac{(6.63 \\times 10^{-34})(3.00 \\times 10^{8})}{470 \\times 10^{-9}} = 4.23 \\times 10^{-19}\\ \\text{J}$, and $\\dfrac{4.23 \\times 10^{-19}}{1.60 \\times 10^{-19}} = \\pu{2.64 eV}$.",
+          "explain": "$\\Delta E = \\dfrac{(6.63 \\times 10^{-34})(3.00 \\times 10^{8})}{470 \\times 10^{-9}} = 4.23 \\times 10^{-19}\\ \\text{J}$, and $\\dfrac{4.23 \\times 10^{-19}}{1.60 \\times 10^{-19}} = \\pu{2.64 eV}$, so $\\pu{2.6 eV}$ to 2 significant figures.",
           "verify": {
             "kind": "numeric",
             "truth": "h*c/(470*10**-9)/eV",
-            "sf": 3
+            "sf": 2
           }
         }
       ]
@@ -679,17 +679,17 @@
         {
           "type": "check",
           "id": "check-co-wavelength",
-          "prompt": "A line in the emission spectrum of a gas comes from a transition of $\\pu{1.85 eV}$. Calculate its wavelength in nm, to 3 significant figures.",
-          "hint": "Convert the energy to joules, then use $\\lambda = \\dfrac{hc}{\\Delta E}$ with $h$ and $c$ from the data booklet.",
+          "prompt": "A line in the emission spectrum of a gas comes from a transition of $\\pu{1.85 eV}$. Calculate its wavelength in nm, to 2 significant figures.",
+          "hint": "Either convert the energy to joules and use $\\lambda = \\dfrac{hc}{\\Delta E}$, or use $hc \\approx 1.24 \\times 10^{-6}\\ \\text{eV m}$.",
           "answer": {
-            "value": 672,
-            "tolerance": 0.5
+            "value": 670,
+            "tolerance": 5
           },
-          "explain": "$\\lambda = \\dfrac{(6.63 \\times 10^{-34})(3.00 \\times 10^{8})}{1.85 \\times 1.60 \\times 10^{-19}} = 6.72 \\times 10^{-7}\\ \\text{m} = \\pu{672 nm}$. Close to lithium's red line.",
+          "explain": "$\\lambda = \\dfrac{(6.63 \\times 10^{-34})(3.00 \\times 10^{8})}{1.85 \\times 1.60 \\times 10^{-19}} = 6.72 \\times 10^{-7}\\ \\text{m}$, or $\\dfrac{1.24 \\times 10^{-6}}{1.85} = 6.70 \\times 10^{-7}\\ \\text{m}$. Either way, $\\pu{670 nm}$ to 2 significant figures: close to lithium's red line.",
           "verify": {
             "kind": "numeric",
             "truth": "h*c/(1.85*eV)*10**9",
-            "sf": 3
+            "sf": 2
           }
         }
       ]

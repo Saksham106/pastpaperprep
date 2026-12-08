@@ -254,6 +254,22 @@
             "truth": "9.60/Mr('O2')/2*Mr('CO2')",
             "sf": 3
           }
+        },
+        {
+          "type": "check",
+          "id": "check-excess-sulfur-left",
+          "prompt": "$\\pu{1.80 g}$ of aluminium is heated with $\\pu{4.00 g}$ of sulfur: $\\ce{2Al(s) + 3S(s) -> Al2S3(s)}$. The reaction goes to completion. Calculate the mass, in g, of the excess reactant left unreacted. Give 3 significant figures.",
+          "hint": "Find the limiting reactant first. Use it and the mole ratio to find how much of the other reactant reacts, then subtract.",
+          "answer": {
+            "value": 0.791,
+            "tolerance": 0.0005
+          },
+          "explain": "$n(\\ce{Al}) = \\frac{1.80}{26.98} = 0.06672$, giving $0.03336$ after dividing by 2. $n(\\ce{S}) = \\frac{4.00}{32.07} = 0.12473$, giving $0.04158$ after dividing by 3. Aluminium is limiting. Sulfur used $= 0.06672 \\times \\frac{3}{2} = \\pu{0.10007 mol}$, so $0.02465$ mol is left, which is $0.02465 \\times 32.07 = \\pu{0.791 g}$. Using a $1:1$ ratio, or stopping at the moles left, are the usual slips.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4.00 - 1.80/Ar('Al')*Rational(3, 2)*Ar('S')",
+            "sf": 3
+          }
         }
       ]
     },

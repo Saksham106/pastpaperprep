@@ -67,6 +67,15 @@ def reverse_area():
     return sector(radius, angle)
 
 
+def perimeter_area_angle():
+    """Perimeter 22 (two radii plus the arc) and area 18: every solution, then keep 0 < theta < 2 pi. Exactly one
+    must survive (r = 2 gives theta = 9, which is more than a full turn)."""
+    sols = solve([2 * r + arc(r, t) - 22, sector(r, t) - 18], [r, t], dict=True)
+    kept = [sol[t] for sol in sols if sol[r] > 0 and 0 < sol[t] < 2 * pi]
+    assert len(sols) == 2 and len(kept) == 1, sols
+    return kept[0]
+
+
 def major_sector():
     """Radius 10, minor angle 0.8: the major angle is 2 pi - 0.8. Cross-check: whole circle minus minor sector."""
     minor = Rational(4, 5)
@@ -100,6 +109,7 @@ CHECKS = {
     "check-sector-area": lambda v, tolerance: check_numeric(v, sector(Rational(15, 2), Rational(11, 5)), sf=3, tolerance=tolerance),
     "ex-reverse-r-theta": lambda tex: check_assignments(tex, reverse_r_theta()),
     "check-reverse-area": lambda tex: same(tex, reverse_area()),
+    "check-perimeter-area": lambda v, tolerance: check_numeric(v, perimeter_area_angle(), sf=3, tolerance=tolerance),
     "ex-segment-quarter": lambda tex: same_with_unit(tex, sector(4, pi / 2) - triangle(4, 4, pi / 2), "cm^2"),
     "ex-segment-solve": lambda tex: check_rounded(tex, segment_angle(), sf=3),
     "check-segment-area": lambda v, tolerance: check_numeric(
@@ -113,6 +123,7 @@ CHECKS = {
 NUMERIC = {
     "check-convert-7pi12": {"sf": 3},
     "check-sector-area": {"sf": 3},
+    "check-perimeter-area": {"sf": 3},
     "check-segment-area": {"sf": 3},
     "check-wiper": {"sf": 3},
 }

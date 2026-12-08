@@ -75,6 +75,7 @@ CHECKS = {
     # Reversing the chain rule
     "ex-inspect-power": lambda tex: antiderivative(tex, x * (x**2 - 3) ** 4),
     "check-inspect-trig": lambda tex: antiderivative(tex, 6 * x * sin(x**2)),
+    "check-inspect-exp": lambda tex: antiderivative(tex, 6 * x * exp(-x**2)),
     "ex-inspect-log": lambda tex: antiderivative(tex, sin(x) / cos(x)),
     "check-inspect-log": lambda tex: antiderivative(tex, 6 * x**2 / (x**3 + 5)),
     # Integration by substitution

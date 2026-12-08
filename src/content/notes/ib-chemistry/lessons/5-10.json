@@ -369,6 +369,35 @@
         },
         {
           "type": "check",
+          "id": "check-ice-change-backward",
+          "prompt": "The hydrogen iodide mixture in the first example ($[\\ce{H2}] = 0.0250$, $[\\ce{I2}] = 0.0100$, $[\\ce{HI}] = \\pu{0.150 mol dm-3}$, $K = 46.0$) is left to reach equilibrium. Which gives the Change row of its ICE table?",
+          "hint": "Find the net direction first by comparing $Q$ with $K$. Then use the mole ratio of the equation.",
+          "options": [
+            {
+              "text": "Hydrogen iodide falls by 2x, while hydrogen and iodine each rise by x.",
+              "correct": true
+            },
+            {
+              "text": "Hydrogen iodide rises by 2x, while hydrogen and iodine each fall by x.",
+              "correct": false
+            },
+            {
+              "text": "Hydrogen iodide falls by x, while hydrogen and iodine each rise by x.",
+              "correct": false
+            },
+            {
+              "text": "Hydrogen iodide falls by 2x, while hydrogen and iodine each fall by x.",
+              "correct": false
+            }
+          ],
+          "explain": "$Q = 90.0 > K$, so there is a net backward reaction: hydrogen iodide is used up and hydrogen and iodine form. Two $\\ce{HI}$ give one $\\ce{H2}$ and one $\\ce{I2}$, so the changes are $-2x$, $+x$ and $+x$. Writing reactants as falling, out of habit, gives the second option.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Hydrogen iodide falls by 2x, while hydrogen and iodine each rise by x."
+          }
+        },
+        {
+          "type": "check",
           "id": "check-ice-missing-methanol",
           "prompt": "For $\\ce{CO(g) + 2H2(g) <=> CH3OH(g)}$, $K = 14.5$ at a lower temperature. At equilibrium, $[\\ce{CO}] = \\pu{0.0500 mol dm-3}$ and $[\\ce{H2}] = \\pu{0.120 mol dm-3}$. Calculate $[\\ce{CH3OH}]$ in $\\pu{mol dm-3}$ to 3 significant figures.",
           "hint": "Rearrange $K = \\frac{[\\ce{CH3OH}]}{[\\ce{CO}][\\ce{H2}]^{2}}$ to make $[\\ce{CH3OH}]$ the subject.",
@@ -461,30 +490,30 @@
         {
           "type": "check",
           "id": "check-small-k-which",
-          "prompt": "Each reaction below starts with only reactants. For which value of $K$ is $[\\text{reactant}]_{\\text{eqm}} \\approx [\\text{reactant}]_{\\text{initial}}$ a fair approximation?",
-          "hint": "The approximation needs almost no reactant to be used up.",
+          "prompt": "A reaction starts with reactants only and has $K = 3 \\times 10^{-9}$. Which statement best explains why $[\\text{reactant}]_{\\text{eqm}} \\approx [\\text{reactant}]_{\\text{initial}}$ is a fair approximation?",
+          "hint": "Think about what the size of $K$ says about how far the reaction goes, not how fast.",
           "options": [
             {
-              "text": "$3 \\times 10^{-9}$",
+              "text": "So little reactant is used up that x is negligible next to the initial concentration.",
               "correct": true
             },
             {
-              "text": "$0.85$",
+              "text": "The reaction is so slow that hardly any reactant has reacted yet.",
               "correct": false
             },
             {
-              "text": "$52$",
+              "text": "The forward and backward rates are equal, so reactant concentrations stay constant.",
               "correct": false
             },
             {
-              "text": "$6.0 \\times 10^{4}$",
+              "text": "The value of K does not change when the reactant concentration changes.",
               "correct": false
             }
           ],
-          "explain": "Only a very small $K$ means hardly any reactant reacts. With $K$ near or above 1, a significant share of the reactants is used up.",
+          "explain": "A very small $K$ means the position of equilibrium lies far to the left, so $x$ is tiny next to the starting concentration. $K$ says nothing about speed. Equal rates keep the equilibrium concentration constant, but not equal to the initial one. $K$ being fixed is true but does not explain the approximation.",
           "verify": {
-            "kind": "exact",
-            "truth": "3*10**(-9)"
+            "kind": "choice",
+            "truth": "So little reactant is used up that x is negligible next to the initial concentration."
           }
         },
         {
@@ -699,5 +728,5 @@
     "With $\\Delta G^\\ominus = -RT\\ln K$, write the substitution with $\\Delta G^\\ominus$ in J, and give $\\Delta G^\\ominus$ with its sign and units.",
     "If a question would seem to need a quadratic, look again: either $K$ is very small, so the approximation applies, or both sides are perfect squares."
   ],
-  "readingMinutes": 24
+  "readingMinutes": 25
 }

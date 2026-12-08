@@ -683,6 +683,22 @@
         },
         {
           "type": "check",
+          "id": "check-tangent-acceleration",
+          "prompt": "A cyclist's velocity–time graph is a curve. At $t = \\pu{4.0 s}$ the curve passes through $\\pu{5.3 m s-1}$, and the tangent drawn there passes through $(\\pu{1.0 s}, \\pu{2.0 m s-1})$ and $(\\pu{7.0 s}, \\pu{8.6 m s-1})$. What is the cyclist's instantaneous acceleration at $t = \\pu{4.0 s}$, in $\\pu{m s-2}$? Give 2 significant figures.",
+          "hint": "Use two points on the tangent, not on the curve or the origin.",
+          "answer": {
+            "value": 1.1,
+            "tolerance": 0.05
+          },
+          "explain": "Gradient of the tangent $= \\frac{8.6 - 2.0}{7.0 - 1.0} = \\frac{6.6}{6.0} = \\pu{1.1 m s-2}$. Dividing the reading by the time, $\\frac{5.3}{4.0} = \\pu{1.3 m s-2}$, is the gradient of the chord from the origin: the average acceleration over the first $\\pu{4.0 s}$, and only if she started from rest.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(8.6 - 2.0)/(7.0 - 1.0)",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
           "id": "check-st-straight-negative",
           "prompt": "A displacement–time graph is a straight line sloping downwards. What does it show?",
           "hint": "What does a constant, negative gradient mean on this graph?",

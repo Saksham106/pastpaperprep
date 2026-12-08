@@ -458,6 +458,10 @@
      "text": "To solve a first-law problem: find $\\Delta U$ from $\\Delta T$, find $W$ from $P\\Delta V$ or an area, then use $Q = \\Delta U + W$. At constant pressure the [[ideal-gas-law|ideal gas law]] gives a shortcut: $P\\Delta V = nR\\Delta T$. The special processes, such as constant temperature, get names in {{lesson:2.11}}."
     },
     {
+     "type": "text",
+     "text": "If a pressure–volume graph gives no $n$ or $T$, use $PV = nRT$: $nR\\Delta T = \\Delta(PV)$. So for a monatomic ideal gas, $\\Delta U = \\frac{3}{2}\\Delta(PV) = \\frac{3}{2}(P_2V_2 - P_1V_1)$."
+    },
+    {
      "type": "example",
      "id": "ex-ie-helium",
      "question": "A sample of $\\pu{0.250 mol}$ of helium, an ideal monatomic gas, is heated at constant pressure from $\\pu{290 K}$ to $\\pu{350 K}$. Determine the thermal energy supplied to the helium.",
@@ -474,6 +478,27 @@
       "truth": "Rational(3, 2)*0.250*R*(350 - 290) + 0.250*R*(350 - 290)",
       "sf": 3,
       "unit": "J"
+     }
+    },
+    {
+     "type": "example",
+     "id": "ex-ie-graph",
+     "question": "The gas in the work-done graph above is an ideal monatomic gas. It goes from A ($\\pu{1.0e-3 m3}$, $\\pu{4.0e5 Pa}$) to B ($\\pu{3.0e-3 m3}$, $\\pu{1.0e5 Pa}$) along the straight line, doing $\\pu{500 J}$ of work. Determine the thermal energy transferred to the gas.",
+     "steps": [
+      "No $n$ or $T$ is given, so use $\\Delta U = \\frac{3}{2}(P_\\text{B}V_\\text{B} - P_\\text{A}V_\\text{A})$.",
+      "$P_\\text{A}V_\\text{A} = (4.0 \\times 10^{5})(1.0 \\times 10^{-3}) = \\pu{400 J}$ and $P_\\text{B}V_\\text{B} = (1.0 \\times 10^{5})(3.0 \\times 10^{-3}) = \\pu{300 J}$.",
+      "$\\Delta U = \\frac{3}{2}(300 - 400) = -\\pu{150 J}$. $PV$ ends lower, so the gas ends at a lower temperature.",
+      "First law: $Q = \\Delta U + W = -150 + 500 = +\\pu{350 J}$.",
+      "Thermal energy is supplied overall, yet the gas ends cooler: it does more work than the heat it takes in."
+     ],
+     "answer": "$Q \\approx +3.5 \\times 10^{2}\\ \\text{J}$",
+     "video": null,
+     "verify": {
+      "kind": "standard-form",
+      "truth": "Rational(3, 2)*(1.0*10**5*3.0*10**-3 - 4.0*10**5*1.0*10**-3) + Rational(1, 2)*(4.0*10**5 + 1.0*10**5)*(3.0*10**-3 - 1.0*10**-3)",
+      "sf": 2,
+      "unit": "J",
+      "signed": true
      }
     },
     {
@@ -620,5 +645,5 @@
   "Paper 1A questions often test signs alone. Ask two questions: is thermal energy flowing into the gas (then $Q > 0$)? Is the gas expanding (then $W > 0$)?",
   "\"Explain\" a temperature change with the first law: give the sign of $Q$ and of $W$, deduce $\\Delta U$, then link $\\Delta U$ to $T$ for an ideal gas."
  ],
- "readingMinutes": 22
+ "readingMinutes": 24
 }

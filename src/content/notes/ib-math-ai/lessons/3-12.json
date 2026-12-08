@@ -619,6 +619,22 @@
           }
         },
         {
+          "type": "check",
+          "id": "check-kick-range",
+          "prompt": "A ball is kicked from level ground at $18\\text{ m s}^{-1}$, at $35^{\\circ}$ above the horizontal. Model it as a projectile with acceleration $\\begin{pmatrix}0\\\\-9.8\\end{pmatrix}\\text{ m s}^{-2}$. Find how far it travels horizontally before it lands, in metres, to 3 s.f.",
+          "hint": "Resolve the launch speed into $u_{x}$ and $u_{y}$ first. Then find the positive time when $y = 0$.",
+          "answer": {
+            "value": 31.1,
+            "tolerance": 0.05
+          },
+          "explain": "$u_{x} = 18\\cos 35^{\\circ} = 14.744\\ldots$ and $u_{y} = 18\\sin 35^{\\circ} = 10.324\\ldots$, so $\\boldsymbol{r} = \\begin{pmatrix}14.744\\ldots t\\\\10.324\\ldots t - 4.9t^{2}\\end{pmatrix}$. $y = 0$ at $t = \\frac{10.324\\ldots}{4.9} = 2.1070\\ldots$ s, so $x = 14.744\\ldots \\times 2.1070\\ldots = 31.067\\ldots \\approx 31.1$ m. Using $18$ for both components gives $66.1$ m: resolve the speed first, with the GDC in degree mode.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "18*cos(35*pi/180)*(18*sin(35*pi/180)/4.9)",
+            "sf": 3
+          }
+        },
+        {
           "type": "text",
           "text": "An object moving round a circle of radius $R$ at a steady rate has a position such as $\\boldsymbol{r} = \\begin{pmatrix}R\\cos(\\omega t)\\\\R\\sin(\\omega t)\\end{pmatrix}$, with $\\omega > 0$ in radians per unit time. Its distance from the origin is $\\sqrt{R^{2}\\cos^{2}(\\omega t) + R^{2}\\sin^{2}(\\omega t)} = R$, which never changes."
         },
@@ -790,5 +806,5 @@
     "“Show that” two objects never meet: find $t$ from one coordinate, substitute it into the other, and say that the coordinates differ at that time.",
     "“Show that” motion is circular: find the distance from the centre, simplify with $\\sin^{2}\\theta + \\cos^{2}\\theta = 1$, and state that it is constant."
   ],
-  "readingMinutes": 31
+  "readingMinutes": 32
 }

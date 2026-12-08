@@ -540,6 +540,45 @@
             }
           ],
           "explain": "$\\sec^{2}\\theta = 1 + 16 = 17$, so $\\sec\\theta = \\pm\\sqrt{17}$. Every angle in the range of $\\arctan$ has $\\cos\\theta > 0$, so $\\sec\\theta = \\sqrt{17}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-inv-cos-arcsin",
+          "question": "Show that $\\cos(\\arcsin x) = \\sqrt{1 - x^{2}}$ for $-1 \\le x \\le 1$.",
+          "steps": [
+            "Name the angle: let $\\theta = \\arcsin x$. Then $\\sin\\theta = x$, and $-\\frac{\\pi}{2} \\le \\theta \\le \\frac{\\pi}{2}$.",
+            "Use the [[pythagorean-identity|Pythagorean identity]]: $\\cos^{2}\\theta = 1 - \\sin^{2}\\theta = 1 - x^{2}$.",
+            "So $\\cos\\theta = \\sqrt{1 - x^{2}}$ or $\\cos\\theta = -\\sqrt{1 - x^{2}}$. The identity alone can't choose.",
+            "The range decides. Every $\\theta$ from $-\\frac{\\pi}{2}$ to $\\frac{\\pi}{2}$ is in Q1, Q4 or on an axis between them, so $\\cos\\theta \\ge 0$. This holds for every $x$ in the domain, not just positive $x$.",
+            "So $\\cos(\\arcsin x) = \\cos\\theta = \\sqrt{1 - x^{2}}$. Check: $x = -1$ gives $\\cos\\left(-\\frac{\\pi}{2}\\right) = 0 = \\sqrt{1 - 1}$."
+          ],
+          "answer": "$\\cos(\\arcsin x) = \\sqrt{1 - x^{2}}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-inv-tan-arccos",
+          "prompt": "Which expression equals $\\tan(\\arccos x)$ for every $x$ with $-1 \\le x \\le 1$ and $x \\ne 0$?",
+          "hint": "Let $\\theta = \\arccos x$. Find $\\sin\\theta$ first, and use the range of $\\arccos$ to fix its sign.",
+          "options": [
+            {
+              "text": "$\\frac{x}{\\sqrt{1 - x^{2}}}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{\\sqrt{1 - x^{2}}}{\\lvert x\\rvert}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{\\sqrt{1 - x^{2}}}{x}$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{\\sqrt{1 + x^{2}}}{x}$",
+              "correct": false
+            }
+          ],
+          "explain": "With $\\cos\\theta = x$ and $0 \\le \\theta \\le \\pi$, $\\sin\\theta \\ge 0$, so $\\sin\\theta = \\sqrt{1 - x^{2}}$ and $\\tan\\theta = \\frac{\\sqrt{1 - x^{2}}}{x}$. For negative $x$, $\\theta$ is in Q2, where tangent is negative, and this expression is negative too. Dividing by $\\lvert x\\rvert$ makes it positive, which is wrong there."
         }
       ]
     },
@@ -588,13 +627,15 @@
         {
           "type": "example",
           "id": "ex-graph-range",
-          "question": "Let $g(x) = 2\\arccos x - \\pi$, for $-1 \\le x \\le 1$. Describe the transformations that map the graph of $y = \\arccos x$ onto the graph of $y = g(x)$. Hence find the range of $g$.",
+          "question": "Let $g(x) = 2\\arccos x - \\pi$, for $-1 \\le x \\le 1$. Describe the transformations that map the graph of $y = \\arccos x$ onto the graph of $y = g(x)$. Hence find the range of $g$, and sketch its graph.",
           "steps": [
             "Multiplying the output by $2$ is a [[vertical-stretch|vertical stretch]] with scale factor $2$. It is a stretch, not a compression, because $2 > 1$.",
             "Subtracting $\\pi$ afterwards is a [[translation|translation]] of $\\pi$ down, by the vector $\\begin{pmatrix}0\\\\-\\pi\\end{pmatrix}$.",
             "Now the range, written with $y = g(x)$. Start from $0 \\le \\arccos x \\le \\pi$.",
             "Stretch: $0 \\le 2\\arccos x \\le 2\\pi$. Translate: $-\\pi \\le 2\\arccos x - \\pi \\le \\pi$.",
-            "Both ends are reached, at $x = 1$ and $x = -1$, so use $\\le$."
+            "Both ends are reached, at $x = 1$ and $x = -1$, so use $\\le$.",
+            "To sketch, move the key points of $y = \\arccos x$. Double each $y$, then subtract $\\pi$: $(-1, \\pi) \\to (-1, \\pi)$, $\\left(0, \\frac{\\pi}{2}\\right) \\to (0, 0)$ and $(1, 0) \\to (1, -\\pi)$.",
+            "Plot the end points $(-1, \\pi)$ and $(1, -\\pi)$ as closed dots, and label the origin, which is both intercepts. Join them with a curve that falls all the way, steep at both ends like $y = \\arccos x$."
           ],
           "answer": "$-\\pi \\le y \\le \\pi$",
           "video": null

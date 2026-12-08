@@ -17,7 +17,7 @@ from sympy import EmptySet, Matrix, S, asin, acos, linsolve, pi, simplify, solve
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from mathparse import (  # noqa: E402
-    check_assignments, check_numeric, check_rounded, check_same_line, parse_degrees, parse_point, parse_vector,
+    check_assignments, check_numeric, check_rounded, check_same_line, parse_answer, parse_degrees, parse_point, parse_vector,
 )
 
 x, y, z, lam, k, d, m, a = symbols("x y z lambda k d m a")
@@ -211,6 +211,55 @@ def k_perpendicular(value, tolerance):
     check_numeric(value, roots[0], sf=3, tolerance=tolerance)
 
 
+def top_level_parts(tex):
+    """Split `a, \\; b, \\; c` at commas outside brackets."""
+    body = tex.strip().strip("$")
+    depth, start, parts = 0, 0, []
+    for i, ch in enumerate(body):
+        depth += ch in "{(["
+        depth -= ch in "})]"
+        if ch == "," and depth == 0:
+            parts.append(body[start:i])
+            start = i + 1
+    parts.append(body[start:])
+    return [part.replace("\\;", " ").strip() for part in parts]
+
+
+def named_point(piece, prefix):
+    """`\\mathrm{F}(2, 2, 3)` with prefix `\\mathrm{F}` -> the point's coordinates."""
+    compact = piece.replace(" ", "")
+    if not compact.startswith(prefix):
+        raise ValueError(f"{piece!r} should start with {prefix}")
+    return parse_point(f"${compact[len(prefix):]}$")
+
+
+def foot_distance_reflection(tex):
+    """F from the line through P along n meeting the plane; PF its length; P' the point with midpoint F."""
+    P, row = (4, 1, 5), (2, -1, 2, 8)
+    F = vec(*line_plane_point(P, row[:3], row))
+    distance = (F - vec(*P)).norm()
+    reflection = 2 * F - vec(*P)
+    parts = top_level_parts(tex)
+    if len(parts) != 3:
+        raise ValueError(f"{tex!r} should give F, PF and P'")
+    published_f = named_point(parts[0], "\\mathrm{F}")
+    published_r = named_point(parts[2], "\\mathrm{P}'")
+    if parts[1].replace(" ", "").split("=")[0] != "\\mathrm{PF}":
+        raise ValueError(f"{parts[1]!r} should give PF")
+    published_d = parse_answer(f"${parts[1]}$")
+    for got, want in ((published_f, F), (published_r, reflection)):
+        if len(got) != 3 or any(simplify(g - w) != 0 for g, w in zip(got, want)):
+            raise AssertionError(f"published {got} is not {list(want)}")
+    if simplify(published_d - distance) != 0:
+        raise AssertionError(f"published PF = {published_d} is not {distance}")
+
+
+def point_plane_distance(value, tolerance):
+    Q, row = (1, 2, 3), (2, 3, 6, 4)
+    foot = vec(*line_plane_point(Q, row[:3], row))
+    check_numeric(value, (foot - vec(*Q)).norm(), sf=3, tolerance=tolerance)
+
+
 CHECKS = {
     # before
     "before-plane-normal": lambda tex: parallel_vector(tex, normal((4, -1, 3, 10))),
@@ -222,6 +271,8 @@ CHECKS = {
     "check-line-plane-point": lambda tex: same_point(tex, line_plane_point((0, 1, -2), (1, -1, 3), (2, 1, 1, 7))),
     "check-line-plane-case": lambda tex: word_case(
         tex, line_plane_case((1, 2, 0), (3, 1, -1), (1, -2, 1, -3)), LINE_PLANE_WORDS),
+    "ex-foot-perpendicular": foot_distance_reflection,
+    "check-point-plane-distance": point_plane_distance,
     # two planes
     "ex-two-planes-eliminate": lambda tex: check_same_line(tex, *two_planes_line((1, 1, 2, 5), (2, -1, 1, 1))),
     "ex-two-planes-cross": lambda tex: check_same_line(tex, *two_planes_line((3, -2, 1, 7), (1, 1, -2, -1))),
@@ -260,6 +311,7 @@ NUMERIC = {
     "before-back-substitute": {"sf": 3},
     "check-three-planes-a": {"sf": 3},
     "check-angle-line-plane-num": {"sf": 3},
+    "check-point-plane-distance": {"sf": 3},
     "check-perpendicular-planes": {"sf": 3},
 }
 

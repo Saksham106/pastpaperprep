@@ -136,10 +136,10 @@ def ambiguous_pr(v, tolerance):
     check_numeric(v, 8 * sin(Q * DEG) / sin(38 * DEG), sf=3, tolerance=tolerance)
 
 
-def ambiguous_count(tex):
-    published = parse_answer(tex)
-    if simplify(published - len(triangles(40, 7, 9))) != 0:
-        raise AssertionError(f"published {published} triangles, truth {len(triangles(40, 7, 9))}")
+def ambiguous_one_triangle(tex):
+    # A = 50 deg, a = BC = 9 faces A, b = AC = 7 faces B. The cosine rule finds every triangle, so a second
+    # (obtuse) value of B that fails the angle sum never appears in the truth list.
+    check_rounded_list(tex, triangles(50, 9, 7), sf=3, unit="°")
 
 
 def ambiguous_obtuse(v, tolerance):
@@ -170,7 +170,7 @@ CHECKS = {
     "ex-ambiguous-exact": ambiguous_exact,
     "ex-ambiguous-gdc": ambiguous_gdc,
     "check-ambiguous-pr": ambiguous_pr,
-    "check-ambiguous-count": ambiguous_count,
+    "check-ambiguous-one-triangle": ambiguous_one_triangle,
     "check-ambiguous-obtuse": ambiguous_obtuse,
 }
 

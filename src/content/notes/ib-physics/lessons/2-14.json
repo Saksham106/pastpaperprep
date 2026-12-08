@@ -415,6 +415,22 @@
             "truth": "11*3.3/(2.2 + 3.3)",
             "sf": 2
           }
+        },
+        {
+          "type": "check",
+          "id": "check-real-voltmeter",
+          "prompt": "Two $\\pu{12 k\\Omega}$ resistors are connected in series to a $\\pu{9.0 V}$ supply of negligible internal resistance. A voltmeter of resistance $\\pu{24 k\\Omega}$ is connected across one of them. What does the voltmeter read, in V? Give 2 significant figures.",
+          "hint": "A non-ideal voltmeter is a resistor in parallel with the component it is across. Combine those two first, then share the supply pd.",
+          "answer": {
+            "value": 3.6,
+            "tolerance": 0.05
+          },
+          "explain": "The voltmeter and the resistor it is across combine to $\\frac{1}{\\frac{1}{12} + \\frac{1}{24}} = \\pu{8.0 k\\Omega}$. The total is $12 + 8.0 = \\pu{20 k\\Omega}$, so the reading is $9.0 \\times \\frac{8.0}{20} = \\pu{3.6 V}$. An ideal voltmeter would read $\\pu{4.5 V}$. This one draws current, which lowers the resistance of that part of the circuit, so that part takes a smaller share of the pd.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "9.0*(1/(1/12 + 1/24))/(12 + 1/(1/12 + 1/24))",
+            "sf": 2
+          }
         }
       ]
     },
@@ -558,7 +574,7 @@
           "prompt": "A $\\pu{1.5 V}$ cell with internal resistance $0.30\\ \\Omega$ is short-circuited by a thick wire of negligible resistance. What is the current, in A? Give 2 significant figures.",
           "hint": "Put $R = 0$ into $\\varepsilon = I(R + r)$.",
           "answer": {
-            "value": 5.0,
+            "value": 5,
             "tolerance": 0.05
           },
           "explain": "$I = \\frac{\\varepsilon}{r} = \\frac{1.5}{0.30} = \\pu{5.0 A}$.",
@@ -656,7 +672,7 @@
         },
         {
           "type": "text",
-          "text": "A potentiometer is a resistor track with a sliding contact: an adjustable potential divider. Its output can be set anywhere from zero to the full supply pd."
+          "text": "A potentiometer is a resistor track with a sliding contact: an adjustable potential divider. Its output can be set anywhere from zero to the full supply pd. Used with only two terminals, as a variable resistor in series with a component, it can lower the pd across the component but never to zero. That is why the divider connection is used to plot a full I–V curve."
         },
         {
           "type": "example",
@@ -832,5 +848,5 @@
     "Advantages and disadvantages of cells: give physics reasons (portability, no emissions where used, internal resistance, stored energy). Cost earns no marks.",
     "In Paper 1A, use limits: a parallel combination is below its smallest resistor, and while a cell supplies current, its terminal pd is less than its emf."
   ],
-  "readingMinutes": 27
+  "readingMinutes": 28
 }

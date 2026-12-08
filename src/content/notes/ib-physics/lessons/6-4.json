@@ -113,7 +113,7 @@
       "prompt": "A length is measured as $(25.0 \\pm 0.5)\\ \\text{cm}$. What is its [[percentage-uncertainty|percentage uncertainty]]?",
       "hint": "Divide the uncertainty by the measured value, then multiply by 100.",
       "answer": {
-        "value": 2.0,
+        "value": 2,
         "tolerance": 0.05
       },
       "explain": "$\\frac{0.5}{25.0} \\times 100 = 2.0\\,\\%$. Revise it in {{lesson:6.3}}.",
@@ -408,56 +408,60 @@
         },
         {
           "type": "check",
-          "id": "check-axis-choice",
-          "prompt": "A student changes the length of a wire and measures its resistance. Which variable goes on the $x$-axis?",
-          "hint": "Which one does the student choose?",
+          "id": "check-axis-scale",
+          "prompt": "Force readings run from $\\pu{0.12 N}$ to $\\pu{0.93 N}$. The force axis has 8 large squares and must start at zero so the intercept can be read. Which scale should the student use?",
+          "hint": "Find the smallest 1, 2 or 5 step that still fits the largest reading on the grid, then check how much of the grid it fills.",
           "options": [
             {
-              "text": "the length",
+              "text": "0.2 N per large square",
               "correct": true
             },
             {
-              "text": "the resistance",
+              "text": "0.1 N per large square",
               "correct": false
             },
             {
-              "text": "whichever has larger numbers",
+              "text": "0.12 N per large square",
+              "correct": false
+            },
+            {
+              "text": "0.5 N per large square",
               "correct": false
             }
           ],
-          "explain": "The variable you change goes on the $x$-axis; the resistance depends on it.",
+          "explain": "$\\frac{0.93}{8} = 0.116$, so round up to the next 1, 2 or 5 step: $\\pu{0.2 N}$ per square, and $\\pu{0.93 N}$ reaches 4.65 of the 8 squares, over half. At $\\pu{0.1 N}$ per square, $\\pu{0.93 N}$ needs 9.3 squares and runs off the grid. $\\pu{0.12 N}$ fits but makes every point hard to plot, and $\\pu{0.5 N}$ squeezes the data into under a quarter of the axis.",
           "verify": {
             "kind": "choice",
-            "truth": "the length"
+            "truth": "0.2 N per large square"
           }
         },
         {
           "type": "check",
           "id": "check-curve-fit",
-          "prompt": "The points on a graph clearly follow a curve. What should you draw?",
-          "hint": "A best fit averages out the scatter.",
+          "prompt": "A student plots the temperature of cooling water against time. The eight points fall steeply at first and then level off, with a little scatter. Which line of best fit should the student draw?",
+          "hint": "Decide first whether the trend is straight or curved, then how a best fit treats the scatter.",
           "options": [
             {
-              "text": "one smooth curve through the trend",
+              "text": "one smooth curve, with points scattered evenly on both sides",
               "correct": true
             },
             {
-              "text": "straight lines joining the points",
+              "text": "one smooth curve that passes through every point",
               "correct": false
             },
             {
-              "text": "the straight line through most points",
+              "text": "one ruled straight line, with points evenly on both sides",
               "correct": false
             },
             {
-              "text": "a curve through every point",
+              "text": "one smooth curve forced to pass through the origin",
               "correct": false
             }
           ],
-          "explain": "The best fit is one smooth curve through the trend. Passing through every point treats the scatter as real.",
+          "explain": "The points clearly curve, so a ruled line can't follow the trend. A best-fit curve averages out the scatter, so it need not touch every point; passing through each one treats random error as real. Water never cools to $0\\,^{\\circ}\\text{C}$ here, so there is no reason to force the curve through the origin.",
           "verify": {
             "kind": "choice",
-            "truth": "one smooth curve through the trend"
+            "truth": "one smooth curve, with points scattered evenly on both sides"
           }
         }
       ]
@@ -584,26 +588,30 @@
         {
           "type": "check",
           "id": "check-extrapolation-risk",
-          "prompt": "Why is a value found by extrapolation less reliable than one found by interpolation?",
-          "hint": "Where are there no measurements?",
+          "prompt": "The spring above was tested with loads from $\\pu{1.5 N}$ to $\\pu{6.0 N}$. Which value read from its straight line is least reliable?",
+          "hint": "Compare each value with the range of loads the line is based on.",
           "options": [
             {
-              "text": "it assumes the trend continues beyond the data",
+              "text": "the length with a load of 12 N",
               "correct": true
             },
             {
-              "text": "it uses the gradient, not the intercept",
+              "text": "the length with a load of 4.0 N",
               "correct": false
             },
             {
-              "text": "it only works on curves",
+              "text": "the length with a load of 2.0 N",
+              "correct": false
+            },
+            {
+              "text": "the gradient between 2.0 N and 5.0 N",
               "correct": false
             }
           ],
-          "explain": "Between points you have evidence for the trend; beyond them you only assume it.",
+          "explain": "$\\pu{12 N}$ is twice the largest load measured, so it is a long extrapolation: the spring may pass its elastic limit and stop following the line. The other values lie inside the measured range, so they are interpolations backed by data.",
           "verify": {
             "kind": "choice",
-            "truth": "it assumes the trend continues beyond the data"
+            "truth": "the length with a load of 12 N"
           }
         }
       ]
@@ -735,27 +743,47 @@
         },
         {
           "type": "check",
+          "id": "check-gradient-range",
+          "prompt": "On a graph of $V$ / V against $I$ / A, the steepest line through all the bars passes through $(\\pu{0.10 A}, \\pu{0.48 V})$ and $(\\pu{0.50 A}, \\pu{2.60 V})$. The shallowest passes through $(\\pu{0.10 A}, \\pu{0.66 V})$ and $(\\pu{0.50 A}, \\pu{2.30 V})$. What is the absolute uncertainty in the gradient, in $\\Omega$, to 1 significant figure?",
+          "hint": "Find each line's gradient as $\\frac{\\Delta V}{\\Delta I}$, then halve the difference.",
+          "answer": {
+            "value": 0.6,
+            "tolerance": 0.05
+          },
+          "explain": "Steepest: $\\frac{2.60 - 0.48}{0.40} = 5.3\\ \\Omega$. Shallowest: $\\frac{2.30 - 0.66}{0.40} = 4.1\\ \\Omega$. Uncertainty: $\\frac{5.3 - 4.1}{2} = 0.6\\ \\Omega$. Don't forget to halve: $1.2\\ \\Omega$ is the full spread.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "((2.60-0.48)/(0.50-0.10) - (2.30-0.66)/(0.50-0.10))/2",
+            "sf": 1
+          }
+        },
+        {
+          "type": "check",
           "id": "check-no-line",
-          "prompt": "No straight line can be drawn through all the uncertainty bars on a graph. What can you conclude?",
-          "hint": "What does a bar tell you about where the true point lies?",
+          "prompt": "A student tests the hypothesis that the potential difference $V$ across a lamp is proportional to the current $I$. The points rise and bend smoothly, and no straight line passes through all the uncertainty bars. What should the student conclude?",
+          "hint": "Think about what shape of graph proportionality predicts, and whether these bars allow it.",
           "options": [
             {
-              "text": "the data are not linear, some points are anomalous, or the uncertainties are underestimated",
+              "text": "the data do not support the hypothesis, because the relationship is not linear",
               "correct": true
             },
             {
-              "text": "the bars should be drawn shorter",
+              "text": "the data support the hypothesis, because the p.d. increases as the current increases",
               "correct": false
             },
             {
-              "text": "the line should go through the origin",
+              "text": "the data support the hypothesis once the points furthest from a line are left out as anomalous",
+              "correct": false
+            },
+            {
+              "text": "the data support the hypothesis if the line is forced through the origin",
               "correct": false
             }
           ],
-          "explain": "A linear relationship with honest uncertainties would let a straight line fit every bar.",
+          "explain": "If no straight line fits the bars, $V$ can't be proportional to $I$. A rising trend is only a positive correlation. The points follow a smooth curve, so they are not anomalous, and leaving them out to fit a line would bias the result.",
           "verify": {
             "kind": "choice",
-            "truth": "the data are not linear, some points are anomalous, or the uncertainties are underestimated"
+            "truth": "the data do not support the hypothesis, because the relationship is not linear"
           }
         }
       ]
@@ -917,6 +945,15 @@
         },
         {
           "type": "text",
+          "text": "4. $y = A\\mathrm{e}^{kx}$: take natural logs, $\\ln y = kx + \\ln A$, and plot $\\ln y$ against $x$. The gradient is $k$ and the intercept is $\\ln A$. Only the $y$-axis is logged, so this is a semi-log graph."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL, radioactive decay follows $N = N_0\\mathrm{e}^{-\\lambda t}$, so a graph of the natural log of the count rate against time is straight, with gradient $-\\lambda$.",
+          "lesson": "5.10"
+        },
+        {
+          "type": "text",
           "text": "A mass $m$ on a spring oscillates with period $T = 2\\pi\\sqrt{\\frac{m}{k}}$ ({{lesson:3.1}}). Squaring gives $T^{2} = \\frac{4\\pi^{2}}{k}\\,m$, so $T^{2}$ against $m$ is straight with gradient $\\frac{4\\pi^{2}}{k}$."
         },
         {
@@ -982,6 +1019,26 @@
           }
         },
         {
+          "type": "example",
+          "id": "ex-semilog-damping",
+          "question": "Theory suggests that the amplitude $A$ of a damped pendulum falls with time $t$ as $A = A_0\\mathrm{e}^{-kt}$. A graph of $\\ln(A\\,/\\,\\text{cm})$ against $t$ / s is a straight line through $(0, 2.30)$ and $(\\pu{40.0 s}, 1.10)$. Determine $k$.",
+          "steps": [
+            "Take natural logs: $\\ln A = -kt + \\ln A_0$. This matches $y = mx + c$ with $y = \\ln A$ and $x = t$.",
+            "So the gradient is $-k$ and the intercept is $\\ln A_0$.",
+            "Gradient $= \\frac{1.10 - 2.30}{40.0 - 0} = \\pu{-0.0300 s-1}$, so $k = \\pu{0.0300 s-1}$.",
+            "A logarithm has no unit, so the gradient's unit is $\\text{s}^{-1}$.",
+            "The intercept also gives $A_0 = \\mathrm{e}^{2.30} \\approx \\pu{10.0 cm}$."
+          ],
+          "answer": "$k \\approx \\pu{0.0300 s-1}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(2.30-1.10)/(40.0-0)",
+            "sf": 3,
+            "unit": "s-1"
+          }
+        },
+        {
           "type": "check",
           "id": "check-suvat-gradient",
           "prompt": "To test $v^{2} = u^{2} + 2as$ for constant acceleration, you plot $v^{2}$ against $s$. What does the gradient equal?",
@@ -1024,6 +1081,22 @@
             "kind": "numeric",
             "truth": "3.2/2",
             "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-semilog-halving",
+          "prompt": "For the damped pendulum above, how long does the amplitude take to fall to half its value, in seconds, to 3 significant figures?",
+          "hint": "Halving $A$ lowers $\\ln A$ by $\\ln 2$. Use the gradient to find how long that drop takes.",
+          "answer": {
+            "value": 23.1,
+            "tolerance": 0.05
+          },
+          "explain": "$\\ln A$ falls by $\\ln 2 = 0.693$ at $\\pu{0.0300 s-1}$, so $t = \\frac{0.693}{0.0300} = \\pu{23.1 s}$. Halving the $\\ln A$ value itself, from 2.30 to 1.15, is a common slip: it would make $A$ far smaller than half.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "log(2)/((2.30-1.10)/(40.0-0))",
+            "sf": 3
           }
         }
       ]
@@ -1096,5 +1169,5 @@
     "\"Deduce whether the data support\" proportionality: say whether a line through the origin passes through every bar, then conclude.",
     "\"Outline why\" a graph is straight: rearrange into $y = mx + c$, name each axis, and say what the gradient equals."
   ],
-  "readingMinutes": 32
+  "readingMinutes": 37
 }

@@ -382,27 +382,27 @@
         {
           "type": "check",
           "id": "check-always-true",
-          "prompt": "Which law does matrix multiplication not obey in general?",
-          "hint": "What happened when the two matrices in the example swapped places?",
+          "prompt": "$A$, $B$, $C$ and $D$ are $2 \\times 2$ matrices. Which statement is always true?",
+          "hint": "Expand each left side with the distributive law, keeping every matrix in its place. Which ones would need $AB = BA$?",
           "options": [
             {
-              "text": "commutative",
+              "text": "$(A + B)^{2} = A^{2} + 2AB + B^{2}$",
+              "correct": false
+            },
+            {
+              "text": "$A(B + C)D = ABD + ACD$",
               "correct": true
             },
             {
-              "text": "associative",
+              "text": "$(AB)^{2} = A^{2}B^{2}$",
               "correct": false
             },
             {
-              "text": "distributive",
+              "text": "$(A + B)(A - B) = A^{2} - B^{2}$",
               "correct": false
             }
           ],
-          "explain": "In general $AB \\neq BA$, so it is not commutative. It is associative and distributive.",
-          "verify": {
-            "kind": "choice",
-            "truth": "commutative"
-          }
+          "explain": "$A(B + C)D = (AB + AC)D = ABD + ACD$: only the distributive law, and no matrix changes place. But $(A + B)^{2} = A^{2} + AB + BA + B^{2}$, $(AB)^{2} = ABAB$ and $(A + B)(A - B) = A^{2} - AB + BA - B^{2}$. Each distractor needs $AB = BA$, which is not true in general."
         },
         {
           "type": "check",
@@ -601,6 +601,21 @@
             "kind": "assignments",
             "truth": "solve([120*x + 200*y + 80*z - 1920, 150*x + 60*y + 250*z - 2390, 40*x + 90*y + 30*z - 750], [x, y, z])"
           },
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-cafe-orders",
+          "question": "A café sells tea at $t$ dollars a cup and coffee at $c$ dollars a cup. Order 1 is $3$ teas and $2$ coffees, and costs $13.50$ dollars. Order 2 is $1$ tea and $4$ coffees, and costs $15.00$ dollars. Write this as $XA = B$, with $X = \\begin{pmatrix}t & c\\end{pmatrix}$, and solve it for $X$ with an inverse matrix.",
+          "steps": [
+            "Each order's cost is $X$ times that order's column of cups: $\\begin{pmatrix}t & c\\end{pmatrix}\\begin{pmatrix}3 & 1\\\\2 & 4\\end{pmatrix} = \\begin{pmatrix}13.50 & 15.00\\end{pmatrix}$.",
+            "$X$ is on the left of $A$, so multiply both sides on the right by $A^{-1}$: $XAA^{-1} = XI = X$, so $X = BA^{-1}$. Undo a matrix on the same side it was used.",
+            "$A^{-1}B$ is not even defined here: $A^{-1}$ is $2 \\times 2$ and $B$ is $1 \\times 2$.",
+            "$\\det A = 3(4) - 1(2) = 10$, so $A^{-1} = \\frac{1}{10}\\begin{pmatrix}4 & -1\\\\-2 & 3\\end{pmatrix}$.",
+            "$X = \\frac{1}{10}\\begin{pmatrix}13.50(4) + 15.00(-2) & 13.50(-1) + 15.00(3)\\end{pmatrix} = \\frac{1}{10}\\begin{pmatrix}24 & 31.5\\end{pmatrix}$.",
+            "Check: $3(2.40) + 2(3.15) = 13.50$ and $2.40 + 4(3.15) = 15.00$. Tea costs $2.40$ dollars and coffee $3.15$ dollars a cup."
+          ],
+          "answer": "$X = \\begin{pmatrix}2.40 & 3.15\\end{pmatrix}$",
           "video": null
         },
         {
@@ -819,5 +834,5 @@
     "\"Show that\" for a $2 \\times 2$ determinant or inverse: write the $ad - bc$ line with the numbers in, and end on the given result.",
     "\"Hence\" decode or solve: use the inverse you just found. A wrong inverse used correctly can still earn follow-through marks."
   ],
-  "readingMinutes": 31
+  "readingMinutes": 33
 }

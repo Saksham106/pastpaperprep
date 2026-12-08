@@ -102,7 +102,7 @@
       "type": "check",
       "id": "before-tolerance",
       "prompt": "A beetle survives only between 4 °C and 19 °C. Its habitat warms until summers regularly pass 19 °C. What is the most likely result?",
-      "hint": "An individual's tolerance limits can't shift far enough to keep up.",
+      "hint": "What happens to an organism when conditions go beyond its [[range-of-tolerance|range of tolerance]], even briefly?",
       "options": [
         {
           "text": "it dies out there unless it can reach cooler places",
@@ -113,11 +113,15 @@
           "correct": false
         },
         {
-          "text": "nothing changes, because tolerance limits apply only to plants",
+          "text": "the population evolves a higher upper limit within a few summers",
+          "correct": false
+        },
+        {
+          "text": "it survives, because only the mean temperature over the year matters",
           "correct": false
         }
       ],
-      "explain": "Outside its [[range-of-tolerance|range of tolerance]] a species can't survive, so it disappears from the warmed area or moves to cooler ones. Revise it in {{lesson:2.16}}.",
+      "explain": "Outside its [[range-of-tolerance|range of tolerance]] a species can't survive, so it disappears from the warmed area or moves to cooler ones. Hot spells beyond the limit kill, even when the yearly mean is mild, and evolution is far too slow to keep up within a few summers. Revise it in {{lesson:2.16}}.",
       "verify": {
         "kind": "choice",
         "truth": "it dies out there unless it can reach cooler places"
@@ -268,6 +272,35 @@
           "verify": {
             "kind": "choice",
             "truth": "raising cattle"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-snow-correlation",
+          "prompt": "Records from one mountain region over 60 years show that, in years with a higher mean winter temperature, there were fewer days of snow cover. Which conclusion do these data support?",
+          "hint": "First decide the direction of the relationship. Then ask what a correlation on its own can and cannot show.",
+          "options": [
+            {
+              "text": "winter temperature and days of snow cover are negatively correlated",
+              "correct": true
+            },
+            {
+              "text": "winter temperature and days of snow cover are positively correlated",
+              "correct": false
+            },
+            {
+              "text": "the data prove that warmer winters caused the loss of snow cover",
+              "correct": false
+            },
+            {
+              "text": "the data prove that less snow cover caused the warmer winters",
+              "correct": false
+            }
+          ],
+          "explain": "One variable falls as the other rises, so the correlation is negative. A correlation alone doesn't prove cause in either direction: less snow could be a result of warming, or exposed dark ground could add to it. Other evidence is needed to show which causes which.",
+          "verify": {
+            "kind": "choice",
+            "truth": "winter temperature and days of snow cover are negatively correlated"
           }
         }
       ]
@@ -744,6 +777,35 @@
           }
         },
         {
+          "type": "check",
+          "id": "check-mismatch-fish",
+          "prompt": "In a lake, the numbers of water fleas peak when the water warms in spring. A fish spawns at a fixed day length, and its newly hatched young feed on the water fleas. What is the most likely effect of warmer springs on the young fish?",
+          "hint": "Which of the two events is cued by something that climate change alters?",
+          "options": [
+            {
+              "text": "they hatch after the water flea peak, so fewer survive",
+              "correct": true
+            },
+            {
+              "text": "they hatch earlier, keeping pace with the water flea peak",
+              "correct": false
+            },
+            {
+              "text": "the water flea peak moves later, so it comes after they hatch",
+              "correct": false
+            },
+            {
+              "text": "there is no effect, as both events are cued by day length",
+              "correct": false
+            }
+          ],
+          "explain": "Warming moves the temperature-cued water flea peak earlier. Day length on a given date doesn't change, so the fish spawn on the same dates and their young hatch after the food peak. The fish don't shift with temperature, because their cue is photoperiod.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they hatch after the water flea peak, so fewer survive"
+          }
+        },
+        {
           "type": "text",
           "text": "Insects develop faster when warm, and warm seasons are longer."
         },
@@ -912,5 +974,5 @@
     "In Paper 1B, describe a correlation with its direction and both variables, then say it doesn't prove causation.",
     "In Paper 2 Section B, name the guide's examples: emperor penguins, walruses, New Guinea birds, North American trees."
   ],
-  "readingMinutes": 31
+  "readingMinutes": 33
 }

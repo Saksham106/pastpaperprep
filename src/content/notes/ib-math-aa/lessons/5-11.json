@@ -359,22 +359,26 @@
           "type": "check",
           "id": "check-area-cos",
           "prompt": "Find the total area between the curve $y = 2\\cos x$ and the $x$-axis for $0 \\le x \\le \\frac{3\\pi}{2}$.",
-          "hint": "$2\\cos x$ crosses the axis at $x = \\frac{\\pi}{2}$. Integrate on each side of it separately.",
+          "hint": "Find where $2\\cos x$ crosses the $x$-axis in this interval. Integrate on each side of that point separately.",
           "options": [
-            {
-              "text": "$6$",
-              "correct": true
-            },
             {
               "text": "$2$",
               "correct": false
             },
             {
-              "text": "$-2$",
+              "text": "$4$",
+              "correct": false
+            },
+            {
+              "text": "$6$",
+              "correct": true
+            },
+            {
+              "text": "$3$",
               "correct": false
             }
           ],
-          "explain": "$\\Big[2\\sin x\\Big]_{0}^{\\frac{\\pi}{2}} = 2$ and $\\Big[2\\sin x\\Big]_{\\frac{\\pi}{2}}^{\\frac{3\\pi}{2}} = -2 - 2 = -4$, so the area is $2 + 4 = 6$. One integral across the root gives $-2$. The region above the axis alone gives $2$."
+          "explain": "$2\\cos x = 0$ at $x = \\frac{\\pi}{2}$. $\\Big[2\\sin x\\Big]_{0}^{\\frac{\\pi}{2}} = 2$ and $\\Big[2\\sin x\\Big]_{\\frac{\\pi}{2}}^{\\frac{3\\pi}{2}} = -2 - 2 = -4$, so the area is $2 + 4 = 6$. One integral across the root gives $-2$, and dropping its sign to get $2$ is still wrong. The region below the axis alone is $4$, and leaving out the factor $2$ gives $3$."
         },
         {
           "type": "check",

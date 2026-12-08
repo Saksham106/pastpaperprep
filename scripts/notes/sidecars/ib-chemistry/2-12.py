@@ -35,6 +35,8 @@ CHECKS = {
     "check-monomer-trifluoroethene": ("monomer", "-CF2-CHF-CF2-CHF-CF2-CHF-"),
     "ex-polyester-unit": ("condensation-unit", ["C4H6O4", "C2H6O2"], 2, "ester"),
     "ex-polyamide-unit": ("condensation-unit", ["C4H9NO2"], 1, "amide"),
+    "ex-diamine-diacid-unit": ("condensation-unit", ["C6H16N2", "C6H10O4"], 2, "amide"),
+    "check-polyester-unit": ("condensation-unit", ["C8H6O4", "C2H6O2"], 2, "ester"),
 }
 
 HALOGENS = ("Cl", "Br", "F", "I")

@@ -277,6 +277,31 @@
             "kind": "choice",
             "truth": "methyl pentanoate"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-ms-butanone-57",
+          "prompt": "In the butanone spectrum above, which species gives the peak at $m/z = 57$?",
+          "hint": "Work out which group butanone loses to reach 57, then write what is left, as the detector sees it.",
+          "options": [
+            {
+              "text": "$\\ce{CH3CH2CO+}$",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{CH3CH2CO}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{CH3+}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{CH3CO+}$",
+              "correct": false
+            }
+          ],
+          "explain": "$72 - 57 = 15$, a loss of $\\ce{CH3}$, so the ion left is $\\ce{CH3CH2CO+}$: $3(12) + 5(1) + 16 = 57$. Without the + it is the neutral radical, which is never detected. $\\ce{CH3+}$ would be at 15, and $\\ce{CH3CO+}$ is the peak at 43."
         }
       ]
     },
@@ -632,11 +657,12 @@
   "mistakes": [
     "Taking the tallest peak as the molecular ion. The tallest is the commonest ion; $\\ce{M+}$ is usually at the highest $m/z$.",
     "Naming the lost piece as the fragment ion. The peak is the positive ion that remains; the neutral piece is never detected.",
+    "Writing a fragment ion without its + charge, as $\\ce{CH3CO}$. The detected species is an ion: write $\\ce{CH3CO+}$.",
     "Giving 3200–3600 $\\pu{cm-1}$ for a carboxylic acid's $\\ce{O-H}$. The acid band is 2500–3000 $\\pu{cm-1}$.",
     "Using a $\\ce{C-O}$ band as proof of an alcohol. Esters and ethers have $\\ce{C-O}$ too; look for the broad $\\ce{O-H}$."
   ],
   "examTips": [
-    "\"Deduce\" from a mass spectrum: for each peak you use, give the $m/z$, the mass lost and the fragment.",
+    "\"Deduce\" from a mass spectrum: for each peak you use, give the $m/z$, the mass of the neutral piece lost and the formula of the fragment ion with its + charge, such as $\\ce{CH3CO+}$.",
     "\"Identify\" the bond behind an IR band: name the bond, such as $\\ce{C=O}$, and quote its range from section 20.",
     "\"Explain\" a greenhouse gas: a vibration that changes the dipole moment, absorption of IR from the Earth, then re-emission."
   ],

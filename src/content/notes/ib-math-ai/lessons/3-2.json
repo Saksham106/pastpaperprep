@@ -677,26 +677,30 @@
         {
           "type": "check",
           "id": "check-choose-rule",
-          "prompt": "You know two sides of a triangle and the angle between them. Which finds the third side?",
-          "hint": "Is any known side paired with the angle facing it?",
+          "prompt": "A triangle PQR has $\\text{PQ} = 8$ cm, $\\text{QR} = 11$ cm and $\\hat{\\text{P}} = 64^{\\circ}$. Which rule finds $\\hat{\\text{R}}$ in one step?",
+          "hint": "Mark the sketch. Is the known angle between the two known sides, or facing one of them?",
           "options": [
             {
-              "text": "The cosine rule",
+              "text": "The sine rule",
               "correct": true
             },
             {
-              "text": "The sine rule",
+              "text": "The cosine rule",
               "correct": false
             },
             {
-              "text": "Tangent, as opposite over adjacent",
+              "text": "SOH CAH TOA",
+              "correct": false
+            },
+            {
+              "text": "The area formula",
               "correct": false
             }
           ],
-          "explain": "The sine rule needs a side with its opposite angle, and tangent needs a right angle.",
+          "explain": "QR faces $\\hat{\\text{P}}$, so you have a side and the angle facing it, and PQ faces $\\hat{\\text{R}}$: $\\sin R = \\frac{8\\sin 64^{\\circ}}{11}$, so $\\hat{\\text{R}} \\approx 40.8^{\\circ}$. The cosine rule would need the angle between PQ and QR, which is $\\hat{\\text{Q}}$, not $\\hat{\\text{P}}$. There is no right angle for SOH CAH TOA.",
           "verify": {
             "kind": "choice",
-            "truth": "The cosine rule"
+            "truth": "The sine rule"
           }
         },
         {

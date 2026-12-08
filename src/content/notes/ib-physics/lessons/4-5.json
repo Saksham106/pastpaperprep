@@ -611,21 +611,23 @@
         },
         {
           "type": "example",
-          "id": "ex-oil-drop",
-          "question": "A charged oil drop of mass $\\pu{3.2e-15 kg}$ is held stationary between two horizontal plates $\\pu{6.0 mm}$ apart. The upper plate is positive, and the potential difference between the plates is $\\pu{392 V}$. Determine the size of the charge on the drop.",
+          "id": "ex-hold-drop-pd",
+          "question": "An oil drop of mass $\\pu{2.0e-15 kg}$ carries a charge of $-2e$. It is between two horizontal plates $\\pu{8.0 mm}$ apart. Determine the potential difference between the plates that holds the drop stationary.",
           "steps": [
-            "The drop is stationary, so the upward electric force balances its weight: $qE = mg$.",
-            "$E = \\frac{V}{d} = \\frac{392}{6.0 \\times 10^{-3}} = 6.53 \\times 10^{4}\\ \\text{V m}^{-1}$.",
-            "$q = \\frac{mg}{E} = \\frac{3.2 \\times 10^{-15} \\times 9.8}{6.53 \\times 10^{4}} = 4.8 \\times 10^{-19}\\ \\text{C}$. Keep the unrounded $E$ in your calculator.",
-            "The force is up, towards the positive plate, so the drop is negative. Its charge is $3e$: three extra electrons."
+            "Stationary, so the upward electric force balances the weight: $qE = mg$, with $E = \\frac{V}{d}$.",
+            "Rearrange: $q\\frac{V}{d} = mg$, so $V = \\frac{mgd}{q}$.",
+            "The size of the charge is $q = 2 \\times 1.60 \\times 10^{-19} = \\pu{3.2e-19 C}$.",
+            "$V = \\frac{2.0 \\times 10^{-15} \\times 9.8 \\times 8.0 \\times 10^{-3}}{3.2 \\times 10^{-19}} = 490\\ \\text{V}$, so $4.9 \\times 10^{2}\\ \\text{V}$ to 2 significant figures.",
+            "The drop is negative, so the force on it is opposite to the field. For an upward force the field points down, so the upper plate is positive.",
+            "Raise $V$ above this and $qE$ is bigger than $mg$: the drop accelerates upwards."
           ],
-          "answer": "$q \\approx 4.8 \\times 10^{-19}\\ \\text{C}$",
+          "answer": "$V \\approx 4.9 \\times 10^{2}\\ \\text{V}$",
           "video": null,
           "verify": {
             "kind": "standard-form",
-            "truth": "3.2e-15*g*6.0e-3/392",
+            "truth": "2.0e-15*g*8.0e-3/(2*e)",
             "sf": 2,
-            "unit": "C"
+            "unit": "V"
           }
         },
         {

@@ -270,6 +270,22 @@
         },
         {
           "type": "check",
+          "id": "check-phase-from-below",
+          "prompt": "A mass on a spring oscillates with amplitude $\\pu{0.050 m}$. Take upwards as positive. At $t = 0$ the mass is $\\pu{0.035 m}$ below equilibrium and moving downwards. Find the phase angle $\\phi$ in the range $0 \\le \\phi < 2\\pi$, in radians. Give 2 significant figures.",
+          "hint": "Find $\\sin\\phi$ from the starting displacement. Two angles in the range have that sine: use $v = \\omega x_0\\cos\\phi$ to choose between them.",
+          "answer": {
+            "value": 3.9,
+            "tolerance": 0.05
+          },
+          "explain": "$\\sin\\phi = \\frac{-0.035}{0.050} = -0.70$. In the range, $\\phi = \\pi + 0.775 = \\pu{3.92 rad}$ or $\\phi = 2\\pi - 0.775 = \\pu{5.51 rad}$. Moving down means $v < 0$, so $\\cos\\phi < 0$: $\\phi \\approx \\pu{3.9 rad}$. The tempting $\\pu{5.5 rad}$ (or $-0.78$ rad, straight from $\\sin^{-1}$) has $\\cos\\phi > 0$: that mass would be moving up.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "pi + asin(0.035/0.050)",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
           "id": "check-phase-lag",
           "prompt": "Two masses on identical springs oscillate with a period of $\\pu{1.4 s}$. One passes through equilibrium $\\pu{0.35 s}$ after the other, moving the same way. What is their phase difference, in radians? Give 2 significant figures.",
           "hint": "Work out what fraction of a period $\\pu{0.35 s}$ is, then multiply by $2\\pi$.",
@@ -348,6 +364,27 @@
             "sf": 2,
             "unit": "m s-1",
             "signed": true
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-time-to-x",
+          "question": "A trolley tethered between two springs oscillates with SHM of amplitude $\\pu{0.12 m}$ and period $\\pu{2.4 s}$. At $t = 0$ it passes through equilibrium moving in the positive direction. Determine the time it takes to first reach $x = \\pu{+0.090 m}$.",
+          "steps": [
+            "At equilibrium, moving in the positive direction: $\\phi = 0$, so $x = x_0\\sin\\omega t$.",
+            "$\\omega = \\frac{2\\pi}{T} = \\frac{2\\pi}{2.4} = 2.617\\ldots\\ \\text{rad s}^{-1}$.",
+            "Work backwards from $x$: $\\sin\\omega t = \\frac{x}{x_0} = \\frac{0.090}{0.12} = 0.75$.",
+            "In radian mode, $\\omega t = \\sin^{-1}(0.75) = 0.8480\\ldots$ rad. This is the first time: the angle is still in the first quarter of the cycle.",
+            "$t = \\frac{0.8480\\ldots}{2.617\\ldots} = 0.3239\\ldots$ s.",
+            "Sense check: less than $\\frac{T}{4} = \\pu{0.60 s}$, the time to reach $x_0$, but more than $\\frac{T}{8}$, because the trolley slows as it moves out."
+          ],
+          "answer": "$t \\approx 0.32\\text{ s}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "asin(0.090/0.12)/(2*pi/2.4)",
+            "sf": 2,
+            "unit": "s"
           }
         },
         {
@@ -682,5 +719,5 @@
     "\"Sketch\" an energy–time graph: both energies between $0$ and $E_\\text{T}$, never negative, period $\\frac{T}{2}$, starting at the right value for the given phase.",
     "In Paper 1A, the maximum acceleration is $\\omega^2 x_0$, at the extremes. The minus sign in $a = -\\omega^2 x$ gives only its direction."
   ],
-  "readingMinutes": 21
+  "readingMinutes": 23
 }

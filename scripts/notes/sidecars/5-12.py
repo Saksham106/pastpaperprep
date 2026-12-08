@@ -11,9 +11,9 @@ from pathlib import Path
 from sympy import Rational, Sum, cos, diff, exp, limit, oo, simplify, sqrt, summation, symbols
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from mathparse import check_numeric, parse_answer  # noqa: E402
+from mathparse import check_numeric, parse_answer, parse_with_unit  # noqa: E402
 
-x, h, n = symbols("x h n")
+x, h, n, t = symbols("x h n t")
 k = symbols("k", integer=True, nonnegative=True)
 
 
@@ -153,6 +153,8 @@ CHECKS = {
     "check-which-converges": converges_option,
     "ex-limit-infinity": lambda tex: same(tex, limit((6 * x**2 - x) / (2 * x**2 + 5), x, oo)),
     "check-limit-rational": lambda tex: same(tex, limit((5 - 2 * x) / (x + 3), x, oo)),
+    "check-sequence-limit": lambda tex: same(tex, limit((3 * n - 1) / (n + 2), n, oo)),
+    "ex-limit-exponential": lambda tex: same(parse_with_unit(tex, "m s^-1"), limit(12 - 9 * exp(-Rational(2, 5) * t), t, oo)),
     "ex-gdc-partial-sums": least_terms_within,
     # first principles
     "ex-fp-quadratic": lambda tex: same(tex, first_principles(3 * x**2 - 5 * x)),

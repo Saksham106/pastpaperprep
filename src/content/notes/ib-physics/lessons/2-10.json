@@ -358,31 +358,32 @@
         },
         {
           "type": "check",
-          "id": "check-ms-likely",
-          "prompt": "Four coins are tossed. Which macrostate is most likely?",
-          "hint": "Every microstate is equally likely. Count the microstates of each macrostate.",
+          "id": "check-ms-ratio",
+          "prompt": "Six coins are tossed. How many times more likely is the macrostate \"exactly three heads\" than the macrostate \"exactly five heads\"?",
+          "hint": "Every microstate is equally likely, so compare the numbers of microstates. Count the ways to choose which coins land heads, without counting the same set twice.",
           "options": [
             {
-              "text": "two heads and two tails",
+              "text": "$\\approx 3.3$",
               "correct": true
             },
             {
-              "text": "four heads",
+              "text": "$\\approx 20$",
               "correct": false
             },
             {
-              "text": "three heads and one tail",
+              "text": "$\\approx 1.0$",
               "correct": false
             },
             {
-              "text": "every macrostate is equally likely",
+              "text": "$\\approx 0.30$",
               "correct": false
             }
           ],
-          "explain": "Two heads and two tails has 6 of the 16 microstates, more than any other macrostate. Microstates are equally likely; macrostates are not.",
+          "explain": "Three heads: $\\Omega = \\frac{6 \\times 5 \\times 4}{3 \\times 2 \\times 1} = 20$. Five heads means one tail, which can be any of the 6 coins, so $\\Omega = 6$. The ratio is $\\frac{20}{6} \\approx 3.3$. $20$ comes from $6 \\times 5 \\times 4 = 120$, which counts each set of three coins 6 times; $1.0$ treats the macrostates as equally likely; $0.30$ is the ratio upside down.",
           "verify": {
-            "kind": "choice",
-            "truth": "two heads and two tails"
+            "kind": "rounded",
+            "truth": "(6*5*4/(3*2*1))/6",
+            "sf": 2
           }
         },
         {
@@ -706,31 +707,31 @@
         },
         {
           "type": "check",
-          "id": "check-ld-closed",
-          "prompt": "Which statement describes a closed system?",
-          "hint": "Compare it with an isolated system, which lets nothing in or out.",
+          "id": "check-ld-claim",
+          "prompt": "An inventor claims a new fridge removes $\\pu{300 J}$ of thermal energy from its inside at $\\pu{270 K}$ and delivers $\\pu{310 J}$ to a kitchen at $\\pu{300 K}$, using $\\pu{10 J}$ of work. Treat both as reservoirs at constant temperature. What can you conclude?",
+          "hint": "Energy is conserved here, so test the claim with entropy: find the change for the inside and for the kitchen, then add them.",
           "options": [
             {
-              "text": "energy can enter or leave it, but mass cannot",
+              "text": "impossible, because the total entropy would decrease",
               "correct": true
             },
             {
-              "text": "neither energy nor mass can enter or leave it",
+              "text": "possible, because energy is conserved",
               "correct": false
             },
             {
-              "text": "mass can enter or leave it, but energy cannot",
+              "text": "possible, because a fridge is not an isolated system",
               "correct": false
             },
             {
-              "text": "its entropy can never decrease",
+              "text": "impossible, because the entropy of the inside decreases",
               "correct": false
             }
           ],
-          "explain": "A closed system exchanges energy as heat or work but no mass. With no energy exchange either, it would be isolated. A closed system's entropy can fall, as long as its surroundings gain at least as much.",
+          "explain": "$\\Delta S = -\\frac{300}{270} + \\frac{310}{300} = -1.111 + 1.033 = \\pu{-0.08 J K-1}$. Draw the boundary round the inside, the kitchen and the source of the work: that larger system is isolated, and work carries no entropy, so this total must not fall. The claim breaks the second law. Energy conservation alone is not enough. The inside's entropy may fall, as in every fridge, provided the kitchen gains more.",
           "verify": {
             "kind": "choice",
-            "truth": "energy can enter or leave it, but mass cannot"
+            "truth": "impossible, because the total entropy would decrease"
           }
         }
       ]
@@ -800,5 +801,5 @@
     "Paper 1A coin questions: count the microstates of the stated macrostate only, then use $S = k_\\text{B}\\ln\\Omega$.",
     "\"Explain why this does not violate the second law\": say the system is not isolated, name the surroundings, say their entropy rises by more than the system's falls, and end with the total increasing."
   ],
-  "readingMinutes": 30
+  "readingMinutes": 31
 }

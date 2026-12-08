@@ -170,6 +170,11 @@ def log_modulus_left_end():
     return nsolve(g, x, (Rational(1, 100), Rational(1, 2)), solver="bisect", prec=40)
 
 
+def modulus_cases_set():
+    """|2x - 3| < x + 3 over the reals, from solveset."""
+    return solveset(Abs(2 * x - 3) < x + 3, x, S.Reals)
+
+
 CHECKS = {
     "before-horizontal-stretch": lambda tex: same_point(tex, (solve(Eq(3 * x, 6), x)[0], 5)),
     "before-quadratic-inequality": lambda tex: set_is(tex, x**2 < 2 * x + 8),
@@ -190,7 +195,10 @@ CHECKS = {
     "ex-modulus-linear": lambda tex: same_values(tex, list(solveset(Eq(Abs(2 * x - 5), 7), x, S.Reals))),
     "check-modulus-linear": lambda tex: same_values(tex, list(solveset(Eq(Abs(3 * x + 2), 8), x, S.Reals))),
     "ex-modulus-false-root": lambda tex: same_values(tex, list(solveset(Eq(Abs(x + 1), 2 * x - 4), x, S.Reals))),
+    "ex-modulus-cases-inequality": lambda tex: check_same_set(tex, modulus_cases_set()),
     "ex-modulus-square": lambda tex: set_is(tex, Abs(x - 3) > Abs(2 * x + 1)),
+    "check-modulus-both-sides": lambda tex: same_values(
+        tex, list(solveset(Eq(Abs(x + 3), Abs(3 * x - 1)), x, S.Reals))),
     "check-modulus-inequality": lambda tex: set_is(tex, Abs(2 * x - 1) <= 5),
     "ex-gdc-modulus": lambda tex: rounded_open_set(tex, *exp_modulus_set()),
     "check-gdc-log-modulus": lambda v, tolerance: check_numeric(v, log_modulus_left_end(), sf=3, tolerance=tolerance),

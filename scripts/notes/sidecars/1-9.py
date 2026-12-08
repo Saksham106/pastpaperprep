@@ -107,6 +107,10 @@ CHECKS = {
     # expand of a Laurent polynomial: coeff(x, 0) is the part with no x
     "ex-constant-term": lambda tex: same(tex, expand((x**2 + 2 / x) ** 6).coeff(x, 0)),
     "check-coefficient-x4": lambda tex: same(tex, expand((3 * x + 2) ** 6).coeff(x, 4)),
+    # a binomial times another bracket: expand the whole product and read the coefficient off it
+    "ex-product-coefficient": lambda tex: same(tex, expand((2 + x) * (1 - 2 * x) ** 5).coeff(x, 3)),
+    "check-product-coefficient": lambda v, tolerance: check_numeric(
+        v, expand((3 - x) * (1 + 2 * x) ** 6).coeff(x, 2), sf=3, tolerance=tolerance),
     "ex-unknown-k": lambda tex: same_values(tex, k_values((3 + k * x) ** 5, 2, 1080)),
     "check-unknown-cube": lambda tex: same_values(tex, k_values((2 - k * x) ** 6, 3, -4320)),
 }
@@ -115,6 +119,7 @@ NUMERIC = {
     "before-negative-power": {"sf": 3},
     "check-ncr-10-2": {"sf": 3},
     "check-number-of-terms": {"sf": 3},
+    "check-product-coefficient": {"sf": 3},
 }
 
 

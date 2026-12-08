@@ -176,6 +176,43 @@ def velocity_from_speed(tex):
     exact_motion(tex, vec(1, 2), 20 * heading / heading.norm())
 
 
+BOAT_A = (vec(1, 2), vec(3, 1))
+BOAT_B = (vec(10, -2), vec(-1, 2))
+
+
+def paths_cross_no_collision(tex):
+    """Crossing point from two parameters; collision from one shared t. Both must match the published text."""
+    point_part, verdict = two_parts(tex)
+    sv = symbols("s")
+    path_a = BOAT_A[0] + sv * BOAT_A[1]
+    path_b = BOAT_B[0] + t * BOAT_B[1]
+    sol = solve(list(path_a - path_b), [sv, t], dict=True)
+    if len(sol) != 1:
+        raise AssertionError("the paths should cross at exactly one point")
+    same_point(f"${point_part}$", list(path_a.subs(sol[0])))
+    same_time = solve(list((BOAT_A[0] + t * BOAT_A[1]) - (BOAT_B[0] + t * BOAT_B[1])), t, dict=True)
+    collide = bool(same_time)
+    compact = verdict.replace(" ", "")
+    if compact == "\\text{theboatsdonotcollide}":
+        published = False
+    elif compact == "\\text{theboatscollide}":
+        published = True
+    else:
+        raise ValueError(f"cannot read {verdict!r} as a collision verdict")
+    if published != collide:
+        raise AssertionError(f"published collide = {published}, truth {collide}")
+
+
+def drones_collide_k(value, tolerance):
+    p0, pv = vec(2, -1, 5), vec(1, 3, -2)
+    q0, qv = vec(8, 5, k), vec(-1, 1, 2)
+    gap = (p0 + t * pv) - (q0 + t * qv)
+    sol = solve(list(gap), [t, k], dict=True)
+    if len(sol) != 1:
+        raise AssertionError(f"expected one collision time and one k, got {sol}")
+    check_numeric(value, sol[0][k], sf=3, tolerance=tolerance)
+
+
 CHECKS = {
     "before-displacement": lambda tex: same_vector(tex, vec(5, 1, 0) - vec(2, -1, 4)),
     "before-magnitude": lambda v, tolerance: check_numeric(v, vec(4, -4, 7).norm(), sf=3, tolerance=tolerance),
@@ -201,6 +238,8 @@ CHECKS = {
     "check-drone-distance": lambda v, tolerance: check_numeric(v, 5 * vec(2, -6, 3).norm(), sf=3, tolerance=tolerance),
     "check-velocity-from-speed": velocity_from_speed,
     "ex-closest-approach": closest_approach,
+    "ex-paths-cross-no-collision": paths_cross_no_collision,
+    "check-drones-collide-k": drones_collide_k,
 }
 
 NUMERIC = {
@@ -209,6 +248,7 @@ NUMERIC = {
     "check-point-on-line-k": {"sf": 3},
     "check-perpendicular-k": {"sf": 3},
     "check-drone-distance": {"sf": 3},
+    "check-drones-collide-k": {"sf": 3},
 }
 
 

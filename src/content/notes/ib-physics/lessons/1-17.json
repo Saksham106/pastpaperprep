@@ -71,9 +71,13 @@
         {
           "text": "a frame moving in a circle at constant speed",
           "correct": false
+        },
+        {
+          "text": "a frame speeding up in a straight line",
+          "correct": false
         }
       ],
-      "explain": "An inertial frame has zero acceleration, so it moves at constant [[velocity|velocity]]. It need not be at rest, and circular motion is accelerated. Revise it in {{lesson:1.15}}.",
+      "explain": "An inertial frame has zero acceleration, so it moves at constant [[velocity|velocity]]. It need not be at rest, and circular motion or speeding up is accelerated. A frame fixed to the Earth's surface turns with the Earth, so strictly it is accelerating; it is only approximately inertial. Revise it in {{lesson:1.15}}.",
       "verify": {
         "kind": "choice",
         "truth": "a frame that is not accelerating"
@@ -237,26 +241,30 @@
         {
           "type": "check",
           "id": "check-proper-length-rocket",
-          "prompt": "A rocket flies past a space station at constant velocity. Who measures the proper length of the rocket?",
-          "hint": "Proper length is measured in the frame where the object is at rest.",
+          "prompt": "A rocket flies past a space station at constant velocity. An astronaut on board and an observer on the station each measure the length of the rocket. Which statement is correct?",
+          "hint": "In which frame is the rocket not moving? Then remember that $\\gamma \\ge 1$.",
           "options": [
             {
-              "text": "an astronaut on board the rocket",
+              "text": "the astronaut measures the proper length, and it is the longer of the two",
               "correct": true
             },
             {
-              "text": "an observer on the space station",
+              "text": "the station observer measures the proper length, because the station is at rest",
               "correct": false
             },
             {
-              "text": "every observer, as length is the same in all frames",
+              "text": "the astronaut measures the proper length, and it is the shorter of the two",
+              "correct": false
+            },
+            {
+              "text": "both measure the proper length, because both are in inertial frames",
               "correct": false
             }
           ],
-          "explain": "The rocket is at rest relative to the astronaut, so she measures its proper length. The station observer measures it shorter.",
+          "explain": "The rocket is at rest relative to the astronaut, so she measures its proper length $L_0$. The station observer measures $\\frac{L_0}{\\gamma}$, which is shorter. The station is not special: it is at rest only in its own frame, and the rocket moves relative to it.",
           "verify": {
             "kind": "choice",
-            "truth": "an astronaut on board the rocket"
+            "truth": "the astronaut measures the proper length, and it is the longer of the two"
           }
         }
       ]
@@ -344,6 +352,28 @@
             "truth": "(6.00/0.850)*sqrt(1 - 0.850**2)",
             "sf": 3,
             "unit": "years"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Sometimes you are given both intervals and asked for the speed. Find $\\gamma$ from their ratio, then rearrange $\\gamma = \\frac{1}{\\sqrt{1 - v^2/c^2}}$ to $\\frac{v}{c} = \\sqrt{1 - \\frac{1}{\\gamma^2}}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-pion-speed",
+          "question": "A charged pion has a mean lifetime of $\\pu{2.6e-8 s}$ in its rest frame. In a laboratory beam its mean lifetime is measured as $\\pu{6.5e-8 s}$. Determine the speed of the pions in the laboratory, as a fraction of $c$.",
+          "steps": [
+            "The rest-frame lifetime is proper: $\\Delta t_0 = \\pu{2.6e-8 s}$, and $\\Delta t = \\pu{6.5e-8 s}$.",
+            "$\\gamma = \\frac{\\Delta t}{\\Delta t_0} = \\frac{6.5}{2.6} = 2.5$.",
+            "$\\frac{v}{c} = \\sqrt{1 - \\frac{1}{\\gamma^2}} = \\sqrt{1 - \\frac{1}{6.25}} = \\sqrt{0.84} = 0.9165$.",
+            "Check: $v < c$ and $\\gamma > 1$, as they must be. Round to 2 significant figures, like the data: $v \\approx 0.92c$."
+          ],
+          "answer": "$\\frac{v}{c} \\approx 0.92$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "sqrt(1 - (2.6e-8/6.5e-8)**2)",
+            "sf": 2
           }
         },
         {
@@ -482,6 +512,22 @@
             "kind": "numeric",
             "truth": "2.50*sqrt(1 - 0.960**2)",
             "sf": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rod-speed",
+          "prompt": "A rod has a proper length of $\\pu{4.0 m}$. An observer, past whom it moves along its length, measures it as $\\pu{2.4 m}$. What is the rod's speed relative to the observer, as a multiple of $c$? Give 2 significant figures.",
+          "hint": "Find $\\gamma$ from the two lengths, then rearrange the Lorentz factor for $\\frac{v}{c}$.",
+          "answer": {
+            "value": 0.8,
+            "tolerance": 0.005
+          },
+          "explain": "$\\gamma = \\frac{L_0}{L} = \\frac{4.0}{2.4} = 1.667$, so $\\frac{v}{c} = \\sqrt{1 - \\frac{1}{1.667^2}} = \\sqrt{1 - 0.36} = 0.80$. The ratio $\\frac{2.4}{4.0} = 0.60$ is $\\frac{1}{\\gamma}$, not $\\frac{v}{c}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "sqrt(1 - (2.4/4.0)**2)",
+            "sf": 2
           }
         },
         {
@@ -640,7 +686,7 @@
           "type": "check",
           "id": "check-lightning-order",
           "prompt": "Lightning strikes both ends of a long platform at the same instant in the platform's frame. A train passes through, moving east. In the train's frame, which strike happens first?",
-          "hint": "The event further along the observer's direction of motion happens first in the observer's frame.",
+          "hint": "Take east as $+x$ and put $\\Delta t = 0$ into $\\Delta t' = \\gamma\\left(\\Delta t - \\frac{v\\,\\Delta x}{c^2}\\right)$, with $\\Delta x = x_\\text{east} - x_\\text{west}$.",
           "options": [
             {
               "text": "the strike at the east end",
@@ -653,9 +699,13 @@
             {
               "text": "neither: they are simultaneous",
               "correct": false
+            },
+            {
+              "text": "it depends on where on the train the observer sits",
+              "correct": false
             }
           ],
-          "explain": "Take east as $+x$. With $\\Delta t = 0$, $t'_\\text{east} - t'_\\text{west} = -\\frac{\\gamma v\\,\\Delta x}{c^2} < 0$, so the east strike, ahead of the train, comes first.",
+          "explain": "Take east as $+x$. With $\\Delta t = 0$, $t'_\\text{east} - t'_\\text{west} = -\\frac{\\gamma v\\,\\Delta x}{c^2} < 0$, so the east strike, ahead of the train, comes first. Every observer at rest on the train shares one frame, so where they sit makes no difference to the order.",
           "verify": {
             "kind": "choice",
             "truth": "the strike at the east end"
@@ -720,5 +770,5 @@
     "\"Explain\" a simultaneity result: light travels at $c$ for both observers, say how the receivers move, then conclude which event is first in which frame.",
     "In Paper 1A, reject options with $\\Delta t < \\Delta t_0$ or $L > L_0$: $\\gamma$ is never less than 1."
   ],
-  "readingMinutes": 27
+  "readingMinutes": 30
 }

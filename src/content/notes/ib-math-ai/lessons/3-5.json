@@ -216,30 +216,30 @@
         {
           "type": "check",
           "id": "check-bisector-meaning",
-          "prompt": "A point $T$ lies on the perpendicular bisector of $[AB]$. Which statement must be true?",
-          "hint": "Think about the lamp and the two houses.",
+          "prompt": "Which of these points lies on the perpendicular bisector of $[AB]$, where $A(1, 2)$ and $B(7, 6)$?",
+          "hint": "A point on the perpendicular bisector is the same distance from $A$ as from $B$. Compare squared distances.",
           "options": [
             {
-              "text": "T is the same distance from A as from B",
+              "text": "$(2, 7)$",
               "correct": true
             },
             {
-              "text": "T is the midpoint of the segment AB",
+              "text": "$(4, 5)$",
               "correct": false
             },
             {
-              "text": "T lies on the line through A and B",
+              "text": "$(5, 3)$",
               "correct": false
             },
             {
-              "text": "T is closer to A than to B",
+              "text": "$(7, 2)$",
               "correct": false
             }
           ],
-          "explain": "Every point on the perpendicular bisector is equally far from $A$ and $B$. The midpoint is only one of these points.",
+          "explain": "$(2, 7)$: $1^2 + 5^2 = 26$ to $A$ and $5^2 + 1^2 = 26$ to $B$, so it is equidistant. $(4, 5)$ is near the midpoint $(4, 4)$ but is $\\sqrt{18}$ from $A$ and $\\sqrt{10}$ from $B$. $(7, 2)$ is on a line through the midpoint with gradient $-\\frac{2}{3}$: the sign changed but not flipped.",
           "verify": {
-            "kind": "choice",
-            "truth": "T is the same distance from A as from B"
+            "kind": "point",
+            "truth": "(2, (2 + 6)/2 - Rational(7 - 1, 6 - 2)*(2 - (1 + 7)/2))"
           }
         },
         {

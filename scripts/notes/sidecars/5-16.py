@@ -12,13 +12,13 @@ import sys
 from pathlib import Path
 
 from sympy import (
-    Rational, atan, cos, diff, exp, integrate, log, nsolve, pi, sec, simplify, sin, sqrt, symbols, tan,
+    Integral, N, Rational, atan, cos, diff, exp, integrate, log, nsolve, pi, sec, simplify, sin, sqrt, symbols, tan,
 )
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from mathparse import check_antiderivative, check_numeric, check_rounded, parse_answer  # noqa: E402
 
-x, k = symbols("x k")
+x, k, theta = symbols("x k theta")
 
 
 def same(tex, truth):
@@ -59,6 +59,17 @@ def k_value():
     return root
 
 
+def trig_sub(integrand, a, b, x_of_theta, theta_a, theta_b):
+    """A definite integral done by a given trig substitution x = x(theta): integrate f(x(theta)) x'(theta) over the
+    angle limits, after checking those limits map to a and b. SymPy can't integrate the x-form exactly, so the exact
+    value is also compared with a 30-digit numerical integral of the original integrand."""
+    if simplify(x_of_theta.subs(theta, theta_a) - a) != 0 or simplify(x_of_theta.subs(theta, theta_b) - b) != 0:
+        raise ValueError("the angle limits do not match the x limits")
+    exact = integrate(integrand.subs(x, x_of_theta) * diff(x_of_theta, theta), (theta, theta_a, theta_b))
+    assert abs(N(Integral(integrand, (x, a, b)), 30) - N(exact, 30)) < 1e-20
+    return simplify(exact)
+
+
 CHECKS = {
     "before-integrate-linear": lambda tex: antiderivative(tex, sin(4 * x)),
     "before-diff-arctan": lambda tex: same(tex, diff(atan(x), x)),
@@ -67,6 +78,9 @@ CHECKS = {
     "check-sub-root": lambda tex: antiderivative(tex, 1 / (x + sqrt(x))),
     "ex-sub-exp-definite": lambda tex: definite(tex, exp(2 * x) / (exp(x) + 1), 0, log(3)),
     "check-sub-flip-limits": lambda tex: definite(tex, x / sqrt(4 - x), 0, 3),
+    "ex-sub-trig-sine": lambda tex: same(
+        tex, trig_sub(1 / (9 - x**2) ** Rational(3, 2), 0, Rational(3, 2), 3 * sin(theta), 0, pi / 6)),
+    "check-sub-trig-tan": lambda tex: same(tex, trig_sub(1 / (1 + x**2) ** Rational(3, 2), 0, 1, tan(theta), 0, pi / 4)),
     "ex-parts-x-cos3x": lambda tex: antiderivative(tex, x * cos(3 * x)),
     "ex-parts-arctan": lambda tex: antiderivative(tex, atan(x)),
     "check-parts-ln-shift": lambda tex: antiderivative(tex, log(x + 2)),

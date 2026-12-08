@@ -105,6 +105,22 @@ def logistic_time(tex):
     same(tex, real[0])
 
 
+def logistic_fastest_time(k, a, n0):
+    """Time of fastest growth for dn/dt = k n (a - n), n(0) = n0. The n of greatest rate comes from maximising the
+    quadratic rate in n (second derivative negative). The solution a / (1 + B e^{-akt}) named in the question is
+    fitted to n(0) = n0 and checked against the equation by substitution, then solved for that n."""
+    P, B = Symbol("P"), Symbol("B")
+    rate = k * P * (a - P)
+    (n_fast,) = solve(diff(rate, P), P)
+    assert diff(rate, P, 2) < 0
+    curve = a / (1 + B * exp(-a * k * t))
+    (b,) = solve(curve.subs(t, 0) - n0, B)
+    curve = curve.subs(B, b)
+    assert simplify(diff(curve, t) - rate.subs(P, curve)) == 0
+    (time,) = [r for r in solve(Eq(curve, n_fast), t) if r.is_real]
+    return time
+
+
 def implicit_particular(rhs, x0, y0):
     """dsolve's particular solution y = A(x) + B(x) sqrt(Q(x)) through (x0, y0), with the square root removed by a
     resultant: the polynomial relation P(x, y) = 0 of exactly the solution curve's conic."""
@@ -192,8 +208,11 @@ CHECKS = {
     "ex-logistic-solve": logistic_rumour,
     "check-logistic-pf": lambda tex: same(tex, 1 / (n * (10 - n))),
     "ex-logistic-time": logistic_time,
+    "ex-logistic-fastest": lambda tex: same(tex, logistic_fastest_time(Rational(2, 1000), 500, 50)),
     "check-logistic-value": lambda v, tolerance: check_numeric(
         v, solve_ivp(lambda tt, f: Rational(1, 10) * f * (10 - f), 0, 2, var=t).subs(t, 1), sf=3, tolerance=tolerance),
+    "check-logistic-fastest": lambda v, tolerance: check_numeric(
+        v, logistic_fastest_time(Rational(4, 10000), 2000, 200), sf=3, tolerance=tolerance),
     "ex-homog-simple": lambda tex: is_solution(tex, lambda xx, f: (xx + 2 * f) / xx, 1, 3),
     "check-homog-general": lambda tex: general_family(tex, lambda xx, f: 1 + f / xx),
     "ex-homog-pf": homog_pf,
@@ -203,6 +222,8 @@ CHECKS = {
     "ex-if-divide": lambda tex: is_solution(tex, lambda xx, f: (1 - f * sin(xx)) / cos(xx), 0, 3),
     "check-if-value": lambda v, tolerance: check_numeric(
         v, solve_ivp(lambda xx, f: exp(-xx) - f, 0, 2).subs(x, 1), sf=3, tolerance=tolerance),
+    "ex-if-power-x": lambda tex: is_solution(tex, lambda xx, f: (xx**3 - 2 * f) / xx, 1, 1),
+    "check-if-reciprocal": lambda tex: _integrating_factor(tex, -1 / x),
     "ex-euler-hand": lambda tex: same(tex, euler(lambda a, b: 2 * a - b, 0, 1, Rational(1, 2), 2)),  # exact: 3/4
     "check-euler-value": lambda v, tolerance: check_numeric(
         v, euler(lambda a, b: a * b, 1, 2, Rational(1, 10), 2), sf=3, tolerance=tolerance),
@@ -226,6 +247,7 @@ NUMERIC = {
     "check-direct-value": {"sf": 3},
     "check-sep-value": {"sf": 3},
     "check-logistic-value": {"sf": 3},
+    "check-logistic-fastest": {"sf": 3},
     "check-homog-value": {"sf": 3},
     "check-if-value": {"sf": 3},
     "check-euler-value": {"sf": 3},

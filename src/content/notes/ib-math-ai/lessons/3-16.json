@@ -647,6 +647,28 @@
           "video": null
         },
         {
+          "type": "text",
+          "text": "If the route may finish somewhere other than its start, the best route starts and finishes at two odd vertices: those two can stay odd. Repeat routes to pair up only the other odd vertices."
+        },
+        {
+          "type": "text",
+          "text": "With four odd vertices and a free start, try each pair as the two ends and choose the least repeat. If the start is fixed at an odd vertex, try each other odd vertex as the finish."
+        },
+        {
+          "type": "example",
+          "id": "ex-warehouse-start-d",
+          "question": "The guard now starts at the loading bay at D and may finish anywhere. Find the least distance the guard walks to cover every corridor, and state where the guard finishes.",
+          "steps": [
+            "The odd vertices are A, B, D and F. The route starts at D, so the best route finishes at another odd vertex: A, B or F.",
+            "The two odd vertices that are not ends must be joined by a repeated shortest route. Use the shortest routes found above.",
+            "Finish at A: repeat BF, $80$ m. Finish at B: repeat AF, $84$ m. Finish at F: repeat AB by A–C–B, $57$ m.",
+            "The least is $57$ m, so finish at F, walking AC and CB twice.",
+            "Least distance $= 384 + 57 = 441$ m."
+          ],
+          "answer": "$441\\text{ m}$, finishing at F",
+          "video": null
+        },
+        {
           "type": "check",
           "id": "check-warehouse-open",
           "prompt": "The guard may now start and finish at any two different places. Find the least distance needed to walk along every corridor.",
@@ -947,5 +969,5 @@
     "“Explain why” the Chinese postman method works: edges are used in pairs at each vertex, so odd vertices force repeats, and repeating the least-weight pairing makes every vertex even.",
     "“Justify your choice of algorithm”: every edge at least once is the Chinese postman problem; every vertex once and back is the travelling salesman problem; connecting everything cheaply is a minimum spanning tree."
   ],
-  "readingMinutes": 40
+  "readingMinutes": 42
 }

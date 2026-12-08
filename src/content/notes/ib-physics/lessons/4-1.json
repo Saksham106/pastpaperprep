@@ -483,31 +483,18 @@
         },
         {
           "type": "check",
-          "id": "check-satellite-r",
-          "prompt": "A satellite orbits $\\pu{400 km}$ above the Earth's surface. Which distance is $r$ when you calculate the gravitational force on it?",
-          "hint": "Where does the point-mass model put the Earth's mass?",
-          "options": [
-            {
-              "text": "from the centre of the Earth to the satellite",
-              "correct": true
-            },
-            {
-              "text": "from the Earth's surface up to the satellite",
-              "correct": false
-            },
-            {
-              "text": "the radius of the Earth only",
-              "correct": false
-            },
-            {
-              "text": "from the satellite to the top of the atmosphere",
-              "correct": false
-            }
-          ],
-          "explain": "The Earth acts as if its mass were at its centre, so $r$ runs from the centre to the satellite: the Earth's radius plus the height.",
+          "id": "check-satellite-force",
+          "prompt": "A $\\pu{750 kg}$ satellite orbits $\\pu{400 km}$ above the Earth's surface. The Earth has a mass of $\\pu{5.97e24 kg}$ and a radius of $\\pu{6.37e6 m}$. Calculate the gravitational force on the satellite, in kN. Give 2 significant figures.",
+          "hint": "Where does the point-mass model put the Earth's mass? Measure $r$ from there.",
+          "answer": {
+            "value": 6.5,
+            "tolerance": 0.05
+          },
+          "explain": "$r = 6.37 \\times 10^{6} + 4.00 \\times 10^{5} = \\pu{6.77e6 m}$, so $F = \\frac{6.67 \\times 10^{-11} \\times 5.97 \\times 10^{24} \\times 750}{(6.77 \\times 10^{6})^{2}} = \\pu{6.5e3 N} = \\pu{6.5 kN}$. Using the height alone, $r = \\pu{4.00e5 m}$, gives about $\\pu{1.9e6 N}$: hundreds of times too big.",
           "verify": {
-            "kind": "choice",
-            "truth": "from the centre of the Earth to the satellite"
+            "kind": "numeric",
+            "truth": "G*5.97e24*750/(6.37e6 + 400e3)**2/1000",
+            "sf": 2
           }
         },
         {
@@ -757,30 +744,30 @@
         {
           "type": "check",
           "id": "check-near-surface-direction",
-          "prompt": "What is the direction of the gravitational field lines just above the flat ground of a large planet?",
-          "hint": "Near the surface, the radial lines look parallel. Which way do they point?",
+          "prompt": "Which describes the gravitational field lines in a small region just above the flat ground of a large planet?",
+          "hint": "Over a small region, how much do radial lines change direction or spacing?",
           "options": [
             {
-              "text": "at right angles to the ground, pointing down into it",
+              "text": "parallel and evenly spaced, pointing down at right angles to the ground",
               "correct": true
             },
             {
-              "text": "parallel to the ground",
+              "text": "radial, spreading noticeably further apart with height above the ground",
               "correct": false
             },
             {
-              "text": "at right angles to the ground, pointing up away from it",
+              "text": "parallel and evenly spaced, pointing up at right angles to the ground",
               "correct": false
             },
             {
-              "text": "at 45 degrees to the ground, pointing down",
+              "text": "parallel and evenly spaced, running along the surface of the ground",
               "correct": false
             }
           ],
-          "explain": "The lines point towards the planet's centre, so near the surface they are perpendicular to the ground and point down.",
+          "explain": "The lines are radial, but over a small region they hardly change direction or spacing, so the field is uniform. They point towards the planet's centre: down, at right angles to the ground. The spreading with height is real but far too small to notice nearby: for the Earth, $g$ falls by only about 0.3% over the first 9 km.",
           "verify": {
             "kind": "choice",
-            "truth": "at right angles to the ground, pointing down into it"
+            "truth": "parallel and evenly spaced, pointing down at right angles to the ground"
           }
         }
       ]
@@ -849,5 +836,5 @@
     "In Paper 1A ratio questions, use $g \\propto \\frac{M}{r^{2}}$ or $T^{2} \\propto r^{3}$ directly. You rarely need $G$.",
     "Call it the gravitational force, not just 'gravity', when you identify the force that keeps a body in orbit."
   ],
-  "readingMinutes": 30
+  "readingMinutes": 31
 }

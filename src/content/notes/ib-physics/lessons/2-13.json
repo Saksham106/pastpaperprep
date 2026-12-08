@@ -777,25 +777,59 @@
           "type": "check",
           "id": "check-ohms-law-statement",
           "prompt": "Which statement is Ohm's law?",
-          "hint": "Ohm's law is about proportionality, with a condition.",
+          "hint": "Ohm's law is a claim about proportionality, and it only holds under a condition.",
           "options": [
             {
-              "text": "I is proportional to V at constant temperature",
+              "text": "for a metal at constant temperature, I is proportional to V",
               "correct": true
             },
             {
-              "text": "R is V divided by I",
+              "text": "for any conductor, R equals V divided by I",
               "correct": false
             },
             {
-              "text": "I is inversely proportional to V",
+              "text": "for any conductor, I is proportional to V",
+              "correct": false
+            },
+            {
+              "text": "for a metal at any temperature, I is proportional to V",
               "correct": false
             }
           ],
-          "explain": "$R = \\frac{V}{I}$ defines resistance for every component. Ohm's law says $I \\propto V$, only at constant temperature.",
+          "explain": "Ohm's law says $I \\propto V$ for a metal kept at constant temperature. $R = \\frac{V}{I}$ is the definition of resistance and holds for every component, ohmic or not. A filament lamp shows that $I \\propto V$ fails for some conductors, and for a metal that heats up.",
           "verify": {
             "kind": "choice",
-            "truth": "I is proportional to V at constant temperature"
+            "truth": "for a metal at constant temperature, I is proportional to V"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lamp-tangent",
+          "prompt": "On the I–V graph of a filament lamp, the point at $V = \\pu{6.0 V}$ has $I = \\pu{0.30 A}$. The tangent to the curve at that point has a gradient of $\\pu{0.020 A V-1}$. What is the lamp's resistance at $\\pu{6.0 V}$?",
+          "hint": "Resistance is defined at a single point of the graph. Decide which of the given values that definition uses.",
+          "options": [
+            {
+              "text": "$20\\ \\Omega$",
+              "correct": true
+            },
+            {
+              "text": "$50\\ \\Omega$",
+              "correct": false
+            },
+            {
+              "text": "$0.050\\ \\Omega$",
+              "correct": false
+            },
+            {
+              "text": "$1.8\\ \\Omega$",
+              "correct": false
+            }
+          ],
+          "explain": "$R = \\frac{V}{I} = \\frac{6.0}{0.30} = 20\\ \\Omega$. The tangent is not needed. $50\\ \\Omega$ is $\\frac{1}{\\text{gradient}}$, the tempting gradient method that mark schemes reject; $0.050$ is $\\frac{I}{V}$, and $1.8$ is $VI$, the power in watts.",
+          "verify": {
+            "kind": "exact",
+            "truth": "6.0/0.30",
+            "unit": "Ω"
           }
         },
         {
@@ -892,5 +926,5 @@
     "\"Calculate\" with resistivity: write $\\rho = \\frac{RA}{L}$, show $A = \\pi r^{2}$ with $r$ in metres, then give the answer with its unit to 2 or 3 significant figures.",
     "Paper 1A wire-ratio questions: write $R = \\frac{\\rho L}{A}$, change one quantity at a time, and remember the area goes as the diameter squared."
   ],
-  "readingMinutes": 28
+  "readingMinutes": 29
 }

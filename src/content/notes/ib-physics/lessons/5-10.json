@@ -595,6 +595,26 @@
           }
         },
         {
+          "type": "example",
+          "id": "ex-rock-age-daughter-ratio",
+          "question": "A radioactive nuclide in a rock has a half-life of $7.0 \\times 10^{8}$ years and decays to a stable daughter. The rock had no daughter nuclei when it formed, and none have escaped. Today there are 0.45 daughter nuclei for every parent nucleus. Determine the age of the rock.",
+          "steps": [
+            "Every daughter nucleus was once a parent. So for every 1 parent left, there were $1 + 0.45 = 1.45$ at the start.",
+            "Fraction left: $\\frac{N}{N_0} = \\frac{1}{1.45} = 0.690$. Using 0.45 as $\\frac{N}{N_0}$ is the usual slip.",
+            "Keep years throughout: $\\lambda = \\frac{\\ln 2}{7.0 \\times 10^{8}} = \\pu{9.90e-10 y-1}$.",
+            "$t = \\frac{1}{\\lambda}\\ln\\frac{N_0}{N} = \\frac{\\ln 1.45}{9.90 \\times 10^{-10}} = \\frac{0.3716}{9.90 \\times 10^{-10}} = 3.75 \\times 10^{8}\\ \\text{years}$.",
+            "Round to 2 significant figures, to match the half-life."
+          ],
+          "answer": "$t \\approx 3.8 \\times 10^{8}\\ \\text{years}$",
+          "video": null,
+          "verify": {
+            "kind": "standard-form",
+            "truth": "log(1 + 0.45)/(log(2)/(7.0*10**8))",
+            "sf": 2,
+            "unit": "years"
+          }
+        },
+        {
           "type": "text",
           "text": "Some half-lives are far too long to see any fall in count rate. Then measure the activity $A$ and work out $N$ from the mass. $\\lambda = \\frac{A}{N}$, then $T_{\\frac{1}{2}} = \\frac{\\ln 2}{\\lambda}$."
         },
@@ -644,6 +664,22 @@
           "verify": {
             "kind": "numeric",
             "truth": "log(2)/(1.24*10**4/((1.0/238)*NA))",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bone-age",
+          "prompt": "Carbon-14 has a half-life of 5730 years. The carbon-14 activity per gram of carbon in an ancient bone is $38\\%$ of that in living bone. Calculate the age of the bone in years, to 2 significant figures.",
+          "hint": "Write the activity ratio as $\\mathrm{e}^{-\\lambda t}$, with $\\lambda$ in $\\text{y}^{-1}$, then take natural logs.",
+          "answer": {
+            "value": 8000,
+            "tolerance": 50
+          },
+          "explain": "$\\lambda = \\frac{\\ln 2}{5730} = \\pu{1.21e-4 y-1}$. $0.38 = \\mathrm{e}^{-\\lambda t}$, so $t = \\frac{\\ln(1/0.38)}{\\lambda} = \\frac{0.968}{1.21 \\times 10^{-4}} = 8.0 \\times 10^{3}$ years. Using 0.62, the fraction that has decayed, gives $4.0 \\times 10^{3}$ years.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "log(1/0.38)/(log(2)/5730)",
             "sf": 2
           }
         }
@@ -708,5 +744,5 @@
     "In a Paper 1B data question, find the half-life from the gradient of a $\\ln C$ against $t$ line. Use a large gradient triangle and state the unit, such as $\\text{min}^{-1}$.",
     "Paper 1A options often mix $\\lambda$ and $T_{\\frac{1}{2}}$. Check whether $\\ln 2$ should multiply or divide."
   ],
-  "readingMinutes": 24
+  "readingMinutes": 26
 }

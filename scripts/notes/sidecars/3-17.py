@@ -124,8 +124,21 @@ PERP_LINE_POINT, PERP_LINE_DIR, PERP_B = vec(3, 0, 2), vec(2, -1, 5), vec(0, 3, 
 
 
 def plane_point(tex):
+    """`r = a + lambda b + mu c, \\; (x, y, z)`: the plane through A with both directions, then the point at
+    lambda = 2, mu = -3 of the equation the question names."""
     p, b1, c1 = vec(3, -1, 2), vec(1, 0, 2), vec(0, 1, -1)
-    same_point(tex, list(p + 2 * b1 - 3 * c1))
+    body = tex.strip().strip("$")
+    depth, cuts = 0, []
+    for i, ch in enumerate(body):
+        depth += ch in "{(["
+        depth -= ch in "})]"
+        if ch == "," and depth == 0:
+            cuts.append(i)
+    if len(cuts) != 1:
+        raise ValueError(f"{tex!r} should give the equation and the point, separated by one comma")
+    equation, point = body[: cuts[0]], body[cuts[0] + 1:].replace("\\;", " ").strip()
+    same_plane_vector(f"${equation}$", b1.cross(c1), p)
+    same_point(f"${point}$", list(p + 2 * b1 - 3 * c1))
 
 
 def point_on_plane_k(tex):
@@ -192,6 +205,8 @@ CHECKS = {
     "check-point-on-plane-k": point_on_plane_numeric,
     # section 4
     "ex-vector-to-cartesian": lambda tex: same_cartesian(tex, vec(1, 2, 0).cross(vec(3, -1, 1)), vec(2, 0, -1)),
+    # contains L1 (point and direction) and is parallel to L2 (its direction lies in the plane)
+    "ex-plane-line-parallel-line": lambda tex: same_cartesian(tex, vec(1, 1, 0).cross(vec(2, -1, 1)), vec(1, 0, 2)),
     "ex-cartesian-to-vector": lambda tex: cartesian_to_vector(tex, x - 2 * y + 3 * z, 6),
     "check-vector-to-cartesian": lambda tex: same_cartesian(tex, vec(2, 0, 1).cross(vec(1, 1, -2)), vec(1, -1, 3)),
     "check-cartesian-to-vector": lambda tex: cartesian_to_vector(tex, 2 * x - y + z, 4),

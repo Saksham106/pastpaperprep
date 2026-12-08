@@ -106,6 +106,13 @@ def rectangle_area(tex, number):
     same(tex, Abs(twice) / 2)
 
 
+def triangle_area(number):
+    """Area of the triangle z, z*, -z, by the shoelace formula on the plotted points."""
+    points = [(re_part(v), im(v)) for v in (number, conjugate(number), -number)]
+    twice = sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(points, points[1:] + points[:1]))
+    return Abs(twice) / 2
+
+
 def read_parts(tex, number):
     check_assignments(tex, {"\\mathrm{Re}(z)": re_part(number), "\\mathrm{Im}(z)": im(number), "z^{*}": conjugate(number)})
 
@@ -126,12 +133,12 @@ CHECKS = {
     "check-quadratic-complex": lambda tex: roots_are(tex, z**2 + 4 * z + 29),
     "ex-read-parts": lambda tex: read_parts(tex, sqrt(-18) - 2),
     "ex-equate-parts": lambda tex: equate_parts(tex, (P - 2 * Q) + (P + Q) * I, 8 - I, [P, Q]),
-    "check-im-conjugate": lambda tex: same(tex, im(conjugate(6 - 5 * I))),
+    "check-im-conjugate": lambda tex: same(tex, im(conjugate(4 - 3 * I) + 2 * (-1 + 2 * I))),
     "check-equate-parts": lambda tex: equate_parts(tex, (A + B) + (A - B) * I, 4 - 6 * I, [A, B]),
     "ex-plot-conjugate": lambda tex: same(tex, conjugate(-4 + 1 * I)),
     "ex-rectangle-area": lambda tex: rectangle_area(tex, -5 + 2 * I),
     "check-quadrant": lambda tex: quadrant_word(tex, -conjugate(-2 + 5 * I)),
-    "check-point-to-number": lambda tex: same(tex, 0 + (-7) * I),
+    "check-triangle-area": lambda v, tolerance: check_numeric(v, triangle_area(2 + 3 * I), sf=3, tolerance=tolerance),
     "ex-mod-arg-basic": lambda tex: mod_arg_exact(tex, 3 - 3 * I),
     "ex-mod-arg-exact": lambda tex: mod_arg_exact(tex, -sqrt(6) + sqrt(2) * I),
     "ex-mod-arg-gdc": lambda tex: mod_arg_rounded(tex, -5 - 2 * I),
@@ -142,7 +149,7 @@ CHECKS = {
 P, Q, A, B = symbols("p q a b", real=True)
 
 # Required precision of every numeric check; the gate holds `tolerance` to half a unit there.
-NUMERIC = {"check-zz-star": {"sf": 3}}
+NUMERIC = {"check-zz-star": {"sf": 3}, "check-triangle-area": {"sf": 3}}
 
 
 def verify(id, value, tolerance=None):

@@ -535,6 +535,22 @@
         },
         {
           "type": "check",
+          "id": "check-table-pulley",
+          "prompt": "A $\\pu{2.5 kg}$ block on a smooth, level table is joined by a light string, over a smooth pulley at the table's edge, to a $\\pu{0.60 kg}$ mass hanging freely. The system is released from rest. What is the tension in the string, in N? Give 2 significant figures.",
+          "hint": "Treat the block and the hanging mass as one system to find the acceleration. Then apply $F = ma$ to the block alone.",
+          "answer": {
+            "value": 4.7,
+            "tolerance": 0.05
+          },
+          "explain": "Only the hanging weight, $0.60 \\times 9.8 = \\pu{5.88 N}$, drives the system, and it accelerates both masses: $a = \\frac{5.88}{2.5 + 0.60} = \\pu{1.897 m s-2}$. On the block, the tension is the only horizontal force: $T = 2.5 \\times 1.897 = 4.74 \\approx \\pu{4.7 N}$. It is less than $\\pu{5.88 N}$, because the hanging mass accelerates downwards.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2.5*0.60*g/(2.5 + 0.60)",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
           "id": "check-lift-slowing",
           "prompt": "A lift moving downwards slows down as it nears the ground floor. How does the tension in its cable compare with its weight?",
           "hint": "Slowing while moving down: which way does the acceleration point?",
@@ -757,5 +773,5 @@
     "\"Calculate\" with $F = ma$: write the resultant-force equation with numbers in, such as $T - mg = ma$. That line earns the method mark.",
     "In Paper 1A, read \"remains at rest\" or \"constant velocity\" as \"resultant force is zero\", then balance the forces."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 26
 }

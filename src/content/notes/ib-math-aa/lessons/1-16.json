@@ -393,23 +393,27 @@
         {
           "type": "check",
           "id": "check-reduced-row-meaning",
-          "prompt": "After row reduction, the augmented matrix of a system is $\\left(\\begin{array}{ccc|c} 1 & -2 & 3 & 4 \\\\ 0 & 1 & -1 & 2 \\\\ 0 & 0 & 0 & 5 \\end{array}\\right)$. How many solutions does the system have?",
-          "hint": "Write the last row as an equation in $x$, $y$ and $z$.",
+          "prompt": "Part-way through row reduction, the augmented matrix of a system is $\\left(\\begin{array}{ccc|c} 1 & -2 & 3 & 4 \\\\ 0 & 1 & -1 & 2 \\\\ 0 & 2 & -2 & 9 \\end{array}\\right)$. How many solutions does the system have?",
+          "hint": "Finish the reduction, then read the last row as an equation.",
           "options": [
             {
-              "text": "None: the system is inconsistent",
+              "text": "None: $R_{3} - 2R_{2}$ gives $0 = 5$",
               "correct": true
             },
             {
-              "text": "Exactly one",
+              "text": "Infinitely many: $R_{3} - 2R_{2}$ clears the left side",
               "correct": false
             },
             {
-              "text": "Infinitely many",
+              "text": "Exactly one: no row is all zeros",
+              "correct": false
+            },
+            {
+              "text": "None: $R_{3} - 2R_{2}$ gives $0 = 13$",
               "correct": false
             }
           ],
-          "explain": "The last row says $0x + 0y + 0z = 5$, that is $0 = 5$. Nothing satisfies it, so the system has no solution."
+          "explain": "$R_{3} - 2R_{2}$ gives $(0,\\ 0,\\ 0 \\mid 9 - 4) = (0,\\ 0,\\ 0 \\mid 5)$, which says $0 = 5$. So there is no solution. A cleared left side means infinitely many only when the number after the bar is $0$ as well."
         },
         {
           "type": "check",
@@ -484,6 +488,24 @@
             "Then $x = 3 - 2y + z = 3 - 2 - 2\\lambda + \\lambda = 1 - \\lambda$. Check in $3x + 2y + z = 5$: $3 - 3\\lambda + 2 + 2\\lambda + \\lambda = 5$. It works."
           ],
           "answer": "$p = 2, \\; x = 1 - \\lambda, \\; y = 1 + \\lambda, \\; z = \\lambda$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Sometimes a second parameter sits after the bar, so the last row looks like $(0,\\ 0,\\ a - 5 \\mid b - 7)$. Then there are three cases. If the left coefficient is not zero, there is one solution. If it is zero, the number after the bar decides: not zero means none, zero means infinitely many."
+        },
+        {
+          "type": "example",
+          "id": "ex-two-parameters",
+          "question": "Consider the system $\\begin{cases} x + 2y - z = 1 \\\\ 2x + 5y + z = 5 \\\\ x + 4y + az = b \\end{cases}$ where $a, b \\in \\mathbb{R}$. Find the values of $a$ and $b$ for which there are infinitely many solutions, and give the general solution in that case.",
+          "steps": [
+            "Remove $x$. $R_{2} - 2R_{1}$ gives $(0,\\ 1,\\ 3 \\mid 3)$, and $R_{3} - R_{1}$ gives $(0,\\ 2,\\ a + 1 \\mid b - 1)$.",
+            "Remove $y$. The new $R_{3}$ minus $2$ times the new $R_{2}$ gives $(0,\\ 0,\\ a - 5 \\mid b - 7)$, which says $(a - 5)z = b - 7$.",
+            "If $a \\neq 5$, divide by $a - 5$: one solution. If $a = 5$ and $b \\neq 7$, the row says $0 = b - 7 \\neq 0$: no solution. If $a = 5$ and $b = 7$, the row is all zeros: infinitely many.",
+            "With $a = 5$ and $b = 7$, let $z = \\lambda$. The row $(0,\\ 1,\\ 3 \\mid 3)$ gives $y = 3 - 3\\lambda$.",
+            "Then $x = 1 - 2y + z = 1 - 6 + 6\\lambda + \\lambda = -5 + 7\\lambda$. Check in $x + 4y + 5z = 7$: $-5 + 7\\lambda + 12 - 12\\lambda + 5\\lambda = 7$. It works."
+          ],
+          "answer": "$a = 5, \\; b = 7, \\; x = -5 + 7\\lambda, \\; y = 3 - 3\\lambda, \\; z = \\lambda$",
           "video": null
         },
         {
@@ -570,7 +592,7 @@
   ],
   "examTips": [
     "“Solve” on Paper 2: write down the system or augmented matrix you entered, then the solver's values to 3 s.f.",
-    "“Find the value of $k$”: reduce until the last row holds only $k$ and numbers, then test the value of $k$ that makes its coefficient zero.",
+    "“Find the value of $k$”: reduce until the last row holds only the parameters and numbers. Find the value that makes the coefficient on the left zero, then test it. If a parameter sits after the bar too, that value gives no solution unless the number after the bar is also zero.",
     "“Interpret geometrically”: one solution means the three planes meet at a point, infinitely many usually means they meet in a common line (or all three are the same plane), and no solution means they share no point."
   ],
   "readingMinutes": 25

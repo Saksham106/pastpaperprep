@@ -373,6 +373,22 @@
             "truth": "((Matrix([[93, 14], [7, 86]])/100).inv()*Matrix([42, 58])/100)[0]",
             "sf": 3
           }
+        },
+        {
+          "type": "check",
+          "id": "check-broadband-below",
+          "prompt": "Use the broadband model: $T = \\begin{pmatrix}0.82 & 0.06 & 0.15\\\\0.1 & 0.87 & 0.05\\\\0.08 & 0.07 & 0.8\\end{pmatrix}$ (order P, Q, R) and $\\boldsymbol{s}_0 = \\begin{pmatrix}0.5\\\\0.3\\\\0.2\\end{pmatrix}$. Find the least number of years $n$ after which provider P's share is below $37\\%$.",
+          "hint": "P's share in $\\boldsymbol{s}_n = T^{n}\\boldsymbol{s}_0$ falls each year. Work out $\\boldsymbol{s}_n$ for successive $n$ and find where P's entry first drops below $0.37$.",
+          "answer": {
+            "value": 7,
+            "tolerance": 0
+          },
+          "explain": "P's share is $0.391\\ldots$ after $4$ years, $0.380\\ldots$ after $5$, $0.37222\\ldots$ after $6$ and $0.36656\\ldots$ after $7$. It is still above $0.37$ after $6$ years and first below it after $7$, so $n = 7$. Write down both cross-over values, $s_{6,\\mathrm{P}}$ and $s_{7,\\mathrm{P}}$: they earn the marks.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Piecewise((6 + 1, And(((Matrix([[82, 6, 15], [10, 87, 5], [8, 7, 80]])/100)**6*Matrix([5, 3, 2])/10)[0] >= Rational(37, 100), ((Matrix([[82, 6, 15], [10, 87, 5], [8, 7, 80]])/100)**7*Matrix([5, 3, 2])/10)[0] < Rational(37, 100))))",
+            "dp": 0
+          }
         }
       ]
     },
@@ -712,6 +728,25 @@
           "values": {}
         },
         {
+          "type": "example",
+          "id": "ex-market-diagonal",
+          "question": "Each week a household shops at the market (M) or the supermarket (S), with $T = \\begin{pmatrix}0.9 & 0.25\\\\0.1 & 0.75\\end{pmatrix}$ (order M, S). (a) The eigenvalues of $T$ are $1$ and $0.65$. Find an eigenvector for each. (b) Write $T = PDP^{-1}$ and find an expression for $T^{n}$. (c) Hence find the long-term proportion of weeks the household shops at the market.",
+          "steps": [
+            "(a) $\\lambda = 1$: $T - I = \\begin{pmatrix}-0.1 & 0.25\\\\0.1 & -0.25\\end{pmatrix}$, so $-0.1x + 0.25y = 0$, giving $2x = 5y$ and $\\begin{pmatrix}5\\\\2\\end{pmatrix}$.",
+            "$\\lambda = 0.65$: $T - 0.65I = \\begin{pmatrix}0.25 & 0.25\\\\0.1 & 0.1\\end{pmatrix}$, so $x + y = 0$, giving $\\begin{pmatrix}1\\\\-1\\end{pmatrix}$.",
+            "(b) Put the eigenvectors in $P$ in the same order as the eigenvalues in $D$ ({{lesson:1.15}}): $P = \\begin{pmatrix}5 & 1\\\\2 & -1\\end{pmatrix}$, $D = \\begin{pmatrix}1 & 0\\\\0 & 0.65\\end{pmatrix}$, and $P^{-1} = \\frac{1}{7}\\begin{pmatrix}1 & 1\\\\2 & -5\\end{pmatrix}$.",
+            "$T^{n} = PD^{n}P^{-1}$, with $D^{n} = \\begin{pmatrix}1 & 0\\\\0 & 0.65^{n}\\end{pmatrix}$. Multiplying out: $T^{n} = \\frac{1}{7}\\begin{pmatrix}5 + 2(0.65)^{n} & 5 - 5(0.65)^{n}\\\\2 - 2(0.65)^{n} & 2 + 5(0.65)^{n}\\end{pmatrix}$.",
+            "(c) As $n \\to \\infty$, $0.65^{n} \\to 0$ because $0 < 0.65 < 1$. So $T^{n} \\to \\frac{1}{7}\\begin{pmatrix}5 & 5\\\\2 & 2\\end{pmatrix}$: both columns tend to $\\begin{pmatrix}\\frac{5}{7}\\\\\\frac{2}{7}\\end{pmatrix}$, whatever the starting state.",
+            "This is the eigenvector for $\\lambda = 1$ scaled to add up to $1$. In the long run the household shops at the market in $\\frac{5}{7} \\approx 71.4\\%$ of weeks."
+          ],
+          "answer": "$\\boldsymbol{s} = \\begin{pmatrix}\\frac{5}{7}\\\\\\frac{2}{7}\\end{pmatrix}$",
+          "video": null,
+          "verify": {
+            "kind": "vector",
+            "truth": "(Matrix([[5, 1], [2, -1]])*diag(1, 0)*Matrix([[5, 1], [2, -1]]).inv())[:, 0]"
+          }
+        },
+        {
           "type": "examTip",
           "text": "Hence find the long-term probability: when you have just found an eigenvector for $\\lambda = 1$, divide by the sum of its entries and say which entry answers the question, in context."
         },
@@ -758,6 +793,35 @@
           "verify": {
             "kind": "vector",
             "truth": "Matrix([-6, -8])/(-6 - 8)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-symbolic-steady",
+          "prompt": "Each day a machine is either working (W) or broken (B). A working machine breaks down by the next day with probability $p$, and a broken one is repaired by the next day with probability $q$, where $0 < p < 1$ and $0 < q < 1$. So $T = \\begin{pmatrix}1 - p & q\\\\p & 1 - q\\end{pmatrix}$ (order W, B). Find the steady state in terms of $p$ and $q$.",
+          "hint": "Solve $(T - I)\\boldsymbol{s} = \\boldsymbol{0}$ for an eigenvector with eigenvalue $1$, then scale it so its entries add up to $1$.",
+          "options": [
+            {
+              "text": "$\\begin{pmatrix}\\frac{q}{p + q}\\\\\\frac{p}{p + q}\\end{pmatrix}$",
+              "correct": true
+            },
+            {
+              "text": "$\\begin{pmatrix}\\frac{p}{p + q}\\\\\\frac{q}{p + q}\\end{pmatrix}$",
+              "correct": false
+            },
+            {
+              "text": "$\\begin{pmatrix}1 - p\\\\p\\end{pmatrix}$",
+              "correct": false
+            },
+            {
+              "text": "$\\begin{pmatrix}q\\\\p\\end{pmatrix}$",
+              "correct": false
+            }
+          ],
+          "explain": "$T - I = \\begin{pmatrix}-p & q\\\\p & -q\\end{pmatrix}$, so $-px + qy = 0$ and $\\begin{pmatrix}q\\\\p\\end{pmatrix}$ is an eigenvector. Divide by $p + q$. The machine works a fraction $\\frac{q}{p + q}$ of days: a high repair chance $q$ raises it. Swapping $p$ and $q$ gets this backwards; $\\begin{pmatrix}q\\\\p\\end{pmatrix}$ is not scaled; $\\begin{pmatrix}1 - p\\\\p\\end{pmatrix}$ is just the first column of $T$.",
+          "verify": {
+            "kind": "vector",
+            "truth": "Matrix([q, p])/(p + q)"
           }
         }
       ]
@@ -819,5 +883,5 @@
     "Show that a given column is the only steady state: solve $T\\boldsymbol{s} = \\boldsymbol{s}$ with the entries adding up to $1$, and reach the given values. Checking $T\\boldsymbol{s} = \\boldsymbol{s}$ alone does not show it is the only one.",
     "Interpret a steady state: give it as the long-term proportion or probability of each state, in context, for example “about $35\\%$ of households use provider P in the long run”."
   ],
-  "readingMinutes": 35
+  "readingMinutes": 38
 }

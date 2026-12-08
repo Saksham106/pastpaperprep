@@ -103,15 +103,19 @@
           "correct": true
         },
         {
-          "text": "the deer decide to stop breeding when the forest is full",
+          "text": "the birth rate falls to zero once the forest is full",
           "correct": false
         },
         {
-          "text": "deer stop mutating once the population is large",
+          "text": "predators kill every deer born above the carrying capacity",
+          "correct": false
+        },
+        {
+          "text": "deer emigrate as soon as the population starts to rise",
           "correct": false
         }
       ],
-      "explain": "Limited resources such as food and space cap the population, so deaths balance births. Revise it in {{lesson:3.21}}.",
+      "explain": "Limited resources such as food and space cap the population, so deaths balance births. Births don't stop: they are matched by deaths, and predators are only one of several limiting factors. Revise it in {{lesson:3.21}}.",
       "verify": {
         "kind": "choice",
         "truth": "food and other resources run short, so not all the deer can survive and breed"
@@ -503,25 +507,29 @@
           "type": "check",
           "id": "check-paradigm-shift",
           "prompt": "Which is the best example of a paradigm shift?",
-          "hint": "A paradigm shift replaces the whole framework, not a detail inside it.",
+          "hint": "Ask whether each change happens inside the accepted way of explaining the data, or replaces it.",
           "options": [
             {
-              "text": "natural selection replacing the inheritance of acquired characteristics as the accepted mechanism of evolution",
+              "text": "a new mechanism replaces the accepted one, and all the existing data are reinterpreted",
               "correct": true
             },
             {
-              "text": "measuring the beak length of finches more precisely with a new instrument",
+              "text": "a newly found species is placed in an existing genus, as the theory predicts",
               "correct": false
             },
             {
-              "text": "adding a newly discovered species to a known genus",
+              "text": "a more precise instrument confirms measurements that support an accepted theory",
+              "correct": false
+            },
+            {
+              "text": "a new example of evolution is observed, giving more support to the accepted theory",
               "correct": false
             }
           ],
-          "explain": "Darwin's mechanism replaced Lamarck's, so the framework itself changed. Better measurements and new species fit inside an existing framework.",
+          "explain": "A paradigm shift replaces the framework itself, as when natural selection replaced Lamarckism and old observations were explained in a new way. A new species, a better measurement or a new example are all real progress, but each fits inside the existing framework.",
           "verify": {
             "kind": "choice",
-            "truth": "natural selection replacing the inheritance of acquired characteristics as the accepted mechanism of evolution"
+            "truth": "a new mechanism replaces the accepted one, and all the existing data are reinterpreted"
           }
         }
       ]
@@ -593,13 +601,13 @@
           "steps": [
             "Quote the change in the no-predator ponds and explain it.",
             "Link it to more offspring inheriting the trait.",
-            "Quote the change in the strong-predator ponds and explain it."
+            "Quote the change in the strong-predator ponds, explain it, and again finish with offspring and alleles."
           ],
-          "answer": "In the no-predator ponds the mean number of spots rose from 10.4 to 12.2 per male. Females mate more often with males that have more spots, so sexual selection favours spots. These males have more offspring, which inherit the alleles for more spots. In the strong-predator ponds the mean fell from 10.4 to 7.9, because males with more spots are more easily seen and eaten before they reproduce, so predation selects against spots.",
+          "answer": "In the no-predator ponds the mean number of spots rose from 10.4 to 12.2 per male. Females mate more often with males that have more spots, so sexual selection favours spots. These males have more offspring, which inherit the alleles for more spots. In the strong-predator ponds the mean fell from 10.4 to 7.9, because males with more spots are more easily seen and eaten before they reproduce. So males with fewer spots leave more offspring, and alleles for fewer spots become more common.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "no predator: 10.4 to 12.2, females mate with spotted males, sexual selection, offspring inherit alleles; strong predator: 10.4 to 7.9, spotted males eaten, predation selects against spots",
+            "truth": "no predator: 10.4 to 12.2, females mate with spotted males, sexual selection, offspring inherit alleles; strong predator: 10.4 to 7.9, spotted males eaten, fewer-spot males leave more offspring, alleles for fewer spots become more common",
             "requires": [
               "12.2",
               "7.9",
@@ -612,6 +620,10 @@
               [
                 "eaten",
                 "caught"
+              ],
+              [
+                "alleles for fewer spots",
+                "fewer spots become more common"
               ]
             ],
             "forbids": [
@@ -734,5 +746,5 @@
     "In Paper 1B data on Endler's guppies, quote values with the comparison, then name the pressure behind each trend: sexual selection where spots increase, predation where they decrease. Write \"number of spots\", not \"amount\".",
     "\"Identify\" a source of genetic variation: one is enough, such as mutation, crossing over, random orientation or random fertilization."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 26
 }

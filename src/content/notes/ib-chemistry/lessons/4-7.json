@@ -388,25 +388,29 @@
           "type": "check",
           "id": "check-spontaneous-rate",
           "prompt": "A reaction has $\\Delta G^\\ominus = \\pu{-210 kJ mol-1}$ at $\\pu{298 K}$, but no change is seen when the reactants are mixed. Which statement is correct?",
-          "hint": "What does $\\Delta G$ tell you, and what does it not tell you?",
+          "hint": "Separate what $\\Delta G$ predicts from what controls the rate.",
           "options": [
             {
-              "text": "The reaction is spontaneous but very slow at this temperature.",
+              "text": "It is spontaneous, but its activation energy is too high for a noticeable rate.",
               "correct": true
             },
             {
-              "text": "The value must be wrong, because spontaneous reactions are fast.",
+              "text": "It is not spontaneous, because a spontaneous reaction starts with no energy input.",
               "correct": false
             },
             {
-              "text": "The reaction is spontaneous only at temperatures above 298 K.",
+              "text": "It is already at equilibrium, so no overall change can be seen.",
+              "correct": false
+            },
+            {
+              "text": "A catalyst would make the Gibbs energy change more negative, and so start the reaction.",
               "correct": false
             }
           ],
-          "explain": "A negative $\\Delta G^\\ominus$ says the reaction can happen on its own. It says nothing about rate: a high activation energy can make it too slow to notice.",
+          "explain": "A negative $\\Delta G^\\ominus$ says the reaction can happen on its own once started. It says nothing about rate: a high activation energy can make it too slow to notice. At equilibrium $\\Delta G = 0$, and reactants alone are far from it. A catalyst speeds the reaction by lowering the activation energy, but it does not change $\\Delta G^\\ominus$.",
           "verify": {
             "kind": "choice",
-            "truth": "The reaction is spontaneous but very slow at this temperature."
+            "truth": "It is spontaneous, but its activation energy is too high for a noticeable rate."
           }
         }
       ]

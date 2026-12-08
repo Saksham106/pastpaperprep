@@ -103,26 +103,30 @@
     {
       "type": "check",
       "id": "before-sulfur-oxide",
-      "prompt": "Coal contains some sulfur, which burns to sulfur dioxide. Why does this matter?",
-      "hint": "Think about what this oxide does in rainwater.",
+      "prompt": "Coal contains some sulfur; methane contains none. Which problem does burning coal cause that burning methane does not?",
+      "hint": "Compare the products each fuel can form.",
       "options": [
         {
-          "text": "It forms acid rain.",
+          "text": "acid rain, from the sulfur dioxide formed",
           "correct": true
         },
         {
-          "text": "It makes rain alkaline.",
+          "text": "global warming, from the carbon dioxide formed",
           "correct": false
         },
         {
-          "text": "It thickens the ozone layer.",
+          "text": "poisoning, from carbon monoxide formed in limited oxygen",
+          "correct": false
+        },
+        {
+          "text": "thinning of the ozone layer, from the sulfur dioxide formed",
           "correct": false
         }
       ],
-      "explain": "Sulfur dioxide is an acidic oxide. With water and oxygen in the air it forms sulfuric acid: [[acid-rain|acid rain]]. Revise it in {{lesson:3.2}}.",
+      "explain": "Both fuels release $\\ce{CO2}$, and both form $\\ce{CO}$ when oxygen is short. Only coal's sulfur gives sulfur dioxide, an acidic oxide. With water and oxygen in the air it forms sulfuric acid: [[acid-rain|acid rain]]. It does not thin the ozone layer. Revise it in {{lesson:3.2}}.",
       "verify": {
         "kind": "choice",
-        "truth": "It forms acid rain."
+        "truth": "acid rain, from the sulfur dioxide formed"
       }
     }
   ],
@@ -344,26 +348,30 @@
         {
           "type": "check",
           "id": "check-flame-observation",
-          "prompt": "Which observation shows a hydrocarbon burning incompletely?",
-          "hint": "What does unburned carbon look like?",
+          "prompt": "A student heats the same mass of water by burning the same mass of methane in a Bunsen burner, first with the air hole open, then with it closed. What is observed with the air hole closed?",
+          "hint": "Think about what forms when oxygen is short, and whether the fuel then releases all its energy.",
           "options": [
             {
-              "text": "a yellow, smoky flame leaving black soot",
+              "text": "a yellow, sooty flame and a smaller temperature rise",
               "correct": true
             },
             {
-              "text": "a blue flame leaving no soot",
+              "text": "a yellow, sooty flame and a larger temperature rise",
               "correct": false
             },
             {
-              "text": "water droplets on a cold surface above the flame",
+              "text": "a yellow, sooty flame and the same temperature rise",
+              "correct": false
+            },
+            {
+              "text": "a blue flame with no soot and a smaller temperature rise",
               "correct": false
             }
           ],
-          "explain": "Glowing soot makes the flame yellow. Water forms in complete combustion too, so it proves nothing.",
+          "explain": "Short of oxygen, some carbon ends up as soot, which glows yellow, or as $\\ce{CO}$. That carbon is not fully oxidized to $\\ce{CO2}$, so less energy is released and the water warms less. A bright yellow flame looks hotter, but it gives out less energy.",
           "verify": {
             "kind": "choice",
-            "truth": "a yellow, smoky flame leaving black soot"
+            "truth": "a yellow, sooty flame and a smaller temperature rise"
           }
         }
       ]
@@ -626,27 +634,31 @@
         },
         {
           "type": "check",
-          "id": "check-biofuel-drawback",
-          "prompt": "Which is a disadvantage of biofuels compared with fossil fuels?",
-          "hint": "Think about what growing the crop needs.",
+          "id": "check-bioethanol-co2",
+          "prompt": "$\\Delta H_\\text{c}^\\ominus$ is $\\pu{-1367 kJ mol-1}$ for ethanol, $\\ce{C2H5OH}$, and $\\pu{-5470 kJ mol-1}$ for octane, $\\ce{C8H18}$. Which statement about using bioethanol instead of petrol (octane) is correct?",
+          "hint": "Work out the moles of $\\ce{CO2}$ released per kJ for each fuel.",
           "options": [
             {
-              "text": "Growing the crops uses land that could produce food.",
+              "text": "Per kJ, burning it releases about the same carbon dioxide, but that carbon was recently taken from the air.",
               "correct": true
             },
             {
-              "text": "Burning them releases more sulfur dioxide.",
+              "text": "Per kJ, burning it releases much less carbon dioxide, because ethanol has only two carbon atoms.",
               "correct": false
             },
             {
-              "text": "They are non-renewable.",
+              "text": "Growing, making and burning it adds no carbon dioxide to the air overall, so it is carbon neutral.",
+              "correct": false
+            },
+            {
+              "text": "It releases more energy per gram than petrol, because ethanol already contains oxygen.",
               "correct": false
             }
           ],
-          "explain": "Biofuel crops compete with food for land. Biofuels contain little sulfur and are renewable.",
+          "explain": "Ethanol: $\\frac{2}{1367} = \\pu{1.46e-3 mol kJ-1}$. Octane: $\\frac{8}{5470} = \\pu{1.46e-3 mol kJ-1}$. So burning releases about the same $\\ce{CO2}$ per kJ; the gain is that bioethanol's carbon was fixed by photosynthesis recently. Two carbons per molecule ignores that each molecule also releases less energy. Farming and transport burn fossil fuels, so it is not carbon neutral, and ethanol gives less energy per gram (about $30$ against $\\pu{48 kJ g-1}$).",
           "verify": {
             "kind": "choice",
-            "truth": "Growing the crops uses land that could produce food."
+            "truth": "Per kJ, burning it releases about the same carbon dioxide, but that carbon was recently taken from the air."
           }
         }
       ]
@@ -831,5 +843,5 @@
     "\"Outline\" a fuel's advantages with specific comparisons, such as \"less $\\ce{SO2}$ than coal, so less acid rain\". \"Cleaner\" earns nothing.",
     "\"Explain\" the greenhouse effect in three steps: surface emits infrared, gas absorbs it, gas re-emits it towards the Earth."
   ],
-  "readingMinutes": 29
+  "readingMinutes": 30
 }

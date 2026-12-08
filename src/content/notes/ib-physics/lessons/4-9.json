@@ -374,6 +374,54 @@
             "truth": "40*(6.0e-3 - 1.5e-3)/0.030",
             "sf": 2
           }
+        },
+        {
+          "type": "example",
+          "id": "ex-flux-graph-stages",
+          "question": "The flux through each turn of a 50-turn coil changes in three stages. It rises steadily from zero to $\\pu{3.0 mWb}$ in $\\pu{0.10 s}$, stays at $\\pu{3.0 mWb}$ for the next $\\pu{0.10 s}$, then falls steadily to zero in $\\pu{0.050 s}$. Determine the largest emf induced in the coil.",
+          "steps": [
+            "Each stage is a straight line on the flux–time graph, so the emf is constant within it: $\\varepsilon = N \\times$ gradient.",
+            "Rise: $\\varepsilon = 50 \\times \\frac{3.0 \\times 10^{-3}}{0.10} = 1.5\\ \\text{V}$.",
+            "Steady: the flux is not changing, so $\\varepsilon = 0$.",
+            "Fall: $\\varepsilon = 50 \\times \\frac{3.0 \\times 10^{-3}}{0.050} = 3.0\\ \\text{V}$, in the opposite direction, because the gradient has the opposite sign.",
+            "So the emf–time graph is three flat steps: $\\pu{1.5 V}$, then zero, then $\\pu{3.0 V}$ on the other side of the time axis. The steepest stage gives the largest emf."
+          ],
+          "answer": "$\\varepsilon_\\text{max} = 3.0\\ \\text{V}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "50*3.0e-3/0.050",
+            "unit": "V"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-emf-graph-shape",
+          "prompt": "The flux through a coil rises steadily, then stays constant, then falls steadily to zero in twice the time it took to rise. Which describes the graph of the induced emf against time?",
+          "hint": "At each moment the emf depends on the gradient of the flux–time graph, not on its height.",
+          "options": [
+            {
+              "text": "a constant emf, then zero, then a constant emf twice as large and opposite in sign",
+              "correct": false
+            },
+            {
+              "text": "an emf that rises steadily, stays constant, then falls steadily to zero",
+              "correct": false
+            },
+            {
+              "text": "zero while the flux changes, then a constant emf while the flux is steady",
+              "correct": false
+            },
+            {
+              "text": "a constant emf, then zero, then a constant emf half as large and opposite in sign",
+              "correct": true
+            }
+          ],
+          "explain": "Each straight stage has a constant gradient, so a constant emf. The steady stage has zero gradient, so zero emf. The fall takes twice as long, so it is half as steep, with the opposite sign: its emf is half as large and reversed. Picking twice as large mixes up a longer time with a steeper fall. Copying the shape of the flux graph is the other usual error: the emf follows the gradient, not the value.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a constant emf, then zero, then a constant emf half as large and opposite in sign"
+          }
         }
       ]
     },
@@ -607,7 +655,36 @@
         },
         {
           "type": "text",
-          "text": "A coil also opposes changes in its own current. Switch it on and the growing flux through its own turns induces an emf against the rise, so the current builds up gradually. This is self-induction; you only need to describe it."
+          "text": "A coil also opposes changes in its own current. A changing current changes the flux linked with the coil's own turns, so an emf is induced in that same coil. This is self-induction, and [[lenz-s-law|Lenz's law]] gives its direction: it opposes the change in current. At switch-on it acts against the rising current, so the current builds up gradually. At switch-off it acts to keep the falling current flowing. A sudden switch-off is a very fast change, so this emf can be large enough to make a spark jump across the switch, using energy stored in the coil's magnetic field. You only need to describe self-induction, not calculate it."
+        },
+        {
+          "type": "check",
+          "id": "check-self-induction-off",
+          "prompt": "A large, steady current flows through a coil of many turns. The switch is opened, so the current falls rapidly towards zero. Which statement about the emf induced in the coil itself is correct?",
+          "hint": "Apply Lenz's law to the coil's own flux. Is it rising or falling?",
+          "options": [
+            {
+              "text": "it acts to keep the current flowing, opposing the fall",
+              "correct": true
+            },
+            {
+              "text": "it acts to speed up the fall of the current",
+              "correct": false
+            },
+            {
+              "text": "it is zero, because the current is falling to zero",
+              "correct": false
+            },
+            {
+              "text": "it is zero, because it only opposes a rising current",
+              "correct": false
+            }
+          ],
+          "explain": "The falling current makes the coil's own flux linkage fall. By Lenz's law, the induced emf opposes that change, so it pushes to keep the current flowing. A fast fall gives a large emf, which is why a spark can jump at the switch. The emf depends on how fast the current changes, not on its value, so it is not zero.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it acts to keep the current flowing, opposing the fall"
+          }
         },
         {
           "type": "check",
@@ -645,15 +722,19 @@
               "correct": true
             },
             {
-              "text": "the magnet's kinetic energy",
+              "text": "thermal energy in the air, via air resistance",
               "correct": false
             },
             {
-              "text": "it is destroyed by the magnetic force",
+              "text": "electric potential energy of charge stored on the pipe",
+              "correct": false
+            },
+            {
+              "text": "energy stored in the magnetic field inside the pipe",
               "correct": false
             }
           ],
-          "explain": "Induced currents in the pipe oppose the fall. Ignoring air resistance, at steady speed the kinetic energy is constant, so the lost potential energy becomes thermal energy in the copper.",
+          "explain": "The falling magnet changes the flux through each ring of the pipe, so currents are induced that oppose its fall. At steady speed the kinetic energy is constant, so the lost potential energy goes into these currents, which heat the copper. The currents flow round closed loops, so no charge builds up. Air resistance on a small, dense magnet is tiny: dropped down a plastic pipe of the same size, it barely slows.",
           "verify": {
             "kind": "choice",
             "truth": "thermal energy in the pipe, via induced currents"
@@ -720,5 +801,5 @@
     "In Paper 1A direction questions, decide first whether the flux is rising or falling, then oppose that change.",
     "On a flux–time graph, the size of the emf is $N$ times the gradient."
   ],
-  "readingMinutes": 24
+  "readingMinutes": 29
 }

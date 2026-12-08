@@ -102,7 +102,7 @@
       "type": "check",
       "id": "before-anode-process",
       "prompt": "In any electrochemical cell, what happens at the anode?",
-      "hint": "The two words start with the same letter: anode and ...",
+      "hint": "The name comes from the reaction, not from the sign of the electrode.",
       "options": [
         {
           "text": "Oxidation",
@@ -115,9 +115,13 @@
         {
           "text": "Neither: it only conducts",
           "correct": false
+        },
+        {
+          "text": "Oxidation in a voltaic cell, reduction in an electrolytic cell",
+          "correct": false
         }
       ],
-      "explain": "Oxidation always happens at the anode and reduction at the cathode. Revise it in {{lesson:6.10}}.",
+      "explain": "Oxidation always happens at the anode and reduction at the cathode. Only the sign of the anode changes between voltaic and electrolytic cells. Revise it in {{lesson:6.10}}.",
       "verify": {
         "kind": "choice",
         "truth": "Oxidation"
@@ -333,31 +337,31 @@
         },
         {
           "type": "check",
-          "id": "check-charge-carriers",
-          "prompt": "What carries the current through a molten electrolyte?",
-          "hint": "What is a molten ionic compound made of?",
+          "id": "check-nacl-flow",
+          "prompt": "Molten sodium chloride is electrolysed with graphite electrodes. How do electrons move in the external circuit, and which ions move towards the electrode joined to the negative terminal?",
+          "hint": "At which electrode do ions give electrons to the circuit? Then: opposite charges attract.",
           "options": [
             {
-              "text": "Ions moving towards the electrodes",
+              "text": "Electrons: through the wires, anode to cathode. Ions: sodium ions",
               "correct": true
             },
             {
-              "text": "Delocalized electrons moving towards the anode",
+              "text": "Electrons: through the wires, cathode to anode. Ions: sodium ions",
               "correct": false
             },
             {
-              "text": "Electrons moving through the liquid from anode to cathode",
+              "text": "Electrons: through the wires, anode to cathode. Ions: chloride ions",
               "correct": false
             },
             {
-              "text": "Molecules moving towards the electrodes",
+              "text": "Electrons: through the melt, anode to cathode. Ions: sodium ions",
               "correct": false
             }
           ],
-          "explain": "A molten salt has mobile ions and no delocalized electrons. Electrons move only in the wires and electrodes.",
+          "explain": "Chloride ions give electrons to the anode, and the supply pumps them through the wires to the cathode. The negative electrode is the cathode, so positive $\\ce{Na^+}$ ions move to it. In the melt, only ions carry the charge.",
           "verify": {
             "kind": "choice",
-            "truth": "Ions moving towards the electrodes"
+            "truth": "Electrons: through the wires, anode to cathode. Ions: sodium ions"
           }
         },
         {

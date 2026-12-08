@@ -149,6 +149,22 @@ GDC_ARCCOS = gdc_root(acos(x) - 2 * x, -1, 1, Rational(1, 2))
 GDC_ARCSIN = gdc_root(asin(x) - (1 - x), -1, 1, Rational(1, 2))
 
 
+def same_on_domain(tex, truth):
+    """An expression in x that must equal `truth` on the whole stated domain, negative x included. Accepted only
+    when the difference simplifies to 0 for real x; any disagreement at sample points of [-0.9, 0.9] (x != 0)
+    is reported as wrong, so |x| in place of x fails."""
+    published = parse_answer(tex)
+    published = published.subs({s: x for s in published.free_symbols if s.name == "x"})
+    for k in range(-9, 10):
+        if k == 0:
+            continue
+        point = Rational(k, 10)
+        if abs(N((published - truth).subs(x, point), 30)) > 1e-20:
+            raise AssertionError(f"published {published} differs from {truth} at x = {point}")
+    if simplify(published - truth) != 0:
+        raise AssertionError(f"could not show {published} equals {truth} for every x")
+
+
 CHECKS = {
     "before-pyth-cos": lambda tex: same(tex, sin(THETA_COS)),
     "before-inverse-domain": lambda tex: check_same_set(tex, function_range(2 + exp(x), x, S.Reals)),
@@ -166,6 +182,8 @@ CHECKS = {
     "check-inv-arctan-exact": lambda tex: same(tex, atan(-sqrt(3))),
     "ex-inv-arccos-cos": lambda tex: same(tex, acos(cos(7 * pi / 4))),
     "check-inv-sec-arctan": lambda tex: same(tex, sec(atan(4))),
+    "ex-inv-cos-arcsin": lambda tex: same_on_domain(tex, cos(asin(x))),
+    "check-inv-tan-arccos": lambda tex: same_on_domain(tex, tan(acos(x))),
     "ex-graph-domain": lambda tex: check_same_set(tex, continuous_domain(asin(3 - 2 * x), x, S.Reals)),
     "ex-graph-range": lambda tex: check_same_set(tex, function_range(2 * acos(x) - pi, x, Interval(-1, 1)), var="y"),
     "check-graph-range-arctan": lambda tex: check_same_set(tex, function_range(pi - 2 * atan(x), x, S.Reals), var="y"),

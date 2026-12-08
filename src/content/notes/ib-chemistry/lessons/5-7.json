@@ -235,7 +235,7 @@
               "correct": false
             },
             {
-              "text": "Lowering the temperature",
+              "text": "Raising the pressure of a gaseous reaction mixture",
               "correct": false
             },
             {
@@ -243,7 +243,7 @@
               "correct": false
             }
           ],
-          "explain": "Concentrations change the rate, not $k$. A higher $T$ or a lower $E_\\text{a}$ increases $k$.",
+          "explain": "Only $T$, $E_\\text{a}$ and $A$ appear in the Arrhenius equation. Higher concentration or pressure puts more particles in each $\\pu{dm3}$, which raises the rate but not $k$. A higher $T$ or a lower $E_\\text{a}$ increases $k$.",
           "verify": {
             "kind": "choice",
             "truth": "Raising the temperature"
@@ -341,6 +341,25 @@
           "verify": {
             "kind": "rounded",
             "truth": "R*(log(1.37*10**(-2)) - log(1.60*10**(-3)))/(1/Integer(295) - 1/Integer(325))/1000",
+            "sf": 3,
+            "unit": "kJ mol-1"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-ea-two-temperatures",
+          "question": "A first-order reaction has $k = \\pu{2.45e-4 s-1}$ at $\\pu{310 K}$ and $k = \\pu{1.12e-3 s-1}$ at $\\pu{330 K}$. Without plotting a graph, determine $E_\\text{a}$.",
+          "steps": [
+            "Write $\\ln k = -\\frac{E_\\text{a}}{RT} + \\ln A$ for each temperature and subtract. $\\ln A$ cancels: $\\ln \\frac{k_2}{k_1} = \\frac{E_\\text{a}}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)$.",
+            "Left side: $\\ln \\frac{1.12 \\times 10^{-3}}{2.45 \\times 10^{-4}} = \\ln 4.571 = 1.520$.",
+            "Bracket: $\\frac{1}{310} - \\frac{1}{330} = \\pu{1.955e-4 K-1}$.",
+            "$E_\\text{a} = \\frac{8.31 \\times 1.520}{1.955 \\times 10^{-4}} = \\pu{6.46e4 J mol-1}$. Divide by 1000 for kJ."
+          ],
+          "answer": "$E_\\text{a} \\approx \\pu{64.6 kJ mol-1}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "R*log(1.12*10**(-3)/(2.45*10**(-4)))/(1/Integer(310) - 1/Integer(330))/1000",
             "sf": 3,
             "unit": "kJ mol-1"
           }
@@ -593,5 +612,5 @@
     "\"Determine\" $E_\\text{a}$ from a graph (often Paper 1B): read the gradient from two far-apart points on the best-fit line, show $E_\\text{a} = -R \\times \\text{gradient}$, and give units.",
     "\"Determine\" $A$: the intercept at $1/T = 0$ is $\\ln A$, so $A = \\mathrm{e}^{\\text{intercept}}$. $A$ has the same units as $k$."
   ],
-  "readingMinutes": 19
+  "readingMinutes": 20
 }

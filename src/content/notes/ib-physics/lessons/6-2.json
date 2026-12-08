@@ -451,6 +451,28 @@
           "text": "Adding magnitudes of vectors at an angle. 40 m east plus 30 m north is not 70 m; only vectors in the same direction add like that."
         },
         {
+          "type": "example",
+          "id": "ex-scale-drawing-forces",
+          "question": "Two forces act on a point: $\\pu{30 N}$ due east and $\\pu{20 N}$ at $60^{\\circ}$ north of east. Using a scale drawing with $\\pu{1 cm}$ to represent $\\pu{5 N}$, determine the magnitude of the resultant force.",
+          "steps": [
+            "Convert to lengths: $\\frac{30}{5} = \\pu{6.0 cm}$ and $\\frac{20}{5} = \\pu{4.0 cm}$.",
+            "Rule a $\\pu{6.0 cm}$ arrow pointing east.",
+            "From its head, use a protractor to draw a $\\pu{4.0 cm}$ arrow at $60^{\\circ}$ north of east.",
+            "Draw the resultant from the tail of the first arrow to the head of the second.",
+            "Measure it with a ruler: about $\\pu{8.7 cm}$. Convert back: $8.7 \\times 5 = \\pu{43.5 N}$.",
+            "Measure its angle from east with the protractor: about $23^{\\circ}$ north of east.",
+            "Check with components: east $30 + 20\\cos 60^{\\circ} = \\pu{40.0 N}$, north $20\\sin 60^{\\circ} = \\pu{17.3 N}$, so $R = \\sqrt{40.0^{2} + 17.3^{2}} = \\pu{43.6 N}$."
+          ],
+          "answer": "$R \\approx \\pu{44 N}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "sqrt((30 + 20*cosd(60))**2 + (20*sind(60))**2)",
+            "sf": 2,
+            "unit": "N"
+          }
+        },
+        {
           "type": "check",
           "id": "check-perpendicular-forces",
           "prompt": "Forces of $\\pu{9.0 N}$ and $\\pu{15 N}$ act on the same point, at right angles to each other. What is the magnitude of their resultant?",
@@ -911,5 +933,5 @@
     "\"Calculate\" or \"determine\" a resultant: give the magnitude with a unit and the direction as an angle from a stated reference, such as 33° north of east.",
     "When a question gives an angle in radians, write \"rad\" and check your calculator mode before using sin, cos or tan."
   ],
-  "readingMinutes": 29
+  "readingMinutes": 31
 }

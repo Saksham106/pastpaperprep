@@ -136,6 +136,9 @@ CHECKS = {
     "check-divide-euler": lambda tex: euler(tex, 8 * exp(pi * I / 8) / (2 * exp(5 * pi * I / 8))),
     "ex-multiply-reduce": lambda tex: polar(tex, 4 * cis(3 * pi / 4) * Rational(1, 2) * cis(2 * pi / 3)),
     "ex-divide-mixed": lambda tex: polar(tex, (-5 - 5 * I) / (5 * cis(pi / 3))),
+    # Products and quotients in Cartesian form: the truth is the quotient itself
+    "ex-divide-cartesian": lambda tex: cartesian(tex, (4 + 7 * I) / (2 - 3 * I)),
+    "check-divide-cartesian": lambda tex: cartesian(tex, (1 + 8 * I) / (2 + I)),
     # Adding and the Argand diagram
     "ex-add-polar": lambda tex: polar(tex, 3 * cis(pi / 4) + 3 * cis(3 * pi / 4)),
     "ex-add-gdc": lambda tex: euler_rounded(tex, 4 * exp(Rational(9, 10) * I) + 1 - 2 * I),

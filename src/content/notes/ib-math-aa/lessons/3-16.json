@@ -223,6 +223,31 @@
           "explain": "Use $\\begin{pmatrix}1\\\\3\\\\-2\\end{pmatrix}$ and $\\begin{pmatrix}4\\\\0\\\\1\\end{pmatrix}$. The components are $3(1) - (-2)(0) = 3$, then $(-2)(4) - 1(1) = -9$, then $1(0) - 3(4) = -12$."
         },
         {
+          "type": "check",
+          "id": "check-cross-direction",
+          "prompt": "Without using components, find $(2\\boldsymbol{j}) \\times (3\\boldsymbol{i})$.",
+          "hint": "Move the scalars to the front first. Then point your right-hand fingers along the first vector and curl them towards the second.",
+          "options": [
+            {
+              "text": "$6\\boldsymbol{k}$",
+              "correct": false
+            },
+            {
+              "text": "$-6\\boldsymbol{k}$",
+              "correct": true
+            },
+            {
+              "text": "$6$",
+              "correct": false
+            },
+            {
+              "text": "$\\boldsymbol{0}$",
+              "correct": false
+            }
+          ],
+          "explain": "$(2\\boldsymbol{j}) \\times (3\\boldsymbol{i}) = 6(\\boldsymbol{j} \\times \\boldsymbol{i})$. Curling from the $y$-axis to the $x$-axis turns your thumb down the $z$-axis, so $\\boldsymbol{j} \\times \\boldsymbol{i} = -\\boldsymbol{k}$, the reverse of $\\boldsymbol{i} \\times \\boldsymbol{j}$. The answer $6\\boldsymbol{k}$ ignores the order, $6$ is only the length, and $\\boldsymbol{0}$ is the scalar product of perpendicular vectors."
+        },
+        {
           "type": "text",
           "text": "Because $\\boldsymbol{v} \\times \\boldsymbol{w}$ is perpendicular to both vectors, dividing it by its length gives a unit vector perpendicular to both. Its negative works too: it points the other way along the same line."
         },
@@ -260,6 +285,31 @@
             "tolerance": 0
           },
           "explain": "$\\lvert \\boldsymbol{a} \\times \\boldsymbol{b} \\rvert = 5 \\times 4 \\times \\sin 150^{\\circ} = 20 \\times \\frac{1}{2} = 10$."
+        },
+        {
+          "type": "check",
+          "id": "check-cross-from-dot",
+          "prompt": "$\\lvert\\boldsymbol{a}\\rvert = 3$, $\\lvert\\boldsymbol{b}\\rvert = 4$ and $\\boldsymbol{a} \\cdot \\boldsymbol{b} = 6$. Find $\\lvert \\boldsymbol{a} \\times \\boldsymbol{b} \\rvert$.",
+          "hint": "The scalar product gives you $\\cos\\theta$. The length of the vector product needs $\\sin\\theta$.",
+          "options": [
+            {
+              "text": "$6$",
+              "correct": false
+            },
+            {
+              "text": "$6\\sqrt{5}$",
+              "correct": false
+            },
+            {
+              "text": "$6\\sqrt{3}$",
+              "correct": true
+            },
+            {
+              "text": "$\\sqrt{138}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\cos\\theta = \\frac{6}{3 \\times 4} = \\frac{1}{2}$, so $\\theta = 60^{\\circ}$ and $\\sin\\theta = \\frac{\\sqrt{3}}{2}$. Then $\\lvert \\boldsymbol{a} \\times \\boldsymbol{b} \\rvert = 12 \\times \\frac{\\sqrt{3}}{2} = 6\\sqrt{3}$. Since $\\theta$ is from $0^{\\circ}$ to $180^{\\circ}$, $\\sin\\theta \\ge 0$, so no sign choice arises. Using $\\frac{1}{2}$ as $\\sin\\theta$ gives $6$."
         },
         {
           "type": "mistake",
@@ -425,24 +475,28 @@
         },
         {
           "type": "check",
-          "id": "check-collinear",
-          "prompt": "Are the points $\\mathrm{A}(2, 0, -1)$, $\\mathrm{B}(3, 2, 1)$ and $\\mathrm{C}(5, 6, 5)$ collinear?",
-          "hint": "Find $\\overrightarrow{AB}$ and $\\overrightarrow{AC}$, then their vector product.",
+          "id": "check-collinear-unknowns",
+          "prompt": "The points $\\mathrm{A}(2, 0, -1)$, $\\mathrm{B}(3, 2, 1)$ and $\\mathrm{C}(5, p, q)$ are collinear. Find $p$ and $q$.",
+          "hint": "Write $\\overrightarrow{AB}$ and $\\overrightarrow{AC}$ in terms of $p$ and $q$. Their vector product must be $\\boldsymbol{0}$.",
           "options": [
             {
-              "text": "They are collinear",
+              "text": "$p = 6, \\; q = 6$",
+              "correct": false
+            },
+            {
+              "text": "$p = 6, \\; q = 7$",
+              "correct": false
+            },
+            {
+              "text": "$p = 10, \\; q = 9$",
+              "correct": false
+            },
+            {
+              "text": "$p = 6, \\; q = 5$",
               "correct": true
-            },
-            {
-              "text": "They are not collinear",
-              "correct": false
-            },
-            {
-              "text": "They are not collinear, because $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} \\ne 0$",
-              "correct": false
             }
           ],
-          "explain": "$\\overrightarrow{AB} = \\begin{pmatrix}1\\\\2\\\\2\\end{pmatrix}$ and $\\overrightarrow{AC} = \\begin{pmatrix}3\\\\6\\\\6\\end{pmatrix}$, so $\\overrightarrow{AB} \\times \\overrightarrow{AC} = \\boldsymbol{0}$. A non-zero scalar product says nothing about being parallel."
+          "explain": "$\\overrightarrow{AB} = \\begin{pmatrix}1\\\\2\\\\2\\end{pmatrix}$ and $\\overrightarrow{AC} = \\begin{pmatrix}3\\\\p\\\\q + 1\\end{pmatrix}$. Their vector product is $\\begin{pmatrix}2q + 2 - 2p\\\\5 - q\\\\p - 6\\end{pmatrix}$, which is $\\boldsymbol{0}$ when $p = 6$ and $q = 5$. Writing the $z$-component of $\\overrightarrow{AC}$ as $q$ or $q - 1$ instead of $q - (-1)$ gives $q = 6$ or $q = 7$."
         }
       ]
     },

@@ -349,6 +349,49 @@
             "tolerance": 0.005
           },
           "explain": "$u^{2} - 2u - 15 = (u - 5)(u + 3) = 0$. $2^{x} = -3$ is impossible, so $2^{x} = 5$ and $x = \\log_{2} 5 = \\frac{\\ln 5}{\\ln 2} \\approx 2.32$."
+        },
+        {
+          "type": "text",
+          "text": "Squaring both sides, or combining logs, can also create a value that fails the original equation. Substitute every answer back into the original equation, and reject any that fails."
+        },
+        {
+          "type": "example",
+          "id": "ex-square-false-root",
+          "question": "Solve $\\sqrt{2x + 3} = x - 6$.",
+          "steps": [
+            "Square both sides to remove the root: $2x + 3 = (x - 6)^{2} = x^{2} - 12x + 36$.",
+            "Rearrange to zero: $x^{2} - 14x + 33 = 0$.",
+            "Factorise: $(x - 3)(x - 11) = 0$, so $x = 3$ or $x = 11$.",
+            "Check $x = 11$: $\\sqrt{25} = 5$ and $11 - 6 = 5$. It works.",
+            "Check $x = 3$: $\\sqrt{9} = 3$, but $3 - 6 = -3$. A square root is never negative, so reject $x = 3$. It solves $\\sqrt{2x + 3} = -(x - 6)$, which squares to the same quadratic."
+          ],
+          "answer": "$x = 11$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-log-false-root",
+          "prompt": "Solve $\\log_{3} x + \\log_{3}(x + 8) = 2$.",
+          "hint": "Combine the two logs into one with a law from {{lesson:1.7}}, then undo the log. Check each answer in the original equation.",
+          "options": [
+            {
+              "text": "$x = 1$",
+              "correct": true
+            },
+            {
+              "text": "$x = 1 \\text{ or } x = -9$",
+              "correct": false
+            },
+            {
+              "text": "$x = \\tfrac{1}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$x = -4 + 3\\sqrt{2}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\log_{3}\\big(x(x + 8)\\big) = 2$ gives $x(x + 8) = 3^{2} = 9$, so $(x + 9)(x - 1) = 0$. $\\log_{3}(-9)$ is undefined, so reject $x = -9$. Keeping $x = -9$ is the usual slip. Adding the insides, $x + (x + 8) = 9$, is not a log law."
         }
       ]
     },
@@ -624,5 +667,5 @@
     "\"Exact\" means no decimals: keep $\\ln$, square roots and fractions in the answer.",
     "In context questions, answer the question asked, with units: a time in hours, or a whole number of years."
   ],
-  "readingMinutes": 26
+  "readingMinutes": 27
 }

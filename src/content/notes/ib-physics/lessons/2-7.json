@@ -232,30 +232,32 @@
         {
           "type": "check",
           "id": "check-pressure-component",
-          "prompt": "A force acts on a surface at an angle. Which part of it should you divide by the area to find the pressure?",
-          "hint": "Which part pushes into the surface?",
+          "prompt": "A sander is pressed against a horizontal table top with a force of $\\pu{60 N}$ at $25^{\\circ}$ to the table top. Its pad touches the wood over $\\pu{0.020 m2}$. Ignoring the sander's weight, what pressure does the push exert on the wood?",
+          "hint": "Only one component of the push presses into the wood. Decide which trigonometric function gives it for an angle measured from the surface.",
           "options": [
             {
-              "text": "the component perpendicular to the surface",
+              "text": "$\\approx \\pu{1.3 kPa}$",
               "correct": true
             },
             {
-              "text": "the component parallel to the surface",
+              "text": "$\\approx \\pu{2.7 kPa}$",
               "correct": false
             },
             {
-              "text": "the whole force",
+              "text": "$\\approx \\pu{3.0 kPa}$",
               "correct": false
             },
             {
-              "text": "the larger of the two components",
+              "text": "$\\approx \\pu{7.1 kPa}$",
               "correct": false
             }
           ],
-          "explain": "Pressure is defined with the perpendicular force. The parallel component pushes along the surface, not into it.",
+          "explain": "The angle is measured from the surface, so the perpendicular component is $60\\sin 25^{\\circ} = \\pu{25.4 N}$, and $P = \\frac{25.4}{0.020} \\approx \\pu{1.3 kPa}$. $\\pu{2.7 kPa}$ uses $\\cos 25^{\\circ}$, the component along the wood; $\\pu{3.0 kPa}$ uses the whole force; $\\pu{7.1 kPa}$ divides by $\\sin 25^{\\circ}$ instead of multiplying.",
           "verify": {
-            "kind": "choice",
-            "truth": "the component perpendicular to the surface"
+            "kind": "rounded",
+            "truth": "60*sind(25)/0.020/1000",
+            "sf": 2,
+            "unit": "kPa"
           }
         }
       ]
@@ -784,5 +786,5 @@
     "\"Outline\" how a real gas differs from an ideal gas: one property per sentence, such as the volume of the molecules or the forces between them.",
     "Paper 1A ratio questions: write $\\frac{P_1V_1}{T_1} = \\frac{P_2V_2}{T_2}$, cancel what is constant, then apply each factor. Watch for temperatures in degrees Celsius."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 26
 }

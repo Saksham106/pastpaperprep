@@ -460,7 +460,7 @@
           "type": "check",
           "id": "check-supercoiling",
           "prompt": "What makes chromosomes short and thick at the start of nuclear division?",
-          "hint": "Which proteins does the DNA wind around?",
+          "hint": "Condensation packs the same DNA into less space; it doesn't make more DNA.",
           "options": [
             {
               "text": "supercoiling of DNA with histones",
@@ -553,60 +553,47 @@
         },
         {
           "type": "check",
-          "id": "check-anaphase-event",
-          "prompt": "In which phase of mitosis do sister chromatids move apart towards opposite poles?",
-          "hint": "It comes straight after the chromosomes line up at the equator.",
-          "options": [
-            {
-              "text": "anaphase",
-              "correct": true
-            },
-            {
-              "text": "metaphase",
-              "correct": false
-            },
-            {
-              "text": "prophase",
-              "correct": false
-            },
-            {
-              "text": "telophase",
-              "correct": false
-            }
-          ],
-          "explain": "Chromosomes line up in metaphase; their chromatids separate and move to the poles in anaphase; they arrive and uncoil in telophase.",
+          "id": "check-anaphase-count",
+          "prompt": "A cell of an onion (Allium cepa) root tip has 16 chromosomes. It is in anaphase of mitosis. How many chromosomes are moving towards each pole?",
+          "hint": "What separates in anaphase, and what does each separated part count as?",
+          "answer": {
+            "value": 16,
+            "tolerance": 0
+          },
+          "explain": "Each of the 16 chromosomes is two sister chromatids. In anaphase they separate, and each chromatid now counts as a chromosome, so 16 move to each pole: one copy of every chromosome. 8 would be the answer for homologous chromosomes separating in meiosis I.",
           "verify": {
-            "kind": "choice",
-            "truth": "anaphase"
+            "kind": "numeric",
+            "truth": "16*2/2",
+            "dp": 0
           }
         },
         {
           "type": "check",
           "id": "check-prophase-event",
-          "prompt": "A cell's nuclear membrane is breaking down and its chromosomes are becoming visible. Which phase has it reached?",
-          "hint": "The nuclear membrane disappears in one phase and re-forms in another.",
+          "prompt": "Four descriptions of a cell in mitosis are given. 1: chromosomes uncoil inside two new nuclear membranes. 2: chromosomes line up across the equator. 3: chromosomes condense as the nuclear membrane breaks down. 4: sister chromatids are pulled to opposite poles. In which order do they happen?",
+          "hint": "Find the description that starts division, then follow the chromosomes from there.",
           "options": [
             {
-              "text": "prophase",
+              "text": "three, then two, then four, then one",
               "correct": true
             },
             {
-              "text": "telophase",
+              "text": "three, then four, then two, then one",
               "correct": false
             },
             {
-              "text": "metaphase",
+              "text": "one, then three, then two, then four",
               "correct": false
             },
             {
-              "text": "anaphase",
+              "text": "two, then three, then four, then one",
               "correct": false
             }
           ],
-          "explain": "The nuclear membrane breaks down in prophase as the chromosomes condense. It re-forms in telophase, when the chromosomes uncoil.",
+          "explain": "Prophase (3): chromosomes condense and the nuclear membrane breaks down. Metaphase (2): they line up at the equator. Anaphase (4): chromatids separate. Telophase (1): new membranes form. The chromatids can't separate before every chromosome is attached and lined up, so 4 cannot come before 2.",
           "verify": {
             "kind": "choice",
-            "truth": "prophase"
+            "truth": "three, then two, then four, then one"
           }
         }
       ]

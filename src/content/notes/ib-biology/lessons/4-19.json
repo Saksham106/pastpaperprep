@@ -470,18 +470,18 @@
         },
         {
           "type": "check",
-          "id": "check-chi-df",
-          "prompt": "A test cross of a double heterozygote gives four phenotype classes. How many degrees of freedom does the chi-squared test have?",
-          "hint": "Degrees of freedom = number of classes minus one.",
+          "id": "check-chi-calc",
+          "prompt": "An F2 generation from two double heterozygotes gave 208 plants: 122 dominant for both traits, 36 and 41 in the two classes dominant for one trait only, and 9 recessive for both. Calculate $\\chi^2$ for a $9 : 3 : 3 : 1$ ratio, to 2 decimal places.",
+          "hint": "Share the total in the ratio to get each expected number, then add up $\\frac{(O - E)^2}{E}$ for the four classes.",
           "answer": {
-            "value": 3,
+            "value": 1.78,
             "tolerance": 0
           },
-          "explain": "Four classes, so $4 - 1 = 3$ degrees of freedom.",
+          "explain": "Expected: $\\frac{9}{16} \\times 208 = 117$, then 39, 39 and 13. $\\chi^2 = \\frac{5^2}{117} + \\frac{3^2}{39} + \\frac{2^2}{39} + \\frac{4^2}{13} = 0.214 + 0.231 + 0.103 + 1.231 = 1.78$. This is below 7.81, the critical value for 3 degrees of freedom at $p = 0.05$, so do not reject $H_0$.",
           "verify": {
             "kind": "numeric",
-            "truth": "4 - 1",
-            "dp": 0
+            "truth": "chi2gof([122, 36, 41, 9], [208*9/16, 208*3/16, 208*3/16, 208*1/16])",
+            "dp": 2
           }
         },
         {

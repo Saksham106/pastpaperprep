@@ -21,7 +21,7 @@
       ]
     },
     {
-      "text": "Explain how concentration and the electrode material change the products when water and sodium chloride solution are electrolysed.",
+      "text": "Explain how concentration and the electrode material change the products when sodium chloride solution and copper(II) sulfate solution are electrolysed.",
       "bullets": [
         "R3.2.15"
       ]
@@ -336,7 +336,7 @@
           "prompt": "Electrolysing water gives $\\pu{42.0 cm3}$ of hydrogen. What volume of oxygen, in $\\pu{cm3}$, forms at the same temperature and pressure?",
           "hint": "Use the $2 : 1$ mole ratio of hydrogen to oxygen.",
           "answer": {
-            "value": 21.0,
+            "value": 21,
             "tolerance": 0.05
           },
           "explain": "$\\ce{H2} : \\ce{O2} = 2 : 1$, so $42.0 \\div 2 = \\pu{21.0 cm3}$.",
@@ -427,6 +427,73 @@
           "verify": {
             "kind": "choice",
             "truth": "Copper atoms are oxidized and the anode dissolves"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Copper(II) sulfate solution is the other case where the electrode decides. Copper is deposited at the cathode either way; the anode material changes the rest."
+        },
+        {
+          "type": "example",
+          "id": "ex-cuso4-two-anodes",
+          "question": "Aqueous copper(II) sulfate is electrolysed, first with graphite electrodes and then with copper electrodes. For each, deduce the half-equation at the anode, and explain what happens to the blue colour of the solution.",
+          "steps": [
+            "Cathode, both cells: $\\ce{Cu^2+}$ ($\\pu{+0.34 V}$) is above water ($\\pu{-0.83 V}$), so $\\ce{Cu^2+ + 2e- -> Cu}$.",
+            "Graphite anode: sulfur in sulfate is already $+6$, so water is oxidized ($\\pu{+1.23 V}$).",
+            "Copper anode: $\\ce{Cu^2+}$/$\\ce{Cu}$ ($\\pu{+0.34 V}$) is far below water, so the copper itself is oxidized.",
+            "In each cell, compare how fast $\\ce{Cu^2+}$ ions are removed and replaced."
+          ],
+          "answer": "With graphite electrodes, the anode half-equation is $\\ce{2H2O -> O2 + 4H^+ + 4e-}$. Copper(II) ions are removed at the cathode but not replaced, so the blue colour fades, and the hydrogen ions formed make the solution acidic. With copper electrodes, the anode half-equation is $\\ce{Cu -> Cu^2+ + 2e-}$. The anode replaces copper(II) ions as fast as the cathode removes them, so their concentration stays constant and the blue colour does not change.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Graphite: water oxidized to O2 + H+, Cu2+ used up, colour fades, acidic. Copper: anode dissolves, [Cu2+] constant, colour stays.",
+            "requires": [
+              "hydrogen ions",
+              "not replaced",
+              [
+                "blue colour fades",
+                "colour fades"
+              ],
+              "acidic",
+              "anode replaces copper(II) ions",
+              "stays constant",
+              "does not change"
+            ],
+            "forbids": [
+              "sulfate ions are oxidized",
+              "hydrogen forms",
+              "copper electrodes, the blue colour fades"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cuso4-mixed",
+          "prompt": "Aqueous copper(II) sulfate is electrolysed with a copper cathode and a graphite anode. Which statement is correct?",
+          "hint": "Decide which electrode is the anode, then what can be oxidized there.",
+          "options": [
+            {
+              "text": "Oxygen forms at the anode; the solution turns acidic and its blue colour fades",
+              "correct": true
+            },
+            {
+              "text": "The copper electrode dissolves, so the blue colour stays and the pH does not change",
+              "correct": false
+            },
+            {
+              "text": "Oxygen forms at the anode; the solution turns alkaline and its blue colour fades",
+              "correct": false
+            },
+            {
+              "text": "Hydrogen forms at the cathode; the solution turns alkaline and its blue colour stays",
+              "correct": false
+            }
+          ],
+          "explain": "Graphite is the anode and is inert, so water is oxidized: $\\ce{2H2O -> O2 + 4H^+ + 4e-}$. The $\\ce{H^+}$ makes the solution acidic, and the $\\ce{Cu^2+}$ deposited on the cathode is not replaced, so the blue fades. A copper electrode only dissolves when it is the anode; a cathode gains copper. $\\ce{Cu^2+}$ ($\\pu{+0.34 V}$) is reduced in preference to water, so no hydrogen or $\\ce{OH^-}$ forms.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Oxygen forms at the anode; the solution turns acidic and its blue colour fades"
           }
         }
       ]
@@ -611,6 +678,12 @@
         },
         {
           "type": "fact",
+          "text": "$\\ce{CuSO4(aq)}$: copper at the cathode. Graphite anode: oxygen forms, the solution turns acidic and the blue fades. Copper anode: it dissolves, and the colour stays.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
           "text": "Electroplating: object = cathode, electrolyte = a solution of the coating metal's ions, anode usually a bar of that metal. E.g. $\\ce{Ni^2+ + 2e- -> Ni}$ at the cathode, $\\ce{Ni -> Ni^2+ + 2e-}$ at a nickel anode, so the ion concentration stays constant.",
           "tag": "learn",
           "cheatSheet": true
@@ -629,5 +702,5 @@
     "Paper 1A: check for water first. A solution never gives a group 1 or 2 metal, and sulfate or nitrate gives oxygen.",
     "\"Deduce the equations\" for electroplating: reduction of the metal ion at the cathode, oxidation of the metal at the anode, each balanced in atoms and charge."
   ],
-  "readingMinutes": 20
+  "readingMinutes": 24
 }

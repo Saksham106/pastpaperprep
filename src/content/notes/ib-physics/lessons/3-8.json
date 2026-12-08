@@ -64,7 +64,7 @@
       "prompt": "An oscillator completes one cycle every $\\pu{0.25 s}$. What is its frequency, in Hz?",
       "hint": "Frequency is the number of cycles per second: $f = \\frac{1}{T}$.",
       "answer": {
-        "value": 4.0,
+        "value": 4,
         "tolerance": 0.05
       },
       "explain": "$f = \\frac{1}{0.25} = \\pu{4.0 Hz}$. Revise it in {{lesson:3.1}}.",
@@ -476,19 +476,36 @@
         },
         {
           "type": "example",
-          "id": "ex-amplitude-ratio",
-          "question": "A driven mass-spring system has a maximum amplitude of $\\pu{36 mm}$ at $\\pu{3.1 Hz}$. With extra damping, the maximum amplitude is $\\pu{14 mm}$ at $\\pu{3.0 Hz}$. Calculate the factor by which the maximum amplitude has decreased, and comment on the change in the peak frequency.",
+          "id": "ex-damping-data",
+          "question": "A student drives a mass-spring system at a range of frequencies $f$ and records the steady amplitude $A$: set P without a card on the mass, then set Q with a card fixed to it. $\\begin{array}{c|c|c|c|c|c|c|c} f\\,/\\,\\text{Hz} & 2.0 & 2.8 & 3.0 & 3.1 & 3.2 & 3.4 & 4.0 \\\\ \\hline A_\\text{P}\\,/\\,\\text{mm} & 7 & 21 & 46 & 65 & 44 & 19 & 6 \\\\ A_\\text{Q}\\,/\\,\\text{mm} & 7 & 15 & 19 & 20 & 18 & 13 & 6 \\end{array}$ Estimate the natural frequency of the system, and use the data to compare the two resonance curves.",
           "steps": [
-            "Ratio of the maximum amplitudes: $\\frac{A_\\text{before}}{A_\\text{after}} = \\frac{36}{14}$.",
-            "$\\frac{36}{14} = 2.57\\ldots$, so 2 significant figures gives 2.6. A ratio of two lengths has no unit.",
-            "The peak moved from $\\pu{3.1 Hz}$ to $\\pu{3.0 Hz}$: slightly lower, as extra damping predicts."
+            "Light damping puts the peak at $f_0$: find the largest amplitude in set P.",
+            "Height: compare the two largest amplitudes, $\\pu{65 mm}$ and $\\pu{20 mm}$.",
+            "Width: for each set, find the frequencies where the amplitude stays above half its own maximum.",
+            "Look at the ends of the table, far from resonance, then at where each peak falls."
           ],
-          "answer": "$\\frac{A_\\text{before}}{A_\\text{after}} \\approx 2.6$",
+          "answer": "The natural frequency is about $\\pu{3.1 Hz}$, where set P has its largest amplitude. Set Q has the greater damping: its maximum amplitude, about $\\pu{20 mm}$, is much lower than the $\\pu{65 mm}$ of set P. Q's peak is also broader: its amplitude stays above half its maximum from 2.8 to $\\pu{3.4 Hz}$, but P's only from 3.0 to $\\pu{3.2 Hz}$. Far from resonance, at 2.0 and $\\pu{4.0 Hz}$, the two sets are almost the same, so damping matters most near the peak. Both peaks fall at $\\pu{3.1 Hz}$ in this table: the shift of Q's peak to a lower frequency is smaller than the $\\pu{0.1 Hz}$ steps.",
           "video": null,
           "verify": {
-            "kind": "rounded",
-            "truth": "36/14",
-            "sf": 2
+            "kind": "explanation",
+            "truth": "f0 about 3.1 Hz (P's peak); Q more damped: lower peak (20 vs 65 mm), broader (above half maximum 2.8-3.4 Hz vs 3.0-3.2 Hz); sets agree far from resonance; peak shift smaller than the 0.1 Hz steps.",
+            "requires": [
+              "natural frequency",
+              "greater damping",
+              [
+                "much lower",
+                "lower peak"
+              ],
+              "broader",
+              "half its maximum",
+              "far from resonance",
+              "lower frequency"
+            ],
+            "forbids": [
+              "higher peak",
+              "P has the greater damping",
+              "narrower"
+            ]
           }
         },
         {
@@ -642,30 +659,30 @@
         {
           "type": "check",
           "id": "check-critical",
-          "prompt": "Which kind of damping returns a displaced system to equilibrium in the shortest time without oscillating?",
-          "hint": "It sits on the boundary between oscillating and not oscillating.",
+          "prompt": "A car's suspension is designed to be close to critically damped. Its shock absorbers wear out, so the damping becomes much lighter. What does the car body now do after it drives over a single bump?",
+          "hint": "Decide which kind of damping the suspension now has, then picture its displacement–time graph in the figure above.",
           "options": [
             {
-              "text": "critical damping",
+              "text": "it bounces up and down several times, with decreasing amplitude",
               "correct": true
             },
             {
-              "text": "light damping",
+              "text": "it returns to its rest height in the shortest time, without bouncing",
               "correct": false
             },
             {
-              "text": "heavy damping",
+              "text": "it returns slowly to its rest height, without bouncing",
               "correct": false
             },
             {
-              "text": "no damping",
+              "text": "it bounces up and down with constant amplitude until the next bump",
               "correct": false
             }
           ],
-          "explain": "Light damping and no damping both oscillate. Heavy damping does not oscillate but takes longer.",
+          "explain": "Much less damping than critical is light damping, so the car oscillates on its springs, losing some energy each cycle. Returning in the shortest time without bouncing is what the critically damped suspension did before. A slow return without bouncing needs more damping (heavy), and a constant amplitude would need no damping at all.",
           "verify": {
             "kind": "choice",
-            "truth": "critical damping"
+            "truth": "it bounces up and down several times, with decreasing amplitude"
           }
         },
         {
@@ -734,5 +751,5 @@
     "\"Sketch\" or \"draw\" the effect of more damping on a resonance curve: a lower peak at the same or a slightly lower frequency, with the new curve below the old one and never crossing it.",
     "\"Describe\" light, critical or heavy damping: say whether the system oscillates and how quickly it returns to equilibrium."
   ],
-  "readingMinutes": 26
+  "readingMinutes": 27
 }

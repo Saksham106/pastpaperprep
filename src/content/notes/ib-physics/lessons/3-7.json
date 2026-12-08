@@ -643,6 +643,26 @@
           }
         },
         {
+          "type": "example",
+          "id": "ex-resonance-tube",
+          "question": "A tuning fork of frequency $\\pu{480 Hz}$ is held over the open top of a tube that stands in water, so the water surface closes the bottom of the air column. As the tube is raised, the sound is loudest when the air column is $\\pu{0.180 m}$ long and next loudest at $\\pu{0.539 m}$. Determine the speed of sound in the air.",
+          "steps": [
+            "The water surface is a closed end (node) and the top an open end (antinode). The first resonance has $L_1 = \\frac{\\lambda}{4}$; the next is the third harmonic, $L_2 = \\frac{3\\lambda}{4}$.",
+            "So successive resonance lengths differ by half a wavelength: $L_2 - L_1 = \\frac{\\lambda}{2}$.",
+            "$\\frac{\\lambda}{2} = 0.539 - 0.180 = \\pu{0.359 m}$, so $\\lambda = \\pu{0.718 m}$.",
+            "$v = f\\lambda = 480 \\times 0.718 = 344.6\\ldots\\ \\text{m s}^{-1}$.",
+            "Check: $\\frac{\\lambda}{4} = \\pu{0.18 m}$, the first length, as it should be."
+          ],
+          "answer": "$v \\approx 345\\text{ m s}^{-1}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "480*2*(0.539 - 0.180)",
+            "sf": 3,
+            "unit": "m s-1"
+          }
+        },
+        {
           "type": "examTip",
           "text": "To ‘determine’ a harmonic frequency, sketch the pattern, write $L$ in terms of $\\lambda$, then use $f = \\frac{v}{\\lambda}$. The sketch shows the examiner your boundary conditions."
         },
@@ -694,6 +714,35 @@
             "kind": "numeric",
             "truth": "343/(2*440)",
             "sf": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pipe-from-frequencies",
+          "prompt": "A pipe resonates at $\\pu{210 Hz}$, $\\pu{350 Hz}$ and $\\pu{490 Hz}$, and at no frequency in between. Which describes the pipe?",
+          "hint": "Find the gap between neighbouring resonances. For each kind of pipe, which harmonics can it have, and what gap would neighbouring ones leave?",
+          "options": [
+            {
+              "text": "closed at one end, with a first harmonic of 70 Hz",
+              "correct": true
+            },
+            {
+              "text": "closed at one end, with a first harmonic of 140 Hz",
+              "correct": false
+            },
+            {
+              "text": "open at both ends, with a first harmonic of 140 Hz",
+              "correct": false
+            },
+            {
+              "text": "open at both ends, with a first harmonic of 210 Hz",
+              "correct": false
+            }
+          ],
+          "explain": "The gap is $\\pu{140 Hz}$. With matching ends every multiple of $f_1$ exists, so the gap would be $f_1 = \\pu{140 Hz}$, but $\\pu{210 Hz}$ is not a multiple of 140. With unlike ends only odd harmonics exist, so neighbours differ by $2f_1$: $f_1 = \\pu{70 Hz}$, and 210, 350 and $\\pu{490 Hz}$ are the 3rd, 5th and 7th harmonics. Taking the gap itself as $f_1$ is the usual slip.",
+          "verify": {
+            "kind": "choice",
+            "truth": "closed at one end, with a first harmonic of 70 Hz"
           }
         }
       ]
@@ -752,5 +801,5 @@
     "\"Compare\" standing and travelling waves on three things: energy transfer, amplitude along the wave, and phase between points.",
     "In Paper 1A harmonic questions, sketch the pattern before you look at the options."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 28
 }
