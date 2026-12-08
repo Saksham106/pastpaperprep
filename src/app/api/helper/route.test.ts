@@ -53,6 +53,7 @@ import { HelperAccessError } from "@/lib/helper/context";
 import { issueContinueTicket, readContinueTicket } from "@/lib/helper/continue-ticket";
 import { HELPER_INCOMPLETE_MARKING, HELPER_MODE_INSTRUCTIONS } from "@/lib/helper/prompt";
 import { HELPER_CONTINUE_TEXT } from "@/lib/helper/site-config";
+import { blankPdf, pdfDataUrl } from "../../../../test/pdf-fixture";
 
 const CHARGE = "11111111-1111-4111-8111-111111111111";
 const charged = { status: "ok", charge_id: CHARGE, week_start: "2026-11-23", plan_left: 140, pack_left: 0 };
@@ -125,6 +126,7 @@ describe("POST /api/helper (one Pepper for every surface)", () => {
     expect(mocks.adminRpc).toHaveBeenCalledWith("release_helper_credits", { p_user_id: "user-1", p_charge_id: CHARGE });
     expect(mocks.stream).not.toHaveBeenCalled();
   });
+
 
   it("uses one shared cached prefix:the same system prompt and tools with or without a question", async () => {
     await (await POST(request(siteBody()))).text();
@@ -226,6 +228,37 @@ describe("POST /api/helper (one Pepper for every surface)", () => {
     const logged = info.mock.calls.map(([line]) => String(line)).join("\n");
     expect(logged).toContain('"surface":"question"');
     expect(logged).not.toContain("secret");
+  });
+
+  it("takes photos and PDFs in the site chat: charged like a photo, past the free rules, logged by kind and count only", async () => {
+    const files = [{ name: "Ravi Paper 2.pdf", dataUrl: pdfDataUrl(blankPdf(2)) }];
+    // "IGCSE Maths" alone would open the bank by the rules; with a file it goes to Pepper.
+    await events(await POST(request({ page: "/", messages: [{ role: "user", text: "IGCSE Maths" }], files })));
+    expect(consumeCalls()[0][1]).toMatchObject({ p_cost: 20 });
+    const sent = JSON.stringify(mocks.stream.mock.calls[0][0].messages);
+    expect(sent).toContain('"type":"document"');
+    expect(sent).toContain("Ravi Paper 2.pdf");
+    await mocks.after.mock.calls[0][0];
+    const arg = mocks.capture.mock.calls[0][0] as { meta: Record<string, unknown>; conversation: { input: Array<{ text: string }> } };
+    expect(arg.meta).toMatchObject({ files: 1, pdfs: 1 });
+    expect(arg.conversation.input.at(-1)!.text).toBe("[1 PDF] IGCSE Maths");
+    expect(JSON.stringify(arg)).not.toContain("Ravi");
+    // Guests are asked to sign in, before anything is charged or sent.
+    mocks.getClaims.mockResolvedValue({ data: { claims: null } });
+    mocks.stream.mockClear();
+    expect((await POST(request({ page: "/", messages: [{ role: "user", text: "look" }], files }))).status).toBe(401);
+    expect(mocks.stream).not.toHaveBeenCalled();
+  });
+
+  it("refuses a PDF over the page limit or one it can't open, saying why, before charging", async () => {
+    const long = await POST(request({ page: "/", messages: [{ role: "user", text: "read this" }], files: [{ name: "Textbook.pdf", dataUrl: pdfDataUrl(blankPdf(31)) }] }));
+    expect(long.status).toBe(400);
+    expect((await long.json()).error).toContain('"Textbook.pdf" has 31 pages');
+    const broken = await POST(request({ page: "/", messages: [{ role: "user", text: "read this" }], files: [{ name: "scan.pdf", dataUrl: pdfDataUrl(Buffer.from("%PDF-1.7\nbroken")) }] }));
+    expect(broken.status).toBe(400);
+    expect((await broken.json()).error).toContain("couldn't be read");
+    expect(consumeCalls()).toHaveLength(0);
+    expect(mocks.stream).not.toHaveBeenCalled();
   });
 
   it("schedules one analytics capture with after(), carrying per-round counts and the exchange's text", async () => {

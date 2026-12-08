@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowSquareOut, ArrowsInSimple, ArrowsOutSimple, ArrowUp, Camera, Check, DeviceMobile, Lightbulb, PencilSimpleLine, Question, X, type Icon as PhosphorIcon } from "@phosphor-icons/react";
+import { ArrowSquareOut, ArrowsInSimple, ArrowsOutSimple, ArrowUp, Camera, Check, DeviceMobile, FilePdf, Image as ImageIcon, Lightbulb, PencilSimpleLine, Plus, Question, X, type Icon as PhosphorIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type SetStateAction } from "react";
@@ -11,7 +11,8 @@ import { creditsLeft, OutOfCredits } from "@/components/helper/PepperCredits";
 import type { PepperLayout } from "@/components/helper/usePepperLayout";
 import { chatSessionId, forgetGuestChat, forgetSiteChat, PHOTO_SENT, recallGuestChat, rememberGuestChat, questionThread, recallSiteChat, rememberSiteChat, siteThread, type SiteOpened, type SiteTurn } from "@/components/helper/site-chat-memory";
 import { getCatalogBank } from "@/lib/catalog";
-import { HelperRequestError, photoToDataUrl } from "@/lib/helper/client";
+import { addPendingFiles, HelperRequestError, photoToDataUrl, type PendingFile } from "@/lib/helper/client";
+import { HELPER_MAX_FILES, helperFilesNote } from "@/lib/helper/files";
 import { HELPER_CREDIT_COST, HELPER_FREE_WEEKLY_MESSAGES, helperCreditCost, type HelperCredits } from "@/lib/helper/credits";
 import { loadHelperCredits } from "@/lib/helper/credits-client";
 import { HELPER_CHIP_PROMPTS, HELPER_CHIPS, HELPER_MAX_TEXT, HELPER_MAX_TURNS, HELPER_NAME, HELPER_PHOTO_NOTE, helperPhonePath, type HelperMode } from "@/lib/helper/config";
@@ -48,7 +49,7 @@ const toneFor = (bank: string) => {
 function historyText(turn: SiteTurn): string {
   // Offered pages weren't opened: the reply's own words already name them.
   const notes = (turn.opened ?? []).filter((o) => !o.offer).map((o) => HELPER_OPENED_NOTE(o.label, o.path));
-  return [turn.text, turn.photo ? HELPER_PHOTO_NOTE : "", ...notes].filter(Boolean).join("\n");
+  return [turn.text, turn.photo ? HELPER_PHOTO_NOTE : "", turn.files?.length ? helperFilesNote(turn.files) : "", ...notes].filter(Boolean).join("\n");
 }
 
 const ATTACHED_ID = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$/;
@@ -116,6 +117,9 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
   const [turns, setTurnState] = useState<SiteTurn[]>([]);
   const [draft, setDraft] = useState("");
   const [photo, setPhoto] = useState<string | null>(null);
+  // Photos and PDFs waiting to go with the next message (the + button, drag and drop, paste).
+  const [files, setFiles] = useState<PendingFile[]>([]);
+  const [dragging, setDragging] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [credits, setCredits] = useState<HelperCredits | null>(null);
@@ -142,6 +146,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
   const busyRef = useRef(false);
   const pendingMode = useRef<HelperMode | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const filesRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const titleId = useId();
@@ -243,8 +248,8 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
   }, [openTick]);
 
   /** pick: a question card the student tapped, attached to this message like one they named. */
-  const send = async (mode: HelperMode, text: string, image: string | null, pick?: PepperQuestion) => {
-    if (busyRef.current || (!text && !image) || !canChat || (guest && (image || guestStop))) return;
+  const send = async (mode: HelperMode, text: string, image: string | null, pick?: PepperQuestion, attach: readonly PendingFile[] = []) => {
+    if (busyRef.current || (!text && !image && !attach.length) || !canChat || (guest && (image || attach.length || guestStop))) return;
     busyRef.current = true;
     const run = ++runRef.current;
     const current = () => runRef.current === run;
@@ -259,15 +264,17 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
     // Continue carries the wound-down reply's ticket, so the server can make the pair cost one message.
     const lastTurn = turns.at(-1);
     const continueTicket = text === HELPER_CONTINUE_TEXT && lastTurn?.role === "assistant" && lastTurn.more ? lastTurn.ticket : undefined;
-    const history = turns.filter((turn) => turn.text || turn.opened?.length).slice(-HELPER_MAX_TURNS).map((turn) => ({ role: turn.role, text: historyText(turn) }));
+    const history = turns.filter((turn) => turn.text || turn.opened?.length || turn.files?.length || turn.photo).slice(-HELPER_MAX_TURNS).map((turn) => ({ role: turn.role, text: historyText(turn) }));
     const replyIndex = turns.length + 1;
-    setTurns((existing) => [...existing, { role: "user", text, ...(image ? { photo: image } : {}) }, { role: "assistant", text: "" }]);
+    const sentFiles = attach.map((file) => ({ kind: file.kind, name: file.name, ...(file.kind === "image" ? { preview: file.dataUrl } : {}) }));
+    setTurns((existing) => [...existing, { role: "user", text, ...(image ? { photo: image } : {}), ...(sentFiles.length ? { files: sentFiles } : {}) }, { role: "assistant", text: "" }]);
     setSteps([]);
     setBusy(true);
     setError("");
     setDraft("");
     setPhoto(null);
-    trackProductEvent("helper_send", { ...analytics, mode, photo: Boolean(image), page: helperPageKind(window.location.pathname), ...(guest ? { guest: true } : {}) });
+    setFiles([]);
+    trackProductEvent("helper_send", { ...analytics, mode, photo: Boolean(image), ...(attach.length ? { files: attach.length, pdfs: attach.filter((file) => file.kind === "pdf").length } : {}), page: helperPageKind(window.location.pathname), ...(guest ? { guest: true } : {}) });
     const controller = new AbortController();
     abortRef.current = controller;
     let reply = "";
@@ -294,6 +301,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
         ...(recent ? { recent } : {}),
         ...(visible.length ? { visible } : {}),
         ...(image ? { image } : {}),
+        ...(attach.length ? { files: attach.map((file) => ({ name: file.name, dataUrl: file.dataUrl })) } : {}),
         chat: chatSessionId(userRef.current, thread),
         ...(guestAnalyticsId ? { analyticsId: guestAnalyticsId } : {}),
         ...(continueTicket ? { continueTicket } : {}),
@@ -355,6 +363,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
       setTurns((existing) => existing.slice(0, -2));
       setDraft((Object.values(HELPER_CHIP_PROMPTS) as string[]).includes(text) ? "" : text);
       if (image) setPhoto(image);
+      if (attach.length) setFiles([...attach]);
       setError(caught instanceof HelperRequestError ? caught.message : "The helper couldn't answer. Check your connection and try again.");
       if (guest && caught instanceof HelperRequestError && caught.signIn && status !== 503) {
         // Used up: the chat stays with a sign-up card. Guest messages off or unreadable: back to the sign-in panel.
@@ -401,10 +410,30 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
     }
   };
 
+  /** Adds picked, dropped or pasted files to the next message. Guests see the free-account card instead. */
+  const addFiles = async (picked: File[]) => {
+    if (!picked.length || !canChat) return;
+    if (guest) {
+      setPhotoGate(true);
+      trackProductEvent("helper_photo_gate", { ...analytics, guest: true, from: "files" });
+      return;
+    }
+    try {
+      setFiles(await addPendingFiles(files, picked));
+      setError("");
+      inputRef.current?.focus();
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "That file couldn't be read. Try another one.");
+    }
+  };
+
+  // One photo waiting on a question is its marking photo, as the camera button's was.
+  const markPhoto = photo ?? (question && files.length === 1 && files[0].kind === "image" ? files[0].dataUrl : null);
+
   const pickChip = (mode: Exclude<HelperMode, "chat">) => {
     trackProductEvent("helper_chip", { ...analytics, chip: mode });
     if (mode === "mark") {
-      if (photo) void send("mark", draft.trim() || HELPER_CHIP_PROMPTS.mark, photo);
+      if (markPhoto) { setFiles([]); void send("mark", draft.trim() || HELPER_CHIP_PROMPTS.mark, markPhoto); }
       else if (draft.trim()) void send("mark", draft.trim(), null);
       else choosePhoto("mark");
       return;
@@ -415,13 +444,21 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
   const submit = (event: FormEvent) => {
     event.preventDefault();
     const text = draft.trim();
-    if (!text && !photo) return;
-    void send(photo && !text ? "mark" : "chat", text || HELPER_CHIP_PROMPTS.mark, photo);
+    if (!text && !photo && !files.length) return;
+    if (markPhoto) {
+      // A lone photo on a question is marked; with words it's sent with them, as before.
+      setFiles([]);
+      void send(text ? "chat" : "mark", text || HELPER_CHIP_PROMPTS.mark, markPhoto);
+      return;
+    }
+    if (files.length) { void send("chat", text, null, undefined, files); return; }
+    void send("chat", text, null);
   };
 
   const clearChat = () => {
     cancelRun();
     setTurns([]);
+    setFiles([]);
     setError("");
     setCelebrate(null);
     setSavedScores(new Set());
@@ -475,8 +512,23 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
       role={variant === "sheet" ? "dialog" : undefined}
       aria-labelledby={titleId}
       inert={closing}
+      // Files dragged onto the chat are attached to the next message.
+      onDragOver={(event) => {
+        if (!canChat || !event.dataTransfer.types.includes("Files")) return;
+        event.preventDefault();
+        event.dataTransfer.dropEffect = "copy";
+        if (!dragging) setDragging(true);
+      }}
+      onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false); }}
+      onDrop={(event) => {
+        if (!event.dataTransfer.types.includes("Files")) return;
+        event.preventDefault();
+        setDragging(false);
+        void addFiles([...event.dataTransfer.files]);
+      }}
       onAnimationEnd={(event) => { if (closing && event.target === event.currentTarget) onExited?.(); }}
     >
+      {dragging && <div className={styles.dropZone} aria-hidden="true"><Plus weight="bold" />Drop photos or PDFs</div>}
       {variant === "sheet" && expanded && beside && <div className={styles.beside} aria-label="The question" ref={(node) => { if (node && node.firstChild !== beside) node.replaceChildren(beside); }} />}
       <div className={styles.chatCol}>
       {variant === "sheet" && layout === "phone" && onExpandedChange && (
@@ -562,7 +614,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
             {turns.map((turn, index) => turn.role === "user"
               ? <div key={index} className={`${styles.user} ${styles.enter}`}>{turn.photo && (turn.photo === PHOTO_SENT
                 ? <span className={styles.photoSent}><Camera weight="bold" aria-hidden="true" />Photo of your working</span>
-                : <Image unoptimized width={0} height={0} src={turn.photo} alt="Your working" className={styles.thumb} />)}{turn.text && <p>{turn.text}</p>}</div>
+                : <Image unoptimized width={0} height={0} src={turn.photo} alt="Your working" className={styles.thumb} />)}{turn.files?.length ? <SentFiles files={turn.files} /> : null}{turn.text && <p>{turn.text}</p>}</div>
               : <div key={index} className={`${styles.assistant} ${styles.enter}`}>
                 {turn.text && <HelperMessage text={turn.text} complete={!(busy && index === turns.length - 1)} celebrate={celebrate === index} />}
                 {savedScores.has(index) && <p className={styles.savedScore}>Saved to your progress</p>}
@@ -618,14 +670,26 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
           )}
           {guest && photoGate && guestStop !== "limit" && (
             <div className={styles.guestStop}>
-              <p><b>Marking a photo comes with a free account.</b> You can still type your working here and I&apos;ll check it.</p>
+              <p><b>Photos and PDFs come with a free account.</b> You can still type your working here and I&apos;ll check it.</p>
               <a className="button primary" href={`/login?mode=sign-up&next=${encodeURIComponent(returnPath)}`} onClick={() => trackProductEvent("helper_signin_click", { ...analytics, action: "sign_up", guest: true, from: "photo" })}>Create free account</a>
               <p className={styles.muted}>Have an account? <a href={`/login?next=${encodeURIComponent(returnPath)}`} onClick={() => trackProductEvent("helper_signin_click", { ...analytics, action: "sign_in", guest: true, from: "photo" })}>Sign in</a> · <button type="button" className={styles.textButton} onClick={() => setPhotoGate(false)}>Not now</button></p>
             </div>
           )}
-          {credits && creditsLeft(credits) < (photo ? helperCreditCost(true) : HELPER_CREDIT_COST.message) && <OutOfCredits credits={credits} surface={analytics.surface} />}
+          {credits && creditsLeft(credits) < (photo || files.length ? helperCreditCost(true) : HELPER_CREDIT_COST.message) && <OutOfCredits credits={credits} surface={analytics.surface} />}
 
           <form className={styles.composer} onSubmit={submit}>
+            {files.length > 0 && (
+              <ul className={styles.pendingFiles} aria-label="Files to send">
+                {files.map((file, index) => (
+                  <li key={`${file.name}-${index}`} className={styles.attached}>
+                    {file.kind === "image"
+                      ? <Image unoptimized width={0} height={0} src={file.dataUrl} alt={file.name} />
+                      : <span className={styles.fileChip}><FilePdf weight="bold" aria-hidden="true" /><span>{file.name}</span>{file.pages ? <small>{file.pages} {file.pages === 1 ? "page" : "pages"}</small> : null}</span>}
+                    <button type="button" className={styles.removePhoto} aria-label={`Remove ${file.name}`} onClick={() => setFiles((existing) => existing.filter((_, at) => at !== index))}><X weight="bold" /></button>
+                  </li>
+                ))}
+              </ul>
+            )}
             {photo && (
               <div className={styles.attached}>
                 <Image unoptimized width={0} height={0} src={photo} alt="Photo to send" />
@@ -638,22 +702,55 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
                 className={styles.input}
                 rows={1}
                 maxLength={HELPER_MAX_TEXT}
-                placeholder={photo ? "Add a note, or just send" : !empty ? "Ask a follow-up" : question ? "Ask anything about this question" : guest ? "e.g. How do I cancel my plan?" : "e.g. 2023 Paper 2 vectors questions"}
+                placeholder={photo || files.length ? "Add a note, or just send" : !empty ? "Ask a follow-up" : question ? "Ask anything about this question" : guest ? "e.g. How do I cancel my plan?" : "e.g. 2023 Paper 2 vectors questions"}
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
                 onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); event.currentTarget.form?.requestSubmit(); } }}
+                onPaste={(event) => {
+                  // A pasted screenshot or file is attached; pasted text goes in as usual.
+                  const pasted = [...event.clipboardData.files];
+                  if (!pasted.length) return;
+                  event.preventDefault();
+                  void addFiles(pasted);
+                }}
                 aria-label={`Message ${HELPER_NAME}`}
                 disabled={!canChat || (guest && guestStop !== null)}
               />
-              {question && <button type="button" className={styles.iconButton} aria-label="Attach a photo of your working" disabled={busy || identity.status === "loading"} onClick={() => choosePhoto(null)}><Camera weight="bold" /></button>}
-              <button type="submit" className={styles.send} aria-label="Send" disabled={busy || (!draft.trim() && !photo) || !canChat || (guest && guestStop !== null)}><ArrowUp weight="bold" /></button>
+              <button
+                type="button"
+                className={styles.iconButton}
+                aria-label="Attach photos or PDFs"
+                title="Attach photos or PDFs"
+                disabled={busy || identity.status === "loading" || files.length >= HELPER_MAX_FILES || (guest && guestStop !== null)}
+                onClick={() => {
+                  if (guest) { setPhotoGate(true); trackProductEvent("helper_photo_gate", { ...analytics, guest: true, from: "files" }); return; }
+                  filesRef.current?.click();
+                }}
+              ><Plus weight="bold" /></button>
+              <button type="submit" className={styles.send} aria-label="Send" disabled={busy || (!draft.trim() && !photo && !files.length) || !canChat || (guest && guestStop !== null)}><ArrowUp weight="bold" /></button>
             </div>
             <p className={styles.footnote}>{question || attached ? "The mark scheme has the final say." : `${HELPER_NAME} can make mistakes.`}</p>
           </form>
           {question && <input ref={fileRef} type="file" accept="image/*" hidden onChange={(event) => void onPhotoChosen(event.target.files?.[0])} />}
+          <input ref={filesRef} type="file" accept="image/*,application/pdf" multiple hidden onChange={(event) => {
+            const picked = [...(event.target.files ?? [])];
+            event.target.value = "";
+            void addFiles(picked);
+          }} />
         </>
       )}
       </div>
     </section>
+  );
+}
+
+/** The files a student sent with a message: photo previews in this tab, then names (a reloaded chat keeps names only). */
+function SentFiles({ files }: { files: NonNullable<SiteTurn["files"]> }) {
+  return (
+    <span className={styles.sentFiles}>
+      {files.map((file, index) => file.kind === "image" && file.preview
+        ? <Image key={index} unoptimized width={0} height={0} src={file.preview} alt={file.name} className={styles.thumb} />
+        : <span key={index} className={styles.photoSent}>{file.kind === "pdf" ? <FilePdf weight="bold" aria-hidden="true" /> : <ImageIcon weight="bold" aria-hidden="true" />}{file.name}</span>)}
+    </span>
   );
 }

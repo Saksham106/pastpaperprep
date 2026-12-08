@@ -26,6 +26,7 @@
   margin: 0 auto;
   height: calc(100dvh - 80px);
   min-height: 420px;
+  position: relative;
 }
 
 @keyframes slide-in {
@@ -386,6 +387,43 @@
 
 .attached { position: relative; width: max-content; animation: rise 200ms ease-out; }
 .attached img { display: block; width: auto; height: auto; max-height: 96px; max-width: 160px; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
+/* Files waiting to go with the next message: photo previews and PDF chips in one wrapping row. */
+.pendingFiles { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 8px 0 0; list-style: none; }
+.fileChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 220px;
+  min-height: 44px;
+  padding: 8px 12px;
+  color: var(--ink);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: .84rem;
+}
+.fileChip svg { flex: none; color: var(--coral-strong, #c2410c); }
+.fileChip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fileChip small { flex: none; color: var(--muted); }
+.sentFiles { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.sentFiles .photoSent { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Shown while files are dragged over the chat. */
+.dropZone {
+  position: absolute;
+  inset: 10px;
+  z-index: 5;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  color: var(--cobalt-strong);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 2px dashed var(--cobalt);
+  border-radius: 18px;
+  font: 600 .95rem/1.2 var(--font-body);
+  pointer-events: none;
+}
+.dropZone svg { width: 28px; height: 28px; }
 .removePhoto {
   position: absolute;
   top: -8px;

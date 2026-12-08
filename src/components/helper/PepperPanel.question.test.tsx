@@ -60,12 +60,12 @@ describe("PepperPanel with a question attached", () => {
     expect(body).toMatchObject({ question: { bank: "igcse", questionId: "q1" }, mode: "hint", analyticsId: "0192f6a4-1c2b-7d3e-8f40-123456789abc" });
     expect(screen.queryByRole("link", { name: "Create free account" })).not.toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole("button", { name: "Attach a photo of your working" }));
-    expect(await screen.findByText("Marking a photo comes with a free account.")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Attach photos or PDFs" }));
+    expect(await screen.findByText("Photos and PDFs come with a free account.")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Create free account" })).toBeInTheDocument();
     expect(track).toHaveBeenCalledWith("helper_photo_gate", expect.objectContaining({ guest: true }));
     await userEvent.click(screen.getByRole("button", { name: "Not now" }));
-    expect(screen.queryByText("Marking a photo comes with a free account.")).not.toBeInTheDocument();
+    expect(screen.queryByText("Photos and PDFs come with a free account.")).not.toBeInTheDocument();
   });
 
   it("never sends an analytics id for a signed-in student", async () => {

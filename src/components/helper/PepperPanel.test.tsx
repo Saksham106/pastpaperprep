@@ -11,6 +11,10 @@ const auth = vi.hoisted(() => ({
 }));
 const creditsClient = vi.hoisted(() => ({ load: vi.fn(async (): Promise<unknown> => null) }));
 vi.mock("@/lib/helper/credits-client", () => ({ loadHelperCredits: creditsClient.load }));
+// The PDF viewer the browser uses to count pages before upload.
+vi.mock("@/lib/paper-pdf-library", () => ({
+  loadPaperPdfLibrary: async () => ({ GlobalWorkerOptions: {}, getDocument: () => ({ promise: Promise.resolve({ numPages: 2 }), destroy: async () => {} }) }),
+}));
 vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: track, browserGuestAnalyticsId: guestAnalyticsId }));
 // A plain anchor, like the AA snapshot test: navigation is observed through the click it receives.
 vi.mock("next/link", () => ({
@@ -391,5 +395,69 @@ describe("PepperPanel from the floating button (no question)", () => {
     expect(await screen.findByText("Sure.")).toBeInTheDocument();
     expect(screen.queryByText(/credits/)).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Get more credits" })).not.toBeInTheDocument();
+  });
+});
+
+describe("PepperPanel files", () => {
+  const fetchMock = vi.fn();
+  beforeEach(() => {
+    vi.clearAllMocks();
+    auth.user = { id: "u1" };
+    auth.listeners = [];
+    forgetSiteChat();
+    forgetGuestChat();
+    window.history.replaceState(null, "", "/");
+    vi.stubGlobal("fetch", fetchMock);
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  const pdf = () => new File(["%PDF-1.7 << /Type /Page >>"], "notes.pdf", { type: "application/pdf" });
+  const fileInput = (container: HTMLElement) => container.querySelector<HTMLInputElement>('input[type="file"][multiple]')!;
+
+  it("attaches a PDF with the + button, sends it with the message, and shows it in the chat", async () => {
+    fetchMock.mockResolvedValueOnce(ndjson([{ type: "text", text: "Your notes cover vectors." }, { type: "done" }]));
+    const { container } = render(panel());
+    await waitFor(() => expect(screen.getByRole("button", { name: "Attach photos or PDFs" })).toBeEnabled());
+    await userEvent.upload(fileInput(container), pdf());
+    expect(await screen.findByText("2 pages")).toBeInTheDocument();
+    await userEvent.type(screen.getByRole("textbox", { name: "Message Pepper" }), "What's in this?");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(await screen.findByText("Your notes cover vectors.")).toBeInTheDocument();
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body as string) as { files: Array<{ name: string; dataUrl: string }>; messages: Array<{ text: string }> };
+    expect(body.files).toEqual([{ name: "notes.pdf", dataUrl: expect.stringMatching(/^data:application\/pdf;base64,/) }]);
+    expect(body.messages.at(-1)!.text).toBe("What's in this?");
+    expect(screen.getByText("notes.pdf")).toBeInTheDocument();
+    expect(screen.queryByText("2 pages")).not.toBeInTheDocument();
+    expect(track).toHaveBeenCalledWith("helper_send", expect.objectContaining({ files: 1, pdfs: 1 }));
+  });
+
+  it("takes dropped files, refuses a fourth, and tells earlier turns' files to Pepper by name only", async () => {
+    fetchMock.mockResolvedValue(ndjson([{ type: "text", text: "Got them." }, { type: "done" }]));
+    const { container } = render(panel());
+    await waitFor(() => expect(screen.getByRole("button", { name: "Attach photos or PDFs" })).toBeEnabled());
+    const section = container.querySelector("section")!;
+    const drop = (files: File[]) => act(async () => {
+      const dataTransfer = { types: ["Files"], files, dropEffect: "none" };
+      section.dispatchEvent(Object.assign(new Event("drop", { bubbles: true, cancelable: true }), { dataTransfer }));
+    });
+    await drop([pdf(), pdf(), pdf()]);
+    expect(await screen.findAllByText("2 pages")).toHaveLength(3);
+    expect(screen.getByRole("button", { name: "Attach photos or PDFs" })).toBeDisabled();
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await screen.findByText("Got them.");
+    await userEvent.type(screen.getByRole("textbox", { name: "Message Pepper" }), "And the second one?");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    const second = JSON.parse(fetchMock.mock.calls[1][1].body as string) as { files?: unknown; messages: Array<{ text: string }> };
+    expect(second.files).toBeUndefined();
+    expect(second.messages[0].text).toBe('[I attached the PDF "notes.pdf", the PDF "notes.pdf", the PDF "notes.pdf" with this message.]');
+  });
+
+  it("asks signed-out visitors to make a free account before attaching", async () => {
+    auth.user = null;
+    render(panel());
+    await userEvent.click(await screen.findByRole("button", { name: "Attach photos or PDFs" }));
+    expect(await screen.findByText("Photos and PDFs come with a free account.")).toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });
