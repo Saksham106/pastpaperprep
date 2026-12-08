@@ -203,8 +203,9 @@
 .user p {
   margin: 0;
   padding: 8px 13px;
-  color: var(--surface);
-  background: var(--ink);
+  /* A soft grey, so Pepper's reply stays the thing to read. */
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 7%, var(--surface-raised));
   border-radius: 16px 16px 4px 16px;
   font-size: .92rem;
   white-space: pre-wrap;
