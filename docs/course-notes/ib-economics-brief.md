@@ -44,13 +44,13 @@ Never run git, vitest, `build-content-index.mjs` or `write-receipts.mjs`. No sid
 - **The lesson's `level`** comes from `items.json`: "SL" or "AHL".
 - **SL lesson:**
   - Teach SL bullets in normal content.
-  - Teach any HL-only bullet, diagram or calculation in it (marked `level: "AHL"`) in content marked `"level": "AHL"`: a whole section, or single blocks. This includes HL-only *calculations* on SL topics, such as the tax-incidence areas in 2.12 and the welfare-loss area in 2.13. The SL path teaches the diagram; the HL block computes from it.
+  - Teach any HL-only bullet, diagram or calculation in it (marked `level: "AHL"`) in content marked `"level": "AHL"`: a whole section, or single blocks. This includes HL-only *calculations* on SL topics, such as the tax-incidence areas in 2.11 and the welfare-loss area in 2.12. The SL path teaches the diagram; the HL block computes from it.
   - Give each AHL goal `"level": "AHL"`.
   - The SL path must make complete sense on its own.
 - **AHL lesson:** no level marks needed inside.
 - **`hlNote`:** use it only for a short pointer from an SL lesson to HL material taught in another lesson.
 - **Cover exactly the 2022 guide.** Teach every bullet, every listed diagram and every listed calculation at its level.
-  - Don't teach pre-2022 content the guide dropped, even when a 2021 pack question examines it. That includes cross-price elasticity, the kinked demand curve, terms of trade, productive efficiency and short-run cost curves as their own topic. HL 2.11 asks only for profit, MC, MR, AC and AR from data.
+  - Don't teach pre-2022 content the guide dropped, even when a 2021 pack question examines it. That includes cross-price elasticity, the kinked demand curve, terms of trade, productive efficiency and short-run cost curves as their own topic. The HL cost and revenue lesson (2.18; guide 2.11) asks only for profit, MC, MR, AC and AR from data.
   - A short "beyond the syllabus" aside is allowed only when it prevents a misconception.
 - **Key concepts:**
   - The guide's nine concepts (scarcity, choice, efficiency, equity, economic well-being, sustainability, change, interdependence, intervention) are lenses, not content.
@@ -64,6 +64,7 @@ Students use these notes to learn a unit from scratch and to revise before Paper
 1. **Each teaching section** runs: an everyday situation in one or two sentences ("A café raises the price of a latte…"), then the exact `definition` block, then the theory, then the diagram as a figure plus **numbered drawing steps** (axes → original curves → equilibrium → the shift → new equilibrium → what to label and shade), then the chain of reasoning, then a check.
 2. **Worked examples** follow the papers: a "using a diagram, explain" answer (Paper 2 (c)–(f) style), the guide's calculation where it lists one, and one evaluation example.
 3. **A closing section "Evaluate and apply"** (content lessons whose topic Paper 1 (b) or Paper 2 (g) can ask about): the evaluation points for this topic, 1–2 real-world examples, and one 15-mark plan.
+   - Across the lesson, cover both evaluation routes when the topic appears on Paper 2: a Paper 1 (b) plan using real-world examples, and a Paper 2 (g)-style answer that quotes a short invented extract (3–5 lines of text or a small table) and uses it as evidence.
    - Don't re-teach how essays are marked. Link to the exam-skills lessons: `{{lesson:5.2}}` for Paper 1, `{{lesson:5.3}}` for Paper 2, `{{lesson:5.4}}` for Paper 3.
 4. **Diagrams owned elsewhere** (AD/AS, a basic supply-and-demand market) are linked to the lesson that teaches them; redraw only the version this lesson needs.
 
@@ -89,6 +90,7 @@ Students use these notes to learn a unit from scratch and to revise before Paper
   Always end with a justified judgement.
 - **Real-world examples.** Paper 1 (b) markbands require them.
   - In lessons that feed an evaluation question, give 1–2 short examples of well-documented policies or events, with the country and year (e.g. a sugar tax, a carbon-pricing scheme, a minimum-wage rise, a currency peg).
+  - Check rates and amounts against the primary source (the law, regulation or official report), not a news summary: packages often mix rates.
   - State only facts you can source. No live statistics (today's interest rate, a current exchange rate) and no figures that change.
   - Put a source URL for each example in your writer notes; the fact-check pass reads them.
   - When unsure, describe the policy without numbers.
@@ -101,7 +103,8 @@ Students use these notes to learn a unit from scratch and to revise before Paper
   - Write the spec to `../../../research/course-notes-economics/figure-specs/<figure id>.json`.
   - Render it with `python3 -I ../../../research/course-notes-economics/scripts/diagrams.py <spec> src/content/notes/ib-economics/figures/<figure id>.svg`. `scripts/example-tax.json` next to it is a worked spec.
   - Look at it: `../../../research/course-notes-economics/scripts/preview_svg.sh /tmp/econ-<item> <svg>` writes a PNG you can Read. Check that labels don't overlap, every curve is labelled, and the areas are the ones the text names.
-  - Flow diagrams (circular flow, poverty cycle) use the spec's `flow` form. A payoff matrix or a data table is a KaTeX `array` in the text, not a figure.
+  - The helper's header lists every option. Use them rather than hand-placing points: `"keynesian": {"flat", "kink", "yfe"}` for the Keynesian AS, x/y `"marks"` for an axis label such as Yfe, `"segment": true` for a line drawn only between its two points, `"labelDx"`/`"labelDy"` to nudge a curve label, and `"tone"` on `texts`. Fix every `WARNING:` it prints (a label off the canvas), usually by raising the axis max.
+  - Flow diagrams (circular flow, poverty cycle) use the spec's `flow` form. Describe arrows as cause → effect, never "clockwise" or "the same way round": branch paths often run the other way. A payoff matrix or a data table is a KaTeX `array` in the text, not a figure.
 - **The figure block's `alt` is exactly the spec's `alt`** (it becomes the SVG `<title>`). `python3 -I ../../../research/course-notes-economics/scripts/check_figures.py . <item>` checks this, and that every SVG matches its spec.
 - **Exam conventions**, which every figure follows and the text teaches:
   - **Axes:** label both, e.g. "Price" / "Quantity"; "Average price level" / "Real GDP" (or "Real output"); "Costs, revenue" / "Output". Where the original value matters, mark it P₁, Q₁ or Yp (Yfe).
@@ -109,8 +112,8 @@ Students use these notes to learn a unit from scratch and to revise before Paper
   - **Equilibria:** mark them with dotted lines to both axes. Arrows show the direction of a shift, and the new curve gets a subscript (D₁ → D₂).
   - **Shaded areas** are lettered (a, b, c …) in figures that checks ask about. Shade the welfare-loss triangle so it points to the social optimum.
   - **Geometry:** a linear MR has twice the slope of AR. MC cuts AC at its minimum. LRAS is vertical at potential output. The Keynesian AS has horizontal, upward-sloping and vertical sections.
-  - **Draw only diagrams the guide uses.** No kinked demand curve. No productive-efficiency diagrams beyond what 2.11 lists.
-- **Title and alt text** describe exactly what the SVG shows, curve by curve and area by area (errata rules 33 and 43). Check every label against the text and the alt text.
+  - **Draw only diagrams the guide uses.** No kinked demand curve, no productive-efficiency diagram. A diagram the guide lists under another item may appear when a 2022+ mark scheme in your pack rewards it for this topic (e.g. a commodity-price volatility diagram in 4.15); note the mark-scheme id in writer notes.
+- **Title and alt text** describe exactly what the SVG shows, curve by curve and area by area (errata rules 33 and 43). Check every label against the text and the alt text. Describe each area by all its boundaries (which curves, and the price and quantity at each corner), never "up to Q₂": surplus areas are often trapezia.
 - A figure that only repeats another lesson's diagram links to that lesson instead.
 
 ## Numbers and calculations
@@ -122,7 +125,7 @@ Students use these notes to learn a unit from scratch and to revise before Paper
 - **Calculators:** Paper 1 has none. Papers 2 and 3 allow one, but a four-function calculator is enough. No keystroke blocks.
 - **Formulas:**
   - `learn` formulas carry their name, symbol key and condition on the line (errata rule 32). PED = %ΔQd ÷ %ΔP is negative for a normal demand curve. Say whether you quote its absolute value.
-  - The multiplier 1/(1 − MPC) holds in a model with no taxes or imports. Otherwise use 1/(MPS + MPT + MPM).
+  - The multiplier: the course follows the IB convention that MPC is the share of extra income spent on *domestic* output, so MPC + MPS + MPT + MPM = 1 and 1/(1 − MPC) = 1/(MPS + MPT + MPM). Use whichever the question's data fits, and say this once where MPC is defined (3.17).
 - **Accuracy:** follow the question. Otherwise use 2 decimal places for money and ratios and 1 for percentages. Never quote more precision than the data justify (errata rule 37).
 
 ## Answers: every example and check carries `verify`
@@ -143,30 +146,31 @@ Each example and check carries `"verify": { "kind": …, "truth": …, …option
   - spot a broken chain of reasoning;
   - calculate.
 
-  Hints nudge without giving the answer away. At least one check per section uses a figure or a table.
+  Hints nudge without giving the answer away. At least one check per section uses a figure or a table (a KaTeX `array` in the check's prompt counts). This includes the "Evaluate and apply" section; the validator doesn't catch a miss.
 - **`truth` is the computation from the question's own data**, not your answer typed back in: `"((90-120)/120)/((6-5)/5)"` for a PED, `"1/(0.2+0.15+0.05)"` for a multiplier, `"0.5*(14-10)*(300-200)"` for a welfare-loss area. A check's key must follow from what the question states (errata rule 28).
 
 ## Originality, glossary, length
 
 - **Originality:** invent every example and check from scratch, with different countries, products, contexts and numbers from every pack question. Invented countries are fine. A lint fails any block that shares 3+ numbers with a pack question (2 of them not round), and any 8-word run copied from the pack (including the guide and the Paper 2 extracts).
-- **Glossary links:** the first prose use of every planned term you own or use must be a `[[id|label]]` link. `validate-lesson.mjs --fix` adds the links. Link to terms other items own; never define them.
+- **Glossary links:** the first prose use of every planned term you own or use must be a `[[id|label]]` link. `validate-lesson.mjs --fix` adds the links; afterwards read your goals and definition blocks and remove any duplicate or crowded links it added (one link per term per section, at most two in a goal line). Link to terms other items own; never define them. In SL content, don't link a term owned by an AHL lesson: explain it in plain words.
 - **Prerequisites:** start from the pack's `prerequisites`.
 - **Sections, examples and reading time:**
-  - Group related bullets into few teaching sections: 1–3 bullets → 2–3 sections; 4–7 → 3–4; 8+ → 4–6.
+  - Group related bullets into few teaching sections: 1–3 bullets → 2–3 sections; 4–7 → 3–4; 8+ → 4–6. Count a bullet that lists many separate items (4.9.2's eleven barriers) as several.
+  - **List-heavy sections** with no diagram (barriers, policy lists): definition → each item as a short numbered paragraph with its one-line chain → a check that makes the student apply one item to a case.
   - **Worked examples:**
-    - two in a section that teaches a calculation or a diagram the papers ask often; one in a short descriptive section;
+    - two in a section that teaches a calculation or a diagram the papers ask often; one in a short descriptive section. AHL examples don't count towards an SL section's number. When length is tight, turn the second example into a numeric or diagram check rather than cutting it;
     - every section has at least one check;
     - every lesson has at least one "using a diagram, explain" example and one evaluation example;
     - add a calculation wherever the guide lists one.
-  - **Length:** run `validate-lesson.mjs --fix`, which sets `readingMinutes`. Aim for 15–25 minutes, up to 30 for lessons with 8+ bullets. In an SL lesson with HL content, the SL path stays under 25 minutes. Never more than 35 minutes. Cut repetition and wordy prose before examples, and record any overrun in writer notes.
+  - **Length:** run `validate-lesson.mjs --fix`, which sets `readingMinutes`. Aim for 15–25 minutes, up to 30 for list-heavy lessons and exam-skills lessons. In an SL lesson with HL content, the SL path is the binding limit (≤ 25 min) and the HL blocks may take the total to 30. Never more than 35 minutes. Cut repetition and wordy prose before examples, and record any overrun in writer notes.
 - **Interactives:** none for this course.
 - **Mistakes and exam tips:**
   - Ground them in the pack's mark-scheme lines and the misconceptions below, rewritten.
   - Mistakes and exam tips have no `level` field. In an SL lesson, start an HL-only one with "HL: ".
   - Exam tips use the economics command terms (`command-terms.json`) and say what earns the marks.
   - Name the paper and part where it helps: Paper 1 (a) 10 marks, Paper 1 (b) 15 marks; Paper 2 (a)–(f) and (g); Paper 3 (a) and (b).
-- **Cheat sheet (the 12-06 short-sheet rules):**
-  - At most 3 `cheatSheet` rows per lesson. Use `learn` formulas with name, key and condition, and facts that hold on their own (errata rule 1).
+- **Takeaways and cheat sheet (the 12-06 short-sheet rules):**
+  - The takeaways section holds 3–6 `cheatSheet` rows. Put the two most useful first: the short cheat sheet keeps about two rows per lesson, formulas first, then rules with a condition or trap word. Use `learn` formulas with name, key and condition, and facts that hold on their own (errata rule 1).
   - Diagram rows read "Diagram: …" and name the axes and the curves.
   - Never a fact that restates a formula row.
 
@@ -293,3 +297,32 @@ CRITICAL: <numbered: json path — what is wrong, with the correct economics —
 FIXED: <numbered minors you fixed>, or none
 CHECKS: validate-lesson <PASS/FAIL>; wrong-answer probe <FAILED as expected / passed wrongly>
 ```
+
+## Format traps (found in the pilot)
+
+- **Dollar signs.** `$` delimits KaTeX everywhere, and the checkers split on every `$`, including `\$`. In prose (`explanation` answers, `requires`/`forbids` phrases, `choice` options) write "dollars" or "3 dollars"; keep `\$` inside maths only. In a KaTeX `array` or `\text{}` write currencies as words ("\text{euros}"); `€` there makes KaTeX warn.
+- **`choice` options** are words: each needs a word of 3+ letters and no maths. Write "the 7 to 9 band", "Q₂" (Unicode subscripts), "areas b and d".
+- **No markdown bold or italics** in text blocks: the renderer doesn't draw them. Start a line with a label word and a full stop ("Stakeholders. …") instead.
+- **Tables:** a data table is a KaTeX `array` in its own text block (teaching), or inside the check prompt (when the check reads it).
+- **`papers`** comes from the pack's `paperCounts` at both levels: an SL lesson whose topic HL Paper 3 examines lists P3 too.
+- **Welfare-loss and surplus questions** state their assumptions in the question itself (no externality, straight-line curves), so the key follows from what is written.
+- **Incidence and elasticity claims** name both sides: "demand is less elastic than supply", never "demand is elastic" alone.
+- **Paper 1 sets no calculations** and has no calculator. Its examples use simple numbers, and tips must not imply Paper 1 asks for calculations.
+- **Dated figures** from a body that revises its estimates (CBO, IMF, World Bank) name the report and its year.
+- **A term owned by another item** gets a glossary link and, if needed, a one-line reminder, never a `definition` block.
+- **The 10/15-mark model answer** is always three visibly separate parts: the plan, one fully written paragraph (analysis or evaluation), then the concluding judgement in its own block, each tagged with the top-band descriptor it meets. A verifier treats a merged one as a minor to fix.
+- **Paper 2 (c)–(f) 4-mark questions** ("Using a diagram, explain"): a correct diagram OR an accurate explanation earns 1–2; both earn 3–4. Worked examples show both, and say so.
+- **IB rubric stems** ("Using real-world examples, evaluate the view that…") trip the 8-word copy lint. Vary the stem ("…evaluate whether…", "Discuss the extent to which…"); the command term is what matters.
+
+## Exam-skills lessons (5.1–5.4)
+
+The content-lesson shape doesn't apply. A skills lesson teaches how one paper is answered and marked, from the guide's assessment pages, the markbands and the pack's full mark schemes:
+- what the paper is (time, marks, choice of questions, calculator or not, SL/HL) and how marks split by part;
+- what each markband level asks for, turned into what a student writes, keeping the markband's words where they matter; mark caps from 2022+ mark schemes worded as "mark schemes have capped…", not as fixed rules;
+- a time plan and a reusable answer plan per question type;
+- worked examples on invented questions from different units: the plan, one fully written paragraph per part type, and which descriptor each part meets;
+- checks that test exam judgement: which answer reaches which band, what is missing, which example fits, what a command term asks for;
+- the commonest ways marks are lost, from the mark schemes' caps and N.B. lines.
+- mark caps and command-term frequencies tallied across the bank's full 2022+ mark schemes (`src/data/production/ib-economics-{sl,hl}.json`, `markschemeTranscript`), not the pack's sample: write "usually capped at N", with the exceptions;
+- the markband's own verbs ("identified", "included", "partly explained"), not synonyms; a weak and a strong version of the same paragraph side by side, each tagged with its band.
+3–4 sections, ≤ 30 minutes, no "Evaluate and apply" section. Link content lessons with `{{lesson:x.y}}` instead of re-teaching theory.
