@@ -14,3 +14,12 @@ describe("parsePepperRequest analytics id", () => {
     }
   });
 });
+
+describe("parsePepperRequest on-screen questions", () => {
+  it("keeps valid, unique ids up to the cap, only when no question is attached", () => {
+    const ids = ["q1", "q1", "bad id", 7, ...Array.from({ length: 10 }, (_, index) => `q${index + 2}`)];
+    expect(parsePepperRequest({ ...body, visible: ids })?.visible).toEqual(["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8"]);
+    expect(parsePepperRequest({ ...body, visible: ["q1"], question: { bank: "igcse", questionId: "q9" } })).not.toHaveProperty("visible");
+    expect(parsePepperRequest({ ...body, visible: "q1" })).not.toHaveProperty("visible");
+  });
+});

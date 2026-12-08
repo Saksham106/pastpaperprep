@@ -15,7 +15,13 @@ import { getWholePaperSummaries, wholePaperArchiveEnabled } from "@/lib/whole-pa
 export type NamedQuestion =
   /** onScreen: it's the question they were just working on, so nothing needs opening. */
   | { kind: "attach"; bank: BankSlug; bankTitle: string; questionId: string; number: number; label: string; focusPath: string; onScreen: boolean }
-  | { kind: "ask"; reply: string };
+  /** options: the answers to the question asked, offered as buttons. */
+  | { kind: "ask"; reply: string; options: string[] }
+  /** "This question" with several on screen and none open: the student picks one. */
+  | { kind: "choose"; reply: string; options: Array<{ bank: BankSlug; questionId: string; label: string }> };
+
+/** Cards offered when several questions are on screen. */
+const MAX_CHOICES = 5;
 
 /** The bank the student is looking at, from a /banks/<slug>... page. */
 export function pageBank(page: string): string | null {
@@ -75,7 +81,7 @@ function bankForSyllabus(code: string): BankSlug | null {
  * model to handle as usual. Only banks Pepper helps with; the caller checks access when it loads the question.
  * A syllabus code names the subject: "0625/42/M/J/24 Q5" on the Maths bank opens Physics, never a Maths question.
  */
-export async function resolveNamedQuestion(input: { messages: readonly HelperTurn[]; page: string; recent?: { bank: string; questionId: string } }): Promise<NamedQuestion | null> {
+export async function resolveNamedQuestion(input: { messages: readonly HelperTurn[]; page: string; recent?: { bank: string; questionId: string }; visible?: readonly string[] }): Promise<NamedQuestion | null> {
   const latest = input.messages.at(-1)?.text ?? "";
   const here = pageBank(input.page);
   // The question they were working on counts only on its own bank's page.
@@ -85,8 +91,10 @@ export async function resolveNamedQuestion(input: { messages: readonly HelperTur
   const bank = code ? bankForSyllabus(code) : helperBank(here ?? recent?.bank);
   if (!bank) return null;
   const recentId = recent?.bank === bank ? recent.questionId : undefined;
+  // "This question" with none open: the questions on their screen (only on this bank's page).
+  const visible = !found && !recentId && here === bank && input.visible?.length && pointsAtOpenQuestion(latest) ? input.visible : null;
   const pointing = !found && recentId && pointsAtOpenQuestion(latest);
-  if (!found && !pointing) return null;
+  if (!found && !pointing && !visible) return null;
 
   const questions = await loadBankQuestions(bank);
   const attach = (question: UnifiedQuestion): NamedQuestion => ({
@@ -96,7 +104,14 @@ export async function resolveNamedQuestion(input: { messages: readonly HelperTur
   if (found) {
     const match = applyAnswers(questions, found.ref, found.answers, recentId);
     if (match?.kind === "one") return attach(match.question);
-    if (match?.kind === "ask") return { kind: "ask", reply: match.reply };
+    if (match?.kind === "ask") return { kind: "ask", reply: match.reply, options: match.options };
+    return null;
+  }
+  if (visible) {
+    const byId = new Map(questions.map((question) => [question.id, question]));
+    const shown = visible.map((id) => byId.get(id)).filter((question): question is UnifiedQuestion => Boolean(question)).slice(0, MAX_CHOICES);
+    if (shown.length === 1) return { ...attach(shown[0]) as Extract<NamedQuestion, { kind: "attach" }>, onScreen: true };
+    if (shown.length > 1) return { kind: "choose", reply: "Which one do you mean? Tap it and I'll take a look.", options: shown.map((question) => ({ bank, questionId: question.id, label: referenceLabel(question) })) };
     return null;
   }
   const open = questions.find((question) => question.id === recentId);

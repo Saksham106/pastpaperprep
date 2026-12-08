@@ -3,7 +3,8 @@ import { after, NextResponse } from "next/server";
 import { hasBankAccess, type AccessEntitlement } from "@/lib/access";
 import { getBank, type BankSlug } from "@/lib/banks";
 import { fetchAccessEntitlements } from "@/lib/custom-bundle-access";
-import { consumeHelperCredits, releaseHelperCredits } from "@/lib/helper/allowance";
+import { consumeHelperCredits, readHelperCredits, releaseHelperCredits } from "@/lib/helper/allowance";
+import { issueContinueTicket, readContinueTicket } from "@/lib/helper/continue-ticket";
 import { HELPER_BOARDS, helperBoard } from "@/lib/helper/config";
 import { accountNote, asksAboutBilling, billingNote, creditsLine, guestNote, planLine } from "@/lib/helper/account-note";
 import { formatCredits, helperCreditCost, type HelperCredits, HELPER_DAILY_CREDIT_GUARD, HELPER_FREE_WEEKLY_MESSAGES, HELPER_GUEST_WEEKLY_MESSAGES } from "@/lib/helper/credits";
@@ -17,7 +18,9 @@ import { HELPER_OPENED_NOTE } from "@/lib/helper/pepper-prompt";
 import { savePepperMark } from "@/lib/helper/pepper-mark";
 import { buildPepperMessages } from "@/lib/helper/pepper-prompt";
 import { parsePepperRequest } from "@/lib/helper/pepper-request";
-import { HELPER_SITE_CUT_OFF, runSiteAgent, type Send } from "@/lib/helper/site-agent";
+import { HELPER_MAX_REPLIES, type PepperChoice } from "@/lib/helper/site-events";
+import { HELPER_SITE_CUT_OFF, runSiteAgent, type HelperStopReason, type Send } from "@/lib/helper/site-agent";
+import { HELPER_CONTINUE_TEXT } from "@/lib/helper/site-config";
 import { siteShortcut } from "@/lib/helper/site-shortcut";
 import type { SiteNavigation } from "@/lib/helper/site-tools";
 import { helperTier } from "@/lib/helper/tier";
@@ -30,7 +33,8 @@ import { createClient } from "@/lib/supabase/server";
 // question attached). Same prompt, tools, allowance and stream either way.
 
 export const runtime = "nodejs";
-export const maxDuration = 120;
+// Long jobs (big practice sets, several lookups) get room; Pepper starts winding down at 180 s (HELPER_SITE_WIND_DOWN_MS).
+export const maxDuration = 300;
 
 const NO_STORE = { "Cache-Control": "private, no-store, max-age=0" } as const;
 /** Owner choice (2026-11-25): Sonnet 5.5 at medium effort is plenty for school-level help and site navigation. */
@@ -105,7 +109,7 @@ async function handlePOST(request: Request) {
   const latest = parsed.messages[parsed.messages.length - 1].text;
 
   /** A reply the rules wrote, with no model call: free, logged like any other message. */
-  const rulesReply = (reply: string, navigation: SiteNavigation | null, kind: string, offers: readonly SiteNavigation[] = []) => {
+  const rulesReply = (reply: string, navigation: SiteNavigation | null, kind: string, offers: readonly SiteNavigation[] = [], extra: { choices?: readonly PepperChoice[]; replies?: readonly string[] } = {}) => {
     console.info(JSON.stringify({ event: "helper_usage", surface: "site", rules: true, kind, guest: !userId }));
     const output = navigation ? `${reply}\n${HELPER_OPENED_NOTE(navigation.label, navigation.path)}` : reply;
     try {
@@ -121,7 +125,10 @@ async function handlePOST(request: Request) {
       // Analytics never blocks an answer.
     }
     // Offers are pages to choose from: shown as cards, never opened for the student.
-    const lines = [...(navigation ? [{ type: "navigate", ...navigation }] : []), { type: "text", text: reply }, ...offers.map((offer) => ({ type: "navigate", ...offer, offer: true })), { type: "done", rules: true }];
+    const lines = [...(navigation ? [{ type: "navigate", ...navigation }] : []), { type: "text", text: reply }, ...offers.map((offer) => ({ type: "navigate", ...offer, offer: true })),
+      ...(extra.choices?.length ? [{ type: "choices", options: extra.choices }] : []),
+      ...(extra.replies?.length ? [{ type: "replies", options: extra.replies }] : []),
+      { type: "done", rules: true }];
     return new Response(lines.map((line) => JSON.stringify(line)).join("\n") + "\n", { headers: { ...NO_STORE, "Content-Type": "application/x-ndjson; charset=utf-8" } });
   };
 
@@ -132,11 +139,12 @@ async function handlePOST(request: Request) {
   if (!parsed.image && (!question || parsed.named)) {
     let found: NamedQuestion | null = null;
     try {
-      found = await resolveNamedQuestion({ messages: parsed.messages, page: parsed.page, recent: question && parsed.named ? question : parsed.recent });
+      found = await resolveNamedQuestion({ messages: parsed.messages, page: parsed.page, recent: question && parsed.named ? question : parsed.recent, ...(parsed.visible ? { visible: parsed.visible } : {}) });
     } catch (error) {
       console.error(JSON.stringify({ event: "helper_named_question_failed", error: error instanceof Error ? error.message.slice(0, 200) : "unknown" }));
     }
-    if (found?.kind === "ask") return rulesReply(found.reply, null, "ask_question");
+    if (found?.kind === "ask") return rulesReply(found.reply, null, "ask_question", [], { replies: found.options?.length && found.options.length <= HELPER_MAX_REPLIES ? found.options : [] });
+    if (found?.kind === "choose") return rulesReply(found.reply, null, "choose_question", [], { choices: found.options });
     if (found?.kind === "attach" && found.questionId !== question?.questionId) {
       named = found;
       question = { bank: found.bank, questionId: found.questionId };
@@ -232,7 +240,8 @@ async function handlePOST(request: Request) {
 
   // Model-call analytics: counts collected per round, plus the message text below, sent after the response has finished.
   const rounds: HelperRoundStats[] = [];
-  const outcome = { refused: false, navigated: false, creditsSpent: userId ? cost : 0 };
+  const outcome: { refused: boolean; navigated: boolean; creditsSpent: number; stopped?: HelperStopReason; toolCalls?: number; toolErrors?: number; toolRepeats?: number } = { refused: false, navigated: false, creditsSpent: userId ? cost : 0 };
+  const continued = parsed.messages.at(-1)?.text === HELPER_CONTINUE_TEXT;
   // What the student typed and what Pepper wrote, for the owner's message log (photos reduced to a marker).
   const conversation: HelperConversation = {
     input: parsed.messages.map((turn, index) => ({ role: turn.role, text: index === parsed.messages.length - 1 && parsed.image ? `[photo] ${turn.text}` : turn.text })),
@@ -246,7 +255,7 @@ async function handlePOST(request: Request) {
       browserConsent,
       ...(parsed.analyticsId ? { guestAnalyticsId: parsed.analyticsId } : {}),
       rounds,
-      meta: { surface, mode: parsed.mode, photo: Boolean(parsed.image), ...(question ? { bank: question.bank } : {}), refused: outcome.refused, navigated: outcome.navigated, creditsReserved: userId ? cost : 0, creditsSpent: outcome.creditsSpent, tier, guest: !userId, ...(named ? { named: true } : {}), ...(parsed.chat ? { chat: parsed.chat } : {}) },
+      meta: { surface, mode: parsed.mode, photo: Boolean(parsed.image), ...(question ? { bank: question.bank } : {}), refused: outcome.refused, navigated: outcome.navigated, creditsReserved: userId ? cost : 0, creditsSpent: outcome.creditsSpent, tier, guest: !userId, ...(named ? { named: true } : {}), ...(parsed.chat ? { chat: parsed.chat } : {}), ...(outcome.stopped ? { stopped: outcome.stopped } : {}), ...(outcome.toolCalls !== undefined ? { toolCalls: outcome.toolCalls, toolErrors: outcome.toolErrors, toolRepeats: outcome.toolRepeats } : {}), ...(continued ? { continued: true } : {}) },
       conversation,
     })));
   } catch {
@@ -291,6 +300,10 @@ async function handlePOST(request: Request) {
         });
         outcome.refused = result.refused;
         outcome.navigated = outcome.navigated || result.navigated;
+        outcome.toolCalls = result.toolCalls;
+        outcome.toolErrors = result.toolErrors;
+        outcome.toolRepeats = result.repeats;
+        if (result.stopped) outcome.stopped = result.stopped;
         if (!result.sentText && !result.navigated) {
           // Nothing reached the student: give the message back (only ever before the first words).
           await giveBack();
@@ -301,7 +314,20 @@ async function handlePOST(request: Request) {
             const result = await savePepperMark(userId, question, context, replyText);
             if (result) send({ type: "score", bank: question.bank, questionId: question.questionId, result });
           }
-          send(credits ? { type: "done", credits, cost } : { type: "done", guest: { left: guestLeft, limit: HELPER_GUEST_WEEKLY_MESSAGES } });
+          // Continue after a wound-down reply: that reply's charge is given back (once: the refund names the charge),
+          // so the two cost one message. Only once the continuation has reached the student.
+          if (continued && charge.kind === "account" && parsed.continueTicket) {
+            const earlier = readContinueTicket(parsed.continueTicket, charge.userId);
+            if (earlier && earlier !== charge.charge.chargeId && await releaseHelperCredits(charge.userId, { chargeId: earlier })) {
+              outcome.creditsSpent = 0;
+              const balance = await readHelperCredits(supabase as never, charge.userId, tier as Exclude<typeof tier, "guest">).catch(() => null);
+              if (balance) credits = { tier: balance.tier, weekly: balance.weekly, planLeft: balance.planLeft, packLeft: balance.packLeft, resetsAt: balance.resetsAt };
+            }
+          }
+          // A reply wound down before the job was done offers a Continue button, with a ticket that makes it free.
+          const ticket = result.stopped && charge.kind === "account" ? issueContinueTicket(charge.userId, charge.charge.chargeId) : null;
+          const more = result.stopped ? { more: true, ...(ticket ? { ticket } : {}) } : {};
+          send(credits ? { type: "done", credits, cost, ...more } : { type: "done", guest: { left: guestLeft, limit: HELPER_GUEST_WEEKLY_MESSAGES }, ...more });
         }
       } catch (error) {
         if (abort.signal.aborted) return;

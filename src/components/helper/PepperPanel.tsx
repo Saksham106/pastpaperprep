@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowSquareOut, ArrowsInSimple, ArrowsOutSimple, ArrowUp, Camera, Check, DeviceMobile, Lightbulb, PencilSimpleLine, X, type Icon as PhosphorIcon } from "@phosphor-icons/react";
+import { ArrowSquareOut, ArrowsInSimple, ArrowsOutSimple, ArrowUp, Camera, Check, DeviceMobile, Lightbulb, PencilSimpleLine, Question, X, type Icon as PhosphorIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type SetStateAction } from "react";
@@ -17,8 +17,8 @@ import { loadHelperCredits } from "@/lib/helper/credits-client";
 import { HELPER_CHIP_PROMPTS, HELPER_CHIPS, HELPER_MAX_TEXT, HELPER_MAX_TURNS, HELPER_NAME, HELPER_PHOTO_NOTE, helperPhonePath, type HelperMode } from "@/lib/helper/config";
 import { parseMarkLine } from "@/lib/helper/marking";
 import { HELPER_OPENED_NOTE } from "@/lib/helper/pepper-prompt";
-import { recentQuestionFor } from "@/lib/helper/recent-question";
-import { BANK_OPEN_EVENT, HELPER_GUEST_STARTERS, HELPER_SITE_STARTERS, type BankOpenDetail } from "@/lib/helper/site-config";
+import { recentQuestionFor, visibleQuestionIds } from "@/lib/helper/recent-question";
+import { BANK_OPEN_EVENT, HELPER_CONTINUE_TEXT, HELPER_GUEST_STARTERS, HELPER_SITE_STARTERS, type BankOpenDetail } from "@/lib/helper/site-config";
 import { HELPER_STREAM_CUT_OFF, streamPepper } from "@/lib/helper/site-events";
 import { helperPageContext, helperPageKind } from "@/lib/helper/site-paths";
 import { browserGuestAnalyticsId, trackProductEvent } from "@/lib/product-analytics";
@@ -242,17 +242,23 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
     card?.click();
   }, [openTick]);
 
-  const send = async (mode: HelperMode, text: string, image: string | null) => {
+  /** pick: a question card the student tapped, attached to this message like one they named. */
+  const send = async (mode: HelperMode, text: string, image: string | null, pick?: PepperQuestion) => {
     if (busyRef.current || (!text && !image) || !canChat || (guest && (image || guestStop))) return;
     busyRef.current = true;
     const run = ++runRef.current;
     const current = () => runRef.current === run;
     const page = helperPageContext(window.location.pathname, window.location.search);
     // The site chat carries a question its rules attached; otherwise it says which question the student was just on.
-    const attachedNow = question ? null : attachedQuestion(turns);
+    const attachedNow = question ? null : pick ?? attachedQuestion(turns);
     const recent = question || attachedNow ? null : recentQuestionFor(window.location.pathname);
+    // Nothing open: the questions on their screen, so "this question" can be settled (one) or offered as cards (several).
+    const visible = question || attachedNow || recent ? [] : visibleQuestionIds();
     // Signed out: the browser's anonymous analytics id, so this chat joins the visitor's page views in analytics.
     const guestAnalyticsId = userRef.current ? undefined : browserGuestAnalyticsId();
+    // Continue carries the wound-down reply's ticket, so the server can make the pair cost one message.
+    const lastTurn = turns.at(-1);
+    const continueTicket = text === HELPER_CONTINUE_TEXT && lastTurn?.role === "assistant" && lastTurn.more ? lastTurn.ticket : undefined;
     const history = turns.filter((turn) => turn.text || turn.opened?.length).slice(-HELPER_MAX_TURNS).map((turn) => ({ role: turn.role, text: historyText(turn) }));
     const replyIndex = turns.length + 1;
     setTurns((existing) => [...existing, { role: "user", text, ...(image ? { photo: image } : {}) }, { role: "assistant", text: "" }]);
@@ -267,8 +273,16 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
     let reply = "";
     let rules = false;
     const opened: SiteOpened[] = [];
-    let attached: PepperQuestion | null = null;
-    const update = () => setTurns((existing) => [...existing.slice(0, -1), { role: "assistant", text: reply, opened: [...opened], ...(attached ? { attached } : {}) }]);
+    // A tapped card is attached from the start; the server confirms it with its own attach event.
+    let attached: PepperQuestion | null = pick ?? null;
+    let more = false;
+    let ticket: string | undefined;
+    let choices: NonNullable<SiteTurn["choices"]> = [];
+    let replies: string[] = [];
+    const update = () => setTurns((existing) => [...existing.slice(0, -1), {
+      role: "assistant", text: reply, opened: [...opened], ...(attached ? { attached } : {}), ...(more ? { more, ...(ticket ? { ticket } : {}) } : {}),
+      ...(choices.length ? { choices } : {}), ...(replies.length ? { replies } : {}),
+    }]);
     try {
       const outcome: { failure: { message: string; status: number } | null } = { failure: null };
       await streamPepper({
@@ -278,13 +292,17 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
         ...(question ? { question: { bank: question.bank, questionId: question.questionId } } : {}),
         ...(attachedNow ? { question: { bank: attachedNow.bank, questionId: attachedNow.questionId }, named: true } : {}),
         ...(recent ? { recent } : {}),
+        ...(visible.length ? { visible } : {}),
         ...(image ? { image } : {}),
         chat: chatSessionId(userRef.current, thread),
         ...(guestAnalyticsId ? { analyticsId: guestAnalyticsId } : {}),
+        ...(continueTicket ? { continueTicket } : {}),
       }, (event) => {
         if (!current()) return;
         if (event.type === "text") { reply += event.text; update(); }
         else if (event.type === "step") setSteps((existing) => [...existing, event.label]);
+        else if (event.type === "choices") { choices = event.options; update(); }
+        else if (event.type === "replies") { replies = event.options; update(); }
         else if (event.type === "attach") {
           if (question) return;
           attached = event.question;
@@ -306,6 +324,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
         } else if (event.type === "done") {
           if (event.credits) setCredits(event.credits);
           rules = Boolean(event.rules);
+          if (event.more) { more = true; ticket = event.ticket; update(); }
         } else if (event.type === "score") {
           setSavedScores((existing) => new Set(existing).add(replyIndex));
           window.dispatchEvent(new CustomEvent<ResultSavedDetail>(RESULT_SAVED_EVENT, { detail: { bank: event.bank, questionId: event.questionId, result: event.result } }));
@@ -317,7 +336,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
       if (failure) setError(failure.message);
       const mark = mode === "mark" ? parseMarkLine(reply) : null;
       if (mark && mark.score >= mark.total) setCelebrate(replyIndex);
-      trackProductEvent("helper_result", { ...analytics, mode, opened: opened.length, rules, ...(mark ? { score: mark.score, total: mark.total } : {}) });
+      trackProductEvent("helper_result", { ...analytics, mode, opened: opened.length, rules, ...(more ? { more: true } : {}), ...(mark ? { score: mark.score, total: mark.total } : {}) });
       setHop((count) => count + 1);
       if (opened.length) onNavigated?.();
     } catch (caught) {
@@ -549,11 +568,41 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
                 {savedScores.has(index) && <p className={styles.savedScore}>Saved to your progress</p>}
                 {turn.opened?.map((page) => (
                   <Link key={page.path} className={styles.opened} href={page.path} data-helper-open={page.offer ? undefined : page.path}
-                    onClick={page.offer ? () => trackProductEvent("helper_offer_click", { ...analytics, target: page.path.startsWith("/pricing") ? "plans" : "full_paper" }) : undefined}>
+                    onClick={page.offer ? () => trackProductEvent("helper_offer_click", { ...analytics, target: page.path.startsWith("/pricing") ? "plans" : page.path.startsWith("/past-papers") ? "full_paper" : "page" }) : undefined}>
                     <ArrowSquareOut weight="bold" aria-hidden="true" />
                     <span><small>{page.offer ? "Open" : page.kind === "build" ? "Built · check and save" : "Opened"}</small><b>{page.label}</b></span>
                   </Link>
                 ))}
+                {index === turns.length - 1 && !busy && canChat && !(guest && guestStop) && turn.choices?.length ? (
+                  <div className={styles.choices}>
+                    {turn.choices.map((choice) => (
+                      <button key={`${choice.bank}:${choice.questionId}`} type="button" className={styles.choice} onClick={() => {
+                        trackProductEvent("helper_choice", { ...analytics, bank: choice.bank });
+                        void send("chat", choice.label, null, { ...choice, freePreview: false });
+                      }}>
+                        <Question weight="bold" aria-hidden="true" />
+                        <span><small>This one?</small><b>{choice.label}</b></span>
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+                {index === turns.length - 1 && !busy && canChat && !(guest && guestStop) && turn.replies?.length ? (
+                  <div className={`${styles.starters} ${styles.replies}`}>
+                    {turn.replies.map((option) => (
+                      <button key={option} type="button" className={styles.starter} onClick={() => {
+                        trackProductEvent("helper_quick_reply", analytics);
+                        void send("chat", option, null);
+                      }}>{option}</button>
+                    ))}
+                  </div>
+                ) : null}
+                {/* Wound down before the job was done (step backstop, a loop, repeated errors or a long run): one tap carries on. */}
+                {turn.more && index === turns.length - 1 && !busy && canChat && !(guest && guestStop) && (
+                  <button type="button" className={`${styles.starter} ${styles.continue}`} onClick={() => {
+                    trackProductEvent("helper_continue", analytics);
+                    void send("chat", HELPER_CONTINUE_TEXT, null);
+                  }}>Continue</button>
+                )}
                 {/* Still working until words arrive: what Pepper has done so far, then what it is doing now. */}
                 {busy && index === turns.length - 1 && !turn.text && <Working steps={steps} opened={Boolean(turn.opened?.length)} idle={lastUser?.photo ? "Reading your working" : question ? "Thinking" : "Looking"} />}
               </div>)}

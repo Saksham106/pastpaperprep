@@ -20,10 +20,17 @@ export type PepperRequest = {
    * chat so "this question" or "question 3" means the one on their screen. A hint only: the server looks it up itself.
    */
   recent?: { bank: string; questionId: string };
+  /**
+   * Questions on the student's screen on a bank page, top first (a hint, like recent): when they say "this question"
+   * with nothing open, one on screen is attached and several are offered as cards.
+   */
+  visible?: string[];
   /** The attached question came from the site chat's rules, not an Ask Pepper button: naming another one replaces it. */
   named?: boolean;
   /** A signed-out visitor's anonymous PostHog id, so their chat joins their page views. Ignored for accounts. */
   analyticsId?: string;
+  /** With Continue: the ticket the wound-down reply came with, so the pair costs one message (the server checks it). */
+  continueTicket?: string;
 };
 
 const PAGE = /^\/[A-Za-z0-9\-._~%/?&=+]{0,599}$/;
@@ -37,7 +44,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> => Boolean(v
 /** Validates the browser's request body. Returns null for anything malformed; the route answers 400. */
 export function parsePepperRequest(body: unknown): PepperRequest | null {
   if (!isRecord(body)) return null;
-  const { messages, page, question, mode = "chat", image, chat, recent, named, analyticsId } = body;
+  const { messages, page, question, mode = "chat", image, chat, recent, visible, named, analyticsId, continueTicket } = body;
   if (typeof page !== "string" || !PAGE.test(page)) return null;
   if (typeof mode !== "string" || !(HELPER_MODES as readonly string[]).includes(mode)) return null;
 
@@ -87,8 +94,17 @@ export function parsePepperRequest(body: unknown): PepperRequest | null {
     ...(typeof chat === "string" && CHAT_ID.test(chat) ? { chat } : {}),
     ...(attached && named === true ? { named: true } : {}),
     ...(typeof analyticsId === "string" && GUEST_ANALYTICS_ID.test(analyticsId) ? { analyticsId } : {}),
+    ...(typeof continueTicket === "string" && continueTicket.length <= 120 && /^[A-Za-z0-9_.-]+$/.test(continueTicket) ? { continueTicket } : {}),
     // A hint, so anything malformed is dropped rather than refused.
     ...(!attached && isRecord(recent) && typeof recent.bank === "string" && ID.test(recent.bank) && typeof recent.questionId === "string" && ID.test(recent.questionId)
       ? { recent: { bank: recent.bank, questionId: recent.questionId } } : {}),
+    ...(!attached && Array.isArray(visible) && visible.length ? onScreen(visible) : {}),
   };
+}
+
+/** Most on-screen questions the browser sends. */
+export const HELPER_MAX_VISIBLE = 8;
+function onScreen(ids: unknown[]): { visible?: string[] } {
+  const valid = [...new Set(ids.filter((id): id is string => typeof id === "string" && ID.test(id)))].slice(0, HELPER_MAX_VISIBLE);
+  return valid.length ? { visible: valid } : {};
 }

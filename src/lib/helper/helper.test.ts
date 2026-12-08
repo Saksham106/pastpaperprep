@@ -48,8 +48,8 @@ describe("helper config", () => {
     expect(helperBoard("a-level-maths-9709")).toBe("a-level");
     expect(helperBoard("ib-hl")).toBe("ib");
     expect(helperBoard("cbse-12-physics")).toBe("cbse");
-    // CBSE is held: the owner switches the helper on with its launch.
-    expect(HELPER_BOARDS).toEqual({ igcse: true, "a-level": true, ib: true, cbse: false });
+    // CBSE switched on by the owner on 2026-12-07.
+    expect(HELPER_BOARDS).toEqual({ igcse: true, "a-level": true, ib: true, cbse: true });
   });
 
   it("offers the owner's three chips", () => {

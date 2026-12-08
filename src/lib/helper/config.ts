@@ -10,7 +10,7 @@ export type HelperBoard = "igcse" | "a-level" | "ib" | "cbse";
  * Boards the helper runs on. The owner switched IB on on 2026-11-24; turning a board off is this one line. CBSE stays off
  * until the owner switches it on with its launch.
  */
-export const HELPER_BOARDS: Readonly<Record<HelperBoard, boolean>> = { igcse: true, "a-level": true, ib: true, cbse: false };
+export const HELPER_BOARDS: Readonly<Record<HelperBoard, boolean>> = { igcse: true, "a-level": true, ib: true, cbse: true };
 
 export function helperBoard(bank: string): HelperBoard {
   if (bank.startsWith("ib-")) return "ib";
