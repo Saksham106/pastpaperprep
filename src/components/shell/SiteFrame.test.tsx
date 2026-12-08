@@ -11,7 +11,7 @@ vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: (...args: unknown
 import { SiteFrame } from "@/components/shell/SiteFrame";
 import { resetShellStateForTests } from "@/components/shell/shell-state";
 
-const state = { subjects: [{ slug: "igcse", name: "Mathematics 0580", tone: "math" }, { slug: "ib-chemistry-hl", name: "Chemistry HL", tone: "chemistry" }], plan: "free", name: "Maya" };
+const state = { subjects: [{ slug: "igcse", name: "Mathematics 0580", tone: "math" }, { slug: "ib-chemistry-hl", name: "Chemistry HL", tone: "chemistry" }], plan: "free", offer: "upgrade", name: "Maya" };
 
 beforeEach(() => {
   usePathname.mockReturnValue("/banks/igcse");
@@ -54,15 +54,15 @@ describe("SiteFrame", () => {
     render(page);
     const nav = screen.getByRole("navigation", { name: "App" });
     expect(within(nav).getByRole("link", { name: "Dashboard" })).toHaveAttribute("href", "/dashboard");
-    expect(within(nav).getByRole("link", { name: "Practice" })).toHaveAttribute("href", "/practice");
+    expect(within(nav).getByRole("link", { name: "Topic practice" })).toHaveAttribute("href", "/practice");
     expect(within(nav).getByRole("link", { name: "Past papers" })).toHaveAttribute("href", "/past-papers");
     expect(within(nav).getByRole("link", { name: "Notes" })).toHaveAttribute("href", "/revision-notes");
     const subject = await within(nav).findByRole("link", { name: "Mathematics 0580" });
     expect(subject).toHaveAttribute("aria-current", "page");
     // The bank is marked through its subject, so Practice isn't marked as well.
-    expect(within(nav).getByRole("link", { name: "Practice" })).not.toHaveAttribute("aria-current");
+    expect(within(nav).getByRole("link", { name: "Topic practice" })).not.toHaveAttribute("aria-current");
     expect(fetch).toHaveBeenCalledTimes(1);
-    expect(screen.getAllByRole("link", { name: "Plans" })[0]).toHaveAttribute("href", "/pricing?from=sidebar");
+    expect(screen.getAllByRole("link", { name: /^Upgrade/ })[0]).toHaveAttribute("href", "/pricing?from=sidebar");
   });
 
   it("starts as the rail on a bank page and remembers the student's choice", () => {
@@ -79,15 +79,15 @@ describe("SiteFrame", () => {
   it("names rail icons on hover and focus, hidden from screen readers (each link keeps its own label)", () => {
     document.documentElement.dataset.session = "1";
     const { container } = render(page);
-    const practice = within(screen.getByRole("navigation", { name: "App" })).getByRole("link", { name: "Practice" });
+    const practice = within(screen.getByRole("navigation", { name: "App" })).getByRole("link", { name: "Topic practice" });
     act(() => { fireEvent.pointerOver(practice); });
     const tip = container.querySelector(".app-rail-tip");
-    expect(tip).toHaveTextContent("Practice");
+    expect(tip).toHaveTextContent("Topic practice");
     expect(tip).toHaveAttribute("aria-hidden", "true");
     act(() => { fireEvent.keyDown(practice, { key: "Escape" }); });
     expect(container.querySelector(".app-rail-tip")).toBeNull();
     act(() => { fireEvent.focus(practice); });
-    expect(container.querySelector(".app-rail-tip")).toHaveTextContent("Practice");
+    expect(container.querySelector(".app-rail-tip")).toHaveTextContent("Topic practice");
     act(() => { fireEvent.pointerLeave(container.querySelector(".app-sidebar")!); });
     expect(container.querySelector(".app-rail-tip")).toBeNull();
   });
@@ -109,11 +109,11 @@ describe("SiteFrame", () => {
 
   it("uses a cached answer instead of asking again", async () => {
     document.documentElement.dataset.session = "1";
-    window.sessionStorage.setItem("ppp-shell:11111111-1111-4111-8111-111111111111", JSON.stringify({ at: Date.now(), state: { ...state, plan: "paid" } }));
+    window.sessionStorage.setItem("ppp-shell:11111111-1111-4111-8111-111111111111", JSON.stringify({ at: Date.now(), state: { ...state, plan: "paid", offer: null } }));
     render(page);
     expect(await screen.findAllByRole("link", { name: "Chemistry HL" })).not.toHaveLength(0);
     expect(fetch).not.toHaveBeenCalled();
-    expect(screen.queryByRole("link", { name: "Plans" })).toBeNull();
+    expect(screen.queryByRole("link", { name: /^Upgrade|Add a subject/ })).toBeNull();
   });
 
   it("tries again on the next page after a failed read, and reads afresh on account pages", async () => {
@@ -136,7 +136,7 @@ describe("SiteFrame", () => {
     usePathname.mockReturnValue("/progress");
     render(page);
     const tabs = screen.getByRole("navigation", { name: "App tabs" });
-    expect(within(tabs).getAllByRole("link").map((link) => link.textContent)).toEqual(["Dashboard", "Practice", "Papers"]);
+    expect(within(tabs).getAllByRole("link").map((link) => link.textContent)).toEqual(["Dashboard", "Topics", "Papers"]);
     const me = within(tabs).getByRole("button", { name: "Me" });
     expect(me).toHaveAttribute("aria-current", "page");
     fireEvent.click(me);

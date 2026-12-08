@@ -9,6 +9,7 @@ import { captureServerException } from "@/lib/server-error-tracking";
 import { fetchAccessEntitlements } from "@/lib/custom-bundle-access";
 import { readPass } from "@/lib/parent-access-pass";
 import type { AccessEntitlement } from "@/lib/access";
+import type { PricingEntitlementRow } from "@/lib/pricing-account";
 import { createClient } from "@/lib/supabase/server";
 import { announcementCandidates, newBankSlugs } from "@/lib/announcements";
 import { helperConfigured } from "@/lib/helper/config";
@@ -18,6 +19,7 @@ import { subjectGroups } from "@/components/CourseCards";
 import type { CourseTone } from "@/components/CourseIcon";
 import { bankEntryHref, freeQuestionYears, hasFreeTier } from "@/lib/access";
 import { notesHrefForBank } from "@/lib/course-notes/visibility";
+import { shellPlanEditable } from "@/lib/shell-plan";
 import { displayName, recentBanks, shellStateFor, type ShellState } from "@/lib/shell-subjects";
 import { yearRangeLabel } from "@/lib/upgrade-copy";
 
@@ -56,7 +58,7 @@ export default async function DashboardPage() {
     // A parent-pay practice pass opens banks here too; offers and plan cards below read only real entitlements.
     const viewing = pass ? [...entitlements, pass] : entitlements;
     accessibleBanks = getAvailableBanks().filter(({ slug }) => hasBankAccess(slug, viewing)).map(({ slug }) => slug);
-    shell = shellStateFor({ recent, entitlements, pass, available: getAvailableBanks(), name: displayName(claimsData?.claims) });
+    shell = shellStateFor({ recent, entitlements, pass, available: getAvailableBanks(), name: displayName(claimsData?.claims), planEditable: shellPlanEditable(result.rows as PricingEntitlementRow[]), pepper: helperConfigured() });
   }
 
   const banks = getAvailableBanks();

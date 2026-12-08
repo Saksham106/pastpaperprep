@@ -28,6 +28,8 @@
 :root[data-session="1"] .site-frame[data-app] .site-header,
 :root[data-session="1"] .site-frame[data-app] .header-scroll-sentinel { display: none; }
 :root[data-session="1"] .site-frame[data-app] > main { flex: 1 0 auto; padding-top: 12px; }
+/* The bank header has its own band: start it at the top, not under a strip of page background. */
+:root[data-session="1"] .site-frame[data-app] > main:has(.bank-hero) { padding-top: 0; }
 
 /* Global sticky elements on app pages: the header no longer sits above them. Only where they are sticky: below
    these widths the filters are a drawer and the builder choices flow in the page (globals.css, paper-builder.css). */
@@ -62,7 +64,8 @@
 .app-collapse svg { width: 18px; height: 18px; }
 
 .app-nav { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }
-.app-nav-group { display: grid; gap: 2px; }
+/* minmax(0, 1fr): a grid item is never narrower than its text otherwise, so long subject names ran past the edge. */
+.app-nav-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
 .app-nav-heading { margin: 0 0 4px; padding: 0 10px; color: var(--muted); font: 500 .68rem/1.4 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 
 .app-nav-item {
@@ -79,10 +82,19 @@
 
 .app-subject .course-icon { flex: 0 0 auto; width: 22px; height: 22px; display: grid; place-items: center; color: var(--course-accent); background: var(--course-pastel); border-radius: 6px; font-size: 14px; }
 .app-subject .course-icon svg { width: 14px; height: 14px; }
+/* Long names wrap to a second line rather than losing the syllabus code ("Computer Science 0478"). The rail rules
+   keep their labels hidden and unwrapped. */
+.app-subject { padding-block: 6px; }
+.app-subject .app-nav-label { white-space: normal; line-height: 1.25; }
 .app-subject[aria-current="page"] { color: var(--ink); background: color-mix(in srgb, var(--course-pastel) 55%, transparent); }
 
 .app-sidebar-foot { display: grid; gap: 2px; padding-top: 8px; border-top: 1px solid var(--line); }
-.app-plans > svg { color: var(--burgundy); }
+/* The one quiet upgrade spot: two short lines above the account button (Upgrade, or Add a subject). */
+.app-upgrade { min-height: 44px; }
+.app-upgrade > svg, .app-me-upgrade > svg { color: var(--burgundy); }
+.app-upgrade-copy, .app-me-upgrade > span { display: grid; gap: 1px; line-height: 1.2; }
+.app-upgrade-copy strong, .app-me-upgrade strong { color: var(--ink); font-weight: 700; }
+.app-upgrade-copy small, .app-me-upgrade small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: .76rem; font-weight: 500; }
 .app-avatar { flex: 0 0 auto; width: 24px; height: 24px; display: grid; place-items: center; color: var(--accent-contrast); background: var(--ink-soft); border-radius: 50%; font: 700 .72rem/1 var(--font-body); }
 
 .app-account { position: relative; }
@@ -212,15 +224,61 @@
 .home-subject-copy { display: grid; gap: 2px; min-width: 0; }
 .home-subject-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1rem; }
 .home-subject-copy span { color: var(--muted); font-size: .86rem; }
-.home-subject-actions { display: flex; align-items: center; gap: 4px; }
+/* Fixed columns, Topics always last (right-aligned in every row): Notes · Past papers · Topics. A row without Notes or
+   Past papers leaves that column empty, so the others stay where the rows above have them. */
+.home-subject-actions { --papers-col: 6.6rem; --notes-col: 4.1rem; --topics-col: auto; display: grid; grid-auto-flow: column; grid-template-columns: var(--topics-col); align-items: center; gap: 4px; }
+.home-subjects ul[data-papers] .home-subject-actions { grid-template-columns: var(--papers-col) var(--topics-col); }
+.home-subjects ul[data-notes] .home-subject-actions { grid-template-columns: var(--notes-col) var(--topics-col); }
+.home-subjects ul[data-papers][data-notes] .home-subject-actions { grid-template-columns: var(--notes-col) var(--papers-col) var(--topics-col); }
+.home-subject-actions .button { grid-column: -2; }
+.home-subject-actions [data-slot="papers"] { grid-column: -3; }
+.home-subject-actions [data-slot="notes"] { grid-column: 1; }
 .home-subject-actions .button { min-height: 38px; padding: 0 16px; }
-.home-subject-actions a:not(.button) { min-height: 38px; display: inline-flex; align-items: center; padding: 0 10px; color: var(--ink-soft); border-radius: 8px; font-weight: 600; font-size: .9rem; text-decoration: none; }
+.home-subject-actions a:not(.button) { min-height: 38px; display: inline-flex; align-items: center; justify-content: center; padding: 0 10px; color: var(--ink-soft); border-radius: 8px; font-weight: 600; font-size: .9rem; text-decoration: none; }
 .home-subject-actions a:not(.button):hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+/* Topic practice: the title with a compact board menu beside it ("Topic practice  IGCSE ▾"). */
+.qualification-menu-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-bottom: 22px; }
+.qualification-menu-head h1 { margin: 0; font: 400 clamp(1.9rem, 3vw, 2.3rem)/1.05 var(--font-serif); letter-spacing: 0; }
+.board-menu { position: relative; }
+.board-menu .board-menu-button {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px 0 14px; color: var(--ink);
+  background: var(--surface-raised); border: 1px solid var(--line-strong); border-radius: 10px; font: 700 .98rem/1 var(--font-body);
+  cursor: pointer; box-shadow: 0 1px 2px rgb(25 25 23 / .05); transition: border-color 140ms ease, background-color 140ms ease;
+}
+.board-menu .board-menu-button:hover, .board-menu[data-open] .board-menu-button { border-color: var(--ink); }
+.board-menu .board-menu-button:focus-visible { outline: 3px solid color-mix(in srgb, var(--cobalt) 55%, transparent); outline-offset: 2px; }
+.board-menu-button svg { width: 14px; height: 14px; color: var(--muted); transition: transform 160ms ease; }
+.board-menu[data-open] .board-menu-button svg { transform: rotate(180deg); }
+.board-menu-list {
+  position: absolute; z-index: 40; top: calc(100% + 8px); left: 0; width: 248px; display: grid; gap: 2px; padding: 6px;
+  background: var(--surface-raised); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 14px 36px rgb(25 25 23 / .14), 0 2px 6px rgb(25 25 23 / .06); transform-origin: top left; animation: board-menu-in 140ms ease-out;
+}
+.board-menu-list[hidden] { display: none; }
+.board-menu .board-menu-list button {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 0; padding: 9px 12px;
+  color: var(--ink); background: transparent; border: 0; border-radius: 10px; text-align: left; font: inherit; cursor: pointer;
+}
+.board-menu-list button > span { display: grid; gap: 2px; }
+.board-menu-list strong { font-weight: 700; font-size: .95rem; }
+.board-menu-list small { color: var(--muted); font-size: .8rem; }
+.board-menu .board-menu-list button:hover, .board-menu .board-menu-list button:focus-visible { outline: 0; background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.board-menu .board-menu-list button[aria-checked="true"] { background: color-mix(in srgb, var(--cobalt) 9%, transparent); }
+.board-menu-list button[aria-checked="true"] strong, .board-menu-list button > svg { color: var(--cobalt-strong); }
+.board-menu-list button > svg { flex: 0 0 auto; width: 16px; height: 16px; }
+/* Phones: the menu hangs from the title row (left edge, under the button), so it stays on screen even when the button wraps. */
+@media (max-width: 640px) {
+  .qualification-menu-head { position: relative; }
+  .board-menu { position: static; }
+  .board-menu-list { top: calc(100% - 14px); right: 0; width: auto; max-width: 320px; }
+}
+@keyframes board-menu-in { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .board-menu-list { animation: none; } .board-menu-button svg { transition: none; } }
 .home-plan-line { margin: 24px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px 16px; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: 12px; }
 @media (max-width: 640px) {
   .home-subject { grid-template-columns: auto minmax(0, 1fr); }
-  .home-subject-actions { grid-column: 1 / -1; flex-wrap: wrap; }
-  .home-subject-actions .button { flex: 1 1 auto; justify-content: center; }
+  .home-subject-actions { grid-column: 1 / -1; --topics-col: minmax(0, 1fr); }
+  .home-subject-actions .button { justify-content: center; }
 }
 
 /* ---------- App pages inside the shell (round 2): one sidebar, one heading style, app footer ---------- */
@@ -228,7 +286,8 @@
 .app-footer { display: none; }
 :root[data-session="1"] .site-frame[data-app] .app-footer {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px;
-  width: min(1240px, calc(100% - 48px)); margin: 48px auto 0; padding: 18px 0 28px;
+  /* Bottom room for the floating Ask Pepper button, which otherwise sits on the footer links. */
+  width: min(1240px, calc(100% - 48px)); margin: 48px auto 0; padding: 18px 0 84px;
   color: var(--muted); border-top: 1px solid var(--line); font-size: .82rem;
 }
 .app-footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }

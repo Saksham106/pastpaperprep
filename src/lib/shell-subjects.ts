@@ -5,8 +5,16 @@ import { courseToneForBank, type CourseTone } from "@/components/CourseIcon";
 /** A subject in the signed-in sidebar and on Home: one bank, most recently practised first. */
 export type ShellSubject = { slug: BankSlug; name: string; tone: CourseTone };
 
+/**
+ * The upgrade spot's offer, picked on the server from what the plan can buy: `upgrade` (free), `add_subject` (a
+ * subscription /pricing can edit), `ask_subject` (an exam pass or grant without every bank: support adds it),
+ * `pepper_credits` (every bank already, when Pepper is on), or null.
+ */
+export type ShellOffer = "upgrade" | "add_subject" | "ask_subject" | "pepper_credits";
+const OFFERS: readonly ShellOffer[] = ["upgrade", "add_subject", "ask_subject", "pepper_credits"];
+
 /** What the sidebar needs about the signed-in student (GET /api/shell, and seeded by Home). */
-export type ShellState = { subjects: ShellSubject[]; plan: "free" | "paid"; name: string | null };
+export type ShellState = { subjects: ShellSubject[]; plan: "free" | "paid"; offer: ShellOffer | null; name: string | null };
 
 export const SHELL_SUBJECT_LIMIT = 6;
 /** Enough recent reveals to find the banks someone works in, without reading their whole history. */
@@ -41,19 +49,25 @@ export function pickSubjects({ recent, included, allAccess, available, limit = S
  * The whole shell state from reads the caller already has. `entitlements` are the plain rows (they decide "paid");
  * `pass` is a parent-pay practice pass, which adds banks to the subject list but never makes the account "paid".
  */
-export function shellStateFor({ recent, entitlements, pass, available, name, now = new Date() }: {
+export function shellStateFor({ recent, entitlements, pass, available, name, planEditable, pepper, now = new Date() }: {
   recent: readonly string[];
   entitlements: readonly AccessEntitlement[];
   pass?: AccessEntitlement | null;
   available: readonly Bank[];
   name: string | null;
+  /** /pricing's plan editor is open to this account (`shellPlanEditable`). */
+  planEditable: boolean;
+  /** Pepper is on, so its credit packs are for sale. */
+  pepper: boolean;
   now?: Date;
 }): ShellState {
   const viewing = pass ? [...entitlements, pass] : entitlements;
   const included = available.filter(({ slug }) => hasBankAccess(slug, viewing, now)).map(({ slug }) => slug);
   const paid = available.some(({ slug }) => hasBankAccess(slug, entitlements, now));
   const allAccess = available.length > 0 && included.length === available.length;
-  return { subjects: pickSubjects({ recent, included, allAccess, available }), plan: paid ? "paid" : "free", name };
+  const planAllAccess = available.length > 0 && available.every(({ slug }) => hasBankAccess(slug, entitlements, now));
+  const offer: ShellOffer | null = !paid ? "upgrade" : planAllAccess ? (pepper ? "pepper_credits" : null) : planEditable ? "add_subject" : "ask_subject";
+  return { subjects: pickSubjects({ recent, included, allAccess, available }), plan: paid ? "paid" : "free", offer, name };
 }
 
 type RecentReader = {
@@ -95,6 +109,7 @@ export function isShellState(value: unknown): value is ShellState {
   if (!value || typeof value !== "object") return false;
   const state = value as Partial<ShellState>;
   return (state.plan === "free" || state.plan === "paid")
+    && (state.offer === null || OFFERS.includes(state.offer as ShellOffer))
     && Array.isArray(state.subjects)
     && state.subjects.every((subject) => subject && typeof subject.slug === "string" && typeof subject.name === "string" && typeof subject.tone === "string")
     && (state.name === null || typeof state.name === "string");

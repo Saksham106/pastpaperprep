@@ -4,10 +4,13 @@ import { getAvailableBanks } from "@/lib/banks";
 import { fetchAccessEntitlements } from "@/lib/custom-bundle-access";
 import { readPass } from "@/lib/parent-access-pass";
 import { withFailureReporting } from "@/lib/route-failure-reporting";
+import { helperConfigured } from "@/lib/helper/config";
+import type { PricingEntitlementRow } from "@/lib/pricing-account";
+import { shellPlanEditable } from "@/lib/shell-plan";
 import { displayName, recentBanks, shellStateFor } from "@/lib/shell-subjects";
 import { createClient } from "@/lib/supabase/server";
 
-// The signed-in sidebar's per-student parts: their subjects, free or paid, and a short name. One call per full
+// The signed-in sidebar's per-student parts: their subjects, free or paid, the upgrade they can buy, and a short name. One call per full
 // page load (the browser caches it for a few minutes); pages themselves stay static.
 
 export const runtime = "nodejs";
@@ -33,6 +36,8 @@ async function handleGET() {
     pass,
     available: getAvailableBanks(),
     name: displayName(claims),
+    planEditable: shellPlanEditable(access.rows as PricingEntitlementRow[]),
+    pepper: helperConfigured(),
   });
   return NextResponse.json(state, { headers: NO_STORE });
 }

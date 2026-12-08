@@ -2,17 +2,19 @@
 
 import { IntentPrefetchLink } from "@/components/IntentPrefetchLink";
 import { useEffect, useRef } from "react";
-import { BookOpenText, CreditCard, Gear, SignOut, Sparkle, UserCircle } from "@phosphor-icons/react/dist/ssr";
+import { BookOpenText, CreditCard, Gear, SignOut, UserCircle } from "@phosphor-icons/react/dist/ssr";
 import { signOut } from "@/app/auth/actions";
 import { PAGE_NAVIGATION } from "@/components/PageTransition";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { currentPlace } from "@/lib/app-shell";
 import { trackProductEvent } from "@/lib/product-analytics";
 import type { ShellState } from "@/lib/shell-subjects";
+import { shellUpgrade } from "@/lib/shell-upgrade";
 import { shellItems, type ShellLinks } from "@/components/shell/AppSidebar";
+import { ShellUpgradeIcon, ShellUpgradeLink } from "@/components/shell/ShellUpgradeLink";
 
 /**
- * Phones: a slim top bar (logo, account) and a bottom tab bar with Home, Practice, Past papers and Me. Me opens a
+ * Phones: a slim top bar (logo, account) and a bottom tab bar with Dashboard, Topics (topic practice), Papers and Me. Me opens a
  * sheet with everything else, so the bar never grows.
  */
 export function AppTabBar({ pathname, links, state }: { pathname: string; links: ShellLinks; state: ShellState | null }) {
@@ -41,6 +43,7 @@ export function AppTabBar({ pathname, links, state }: { pathname: string; links:
     return () => wide.removeEventListener("change", onChange);
   }, []);
   const label = state?.name ?? "Account";
+  const upgrade = shellUpgrade(state);
 
   return (
     <>
@@ -56,7 +59,7 @@ export function AppTabBar({ pathname, links, state }: { pathname: string; links:
         {tabs.map((item) => (
           <IntentPrefetchLink key={item.place} transitionTypes={PAGE_NAVIGATION} href={item.href} aria-current={place === item.place ? "page" : undefined}
             onClick={() => trackProductEvent("nav_click", { surface: "tabbar", item: item.place })}>
-            {item.icon}<span>{item.place === "papers" ? "Papers" : item.label}</span>
+            {item.icon}<span>{item.place === "papers" ? "Papers" : item.place === "practice" ? "Topics" : item.label}</span>
           </IntentPrefetchLink>
         ))}
         <button type="button" aria-haspopup="dialog" aria-current={meActive ? "page" : undefined} onClick={(event) => open(event.currentTarget)}>
@@ -80,8 +83,10 @@ export function AppTabBar({ pathname, links, state }: { pathname: string; links:
             </IntentPrefetchLink>
           ))}
           <hr />
-          {state?.plan === "free" ? (
-            <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href="/pricing?from=sidebar" onClick={() => { trackProductEvent("nav_click", { surface: "me_sheet", item: "plans" }); close(); }}><Sparkle weight="fill" />Plans</IntentPrefetchLink>
+          {upgrade ? (
+            <ShellUpgradeLink upgrade={upgrade} className="app-me-upgrade" onClick={() => { trackProductEvent("nav_click", { surface: "me_sheet", item: upgrade.item }); close(); }}>
+              <ShellUpgradeIcon item={upgrade.item} /><span><strong>{upgrade.title}</strong><small>{upgrade.detail}</small></span>
+            </ShellUpgradeLink>
           ) : null}
           <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href="/account" onClick={() => { trackProductEvent("nav_click", { surface: "me_sheet", item: "plan_credits" }); close(); }}><CreditCard weight="bold" />Plan &amp; credits</IntentPrefetchLink>
           <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href="/account/security" onClick={() => { trackProductEvent("nav_click", { surface: "me_sheet", item: "settings" }); close(); }}><Gear weight="bold" />Settings</IntentPrefetchLink>
