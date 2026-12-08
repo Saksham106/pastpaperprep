@@ -151,6 +151,23 @@ describe("PepperPanel from the floating button (no question)", () => {
     expect(screen.queryByText("Hello guest.")).not.toBeInTheDocument();
   });
 
+  it("opens a restored chat at its newest message, and a new chat at the top", async () => {
+    auth.user = null;
+    fetchMock.mockResolvedValueOnce(ndjson([{ type: "text", text: "Hello guest." }, { type: "done", guest: { left: 4, limit: 15 } }]));
+    const first = render(panel());
+    await userEvent.type(await screen.findByRole("textbox"), "hi{Enter}");
+    await screen.findByText("Hello guest.");
+    first.unmount();
+    const height = vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockReturnValue(900);
+    const { container } = render(panel());
+    await screen.findByText("Hello guest.");
+    const list = container.querySelector("[aria-live]") as HTMLElement;
+    await waitFor(() => expect(list.scrollTop).toBe(900));
+    await userEvent.click(screen.getByRole("button", { name: "New chat" }));
+    expect(list.scrollTop).toBe(0);
+    height.mockRestore();
+  });
+
   it("fills the box from a starter without sending", async () => {
     render(panel());
     await userEvent.click(await screen.findByRole("button", { name: /^Find questions or a paper/ }));
@@ -162,8 +179,8 @@ describe("PepperPanel from the floating button (no question)", () => {
     const click = vi.spyOn(HTMLInputElement.prototype, "click").mockImplementation(() => {});
     render(panel());
     await userEvent.click(await screen.findByRole("button", { name: /^Check my working/ }));
-    expect(screen.getByRole("textbox")).toHaveValue("Check my working.");
-    expect(click).toHaveBeenCalled();
+    expect(screen.getByRole("textbox")).toHaveValue("");
+    expect(click.mock.contexts[0]).toMatchObject({ accept: "image/*,application/pdf", multiple: true });
     expect(fetchMock).not.toHaveBeenCalled();
     click.mockRestore();
   });

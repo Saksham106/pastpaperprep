@@ -34,7 +34,7 @@ export const HELPER_SITE_STARTERS = [
   { id: "set", label: "Make a practice set", hint: "Pick topics, years and length", fill: "Make me a 10-question set on " },
   { id: "explain", label: "Explain a topic", hint: "With a diagram if it helps", fill: "Explain " },
   { id: "find", label: "Find questions or a paper", hint: "By topic, year or paper", fill: "Find me " },
-  { id: "check", label: "Check my working", hint: "Send a photo or PDF", attach: "Check my working." },
+  { id: "check", label: "Check my working", hint: "Send a photo or PDF", attach: true },
 ] as const;
 
 /** Signed-out visitors: questions about the site send straight away; the rest fill the box. */

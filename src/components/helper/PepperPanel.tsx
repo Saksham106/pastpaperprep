@@ -242,10 +242,12 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
   // them (buttons that appear when a reply ends, a visual that sizes itself, maths that typesets). Scrolling up to
   // read stops the following until they come back down; sending always brings them back.
   const stickRef = useRef(true);
+  // An empty chat sits at the top instead, so the greeting shows even when the rows don't all fit (phone sheet).
+  const emptyRef = useRef(true);
   const followList = useCallback((node: HTMLDivElement | null) => {
     listRef.current = node;
     if (!node) return;
-    const toBottom = () => { if (stickRef.current) node.scrollTop = node.scrollHeight; };
+    const toBottom = () => { if (stickRef.current && !emptyRef.current) node.scrollTop = node.scrollHeight; };
     // Only the student's own scrolling (wheel, touch, keys, the scrollbar) stops the following: a scroll event from
     // our own jump can arrive a frame late, after more content has grown, and would look like scrolling up.
     let touchedAt = 0;
@@ -274,9 +276,11 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;
-    // An empty chat starts at the top, so the greeting shows even when the rows don't all fit (phone sheet).
-    if (!turns.length && !error) { stickRef.current = false; list.scrollTop = 0; return; }
-    if (turns.at(-1)?.role === "user") stickRef.current = true;
+    const wasEmpty = emptyRef.current;
+    emptyRef.current = !turns.length && !error;
+    if (emptyRef.current) { if (!wasEmpty) list.scrollTop = 0; return; }
+    // A chat that appears (restored, or an error on the empty screen) and every sent message start at the bottom.
+    if (wasEmpty || turns.at(-1)?.role === "user") stickRef.current = true;
     if (stickRef.current) list.scrollTop = list.scrollHeight;
   }, [turns, busy, error]);
   // Signed out: Pepper answers questions about the site, finds pages and helps with the questions a guest can open
@@ -611,7 +615,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
         </div>
         {canChat && !empty && <button type="button" className={styles.close} aria-label="New chat" title="New chat" onClick={clearChat}><NotePencil weight="bold" /></button>}
         {variant === "sheet" && onExpandedChange && (
-          <button type="button" className={styles.close} aria-label={expanded ? (layout === "phone" ? "Half height" : "Back to side panel") : (layout === "phone" ? "Full height" : "Full screen")} title={expanded ? "Shrink" : "Expand"} onClick={() => onExpandedChange(!expanded)}>
+          <button type="button" className={styles.close} aria-label={expanded ? (layout === "phone" ? "Half height" : layout === "docked" ? "Back to side panel" : "Exit full screen") : (layout === "phone" ? "Full height" : "Full screen")} title={expanded ? "Shrink" : "Expand"} onClick={() => onExpandedChange(!expanded)}>
             {expanded ? <ArrowsInSimple weight="bold" /> : <ArrowsOutSimple weight="bold" />}
           </button>
         )}
@@ -656,11 +660,8 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
                   )) : HELPER_SITE_STARTERS.map((starter) => (
                     <StartRow key={starter.id} id={starter.id} label={starter.label} hint={starter.hint} onClick={() => {
                       trackProductEvent("helper_chip", { ...analytics, chip: starter.id });
-                      if ("attach" in starter) {
-                        if (!draft.trim()) setDraft(starter.attach);
-                        filesRef.current?.click();
-                        return;
-                      }
+                      // The files go with whatever the student types; nothing is left in the box if they cancel.
+                      if ("attach" in starter) { filesRef.current?.click(); return; }
                       setDraft(starter.fill);
                       inputRef.current?.focus();
                     }} />
