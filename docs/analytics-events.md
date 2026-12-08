@@ -120,7 +120,7 @@ Page-speed data (Web Vitals: LCP, INP, CLS, FCP, TTFB) comes from the anonymous 
 | `notes_level_switch` | SL/HL switch on the course home, topic, cheat sheet pages | `lesson?`, `level` (the new level) |
 | `notes_search` | course-home lesson search, once per search (1 s after typing stops, or Enter, or a result click; never per keystroke) | `level`, `found`, `query` |
 | `notes_report` | lesson, "Report a problem" | `lesson`, `level`, `issue` (`maths_error`, `unclear`, `typo`, `broken`, `other`). No free text. |
-| `notes_cheatsheet_print` | cheat sheet, Save as PDF | `topic` (topic slug, or `course`), `level` |
+| `notes_cheatsheet_print` | cheat sheet, Save as PDF | `topic` (topic slug, or `course`), `level`, `mode` (`short` or `full`) |
 
 `placement` is one of `top_note`, `feed_teaser`, `feed_timeline`, `feed_depth`, `feed_new_papers`, `feed_pdf`, `feed_sale`, `feed_notes`, `feed_pepper`, `locked_card`, `practice_milestone`, `signup_gate`, `pdf_dialog`, `dashboard`, `announcement`, `empty_results` (a free-only filter left nothing but paid questions match). The same value travels to pricing as `?from=`, so `pricing_view.from` shows which prompt sent the visitor.
 

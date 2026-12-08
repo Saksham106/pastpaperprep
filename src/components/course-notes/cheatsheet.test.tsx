@@ -43,7 +43,7 @@ afterEach(cleanup);
 describe("CheatSheet", () => {
   it("lists cheat-sheet formula and fact blocks in syllabus order, each heading linking its lesson", () => {
     render(<CheatSheet course={course} topic={calculus} />);
-    expect(items().filter((item) => item !== "method")).toEqual(["5.2", "5.3", "5.16"]);
+    expect(items().filter((item) => item !== "method" && item !== "booklet")).toEqual(["5.2", "5.3", "5.16"]);
     expect(screen.getByRole("link", { name: /5\.3 Differentiating powers/ }).getAttribute("href")).toMatch(/\/calculus\/5-3-powers$/);
     expect(document.body.textContent).not.toContain("hidden=1");
     expect(document.querySelector('[data-block="5.4"]')).toBeNull();
@@ -118,6 +118,29 @@ describe("CheatSheet", () => {
     expect(document.body.textContent).not.toMatch(/official/i);
   });
 
+  it("opens on the short sheet: learn rows kept, booklet rows folded into one pointer, method blocks full-only, all by CSS", async () => {
+    render(<CheatSheet course={{ ...course, cheatSheets: { calculus: { lines: [{ text: "Use $f'(x)=0$ for a stationary point.", tag: "learn", level: "SL" }] } } }} topic={calculus} />);
+    const sheet = document.querySelector("[data-sheet]") as HTMLElement;
+    expect(sheet.getAttribute("data-mode")).toBe("short");
+    // 5.2's learn fact is kept; 5.3's booklet formula is not, and the pointer names its lesson.
+    expect(document.querySelector('[data-block="5.2"] [data-row]')!.hasAttribute("data-keep")).toBe(true);
+    expect(document.querySelector('[data-block="5.3"] [data-row]')!.hasAttribute("data-keep")).toBe(false);
+    expect(document.querySelector('[data-block="5.3"]')!.getAttribute("data-only")).toBe("full");
+    const pointers = [...document.querySelectorAll('[data-block="booklet"]')];
+    expect(pointers.map((el) => el.getAttribute("data-only"))).toEqual(["short", "short"]);
+    expect(pointers[0].textContent).toContain("In the formula booklet");
+    expect(pointers[0].textContent).toContain("Differentiating powers");
+    expect(pointers[1].hasAttribute("data-ahl")).toBe(true);
+    expect(pointers[1].textContent).toContain("By parts");
+    expect(document.querySelector('[data-block="method"]')!.getAttribute("data-only")).toBe("full");
+    await userEvent.click(screen.getByRole("button", { name: "Full sheet" }));
+    expect(sheet.getAttribute("data-mode")).toBe("full");
+    const css = readFileSync(join(process.cwd(), "src/components/course-notes/cheatsheet.module.css"), "utf8");
+    expect(css).toMatch(/\.sheet\[data-mode="short"\] \[data-row\]:not\(\[data-keep\]\)/);
+    expect(css).toMatch(/\.sheet\[data-mode="short"\] \[data-only="full"\]/);
+    expect(css).toMatch(/\.sheet\[data-mode="full"\] \[data-only="short"\]/);
+  });
+
   it("Save as PDF prints and tracks the topic and level", async () => {
     const print = vi.fn();
     vi.stubGlobal("print", print);
@@ -125,11 +148,12 @@ describe("CheatSheet", () => {
     await userEvent.click(screen.getByRole("button", { name: "SL" }));
     await userEvent.click(screen.getByRole("button", { name: "Save as PDF" }));
     expect(print).toHaveBeenCalledTimes(1);
-    expect(track).toHaveBeenCalledWith("notes_cheatsheet_print", { topic: "calculus", level: "SL" });
+    expect(track).toHaveBeenCalledWith("notes_cheatsheet_print", { topic: "calculus", level: "SL", mode: "short" });
     cleanup();
     render(<CheatSheet course={course} />);
+    await userEvent.click(screen.getByRole("button", { name: "Full sheet" }));
     await userEvent.click(screen.getByRole("button", { name: "Save as PDF" }));
-    expect(track).toHaveBeenLastCalledWith("notes_cheatsheet_print", { topic: "course", level: "SL" });
+    expect(track).toHaveBeenLastCalledWith("notes_cheatsheet_print", { topic: "course", level: "SL", mode: "full" });
     vi.unstubAllGlobals();
   });
 });
