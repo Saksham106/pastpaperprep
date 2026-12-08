@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { sessionExpiry, startParentCheckout, type ParentCheckoutDeps, type ParentLinkRow } from "@/lib/parent-pay-checkout";
+import { examPassTotalCents } from "@/lib/exam-pass";
+import { parentPass } from "@/lib/parent-pay";
+import { sessionExpiry, snapshotOf, startParentCheckout, type ParentCheckoutDeps, type ParentLinkRow } from "@/lib/parent-pay-checkout";
 
 const USER = "11111111-1111-4111-8111-111111111111";
 const NOW = Date.parse("2026-12-05T10:00:00Z");
@@ -26,6 +28,7 @@ function deps(overrides: Partial<ParentCheckoutDeps> = {}): ParentCheckoutDeps {
     expireOpenSessions: vi.fn(async () => undefined),
     referralCode: vi.fn(async () => null),
     price: vi.fn(() => ({ priceId: "price_all_monthly", quantity: 1 })),
+    pass: vi.fn((snapshot) => parentPass(snapshot, new Date(NOW))),
     createSession: vi.fn(async () => ({ id: "cs_test_new", url: "https://checkout.stripe.com/c/pay/cs_test_new" })),
     expireSession: vi.fn(async () => undefined),
     newIntentId: () => "intent-1",
@@ -179,5 +182,57 @@ describe("startParentCheckout", () => {
     const d = deps({ findLink: vi.fn(async () => openLink({ product_id: "lifetime_all_access" })) });
     expect(await startParentCheckout(d, input)).toEqual({ kind: "unavailable", reason: "billing" });
     expect(d.reserve).not.toHaveBeenCalled();
+  });
+
+  describe("exam pass links", () => {
+    const passLink = (overrides: Partial<ParentLinkRow> = {}) => openLink({ product_id: "exam_pass_banks", billing_interval: "one_time", selected_bank_ids: ["ib-hl", "ib-physics-hl"], pass_session: "may-jun-2027", ...overrides });
+
+    it("opens the same one-time pass checkout the student would, on their customer, tagged with the link", async () => {
+      const d = deps({ findLink: vi.fn(async () => passLink()) });
+      expect(await startParentCheckout(d, input)).toEqual({ kind: "redirect", url: "https://checkout.stripe.com/c/pay/cs_test_new" });
+      expect(d.price).not.toHaveBeenCalled();
+      const [params, key] = vi.mocked(d.createSession).mock.calls[0];
+      expect(key).toBe("pastpaperprep-parent-checkout-intent-1");
+      // Dec 5 2026 → 30 June 2027 is 7 months: 7 × $9 for two banks.
+      expect(examPassTotalCents(2, 7)).toBe(6300);
+      expect(params).toMatchObject({
+        mode: "payment",
+        customer: "cus_kid",
+        client_reference_id: USER,
+        success_url: `https://pastpaperprep.com/pay/${input.token}?paid=1`,
+        cancel_url: `https://pastpaperprep.com/pay/${input.token}`,
+        expires_at: sessionExpiry("2026-12-11T10:00:00Z", NOW),
+        line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: 6300 } }],
+        metadata: { user_id: USER, purchase_type: "exam_pass", product_id: "exam_pass_banks", pass_session: "may-jun-2027", pass_months: "7", selected_bank_ids: JSON.stringify(["ib-hl", "ib-physics-hl"]), billing_intent_id: "intent-1", parent_link_id: "link-1" },
+        payment_intent_data: { metadata: { purchase_type: "exam_pass", parent_link_id: "link-1", billing_intent_id: "intent-1" } },
+      });
+      expect(params).not.toHaveProperty("subscription_data");
+      expect(params).not.toHaveProperty("allow_promotion_codes");
+      expect(d.release).toHaveBeenCalledWith(USER, "intent-1");
+    });
+
+    it("an All Access pass has no bank list", async () => {
+      const d = deps({ findLink: vi.fn(async () => passLink({ product_id: "exam_pass_all", selected_bank_ids: [] })) });
+      await startParentCheckout(d, input);
+      const [params] = vi.mocked(d.createSession).mock.calls[0];
+      expect((params as { metadata: Record<string, string> }).metadata).toMatchObject({ product_id: "exam_pass_all" });
+      expect((params as { metadata: Record<string, string> }).metadata).not.toHaveProperty("selected_bank_ids");
+    });
+
+    it("once the session is off sale, says so before reserving anything", async () => {
+      const d = deps({ findLink: vi.fn(async () => passLink()), pass: vi.fn((snapshot) => parentPass(snapshot, new Date("2027-06-20T00:00:00Z"))) });
+      expect(await startParentCheckout(d, input)).toEqual({ kind: "unavailable", reason: "pass_closed" });
+      expect(d.reserve).not.toHaveBeenCalled();
+      expect(d.createSession).not.toHaveBeenCalled();
+    });
+
+    it("reads only whole pass links", () => {
+      expect(snapshotOf(passLink())).toEqual({ productId: "exam_pass_banks", interval: "one_time", passSession: "may-jun-2027", selectedBankIds: ["ib-hl", "ib-physics-hl"] });
+      expect(snapshotOf(passLink({ pass_session: null }))).toBeNull();
+      expect(snapshotOf(passLink({ pass_session: "june-2027" }))).toBeNull();
+      expect(snapshotOf(passLink({ selected_bank_ids: [] }))).toBeNull();
+      expect(snapshotOf(passLink({ product_id: "exam_pass_all" }))).toBeNull();
+      expect(snapshotOf(passLink({ product_id: "bundle_all" }))).toBeNull();
+    });
   });
 });

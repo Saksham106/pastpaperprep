@@ -129,6 +129,45 @@ describe("ExamPassOffer", () => {
     expect(screen.queryByRole("button", { name: /bank for just/ })).not.toBeInTheDocument();
   });
 
+  it("lets a signed-in student without a plan ask a parent to pay for each pass", async () => {
+    HTMLDialogElement.prototype.showModal ??= function showModal(this: HTMLDialogElement) { this.open = true; };
+    fetchMock.mockImplementation(async (_url: string, init?: RequestInit) => init?.method === "POST"
+      ? { ok: true, status: 200, json: async () => ({ url: "https://pastpaperprep.com/pay/t", plan: { title: "Exam pass · All Access" }, pass: null, emailed: null, parentEmail: null }) }
+      : { ok: true, status: 200, json: async () => ({ enabled: true, link: null, pass: null }) });
+    Object.assign(navigator, { clipboard: { writeText: vi.fn(async () => undefined) } });
+    render(<ExamPassOffer authenticated availableBanks={banks} now={DEC} parentPay />);
+    expect(screen.getAllByRole("button", { name: "Ask a parent to pay" })).toHaveLength(3);
+
+    fireEvent.click(within(card("All Access")).getByRole("button", { name: "Ask a parent to pay" }));
+    const sheet = card("All Access").querySelector("dialog") as HTMLElement;
+    expect(within(sheet).getByText("All Access exam pass")).toBeInTheDocument();
+    expect(within(sheet).getByText("$154 one payment, until 30 June 2027")).toBeInTheDocument();
+    fireEvent.click(within(sheet).getByRole("button", { name: "Copy link instead" }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/api/parent-pay/link", expect.objectContaining({ method: "POST" })));
+    const post = fetchMock.mock.calls.find(([, init]) => init?.method === "POST")!;
+    expect(JSON.parse(post[1].body)).toEqual({ productId: "exam_pass_all", interval: "one_time", passSession: "may-jun-2027", selectedBankIds: [], parentEmail: "", studentName: "" });
+  });
+
+  it("asks for a bank before a One Bank parent link, and sends the picked bank once there is one", () => {
+    const { unmount } = render(<ExamPassOffer authenticated availableBanks={banks} now={DEC} parentPay />);
+    expect(within(card("One Bank")).getByText(/Pick your banks first/)).toBeInTheDocument();
+    unmount();
+    render(<ExamPassOffer authenticated availableBanks={banks} now={DEC} parentPay initialBankIds={[banks[0].slug]} />);
+    expect(within(card("One Bank")).getByText(`${banks[0].shortName} exam pass`)).toBeInTheDocument();
+    expect(within(card("One Bank")).getByText("$35 one payment, until 30 June 2027")).toBeInTheDocument();
+  });
+
+  it("offers no parent link to visitors, previews or anyone who can't buy a pass", () => {
+    const { rerender } = render(<ExamPassOffer authenticated={false} availableBanks={banks} now={DEC} parentPay />);
+    expect(screen.queryByRole("button", { name: "Ask a parent to pay" })).not.toBeInTheDocument();
+    rerender(<ExamPassOffer authenticated availableBanks={banks} now={DEC} parentPay blocked={{ kind: "plan" }} />);
+    expect(screen.queryByRole("button", { name: "Ask a parent to pay" })).not.toBeInTheDocument();
+    rerender(<ExamPassOffer authenticated availableBanks={banks} now={DEC} parentPay previewOnly />);
+    expect(screen.queryByRole("button", { name: "Ask a parent to pay" })).not.toBeInTheDocument();
+    rerender(<ExamPassOffer authenticated availableBanks={banks} now={DEC} />);
+    expect(screen.queryByRole("button", { name: "Ask a parent to pay" })).not.toBeInTheDocument();
+  });
+
   it("starts the pass checkout with only the tier, session and banks", async () => {
     fetchMock.mockResolvedValue({ ok: true, status: 200, json: async () => ({ url: "https://checkout.stripe.com/c/pay/cs_test_1" }) });
     const navigate = vi.fn();

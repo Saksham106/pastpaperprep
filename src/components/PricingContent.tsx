@@ -291,6 +291,7 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
     initialBankIds={initialCustomBankIds}
     initialPicks={passCarry}
     onPicksChange={hasPaidAccess ? undefined : setPassPicks}
+    parentPay={parentPay && !hasPaidAccess}
   />;
   const previewSubscription = previewOnly && hasPaidAccess && !complimentaryAccess ? (() => {
     const selectedBanks = availableBanks.filter((bank) => ownedBankIds.includes(bank.slug)).map(({ slug, shortName }) => ({ slug, name: shortName }));

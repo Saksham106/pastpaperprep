@@ -5,6 +5,7 @@ import { hasBankAccess, type AccessEntitlement } from "@/lib/access";
 import { getEntitlementBanks } from "@/lib/banks";
 import { fetchAccessEntitlements } from "@/lib/custom-bundle-access";
 import { expireOpenCheckoutSession, oneTimeAccessPaymentBlock } from "@/lib/lifetime-payment-fence";
+import { parentPass } from "@/lib/parent-pay";
 import type { CheckoutSessionLike, ParentCheckoutDeps, ParentLinkRow } from "@/lib/parent-pay-checkout";
 import { getCheckoutReferral } from "@/lib/referral-account";
 import { getBillingPlan, type StripeConfig } from "@/lib/stripe-config";
@@ -12,7 +13,7 @@ import type { createAdminClient } from "@/lib/supabase/admin";
 
 type Admin = ReturnType<typeof createAdminClient>;
 
-export const LINK_COLUMNS = "id, user_id, product_id, billing_interval, selected_bank_ids, display_name, parent_email_masked, status, created_at, expires_at, checkout_session_id, checkout_closed_at";
+export const LINK_COLUMNS = "id, user_id, product_id, billing_interval, selected_bank_ids, pass_session, display_name, parent_email_masked, status, created_at, expires_at, checkout_session_id, checkout_closed_at";
 
 export type ParentLinkView = ParentLinkRow & { display_name: string | null; parent_email_masked: string | null; created_at: string; checkout_closed_at?: string | null };
 /** "settling": Stripe says complete, but the payment or the student's access hasn't landed yet. */
@@ -168,6 +169,7 @@ export function liveParentCheckoutDeps(admin: Admin, stripe: Stripe, config: Str
       if (plan.productId !== snapshot.productId) throw new Error("Plan changed since the link was made");
       return { priceId: plan.priceId, quantity: "quantity" in plan && typeof plan.quantity === "number" ? plan.quantity : 1 };
     },
+    pass: (snapshot) => parentPass(snapshot),
     expireSession: (sessionId) => expireParentSession(stripe, sessionId),
     async createSession(params, idempotencyKey) {
       const session = await stripe.checkout.sessions.create(params as Stripe.Checkout.SessionCreateParams, { idempotencyKey, timeout: 30_000 });

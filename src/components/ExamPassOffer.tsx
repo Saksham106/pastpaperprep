@@ -8,6 +8,7 @@ import { CheckoutErrorNotice } from "@/components/BillingActions";
 import { MobilePlanBar } from "@/components/MobilePlanBar";
 import { PlanEngraving } from "@/components/PlanEngraving";
 import { PlanUpgradeNudge } from "@/components/PlanUpgradeNudge";
+import { ParentPayLink } from "@/components/parents/ParentPayLink";
 import type { Bank, BankSlug } from "@/lib/banks";
 import { checkoutErrorCopy, NETWORK_ERROR_COPY, type CheckoutErrorCopy } from "@/lib/checkout-errors";
 import { responsePayload, trustedStripeUrl } from "@/lib/checkout-request";
@@ -126,8 +127,10 @@ function blockNote(blocked: ExamPassBlock): string | null {
  * The "Exam pass" tab of /pricing: pick the exam session, then One Bank, Build your pass or All Access. Prices come
  * from src/lib/exam-pass.ts; the checkout route recomputes everything.
  */
-export function ExamPassOffer({ authenticated, availableBanks, previewOnly = false, blocked = null, initialSessionId, initialBankIds = [], initialTier, initialPicks, onPicksChange, now }: {
+export function ExamPassOffer({ authenticated, availableBanks, previewOnly = false, blocked = null, initialSessionId, initialBankIds = [], initialTier, initialPicks, onPicksChange, now, parentPay = false }: {
   authenticated: boolean; availableBanks: readonly Bank[]; previewOnly?: boolean; blocked?: ExamPassBlock;
+  /** "Ask a parent to pay" under each card (signed in, no plan yet), as on the Monthly/Annual cards. */
+  parentPay?: boolean;
   initialSessionId?: string; initialBankIds?: readonly BankSlug[]; initialTier?: Tier;
   /** Picks carried over from the Monthly/Annual cards; they win over `initialBankIds`. */
   initialPicks?: PlanPicks | null;
@@ -204,6 +207,17 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
     });
   }
   const nudgesOn = !blocked && !previewOnly;
+  const parentLinkOn = parentPay && authenticated && !blocked && !previewOnly;
+  const total = (bankCount: number) => formatPassCents(examPassTotalCents(bankCount, months));
+  // The server resolves the pass and its price again from these; the label is only what the sheet shows.
+  const parentLink = (tier: Tier, bankIds: readonly BankSlug[], name: string, bankCount: number) => parentLinkOn
+    ? <ParentPayLink
+      selection={tier === "all"
+        ? { productId: "exam_pass_all", interval: "one_time", passSession: session.id, selectedBankIds: [] }
+        : bankIds.length ? { productId: "exam_pass_banks", interval: "one_time", passSession: session.id, selectedBankIds: [...bankIds].sort() } : null}
+      planLabel={`${name} exam pass · ${total(bankCount)} one payment, until ${until}`}
+    />
+    : null;
 
   return <section className="exam-pass" aria-label="Exam pass">
     <div className="exam-pass-sessions" role="group" aria-label="Your exam session">
@@ -227,6 +241,7 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
             ? <ExamPassCheckout tier="banks" sessionId={session.id} bankIds={singleBank} label="Get pass for 1 bank" authenticated={authenticated} previewOnly={previewOnly} blocked={blocked} />
             : <PickPrompt label="Pick a bank" hint={pickHint === "single" ? "Pick a bank first." : null} disabled={Boolean(blocked)} onClick={() => promptPick("single")} />}
         </div>
+        {parentLink("banks", singleBank, singleName ?? "One bank", 1)}
         <PlanEngraving stage="single" />
       </article>
 
@@ -245,6 +260,7 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
             ? <ExamPassCheckout tier={builderAll ? "all" : "banks"} sessionId={session.id} bankIds={builderAll ? [] : [...builderBanks].sort()} label={builderAll ? "Get All Access pass" : `Get pass for ${builderCount} banks`} authenticated={authenticated} previewOnly={previewOnly} blocked={blocked} />
             : <PickPrompt label={builderCount === 1 ? "Pick 1 more bank" : "Pick 2+ banks"} hint={pickHint === "builder" ? builderCount === 1 ? "Pick one more bank to continue." : "Pick at least 2 banks to continue." : null} disabled={Boolean(blocked)} onClick={() => promptPick("builder")} />}
         </div>
+        {parentLink(builderAll ? "all" : "banks", builderCount >= 2 ? builderBanks : [], builderAll ? "All Access" : `${builderCount} banks`, builderPricedCount)}
         <PlanEngraving stage="builder" />
       </article>
 
@@ -255,6 +271,7 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
         <div className="plan-checkout">
           <ExamPassCheckout tier="all" sessionId={session.id} bankIds={[]} label="Get All Access pass" authenticated={authenticated} previewOnly={previewOnly} blocked={blocked} />
         </div>
+        {parentLink("all", [], "All Access", ALL_ACCESS_BANKS)}
         <PlanEngraving stage="all" />
       </article>
     </div>

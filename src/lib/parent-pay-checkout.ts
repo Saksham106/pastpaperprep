@@ -1,4 +1,6 @@
-import type { ParentPlanSnapshot } from "@/lib/parent-pay";
+import { ExamPassInputError, examPassSession, type ResolvedExamPass } from "@/lib/exam-pass";
+import { buildExamPassSessionParams } from "@/lib/exam-pass-checkout";
+import { isPassSnapshot, type ParentPlanSnapshot, type ParentSubscriptionSnapshot } from "@/lib/parent-pay";
 
 /**
  * The parent's "Continue to secure checkout". Unauthenticated: the 256-bit token is the only key, and
@@ -16,6 +18,8 @@ export type ParentLinkRow = {
   product_id: string;
   billing_interval: string;
   selected_bank_ids: string[] | null;
+  /** Exam pass links only: the exam session ("may-jun-2027"). */
+  pass_session?: string | null;
   status: "open" | "paid" | "cancelled" | "expired";
   expires_at: string;
   checkout_session_id: string | null;
@@ -48,7 +52,9 @@ export type ParentCheckoutDeps = {
   hasConflictingBilling(customerId: string, userId: string): Promise<boolean>;
   expireOpenSessions(customerId: string): Promise<void>;
   referralCode(userId: string): Promise<string | null>;
-  price(snapshot: ParentPlanSnapshot): { priceId: string; quantity: number };
+  price(snapshot: ParentSubscriptionSnapshot): { priceId: string; quantity: number };
+  /** An exam pass link's pass, priced now; throws ExamPassInputError once its session is off sale. */
+  pass(snapshot: Extract<ParentPlanSnapshot, { interval: "one_time" }>): ResolvedExamPass;
   createSession(params: Record<string, unknown>, idempotencyKey: string): Promise<{ id: string; url: string | null }>;
   /** Best effort; never throws. */
   expireSession(sessionId: string): Promise<void>;
@@ -62,7 +68,7 @@ export type ParentCheckoutResult =
   /** Stripe says complete, but the payment or the student's access hasn't landed yet. */
   | { kind: "settling" }
   | { kind: "closed"; reason: "not_found" | "expired" | "cancelled" | "paid" }
-  | { kind: "unavailable"; reason: "has_plan" | "busy" | "billing" | "no_student" };
+  | { kind: "unavailable"; reason: "has_plan" | "busy" | "billing" | "no_student" | "pass_closed" };
 
 const BANK_PRODUCT = /^bank_[a-z0-9_]{1,60}$/;
 // Stripe accepts a Checkout expiry between 30 minutes and 24 hours from now.
@@ -77,8 +83,16 @@ export function sessionExpiry(linkExpiresAt: string, nowMs: number): number {
 }
 
 export function snapshotOf(link: ParentLinkRow): ParentPlanSnapshot | null {
+  if (link.billing_interval === "one_time") {
+    const session = examPassSession(link.pass_session);
+    const banks = [...(link.selected_bank_ids ?? [])];
+    if (!session) return null;
+    if (link.product_id === "exam_pass_all" && banks.length === 0) return { productId: "exam_pass_all", interval: "one_time", passSession: session.id, selectedBankIds: [] };
+    if (link.product_id === "exam_pass_banks" && banks.length >= 1) return { productId: "exam_pass_banks", interval: "one_time", passSession: session.id, selectedBankIds: banks };
+    return null;
+  }
   const interval = link.billing_interval === "monthly" || link.billing_interval === "annual" ? link.billing_interval : null;
-  const productId = link.product_id === "bundle_all" || link.product_id === "bundle_custom" || BANK_PRODUCT.test(link.product_id) ? link.product_id as ParentPlanSnapshot["productId"] : null;
+  const productId = link.product_id === "bundle_all" || link.product_id === "bundle_custom" || BANK_PRODUCT.test(link.product_id) ? link.product_id as ParentSubscriptionSnapshot["productId"] : null;
   if (!interval || !productId) return null;
   return { productId, interval, selectedBankIds: [...(link.selected_bank_ids ?? [])] };
 }
@@ -117,6 +131,16 @@ export async function startParentCheckout(deps: ParentCheckoutDeps, input: { tok
   const student = await deps.student(link.user_id);
   if (!student) return { kind: "unavailable", reason: "no_student" };
   if (await deps.studentHasPaidAccess(link.user_id)) return { kind: "unavailable", reason: "has_plan" };
+  // An exam pass is priced now (the months left today), exactly as the student's own pass checkout would.
+  let pass: ResolvedExamPass | null = null;
+  if (isPassSnapshot(snapshot)) {
+    try {
+      pass = deps.pass(snapshot);
+    } catch (error) {
+      if (error instanceof ExamPassInputError) return { kind: "unavailable", reason: "pass_closed" };
+      throw error;
+    }
+  }
 
   const intentId = deps.newIntentId();
   if (!await deps.reserve(link.user_id, intentId)) return { kind: "unavailable", reason: "busy" };
@@ -131,38 +155,49 @@ export async function startParentCheckout(deps: ParentCheckoutDeps, input: { tok
     const current = await deps.findLink(input.tokenHash);
     if (!current || current.id !== link.id || current.status !== "open") return { kind: "closed", reason: current?.status === "paid" ? "paid" : "cancelled" };
 
-    const { priceId, quantity } = deps.price(snapshot);
-    const referralCode = await deps.referralCode(link.user_id);
-    const selected = snapshot.productId === "bundle_custom" ? JSON.stringify(snapshot.selectedBankIds) : undefined;
-    // The same metadata the normal checkout writes, so the webhook grants exactly as it does today.
-    const subscriptionMetadata: Record<string, string> = snapshot.productId === "bundle_custom"
-      ? { user_id: link.user_id, product_id: snapshot.productId, selected_bank_ids: selected!, billing_interval: snapshot.interval, price_id: priceId }
-      : { user_id: link.user_id, product_id: snapshot.productId };
-    if (referralCode) subscriptionMetadata.referral_code = referralCode;
-    subscriptionMetadata.parent_link_id = link.id;
-    const metadata: Record<string, string> = {
-      user_id: link.user_id,
-      product_id: snapshot.productId,
-      ...(selected ? { selected_bank_ids: selected } : {}),
-      billing_interval: snapshot.interval,
-      price_id: priceId,
-      ...(referralCode ? { referral_code: referralCode } : {}),
-      parent_link_id: link.id,
-    };
     const payUrl = `${input.siteUrl}/pay/${input.token}`;
+    const expiresAt = sessionExpiry(link.expires_at, deps.now());
+    let params: Record<string, unknown>;
+    if (pass) {
+      // The student's own pass checkout builds the same session, so the webhook verifies and grants it as any pass.
+      const base = buildExamPassSessionParams({ userId: link.user_id, customerId, pass, intentId, successUrl: `${payUrl}?paid=1`, cancelUrl: payUrl });
+      const metadata = { ...base.metadata as Record<string, string>, parent_link_id: link.id };
+      params = { ...base, expires_at: expiresAt, metadata, payment_intent_data: { ...base.payment_intent_data, metadata } };
+    } else {
+      const plan = snapshot as ParentSubscriptionSnapshot;
+      const { priceId, quantity } = deps.price(plan);
+      const referralCode = await deps.referralCode(link.user_id);
+      const selected = plan.productId === "bundle_custom" ? JSON.stringify(plan.selectedBankIds) : undefined;
+      // The same metadata the normal checkout writes, so the webhook grants exactly as it does today.
+      const subscriptionMetadata: Record<string, string> = plan.productId === "bundle_custom"
+        ? { user_id: link.user_id, product_id: plan.productId, selected_bank_ids: selected!, billing_interval: plan.interval, price_id: priceId }
+        : { user_id: link.user_id, product_id: plan.productId };
+      if (referralCode) subscriptionMetadata.referral_code = referralCode;
+      subscriptionMetadata.parent_link_id = link.id;
+      const metadata: Record<string, string> = {
+        user_id: link.user_id,
+        product_id: plan.productId,
+        ...(selected ? { selected_bank_ids: selected } : {}),
+        billing_interval: plan.interval,
+        price_id: priceId,
+        ...(referralCode ? { referral_code: referralCode } : {}),
+        parent_link_id: link.id,
+      };
+      params = {
+        mode: "subscription",
+        customer: customerId,
+        client_reference_id: link.user_id,
+        line_items: [{ price: priceId, quantity }],
+        success_url: `${payUrl}?paid=1`,
+        cancel_url: payUrl,
+        allow_promotion_codes: true,
+        expires_at: expiresAt,
+        subscription_data: { metadata: subscriptionMetadata },
+        metadata,
+      };
+    }
     keepLease = true;
-    const session = await deps.createSession({
-      mode: "subscription",
-      customer: customerId,
-      client_reference_id: link.user_id,
-      line_items: [{ price: priceId, quantity }],
-      success_url: `${payUrl}?paid=1`,
-      cancel_url: payUrl,
-      allow_promotion_codes: true,
-      expires_at: sessionExpiry(link.expires_at, deps.now()),
-      subscription_data: { metadata: subscriptionMetadata },
-      metadata,
-    }, `pastpaperprep-parent-checkout-${intentId}`);
+    const session = await deps.createSession(params, `pastpaperprep-parent-checkout-${intentId}`);
     keepLease = false;
     if (!session.url) throw new Error("Stripe did not return a checkout URL");
     if (!await deps.attachSession(link.id, session.id)) {
