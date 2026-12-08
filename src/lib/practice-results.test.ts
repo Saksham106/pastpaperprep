@@ -120,7 +120,7 @@ describe("summarizePracticeWeek", () => {
 describe("parseResultRow", () => {
   it("reads table rows and drops malformed ones", () => {
     expect(parseResultRow({ bank_slug: "igcse", question_id: "q1", topic: "Vectors", source: "pepper", grade: "partly", marks_earned: "2.5", marks_available: 5, created_at: "2026-12-01T10:00:00Z" }))
-      .toEqual({ bank: "igcse", questionId: "q1", topic: "Vectors", source: "pepper", grade: "partly", marksEarned: 2.5, marksAvailable: 5, at: new Date("2026-12-01T10:00:00Z") });
+      .toEqual({ bank: "igcse", questionId: "q1", topic: "Vectors", source: "pepper", grade: "partly", marksEarned: 2.5, marksAvailable: 5, at: new Date("2026-12-01T10:00:00Z"), stamp: "2026-12-01T10:00:00Z" });
     expect(parseResultRow({ bank_slug: "igcse", question_id: "q1", source: "self", grade: "maybe", created_at: "2026-12-01T10:00:00Z" })).toBeNull();
     expect(parseResultRow({ bank_slug: "igcse", question_id: "q1", source: "self", grade: "got", created_at: "nope" })).toBeNull();
   });
