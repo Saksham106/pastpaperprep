@@ -27,7 +27,7 @@
       ]
     },
     {
-      "text": "Compare the efficiency of the two searches, in Big O and in comparisons for a given list size.",
+      "text": "Compare and contrast the efficiency of the two searches, in Big O and in comparisons for a given list size.",
       "bullets": [
         "B2.4.2"
       ]
@@ -155,7 +155,7 @@
         },
         {
           "type": "text",
-          "text": "The method below returns the [[index-array|index]] of the first match as soon as it finds it. It returns `-1`, which is never a real index, only after checking every item."
+          "text": "The [[linear-search|linear search]] below returns the [[index-array|index]] of the first match as soon as it finds it. It returns `-1`, which is never a real index, only after checking every item."
         },
         {
           "type": "code",
@@ -344,7 +344,7 @@
         },
         {
           "type": "text",
-          "text": "The list must be sorted. Only then does \"the target is bigger than the middle item\" prove that it can't be in the lower half."
+          "text": "A [[binary-search|binary search]] needs a sorted list. Only then does \"the target is bigger than the middle item\" prove that it can't be in the lower half."
         },
         {
           "type": "text",
@@ -752,8 +752,7 @@
   "mistakes": [
     "Using a binary search on unsorted data. It can then discard the half that holds the target and wrongly report it missing. Use a linear search, or sort the data first.",
     "Setting `low = mid` or `high = mid` instead of `mid + 1` and `mid - 1`. `mid` has already been checked, and the loop can get stuck on the same index for ever.",
-    "Looping while `low < high`. The loop then stops with one item still unchecked; use `low <= high`.",
-    "Returning \"not found\" inside a linear search's loop, after the first item that doesn't match. Return it only after the loop ends.",
+    "Looping while `low < high`. The loop can then stop with one item still unchecked; use `low <= high`.",
     "Saying a binary search is always better. It needs sorted data, and sorting costs more than a single linear search."
   ],
   "examTips": [

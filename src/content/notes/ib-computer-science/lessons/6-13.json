@@ -136,7 +136,7 @@
         },
         {
           "type": "text",
-          "text": "So count steps instead. A step is one basic action: an assignment, a comparison or one arithmetic operation. Write the count in terms of n, the number of items the algorithm works on."
+          "text": "So [[time-complexity|time complexity]] counts steps instead. A step is one basic action: an assignment, a comparison or one arithmetic operation. Write the count in terms of n, the number of items the algorithm works on."
         },
         {
           "type": "code",
@@ -295,7 +295,7 @@
         },
         {
           "type": "text",
-          "text": "4. A loop inside a loop, both over the n items: multiply the counts. n × n gives O(n²), quadratic."
+          "text": "4. A loop inside a loop, both over the n items, with fixed work inside: multiply the counts. n × n gives O(n²), quadratic."
         },
         {
           "type": "text",
@@ -502,7 +502,7 @@
         },
         {
           "type": "text",
-          "text": "Count what the algorithm creates. A fixed number of variables is O(1). A new list of n items is O(n). An n × n table is O(n²)."
+          "text": "To find the [[space-complexity|space complexity]], count what the algorithm creates. A fixed number of variables is O(1). A new list of n items is O(n). An n × n table is O(n²)."
         },
         {
           "type": "text",
@@ -533,10 +533,10 @@
         {
           "type": "example",
           "id": "ex-compare-space",
-          "question": "Compare the space complexity of `reversed_copy` and `reverse_in_place`. [3]",
+          "question": "Compare and contrast the time and space complexity of `reversed_copy` and `reverse_in_place`. [3]",
           "steps": [
             "Name both methods in every point.",
-            "Say what each one creates, then give each one's Big O."
+            "Say what each one creates and give each one's space in Big O, then the similarity in time."
           ],
           "answer": "`reversed_copy` creates a new list of n items, whereas `reverse_in_place` creates only three variables, `left`, `right` and `temp`. So `reversed_copy` needs O(n) extra memory, which grows with the list, whereas `reverse_in_place` needs O(1) extra memory, whatever n is. Both have the same time complexity, O(n), because each visits every item about once.",
           "video": null,
@@ -634,7 +634,7 @@
         },
         {
           "type": "text",
-          "text": "[[big-o-notation|Big O notation]] lets you predict. When n doubles, an O(n) time roughly doubles, an O(n²) time goes up about four times, and an O(log n) count goes up by about one step. An O(1) time doesn't change."
+          "text": "[[big-o-notation|Big O notation]] lets you predict. When n doubles, an O(n) time roughly doubles, an O(n²) time goes up about four times, and an O(log n) count goes up by a fixed amount, such as one more pass of a halving loop. An O(1) time doesn't change."
         },
         {
           "type": "formula",
@@ -800,7 +800,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Big O from code: no loop or call that depends on n, O(1). One loop over n items with fixed work per pass, O(n). Loops one after another add: keep the largest. A loop over n items inside another over n items, O(n²), even if the inner one starts at `i + 1`. A loop that halves what is left each pass, with fixed work per pass, O(log n)."
+          "text": "Big O from code: no loop or call that depends on n, O(1). One loop over n items with fixed work per pass, O(n). Loops one after another add: keep the largest. A loop over n items inside another over n items, with fixed work inside, O(n²), even if the inner one starts at `i + 1`. A loop that halves what is left each pass, with fixed work per pass, O(log n)."
         },
         {
           "type": "fact",
@@ -812,7 +812,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "When n doubles, for large n: an O(1) time stays the same, an O(log n) count rises by about one step, an O(n) time roughly doubles and an O(n²) time goes up about four times."
+          "text": "When n doubles, for large n: an O(1) time stays the same, an O(log n) count rises by a fixed amount (one more pass of a halving loop), an O(n) time roughly doubles and an O(n²) time goes up about four times."
         },
         {
           "type": "fact",

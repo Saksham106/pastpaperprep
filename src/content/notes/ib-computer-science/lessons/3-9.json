@@ -537,7 +537,7 @@
         },
         {
           "type": "text",
-          "text": "With two columns after GROUP BY, each different combination of values is one group. In standard SQL every column in SELECT must also be in the GROUP BY list, unless it is inside an aggregate function, an HL topic. A column outside the list could hold several values in one group, so the DBMS can't pick one."
+          "text": "With two columns after GROUP BY, each different combination of values is one group. Keep every column in SELECT in the GROUP BY list too, unless it is inside an aggregate function, an HL topic. A column outside the list could hold several values in one group, so the DBMS can't pick one."
         },
         {
           "type": "code",
@@ -749,7 +749,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "GROUP BY gives one result row per different value, or combination of values, in its columns. In standard SQL, every column in SELECT must also be in the GROUP BY list, unless it is inside an aggregate function (HL)."
+          "text": "GROUP BY gives one result row per different value, or combination of values, in its columns. Keep every column in SELECT in the GROUP BY list too, unless it is inside an aggregate function (HL)."
         },
         {
           "type": "fact",
@@ -765,7 +765,7 @@
     "Writing a column name that both tables have, such as ArtistID, without its table name. The DBMS can't tell which one you mean; write `ARTIST.ArtistID`.",
     "Mixing AND and OR without brackets. AND is applied first, so `Day = 'Sat' OR Day = 'Sun' AND Country <> 'UK'` lets every Saturday row through; bracket the OR pair.",
     "Using HAVING to filter rows, or WHERE to filter groups. WHERE tests each row before GROUP BY; HAVING tests each group after it, and is written after GROUP BY.",
-    "Selecting a column that isn't in the GROUP BY list. One group can hold several values of it; group by it as well or leave it out of SELECT."
+    "Selecting a column that isn't in the GROUP BY list or inside an aggregate function (HL). One group can hold several values of it; group by it as well or leave it out of SELECT."
   ],
   "examTips": [
     "\"Construct a query\" on two tables (Paper 1, section A): past mark schemes give separate marks for the selected columns, for using both tables, for the join condition (foreign key = primary key) and for each filter condition. Write every part, with table names on the columns, even if one part is uncertain.",

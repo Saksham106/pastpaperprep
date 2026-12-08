@@ -187,10 +187,6 @@
           "text": "$\\begin{array}{l|l|l|l} \\text{Task} & \\text{Python list} & \\text{Java array} & \\text{Java ArrayList} \\\\ \\hline \\text{read item i} & \\texttt{a[i]} & \\texttt{a[i]} & \\texttt{a.get(i)} \\\\ \\text{change item i} & \\texttt{a[i] = x} & \\texttt{a[i] = x} & \\texttt{a.set(i, x)} \\\\ \\text{number of items} & \\texttt{len(a)} & \\texttt{a.length} & \\texttt{a.size()} \\\\ \\text{add x at the end} & \\texttt{a.append(x)} & \\text{can't grow} & \\texttt{a.add(x)} \\\\ \\text{insert x at index i} & \\texttt{a.insert(i, x)} & \\text{shift by hand} & \\texttt{a.add(i, x)} \\\\ \\text{remove item i} & \\texttt{a.pop(i)} & \\text{shift by hand} & \\texttt{a.remove(i)} \\end{array}$"
         },
         {
-          "type": "mistake",
-          "text": "Mixing up the syntax: `.get(i)` or `.size()` on a Java array, or `a[i]` or `.length` on an ArrayList. The Java won't compile."
-        },
-        {
           "type": "code",
           "id": "code-rain-ops",
           "python": "rain = [4, 0, 12, 7, 3, 0, 8]\nrain[3] = rain[3] + rain[0]\nlast = len(rain) - 1\nprint(rain[last])\nprint(rain[3])",
@@ -918,7 +914,7 @@
   ],
   "mistakes": [
     "Looping to `i <= len(a)` or `i <= a.length`. The last pass uses an index one past the end and crashes; stop at `i < a.length`.",
-    "Traversing the whole length of a partly filled array. The unused slots hold 0 (or null for objects), so loop only to `count - 1`, or check for null before using an element.",
+    "Traversing the whole length of a partly filled array. The unused slots hold placeholder values, such as 0 (or null for objects), so loop only to `count - 1`, or check for null before using an element.",
     "Removing elements in a forward index loop that moves on after every pass. The next element slides into the index just checked and is skipped; loop from the last index down to 0.",
     "Using ArrayList syntax on an array, or the reverse, such as `.size()` on an array or `a[i]` on an ArrayList. The Java won't compile."
   ],
@@ -927,5 +923,5 @@
     "For \"state the output\" after an insert or a removal, redraw the list with its new indexes after each change: every later element's index moves.",
     "To \"explain\" why an array suits some data, give a reason per mark tied to how an array works: one name for all the values, access by index, and one loop that processes every element."
   ],
-  "readingMinutes": 33
+  "readingMinutes": 32
 }

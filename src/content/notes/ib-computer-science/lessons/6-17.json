@@ -109,7 +109,7 @@
       "hint": "Think about how the chain of calls ever ends.",
       "options": [
         {
-          "text": "it returns a result without calling the method again",
+          "text": "it ends the call without calling the method again",
           "correct": true
         },
         {
@@ -125,10 +125,10 @@
           "correct": false
         }
       ],
-      "explain": "The base case is the input whose answer is known directly, so it returns without another call and the chain stops. Making the input smaller is the job of the recursive call. Revise it in {{lesson:6.16}}.",
+      "explain": "The base case is the input that is solved directly, so it ends without another call and the chain stops. Making the input smaller is the job of the recursive call. Revise it in {{lesson:6.16}}.",
       "verify": {
         "kind": "choice",
-        "truth": "it returns a result without calling the method again"
+        "truth": "it ends the call without calling the method again"
       }
     }
   ],
@@ -180,7 +180,7 @@
         },
         {
           "type": "text",
-          "text": "The base case returns 1. Then call 4 works out $3 \\times 1 = 3$, call 3 works out $3 \\times 3 = 9$, call 2 gives 27 and call 1 gives 81. Only call 1 returns to `print`, so the output is 81."
+          "text": "The base case returns 1, and each call above it multiplies by 3: 3, 9, 27, 81. Only call 1 returns to `print`, so the output is 81."
         },
         {
           "type": "text",
@@ -192,7 +192,7 @@
         },
         {
           "type": "text",
-          "text": "The function below counts how many times a whole number can be halved, dropping any remainder, before it gets down to 1. Python halves with `n // 2`. In Java, `n / 2` on an `int` already drops the remainder."
+          "text": "The function below counts how many times a whole number can be halved, dropping any remainder, before it reaches 1. Python halves with `n // 2`; Java's `n / 2` on an `int` also drops the remainder."
         },
         {
           "type": "code",
@@ -327,7 +327,7 @@
         },
         {
           "type": "text",
-          "text": "Rows 1 to 4 go down and print nothing. Rows 5 to 7 come back up: the call with `n` equal to 1 finishes first, so `count_up(3)` prints 1, 2, 3."
+          "text": "Rows 1 to 4 go down and print nothing. Rows 5 to 7 come back up, deepest call first, so `count_up(3)` prints 1, 2, 3."
         },
         {
           "type": "check",
@@ -604,7 +604,7 @@
           "id": "ex-describe-largest",
           "question": "Without writing code, describe the steps of a recursive algorithm that returns the largest value in a non-empty array of numbers, starting from index 0. [5]",
           "steps": [
-            "Paper 2's no-code question wants numbered sentences, one marking point each. Code alone earns few marks.",
+            "Paper 2's no-code question wants numbered sentences, one marking point each. Code alone earns few or no marks.",
             "Say what the method is given, the base case, the recursive call, when the calls stop, and how each result is combined."
           ],
           "answer": "1. The method is given the array and an index, which starts at 0. 2. If the index is the last index of the array, it returns the item at that index: this is the base case. 3. Otherwise it calls itself with the same array and the index plus 1, and that call returns the largest of the later items. 4. Each new call repeats from step 2 with the next index, until a call reaches the last index. 5. Each waiting call then compares the item at its own index with the value returned and returns the larger one, so the first call returns the largest value.",
@@ -694,11 +694,11 @@
         },
         {
           "type": "text",
-          "text": "Every call that has not returned keeps its parameters on the call stack, which uses memory. At its deepest point `power(3, 4)` holds five calls at once, while a loop would need only a few variables. Weighing this against recursion's advantages is in {{lesson:6.16}}."
+          "text": "Every call that has not returned holds a frame on the call stack ({{lesson:6.16}}): at its deepest point `power(3, 4)` holds five."
         },
         {
           "type": "text",
-          "text": "If the base case is never reached, calls pile up until the memory set aside for the call stack is full. The program then stops with a run-time error called a stack overflow. Python raises a `RecursionError`, by default after about 1000 nested calls. Java throws a `StackOverflowError`. A correct base case doesn't always prevent it: `squares(5000)` needs over 5000 calls waiting at once, past Python's default limit. Java's limit depends on the stack size, but a deep enough input reaches it too."
+          "text": "If the base case is never reached, calls pile up until the call stack is full, and the program stops with a run-time error called a stack overflow (Python: `RecursionError`, by default after about 1000 nested calls; Java: `StackOverflowError`). A correct base case doesn't always prevent it: `squares(5000)` needs over 5000 calls waiting at once, past Python's default limit."
         },
         {
           "type": "text",
@@ -816,7 +816,7 @@
         },
         {
           "type": "text",
-          "text": "Not every bad input crashes. If a call meets the base case straight away and returns a wrong value, the program runs on with a logic error. When asked why a call fails, say which value the argument takes and whether the base case is skipped or met too soon."
+          "text": "Not every bad input crashes. If a call meets the base case straight away and returns a wrong value, the program runs on with a logic error."
         }
       ]
     },
@@ -834,7 +834,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Output order: lines before the recursive call run in call order (outermost first); lines after it run on the way back, deepest call first."
+          "text": "Output order, with one recursive call per run: lines before the recursive call run in call order (outermost first); lines after it run on the way back, deepest call first."
         },
         {
           "type": "fact",
@@ -847,26 +847,19 @@
           "tag": "learn",
           "cheatSheet": true,
           "text": "Stack overflow: unfinished calls fill the call stack until memory runs out. It happens when the base case is never reached (no base case, an unchanged argument, or a step past it), or when a very large input makes the calls too deep. Python raises RecursionError; Java throws StackOverflowError."
-        },
-        {
-          "type": "fact",
-          "tag": "learn",
-          "cheatSheet": true,
-          "text": "Every unfinished call is held in memory, so a recursion that goes n calls deep holds n calls on the call stack at once; a loop doing the same job needs only a few variables."
         }
       ]
     }
   ],
   "mistakes": [
-    "Stopping the trace at the base case and giving its value as the answer. Every waiting call still finishes its own line on the way back up.",
     "Listing the output of a print-after-the-call method in call order. Those prints run on the way back, deepest call first, so the order is reversed.",
-    "Writing the recursive call without using its result. With no `return` before `power(base, exp - 1)`, Python returns `None` and Java won't compile; with no `base *`, every call returns 1. Return the combined value.",
-    "Answering a \"describe the steps\" question with code only. Mark schemes cap code-only answers; write numbered sentences that name the base case, the recursive call and how results are combined."
+    "Writing the recursive call without using its result. With no `return` before `base * power(base, exp - 1)`, Java won't compile, and in Python a call returns `None`, so the call above it crashes on `base * None`; with no `base *`, every call returns 1. Return the combined value.",
+    "Answering a \"describe the steps\" question with code only. Mark schemes cap code-only answers, and give them nothing when the question says not to write code; write numbered sentences that name the base case, the recursive call and how results are combined."
   ],
   "examTips": [
     "\"Trace\" or \"determine, showing all working\" (Paper 2): write every call with its arguments, the base case's value, and each value returned on the way back. Marks go to the intermediate calls and returns, not just the final answer.",
     "\"Construct\" a recursive method (Paper 2): mark schemes reward a base case, a recursive call that leads to it, returning the combined value, and a fully correct method. Write the base case first.",
     "\"Explain why a run-time error might occur\": say that each call is stored on the call stack, that the base case is never reached or a large input makes the calls very deep, and that the stack runs out of memory (stack overflow). Name the values the argument takes."
   ],
-  "readingMinutes": 33
+  "readingMinutes": 32
 }

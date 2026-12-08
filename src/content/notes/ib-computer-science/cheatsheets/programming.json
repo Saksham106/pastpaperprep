@@ -1,0 +1,104 @@
+{
+  "lines": [
+    {
+      "text": "'Copy and complete the trace table' or 'trace … and state the output' → give one column per variable, one for each condition the table names, and an Output column; add a row each time a value changes, in the order the lines run, and leave unchanged cells blank; record each condition test as true or false, including the final false that ends a loop; count indexes from 0; copy printed text exactly, spaces and capitals included; marks go per correct row or column, so keep going after a slip ({{lesson:6.4}}, {{lesson:6.11}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'State a suitable data type' for each value → ask whether it is counted (integer), measured with a fractional part (decimal: Python `float`, Java `double`), true or false (Boolean), one symbol (char; in Python a string of length 1) or text (string); a code made of digits that can start with 0, such as a phone number, is a string, as an integer drops leading zeros; the type alone earns the mark, so add a reason only when the question asks you to justify or outline ({{lesson:6.1}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'State the output' of code on strings, or 'construct' a change without a built-in replace → number the characters from 0; `s[a:b]` (Java `s.substring(a, b)`) keeps indexes a to b − 1 when b is at most the length, and leaving out the end runs to the end of the string; `find` (Java `indexOf`) gives the first index of the part, or -1; `replace` or `upper` changes nothing unless the result is stored; `+` adds no spaces, and Java joins a number after a `String` as text, left to right (`\"A\" + 1 + 2` gives `A12`); to construct, set a result to the empty string, loop over every index, compare each character, concatenate the new or the original character, and return the result after the loop ({{lesson:6.2}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'State the output' of code with exception handling, or 'construct' it → in a trace, find the line in `try` that raises the exception, skip the rest of `try`, run the first handler that matches (`except` in Python, `catch` in Java), then `finally`, then the line after the whole statement; `finally` also runs when `try` finishes normally or no handler matches; to construct, put every line that can fail (the conversion, the division, the file opening) inside `try`, name the exact exception (bad number text: Python `ValueError`, Java `NumberFormatException`), and give a clear message rather than an empty handler ({{lesson:6.3}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Describe how to find and fix the error' or 'identify the errors and construct a corrected method' → choose a small input that fails and work out the expected values by hand; trace the code exactly as written, or step through it with breakpoints or labelled print statements; the first row where a value differs from the expected one points to the faulty line; change that line to fix the cause, not the symptom; re-test with the failing input and with inputs that worked before; give each error as its own point: the line and what is wrong with it ({{lesson:6.4}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Distinguish' static and dynamic data structures, or 'choose' one for a scenario → decide from whether the number of items is known and fixed; a static structure (an array) gets all its memory once, when it is created, and can't change size, so it overflows when full or wastes memory when set too large; a dynamic one (a Python list, a Java ArrayList, a linked structure) gets memory while the program runs, so it grows and shrinks, at the cost of extra memory for spare slots or links, time spent allocating, and memory use that is hard to predict; name both in every point, joined by 'whereas', and say what would go wrong with the other choice ({{lesson:6.5}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Explain why an array is used rather than separate variables', or 'construct' a method that processes a 1D array or list → explain with one reason per mark, each tied to how an array works: every value sits under one name, each is reached by its index, and one loop processes every element; to construct, set counters and totals before the loop, and in a non-empty list start a largest or smallest so far at the first item, not 0; loop over indexes 0 to length − 1 (`i < len(a)`, Java `i < a.length`), only to `count - 1` in a partly filled array, or to the size the question gives if `len()` or `.length` is forbidden; test each item inside the loop; return or output a result that needs every item after the loop; to remove items during the loop, go from the last index down to 0; use the structure the question names (array: `a[i]`, `a.length`; ArrayList: `a.get(i)`, `a.size()`) ({{lesson:6.6}}, {{lesson:6.11}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'State the code that identifies an item' in a 2D array, or 'construct' a method with a result for each row → write `grid[row][col]`, row index first, both counting from 0; to visit every item, the outer loop goes over the rows (`len(grid)`, Java `grid.length`) and the inner loop over that row's columns (`len(grid[r])`, Java `grid[r].length`); for a total per row, reset it inside the outer loop, before the inner loop, and compare or store it after the inner loop ends; for a result per column, put the column loop outside; the inner line runs rows × columns times ({{lesson:6.7}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Sketch the stack (or queue) after these operations' or 'using only its operations, describe the steps' → for a sketch, apply one operation at a time: push adds at the top and pop removes the top; enqueue adds at the rear and dequeue removes the front; peek and front only read; draw the items in order and label the top, or the front and rear; for steps, number them, loop while isEmpty is false and stop when it is true, pop each item and save it or push it onto a second stack (the last item popped is the first one pushed), and if the stack must be left as it was, then pop every item from the second stack back onto it; never reach an item by its position; a queue's items pass through a temporary queue the same way, and keep their order ({{lesson:6.8}}, {{lesson:6.9}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Explain why a stack (or a queue) is suitable' for a scenario → tie its order to the order the scenario handles items: a stack (LIFO) when the newest item must be handled first, such as undo, a Back button or matching brackets; a queue (FIFO) when items must be handled in arrival order, such as print jobs or server requests; add that push and pop are O(1) (push on average on a growable list), as are enqueue and dequeue on a circular array; argue from the order, not from whether the structure is static or dynamic ({{lesson:6.8}}, {{lesson:6.9}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Construct a method' that chooses between several outcomes → write one `if`, an `elif` (Java `else if`) for each further outcome, then `else`; only the first true condition runs, so when two conditions overlap test the narrower one first (`speed >= 90` before `speed >= 50`); join tests with `and`, `or`, `not` (Java `&&`, `||`, `!`), write a range in Java as `t >= 18 && t <= 24`, compare Java strings with `.equals()`, and put a safety test such as `count != 0` before the part that needs it ({{lesson:6.10}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Explain why a counted (or conditional) loop suits' a task, or 'how many times does the body run' → use a counted loop when the number of passes is known as the loop starts, and a conditional (`while`) loop when it depends on what happens inside, such as until valid or until found; `while` tests before every pass, so its body can run zero times, and the body must change the condition's variable or the loop never ends; `range(a, b, s)` with a positive step s stops before b, so when a < b the passes are (last value − first value) ÷ s + 1 ({{lesson:6.11}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Construct a function' or 'state the method signature' → in the header give every parameter the question names, in its order (Java: the return type and each parameter's type); return the value rather than printing it, and return a result that needs every item after the loop, not inside it; the signature is the name plus the number, types and order of the parameters, without the return type, such as `lateFee(int, int)`; for advantages of modularity, pair each advantage with its own reason: reuse, one place to change, testing each module alone, writing modules in parallel, readability ({{lesson:6.12}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'State the Big O' of code, or 'estimate the time' for more data → count how often each loop runs as n grows: loops one after another add (keep the largest); a loop over n items inside another over n items, with fixed work inside, is O(n²), even when the inner one starts at `i + 1`; an inner loop with a fixed count, such as 7 days, keeps it O(n); a loop that halves what is left is O(log n); drop constants and smaller terms; for large n, multiplying n by k multiplies an O(n) time by about k and an O(n²) time by about k² ({{lesson:6.13}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Trace' or 'construct' a search, or 'evaluate' which to use → first check whether the data is sorted by the field searched; binary search: `low` = 0 and `high` = last index, loop while `low <= high`, `mid = (low + high) // 2` (Java `/` on `int` values), then `low = mid + 1` if the target is bigger than `items[mid]` or `high = mid - 1` if smaller, and it is missing once `low > high`, after at most ⌊log₂ n⌋ + 1 checks; linear search checks each item in turn and reports not found only after the loop; choose linear for unsorted data or a single search, binary for many searches of data kept sorted by that field ({{lesson:6.14}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Describe the steps' of a selection sort, or 'construct' a bubble sort (ascending) → selection: treat the front as a sorted part, find the smallest item from position p to the end, swap it into position p, add 1 to p and repeat until one item is left; bubble: compare `items[i]` with `items[i + 1]` for `i` from 0 to the second-last unsorted index, swap through a temporary variable when they are out of order, and repeat passes until a pass makes no swaps (the `swapped` flag); in parallel arrays swap every array at the same indexes; use the sort the question names ({{lesson:6.15}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Compare and contrast' bubble sort and selection sort, or 'evaluate' one for a data set → similarities: both use nested loops, take O(n²) time in the worst case and sort in place with O(1) extra memory; differences: bubble sort with a flag stops after a pass with no swaps, so it is O(n) on sorted data and quick when every item is near its place, whereas selection sort always makes n − 1 passes (O(n²) in every case) but at most n − 1 swaps, which suits items that are costly to move ({{lesson:6.15}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Construct a recursive method', 'trace' one, or 'explain why a run-time error might occur' → construct: a base case that returns without calling again, one recursive call whose argument moves towards it (such as `n - 1`), and, in a method that returns a value, a return on every path that combines the returned value with the current item; trace: going down, write each call with its arguments until the base case, then coming back up each waiting call finishes with the value returned to it (with one recursive call, lines after it print deepest call first); error: each call is stored on the call stack, and if the base case is never reached or a large input makes the calls very deep, the stack runs out of memory, a stack overflow ({{lesson:6.17}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Describe the steps of quicksort' or 'explain its time complexity' → if the part has fewer than two items, stop; choose a pivot, such as the last item; partition so smaller items go before it and the rest after, leaving the pivot in its final place; repeat on the part before the pivot and on the part after it, leaving the pivot out; it is O(n log n) on average but O(n²) when every pivot is the smallest or largest item of its part, as with sorted data and the last item as pivot ({{lesson:6.16}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Describe the steps' of an algorithm that reads one file and writes another → open the source file for reading; open the target in write mode to replace what it holds, or append mode to keep it; set any counter; loop until the end of the source file, reading one line per pass; convert the line before comparing it with a number, as every line read is a string; write each kept value followed by a newline; close both files ({{lesson:6.18}})",
+      "tag": "learn",
+      "level": "SL"
+    }
+  ]
+}

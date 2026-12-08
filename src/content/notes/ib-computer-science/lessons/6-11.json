@@ -307,7 +307,7 @@
         {
           "type": "figure",
           "id": "6-11-while-flowchart",
-          "alt": "Flowchart of the cell-count loop. Start leads down to a process box, cells = 45 and hours = 0, then down to a decision, cells < 1000? Yes goes down to a process box, cells = cells times 2 and hours = hours + 1. From that box an arrow runs out to the left and back up into the left side of the decision, so the condition is tested again before every pass. No goes right from the decision to an output box, Output hours and cells, which leads down to Stop.",
+          "alt": "Flowchart of the cell-count loop. Start leads down to a process box, cells = 45 and hours = 0, then down to a decision, cells < 1000? Yes goes down to a process box, cells = cells times 2 and hours = hours + 1. From that box an arrow runs out to the left and back up into the left side of the decision, so the condition is tested again before every pass. No goes right from the decision to an output box, Output hours, cells, which leads down to Stop.",
           "caption": "A while loop as a [[flowchart|flowchart]]: the decision comes before the body, and the arrow loops back to it."
         },
         {
@@ -691,41 +691,45 @@
         },
         {
           "type": "example",
-          "id": "ex-describe-pin",
-          "question": "A smart lock stores a 4-digit PIN. A user gets at most 3 attempts to enter it. Without writing code, describe the steps of an algorithm that unlocks the door after a correct PIN, or locks the user out after 3 wrong attempts. [5]",
+          "id": "ex-describe-drill",
+          "question": "A basketball drill ends when a player has scored 5 baskets or has taken 20 shots, whichever comes first. Without writing code, describe the steps of an algorithm that records the drill and outputs Passed if the player scored 5 baskets, or Failed otherwise. [5]",
           "steps": [
             "Paper 2's algorithmic-thinking question wants numbered steps in words, one marking point each.",
-            "The loop has two ways to stop, so its condition joins two tests with and: keep going while the PIN is still wrong and fewer than 3 attempts have been used.",
+            "The loop has two ways to stop, so its condition joins two tests with and: keep going while fewer than 5 baskets have been scored and fewer than 20 shots have been taken.",
             "Say where the loop goes back to, and put the final output after the loop."
           ],
-          "answer": "1. Set attempts to 0 and correct to false. 2. Input a PIN and add 1 to attempts. 3. If the PIN matches the stored PIN, set correct to true. 4. Repeat from step 2 while correct is false and attempts is less than 3. 5. After the loop, output Unlocked if correct is true, and Locked out otherwise.",
+          "answer": "1. Set baskets to 0 and shots to 0. 2. Input the result of the next shot and add 1 to shots. 3. If the shot scored, add 1 to baskets. 4. Repeat from step 2 while baskets is less than 5 and shots is less than 20. 5. After the loop, output Passed if baskets is 5, and Failed otherwise.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "initialise attempts and flag; input and count; compare with stored PIN; repeat while not correct and attempts < 3; output after the loop",
+            "truth": "initialise both counters; input a shot and count it; count baskets; repeat while baskets < 5 and shots < 20; output after the loop",
             "requires": [
               [
-                "attempts to 0"
+                "baskets to 0",
+                "shots to 0"
               ],
               [
-                "add 1 to attempts"
+                "add 1 to shots"
               ],
               [
-                "matches the stored"
+                "add 1 to baskets"
               ],
               [
                 "repeat from step 2"
               ],
               [
-                "less than 3"
+                "less than 5"
+              ],
+              [
+                "less than 20"
               ],
               [
                 "after the loop"
               ]
             ],
             "forbids": [
-              "exactly 3 times",
-              "repeat 3 times"
+              "exactly 20 times",
+              "repeat 20 times"
             ]
           }
         }
@@ -769,10 +773,9 @@
     }
   ],
   "mistakes": [
-    "Reading `range(1, 10)` or `i < 10` as running up to 10. Both stop at 9; use `range(1, 11)` or `i <= 10` to include 10.",
     "Setting a counter or total to 0 inside the loop. It then restarts on every pass; set it once, before the loop.",
     "Starting a running smallest value at 0. If every value is above 0 the answer is wrongly 0; start at the first item instead.",
-    "Changing the loop variable only inside an if, or not at all. When the if is false the condition never changes, giving an infinite loop.",
+    "Changing a `while` loop's variable only inside an if, or not at all. When the if is false the condition never changes, giving an infinite loop.",
     "Printing the result inside the loop when the question wants one output. Put the output or `return` after the loop ends."
   ],
   "examTips": [

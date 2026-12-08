@@ -124,7 +124,7 @@
         },
         {
           "type": "text",
-          "text": "It is like the headings of a form, not the filled-in forms. New records change the data, not the schema."
+          "text": "A [[database-schema|schema]] is like the headings of a form, not the filled-in forms. New records change the data, not the schema."
         },
         {
           "type": "text",
@@ -242,7 +242,8 @@
         {
           "type": "figure",
           "id": "3-2-gym-logical",
-          "alt": "Logical schema for the same gym: three table boxes, each listing its fields. MEMBER, on the left: MemberID (PK), FirstName, Surname, Phone, JoinDate. BOOKING, in the middle: BookingID (PK), MemberID (FK), WorkshopID (FK), BookedOn, Paid. WORKSHOP, on the right: WorkshopID (PK), Activity, StartTime, Places, Price. A line labelled MemberID joins BOOKING to MEMBER, marked M at BOOKING and 1 at MEMBER. A line labelled WorkshopID joins BOOKING to WORKSHOP, marked M at BOOKING and 1 at WORKSHOP."
+          "alt": "Logical schema for the same gym: three table boxes, each listing its fields. MEMBER, on the left: MemberID (PK), FirstName, Surname, Phone, JoinDate. BOOKING, in the middle: BookingID (PK), MemberID (FK), WorkshopID (FK), BookedOn, Paid. WORKSHOP, on the right: WorkshopID (PK), Activity, StartTime, Places, Price. An arrow labelled MemberID points left from BOOKING into MEMBER; it is marked M at the BOOKING end and 1 at the MEMBER end. An arrow labelled WorkshopID points right from BOOKING into WORKSHOP; it is marked M at the BOOKING end and 1 at the WORKSHOP end.",
+          "caption": "The same design as tables. Each arrow runs from a foreign key to the primary key it matches."
         },
         {
           "type": "text",
@@ -419,7 +420,7 @@
         },
         {
           "type": "text",
-          "text": "Every field gets a data type in the physical schema. These are the common types in a [[relational-database|relational database]]; names vary a little between systems."
+          "text": "Every field gets a [[data-type|data type]] in the physical schema. These are the common types in a [[relational-database|relational database]]; names vary a little between systems."
         },
         {
           "type": "text",
@@ -588,7 +589,7 @@
         },
         {
           "type": "text",
-          "text": "Too small. A value that doesn't fit is cut short or rejected, depending on the DBMS. A 17-letter surname won't fit in VARCHAR(12)."
+          "text": "Too small. A value that doesn't fit is cut short or rejected, depending on the DBMS (SQLite is an exception: it ignores the size). A 17-letter surname won't fit in VARCHAR(12)."
         },
         {
           "type": "text",
@@ -799,7 +800,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Wrong data type: numbers stored as text sort character by character (100 before 9) and can't be calculated with directly; labels stored as numbers lose leading zeros; dates stored as DD/MM/YYYY text sort by day, not date; too small a size cuts off or rejects values; an oversized fixed-length type such as CHAR wastes storage."
+          "text": "Wrong data type: numbers stored as text sort character by character (100 before 9) and can't be calculated with directly; labels stored as numbers lose leading zeros; dates stored as DD/MM/YYYY text sort by day, not date; too small a size cuts off or rejects values in most DBMSs; an oversized fixed-length type such as CHAR wastes storage."
         }
       ]
     }

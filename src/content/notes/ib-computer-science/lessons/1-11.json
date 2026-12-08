@@ -118,7 +118,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A car's courtesy light should come on when the driver's door or the passenger's door is open. Before building the circuit, an engineer lists every combination of the two door sensors and what the light does for each."
+          "text": "A car's courtesy light should come on when the driver's door or the passenger's door is open. Before building the circuit, an engineer lists every combination of the two door sensors and what the light does for each: a [[truth-table|truth table]]."
         },
         {
           "type": "definition",
@@ -138,7 +138,7 @@
         },
         {
           "type": "text",
-          "text": "Order of operations. With no brackets, work out NOT first, then AND, then OR. So NOT A OR B AND C means $\\overline{A} + (B \\cdot C)$."
+          "text": "Order of operations. In a [[boolean-expression|Boolean expression]] with no brackets, work out NOT first, then AND, then OR. So NOT A OR B AND C means $\\overline{A} + (B \\cdot C)$."
         },
         {
           "type": "text",
@@ -153,7 +153,7 @@
             "Add a working column for each bracket, then OR them: $\\begin{array}{cc|c|c|c} A & B & \\overline{A} \\cdot B & A \\cdot \\overline{B} & X \\\\ \\hline 0 & 0 & 0 & 0 & 0 \\\\ 0 & 1 & 1 & 0 & 1 \\\\ 1 & 0 & 0 & 1 & 1 \\\\ 1 & 1 & 0 & 0 & 0 \\end{array}$",
             "X is 1 exactly when the inputs differ: this is A XOR B."
           ],
-          "answer": "Output column X, rows 00 to 11: 0 1 1 0",
+          "answer": "Output column X, rows 00 to 11: $0\\ 1\\ 1\\ 0$",
           "video": null,
           "verify": {
             "kind": "boolean",
@@ -178,7 +178,7 @@
             "X is 1 when P and Q are both 1: $\\begin{array}{ccc|c|c|c} A & B & C & P & Q & X \\\\ \\hline 0 & 0 & 0 & 0 & 1 & 0 \\\\ 0 & 0 & 1 & 0 & 1 & 0 \\\\ 0 & 1 & 0 & 1 & 1 & 1 \\\\ 0 & 1 & 1 & 1 & 0 & 0 \\\\ 1 & 0 & 0 & 1 & 1 & 1 \\\\ 1 & 0 & 1 & 1 & 1 & 1 \\\\ 1 & 1 & 0 & 1 & 1 & 1 \\\\ 1 & 1 & 1 & 1 & 0 & 0 \\end{array}$",
             "Check row 011 on the circuit: OR gives 1, NAND gives 0, so AND gives 0."
           ],
-          "answer": "Output column X, rows 000 to 111: 0 0 1 0 1 1 1 0",
+          "answer": "Output column X, rows 000 to 111: $0\\ 0\\ 1\\ 0\\ 1\\ 1\\ 1\\ 0$",
           "video": null,
           "verify": {
             "kind": "boolean",
@@ -210,23 +210,23 @@
           "hint": "Work out A OR B, invert it, then OR with C.",
           "options": [
             {
-              "text": "1 1 0 1 0 1 0 1",
+              "text": "$1\\ 1\\ 0\\ 1\\ 0\\ 1\\ 0\\ 1$",
               "correct": true
             },
             {
-              "text": "1 1 1 1 0 1 1 1",
+              "text": "$1\\ 1\\ 1\\ 1\\ 0\\ 1\\ 1\\ 1$",
               "correct": false
             },
             {
-              "text": "1 1 1 1 1 1 0 1",
+              "text": "$1\\ 1\\ 1\\ 1\\ 1\\ 1\\ 0\\ 1$",
               "correct": false
             },
             {
-              "text": "1 0 0 0 0 0 0 0",
+              "text": "$1\\ 0\\ 0\\ 0\\ 0\\ 0\\ 0\\ 0$",
               "correct": false
             }
           ],
-          "explain": "NOT (A OR B) is 1 only in rows 000 and 001. OR with C adds every row where C is 1. Inverting only A gives 1 1 1 1 0 1 1 1; inverting A and B separately gives 1 1 1 1 1 1 0 1; putting C under the NOT too gives 1 0 0 0 0 0 0 0.",
+          "explain": "NOT (A OR B) is 1 only in rows 000 and 001. OR with C adds every row where C is 1. Inverting only A gives $1\\ 1\\ 1\\ 1\\ 0\\ 1\\ 1\\ 1$; inverting A and B separately gives $1\\ 1\\ 1\\ 1\\ 1\\ 1\\ 0\\ 1$; putting C under the NOT too gives $1\\ 0\\ 0\\ 0\\ 0\\ 0\\ 0\\ 0$.",
           "verify": {
             "kind": "boolean",
             "truth": "NOT (A OR B) OR C",
@@ -260,7 +260,7 @@
             "Count the 1s in each row; X is 1 when there are two or three: $\\begin{array}{ccc|c} A & B & C & X \\\\ \\hline 0 & 0 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 1 & 1 & 1 \\\\ 1 & 0 & 0 & 0 \\\\ 1 & 0 & 1 & 1 \\\\ 1 & 1 & 0 & 1 \\\\ 1 & 1 & 1 & 1 \\end{array}$",
             "Each of the four 1-rows gives one AND term, so $X = \\overline{A} \\cdot B \\cdot C + A \\cdot \\overline{B} \\cdot C + A \\cdot B \\cdot \\overline{C} + A \\cdot B \\cdot C$. The sections below shorten it."
           ],
-          "answer": "Output column X, rows 000 to 111: 0 0 0 1 0 1 1 1",
+          "answer": "Output column X, rows 000 to 111: $0\\ 0\\ 0\\ 1\\ 0\\ 1\\ 1\\ 1$",
           "video": null,
           "verify": {
             "kind": "boolean",
@@ -278,7 +278,7 @@
             "A prime has exactly two factors, 1 and itself, so 2, 3, 5 and 7 are prime. 0, 1, 4 and 6 are not.",
             "Write P = 1 in rows 010, 011, 101 and 111: $\\begin{array}{ccc|c} A & B & C & P \\\\ \\hline 0 & 0 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 1 & 0 & 1 \\\\ 0 & 1 & 1 & 1 \\\\ 1 & 0 & 0 & 0 \\\\ 1 & 0 & 1 & 1 \\\\ 1 & 1 & 0 & 0 \\\\ 1 & 1 & 1 & 1 \\end{array}$"
           ],
-          "answer": "Output column P, rows 000 to 111: 0 0 1 1 0 1 0 1",
+          "answer": "Output column P, rows 000 to 111: $0\\ 0\\ 1\\ 1\\ 0\\ 1\\ 0\\ 1$",
           "video": null,
           "verify": {
             "kind": "boolean",
@@ -294,23 +294,23 @@
           "hint": "Write the rule as two AND terms joined by OR, then test each row.",
           "options": [
             {
-              "text": "0 1 0 1 1 1 0 0",
+              "text": "$0\\ 1\\ 0\\ 1\\ 1\\ 1\\ 0\\ 0$",
               "correct": true
             },
             {
-              "text": "0 1 0 1 0 0 1 1",
+              "text": "$0\\ 1\\ 0\\ 1\\ 0\\ 0\\ 1\\ 1$",
               "correct": false
             },
             {
-              "text": "0 1 0 1 1 1 0 1",
+              "text": "$0\\ 1\\ 0\\ 1\\ 1\\ 1\\ 0\\ 1$",
               "correct": false
             },
             {
-              "text": "0 0 0 0 0 1 0 0",
+              "text": "$0\\ 0\\ 0\\ 0\\ 0\\ 1\\ 0\\ 0$",
               "correct": false
             }
           ],
-          "explain": "W = (E AND NOT S) OR (NOT E AND L): rows 001 and 011 beep for the lights, rows 100 and 101 for the seatbelt. Dropping \"engine off\" wrongly adds row 111.",
+          "explain": "W = (E AND NOT S) OR (NOT E AND L): rows 001 and 011 beep for the lights, rows 100 and 101 for the seatbelt. Dropping \"engine off\" wrongly adds row 111; reading \"unfastened\" as S = 1 swaps the seatbelt rows; joining the two rules with AND leaves only row 101.",
           "verify": {
             "kind": "boolean",
             "truth": "(E AND NOT S) OR (NOT E AND L)",
@@ -355,7 +355,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Two circuits can have the same truth table while one needs six gates and the other two. The smaller one costs less to make and uses less power, so designers simplify before they build."
+          "text": "Two circuits can have the same truth table while one needs six gates and the other two. The smaller one costs less to make and uses less power, so designers simplify with [[boolean-algebra|Boolean algebra]] or a Karnaugh map before they build."
         },
         {
           "type": "definition",
@@ -487,7 +487,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "With algebra it is easy to miss a rule or stop too early. A Karnaugh map makes simplifying visual: redraw the truth table as a grid and circle blocks of 1s."
+          "text": "With algebra it is easy to miss a rule or stop too early. A [[karnaugh-map-k-map|Karnaugh map]] makes simplifying visual: redraw the truth table as a grid and circle blocks of 1s."
         },
         {
           "type": "definition",
@@ -648,7 +648,7 @@
             "P is 1 only in rows 000 and 001. Q is 1 only in rows 000 and 010. R is 1 in rows 011 and 111.",
             "X is 1 when any of P, Q or R is 1: $\\begin{array}{ccc|c|c|c|c} A & B & C & P & Q & R & X \\\\ \\hline 0 & 0 & 0 & 1 & 1 & 0 & 1 \\\\ 0 & 0 & 1 & 1 & 0 & 0 & 1 \\\\ 0 & 1 & 0 & 0 & 1 & 0 & 1 \\\\ 0 & 1 & 1 & 0 & 0 & 1 & 1 \\\\ 1 & 0 & 0 & 0 & 0 & 0 & 0 \\\\ 1 & 0 & 1 & 0 & 0 & 0 & 0 \\\\ 1 & 1 & 0 & 0 & 0 & 0 & 0 \\\\ 1 & 1 & 1 & 0 & 0 & 1 & 1 \\end{array}$"
           ],
-          "answer": "Output column X, rows 000 to 111: 1 1 1 1 0 0 0 1",
+          "answer": "Output column X, rows 000 to 111: $1\\ 1\\ 1\\ 1\\ 0\\ 0\\ 0\\ 1$",
           "video": null,
           "verify": {
             "kind": "boolean",

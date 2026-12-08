@@ -293,7 +293,7 @@
         },
         {
           "type": "text",
-          "text": "How. The DBMS locks the records a transaction is using. While order A holds the lock on the sourdough record, order B must wait. B reads the stock only after A has committed and released the lock."
+          "text": "How. The DBMS locks each record a transaction reads in order to change, and keeps the lock until the transaction commits. Order A locks the sourdough record when it reads the stock, so order B must wait. B reads the stock only after A has committed and released the lock."
         },
         {
           "type": "text",
@@ -304,11 +304,11 @@
           "id": "ex-isolation-bakery",
           "question": "Use the bakery table above. Explain how isolation stops order A's update being lost. [3]",
           "steps": [
-            "Say what the DBMS does when order A starts to change the record.",
+            "Say what the DBMS does when order A reads the record it will change.",
             "Say what order B must do while A holds the lock.",
             "Finish with what B reads and writes, and why nothing is lost."
           ],
-          "answer": "Isolation makes the DBMS lock the sourdough record while order A changes it. Order B must wait until order A has committed and released the lock before it can read the stock. Order B then reads the new value, 10, not 12, and writes 5, so neither order's update is lost.",
+          "answer": "Isolation makes the DBMS lock the sourdough record as soon as order A reads the stock, and keep it locked until A commits. Order B must wait until order A has committed and released the lock before it can read the stock. Order B then reads the new value, 10, not 12, and writes 5, so neither order's update is lost.",
           "video": null,
           "verify": {
             "kind": "explanation",
@@ -791,7 +791,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Lost update: two transactions read the same value before either writes, so the second write overwrites the first. Isolation prevents it by locking the record until the first transaction commits."
+          "text": "Lost update: two transactions read the same value before either writes, so the second write overwrites the first. Isolation prevents it by locking the record from the first transaction's read until it commits, so the second must wait."
         },
         {
           "type": "fact",

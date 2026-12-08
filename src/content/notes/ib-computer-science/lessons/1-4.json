@@ -763,7 +763,7 @@
   ],
   "mistakes": [
     "Writing that pipelining makes each instruction faster. Each instruction still passes through every stage; what rises is the number of instructions finished per second.",
-    "Counting $n$ cycles for $n$ instructions in a pipeline. The first instruction needs all $k$ stages before any finishes, so the total is $k + n - 1$.",
+    "Counting $n$ cycles for $n$ instructions in a pipeline. The first instruction needs all $k$ stages before any finishes, so with no stalls the total is $k + n - 1$.",
     "Describing write-back as saving to the hard disk. It writes the result to a register, or to memory for a store.",
     "Saying the cores of a multi-core processor share one control unit or one program counter. Each core has its own CU, ALU, registers and pipeline.",
     "Claiming that 4 cores make any program 4 times as fast. A single thread runs on one core, and parts of a job that must run in order gain nothing."

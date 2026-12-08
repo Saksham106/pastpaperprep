@@ -27,7 +27,7 @@
       ]
     },
     {
-      "text": "Compare static and dynamic routing by configuration, maintenance, complexity, resource use, convergence, scalability and network size, and judge which suits a given network.",
+      "text": "Distinguish between static and dynamic routing by configuration, maintenance, complexity, resource use, convergence, scalability and network size, and judge which suits a given network.",
       "bullets": [
         "A2.3.4"
       ]
@@ -143,7 +143,7 @@
         },
         {
           "type": "text",
-          "text": "Router A's routing table below uses the routes with the fewest hops. A hop is one link between routers, so router C's LAN is 2 hops away through B."
+          "text": "Router A's [[routing-table|routing table]] below uses the routes with the fewest hops. A hop is one link between routers, so router C's LAN is 2 hops away through B."
         },
         {
           "type": "text",
@@ -167,7 +167,7 @@
         },
         {
           "type": "text",
-          "text": "Where do the entries come from? A router adds its directly connected networks itself once its ports are set up. Every other entry is either typed in by a person (static routing) or learned from other routers (dynamic routing)."
+          "text": "Where do the entries come from? A router adds its directly connected networks itself once its ports are set up. Every other entry is either typed in by a person ([[static-routing|static routing]]) or learned from other routers ([[dynamic-routing|dynamic routing]])."
         },
         {
           "type": "mistake",
@@ -638,7 +638,7 @@
         {
           "type": "example",
           "id": "ex-compare-resources",
-          "question": "Compare static routing and dynamic routing in terms of resource use and scalability. [4]",
+          "question": "Distinguish between static routing and dynamic routing in terms of resource use and scalability. [4]",
           "steps": [
             "Make one sentence per factor, naming both methods with \"whereas\".",
             "Give the reason in each half of the sentence."
@@ -796,11 +796,10 @@
     "Saying a statically routed network finds a new path when a link fails. Static routes stay fixed; only an administrator can change them, so packets are lost until then.",
     "Writing that dynamic routing needs no configuration. An administrator still sets up the routing protocol on each router; after that, the routes are learned automatically.",
     "Calling dynamic routing always the better choice. It costs bandwidth, processing power and complexity, so a small network with one path out is better served by static routing.",
-    "Giving the destination as the next hop. The next hop is the neighbouring router a packet goes to next, not the final network or router.",
     "Mixing up static and dynamic routing with static and dynamic IP addresses. Routing decides the paths between networks; IP addressing decides how a device gets its address."
   ],
   "examTips": [
-    "\"Compare\" static and dynamic routing (Paper 1, section A): use the guide's factors (configuration, maintenance, complexity, resource use, convergence, scalability, network size), and name both methods in every point, linked by \"whereas\".",
+    "\"Distinguish between\" static and dynamic routing (Paper 1, section A): use the guide's factors (configuration, maintenance, complexity, resource use, convergence, scalability, network size), and name both methods in every point, linked by \"whereas\".",
     "\"Explain\" how dynamic routing handles a failed link: give the sequence, one point per sentence: routers detect the failure, send updates, recalculate, change their routing tables, and converge on the new route.",
     "\"Evaluate\" or \"discuss\" a routing choice for a scenario: pick the factors the scenario stresses (number of routers, spare paths, growth, staff skills), weigh advantages against disadvantages for that network, and end with a justified judgement."
   ],

@@ -270,7 +270,7 @@
         },
         {
           "type": "text",
-          "text": "Connectionless means no set-up: each datagram is addressed and sent independently, at once. Mark schemes also accept \"stateless\". UDP can still detect a damaged datagram with a checksum and drop it; it never asks for it again."
+          "text": "Mark schemes accept \"stateless\" as well as \"connectionless\". UDP can still detect a damaged datagram with a checksum and drop it; it never asks for it again."
         },
         {
           "type": "text",
@@ -564,7 +564,7 @@
         },
         {
           "type": "text",
-          "text": "Every device on a network needs an [[ip-address|IP address]] ({{lesson:2.8}}). Setting each one by hand is slow, and two devices given the same address clash."
+          "text": "Every device on a network needs an [[ip-address|IP address]] ({{lesson:2.8}})."
         },
         {
           "type": "definition",
@@ -604,7 +604,7 @@
         },
         {
           "type": "text",
-          "text": "Benefits: no manual set-up, no two devices sharing an address, and reused addresses, so a small pool serves many visitors. Limitation: printers and servers must keep one address, so they get a [[static-ip-address|static IP address]] or a reserved one."
+          "text": "Benefits: no typing addresses by hand, no two devices given the same address, and a small pool serves many visitors because addresses are reused. Limitation: printers and servers must keep one address, so they get a [[static-ip-address|static IP address]] or a reserved one."
         },
         {
           "type": "hlNote",
@@ -676,23 +676,23 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Sending a parcel abroad: you write the letter, the post office packs and labels it, depots route it, and vans and planes carry it. Each stage does one job. The [[tcp-ip-model|TCP/IP model]] splits network communication the same way, into the four layers from {{lesson:2.2}}."
+          "text": "The four layers from {{lesson:2.2}} each have a role, and together they deliver data reliably."
         },
         {
           "type": "text",
-          "text": "[[application-layer|Application layer]]. Holds the protocols applications use, such as HTTP and DHCP. It puts the data into the right form, such as an HTTP request, and passes it down."
+          "text": "[[application-layer|Application layer]]. Puts the data into the form its protocol sets, such as an HTTP request, and passes it down."
         },
         {
           "type": "text",
-          "text": "[[transport-layer|Transport layer]]. Links a program on one device to a program on the other. It splits the data into segments and adds a header with port numbers, which pick out the receiving program, such as the web server. With TCP it also numbers segments, acknowledges them and resends what is lost."
+          "text": "[[transport-layer|Transport layer]]. Links a program on one device to a program on the other. Its header holds the port numbers, which pick out the receiving program, and with TCP the sequence numbers."
         },
         {
           "type": "text",
-          "text": "[[internet-layer|Internet layer]]. Adds a header with the source and destination [[ip-address|IP addresses]], making each segment a packet. [[router|Routers]] read it to forward the packet from network to network. Delivery is best effort: a lost packet isn't resent here."
+          "text": "[[internet-layer|Internet layer]]. Its header holds the source and destination [[ip-address|IP addresses]], which [[router|routers]] read to forward the packet from network to network."
         },
         {
           "type": "text",
-          "text": "[[network-interface-layer|Network interface layer]]. Puts each packet into a frame, with the [[mac-address|MAC addresses]] of this link's sender and receiver and an error check. It sends the frame as signals over the medium, such as a cable or Wi-Fi. The receiving end uses the error check to detect a damaged frame, and discards it."
+          "text": "[[network-interface-layer|Network interface layer]]. Its frame holds the [[mac-address|MAC addresses]] of this link's sender and receiver and an error check, and it sends the frame as signals over the medium, such as a cable or Wi-Fi."
         },
         {
           "type": "text",
@@ -710,7 +710,7 @@
         },
         {
           "type": "text",
-          "text": "Reliability comes from the layers together. The network interface layer drops damaged frames, and the internet layer may lose packets. TCP resends any segment that is never acknowledged and rebuilds the order from sequence numbers, so the application at the far end gets all the data, in order."
+          "text": "Reliability comes from the layers together. The receiving network interface layer discards a damaged frame, and the internet layer delivers on a best-effort basis, so a lost packet isn't resent there. TCP resends any segment that is never acknowledged and rebuilds the order from sequence numbers, so the application at the far end gets all the data, in order."
         },
         {
           "type": "example",
@@ -856,8 +856,7 @@
     "Writing that UDP has no error checking. It can detect a damaged datagram with a checksum; what it lacks is acknowledgements and resending.",
     "Claiming HTTPS stops interception. Packets can still be captured; encryption means they can't be read.",
     "Calling a whole URL a domain name. The domain name is one part; the URL also gives the protocol and the path.",
-    "Saying DHCP gives a permanent address. It lends one for a lease, and the address returns to the pool if the lease ends unrenewed.",
-    "HL: Mixing up the layers' addresses. Port numbers belong to the transport layer, IP addresses to the internet layer and MAC addresses to the network interface layer."
+    "Saying DHCP gives a permanent address. It lends one for a lease, and the address returns to the pool if the lease ends unrenewed."
   ],
   "examTips": [
     "\"Identify two characteristics\" of TCP, UDP, HTTP or HTTPS (Paper 1, section A): one short fact per mark, such as \"connection-oriented\" or \"encrypts the data\".",
@@ -865,5 +864,5 @@
     "\"Explain why\" a scenario uses UDP or TCP: link the protocol's feature to an effect in that scenario. For a call: no resending means no waiting, and a late sound is useless anyway.",
     "HL: \"Describe the function\" of a TCP/IP layer: the 2027 specimen mark scheme gives a mark for what it does and one for expanding how, such as the addresses it adds and who reads them."
   ],
-  "readingMinutes": 34
+  "readingMinutes": 33
 }

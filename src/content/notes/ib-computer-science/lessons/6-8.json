@@ -123,19 +123,19 @@
     },
     {
      "type": "text",
-     "text": "A program uses a stack through four operations. It never reaches into the middle."
+     "text": "A program uses a [[stack|stack]] through four operations. It never reaches into the middle."
     },
     {
      "type": "text",
-     "text": "Push. `push(x)` adds `x` to the top of the stack, above every item already there."
+     "text": "[[push|Push]]. `push(x)` adds `x` to the top of the stack, above every item already there."
     },
     {
      "type": "text",
-     "text": "Pop. `pop()` removes the top item and returns it. The item below becomes the new top."
+     "text": "[[pop|Pop]]. `pop()` removes the top item and returns it. The item below becomes the new top."
     },
     {
      "type": "text",
-     "text": "Peek. `peek()` returns the top item without removing it, so the stack doesn't change."
+     "text": "[[peek|Peek]]. `peek()` returns the top item without removing it, so the stack doesn't change."
     },
     {
      "type": "text",
@@ -144,7 +144,7 @@
     {
      "type": "figure",
      "id": "6-8-push-pop",
-     "alt": "Three stacks drawn as columns of cells, side by side, each with an arrow labelled top pointing at its highest cell. The first column, labelled after push 14, 27, 9, holds 14 at the bottom, 27 above it and 9 at the top. The second column, labelled after pop, holds 14 at the bottom and 27 at the top: 9 has gone. The third column, labelled after push 31, holds 14 at the bottom, 27 above it and 31 at the top.",
+     "alt": "Three stacks drawn as columns of cells, side by side, each with an arrow labelled top pointing at its highest cell, which is highlighted. The first column, labelled after push 14, 27, 9, holds 14 at the bottom, 27 above it and 9 at the top. The second column, labelled after pop, holds 14 at the bottom and 27 at the top: 9 has gone. The third column, labelled after push 31, holds 14 at the bottom, 27 above it and 31 at the top.",
      "caption": "Figure 1: push 14, 27 and 9, then pop (which returns 9), then push 31."
     },
     {
@@ -260,7 +260,7 @@
     {
      "type": "figure",
      "id": "6-8-array-stack",
-     "alt": "One row of four array cells, labelled items, with the indexes 0 to 3 written above them, holding 14, 27, 9 and 0. The cells at indexes 0 and 1, holding 14 and 27, are the stack. The cells at indexes 2 and 3, holding 9 and 0, are greyed out because they are not part of the stack. An arrow labelled top points up at index 1, the cell holding 27.",
+     "alt": "One row of four array cells, labelled items, with the indexes 0 to 3 written above them, holding 14, 27, 9 and 0. The cells at indexes 0 and 1, holding 14 and 27, are the stack. The cells at indexes 2 and 3, holding 9 and 0, are greyed out because they are not part of the stack. An arrow labelled top points up at index 1, the cell holding 27, which is highlighted.",
      "caption": "Figure 2: the array just after `pop()` returned 9."
     },
     {
@@ -560,7 +560,7 @@
     },
     {
      "type": "text",
-     "text": "Method calls. Each call pushes a record of its local variables and return address onto the call stack; when the method ends, the record is popped and the program carries on where it left off. Calls nested too deeply fill this memory: a stack overflow error."
+     "text": "Method calls. Each call pushes a record of its local variables and return address onto the call stack; when the method ends, the record is popped and the program carries on where it left off. Calls nested too deeply fill this memory: a stack overflow (Java throws a `StackOverflowError`; Python stops sooner, at a depth limit, with a `RecursionError`)."
     },
     {
      "type": "hlNote",

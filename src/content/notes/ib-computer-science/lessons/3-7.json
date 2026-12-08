@@ -141,7 +141,7 @@
         },
         {
           "type": "text",
-          "text": "Here is the same data denormalized into one CONCERT_LISTING table. Each concert row carries its own copy of the venue's name and city."
+          "text": "Here is the same data [[denormalization|denormalized]] into one CONCERT_LISTING table. Each concert row carries its own copy of the venue's name and city."
         },
         {
           "type": "text",
@@ -165,14 +165,14 @@
         },
         {
           "type": "text",
-          "text": "Denormalized: weaknesses. Repeated data takes more storage. A change must be made in every copy, so writes are slower. If one copy is missed, two rows disagree and the data is inconsistent."
+          "text": "Denormalized: weaknesses. Repeated data takes more storage. A change to a copied fact must be made in every copy, so it is slower to save. If one copy is missed, two rows disagree and the data is inconsistent."
         },
         {
           "type": "example",
           "id": "ex-compare-designs",
-          "question": "Compare the normalized design (VENUE and CONCERT) with the denormalized design (CONCERT_LISTING) above, with reference to storage and to renaming a venue. [4]",
+          "question": "Distinguish between the normalized design (VENUE and CONCERT) and the denormalized design (CONCERT_LISTING) above, with reference to storage and to renaming a venue. [4]",
           "steps": [
-            "Compare means name both designs in every point. Join each pair with \"whereas\".",
+            "Distinguish asks for differences: name both designs in every point. Join each pair with \"whereas\".",
             "First pair: how often a venue's details are stored, and what that does to storage.",
             "Second pair: how many rows a rename changes, and what happens if one is missed."
           ],
@@ -515,13 +515,13 @@
         {
           "type": "code",
           "id": "code-distinct-names",
-          "sql": "SELECT DISTINCT VenueName\nFROM CONCERT_LISTING\nWHERE VenueID = 2;",
-          "caption": "Each different name stored for venue 2. DISTINCT lists each different value once."
+          "sql": "SELECT DISTINCT VenueName\nFROM CONCERT_LISTING\nWHERE VenueID = 2\nORDER BY VenueName;",
+          "caption": "Each different name stored for venue 2. DISTINCT lists each different value once, and ORDER BY sorts them A to Z."
         },
         {
           "type": "check",
           "id": "check-distinct-output",
-          "prompt": "Run the query above in your head on the table after the careless update. What does it print? Rows come out in table order.",
+          "prompt": "Run the query above in your head on the table after the careless update. What does it print?",
           "hint": "Pick out the rows with VenueID 2, then list each different VenueName once.",
           "options": [
             {
@@ -672,7 +672,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Denormalized: fewer joins, so reads can be faster and queries simpler; but more storage, slower writes because every copy must change, and inconsistent data if a copy is missed."
+          "text": "Denormalized: fewer joins, so reads can be faster and queries simpler; but more storage, slower updates to a copied fact because every copy must change, and inconsistent data if a copy is missed."
         },
         {
           "type": "fact",
@@ -692,7 +692,7 @@
   ],
   "examTips": [
     "\"Explain why denormalizing improves performance\": write the chain in links: fewer tables to read, so fewer joins, so less work per query, so faster responses. Each link is a separate point.",
-    "\"Compare normalized and denormalized databases\": name both designs in every sentence and use \"whereas\". A list of facts about only one design is not a comparison.",
+    "\"Distinguish between normalized and denormalized databases\": name both designs in every sentence and use \"whereas\". A list of facts about only one design gives no differences.",
     "\"Evaluate\" or \"discuss\" (Paper 1, section A or B): tie each point to the scenario's users (in section B, the case study's) and how often its data is read and changed, then end with a justified judgement."
   ],
   "readingMinutes": 26

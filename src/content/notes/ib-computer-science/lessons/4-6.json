@@ -33,7 +33,7 @@
       ]
     },
     {
-      "text": "Explain and evaluate decision trees for medical diagnosis, and compare K-NN with decision trees.",
+      "text": "Explain and evaluate decision trees for medical diagnosis, and compare and contrast K-NN and decision trees.",
       "bullets": [
         "A4.3.2"
       ]
@@ -116,8 +116,8 @@
     },
     {
       "type": "check",
-      "id": "before-normalise",
-      "prompt": "A feature ranges from 20 to 70 in the training data. Using min–max normalisation to the range 0 to 1, what does the value 45 become?",
+      "id": "before-normalize",
+      "prompt": "A feature ranges from 20 to 70 in the training data. Using min–max normalization to the range 0 to 1, what does the value 45 become?",
       "hint": "Subtract the minimum, then divide by the range.",
       "answer": {
         "value": 0.5,
@@ -152,7 +152,7 @@
         },
         {
           "type": "text",
-          "text": "It is [[supervised-learning|supervised learning]]. Training: an algorithm learns how the [[feature|features]] of labelled examples relate to their classes. Prediction: the trained [[model|model]] outputs a class for a new data point."
+          "text": "It is [[supervised-learning|supervised learning]]: the [[model|model]] learns how the [[feature|features]] of labelled examples relate to their classes, then outputs a class for each new data point."
         },
         {
           "type": "text",
@@ -161,7 +161,7 @@
         {
           "type": "example",
           "id": "ex-compare-classification-clustering",
-          "question": "An airline holds data on millions of past passengers. Compare classification and cluster analysis as techniques for finding patterns in this data. [4]",
+          "question": "An airline holds data on millions of past passengers. Compare and contrast classification and cluster analysis as techniques for finding patterns in this data. [4]",
           "steps": [
             "Name both techniques in every sentence and link them with \"whereas\".",
             "Cover the data each one needs (labelled or not), what each one outputs, and what must be known in advance. Finish with one similarity."
@@ -251,7 +251,7 @@
         },
         {
           "type": "text",
-          "text": "4. Count the classes among those K neighbours. The most common class, the majority vote, is the prediction."
+          "text": "4. The most common class among those K neighbours, the majority vote, is the prediction."
         },
         {
           "type": "formula",
@@ -305,11 +305,11 @@
         },
         {
           "type": "text",
-          "text": "Scale the features. A feature measured in thousands swamps one measured in units, so [[normalization-data|normalise]] every feature to the same range first ({{lesson:4.3}})."
+          "text": "Scale the features. A feature with a range in the thousands swamps one with a range in units, so [[normalization-data|normalize]] every feature to the same range first ({{lesson:4.3}})."
         },
         {
           "type": "text",
-          "text": "Cost. K-NN compares every new point with every stored point, so it slows as the data grows and must keep all the data. With many features, distances mean less: the [[curse-of-dimensionality|curse of dimensionality]] ({{lesson:4.4}})."
+          "text": "Cost. K-NN compares every new point with every stored point, so it must keep all the data and slows as the data grows. With many features, distances mean less: the [[curse-of-dimensionality|curse of dimensionality]] ({{lesson:4.4}})."
         },
         {
           "type": "example",
@@ -318,14 +318,14 @@
           "steps": [
             "One marking point per sentence: prepare the features, measure the distances, pick the neighbours, take the vote."
           ],
-          "answer": "The new payment's features are normalised to the same scale as the stored payments, so the amount doesn't swamp the time of day. The distance from the new payment to every labelled payment in the training data is calculated. The K payments with the smallest distances are taken as its nearest neighbours. The new payment is given the class most common among those K neighbours, so it is flagged as fraud if most of them were fraud.",
+          "answer": "The new payment's features are normalized to the same scale as the stored payments, so the amount doesn't swamp the time of day. The distance from the new payment to every labelled payment in the training data is calculated. The K payments with the smallest distances are taken as its nearest neighbours. The new payment is given the class most common among those K neighbours, so it is flagged as fraud if most of them were fraud.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "normalise features; distance to every stored labelled payment; K smallest distances = neighbours; majority class",
+            "truth": "normalize features; distance to every stored labelled payment; K smallest distances = neighbours; majority class",
             "requires": [
               [
-                "normalised",
+                "normalized",
                 "same scale"
               ],
               "distance",
@@ -392,7 +392,7 @@
         {
           "type": "check",
           "id": "check-knn-scale",
-          "prompt": "A K-NN model uses two unnormalised features: yearly income in dollars (20,000 to 90,000) and age in years (18 to 70). What goes wrong?",
+          "prompt": "A K-NN model uses two unnormalized features: yearly income in dollars (20,000 to 90,000) and age in years (18 to 70). What goes wrong?",
           "hint": "Compare the size of a typical difference in each feature.",
           "options": [
             {
@@ -430,7 +430,7 @@
         },
         {
           "type": "text",
-          "text": "Collaborative filtering recommends items to a user from the ratings of other users with similar taste. [[k-nearest-neighbours|K-NN]] treats each user as a point whose coordinates are their ratings."
+          "text": "Collaborative filtering recommends items to a user from the ratings of other users with similar taste. With [[k-nearest-neighbours|K-NN]], each user is a point:"
         },
         {
           "type": "text",
@@ -508,12 +508,12 @@
         {
           "type": "figure",
           "id": "4-6-parcel-tree",
-          "alt": "Decision tree drawn top to bottom. The root node at the top asks: Storm forecast? Its Yes branch leads down-left to a node asking: Distance over 200 km? Its No branch leads down-right to a node asking: Weekend dispatch? From Distance over 200 km?, the Yes branch leads to a leaf labelled Late and the No branch to a leaf labelled On time. From Weekend dispatch?, the Yes branch leads to a leaf labelled Late and the No branch to a leaf labelled On time. A label on the left points to the root node, and the four leaves sit in a dashed frame labelled leaves.",
+          "alt": "Decision tree drawn top to bottom. The root node at the top asks: Storm forecast? Its Yes branch leads down-left to a node asking: Distance over 200 km? Its No branch leads down-right to a node asking: Weekend dispatch? From Distance over 200 km?, the Yes branch leads to a leaf labelled Late and the No branch to a leaf labelled On time. From Weekend dispatch?, the Yes branch leads to a leaf labelled Late and the No branch to a leaf labelled On time. A box on the left labelled root node has an arrow pointing to Storm forecast?, and the four leaves sit in a dashed frame labelled leaves.",
           "caption": "A tree learned from past parcels labelled late or on time. Each root-to-leaf path is one rule: no storm and weekend dispatch → late."
         },
         {
           "type": "text",
-          "text": "To classify a data point, start at the root, follow the branch that matches each test, and stop at a leaf: its class is the prediction. Only the features tested on that path are used."
+          "text": "A data point is classified using only the features tested on its path from the root to a leaf."
         },
         {
           "type": "text",
@@ -659,7 +659,7 @@
         },
         {
           "type": "text",
-          "text": "Strengths. A [[decision-tree|decision tree]] is transparent: anyone can follow the path, whereas K-NN only shows which past patients are similar. It is quick to use and needs no normalising, because each test looks at one feature."
+          "text": "Strengths. A [[decision-tree|decision tree]] is transparent, whereas K-NN only shows which past patients are similar. It is quick to use and needs no normalizing, because each test looks at one feature."
         },
         {
           "type": "text",
@@ -708,26 +708,26 @@
         {
           "type": "example",
           "id": "ex-compare-knn-tree",
-          "question": "Compare K-NN and decision trees as techniques for classifying new data. [4]",
+          "question": "Compare and contrast K-NN and decision trees as techniques for classifying new data. [4]",
           "steps": [
             "Give a similarity, then differences in how each works, explains itself and treats features, naming both with \"whereas\"."
           ],
-          "answer": "Both are supervised techniques that learn from labelled data and predict a discrete class for a new data point. K-NN simply stores the training data and does its work at prediction time, comparing the new point with every stored point, whereas a decision tree does its work during training and then classifies quickly by following one path. A decision tree's path of tests can be read as reasons for its prediction, whereas K-NN only shows which stored examples were nearest. K-NN needs its features normalised because it adds up differences across features, whereas a decision tree tests one feature at a time, so the features' scales don't matter.",
+          "answer": "Both are supervised techniques that learn from labelled data and predict a discrete class for a new data point. K-NN simply stores the training data and does its work at prediction time, comparing the new point with every stored point, whereas a decision tree does its work during training and then classifies quickly by following one path. A decision tree's path of tests can be read as reasons for its prediction, whereas K-NN only shows which stored examples were nearest. K-NN needs its features normalized because it adds up differences across features, whereas a decision tree tests one feature at a time, so the features' scales don't matter.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "both supervised, labelled, discrete class; K-NN work at prediction vs tree during training; tree explainable; K-NN needs normalising",
+            "truth": "both supervised, labelled, discrete class; K-NN work at prediction vs tree during training; tree explainable; K-NN needs normalizing",
             "requires": [
               "both",
               "labelled",
               "whereas",
               "prediction time",
               "reasons",
-              "normalised"
+              "normalized"
             ],
             "forbids": [
               "K-NN builds a tree",
-              "decision tree needs its features normalised"
+              "decision tree needs its features normalized"
             ]
           }
         },
@@ -775,7 +775,7 @@
               "correct": false
             },
             {
-              "text": "the features must be normalised for children",
+              "text": "the features must be normalized for children",
               "correct": false
             },
             {
@@ -783,7 +783,7 @@
               "correct": false
             }
           ],
-          "explain": "A tree only learns patterns in its training data, and children can show different symptoms. Trees handle numeric tests without normalising, and K belongs to K-NN.",
+          "explain": "A tree only learns patterns in its training data, and children can show different symptoms. Trees handle numeric tests without normalizing, and K belongs to K-NN.",
           "verify": {
             "kind": "choice",
             "truth": "children's symptoms aren't represented in its training records"
@@ -799,7 +799,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "K-NN: store the labelled training data; for a new point, calculate its distance (usually Euclidean, with the features normalised) to every stored point, take the K nearest, and predict their most common class. With two classes, an odd K avoids a tied vote."
+          "text": "K-NN: store the labelled training data; for a new point, calculate its distance (usually Euclidean, with the features normalized) to every stored point, take the K nearest, and predict their most common class. With two classes, an odd K avoids a tied vote."
         },
         {
           "type": "fact",
@@ -829,14 +829,14 @@
     }
   ],
   "mistakes": [
-    "Running K-NN on raw features with very different ranges. The large-valued feature swamps the distance, so normalise every feature first.",
+    "Running K-NN on raw features with very different ranges. The feature with the larger range swamps the distance, so normalize every feature first.",
     "Saying K-NN builds rules or a model during training. It only stores the labelled data, and all the distance work happens when a new point arrives.",
     "Writing that a decision tree diagnoses patients on its own. It suggests a likely diagnosis, and a doctor confirms it."
   ],
   "examTips": [
-    "\"Compare\" classification and cluster analysis (Paper 1): name both in every point with \"whereas\" (labelled versus unlabelled, predefined classes versus discovered groups), and add one similarity.",
+    "\"Compare and contrast\" classification and cluster analysis (Paper 1): name both in every point with \"whereas\" (labelled versus unlabelled, predefined classes versus discovered groups), and add one similarity.",
     "\"Describe\" how K-NN or a decision tree classifies (Paper 1, section A): one step per sentence, in the scenario's words, ending with how the class is chosen.",
     "\"Evaluate\" a classifier in a scenario (Paper 1, section B): weigh strengths (labelled data, readable reasons) against limits (biased data, overfitting, the cost of errors), then judge with conditions."
   ],
-  "readingMinutes": 33
+  "readingMinutes": 32
 }

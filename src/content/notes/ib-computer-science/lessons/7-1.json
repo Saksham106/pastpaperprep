@@ -317,7 +317,7 @@
         },
         {
           "type": "text",
-          "text": "[[encapsulation|Encapsulation]] protects an object's data. The methods are the only way in, so they can check every change and refuse an invalid value."
+          "text": "With [[encapsulation|encapsulation]], the methods are the only way in, so they can check every change and refuse an invalid value."
         },
         {
           "type": "text",
@@ -462,7 +462,7 @@
         {
           "type": "figure",
           "id": "7-1-fleet-hierarchy",
-          "alt": "UML class diagram of the delivery fleet. At the top is the Vehicle class, with a private attribute name of type String and public methods getName returning String and minutes, taking km as an int and returning int. Below it are three classes side by side: CargoBike, Van and Drone. Each lists one public method, minutes, taking km as an int and returning int. An arrow with a hollow triangle head runs from each of the three classes up to Vehicle, meaning each one inherits from Vehicle.",
+          "alt": "UML class diagram of the delivery fleet. At the top is the Vehicle class, with a private attribute name of type String and public methods getName returning String and minutes, taking km as an int and returning int. Below it are three classes side by side: CargoBike, Van and Drone. Each has an empty attribute compartment and one public method, minutes, taking km as an int and returning int. An arrow with a hollow triangle head runs from each of the three classes up to Vehicle, meaning each one inherits from Vehicle.",
           "caption": "CargoBike, Van and Drone each inherit from Vehicle. UML diagrams are covered in {{lesson:7.2}}."
         },
         {
@@ -560,7 +560,7 @@
         },
         {
           "type": "text",
-          "text": "This driver code uses the fleet classes above. Every item in the list is a Vehicle of some kind, so the loop calls `minutes` on each without checking which kind it is: that is [[polymorphism|polymorphism]]."
+          "text": "Every item in this list is a Vehicle of some kind, so the loop calls `minutes` on each without checking which kind it is: that is [[polymorphism|polymorphism]]."
         },
         {
           "type": "code",
@@ -682,7 +682,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A one-off script that converts a list of temperatures needs no classes. A booking system that a team builds and changes for years is different. Exams ask you to weigh OOP for a stated scenario."
+          "text": "A one-off script that converts a list of temperatures needs no classes. A booking system that a team builds and changes for years is different."
         },
         {
           "type": "text",
@@ -805,7 +805,7 @@
               "correct": false
             }
           ],
-          "explain": "Only the first gives the advantage and its reason. \"Easier and faster\" with no explanation earns nothing, and \"code is reused\" alone earns one mark. The last pairs it with an encapsulation reason, and points from different features can't be mixed.",
+          "explain": "Only the first gives the advantage and its reason. \"Easier and faster\" earns nothing, \"code is reused\" alone earns one mark, and the last mixes in a reason from a different feature, encapsulation.",
           "verify": {
             "kind": "choice",
             "truth": "code is reused, because each child class receives the parent's methods without rewriting them"
@@ -892,17 +892,13 @@
     }
   ],
   "mistakes": [
-    "Writing that OOP makes programming \"easier\" or \"faster\" and stopping there. Say what becomes easier and why: changes are made once in the parent class.",
-    "Mixing features in one point: an inheritance advantage with an encapsulation reason. Keep the advantage and its reason about the same feature.",
-    "Using inheritance for a has-a link. A drone has a battery, so Drone holds a Battery object; a drone is a vehicle, so Drone inherits from Vehicle.",
-    "Thinking Python's `_charge` is private like Java's `private`. The underscore is only a convention; outside code can still change it.",
-    "Treating a class and an object as the same. The class is the template, written once; each object is one instance with its own values."
+    "Writing that OOP makes programming \"easier\" or \"faster\" and stopping there. Say what becomes easier and why, for example that a change made once in a parent class reaches every child class.",
+    "Using inheritance for a has-a link. A drone has a battery, so Drone holds a Battery object; a drone is a vehicle, so Drone inherits from Vehicle."
   ],
   "examTips": [
     "\"Identify two features of OOP\" wants names only: encapsulation, inheritance, polymorphism, abstraction. No explanation is asked for.",
-    "\"Describe one advantage\" of a feature: state the advantage, then its reason, tied to the question's classes. If a part asks for another feature, don't reuse one from an earlier part.",
-    "Paper 2, \"Evaluate the use of OOP\": advantages and limitations for the stated scenario, then a judgement saying why one side wins.",
-    "\"State the output\" when classes inherit: find each object's class, run that class's version of the method, and use the parent's version only when the class has none."
+    "\"Describe one advantage\" of a feature: tie the advantage and its reason to the question's classes. If a later part asks for another feature, don't reuse an earlier one.",
+    "Paper 2, \"Evaluate the use of OOP\": advantages and limitations for the stated scenario, then a judgement saying why one side wins."
   ],
-  "readingMinutes": 34
+  "readingMinutes": 33
 }

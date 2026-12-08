@@ -131,7 +131,7 @@
         },
         {
           "type": "text",
-          "text": "In Java, a 2D array is declared with two pairs of square brackets, such as `int[][]`. In Python, a 2D list is a list whose items are lists, one list per row."
+          "text": "In Java, a [[two-dimensional-array|2D array]] is declared with two pairs of square brackets, such as `int[][]`. In Python, a 2D list is a list whose items are lists, one list per row."
         },
         {
           "type": "code",
@@ -559,15 +559,15 @@
         {
           "type": "code",
           "id": "code-free-in-row",
-          "python": "def free_in_row(booked, r):\n    count = 0\n    for c in range(len(booked[r])):\n        if booked[r][c] == False:\n            count = count + 1\n    return count",
+          "python": "def free_in_row(booked, r):\n    count = 0\n    for c in range(len(booked[r])):\n        if not booked[r][c]:\n            count = count + 1\n    return count",
           "java": "public static int freeInRow(boolean[][] booked, int r) {\n    int count = 0;\n    for (int c = 0; c < booked[r].length; c++) {\n        if (!booked[r][c]) {\n            count = count + 1;\n        }\n    }\n    return count;\n}",
-          "caption": "Counts the unsold seats in row `r`. Java's `!booked[r][c]` means the same as `booked[r][c] == false`."
+          "caption": "Counts the unsold seats in row `r`. `not booked[r][c]` (Java: `!booked[r][c]`) is true when the seat is unsold."
         },
         {
           "type": "check",
           "id": "check-free-in-row",
           "prompt": "`booked = [[True, False, False, True, True], [False, False, True, False, False], [True, True, True, False, True]]`. What does `print(free_in_row(booked, 1))` print? (Java: `freeInRow`, with `true` and `false`.)",
-          "hint": "Row 1 is the second row. Count the items where `booked[1][c] == False` (Java: `!booked[1][c]`).",
+          "hint": "Row 1 is the second row. Count the items in that row that are `False` (Java: `false`).",
           "answer": {
             "value": 4,
             "tolerance": 0

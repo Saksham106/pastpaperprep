@@ -21,7 +21,7 @@
       ]
     },
     {
-      "text": "Compare polling and interrupts on event frequency, CPU overhead, power source, predictability, [[latency|latency]] and security.",
+      "text": "Weigh polling against interrupts on event frequency, CPU overhead, power source, predictability, [[latency|latency]] and security.",
       "bullets": [
         "A1.3.4"
       ]
@@ -232,7 +232,7 @@
         {
           "type": "definition",
           "term": "interrupt",
-          "statement": "A signal sent to the CPU by a hardware device or by software, showing that an event needs attention, which makes the CPU pause its current task to deal with the event.",
+          "statement": "A signal sent to the CPU by a hardware device or by software, showing that an event needs attention. When the CPU accepts it, it pauses its current task to deal with the event.",
           "plain": "A device tapping the CPU on the shoulder."
         },
         {
@@ -582,7 +582,7 @@
         },
         {
           "type": "text",
-          "text": "Keyboard and mouse. Key presses and mouse clicks are rare by CPU standards and unpredictable, so they use interrupts: the CPU works between them yet responds at once. On USB, the controller hardware checks the keyboard and mouse many times a second and interrupts the CPU only when there is a key to report."
+          "text": "Keyboard and mouse. Key presses and mouse clicks are rare by CPU standards and unpredictable, so they use interrupts: the CPU works between them yet responds at once. On USB, the controller hardware checks the keyboard and mouse many times a second and interrupts the CPU only when there is new input to report."
         },
         {
           "type": "text",
@@ -745,7 +745,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Polling: the CPU checks each device's status in turn, at intervals the program sets, using CPU time on every check even when nothing has happened. Interrupt: a hardware or software signal that makes the CPU pause its task to deal with an event."
+          "text": "Polling: the CPU checks each device's status in turn, at intervals the program sets, using CPU time on every check even when nothing has happened. Interrupt: a hardware or software signal that an event needs attention; once the CPU accepts it, the CPU pauses its task to deal with the event."
         },
         {
           "type": "fact",
@@ -778,7 +778,7 @@
     "\"Evaluate\" polling or interrupts for a scenario (Paper 1, section A or B): pick out the clues it gives (battery or mains, how often events happen, any deadline), weigh both methods against them, and end with a justified judgement.",
     "\"Describe how polling could be used\": the CPU checks each device's status, at regular intervals and in an order the program sets; say what it does when one needs attention, tied to the scenario.",
     "\"Explain how the CPU handles an interrupt\": one step per sentence, in order: finish the instruction, save the PC and registers, load and run the handler, restore, resume.",
-    "\"Distinguish\" or \"compare\" polling and interrupts: name both in every point, joined by \"whereas\"."
+    "\"Distinguish between\" polling and interrupts: name both in every point, joined by \"whereas\". A \"compare\" question wants likenesses instead, such as \"both let the CPU find out that a device needs attention\"."
   ],
   "readingMinutes": 31
 }

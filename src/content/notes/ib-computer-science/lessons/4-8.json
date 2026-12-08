@@ -165,7 +165,7 @@
         },
         {
           "type": "text",
-          "text": "No labels are needed: the algorithm is never told what the groups are. It only finds records that sit close together, which makes clustering [[unsupervised-learning|unsupervised learning]]."
+          "text": "No labels are needed: in [[clustering|clustering]] the algorithm is never told what the groups are. It only finds records that sit close together, which makes it [[unsupervised-learning|unsupervised learning]]."
         },
         {
           "type": "text",
@@ -181,7 +181,7 @@
         },
         {
           "type": "text",
-          "text": "Clustering versus [[classification|classification]]. Classification needs labelled training data and puts each new record into one of a fixed set of known classes. Clustering needs no labels and discovers groups that were not known in advance. {{lesson:3.15}} has a full \"compare\" answer."
+          "text": "Clustering versus [[classification|classification]]. Classification needs labelled training data and puts each new record into one of a fixed set of known classes. Clustering needs no labels and discovers groups that were not known in advance. {{lesson:3.15}} has a full \"compare and contrast\" answer."
         },
         {
           "type": "example",
@@ -309,7 +309,7 @@
         {
           "type": "figure",
           "id": "4-8-k-means-round",
-          "alt": "Scatter graph of items per visit against visits per month, both axes from 0, with 5 and 10 marked on each axis. Seven customers are circles. Cluster 1, in one colour inside a dashed frame labelled cluster 1, holds A at 2 visits 1 item, B at 3 visits 3 items and C at 4 visits 2 items. Cluster 2, in a second colour inside a dashed frame labelled cluster 2, holds D at 10 visits 8 items, E at 12 visits 9 items, F at 11 visits 6 items and G at 7 visits 5 items. A is labelled A = c1 and D is labelled D = c2: they are the two starting centroids. Dashed lines join G to both centroids: 6.40 to c1 and 4.24 to c2, so G joins cluster 2. A key at the top left reads: cluster 1 = A, B, C; cluster 2 = D, E, F, G; c1, c2 = starting centroids.",
+          "alt": "Scatter graph of items per visit against visits per month, both axes from 0, with 5 and 10 marked on each axis. Seven customers are round markers. Cluster 1, in one colour inside a dashed frame labelled cluster 1, holds A at 2 visits 1 item, B at 3 visits 3 items and C at 4 visits 2 items. Cluster 2, in a second colour inside a dashed frame labelled cluster 2, holds D at 10 visits 8 items, E at 12 visits 9 items, F at 11 visits 6 items and G at 7 visits 5 items. A is labelled A = c1 and D is labelled D = c2: they are the two starting centroids. Dashed lines join G to both centroids: 6.40 to c1 and 4.24 to c2, so G joins cluster 2. A key at the top left reads: cluster 1 = A, B, C; cluster 2 = D, E, F, G; c1, c2 = starting centroids.",
           "caption": "Each customer joins the nearer centroid: G is 4.24 from $c_2$ but 6.40 from $c_1$."
         },
         {
@@ -447,7 +447,7 @@
         },
         {
           "type": "text",
-          "text": "A is the antecedent (the \"if\" part) and B is the consequent (the \"then\" part). An itemset is any group of items, such as {torch, batteries}. A transaction can be a shopping basket, one patient's symptoms or one day's incident reports."
+          "text": "In an [[association-rule|association rule]] A ⇒ B, A is the antecedent (the \"if\" part) and B is the consequent (the \"then\" part). An itemset is any group of items, such as {torch, batteries}. A transaction can be a shopping basket, one patient's symptoms or one day's incident reports."
         },
         {
           "type": "definition",
@@ -564,7 +564,7 @@
         {
           "type": "figure",
           "id": "4-8-rule-mining",
-          "alt": "Flowchart of association rule mining. Start leads down to an input box, Read all transactions, then to Set a minimum support and a minimum confidence, then to Keep only itemsets whose support reaches the minimum, then to Take the next candidate rule A implies B, then to a decision, Is the confidence at least the minimum? Yes goes down to Keep the rule. No goes right to Discard the rule, whose line runs down and joins Keep the rule's line into a second decision, Any rules left? Yes runs out to the left and back up into Take the next candidate rule, so the test repeats for every rule. No goes down to an output box, Report the kept rules with their support and confidence, then to Stop.",
+          "alt": "Flowchart of association rule mining. Start leads down to an input box, Read all transactions, then to Set a minimum support and a minimum confidence, then to Keep only itemsets whose support reaches the minimum, then to Take the next candidate rule A implies B, then to a decision, Confidence ≥ minimum?, which asks whether the rule's confidence is at least the minimum. Yes goes down to Keep the rule, and from there down to a second decision, Any rules left? No goes right to Discard the rule, whose line runs down and then left into the right-hand corner of Any rules left? From Any rules left?, Yes runs out to the left and back up into Take the next candidate rule, so the test repeats for every rule. No goes down to an output box, Report the kept rules with their support and confidence, then to Stop.",
           "caption": "Rare itemsets are dropped before any rule is tested."
         },
         {
@@ -772,7 +772,7 @@
   ],
   "examTips": [
     "\"Describe how clustering could be used\" (Paper 1, section A): name the scenario's features, say records are grouped by similarity with no labels, say a person interprets each cluster, then say how each group is used.",
-    "\"Compare cluster analysis and classification\": start with a likeness (both group data to find patterns), then make each difference a \"whereas\" sentence naming both: labelled versus unlabelled data, known versus discovered groups.",
+    "\"Compare and contrast cluster analysis and classification\": start with a likeness (both group data to find patterns), then make each difference a \"whereas\" sentence naming both: labelled versus unlabelled data, known versus discovered groups.",
     "Interpreting a rule for a scenario: translate support and confidence into the scenario's words (\"70% of street-months with a blocked drain also had flooding\"), then say that the rule shows co-occurrence, not cause.",
     "Case-study questions (Paper 1, section B): link each benefit and limitation to the organisation's own data and stakeholders, including privacy of personal records, and end with a judgement."
   ],

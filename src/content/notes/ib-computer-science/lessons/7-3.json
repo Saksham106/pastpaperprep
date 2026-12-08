@@ -262,7 +262,7 @@
         },
         {
           "type": "text",
-          "text": "Java writes the type, the variable and `new`: `Plant fern = new Plant(\"Fern\", 12);`. Python calls the class like a function: `fern = Plant(\"Fern\", 12)`. In both, the arguments go to the [[constructor|constructor]] in the order of its [[parameter|parameters]]. You never pass `self` yourself."
+          "text": "For [[instantiation|instantiation]], Java writes the type, the variable and `new`: `Plant fern = new Plant(\"Fern\", 12);`. Python calls the class like a function: `fern = Plant(\"Fern\", 12)`. In both, the arguments go to the [[constructor|constructor]] in the order of its [[parameter|parameters]]. You never pass `self` yourself."
         },
         {
           "type": "text",
@@ -436,7 +436,7 @@
         },
         {
           "type": "text",
-          "text": "No constructor written. Java then supplies an empty one with no parameters, and any attribute declared without a starting value gets a default: 0 for number types, false for boolean, null for objects such as String. Writing any constructor removes that free one. In Python, a class with no `__init__` gives objects that start with no attributes of their own."
+          "text": "No constructor written. Java then supplies an empty one with no parameters, and any attribute declared without a starting value gets a default: 0 for number types, false for boolean, null for objects such as String. Writing any constructor removes that free one. In Python, a class with no `__init__` of its own, and no parent class with one, gives objects that start with no attributes of their own."
         },
         {
           "type": "hlNote",
@@ -608,7 +608,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "When a Java constructor's parameter has the attribute's name, `this.name = name;` sets the attribute and `name = name;` sets nothing. In a Python method, an assignment without `self.` makes a local variable, not an attribute."
+          "text": "When a Java constructor's parameter has the attribute's name, `this.name = name;` sets the attribute and `name = name;` sets nothing. In a Python method, assigning to a bare name, as in `_name = name`, makes a local variable, not an attribute: write `self._name = name`."
         },
         {
           "type": "fact",
@@ -623,13 +623,12 @@
     "Writing `name = name;` (Java) or `_name = name` (Python) in a constructor. The attribute is never set: write `this.name = name;` or `self._name = name`.",
     "Answering \"construct a constructor that initialises all attributes\" with an empty constructor. Take each given value as a parameter and set every attribute, including those with a fixed starting value.",
     "Leaving `self` out of a Python method header. Python passes the object in automatically, so the call gets one argument too many.",
-    "Thinking `b = a` makes a second object. Both variables then refer to the same object; only a constructor call makes a new one.",
     "Putting the arguments in a different order from the constructor's parameters. They are matched by position, so the values land in the wrong attributes or the code fails."
   ],
   "examTips": [
     "Paper 2, \"Construct the constructor\": marks go for the header (Java: the class name, no return type; Python: `def __init__(self, ...)`), the parameters the question gives, and setting every attribute, including fixed starting values.",
     "\"Construct code to create an object\": in Java write the type, the variable, `new` and the arguments in the constructor's order; in Python the variable and the class call. Use the exact values in the question.",
-    "\"Distinguish between a class and an object\": say what each is and how each uses memory, and name the question's class. Mark schemes have capped answers that never mention it.",
+    "\"Distinguish between a class and an object\": say what each is and how each uses memory, and name the question's class. Mark schemes have given a mark for referring to it.",
     "\"List the operations\" when an object is created: one point each, in order: memory allocated, constructor called with the arguments, attributes set, reference stored in the variable."
   ],
   "readingMinutes": 25

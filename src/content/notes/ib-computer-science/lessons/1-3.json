@@ -120,7 +120,7 @@
         },
         {
           "type": "text",
-          "text": "[[secondary-storage|Secondary storage]], such as a solid-state drive, keeps programs and files while they are not in use ({{lesson:1.5}}). The CPU can't run a program from it until it is copied into RAM."
+          "text": "[[secondary-storage|Secondary storage]], such as a solid-state drive, keeps programs and files while they are not in use ({{lesson:1.5}}). It is not [[primary-memory|primary memory]], so the CPU can't run a program from it until it is copied into RAM."
         },
         {
           "type": "definition",
@@ -430,7 +430,7 @@
         },
         {
           "type": "text",
-          "text": "2. If every level misses, the value is read from RAM."
+          "text": "2. If every level misses, a [[cache-miss|cache miss]], the value is read from RAM."
         },
         {
           "type": "text",
@@ -438,7 +438,7 @@
         },
         {
           "type": "text",
-          "text": "Hits are common because programs reuse the same instructions and data, as a loop does. They also tend to use values stored next to each other, like the items of an array."
+          "text": "[[cache-hit|Cache hits]] are common because programs reuse the same instructions and data, as a loop does. They also tend to use values stored next to each other, like the items of an array."
         },
         {
           "type": "text",
@@ -493,7 +493,7 @@
         {
           "type": "example",
           "id": "ex-time-with-cache",
-          "question": "A program makes 400 memory reads. 360 of them are cache hits, which take 3 ns each. Every miss takes 80 ns, including the time spent checking the cache. Calculate the total time the 400 reads take, in nanoseconds.",
+          "question": "A program makes 400 memory reads. 360 of them are cache hits, which take 3 ns each. Every miss takes 80 ns, including the time spent checking the cache. Calculate the total time the 400 reads take, in nanoseconds. [2]",
           "steps": [
             "Misses: $400 - 360 = 40$.",
             "Hits take $360 \\times 3 = 1080$ ns; misses take $40 \\times 80 = 3200$ ns.",
@@ -719,5 +719,5 @@
     "\"Distinguish between two types of primary memory\": choose RAM and ROM, and join each point with \"whereas\": volatility, whether it is written to, what it holds. One past mark scheme gave no marks for cache here.",
     "Upgrade questions: name the component and the improvement in the given scenario, such as more RAM ending slow virtual-memory transfers when many programs are open."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 26
 }

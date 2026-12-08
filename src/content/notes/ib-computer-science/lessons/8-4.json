@@ -140,7 +140,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A gym's app holds thousands of member numbers, and members join every day. A sorted array searches fast, but each new number means shifting others along; a binary search tree needs no shifting."
+          "text": "A gym's app holds thousands of member numbers, and members join every day. A sorted array searches fast, but each new number means shifting others along; a [[binary-search-tree|binary search tree]] needs no shifting."
         },
         {
           "type": "text",
@@ -160,11 +160,11 @@
         },
         {
           "type": "text",
-          "text": "At the root, 52's left subtree holds only smaller values and its right subtree only larger ones. The same is true at every node."
+          "text": "At the root, 52's left subtree holds only smaller values and its right subtree only larger ones."
         },
         {
           "type": "text",
-          "text": "Each node stores the data, a reference to its left child and a reference to its right child. A missing child's reference is `None` in Python or `null` in Java. The `Node` class is in the next section's code."
+          "text": "Each node stores its data and references to its left and right children; a missing child's reference is `None` in Python or `null` in Java."
         },
         {
           "type": "text",
@@ -213,7 +213,7 @@
               "correct": false
             }
           ],
-          "explain": "It must be smaller than 63 and, being in 52's right subtree, larger than 52. Only 57 fits; 48 breaks the rule at the root.",
+          "explain": "It must be smaller than 63 and, being in 52's right subtree, larger than 52. Only 57 fits: 48 breaks the rule at the root, and 66 and 70 are larger than 63, so they belong on its right.",
           "verify": {
             "kind": "choice",
             "truth": "57, as it is between 52 and 63"
@@ -436,7 +436,7 @@
         },
         {
           "type": "text",
-          "text": "Big O. A search makes at most one comparison per level. A balanced tree has about $\\log_2 n$ levels, so a search is O(log n); 20 levels hold over a million values. A chain (Figure 2) has $n$ levels, so the worst case is O(n). Insertion and deletion follow the same path, so they share these Big Os."
+          "text": "Big O. A search makes at most one comparison per level. A balanced tree has about $\\log_2 n$ levels, so a search is O(log n); 20 levels can hold over a million values. A chain (Figure 2) has $n$ levels, so the worst case is O(n). Insertion and deletion follow the same path, so they share these Big Os."
         },
         {
           "type": "text",
@@ -513,26 +513,26 @@
           "hint": "What shape does increasing input make (Figure 2)?",
           "options": [
             {
-              "text": "O(log n), because each comparison halves the tree",
+              "text": "logarithmic, O(log n), because each comparison halves the tree",
               "correct": false
             },
             {
-              "text": "O(n), because the tree is a chain",
+              "text": "linear, O(n), because the tree is a chain",
               "correct": true
             },
             {
-              "text": "O(1), because the root is checked first",
+              "text": "constant, O(1), because the root is checked first",
               "correct": false
             },
             {
-              "text": "O(n log n), because the data is sorted",
+              "text": "linearithmic, O(n log n), because the data is sorted",
               "correct": false
             }
           ],
           "explain": "Every value goes right, so the tree is a chain, and a search may compare with all n nodes: O(n). Halving needs a balanced tree.",
           "verify": {
             "kind": "choice",
-            "truth": "O(n), because the tree is a chain"
+            "truth": "linear, O(n), because the tree is a chain"
           }
         }
       ]
@@ -636,7 +636,7 @@
         },
         {
           "type": "text",
-          "text": "Uses. In-order lists a BST in ascending order. Pre-order puts parents before children, so re-adding its output to an empty BST rebuilds the same tree. Post-order puts children first, so it suits deleting a whole tree. Every traversal is O(n)."
+          "text": "Uses. Pre-order puts parents before children, so re-adding its output to an empty BST rebuilds the same tree. Post-order puts children first, so it suits deleting a whole tree. Every traversal is O(n)."
         },
         {
           "type": "example",
@@ -710,7 +710,7 @@
         },
         {
           "type": "text",
-          "text": "The in-order predecessor (the largest value in the left subtree) works too, and mark schemes accept either; say which you use."
+          "text": "The in-order predecessor (the largest value in the left subtree) works too; say which you use."
         },
         {
           "type": "code",
@@ -878,7 +878,7 @@
     "Putting the print in the wrong place in a traversal: before both recursive calls is pre-order, between them in-order, after both post-order."
   ],
   "examTips": [
-    "\"Sketch\" a BST (Paper 2): add the values one at a time from the root, each child clearly left or right of its parent. Most nodes placed correctly still earns partial credit, so place every value.",
+    "\"Sketch\" a BST (Paper 2): add the values one at a time from the root, each child clearly left or right of its parent. Mark schemes usually give one mark each for the root, the left subtree and the right subtree, so place every value.",
     "\"Construct\" a recursive tree method (Paper 2): marks go to the test for an empty node, a recursive call on each child, and the node's own work in the right place."
   ],
   "readingMinutes": 33

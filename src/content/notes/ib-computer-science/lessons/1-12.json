@@ -782,7 +782,7 @@
         },
         {
           "type": "text",
-          "text": "Safe updates. New files are written in full before the old ones are replaced, and a failed update can be rolled back. Many file systems log each change first, so half-finished writes can be repaired after a power cut."
+          "text": "Safe updates. New files are written in full before the old ones are replaced, and a failed update can be rolled back. Many file systems first log each change to their records, so after a power cut a half-finished change can be completed or undone."
         },
         {
           "type": "example",
@@ -791,11 +791,11 @@
           "steps": [
             "One point per sentence, each tied to the ward: responsiveness, crashes, updates, power cuts."
           ],
-          "answer": "The operating system gives the update and the malware scan a low priority, so the nurses' records program gets the processor first and stays responsive. Each background task runs as a separate process in its own protected memory, so if the scan crashes, the operating system ends only that process and the records program keeps running. An update's new files are written in full before the old ones are replaced, and a faulty update can be rolled back, so the ward is not left without working computers. The file system logs each change before making it, so after a power cut it can repair half-written files and patient records are not corrupted.",
+          "answer": "The operating system gives the update and the malware scan a low priority, so the nurses' records program gets the processor first and stays responsive. Each background task runs as a separate process in its own protected memory, so if the scan crashes, the operating system ends only that process and the records program keeps running. An update's new files are written in full before the old ones are replaced, and a faulty update can be rolled back, so the ward is not left without working computers. The file system logs each change to its records before making it, so after a power cut a half-finished change can be completed or undone, and the drive is not left corrupted.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "low priority keeps records responsive; separate protected processes; update written in full first and can be rolled back; file-system log repairs after power cut",
+            "truth": "low priority keeps records responsive; separate protected processes; update written in full first and can be rolled back; file-system log completes or undoes half-finished changes after power cut",
             "requires": [
               "low priority",
               "protected memory",

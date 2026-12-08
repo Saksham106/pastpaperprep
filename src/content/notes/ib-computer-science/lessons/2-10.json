@@ -484,7 +484,7 @@
         },
         {
           "type": "text",
-          "text": "2. It lowers the hop limit by 1. If the limit reaches 0, it discards the packet, so a lost packet can't circle the network for ever."
+          "text": "2. It lowers the hop limit by 1. If the limit reaches 0, it discards the packet, so a packet caught in a routing loop can't circle the network for ever."
         },
         {
           "type": "text",
@@ -636,7 +636,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Hop limit (TTL in IPv4): each router lowers it by 1 and discards the packet when it reaches 0, so a lost packet can't circle a network for ever."
+          "text": "Hop limit (TTL in IPv4): each router lowers it by 1 and discards the packet when it reaches 0, so a packet caught in a routing loop can't circle a network for ever."
         }
       ]
     }
@@ -645,8 +645,7 @@
     "Saying all the packets of a message follow the same route. Each packet is routed on its own, so packets of one message may take different routes.",
     "Saying packets arrive in the order they were sent. They may arrive out of order; the receiver uses their sequence numbers to rebuild the data.",
     "Writing that a lost packet means the whole file is sent again. Only the missing or damaged packets are resent.",
-    "Giving the switch the router's job. A switch forwards frames by MAC address inside a LAN; routers read destination IP addresses and forward packets between networks.",
-    "Thinking different routes keep packets secret. A packet can still be intercepted on any link; only encryption stops it being read."
+    "Giving the switch the router's job. A switch forwards frames by MAC address inside a LAN; routers read destination IP addresses and forward packets between networks."
   ],
   "examTips": [
     "\"Explain how packet switching sends data\" (Paper 1, section A): write the process in order, one point per sentence: split into packets, header added, sent independently, different routes, out of order, reassembled by sequence number, missing packets resent. Past mark schemes give a mark per point, so match the number of points to the marks.",

@@ -153,7 +153,7 @@
         },
         {
           "type": "text",
-          "text": "A community tool library lends tools to its members. Here is its TOOL table."
+          "text": "A community tool library lends tools to its members. Here is its TOOL [[table|table]]."
         },
         {
           "type": "text",
@@ -161,7 +161,7 @@
         },
         {
           "type": "text",
-          "text": "Record. One row of a table: all the data about one item, such as one tool."
+          "text": "[[record|Record]]. One row of a table: all the data about one item, such as one tool."
         },
         {
           "type": "text",
@@ -280,7 +280,7 @@
         },
         {
           "type": "text",
-          "text": "Staff look members up by Surname, a [[secondary-key|secondary key]]. A search for Shah returns two records, which is fine for a search."
+          "text": "Staff look members up by Surname, a [[secondary-key|secondary key]]. A search for Shah returns two records, which is fine."
         },
         {
           "type": "example",
@@ -530,11 +530,11 @@
         },
         {
           "type": "text",
-          "text": "ToolID in LOAN is both part of the composite key and a foreign key."
+          "text": "So ToolID in LOAN is both part of the key and a foreign key."
         },
         {
           "type": "text",
-          "text": "A composite key is only as good as the rule behind it. If a tool could go out twice a day, you would add a field, such as the loan time, or give each loan a LoanID."
+          "text": "A composite key is only as good as the rule behind it."
         },
         {
           "type": "text",
@@ -627,7 +627,7 @@
               "correct": false
             }
           ],
-          "explain": "The key relied on one loan per tool per day, so it must gain a field. Removing ToolID makes it less unique, and LoanDate points to no other table.",
+          "explain": "The key relied on one loan per tool per day, so it must gain a field, such as the loan time, or be replaced by a LoanID. Removing ToolID makes it less unique, and LoanDate points to no other table.",
           "verify": {
             "kind": "choice",
             "truth": "it may repeat, so it no longer identifies each record"
@@ -645,7 +645,7 @@
         },
         {
           "type": "text",
-          "text": "A relational database avoids this. Learn each benefit with what it does, because mark schemes reward the expansion."
+          "text": "A [[relational-database|relational database]] avoids this."
         },
         {
           "type": "text",
@@ -1042,15 +1042,14 @@
   ],
   "mistakes": [
     "Writing that a primary key is \"a unique field\" and stopping. Say it uniquely identifies each record and can't be empty or repeated.",
-    "Choosing a name or a date of birth as a primary key. People share them, so use an ID field or a composite key you have shown is unique.",
+    "Choosing a name or a date of birth as a primary key: people share them.",
     "Giving a composite key without saying why it is unique. State the rule, such as \"a swimmer swims each event once\".",
-    "Putting a one-to-many foreign key on the one side. It goes in the table on the many side.",
-    "Naming a benefit with no expansion. Say what it does in the scenario."
+    "Putting a one-to-many foreign key on the one side. It goes in the table on the many side."
   ],
   "examTips": [
     "\"Outline one benefit\" (Paper 1, section A): the specimen mark scheme gives a mark for naming the benefit and a mark for expanding it.",
-    "\"Suggest\" a primary key: name the field and justify it by uniqueness. For a composite key, name every field and say why the combination can't repeat.",
+    "\"Suggest\" a primary key: name the field and justify it by uniqueness.",
     "\"Evaluate\" a database for a scenario, as section B's case study may ask: weigh benefits against limitations for that scenario, then end with a justified judgement."
   ],
-  "readingMinutes": 33
+  "readingMinutes": 32
 }

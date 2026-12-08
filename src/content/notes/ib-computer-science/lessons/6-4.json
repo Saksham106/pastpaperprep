@@ -33,7 +33,7 @@
       ]
     },
     {
-      "text": "Compare the debugging techniques and choose one for a task.",
+      "text": "Distinguish between the debugging techniques and choose one for a task.",
       "bullets": [
         "B2.1.4"
       ]
@@ -123,7 +123,7 @@
         },
         {
           "type": "text",
-          "text": "The three kinds of error from {{lesson:6.3}} need different amounts of work. A [[syntax-error|syntax error]] is reported before the program runs, with a line number. An unhandled [[runtime-error|runtime error]] stops the program with a message that names the line."
+          "text": "The three kinds of error from {{lesson:6.3}} need different amounts of [[debugging|debugging]] work. A [[syntax-error|syntax error]] is reported before the program runs, with a line number. An unhandled [[runtime-error|runtime error]] stops the program with a message that names the line."
         },
         {
           "type": "text",
@@ -243,7 +243,7 @@
         },
         {
           "type": "text",
-          "text": "$\\begin{array}{c|c|c|c|c|c} i & \\text{cups[i]} & \\text{total} & \\text{cups[i] > goal?} & \\text{good\\_days} & \\text{Output} \\\\ \\hline  &  & 0 &  & 0 &  \\\\ 1 & 9 & 9 & \\text{TRUE} & 1 &  \\\\ 2 & 6 & 15 & \\text{FALSE} &  &  \\\\  &  &  &  &  & 15\\ 1 \\end{array}$"
+          "text": "$\\begin{array}{c|c|c|c|c|c} i & \\text{cups[i]} & \\text{total} & \\text{cups[i] > goal?} & \\text{good\\_days} & \\text{Output} \\\\ \\hline  &  & 0 &  & 0 &  \\\\ 1 & 9 & 9 & \\text{True} & 1 &  \\\\ 2 & 6 & 15 & \\text{False} &  &  \\\\  &  &  &  &  & 15\\ 1 \\end{array}$"
         },
         {
           "type": "text",
@@ -260,8 +260,8 @@
           "steps": [
             "`total` and `good_days` start at 0. The loop gives `i` the values 1, 2, 3 and 4, so `cups[0]` is skipped again.",
             "Each pass adds `cups[i]` to `total`, then tests `cups[i] > goal`.",
-            "$\\begin{array}{c|c|c|c|c|c} i & \\text{cups[i]} & \\text{total} & \\text{cups[i] > goal?} & \\text{good\\_days} & \\text{Output} \\\\ \\hline  &  & 0 &  & 0 &  \\\\ 1 & 8 & 8 & \\text{TRUE} & 1 &  \\\\ 2 & 2 & 10 & \\text{FALSE} &  &  \\\\ 3 & 8 & 18 & \\text{TRUE} & 2 &  \\\\ 4 & 6 & 24 & \\text{FALSE} &  &  \\\\  &  &  &  &  & 24\\ 2 \\end{array}$",
-            "By hand, the method should print 29 and 3. The total is short by the skipped 5, and the row for `i` = 4 shows a second fault: 6 cups meets a goal of 6, but `6 > 6` is FALSE."
+            "$\\begin{array}{c|c|c|c|c|c} i & \\text{cups[i]} & \\text{total} & \\text{cups[i] > goal?} & \\text{good\\_days} & \\text{Output} \\\\ \\hline  &  & 0 &  & 0 &  \\\\ 1 & 8 & 8 & \\text{True} & 1 &  \\\\ 2 & 2 & 10 & \\text{False} &  &  \\\\ 3 & 8 & 18 & \\text{True} & 2 &  \\\\ 4 & 6 & 24 & \\text{False} &  &  \\\\  &  &  &  &  & 24\\ 2 \\end{array}$",
+            "By hand, the method should print 29 and 3. The total is short by the skipped 5, and the row for `i` = 4 shows a second fault: 6 cups meets a goal of 6, but `6 > 6` is false."
           ],
           "answer": "It prints 24 2.",
           "video": null,
@@ -516,7 +516,7 @@
         },
         {
           "type": "text",
-          "text": "From a pause you can step: run one line and pause again, so you see each line's effect. Continue runs on to the next breakpoint, or to the end. A breakpoint inside a loop pauses once per pass; many debuggers can also pause only when a condition holds, such as `i` equal to 40."
+          "text": "From a pause you can step: run one line and pause again, so you see each line's effect. Continue runs on to the next breakpoint, or to the end. A breakpoint inside a loop pauses each time its line runs, so once per pass for a line every pass reaches; many debuggers can also pause only when a condition holds, such as `i` equal to 40."
         },
         {
           "type": "text",
@@ -547,9 +547,9 @@
         {
           "type": "example",
           "id": "ex-compare-techniques",
-          "question": "Compare the use of print statements with the use of breakpoints for finding a logic error. [4]",
+          "question": "Distinguish between the use of print statements and the use of breakpoints for finding a logic error. [4]",
           "steps": [
-            "\"Compare\" needs both techniques in every point, so each sentence names both and uses \"whereas\".",
+            "\"Distinguish\" asks for differences, so each sentence names both techniques and uses \"whereas\".",
             "Cover four different ideas: changing the code, when you see the values, which values, and what each one needs."
           ],
           "answer": "Print statements must be added to the code and removed later, whereas a breakpoint is set in the debugger without changing the code. Print statements give a record of every pass that you read after the run, whereas a breakpoint shows the values only while the program is paused. A breakpoint lets you inspect every variable and step on line by line, whereas a print statement shows only the values you chose to print. Print statements work in any environment, whereas breakpoints need an IDE or other debugger.",
@@ -666,7 +666,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "A breakpoint pauses the program just before its line runs, so the variables pane shows the values from before that line. Inside a loop it pauses once per pass."
+          "text": "A breakpoint pauses the program just before its line runs, so the variables pane shows the values from before that line. Inside a loop it pauses each time its line runs: once per pass for a line every pass reaches."
         },
         {
           "type": "fact",
@@ -703,8 +703,8 @@
   ],
   "examTips": [
     "To \"outline\" what debugging is, give both parts: finding the errors in the code and fixing them. Finding errors alone is only half the idea.",
-    "In a Paper 2 trace table, give one column per variable plus Output. When the code or flowchart has a loop condition, give it a column too and record TRUE or FALSE each time it is tested, including the final FALSE that ends the loop.",
-    "To \"compare\" debugging techniques, name both in every point (\"whereas\") and cover different ideas: changing the code, when you see the values, which values, and what tools are needed."
+    "In a Paper 2 trace table, give one column per variable plus Output. If the table has a column for a loop condition, record whether it is true or false each time it is tested, including the final false that ends the loop.",
+    "To \"distinguish\" between debugging techniques, name both in every point (\"whereas\") and cover different ideas: changing the code, when you see the values, which values, and what tools are needed."
   ],
   "readingMinutes": 30
 }

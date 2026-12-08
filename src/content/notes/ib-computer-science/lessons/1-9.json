@@ -6,7 +6,7 @@
   "title": "How binary stores data",
   "level": "SL",
   "topic": 1,
-  "summary": "Everything a computer stores, from text to photos, songs and video, is a pattern of [[bit|bits]]. Each kind of data has an encoding that turns it into [[binary|binary]], and the bits it uses decide both quality and file size. Paper 1 asks you to explain these encodings and calculate file sizes.",
+  "summary": "Everything a computer stores, from text to photos, songs and video, is a pattern of [[bit|bits]]. Each kind of data has an encoding that turns it into [[binary|binary]], and the bits it uses decide both quality and file size. You need to explain these encodings and work out how much storage each kind of data takes.",
   "goals": [
     {
       "text": "Explain why data is stored in binary, and how bit count limits an integer's range.",
@@ -283,7 +283,7 @@
             "value": 2100,
             "tolerance": 0
           },
-          "explain": "Readings 0 to 24 come first: $25 \\times 4 = 100$ bytes, so reading 25 starts at $2000 + 100 = 2100$. 2096 counts the first reading as reading 1. Fixed-size values let a program jump straight there. Variable-size values, such as UTF-8 text in the next section, give no such formula, so they must be read from the start.",
+          "explain": "Readings 0 to 24 come first: $25 \\times 4 = 100$ bytes, so reading 25 starts at $2000 + 100 = 2100$. 2096 counts the first reading as reading 1. Fixed-size values let a program jump straight there.",
           "verify": {
             "kind": "numeric",
             "truth": "2000 + 25*4",
@@ -827,7 +827,7 @@
         },
         {
           "type": "text",
-          "text": "Neighbouring frames are usually almost the same, so most frames store only what changed since an earlier frame. A still background then takes far less space."
+          "text": "Neighbouring frames are usually almost the same, so most frames store only how they differ from a nearby frame. A still background then takes far less space."
         },
         {
           "type": "example",
@@ -935,7 +935,7 @@
     "Mixing prefixes. 1 kB is 1000 bytes and 1 KiB is 1024 bytes; use the one the question gives throughout."
   ],
   "examTips": [
-    "\"Calculate\" a file size (Paper 1 section A): write the formula, show each multiplication, then divide by 8 and by the prefix. Working can earn marks even if the final number slips.",
+    "Calculating a file size: write the formula, show each multiplication, then divide by 8 and by the prefix. Past calculation mark schemes gave a mark for the working, so show every step.",
     "\"State\" how many colours or values $n$ bits give: $2^n$ is enough, as a power or worked out, such as $2^{24}$ or 16 777 216.",
     "\"Outline\" why Unicode is used: one point for its many more codes than ASCII, one for what that allows, such as text in many languages.",
     "\"Describe\" how colour depth or sample rate affects quality: what changes, how close the result is to the original, and the file size."

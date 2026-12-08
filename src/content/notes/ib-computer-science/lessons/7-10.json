@@ -125,11 +125,11 @@
         },
         {
           "type": "text",
-          "text": "A [[design-pattern|design pattern]] states the problem, the [[class|classes]] and roles that solve it, and its costs. You write your own code from that, in your own language. The [[singleton-pattern|singleton]] and [[factory-pattern|factory]] patterns are about creating [[object|objects]]; the [[observer-pattern|observer]] pattern is about objects telling each other about a change."
+          "text": "A [[design-pattern|design pattern]] also states its costs. You write your own [[class|classes]] from it, in your own language. The [[singleton-pattern|singleton]] and [[factory-pattern|factory]] patterns are about creating [[object|objects]]; the [[observer-pattern|observer]] pattern is about objects telling each other about a change."
         },
         {
           "type": "text",
-          "text": "Why reuse one? Each has been tested in many programs, so its weak points are known. It gives programmers shared words: \"make the settings a singleton\" says the whole design. And it keeps classes loosely linked, so a new class joins with few edits elsewhere."
+          "text": "Why reuse one? Patterns are tested in many programs and give programmers shared words, as the example below explains. Many patterns, such as factory and observer, keep classes loosely linked, so a new class joins with few edits elsewhere."
         },
         {
           "type": "example",
@@ -218,11 +218,11 @@
         },
         {
           "type": "text",
-          "text": "2. A private [[static-variable|static attribute]], `instance`. It belongs to the class, not an object, and starts as null (Python `None`)."
+          "text": "2. A private [[static-variable|static attribute]], `instance`, which starts as null (Python `None`)."
         },
         {
           "type": "text",
-          "text": "3. A public [[static-method|static method]], `getInstance`. If `instance` is null, it creates the object. Either way it returns `instance`, so every caller gets the same object."
+          "text": "3. A public [[static-method|static method]], `getInstance`, which creates the object only if `instance` is null and always returns `instance`, so every caller gets the same object."
         },
         {
           "type": "code",
@@ -233,7 +233,7 @@
         },
         {
           "type": "text",
-          "text": "Python has no private constructor, so programmers agree to call only `get_instance`. The underscore in `_instance` means \"don't use from outside\", and the check in `__init__` refuses a new object once the instance exists. `@staticmethod` makes `get_instance` belong to the class, with no `self`."
+          "text": "Python has no private constructor, so programmers agree to call only `get_instance`. The underscore in `_instance` means \"don't use from outside\", and the check in `__init__` refuses a new object once the instance exists."
         },
         {
           "type": "code",
@@ -432,7 +432,7 @@
         },
         {
           "type": "text",
-          "text": "The booking code never names BusTicket, TramTicket or FerryTicket; only the factory does. A new kind of ticket means one new class and one new branch in `create`, and no change to any booking code."
+          "text": "A new kind of ticket means one new class and one new branch in `create`, and no change to any booking code."
         },
         {
           "type": "check",
@@ -600,7 +600,7 @@
         {
           "type": "figure",
           "id": "7-10-observer-uml",
-          "alt": "UML class diagram of the river gauge. At the top left is the class RiverGauge. Its middle compartment lists two private attributes, each marked with a minus sign: observers, a list of LevelObserver, and level of type int. Its bottom compartment lists four public methods, each marked with a plus sign: attach, taking an observer of type LevelObserver; detach, taking an observer of type LevelObserver; setLevel, taking level as an int; and notifyObservers; all four return void. At the top right is the interface LevelObserver, its name compartment reading «interface» LevelObserver, with one public method, update, taking level as an int and returning void. An arrow labelled notifies runs from RiverGauge to LevelObserver, with the multiplicity 0..* at the LevelObserver end. Below LevelObserver are two classes side by side. WarningSign lists one public method, update, taking level as an int and returning void. Recorder lists one private attribute, highest of type int, and two public methods: update, taking level as an int and returning void, and getHighest, returning int. A dashed line with a hollow triangle head runs from each of these two classes up to LevelObserver, meaning each one implements it.",
+          "alt": "UML class diagram of the river gauge. At the top left is the class RiverGauge. Its middle compartment lists two private attributes, each marked with a minus sign: observers, a list of LevelObserver, and level of type int. Its bottom compartment lists four public methods, each marked with a plus sign: attach, taking an observer of type LevelObserver; detach, taking an observer of type LevelObserver; setLevel, taking level as an int; and notifyObservers; all four return void. At the top right is the interface LevelObserver, its name compartment reading «interface» LevelObserver, with one public method, update, taking level as an int and returning void. An arrow labelled notifies runs from RiverGauge to LevelObserver, with the multiplicity 0..* at the LevelObserver end. Below LevelObserver are two classes side by side. WarningSign has an empty attribute compartment and one public method, update, taking level as an int and returning void. Recorder lists one private attribute, highest of type int, and two public methods: update, taking level as an int and returning void, and getHighest, returning int. A dashed line with a hollow triangle head runs from each of these two classes up to LevelObserver, meaning each one implements it.",
           "caption": "The gauge knows only the LevelObserver type; any class that implements it can be attached."
         },
         {
@@ -885,15 +885,12 @@
     }
   ],
   "mistakes": [
-    "Making a singleton's constructor public, or leaving out the null check in `getInstance`. Either lets a second object be made.",
     "In Java, declaring the singleton's `instance` attribute without `static`. The static `getInstance` can't use it, and the object must belong to the class.",
     "Writing `new BusTicket()` in the calling code once a factory exists. The caller depends on the concrete class again: ask the factory.",
-    "Saying observers keep checking the subject. The subject calls each observer's `update` when its state changes.",
-    "Notifying observers before storing the new value. Store it first, then loop through every observer."
+    "Saying observers keep checking the subject. The subject calls each observer's `update` when its state changes."
   ],
   "examTips": [
     "\"Explain\" a design pattern (Paper 2): name the problem it solves in the scenario, how its classes do it, and the effect, one point per sentence.",
-    "\"Construct\" a singleton: write all three parts, the private constructor (Java), the private static attribute, and the static method that creates the object only when the attribute is null and returns it.",
     "\"Evaluate\" a pattern: give a benefit and a drawback for the scenario (a singleton's global state, a factory's growing if/else chain, observers left attached), then a judgement."
   ],
   "readingMinutes": 33

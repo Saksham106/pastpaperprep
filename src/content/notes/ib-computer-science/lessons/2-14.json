@@ -6,7 +6,7 @@
   "title": "Network countermeasures",
   "level": "AHL",
   "topic": 2,
-  "summary": "No single tool keeps a network safe, so it is defended in layers. [[multi-factor-authentication|Multi-factor authentication]] keeps impostors out, [[input-validation|input validation]] and content security policies protect web forms, IDS and IPS watch the traffic, and encrypted [[protocol|protocols]] protect data in transit. Updates, testing and training keep every layer working. For each one, know what it stops and its limit.",
+  "summary": "No single tool keeps a network safe, so it is defended in layers. [[multi-factor-authentication|Multi-factor authentication]] keeps impostors out, [[input-validation|input validation]] and content security policies protect web forms, IDS and IPS watch the traffic, and encrypted [[protocol|protocols]] protect data in transit. Updates, testing and training keep every layer working.",
   "goals": [
     {
       "text": "Describe how password policies, MFA and wireless [[mac-address|MAC address]] filtering control who and what joins a network.",
@@ -87,35 +87,6 @@
         "kind": "choice",
         "truth": "cross-site scripting"
       }
-    },
-    {
-      "type": "check",
-      "id": "before-https-adds",
-      "prompt": "What does [[https|HTTPS]] add to HTTP?",
-      "hint": "What makes a connection secure?",
-      "options": [
-        {
-          "text": "encryption of the data between browser and web server",
-          "correct": true
-        },
-        {
-          "text": "faster loading of web pages",
-          "correct": false
-        },
-        {
-          "text": "a guarantee that the website is honest",
-          "correct": false
-        },
-        {
-          "text": "blocking of every malware download",
-          "correct": false
-        }
-      ],
-      "explain": "HTTPS encrypts the traffic between browser and server; it doesn't speed pages up, vouch for the site or scan downloads. Revise it in {{lesson:2.3}}.",
-      "verify": {
-        "kind": "choice",
-        "truth": "encryption of the data between browser and web server"
-      }
     }
   ],
   "sections": [
@@ -138,12 +109,12 @@
         {
           "type": "definition",
           "term": "multi-factor authentication (MFA)",
-          "statement": "An authentication method that grants access only after two or more factors of different kinds are given: something the user knows (a password or PIN), something they have (a phone or security key) and something they are (a fingerprint or face).",
+          "statement": "An authentication method that grants access only after the user gives two or more factors of different kinds, chosen from something the user knows (a password or PIN), something they have (a phone or security key) and something they are (a fingerprint or face).",
           "plain": "A password plus a different kind of proof."
         },
         {
           "type": "text",
-          "text": "The kinds must differ. A password and a memorable word are both something you know, so they count as one factor. With [[multi-factor-authentication|MFA]], a stolen password alone opens nothing, because the attacker also needs the phone or the fingerprint. The cost is a slower login."
+          "text": "A password and a memorable word are both something you know, so they count as one factor. With [[multi-factor-authentication|MFA]], a stolen password alone opens nothing, because the attacker also needs the phone or the fingerprint. The cost is a slower login."
         },
         {
           "type": "example",
@@ -426,7 +397,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A [[firewall|firewall]] ({{lesson:2.12}}) applies fixed rules, mostly to packet headers and connections, so an attack hidden inside traffic it allows, such as a harmful request to an open web port, can still get through. An [[intrusion-detection-system|IDS]] works like a burglar alarm and an [[intrusion-prevention-system|IPS]] like a guard on the door."
+          "text": "A [[firewall|firewall]] ({{lesson:2.12}}) applies fixed rules, mostly to packet headers and connections, so an attack hidden inside traffic it allows, such as a harmful request to an open web port, can still get through."
         },
         {
           "type": "definition",
@@ -442,7 +413,7 @@
         },
         {
           "type": "text",
-          "text": "Both spot attacks in two ways. Signature-based detection matches traffic against known attack patterns, so it misses new attacks. Anomaly-based detection flags traffic unlike normal, such as a PC suddenly sending huge amounts of data at 3 a.m. It catches new attacks but raises more false alarms."
+          "text": "An [[intrusion-detection-system|IDS]] and an [[intrusion-prevention-system|IPS]] both spot attacks in two ways. Signature-based detection matches traffic against known attack patterns, so it misses new attacks. Anomaly-based detection flags traffic unlike normal, such as a PC suddenly sending huge amounts of data at 3 a.m. It catches new attacks but raises more false alarms."
         },
         {
           "type": "figure",
@@ -550,7 +521,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A shop can turn away one troublemaker, but not ten thousand strangers who each look like customers. In a [[ddos-attack|DDoS attack]], thousands of compromised devices flood a server with requests, so blocking one address barely helps. DDoS mitigation tools work at that scale."
+          "text": "A shop can turn away one troublemaker, but not ten thousand strangers who each look like customers. A [[ddos-attack|DDoS attack]] ({{lesson:2.13}}) is like that, so blocking one address barely helps; DDoS mitigation tools work at that scale."
         },
         {
           "type": "text",
@@ -656,7 +627,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Anyone who handles a postcard can read it. Insecure protocols send data, passwords included, as plain text, so anyone who captures the packets can read them. Each has an encrypted replacement."
+          "text": "Insecure protocols send data, passwords included, as plain text ({{lesson:2.13}}). Each has an encrypted replacement, such as [[https|HTTPS]] for HTTP."
         },
         {
           "type": "text",
@@ -674,7 +645,7 @@
         },
         {
           "type": "text",
-          "text": "SSL is the older, weaker protocol, so connections now use TLS, but the certificates are often still called SSL certificates. The browser checks that a trusted certificate authority signed the [[ssl-tls-certificate|certificate]], that it is in date and that it matches the domain. This defeats a [[man-in-the-middle-attack|man-in-the-middle attack]] by an impostor, who can't get a valid certificate for a domain they don't control."
+          "text": "SSL is the older, weaker protocol, so connections now use TLS, but the certificates are often still called SSL certificates. The browser checks that a trusted certificate authority signed the [[ssl-tls-certificate|certificate]], that it is in date and that it matches the domain ({{lesson:2.15}}). An impostor can't normally get a valid certificate for a domain they don't control, so this defeats a [[man-in-the-middle-attack|man-in-the-middle attack]]."
         },
         {
           "type": "text",
@@ -716,35 +687,6 @@
               "stops interception",
               "proves the site is honest"
             ]
-          }
-        },
-        {
-          "type": "check",
-          "id": "check-padlock",
-          "prompt": "A link in a text message opens a site at a misspelt version of a bank's domain. The browser shows a padlock and a valid certificate. What does the certificate prove?",
-          "hint": "A certificate is checked against the domain in the address bar.",
-          "options": [
-            {
-              "text": "the connection is encrypted to whoever controls the misspelt domain",
-              "correct": true
-            },
-            {
-              "text": "the site belongs to the real bank",
-              "correct": false
-            },
-            {
-              "text": "the site contains no malware",
-              "correct": false
-            },
-            {
-              "text": "the data sent to the site cannot be intercepted",
-              "correct": false
-            }
-          ],
-          "explain": "The certificate matches the misspelt domain, whose owner may be a phisher. It says nothing about the real bank or malware, and encrypted data can still be intercepted, just not read.",
-          "verify": {
-            "kind": "choice",
-            "truth": "the connection is encrypted to whoever controls the misspelt domain"
           }
         },
         {
@@ -797,10 +739,6 @@
         {
           "type": "text",
           "text": "Staff training. Many breaches start with a person clicking a phishing link or reusing a password. Training teaches staff to spot phishing, follow the password policy and report problems fast."
-        },
-        {
-          "type": "text",
-          "text": "Backups are not a countermeasure in this sense. They help you recover after an attack, but they don't prevent it."
         },
         {
           "type": "example",
@@ -953,7 +891,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Updates patch known vulnerabilities, not zero-day ones; security testing must be regular as networks and threats change; training cuts human errors such as clicking phishing links. Backups aid recovery but prevent nothing."
+          "text": "Updates patch known vulnerabilities, not zero-day ones; security testing must be regular as networks and threats change; training cuts human errors such as clicking phishing links. Backups aid recovery but don't prevent an attack."
         },
         {
           "type": "fact",
@@ -967,14 +905,12 @@
   "mistakes": [
     "Offering a backup as a countermeasure. It helps you recover after an attack but doesn't prevent it.",
     "Saying an IDS blocks attacks. It only logs and alerts; an IPS blocks.",
-    "Calling a password plus a PIN multi-factor. Both are something you know; MFA needs factors of different kinds.",
-    "Writing that encryption or HTTPS stops interception. Data can still be captured; encryption stops it being read.",
-    "Naming a countermeasure with no link to the threat. Say what it stops and how: \"MAC filtering, so only registered devices can join the WAP\"."
+    "Calling a password plus a PIN multi-factor. Both are something you know; MFA needs factors of different kinds."
   ],
   "examTips": [
     "\"Suggest\" or \"describe\" two measures to protect a network (Paper 1, section A): name each countermeasure, then say how it stops a threat in that scenario. Mark schemes, including the 2027 specimen's, give one mark for naming a measure and one for its expansion.",
     "\"Distinguish between an IDS and an IPS\": use \"whereas\" in every sentence, covering where each sits and whether it alerts or blocks.",
     "Case-study questions (Paper 1, section B): choose countermeasures that fit the scenario's weaknesses, weigh their limits (cost, inconvenience, false positives), then give a justified judgement."
   ],
-  "readingMinutes": 35
+  "readingMinutes": 34
 }

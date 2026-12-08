@@ -133,12 +133,12 @@
         {
           "type": "definition",
           "term": "text file",
-          "statement": "A file that stores data as characters, arranged in lines that each end with a newline character. It is kept in secondary storage, so its data remains after the program that wrote it has ended.",
+          "statement": "A file that stores data as characters, arranged in lines separated by newline characters. It is kept in secondary storage, so its data remains after the program that wrote it has ended.",
           "plain": "Lines of characters saved on disk, which outlive the program."
         },
         {
           "type": "text",
-          "text": "A text file sits in [[secondary-storage|secondary storage]], and the operating system's [[file-system|file system]] finds it by name. A name with no folder, such as `scores.txt`, means the folder the program runs from."
+          "text": "A text file sits in [[secondary-storage|secondary storage]], and the operating system's [[file-system|file system]] finds it by name. A name with no folder, such as `scores.txt`, means the program's working folder, usually the one it was started from."
         },
         {
           "type": "text",
@@ -347,7 +347,7 @@
         },
         {
           "type": "text",
-          "text": "`read()` returns the whole file as one string, newlines included; the method below counts the newlines in it. Java's `BufferedReader.read()` returns one character at a time, as a number, and -1 at the end of the file."
+          "text": "Python's `read()` returns the whole file as one string, newlines included; the method below counts the newlines in it. Java's `BufferedReader.read()` returns one character at a time, as a number, and -1 at the end of the file."
         },
         {
           "type": "code",
@@ -819,7 +819,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "End of file: Python's `readline()` returns `\"\"` (a blank line is `\"\\n\"`); Java's `readLine()` returns `null`; Scanner's `hasNextLine()` is false. Read the first line before the loop and the next at the end of the body."
+          "text": "End of file: Python's `readline()` returns `\"\"` (a blank line is `\"\\n\"`); Java's `readLine()` returns `null`; Scanner's `hasNextLine()` is false. With `readline()` or `readLine()`, read the first line before the loop and the next at the end of the body."
         },
         {
           "type": "fact",
@@ -845,7 +845,7 @@
   "mistakes": [
     "Opening a file in write mode to add to it. Write mode empties the file first; use append mode to keep what is there.",
     "Forgetting `\"\\n\"` after each write. `write()` adds no newline, so the values run together on one line.",
-    "Not closing a file. Data still in the buffer may never reach the file, and other programs can't use it.",
+    "Not closing a file. Data still in the buffer may never reach the file, and other programs may be unable to use it.",
     "Comparing a line read from a file with a number without converting it. A line is a string, so convert it with `int()` or `Integer.parseInt()` first.",
     "Testing Java's `readLine()` result against `\"\"` to find the end of the file. It returns `null` there, and a blank line in the middle also gives `\"\"`."
   ],

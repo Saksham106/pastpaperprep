@@ -116,7 +116,7 @@
       "hint": "Think about searching, then about changing data.",
       "options": [
         {
-          "text": "searches on Surname get faster, but changes to the data get slower",
+          "text": "searches on Surname get faster, but adding or deleting records, or changing a surname, gets slower",
           "correct": true
         },
         {
@@ -128,10 +128,10 @@
           "correct": false
         }
       ],
-      "explain": "An index speeds up finding records but must be updated when data changes. It doesn't make values unique. Revise it in {{lesson:3.4}}.",
+      "explain": "An index speeds up finding records, but it must be updated when a record is added or deleted or a surname changes. It doesn't make values unique or re-sort the table. Revise it in {{lesson:3.4}}.",
       "verify": {
         "kind": "choice",
-        "truth": "searches on Surname get faster, but changes to the data get slower"
+        "truth": "searches on Surname get faster, but adding or deleting records, or changing a surname, gets slower"
       }
     }
   ],
@@ -334,7 +334,7 @@
         },
         {
           "type": "text",
-          "text": "With no condition, all eight records are returned. SQL promises a row order only when you use ORDER BY."
+          "text": "With no condition, all eight records are returned. SQL promises a row order only when you use ORDER BY. So each query below whose output you state ends with one: `ORDER BY TrailID` lists the rows in TrailID order, and `ORDER BY Difficulty` sorts difficulties A to Z. The last section covers ORDER BY."
         },
         {
           "type": "text",
@@ -347,7 +347,7 @@
         {
           "type": "code",
           "id": "code-distinct-pair",
-          "sql": "SELECT DISTINCT Region, Difficulty\nFROM TRAIL;",
+          "sql": "SELECT DISTINCT Region, Difficulty\nFROM TRAIL\nORDER BY Region, Difficulty;",
           "caption": "DISTINCT on two fields."
         },
         {
@@ -356,9 +356,10 @@
           "question": "State the output of the query above on the TRAIL table. [2]",
           "steps": [
             "DISTINCT applies to the whole selected row. A row is dropped only if both its Region and its Difficulty match an earlier row.",
-            "Down the table, the first six rows are all new combinations. T07 (South Moderate) repeats T05, and T08 (North Hard) repeats T02, so both go."
+            "Down the table, the first six rows are all new combinations. T07 (South Moderate) repeats T05, and T08 (North Hard) repeats T02, so both go.",
+            "ORDER BY Region, Difficulty sorts the six rows by region A to Z, then by difficulty within each region."
           ],
-          "answer": "The rows returned are: North Easy; North Hard; South Easy; East Easy; South Moderate; East Hard.",
+          "answer": "The rows returned are: East Easy; East Hard; North Easy; North Hard; South Easy; South Moderate.",
           "video": null,
           "verify": {
             "kind": "output",
@@ -369,14 +370,14 @@
         {
           "type": "code",
           "id": "code-distinct-difficulty",
-          "sql": "SELECT DISTINCT Difficulty\nFROM TRAIL;",
+          "sql": "SELECT DISTINCT Difficulty\nFROM TRAIL\nORDER BY Difficulty;",
           "caption": "Each difficulty level once."
         },
         {
           "type": "check",
           "id": "check-distinct-difficulty",
           "prompt": "What does the query above return?",
-          "hint": "Read the Difficulty values in table order and keep the first of each.",
+          "hint": "Keep one copy of each different value, then sort them A to Z.",
           "options": [
             {
               "text": "Easy, Hard, Moderate",
@@ -391,7 +392,7 @@
               "correct": false
             }
           ],
-          "explain": "Easy first appears at T01, Hard at T02 and Moderate at T05. The long option ignores DISTINCT. DISTINCT keeps one row per different value, not one row in total.",
+          "explain": "The three different values are Easy, Hard and Moderate, here in A to Z order. The long option ignores DISTINCT. DISTINCT keeps one row per different value, not one row in total.",
           "verify": {
             "kind": "output",
             "truth": "code-distinct-difficulty",
@@ -451,7 +452,7 @@
         {
           "type": "code",
           "id": "code-and-or-not",
-          "sql": "SELECT TrailName, LengthKm\nFROM TRAIL\nWHERE (Region = 'North' OR Region = 'East')\n    AND NOT Difficulty = 'Hard';",
+          "sql": "SELECT TrailName, LengthKm\nFROM TRAIL\nWHERE (Region = 'North' OR Region = 'East')\n    AND NOT Difficulty = 'Hard'\nORDER BY TrailID;",
           "caption": "The brackets make the OR count first."
         },
         {
@@ -506,33 +507,32 @@
         {
           "type": "check",
           "id": "check-south-low-output",
-          "prompt": "What does the answer query above return?",
+          "prompt": "Which trails does the answer query above return?",
           "hint": "Find the South trails, then test each climb.",
           "options": [
             {
-              "text": "Lakeside Path 45, Heron Marsh Loop 30",
+              "text": "Lakeside Path and Heron Marsh Loop",
               "correct": true
             },
             {
-              "text": "Lakeside Path 45, Ridgeback Trail 410, Heron Marsh Loop 30",
+              "text": "Lakeside Path, Ridgeback Trail and Heron Marsh Loop",
               "correct": false
             },
             {
-              "text": "Lakeside Path 45, Old Mill Walk 80, Heron Marsh Loop 30",
+              "text": "Lakeside Path, Old Mill Walk and Heron Marsh Loop",
               "correct": false
             }
           ],
           "explain": "The South trails are T03, T05 and T07; Ridgeback Trail climbs 410 m, so AND drops it. The third option forgets the region: Old Mill Walk is in the East.",
           "verify": {
-            "kind": "output",
-            "truth": "code-south-low",
-            "setup": "CREATE TABLE TRAIL (TrailID CHAR(3) PRIMARY KEY, TrailName VARCHAR(40) NOT NULL, Region VARCHAR(10), LengthKm DECIMAL(4, 1), Climb INTEGER, Difficulty VARCHAR(10));\nINSERT INTO TRAIL VALUES ('T01', 'Fern Gully Loop', 'North', 4.2, 120, 'Easy');\nINSERT INTO TRAIL VALUES ('T02', 'Eagle Ridge', 'North', 11.8, 640, 'Hard');\nINSERT INTO TRAIL VALUES ('T03', 'Lakeside Path', 'South', 6.5, 45, 'Easy');\nINSERT INTO TRAIL VALUES ('T04', 'Old Mill Walk', 'East', 3.1, 80, 'Easy');\nINSERT INTO TRAIL VALUES ('T05', 'Ridgeback Trail', 'South', 9.4, 410, 'Moderate');\nINSERT INTO TRAIL VALUES ('T06', 'Cedar Ridge', 'East', 13.6, 720, 'Hard');\nINSERT INTO TRAIL VALUES ('T07', 'Heron Marsh Loop', 'South', 7.6, 30, 'Moderate');\nINSERT INTO TRAIL VALUES ('T08', 'Summit Steps', 'North', 5.3, 505, 'Hard');"
+            "kind": "choice",
+            "truth": "Lakeside Path and Heron Marsh Loop"
           }
         },
         {
           "type": "code",
           "id": "code-precedence",
-          "sql": "SELECT TrailName\nFROM TRAIL\nWHERE Region = 'North' OR Region = 'East' AND Climb > 500;",
+          "sql": "SELECT TrailName\nFROM TRAIL\nWHERE Region = 'North' OR Region = 'East' AND Climb > 500\nORDER BY TrailID;",
           "caption": "No brackets."
         },
         {
@@ -594,7 +594,7 @@
         {
           "type": "code",
           "id": "code-between-climb",
-          "sql": "SELECT TrailName, Climb\nFROM TRAIL\nWHERE Climb BETWEEN 120 AND 505;",
+          "sql": "SELECT TrailName, Climb\nFROM TRAIL\nWHERE Climb BETWEEN 120 AND 505\nORDER BY TrailID;",
           "caption": "BETWEEN with two values from the table."
         },
         {
@@ -650,33 +650,32 @@
         {
           "type": "check",
           "id": "check-ridge-output",
-          "prompt": "What does the answer query above return?",
+          "prompt": "Which trails does the answer query above return?",
           "hint": "Which names have Ridge anywhere in them? Then test each climb.",
           "options": [
             {
-              "text": "Eagle Ridge 640, Ridgeback Trail 410",
+              "text": "Eagle Ridge and Ridgeback Trail",
               "correct": true
             },
             {
-              "text": "Eagle Ridge 640",
+              "text": "Eagle Ridge only",
               "correct": false
             },
             {
-              "text": "Eagle Ridge 640, Ridgeback Trail 410, Cedar Ridge 720",
+              "text": "Eagle Ridge, Ridgeback Trail and Cedar Ridge",
               "correct": false
             }
           ],
           "explain": "Eagle Ridge, Ridgeback Trail and Cedar Ridge contain Ridge, but Cedar Ridge climbs 720 m, above 700. The second option reads `%Ridge%` as \"ends with Ridge\"; the third ignores BETWEEN.",
           "verify": {
-            "kind": "output",
-            "truth": "code-ridge",
-            "setup": "CREATE TABLE TRAIL (TrailID CHAR(3) PRIMARY KEY, TrailName VARCHAR(40) NOT NULL, Region VARCHAR(10), LengthKm DECIMAL(4, 1), Climb INTEGER, Difficulty VARCHAR(10));\nINSERT INTO TRAIL VALUES ('T01', 'Fern Gully Loop', 'North', 4.2, 120, 'Easy');\nINSERT INTO TRAIL VALUES ('T02', 'Eagle Ridge', 'North', 11.8, 640, 'Hard');\nINSERT INTO TRAIL VALUES ('T03', 'Lakeside Path', 'South', 6.5, 45, 'Easy');\nINSERT INTO TRAIL VALUES ('T04', 'Old Mill Walk', 'East', 3.1, 80, 'Easy');\nINSERT INTO TRAIL VALUES ('T05', 'Ridgeback Trail', 'South', 9.4, 410, 'Moderate');\nINSERT INTO TRAIL VALUES ('T06', 'Cedar Ridge', 'East', 13.6, 720, 'Hard');\nINSERT INTO TRAIL VALUES ('T07', 'Heron Marsh Loop', 'South', 7.6, 30, 'Moderate');\nINSERT INTO TRAIL VALUES ('T08', 'Summit Steps', 'North', 5.3, 505, 'Hard');"
+            "kind": "choice",
+            "truth": "Eagle Ridge and Ridgeback Trail"
           }
         },
         {
           "type": "code",
           "id": "code-ends-ridge",
-          "sql": "SELECT TrailName\nFROM TRAIL\nWHERE TrailName LIKE '%Ridge';",
+          "sql": "SELECT TrailName\nFROM TRAIL\nWHERE TrailName LIKE '%Ridge'\nORDER BY TrailID;",
           "caption": "The % is only in front."
         },
         {
@@ -708,7 +707,7 @@
         {
           "type": "code",
           "id": "code-not-like-between",
-          "sql": "SELECT TrailName\nFROM TRAIL\nWHERE TrailName NOT LIKE '%Loop'\n    AND Climb NOT BETWEEN 80 AND 505;",
+          "sql": "SELECT TrailName\nFROM TRAIL\nWHERE TrailName NOT LIKE '%Loop'\n    AND Climb NOT BETWEEN 80 AND 505\nORDER BY TrailID;",
           "caption": "NOT with LIKE and with BETWEEN."
         },
         {
@@ -956,5 +955,5 @@
     "To \"state\" a query's output, give only the selected fields, in SELECT's order, with rows in ORDER BY order. With no ORDER BY, list them in table order, as the database usually returns them.",
     "To \"outline the differences\" between DDL and DML (Paper 1, section A), name both in each point and give an example statement of each."
   ],
-  "readingMinutes": 30
+  "readingMinutes": 31
 }

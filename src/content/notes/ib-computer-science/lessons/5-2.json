@@ -124,7 +124,7 @@
         },
         {
           "type": "text",
-          "text": "A decision holds a single question whose answer is yes or no. Its two exits are labelled Yes and No (or true and false). Every other box except End has exactly one exit."
+          "text": "A decision holds a single question whose answer is yes or no. Its two exits are labelled Yes and No (or true and false). Start, process and input/output boxes each have exactly one exit; End has none."
         },
         {
           "type": "text",
@@ -266,7 +266,7 @@
         },
         {
           "type": "text",
-          "text": "Steps in a straight line run in sequence. A decision whose exits rejoin further down is [[selection|selection]]: one branch or the other runs. A flowline that leads back up to an earlier decision is [[iteration|iteration]]: the boxes in between repeat."
+          "text": "Steps in a straight line run in sequence. A decision whose exits rejoin further down is [[selection|selection]]: one branch or the other runs. A flowline that leads back up to an earlier step is [[iteration|iteration]]: the boxes in between repeat."
         },
         {
           "type": "figure",
@@ -597,13 +597,13 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Trace table: one column per variable, plus one per decision and an Output column. Follow the arrows, write a value only when it changes (a new row for each pass of a loop), and record the final FALSE check that ends a loop."
+          "text": "Trace table: one column per variable, plus an Output column (and often one per decision). Follow the arrows, write a value only when it changes (a new row for each pass of a loop), and record the final FALSE check that ends a loop."
         },
         {
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "In a flowchart, a flowline back up to an earlier decision makes a loop (a `while` loop in code); a decision whose two exits rejoin further down is selection (`if`/`else`)."
+          "text": "In a flowchart, a flowline back up to an earlier step makes a loop (a `while` loop in code); a decision whose two exits rejoin further down is selection (`if`/`else`)."
         },
         {
           "type": "fact",
@@ -626,5 +626,5 @@
     "To construct code from a flowchart, turn a decision whose flowline returns upwards into a `while` loop and a decision whose exits rejoin into `if`/`else`. Keep the boxes' order inside the loop.",
     "If you are asked to state an algorithm's purpose, trace it with a small input first. Then name what it produces (\"outputs the highest reading\"), not how it works."
   ],
-  "readingMinutes": 24
+  "readingMinutes": 25
 }

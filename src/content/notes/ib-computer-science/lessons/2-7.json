@@ -137,7 +137,7 @@
         },
         {
           "type": "text",
-          "text": "Physical segmentation gives each part its own switches and cables. Logical segmentation shares the hardware but keeps the traffic apart, with subnets or VLANs (next two sections)."
+          "text": "Physical [[network-segmentation|segmentation]] gives each part its own switches and cables. Logical segmentation shares the hardware but keeps the traffic apart, with subnets or VLANs (next two sections)."
         },
         {
           "type": "text",
@@ -246,7 +246,7 @@
         },
         {
           "type": "text",
-          "text": "Subnetting divides one network's addresses into several subnets, usually one per group of users or devices. Other networks split addresses at other points, so subnets can be larger or smaller."
+          "text": "Subnetting divides one network's addresses into several [[subnet|subnets]], usually one per group of users or devices. Other networks split addresses at other points, so subnets can be larger or smaller."
         },
         {
           "type": "figure",
@@ -260,7 +260,7 @@
         },
         {
           "type": "text",
-          "text": "Broadcasts. Some messages go to every device on the local network at once, such as a new laptop's DHCP request for an address ({{lesson:2.3}}). Switches pass a broadcast to every device in the subnet, but a router does not pass it on. So each broadcast stays in its own subnet."
+          "text": "Broadcasts. Some messages go to every device on the local network at once, such as a new laptop's DHCP request for an address ({{lesson:2.3}}). Switches pass a broadcast to every device in the subnet, but a router does not pass it on. So when each subnet has its own switches, as in the figure, or its own VLAN (below), each broadcast stays in its own subnet."
         },
         {
           "type": "text",
@@ -651,7 +651,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Subnet: devices whose IP addresses share the same network part. A switch forwards traffic within a subnet; a router forwards traffic between subnets and does not pass broadcasts on, so each broadcast stays in its own subnet."
+          "text": "Subnet: devices whose IP addresses share the same network part. A switch forwards traffic within a subnet; a router forwards traffic between subnets and does not pass broadcasts on, so each broadcast stays in its own subnet when each subnet has its own switches or VLAN."
         },
         {
           "type": "fact",

@@ -6,7 +6,7 @@
   "title": "Hash tables",
   "level": "AHL",
   "topic": 8,
-  "summary": "A [[hash-table|hash table]] finds a key by calculating where it must be, with a [[hash-function|hash function]], instead of searching. Chaining or probing handles two keys that want the same slot, and a low [[load-factor|load factor]] keeps lookups O(1) on average. Python's dict and [[set|set]] and Java's HashMap and HashSet are built this way.",
+  "summary": "A [[hash-table|hash table]] finds a key by calculating where it must be, with a [[hash-function|hash function]], instead of searching. Chaining or probing handles two keys that want the same slot, and a good hash function with a low [[load-factor|load factor]] keeps lookups O(1) on average. Python's dict and [[set|set]] and Java's HashMap and HashSet are built this way.",
   "goals": [
     {
       "text": "Explain how a hash table uses a hash function to place and find keys.",
@@ -154,11 +154,11 @@
         },
         {
           "type": "text",
-          "text": "For whole-number keys, the simplest [[hash-function|hash function]] is the remainder after dividing by the table size: $h(k) = k \\bmod \\text{size}$. In code this is `key % size`, in Python and Java alike."
+          "text": "For whole-number keys, the simplest [[hash-function|hash function]] is the remainder after dividing by the table size: $h(k) = k \\bmod \\text{size}$. In code this is `key % size` in both languages, for keys of 0 or more: Java's `%` gives a negative result for a negative key."
         },
         {
           "type": "text",
-          "text": "A table of 7 slots stores parcels 15, 30, 48 and 11 in slots 1, 2, 6 and 4, since $15 \\bmod 7 = 1$ and so on (Figure 1). A search for 48 calculates slot 6 and checks only that slot."
+          "text": "A table of 7 slots stores parcels 15, 30, 48 and 11 in slots 1, 2, 6 and 4, since $15 \\bmod 7 = 1$ and so on (Figure 1)."
         },
         {
           "type": "figure",
@@ -498,7 +498,7 @@
         },
         {
           "type": "text",
-          "text": "Clustering. Linear probing bunches taken slots into runs, like slots 1 to 6 in Figure 3. A key whose home slot is inside a run joins its end, so runs and probes grow. Quadratic probing, which tries 1, 4, 9, … slots on from the home slot, reduces this."
+          "text": "Clustering. Linear probing bunches taken slots into runs, like slots 1 to 6 in Figure 3. A key whose home slot is inside a run joins its end, so runs and probes grow."
         },
         {
           "type": "example",
@@ -696,7 +696,7 @@
         },
         {
           "type": "text",
-          "text": "Order and keys. Python's `dict` keeps keys in the order they were added; Java's `HashMap` promises no order. A key's hash must never change, so Python keys are values such as strings, numbers or tuples, never lists; Java keys need matching `equals()` and `hashCode()`, as `String` and `Integer` have."
+          "text": "Order and keys. Python's `dict` keeps keys in the order they were added; Java's `HashMap` promises no order. A key's hash must never change, so Python keys must be hashable, such as strings, numbers or tuples of these, never lists or dictionaries; Java keys need matching `equals()` and `hashCode()`, as `String` and `Integer` have."
         },
         {
           "type": "check",
@@ -769,7 +769,7 @@
         },
         {
           "type": "text",
-          "text": "To add an item, the set hashes it; if an equal item is already there, nothing is added (Java's `add` returns `false`). So a set never holds duplicates. Its items have no index and no guaranteed order."
+          "text": "To add an item, the set hashes it; if an equal item is already there, nothing is added (Java's `add` returns `false`), so a set never holds duplicates. Its items have no index and no guaranteed order."
         },
         {
           "type": "code",

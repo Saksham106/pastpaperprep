@@ -15,7 +15,7 @@
       ]
     },
     {
-      "text": "Compare whitelists and blacklists, and choose one for a given system.",
+      "text": "Distinguish between whitelists and blacklists, and choose one for a given system.",
       "bullets": [
         "A2.4.1"
       ]
@@ -133,7 +133,7 @@
         },
         {
           "type": "text",
-          "text": "A hardware firewall sits between the [[local-area-network|LAN]] and the internet, so it guards every device behind it. A software firewall runs on one computer, often as part of its [[operating-system|operating system]], and guards only that computer ({{lesson:2.2}}). It can also allow or block each program on that computer, for example stopping an unknown app from sending data out."
+          "text": "A hardware [[firewall|firewall]] sits between the [[local-area-network|LAN]] and the internet, so it guards every device behind it. A software firewall runs on one computer, often as part of its [[operating-system|operating system]], and guards only that computer ({{lesson:2.2}}). It can also allow or block each program on that computer, for example stopping an unknown app from sending data out."
         },
         {
           "type": "text",
@@ -306,7 +306,7 @@
         {
           "type": "example",
           "id": "ex-compare-lists",
-          "question": "Compare the use of a whitelist and a blacklist by a firewall. [4]",
+          "question": "Distinguish between the use of a whitelist and a blacklist by a firewall. [4]",
           "steps": [
             "Each sentence names both lists, joined by \"whereas\".",
             "Cover what each allows, what happens to a new threat, the upkeep, and the overall trade-off."
@@ -788,16 +788,16 @@
   ],
   "mistakes": [
     "Saying a firewall checks only incoming traffic. It filters outgoing traffic too, such as data leaving for an unknown server.",
-    "Treating a firewall as complete protection. It can't stop threats already inside, routes that skip it, or harm arriving on an allowed port.",
+    "Treating a firewall as complete protection. A boundary firewall can't stop threats already inside, routes that skip it, or harm arriving on an allowed port.",
     "Swapping the lists. A whitelist allows only what is listed; a blacklist blocks only what is listed.",
-    "Ignoring rule order. The first matching rule decides, so an allow rule above a block rule wins.",
+    "Ignoring rule order. The first matching rule decides, so for a packet that matches both, an allow rule above a block rule wins.",
     "Calling NAT a firewall. NAT hides addresses and drops unrequested packets, but it applies no security rules and never inspects contents."
   ],
   "examTips": [
     "\"Discuss the effectiveness\" of a firewall (Paper 1, section A, or a case-study question in section B): give strengths and limitations tied to the scenario, then end with a judgement, such as \"effective against outside attacks, but not enough on its own\".",
     "\"Describe\" a firewall's role: it inspects incoming and outgoing traffic, compares it with rules, and allows or blocks it. \"It protects the network\" alone earns nothing.",
     "\"Outline two ways\" a firewall protects a network: name each method (packet filtering, stateful inspection, NAT), then say what it achieves. The specimen mark scheme gives one mark for the method and one for its expansion.",
-    "\"Compare\" whitelists and blacklists: name both lists in every point, joined by \"whereas\"."
+    "\"Distinguish between\" whitelists and blacklists: name both lists in every point, joined by \"whereas\"."
   ],
   "readingMinutes": 29
 }

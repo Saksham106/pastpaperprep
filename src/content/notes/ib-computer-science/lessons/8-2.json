@@ -165,7 +165,7 @@
         },
         {
           "type": "text",
-          "text": "Each [[node|node]] is made when needed and can sit anywhere in memory, not side by side like an array's slots ({{lesson:6.5}}). So a linked list is a dynamic data structure: it grows and shrinks one node at a time while the program runs."
+          "text": "Each [[node|node]] is made when needed and can sit anywhere in memory, not side by side like an array's slots ({{lesson:6.5}})."
         },
         {
           "type": "text",
@@ -173,7 +173,7 @@
         },
         {
           "type": "text",
-          "text": "In code, a node is a small class. Below, the route in Figure 1 is built by hand: four nodes, then each `next` set to the following node."
+          "text": "In code, a node is a small class. Below, the route in Figure 1 is built by hand."
         },
         {
           "type": "code",
@@ -380,7 +380,7 @@
         },
         {
           "type": "text",
-          "text": "A `tail` reference is handy here, because `tail.next` is the head. Turn orders, a playlist on repeat and round robin scheduling ({{lesson:1.13}}) all loop like this."
+          "text": "A `tail` reference is handy here, because `tail.next` is the head. Round robin scheduling ({{lesson:1.13}}) loops like this too."
         },
         {
           "type": "text",
@@ -483,7 +483,7 @@
         },
         {
           "type": "text",
-          "text": "[[traversal|Traversal]]. Set a temporary reference to `head`. Repeat: process the node it refers to, then move it to that node's `next`. Stop when it is null (in a circular list, when it is back at `head`). Every node is visited once, so a traversal is O(n)."
+          "text": "[[traversal|Traversal]]. Follow `next` from `head`, as `print_all` does, and stop at null (in a circular list, when back at `head`). Every node is visited once, so a traversal is O(n)."
         },
         {
           "type": "text",
@@ -550,21 +550,21 @@
         {
           "type": "example",
           "id": "ex-steps-insert-ordered",
-          "question": "A clinic's app keeps waiting patients in a singly linked list in descending order of urgency, from 10 (most urgent) down to 1. Each node holds a name, an urgency and next. Without writing code, describe the steps to insert a new patient's node so the order is kept. A new patient waits behind anyone with the same urgency, and the list holds at least one node. [6]",
+          "question": "A quiz app keeps its leaderboard in a singly linked list in descending order of score, highest first. Each node holds a name, a score and next. Without writing code, describe the steps to insert a new player's node so the order is kept. A new player goes behind anyone with the same score, and the list holds at least one node. [6]",
           "steps": [
-            "Walk with two references until current reaches the first node less urgent than the new one, or the end.",
+            "Walk with two references until current reaches the first node with a lower score than the new one, or the end.",
             "Copy the old link into the new node, then relink; at the front, head changes too."
           ],
-          "answer": "Set a temporary reference, current, to head, and a second reference, previous, to null. Repeat while current is not null and current's urgency is at least the new node's urgency: set previous to current and move current to current's next. If previous is still null, the new node belongs at the front, so set the new node's next to head, then set head to the new node. Otherwise set the new node's next to previous's next, then set previous's next to the new node. If the loop reached the end, previous is the last node and current is null, so the same two steps add the new node at the end with next null.",
+          "answer": "Set a temporary reference, current, to head, and a second reference, previous, to null. Repeat while current is not null and current's score is at least the new node's score: set previous to current and move current to current's next. If previous is still null, the new node belongs at the front, so set the new node's next to head, then set head to the new node. Otherwise set the new node's next to previous's next, then set previous's next to the new node. If the loop reached the end, previous is the last node and current is null, so the same two steps add the new node at the end with next null.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "current from head, previous null; advance while current not null and current.urgency >= new.urgency; front: new.next = head, head = new; else new.next = previous.next, previous.next = new; end case covered",
+            "truth": "current from head, previous null; advance while current not null and current.score >= new.score; front: new.next = head, head = new; else new.next = previous.next, previous.next = new; end case covered",
             "requires": [
               "current, to head",
               "previous, to null",
               "Repeat while current is not null",
-              "urgency is at least the new node's urgency",
+              "score is at least the new node's score",
               "set the new node's next to head, then set head to the new node",
               "set the new node's next to previous's next, then set previous's next to the new node",
               "at the end"
@@ -696,7 +696,7 @@
         },
         {
           "type": "text",
-          "text": "Worst-case time complexity of common operations. $\\begin{array}{l|c|c} \\text{operation} & \\text{array} & \\text{singly linked list} \\\\ \\hline \\text{read the item at position } i & O(1) & O(n) \\\\ \\text{insert or delete at the front} & O(n) & O(1) \\\\ \\text{insert or delete next to a node you hold} & O(n) & O(1) \\\\ \\text{search unsorted data} & O(n) & O(n) \\\\ \\text{search sorted data} & O(\\log n) & O(n) \\end{array}$"
+          "text": "Worst-case time complexity of common operations. $\\begin{array}{l|c|c} \\text{operation} & \\text{array} & \\text{singly linked list} \\\\ \\hline \\text{read the item at position } i & O(1) & O(n) \\\\ \\text{insert or delete at the front} & O(n) & O(1) \\\\ \\text{insert or delete after a node you hold} & O(n) & O(1) \\\\ \\text{search unsorted data} & O(n) & O(n) \\\\ \\text{search sorted data} & O(\\log n) & O(n) \\end{array}$"
         },
         {
           "type": "text",
@@ -739,7 +739,7 @@
             "Judge each operation the scenario uses (join, serve, cancel, read in order) on both structures, then weigh memory.",
             "End with a judgement that names the deciding operations."
           ],
-          "answer": "Joining at the end and serving from the front are both O(1), using the tail and head references. A cancellation changes one reference once the previous node is found, whereas an array must shift every later reader back. Nodes are allocated only as readers join, so no empty slots are reserved for quiet books. However, each node stores a reference beside the reader's data, so it uses more memory per reader than an array. Finding the reader who cancels is still a linear search, O(n), as there is no direct access by position. Overall, a linked list suits this system: its operations are at the ends and in the middle, and the list is only read in order.",
+          "answer": "Joining at the end and serving from the front are both O(1), using the tail and head references. A cancellation changes one reference once the previous node is found (and moves tail if the last reader cancels), whereas an array must shift every later reader back. Nodes are allocated only as readers join, so no empty slots are reserved for quiet books. However, each node stores a reference beside the reader's data, so it uses more memory per reader than an array. Finding the reader who cancels is still a linear search, O(n), as there is no direct access by position. Overall, a linked list suits this system: its operations are at the ends and in the middle, and the list is only read in order.",
           "video": null,
           "verify": {
             "kind": "explanation",
@@ -815,13 +815,13 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Linked list versus array, worst case: reading position i is O(n) versus O(1); inserting or deleting at the head, or next to a node you already hold, is O(1) versus O(n) for shifting; searching unsorted data is O(n) for both, and only a sorted array allows binary search, O(log n)."
+          "text": "Linked list versus array, worst case: reading position i is O(n) versus O(1); inserting or deleting at the head, or after a node you already hold, is O(1) versus O(n) for shifting; searching unsorted data is O(n) for both, and only a sorted array allows binary search, O(log n)."
         },
         {
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Insert a new node after node p: set the new node's next to p.next first, then set p.next to the new node (the other order loses the rest of the list). Delete the node after p: set p.next to p.next.next. At the front, change head itself."
+          "text": "Singly linked list: to insert a new node after node p, set the new node's next to p.next first, then set p.next to the new node (the other order loses the rest of the list). To delete the node after p, set p.next to p.next.next. At the front, change head itself."
         },
         {
           "type": "fact",

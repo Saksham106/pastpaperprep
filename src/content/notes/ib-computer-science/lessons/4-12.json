@@ -122,7 +122,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "You spot a cat in a photo from small local clues, such as ears and whiskers, wherever in the photo they are. A CNN looks for local clues in the same way."
+          "text": "You spot a cat in a photo from small local clues, such as ears and whiskers, wherever in the photo they are. A [[convolutional-neural-network|convolutional neural network (CNN)]] looks for local clues in the same way."
         },
         {
           "type": "text",
@@ -135,7 +135,7 @@
         {
           "type": "definition",
           "term": "convolutional neural network (CNN)",
-          "statement": "A deep neural network designed for images and other grid-like data. Its convolution layers slide small grids of learned weights, called kernels, across the input to detect local features wherever they appear. Pooling layers shrink the results, and fully connected layers use the features to classify the input.",
+          "statement": "A deep neural network designed for images and other grid-like data. Its convolution layers slide small grids of learned weights, called kernels, across the input to detect local features wherever they appear. Pooling layers shrink the results, and fully connected layers use the features to classify the input or predict a value.",
           "plain": "A network that scans an image with small learned pattern detectors, then decides what the image shows."
         },
         {
@@ -317,7 +317,7 @@
         },
         {
           "type": "text",
-          "text": "Here $n$ is the input width, $k$ the kernel width and $s$ the stride; round the fraction down if it isn't whole. Height works the same way. Padding, a border of zeros that keeps the input's size, applies only if a question says so."
+          "text": "Here $n$ is the input width, $k$ the kernel width and $s$ the stride; round the fraction down if it isn't whole. Height works the same way. Padding, a border of zeros added round the input (often just enough to keep its size), applies only if a question says so."
         },
         {
           "type": "example",
@@ -409,7 +409,7 @@
         },
         {
           "type": "text",
-          "text": "Pooling 2 by 2 regions with stride 2 halves the width and height, rounding down. It works on each map separately, so the number of maps stays the same."
+          "text": "[[pooling|Pooling]] 2 by 2 regions with stride 2 halves the width and height, rounding down. It works on each map separately, so the number of maps stays the same."
         },
         {
           "type": "text",
@@ -745,13 +745,13 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "CNN layers in order: input → convolution → activation (ReLU) → pooling, with these three repeated → fully connected → output (one node per class, softmax). Convolution and pooling find features; the fully connected layers classify."
+          "text": "CNN layers in order: input → convolution → activation (ReLU) → pooling, with these three repeated → fully connected → output (one node per class with softmax, or one sigmoid node for a yes-or-no task). Convolution and pooling find features; the fully connected layers classify."
         },
         {
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Feature map width with no padding $= \\frac{n - k}{s} + 1$ (fraction rounded down) for input width $n$, kernel width $k$ and stride $s$. Each kernel makes one map. Pooling over 2 by 2 with stride 2 halves width and height, and learns no weights."
+          "text": "Feature map width with no padding $= \\frac{n - k}{s} + 1$ (fraction rounded down) for input width $n$, kernel width $k$ and stride $s$. Each kernel makes one map. Pooling over 2 by 2 with stride 2 halves width and height (rounding down), and learns no weights."
         },
         {
           "type": "fact",

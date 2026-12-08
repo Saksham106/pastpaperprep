@@ -142,7 +142,7 @@
         {
           "type": "definition",
           "term": "base case",
-          "statement": "The case of a recursive function that returns its answer directly, without calling itself again, so the chain of calls stops.",
+          "statement": "The case of a recursive function that is solved directly (it returns its answer, or simply stops) without calling itself again, so the chain of calls stops.",
           "plain": "The smallest version of the problem, answered straight away."
         },
         {
@@ -174,7 +174,7 @@
         },
         {
           "type": "text",
-          "text": "The base case, `digit_sum(4)`, returns 4 first. Each waiting call then adds its digit and returns: 4, 11, then 13, which is printed."
+          "text": "The base case, `digit_sum(4)`, returns 4 first; each waiting call then adds its digit: 4, 11, then 13, which is printed."
         },
         {
           "type": "example",
@@ -272,45 +272,7 @@
         },
         {
           "type": "text",
-          "text": "Work after the recursive call happens on the way back, as frames are popped. In this method, a one-digit number is the base case."
-        },
-        {
-          "type": "code",
-          "id": "code-show-digits",
-          "python": "def show_digits(n):\n    if n >= 10:\n        show_digits(n // 10)\n    print(n % 10)",
-          "java": "public static void showDigits(int n) {\n    if (n >= 10) {\n        showDigits(n / 10);\n    }\n    System.out.println(n % 10);\n}",
-          "caption": "Prints each digit on its own line. The print comes after the recursive call."
-        },
-        {
-          "type": "check",
-          "id": "check-show-digits",
-          "prompt": "What does `show_digits(318)` (Java: `showDigits(318)`) print? The options list the printed lines in order.",
-          "hint": "Which call prints first: the one on 318, or the one on 3?",
-          "options": [
-            {
-              "text": "3 1 8",
-              "correct": true
-            },
-            {
-              "text": "8 1 3",
-              "correct": false
-            },
-            {
-              "text": "318",
-              "correct": false
-            },
-            {
-              "text": "8",
-              "correct": false
-            }
-          ],
-          "explain": "318 calls 31, which calls 3. The base case prints 3 first; then the frames for 31 and 318 print 1 and 8. 8 1 3 needs the print before the call; every frame prints one digit.",
-          "verify": {
-            "kind": "output",
-            "truth": "code-show-digits",
-            "python": "show_digits(318)",
-            "java": "showDigits(318);"
-          }
+          "text": "Work placed after the recursive call runs on the way back, as frames are popped, so it happens in reverse order; {{lesson:6.17}} traces this."
         },
         {
           "type": "check",
@@ -343,10 +305,6 @@
           "term": "quicksort",
           "statement": "A recursive sorting algorithm. It chooses a pivot and partitions the list: items smaller than the pivot go before it and the rest after it, which puts the pivot in its final position. It then quicksorts each part. A part with fewer than two items is the base case.",
           "plain": "Pick a pivot, split the list around it, then sort each side the same way."
-        },
-        {
-          "type": "text",
-          "text": "After one partition the pivot never moves again. Each side is a smaller list of the same kind, so the same method sorts it."
         },
         {
           "type": "figure",
@@ -565,7 +523,7 @@
         },
         {
           "type": "text",
-          "text": "Limitations. Memory grows with the depth of recursion, and too deep a recursion overflows the stack. Each call and return takes time, so recursion is usually slower than an equivalent loop. It is also harder to trace and debug."
+          "text": "Limitations. Memory grows with the depth of recursion, and can overflow the stack. Each call and return takes time, so recursion is usually slower than an equivalent loop. It is also harder to trace and debug."
         },
         {
           "type": "text",
@@ -593,7 +551,7 @@
         },
         {
           "type": "text",
-          "text": "Worst case. If every pivot is the smallest or largest item of its part, one side is empty and the other only one item shorter. That gives about n levels and O(n²). With the last item as pivot, an already sorted list does this."
+          "text": "Worst case. If every pivot is the smallest or largest item of its part, one side is empty and the other only one item shorter. That gives about n levels and O(n²)."
         },
         {
           "type": "text",
@@ -601,7 +559,7 @@
         },
         {
           "type": "text",
-          "text": "Memory. Quicksort sorts in place, but its call stack holds a frame per level: about log₂ n on average, up to n in the worst case. Bubble and selection sort ({{lesson:6.15}}) need only O(1) extra memory but take O(n²) time on average."
+          "text": "Memory. Quicksort sorts in place, but its call stack holds a frame per level: about log₂ n on average, up to n in the worst case."
         },
         {
           "type": "example",
@@ -745,10 +703,6 @@
           "text": "Sorting and searching. [[quicksort|Quicksort]] sorts a list by sorting two smaller lists. A binary search ({{lesson:6.14}}) can also call itself on the half that is left."
         },
         {
-          "type": "text",
-          "text": "When a loop is better. Totalling, counting or searching a list item by item needs one recursive call per item, so a long list risks a stack overflow, for no gain in clarity."
-        },
-        {
           "type": "example",
           "id": "ex-fractal-explain",
           "question": "Explain why drawing a fractal tree suits a recursive solution. [3]",
@@ -860,7 +814,7 @@
   ],
   "mistakes": [
     "Leaving out the base case, or a recursive call that doesn't move towards it. The calls never stop and the stack overflows.",
-    "Making a recursive call without returning its result. Mark schemes give a mark for returning the recursive call's value in every branch, even where the current item adds nothing.",
+    "In a method that returns a value, making a recursive call without returning its result. Mark schemes give a mark for returning the recursive call's value in every branch, even where the current item adds nothing.",
     "Saying recursion is faster than a loop or saves memory. Each call adds a stack frame and overhead; the gain is clearer code.",
     "Including the pivot in a recursive call, as in `quicksort(items, low, p)`. The pivot is already in place: use `p - 1` and `p + 1`, or a part may never shrink.",
     "Saying quicksort is always O(n log n). Its worst case is O(n²), when every pivot is the smallest or largest item of its part."
@@ -868,8 +822,8 @@
   "examTips": [
     "\"Define\" recursion (Paper 2): the method calls itself, with changed parameters on a smaller problem, until it reaches a base case. Any two of those three points earn the 2 marks.",
     "\"Construct\" a recursive method: separate marks go to the base case and its return, a recursive call whose parameter moves towards the base case, and, in a method that returns a value, returning that call's result.",
-    "\"Outline\" a limitation: name it, then expand it (\"uses more memory; each call adds a stack frame, so deep recursion can overflow the stack\"). Two limitations earn two pairs of marks.",
+    "\"Outline\" a limitation: name it, then expand it in one sentence. Two limitations earn two pairs of marks.",
     "If a question says \"do not write code\", code earns nothing: give numbered steps in words, including the base case and when the process stops."
   ],
-  "readingMinutes": 34
+  "readingMinutes": 33
 }

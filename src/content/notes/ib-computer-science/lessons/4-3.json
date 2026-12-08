@@ -6,7 +6,7 @@
   "title": "Data cleaning",
   "level": "AHL",
   "topic": 4,
-  "summary": "A [[machine-learning|machine learning]] model is only as good as its [[training-data|training data]]. Data cleaning fixes duplicates, [[outlier|outliers]], and incorrect, irrelevant, badly formatted and missing values before training. Normalization or standardization then stops large-valued features drowning out small ones.",
+  "summary": "A [[machine-learning|machine learning]] model is only as good as its [[training-data|training data]]. Data cleaning fixes duplicates, [[outlier|outliers]], and incorrect, irrelevant, badly formatted and missing values before training. Normalization or standardization then stops features with large ranges drowning out those with small ranges.",
   "goals": [
     {
       "text": "Explain how [[data-quality|data quality]] affects a model's performance.",
@@ -27,7 +27,7 @@
       ]
     },
     {
-      "text": "Compare deletion, imputation and predictive modelling for missing data.",
+      "text": "Distinguish between deletion, imputation and predictive modelling for missing data.",
       "bullets": [
         "A4.2.1"
       ]
@@ -263,7 +263,7 @@
         },
         {
           "type": "text",
-          "text": "First decide whether it is an error or genuine. Then correct it if the true value is known, or remove an error that can't be corrected. Cap it (replace it with a set limit) so it can't pull the model too far. Or keep it if it is genuine: a model trained with every real extreme removed fails on real unusual cases."
+          "text": "First decide whether it is an error or genuine. Then correct it if the true value is known, or remove an error that can't be corrected. Cap it (replace it with a set limit) so it can't pull the model too far. Or keep it if it is genuine: a model trained with every real extreme removed may fail on real unusual cases."
         },
         {
           "type": "text",
@@ -525,7 +525,7 @@
         {
           "type": "example",
           "id": "ex-compare-missing",
-          "question": "A school's attendance model has a few student records with no travel time. Compare deletion and mean imputation as ways of handling these gaps. [4]",
+          "question": "A school's attendance model has a few student records with no travel time. Distinguish between deletion and mean imputation as ways of handling these gaps. [4]",
           "steps": [
             "Make each point about both methods, joined by \"whereas\".",
             "Cover what happens to the record, the values, the amount of data, and one risk."
@@ -602,7 +602,7 @@
         },
         {
           "type": "text",
-          "text": "Algorithms that measure distances between records, such as [[k-nearest-neighbours|K-nearest neighbours]] ({{lesson:4.6}}), let the large-valued feature dominate and almost ignore the small one. Algorithms that adjust weights step by step, such as neural networks ({{lesson:4.11}}), train slower and less reliably. Scaling features to similar ranges first prevents both."
+          "text": "Algorithms that measure distances between records, such as [[k-nearest-neighbours|K-nearest neighbours]] ({{lesson:4.6}}), let the feature with the larger range dominate and almost ignore the other. Algorithms that adjust weights step by step, such as neural networks ({{lesson:4.11}}), train slower and less reliably. Scaling features to similar ranges first prevents both."
         },
         {
           "type": "definition",
@@ -731,7 +731,7 @@
         {
           "type": "figure",
           "id": "4-3-cleaning-steps",
-          "alt": "Flow diagram of a typical data-cleaning order, with seven boxes joined by arrows in an S shape. Top row, left to right: a cylinder labelled raw data; an arrow right to box 1, remove duplicates and irrelevant rows; an arrow right to box 2, fix formats and incorrect values; an arrow right to box 3, handle outliers. An arrow points down from box 3 to box 4 at the right of the bottom row, handle missing values. Bottom row, right to left: an arrow points left from box 4 to box 5, scale features (normalize or standardize); an arrow points left from box 5 to a cylinder labelled clean training data.",
+          "alt": "Flow diagram of a typical data-cleaning order, with seven boxes joined by arrows across two rows. Top row, left to right: a cylinder labelled raw data; an arrow right to box 1, remove duplicates and irrelevant rows; an arrow right to box 2, fix formats and incorrect values; an arrow right to box 3, handle outliers. An arrow points down from box 3 to box 4 at the right of the bottom row, handle missing values. Bottom row, right to left: an arrow points left from box 4 to box 5, scale features (normalize or standardize); an arrow points left from box 5 to a cylinder labelled clean training data.",
           "caption": "A typical cleaning order. Each step works on the output of the one before."
         },
         {

@@ -160,7 +160,7 @@
         },
         {
           "type": "text",
-          "text": "With SELECT, three commands make up SQL's [[data-manipulation-language|data manipulation language (DML)]]: INSERT, UPDATE and DELETE. SELECT only reads data; these three change it."
+          "text": "INSERT, UPDATE and DELETE, together with SELECT, make up SQL's [[data-manipulation-language|data manipulation language (DML)]]. SELECT only reads data; these three change it."
         },
         {
           "type": "definition",
@@ -334,10 +334,6 @@
         {
           "type": "text",
           "text": "A new value can use the old one: `SET Age = Age + 1` adds 1 to each picked record's age."
-        },
-        {
-          "type": "mistake",
-          "text": "Leaving out WHERE. `UPDATE Animal SET Status = 'Adopted';` marks every animal as adopted. Write the WHERE clause first, and run it in a SELECT to see which records it picks."
         },
         {
           "type": "example",
@@ -544,7 +540,7 @@
         },
         {
           "type": "text",
-          "text": "[[referential-integrity|Referential integrity]] means every foreign key value must match an existing primary key value (or be NULL). A DBMS that enforces it refuses to delete a record whose primary key is still referred to. Some databases are set to cascade instead, deleting the records that refer to it as well."
+          "text": "[[referential-integrity|Referential integrity]] means every foreign key value must match an existing primary key value (or be NULL). A DBMS that enforces it refuses to delete a record whose primary key is still referred to. Some databases are set instead to cascade the delete, removing the records that refer to it as well, or to set their foreign keys to NULL."
         },
         {
           "type": "example",
@@ -633,7 +629,7 @@
         },
         {
           "type": "text",
-          "text": "A database [[index-database|index]] is the same idea: one field's values kept in sorted order, each with a pointer to its record, so a search on that field needn't read every record ({{lesson:3.4}}). Most DBMSs index the primary key automatically."
+          "text": "A database [[index-database|index]] is the same idea: the indexed field's values kept in sorted order, each with a pointer to its record, so a search on that field needn't read every record ({{lesson:3.4}}). Most DBMSs index the primary key automatically."
         },
         {
           "type": "text",
@@ -767,15 +763,15 @@
         },
         {
           "type": "text",
-          "text": "Reorganise. Tidy the existing index in place: pack its entries into fewer pages and put the pages back in order. It is quick and the index stays usable, so it suits light fragmentation."
+          "text": "Reorganise. Tidy the existing index in place: pack its entries into fewer pages and put the pages back in order. It uses fewer resources than a rebuild and the index stays usable, so it suits light fragmentation."
         },
         {
           "type": "text",
-          "text": "Rebuild. Build the index again from scratch from the table's data. It removes all fragmentation and frees wasted space, but takes longer and can block changes to the table, so it suits heavy fragmentation and is run at quiet times."
+          "text": "Rebuild. Build the index again from scratch from the table's data. It removes all fragmentation and frees wasted space, but is heavier work and can block changes to the table, so it suits heavy fragmentation and is run at quiet times."
         },
         {
           "type": "text",
-          "text": "Huge batches. Dropping an index, making the changes, then building it once is usually quicker than updating it each time."
+          "text": "Huge batches. Dropping an index, making the changes, then building it once is often quicker than updating it each time."
         },
         {
           "type": "example",
@@ -878,7 +874,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "After many inserts, updates or deletes an index becomes fragmented and searches slow down. Reorganise it (tidy in place, quick, stays usable) for light fragmentation; rebuild it (from scratch, slower, can block the table) for heavy fragmentation."
+          "text": "After many inserts, updates or deletes an index becomes fragmented and searches slow down. Reorganise it (tidy in place, lighter work, stays usable) for light fragmentation; rebuild it (from scratch, heavier work, can block the table) for heavy fragmentation."
         }
       ]
     }

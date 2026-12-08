@@ -147,8 +147,7 @@
           "question": "Define the term inheritance. [2]",
           "steps": [
             "Name the process, what passes on, and what the two classes are called. Three points for 2 marks leaves a spare if one isn't accepted.",
-            "Don't add uses or advantages: \"define\" asks only what inheritance is.",
-            "Private attributes still exist in every child object, but the child's code reaches them only through the parent's methods (see the access section)."
+            "Don't add uses or advantages: \"define\" asks only what inheritance is."
           ],
           "answer": "Inheritance creates a new class based on an existing class. The new class gets all the attributes and methods of the existing class without writing them again. The new class is called the subclass or child class, and the existing class is the superclass or parent class.",
           "video": null,
@@ -192,7 +191,7 @@
         },
         {
           "type": "text",
-          "text": "In a [[unified-modeling-language-class-diagram|UML class diagram]] ({{lesson:7.2}}), inheritance is an arrow with a hollow triangle at the parent's end. A child's box lists only what it adds. A Java class extends exactly one parent."
+          "text": "In a [[unified-modeling-language-class-diagram|UML class diagram]] ({{lesson:7.2}}), inheritance is an arrow with a hollow triangle at the parent's end. A child's box lists only what it adds or overrides. A Java class can extend only one parent."
         },
         {
           "type": "text",
@@ -302,7 +301,7 @@
         },
         {
           "type": "text",
-          "text": "Here is the code. Parcel is an ordinary class. ExpressParcel extends it and adds one attribute and two methods."
+          "text": "Here is the code. ExpressParcel extends Parcel and adds one attribute and two methods."
         },
         {
           "type": "code",
@@ -538,7 +537,7 @@
         },
         {
           "type": "text",
-          "text": "Two underscores, as in `self.__code`, make Python rename the attribute with the class's name. Inside ExpressParcel, `self.__code` looks for a different, renamed attribute and fails, so the child must use `get_code()`. IB Python papers write private attributes with one underscore or two."
+          "text": "Two underscores, as in `self.__code`, make Python rename the attribute with the class's name. Inside ExpressParcel, `self.__code` looks for a different, renamed attribute and fails, so the child must use `get_code()`. The IB specimen papers write private attributes with one underscore or two."
         },
         {
           "type": "text",
@@ -658,10 +657,6 @@
             "kind": "choice",
             "truth": "no, because default access stops at the package"
           }
-        },
-        {
-          "type": "mistake",
-          "text": "Thinking protected means the same as private. A protected member is open to every child class and, in Java, to the whole package; a private one only to its own class."
         }
       ]
     },
@@ -687,7 +682,7 @@
         },
         {
           "type": "text",
-          "text": "Easier maintenance. A change to a parent method reaches every child class. If the price rule in `cost()` changes, one edit updates Parcel, ExpressParcel and ChilledParcel objects alike."
+          "text": "Easier maintenance. A change to a parent method reaches every child class, as the example below shows."
         },
         {
           "type": "text",
@@ -802,22 +797,20 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Python has no access modifiers. One underscore (`_kg`) marks a member as internal by convention only; two underscores (`__code`) make Python rename it, so even a child class's `self.__code` fails."
+          "text": "Python has no access modifiers. One underscore (`_kg`) marks a member as internal by convention only; two underscores (`__code`) make Python rename it, so even a child class's `self.__code` can't reach it."
         }
       ]
     }
   ],
   "mistakes": [
     "Repeating the parent's attributes in the child class. Declare only the new ones; the inherited ones come with `extends` (or the parent in brackets).",
-    "Leaving out the super call in a child constructor. Java then looks for a parent constructor with no parameters and won't compile if there is none; Python never runs the parent's `__init__`, so its attributes are never set.",
     "Using a private parent attribute in a child class, such as `code` instead of `getCode()`. Private members can be used only inside their own class: call a getter, or make the attribute protected.",
-    "Using inheritance for a has-a link, such as Engine extends Car. Inheritance needs is-a; a car has an engine, which is aggregation or composition.",
     "Answering \"how is the relationship written in code?\" with just the word extends. Write the whole header with both class names: `class ExpressParcel extends Parcel`."
   ],
   "examTips": [
-    "\"Explain how inheritance could be used\" (Paper 2): name the question's parent class and each child class, say which shared attributes and methods go in the parent, and what each child adds. Answers that never name the scenario's classes lose marks.",
+    "\"Explain how inheritance could be used\" (Paper 2): name the question's parent class and each child class, say which shared attributes and methods go in the parent, and what each child adds.",
     "\"Construct the class … without duplicating\": marks go for the header with extends (Python: the parent in brackets), only the new attributes, a constructor that calls super with the shared values and then sets the new ones, and the new methods.",
     "\"Outline two advantages of inheritance\": each advantage earns a mark and its expansion a second. Give the reason, such as \"written and tested once in the parent class\", not just \"easier\"."
   ],
-  "readingMinutes": 34
+  "readingMinutes": 33
 }

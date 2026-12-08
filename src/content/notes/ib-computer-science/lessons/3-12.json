@@ -125,7 +125,7 @@
         },
         {
           "type": "text",
-          "text": "The base tables are the real tables that store the data. Create a view on them with `CREATE VIEW name AS` and a SELECT statement. Like CREATE TABLE, this is [[sql|SQL]] [[data-definition-language|data definition language]]: it stores the view's definition, not data."
+          "text": "The base tables are the real tables that store the data. Create a [[view|view]] on them with `CREATE VIEW name AS` and a SELECT statement. Like CREATE TABLE, this is [[sql|SQL]] [[data-definition-language|data definition language]]: it stores the view's definition, not data."
         },
         {
           "type": "text",
@@ -293,7 +293,7 @@
         },
         {
           "type": "text",
-          "text": "Trade-off. A materialized view swaps up-to-date data for speed. It suits a heavy query whose result is read often and can be a little old."
+          "text": "Trade-off. A [[materialized-view|materialized view]] swaps up-to-date data for speed. It suits a heavy query whose result is read often and can be a little old."
         },
         {
           "type": "text",
@@ -326,9 +326,9 @@
           "id": "ex-distinguish-views",
           "question": "Distinguish between a virtual view and a materialized view. [4]",
           "steps": [
-            "Compare what each one stores, naming both in the sentence.",
-            "Compare when the rows are built, and so how current they are.",
-            "Compare the cost of reading each one, and what the faster one costs in return."
+            "Contrast what each one stores, naming both in the sentence.",
+            "Contrast when the rows are built, and so how current they are.",
+            "Contrast the cost of reading each one, and what the faster one costs in return."
           ],
           "answer": "A virtual view stores only its query, whereas a materialized view stores its result rows as well. A virtual view builds its rows from the base tables every time it is used, so it always shows current data, whereas a materialized view's rows are only as current as its last refresh. Reading a materialized view is faster because the query is not rerun, whereas a virtual view takes as long as its query. A materialized view needs extra storage for its copy and time to refresh it, whereas a virtual view needs almost none.",
           "video": null,
@@ -515,7 +515,7 @@
         {
           "type": "code",
           "id": "code-coach-beginners",
-          "sql": "SELECT *\nFROM COACH_LIST\nWHERE Level = 'Beginner';"
+          "sql": "SELECT *\nFROM COACH_LIST\nWHERE Level = 'Beginner'\nORDER BY FirstName;"
         },
         {
           "type": "check",
@@ -524,23 +524,23 @@
           "hint": "`SELECT *` on a view means every column of the view, not of the base table.",
           "options": [
             {
-              "text": "Rosa Beginner, Jonas Beginner",
+              "text": "Jonas Beginner, Rosa Beginner",
               "correct": true
             },
             {
-              "text": "1 Rosa 555-0142 Beginner, 4 Jonas 555-0165 Beginner",
+              "text": "4 Jonas 555-0165 Beginner, 1 Rosa 555-0142 Beginner",
               "correct": false
             },
             {
-              "text": "Rosa, Jonas",
+              "text": "Jonas, Rosa",
               "correct": false
             },
             {
-              "text": "Tariq Advanced, Mei Advanced",
+              "text": "Mei Advanced, Tariq Advanced",
               "correct": false
             }
           ],
-          "explain": "The view has only FirstName and Level, so `SELECT *` returns those for the Beginner rows. Phone numbers aren't in the view; the names alone forget Level; Tariq and Mei are Advanced.",
+          "explain": "The view has only FirstName and Level, so `SELECT *` returns those for the Beginner rows, in name order. Phone numbers aren't in the view; the names alone forget Level; Tariq and Mei are Advanced.",
           "verify": {
             "kind": "output",
             "truth": "code-coach-beginners",

@@ -430,7 +430,7 @@
         },
         {
           "type": "text",
-          "text": "Moving `head` forward leaves empty slots at the start of the array. A circular queue reuses them: when an index passes the last slot, it wraps round to index 0. The remainder operator `%` (the same in Python and Java) does the wrapping."
+          "text": "Moving `head` forward leaves empty slots at the start of the array. A circular queue reuses them: when an index passes the last slot, it wraps round to index 0. The remainder operator `%` (the same in Python and Java for numbers that aren't negative) does the wrapping."
         },
         {
           "type": "formula",
@@ -495,7 +495,7 @@
         },
         {
           "type": "text",
-          "text": "The circular queue is a [[static-data-structure|static data structure]]: its whole capacity is reserved at creation, even when nearly empty, and it can't grow. The list version is a [[dynamic-data-structure|dynamic data structure]]: it grows and shrinks with the queue and never fills, but its dequeue is O(n)."
+          "text": "The circular queue is a [[static-data-structure|static data structure]]: its whole capacity is reserved at creation, even when nearly empty, and it can't grow. The list version is a [[dynamic-data-structure|dynamic data structure]]: it grows and shrinks with the queue and fills only if memory runs out, but its dequeue is O(n)."
         },
         {
           "type": "example",

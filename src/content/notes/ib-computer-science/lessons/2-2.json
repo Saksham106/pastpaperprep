@@ -9,7 +9,7 @@
   "summary": "A network is built from a few kinds of device. [[network-interface-card|NICs]], [[switch|switches]] and [[wireless-access-point|wireless access points]] connect devices inside a [[local-area-network|LAN]]. [[router|Routers]], [[modem|modems]] and [[gateway|gateways]] link it to other networks, and a hardware firewall guards the way in. Each device works at a layer of the [[tcp-ip-model|TCP/IP model]], set by what it reads and handles.",
   "goals": [
     {
-      "text": "Name the four layers of the TCP/IP model and state what each layer does.",
+      "text": "Name the four layers of the TCP/IP model, top to bottom, and what each one adds or reads.",
       "bullets": [
         "A2.1.3"
       ]
@@ -150,11 +150,11 @@
           "type": "figure",
           "id": "2-2-tcp-ip-layers",
           "alt": "Four boxes stacked one above another, with a two-headed arrow joining each box to the one below it. From top to bottom: application layer, with HTTP, HTTPS and DHCP; transport layer, with segments and port numbers, TCP or UDP; internet layer, with packets and IP addresses; network interface layer, with frames, MAC addresses and signals.",
-          "caption": "Sending moves down the layers; receiving moves back up. {{lesson:2.3}} follows a message through all four."
+          "caption": "Sending moves down the layers; receiving moves back up."
         },
         {
           "type": "text",
-          "text": "A computer or [[server|server]] runs all four layers. Most devices in between only need the lower layers, so each one can be placed at the highest layer it reads. That is what the rest of this lesson does."
+          "text": "A computer or [[server|server]] runs all four layers of the [[tcp-ip-model|TCP/IP model]]. Most devices in between only need the lower layers, so each one can be placed at the highest layer it reads. That is what the rest of this lesson does."
         },
         {
           "type": "example",
@@ -188,7 +188,8 @@
             "forbids": [
               "MAC address"
             ]
-          }
+          },
+          "level": "AHL"
         },
         {
           "type": "example",
@@ -225,7 +226,8 @@
               "IP address",
               "routes packets"
             ]
-          }
+          },
+          "level": "AHL"
         },
         {
           "type": "check",
@@ -284,6 +286,11 @@
             "kind": "choice",
             "truth": "the internet layer"
           }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you also describe the role of each layer and how the layers work together to deliver data reliably.",
+          "lesson": "2.3"
         }
       ]
     },
@@ -747,7 +754,7 @@
               "correct": false
             }
           ],
-          "explain": "A hardware firewall filters all traffic for the whole LAN at one point. Software firewalls would leave the printers and door system unprotected; a switch and a WAP don't filter traffic by rules.",
+          "explain": "A hardware firewall filters all traffic between the LAN and the internet at one point. Software firewalls would leave the printers and door system unprotected; a switch and a WAP don't filter traffic by rules.",
           "verify": {
             "kind": "choice",
             "truth": "a hardware firewall between the LAN and the internet"
@@ -875,7 +882,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Layers of devices: NIC, switch, WAP and modem work at the network interface layer (MAC addresses, signals). A router works at the internet layer (IP addresses). A hardware firewall works at the internet and transport layers (IP addresses, port numbers), some also at the application layer. A gateway works up to the application layer when it translates application protocols."
+          "text": "Layers of devices: NIC, switch, WAP and modem work at the network interface layer (MAC addresses, signals). A router works at the internet layer (IP addresses). A hardware firewall usually works at the internet and transport layers (IP addresses, port numbers), some also at the application layer. A gateway works up to the application layer when it translates application protocols."
         },
         {
           "type": "fact",
@@ -899,7 +906,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "A hardware firewall is a separate device between the LAN and the internet, so it filters all traffic for every device on the LAN; a software firewall protects only the computer it runs on."
+          "text": "A hardware firewall is a separate device between the LAN and the internet, so it filters all traffic between the internet and every device on the LAN; a software firewall protects only the computer it runs on."
         }
       ]
     }

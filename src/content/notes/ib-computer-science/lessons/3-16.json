@@ -15,7 +15,7 @@
       ]
     },
     {
-      "text": "Describe data [[partitioning|partitioning]] and [[replication|replication]], and compare them.",
+      "text": "Describe data [[partitioning|partitioning]] and [[replication|replication]], and distinguish between them.",
       "bullets": [
         "A3.4.4"
       ]
@@ -138,11 +138,11 @@
         },
         {
           "type": "text",
-          "text": "It is a [[distributed-system|distributed system]] whose job is storing data. Each site has its own processor and storage and answers local queries itself. The DDBMS knows where every piece of data is held and passes requests between sites."
+          "text": "A [[distributed-database|distributed database]] is a [[distributed-system|distributed system]] whose job is storing data. Each site has its own processor and storage and answers local queries itself. The DDBMS knows where every piece of data is held and passes requests between sites."
         },
         {
           "type": "text",
-          "text": "A centralised database keeps everything on one server. The two compare like this, and \"evaluate a move to a distributed database\" answers weigh exactly these points:"
+          "text": "A centralised database keeps everything on one server. Answers that evaluate a move to a distributed database weigh these points:"
         },
         {
           "type": "text",
@@ -159,7 +159,7 @@
         {
           "type": "figure",
           "id": "3-16-sites",
-          "alt": "Three drum-shaped database servers joined through a cloud labelled network. Top left is the Dublin server, holding the Dublin rows of the Bikes table and a full copy of the Prices table. Top right is the Madrid server, holding the Madrid rows of Bikes and a full copy of Prices. At the bottom is the Oslo server, holding the Oslo rows of Bikes and a full copy of Prices. Each server is joined to the network cloud by a two-headed arrow. A dashed frame around everything is labelled one distributed database.",
+          "alt": "Three drum-shaped database servers joined through a cloud labelled network. Top left is the Dublin server, holding the Dublin rows of the Bikes table and a full copy of the Prices table. Top right is the Madrid server, holding the Madrid rows of Bikes and a full copy of Prices. At the bottom is the Oslo server, holding the Oslo rows of Bikes and a full copy of Prices. Each server is joined to the network cloud by a two-headed arrow: from Dublin and from Madrid the arrow runs down and then across into the side of the cloud, and from Oslo it runs straight up into the bottom of the cloud. A dashed frame around everything is labelled one distributed database.",
           "caption": "Cyclo's distributed database. The Bikes table is split by city; the small Prices table is copied to every site."
         },
         {
@@ -274,7 +274,7 @@
         {
           "type": "example",
           "id": "ex-compare-partition-replicate",
-          "question": "Compare data partitioning and replication in a distributed database. [4]",
+          "question": "Distinguish between data partitioning and replication in a distributed database. [4]",
           "steps": [
             "Name both techniques in every sentence, joined by \"whereas\".",
             "Cover four differences: how many copies, the cost of a write, the speed of a read, and what happens when a site fails."
@@ -351,7 +351,7 @@
         },
         {
           "type": "text",
-          "text": "A [[transaction|transaction]] may change data at several sites. [[acid|ACID]] ({{lesson:3.13}}) must still hold, so it is processed reliably even though the sites are separate computers."
+          "text": "[[acid|ACID]] ({{lesson:3.13}}) must still hold for a [[transaction|transaction]] that changes data at several sites, even though the sites are separate computers."
         },
         {
           "type": "definition",
@@ -607,7 +607,7 @@
         },
         {
           "type": "text",
-          "text": "It also hides partitioning (users query whole tables) and replication (users never choose a copy). Programs stay simpler, and data can move between sites with no query rewritten."
+          "text": "Because of this transparency, programs stay simpler, and data can move between sites with no query rewritten."
         },
         {
           "type": "definition",
@@ -863,8 +863,8 @@
   "examTips": [
     "\"Describe the features\" of a distributed database (Paper 1, section A): name each feature and say what it does in the same sentence (\"replication keeps copies at several sites, so the data survives one site failing\"). A list of names earns little.",
     "\"Describe how atomicity\" works across sites: say it is all or nothing on every site, a failure at any site rolls it back everywhere, and changes become permanent only at commit. Each is a separate point.",
-    "\"Compare\" partitioning and replication: name both in every sentence, joined by \"whereas\".",
-    "\"Evaluate\" or \"discuss\" a move to a distributed database (Paper 1, especially the section B case study): weigh speed, fault tolerance and scalability against consistency, security and cost for that scenario, then give a supported judgement."
+    "\"Distinguish between\" partitioning and replication: give differences only, naming both in every sentence, joined by \"whereas\".",
+    "\"Evaluate\" or \"discuss\" a move to a distributed database (Paper 1, section A, or section B if the case study's system uses one): weigh speed, fault tolerance and scalability against consistency, security and cost for that scenario, then give a supported judgement."
   ],
-  "readingMinutes": 33
+  "readingMinutes": 32
 }

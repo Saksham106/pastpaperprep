@@ -139,7 +139,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A weather station logs a temperature every hour, and nobody knows how many readings a day will bring. A [[linked-list|linked list]] grows one node at a time, so its size never has to be fixed in advance."
+          "text": "A weather station logs a temperature every hour, and nobody knows how many readings a day will bring. A [[linked-list|linked list]] grows one node at a time."
         },
         {
           "type": "text",
@@ -175,7 +175,7 @@
         },
         {
           "type": "text",
-          "text": "A traversal visits every node in order. A temporary reference, `current`, starts at the head; each pass prints its data and moves it one link on. When `current` becomes `None` (`null`), every node has been visited."
+          "text": "`display` is a traversal ({{lesson:8.2}}): each pass prints the data of the node `current` refers to and moves `current` one link on, until it is `None` (`null`)."
         },
         {
           "type": "text",
@@ -243,7 +243,7 @@
         },
         {
           "type": "text",
-          "text": "A search is a linear search ({{lesson:6.14}}) that follows links from the head, stopping when it finds the target or reaches the end. A binary search doesn't help, even on sorted data, because reaching the middle node means following links from the head."
+          "text": "A search is a linear search ({{lesson:6.14}}) that follows links from the head, stopping when it finds the target or reaches the end."
         },
         {
           "type": "code",
@@ -258,7 +258,7 @@
         },
         {
           "type": "text",
-          "text": "Big O. In the worst case, when the target is last or missing, all n nodes are checked: O(n). Reaching the node at a given position is also O(n); an array reaches any index in O(1)."
+          "text": "Big O. In the worst case, when the target is last or missing, all n nodes are checked: O(n). Reaching the node at a given position is also O(n)."
         },
         {
           "type": "example",
@@ -374,7 +374,7 @@
         {
           "type": "figure",
           "id": "8-3-insert-58",
-          "alt": "Inserting 58 into the lap-time list 48, 53, 61, 70. The four nodes sit in a row, with 53 labelled previous: head has an arrow to 48, 48 has an arrow to 53, and 61 has an arrow to 70. The old arrow from 53 to 61 is dashed and labelled old link. The new node 58, labelled node, sits below, between 53 and 61. An arrow labelled 1 goes from 58 up to 61, and an arrow labelled 2 goes from 53 down to 58. Following the arrows from head now gives 48, 53, 58, 61, 70.",
+          "alt": "Inserting 58 into the lap-time list 48, 53, 61, 70. The four nodes sit in a row, with 53 labelled previous: head has an arrow to 48, 48 has an arrow to 53, 61 has an arrow to 70, and 70 has an arrow to a rounded box labelled None or null. The old arrow from 53 to 61 is dashed and labelled old link. The new node 58, labelled node, sits below, between 53 and 61. An arrow labelled 1 goes from 58 up to 61, and an arrow labelled 2 goes from 53 down to 58. Following the arrows from head now gives 48, 53, 58, 61, 70.",
           "caption": "Figure 2: inserting 58. Link 1 is made first, then link 2 replaces the old link."
         },
         {
@@ -383,7 +383,7 @@
         },
         {
           "type": "text",
-          "text": "Order matters. If `previous.next = node` ran first, nothing would refer to 61, and 61 and 70 would be lost. In the `while` condition, `and` (Java `&&`) skips the second test once `previous.next` is null, so it never reads data from a missing node."
+          "text": "Link 1 must come first: if `previous.next = node` ran first, nothing would refer to 61, so 61 and 70 would be lost. In the `while` condition, `and` (Java `&&`) skips the second test once `previous.next` is null, so it never reads data from a missing node."
         },
         {
           "type": "example",
@@ -662,7 +662,7 @@
         },
         {
           "type": "text",
-          "text": "In a [[doubly-linked-list|doubly linked list]] each node has `prev` and `next` references, and the list keeps `head` and `tail`, so it can be traversed either way. The cost is one more reference per node, and up to four reference changes per insertion or deletion."
+          "text": "In a [[doubly-linked-list|doubly linked list]] each node has `prev` and `next` references, and the list keeps `head` and `tail`, so it can be traversed either way."
         },
         {
           "type": "code",
@@ -783,7 +783,7 @@
         },
         {
           "type": "text",
-          "text": "Traversal stops when `current` is back at the head, because it never becomes null. Python has no do-while loop, so it uses `while True` with `break`; Java uses `do … while`. Both compare references: `is` in Python, `!=` on two `Node` objects in Java."
+          "text": "Python has no do-while loop, so it uses `while True` with `break`; Java uses `do … while`. Both compare references: `is` in Python, `!=` on two `Node` objects in Java."
         },
         {
           "type": "text",
@@ -857,35 +857,6 @@
               "cll-classes"
             ]
           }
-        },
-        {
-          "type": "check",
-          "id": "check-cll-loop-bug",
-          "prompt": "A student reuses the singly linked list traversal, `while current is not None:`, to print a circular list of four nodes. What happens?",
-          "hint": "Which reference in a circular list is null?",
-          "options": [
-            {
-              "text": "it never stops",
-              "correct": true
-            },
-            {
-              "text": "it prints only the head",
-              "correct": false
-            },
-            {
-              "text": "it misses the last node",
-              "correct": false
-            },
-            {
-              "text": "it crashes at the tail",
-              "correct": false
-            }
-          ],
-          "explain": "No reference in a circular list is null, so the condition stays true and the loop prints round and round without crashing.",
-          "verify": {
-            "kind": "choice",
-            "truth": "it never stops"
-          }
         }
       ]
     },
@@ -893,12 +864,6 @@
       "id": "takeaways",
       "heading": "Key takeaways",
       "blocks": [
-        {
-          "type": "fact",
-          "tag": "learn",
-          "cheatSheet": true,
-          "text": "Inserting after a node `previous` in a singly linked list: first set the new node's next to `previous.next`, then set `previous.next` to the new node. The other order loses the rest of the list."
-        },
         {
           "type": "fact",
           "tag": "learn",
@@ -915,13 +880,19 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
+          "text": "Singly and doubly linked list Big O: inserting or deleting at the head is O(1); searching, reaching the k-th node and appending without a tail reference are O(n) in the worst case."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
           "text": "Deleting a middle node of a doubly linked list changes two references: the node before gets next = the node after, and the node after gets prev = the node before. At an end, move head or tail instead."
         },
         {
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Singly and doubly linked list Big O: inserting or deleting at the head is O(1); searching, reaching the k-th node and appending without a tail reference are O(n) in the worst case."
+          "text": "In a `while` condition that reads `previous.next.data`, test `previous.next is not None` first (Java: `previous.next != null &&`): `and` and `&&` skip the second test once the first is false, so no data is read from a missing node."
         }
       ]
     }
@@ -937,5 +908,5 @@
     "\"Describe\" the steps without code (Paper 2): name the temporary reference, give the loop and when it stops, and list each reference change in order, one per sentence.",
     "When a question says \"using object references\", change the `next` (and `prev`) references yourself. Calling a library list's methods doesn't show the links being changed."
   ],
-  "readingMinutes": 35
+  "readingMinutes": 34
 }

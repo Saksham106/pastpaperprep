@@ -33,7 +33,7 @@
       ]
     },
     {
-      "text": "Compare cloud-based platforms with HPC centres for large training jobs.",
+      "text": "Compare and contrast cloud-based platforms and HPC centres for large training jobs.",
       "bullets": [
         "A4.1.2"
       ]
@@ -152,7 +152,7 @@
         },
         {
           "type": "text",
-          "text": "Training repeats billions of calculations over the [[training-data|training data]]. Inference does far fewer per prediction, but must often answer fast, for many users or on a small battery."
+          "text": "Training repeats billions of calculations over the [[training-data|training data]]. Inference must often answer fast, for many users or on a small battery."
         },
         {
           "type": "text",
@@ -160,7 +160,7 @@
         },
         {
           "type": "text",
-          "text": "Processing. Most of the maths is multiplying large tables of numbers (matrices). The calculations are independent, so many cores working in parallel beat a [[central-processing-unit|CPU]]'s few cores."
+          "text": "Processing. Most of the maths is multiplying large tables of numbers (matrices). Many of these calculations are independent, so many cores working in parallel beat a [[central-processing-unit|CPU]]'s few cores."
         },
         {
           "type": "text",
@@ -290,11 +290,11 @@
         },
         {
           "type": "text",
-          "text": "GPU. A [[graphics-processing-unit|GPU]] has thousands of simple cores doing the same operation on many numbers at once ({{lesson:1.2}}). Training is mostly such operations, so a GPU trains a model many times faster than the CPU."
+          "text": "GPU. A [[graphics-processing-unit|GPU]]'s thousands of simple cores do the same operation on many numbers at once ({{lesson:1.2}}), which is mostly what training does, so it trains a large model many times faster than the CPU."
         },
         {
           "type": "text",
-          "text": "GPU memory. The model and each batch of data must fit in the GPU's own memory, so its size often limits what it can train. A server can hold several GPUs sharing the work: [[parallel-processing|parallel processing]] across chips."
+          "text": "GPU memory. Its size often limits what the GPU can train. A server can hold several GPUs sharing the work: [[parallel-processing|parallel processing]] across chips."
         },
         {
           "type": "text",
@@ -423,7 +423,7 @@
         },
         {
           "type": "text",
-          "text": "A [[tensor-processing-unit|TPU]] is a kind of ASIC. Its core is a large grid of multiply-and-add units passing results to their neighbours, so a whole block of a matrix calculation happens at once. It drops the parts a GPU keeps for graphics."
+          "text": "A [[tensor-processing-unit|TPU]] is a kind of ASIC. Its core is a large grid of multiply-and-add units passing results to their neighbours, so a whole block of a matrix calculation happens at once. It leaves out the extra hardware that CPUs and GPUs need to run many kinds of program."
         },
         {
           "type": "text",
@@ -441,7 +441,7 @@
         },
         {
           "type": "text",
-          "text": "For one fixed job, an FPGA usually uses less energy than a GPU and gives very low, predictable latency. It is less efficient than an ASIC made for the same job, and harder to program than a GPU."
+          "text": "For one fixed job, an FPGA usually uses less energy than a GPU and gives very low, predictable latency, but it is harder to program than a GPU and less efficient than an ASIC made for that job."
         },
         {
           "type": "text",
@@ -711,7 +711,7 @@
         },
         {
           "type": "text",
-          "text": "What sets HPC apart. Links between nodes are far faster than an ordinary network, so thousands of GPUs can swap results many times a second while training one model. The centre needs huge amounts of power and cooling."
+          "text": "What sets HPC apart. Its links are far faster than an ordinary network, so thousands of GPUs can swap results many times a second while training one model. The centre needs huge amounts of power and cooling."
         },
         {
           "type": "text",
@@ -750,7 +750,7 @@
         {
           "type": "example",
           "id": "ex-compare-cloud-hpc",
-          "question": "A university research team needs to train a large language model. Compare a cloud-based platform and an HPC centre for this training. [4]",
+          "question": "A university research team needs to train a large language model. Compare and contrast a cloud-based platform and an HPC centre for this training. [4]",
           "steps": [
             "Start with what the two share.",
             "Then give three differences, naming both in each one and joining them with \"whereas\": payment and access, scaling, where the data goes."
@@ -851,7 +851,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A café owner choosing an oven asks how many meals, and how fast. Choosing machine learning hardware takes four such questions."
+          "text": "As with the kitchen at the start, it depends on the job. Ask four questions."
         },
         {
           "type": "text",

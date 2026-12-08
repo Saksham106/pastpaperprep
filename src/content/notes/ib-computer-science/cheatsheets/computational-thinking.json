@@ -1,0 +1,99 @@
+{
+  "lines": [
+    {
+      "text": "'Construct a problem specification for [scenario]' → write the six headings, one sentence each, all about the scenario: problem statement (what is wrong now), constraints and limitations (limits on how, where or with what it may be built: existing hardware, budget, deadline, law), objectives and goals (what the solution must achieve), input specification (what goes in), output specification (what comes out) and evaluation criteria (a measurable test of each objective, such as a time or a count, never 'easy to use') ({{lesson:5.1}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Which part of the specification is this?' → a constraint or limitation restricts how, where or with what the solution is built (it must run on the existing server, data must stay in the country); an objective or goal says what the solution must achieve; an evaluation criterion is a test with a clear pass or fail that shows whether an objective has been met ({{lesson:5.1}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Explain why the evaluation criteria should be measurable' → measurable criteria can be tested objectively once the solution is built (time a booking, count the bookings in a full session), so the client and the developer can agree whether each objective has been met instead of arguing over opinions. To fix a vague criterion, rewrite it as a test with a number in it ({{lesson:5.1}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Describe how decomposition could be used in designing [system]' → say the whole problem is broken into smaller sub-problems and name three or four from the scenario (a ticket website: choosing a showing, choosing seats, taking payment, sending the e-ticket); each is small enough to design, code and test on its own, and is split again if still too complex; different developers can build parts at the same time, then the parts are joined, and a finished part can be reused. Leaving details out is abstraction, not decomposition ({{lesson:5.1}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Outline what is meant by abstraction' or 'Explain how abstraction is used in designing [model]' → abstraction removes or hides the details that don't matter for the problem and keeps only the essential ones. In a scenario, name details the model keeps because they change the result and details it leaves out because they don't; then give the gain (a simpler model, quicker to build and run) and the risk (leaving out a detail that does change the result makes the answers wrong) ({{lesson:5.1}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Outline why a sub-program (method) is an example of abstraction' (2 marks) → one mark each: it is a named block of code for one task that the program calls by its identifier; the caller uses it without needing to know how it works, because those details are hidden inside it. ({{lesson:5.1}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Explain how the repeated code could be improved' or 'Describe pattern recognition' → pattern recognition finds what repeats within a problem, or between it and a problem already solved, so that one solution is reused. For repeated blocks of code: find the steps that stay the same and the value that changes, write one method that does the shared steps, make the changing value its parameter, and replace each repeated block with one call ({{lesson:5.1}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Which concept of computational thinking is being used?' → splitting a job into parts that are built and tested separately is decomposition; leaving out or hiding details that don't affect the result is abstraction; comparing with what repeats, or with a usual pattern so that what doesn't fit is flagged, is pattern recognition; working out exact, ordered steps that always finish is algorithmic design ({{lesson:5.1}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Explain how computational thinking could be applied to [problem]' → give each of the four concepts a job in this scenario and say why it helps: decomposition into named parts, pattern recognition of something that repeats in the data, abstraction keeping only the details that affect the outcome, algorithmic design of a clear rule or list of steps; then judge the result against a measurable goal. If the question rules out a new program, say the result is a plan, a set of rules, a flowchart or a database design, not code. Listing the four names is not an explanation ({{lesson:5.1}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Without writing code, describe the steps of an algorithm that …' (Paper 2's no-code question) → number the steps; first set every value you track and say where you start (index 0 is the first item, so a day number may start at 1); state the comparison; say what happens when it succeeds (output and stop); otherwise move to the next item and 'repeat from step 2 until every item has been checked'; end with what is output if nothing matched. Mark schemes give marks for the loop and for when it stops ({{lesson:5.1}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Trace the code in a trace table, then state the output' → trace exactly the line that prints (`print(f(x))`), with one column per variable plus Output, one row per pass of the loop and blank cells for values that don't change; read list items by index from 0 and note whether a counter goes up before or after the read; a `return` ends the method at once, even inside a loop, so later items are never read ({{lesson:5.1}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'State one reason why a flowchart could be used to represent an algorithm' (1 mark) → give one of: it is a diagram, so the order of the steps and each branch can be followed by eye; it doesn't depend on a programming language, so someone who doesn't know the code syntax can still read it. For 'outline two reasons', give both, one sentence each ({{lesson:5.2}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Which symbol should this step use?' or 'Identify the error in the flowchart's symbols' → decide what the step does: begins or ends the algorithm, a rounded box (Start/End); reads a value in or shows one, a parallelogram (Input/Output); assigns or calculates, a rectangle (Process), never a parallelogram; asks one yes/no question, a diamond (Decision) with its two exits labelled Yes and No (or true and false); continues a flowline elsewhere on the page, a small circle (Connector) holding the same letter at both ends ({{lesson:5.2}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Copy and complete the trace table' for a flowchart → keep the given columns in their order and start at Start with the given input; follow the arrows box by box, writing a value only when a box changes it and leaving other cells blank; each time you reach a decision write TRUE or FALSE and take that exit; start a new row for each pass of a loop; give the final FALSE check that ends a loop its own row; fill the Output column only when an output box runs ({{lesson:5.2}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'State the output' when a decision compares with `<` or `<=` → test the boundary value itself: `40 < 40` is false but `40 <= 40` is true. So a loop tested with `<=` runs one more pass when the value reaches the limit exactly, and `hours <= 1?` sends an input of exactly 1 down its Yes exit ({{lesson:5.2}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Complete the trace table' for a flowchart with a loop inside a loop → the inner loop runs all its passes, ending with its own FALSE row, for each single pass of the outer loop. Its counter is reset by a box inside the outer loop just before the inner decision (such as `col = 1`), so it starts again on every outer pass. After the inner FALSE row, follow that No exit through the outer loop's remaining boxes (such as `row = row + 1`) back to the outer decision ({{lesson:5.2}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Construct the method from the flowchart' → an Input box becomes a parameter (or an input statement); the boxes before the first decision become assignments at the start; a decision with an exit that leads into boxes which flow back up to it becomes a `while` loop on the condition that leads into the loop (if the loop hangs off the No exit, loop on the opposite condition); a decision whose two exits rejoin further down becomes `if`/`else`; keep the boxes' order inside the loop; an Output box reached from the loop's exit becomes a `print` after the loop ({{lesson:5.2}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Identify the logic error' or 'Show by tracing that the algorithm can give a wrong result' → choose an input at the edge (every value negative, a single value, a value exactly at a limit), trace it in a trace table and compare the output with the true answer. A running highest that starts at 0 outputs 0 when every value is below 0 (a running lowest that starts at 0 outputs 0 when every value is above 0). If there is at least one value, fix it by starting at the first value and looping over the rest, with the counter starting at 1 ({{lesson:5.2}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'State the purpose of the algorithm' (1 mark) → trace it with a small input first, then name what it produces, not how it works: 'outputs the highest of the n readings', not 'compares each reading with highest' ({{lesson:5.2}})",
+      "tag": "learn",
+      "level": "SL"
+    }
+  ]
+}

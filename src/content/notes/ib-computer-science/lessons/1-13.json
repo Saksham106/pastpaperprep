@@ -6,7 +6,7 @@
   "title": "Scheduling",
   "level": "SL",
   "topic": 1,
-  "summary": "A [[central-processing-unit|CPU]] core runs one [[process|process]] at a time, so the [[operating-system|operating system]] must decide whose turn it is: that is [[scheduling|scheduling]]. [[first-come-first-served|First-come first-served]] runs processes in arrival order, [[round-robin|round robin]] gives each a short [[time-slice|time slice]] in turn, [[priority-scheduling|priority scheduling]] runs the most important first, and [[multilevel-queue-scheduling|multilevel queue scheduling]] gives each type of process its own queue. Each trades response time, fairness and overhead differently.",
+  "summary": "A [[central-processing-unit|CPU]] core runs one [[process|process]] at a time, so the [[operating-system|operating system]] decides whose turn it is: [[scheduling|scheduling]]. Learn four approaches, [[first-come-first-served|first-come first-served]], [[round-robin|round robin]] with its [[time-slice|time slice]], [[priority-scheduling|priority scheduling]] and [[multilevel-queue-scheduling|multilevel queue scheduling]], and how each trades response time, fairness and overhead.",
   "goals": [
     {
       "text": "Explain why the OS schedules processes, and what a good schedule aims for.",
@@ -15,13 +15,7 @@
       ]
     },
     {
-      "text": "Describe first-come first-served and round robin, and work out waiting times from a timeline.",
-      "bullets": [
-        "A1.3.3"
-      ]
-    },
-    {
-      "text": "Explain how the length of the time slice affects round robin.",
+      "text": "Describe first-come first-served and round robin, work out waiting times from a timeline, and explain how the time slice length affects round robin.",
       "bullets": [
         "A1.3.3"
       ]
@@ -89,35 +83,6 @@
         "kind": "choice",
         "truth": "a program that is being executed"
       }
-    },
-    {
-      "type": "check",
-      "id": "before-one-core",
-      "prompt": "A single-core CPU has three programs open. How many of them is it executing at any one instant?",
-      "hint": "A core fetches, decodes and executes one instruction stream.",
-      "options": [
-        {
-          "text": "one, switching between them quickly",
-          "correct": true
-        },
-        {
-          "text": "all three at exactly the same time",
-          "correct": false
-        },
-        {
-          "text": "two, with the third waiting",
-          "correct": false
-        },
-        {
-          "text": "none, because the OS runs them instead",
-          "correct": false
-        }
-      ],
-      "explain": "One core runs one sequence of instructions at a time; switching quickly makes the programs look simultaneous. Revise it in {{lesson:1.1}}.",
-      "verify": {
-        "kind": "choice",
-        "truth": "one, switching between them quickly"
-      }
     }
   ],
   "sections": [
@@ -137,11 +102,11 @@
         },
         {
           "type": "text",
-          "text": "Processes that are ready to run wait in a ready queue, held in [[random-access-memory|RAM]]. The OS's scheduler picks one. The [[central-processing-unit|CPU]] then runs it through the [[fetch-decode-execute-cycle|fetch–decode–execute cycle]] until it finishes, has to wait for input or output, or is stopped by the OS."
+          "text": "Processes ready to run wait in a ready queue, held in [[random-access-memory|RAM]]. The OS's scheduler picks one. The [[central-processing-unit|CPU]] then runs it through the [[fetch-decode-execute-cycle|fetch–decode–execute cycle]] until it finishes, waits for input or output, or is stopped by the OS."
         },
         {
           "type": "text",
-          "text": "Swapping one process for another is a context switch. The OS saves the running process's register values, including the PC, and loads the next process's values. No user's work gets done during a switch, so every switch is overhead."
+          "text": "Swapping one process for another is a context switch. The OS saves the running process's register values, including the PC, and loads the next process's values. No user's work gets done during a switch, so it is overhead."
         },
         {
           "type": "text",
@@ -257,11 +222,11 @@
         },
         {
           "type": "text",
-          "text": "The ready queue is a [[queue|queue]]: new processes join the back, and the scheduler takes the one at the front. No process is ever stopped to let another run."
+          "text": "The ready queue is a [[queue|queue]]: new processes join the back, and the scheduler takes the one at the front."
         },
         {
           "type": "text",
-          "text": "So FCFS is simple, with little overhead: few context switches and no decisions. Every process reaches the front once those ahead of it finish, so none starves."
+          "text": "So FCFS is simple, with little overhead: few context switches. Every process reaches the front once those ahead of it finish, so none starves."
         },
         {
           "type": "text",
@@ -279,7 +244,7 @@
         },
         {
           "type": "text",
-          "text": "FCFS suits batch work with nobody waiting at a screen. It suits interactive use badly: a user who clicks during a long process waits for all of it."
+          "text": "FCFS suits batch work with nobody waiting at a screen, not interactive use: a user who clicks during a long process waits for all of it."
         },
         {
           "type": "example",
@@ -360,7 +325,7 @@
         },
         {
           "type": "text",
-          "text": "Choosing the time slice is the hard part. Too long, and most processes finish in one turn, so round robin behaves like FCFS. Too short, and the CPU makes many context switches, so more of its time goes on switching than on running processes."
+          "text": "Choosing the time slice is the hard part: too long and round robin behaves like FCFS, too short and context switches eat CPU time."
         },
         {
           "type": "example",
@@ -573,7 +538,7 @@
         },
         {
           "type": "text",
-          "text": "When a process starts, the OS puts it in one queue according to its type, and it stays there. Each queue uses the approach that suits its processes, such as round robin for interactive programs and FCFS for batch jobs."
+          "text": "When a process starts, the OS puts it in one queue by its type, and it stays there. Each queue uses an approach that suits its processes, such as round robin for interactive programs."
         },
         {
           "type": "figure",
@@ -583,7 +548,7 @@
         },
         {
           "type": "text",
-          "text": "Between the queues, the OS uses one of two rules. Fixed priority: a lower queue runs only when every queue above it is empty, and an arrival in a higher queue preempts it. Time sharing: each queue gets a set share of CPU time, for example 80% for interactive and 20% for batch."
+          "text": "Between queues, one of two rules applies. Fixed priority: a lower queue runs only when every queue above it is empty, and an arrival in a higher queue preempts it. Time sharing: each queue gets a set share of CPU time, for example 80% for interactive and 20% for batch."
         },
         {
           "type": "text",
@@ -694,23 +659,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "No approach is best everywhere. Choose by what the system's users need most: quick responses, throughput or urgent tasks first."
-        },
-        {
-          "type": "text",
-          "text": "FCFS. Simple, low overhead, no starvation; short processes wait behind long ones. Suits batch work."
-        },
-        {
-          "type": "text",
-          "text": "Round robin. Fair, with quick responses; context-switch overhead, and the slice is hard to choose. Suits interactive systems."
-        },
-        {
-          "type": "text",
-          "text": "Priority scheduling. Urgent processes run first; low-priority ones can starve without ageing. Suits tasks of clearly different importance."
-        },
-        {
-          "type": "text",
-          "text": "Multilevel queue scheduling. A suitable approach for each type of process; the most complex, and a low queue can starve. Suits a mix of process types."
+          "text": "No approach is best everywhere. Choose by what the system's users need most: low overhead for batch work (FCFS), quick responses for interactive use (round robin), urgent tasks first (priority), or a mix of process types (multilevel queues)."
         },
         {
           "type": "example",
@@ -846,9 +795,8 @@
   ],
   "examTips": [
     "\"Compare and contrast\" two scheduling approaches (Paper 1, section A): give a similarity and differences, and name both approaches in every point, using \"whereas\".",
-    "\"Outline the function of queues\" in multilevel queue scheduling: say that processes are split into separate queues by type, then give a purpose, such as serving important processes first.",
     "\"Evaluate\" an approach for a scenario (Paper 1, in section A or on the case study in section B): link each advantage and limitation to that scenario's users, then end with a judgement and the condition it depends on.",
     "In a waiting-time calculation, write each process's start and finish times before the average, so your method can be followed."
   ],
-  "readingMinutes": 34
+  "readingMinutes": 32
 }

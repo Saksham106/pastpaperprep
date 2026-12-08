@@ -487,7 +487,7 @@
         },
         {
           "type": "text",
-          "text": "Primary key. The same record can't be entered twice."
+          "text": "Primary key. Every record can be identified, and no key value can be entered twice."
         },
         {
           "type": "text",
@@ -525,11 +525,11 @@
             "Pick two features of well-defined tables that fix problems in this table.",
             "For each, say what changes in the design, then what that does for the data (two marks each)."
           ],
-          "answer": "Each owner's phone number would be stored only once, in an OWNER table, and each walk would refer to its owner by OwnerID. So a new number is changed in one place, and no old copy can contradict it. Each table would also have a primary key, such as WalkID. So the database can reject a duplicate record, and each walk links to exactly one owner.",
+          "answer": "Each owner's phone number would be stored only once, in an OWNER table, and each walk would refer to its owner by OwnerID. So a new number is changed in one place, and no old copy can contradict it. Each table would also have a primary key, such as OwnerID in OWNER. So the database rejects a duplicate key value, every record can be identified, and each walk links to exactly one owner.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "owner details stored once and referenced by OwnerID, so one update and no contradictions; primary keys stop duplicates and FK links each walk to one owner",
+            "truth": "owner details stored once and referenced by OwnerID, so one update and no contradictions; primary keys reject duplicate key values and the FK links each walk to one owner",
             "requires": [
               [
                 "stored only once",
@@ -646,7 +646,7 @@
         },
         {
           "type": "text",
-          "text": "On delete or key change. It refuses to delete a record, or change its primary key, while other records still refer to it. The designer can instead choose a cascade: delete or update those records too."
+          "text": "On delete or key change. It refuses to delete a record, or change its primary key, while other records still refer to it. The designer can instead choose a cascade, which deletes or updates those records too, or have their foreign keys set to null."
         },
         {
           "type": "text",
@@ -759,7 +759,7 @@
         {
           "type": "definition",
           "term": "index (database)",
-          "statement": "A separate data structure, built from the values of one or more fields, that points to the records holding each value, so the DBMS can find them without reading the whole table. It must be updated whenever records are added, changed or deleted.",
+          "statement": "A separate data structure, built from the values of one or more fields, that points to the records holding each value, so the DBMS can find them without reading the whole table. It must be updated whenever a record is added or deleted, or an indexed field changes.",
           "plain": "Like a book's index: look the value up, then go straight to the page."
         },
         {
@@ -768,7 +768,7 @@
         },
         {
           "type": "text",
-          "text": "Designers often index a foreign key too, as the `CREATE INDEX` line does. The cost: every insert, update or delete must also update the index, which takes time and extra storage ({{lesson:3.10}})."
+          "text": "Designers often index a foreign key too, as the `CREATE INDEX` line does. The cost: every insert or delete, and every update of an indexed field, must also update the index, which takes time and extra storage ({{lesson:3.10}})."
         },
         {
           "type": "example",
@@ -776,9 +776,9 @@
           "question": "Staff at the nursery often search for sales by date. Outline one advantage and one disadvantage of adding an index on SaleDate. [4]",
           "steps": [
             "Advantage: what the DBMS no longer has to do when searching.",
-            "Disadvantage: what must happen on every change to SALE, and what it costs."
+            "Disadvantage: what must happen when a sale is added, deleted or given a new date, and what it costs."
           ],
-          "answer": "One advantage is that searches by date are faster. The DBMS looks the date up in the index and goes straight to the matching sales, instead of reading every record in SALE. One disadvantage is that adding, changing or deleting a sale is slower. Each change must also update the index, which takes extra storage too.",
+          "answer": "One advantage is that searches by date are faster. The DBMS looks the date up in the index and goes straight to the matching sales, instead of reading every record in SALE. One disadvantage is that adding or deleting a sale, or changing its date, is slower. Each change must also update the index, which takes extra storage too.",
           "video": null,
           "verify": {
             "kind": "explanation",
@@ -821,7 +821,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Referential integrity: every foreign key value matches an existing primary key value in the table it refers to, or is null where the link is optional. The DBMS rejects a foreign key with no match, and refuses to delete a record still referred to (unless set to cascade)."
+          "text": "Referential integrity: every foreign key value matches an existing primary key value in the table it refers to, or is null where the link is optional. The DBMS rejects a foreign key with no match, and refuses to delete a record still referred to (unless the foreign key is set to cascade the delete, or to set itself to null)."
         },
         {
           "type": "fact",
@@ -845,7 +845,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Index (database): a structure that lets the DBMS find records by a field's value without reading the whole table. It speeds up searches on that field, but slows inserts, updates and deletes, which must update it, and uses extra storage."
+          "text": "Index (database): a structure that lets the DBMS find records by a field's value without reading the whole table. It speeds up searches on that field, but slows inserts, deletes and updates of that field, which must update it, and uses extra storage."
         }
       ]
     }
@@ -855,12 +855,12 @@
     "Writing that referential integrity means \"the keys are correct\". Say every foreign key value must match an existing primary key value in the table it refers to, or be null.",
     "Concatenating values with no separator, so two different pairs give the same key. Use a separator or a fixed width for each part.",
     "Leaving a linking table with no primary key. Mark its pair of foreign keys as a composite key, or add an ID field.",
-    "Claiming an index makes the database faster. It speeds up searches on its field but slows inserts, updates and deletes, which must update it."
+    "Claiming an index makes the database faster. It speeds up searches on its field but slows inserts, deletes and updates of that field, which must update it."
   ],
   "examTips": [
     "\"Construct\" the tables (Paper 1, section A): write each as NAME(fields), primary key underlined and foreign keys starred. The specimen mark scheme gives marks for each table's primary key, each foreign key, and the linking table's key.",
     "\"Suggest a primary key\": name the field or fields and justify uniqueness from the scenario. For a table that links two others, the specimen mark scheme accepts a new ID field or a unique composite key.",
     "\"Explain\" how a database keeps data integrity: chain cause to effect. The foreign key refers to a primary key, so the DBMS checks each new value, so no orphan record can be stored."
   ],
-  "readingMinutes": 31
+  "readingMinutes": 32
 }

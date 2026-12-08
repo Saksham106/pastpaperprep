@@ -33,7 +33,7 @@
       ]
     },
     {
-      "text": "Compare the two sorts and choose one for a data set that is sorted, nearly sorted or random.",
+      "text": "Compare and contrast the two sorts and choose one for a data set that is sorted, nearly sorted or random.",
       "bullets": [
         "B2.4.3"
       ]
@@ -136,7 +136,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A class lines up by height. Each pupil looks at the one beside them, and the two swap places if the taller one is on the left. Walk along the line enough times and it ends up in order. A bubble sort is an [[algorithm|algorithm]] that does the same to a [[list|list]]."
+          "text": "A class lines up by height. Each pupil looks at the one beside them, and the two swap places if the taller one is on the left. Walk along the line enough times and it ends up in order. A [[bubble-sort|bubble sort]] is an [[algorithm|algorithm]] that does the same to a [[list|list]]."
         },
         {
           "type": "definition",
@@ -170,8 +170,8 @@
         {
           "type": "figure",
           "id": "6-15-bubble-passes",
-          "alt": "Five rows of cells showing a bubble sort of the array 29, 12, 41, 8, 35, with the indexes 0 to 4 written above the first row. Row Start: 29, 12, 41, 8, 35, nothing highlighted. Row After pass 1: 12, 29, 8, 35, 41, with 41 at index 4 highlighted as in its final place. Row After pass 2: 12, 8, 29, 35, 41, with 35 and 41 highlighted. Row After pass 3: 8, 12, 29, 35, 41, with 29, 35 and 41 highlighted. Row After pass 4: 8, 12, 29, 35, 41, unchanged, with all five cells highlighted.",
-          "caption": "Bubble sort of 29, 12, 41, 8, 35. Highlighted cells are in their final place."
+          "alt": "Five rows of cells showing a bubble sort of the array 29, 12, 41, 8, 35, with the indexes 0 to 4 written above the first row. Row Start: 29, 12, 41, 8, 35, nothing greyed out. Row After pass 1: 12, 29, 8, 35, 41, with 41 at index 4 greyed out as in its final place. Row After pass 2: 12, 8, 29, 35, 41, with 35 and 41 greyed out. Row After pass 3: 8, 12, 29, 35, 41, with 29, 35 and 41 greyed out. Row After pass 4: 8, 12, 29, 35, 41, unchanged, with all five cells greyed out.",
+          "caption": "Bubble sort of 29, 12, 41, 8, 35. Grey cells are in their final place; the passes no longer compare them."
         },
         {
           "type": "text",
@@ -338,7 +338,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Some card players sort a hand by moving the lowest card to the left end, then the lowest of the rest next to it, and so on."
+          "text": "Some card players sort a hand by moving the lowest card to the left end, then the lowest of the rest next to it, and so on. A [[selection-sort|selection sort]] does the same to a list."
         },
         {
           "type": "definition",
@@ -699,7 +699,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Bubble sort (ascending): compare adjacent items and swap them if out of order; each pass puts the largest unsorted item at the end. With a `swapped` flag it stops after a pass with no swaps: best case O(n) on sorted data, average and worst case O(n²)."
+          "text": "Bubble sort (ascending): compare adjacent items and swap them if out of order; each pass puts the largest unsorted item at the end of the unsorted part. With a `swapped` flag it stops after a pass with no swaps: best case O(n) on sorted data, average and worst case O(n²)."
         },
         {
           "type": "fact",
@@ -730,7 +730,6 @@
   ],
   "mistakes": [
     "Swapping without a temporary variable. The first assignment overwrites one value, so both cells end up equal. Save one value in `temp` first.",
-    "Letting the bubble sort's inner loop reach the last index. `items[i + 1]` then reads past the end of the array; stop `i` at n − 2.",
     "Sorting only the key array when parallel arrays must stay matched. Each name then ends up beside the wrong score; swap both arrays at the same indexes.",
     "Saying a selection sort stops early on sorted data. It has no flag and makes every pass, so its best case is still O(n²)."
   ],

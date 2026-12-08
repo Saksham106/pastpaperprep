@@ -147,7 +147,7 @@
         },
         {
           "type": "text",
-          "text": "Redundancy removes it: a standby server, disks that copy each other, backups, spare power supplies."
+          "text": "Redundancy removes it: a standby server, disks that copy each other, spare power supplies. Backups don't keep a service running, but they let lost data be restored."
         },
         {
           "type": "text",
@@ -232,7 +232,7 @@
         },
         {
           "type": "text",
-          "text": "People remember a [[domain-name|domain name]]; routers deliver packets by [[ip-address|IP address]] ({{lesson:2.8}}). No server could hold every name, so DNS is split into levels."
+          "text": "People remember a [[domain-name|domain name]]; routers deliver packets by [[ip-address|IP address]] ({{lesson:2.8}}). No server could hold every name, so the [[domain-name-system|domain name system (DNS)]] is split into levels."
         },
         {
           "type": "text",
@@ -370,28 +370,16 @@
         },
         {
           "type": "text",
-          "text": "The default gateway is the router to other networks; the subnet mask marks the network part of an address ({{lesson:2.7}}). The server uses the [[dynamic-host-configuration-protocol|Dynamic Host Configuration Protocol (DHCP)]] ({{lesson:2.3}}), in four messages."
+          "text": "The default gateway is the router to other networks; the subnet mask marks the network part of an address ({{lesson:2.7}}). The server uses the [[dynamic-host-configuration-protocol|Dynamic Host Configuration Protocol (DHCP)]] ({{lesson:2.3}})."
         },
         {
           "type": "figure",
           "id": "2-5-dhcp-lease",
-          "alt": "Diagram of DHCP setting up a new device. At the top left is a box labelled new device (no IP address yet); at the bottom right is a box labelled DHCP server (address pool). An arrow runs from the right side of the new device across the top and down into the top of the DHCP server, labelled 1 discover (broadcast) and 3 request. A second arrow runs from the left side of the DHCP server across the bottom and up into the bottom of the new device, labelled 2 offer and 4 acknowledge."
+          "alt": "Diagram of DHCP setting up a new device. At the top left is a box labelled new device (no IP address yet); at the bottom right is a box labelled DHCP server (address pool). An arrow runs from the right side of the new device across the top and down into the top of the DHCP server, labelled 1 discover (broadcast) and 3 request (broadcast). A second arrow runs from the left side of the DHCP server across the bottom and up into the bottom of the new device, labelled 2 offer and 4 acknowledge."
         },
         {
           "type": "text",
-          "text": "1. Discover. The new device, with no address yet, broadcasts a request for any DHCP server."
-        },
-        {
-          "type": "text",
-          "text": "2. Offer. A DHCP server offers a free address from its pool, with the other settings."
-        },
-        {
-          "type": "text",
-          "text": "3. Request. The device asks to take that offer."
-        },
-        {
-          "type": "text",
-          "text": "4. Acknowledge. The server confirms and records the lease. The device must renew the lease before it ends; otherwise the address returns to the pool."
+          "text": "Its four messages: the new device broadcasts a discover, a server offers a free address from its pool, the device requests it, and the server acknowledges and records the lease. The device must renew the lease before it ends; otherwise the address returns to the pool."
         },
         {
           "type": "text",
@@ -622,7 +610,7 @@
         },
         {
           "type": "text",
-          "text": "Security. Anyone on the internet can reach a public web server. [[https|HTTPS]] with a digital certificate encrypts data and proves the site is genuine. A firewall lets in only web traffic, software is patched, and user input is checked ({{lesson:2.13}})."
+          "text": "Security. Anyone on the internet can reach a public web server. [[https|HTTPS]] with a digital certificate encrypts data and proves the site is genuine. A firewall lets in only web traffic, software is patched, and user input is checked ({{lesson:2.14}})."
         },
         {
           "type": "example",
@@ -701,7 +689,7 @@
         },
         {
           "type": "text",
-          "text": "Caching. It keeps copies of what it fetches, and answers later requests for the same item from the cache while the copy is up to date: faster, and the internet link isn't used."
+          "text": "Caching. The [[proxy-server|proxy server]] keeps copies of what it fetches, and answers later requests for the same item from the cache while the copy is up to date: faster, and the internet link isn't used."
         },
         {
           "type": "text",
@@ -861,7 +849,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Reliability: no single point of failure (a second server, mirrored disks, backups). Scalability: scale up (a more powerful server) or out (more servers sharing the work). Security: logins, access rights, encryption, patching, firewalls."
+          "text": "Reliability: redundancy removes single points of failure (a standby server, mirrored disks); backups let lost data be restored. Scalability: scale up (a more powerful server) or out (more servers sharing the work). Security: logins, access rights, encryption, patching, firewalls."
         },
         {
           "type": "fact",
@@ -894,12 +882,12 @@
     "Writing that the DNS server sends the web page. It returns only the IP address; the browser then requests the page from the web server at that address.",
     "Describing DNS as one server holding every name. Name the resolver, root, TLD and authoritative servers.",
     "Saying a DHCP server gives a permanent address. It leases it for a set time.",
-    "Answering reliability with \"it is a powerful server\". Reliability comes from redundancy: a second server, mirrored disks, backups."
+    "Answering reliability with \"it is a powerful server\". Reliability comes from redundancy, such as a standby server or mirrored disks, plus backups to restore lost data."
   ],
   "examTips": [
     "\"Describe how a DNS server functions\" (Paper 1, section A): one step per sentence, in order: resolver, cache, root, TLD, authoritative server, IP address back to the browser, or an error.",
     "For scalability, reliability or security, name the mechanism and its effect in the scenario: \"a second DHCP server holds part of the pool, so new devices can still join if one fails\", not \"it is more reliable\".",
     "\"Evaluate\" an organisation's servers (Paper 1, section B): weigh benefits against limitations for its users, then give a judgement with a reason."
   ],
-  "readingMinutes": 30
+  "readingMinutes": 31
 }

@@ -144,7 +144,7 @@
         },
         {
           "type": "text",
-          "text": "Starting at index 1 skips `marks[0]`, the first mark. That is a logic error: nothing stops the program, but the answer is too small."
+          "text": "Starting at index 1 skips `marks[0]`, so the total leaves out the first mark. That is a [[logic-error|logic error]]: unlike a [[syntax-error|syntax error]] or a [[runtime-error|runtime error]], nothing stops the program."
         },
         {
           "type": "example",
@@ -241,7 +241,7 @@
         },
         {
           "type": "text",
-          "text": "Python and Java raise most runtime errors as exceptions. Unhandled, one stops the program with the exception's name and line."
+          "text": "Python and Java raise most runtime errors as [[exception|exceptions]]. Unhandled, one stops the program with the exception's name and line."
         },
         {
           "type": "text",
@@ -257,11 +257,11 @@
         },
         {
           "type": "text",
-          "text": "$\\begin{array}{l|l|l} \\text{Cause} & \\text{Python} & \\text{Java} \\\\ \\hline \\text{text that isn't a whole number} & \\texttt{ValueError} & \\texttt{NumberFormatException} \\\\ \\text{integer division by zero} & \\texttt{ZeroDivisionError} & \\texttt{ArithmeticException} \\\\ \\text{index outside the list or array} & \\texttt{IndexError} & \\texttt{ArrayIndexOutOfBoundsException} \\\\ \\text{file not found} & \\texttt{FileNotFoundError} & \\texttt{FileNotFoundException} \\end{array}$"
+          "text": "$\\begin{array}{l|l|l} \\text{Cause} & \\text{Python} & \\text{Java} \\\\ \\hline \\text{text that isn't a whole number} & \\texttt{ValueError} & \\texttt{NumberFormatException} \\\\ \\text{integer division by zero} & \\texttt{ZeroDivisionError} & \\texttt{ArithmeticException} \\\\ \\text{index outside the list (Java: array)} & \\texttt{IndexError} & \\texttt{ArrayIndexOutOfBoundsException} \\\\ \\text{file not found} & \\texttt{FileNotFoundError} & \\texttt{FileNotFoundException} \\end{array}$"
         },
         {
           "type": "text",
-          "text": "One difference: in Java only integer division by zero throws an exception; `double` division gives `Infinity` or `NaN`. In Python, `/` and `//` both raise `ZeroDivisionError`."
+          "text": "One difference: in Java, only whole-number (`int`) division or remainder by zero throws an exception; `double` division gives `Infinity` or `NaN`. In Python, `/`, `//` and `%` by zero all raise `ZeroDivisionError`."
         },
         {
           "type": "example",
@@ -375,7 +375,7 @@
         },
         {
           "type": "text",
-          "text": "Without it, one bad entry or missing file stops the program and unsaved work is lost, so developers plan a response to each point of failure."
+          "text": "Without [[exception-handling|exception handling]], one bad entry or missing file stops the program and unsaved work is lost, so developers plan a response to each point of failure."
         },
         {
           "type": "text",

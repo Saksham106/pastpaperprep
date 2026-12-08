@@ -309,7 +309,7 @@
         {
           "type": "figure",
           "id": "7-9-lifetimes",
-          "alt": "Objects in memory after two Song objects are put in the library list, the playlist gym adds Echo, and the robot rex is created, shown in two dashed frames. The left frame, labelled Aggregation, holds a box for the list library, a Playlist object gym with name Gym, and two Song objects: Rain and Echo. Arrows run from library to Rain and from library to Echo. A third arrow runs from gym to Echo, so Echo is shared by the list and the playlist. The right frame, labelled Composition, holds a Robot object rex with name Rex and two Motor objects, each with distance 0. An arrow labelled left runs from rex to the first Motor and an arrow labelled right runs from rex to the second Motor. No other arrow reaches either Motor.",
+          "alt": "Objects in memory after two Song objects are put in the library list, the playlist gym adds Echo, and the robot rex is created, shown in two dashed frames. The left frame, labelled Aggregation, holds a box for the list library, a Playlist object gym with name Gym, and two Song objects: Rain and Echo. An arrow labelled [0] runs from library to Rain and an arrow labelled [1] runs from library to Echo. A third arrow, labelled songs, runs from gym to Echo, so Echo is shared by the list and the playlist. The right frame, labelled Composition, holds a Robot object rex with name Rex and two Motor objects, each with distance 0. An arrow labelled left runs from rex to the first Motor and an arrow labelled right runs from rex to the second Motor. No other arrow reaches either Motor.",
           "caption": "Left: the song Echo is shared by the library and the playlist. Right: only the robot can reach its motors."
         },
         {
@@ -318,7 +318,7 @@
         },
         {
           "type": "text",
-          "text": "Set `gym = None` (Java `gym = null;`) in Figure 1, and nothing refers to the playlist, so it can go. Echo is still referred to by `library`, so it stays: the part outlives the whole."
+          "text": "Set `gym = None` (Java `gym = null;`) in the figure, and nothing refers to the playlist, so it can go. Echo is still referred to by `library`, so it stays: the part outlives the whole."
         },
         {
           "type": "text",

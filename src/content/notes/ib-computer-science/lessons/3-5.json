@@ -302,7 +302,7 @@
         {
           "type": "figure",
           "id": "3-5-booking-dependencies",
-          "alt": "Dependency diagram for the BOOKING table. On the left, a dashed frame labelled primary key holds two boxes, StudentID above ClassID. On the right are five boxes for the other fields. An arrow labelled partial points from StudentID to StudentName, at the top right. Two arrows point into Paid, in the middle right: one from StudentID and one from ClassID; the arrow from ClassID is labelled whole key. An arrow labelled partial points from ClassID to ClassDate, and another arrow labelled partial points from ClassID down to ChefID, at the bottom. An arrow labelled transitive points right from ChefID to ChefName, at the far bottom right.",
+          "alt": "Dependency diagram for the BOOKING table. On the left, a dashed frame labelled primary key holds two boxes, StudentID above ClassID. On the right are five boxes for the other fields. An arrow labelled partial points from StudentID to StudentName, at the top right. Two arrows, each labelled whole key, point into Paid, in the middle right: one from StudentID and one from ClassID. An arrow labelled partial points from ClassID to ClassDate, and another arrow labelled partial points from ClassID down to ChefID, at the bottom. An arrow labelled transitive points right from ChefID to ChefName, at the far bottom right.",
           "caption": "BOOKING's dependencies. Only Paid needs the whole key; ChefName hangs off a non-key field."
         },
         {
@@ -898,7 +898,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Anomalies of a table not yet in 3NF: update (a fact stored many times is changed in only some copies, so the copies disagree), insertion (a fact can't be stored without an unrelated one), deletion (deleting one fact loses another)."
+          "text": "Anomalies caused by storing a fact more than once: update (a fact stored many times is changed in only some copies, so the copies disagree), insertion (a fact can't be stored without an unrelated one), deletion (deleting one fact loses another)."
         },
         {
           "type": "fact",

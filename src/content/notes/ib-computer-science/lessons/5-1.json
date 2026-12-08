@@ -385,7 +385,7 @@
         },
         {
           "type": "text",
-          "text": "Python uses `//` for whole-number division. In Java, `/` on two `int` values already drops the remainder. Both use `%` for the remainder."
+          "text": "For positive whole numbers, Python's `//` and Java's `/` on two `int` values both give the whole-number part, and `%` gives the remainder in both."
         },
         {
           "type": "example",
@@ -396,7 +396,7 @@
             "Hours: `minutes` divided by 60 as a whole number. (1 mark) Leftover minutes: `minutes % 60`. (1 mark)",
             "Print both with the labels `h` and `min`. (1 mark) The full method is in the code block below."
           ],
-          "answer": "The method takes the minutes as its one parameter. It works out the hours by whole-number division by 60 and the leftover minutes as the remainder, then prints both with the labels h and min. It earns all 4 marks: the header with a parameter, the hours, the leftover minutes and the output.",
+          "answer": "The method takes the minutes as its parameter, finds the hours by whole-number division by 60 and the leftover minutes as the remainder, and prints both with the labels h and min. It earns all 4 marks.",
           "video": null,
           "verify": {
             "kind": "explanation",
@@ -446,7 +446,7 @@
               "correct": false
             }
           ],
-          "explain": "75 // 60 is 1 and 75 % 60 is 15. \"1.25\" comes from Python's `/`, which gives a decimal. Both \"75 min\" options print all the minutes instead of the remainder, and \"0 h\" also gets the whole-number division wrong.",
+          "explain": "75 // 60 is 1 and 75 % 60 is 15. \"1.25\" comes from Python's `/`, which gives a decimal. Both \"75 min\" options print all the minutes, not the remainder.",
           "verify": {
             "kind": "output",
             "truth": "code-show-time",
@@ -604,7 +604,7 @@
         },
         {
           "type": "text",
-          "text": "Algorithmic design means working out those steps. Each step must be unambiguous, the [[algorithm|algorithm]] must always stop, and it must give the right result for every valid input, including awkward ones such as an empty [[list|list]]."
+          "text": "Algorithmic design means working out those steps. The [[algorithm|algorithm]] must give the right result for every valid input, including awkward ones such as an empty [[list|list]]."
         },
         {
           "type": "text",
@@ -629,10 +629,6 @@
         {
           "type": "text",
           "text": "4. Otherwise, repeat from step 2."
-        },
-        {
-          "type": "examTip",
-          "text": "In a described algorithm, every loop needs its stopping condition: \"repeat from step 2 until…\". Mark schemes give marks for the loop and for when it ends."
         },
         {
           "type": "code",
@@ -943,17 +939,15 @@
     }
   ],
   "mistakes": [
-    "Writing evaluation criteria that can't be measured, such as \"user-friendly\". Write a test with a clear pass or fail.",
     "Mixing up constraints and objectives. A constraint limits how the problem may be solved (budget, hardware, law); an objective says what the solution must achieve.",
     "Swapping abstraction and decomposition. Decomposition splits a problem into parts; abstraction leaves out the details that don't matter.",
-    "Describing a loop with no end, such as \"keep checking the items\". Say when it stops: \"until every item has been checked\".",
-    "Writing that computational thinking means programming. Code is only one possible result."
+    "Describing a loop with no end, such as \"keep checking the items\". Say when it stops: \"until every item has been checked\"."
   ],
   "examTips": [
     "\"Construct a problem specification\": use the six headings and write each about the question's scenario, not about software in general.",
     "\"Describe\" a concept of computational thinking: say what it does, then show it working in the question's scenario.",
     "\"Explain how computational thinking is applied\": for each concept, say what it does in the scenario and why it helps. Listing the names is not an explanation.",
-    "Paper 2's no-code algorithmic-thinking question: number your steps and name the values you track."
+    "Paper 2's no-code algorithmic-thinking question: number your steps, name the values you track, and end each loop with \"repeat from step … until …\". Mark schemes give marks for the loop and for when it stops."
   ],
-  "readingMinutes": 34
+  "readingMinutes": 33
 }

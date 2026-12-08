@@ -313,7 +313,7 @@
         },
         {
           "type": "text",
-          "text": "Each stack class keeps its storage private: `private` in Java, and the `_` naming convention in Python, which has no true private. So other code can reach the items only through the operations."
+          "text": "Each stack class keeps its storage private: `private` in Java, and the `_` naming convention in Python, which has no true private. So other code should reach the items only through the operations: Java enforces this, while Python relies on programmers respecting the underscore."
         },
         {
           "type": "code",
@@ -643,7 +643,7 @@
               "correct": false
             },
             {
-              "text": "quadratic, O(n^2)",
+              "text": "quadratic, O(n²)",
               "correct": false
             },
             {
@@ -651,7 +651,7 @@
               "correct": false
             }
           ],
-          "explain": "The loop pops once per item, n passes of constant work: O(n). O(1) ignores the loop, O(n^2) assumes each pop walks the whole stack, and O(log n) would need half the items gone each pass.",
+          "explain": "The loop pops once per item, n passes of constant work: O(n). O(1) ignores the loop, O(n²) assumes each pop walks the whole stack, and O(log n) would need half the items gone each pass.",
           "verify": {
             "kind": "choice",
             "truth": "linear, O(n)"
@@ -679,13 +679,13 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Code that calls only an ADT's operations keeps working when the implementation is replaced by another that provides the same operations; code that reads the storage directly breaks."
+          "text": "Code that calls only an ADT's operations keeps working when the implementation is replaced by another that provides the same operations with the same behaviour; code that reads the storage directly breaks."
         },
         {
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Why programs use ADTs: abstraction (what, not how); a team can code in parallel to agreed operations; implementations can be reused and replaced; hidden storage can't be misused; each operation can be tested on its own."
+          "text": "Why programs use ADTs: abstraction (what, not how); a team can code in parallel to agreed operations; implementations can be reused and replaced; hidden storage is protected from misuse (enforced by `private` in Java, by convention in Python); each operation can be tested on its own."
         },
         {
           "type": "fact",

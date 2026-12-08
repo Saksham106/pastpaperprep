@@ -149,7 +149,7 @@
         },
         {
           "type": "text",
-          "text": "It keeps many values, such as a runner's lap times, under one name. Its layout decides its memory use and speed."
+          "text": "A [[data-structure|data structure]] keeps many values, such as a runner's lap times, under one name. Its layout decides its memory use and speed."
         },
         {
           "type": "definition",
@@ -458,7 +458,7 @@
         },
         {
           "type": "text",
-          "text": "In Python and Java, a garbage collector frees memory once nothing refers to it. Where programmers free memory by hand, forgetting to causes a memory leak."
+          "text": "In Python and Java, a garbage collector frees the memory of items that nothing refers to any more. Where programmers free memory by hand, forgetting to causes a memory leak."
         },
         {
           "type": "example",
@@ -515,7 +515,7 @@
         },
         {
           "type": "text",
-          "text": "Compare [[static-data-structure|static]] and [[dynamic-data-structure|dynamic]] structures on these factors, naming both in every point."
+          "text": "Here is how [[static-data-structure|static]] and [[dynamic-data-structure|dynamic]] structures differ on each factor, naming both in every point."
         },
         {
           "type": "text",
@@ -548,9 +548,9 @@
         {
           "type": "example",
           "id": "ex-compare-memory",
-          "question": "Compare static and dynamic data structures in terms of memory allocation and memory use. [4]",
+          "question": "Distinguish between static and dynamic data structures in terms of memory allocation and memory use. [4]",
           "steps": [
-            "\"Compare\" wants both kinds named in every point, joined by \"whereas\".",
+            "\"Distinguish\" asks for differences, so name both kinds in every point, joined by \"whereas\".",
             "Give two points on allocation and two on memory use, one sentence each."
           ],
           "answer": "A static data structure gets all its memory once, when it is created, whereas a dynamic data structure gets memory while the program runs. A static structure's size can't change, whereas a dynamic one can grow and shrink. A static structure reserves its full size even when nearly empty, so memory can be wasted, whereas a dynamic one takes memory only as items are added. However, a dynamic structure needs extra memory for links or spare slots, whereas a static array's slots hold only the data.",
@@ -762,7 +762,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "A full resizable list allocates a bigger block, copies every item across and frees the old block. Inserting into the middle of an array or a resizable list shifts every later item."
+          "text": "Adding to a full resizable list makes it allocate a bigger block, copy every item across and free the old block. Inserting into the middle of an array or a resizable list shifts every later item."
         }
       ]
     }
@@ -775,7 +775,7 @@
   ],
   "examTips": [
     "For \"explain an advantage\" or \"explain a disadvantage\", mark schemes give one mark for the point and one for why, tied to how the structure works: fixed size, allocation while running, or links.",
-    "To \"compare\" or \"distinguish\" the two kinds, name both in every point and join them with \"whereas\": \"an array's size is fixed when it is created, whereas an ArrayList can grow while the program runs\".",
+    "To \"distinguish\" between the two kinds, name both in every point and join them with \"whereas\": \"an array's size is fixed when it is created, whereas an ArrayList can grow while the program runs\". \"Compare and contrast\" also wants a similarity: both store a group of items under one name.",
     "To choose a structure for a scenario, decide from whether the number of items is known and fixed, and say what would go wrong with the other choice: overflow or wasted memory.",
     "In Paper 2 code with a fixed-size array, keep a count of used slots and test it against the size before storing. If the question forbids `len()` or `.length`, use the size it gives you."
   ],

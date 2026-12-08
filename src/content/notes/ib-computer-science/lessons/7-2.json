@@ -285,7 +285,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A house is planned on paper before it is built, so everyone works to one plan. Software teams plan classes the same way."
+          "text": "A house is planned on paper before it is built, so everyone works to one plan. Software teams plan classes the same way, in a [[unified-modeling-language-class-diagram|UML class diagram]]."
         },
         {
           "type": "definition",
@@ -551,7 +551,7 @@
           "type": "code",
           "id": "shop-classes",
           "python": "class Customer:\n    def __init__(self, name, email):\n        self._name = name\n        self._email = email\n\n    def get_name(self):\n        return self._name\n\n\nclass Order:\n    def __init__(self, order_number, customer):\n        self._order_number = order_number\n        self._customer = customer\n        self._total = 0\n\n    def add_item(self, price):\n        self._total = self._total + price\n\n    def summary(self):\n        return str(self._order_number) + \" for \" + self._customer.get_name() + \": \" + str(self._total)",
-          "java": "class Customer {\n    private String name;\n    private String email;\n\n    public Customer(String name, String email) {\n        this.name = name;\n        this.email = email;\n    }\n\n    public String getName() {\n        return name;\n    }\n}\n\nclass Order {\n    private int orderNumber;\n    private Customer customer;\n    private int total;\n\n    public Order(int orderNumber, Customer customer) {\n        this.orderNumber = orderNumber;\n        this.customer = customer;\n        this.total = 0;\n    }\n\n    public void addItem(int price) {\n        total = total + price;\n    }\n\n    public String summary() {\n        return orderNumber + \" for \" + customer.getName() + \": \" + total;\n    }\n}",
+          "java": "public class Customer {\n    private String name;\n    private String email;\n\n    public Customer(String name, String email) {\n        this.name = name;\n        this.email = email;\n    }\n\n    public String getName() {\n        return name;\n    }\n}\n\npublic class Order {\n    private int orderNumber;\n    private Customer customer;\n    private int total;\n\n    public Order(int orderNumber, Customer customer) {\n        this.orderNumber = orderNumber;\n        this.customer = customer;\n        this.total = 0;\n    }\n\n    public void addItem(int price) {\n        total = total + price;\n    }\n\n    public String summary() {\n        return orderNumber + \" for \" + customer.getName() + \": \" + total;\n    }\n}",
           "caption": "Customer and Order: the association becomes the customer attribute of Order."
         },
         {
@@ -743,7 +743,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "UML inheritance (is-a): a line from the specific class with a hollow triangle touching the general class; the specific class's box lists only the attributes and methods it adds."
+          "text": "UML inheritance (is-a): a line from the specific class with a hollow triangle touching the general class; the specific class's box lists only the attributes and methods it adds or redefines."
         },
         {
           "type": "fact",

@@ -1,0 +1,104 @@
+{
+  "lines": [
+    {
+      "text": "'Explain what is meant by an ADT' or 'Identify two features of an ADT' (or 'of the list ADT') → give separate points: it describes data together with the operations on it; each operation is defined by what it does (its inputs, result, effect on the data and error cases, such as popping an empty stack); it has a standard set of operations, such as push and pop; how the data is stored and the operations are coded is hidden, so users need only know how to call the operations. 'It has methods' or 'it is a class' alone earns nothing. For the list ADT add: items in order, each at a position used by get and insert; a dynamic size that grows and shrinks. The stack, queue or list is the ADT; an array or linked nodes is the data structure that implements it ({{lesson:8.1}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Using only the operations given, construct or describe…' for a stack or queue (push, pop, enqueue, dequeue, isEmpty) → call only the operations the question names, spelt as it writes them, never `len()`, an index or the storage inside. To count or check every item without losing it, move each item into a second, empty stack or queue, repeating until the first is empty, then move them all back, repeating until the second is empty: queue to queue keeps the order; stack to stack reverses it, and the move back restores it. Write each loop's stopping condition ('repeat until isEmpty is true') and handle an empty or one-item structure ({{lesson:8.1}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Explain two benefits of ADTs' or 'Evaluate using an ADT' in a scenario → give each point with its own reason, tied to the scenario. For: users need only the agreed operations, so a team codes in parallel; the implementation can be replaced (a fixed array swapped for linked nodes) without editing code that calls only the operations; hidden storage stops other code breaking the ADT's rules; one tested implementation is reused. Against: writing and testing the class is extra work; only the ADT's own operations are allowed, so a new need means a new operation; its speed depends on the implementation chosen. End an evaluation with a judgement and its condition ({{lesson:8.1}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Describe the structure of a linked list' or 'Describe how [the data] is stored' → each item sits in its own node, holding its data and a reference to the next node; an external reference, head, refers to the first node; the last node's next is null (`None` in Python). Doubly linked: each node also holds prev, the list keeps head and tail, and the first node's prev and the last node's next are null. Circular: the last node's next refers to the first node, so no reference is null and the last node is the one whose next equals head. To choose a type: singly for data read forwards only, doubly for moving both ways (back and forward, undo and redo), circular for turns taken in a repeating cycle ({{lesson:8.2}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Sketch the linked list after these operations' → apply the operations one at a time, in the order given, redrawing after each. Draw head (and tail, rear or end when the list has one) on the correct node, each node as a box with its data, an arrow for every reference, and the ends: null after the last node and, in a doubly linked list, null in the first node's prev; in a circular list an arrow from the last node back to the first. Deleting the first node moves head, deleting the last moves tail, and inserting at the front makes the new node the head; in a circular list a change at the first node also updates the last node's next ({{lesson:8.2}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Outline one advantage and one disadvantage of a linked list rather than an array' (2 + 2 marks) or 'Evaluate' it → name both structures in each point, joined by 'whereas', each claim with its own reason (marks are not given for halves of different points). For: nodes are allocated while the program runs, so the list grows and shrinks, whereas a fixed-size array can fill up or leave slots unused; inserting or deleting changes references, whereas an array shifts every later item. Against: every node also stores a reference (two if doubly linked), so more memory per item; reaching position i follows i references from head, O(n), whereas an array index is O(1); a linked list is harder to code and to sort. End an evaluation with a judgement ({{lesson:8.2}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Construct a method that finds [a value] in a linked list, printing its data or a not-found message' → a temporary reference starts at head and a Boolean found starts false; loop while the reference is not null (`None` in Python); compare the node's data with the target (`==` in Python, `.equals` or `compareTo` for Java strings); if they match, print the data, set found to true and end the loop; otherwise move the reference to its node's next; after the loop, print the message if found is still false. Test the reference itself, not its next, or the last node is never checked. In a circular list, stop when the reference is back at head instead ({{lesson:8.3}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Without writing code, describe the steps to insert a node so the list stays in order' (a singly linked list kept sorted, such as descending scores) → set current to head and previous to null. Repeat while current is not null and current's node belongs before the new one (for descending scores: current's score is at least the new score): set previous to current, then move current to current's next. If previous is still null, the new node goes first: set its next to head, then set head to the new node. Otherwise set the new node's next to previous's next first, then previous's next to the new node; this also covers the end, where previous is the last node. One step per sentence ({{lesson:8.2}}, {{lesson:8.3}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Describe the steps to find and delete the node holding [a value]' from a singly linked list → set current to head and previous to null. Repeat while current is not null and current's data is not the value: set previous to current, then move current to current's next. If current is null, report not found and change nothing; if previous is null, the value is in the first node, so set head to head's next; otherwise set previous's next to current's next. In a doubly linked list also set the following node's prev to previous, and at an end move head or tail instead, with the new end's prev or next set to null. In a circular list, deleting the first node also sets the last node's next to the new head ({{lesson:8.2}}, {{lesson:8.3}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Sketch the BST after inserting [values]' or 'Explain why insertion is recursive' → insert the values one at a time in the order given, each starting at the root (the first value becomes the root): go left if it is smaller than the node, right if larger (alphabetical for names), until the child needed is empty, and attach it there as a leaf. Check every node on the path, not only the parent; values added in sorted order form a chain. Recursive (3 marks): the method is first passed the root, where the value is compared; the result selects the left or right subtree; the method calls itself on that subtree's root; this repeats until an empty subtree, the base case, where the node is attached ({{lesson:8.4}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Trace a search of the BST' or 'Explain why a BST is faster to search than a linked list' → from the root: equal means found; smaller, go left; larger, go right; an empty child means it is not in the tree. List every value compared and the result. For the explanation: a linked list is searched sequentially from head, so the worst case checks all n nodes, O(n), whereas each BST comparison skips a whole subtree, roughly halving the values left in a balanced tree, so about log₂ n comparisons, O(log n). That holds only when the tree is balanced: a chain built from sorted input is O(n) ({{lesson:8.4}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'State the output of an in-order, pre-order or post-order traversal' → apply the rule at every subtree: in-order is left subtree, node, right subtree (a BST's in-order output is ascending, a quick check); pre-order is node, left, right; post-order is left, right, node. By hand, run a line anticlockwise round the tree from the root and list each node as you pass its left side (pre-order), its underside (in-order) or its right side (post-order). 'Construct a recursive traversal' → base case: an empty node does nothing; otherwise call it on the left child, then the right child, with the print before both calls (pre-order), between them (in-order) or after both (post-order) ({{lesson:8.4}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Sketch the BST after deleting [a node]' (often the root) → find the node, then act on its children: a leaf is unlinked, its parent's reference set to null; a node with one child is replaced by that child, whose subtree moves up a level; a node with two children takes the value of its in-order successor, the smallest value in its right subtree (go right once, then left until there is no left child), and that successor is then deleted from the right subtree. The in-order predecessor, the largest value in the left subtree, is also accepted: say which you use. Every other node keeps its place ({{lesson:8.4}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Outline how a set (HashSet) can be used to remove repeats' (2 marks) → put every value from all the lists or arrays into one set; a set stores each value only once, so a repeated value is not added again and each email or name is used once; the set's size is then the number of different values. 'State the output' of set code → count each element once; `contains` gives true or false; in Java, `addAll`, `retainAll` and `removeAll` (union, intersection, difference) change the set they are called on, so print its changed contents. Python's empty set is `set()`, as `{}` is an empty dictionary ({{lesson:8.5}}, {{lesson:8.6}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Find the union, intersection or difference' or 'Construct it without built-in set operations' → union: elements in A or B or both, each once; intersection: elements in both; A − B: elements of A not in B, usually different from B − A. In code: start with an empty result, loop over one collection, test each value for membership in the other (a given membership function, or an inner loop if none is given), append it when the test passes, and return the result after the loop; for the union, copy A first, then append each value of B that is not in A. On lists of sizes n and m this is O(n × m) ({{lesson:8.5}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Check whether A is a subset of B', in code or as steps → take each element of A in turn and test whether it is in B; at the first element missing from B, stop: A is not a subset; if the loop ends with every element found, A is a subset. A superset check is the same test with the sets swapped. Built in: Python `a <= b` or `a.issubset(b)`, Java `b.containsAll(a)`. A subset need not be smaller: equal sets are subsets of each other, and the empty set is a subset of every set. In a requirements scenario the subset test decides, and the difference required − done lists what is missing ({{lesson:8.5}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Calculate the slot' or 'Trace inserting these keys' into a hash table → show each key's hash: h(k) = k mod size, where size is the number of slots, numbered 0 to size − 1 (for a string, use the hash the question gives, often the sum of its character codes). Chaining: a key whose slot is taken joins that slot's list, in arrival order. Linear probing: if the home slot is taken, try the next slot, then the next, wrapping from the last slot to slot 0, until one is empty; show every slot probed. A search follows the same path and stops at the key, at the end of the slot's list, at an empty slot, or once every slot has been checked; a deleted slot under probing is marked as deleted, never emptied ({{lesson:8.6}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Calculate the load factor' or 'Explain why the table is resized and every key re-hashed' → load factor = number of items stored ÷ number of slots. The higher it is, the more collisions, so chains and probe runs lengthen and searches slow: O(1) on average with a good hash function and a low load factor, O(n) in the worst case. Open addressing is full at 1; chaining can go above 1. Past a set threshold (0.75 by default in Java's HashMap) the table creates a bigger array and inserts every key again with the hash function, because each index depends on the table size: a key copied to its old index would not be where a search looks. Keys held before resizing: the largest whole number with keys ÷ slots no more than the threshold (48 for 64 slots at 0.75) ({{lesson:8.6}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Describe how a HashMap (dict) could be set up and used to return [a value] when [a key] is passed' (3 marks) → set it up with one key–value pair per record; the key is the unique identifier (such as an airport code) and the value is the data wanted (the airport name); passing the key, as in `airports.get(code)` (Python: `airports[code]`), hashes it and returns the matching value. 'Construct code to count occurrences' → start an empty dictionary, loop over the items, add 1 to an item's value if it is already a key, otherwise store it as a new key with the value 1, and return the dictionary ({{lesson:8.6}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Distinguish between chaining and linear probing' or 'Describe features of a good hash function' → name both methods in every point, joined by 'whereas': chaining keeps colliding keys in a list at their shared slot, whereas linear probing puts each in the next empty slot of the array; chaining can hold more keys than there are slots, whereas probing holds at most one key per slot; chaining needs extra memory for list nodes, whereas probing uses only the array; probing builds clusters that lengthen many probes, whereas a collision under chaining lengthens one slot's list. A good hash function is deterministic (the same key always gives the same index), spreads keys evenly over the slots and is fast to calculate ({{lesson:8.6}})",
+      "tag": "learn",
+      "level": "AHL"
+    }
+  ]
+}

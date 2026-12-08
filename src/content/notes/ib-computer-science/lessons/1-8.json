@@ -399,7 +399,7 @@
           "id": "to-base",
           "python": "def to_base(n, base):\n    digits = \"0123456789ABCDEF\"\n    if n == 0:\n        return \"0\"\n    result = \"\"\n    while n > 0:\n        remainder = n % base\n        result = digits[remainder] + result\n        n = n // base\n    return result",
           "java": "static String toBase(int n, int base) {\n    String digits = \"0123456789ABCDEF\";\n    if (n == 0) {\n        return \"0\";\n    }\n    String result = \"\";\n    while (n > 0) {\n        int remainder = n % base;\n        result = digits.charAt(remainder) + result;\n        n = n / base;\n    }\n    return result;\n}",
-          "caption": "Repeated division: each remainder becomes the next digit on the left. It works for base 2 and base 16."
+          "caption": "Repeated division: each remainder becomes the next digit on the left. It works for any whole number `n >= 0`, in base 2 or base 16."
         },
         {
           "type": "text",

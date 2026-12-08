@@ -304,7 +304,7 @@
         },
         {
           "type": "text",
-          "text": "Using both. Real systems use asymmetric cryptography only to share a short, newly made symmetric key, called a session key, safely. In one simple method, the browser encrypts the session key with the server's public key. Then the fast symmetric session key encrypts everything else."
+          "text": "Using both. Real systems use asymmetric cryptography only to share a short, newly made symmetric key, called a session key, safely. In one simple method, used by older versions of TLS, the browser encrypts the session key with the server's public key. Then the fast symmetric session key encrypts everything else."
         },
         {
           "type": "example",
@@ -476,7 +476,7 @@
         {
           "type": "figure",
           "id": "2-15-certificate-check",
-          "alt": "Flowchart. Start box: Browser asks for a secure connection. An arrow points down to an input/output box: Server sends its digital certificate. An arrow points down to a decision: Signed by a trusted CA, right domain, in date? The No exit points right to an end box: Warn the user, not secure. The Yes exit points down to a process box: Set up a symmetric session key. An arrow points down to a process box: Encrypt all data with the session key. An arrow points down to an end box: Secure session."
+          "alt": "Flowchart. Start box: Browser asks for a secure connection. An arrow points down to an input/output box: Server sends its digital certificate. An arrow points down to a decision: Signed by a trusted CA, right domain, in date, not revoked? The No exit points right to an end box: Warn the user, not secure. The Yes exit points down to a process box: Set up a symmetric session key. An arrow points down to a process box: Encrypt all data with the session key. An arrow points down to an end box: Secure session."
         },
         {
           "type": "example",
@@ -634,7 +634,7 @@
         },
         {
           "type": "text",
-          "text": "Revoking and destroying. A leaked key is revoked at once; for a website, the CA revokes the certificate. Old keys are destroyed only once no stored data needs them: a lost key means that data can never be decrypted."
+          "text": "Revoking and destroying. A leaked key is revoked at once; for a website, the CA revokes the certificate. Old keys are destroyed only once no stored data needs them: a lost key with no backup copy means that data can never be decrypted."
         },
         {
           "type": "text",
@@ -781,7 +781,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Key management: generate long random keys, share them securely, store them protected and apart from the data, change them regularly, revoke leaked keys at once. A stolen key exposes the data; a lost key means it can never be decrypted."
+          "text": "Key management: generate long random keys, share them securely, store them protected and apart from the data, change them regularly, revoke leaked keys at once. A stolen key exposes the data; a lost key with no backup copy means it can never be decrypted."
         }
       ]
     }
