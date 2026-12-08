@@ -1272,7 +1272,7 @@ def k_boolean(text, truth, opts):
 def k_output(published, outputs, opts, mode, tolerance=None):
     """What a code block prints (cs_run.output: the block run with the verify's python / java lines, or its SQL after
     `setup`). Python and Java must print the same. An example's answer must contain the output as one run of tokens
-    (white space, commas and sentence punctuation ignored); a multiple-choice option must BE the output; a numeric
+    (white space, commas and sentence punctuation ignored) and no other numbers; a multiple-choice option must BE the output; a numeric
     check's value must equal the single number printed (to `dp` places when given, else exactly)."""
     import cs_run
     texts = [text for text in outputs.values() if text is not None]
@@ -1295,8 +1295,12 @@ def k_output(published, outputs, opts, mode, tolerance=None):
         if got != want:
             raise AssertionError(f"{published!r} is not the printed output {texts[0]!r}")
         return
-    if not cs_run.contains_run(got, want):
+    start = next((i for i in range(len(got) - len(want) + 1) if got[i:i + len(want)] == want), None) if want else None
+    if start is None:
         raise AssertionError(f"the answer does not state the printed output {' '.join(want)!r}")
+    others = [t for t in got[:start] + got[start + len(want):] if any(ch.isdigit() for ch in t)]
+    if others:
+        raise AssertionError(f"the answer has numbers besides the printed output ({' '.join(others)}): state only what is printed")
 
 
 CHECKERS = {

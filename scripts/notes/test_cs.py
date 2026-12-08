@@ -121,6 +121,8 @@ def test_python_runs_with_the_question_lines():
     assert outputs["python"].strip() == "12"
     vk.check({"kind": "output", "truth": "code-sum"}, "It prints $12$.", outputs=outputs, mode="example")
     fails(lambda: vk.check({"kind": "output", "truth": "code-sum"}, "It prints 13.", outputs=outputs, mode="example"), AssertionError)
+    fails(lambda: vk.check({"kind": "output", "truth": "code-sum"}, "After 3 additions it prints 12.", outputs=outputs, mode="example"), AssertionError)
+    fails(lambda: vk.check({"kind": "output", "truth": "code-sum"}, "It prints 13, not 12.", outputs=outputs, mode="example"), AssertionError)
     vk.check({"kind": "output", "truth": "code-sum"}, "12", outputs=outputs, mode="choice")
     fails(lambda: vk.check({"kind": "output", "truth": "code-sum"}, "12 13", outputs=outputs, mode="choice"), AssertionError)
     vk.check({"kind": "output", "truth": "code-sum"}, 12, outputs=outputs, mode="numeric")
