@@ -1,0 +1,820 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "3.11",
+  "slug": "measuring-inequality-and-poverty",
+  "title": "Measuring inequality and poverty",
+  "level": "SL",
+  "topic": 3,
+  "summary": "[[economic-inequality|Economic inequality]] is about how income and [[wealth|wealth]] are shared out; poverty is about who falls below a line. You'll draw and read the [[lorenz-curve|Lorenz curve]], explain the [[gini-coefficient|Gini coefficient]], tell absolute from [[relative-poverty|relative poverty]], and judge how well each measure works.",
+  "goals": [
+    {
+      "text": "Distinguish [[equality|equality]] from [[equity|equity]], and inequality of income from inequality of wealth.",
+      "bullets": [
+        "3.4.1"
+      ]
+    },
+    {
+      "text": "Draw a Lorenz curve diagram, explain the Gini coefficient, and show a change in the distribution of income.",
+      "bullets": [
+        "3.4.2",
+        "3.4.D1"
+      ]
+    },
+    {
+      "text": "Distinguish absolute from relative poverty.",
+      "bullets": [
+        "3.4.3"
+      ]
+    },
+    {
+      "text": "Explain how [[international-poverty-line|international poverty lines]], [[minimum-income-standard|minimum income standards]] and the MPI measure poverty, and why poverty is hard to measure.",
+      "bullets": [
+        "3.4.3"
+      ]
+    },
+    {
+      "text": "Construct a Lorenz curve from income quintile data.",
+      "bullets": [
+        "3.4.C1"
+      ],
+      "level": "AHL"
+    }
+  ],
+  "prerequisites": [
+    "1.4",
+    "3.1",
+    "3.3"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "lorenz curve diagram",
+    "gini coefficient",
+    "absolute vs relative poverty",
+    "multidimensional poverty index",
+    "international poverty line",
+    "how to measure inequality"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-equity",
+      "prompt": "A school gives extra tutoring only to students from low-income families, so that all students have a fair chance of good results. Which idea is the school pursuing?",
+      "hint": "Is the school giving everyone the same, or what it judges fair?",
+      "options": [
+        {
+          "text": "equity",
+          "correct": true
+        },
+        {
+          "text": "equality of income",
+          "correct": false
+        },
+        {
+          "text": "efficiency",
+          "correct": false
+        }
+      ],
+      "explain": "Equity is fairness, a normative idea; equality would give everyone the same. Revise it in {{lesson:1.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "equity"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-ppp",
+      "prompt": "Why do economists compare incomes across countries at purchasing power parity (PPP) rather than at market exchange rates?",
+      "hint": "Think about what the same amount of money buys in different countries.",
+      "options": [
+        {
+          "text": "PPP allows for differences in the prices of goods and services between countries",
+          "correct": true
+        },
+        {
+          "text": "PPP removes the effect of inflation within one country over time",
+          "correct": false
+        },
+        {
+          "text": "PPP adds net income from abroad to GDP",
+          "correct": false
+        }
+      ],
+      "explain": "A dollar buys more where prices are low; PPP rates make the same amount buy the same basket everywhere. Removing inflation gives real values, not PPP. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "PPP allows for differences in the prices of goods and services between countries"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "inequality",
+      "heading": "Equality, equity and economic inequality",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two nurses earn the same salary. One inherited a flat; the other rents and has student debt. Equal incomes, unequal wealth."
+        },
+        {
+          "type": "definition",
+          "term": "economic inequality",
+          "statement": "The unequal distribution of income and of wealth among the individuals or households in an economy, so that some receive or own a much larger share than others.",
+          "plain": "Some people have far more income or wealth than others."
+        },
+        {
+          "type": "text",
+          "text": "Income is a flow over a period, such as a year's wages, rent, interest and profit. Wealth is a stock: what a household owns, minus its debts, at one point in time."
+        },
+        {
+          "type": "text",
+          "text": "The two feed each other: high earners save and buy assets, assets earn income, and wealth can be inherited. So in most countries wealth is distributed more unequally than income."
+        },
+        {
+          "type": "text",
+          "text": "Equality means people have the same amount: a positive idea that can be measured. Equity means fairness: a normative idea, so an equitable distribution need not be equal."
+        },
+        {
+          "type": "example",
+          "id": "ex-equality-equity",
+          "question": "Distinguish between equality and equity in the distribution of income. [4]",
+          "steps": [
+            "Meaning of each, positive or normative, then an example of the difference."
+          ],
+          "answer": "Equality in the distribution of income means every household receives the same income. It is a positive idea, so it can be measured. Equity means a distribution that is fair. It is a normative idea, because what counts as fair depends on value judgements. So a distribution can be equitable without being equal, for example if people who work longer hours earn more.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "equality: same income, positive and measurable; equity: fair, normative, a value judgement; equitable need not be equal",
+            "requires": [
+              [
+                "same income",
+                "same amount"
+              ],
+              "positive",
+              "fair",
+              "normative",
+              [
+                "value judgement",
+                "value judgements"
+              ],
+              "without being equal"
+            ],
+            "forbids": [
+              "equity means equal"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-income-wealth-table",
+          "prompt": "Four households make up a small village.\n\n$\\begin{array}{l|c|c} \\text{Household} & \\text{Income (thousand euros a year)} & \\text{Wealth (thousand euros)} \\\\ \\hline \\text{W} & 18 & 6 \\\\ \\text{X} & 27 & 34 \\\\ \\text{Y} & 39 & 110 \\\\ \\text{Z} & 66 & 450 \\end{array}$\n\nWhich statement does the table support?",
+          "hint": "Work out household Z's share of the total of each column.",
+          "options": [
+            {
+              "text": "wealth is distributed more unequally than income",
+              "correct": true
+            },
+            {
+              "text": "income is distributed more unequally than wealth",
+              "correct": false
+            },
+            {
+              "text": "the distribution is equitable, because every household has some wealth",
+              "correct": false
+            },
+            {
+              "text": "household Z must have inherited most of its wealth",
+              "correct": false
+            }
+          ],
+          "explain": "Z receives 66 of 150 thousand euros of income (44%) but owns 450 of 600 thousand euros of wealth (75%). Fairness is a value judgement, and the table says nothing about inheritance.",
+          "verify": {
+            "kind": "choice",
+            "truth": "wealth is distributed more unequally than income"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lorenz-gini",
+      "heading": "The Lorenz curve and the Gini coefficient",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rank households from the poorest to the richest. What share of income goes to the poorest fifth? A Lorenz curve answers that."
+        },
+        {
+          "type": "definition",
+          "term": "Lorenz curve",
+          "statement": "A curve that shows the cumulative percentage of total income (or wealth) received by the cumulative percentage of the population, ranked from the poorest to the richest; the further it lies from the line of perfect equality, the more unequal the distribution.",
+          "plain": "It shows what share of income the poorest x% of people receive."
+        },
+        {
+          "type": "text",
+          "text": "The diagonal is the line of perfect equality: each 20% of people receives 20% of income. Because people are ranked from the poorest, the curve never lies above it."
+        },
+        {
+          "type": "figure",
+          "id": "3-11-lorenz-gini",
+          "alt": "Lorenz curve diagram. Cumulative % of population on the horizontal axis and cumulative % of income on the vertical axis, each from 0 to 100, marked every 20. The line of perfect equality is the straight diagonal from the origin to 100, 100. The Lorenz curve also runs from the origin to 100, 100 but bows below the diagonal: the poorest 20% receive 5% of income, the poorest 40% receive 15%, shown by dotted lines, the poorest 60% receive 30% and the poorest 80% receive 52%. Area A, shaded, lies between the line of perfect equality and the Lorenz curve. Area B, shaded, lies between the Lorenz curve and the horizontal axis, up to 100% of the population. The Gini coefficient is A divided by A plus B.",
+          "caption": "Reading the curve: the poorest 40% of the population receive 15% of income."
+        },
+        {
+          "type": "text",
+          "text": "1. Draw a square. Label the axes Cumulative % of population (across) and Cumulative % of income (up), both 0 to 100."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw the line of perfect equality, the diagonal from the origin to (100, 100)."
+        },
+        {
+          "type": "text",
+          "text": "3. Draw the Lorenz curve between the same two points, bowed below the diagonal, and label it."
+        },
+        {
+          "type": "text",
+          "text": "4. For the Gini coefficient, letter the area between the two lines A and the area under the curve B."
+        },
+        {
+          "type": "definition",
+          "term": "Gini coefficient",
+          "statement": "A measure of the inequality of income (or wealth) in a population that ranges from 0, perfect equality, to 1, perfect inequality, so the higher the value, the more unequal the distribution.",
+          "plain": "One number that sums up how far the Lorenz curve bows."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{Gini coefficient} = \\frac{A}{A + B}, \\quad A = \\text{area between the line of perfect equality and the Lorenz curve}, \\; B = \\text{area under the Lorenz curve}"
+        },
+        {
+          "type": "text",
+          "text": "At perfect equality A is zero, so the Gini is 0; if one household had all the income, B would vanish and the Gini would be 1. Some reports multiply by 100 (the Gini index)."
+        },
+        {
+          "type": "text",
+          "text": "Further from the line of perfect equality: A grows, the Gini rises, and income is shared more unequally. Towards it: A shrinks and the Gini falls."
+        },
+        {
+          "type": "figure",
+          "id": "3-11-lorenz-change",
+          "alt": "Lorenz curve diagram showing a change in the distribution of income. Cumulative % of population on the horizontal axis and cumulative % of income on the vertical axis, each from 0 to 100, marked every 20. The straight diagonal from the origin to 100, 100 is the line of perfect equality. Two Lorenz curves run from the origin to 100, 100, both below the diagonal. L1 is the original curve. L2, dashed, lies further below the line of perfect equality at every point, and an arrow points from L1 to L2. The move from L1 to L2 shows income distributed more unequally, so the Gini coefficient rises; a move from L2 back to L1 would show a more equal distribution and a lower Gini coefficient.",
+          "caption": "From L₁ to L₂: income is distributed more unequally, so the Gini coefficient rises."
+        },
+        {
+          "type": "text",
+          "text": "Income after taxes and benefits is usually more equal than before them ({{lesson:3.13}}); the causes of inequality are in {{lesson:3.12}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-lorenz-diagram",
+          "question": "Talvoria's Gini coefficient for income rose from 0.34 to 0.41 between 2015 and 2024. Using a Lorenz curve diagram, explain the change in Talvoria's income distribution. [4]",
+          "steps": [
+            "Draw it: both axes labelled, the line of perfect equality, L₁ for 2015 and L₂ for 2024 further below the diagonal, with an arrow from L₁ to L₂.",
+            "Then explain the higher Gini. A diagram or an explanation alone earns at most 2 of the 4 marks; both earn 3–4."
+          ],
+          "answer": "The Gini coefficient measures income inequality from 0, perfect equality, to 1, perfect inequality. It rose from 0.34 to 0.41, so income in Talvoria became more unequally distributed. On the diagram, the 2024 Lorenz curve, L₂, lies further from the line of perfect equality than the 2015 curve, L₁. So area A, between the line of perfect equality and the Lorenz curve, is larger in 2024.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Gini rose 0.34 to 0.41, so income more unequally distributed; L2 (2024) further from the line of perfect equality than L1 (2015); area A larger",
+            "requires": [
+              "0.41",
+              [
+                "more unequally",
+                "more unequal"
+              ],
+              "further from the line of perfect equality",
+              "area A"
+            ],
+            "forbids": [
+              "more equally distributed",
+              "shifts up",
+              "less poverty"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-read-lorenz",
+          "prompt": "Read from the curve in the first figure: what percentage of total income do the richest 40% of the population receive?",
+          "hint": "The richest 40% are everyone above the poorest 60%. Read the curve at 60% first.",
+          "answer": {
+            "value": 70,
+            "tolerance": 3
+          },
+          "explain": "The poorest 60% receive about 30% of income, so the richest 40% receive about 100 − 30 = 70%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "100 - 30",
+            "dp": 0,
+            "reading": true,
+            "maxTolerance": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gini-areas",
+          "prompt": "On a Lorenz diagram whose axes both run from 0 to 100, the area between the line of perfect equality and the Lorenz curve is 1,350 and the area under the Lorenz curve is 3,650. Calculate the Gini coefficient to 2 decimal places.",
+          "hint": "Which area goes on top of the fraction?",
+          "answer": {
+            "value": 0.27,
+            "tolerance": 0.005
+          },
+          "explain": "$\\frac{1350}{1350 + 3650} = 0.27$. With both axes to 100, A + B is always 5,000.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1350/(1350 + 3650)",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lorenz-policy",
+          "prompt": "Kelvara raises its tax-free income threshold and increases transfer payments to low-income households. Other things equal, how does its Lorenz curve for income after taxes and transfers move?",
+          "hint": "Which households gain most as a share of their income?",
+          "options": [
+            {
+              "text": "towards the line of perfect equality, so the Gini coefficient falls",
+              "correct": true
+            },
+            {
+              "text": "further from the line of perfect equality, so the Gini coefficient rises",
+              "correct": false
+            },
+            {
+              "text": "it shifts up, so the Gini coefficient rises",
+              "correct": false
+            },
+            {
+              "text": "no change, because the tax change only affects the rich",
+              "correct": false
+            }
+          ],
+          "explain": "Both raise low earners' share of income after taxes and transfers, so the curve moves towards the line of perfect equality: A shrinks and the Gini falls. The tax cut is largest, as a share of income, for low earners.",
+          "verify": {
+            "kind": "choice",
+            "truth": "towards the line of perfect equality, so the Gini coefficient falls"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hl-lorenz-data",
+      "heading": "Constructing a Lorenz curve from quintile data (HL)",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A quintile is one fifth (20%) of households, ranked by income. Invented Merovia publishes each quintile's share of income:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c|c|c} \\text{Quintile} & \\text{Poorest 20\\%} & \\text{Second} & \\text{Third} & \\text{Fourth} & \\text{Richest 20\\%} \\\\ \\hline \\text{Share of income (\\%)} & 4 & 9 & 14 & 22 & 51 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "1. Add the shares as you go (cumulative shares) and plot each against 20, 40, 60, 80 and 100% of households."
+        },
+        {
+          "type": "text",
+          "text": "2. Join the points from the origin (straight lines or a smooth curve), draw the diagonal, and label both axes."
+        },
+        {
+          "type": "example",
+          "id": "ex-hl-cumulative",
+          "question": "Using Merovia's data, calculate the cumulative share of income at 20%, 40%, 60%, 80% and 100% of households, and construct Merovia's Lorenz curve. [2]",
+          "steps": [
+            "Poorest 20%: 4%.",
+            "Poorest 40%: $4 + 9 = 13\\%$.",
+            "Poorest 60%: $13 + 14 = 27\\%$. Poorest 80%: $27 + 22 = 49\\%$.",
+            "All households: $49 + 51 = 100\\%$, which checks that the shares add up.",
+            "Plot (20, 4), (40, 13), (60, 27), (80, 49) and (100, 100) and join them from the origin, as in the figure below."
+          ],
+          "answer": "$4, 13, 27, 49, 100$",
+          "video": null,
+          "verify": {
+            "kind": "list",
+            "truth": "[4, 4 + 9, 4 + 9 + 14, 4 + 9 + 14 + 22, 4 + 9 + 14 + 22 + 51]"
+          }
+        },
+        {
+          "type": "figure",
+          "id": "3-11-hl-merovia",
+          "alt": "Lorenz curve for Merovia constructed from income quintile data. Cumulative % of households on the horizontal axis and cumulative % of income on the vertical axis, each from 0 to 100, marked every 20. The straight diagonal from the origin to 100, 100 is the line of perfect equality. The Lorenz curve joins plotted points with straight lines: the origin, then 4% of income at 20% of households, 13% at 40%, 27% at 60%, 49% at 80% and 100% at 100%, each point marked with a dot and its income share.",
+          "caption": "Merovia's Lorenz curve, plotted from its cumulative quintile shares.",
+          "level": "AHL"
+        },
+        {
+          "type": "check",
+          "id": "check-hl-calvane",
+          "prompt": "Calvane, another invented country, has quintile income shares of 5%, 11%, 16%, 23% and 45%, from the poorest to the richest. What cumulative percentage of income should you plot at 60% of households?",
+          "hint": "The poorest 60% are the first three quintiles.",
+          "answer": {
+            "value": 32,
+            "tolerance": 0
+          },
+          "explain": "$5 + 11 + 16 = 32\\%$. Plotting 16, the third quintile's own share, is the commonest slip.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "5 + 11 + 16",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-compare",
+          "prompt": "Calvane's cumulative shares are 5, 16, 32 and 55 at 20%, 40%, 60% and 80% of households; Merovia's are 4, 13, 27 and 49. Which statement is correct?",
+          "hint": "At each point, which curve is nearer the diagonal?",
+          "options": [
+            {
+              "text": "Calvane's curve lies closer to the line of perfect equality, so its income is more equally distributed",
+              "correct": true
+            },
+            {
+              "text": "Merovia's curve lies closer to the line of perfect equality, so its income is more equally distributed",
+              "correct": false
+            },
+            {
+              "text": "Calvane has less poverty, because its poorest 20% receive a larger share",
+              "correct": false
+            },
+            {
+              "text": "the curves can't be compared, because the countries' incomes differ",
+              "correct": false
+            }
+          ],
+          "explain": "Calvane's curve is higher at every point, so its Gini is lower. A larger share isn't a higher income, so the data say nothing about poverty.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Calvane's curve lies closer to the line of perfect equality, so its income is more equally distributed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "poverty",
+      "heading": "Absolute and relative poverty",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One family can't afford two meals a day. Another has food and a roof but can't afford a school trip. Both are poor, in different senses."
+        },
+        {
+          "type": "definition",
+          "term": "absolute poverty",
+          "statement": "A situation in which a household's income (or consumption) is too low to meet the basic needs for survival, such as food, clean water, shelter and clothing; it is usually measured as living below a fixed poverty line.",
+          "plain": "Not enough to cover the basics of life."
+        },
+        {
+          "type": "definition",
+          "term": "relative poverty",
+          "statement": "A situation in which a household's income is too low for the standard of living that is normal in the society where it lives, usually measured as income below a set percentage, such as 50% or 60%, of the country's median income.",
+          "plain": "Poor compared with others in your own country."
+        },
+        {
+          "type": "text",
+          "text": "The median is the middle income when households are ranked; unlike the mean, a few very high incomes don't pull it up."
+        },
+        {
+          "type": "text",
+          "text": "An absolute line is fixed in real terms; a relative line moves with median income, so the two can move in opposite directions."
+        },
+        {
+          "type": "example",
+          "id": "ex-relative-absolute",
+          "question": "Explain why relative poverty in a country can rise while absolute poverty falls. [4]",
+          "steps": [
+            "What each line is, then what growth does to each."
+          ],
+          "answer": "Absolute poverty is measured against a fixed line set by the cost of basic needs, while relative poverty is measured against a percentage of median income. If economic growth raises the incomes of poor households, fewer of them are below the fixed line, so absolute poverty falls. But if median income rises faster than low incomes, the relative poverty line rises faster than they do. So more households fall below the relative line, and relative poverty rises.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "absolute line fixed; relative line a % of median; growth lifts the poor above the fixed line, but if the median rises faster the relative line rises faster, so relative poverty rises",
+            "requires": [
+              "fixed line",
+              "median income",
+              "absolute poverty falls",
+              "faster",
+              "relative poverty rises"
+            ],
+            "forbids": [
+              "relative poverty is the same as absolute poverty"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-relative-household",
+          "prompt": "The relative poverty line is 60% of median household income.\n\n$\\begin{array}{l|c|c} & \\text{Year 1} & \\text{Year 2} \\\\ \\hline \\text{Median household income (crowns)} & 20\\,000 & 25\\,000 \\\\ \\text{The household's income (crowns)} & 13\\,500 & 14\\,000 \\end{array}$\n\nWhich statement about the household is correct?",
+          "hint": "Work out the line in each year, then compare.",
+          "options": [
+            {
+              "text": "it was not in relative poverty in year 1, but it is in year 2",
+              "correct": true
+            },
+            {
+              "text": "it was in relative poverty in both years",
+              "correct": false
+            },
+            {
+              "text": "it left relative poverty in year 2, because its income rose",
+              "correct": false
+            },
+            {
+              "text": "it is in absolute poverty in year 2",
+              "correct": false
+            }
+          ],
+          "explain": "The line rose from 0.6 × 20,000 = 12,000 to 0.6 × 25,000 = 15,000 crowns, and the household's 14,000 is now below it. The table says nothing about basic needs.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it was not in relative poverty in year 1, but it is in year 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "measuring-poverty",
+      "heading": "Measuring poverty: single and composite indicators",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[single-indicator|single indicator]] measures one variable, such as income per day. A [[composite-indicator|composite indicator]] combines several, often from health, education and living standards, into one index."
+        },
+        {
+          "type": "text",
+          "text": "1. International poverty lines (single). Since June 2025 the World Bank's extreme poverty line is 3.00 dollars per person per day at 2021 purchasing power parity (PPP), replacing 2.15 dollars at 2017 PPP. It is simple and comparable across countries, but counts only income or consumption."
+        },
+        {
+          "type": "text",
+          "text": "2. Minimum income standards (single). A minimum income standard is the income a household needs for a socially acceptable living standard in its own country, based on what the public agrees is essential; the UK's has been published since 2008. It reflects local costs, but can't be compared across countries."
+        },
+        {
+          "type": "definition",
+          "term": "Multidimensional Poverty Index (MPI)",
+          "statement": "A composite indicator of poverty that measures the overlapping deprivations people face in health, education and living standards, rather than their income; in the global MPI, a person is poor if deprived in at least one third of the weighted indicators.",
+          "plain": "It counts what poor people lack, not what they earn."
+        },
+        {
+          "type": "text",
+          "text": "3. The MPI (composite). The global MPI (UNDP and Oxford University's OPHI, since 2010) has 10 indicators in three equally weighted dimensions: health (nutrition, child mortality), education (years of schooling, school attendance) and living standards (cooking fuel, sanitation, drinking water, electricity, housing, assets)."
+        },
+        {
+          "type": "text",
+          "text": "It shows what people lack, so it points policy at the gap; but its surveys are years apart, and its weights are judgements. Difficulties of measurement:"
+        },
+        {
+          "type": "text",
+          "text": "1. The line is a value judgement. The World Bank's 2025 line raised its count of people in extreme poverty in 2022 from 713 million to about 838 million, mostly because the measure changed."
+        },
+        {
+          "type": "text",
+          "text": "2. Data are patchy. Surveys are infrequent, and informal earnings and home-grown food are hard to value."
+        },
+        {
+          "type": "text",
+          "text": "3. Households hide individuals. Income isn't always shared equally, so a woman or child can be poor in a household counted as not poor."
+        },
+        {
+          "type": "text",
+          "text": "4. Prices differ. PPP rates are estimates, and prices differ between city and countryside, so one national line misjudges some regions."
+        },
+        {
+          "type": "example",
+          "id": "ex-poverty-difficulties",
+          "question": "Explain two difficulties in measuring poverty in a low-income country. [4]",
+          "steps": [
+            "Two difficulties, each with its cause and its effect on the figure."
+          ],
+          "answer": "First, much income in low-income countries comes from informal work or from food that households grow themselves. This income is not recorded and is hard to value, so survey estimates of poverty may be too high or too low. Second, any poverty line is a value judgement. A higher line counts more people as poor, so the poverty rate depends on where the line is drawn as well as on people's incomes.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "informal and subsistence income unrecorded and hard to value, so estimates inaccurate; the line is a value judgement, so the rate depends on where it is drawn",
+            "requires": [
+              "informal",
+              "hard to value",
+              "value judgement",
+              "where the line is drawn"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mpi-case",
+          "prompt": "A household's income per person is above the international poverty line, but no member has completed six years of schooling, the children don't attend school, and the home has no electricity. Which measure is most likely to count it as poor?",
+          "hint": "Which measure looks at deprivations rather than income?",
+          "options": [
+            {
+              "text": "the Multidimensional Poverty Index",
+              "correct": true
+            },
+            {
+              "text": "the international poverty line",
+              "correct": false
+            },
+            {
+              "text": "the Gini coefficient",
+              "correct": false
+            },
+            {
+              "text": "GNI per capita at PPP",
+              "correct": false
+            }
+          ],
+          "explain": "The income line misses it. The two education deprivations alone carry one third of the MPI's weights. The Gini and GNI per capita don't identify households.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the Multidimensional Poverty Index"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-brenland-table",
+          "prompt": "Use the table for Brenland, an invented country.\n\n$\\begin{array}{l|c|c} \\text{Brenland} & 2016 & 2024 \\\\ \\hline \\text{People below the international poverty line (\\%)} & 14 & 9 \\\\ \\text{People below 60\\% of median income (\\%)} & 18 & 22 \\\\ \\text{People who are MPI poor (\\%)} & 27 & 19 \\end{array}$\n\nWhich conclusion do the data best support?",
+          "hint": "Take each row in turn: which kind of poverty does it measure?",
+          "options": [
+            {
+              "text": "fewer people lack basic needs, but low incomes have fallen further behind the median",
+              "correct": true
+            },
+            {
+              "text": "poverty fell on every measure",
+              "correct": false
+            },
+            {
+              "text": "poverty rose on every measure",
+              "correct": false
+            },
+            {
+              "text": "the real incomes of the poorest households fell",
+              "correct": false
+            }
+          ],
+          "explain": "The absolute and MPI rows fell; relative poverty rose from 18% to 22%. That means low incomes grew more slowly than the median, not that they fell.",
+          "verify": {
+            "kind": "choice",
+            "truth": "fewer people lack basic needs, but low incomes have fallen further behind the median"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "How Paper 1 (b) and Paper 2 (g) answers are marked: {{lesson:5.2}} and {{lesson:5.3}}."
+        },
+        {
+          "type": "text",
+          "text": "Evaluation points. Absolute lines suit low-income countries; relative lines and minimum income standards suit high-income ones. Income measures miss health and education. The Gini shows how income is shared, not how much there is; curves that cross can share a Gini; one year's Gini can overstate lifetime inequality. No measure says whether a distribution is equitable."
+        },
+        {
+          "type": "text",
+          "text": "Real-world example 1, India. NITI Aayog's 2023 review of its national MPI found the multidimensionally poor share fell from 24.85% (2015–16) to 14.96% (2019–21), about 135 million people."
+        },
+        {
+          "type": "text",
+          "text": "Real-world example 2, the World Bank's 2025 change of line (above)."
+        },
+        {
+          "type": "example",
+          "id": "ex-eval-poverty-line",
+          "question": "Using real-world examples, discuss the extent to which a single income-based poverty line gives an accurate picture of poverty in a country. [15]",
+          "steps": [
+            "Plan. Define absolute and relative poverty and the international poverty line. Analysis: an income line is simple and comparable. Evaluation: the line is a value judgement (World Bank 2025); missed deprivations (India's MPI); relative poverty; informal income.",
+            "Top band (13–15): examples developed in context, balanced evaluation, and a judgement that follows. Below: the evaluation paragraph, then the conclusion."
+          ],
+          "answer": "Evaluation paragraph: An income line such as the World Bank's 3.00 dollars a day at PPP is simple and lets economists compare countries over time. But the count depends on where the line is drawn: the World Bank's 2025 change raised its estimate for 2022 from 713 million to about 838 million people, mostly because the measure changed. (Top band: real-world example developed, not just named.) An income line also misses what people lack. India's national MPI showed multidimensional poverty falling from 24.85% in 2015–16 to 14.96% in 2019–21, evidence on schooling, water and sanitation an income line can't give. (Top band: balanced evaluation.) Conclusion: a single income line is a useful first measure, but incomplete on its own; it is most accurate alongside a composite indicator such as the MPI and, in high-income countries, a relative measure. (Top band: a judgement that follows from the evaluation.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "income line simple and comparable, but the count depends on the line (713 to 838 million) and misses deprivations (India MPI 24.85 to 14.96); judgement: useful but incomplete, best with the MPI and a relative measure",
+            "requires": [
+              "3.00 dollars",
+              "713 million",
+              "838 million",
+              "24.85",
+              "14.96",
+              "Conclusion",
+              [
+                "composite indicator",
+                "MPI"
+              ]
+            ],
+            "forbids": [
+              "perfectly accurate"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-eval-sarovia-extract",
+          "question": "Text: \"Between 2017 and 2024, Sarovia's real GDP per capita grew by 28%. The share of people below the national poverty line fell from 31% to 24%. Over the same period the Gini coefficient for income rose from 0.38 to 0.45. A household survey in 2024, the first since 2014, found that 41% of rural households lacked safe drinking water.\" Using the extract and your knowledge of economics, discuss whether poverty in Sarovia has fallen. [15]",
+          "steps": [
+            "Plan. Define absolute and relative poverty. Diagram: a Lorenz curve moving away from the diagonal as the Gini rises. For: 28% growth, fewer below the line. Against: rising Gini, 41% without safe water, the survey gap.",
+            "Top band (13–15): the extract's figures used as evidence, both sides weighed, a justified judgement. Below: the evaluation paragraph, then the conclusion."
+          ],
+          "answer": "Evaluation paragraph: The fall in the share below the national poverty line, from 31% to 24%, suggests absolute poverty fell as real GDP per capita grew by 28%. But the Gini rose from 0.38 to 0.45, so richer households gained a larger share of the growth, and relative poverty may have risen. And 41% of rural households still lack safe drinking water, a deprivation an income line misses; with no survey between 2014 and 2024, we can't tell whether that improved. (Top band: the extract's data used as evidence, both sides weighed.) Conclusion: income poverty has probably fallen, but the evidence that poverty in a wider sense has fallen is weak, because inequality rose and basic deprivations remain. (Top band: a justified judgement from the data.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "share below national line fell 31% to 24% with 28% growth, so absolute poverty fell; Gini rose 0.38 to 0.45, so relative poverty may have risen; 41% of rural households lack safe water; judgement: income poverty fell, wider poverty uncertain",
+            "requires": [
+              "31%",
+              "24%",
+              "0.45",
+              "41%",
+              "relative poverty",
+              "Conclusion"
+            ],
+            "forbids": [
+              "poverty has certainly fallen"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-eval-gini-poverty",
+          "prompt": "A student claims that Lumen has less poverty than Varro because its Gini coefficient is lower.\n\n$\\begin{array}{l|c|c} & \\text{Lumen} & \\text{Varro} \\\\ \\hline \\text{Gini coefficient} & 0.32 & 0.52 \\\\ \\text{People below the international poverty line (\\%)} & 38 & 2 \\end{array}$\n\nWhich is the best response?",
+          "hint": "What does each row measure?",
+          "options": [
+            {
+              "text": "the claim fails: Lumen's lower Gini comes with far more people below the international poverty line",
+              "correct": true
+            },
+            {
+              "text": "the claim holds, because a lower Gini means less poverty",
+              "correct": false
+            },
+            {
+              "text": "the claim fails, because Varro's Gini coefficient is lower",
+              "correct": false
+            },
+            {
+              "text": "the table can't say anything about poverty",
+              "correct": false
+            }
+          ],
+          "explain": "Lumen is more equal but much poorer: 38% below the line against 2%.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the claim fails: Lumen's lower Gini comes with far more people below the international poverty line"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\text{Gini coefficient} = \\frac{A}{A + B}, \\quad A = \\text{area between the line of perfect equality and the Lorenz curve}, \\; B = \\text{area under the Lorenz curve}; \\; 0 = \\text{perfect equality}, \\; 1 = \\text{perfect inequality}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: Lorenz curve. Axes Cumulative % of population and Cumulative % of income, each 0 to 100; the diagonal line of perfect equality and the Lorenz curve below it. A curve further from the diagonal shows a more unequal distribution and a higher Gini."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Absolute poverty: income below a fixed line set by the cost of basic needs (World Bank: 3.00 dollars a day at 2021 PPP since June 2025). Relative poverty: income below a set percentage, often 50% or 60%, of the country's median income, so that line rises when the median rises."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The global MPI is a composite indicator: 10 indicators of health, education and living standards, each dimension weighted equally; a person is poor if deprived in at least one third of the weighted indicators."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Labelling the vertical axis \"wealth\" on an income Lorenz diagram. Use Cumulative % of income and Cumulative % of population (or households).",
+    "Saying the Lorenz curve \"shifts up\" when inequality rises. Say it moves further from the line of perfect equality, and that the Gini rises.",
+    "Reading a lower Gini as less poverty. The Gini shows how income is shared, not how much there is; a poor country can have a low Gini.",
+    "Treating relative poverty as fixed. Its line is a percentage of median income, so relative poverty can rise in a boom while absolute poverty falls.",
+    "HL: Plotting each quintile's own share instead of the cumulative share. Add the shares as you go, and end at (100, 100)."
+  ],
+  "examTips": [
+    "Paper 2 (a) \"Define\" the Gini coefficient (2 marks): it measures income (or wealth) inequality, plus one feature, such as its 0 to 1 range.",
+    "Paper 2 (c)–(f) Lorenz diagram questions (4 marks): label both axes, draw the diagonal and both curves, and explain the change in the Gini. Mark schemes have capped wrongly labelled diagrams at 3.",
+    "Paper 1 (a) (10 marks) on the Lorenz curve: explain how a move shows a change, not just the curve; a 2025 mark scheme capped answers without a change at 6.",
+    "HL Paper 3 \"Construct\" a Lorenz curve (2 marks): usually one for labelled axes, one for accurate cumulative points; label the curve with its year if asked."
+  ],
+  "readingMinutes": 31
+}

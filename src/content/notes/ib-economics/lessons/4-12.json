@@ -1,0 +1,983 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "4.12",
+  "slug": "correcting-deficits-j-curve-and-surpluses",
+  "title": "Correcting deficits, the J-curve and current account surpluses",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "A persistent [[current-account-deficit|current account deficit]] can be cut in three ways: switch spending towards home-made goods, reduce total spending, or make the economy more competitive. A cheaper currency helps only if the [[marshall-lerner-condition|Marshall–Lerner condition]] holds, and even then the [[j-curve|J-curve]] means the deficit widens first. Persistent surpluses have costs too: currency pressure, inflation and spending forgone at home.",
+  "goals": [
+    {
+      "text": "Explain how expenditure switching, expenditure reducing and [[supply-side-policies|supply-side policies]] can correct a persistent current account deficit, with an AD/AS diagram for expenditure reducing.",
+      "bullets": [
+        "4.6.6"
+      ]
+    },
+    {
+      "text": "Calculate how a cut in spending changes imports, and how a [[depreciation|depreciation]] changes the trade balance from PED data.",
+      "bullets": [
+        "4.6.6",
+        "4.6.7"
+      ]
+    },
+    {
+      "text": "State the Marshall–Lerner condition and use it to decide whether a depreciation will improve the [[current-account|current account]].",
+      "bullets": [
+        "4.6.7"
+      ]
+    },
+    {
+      "text": "Draw and explain the J-curve, linking its dip and rise to the Marshall–Lerner condition.",
+      "bullets": [
+        "4.6.7",
+        "4.6.D2"
+      ]
+    },
+    {
+      "text": "Explain the implications of a persistent [[current-account-surplus|current account surplus]] for consumption and investment, the [[exchange-rate|exchange rate]], inflation, employment and export competitiveness.",
+      "bullets": [
+        "4.6.8"
+      ]
+    },
+    {
+      "text": "Evaluate which method suits a given deficit, using real-world examples and data.",
+      "bullets": [
+        "4.6.6"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.6",
+    "3.8",
+    "3.14",
+    "3.16",
+    "3.17",
+    "3.18",
+    "4.8",
+    "4.9",
+    "4.10"
+  ],
+  "papers": [
+    "P1",
+    "P3"
+  ],
+  "synonyms": [
+    "Marshall-Lerner condition",
+    "J curve diagram",
+    "expenditure switching policies",
+    "expenditure reducing policies",
+    "how to correct a current account deficit",
+    "current account surplus consequences"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-depreciation-prices",
+      "prompt": "Kestria's crown depreciates against the US dollar. Firms keep their prices unchanged in their own currencies. Which statement is correct?",
+      "hint": "Ask how many dollars a foreign buyer now needs for a fixed crown price.",
+      "options": [
+        {
+          "text": "Kestria's exports become cheaper in dollars and its imports dearer in crowns",
+          "correct": true
+        },
+        {
+          "text": "Kestria's exports become dearer in dollars and its imports cheaper in crowns",
+          "correct": false
+        },
+        {
+          "text": "Kestria's exports and imports both become cheaper",
+          "correct": false
+        },
+        {
+          "text": "prices do not change, because firms kept their prices",
+          "correct": false
+        }
+      ],
+      "explain": "Each dollar now buys more crowns, so a fixed crown price costs fewer dollars, and each dollar-priced import costs more crowns. Revise it in {{lesson:4.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Kestria's exports become cheaper in dollars and its imports dearer in crowns"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-inelastic-spending",
+      "prompt": "Demand for imported fuel is price inelastic. Its price rises by 10%. What happens to total spending on imported fuel?",
+      "hint": "Compare the percentage change in quantity demanded with the 10% rise in price.",
+      "options": [
+        {
+          "text": "it rises",
+          "correct": true
+        },
+        {
+          "text": "it falls",
+          "correct": false
+        },
+        {
+          "text": "it stays the same",
+          "correct": false
+        }
+      ],
+      "explain": "With inelastic demand, quantity demanded falls by less than 10%, so price × quantity rises. Revise it in {{lesson:2.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it rises"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "switching",
+      "heading": "Expenditure switching policies",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Shoppers keep buying foreign phones. One fix: make foreign goods dearer than home-made ones."
+        },
+        {
+          "type": "definition",
+          "term": "expenditure switching policies",
+          "statement": "Policies that make imports more expensive relative to domestically produced goods, such as a depreciation or [[devaluation|devaluation]] of the currency or trade protection, so that domestic and foreign buyers switch spending from imports to domestic output and the current account deficit narrows.",
+          "plain": "Policies that steer spending away from imports and towards home-made goods."
+        },
+        {
+          "type": "text",
+          "text": "1. A lower exchange rate. Under a floating exchange rate the central bank can push the currency down, for example by cutting interest rates. Under a [[fixed-exchange-rate|fixed exchange rate]] the government devalues ({{lesson:4.9}})."
+        },
+        {
+          "type": "text",
+          "text": "2. Trade protection ({{lesson:4.3}}, {{lesson:4.4}}). Tariffs raise import prices, quotas cap import volumes, and subsidies help domestic firms undercut importers or sell abroad."
+        },
+        {
+          "type": "text",
+          "text": "Chain: the currency depreciates, so exports become cheaper abroad and imports dearer at home. Foreign buyers buy more exports, and domestic buyers switch to domestic goods. So export revenue rises, import spending falls, and the deficit narrows, if demand responds enough."
+        },
+        {
+          "type": "text",
+          "text": "Limits. Volumes may respond too little (the Marshall–Lerner condition, below). Dearer imported inputs cause cost-push inflation, which erodes the price advantage. Partners may retaliate or devalue too."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c} & \\text{Crowns per US dollar} \\\\ \\hline \\text{Before} & 4 \\\\ \\text{After} & 5 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-dollar-price",
+          "prompt": "Using the table, a Kestrian bicycle sells for 400 crowns, and the maker keeps its crown price. What is its price in US dollars after the depreciation?",
+          "hint": "Divide the crown price by the number of crowns that one dollar buys.",
+          "answer": {
+            "value": 80,
+            "tolerance": 0
+          },
+          "explain": "One dollar now buys 5 crowns, so the bicycle costs $400 \\div 5 = 80$ dollars, down from $400 \\div 4 = 100$ dollars.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "400/5",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-devaluation-explain",
+          "question": "Selmora has a fixed exchange rate and a persistent current account deficit. Explain how a devaluation of its currency could reduce the deficit. [4]",
+          "steps": [
+            "Name the policy type, then one link per sentence, ending with the condition."
+          ],
+          "answer": "A devaluation is an expenditure switching policy: the government lowers the fixed value of the currency. Selmora's exports become cheaper in foreign currency, so foreign buyers buy more of them and export revenue rises. Imports become more expensive in Selmora's currency, so Selmorans switch from imports to domestic goods. If demand for exports and imports is price elastic enough, export revenue rises by more than any rise in import spending, so the current account deficit narrows.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "expenditure switching; exports cheaper abroad, more exports sold, export revenue up; imports dearer, switch to domestic goods; works if demand price elastic enough",
+            "requires": [
+              "expenditure switching",
+              [
+                "exports cheaper",
+                "exports become cheaper"
+              ],
+              [
+                "export revenue rises",
+                "export revenue"
+              ],
+              [
+                "more expensive",
+                "dearer"
+              ],
+              [
+                "switch"
+              ],
+              [
+                "price elastic"
+              ],
+              [
+                "deficit narrows",
+                "reduce the deficit"
+              ]
+            ],
+            "forbids": [
+              "balance of payments deficit",
+              "always reduces"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reducing",
+      "heading": "Expenditure reducing policies",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When a family's income falls, it buys fewer foreign holidays as well as home-made goods. Governments use the same link."
+        },
+        {
+          "type": "definition",
+          "term": "expenditure reducing policies",
+          "statement": "Contractionary fiscal or monetary policies that reduce aggregate demand and so national income; with lower incomes, households and firms spend less on everything, including imports, so the current account deficit narrows.",
+          "plain": "Policies that cut total spending in the economy, so less of it goes on imports."
+        },
+        {
+          "type": "text",
+          "text": "Chain: the government raises income tax, so disposable income and consumption fall, and AD shifts left. Real GDP and incomes fall, by more than the first cut through the multiplier ({{lesson:3.17}}). Part of every lost unit of income would have bought imports, so import spending falls."
+        },
+        {
+          "type": "text",
+          "text": "Weaker AD also eases demand-pull inflation, so domestic goods become cheaper relative to foreign ones."
+        },
+        {
+          "type": "text",
+          "text": "Higher interest rates work the same way but have a catch: they attract financial inflows, so the currency appreciates, making exports dearer and imports cheaper."
+        },
+        {
+          "type": "figure",
+          "id": "4-12-expenditure-reducing",
+          "alt": "Expenditure reducing policy on an AD/AS diagram. Vertical axis: average price level. Horizontal axis: real GDP. LRAS is vertical at potential output Yp. SRAS slopes upward. AD1 meets SRAS and LRAS at price level P1 and real GDP Y1, equal to Yp. Contractionary fiscal or monetary policy shifts AD left from AD1 to AD2, shown by an arrow. AD2 meets SRAS at a lower price level P2 and a lower real GDP Y2. Dotted lines run from both equilibria to the axes. The gap between Y2 and Yp is a deflationary gap.",
+          "caption": "Contractionary policy shifts AD₁ to AD₂. Real GDP falls from Y₁ to Y₂, so incomes and spending on imports fall, at the cost of a deflationary gap."
+        },
+        {
+          "type": "text",
+          "text": "1. Axes: average price level, real GDP. 2. LRAS vertical at Yp; upward-sloping SRAS. 3. AD₁ through their meeting point; dotted lines to P₁ and Y₁."
+        },
+        {
+          "type": "text",
+          "text": "4. AD₂ left of AD₁, with an arrow showing the shift. 5. Dotted lines from where AD₂ meets SRAS to P₂ and Y₂. 6. Note the cost: Y₂ below Yp is lost output and jobs."
+        },
+        {
+          "type": "text",
+          "text": "Each unit of lost income cuts import spending by the marginal propensity to import (MPM)."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\Delta M = \\text{MPM} \\times \\Delta Y \\\\ \\Delta M\\text{: change in spending on imports; MPM: marginal propensity to import;} \\\\ \\Delta Y\\text{: change in national income (real GDP)}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "How effective? Fairly quick, and suited to a deficit from an overheating economy. The cost is lower growth and more cyclical unemployment, and the smaller the MPM, the more real GDP must fall."
+        },
+        {
+          "type": "example",
+          "id": "ex-reducing-diagram",
+          "question": "Using an AD/AS diagram, explain how [[contractionary-fiscal-policy|contractionary fiscal policy]] could reduce a current account deficit. [4]",
+          "steps": [
+            "Draw the figure above, then write the chain, one link per sentence, referring to it. A correct diagram or an accurate explanation alone earns 1–2 marks; both earn 3–4."
+          ],
+          "answer": "Contractionary fiscal policy, such as a rise in income tax or a cut in government spending, is an expenditure reducing policy. It reduces consumption or government spending, so AD shifts left from AD₁ to AD₂. Real GDP falls from Y₁ to Y₂, so national income falls, and households spend less on everything, including imports. Lower AD also lowers the price level from P₁ to P₂, so domestic goods become more competitive against foreign ones. With less spent on imports, and possibly more exports, the current account deficit narrows.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "contractionary fiscal policy is expenditure reducing; AD shifts left; real GDP and income fall; spending on imports falls; lower price level improves competitiveness; deficit narrows",
+            "requires": [
+              "expenditure reducing",
+              [
+                "AD shifts left",
+                "shifts left from AD₁ to AD₂"
+              ],
+              [
+                "Y₁ to Y₂",
+                "real GDP falls"
+              ],
+              [
+                "national income falls",
+                "incomes fall"
+              ],
+              [
+                "spend less",
+                "imports fall"
+              ],
+              [
+                "P₁ to P₂",
+                "price level"
+              ],
+              [
+                "deficit narrows"
+              ]
+            ],
+            "forbids": [
+              "AD shifts right",
+              "balance of payments deficit"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-imports-fall",
+          "question": "In Pellara the MPS is 0.1, the MPT is 0.1 and the MPM is 0.2. To cut its current account deficit, the government reduces its spending by 6 billion pellas. Assuming the price level stays constant, calculate the change in spending on imports. [3]",
+          "steps": [
+            "Multiplier: $k = \\tfrac{1}{\\text{MPS}+\\text{MPT}+\\text{MPM}} = \\tfrac{1}{0.1+0.1+0.2} = \\tfrac{1}{0.4} = 2.5$.",
+            "Change in real GDP: $\\Delta Y = k \\times \\Delta G = 2.5 \\times (-6) = -15$ (billion pellas).",
+            "Change in imports: $\\Delta M = \\text{MPM} \\times \\Delta Y = 0.2 \\times (-15) = -3$ (billion pellas).",
+            "Imports fall by 3 billion pellas, but real GDP by 15 billion."
+          ],
+          "answer": "$\\Delta M = -3\\text{ billion pellas}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "Rational(2,10)*(-6)/(Rational(1,10)+Rational(1,10)+Rational(2,10))",
+            "signed": true
+          }
+        },
+        {
+          "type": "text",
+          "text": "Data for the check: the economy of Varnia."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c} \\text{Varnia} & \\text{Value} \\\\ \\hline \\text{Marginal propensity to save (MPS)} & 0.1 \\\\ \\text{Marginal propensity to tax (MPT)} & 0.15 \\\\ \\text{Marginal propensity to import (MPM)} & 0.25 \\\\ \\text{Target fall in spending on imports} & \\text{4 billion florins} \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-spending-cut",
+          "prompt": "Using the table, by how many billion florins must Varnia's government cut its spending to reach the target? Assume a constant price level.",
+          "hint": "First find the fall in national income that cuts imports by 4 billion, then use the multiplier.",
+          "answer": {
+            "value": 8,
+            "tolerance": 0
+          },
+          "explain": "Imports fall by MPM × ΔY, so $\\Delta Y = 4 \\div 0.25 = 16$. The multiplier is $\\tfrac{1}{0.1+0.15+0.25} = 2$, so the cut in government spending is $16 \\div 2 = 8$ billion florins.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(4/Rational(25,100))*(Rational(1,10)+Rational(15,100)+Rational(25,100))",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-classify-policy",
+          "prompt": "Dravia raises its income tax rates to cut its current account deficit. How does this policy work?",
+          "hint": "Does the tax change relative prices, or the amount people have to spend?",
+          "options": [
+            {
+              "text": "it lowers disposable income, so spending on imports falls",
+              "correct": true
+            },
+            {
+              "text": "it makes imports dearer than domestic goods, so buyers switch",
+              "correct": false
+            },
+            {
+              "text": "it raises productivity, so exports become more competitive",
+              "correct": false
+            },
+            {
+              "text": "it attracts financial inflows, so the currency appreciates",
+              "correct": false
+            }
+          ],
+          "explain": "A tax rise is expenditure reducing: it cuts incomes and so all spending, imports included. Relative prices don't change, so it is not switching.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it lowers disposable income, so spending on imports falls"
+          }
+        }
+      ]
+    },
+    {
+      "id": "supply-side",
+      "heading": "Supply-side policies and comparing the methods",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "If a country's factories are costlier than its rivals', a cheaper currency only hides it. Supply-side policies ({{lesson:3.18}}) make the goods better value at any exchange rate."
+        },
+        {
+          "type": "text",
+          "text": "Chain: productivity rises, so unit costs fall, so firms cut prices or raise quality. [[international-competitiveness|International competitiveness]] rises, so exports grow and domestic goods replace imports."
+        },
+        {
+          "type": "text",
+          "text": "Examples: training, ports and research spending (interventionist); labour market reform, deregulation and competition policy (market-based)."
+        },
+        {
+          "type": "text",
+          "text": "How effective? They cure the cause without cutting growth, but take years and are uncertain. A new port also raises AD, and so imports, first."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Method} & \\text{When it works} & \\text{Main costs} \\\\ \\hline \\text{Expenditure switching} & \\text{short run, once the J-curve passes} & \\text{inflation, retaliation} \\\\ \\text{Expenditure reducing} & \\text{short run} & \\text{lower growth, unemployment} \\\\ \\text{Supply-side} & \\text{long run} & \\text{time lags, cost to the budget} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Data for the check: Tallis has a persistent current account deficit."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c} \\text{Tallis} & \\text{Value} \\\\ \\hline \\text{Inflation rate} & 1.5\\% \\\\ \\text{Unemployment rate} & 9\\% \\\\ \\text{Growth of unit labour costs, last ten years} & \\text{twice its trading partners'} \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-match-cause",
+          "prompt": "Using the data, which policy best targets the cause of Tallis's deficit without adding to unemployment?",
+          "hint": "What has made Tallis's goods poor value, and what is already wrong with the labour market?",
+          "options": [
+            {
+              "text": "supply-side policies that raise productivity",
+              "correct": true
+            },
+            {
+              "text": "contractionary fiscal policy",
+              "correct": false
+            },
+            {
+              "text": "a rise in interest rates",
+              "correct": false
+            },
+            {
+              "text": "a permanent tariff on all imports",
+              "correct": false
+            }
+          ],
+          "explain": "Costs have risen twice as fast as rivals', so the cause is weak competitiveness. With 9% unemployment and low inflation, expenditure reducing policies would add jobless people; a tariff hides the cost problem and invites retaliation.",
+          "verify": {
+            "kind": "choice",
+            "truth": "supply-side policies that raise productivity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "j-curve",
+      "heading": "The Marshall–Lerner condition and the J-curve",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When Kestria's crown falls, foreigners pay fewer dollars for its cheese, but Kestria pays more crowns for every barrel of imported oil. Which effect wins?"
+        },
+        {
+          "type": "definition",
+          "term": "Marshall–Lerner condition",
+          "statement": "The condition that a depreciation or devaluation improves a country's current account only if the sum of the price elasticities of demand for its exports and its imports, ignoring the minus signs, is greater than 1 (when trade starts roughly in balance).",
+          "plain": "A cheaper currency helps only if buyers at home and abroad respond strongly enough to the new prices."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Marshall–Lerner condition: } \\lvert \\text{PED}_{X} \\rvert + \\lvert \\text{PED}_{M} \\rvert > 1 \\\\ \\text{PED}_{X}\\text{, PED}_{M}\\text{: price elasticities of demand for exports and for imports, ignoring the minus signs;} \\\\ \\text{when it holds, a depreciation or devaluation improves the current account (trade starting near balance)}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Why the sum must pass 1: with crown export prices unchanged, each extra export sale adds crown revenue. But each import costs more crowns, so if import volumes barely fall, import spending rises and can outweigh that gain (worked example below)."
+        },
+        {
+          "type": "text",
+          "text": "PEDs are lower in the short run: old contracts fix orders, buyers need time to find new suppliers, and exporters to expand output."
+        },
+        {
+          "type": "definition",
+          "term": "J-curve",
+          "statement": "The path of a country's current account balance after a depreciation or devaluation: the balance first worsens, because in the short run demand for exports and imports is so price inelastic that the sum of their PEDs is below 1, and then improves as the price elasticities rise over time until the Marshall–Lerner condition holds.",
+          "plain": "After the currency falls, things get worse before they get better, tracing a J."
+        },
+        {
+          "type": "figure",
+          "id": "4-12-j-curve",
+          "alt": "J-curve diagram. Vertical axis: current account balance, with 0 marked halfway up; above 0 is a surplus and below 0 a deficit. Horizontal axis: time. A dashed horizontal line, labelled balance of 0, marks where the current account is balanced. The current account curve starts in deficit and is level until the currency depreciates at time t1, shown by a dashed vertical line labelled depreciation. Just after t1 the balance falls further into deficit, while demand for exports and imports is price inelastic and the Marshall-Lerner condition is not met. It reaches its lowest point and then rises, as the price elasticities of demand grow and the Marshall-Lerner condition is met. It crosses the balance of 0 line at time t2 and keeps rising into surplus, tracing the shape of a letter J.",
+          "caption": "After the depreciation at t₁, the deficit first widens while the Marshall–Lerner condition is not met, then narrows once it is met, and the balance moves into surplus at t₂."
+        },
+        {
+          "type": "text",
+          "text": "1. Axes: current account balance with 0 marked (surplus above, deficit below) against time. 2. Start the curve below 0, in deficit. 3. Mark the depreciation at t₁."
+        },
+        {
+          "type": "text",
+          "text": "4. Curve falls further after t₁: label \"Marshall–Lerner not met\". 5. It turns up: \"Marshall–Lerner met\". 6. It crosses 0 at t₂ into surplus, if the gain is large enough."
+        },
+        {
+          "type": "example",
+          "id": "ex-j-curve-diagram",
+          "question": "Using a J-curve diagram, explain why a depreciation may make a current account deficit worse before it improves it. [4]",
+          "steps": [
+            "Draw the J-curve above, then explain the dip and the rise; a diagram or an explanation alone earns 1–2 marks, both 3–4."
+          ],
+          "answer": "Weak answer (1–2 marks): a correct J-curve, explained as \"exports fall at first, then rise\". The mechanism is wrong: a depreciation makes exports cheaper abroad, so export volumes rise. The dip comes from import spending, and the Marshall–Lerner condition is missing.\n\nStrong answer (3–4 marks): the J-curve above, plus the chain. After the depreciation at t₁, each import costs more in domestic currency. In the short run demand for imports and exports is price inelastic, because of existing contracts and the time buyers need to find new suppliers. Import volumes barely respond, so import spending in domestic currency rises. The sum of the PEDs is less than 1, so the Marshall–Lerner condition is not met: the extra import spending outweighs the small gain in export revenue, and the deficit widens. Over time the PEDs rise as buyers switch and exporters expand. Once their sum is greater than 1, the condition is met and the current account improves, crossing 0 at t₂: a J-curve.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "weak: exports fall then rise, wrong mechanism, 1-2 marks; strong: depreciation at t1; imports cost more in domestic currency; short run PEDs low (contracts, time to switch); import volumes barely respond so import spending rises; sum less than 1, ML not met, deficit widens; PEDs rise over time; sum greater than 1, ML met, balance improves: J-curve",
+            "requires": [
+              [
+                "Weak answer"
+              ],
+              [
+                "1–2 marks"
+              ],
+              [
+                "Strong answer"
+              ],
+              [
+                "3–4 marks"
+              ],
+              [
+                "depreciation"
+              ],
+              [
+                "price inelastic"
+              ],
+              [
+                "contracts",
+                "time"
+              ],
+              [
+                "barely respond"
+              ],
+              [
+                "import spending in domestic currency rises"
+              ],
+              [
+                "less than 1"
+              ],
+              [
+                "not met"
+              ],
+              [
+                "deficit widens"
+              ],
+              [
+                "greater than 1"
+              ],
+              [
+                "improves"
+              ],
+              [
+                "J-curve"
+              ]
+            ],
+            "forbids": [
+              "balance of payments deficit",
+              "improves immediately"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-ml-calc",
+          "question": "Kestria's exports and imports are each worth 50 billion crowns a year. Its crown depreciates. Assume this cuts export prices abroad by 8% and raises import prices in crowns by 8%, with exporters keeping their crown prices. In the short run the PED for exports is 0.25 and for imports 0.5 (ignoring signs). Calculate the change in Kestria's trade balance in the short run. [3]",
+          "steps": [
+            "Export volume rises by $0.25 \\times 8\\% = 2\\%$, so export revenue $= 50 \\times 1.02 = 51$ (billion crowns).",
+            "Import volume falls by $0.5 \\times 8\\% = 4\\%$, but each import costs 8% more: import spending $= 50 \\times 1.08 \\times 0.96 = 51.84$.",
+            "New balance $= 51 - 51.84 = -0.84$, against 0 before.",
+            "The PEDs sum to 0.75, less than 1: the Marshall–Lerner condition is not met, so the balance worsens."
+          ],
+          "answer": "$\\Delta(\\text{trade balance}) = -0.84\\text{ billion crowns}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "50*(1 + Rational(25,100)*Rational(8,100)) - 50*Rational(108,100)*(1 - Rational(5,10)*Rational(8,100))",
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ml-long-run",
+          "prompt": "Two years later, Kestria's PEDs (ignoring signs) are 0.7 for exports and 0.6 for imports. With the same 8% price changes and starting values as in the example, calculate the change in the trade balance in billion crowns, to 2 decimal places.",
+          "hint": "Work out export revenue and import spending separately, as in the example.",
+          "answer": {
+            "value": 1.39,
+            "tolerance": 0.005
+          },
+          "explain": "Export revenue $= 50 \\times (1 + 0.7 \\times 0.08) = 52.8$. Import spending $= 50 \\times 1.08 \\times (1 - 0.6 \\times 0.08) = 51.408$. The balance improves by $52.8 - 51.408 \\approx 1.39$ billion crowns, because the PEDs now sum to 1.3.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "50*(1 + Rational(7,10)*Rational(8,100)) - 50*Rational(108,100)*(1 - Rational(6,10)*Rational(8,100))",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ml-pair",
+          "prompt": "Which pair of PEDs (ignoring the minus signs) means a depreciation will improve the current account?",
+          "hint": "Add the two values and compare the sum with 1. Equal to 1 is not enough.",
+          "options": [
+            {
+              "text": "exports 0.45 and imports 0.6",
+              "correct": true
+            },
+            {
+              "text": "exports 0.5 and imports 0.5",
+              "correct": false
+            },
+            {
+              "text": "exports 0.2 and imports 0.7",
+              "correct": false
+            },
+            {
+              "text": "exports 0.8 and imports 0.15",
+              "correct": false
+            }
+          ],
+          "explain": "Only 0.45 + 0.6 = 1.05 is greater than 1; 1, 0.9 and 0.95 are not. Neither PED needs to exceed 1 on its own.",
+          "verify": {
+            "kind": "choice",
+            "truth": "exports 0.45 and imports 0.6"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Data for the check: Ardenia's current account balance after its currency depreciated in quarter 0."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c|c|c|c|c} \\text{Quarter} & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\\\ \\hline \\text{Current account balance (billion euros)} & -6.0 & -7.5 & -8.2 & -6.9 & -4.1 & -1.3 & +1.8 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-j-turn",
+          "prompt": "Using the table, when do the data suggest the sum of the PEDs first exceeded 1?",
+          "hint": "The Marshall–Lerner condition decides whether the balance is improving, not whether it is positive.",
+          "options": [
+            {
+              "text": "between quarters 2 and 3",
+              "correct": true
+            },
+            {
+              "text": "between quarters 5 and 6",
+              "correct": false
+            },
+            {
+              "text": "at quarter 0",
+              "correct": false
+            },
+            {
+              "text": "between quarters 0 and 1",
+              "correct": false
+            }
+          ],
+          "explain": "The balance stops worsening and starts improving after quarter 2, the bottom of the J. It only passes 0 between quarters 5 and 6, when the deficit disappears, not when the condition starts to hold.",
+          "verify": {
+            "kind": "choice",
+            "truth": "between quarters 2 and 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "surplus",
+      "heading": "Persistent current account surpluses",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Exporting far more than you import, year after year, sounds like success. But a persistent current account surplus means producing more than you use at home and lending the rest abroad."
+        },
+        {
+          "type": "text",
+          "text": "1. Consumption and investment. Exported output is not consumed or invested at home, so living standards and the capital stock could be higher."
+        },
+        {
+          "type": "text",
+          "text": "2. Exchange rates. Foreign buyers need the currency, so it appreciates under a floating rate. Under a fixed rate the central bank builds up reserves, and partners may call the currency undervalued."
+        },
+        {
+          "type": "text",
+          "text": "3. Inflation. Net exports raise AD, so near full capacity strong export demand causes demand-pull inflation."
+        },
+        {
+          "type": "text",
+          "text": "4. Employment. Export industries create jobs, but those jobs depend on demand abroad."
+        },
+        {
+          "type": "text",
+          "text": "5. Export competitiveness. An [[appreciation|appreciation]] makes exports dearer and imports cheaper, so competitiveness falls and the surplus tends to shrink."
+        },
+        {
+          "type": "text",
+          "text": "Real-world example: Germany. World Bank data put its surplus above 6% of GDP every year from 2011 to 2020, peaking at almost 9% in 2016. The EU treats a three-year average above 6% as a warning sign of imbalance. Inside the euro, Germany has no currency of its own to appreciate."
+        },
+        {
+          "type": "text",
+          "text": "Data for the check: Corvella's economy."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c} \\text{Corvella, last five years} & \\text{Value} \\\\ \\hline \\text{Current account surplus (\\% of GDP)} & 7\\text{ to }9 \\\\ \\text{Unemployment rate} & 3\\% \\\\ \\text{Inflation rate} & \\text{rising, now }5\\% \\\\ \\text{Exchange-rate system} & \\text{fixed} \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-surplus-data",
+          "prompt": "Using the data, which implication of the surplus is Corvella most likely to be facing?",
+          "hint": "Which line of the table rules out an appreciation, and what does very low unemployment suggest about spare capacity?",
+          "options": [
+            {
+              "text": "demand-pull inflation from strong export demand",
+              "correct": true
+            },
+            {
+              "text": "an appreciation of its currency on the foreign exchange market",
+              "correct": false
+            },
+            {
+              "text": "rising unemployment in its export industries",
+              "correct": false
+            },
+            {
+              "text": "falling export competitiveness from a stronger currency",
+              "correct": false
+            }
+          ],
+          "explain": "With 3% unemployment there is little spare capacity, so strong export demand pushes up prices. The fixed rate rules out an appreciation, so exports stay competitive.",
+          "verify": {
+            "kind": "choice",
+            "truth": "demand-pull inflation from strong export demand"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-surplus-10",
+          "question": "Explain two possible consequences of a persistent current account surplus for a country with a floating exchange rate. [10]",
+          "steps": [
+            "Plan: define current account surplus and floating exchange rate.",
+            "Consequence 1, exchange rate: demand for the currency rises, so it appreciates (exchange-rate diagram, {{lesson:4.8}}). Consequence 2, inflation: net exports raise AD (AD/AS near full capacity).",
+            "Mark schemes have capped answers that explain only one of two implications at 6 marks; the 9–10 band needs both, each diagram explained, not just drawn."
+          ],
+          "answer": "Paragraph on consequence 1: A persistent current account surplus means the country earns more from abroad, mainly from exports, than it pays out, mainly for imports. To pay, foreign buyers need its currency, so demand for the currency rises and, with a floating exchange rate, it appreciates. Its exports become dearer abroad and imports cheaper at home, so export competitiveness falls, export industries may cut jobs and the surplus shrinks. (9–10 band: relevant theory fully explained, terms used precisely.)\n\nConclusion: under a floating rate a surplus tends to correct itself through an appreciation, and near full capacity it adds demand-pull inflation. (9–10 band: both consequences addressed.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "surplus raises demand for the currency, appreciation under floating rate; exports dearer, imports cheaper; competitiveness falls, jobs at risk, surplus shrinks; second consequence inflation",
+            "requires": [
+              [
+                "demand for the currency"
+              ],
+              [
+                "appreciates",
+                "appreciation"
+              ],
+              [
+                "exports become dearer",
+                "dearer abroad"
+              ],
+              [
+                "imports cheaper"
+              ],
+              [
+                "competitiveness"
+              ],
+              [
+                "demand-pull inflation"
+              ],
+              [
+                "Conclusion"
+              ]
+            ],
+            "forbids": [
+              "depreciates",
+              "balance of payments surplus"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Weigh these points for any method. Essay technique: {{lesson:5.2}} (Paper 1) and {{lesson:5.4}} (Paper 3)."
+        },
+        {
+          "type": "text",
+          "text": "Cause first. Booming demand suits expenditure reducing, an [[overvalued-currency|overvalued currency]] suits switching, and weak competitiveness needs supply-side policies."
+        },
+        {
+          "type": "text",
+          "text": "Size and time. Switching needs the Marshall–Lerner condition and waits out the J-curve; supply-side policies take years."
+        },
+        {
+          "type": "text",
+          "text": "Conflicts. Cutting AD costs growth and jobs; a depreciation feeds inflation; protection invites retaliation. A deficit financed by long-term investment may not need correcting at all ({{lesson:4.11}})."
+        },
+        {
+          "type": "text",
+          "text": "Greece. In May 2010 it agreed an IMF–EU programme of deep budget cuts, including lower public wages and pensions; as a euro member it could not devalue. World Bank data: the current account deficit fell from about 15% of GDP (2008) to about 2% (2013), but real GDP fell by more than a quarter and unemployment rose from under 8% to almost 28%."
+        },
+        {
+          "type": "text",
+          "text": "Iceland. After its banks collapsed in 2008, the króna lost about half its value against the dollar (2007–2009). World Bank data: import volumes fell by more than a third, exports grew, and a deficit above 13% of GDP (2007) became a surplus by 2013, helped by a deep recession."
+        },
+        {
+          "type": "text",
+          "text": "Data for the check: Marovia's economy."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c} \\text{Marovia} & \\text{Value} \\\\ \\hline \\text{Current account deficit (\\% of GDP)} & 6 \\\\ \\text{Inflation rate (target 2\\%)} & 7\\% \\\\ \\text{Unemployment rate} & 3.5\\% \\\\ \\text{Short-run PEDs: exports, imports} & 0.3,\\ 0.35 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-policy-data",
+          "prompt": "Using the data, which policy fits Marovia best in the short run?",
+          "hint": "Check the Marshall–Lerner condition first, then ask whether the economy has spare capacity.",
+          "options": [
+            {
+              "text": "contractionary fiscal policy",
+              "correct": true
+            },
+            {
+              "text": "a devaluation of its currency",
+              "correct": false
+            },
+            {
+              "text": "expansionary fiscal policy",
+              "correct": false
+            },
+            {
+              "text": "a large programme of new infrastructure spending",
+              "correct": false
+            }
+          ],
+          "explain": "The PEDs sum to 0.65, so a devaluation would widen the deficit and add to 7% inflation. With 3.5% unemployment the economy is overheating, so cutting AD reduces imports and inflation at a small cost in jobs.",
+          "verify": {
+            "kind": "choice",
+            "truth": "contractionary fiscal policy"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-depreciation-15",
+          "question": "Using real-world examples, discuss the extent to which a depreciation of its currency is the most effective way for a country to correct a persistent current account deficit. [15]",
+          "steps": [
+            "Plan: define the terms; explain expenditure switching with the J-curve and an exchange-rate diagram ({{lesson:4.8}}).",
+            "Evaluation: Marshall–Lerner and the J-curve, cost-push inflation, retaliation, the cause; compare expenditure reducing and supply-side policies, because \"most effective\" asks for a comparison. Examples: Iceland, Greece.",
+            "13–15 band: diagrams explained, examples developed, alternatives weighed."
+          ],
+          "answer": "Evaluation paragraph: A depreciation can work, but rarely alone. When Iceland's króna lost about half its value in 2007–2009, import volumes fell by more than a third, exports grew and its deficit became a surplus by 2013, but a deep recession cut imports too. Greece, inside the euro, could not depreciate and relied on expenditure reducing policies: its deficit almost disappeared, but real GDP fell by more than a quarter and unemployment reached almost 28%. In the short run the J-curve means a depreciation first widens the deficit, and dearer imports add cost-push inflation. In the long run only supply-side policies raise competitiveness without a cheaper currency. (Top band: real-world examples developed to support the argument, and balanced synthesis.)\n\nJudgement: on balance, a depreciation is the most effective quick tool only when the Marshall–Lerner condition holds and inflation is under control. It works best alongside supply-side policies, because a deficit caused by weak competitiveness returns once the price advantage fades. (Top band: a judgement supported by the argument.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "depreciation helps if ML holds; Iceland: depreciation and recession; Greece: expenditure reducing costly; J-curve and cost-push inflation in short run; supply-side in long run; judgement: most effective quick tool only under conditions, best with supply-side",
+            "requires": [
+              "Iceland",
+              "Greece",
+              [
+                "J-curve"
+              ],
+              [
+                "cost-push inflation"
+              ],
+              [
+                "short run"
+              ],
+              [
+                "long run"
+              ],
+              [
+                "supply-side"
+              ],
+              [
+                "Marshall–Lerner condition"
+              ],
+              [
+                "on balance"
+              ]
+            ],
+            "forbids": [
+              "balance of payments deficit",
+              "always the most effective"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-p3-recommend",
+          "question": "HL, Paper 3 (b) style. Using the data on Marovia in the table above and economic theory, recommend one policy to reduce Marovia's current account deficit. [10]",
+          "steps": [
+            "Plan: one policy; the table's numbers as evidence (PEDs, inflation, unemployment); one alternative compared; a limitation."
+          ],
+          "answer": "Recommendation: contractionary fiscal policy, such as higher consumption taxes. With inflation at 7% against a 2% target and unemployment at 3.5%, Marovia is overheating, so lower AD cuts incomes and spending on imports at a small cost in jobs, and lower inflation improves competitiveness. A devaluation is weaker now: the short-run PEDs sum to 0.65, so the Marshall–Lerner condition is not met and the deficit would widen while dearer imports raise inflation. The limitation is that cutting AD too far raises unemployment, so tighten gradually. (Top band: theory and data used, balanced evaluation.)\n\nJudgement: contractionary fiscal policy fits Marovia now; add supply-side measures so the deficit doesn't return once growth resumes. (Top band: a justified recommendation.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "contractionary fiscal; data: 7% inflation vs 2% target, 3.5% unemployment, overheating; lower AD cuts imports; devaluation fails ML (0.65 < 1) and adds inflation; limitation: unemployment if overdone; pair with supply-side",
+            "requires": [
+              "Recommendation",
+              "contractionary fiscal policy",
+              "7%",
+              "3.5%",
+              [
+                "0.65"
+              ],
+              [
+                "Marshall–Lerner condition is not met",
+                "not met"
+              ],
+              [
+                "spending on imports"
+              ],
+              [
+                "limitation"
+              ],
+              [
+                "supply-side"
+              ]
+            ],
+            "forbids": [
+              "balance of payments deficit"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Marshall–Lerner condition: } \\lvert \\text{PED}_{X} \\rvert + \\lvert \\text{PED}_{M} \\rvert > 1 \\\\ \\text{PED}_{X}\\text{, PED}_{M}\\text{: price elasticities of demand for exports and for imports, ignoring the minus signs;} \\\\ \\text{when it holds, a depreciation or devaluation improves the current account (trade starting near balance)}\\end{gathered}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: J-curve. Current account balance (0 marked, deficit below, surplus above) against time. After a depreciation or devaluation at t₁ the balance first worsens while the PEDs are low (Marshall–Lerner condition not met), then improves once their sum exceeds 1, and may move into surplus."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Correcting a persistent current account deficit: expenditure switching (depreciation, devaluation, protection) moves spending from imports to domestic goods; expenditure reducing (contractionary fiscal or [[monetary-policy|monetary policy]]) cuts incomes and so imports, at a cost in growth and jobs; supply-side policies raise competitiveness, but only in the long run."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A persistent current account surplus: upward pressure on the exchange rate (appreciation under a floating rate), possible demand-pull inflation, jobs that depend on demand abroad, and consumption and domestic investment below what output allows; an appreciation erodes export competitiveness."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling a current account deficit a \"[[balance-of-payments|balance of payments]] deficit\". The balance of payments always balances; name the account that is in deficit.",
+    "Claiming a depreciation always cuts a current account deficit. It helps only if the export and import PEDs sum to more than 1, and only after the J-curve's dip.",
+    "Adding the PEDs with their minus signs, which gives a negative sum. The Marshall–Lerner condition uses their values ignoring the signs.",
+    "Treating a current account surplus as good in every way. A persistent one brings currency pressure, possible inflation and output not used at home."
+  ],
+  "examTips": [
+    "Paper 1 (a), \"Explain\" how [[fiscal-policy|fiscal policy]] can cut a current account deficit [10]: call it expenditure reducing, draw AD shifting left, and chain lower incomes to fewer imports.",
+    "Paper 1 (b), \"best\" or \"most effective\" [15]: compare at least one other method. Mark schemes have capped answers that weighed only one policy at 12 marks.",
+    "Paper 3 (b) [10]: recommend one policy, quote the data (inflation, unemployment, PEDs) as evidence, compare one alternative and state a limitation. Technique: {{lesson:5.4}}."
+  ],
+  "readingMinutes": 34
+}

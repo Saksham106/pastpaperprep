@@ -1,0 +1,949 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "4.2",
+  "slug": "absolute-and-comparative-advantage",
+  "title": "Absolute and comparative advantage",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "Two countries can both gain from trade even when one is better at making everything. What matters is [[comparative-advantage|comparative advantage]]: making a good at a lower [[opportunity-cost|opportunity cost]]. If each country specializes where its opportunity cost is lower and they trade, total output rises and both can consume outside their own PPCs. The theory rests on assumptions that often fail, so its limits matter too.",
+  "goals": [
+    {
+      "text": "Tell [[absolute-advantage|absolute advantage]] from comparative advantage, and calculate opportunity costs from output or labour-hours data to identify comparative advantage.",
+      "bullets": [
+        "4.1.2",
+        "4.1.C2"
+      ]
+    },
+    {
+      "text": "Draw linear PPCs for two countries with different opportunity costs, and use them to show the gains from [[specialization|specialization]] and trade.",
+      "bullets": [
+        "4.1.D2",
+        "4.1.2"
+      ]
+    },
+    {
+      "text": "Explain the sources of comparative advantage, and why it can change.",
+      "bullets": [
+        "4.1.2"
+      ]
+    },
+    {
+      "text": "Explain the limitations of the theory of comparative advantage.",
+      "bullets": [
+        "4.1.3"
+      ]
+    },
+    {
+      "text": "Evaluate, with real-world examples and data, whether a country should specialize by comparative advantage.",
+      "bullets": [
+        "4.1.2",
+        "4.1.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.2",
+    "4.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "comparative advantage",
+    "absolute advantage",
+    "gains from trade",
+    "opportunity cost comparative advantage calculation",
+    "Ricardo theory of trade",
+    "PPC comparative advantage diagram"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-opportunity-cost",
+      "prompt": "A farmer can use a field to grow either 200 kg of beans or 100 kg of potatoes. She grows beans. What is the opportunity cost of her choice?",
+      "hint": "Opportunity cost is measured in the next best alternative.",
+      "options": [
+        {
+          "text": "the 100 kg of potatoes she could have grown",
+          "correct": true
+        },
+        {
+          "text": "the 200 kg of beans she grows",
+          "correct": false
+        },
+        {
+          "text": "the money she spends on bean seeds",
+          "correct": false
+        }
+      ],
+      "explain": "Opportunity cost is the next best alternative given up: the potatoes. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the 100 kg of potatoes she could have grown"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-linear-ppc",
+      "prompt": "A country's PPC is a straight line from 60 units of food (no clothing) to 20 units of clothing (no food). What does the straight line show?",
+      "hint": "Work out the food given up per unit of clothing, then ask whether it changes along the line.",
+      "options": [
+        {
+          "text": "each unit of clothing costs 3 units of food, whatever the mix",
+          "correct": true
+        },
+        {
+          "text": "each extra unit of clothing costs more food than the one before",
+          "correct": false
+        },
+        {
+          "text": "each unit of clothing costs one-third of a unit of food",
+          "correct": false
+        }
+      ],
+      "explain": "A straight-line PPC means [[constant-opportunity-cost|constant opportunity cost]]: 60 food for 20 clothing is 3 food per unit of clothing. One-third is the cost of food in clothing. Revise it in {{lesson:1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "each unit of clothing costs 3 units of food, whatever the mix"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "advantage",
+      "heading": "Absolute and comparative advantage",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A surgeon may type faster than her assistant, but she still leaves the typing to him: an hour spent typing is an hour of surgery lost. Countries face the same choice."
+        },
+        {
+          "type": "definition",
+          "term": "absolute advantage",
+          "statement": "A country has an absolute advantage in a good when it can produce more of that good than another country with the same quantity of resources (or the same output with fewer resources).",
+          "plain": "It is better at making that good, full stop."
+        },
+        {
+          "type": "definition",
+          "term": "comparative advantage",
+          "statement": "A country has a comparative advantage in a good when it can produce that good at a lower opportunity cost than another country: it gives up less of other goods for each unit it makes.",
+          "plain": "Making that good costs it less of everything else."
+        },
+        {
+          "type": "text",
+          "text": "Absolute advantage compares output; comparative advantage compares what is given up. David Ricardo (1817) showed that trade can benefit both countries even when one is better at making both goods."
+        },
+        {
+          "type": "text",
+          "text": "Kandor and Veyla can each make wheat or phones. The table shows the most each can make using all its [[factors-of-production|factors of production]] on one good. Opportunity cost is constant, so each [[production-possibilities-curve|production possibilities curve (PPC)]] is a straight line ({{lesson:1.2}})."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} \\text{Maximum output} & \\text{Wheat (million tonnes)} & \\text{Phones (million)} \\\\ \\hline \\text{Kandor} & 40 & 80 \\\\ \\text{Veyla} & 30 & 30 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Kandor makes more of both goods, so it has an absolute advantage in both."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Opportunity cost of 1 unit of X} = \\dfrac{\\text{maximum output of Y}}{\\text{maximum output of X}} \\\\ \\text{X, Y: the two goods; maximum outputs from the same resources, at constant} \\\\ \\text{opportunity cost (a straight-line PPC)}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} \\text{Opportunity cost} & \\text{of 1 tonne of wheat} & \\text{of 1 phone} \\\\ \\hline \\text{Kandor} & \\tfrac{80}{40} = 2 \\text{ phones} & \\tfrac{40}{80} = 0.5 \\text{ tonnes of wheat} \\\\ \\text{Veyla} & \\tfrac{30}{30} = 1 \\text{ phone} & \\tfrac{30}{30} = 1 \\text{ tonne of wheat} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Wheat costs Veyla 1 phone a tonne but Kandor 2, so Veyla has the comparative advantage in wheat. A phone costs Kandor half a tonne of wheat but Veyla 1 tonne, so Kandor has it in phones."
+        },
+        {
+          "type": "text",
+          "text": "Each row's costs are reciprocals, so a country cheaper in one good is dearer in the other. If the costs are equal, there is nothing to gain from trade."
+        },
+        {
+          "type": "example",
+          "id": "ex-determine-tea",
+          "question": "With the same resources, Ruvia can grow either 30 tonnes of tea or 10 tonnes of rubber, and Tamsa either 48 tonnes of tea or 32 tonnes of rubber. Opportunity costs are constant. Using opportunity costs, identify the country with the comparative advantage in tea. [2]",
+          "steps": [
+            "Opportunity cost of 1 tonne of tea = maximum rubber ÷ maximum tea.",
+            "Ruvia: $\\tfrac{10}{30} = \\tfrac{1}{3}$. Tamsa: $\\tfrac{32}{48} = \\tfrac{2}{3}$. Compare the costs, not the outputs."
+          ],
+          "answer": "In Ruvia 1 tonne of tea costs a third of a tonne of rubber, and in Tamsa two-thirds of a tonne. Ruvia has the lower opportunity cost, so Ruvia has the comparative advantage in tea, even though Tamsa has the absolute advantage.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "tea costs Ruvia 1/3 tonne of rubber and Tamsa 2/3 tonne; Ruvia has the lower opportunity cost so it has the comparative advantage in tea",
+            "requires": [
+              [
+                "a third of a tonne"
+              ],
+              [
+                "two-thirds of a tonne"
+              ],
+              [
+                "lower opportunity cost"
+              ],
+              [
+                "Ruvia has the comparative advantage in tea"
+              ]
+            ],
+            "forbids": [
+              "Tamsa has the comparative advantage in tea"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Some data give the labour hours needed per unit instead. A bigger number now means a less productive country, so the ratio flips: the hours that make 1 unit of X could make (hours for X ÷ hours for Y) units of Y."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Opportunity cost of 1 unit of X} = \\dfrac{\\text{labour hours for 1 unit of X}}{\\text{labour hours for 1 unit of Y}} \\\\ \\text{use when the data give the labour needed per unit, not the output}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} \\text{Labour hours per unit} & \\text{Cheese (1 kg)} & \\text{Shoes (1 pair)} \\\\ \\hline \\text{Oskar} & 2 & 6 \\\\ \\text{Pell} & 3 & 4 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-oc-input",
+          "prompt": "Using the labour-hours table, calculate the opportunity cost of one pair of shoes in Pell, in kilograms of cheese. Give your answer to 2 decimal places.",
+          "hint": "The 4 hours that make one pair of shoes in Pell could make cheese instead.",
+          "answer": {
+            "value": 1.33,
+            "tolerance": 0.005
+          },
+          "explain": "Pell needs 4 hours per pair and 3 hours per kg of cheese, so one pair costs $\\tfrac{4}{3} \\approx 1.33$ kg of cheese. Dividing 3 by 4 (0.75) finds the cost of cheese in shoes.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(4, 3)",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-input-ca",
+          "prompt": "Using the labour-hours table, which statement about shoes is correct?",
+          "hint": "Compare what each country gives up for one pair, not how fast it makes one.",
+          "options": [
+            {
+              "text": "Pell has the comparative advantage, because it gives up less cheese per pair",
+              "correct": true
+            },
+            {
+              "text": "Pell has the comparative advantage, because it needs fewer hours per pair",
+              "correct": false
+            },
+            {
+              "text": "Oskar has the comparative advantage, because it needs fewer hours for cheese",
+              "correct": false
+            }
+          ],
+          "explain": "A pair costs Pell about 1.33 kg of cheese and Oskar $\\tfrac{6}{2} = 3$ kg. Needing fewer hours is absolute advantage: right country, wrong reason.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Pell has the comparative advantage, because it gives up less cheese per pair"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-oc-numeric",
+          "prompt": "With all its resources, Lirr can produce either 18 million tonnes of rice or 12 million laptops, at constant opportunity cost. What is the opportunity cost of 1 laptop, in tonnes of rice? Give your answer to 1 decimal place.",
+          "hint": "Which good is given up when Lirr makes laptops? It goes on top.",
+          "answer": {
+            "value": 1.5,
+            "tolerance": 0.05
+          },
+          "explain": "12 million laptops cost 18 million tonnes of rice, so 1 laptop costs $\\tfrac{18}{12} = 1.5$ tonnes. The answer 0.7 is the cost of rice in laptops.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(18, 12)",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "gains",
+      "heading": "Specialization and the gains from trade",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "What if Kandor and Veyla each made only the good they give up least for, and swapped?"
+        },
+        {
+          "type": "definition",
+          "term": "specialization",
+          "statement": "Concentrating a country's resources on producing a narrow range of goods and services, usually those in which it has a comparative advantage, and trading to obtain the others.",
+          "plain": "Make what you are relatively best at, and buy the rest."
+        },
+        {
+          "type": "figure",
+          "id": "4-2-ppc-two-countries",
+          "alt": "Linear production possibilities curves for Kandor and Veyla on the same axes. Wheat in million tonnes on the horizontal axis, marked at 30 and 40; phones in millions on the vertical axis, marked at 30 and 80. Kandor's PPC is a straight line from 80 million phones and no wheat to 40 million tonnes of wheat and no phones, so each tonne of wheat costs Kandor 2 phones. Veyla's PPC is a straight line from 30 million phones to 30 million tonnes of wheat, so each tonne of wheat costs Veyla 1 phone. Kandor's line lies outside Veyla's, showing its absolute advantage in both goods, and it is steeper, showing a higher opportunity cost of wheat. Veyla's flatter line shows its comparative advantage in wheat.",
+          "caption": "Kandor's PPC lies further out (absolute advantage in both goods) and is steeper (wheat costs it more phones)."
+        },
+        {
+          "type": "text",
+          "text": "1. Axes: wheat (million tonnes) across, phones (million) up."
+        },
+        {
+          "type": "text",
+          "text": "2. Kandor's PPC: a straight line from 80 phones to 40 wheat. Label it and both intercepts."
+        },
+        {
+          "type": "text",
+          "text": "3. Veyla's PPC: a straight line from 30 phones to 30 wheat, labelled the same way."
+        },
+        {
+          "type": "text",
+          "text": "4. Read the slopes, not the positions: the slope is the phones given up per tonne of wheat. The flatter PPC has the comparative advantage in the good on the horizontal axis, even when the PPCs cross."
+        },
+        {
+          "type": "figure",
+          "id": "4-2-ppc-crossing",
+          "alt": "Linear production possibilities curves for Corvel and Saffa on the same axes, crossing each other. Cloth in million metres on the horizontal axis, marked at 18 and 32; fish in thousand tonnes on the vertical axis, marked at 24 and 54. Corvel's PPC is a straight line from 54 thousand tonnes of fish and no cloth to 18 million metres of cloth and no fish. Saffa's PPC is a straight line from 24 thousand tonnes of fish and no cloth to 32 million metres of cloth and no fish. Corvel's line is steeper and starts higher on the fish axis; Saffa's line is flatter and reaches further along the cloth axis. The two lines cross, so neither PPC lies wholly outside the other.",
+          "caption": "Crossing PPCs: each country has the absolute advantage in a different good."
+        },
+        {
+          "type": "check",
+          "id": "check-crossing-ppc",
+          "prompt": "Using the figure of Corvel's and Saffa's linear PPCs, which good should each country export?",
+          "hint": "Read the intercepts, then find the fish each country gives up per million metres of cloth.",
+          "options": [
+            {
+              "text": "Corvel exports fish and Saffa exports cloth",
+              "correct": true
+            },
+            {
+              "text": "Corvel exports cloth and Saffa exports fish",
+              "correct": false
+            },
+            {
+              "text": "neither, because their opportunity costs are equal where the PPCs cross",
+              "correct": false
+            }
+          ],
+          "explain": "Cloth costs Corvel $\\tfrac{54}{18} = 3$ thousand tonnes of fish per million metres, but Saffa only $\\tfrac{24}{32} = 0.75$. So Saffa exports cloth and Corvel fish, each also the good it has the absolute advantage in. Where PPCs cross, the slopes still differ.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Corvel exports fish and Saffa exports cloth"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Suppose each first splits its resources, at a point on its PPC. Then Veyla makes only wheat, Kandor only phones, and Veyla swaps 12 million tonnes of wheat for 18 million phones."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c} \\text{Wheat (million tonnes), phones (million)} & \\text{Before: produce and consume} & \\text{After: produce} & \\text{After trade: consume} \\\\ \\hline \\text{Veyla} & 18,\\ 12 & 30,\\ 0 & 18,\\ 18 \\\\ \\text{Kandor} & 12,\\ 56 & 0,\\ 80 & 12,\\ 62 \\\\ \\hline \\text{World} & 30,\\ 68 & 30,\\ 80 & 30,\\ 80 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Specializing adds 12 million phones to world output with no less wheat. Trade at 1.5 phones per tonne shares the gain: each consumes 6 million more phones."
+        },
+        {
+          "type": "text",
+          "text": "Both gain only if the trading ratio lies between their opportunity costs, here 1 to 2 phones per tonne. Veyla then gets more phones per tonne than making them would cost it, and Kandor pays fewer phones per tonne than growing wheat would cost it."
+        },
+        {
+          "type": "figure",
+          "id": "4-2-gains-veyla",
+          "alt": "Gains from specialization and trade for Veyla. Wheat in million tonnes on the horizontal axis, marked at 18 and 30; phones in millions on the vertical axis, marked at 12, 18, 30 and 45. Veyla's PPC is a straight line from 30 million phones to 30 million tonnes of wheat. Point C1, consumption before trade, is on the PPC at 18 million tonnes of wheat and 12 million phones, with a dotted line to the phones axis. Point P, production after specializing, is at 30 million tonnes of wheat and no phones. A dashed trade line runs from P up to 45 million phones, steeper than the PPC because each tonne of wheat trades for 1.5 phones. Point C2, consumption after trade, is on the trade line at 18 million tonnes of wheat and 18 million phones, outside the PPC, with dotted lines to both axes. An arrow from C1 up to C2 shows the gain of 6 million phones.",
+          "caption": "Veyla produces at P and trades along the trade line, so it consumes at C₂, outside its own PPC."
+        },
+        {
+          "type": "text",
+          "text": "1. Draw Veyla's PPC, and mark C₁ on it: 18 wheat, 12 phones."
+        },
+        {
+          "type": "text",
+          "text": "2. Mark P at 30 wheat: production after specializing."
+        },
+        {
+          "type": "text",
+          "text": "3. Draw the trade line from P with the slope of the trading ratio (1.5 phones per tonne). It is steeper than the PPC, so it lies outside it."
+        },
+        {
+          "type": "text",
+          "text": "4. Mark C₂ at 18 wheat and 18 phones, with dotted lines to both axes, and an arrow from C₁ to C₂: the gain from trade."
+        },
+        {
+          "type": "text",
+          "text": "Chain: opportunity costs differ, so each country makes the good it gives up least for. World output rises. Trading at a ratio between the two opportunity costs shares the gain, so both consume outside their own PPCs."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-veyla",
+          "question": "Using a PPC diagram, explain how Veyla can consume a combination of goods beyond its own PPC. [4]",
+          "steps": [
+            "Draw the second figure, fully labelled, and refer to it. A correct diagram or an accurate explanation alone earns 1–2 marks; both earn 3–4."
+          ],
+          "answer": "A tonne of wheat costs Veyla 1 phone, less than the 2 phones it costs Kandor, so Veyla has the comparative advantage in wheat. Veyla specializes and produces at P, 30 million tonnes of wheat. It trades at 1.5 phones per tonne, more than the 1 phone each tonne costs it, so its trade line lies outside its PPC. It can now consume at C₂, 18 million tonnes of wheat and 18 million phones, beyond its PPC.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Veyla has the lower opportunity cost of wheat, so it specializes at P and trades at a ratio above its opportunity cost; the trade line lies outside the PPC, so it consumes at C2 beyond its PPC",
+            "requires": [
+              [
+                "comparative advantage in wheat"
+              ],
+              [
+                "less than the 2 phones"
+              ],
+              [
+                "specializes"
+              ],
+              [
+                "trade line"
+              ],
+              [
+                "beyond its PPC"
+              ],
+              [
+                "C₂"
+              ]
+            ],
+            "forbids": [
+              "absolute advantage in wheat"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-gains-10",
+          "question": "Explain why two countries can both gain when each specializes in the good in which it has a comparative advantage. [10]",
+          "steps": [
+            "Plan: define opportunity cost, comparative advantage and specialization; draw and explain both figures; chain from different opportunity costs to higher world output to a ratio between the costs; add lower prices and more choice ({{lesson:4.1}}).",
+            "Below: the analysis paragraph and the conclusion, each tagged with its 9–10 descriptor."
+          ],
+          "answer": "Analysis paragraph: Kandor's PPC is steeper than Veyla's, so a tonne of wheat has a higher opportunity cost in Kandor (2 phones) than in Veyla (1 phone). Veyla has the comparative advantage in wheat and Kandor in phones, even though Kandor can make more of both. When each specializes, world output of phones rises from 68 million to 80 million with no less wheat. Trading at 1.5 phones per tonne, between their opportunity costs, each gets its import for less than it would cost to make, so each consumes outside its own PPC. (Top band: relevant theory fully explained, terms used appropriately throughout, diagrams included and fully explained.)\n\nConclusion: both gain because specialization raises world output and a ratio between the opportunity costs shares the gain, under the model's assumptions such as constant costs and no transport costs. (Top band: the demands of the question addressed.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "different opportunity costs give each a comparative advantage; specialization raises world output; trading at a ratio between opportunity costs lets both consume outside their PPCs; holds under the assumptions",
+            "requires": [
+              [
+                "higher opportunity cost"
+              ],
+              [
+                "comparative advantage"
+              ],
+              [
+                "world output"
+              ],
+              [
+                "between their opportunity costs"
+              ],
+              [
+                "outside its own PPC"
+              ],
+              [
+                "Conclusion"
+              ],
+              [
+                "assumptions"
+              ]
+            ],
+            "forbids": [
+              "comparative advantage in both"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gain-numeric",
+          "prompt": "In the first figure, suppose the two countries trade at 1.2 phones per tonne instead. Veyla makes 30 million tonnes of wheat and exports 10 million. How many million more phones does it consume than it could make itself while keeping 20 million tonnes of wheat?",
+          "hint": "Find the phones Veyla receives, then the phones its PPC allows with 20 million tonnes of wheat.",
+          "answer": {
+            "value": 2,
+            "tolerance": 0
+          },
+          "explain": "Veyla receives $10 \\times 1.2 = 12$ million phones. Keeping 20 million tonnes of wheat, its PPC allows $30 - 20 = 10$ million phones. The gain is $12 - 10 = 2$ million: smaller than at 1.5, because 1.2 is closer to Veyla's own opportunity cost.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "10*Rational(12, 10) - (30 - 20*Rational(30, 30))",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ratio-loser",
+          "prompt": "Using the opportunity costs shown by the PPCs in the first figure, suppose the two countries traded at 2.5 phones per tonne of wheat. Which statement is correct?",
+          "hint": "Compare 2.5 with each country's opportunity cost of a tonne of wheat.",
+          "options": [
+            {
+              "text": "Kandor loses, because it pays more phones per tonne than growing wheat would cost it",
+              "correct": true
+            },
+            {
+              "text": "both gain, because each still specializes by comparative advantage",
+              "correct": false
+            },
+            {
+              "text": "Veyla loses, because it gives up too much wheat",
+              "correct": false
+            }
+          ],
+          "explain": "Wheat costs Kandor 2 phones a tonne to grow, so paying 2.5 makes it worse off and it would refuse to trade. Both gain only at a ratio between 1 and 2.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Kandor loses, because it pays more phones per tonne than growing wheat would cost it"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "Sources of comparative advantage",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Opportunity costs differ because countries have different quantities and qualities of [[factors-of-production|factors of production]], and different technology."
+        },
+        {
+          "type": "text",
+          "text": "1. Natural resources and climate. Fertile land, rainfall or minerals give a low opportunity cost in crops, timber or ores."
+        },
+        {
+          "type": "text",
+          "text": "2. Labour. Many workers and low wages give a low opportunity cost in labour-intensive goods, such as clothing assembly."
+        },
+        {
+          "type": "text",
+          "text": "3. Capital and technology. Plenty of machinery and infrastructure gives a low opportunity cost in capital-intensive goods, such as cars or microchips."
+        },
+        {
+          "type": "text",
+          "text": "4. Human capital. An educated, skilled workforce gives a low opportunity cost in skill-intensive goods and services, such as software or finance."
+        },
+        {
+          "type": "text",
+          "text": "5. Change. Investment in education, infrastructure and research, and foreign direct investment, change a country's factors, and so its comparative advantage."
+        },
+        {
+          "type": "example",
+          "id": "ex-sources-clothing",
+          "question": "Explain two possible sources of a country's comparative advantage in assembling clothing. [4]",
+          "steps": [
+            "State each source, then explain why it lowers the opportunity cost of clothing. One explained and one stated earns 3; two explained earn 4."
+          ],
+          "answer": "First, the country may have many workers and low wages. Clothing assembly is labour-intensive, so cheap labour keeps its costs low and it gives up less to make clothing: a lower opportunity cost. Second, it may have little capital and few highly skilled workers, so its resources would produce relatively little in capital-intensive industries. Switching them to clothing gives up little, so the opportunity cost of clothing is low again.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "abundant low-wage labour suits labour-intensive clothing; scarce capital and skills mean little is given up; both give a lower opportunity cost",
+            "requires": [
+              [
+                "labour-intensive"
+              ],
+              [
+                "low wages"
+              ],
+              [
+                "lower opportunity cost"
+              ],
+              [
+                "little capital"
+              ],
+              [
+                "capital-intensive"
+              ]
+            ],
+            "forbids": [
+              "absolute advantage"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} & \\text{Fennick} & \\text{Drumia} \\\\ \\hline \\text{Machinery per worker} & \\text{high} & \\text{low} \\\\ \\text{Average years of schooling} & 13 & 6 \\\\ \\text{Farmland per person} & \\text{low} & \\text{high} \\\\ \\text{Average wage} & \\text{high} & \\text{low} \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-sources-table",
+          "prompt": "Using the table, in which good is Drumia most likely to have a comparative advantage over Fennick?",
+          "hint": "Which factors does Drumia have plenty of, and which goods use a lot of them?",
+          "options": [
+            {
+              "text": "rice grown and harvested mainly by hand",
+              "correct": true
+            },
+            {
+              "text": "precision machine tools",
+              "correct": false
+            },
+            {
+              "text": "software design",
+              "correct": false
+            }
+          ],
+          "explain": "Drumia has plenty of farmland and low-wage labour, so it gives up least on a land- and labour-intensive crop. Machine tools and software use Fennick's capital and skills.",
+          "verify": {
+            "kind": "choice",
+            "truth": "rice grown and harvested mainly by hand"
+          }
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "heading": "Limitations of the theory",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The model rests on assumptions real economies break, so gains can be smaller, slower or unevenly shared."
+        },
+        {
+          "type": "text",
+          "text": "1. Constant opportunity costs. Resources are not equally suited to every good, so costs usually rise as a country specializes ([[increasing-opportunity-cost|increasing opportunity cost]])."
+        },
+        {
+          "type": "text",
+          "text": "2. No transport costs. Shipping raises import costs and can wipe out the gain when opportunity costs are close."
+        },
+        {
+          "type": "text",
+          "text": "3. Free trade. If trading partners use tariffs or quotas, a country that specializes may not be able to sell its exports."
+        },
+        {
+          "type": "text",
+          "text": "4. Factor mobility. Workers and capital can't switch industries overnight, so specializing causes [[structural-unemployment|structural unemployment]]. Migration and foreign investment also move factors across borders, changing opportunity costs."
+        },
+        {
+          "type": "text",
+          "text": "5. Full employment and identical goods. With idle resources, output can rise without giving anything up; and buyers may not switch when quality differs."
+        },
+        {
+          "type": "text",
+          "text": "6. Over-specialization. Relying on a few exports exposes a country to falls in their price or demand, especially volatile primary commodities. [[diversification|Diversification]] spreads the risk."
+        },
+        {
+          "type": "text",
+          "text": "7. A static theory. Taking today's opportunity costs as fixed, a country may never build industries of future comparative advantage: one basis of the [[infant-industry-argument|infant industry argument]]."
+        },
+        {
+          "type": "text",
+          "text": "8. Who gains. World output rises, but the gains may go mainly to richer countries or multinationals, workers in shrinking industries lose, and intensive specialization can harm the environment."
+        },
+        {
+          "type": "example",
+          "id": "ex-limits-veyla",
+          "question": "Explain two reasons why complete specialization in wheat could harm Veyla. [4]",
+          "steps": [
+            "Name each reason, then give its chain to the harm. Two stated or one explained earn 2; one explained and one stated earn 3; two explained earn 4."
+          ],
+          "answer": "First, over-specialization: if wheat earns almost all of Veyla's export revenue, a poor harvest or a fall in the world price of wheat cuts its income sharply, with no other industry to fall back on. Second, factors are not perfectly mobile: phone workers and machines can't switch to farming quickly, so closing the phone industry causes structural unemployment before the gains from trade arrive.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "over-specialization exposes export earnings to wheat price and harvest shocks; factor immobility means phone workers become structurally unemployed",
+            "requires": [
+              [
+                "over-specialization"
+              ],
+              [
+                "price"
+              ],
+              [
+                "structural unemployment"
+              ],
+              [
+                "not perfectly mobile"
+              ]
+            ],
+            "forbids": [
+              "Veyla has an absolute advantage"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-transport",
+          "prompt": "In the second figure, Veyla trades at 1.5 phones per tonne of wheat. Shipping now costs it 0.6 phones per tonne sent. Does Veyla still gain from exporting wheat?",
+          "hint": "Find the phones Veyla keeps per tonne, then compare with its opportunity cost.",
+          "options": [
+            {
+              "text": "no, because it now nets less than the 1 phone each tonne costs it to grow",
+              "correct": true
+            },
+            {
+              "text": "yes, because 1.5 phones is still more than 1 phone",
+              "correct": false
+            },
+            {
+              "text": "yes, because Veyla still has the comparative advantage in wheat",
+              "correct": false
+            }
+          ],
+          "explain": "Veyla nets $1.5 - 0.6 = 0.9$ phones per tonne, less than the 1 phone a tonne costs it, so it would do better making its own phones.",
+          "verify": {
+            "kind": "choice",
+            "truth": "no, because it now nets less than the 1 phone each tonne costs it to grow"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-loser",
+          "prompt": "Veyla specializes completely in wheat and imports all its phones. Which group in Veyla is most likely to lose in the short run?",
+          "hint": "Which industry in Veyla shrinks?",
+          "options": [
+            {
+              "text": "workers in Veyla's phone factories",
+              "correct": true
+            },
+            {
+              "text": "Veyla's consumers of phones",
+              "correct": false
+            },
+            {
+              "text": "Veyla's wheat farmers",
+              "correct": false
+            }
+          ],
+          "explain": "The phone industry closes and its workers can't move to farming at once, so they face structural unemployment. Consumers get cheaper phones, and farmers sell more.",
+          "verify": {
+            "kind": "choice",
+            "truth": "workers in Veyla's phone factories"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Should a country specialize by comparative advantage? Weigh these points:"
+        },
+        {
+          "type": "text",
+          "text": "1. Short run versus long run. Output and export gains come quickly; the cost of a narrow economy builds up over years."
+        },
+        {
+          "type": "text",
+          "text": "2. Stakeholders. Consumers and exporters gain; workers and firms in shrinking industries lose, at least until they move."
+        },
+        {
+          "type": "text",
+          "text": "3. Size of the gains. Larger when opportunity costs differ a lot; smaller with high transport costs or a ratio near the country's own cost."
+        },
+        {
+          "type": "text",
+          "text": "4. Priorities. Efficiency favours specializing; equity, sustainability and export risk may favour a broader economy."
+        },
+        {
+          "type": "text",
+          "text": "Real-world examples. Bangladesh's many low-wage workers give it a comparative advantage in labour-intensive clothing. In 2022–23 ready-made garments earned more than 80% of its export earnings (Export Promotion Bureau data), and the industry employs about 4 million workers (ILO). But in April 2013 the Rana Plaza building near Dhaka, which housed five garment factories, collapsed and killed more than 1,100 workers."
+        },
+        {
+          "type": "text",
+          "text": "By the late 1960s South Korea's leading exports were labour-intensive: textiles, clothing, plywood and wigs. After decades of investment in education, machinery and research, semiconductors became its largest export, about a fifth of its goods exports in 2024 (Korean trade ministry data). Its comparative advantage changed."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c} \\text{Country} & \\text{Main export} & \\text{Share of export earnings} & \\text{Price of main export} \\\\ \\hline \\text{Marenne} & \\text{copra (dried coconut)} & 71\\% & \\text{very volatile} \\\\ \\text{Tobia} & \\text{car parts} & 23\\% & \\text{fairly stable} \\\\ \\text{Quell} & \\text{software services} & 34\\% & \\text{fairly stable} \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-eval-risk",
+          "prompt": "Using the table, which country faces the greatest risk from over-specialization?",
+          "hint": "Look at both how much each depends on its main export and how stable its price is.",
+          "options": [
+            {
+              "text": "Marenne, because one volatile primary good earns most of its export revenue",
+              "correct": true
+            },
+            {
+              "text": "Quell, because services are harder to trade than goods",
+              "correct": false
+            },
+            {
+              "text": "Tobia, because car parts are a manufactured good",
+              "correct": false
+            }
+          ],
+          "explain": "A fall in the copra price cuts 71% of Marenne's export revenue, and with it incomes and tax revenue. Tobia and Quell depend far less on a main export with a steadier price.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Marenne, because one volatile primary good earns most of its export revenue"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-eval-15",
+          "question": "Using real-world examples, discuss the extent to which economically less developed countries should specialize according to their comparative advantage. [15]",
+          "steps": [
+            "Plan: define comparative advantage and specialization; draw two linear PPCs and a trade line; for: Bangladesh's garment exports and jobs; against: over-specialization, Rana Plaza, a static theory (South Korea), transport costs and structural unemployment.",
+            "Descriptors (13–15 band): terms defined, diagram explained, examples developed in context, balanced evaluation, justified judgement. One evaluation paragraph and the judgement are below. Technique: {{lesson:5.2}}."
+          ],
+          "answer": "Evaluation paragraph: Bangladesh's low-wage labour gives it a comparative advantage in clothing, and garments earn more than 80% of its export earnings and employ about 4 million workers. Yet relying on one industry exposes export earnings to any fall in world demand, and the Rana Plaza collapse of 2013 showed that low costs can come at the expense of safety. South Korea also began with labour-intensive exports, but investment in education and research moved its comparative advantage to semiconductors. In the short run, specializing raises output and export earnings; in the long run, a country gains most by building new comparative advantages. (Top band: effective and balanced evaluation, with real-world examples fully developed to support the argument.)\n\nJudgement: ELDCs should use their current comparative advantage to earn foreign exchange and create jobs, but avoid over-specialization by reinvesting the gains in education and infrastructure. The case is weakest for a country tied to one volatile primary commodity. (Top band: a judgement supported by the analysis.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "gains from specializing are real (Bangladesh garments) but risky (one industry, Rana Plaza) and static (South Korea built new comparative advantage); short run vs long run; judgement: specialize but diversify and reinvest",
+            "requires": [
+              [
+                "Bangladesh"
+              ],
+              [
+                "South Korea"
+              ],
+              [
+                "Rana Plaza"
+              ],
+              [
+                "over-specialization"
+              ],
+              [
+                "in the short run"
+              ],
+              [
+                "in the long run"
+              ],
+              [
+                "Judgement"
+              ]
+            ],
+            "forbids": [
+              "always benefits"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Text: Lomaria (an invented country). 1. Cocoa beans earn 64% of Lomaria's export revenue; its humid climate and cheap farm labour make cocoa its lowest-cost export. 2. In two years the world cocoa price has swung between a 40% fall and a 70% rise. 3. Few farmers finished secondary school, and almost all machinery is imported. 4. The government plans tax breaks for firms that turn the beans into chocolate at home."
+        },
+        {
+          "type": "example",
+          "id": "ex-eval-lomaria",
+          "question": "Using the text and your knowledge of economics, evaluate whether Lomaria should continue to specialize in exporting cocoa beans. [15]",
+          "steps": [
+            "Plan: define comparative advantage; draw Lomaria's linear PPC with a trade line from the cocoa intercept; use each paragraph as evidence; evaluate short run versus long run and the stakeholders (farmers, government, consumers).",
+            "Descriptors (13–15 band): the text used as evidence throughout, balanced evaluation, justified judgement. One evaluation paragraph and the judgement are below. Technique: {{lesson:5.3}}."
+          ],
+          "answer": "Evaluation paragraph: Climate and cheap labour give Lomaria a comparative advantage in cocoa (paragraph 1). But with beans earning 64% of export revenue, price swings from a 40% fall to a 70% rise (paragraph 2) make export earnings, tax revenue and farm incomes unstable: the risk of over-specialization. Low schooling and imported machinery (paragraph 3) mean its comparative advantage won't change on its own. Processing (paragraph 4) would diversify exports, but without skills and capital Lomaria may not yet have a comparative advantage in chocolate, so the tax breaks could prop up a high-cost industry. (Top band: information from the text used to build a reasoned argument; effective and balanced evaluation.)\n\nJudgement: Lomaria should keep exporting beans in the short run, where its opportunity cost is lowest, but invest the earnings in education and processing to diversify in the long run, given the price swings in paragraph 2. (Top band: a judgement supported by the evidence.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "cocoa is Lomaria's comparative advantage, but 64% dependence and big price swings make over-specialization risky; weak human capital; processing could diversify but may lack comparative advantage; judgement: keep cocoa short run, diversify long run",
+            "requires": [
+              [
+                "64%"
+              ],
+              [
+                "paragraph 2"
+              ],
+              [
+                "over-specialization"
+              ],
+              [
+                "diversify"
+              ],
+              [
+                "short run"
+              ],
+              [
+                "long run"
+              ],
+              [
+                "Judgement"
+              ]
+            ],
+            "forbids": [
+              "always benefits"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-eval-extract",
+          "prompt": "Which sentence uses the Lomaria text as evidence for a limitation of comparative advantage?",
+          "hint": "Evidence names something specific from the text and links it to an argument.",
+          "options": [
+            {
+              "text": "Cocoa earns 64% of export revenue and its price swings widely, so export earnings are unstable",
+              "correct": true
+            },
+            {
+              "text": "Comparative advantage means producing at a lower opportunity cost",
+              "correct": false
+            },
+            {
+              "text": "Specialization raises world output, so every country gains",
+              "correct": false
+            }
+          ],
+          "explain": "Only the first quotes the text and links it to a limitation, over-specialization. The second is a definition, and the third ignores the risks the text shows.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Cocoa earns 64% of export revenue and its price swings widely, so export earnings are unstable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Opportunity cost of 1 unit of X} = \\dfrac{\\text{maximum output of Y}}{\\text{maximum output of X}} \\\\ \\text{X, Y: the two goods; maximum outputs from the same resources, at constant} \\\\ \\text{opportunity cost (a straight-line PPC)}\\end{gathered}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Comparative advantage is the lower opportunity cost of a good, not the larger output (that is absolute advantage). With two countries, two goods and different opportunity costs, each country has a comparative advantage in one good.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Opportunity cost of 1 unit of X} = \\dfrac{\\text{labour hours for 1 unit of X}}{\\text{labour hours for 1 unit of Y}} \\\\ \\text{use when the data give the labour needed per unit, not the output}\\end{gathered}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Both countries gain from specializing only if they trade at a ratio between their two opportunity costs; each can then consume outside its own PPC.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Diagram: linear PPCs for two countries, one good on each axis with units, each line and its intercepts labelled. Different slopes show different opportunity costs; a trade line from the specialization point lies outside the PPC.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Limitations of comparative advantage: it assumes constant costs, no transport costs, free trade, factor mobility between industries and full employment; it is static; over-specialization is risky; gains may be unevenly shared.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using output to decide comparative advantage. More output is absolute advantage; comparative advantage is the lower opportunity cost.",
+    "Dividing the wrong way. From output data, 1 unit of X costs (maximum Y ÷ maximum X); from labour-hours data it flips to (hours for X ÷ hours for Y).",
+    "Giving one country a comparative advantage in both goods. With two goods, a lower opportunity cost in one means a higher one in the other.",
+    "Unlabelled PPCs. Label both axes with goods and units, each line with its country, and the intercepts when data are given; mark schemes cap a wrongly labelled diagram.",
+    "Ignoring the text in Paper 2 (g). An answer that never uses the text or data can't reach the top bands."
+  ],
+  "examTips": [
+    "\"Determine\" which country has the comparative advantage (Paper 3 (a)): show both opportunity costs as numbers, then name the country with the lower one. A name alone loses the mark for using the data.",
+    "\"Using a PPC diagram, explain\" (Paper 2 (c)–(f), 4 marks): two labelled linear PPCs with different slopes, plus which country has the lower opportunity cost of which good. A diagram or an explanation alone earns 1–2 marks; both earn 3–4.",
+    "\"Discuss\" comparative advantage (Paper 1 (b), 15 marks): weigh the gains against the limitations, develop a real-world example in context, and end with a judgement that depends on the country's circumstances. Technique: {{lesson:5.2}}."
+  ],
+  "readingMinutes": 34
+}

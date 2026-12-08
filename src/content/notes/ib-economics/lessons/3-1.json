@@ -1,0 +1,870 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "3.1",
+  "slug": "measuring-national-income",
+  "title": "Measuring national income",
+  "level": "SL",
+  "topic": 3,
+  "summary": "[[national-income|National income]] is the value of what an economy produces in a year, measured by output, income or spending. It is reported as [[gross-domestic-product|GDP]] or [[gross-national-income|GNI]], then made real (inflation removed), per capita (per person) or at PPP (comparable between countries).",
+  "goals": [
+    {
+      "text": "Explain, with a circular flow diagram, why the output, income and [[expenditure-approach|expenditure approaches]] give the same value of national income.",
+      "bullets": [
+        "3.1.1",
+        "3.1.D1"
+      ]
+    },
+    {
+      "text": "Draw the full circular flow diagram, and calculate [[nominal-gdp|nominal GDP]] by the expenditure approach, C + I + G + (X − M).",
+      "bullets": [
+        "3.1.D1",
+        "3.1.2",
+        "3.1.C1"
+      ]
+    },
+    {
+      "text": "Distinguish GDP from GNI, and calculate nominal GNI from GDP and [[net-income-from-abroad|net income from abroad]].",
+      "bullets": [
+        "3.1.2",
+        "3.1.C1"
+      ]
+    },
+    {
+      "text": "Calculate [[real-gdp|real GDP]] and real GNI with a [[gdp-deflator|GDP deflator]], and real GDP and GNI per capita.",
+      "bullets": [
+        "3.1.2",
+        "3.1.C1"
+      ]
+    },
+    {
+      "text": "Explain why per capita figures converted at [[purchasing-power-parity|purchasing power parity (PPP)]] are used to compare countries, and judge which measure suits a question.",
+      "bullets": [
+        "3.1.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.3"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "how to calculate GDP",
+    "C + I + G + (X - M)",
+    "GDP vs GNI",
+    "real vs nominal GDP",
+    "GDP deflator",
+    "GDP per capita at PPP"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-leakage",
+      "prompt": "Which of these is a leakage from the circular flow of income?",
+      "hint": "A leakage is income that is not spent on domestic output.",
+      "options": [
+        {
+          "text": "saving by households",
+          "correct": true
+        },
+        {
+          "text": "spending by firms on new machines",
+          "correct": false
+        },
+        {
+          "text": "sales of wheat to buyers abroad",
+          "correct": false
+        },
+        {
+          "text": "government spending on new schools",
+          "correct": false
+        }
+      ],
+      "explain": "Saving, taxes and imports are [[leakages|leakages]]. Investment, government spending and exports are [[injections|injections]]. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "saving by households"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-factor-income",
+      "prompt": "A family lets a field next to its house to a farmer for 900 euros a year. Which factor income is the 900 euros?",
+      "hint": "Which factor of production is the field, and what does that factor earn?",
+      "options": [
+        {
+          "text": "rent",
+          "correct": true
+        },
+        {
+          "text": "wages",
+          "correct": false
+        },
+        {
+          "text": "interest",
+          "correct": false
+        },
+        {
+          "text": "profit",
+          "correct": false
+        }
+      ],
+      "explain": "Land earns rent, labour wages, capital interest and entrepreneurship [[profit|profit]]. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "rent"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "three-approaches",
+      "heading": "Three ways to measure national income",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You pay 4 dollars for a loaf of bread. For you it is spending, for the bakery it is the value of its output, and it ends up as income: wages, rent and the owners' profit."
+        },
+        {
+          "type": "definition",
+          "term": "national income",
+          "statement": "The total value of the final goods and services an economy produces in a given period, usually a year. Because spending on output becomes income, it can be measured as total output, total income or total expenditure.",
+          "plain": "What a whole economy produces, earns and spends in a year."
+        },
+        {
+          "type": "text",
+          "text": "It is a [[macroeconomics|macroeconomics]] total, measured in three ways."
+        },
+        {
+          "type": "text",
+          "text": "1. The [[output-approach|output approach]] adds the value of final goods and services produced in every sector."
+        },
+        {
+          "type": "text",
+          "text": "2. The [[income-approach|income approach]] adds the factor incomes earned in producing that output: wages, rent, interest and profit."
+        },
+        {
+          "type": "text",
+          "text": "3. The [[expenditure-approach|expenditure approach]] adds all spending on final goods and services (next section)."
+        },
+        {
+          "type": "text",
+          "text": "Only final output counts: adding the sales of a farmer, a miller and a baker counts the wheat three times. The output approach adds each firm's value added: its sales minus what it paid other firms for inputs."
+        },
+        {
+          "type": "figure",
+          "id": "3-1-three-approaches",
+          "alt": "Circular flow showing the three ways to measure national income. Households on the left, Firms on the right, joined by three curved arrows, one inside the other. The outer arrow runs from Households to Firms, labelled spending on output: expenditure approach. The middle arrow runs from Firms to Households, labelled factor incomes: income approach. The inner arrow, dashed, runs from Firms to Households, labelled goods and services: output approach. The solid arrows are money flows and the dashed arrow is a real flow.",
+          "caption": "Each approach measures one flow of the same loop: spending, income or the value of output."
+        },
+        {
+          "type": "text",
+          "text": "1. Draw two boxes: Households on the left, Firms on the right."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw spending on output from Households to Firms, and label it \"expenditure approach\"."
+        },
+        {
+          "type": "text",
+          "text": "3. Draw factor incomes (wages, rent, interest, profit) from Firms to Households, and label it \"income approach\"."
+        },
+        {
+          "type": "text",
+          "text": "4. Draw goods and services from Firms to Households, dashed (a real flow), labelled \"output approach\"."
+        },
+        {
+          "type": "text",
+          "text": "Chain: households spend 100 dollars, so firms sell output worth 100 dollars. Firms pay this out as wages, rent and interest, and the rest is profit, so incomes are 100 dollars too."
+        },
+        {
+          "type": "text",
+          "text": "This holds in the full model too. Real statistics differ a little, because each total uses different, imperfect data."
+        },
+        {
+          "type": "example",
+          "id": "ex-equivalence-diagram",
+          "question": "Using a circular flow diagram, explain why national income can be measured by output, income or expenditure. [4]",
+          "steps": [
+            "Draw the figure above, each flow labelled with its approach. A diagram or explanation alone earns 1–2 marks; both earn 3–4."
+          ],
+          "answer": "Households spend on the goods and services firms produce, and the expenditure approach adds up this spending. The spending is firms' revenue, so it equals the value of output sold, which the output approach measures. Firms pay all their revenue out as factor incomes (wages, rent, interest, and profit as what is left), which the income approach adds up. So all three approaches give the same national income.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "spending on output is firms' revenue = value of output; revenue paid out as factor incomes with profit as the remainder; so output = income = expenditure",
+            "requires": [
+              [
+                "expenditure approach"
+              ],
+              [
+                "revenue"
+              ],
+              [
+                "output approach"
+              ],
+              [
+                "factor incomes"
+              ],
+              [
+                "profit"
+              ],
+              [
+                "income approach"
+              ],
+              [
+                "same national income",
+                "same value"
+              ]
+            ],
+            "forbids": [
+              "add the three approaches together"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-value-added",
+          "prompt": "In Norvale a forester sells logs to a sawmill for 150 crowns. The sawmill sells planks to a furniture maker for 260 crowns, which sells chairs to households for 520 crowns. Using the output approach, how many crowns does this chain add to GDP?",
+          "hint": "Add each firm's value added: its sales minus what it paid other firms.",
+          "answer": {
+            "value": 520,
+            "tolerance": 0
+          },
+          "explain": "Value added is $150 + (260 - 150) + (520 - 260) = 150 + 110 + 260 = 520$ crowns, the price of the final chairs. Adding all sales (930) counts the logs three times.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "150 + (260 - 150) + (520 - 260)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-nurse-wage",
+          "prompt": "In the figure, which flow, and so which approach, includes a nurse's wage from a private hospital?",
+          "hint": "Which arrow carries money from firms to households?",
+          "options": [
+            {
+              "text": "factor incomes: the income approach",
+              "correct": true
+            },
+            {
+              "text": "spending on output: the expenditure approach",
+              "correct": false
+            },
+            {
+              "text": "goods and services: the output approach",
+              "correct": false
+            },
+            {
+              "text": "all three flows, so it is added three times",
+              "correct": false
+            }
+          ],
+          "explain": "A wage is a factor income paid by a firm to a household. The three approaches measure the same total, so they are never added together.",
+          "verify": {
+            "kind": "choice",
+            "truth": "factor incomes: the income approach"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gdp-gni",
+      "heading": "GDP by the expenditure approach, and GNI",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A car plant in Velland is owned by a Japanese company. Its cars are Velland's output, but much of its profit goes to shareholders in Japan."
+        },
+        {
+          "type": "definition",
+          "term": "gross domestic product (GDP)",
+          "statement": "The total market value of all final goods and services produced within a country's borders in a given period, usually a year, whoever owns the factors of production.",
+          "plain": "The value of everything made inside the country in a year."
+        },
+        {
+          "type": "text",
+          "text": "By the [[expenditure-approach|expenditure approach]], GDP adds household consumption (C), [[investment|investment]] (I), [[government-spending|government spending]] on goods and services (G) and net exports, [[exports|exports]] minus [[imports|imports]] (X − M)."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{GDP} = C + I + G + (X - M) \\\\ C\\text{: consumption; } I\\text{: investment; } G\\text{: government spending on goods and services} \\\\ \\text{(transfer payments excluded); } X\\text{: exports; } M\\text{: imports; all at current prices for a period}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "figure",
+          "id": "3-1-expenditure-flow",
+          "alt": "Circular flow of income with leakages and injections, labelled with the letters used in the expenditure approach. Households on the left, Firms on the right. A curved arrow across the top runs from Households to Firms, labelled consumption (C). A curved arrow across the bottom runs from Firms to Households, labelled factor incomes. Three sectors sit in a column between them: Financial sector at the top, Government in the middle and Foreign sector at the bottom. Leakages: arrows run from Households to the Financial sector, labelled saving (S); to Government, labelled taxes (T); and to the Foreign sector, labelled imports (M). Injections: arrows run from the Financial sector to Firms, labelled investment (I); from Government to Firms, labelled government spending (G); and from the Foreign sector to Firms, labelled exports (X).",
+          "caption": "Spending reaching firms is C plus the three injections, I, G and X. Imports (M) leak out to foreign producers."
+        },
+        {
+          "type": "text",
+          "text": "1. Draw Households and Firms, with consumption (C) from Households to Firms and factor incomes from Firms to Households."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw three boxes between them: Financial sector, Government and Foreign sector."
+        },
+        {
+          "type": "text",
+          "text": "3. Draw the [[leakages|leakages]] from Households: saving (S), taxes (T) and imports (M)."
+        },
+        {
+          "type": "text",
+          "text": "4. Draw the [[injections|injections]] into Firms: investment (I), government spending (G) and exports (X). Label every arrow in words and with its letter."
+        },
+        {
+          "type": "text",
+          "text": "Why add X and subtract M? Exports are domestic output. C, I and G include some spending on goods made abroad, so M is subtracted once from the total."
+        },
+        {
+          "type": "example",
+          "id": "ex-imports-flow",
+          "question": "Using a circular flow diagram, explain how a rise in imports affects national income. [4]",
+          "steps": [
+            "Draw the full circular flow above, every arrow labelled, with a thicker imports (M) arrow for the rise. A diagram or explanation alone earns 1–2 marks; both earn 3–4."
+          ],
+          "answer": "Imports (M) are a leakage: spending on goods made abroad flows to the Foreign sector, not to domestic firms. If imports rise and the injections (I, G and X) stay the same, leakages exceed injections. So less spending reaches domestic firms, which sell less and cut output. They pay less in factor incomes, so households earn less and national income falls.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "M is a leakage to the foreign sector; with injections unchanged leakages exceed injections; less spending reaches domestic firms, output falls, factor incomes fall; national income falls",
+            "requires": [
+              [
+                "imports (M)"
+              ],
+              [
+                "leakage"
+              ],
+              [
+                "Foreign sector"
+              ],
+              [
+                "injections"
+              ],
+              [
+                "leakages exceed injections"
+              ],
+              [
+                "less spending reaches domestic firms"
+              ],
+              [
+                "factor incomes"
+              ],
+              [
+                "national income falls"
+              ]
+            ],
+            "forbids": [
+              "imports are an injection",
+              "national income rises"
+            ]
+          }
+        },
+        {
+          "type": "definition",
+          "term": "gross national income (GNI)",
+          "statement": "The total income earned by a country's residents in a given period, wherever in the world their factors of production are used: GDP plus net income from abroad.",
+          "plain": "What the country's own people and firms earn, at home or abroad."
+        },
+        {
+          "type": "text",
+          "text": "[[net-income-from-abroad|Net income from abroad]] is factor income (profits, interest, wages) that residents earn abroad minus factor income paid to foreign owners of factors at home. It can be negative."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{GNI} = \\text{GDP} + \\text{net income from abroad} \\\\ \\text{net income from abroad} = \\text{factor income earned abroad by residents} \\\\ - \\text{factor income paid to foreign owners of factors at home}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "So GNI exceeds GDP when residents earn more abroad than foreign owners earn at home. With many foreign-owned firms, like Velland, GNI is often below GDP."
+        },
+        {
+          "type": "text",
+          "text": "Marrova's national accounts for one year, in billion marros:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c} \\text{Item} & \\text{Billion marros} \\\\ \\hline \\text{Consumption} & 412 \\\\ \\text{Investment} & 96 \\\\ \\text{Government spending on goods and services} & 138 \\\\ \\text{Transfer payments (pensions, benefits)} & 57 \\\\ \\text{Exports} & 175 \\\\ \\text{Imports} & 203 \\\\ \\text{Factor income earned abroad by residents} & 18 \\\\ \\text{Factor income paid to foreign owners} & 41 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-nominal-gdp",
+          "question": "Using the table, calculate Marrova's nominal GDP for the year. [2]",
+          "steps": [
+            "Use $\\text{GDP} = C + I + G + (X - M)$. Leave out transfer payments: they are not spending on output.",
+            "$\\text{GDP} = 412 + 96 + 138 + (175 - 203) = 646 - 28 = 618$.",
+            "The data are at current prices, so this is nominal GDP."
+          ],
+          "answer": "$\\text{nominal GDP} = 618\\text{ billion marros}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "412 + 96 + 138 + (175 - 203)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gni-from-table",
+          "prompt": "Using the same table, calculate Marrova's nominal GNI, in billion marros.",
+          "hint": "Start from GDP; add income earned abroad, subtract income paid to foreign owners.",
+          "answer": {
+            "value": 595,
+            "tolerance": 0
+          },
+          "explain": "Net income from abroad is $18 - 41 = -23$, so $\\text{GNI} = 618 - 23 = 595$ billion marros, below GDP.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "412 + 96 + 138 + (175 - 203) + (18 - 41)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-wrong-gdp",
+          "prompt": "A student uses the table and gets a GDP of 1024 billion marros. What did the student do wrong?",
+          "hint": "Try each slip on the table's numbers and see which gives 1024.",
+          "options": [
+            {
+              "text": "added imports instead of subtracting them",
+              "correct": true
+            },
+            {
+              "text": "included transfer payments in government spending",
+              "correct": false
+            },
+            {
+              "text": "added net income from abroad",
+              "correct": false
+            },
+            {
+              "text": "left out exports",
+              "correct": false
+            }
+          ],
+          "explain": "$412 + 96 + 138 + 175 + 203 = 1024$. The other slips give 675, 595 and 443.",
+          "verify": {
+            "kind": "choice",
+            "truth": "added imports instead of subtracting them"
+          }
+        }
+      ]
+    },
+    {
+      "id": "real-gdp",
+      "heading": "Nominal and real GDP",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Lumeria's GDP rose by 11% last year, but prices rose by about 7%. Did it really produce 11% more?"
+        },
+        {
+          "type": "definition",
+          "term": "nominal GDP",
+          "statement": "GDP valued at the prices of the period in which the output was produced (current prices), not adjusted for inflation.",
+          "plain": "GDP in the prices of the day, so it rises when prices rise even if output doesn't."
+        },
+        {
+          "type": "definition",
+          "term": "real GDP",
+          "statement": "GDP adjusted for inflation: the value of a period's output measured at the constant prices of a [[base-year|base year]], so it changes only when the quantity of output changes.",
+          "plain": "GDP with the price rises taken out, so it tracks how much is actually produced."
+        },
+        {
+          "type": "text",
+          "text": "To adjust, economists use a [[gdp-deflator|GDP deflator]]: a price index for everything in GDP, equal to 100 in the base year. At 112, prices are 12% above the base year; below 100, they were lower, so real values exceed nominal ones."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{real GDP} = \\dfrac{\\text{nominal GDP}}{\\text{GDP deflator}} \\times 100 \\\\ \\text{deflator} = 100 \\text{ in the base year; real GDP is in base-year prices;} \\\\ \\text{real GNI} = \\dfrac{\\text{nominal GNI}}{\\text{deflator}} \\times 100 \\text{ in the same way}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Lumeria's figures, in billion lumes (base year 2020 = 100):"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} & 2024 & 2025 \\\\ \\hline \\text{Nominal GDP (billion lumes)} & 756 & 840 \\\\ \\text{GDP deflator} & 105 & 112 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-real-gdp",
+          "question": "Using the table, calculate Lumeria's real GDP in 2025, in 2020 prices. [2]",
+          "steps": [
+            "Real GDP $= \\dfrac{840}{112} \\times 100 = 7.5 \\times 100 = 750$ billion lumes in 2020 prices.",
+            "Check: the deflator is above 100, so real GDP must be below nominal GDP, and $750 < 840$."
+          ],
+          "answer": "$\\text{real GDP} = 750\\text{ billion lumes}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "840/112*100",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-real-change",
+          "prompt": "Using the table, by what percentage did Lumeria's real GDP rise from 2024 to 2025? Give your answer to 1 decimal place.",
+          "hint": "Find real GDP for both years first, then the percentage change between them.",
+          "answer": {
+            "value": 4.2,
+            "tolerance": 0.05
+          },
+          "explain": "Real GDP was $\\tfrac{756}{105} \\times 100 = 720$ in 2024 and 750 in 2025: a rise of $\\tfrac{30}{720} \\times 100 \\approx 4.2\\%$, against about 11.1% in nominal terms.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(840/112*100 - 756/105*100)/(756/105*100)*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-deflator-direction",
+          "prompt": "Nominal GDP rises by 6% and the GDP deflator by 8%. What happened to real GDP?",
+          "hint": "Did the money value rise faster or slower than prices?",
+          "options": [
+            {
+              "text": "real GDP fell",
+              "correct": true
+            },
+            {
+              "text": "real GDP rose",
+              "correct": false
+            },
+            {
+              "text": "real GDP did not change",
+              "correct": false
+            }
+          ],
+          "explain": "Prices rose faster than the money value of output, so output fell: $\\tfrac{1.06}{1.08} \\approx 0.98$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "real GDP fell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "per-capita-ppp",
+      "heading": "Per capita and purchasing power parity",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Country A's GDP is twice Country B's, but A has five times as many people, so each person in A has, on average, less output."
+        },
+        {
+          "type": "definition",
+          "term": "GDP per capita",
+          "statement": "GDP divided by the population: the average value of output, and so of income, per person in a given period. GNI per capita is GNI divided by the population.",
+          "plain": "The country's output shared out equally between everyone who lives there."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{real GDP per capita} = \\dfrac{\\text{real GDP}}{\\text{population}} \\\\ \\text{real GNI per capita} = \\dfrac{\\text{real GNI}}{\\text{population}}\\text{; use the same year for both}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-real-gni-per-capita",
+          "question": "In 2025 Sorvia's nominal GNI was 46.2 billion sorvs and its GDP deflator was 110 (base year 2020 = 100). Its population was 7.5 million. Calculate Sorvia's real GNI per capita in 2025, in 2020 prices. [2]",
+          "steps": [
+            "Real GNI $= \\dfrac{46.2}{110} \\times 100 = 42$ billion sorvs.",
+            "Divide by the population. A billion divided by a million is 1000, so $\\dfrac{42\\,000\\,000\\,000}{7\\,500\\,000} = \\dfrac{42}{7.5} \\times 1000 = 5600$ sorvs per person."
+          ],
+          "answer": "$\\text{real GNI per capita} = 5600\\text{ sorvs}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "46.2*10**9/110*100/(7.5*10**6)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Market exchange rates mislead when comparing countries: haircuts, bus rides and rents often cost far less in lower-income countries, so a dollar buys more there."
+        },
+        {
+          "type": "definition",
+          "term": "purchasing power parity (PPP)",
+          "statement": "A conversion rate between currencies at which the same basket of goods and services costs the same in each country. GDP or GNI per capita at PPP compares what average incomes can actually buy.",
+          "plain": "An exchange rate that makes a dollar buy the same amount everywhere."
+        },
+        {
+          "type": "text",
+          "text": "Example. A basket costing 50 US dollars costs 1600 tals in Tallia, so the PPP rate is 32 tals per dollar against a market rate of 80. A GNI per capita of 240 000 tals is 3000 dollars at the market rate but 7500 at PPP. You explain PPP figures; you don't calculate PPP rates."
+        },
+        {
+          "type": "check",
+          "id": "check-ppp-table",
+          "prompt": "Which conclusion do these data support?\n\n$\\begin{array}{l|c|c} \\text{Country} & \\text{GNI per capita, market rates (US dollars)} & \\text{GNI per capita at PPP (dollars)} \\\\ \\hline \\text{Brenn} & 14\\,200 & 18\\,900 \\\\ \\text{Qadra} & 11\\,600 & 23\\,400 \\end{array}$",
+          "hint": "Which column compares what incomes can buy?",
+          "options": [
+            {
+              "text": "the average income in Qadra buys more, because prices there are lower",
+              "correct": true
+            },
+            {
+              "text": "the average income in Brenn buys more, because its GNI per capita at market rates is higher",
+              "correct": false
+            },
+            {
+              "text": "Qadra produces more output in total than Brenn",
+              "correct": false
+            }
+          ],
+          "explain": "At PPP Qadra's figure is higher, so its average income buys more, and the gap between its two figures shows low prices. Per capita data say nothing about total output.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the average income in Qadra buys more, because prices there are lower"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-ppp",
+          "question": "Explain why economists convert GNI per capita at purchasing power parity, rather than at market exchange rates, when they compare average incomes in different countries. [4]",
+          "steps": [
+            "One point per sentence: per capita, the problem with market rates, and what PPP fixes."
+          ],
+          "answer": "Per capita figures divide by the population, so countries of different sizes can be compared. Market exchange rates are set by supply and demand for currencies, so they ignore differences in the cost of living. Housing and many services cost less in lower-income countries, so a dollar's worth of income buys more there. PPP rates make the same basket of goods and services cost the same everywhere, so GNI per capita at PPP compares what average incomes can actually buy.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "per capita adjusts for population; market rates ignore price-level differences; goods cost less in poorer countries; PPP equalises the cost of a basket so per capita at PPP compares purchasing power",
+            "requires": [
+              [
+                "population"
+              ],
+              [
+                "market exchange rates"
+              ],
+              [
+                "cost of living",
+                "prices"
+              ],
+              [
+                "same basket"
+              ],
+              [
+                "actually buy",
+                "purchasing power"
+              ]
+            ],
+            "forbids": [
+              "PPP is the market exchange rate"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply: which measure tells you most?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 (b) and Paper 2 (g) can ask how far a figure shows a country's output or income. Essay marking: {{lesson:5.2}}, {{lesson:5.3}}. GDP and well-being: {{lesson:3.2}}."
+        },
+        {
+          "type": "text",
+          "text": "1. Prices. Nominal GDP can rise with no extra output; compare real values over time."
+        },
+        {
+          "type": "text",
+          "text": "2. Ownership. GDP counts output made at home; GNI counts income residents keep. With much foreign ownership, GNI is the better guide."
+        },
+        {
+          "type": "text",
+          "text": "3. Population. A total can grow while each person's share shrinks."
+        },
+        {
+          "type": "text",
+          "text": "4. Prices between countries. PPP rates come from occasional price surveys of a standard basket, which may not match local spending."
+        },
+        {
+          "type": "text",
+          "text": "Ireland, 2015. In July 2016 Ireland's Central Statistics Office (CSO) reported GDP growth of 26.3% for 2015, largely because multinationals moved intellectual property, such as patents, and aircraft leasing to Ireland. Much of the profit goes to foreign owners, so since July 2017 the CSO has also published a modified GNI (GNI*) without these effects."
+        },
+        {
+          "type": "text",
+          "text": "China and the United States, 2017. The World Bank's International Comparison Program (results published May 2020) found their GDP at PPP about equal, but GDP per capita at PPP about four times higher in the United States, whose population is far smaller."
+        },
+        {
+          "type": "check",
+          "id": "check-residents-income",
+          "prompt": "Which country's residents have the higher average income?\n\n$\\begin{array}{l|c|c|c} \\text{Country} & \\text{GDP (billion dollars)} & \\text{GNI (billion dollars)} & \\text{Population (million)} \\\\ \\hline \\text{Pellan} & 90 & 66 & 3 \\\\ \\text{Ostra} & 120 & 125 & 5 \\end{array}$",
+          "hint": "Residents' income is GNI; share it out per person.",
+          "options": [
+            {
+              "text": "Ostra, because its GNI per capita is higher",
+              "correct": true
+            },
+            {
+              "text": "Pellan, because its GDP per capita is higher",
+              "correct": false
+            },
+            {
+              "text": "Ostra, because its total GNI is higher",
+              "correct": false
+            }
+          ],
+          "explain": "GNI per capita is $\\tfrac{66}{3} = 22$ thousand dollars in Pellan and $\\tfrac{125}{5} = 25$ thousand in Ostra. Pellan's higher GDP per capita (30 thousand) is partly paid to foreign owners.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Ostra, because its GNI per capita is higher"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-gdp-accuracy-15",
+          "question": "Using real-world examples, discuss the extent to which GDP gives an accurate picture of the income of a country's residents. [15]",
+          "steps": [
+            "Plan. Define GDP, GNI and real GDP per capita. Diagram: the circular flow with the three approaches.",
+            "Evaluation: ownership (GNI, Ireland 2015), prices (real), population (per capita), PPP (the 2017 ICP results), unrecorded output such as unpaid work at home."
+          ],
+          "answer": "Evaluation paragraph: GDP equals the incomes earned producing a country's output, but not all of that income belongs to residents. Ireland's CSO reported GDP growth of 26.3% for 2015 after multinationals moved intellectual property and aircraft leasing there, yet much of the extra profit went to foreign owners. GNI, which adds net income from abroad (negative here), was the better guide, though still inflated by these firms, so the CSO now also publishes a modified GNI (GNI*). (Top band: a real-world example developed to support the argument.)\n\nJudgement: GDP fairly shows residents' income only where foreign ownership is small, and only once made real and per capita. Otherwise real GNI per capita, at PPP between countries, is more accurate, though no measure includes unrecorded output. (Top band: a judgement supported by stated conditions.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "GDP = incomes from domestic output but not all belong to residents; Ireland 2015 26.3% GDP growth from multinationals, GNI and GNI* better; judgement: GDP fair only for closed economy, real per capita; real GNI per capita at PPP better",
+            "requires": [
+              [
+                "Ireland"
+              ],
+              [
+                "26.3%"
+              ],
+              [
+                "foreign owners"
+              ],
+              [
+                "net income from abroad"
+              ],
+              [
+                "real"
+              ],
+              [
+                "per capita"
+              ],
+              [
+                "Judgement"
+              ]
+            ],
+            "forbids": [
+              "GDP includes net income from abroad"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Text D. Corvelia's finance minister says nominal GDP grew by 9% in 2025, the fastest in the region. The GDP deflator rose by 6% and the population by 2%. Much of the growth came from a new copper mine owned by a foreign company, which sends most of its profits abroad."
+        },
+        {
+          "type": "example",
+          "id": "ex-corvelia-g",
+          "question": "Using information from Text D and your knowledge of economics, discuss whether national income per person in Corvelia rose quickly in 2025. [15]",
+          "steps": [
+            "Plan. Define nominal GDP, real GDP, GNI and per capita. Use every figure in Text D: 9%, 6%, 2% and the foreign-owned mine."
+          ],
+          "answer": "Evaluation paragraph: Text D's 9% is nominal growth. With the GDP deflator up 6%, real GDP rose by only about 2.8% ($\\tfrac{1.09}{1.06} \\approx 1.028$); with the population up 2%, real GDP per capita rose by under 1% ($\\tfrac{1.028}{1.02} \\approx 1.008$). The mine's profits go abroad, making net income from abroad more negative, so GNI, the income residents keep, grew more slowly still. (Top band: the text's data used as evidence.)\n\nJudgement: national income per person rose only slightly, not quickly; the minister quotes the money value of output, not real income per resident. (Top band: a judgement that follows from the text.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "9% is nominal; real about 2.8% after 6% deflator; per capita under 1% after 2% population growth; foreign-owned mine profits paid abroad so GNI grew less; judgement: rose only slightly, real GNI per capita is the right measure",
+            "requires": [
+              [
+                "nominal"
+              ],
+              [
+                "real GDP"
+              ],
+              [
+                "deflator"
+              ],
+              [
+                "per capita"
+              ],
+              [
+                "net income from abroad",
+                "GNI"
+              ],
+              [
+                "Text D"
+              ],
+              [
+                "Judgement"
+              ]
+            ],
+            "forbids": [
+              "nominal GDP is adjusted for inflation",
+              "rose quickly by 9%"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{GDP} = C + I + G + (X - M) \\\\ C\\text{: consumption; } I\\text{: investment; } G\\text{: government spending on goods and services} \\\\ \\text{(transfer payments excluded); } X\\text{: exports; } M\\text{: imports; all at current prices for a period}\\end{gathered}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{real GDP} = \\dfrac{\\text{nominal GDP}}{\\text{GDP deflator}} \\times 100 \\\\ \\text{deflator} = 100 \\text{ in the base year; real GDP is in base-year prices;} \\\\ \\text{real GNI} = \\dfrac{\\text{nominal GNI}}{\\text{deflator}} \\times 100 \\text{ in the same way}\\end{gathered}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{GNI} = \\text{GDP} + \\text{net income from abroad} \\\\ \\text{net income from abroad} = \\text{factor income earned abroad by residents} \\\\ - \\text{factor income paid to foreign owners of factors at home}\\end{gathered}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{real GDP per capita} = \\dfrac{\\text{real GDP}}{\\text{population}} \\\\ \\text{real GNI per capita} = \\dfrac{\\text{real GNI}}{\\text{population}}\\text{; use the same year for both}\\end{gathered}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Diagram: circular flow, Households and Firms. Spending on output (expenditure approach) runs to firms; factor incomes (income approach) and goods and services (output approach) run to households. In principle the three give the same national income.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "To compare average incomes between countries, convert per capita GDP or GNI at purchasing power parity rates, which make the same basket of goods cost the same everywhere; market exchange rates ignore price differences.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Adding the sales of every firm in a supply chain, which counts inputs several times. Add only final output, or each firm's value added.",
+    "Putting pensions and unemployment benefits into G. They are transfer payments: nothing is produced in return, so they are not in GDP.",
+    "Confusing net income from abroad with net exports. GNI = GDP + net income from abroad (profits, interest, wages); X − M is already inside GDP.",
+    "Multiplying nominal GDP by the deflator. Real GDP = nominal GDP ÷ deflator × 100, so a deflator above 100 gives real GDP below nominal."
+  ],
+  "examTips": [
+    "\"Calculate\" (Paper 2 (b), Paper 3 (a)): write the formula with the question's numbers, then the answer with units (\"billion euros\"). Valid working earns a mark; full marks usually need units unless the question states them.",
+    "\"Define\" real GDP (2 marks): give both parts, the value of output and adjusted for inflation (or at constant base-year prices).",
+    "Paper 2 (c)–(f), \"Using a circular flow diagram, explain\" (4 marks): label Households, Firms, the two money flows and any leakage or injection named, then explain the chain."
+  ],
+  "readingMinutes": 28
+}

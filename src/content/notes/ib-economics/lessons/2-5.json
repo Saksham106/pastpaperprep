@@ -1,0 +1,1013 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "2.5",
+  "slug": "behavioural-economics-and-business-objectives",
+  "title": "Behavioural economics and business objectives",
+  "level": "AHL",
+  "topic": 2,
+  "summary": "Standard theory assumes consumers are rational, maximize [[utility|utility]] and have [[perfect-information|perfect information]], and that firms maximize profit. [[behavioural-economics|Behavioural economics]] shows how real people use shortcuts, lack self-control and care about others, and how [[nudge|nudges]] use that to change choices. Firms, too, may put [[market-share|market share]], growth, a satisfactory profit or social goals ahead of maximum profit.",
+  "goals": [
+    {
+      "text": "Explain the three assumptions of [[rational-consumer-choice|rational consumer choice]]: consumer rationality, utility maximization and perfect information.",
+      "bullets": [
+        "2.4.1"
+      ]
+    },
+    {
+      "text": "Explain how biases, imperfect information and the limits on people's rationality, self-control and selfishness challenge those assumptions.",
+      "bullets": [
+        "2.4.2"
+      ]
+    },
+    {
+      "text": "Explain how [[choice-architecture|choice architecture]] (default, restricted and mandated options) and nudges change behaviour, and evaluate nudges with real-world examples.",
+      "bullets": [
+        "2.4.3"
+      ]
+    },
+    {
+      "text": "Explain, using a diagram, why a profit-maximizing firm produces where MC = MR.",
+      "bullets": [
+        "2.4.4"
+      ]
+    },
+    {
+      "text": "Explain and evaluate the alternative objectives: corporate social responsibility, market share, [[satisficing|satisficing]] and growth.",
+      "bullets": [
+        "2.4.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.4",
+    "2.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "nudge theory",
+    "choice architecture",
+    "behavioural biases",
+    "anchoring and framing",
+    "satisficing",
+    "alternative business objectives"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-diminishing-mu",
+      "prompt": "Mei eats a third slice of pizza and enjoys it less than the second. Which idea does this show?",
+      "hint": "Compare the third slice with the second, not with the total.",
+      "options": [
+        {
+          "text": "diminishing marginal utility",
+          "correct": true
+        },
+        {
+          "text": "falling total utility",
+          "correct": false
+        },
+        {
+          "text": "opportunity cost",
+          "correct": false
+        },
+        {
+          "text": "the law of supply",
+          "correct": false
+        }
+      ],
+      "explain": "Each extra slice adds less satisfaction; total utility still rises while a slice adds some. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "diminishing marginal utility"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-positive",
+      "prompt": "Which statement is positive, so it could be tested against evidence?",
+      "hint": "Positive statements can be checked; normative ones say what ought to happen.",
+      "options": [
+        {
+          "text": "automatic enrolment raised the share of workers saving for a pension",
+          "correct": true
+        },
+        {
+          "text": "governments ought to nudge people to save more",
+          "correct": false
+        },
+        {
+          "text": "it is unfair to make workers opt out of a pension",
+          "correct": false
+        },
+        {
+          "text": "firms should care about more than profit",
+          "correct": false
+        }
+      ],
+      "explain": "Only the first can be checked with data; the others are value judgements. Revise it in {{lesson:1.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "automatic enrolment raised the share of workers saving for a pension"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "rational",
+      "heading": "Rational consumer choice",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You need new headphones. In the textbook model you compare every pair's price and quality and buy the one that gives you the most satisfaction for your money."
+        },
+        {
+          "type": "definition",
+          "term": "rational consumer choice",
+          "statement": "The model of consumer behaviour that assumes consumers are rational, aim to maximize their [[utility|utility]] (satisfaction) from a limited income, and have perfect information about the choices available.",
+          "plain": "Shoppers know everything, think it through and pick what makes them best off."
+        },
+        {
+          "type": "text",
+          "text": "1. Consumer rationality. Consumers have stable preferences and weigh the costs and benefits of every option. Mood, habit and the way options are shown don't change their choice."
+        },
+        {
+          "type": "text",
+          "text": "2. Utility maximization. With a limited income, consumers choose the goods that give the highest total utility. By the [[law-of-diminishing-marginal-utility|law of diminishing marginal utility]], each extra unit adds less satisfaction, so they stop buying once the next unit isn't worth its price."
+        },
+        {
+          "type": "text",
+          "text": "3. Perfect information. Consumers know the price and quality of every alternative, so they can compare them. Without it, even a careful consumer can't be sure which choice maximizes utility."
+        },
+        {
+          "type": "text",
+          "text": "These assumptions let economists predict behaviour, such as the downward-sloping demand curve ({{lesson:2.1}})."
+        },
+        {
+          "type": "check",
+          "id": "check-coffee-cups",
+          "prompt": "Rafa would pay at most 4.50 euros for a first coffee of the day, 3.20 euros for a second, 2.10 euros for a third and 1.40 euros for a fourth. A coffee costs 2.50 euros. If he maximizes his utility, how much does he spend on coffee, in euros?",
+          "hint": "Buy each cup only while it is worth at least its price.",
+          "answer": {
+            "value": 5,
+            "tolerance": 0.005
+          },
+          "explain": "Only the first two cups are worth at least 2.50 euros, so he spends $2 \\times 2.50 = 5.00$ euros.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2*2.50",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-shopper",
+          "prompt": "Four shoppers each buy a winter coat. $\\begin{array}{l|l} \\text{Shopper} & \\text{What they did} \\\\ \\hline \\text{Ana} & \\text{compared all prices and reviews, chose the best value for her} \\\\ \\text{Ben} & \\text{bought the brand his family always buys, without looking} \\\\ \\text{Chen} & \\text{didn't know an identical coat was cheaper next door} \\\\ \\text{Dina} & \\text{bought a second coat she knew she wouldn't wear, as it was on sale} \\end{array}$ Whose choice fits all three assumptions of rational consumer choice?",
+          "hint": "For each of the other three, find the assumption they break.",
+          "options": [
+            {
+              "text": "Ana",
+              "correct": true
+            },
+            {
+              "text": "Ben",
+              "correct": false
+            },
+            {
+              "text": "Chen",
+              "correct": false
+            },
+            {
+              "text": "Dina",
+              "correct": false
+            }
+          ],
+          "explain": "Ben followed a habit, Chen lacked information, and Dina bought something that adds no utility.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Ana"
+          }
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Behavioural economics: where the assumptions break",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A café adds a 9-euro large coffee next to its 5-euro medium, and the medium suddenly seems good value."
+        },
+        {
+          "type": "text",
+          "text": "[[behavioural-economics|Behavioural economics]] uses psychology and experiments to study how people really choose. People often depart from the rational model, in ways that can be predicted."
+        },
+        {
+          "type": "definition",
+          "term": "bounded rationality",
+          "statement": "The idea that people try to make rational decisions but are limited by the information they have, the time available and their ability to process it, so they often settle for a satisfactory choice rather than the best one.",
+          "plain": "We think it through as far as we can, then pick something good enough."
+        },
+        {
+          "type": "text",
+          "text": "So people use mental shortcuts, which lead to patterned errors called biases."
+        },
+        {
+          "type": "text",
+          "text": "1. [[rule-of-thumb|Rule of thumb]]: a simple shortcut such as \"buy the brand I bought last time\". It saves time, so options aren't compared, so a better-value product can be missed."
+        },
+        {
+          "type": "text",
+          "text": "2. [[anchoring|Anchoring]]: judging value against the first number seen. A jacket \"was 200 euros, now 120 euros\" looks cheap against the 200-euro anchor, so people may buy it at a price they would otherwise refuse."
+        },
+        {
+          "type": "text",
+          "text": "3. [[framing|Framing]]: the same facts, presented differently, change the choice. Shoppers tend to see a yogurt labelled \"95% fat-free\" as healthier than one labelled \"5% fat\", though they are identical."
+        },
+        {
+          "type": "text",
+          "text": "4. [[availability-bias|Availability bias]]: judging how likely an event is by how easily examples come to mind. After a widely reported plane crash, some travellers drive instead, though car travel causes far more deaths per kilometre."
+        },
+        {
+          "type": "text",
+          "text": "Three more limits go beyond biases. [[bounded-self-control|Bounded self-control]]: people give in to short-run temptation against their long-run interest. They plan to save or eat well and don't, so they overconsume harmful goods and save too little."
+        },
+        {
+          "type": "text",
+          "text": "[[bounded-selfishness|Bounded selfishness]]: people also care about others. They give to charity and pay more for fair-trade goods, so utility isn't only about their own consumption."
+        },
+        {
+          "type": "text",
+          "text": "Imperfect information: consumers often don't know a product's quality, risks or cheaper alternatives ({{lesson:2.17}}), so they can't be sure a choice maximizes utility."
+        },
+        {
+          "type": "check",
+          "id": "check-olive-oil",
+          "prompt": "A supermarket puts a 30-euro bottle of olive oil next to its usual 12-euro bottle. Sales of the 12-euro bottle rise. Which bias explains this best?",
+          "hint": "Did anything about the 12-euro bottle itself, or how it is described, change?",
+          "options": [
+            {
+              "text": "anchoring",
+              "correct": true
+            },
+            {
+              "text": "framing",
+              "correct": false
+            },
+            {
+              "text": "availability bias",
+              "correct": false
+            },
+            {
+              "text": "bounded selfishness",
+              "correct": false
+            }
+          ],
+          "explain": "The 30-euro bottle is the anchor, so 12 euros seems cheap. Framing would be the same facts described differently; here a new reference price was added.",
+          "verify": {
+            "kind": "choice",
+            "truth": "anchoring"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-saving-survey",
+          "prompt": "A survey of adults in Norland asked about saving. $\\begin{array}{l|c} \\text{Finding} & \\text{Share of adults} \\\\ \\hline \\text{Planned in January to save part of each month's pay} & 68\\% \\\\ \\text{Saved part of their pay in at least 10 of the 12 months} & 29\\% \\end{array}$ Which limit on rational consumer choice does the gap between the rows show most directly?",
+          "hint": "They knew what they wanted to do. What stopped them?",
+          "options": [
+            {
+              "text": "bounded self-control",
+              "correct": true
+            },
+            {
+              "text": "bounded selfishness",
+              "correct": false
+            },
+            {
+              "text": "availability bias",
+              "correct": false
+            },
+            {
+              "text": "perfect information",
+              "correct": false
+            }
+          ],
+          "explain": "Most planned to save but didn't: short-run spending beat their own long-run plan.",
+          "verify": {
+            "kind": "choice",
+            "truth": "bounded self-control"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-biases",
+          "question": "Explain how behavioural biases can lead consumers to make choices that do not maximize their utility. [10]",
+          "steps": [
+            "Plan: define rational consumer choice and bias; for each bias, write bias → what the consumer does → why utility isn't maximized, with an example. No diagram is needed.",
+            "Top band (9–10): the paragraph below explains every link and uses the terms accurately; the full answer does the same for each bias."
+          ],
+          "answer": "Analysis paragraph: Anchoring makes consumers judge a price against the first number they see, not against the value of the good. A phone shop that shows a 1,400-euro model first makes an 800-euro model seem cheap, so a buyer may choose it although a 450-euro phone meets all their needs. A rational consumer would compare the extra utility of each model with its extra price. The anchored buyer pays 350 euros more for features that add little utility, money that could buy goods worth more to them, so total utility is lower than it could be. (Top band: theory fully explained.) Conclusion: each bias makes the consumer weigh habit, a reference price, presentation or a vivid memory instead of extra utility against price, so total utility falls short of the rational maximum. (Top band: question addressed.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "anchoring: judging against first number, so paying more than the extra utility is worth; rational consumer compares extra utility with price; total utility lower",
+            "requires": [
+              [
+                "anchoring"
+              ],
+              [
+                "first number"
+              ],
+              [
+                "rational consumer"
+              ],
+              [
+                "extra utility"
+              ],
+              [
+                "total utility"
+              ]
+            ],
+            "forbids": [
+              "demand increases"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "choice-architecture",
+      "heading": "Choice architecture and nudges",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school canteen moves fruit to eye level by the till and puts crisps on a low shelf. Nothing is banned and no price changes, yet students buy more fruit."
+        },
+        {
+          "type": "definition",
+          "term": "choice architecture",
+          "statement": "The design of the way choices are presented to people, which influences what they choose; its tools include defaults and restricted or mandated options.",
+          "plain": "How the menu is laid out, not what is on it."
+        },
+        {
+          "type": "text",
+          "text": "1. [[default-choice|Default choice]]: the option that applies if a person does nothing. Inertia and bounded self-control mean many people never change it, so a beneficial default raises take-up."
+        },
+        {
+          "type": "text",
+          "text": "From October 2012, in stages, UK employers have had to enrol eligible workers in a workplace pension automatically, with the right to opt out. The share of eligible employees in Great Britain saving into one rose from 55% in 2012 to 89% in 2024 (Department for Work and Pensions)."
+        },
+        {
+          "type": "text",
+          "text": "2. [[restricted-choice|Restricted choice]]: fewer options, so people aren't overwhelmed ([[bounded-rationality|bounded rationality]]) and poor options are removed. A pension scheme might offer three well-designed funds instead of three hundred."
+        },
+        {
+          "type": "text",
+          "text": "3. [[mandated-choice|Mandated choice]]: people must decide before they can carry on. Illinois, for example, asks everyone renewing a driving licence whether to join the organ-donor register, so nobody can put the decision off."
+        },
+        {
+          "type": "definition",
+          "term": "nudge",
+          "statement": "A change in choice architecture that steers people's behaviour in a predictable way without banning any option or significantly changing their economic incentives, so it is easy and cheap to avoid.",
+          "plain": "A gentle push, not a rule or a price change."
+        },
+        {
+          "type": "text",
+          "text": "Nudge theory, made popular by Richard Thaler and Cass Sunstein's 2008 book Nudge, says small changes to choice architecture can improve decisions while leaving people free to choose."
+        },
+        {
+          "type": "text",
+          "text": "Chain: a nudge makes the beneficial option the easy one, so people held back by inertia drift towards it, so behaviour changes without a tax, subsidy or ban."
+        },
+        {
+          "type": "check",
+          "id": "check-is-nudge",
+          "prompt": "Which policy is a nudge?",
+          "hint": "A nudge leaves every option open and the incentives almost unchanged.",
+          "options": [
+            {
+              "text": "placing water, not sugary drinks, next to school canteen tills",
+              "correct": true
+            },
+            {
+              "text": "a tax of 20% on sugary drinks",
+              "correct": false
+            },
+            {
+              "text": "a ban on sugary drinks in schools",
+              "correct": false
+            },
+            {
+              "text": "a subsidy on bottled water",
+              "correct": false
+            }
+          ],
+          "explain": "Moving the water changes only the layout. The tax and subsidy change prices (incentives), and the ban removes an option.",
+          "verify": {
+            "kind": "choice",
+            "truth": "placing water, not sugary drinks, next to school canteen tills"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pension-table",
+          "prompt": "Two firms with similar workers and pay offer the same pension scheme. $\\begin{array}{l|l|c} \\text{Firm} & \\text{How workers join} & \\text{Share in the scheme} \\\\ \\hline \\text{Arvo} & \\text{must sign up (opt in)} & 41\\% \\\\ \\text{Brisk} & \\text{enrolled unless they opt out} & 88\\% \\end{array}$ Which explanation of the gap fits behavioural economics best?",
+          "hint": "What happens at each firm if a worker does nothing?",
+          "options": [
+            {
+              "text": "many workers keep whatever applies if they do nothing",
+              "correct": true
+            },
+            {
+              "text": "Brisk's workers earn more, so they can afford to save",
+              "correct": false
+            },
+            {
+              "text": "opting out changes the reward from saving",
+              "correct": false
+            },
+            {
+              "text": "Arvo's workers have perfect information about the scheme",
+              "correct": false
+            }
+          ],
+          "explain": "Only the default differs, so inertia explains the gap; pay and the reward from saving are the same.",
+          "verify": {
+            "kind": "choice",
+            "truth": "many workers keep whatever applies if they do nothing"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-default-pension",
+          "question": "Using an example, explain how making pension saving the default choice could increase saving. [4]",
+          "steps": [
+            "Define the default, then link inertia to what workers do, then to saving."
+          ],
+          "answer": "A default choice is the option that applies if a person does nothing. Under automatic enrolment, as in the UK since 2012, workers are put into a pension scheme unless they opt out. Because of inertia and bounded self-control, many never make an active decision, so they stay in. Saving therefore rises with no ban and no change in the reward for saving.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "default applies if nothing done; automatic enrolment with opt-out; inertia keeps workers in; saving rises",
+            "requires": [
+              [
+                "does nothing"
+              ],
+              [
+                "opt out"
+              ],
+              [
+                "inertia",
+                "bounded self-control"
+              ],
+              [
+                "saving therefore rises",
+                "saving rises"
+              ]
+            ],
+            "forbids": [
+              "forced to save"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "objectives",
+      "heading": "Business objectives",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bakery could set the price that makes its profit as large as possible, or keep prices low to beat a rival, or stop once profit is high enough."
+        },
+        {
+          "type": "definition",
+          "term": "profit maximization",
+          "statement": "The business objective of producing the output at which profit (total revenue minus total cost) is greatest: where marginal cost equals marginal revenue (MC = MR), with MC cutting MR from below.",
+          "plain": "Make the gap between revenue and cost as big as it can be."
+        },
+        {
+          "type": "text",
+          "text": "[[marginal-cost|Marginal cost (MC)]] is the extra cost of one more unit; [[marginal-revenue|marginal revenue (MR)]] is the extra revenue from selling it ({{lesson:2.18}} teaches the curves in full)."
+        },
+        {
+          "type": "text",
+          "text": "If MR is greater than MC, the next unit adds more to revenue than to cost, so producing it raises profit. If MC is greater than MR, it cuts profit. So profit is greatest where MC = MR, in every market structure. Standard theory assumes firms aim for this, because owners want the highest return."
+        },
+        {
+          "type": "figure",
+          "id": "2-5-profit-max",
+          "alt": "Profit-maximizing output. Vertical axis: costs, revenue. Horizontal axis: output. The demand curve AR = D slopes down. The marginal revenue curve MR slopes down twice as steeply and reaches zero at half the output where AR = D reaches zero. The marginal cost curve MC rises and cuts the U-shaped average cost curve AC at its lowest point. MC equals MR at output Q1, marked with a dot. Dotted lines go up from Q1 to AC at average cost C1 and on to AR = D at price P1. Area a is the rectangle with height from C1 to P1 and width from zero output to Q1: the firm's abnormal profit, the largest it can earn.",
+          "caption": "MC = MR at Q₁. The firm charges P₁, read from AR = D, and its abnormal profit is area a."
+        },
+        {
+          "type": "text",
+          "text": "1. Axes: costs, revenue (vertical) and output (horizontal)."
+        },
+        {
+          "type": "text",
+          "text": "2. AR = D sloping down; MR below it, twice as steep (for a straight-line AR)."
+        },
+        {
+          "type": "text",
+          "text": "3. MC rising, cutting a U-shaped AC at its lowest point."
+        },
+        {
+          "type": "text",
+          "text": "4. Where MC = MR, a dotted line down to Q₁."
+        },
+        {
+          "type": "text",
+          "text": "5. Up from Q₁ to AC (average cost C₁) and to AR = D (price P₁)."
+        },
+        {
+          "type": "text",
+          "text": "6. Shade the rectangle from C₁ to P₁ and from zero output to Q₁: [[abnormal-profit|abnormal profit]] = (P₁ − C₁) × Q₁."
+        },
+        {
+          "type": "check",
+          "id": "check-beyond-q1",
+          "prompt": "In the first figure, the firm raises output a little beyond Q₁. What happens to its profit?",
+          "hint": "Compare MC and MR to the right of Q₁.",
+          "options": [
+            {
+              "text": "it falls, because each extra unit adds more to cost than to revenue",
+              "correct": true
+            },
+            {
+              "text": "it rises, because total revenue still rises",
+              "correct": false
+            },
+            {
+              "text": "it stays the same, because MC = MR at Q₁",
+              "correct": false
+            },
+            {
+              "text": "it rises, because price is still above AC",
+              "correct": false
+            }
+          ],
+          "explain": "Right of Q₁, MC is above MR, so each extra unit lowers profit, even though revenue still rises and price is above AC.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it falls, because each extra unit adds more to cost than to revenue"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Alternative objectives. Many firms don't aim only at maximum profit."
+        },
+        {
+          "type": "definition",
+          "term": "corporate social responsibility (CSR)",
+          "statement": "A business objective in which a firm pursues ethical, social and environmental goals alongside profit, such as paying fair wages or cutting pollution, even when this raises its costs.",
+          "plain": "Doing right by people and the planet, not just the owners."
+        },
+        {
+          "type": "text",
+          "text": "1. CSR. Costs rise (fair prices for suppliers, emission cuts beyond the law), so short-run profit may fall. A better reputation can raise demand and help recruitment, so long-run profit may even rise."
+        },
+        {
+          "type": "definition",
+          "term": "market share",
+          "statement": "A firm's sales as a percentage of the total sales in its market, measured by value or by volume.",
+          "plain": "Your slice of the whole market."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Market share (\\%)} = \\dfrac{\\text{firm's sales}}{\\text{total sales in the market}} \\times 100 \\\\ \\text{sales measured the same way (value or volume) on top and bottom}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "2. Market share. The firm sets a lower price and sells more than Q₁, giving up some profit now for brand loyalty, [[economies-of-scale|economies of scale]] and [[market-power|market power]] later."
+        },
+        {
+          "type": "definition",
+          "term": "satisficing",
+          "statement": "A business objective of aiming for a satisfactory level of profit rather than the maximum, often to balance the goals of different stakeholders such as owners, managers and workers.",
+          "plain": "Enough profit, not the most."
+        },
+        {
+          "type": "text",
+          "text": "3. Satisficing. In large firms the managers aren't the owners. They may want an easier life or a bigger team, so they aim for profit that keeps shareholders content. Firms that can't measure MC and MR exactly may settle for a good-enough rule too."
+        },
+        {
+          "type": "text",
+          "text": "4. Growth. The firm aims to get bigger: more sales, output or outlets. Managers' pay and status rise with size, and a larger firm gains economies of scale and is harder to take over."
+        },
+        {
+          "type": "figure",
+          "id": "2-5-higher-output",
+          "alt": "A firm choosing more output than the profit-maximizing level. Vertical axis: costs, revenue. Horizontal axis: output. The same curves as the profit-maximizing figure: AR = D and MR sloping down, MC rising and cutting the U-shaped AC at its lowest point. MC equals MR at output Q1, with a dotted line up to AR = D at price P1. A larger output Q2 lies to the right of Q1, where MC is above MR. Dotted lines go up from Q2 to AC at average cost C2 and on to AR = D at the lower price P2. Area b is the rectangle with height from C2 to P2 and width from zero output to Q2: the abnormal profit at Q2, which is smaller than at Q1 but still positive.",
+          "caption": "A firm aiming for market share or growth chooses Q₂: a lower price P₂, more output and a smaller abnormal profit (area b)."
+        },
+        {
+          "type": "text",
+          "text": "To draw it: the curves of the first figure with Q₁ and P₁, plus Q₂ right of Q₁, P₂ on AR = D, C₂ on AC and area b."
+        },
+        {
+          "type": "check",
+          "id": "check-q2-compare",
+          "prompt": "Using the second figure, compare output Q₂ with Q₁.",
+          "hint": "Read the price from AR = D, and compare the two profit rectangles.",
+          "options": [
+            {
+              "text": "price is lower and output higher; abnormal profit is smaller but still positive",
+              "correct": true
+            },
+            {
+              "text": "the firm makes a loss at Q₂, because MC is above MR",
+              "correct": false
+            },
+            {
+              "text": "profit is larger at Q₂, because more units are sold",
+              "correct": false
+            },
+            {
+              "text": "price is higher at Q₂, because more is produced",
+              "correct": false
+            }
+          ],
+          "explain": "Units beyond Q₁ each lower profit (MC > MR), but P₂ is still above AC, so area b is smaller but positive.",
+          "verify": {
+            "kind": "choice",
+            "truth": "price is lower and output higher; abnormal profit is smaller but still positive"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-market-share",
+          "prompt": "Annual sales in a country's sports-drink market (million euros). $\\begin{array}{l|c} \\text{Firm} & \\text{Sales} \\\\ \\hline \\text{Kova} & 42 \\\\ \\text{Lunn} & 37 \\\\ \\text{Mara} & 26 \\\\ \\text{All other firms} & 15 \\end{array}$ Calculate Lunn's market share, as a percentage to 1 decimal place.",
+          "hint": "Divide Lunn's sales by the total for the whole market.",
+          "answer": {
+            "value": 30.8,
+            "tolerance": 0.05
+          },
+          "explain": "Total sales are $42 + 37 + 26 + 15 = 120$ million euros, so Lunn's share is $\\tfrac{37}{120} \\times 100 \\approx 30.8\\%$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "37/(42+37+26+15)*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-profit-max",
+          "question": "Using a diagram, explain why a profit-maximizing firm produces the output where marginal cost equals marginal revenue. [4]",
+          "steps": [
+            "Draw the first figure with Q₁, P₁, C₁ and area a. A correct diagram or an accurate explanation alone earns 1–2 marks; both earn 3–4."
+          ],
+          "answer": "Diagram: the first figure, with output Q₁ where MC = MR, price P₁ read from AR = D and abnormal profit area a. Below Q₁, MR is greater than MC, so each extra unit adds more to revenue than to cost and profit rises. Above Q₁, MC is greater than MR, so each extra unit reduces profit. Profit is therefore greatest at Q₁, sold at P₁, the highest price consumers will pay for that output.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "below Q1 MR>MC so profit rises; above Q1 MC>MR so profit falls; maximum at MC=MR; price from AR",
+            "requires": [
+              [
+                "MR is greater than MC"
+              ],
+              [
+                "MC is greater than MR"
+              ],
+              [
+                "profit rises"
+              ],
+              [
+                "reduces profit",
+                "profit falls"
+              ],
+              [
+                "Q₁"
+              ],
+              [
+                "AR"
+              ]
+            ],
+            "forbids": [
+              "P = MC",
+              "MR = 0"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-market-share",
+          "question": "Using a diagram, explain how a firm aiming to increase its market share might choose a different price and output from a profit-maximizing firm. [4]",
+          "steps": [
+            "Draw the second figure, then explain why the firm moves past Q₁ and what it gives up."
+          ],
+          "answer": "Diagram: the second figure: Q₁ and P₁ where MC = MR, and Q₂ at the lower price P₂, with abnormal profit area b. To win sales from rivals, the firm lowers its price from P₁ to P₂, moving down AR = D, and sells Q₂, a bigger share of the market. Each unit between Q₁ and Q₂ adds more to cost than to revenue, because MC is greater than MR, so profit falls to area b. It accepts lower profit now for loyal customers and economies of scale later.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "lower price P2, higher output Q2 to raise share; units beyond Q1 have MC>MR so profit falls to area b; lower profit now for later gains",
+            "requires": [
+              [
+                "lowers its price",
+                "lower price"
+              ],
+              [
+                "Q₂"
+              ],
+              [
+                "market"
+              ],
+              [
+                "MC is greater than MR"
+              ],
+              [
+                "profit falls"
+              ],
+              [
+                "later"
+              ]
+            ],
+            "forbids": [
+              "demand increases",
+              "shifts the demand curve"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 (b) can ask whether consumers always maximize utility, how well nudges work, or whether profit always comes first."
+        },
+        {
+          "type": "text",
+          "text": "1. Test the absolute word. Repeated purchases with easy comparison often fit the rational model. Biases matter most in rare, complex or emotional choices: pensions, insurance, health."
+        },
+        {
+          "type": "text",
+          "text": "2. Size of effect. Defaults can raise pension saving sharply, but trials run by US government nudge units found far smaller average effects than published academic studies (DellaVigna and Linos, 2022)."
+        },
+        {
+          "type": "text",
+          "text": "3. Value judgements. A nudge assumes the choice architect knows what is good for people; critics call this paternalism. Whether nudging is acceptable is a [[normative-economics|normative]] question."
+        },
+        {
+          "type": "text",
+          "text": "4. Alternatives. Nudges are cheap and keep freedom of choice, but may be too weak for serious problems without taxes, regulation or information alongside."
+        },
+        {
+          "type": "text",
+          "text": "5. Owners and time. Listed companies' shareholders press for profit; founder- or trust-owned firms can put other [[stakeholder|stakeholders]] first. CSR, market share and growth often trade profit now for profit later."
+        },
+        {
+          "type": "text",
+          "text": "Real-world examples for the plans below: automatic enrolment, J.C. Penney and charity giving (consumers); Wales's organ-donation opt-out (nudges); Amazon and Patagonia (firms)."
+        },
+        {
+          "type": "check",
+          "id": "check-velora-data",
+          "prompt": "Velora, a ride-hailing firm, cut its fares in 2024 and again in 2025. $\\begin{array}{c|c|c} \\text{Year} & \\text{Profit (million euros)} & \\text{Market share (\\%)} \\\\ \\hline 2023 & 48 & 21 \\\\ 2024 & 39 & 26 \\\\ 2025 & 33 & 31 \\end{array}$ Which objective do the data fit best?",
+          "hint": "What rose while profit fell, and what did Velora do to cause it?",
+          "options": [
+            {
+              "text": "market share",
+              "correct": true
+            },
+            {
+              "text": "profit maximization",
+              "correct": false
+            },
+            {
+              "text": "satisficing",
+              "correct": false
+            },
+            {
+              "text": "corporate social responsibility",
+              "correct": false
+            }
+          ],
+          "explain": "Velora cut fares, profit fell and its share rose 10 percentage points: it traded profit for share. Satisficing explains accepting less profit, not fare cuts to win share.",
+          "verify": {
+            "kind": "choice",
+            "truth": "market share"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-best-evaluation",
+          "prompt": "A student writes: \"Automatic enrolment raised pension saving, so nudges are the best way to change behaviour.\" Which point evaluates this claim best?",
+          "hint": "Evaluation tests whether the claim holds beyond one case.",
+          "options": [
+            {
+              "text": "large trials by government nudge units found much smaller average effects",
+              "correct": true
+            },
+            {
+              "text": "automatic enrolment makes joining the pension the default",
+              "correct": false
+            },
+            {
+              "text": "workers can still opt out of the pension scheme",
+              "correct": false
+            },
+            {
+              "text": "Thaler and Sunstein made nudge theory popular",
+              "correct": false
+            }
+          ],
+          "explain": "The others only restate facts. Smaller effects in large trials question whether one success generalizes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "large trials by government nudge units found much smaller average effects"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-utility",
+          "question": "Using real-world examples, discuss whether consumers always seek to maximize utility. [15]",
+          "steps": [
+            "Plan: define utility and rational consumer choice; the three assumptions; for: repeated, cheap purchases that are easy to compare (milk, bus fares); against: UK automatic enrolment (inertia, bounded self-control), J.C. Penney 2012 (anchoring), UK charity giving (bounded selfishness); test \"always\"; no diagram needed.",
+            "Write one evaluation paragraph and the judgement in full (below)."
+          ],
+          "answer": "Evaluation paragraph: A pension raises long-run utility, yet in 2012, as UK automatic enrolment began, only 55% of eligible employees saved in a workplace pension. Once joining became the default, the share reached 89% in 2024, suggesting that inertia and bounded self-control had kept many out. In 2012 J.C. Penney, a US department store, replaced most sales with everyday prices. Without a \"was\" price to anchor on, its prices stopped looking like bargains; sales fell sharply, and in 2013 it returned to promotions. The British public gave £14 billion to charity in 2025 (CAF UK Giving Report 2026): bounded selfishness, though giving fits utility maximization if helping brings satisfaction. (Top band: examples developed to support the argument; balanced evaluation.) Judgement: in simple, repeated purchases consumers come close to maximizing utility, so the assumption is a useful guide. In rare, complex or long-run choices it often fails, so \"always\" is too strong. (Top band: a judgement that follows from the evaluation.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "automatic enrolment 55% (2012) to 89% (2024): inertia and bounded self-control; J.C. Penney 2012 lost its anchor price, sales fell; charity giving shows bounded selfishness; judgement: close to the model in simple repeated purchases, so 'always' too strong",
+            "requires": [
+              [
+                "automatic enrolment"
+              ],
+              [
+                "inertia"
+              ],
+              [
+                "anchor"
+              ],
+              [
+                "J.C. Penney"
+              ],
+              [
+                "bounded selfishness"
+              ],
+              [
+                "always"
+              ],
+              [
+                "Judgement"
+              ]
+            ],
+            "forbids": [
+              "consumers never maximize utility",
+              "demand increases"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-nudges",
+          "question": "Using real-world examples, evaluate the effectiveness of nudges in changing consumer behaviour. [15]",
+          "steps": [
+            "Plan: define nudge and default choice; analysis: inertia and bounded self-control keep people in the default; evaluation: size of effect, paternalism, low cost, alternatives; examples: UK automatic enrolment, Wales, DellaVigna and Linos.",
+            "Write one evaluation paragraph and the judgement in full (below)."
+          ],
+          "answer": "Evaluation paragraph: Nudges work best when one decision sets what happens for years: UK automatic enrolment, which lets workers opt out, lifted pension saving from 55% to 89% of eligible employees between 2012 and 2024. Wales made organ donation opt-out in December 2015, yet donation rates had not risen at its first evaluation. Across 126 trials by two US nudge units, DellaVigna and Linos (2022) found an average effect of only 1.4 percentage points. (Top band: examples developed to support the argument; balanced evaluation.) Judgement: nudges are a cheap, effective tool when inertia is the main barrier and a default can do the work, as with pensions. Where a large change is needed, they are too weak alone and work best alongside taxes or regulation. (Top band: a judgement that follows from the evaluation.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "defaults effective (UK automatic enrolment 55% to 89%); Wales opt-out early rates did not rise; nudge-unit trials small average effect; judgement: effective where inertia is the barrier, too weak alone otherwise",
+            "requires": [
+              [
+                "automatic enrolment"
+              ],
+              [
+                "opt out"
+              ],
+              [
+                "Wales"
+              ],
+              [
+                "DellaVigna and Linos"
+              ],
+              [
+                "inertia"
+              ],
+              [
+                "Judgement"
+              ],
+              [
+                "alongside",
+                "too weak"
+              ]
+            ],
+            "forbids": [
+              "nudges always work",
+              "a nudge is a tax"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-objectives",
+          "question": "Using real-world examples, evaluate the claim that a firm's main objective is always to maximize profit. [15]",
+          "steps": [
+            "Plan: define profit maximization (MC = MR, first figure) and the alternatives (CSR, market share, satisficing, growth; second figure); for: shareholders want the highest return, profit funds investment, competition pushes firms towards it; against: managers aren't owners, CSR, market share, MC and MR rarely known; examples: Amazon 1997, Patagonia 2022.",
+            "Write one evaluation paragraph and the judgement in full (below)."
+          ],
+          "answer": "Evaluation paragraph: In its 1997 letter to shareholders, Amazon said it would invest for long-term market leadership rather than short-term profitability. Yet leadership was meant to bring larger profits later, so this can be long-run profit maximization. Patagonia is a stronger counterexample: in September 2022 its founding family transferred ownership to a trust and a non-profit, so profits not reinvested go to fighting the environmental crisis. (Top band: examples developed to support the argument; balanced evaluation.) Judgement: for most listed companies, profit stays the main objective in the long run, because shareholders can replace managers. In the short run, and where owners have other goals, CSR, market share or growth can come first, so \"always\" is too strong. (Top band: a judgement that follows from the evaluation.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Amazon: market leadership over short-term profit but possibly long-run profit maximization; Patagonia: profits to environment; judgement: profit main long-run aim for listed firms, not always",
+            "requires": [
+              [
+                "Amazon"
+              ],
+              [
+                "market leadership"
+              ],
+              [
+                "Patagonia"
+              ],
+              [
+                "long run"
+              ],
+              [
+                "short run"
+              ],
+              [
+                "shareholders"
+              ],
+              [
+                "Judgement"
+              ]
+            ],
+            "forbids": [
+              "firms never maximize profit"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "All three plans reach 13–15. Technique: {{lesson:5.2}}."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Profit maximization: produce where } \\text{MC} = \\text{MR} \\text{ (MC cutting MR from below)} \\\\ \\text{MC: extra cost of one more unit; MR: extra revenue from one more unit;} \\\\ \\text{price is read from AR} = \\text{D at that output}\\end{gathered}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Nudge: a change in choice architecture that steers behaviour without banning options or significantly changing incentives. Tools: default choice (applies if you do nothing), restricted choice (fewer options), mandated choice (you must decide). A tax, subsidy or ban is not a nudge.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Rational consumer choice assumes consumer rationality, utility maximization and perfect information. Behavioural economics finds limits: imperfect information, bounded rationality, self-control and selfishness, and biases such as rules of thumb, anchoring, framing and availability.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Market share (\\%)} = \\dfrac{\\text{firm's sales}}{\\text{total sales in the market}} \\times 100 \\\\ \\text{sales measured the same way (value or volume) on top and bottom}\\end{gathered}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Diagram: profit maximization. Axes costs, revenue and output; AR = D, MR twice as steep (straight-line AR), MC cutting a U-shaped AC at its minimum. Output where MC = MR, price on AR = D, abnormal profit = (price − AC) × output.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Alternatives to profit maximization: CSR, market share, satisficing (a satisfactory, not maximum, profit) and growth. They usually mean less profit in the short run; some aim at more profit in the long run.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling a tax, subsidy or ban a nudge. A nudge changes how choices are presented and leaves every option open at little cost.",
+    "Mixing up anchoring and framing. Anchoring is judging against a reference number (an \"original\" price); framing is the same facts presented differently.",
+    "Using P = MC as the profit-maximizing rule. Profit is greatest where MC = MR; P = MC is the condition for allocative efficiency.",
+    "Saying a firm makes a loss once it produces beyond MC = MR. Each extra unit lowers profit, but total profit can still be positive, as area b shows."
+  ],
+  "examTips": [
+    "\"Explain\" on Paper 1 (a), 10 marks: define the bias, give an example, and write the chain to why utility isn't maximized. For Paper 1 (b), a 2023 mark scheme needed no diagram for a utility question; a 2026 one on business objectives rewarded the MC = MR diagram.",
+    "\"Discuss\" or \"Evaluate\" on Paper 1 (b), 15 marks: test the absolute word (\"always\", \"main\"), develop a dated real-world example, and end with a judgement that says when the claim holds. Technique: {{lesson:5.2}}.",
+    "\"Define\" a nudge with both parts: it changes how choices are presented, and it neither bans options nor significantly changes incentives."
+  ],
+  "readingMinutes": 34
+}

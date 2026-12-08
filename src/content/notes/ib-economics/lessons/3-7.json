@@ -1,0 +1,954 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "3.7",
+  "slug": "unemployment",
+  "title": "Unemployment",
+  "level": "SL",
+  "topic": 3,
+  "summary": "[[unemployment|Unemployment]] means being able and willing to work, and looking, but without a job. You'll calculate the [[unemployment-rate|unemployment rate]], see why it can mislead, explain the four causes with diagrams, and weigh the costs.",
+  "goals": [
+    {
+      "text": "Calculate the unemployment rate from data and explain why unemployment is hard to measure.",
+      "bullets": [
+        "3.3.3",
+        "3.3.C2"
+      ]
+    },
+    {
+      "text": "Use an AD/AS diagram with a [[deflationary-gap|deflationary gap]] to explain cyclical (demand-deficient) unemployment.",
+      "bullets": [
+        "3.3.4",
+        "3.3.D2"
+      ]
+    },
+    {
+      "text": "Explain structural, frictional and seasonal causes, with diagrams of a fall in the demand for [[labour|labour]] and a [[minimum-wage|minimum wage]].",
+      "bullets": [
+        "3.3.4",
+        "3.3.D2"
+      ]
+    },
+    {
+      "text": "Explain the [[natural-rate-of-unemployment|natural rate of unemployment]] and why [[full-employment|full employment]] isn't zero unemployment.",
+      "bullets": [
+        "3.3.4"
+      ]
+    },
+    {
+      "text": "Evaluate the personal, social and economic costs of unemployment, using real-world examples and data.",
+      "bullets": [
+        "3.3.5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "2.8",
+    "2.10",
+    "3.2",
+    "3.4",
+    "3.5"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "unemployment rate calculation",
+    "types of unemployment",
+    "cyclical vs structural unemployment",
+    "natural rate of unemployment",
+    "costs of unemployment",
+    "hidden unemployment"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-minimum-wage",
+      "prompt": "The equilibrium wage for warehouse workers is 11 dollars an hour. The government sets a minimum wage of 13 dollars. What happens in this labour market?",
+      "hint": "A minimum wage above equilibrium is a [[price-floor|price floor]]. Compare workers wanted with people wanting jobs.",
+      "options": [
+        {
+          "text": "more people want warehouse jobs than firms want to hire",
+          "correct": true
+        },
+        {
+          "text": "firms want to hire more warehouse workers than want the jobs",
+          "correct": false
+        },
+        {
+          "text": "nothing changes, because the minimum wage is above equilibrium",
+          "correct": false
+        },
+        {
+          "text": "the supply of warehouse workers shifts to the left",
+          "correct": false
+        }
+      ],
+      "explain": "At 13 dollars the quantity of labour supplied rises and the quantity demanded falls, leaving a surplus of labour. Revise it in {{lesson:2.10}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "more people want warehouse jobs than firms want to hire"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-deflationary-gap",
+      "prompt": "On an AD/AS diagram, AD meets SRAS to the left of LRAS. What does this show?",
+      "hint": "LRAS stands at potential output. Is real GDP above or below it?",
+      "options": [
+        {
+          "text": "a deflationary gap: real GDP is below potential output",
+          "correct": true
+        },
+        {
+          "text": "an inflationary gap: real GDP is above potential output",
+          "correct": false
+        },
+        {
+          "text": "deflation: the average price level is falling",
+          "correct": false
+        },
+        {
+          "text": "full employment: real GDP equals potential output",
+          "correct": false
+        }
+      ],
+      "explain": "Real GDP left of LRAS is below potential output, so some resources, including workers, are idle. Revise it in {{lesson:3.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a deflationary gap: real GDP is below potential output"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-mobility",
+      "prompt": "A laid-off steelworker could join software firms in her own town, but only after two years of training. Which kind of labour mobility is low?",
+      "hint": "The jobs are in her town. What stops her taking one?",
+      "options": [
+        {
+          "text": "occupational mobility",
+          "correct": true
+        },
+        {
+          "text": "geographical mobility",
+          "correct": false
+        },
+        {
+          "text": "both kinds equally",
+          "correct": false
+        }
+      ],
+      "explain": "Moving isn't the problem; changing occupation is. Revise [[factor-mobility|factor mobility]] in {{lesson:2.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "occupational mobility"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "measuring",
+      "heading": "Measuring unemployment",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Dana left school in June and applies for jobs every week; her grandfather has retired. Neither has a job, but only Dana is unemployed: she is able, willing and looking for work."
+        },
+        {
+          "type": "definition",
+          "term": "unemployment",
+          "statement": "The situation of people of working age who are without a job but are able and willing to work and are actively seeking work.",
+          "plain": "Wanting a job, looking for one, and not having one."
+        },
+        {
+          "type": "definition",
+          "term": "labour force",
+          "statement": "All people of working age who are either employed or unemployed (without a job but actively seeking work).",
+          "plain": "Everyone who has a job or is looking for one."
+        },
+        {
+          "type": "definition",
+          "term": "unemployment rate",
+          "statement": "The number of unemployed people as a percentage of the labour force.",
+          "plain": "Out of every 100 people in the labour force, how many have no job."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Unemployment rate} = \\frac{\\text{number unemployed}}{\\text{labour force}} \\times 100, \\qquad \\text{labour force} = \\text{employed} + \\text{unemployed}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Divide by the labour force, never the population. Students, retired people and carers who aren't seeking work are in neither the top nor the bottom of the fraction."
+        },
+        {
+          "type": "text",
+          "text": "Two measures. A labour force survey asks households who has a job or has looked for one, using the International Labour Organization's definition, so countries can be compared. A claimant count adds up people on unemployment benefits: quick, but it misses jobseekers who don't claim."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c} \\text{Tarvia, 2025} & \\text{Millions} \\\\ \\hline \\text{Working-age population} & 31.5 \\\\ \\text{Employed (full-time and part-time)} & 22.8 \\\\ \\text{Without a job and actively seeking work} & 1.6 \\\\ \\text{Full-time students} & 3.2 \\\\ \\text{Retired} & 2.9 \\\\ \\text{Others not seeking work} & 1.0 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-rate-tarvia",
+          "question": "Tarvia is an invented country. Using the table, calculate its unemployment rate in 2025. [2]",
+          "steps": [
+            "Labour force = employed + unemployed: $22.8 + 1.6 = 24.4$ million. Students, retired people and others not seeking work are left out.",
+            "Rate: $\\frac{1.6}{24.4} \\times 100 = 6.557\\ldots$, so 6.6% to 1 decimal place.",
+            "Check: dividing by the working-age population, $\\frac{1.6}{31.5} \\times 100 \\approx 5.1\\%$, would understate it."
+          ],
+          "answer": "$\\text{Unemployment rate} \\approx 6.6\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "100*1.6/(22.8 + 1.6)",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rate-lorvan",
+          "prompt": "Lorvan, an invented country (millions):\n\n$\\begin{array}{l|c|c} \\text{Lorvan} & 2024 & 2025 \\\\ \\hline \\text{Employed} & 15.2 & 16.4 \\\\ \\text{Unemployed} & 0.80 & 0.84 \\end{array}$\n\nCalculate Lorvan's unemployment rate in 2025, in %, to 1 decimal place.",
+          "hint": "Find the 2025 labour force first.",
+          "answer": {
+            "value": 4.9,
+            "tolerance": 0
+          },
+          "explain": "$\\frac{0.84}{16.4 + 0.84} \\times 100 \\approx 4.9\\%$, down from 5.0% in 2024. More people were unemployed, yet the rate fell, because the labour force grew faster.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "100*0.84/(16.4 + 0.84)",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-percentage-points",
+          "prompt": "Kalmar's unemployment rate rose from 4.0% to 5.0% in a year. Which statement is correct?",
+          "hint": "Compare the difference between the rates with that change as a share of the starting rate.",
+          "options": [
+            {
+              "text": "it rose by 1 percentage point, a 25% rise in the rate",
+              "correct": true
+            },
+            {
+              "text": "it rose by 1 percentage point, a 20% rise in the rate",
+              "correct": false
+            },
+            {
+              "text": "it rose by 25 percentage points",
+              "correct": false
+            },
+            {
+              "text": "it rose by 1%, the same as 1 percentage point",
+              "correct": false
+            }
+          ],
+          "explain": "5.0 − 4.0 = 1 percentage point; 1 ÷ 4.0 × 100 = 25% of the starting rate. Dividing by 5.0 gives the wrong 20%.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it rose by 1 percentage point, a 25% rise in the rate"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Why the official rate can mislead."
+        },
+        {
+          "type": "definition",
+          "term": "hidden unemployment",
+          "statement": "People without a job who would like one but are not counted as unemployed in official figures, such as discouraged workers who have stopped looking or people moved onto sickness benefits.",
+          "plain": "Jobless people the statistics don't see."
+        },
+        {
+          "type": "definition",
+          "term": "underemployment",
+          "statement": "Workers who have a job but want more hours (involuntary part-time work), or whose job doesn't use their skills; official figures count them as employed.",
+          "plain": "Less work, or lower-skilled work, than you want."
+        },
+        {
+          "type": "text",
+          "text": "1. Discouraged workers leave the labour force, so the rate can fall while no one finds a job."
+        },
+        {
+          "type": "text",
+          "text": "2. A graduate driving a taxi ten hours a week counts as employed."
+        },
+        {
+          "type": "text",
+          "text": "3. Some people counted as unemployed work in the informal economy, so the rate may overstate unemployment."
+        },
+        {
+          "type": "text",
+          "text": "4. Rates differ by region, age, gender and education: a 5% national rate can hide 15% among young people in one town."
+        },
+        {
+          "type": "check",
+          "id": "check-hidden-selvia",
+          "prompt": "Selvia, an invented country (millions):\n\n$\\begin{array}{l|c} \\text{Selvia} & \\text{Millions} \\\\ \\hline \\text{Employed} & 33.0 \\\\ \\text{Unemployed and seeking work} & 2.5 \\\\ \\text{Not in the labour force} & 12.5 \\end{array}$\n\nIts rate is 2.5 ÷ 35.5 × 100 ≈ 7.0%. Which change would lower the official rate without any unemployed person finding work?",
+          "hint": "In each case, what happens to the top and the bottom of the fraction?",
+          "options": [
+            {
+              "text": "50,000 unemployed people stop looking because they think no jobs exist",
+              "correct": true
+            },
+            {
+              "text": "50,000 full-time students start looking for work",
+              "correct": false
+            },
+            {
+              "text": "50,000 employed workers lose their jobs and start looking for work",
+              "correct": false
+            },
+            {
+              "text": "50,000 workers retire from their jobs",
+              "correct": false
+            }
+          ],
+          "explain": "Discouraged workers leave both the unemployed and the labour force: 2.45 ÷ 35.45 × 100 ≈ 6.9%, hidden unemployment. The others raise the rate, retirements only slightly.",
+          "verify": {
+            "kind": "choice",
+            "truth": "50,000 unemployed people stop looking because they think no jobs exist"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cyclical",
+      "heading": "Cyclical (demand-deficient) unemployment",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a [[recession|recession]], orders for new kitchens fall by a third, so a kitchen maker lays off fitters. Their skills are still useful; there just isn't enough spending to employ them."
+        },
+        {
+          "type": "definition",
+          "term": "cyclical unemployment",
+          "statement": "Unemployment caused by too little aggregate demand, usually in a downturn or recession, when real GDP falls below potential output (a deflationary gap); also called demand-deficient unemployment.",
+          "plain": "Jobs lost because the whole economy is spending too little."
+        },
+        {
+          "type": "text",
+          "text": "The chain. Confidence falls (or interest rates rise, or exports slump), so AD shifts left. Firms sell less, so they cut output. Labour is a derived demand, so fewer workers are needed. Real GDP falls below potential output and unemployment rises in many industries at once."
+        },
+        {
+          "type": "figure",
+          "id": "3-7-cyclical",
+          "alt": "Cyclical unemployment shown by a deflationary gap, in the monetarist/new classical AD/AS model. Vertical axis: average price level. Horizontal axis: real GDP. The long-run aggregate supply curve LRAS is vertical at potential output Yp. SRAS slopes up. AD1 meets SRAS on LRAS, at price level P1 and real GDP Yp. An arrow shows aggregate demand falling, so AD shifts left to AD2, which meets SRAS at the lower price level P2 and the lower real GDP Y2. A two-way arrow from Y2 to Yp, just above the real GDP axis, is labelled deflationary gap: the output lost when fewer workers are needed, which is cyclical unemployment.",
+          "caption": "AD falls from AD₁ to AD₂, so real GDP falls from Yp to Y₂: a deflationary gap, with cyclical unemployment."
+        },
+        {
+          "type": "text",
+          "text": "Draw it: 1. Axes \"Average price level\" and \"Real GDP\". 2. LRAS vertical at Yp, and SRAS. 3. AD₁ through their meeting point, with dotted lines to P₁ and Yp. 4. AD₂ to the left, with an arrow. 5. Dotted lines to P₂ and Y₂. 6. Label Y₂ to Yp \"deflationary gap\" (cyclical unemployment)."
+        },
+        {
+          "type": "text",
+          "text": "A Keynesian AS diagram works too, with AD₂ on its flat section below full-employment output Yfe ({{lesson:3.4}}). Monetarist/new classical economists expect falling wages to close the gap in the long run; Keynesians argue it can persist ({{lesson:3.5}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-cyclical",
+          "question": "Using an AD/AS diagram, explain how a fall in business confidence could cause cyclical unemployment. [4]",
+          "steps": [
+            "Draw LRAS at Yp, SRAS, AD₁ shifting left to AD₂, and label the gap from Y₂ to Yp. Chain: confidence, investment, AD, output, jobs."
+          ],
+          "answer": "Lower business confidence makes firms expect lower sales, so they cut investment. Investment is a component of AD, so AD shifts left from AD₁ to AD₂. Real GDP falls from Yp to Y₂ and the average price level from P₁ to P₂. Producing less, firms need fewer workers and lay some off. Real GDP is now below potential output, a deflationary gap from Y₂ to Yp, and the workers laid off for lack of demand are cyclically unemployed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "confidence falls, investment falls, AD shifts left AD1 to AD2, real GDP falls Yp to Y2, fewer workers needed, deflationary gap Y2 to Yp = cyclical unemployment",
+            "requires": [
+              "investment",
+              "AD shifts left",
+              "Y₂",
+              "fewer workers",
+              "deflationary gap",
+              "cyclically unemployed"
+            ],
+            "forbids": [
+              "LRAS shifts left",
+              "SRAS shifts left"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cyclical-figure",
+          "prompt": "Use the cyclical unemployment figure. Which distance shows the deflationary gap?",
+          "hint": "The gap is measured in output, against potential output.",
+          "options": [
+            {
+              "text": "from Y₂ to Yp",
+              "correct": true
+            },
+            {
+              "text": "from P₂ to P₁",
+              "correct": false
+            },
+            {
+              "text": "from 0 to Y₂",
+              "correct": false
+            },
+            {
+              "text": "from 0 to Yp",
+              "correct": false
+            }
+          ],
+          "explain": "Actual output Y₂ is below potential output Yp. P₂ to P₁ is the fall in the price level; the others are whole levels of output.",
+          "verify": {
+            "kind": "choice",
+            "truth": "from Y₂ to Yp"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cyclical-chain",
+          "prompt": "A student writes: \"Higher interest rates reduce consumption, so LRAS shifts left, so real GDP falls and cyclical unemployment rises.\" Which link is wrong?",
+          "hint": "Which curve does consumption belong to?",
+          "options": [
+            {
+              "text": "\"LRAS shifts left\": lower consumption shifts AD left",
+              "correct": true
+            },
+            {
+              "text": "\"reduce consumption\": higher rates make people spend more",
+              "correct": false
+            },
+            {
+              "text": "\"cyclical unemployment rises\": lower output doesn't affect jobs",
+              "correct": false
+            },
+            {
+              "text": "none: every link is correct",
+              "correct": false
+            }
+          ],
+          "explain": "Consumption is part of AD. LRAS shifts only with the quantity or quality of factors, technology, efficiency or institutions.",
+          "verify": {
+            "kind": "choice",
+            "truth": "\"LRAS shifts left\": lower consumption shifts AD left"
+          }
+        }
+      ]
+    },
+    {
+      "id": "other-types",
+      "heading": "Structural, frictional and seasonal unemployment; the natural rate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A coal mine closes in a northern town while software firms in the capital can't fill jobs. More spending won't hire the miners: their skills and homes are in the wrong place."
+        },
+        {
+          "type": "definition",
+          "term": "structural unemployment",
+          "statement": "Long-term unemployment caused by a mismatch between workers' skills or location and the jobs available, arising from changes in demand or technology, or from labour market rigidities.",
+          "plain": "Your skills or your town no longer match the jobs on offer."
+        },
+        {
+          "type": "text",
+          "text": "1. Changes in demand: spending moves away from an industry through foreign competition or new tastes (coal to solar)."
+        },
+        {
+          "type": "text",
+          "text": "2. Changes in technology: automation replaces jobs and creates others needing different skills."
+        },
+        {
+          "type": "text",
+          "text": "3. Labour market rigidities: a minimum wage above equilibrium, unions holding wages up, generous benefits or strict hiring and firing rules stop wages adjusting."
+        },
+        {
+          "type": "text",
+          "text": "4. Low mobility: workers can't easily retrain (occupational) or move to the jobs (geographical)."
+        },
+        {
+          "type": "figure",
+          "id": "3-7-labour-demand-fall",
+          "alt": "A fall in the demand for labour in one industry or region. Vertical axis: wage rate. Horizontal axis: quantity of labour. The supply of labour SL slopes up. The original demand for labour DL1 slopes down and meets SL at wage W1 and quantity of labour Q1. An arrow shows demand for labour falling, so the curve shifts left to DL2. The wage stays at W1, shown by a dashed horizontal line, so firms now employ only Q2, where DL2 meets that line. Q1 workers still want work at W1, so the two-way arrow from Q2 to Q1, just above the quantity axis, is labelled unemployment.",
+          "caption": "Demand for labour in one market falls from DL₁ to DL₂. At W₁ firms employ Q₂, so Q₂ to Q₁ are unemployed."
+        },
+        {
+          "type": "text",
+          "text": "Draw it: 1. Axes \"Wage rate\" and \"Quantity of labour\". 2. SL and DL₁, with dotted lines to W₁ and Q₁. 3. DL₂ to the left, with an arrow. 4. A dashed line at W₁; mark Q₂ where DL₂ meets it. 5. Label Q₂ to Q₁ \"unemployment\"."
+        },
+        {
+          "type": "text",
+          "text": "The chain: demand for the industry's product falls, so DL shifts left. Wages are slow to fall, so at W₁ firms employ only Q₂ while Q₁ want work."
+        },
+        {
+          "type": "figure",
+          "id": "3-7-minimum-wage",
+          "alt": "A minimum wage causing unemployment. Vertical axis: wage rate. Horizontal axis: quantity of labour. The demand for labour DL slopes down and the supply of labour SL slopes up; they meet at the equilibrium wage We and quantity of labour Qe. A horizontal line labelled Minimum wage is drawn at Wmin, above We. At Wmin, firms demand only Qd workers, on DL to the left of Qe, while Qs people want to work, on SL to the right of Qe. The two-way arrow from Qd to Qs is labelled unemployment: the surplus of labour.",
+          "caption": "A minimum wage Wmin above We: firms demand Qd but Qs want work, so Qs − Qd are unemployed."
+        },
+        {
+          "type": "text",
+          "text": "Draw it: 1. Axes \"Wage rate\" and \"Quantity of labour\". 2. DL and SL, with dotted lines to We and Qe. 3. A horizontal \"Minimum wage\" line at Wmin, above We. 4. Mark Qd on DL and Qs on SL. 5. Label Qd to Qs \"unemployment (surplus of labour)\"."
+        },
+        {
+          "type": "text",
+          "text": "The chain: the wage rises from We to Wmin, so the quantity of labour demanded falls to Qd (a movement along DL) and the quantity supplied rises to Qs. The surplus, Qs − Qd, is unemployment. A minimum wage at or below We creates none ({{lesson:2.10}})."
+        },
+        {
+          "type": "definition",
+          "term": "frictional unemployment",
+          "statement": "Short-term unemployment of people who are between jobs, or have just entered the labour force, and are searching for a suitable job.",
+          "plain": "Time spent looking for the right job."
+        },
+        {
+          "type": "definition",
+          "term": "seasonal unemployment",
+          "statement": "Unemployment that occurs when the demand for labour falls at certain times of the year, in industries such as tourism, agriculture and construction.",
+          "plain": "Out of work in the off-season."
+        },
+        {
+          "type": "text",
+          "text": "Frictional unemployment comes from imperfect information about jobs; job-matching websites shorten it. Seasonal unemployment returns every year."
+        },
+        {
+          "type": "text",
+          "text": "The [[natural-rate-of-unemployment|natural rate of unemployment]] is structural + frictional + seasonal unemployment. It is the unemployment left at full employment, when real GDP equals potential output and cyclical unemployment is zero. So total unemployment = natural + cyclical, and full employment isn't zero unemployment."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-structural",
+          "question": "Using a diagram, explain how the closure of the car factories in one region could lead to structural unemployment. [4]",
+          "steps": [
+            "Draw the region's labour market (SL, DL₁ to DL₂, W₁, Q₂ to Q₁), explain why the workers can't switch, then name the type."
+          ],
+          "answer": "The closures mean firms in the region need far fewer car workers, so the demand for labour falls from DL₁ to DL₂. If the wage stays at W₁, firms employ only Q₂ while Q₁ people want work, so Q₂ to Q₁ are unemployed. Their skills are specific to car making (low occupational mobility), and jobs using them may be elsewhere (low geographical mobility), so they stay out of work for long. This is structural unemployment: a mismatch between workers' skills and location and the jobs available.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "closure: demand for labour falls DL1 to DL2; wage W1 sticky, employment Q2, unemployment Q2 to Q1; low occupational and geographical mobility; skills/location mismatch = structural",
+            "requires": [
+              "demand for labour falls",
+              "DL₂",
+              "Q₂",
+              "occupational mobility",
+              "geographical mobility",
+              "mismatch"
+            ],
+            "forbids": [
+              "AD shifts left",
+              "supply of labour falls"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-minimum-wage",
+          "question": "Using a diagram, explain how a minimum wage could cause unemployment. [4]",
+          "steps": [
+            "Draw DL and SL meeting at We and Qe, Wmin above We, Qd and Qs; explain each movement along a curve, then name the gap."
+          ],
+          "answer": "A minimum wage, Wmin, set above the equilibrium wage, We, makes each worker dearer, so the quantity of labour demanded falls from Qe to Qd, a movement along DL. At the higher wage more people want work, so the quantity of labour supplied rises from Qe to Qs. Qs is greater than Qd, a surplus of labour: Qs − Qd people want work at Wmin but can't find it. This comes from a labour market rigidity, so it is structural unemployment.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Wmin above We; quantity of labour demanded falls Qe to Qd; quantity supplied rises Qe to Qs; surplus Qs - Qd = unemployment; rigidity = structural",
+            "requires": [
+              "above the equilibrium wage",
+              "quantity of labour demanded falls",
+              "quantity of labour supplied rises",
+              "surplus of labour",
+              "Qs − Qd",
+              "structural"
+            ],
+            "forbids": [
+              "demand for labour falls",
+              "supply of labour shifts"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-p1a-cyclical-structural",
+          "question": "Explain how cyclical unemployment differs from structural unemployment. [10]",
+          "steps": [
+            "Plan, terms: define cyclical unemployment (too little AD) and structural unemployment (a skills or location mismatch).",
+            "Plan, cyclical: the AD/AS figure, AD₁ to AD₂, the gap from Y₂ to Yp. Chain: AD falls, so output falls, so fewer workers are needed.",
+            "Plan, structural: the labour-market figure, DL₁ to DL₂ at W₁, unemployment from Q₂ to Q₁. Chain: demand or technology changes, so DL falls; skills or homes don't fit the new jobs.",
+            "Explain both, each with its diagram: mark schemes have capped one-type answers at 6."
+          ],
+          "answer": "Paragraph (structural): Automation lowers the demand for one type of labour, so DL shifts left from DL₁ to DL₂. Wages are slow to fall, so at W₁ firms employ only Q₂ while Q₁ want work: Q₂ to Q₁ are unemployed. The new jobs need other skills or are in other towns, and low occupational and geographical mobility stop these workers taking them. (9–10 band: theory fully explained; diagram included and fully explained.)\n\nContrast: cyclical unemployment comes from too little AD across the economy, lasts as long as the deflationary gap and falls as AD recovers; structural unemployment comes from a mismatch in particular industries or regions, can last years and needs supply-side cures such as retraining. (9–10 band: the difference is explained directly.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "structural: automation, DL1 shifts left to DL2, sticky wage W1, employment Q2, unemployment Q2 to Q1, low occupational and geographical mobility; contrast: cyclical = too little AD, lasts as long as the deflationary gap, cured by AD recovering; structural = mismatch, lasts years, cured by retraining",
+            "requires": [
+              "Paragraph",
+              "DL₂",
+              "W₁",
+              "Q₂ to Q₁",
+              "occupational",
+              "geographical",
+              "Contrast",
+              "too little AD",
+              "deflationary gap",
+              "mismatch",
+              [
+                "years",
+                "long-term"
+              ],
+              "retraining",
+              "9–10 band"
+            ],
+            "forbids": [
+              "structural unemployment comes from too little AD",
+              "supply of labour falls",
+              "LRAS shifts left"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-type",
+          "prompt": "Four people are out of work and looking for jobs. Which one is structurally unemployed?",
+          "hint": "Will each person's job come back when the season, the search or the recession ends?",
+          "options": [
+            {
+              "text": "a typesetter replaced by software, with no local jobs using his skills",
+              "correct": true
+            },
+            {
+              "text": "a ski instructor out of work from May to October",
+              "correct": false
+            },
+            {
+              "text": "a nurse between two hospital jobs",
+              "correct": false
+            },
+            {
+              "text": "a builder laid off as spending fell across the economy",
+              "correct": false
+            }
+          ],
+          "explain": "The typesetter's job has gone for good: a skills mismatch. The others are seasonal, frictional and cyclical.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a typesetter replaced by software, with no local jobs using his skills"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-natural-rate",
+          "prompt": "Unemployment in Corvia by cause:\n\n$\\begin{array}{l|c} \\text{Cause} & \\text{\\% of labour force} \\\\ \\hline \\text{Structural} & 3.4 \\\\ \\text{Frictional} & 1.3 \\\\ \\text{Seasonal} & 0.6 \\\\ \\text{Cyclical} & 2.2 \\end{array}$\n\nWhat is Corvia's natural rate of unemployment, in %?",
+          "hint": "Which cause disappears at full employment?",
+          "answer": {
+            "value": 5.3,
+            "tolerance": 0
+          },
+          "explain": "3.4 + 1.3 + 0.6 = 5.3%. Cyclical unemployment is left out; total unemployment is 7.5%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3.4 + 1.3 + 0.6",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-minimum-wage-figure",
+          "prompt": "Use the minimum wage figure. Which distance shows the workers who had jobs at We and lose them under the minimum wage?",
+          "hint": "Compare employment before and after.",
+          "options": [
+            {
+              "text": "from Qd to Qe",
+              "correct": true
+            },
+            {
+              "text": "from Qd to Qs",
+              "correct": false
+            },
+            {
+              "text": "from Qe to Qs",
+              "correct": false
+            },
+            {
+              "text": "from 0 to Qd",
+              "correct": false
+            }
+          ],
+          "explain": "Employment falls from Qe to Qd. Qe to Qs are newcomers drawn in by the higher wage; Qd to Qs, all unemployment, is both groups.",
+          "verify": {
+            "kind": "choice",
+            "truth": "from Qd to Qe"
+          }
+        }
+      ]
+    },
+    {
+      "id": "costs",
+      "heading": "Costs of unemployment",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A town loses its main employer. Workers lose pay, shops lose customers, and the government pays benefits while collecting less tax."
+        },
+        {
+          "type": "text",
+          "text": "Personal costs. 1. Lost income, so lower living standards, debt or poverty. 2. Lost skills and confidence, which grow with time out of work. 3. Stress, poorer health and family strain."
+        },
+        {
+          "type": "text",
+          "text": "Social costs. 4. More poverty and wider inequality. 5. Higher crime, homelessness and social unrest, especially where unemployment is concentrated in one area or age group."
+        },
+        {
+          "type": "text",
+          "text": "Economic costs. 6. Lost output: real GDP below potential, lost for good. 7. Lower tax revenue and higher benefit spending, which widen the budget deficit and carry an opportunity cost. 8. Lower spending and profits. 9. Long-term unemployment erodes skills, which can lower potential output and raise the natural rate."
+        },
+        {
+          "type": "example",
+          "id": "ex-costs-government",
+          "question": "Explain two economic costs of high unemployment for a government. [4]",
+          "steps": [
+            "Cost 1: revenue. Cost 2: spending. Link both to the budget and the opportunity cost."
+          ],
+          "answer": "First, tax revenue falls: unemployed people pay little income tax and spend less, so indirect tax revenue falls too. Second, spending on unemployment benefits rises. Both widen the budget deficit, so the government must borrow more or cut other spending, an opportunity cost: the money could have funded schools or hospitals.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "less tax revenue (income tax, indirect taxes); more spending on unemployment benefits; wider budget deficit; opportunity cost",
+            "requires": [
+              "tax revenue",
+              "unemployment benefits",
+              "budget deficit",
+              "opportunity cost"
+            ],
+            "forbids": [
+              "the government gains"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-budget-cost",
+          "prompt": "Merova's budget, in billion merons, before and during a recession. Nothing else changes.\n\n$\\begin{array}{l|c|c} \\text{Merova} & \\text{Before} & \\text{Recession} \\\\ \\hline \\text{Tax revenue} & 61.5 & 57.3 \\\\ \\text{Unemployment benefits} & 8.4 & 11.1 \\end{array}$\n\nBy how many billion merons does the budget deficit increase?",
+          "hint": "The deficit is spending minus revenue. Which way does each change move that gap?",
+          "answer": {
+            "value": 6.9,
+            "tolerance": 0
+          },
+          "explain": "Revenue falls by 61.5 − 57.3 = 4.2 and spending rises by 11.1 − 8.4 = 2.7; both widen the gap: 4.2 + 2.7 = 6.9. Netting them off (1.5) treats extra spending as revenue.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(61.5 - 57.3) + (11.1 - 8.4)",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-long-run-cost",
+          "prompt": "Which cost of unemployment can lower potential output in the long run?",
+          "hint": "Potential output depends on the quantity and quality of the factors of production.",
+          "options": [
+            {
+              "text": "skills lost by people unemployed for a long time",
+              "correct": true
+            },
+            {
+              "text": "higher spending on unemployment benefits this year",
+              "correct": false
+            },
+            {
+              "text": "lower income tax revenue this year",
+              "correct": false
+            },
+            {
+              "text": "output lost while real GDP is below potential this year",
+              "correct": false
+            }
+          ],
+          "explain": "Lost skills lower the quality of labour, so LRAS can shift left. Output lost this year is real GDP below potential, not a fall in potential.",
+          "verify": {
+            "kind": "choice",
+            "truth": "skills lost by people unemployed for a long time"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate-apply",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 (b) and Paper 2 (g) can ask you to evaluate the causes or costs of unemployment. Marking: {{lesson:5.2}} and {{lesson:5.3}}. Policies: {{lesson:3.14}}, {{lesson:3.16}} and {{lesson:3.18}}."
+        },
+        {
+          "type": "text",
+          "text": "1. Type and duration. Frictional and seasonal spells are short; cyclical lasts as long as the gap; structural can last years, and every cost grows with time."
+        },
+        {
+          "type": "text",
+          "text": "2. Who bears the cost. The unemployed lose most per person; generous benefits move part of it onto taxpayers."
+        },
+        {
+          "type": "text",
+          "text": "3. Short run versus long run. Cyclical unemployment can fade as AD recovers, or, if it lasts, turn structural as skills erode."
+        },
+        {
+          "type": "text",
+          "text": "4. Policy fit. Higher AD closes a deflationary gap but does little for structural unemployment, which needs training, help to move or reform. Pushing below the natural rate risks inflation."
+        },
+        {
+          "type": "text",
+          "text": "Spain after 2008. Unemployment peaked at 26.1% in 2013, and more than half of the unemployed had been out of work over a year (OECD, \"Faces of joblessness in Spain\", 2018)."
+        },
+        {
+          "type": "text",
+          "text": "United States, 2020. The unemployment rate jumped from 4.4% in March to 14.7% in April 2020, as first reported (Bureau of Labor Statistics, May 2020). The CARES Act added 600 dollars a week to unemployment benefits until the end of July 2020."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-p1b",
+          "question": "Using real-world examples, discuss the extent to which the costs of high unemployment fall on the people who lose their jobs. [15]",
+          "steps": [
+            "Plan. Define unemployment. Diagram: AD shifting left with a deflationary gap (lost output). Analysis: personal, social and economic costs. Examples: Spain after 2008; the US in 2020. Then the paragraph and judgement below."
+          ],
+          "answer": "Evaluation paragraph: the unemployed lose most per person, but how much stays with them depends on the safety net and how long unemployment lasts. In the US the rate jumped to 14.7% in April 2020, yet the CARES Act added 600 dollars a week to benefits, so taxpayers carried much of the lost income. In Spain unemployment peaked at 26.1% in 2013 and more than half of the unemployed had been jobless for over a year; long spells erode skills, so the whole economy loses potential output. (Top band: balanced evaluation with developed real-world examples.) Judgement: in a short recession with generous benefits, much of the cost falls on taxpayers; in long-lasting structural unemployment the heaviest costs fall on the unemployed and their communities. So it depends on duration and the benefit system. (Top band: a judgement supported by the analysis.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "paragraph: unemployed bear most per person but safety net and duration decide; US 14.7% April 2020, CARES Act 600 dollars a week, taxpayers bore much; Spain 26.1% 2013, over half long-term; lost skills lower potential output; judgement: depends on duration and benefits",
+            "requires": [
+              "Evaluation paragraph",
+              "14.7%",
+              "600 dollars",
+              "taxpayers",
+              "26.1%",
+              "over a year",
+              "potential output",
+              "Judgement",
+              "Top band"
+            ],
+            "forbids": [
+              "only the unemployed bear",
+              "unemployment has no cost"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Text C (invented). Brennia's real GDP fell by 2% in 2025 as exports slumped. Coal mines in the north closed as power stations switched to wind and solar. Software and care vacancies in the capital stay unfilled."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} \\text{Brennia} & 2024 & 2025 \\\\ \\hline \\text{Unemployment rate (\\%)} & 5.1 & 7.8 \\\\ \\text{Northern region rate (\\%)} & 8.9 & 14.3 \\\\ \\text{Job vacancies (thousands)} & 210 & 180 \\\\ \\text{Involuntary part-time (\\% of employed)} & 4.0 & 6.2 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-p2g",
+          "question": "Using Text C and your knowledge of economics, evaluate whether the rise in Brennia's unemployment is mainly cyclical. [15]",
+          "steps": [
+            "Plan. Define cyclical and structural unemployment. Diagrams: AD/AS with a deflationary gap; the northern labour market with DL shifting left. Sort the evidence for each, then write the paragraph and judgement below."
+          ],
+          "answer": "Evaluation paragraph: much of the rise looks cyclical: real GDP fell by 2% as exports slumped, shifting AD left into a deflationary gap, and vacancies fell from 210 to 180 thousand. However, the northern rate jumped from 8.9% to 14.3% as mines closed for good while software and care jobs stay unfilled, a mismatch of skills and location that more AD won't cure. The official 7.8% may also understate the problem, as involuntary part-time work rose to 6.2%. (Top band: evaluation using the text and data throughout.) Judgement: the national rise is probably mainly cyclical and should ease as exports recover, but the north faces structural unemployment that needs retraining and help to move. (Top band: a judgement supported by the evidence.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "cyclical: real GDP down 2%, AD left, deflationary gap, vacancies 210 to 180 thousand; structural: northern rate 8.9 to 14.3% after mine closures, unfilled vacancies = mismatch; underemployment 6.2%; judgement: mainly cyclical nationally, structural in the north",
+            "requires": [
+              "Evaluation paragraph",
+              "2%",
+              "deflationary gap",
+              "180 thousand",
+              "14.3%",
+              "mismatch",
+              "6.2%",
+              "Judgement",
+              "Top band"
+            ],
+            "forbids": [
+              "all of the rise is cyclical",
+              "demand for labour rises"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-extract-structural",
+          "prompt": "Use Text C and the Brennia table. Which evidence best suggests some of the unemployment is structural?",
+          "hint": "Structural means jobs and jobless people that don't match.",
+          "options": [
+            {
+              "text": "unfilled software and care vacancies beside a 14.3% rate in the coal region",
+              "correct": true
+            },
+            {
+              "text": "real GDP fell by 2% in 2025",
+              "correct": false
+            },
+            {
+              "text": "exports slumped",
+              "correct": false
+            },
+            {
+              "text": "vacancies fell from 210 to 180 thousand",
+              "correct": false
+            }
+          ],
+          "explain": "Unfilled jobs in one place beside high unemployment in another is a mismatch. The other three point to too little AD.",
+          "verify": {
+            "kind": "choice",
+            "truth": "unfilled software and care vacancies beside a 14.3% rate in the coal region"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Unemployment rate = number unemployed ÷ labour force × 100, where labour force = employed + unemployed (without a job, able, willing and actively seeking work). Never divide by the population."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Natural rate of unemployment = structural + frictional + seasonal. At full employment cyclical unemployment is zero, so unemployment equals the natural rate, not zero."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: cyclical unemployment. Axes Average price level and Real GDP; LRAS at Yp, SRAS, AD shifting left to AD₂: real GDP falls to Y₂, a deflationary gap from Y₂ to Yp."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: structural unemployment. Axes Wage rate and Quantity of labour; DL and SL. DL shifting left at a wage that doesn't fall, or a minimum wage above equilibrium, leaves more people wanting work than firms hire."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Official rates leave out hidden unemployment (e.g. discouraged workers) and count the underemployed as employed, so they can understate joblessness."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Dividing by the population or the working-age population. Divide by the labour force: employed plus unemployed.",
+    "Saying full employment means zero unemployment. Only cyclical unemployment is zero; the natural rate remains.",
+    "Writing \"demand for labour falls\" after a minimum wage. The higher wage causes a fall in the quantity of labour demanded, a movement along DL.",
+    "Drawing structural unemployment on an AD/AS diagram. Use a labour market diagram; AD/AS is for cyclical unemployment.",
+    "Calling a rise from 4% to 6% \"a 2% rise\". It is 2 percentage points."
+  ],
+  "examTips": [
+    "Paper 1 (a) [10]: when a question names two types, explain both, each with its diagram; mark schemes have capped one-type answers at 6.",
+    "Paper 2 \"Calculate\" the unemployment rate: write the formula, show the labour force you used, and give a percentage.",
+    "Paper 2 (c)–(f), \"Using a diagram, explain\" [4]: a diagram or an explanation alone earns at most 2; both earn 3–4.",
+    "Paper 1 (b) [15] on costs: sort them into personal, social and economic, weigh duration and who pays, develop a dated example, and end with a judgement."
+  ],
+  "readingMinutes": 34
+}

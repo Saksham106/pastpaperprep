@@ -1,0 +1,821 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "4.8",
+  "slug": "floating-exchange-rates",
+  "title": "Floating exchange rates",
+  "level": "SL",
+  "topic": 4,
+  "summary": "In a [[floating-exchange-rate|floating exchange rate]] system, a currency's value is set by demand for and supply of it on the foreign exchange market. Money flowing into a country adds to demand for its currency; money flowing out adds to supply. More demand or less supply makes the currency appreciate; less demand or more supply makes it depreciate.",
+  "goals": [
+    {
+      "text": "Explain how demand and supply set a floating exchange rate, and what [[appreciation|appreciation]] and [[depreciation|depreciation]] mean.",
+      "bullets": [
+        "4.5.1"
+      ]
+    },
+    {
+      "text": "Draw the [[exchange-rate|exchange rate]] diagram and show how a shift in demand or supply moves the equilibrium rate.",
+      "bullets": [
+        "4.5.D1"
+      ]
+    },
+    {
+      "text": "Explain which curve each factor shifts: trade, investment flows, money sent home, bets on the currency, inflation, interest and growth gaps, and [[central-bank|central bank]] buying or selling.",
+      "bullets": [
+        "4.5.2"
+      ]
+    },
+    {
+      "text": "Calculate a price in another currency, and the percentage change in a currency's value from data.",
+      "bullets": [
+        "4.5.C1"
+      ]
+    },
+    {
+      "text": "Evaluate how far market forces and a central bank move a floating rate, using real-world examples.",
+      "bullets": [
+        "4.5.1",
+        "4.5.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.3",
+    "3.3",
+    "3.14"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "exchange rate diagram",
+    "currency appreciation and depreciation",
+    "determinants of exchange rates",
+    "demand and supply of a currency",
+    "currency conversion calculation",
+    "floating exchange rate system"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-equilibrium-shift",
+      "prompt": "In the market for apples, demand increases while supply stays the same. What happens to the equilibrium price and quantity?",
+      "hint": "Shift the demand curve right and see where it now meets the supply curve.",
+      "options": [
+        {
+          "text": "both rise",
+          "correct": true
+        },
+        {
+          "text": "the price rises and the quantity falls",
+          "correct": false
+        },
+        {
+          "text": "the price falls and the quantity rises",
+          "correct": false
+        },
+        {
+          "text": "both fall",
+          "correct": false
+        }
+      ],
+      "explain": "Excess demand at the old price bids the price up, and firms raise quantity supplied. Revise it in {{lesson:2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "both rise"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-central-bank-rate",
+      "prompt": "Inflation is well above the target. What is the central bank most likely to do with its [[interest-rate|interest rate]]?",
+      "hint": "It wants to reduce aggregate demand.",
+      "options": [
+        {
+          "text": "raise it",
+          "correct": true
+        },
+        {
+          "text": "cut it",
+          "correct": false
+        },
+        {
+          "text": "leave it and raise income taxes instead",
+          "correct": false
+        }
+      ],
+      "explain": "A higher interest rate makes borrowing dearer, so consumption and investment fall. Income taxes are fiscal policy, set by the government. Revise it in {{lesson:3.14}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "raise it"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "determination",
+      "heading": "How a floating exchange rate is set",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You change 100 US dollars at the airport in Tarrin, an invented country, and get 2,000 tarras. The rate you swapped at is an exchange rate."
+        },
+        {
+          "type": "definition",
+          "term": "exchange rate",
+          "statement": "The price (value) of one currency expressed in terms of another currency, for example the number of tarras that one US dollar buys.",
+          "plain": "How much of one currency you get for one unit of another."
+        },
+        {
+          "type": "text",
+          "text": "Every rate can be written two ways: 1 US dollar = 20 tarras is the same as 1 tarra = 0.05 US dollars."
+        },
+        {
+          "type": "definition",
+          "term": "floating exchange rate",
+          "statement": "An exchange rate determined only by the market forces of demand for and supply of the currency on the foreign exchange market, with no government or central bank intervention to fix or target its value.",
+          "plain": "The currency's price is set by buyers and sellers, like any market price."
+        },
+        {
+          "type": "text",
+          "text": "Treat the euro like a good priced in US dollars. Demand for euros comes from foreigners buying euro-area exports or assets. Supply comes from euro-area residents selling euros to buy imports or foreign assets."
+        },
+        {
+          "type": "text",
+          "text": "Demand slopes down: a cheaper euro makes euro-area goods cheaper abroad, so foreigners buy more and need more euros. Supply slopes up: a dearer euro makes foreign goods cheaper for euro-area buyers, so they import more and sell more euros."
+        },
+        {
+          "type": "figure",
+          "id": "4-8-determination",
+          "alt": "Market for euros in a floating exchange rate system. The vertical axis shows the exchange rate, the price of one euro in US dollars; the horizontal axis shows the quantity of euros. Demand for euros, D€, slopes down. Supply of euros, S€, slopes up. They cross at the equilibrium exchange rate ER1 and quantity of euros Q1, marked with dotted lines to both axes.",
+          "caption": "The equilibrium rate ER₁ is where the quantity of euros demanded equals the quantity supplied."
+        },
+        {
+          "type": "text",
+          "text": "1. Axes: \"Exchange rate (US dollars per euro)\" up the side and \"Quantity of euros\" along the bottom."
+        },
+        {
+          "type": "text",
+          "text": "2. D€ sloping down and S€ sloping up. Mark ER₁ and Q₁ where they cross, with dotted lines to both axes."
+        },
+        {
+          "type": "text",
+          "text": "3. For a change, draw the new curve with a subscript (D€₁ → D€₂), an arrow for the shift, and the new ER₂ and Q₂."
+        },
+        {
+          "type": "text",
+          "text": "Above ER₁, more euros are offered than wanted, so sellers accept fewer dollars per euro and the rate falls. Below ER₁, excess demand pushes it up."
+        },
+        {
+          "type": "definition",
+          "term": "appreciation",
+          "statement": "A rise in the value of a currency against another currency in a floating (or managed) exchange rate system, caused by market forces, so that one unit buys more of the other currency.",
+          "plain": "The currency gets stronger: each unit buys more foreign currency."
+        },
+        {
+          "type": "definition",
+          "term": "depreciation",
+          "statement": "A fall in the value of a currency against another currency in a floating (or managed) exchange rate system, caused by market forces, so that one unit buys less of the other currency.",
+          "plain": "The currency gets weaker: each unit buys less foreign currency."
+        },
+        {
+          "type": "text",
+          "text": "If the euro appreciates against the dollar, the dollar depreciates against the euro. A fall that a government decides in a fixed system is a [[devaluation|devaluation]] instead ({{lesson:4.9}})."
+        },
+        {
+          "type": "figure",
+          "id": "4-8-demand-increase",
+          "alt": "Increase in demand for euros. The vertical axis shows the exchange rate in US dollars per euro; the horizontal axis shows the quantity of euros. Supply of euros, S€, slopes up. Demand for euros shifts right from D€1 to D€2, shown by an arrow. The equilibrium moves from exchange rate ER1 and quantity Q1 to a higher exchange rate ER2 and a larger quantity Q2, each marked with dotted lines to both axes: the euro appreciates.",
+          "caption": "Demand for euros increases: the rate rises to ER₂ and the euro appreciates."
+        },
+        {
+          "type": "figure",
+          "id": "4-8-supply-increase",
+          "alt": "Increase in supply of euros. The vertical axis shows the exchange rate in US dollars per euro; the horizontal axis shows the quantity of euros. Demand for euros, D€, slopes down. Supply of euros shifts right from S€1 to S€2, shown by an arrow. The equilibrium moves from exchange rate ER1 and quantity Q1 to a lower exchange rate ER2 and a larger quantity Q2, each marked with dotted lines to both axes: the euro depreciates.",
+          "caption": "Supply of euros increases: the rate falls to ER₂ and the euro depreciates."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l} \\text{Change in the market for a currency} & \\text{Effect on the currency} \\\\ \\hline \\text{Demand increases (shifts right)} & \\text{appreciates} \\\\ \\text{Demand decreases (shifts left)} & \\text{depreciates} \\\\ \\text{Supply increases (shifts right)} & \\text{depreciates} \\\\ \\text{Supply decreases (shifts left)} & \\text{appreciates} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-tea-exports-diagram",
+          "question": "Tarrin exports tea. A health trend raises the demand for Tarrin tea abroad. Using an exchange rate diagram, explain the likely effect on the value of the tarra. [4]",
+          "steps": [
+            "Diagram: \"Exchange rate (US dollars per tarra)\" against \"Quantity of tarras\", with D₁, S, ER₁ and Q₁, then D₂, ER₂ and Q₂.",
+            "Chain: buyers pay in tarras, so demand for tarras shifts right, so excess demand at ER₁ raises the rate.",
+            "A correct diagram or a correct explanation alone earns 1–2 marks; both earn 3–4."
+          ],
+          "answer": "Foreign buyers of Tarrin tea must pay in tarras, so they buy tarras on the foreign exchange market. The demand for tarras increases, shifting it right from D₁ to D₂. At ER₁ there is now excess demand for tarras, so the exchange rate rises to ER₂. The tarra appreciates, and the quantity traded rises from Q₁ to Q₂.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "tea buyers must buy tarras; demand for tarras shifts right; excess demand at ER1; rate rises to ER2; tarra appreciates",
+            "requires": [
+              "buy tarras",
+              "demand for tarras",
+              "shifting it right",
+              "excess demand",
+              "appreciates"
+            ],
+            "forbids": [
+              "supply of tarras shifts",
+              "depreciates",
+              "devaluation"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-read-supply-figure",
+          "prompt": "Use the figure where the supply of euros shifts from S€₁ to S€₂. A student writes: \"More euros are traded, so the euro has appreciated.\" What is wrong?",
+          "hint": "Which axis shows the value of the euro?",
+          "options": [
+            {
+              "text": "the rate fell from ER₁ to ER₂, so the euro depreciated",
+              "correct": true
+            },
+            {
+              "text": "nothing: a larger quantity Q₂ means a stronger euro",
+              "correct": false
+            },
+            {
+              "text": "the euro was devalued, because supply shifted",
+              "correct": false
+            },
+            {
+              "text": "the dollar depreciated against the euro as well",
+              "correct": false
+            }
+          ],
+          "explain": "The euro's value is on the vertical axis, and it fell. That is a depreciation, not a devaluation, and the dollar appreciated against the euro.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the rate fell from ER₁ to ER₂, so the euro depreciated"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-curve-imports",
+          "prompt": "Euro-area households buy more cars from Japan. In the market for euros, priced in yen, what happens?",
+          "hint": "To pay Japanese car makers they need yen. What do they give up to get them?",
+          "options": [
+            {
+              "text": "the supply of euros shifts right, and the euro depreciates",
+              "correct": true
+            },
+            {
+              "text": "the demand for euros shifts left, and the euro depreciates",
+              "correct": false
+            },
+            {
+              "text": "the supply of euros shifts left, and the euro appreciates",
+              "correct": false
+            },
+            {
+              "text": "the demand for euros shifts right, and the euro appreciates",
+              "correct": false
+            }
+          ],
+          "explain": "Buyers sell euros for yen, so the supply of euros increases. Demand for euros, from buyers of euro-area goods and assets, is unchanged.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the supply of euros shifts right, and the euro depreciates"
+          }
+        }
+      ]
+    },
+    {
+      "id": "factors",
+      "heading": "What shifts demand for and supply of a currency",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The rule behind every factor: money coming into a country buys its currency, adding to demand. Money leaving sells it, adding to supply."
+        },
+        {
+          "type": "definition",
+          "term": "foreign direct investment (FDI)",
+          "statement": "Long-term investment by a firm in productive assets in another country, such as building a factory or buying a stake of usually 10% or more in a foreign firm, which gives it a lasting say in how that firm is run.",
+          "plain": "A firm setting up or buying a business abroad, and running it."
+        },
+        {
+          "type": "definition",
+          "term": "multinational corporation (MNC)",
+          "statement": "A firm that owns or controls production units, such as factories, offices or mines, in more than one country.",
+          "plain": "A company that produces in several countries."
+        },
+        {
+          "type": "definition",
+          "term": "portfolio investment",
+          "statement": "The purchase of financial assets in another country, such as shares or government bonds, or holding bank deposits abroad, to earn a return without gaining control of the firms.",
+          "plain": "Buying foreign shares, bonds or deposits for the income, not to run a business."
+        },
+        {
+          "type": "definition",
+          "term": "remittances",
+          "statement": "Transfers of money (income) that people working abroad send back to their families in their home country.",
+          "plain": "Wages sent home by workers living in another country."
+        },
+        {
+          "type": "definition",
+          "term": "speculation",
+          "statement": "Buying or selling a currency in order to make a profit from an expected future change in its exchange rate.",
+          "plain": "Betting on which way a currency will move."
+        },
+        {
+          "type": "text",
+          "text": "1. Exports and imports. Foreign buyers of Tarrin's exports pay in tarras, so more exports raise demand for tarras. Tarrin's importers sell tarras for foreign currency, so more imports raise supply."
+        },
+        {
+          "type": "text",
+          "text": "2. FDI. Inward: a foreign MNC building a plant in Tarrin buys tarras, so demand rises. Outward: a Tarrin firm investing abroad sells tarras, so supply rises."
+        },
+        {
+          "type": "text",
+          "text": "3. Portfolio investment. Inward flows raise demand for tarras; outward flows raise supply. Portfolio money can leave within days, making a currency more volatile than FDI does."
+        },
+        {
+          "type": "text",
+          "text": "4. Remittances. Money sent home by Tarrin citizens abroad is changed into tarras, so demand rises. Wages sent abroad by foreign workers in Tarrin raise supply."
+        },
+        {
+          "type": "text",
+          "text": "5. Relative [[inflation|inflation]]. If Tarrin's inflation is higher than its trading partners', its exports become less competitive, so demand for tarras falls. Imports become relatively cheaper, so supply of tarras rises. The tarra depreciates."
+        },
+        {
+          "type": "figure",
+          "id": "4-8-inflation",
+          "alt": "Higher relative inflation in Tarrin, in the market for tarras. The vertical axis shows the exchange rate in US dollars per tarra; the horizontal axis shows the quantity of tarras. Demand for tarras shifts left from D1 to D2, and supply of tarras shifts right from S1 to S2, each shown by an arrow. The equilibrium moves from exchange rate ER1 and quantity Q1 to a lower exchange rate ER2 and a smaller quantity Q2, each marked with dotted lines to both axes: the tarra depreciates.",
+          "caption": "Higher relative inflation in Tarrin: the tarra depreciates."
+        },
+        {
+          "type": "text",
+          "text": "6. Relative interest rates. If Tarrin's [[interest-rate|interest rate]] rises above rates abroad, foreign investors buy tarras to hold Tarrin's deposits and bonds, so demand rises. The tarra appreciates. What attracts them is the [[real-interest-rate|real interest rate]], the rate adjusted for inflation."
+        },
+        {
+          "type": "text",
+          "text": "7. Relative growth rates. Faster growth in Tarrin raises incomes and imports, so supply of tarras rises. It also attracts FDI and portfolio investment, so demand rises. Which effect is bigger decides the direction. Faster growth abroad raises Tarrin's exports, so demand for tarras rises."
+        },
+        {
+          "type": "text",
+          "text": "8. Speculation. Traders who expect the tarra to appreciate buy tarras now, so demand rises and the tarra does appreciate: the expectation can fulfil itself. Expected depreciation leads them to sell."
+        },
+        {
+          "type": "text",
+          "text": "9. Central bank intervention. Tarrin's [[central-bank|central bank]] can buy tarras with its foreign currency reserves, raising demand, or sell tarras, raising supply. In a pure float it never does; a currency steered often is a [[managed-exchange-rate|managed exchange rate]] ({{lesson:4.9}})."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you link these flows to the current and financial accounts of the balance of payments.",
+          "lesson": "4.11"
+        },
+        {
+          "type": "example",
+          "id": "ex-inflation-diagram",
+          "question": "Inflation in Tarrin is 9% a year; in its main trading partners it is about 2%. Using an exchange rate diagram, explain the likely effect on the value of the tarra. [4]",
+          "steps": [
+            "Diagram: the market for tarras, with D₁, S₁, ER₁ and Q₁, then D₂, S₂, ER₂ and Q₂.",
+            "Either shift alone, drawn and explained, can earn full marks. If you show both, the diagram must match the words: a mismatch caps the answer."
+          ],
+          "answer": "Inflation in Tarrin is higher than in its trading partners, so Tarrin's goods become relatively more expensive. Foreign buyers buy fewer of Tarrin's exports and need fewer tarras: demand for tarras shifts left from D₁ to D₂. Tarrin's residents buy more of the relatively cheaper imports and sell more tarras: supply of tarras shifts right from S₁ to S₂. The rate falls from ER₁ to ER₂, so the tarra depreciates.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "higher relative inflation; exports less competitive so demand for tarras shifts left; imports relatively cheaper so supply shifts right; rate falls; tarra depreciates",
+            "requires": [
+              "higher than in its trading partners",
+              "relatively",
+              "demand for tarras shifts left",
+              "supply of tarras shifts right",
+              "depreciates"
+            ],
+            "forbids": [
+              "appreciates",
+              "devaluation",
+              "demand for tarras shifts right"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-net-flows",
+          "prompt": "In one month these flows pass through Tarrin's foreign exchange market. Ignoring all other flows, what pressure do they put on the tarra at today's rate?\n\n$\\begin{array}{l|c} \\text{Flow} & \\text{Billions of tarras} \\\\ \\hline \\text{Exports of goods and services} & 46 \\\\ \\text{Imports of goods and services} & 52 \\\\ \\text{Inward FDI} & 7 \\\\ \\text{Outward portfolio investment} & 4 \\\\ \\text{Remittances received from abroad} & 6 \\end{array}$",
+          "hint": "Sort each flow: does it buy tarras (demand) or sell them (supply)? Add up each side.",
+          "options": [
+            {
+              "text": "upward pressure, because more tarras are demanded than supplied",
+              "correct": true
+            },
+            {
+              "text": "downward pressure, because imports exceed exports",
+              "correct": false
+            },
+            {
+              "text": "no pressure, because the flows balance",
+              "correct": false
+            },
+            {
+              "text": "downward pressure, because inward FDI adds to the supply of tarras",
+              "correct": false
+            }
+          ],
+          "explain": "Demand: 46 + 7 + 6 = 59 billion. Supply: 52 + 4 = 56 billion. Demand exceeds supply, so the tarra tends to appreciate even though imports exceed exports.",
+          "verify": {
+            "kind": "choice",
+            "truth": "upward pressure, because more tarras are demanded than supplied"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-interest-shift",
+          "prompt": "Tarrin's central bank raises its interest rate from 4% to 6%, while rates abroad stay at 3% and inflation everywhere is unchanged. On an exchange rate diagram for the tarra, what should you draw?",
+          "hint": "Who wants tarras now, and why?",
+          "options": [
+            {
+              "text": "demand for tarras shifting right, and the rate rising",
+              "correct": true
+            },
+            {
+              "text": "supply of tarras shifting right, and the rate falling",
+              "correct": false
+            },
+            {
+              "text": "demand for tarras shifting left, and the rate falling",
+              "correct": false
+            },
+            {
+              "text": "a movement along demand, with no shift",
+              "correct": false
+            }
+          ],
+          "explain": "With inflation unchanged, Tarrin's real return rises above that abroad. Foreign investors buy tarras for Tarrin's deposits and bonds, so demand shifts right.",
+          "verify": {
+            "kind": "choice",
+            "truth": "demand for tarras shifting right, and the rate rising"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-intervention-shift",
+          "prompt": "Tarrin's central bank sells US dollars from its reserves to buy tarras. On an exchange rate diagram for the tarra, which curve shifts, and which way?",
+          "hint": "Track the tarras, not the dollars.",
+          "options": [
+            {
+              "text": "demand for tarras shifts right, and the tarra appreciates",
+              "correct": true
+            },
+            {
+              "text": "supply of tarras shifts left, and the tarra appreciates",
+              "correct": false
+            },
+            {
+              "text": "supply of tarras shifts right, and the tarra depreciates",
+              "correct": false
+            }
+          ],
+          "explain": "The central bank is an extra buyer of tarras, so demand shifts right and the rate rises. Private sellers offer as many tarras as before, so supply doesn't shift.",
+          "verify": {
+            "kind": "choice",
+            "truth": "demand for tarras shifts right, and the tarra appreciates"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-growth-chain",
+          "prompt": "A student writes: \"Tarrin grows faster than its trading partners, so incomes in Tarrin rise, so demand for tarras rises, so the tarra appreciates.\" Which link is wrong?",
+          "hint": "Tarrin's households buy imports. Do they buy or sell tarras to do it?",
+          "options": [
+            {
+              "text": "\"so demand for tarras rises\": higher incomes raise imports, which increases the supply of tarras",
+              "correct": true
+            },
+            {
+              "text": "\"so incomes in Tarrin rise\": faster growth lowers incomes",
+              "correct": false
+            },
+            {
+              "text": "\"so the tarra appreciates\": higher demand makes a currency depreciate",
+              "correct": false
+            },
+            {
+              "text": "none: every link is correct",
+              "correct": false
+            }
+          ],
+          "explain": "Households pay for imports by selling tarras. Growth can also raise demand for tarras through FDI and portfolio inflows, but the chain doesn't say so.",
+          "verify": {
+            "kind": "choice",
+            "truth": "\"so demand for tarras rises\": higher incomes raise imports, which increases the supply of tarras"
+          }
+        }
+      ]
+    },
+    {
+      "id": "calculations",
+      "heading": "Calculations: prices in another currency and changes in value",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Price in currency B} = \\text{price in currency A} \\times (\\text{units of B per 1 unit of A})",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "If the rate is given as units of A per 1 unit of B, divide instead. Check the size: the price in the lower-value currency, like the tarra, is the bigger number."
+        },
+        {
+          "type": "example",
+          "id": "ex-price-in-dollars",
+          "question": "A rug sells for 2,600 tarras in Tarrin. The exchange rate is 1 US dollar = 20 tarras. Calculate the price of the rug in US dollars. [2]",
+          "steps": [
+            "The rate is per dollar and you start in tarras, so divide: $2{,}600 \\div 20 = 130$.",
+            "Check: one dollar buys many tarras, so the dollar price should be the smaller number. It is."
+          ],
+          "answer": "$\\text{Price} = \\$130.00$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "2600/20",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-price-table",
+          "prompt": "A student in Tarrin buys a textbook online for 36 euros. Use the table: what is its price in tarras?\n\n$\\begin{array}{l|c} \\text{Currency} & \\text{Units per 1 tarra} \\\\ \\hline \\text{US dollars} & 0.05 \\\\ \\text{euros} & 0.045 \\\\ \\text{Japanese yen} & 7.5 \\end{array}$",
+          "hint": "The rate is per tarra and you start in euros. Multiply or divide?",
+          "answer": {
+            "value": 800,
+            "tolerance": 0
+          },
+          "explain": "$36 \\div 0.045 = 800$ tarras. Multiplying gives about 1.62 tarras for a whole book: a sign of the wrong operation.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "36/0.045",
+            "dp": 0
+          }
+        },
+        {
+          "type": "formula",
+          "tex": "\\%\\text{ change in the value of A} = \\dfrac{\\text{new rate} - \\text{old rate}}{\\text{old rate}} \\times 100, \\quad \\text{rate} = \\text{units of B per 1 unit of A}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Positive is an appreciation of A against B; negative is a depreciation. If the data give units of A per unit of B, turn each rate round first ($1 \\div \\text{rate}$), or you will find B's change instead."
+        },
+        {
+          "type": "figure",
+          "id": "4-8-tarra-data",
+          "alt": "Market for the tarra with numbers. The vertical axis shows the exchange rate in US dollars per tarra, from 0 to 0.08; the horizontal axis shows the quantity of tarras in billions per month, from 0 to 100. Supply of tarras, S, slopes up. Demand for tarras shifts left from D1 to D2, shown by an arrow. The first equilibrium is at 0.05 US dollars per tarra and 40 billion tarras a month; the new equilibrium is at 0.04 US dollars per tarra and 30 billion tarras a month, each marked with dotted lines to both axes.",
+          "caption": "A fall in demand for tarras: the rate falls from 0.05 to 0.04 US dollars per tarra."
+        },
+        {
+          "type": "example",
+          "id": "ex-tarra-change",
+          "question": "Use the figure. Calculate the percentage change in the value of the tarra against the US dollar. [2]",
+          "steps": [
+            "The rates are already per tarra: old 0.05, new 0.04 US dollars.",
+            "$\\dfrac{0.04 - 0.05}{0.05} \\times 100 = -20$, so the tarra depreciated by 20%.",
+            "The rug now costs $2{,}600 \\times 0.04 = 104$ US dollars instead of 130: Tarrin's exports are cheaper abroad."
+          ],
+          "answer": "$\\%\\text{ change in the value of the tarra} = -20\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(0.04-0.05)/0.05*100",
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dollar-change",
+          "prompt": "Use the figure. By what percentage did the US dollar appreciate against the tarra?",
+          "hint": "Turn each rate round to tarras per dollar first.",
+          "answer": {
+            "value": 25,
+            "tolerance": 0
+          },
+          "explain": "Tarras per dollar went from $1 \\div 0.05 = 20$ to $1 \\div 0.04 = 25$: a rise of $\\tfrac{5}{20} \\times 100 = 25\\%$. Not 20%: each change uses its own starting rate.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(1/0.04 - 1/0.05)/(1/0.05)*100",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-euro-change",
+          "prompt": "Calculate the percentage change in the value of the tarra against the euro from January to July, to 1 decimal place. Use a minus sign if it fell.\n\n$\\begin{array}{l|c} \\text{Month} & \\text{Euros per 1 tarra} \\\\ \\hline \\text{January} & 0.040 \\\\ \\text{April} & 0.043 \\\\ \\text{July} & 0.046 \\end{array}$",
+          "hint": "January is the old rate and July the new one.",
+          "answer": {
+            "value": 15,
+            "tolerance": 0.05
+          },
+          "explain": "$\\dfrac{0.046 - 0.040}{0.040} \\times 100 = 15.0\\%$: the tarra appreciated against the euro. April isn't needed.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(0.046-0.040)/0.040*100",
+            "dp": 1,
+            "signed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate-apply",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 (b) and Paper 2 (g) can ask what drives a currency or how far policy steers it. Essay technique: {{lesson:5.2}}, {{lesson:5.3}}. Effects of a currency change: {{lesson:4.9}}."
+        },
+        {
+          "type": "text",
+          "text": "Several forces at once. Name each force, the curve it moves and its size: the net effect decides the direction."
+        },
+        {
+          "type": "text",
+          "text": "Short run versus long run. Speculation and portfolio flows move a currency within hours. Relative inflation and productivity set the trend over years."
+        },
+        {
+          "type": "text",
+          "text": "Limits to intervention. A central bank can sell its own currency without limit, as it creates it, though this can feed inflation. Buying its own currency uses up limited foreign reserves. Higher interest rates to support it can slow growth."
+        },
+        {
+          "type": "text",
+          "text": "Stakeholders. A falling currency helps exporters and hurts importers. Volatility deters FDI, because it makes future costs and revenues uncertain."
+        },
+        {
+          "type": "text",
+          "text": "Switzerland. From 2011 the Swiss National Bank sold francs as needed to keep the franc no stronger than 1.20 francs per euro. On 15 January 2015 it judged this unsustainable and dropped the floor, while cutting its interest rate on banks' large deposits to −0.75%. The franc still rose sharply that day."
+        },
+        {
+          "type": "text",
+          "text": "Japan. In 2022 US interest rates rose fast while Japan's stayed below zero, and the yen fell to its lowest against the dollar since 1998. On 22 September Japan bought yen with dollars for the first time since 1998, spending about 2.8 trillion yen that month. The yen rose briefly, then fell again."
+        },
+        {
+          "type": "example",
+          "id": "ex-central-bank-15",
+          "question": "With reference to real-world examples, evaluate how far a central bank can control its currency's value in a floating exchange rate system. [15]",
+          "steps": [
+            "Plan, define and draw: floating exchange rate, central bank; buying its currency shifts demand right, selling shifts supply right.",
+            "Plan, for: intervention and interest rates move the rate in the short run.",
+            "Plan, against: reserves run out; private flows are huge; relative inflation and growth set the long-run trend.",
+            "Plan, examples: Switzerland 2011–2015 and Japan 2022."
+          ],
+          "answer": "Evaluation paragraph: A central bank can move its currency, mainly in the short run and more easily down than up. It can sell its own currency without limit: the Swiss National Bank held the franc no stronger than 1.20 per euro for over three years. To hold its currency up it must spend limited reserves: Japan bought yen in September 2022, but the yen soon fell again as the gap between US and Japanese interest rates kept pulling money into dollars. (Top band: real-world examples developed to support balanced evaluation.)\n\nJudgement: a central bank can steer a floating currency in the short run, through intervention or interest rates, but in the long run relative inflation, interest and growth rates set the trend. (Top band: a judgement that follows from the evaluation.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "control is real but short-run and asymmetric: selling own currency is unlimited, buying needs reserves; Switzerland 2011-2015 and Japan 2022; long run set by relative inflation, interest and growth; judgement",
+            "requires": [
+              "short run",
+              "long run",
+              "reserves",
+              "Swiss",
+              "Japan",
+              "interest rates",
+              "Judgement"
+            ],
+            "forbids": [
+              "can always control",
+              "devaluation"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Paper 2 (g) answers use the text and data as evidence. An invented extract: \"The tarra has fallen 18% against the US dollar this year. In March, rumours of losses at two banks led foreign investors to sell Tarrin's government bonds. A Korean car maker plans a factory in Tarrin next year.\""
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} \\text{This year} & \\text{Tarrin} & \\text{Main trading partners} \\\\ \\hline \\text{Inflation (\\%)} & 9 & 2 \\\\ \\text{Central bank interest rate (\\%)} & 4 & 3 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-extract-15",
+          "question": "Using the extract and your knowledge of economics, discuss whether raising Tarrin's interest rate would stop the depreciation of the tarra. [15]",
+          "steps": [
+            "Plan, define and draw: depreciation, floating exchange rate; a rate rise shifts demand for tarras right, against relative inflation's shifts.",
+            "Plan, for: a rise could bring back the March portfolio money and calm speculators.",
+            "Plan, against: a real interest rate of about −5%; the inflation gap (9% against 2%); slower growth. The planned factory adds demand for tarras anyway."
+          ],
+          "answer": "Evaluation paragraph: A rate rise alone may not stop the fall. With a 4% rate and 9% inflation, Tarrin's real interest rate is about −5%, against +1% abroad. The deeper cause is the inflation gap, 9% against 2%, which keeps cutting demand for tarras and raising their supply. But the March portfolio outflow was a loss of confidence, which a clear rate rise could reverse. (Top band: evaluation that uses the text and data as evidence.)\n\nJudgement: a rise could slow the depreciation in the short run, but it stops the fall only if the inflation gap closes, which a sustained rise helps by cutting AD, at a cost to growth. (Top band: a justified judgement based on the extract.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "real rate about -5% so small rise weak; inflation gap 9% vs 2% is the lasting cause; March outflow was confidence, which a rate rise could reverse; judgement: slows short-run fall, lasting only if inflation gap closes",
+            "requires": [
+              "real interest rate",
+              "9%",
+              "2%",
+              "portfolio",
+              "short run",
+              "inflation gap",
+              "Judgement"
+            ],
+            "forbids": [
+              "devaluation",
+              "nominal interest rate is all that matters"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-real-rate",
+          "prompt": "Use the table. What is Tarrin's approximate real interest rate this year, in %? Include the sign.",
+          "hint": "Real interest rate ≈ nominal interest rate − inflation rate.",
+          "answer": {
+            "value": -5,
+            "tolerance": 0
+          },
+          "explain": "$4 - 9 = -5\\%$. Abroad it is about $3 - 2 = +1\\%$, so Tarrin's higher nominal rate attracts little foreign money.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4-9",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-extract-lasting",
+          "prompt": "Use the extract and table. Which force is most likely to keep pushing the tarra down for years, if nothing else changes?",
+          "hint": "Which force is one-off, which pushes the other way, and which keeps working?",
+          "options": [
+            {
+              "text": "the gap between Tarrin's inflation and its partners'",
+              "correct": true
+            },
+            {
+              "text": "the bond sales in March after the bank rumours",
+              "correct": false
+            },
+            {
+              "text": "the car maker's planned factory",
+              "correct": false
+            }
+          ],
+          "explain": "The bond sales were a one-off loss of confidence, and the factory is inward FDI, which adds to demand for tarras. Higher relative inflation keeps working every year it lasts.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the gap between Tarrin's inflation and its partners'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "% change in the value of currency A = (new rate − old rate) ÷ old rate × 100, with each rate written as units of B per 1 unit of A. Positive: A appreciated; negative: A depreciated. B's change is a different size."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: floating exchange rate. Axes \"Exchange rate (other currency per unit of X)\" and \"Quantity of X\"; demand for X slopes down, supply of X slopes up. Demand right or supply left: X appreciates. Demand left or supply right: X depreciates."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Price in currency B = price in currency A × (units of B per 1 unit of A); if the rate is given as units of A per 1 unit of B, divide by it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Money flowing in (exports, inward FDI and portfolio investment, remittances received, buying by speculators or the central bank) is demand for a currency; money flowing out is supply of it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Other things equal, inflation above trading partners' depreciates a currency, a real interest rate above other countries' appreciates it, and faster growth than partners' can do either."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Labelling the axes just \"Price\" and \"Quantity\". Write the rate as the price of the currency in another one (\"US dollars per euro\") and \"Quantity of euros\".",
+    "Saying imports raise demand for the home currency. Paying for imports means selling it, so imports raise its supply.",
+    "Writing \"inflation causes depreciation\". Only inflation above trading partners' does; interest and growth rates also count relative to other countries."
+  ],
+  "examTips": [
+    "Paper 2 (c)–(f), \"Using an exchange rate diagram, explain\" [4]: a correct diagram or explanation alone earns 1–2 marks; both earn 3–4. Mark schemes have capped answers at 2 when the diagram and the words don't match.",
+    "Paper 1 (a) [10] on how a floating rate is set: define the terms, draw and explain the diagram, and show several factors shifting each curve.",
+    "Paper 2 (b), \"Calculate\": write the rate as \"1 unit = …\" first, show the operation, and round as asked (otherwise money to 2 decimal places, percentages to 1)."
+  ],
+  "readingMinutes": 30
+}

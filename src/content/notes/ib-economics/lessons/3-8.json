@@ -1,0 +1,939 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "3.8",
+  "slug": "inflation-and-deflation",
+  "title": "Inflation and deflation",
+  "level": "SL",
+  "topic": 3,
+  "summary": "[[inflation|Inflation]] is a sustained rise in the [[average-price-level|average price level]], measured by the [[consumer-price-index|consumer price index (CPI)]]; [[deflation|deflation]] is a sustained fall. You'll calculate inflation, draw its causes, and weigh its costs against unemployment's.",
+  "goals": [
+    {
+      "text": "Calculate the CPI and the inflation rate from a basket of goods, using quantities bought as weights, and explain the CPI's limitations.",
+      "bullets": [
+        "3.3.6",
+        "3.3.C3"
+      ]
+    },
+    {
+      "text": "Draw and explain [[demand-pull-inflation|demand-pull]] and [[cost-push-inflation|cost-push inflation]] on AD/AS diagrams.",
+      "bullets": [
+        "3.3.7",
+        "3.3.D3"
+      ]
+    },
+    {
+      "text": "Explain the costs of a high inflation rate for savers, borrowers, exporters and growth.",
+      "bullets": [
+        "3.3.7"
+      ]
+    },
+    {
+      "text": "Distinguish [[disinflation|disinflation]] from deflation, draw both causes of deflation, and explain its costs.",
+      "bullets": [
+        "3.3.8",
+        "3.3.D3"
+      ]
+    },
+    {
+      "text": "Evaluate the relative costs of unemployment and inflation, using real-world examples.",
+      "bullets": [
+        "3.3.9"
+      ]
+    },
+    {
+      "text": "Calculate a [[weighted-price-index|weighted price index]] from category weights and price indices.",
+      "bullets": [
+        "3.3.C4"
+      ],
+      "level": "AHL"
+    }
+  ],
+  "prerequisites": [
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "CPI calculation",
+    "inflation rate formula",
+    "demand-pull vs cost-push inflation",
+    "deflation diagram",
+    "disinflation vs deflation",
+    "costs of inflation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-ad-shift",
+      "prompt": "Households grow more confident about their jobs and spend more at every price level. What happens on an AD/AS diagram?",
+      "hint": "Is the cause the price level itself, or something else?",
+      "options": [
+        {
+          "text": "AD shifts to the right",
+          "correct": true
+        },
+        {
+          "text": "there is a movement down along the AD curve",
+          "correct": false
+        },
+        {
+          "text": "SRAS shifts to the right",
+          "correct": false
+        }
+      ],
+      "explain": "Confidence is a determinant of consumption, so the whole AD curve shifts. Only a change in the price level moves the economy along AD. Revise it in {{lesson:3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "AD shifts to the right"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-sras-shift",
+      "prompt": "Wages rise across the economy while productivity is unchanged. What happens to the SRAS curve?",
+      "hint": "Wages are a cost of production for every firm.",
+      "options": [
+        {
+          "text": "it shifts up (to the left)",
+          "correct": true
+        },
+        {
+          "text": "it shifts down (to the right), because workers have more to spend",
+          "correct": false
+        },
+        {
+          "text": "there is a movement up along it",
+          "correct": false
+        }
+      ],
+      "explain": "Higher factor costs shift SRAS up. Workers' spending affects AD, not SRAS. Revise it in {{lesson:3.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it shifts up (to the left)"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "measuring",
+      "heading": "Measuring inflation with the CPI",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A sandwich goes up from 4.00 to 4.40. On its own, that is not inflation: other prices may be falling."
+        },
+        {
+          "type": "definition",
+          "term": "inflation",
+          "statement": "A sustained increase in the average (general) price level of goods and services in an economy over a period of time, measured by the percentage change in a price index such as the CPI.",
+          "plain": "On average, money buys less year after year."
+        },
+        {
+          "type": "example",
+          "id": "ex-define-inflation",
+          "question": "Define the term inflation. [2]",
+          "steps": [
+            "Mark schemes give 1 mark for the vague idea, 2 for an accurate definition."
+          ],
+          "answer": "Weak answer (1 mark): \"Prices go up.\" Only the vague idea: it could be one price, once.\n\nStrong answer (2 marks): \"A sustained increase in the average price level of an economy over time.\" Sustained rules out a one-off jump; average (or general) price level means prices across the economy, not one good.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "weak: prices go up, vague, 1 mark; strong: sustained increase in the average (general) price level, 2 marks",
+            "requires": [
+              "Weak answer",
+              "1 mark",
+              "Prices go up",
+              "Strong answer",
+              "2 marks",
+              "sustained increase",
+              [
+                "average price level",
+                "general price level"
+              ],
+              "one-off"
+            ],
+            "forbids": [
+              "demand increases"
+            ]
+          }
+        },
+        {
+          "type": "definition",
+          "term": "consumer price index (CPI)",
+          "statement": "A weighted index of the prices of a fixed basket of goods and services bought by a typical household, set at 100 in a [[base-year|base year]]; its percentage change is the inflation rate.",
+          "plain": "What a typical household's shopping costs, compared with the base year."
+        },
+        {
+          "type": "text",
+          "text": "The quantities bought are the weights: a 10% rise in rent moves the CPI far more than a 10% rise in matches."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{CPI} = \\frac{\\text{cost of the basket in the given year}}{\\text{cost of the same basket in the base year}} \\times 100 \\quad \\text{(same quantities in both years)}"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{inflation rate (\\%)} = \\frac{\\text{CPI}_{\\text{this year}} - \\text{CPI}_{\\text{last year}}}{\\text{CPI}_{\\text{last year}}} \\times 100"
+        },
+        {
+          "type": "text",
+          "text": "A typical household in Norvale buys this basket each week. 2024 is the base year."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c} \\text{Item} & \\text{Quantity per week} & \\text{Price 2024 (crowns)} & \\text{Price 2025 (crowns)} \\\\ \\hline \\text{Rice (kg)} & 3 & 2.40 & 2.60 \\\\ \\text{Bus trips} & 8 & 1.50 & 1.50 \\\\ \\text{Cooking gas (litres)} & 2 & 6.00 & 6.90 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-basket-inflation",
+          "question": "Using the table, calculate the inflation rate in Norvale between 2024 and 2025. [3]",
+          "steps": [
+            "Basket in 2024: $3 \\times 2.40 + 8 \\times 1.50 + 2 \\times 6.00 = 31.20$ crowns.",
+            "Same basket in 2025: $3 \\times 2.60 + 8 \\times 1.50 + 2 \\times 6.90 = 33.60$ crowns.",
+            "CPI for 2025: $\\tfrac{33.60}{31.20} \\times 100 \\approx 107.69$ (2024 = 100).",
+            "Inflation rate: $\\tfrac{107.69 - 100}{100} \\times 100$."
+          ],
+          "answer": "$\\text{Inflation rate} \\approx 7.7\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "((3*Rational(26,10) + 8*Rational(15,10) + 2*Rational(69,10)) / (3*Rational(24,10) + 8*Rational(15,10) + 2*6) - 1) * 100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cpi-two-years",
+          "prompt": "Using Kestria's data, calculate the inflation rate in 2024, in %, to 1 decimal place.\n\n$\\begin{array}{l|c|c|c} \\text{Year} & 2020 & 2023 & 2024 \\\\ \\hline \\text{CPI} & 100.0 & 106.0 & 111.3 \\end{array}$",
+          "hint": "Divide the change by last year's CPI, not by 100.",
+          "answer": {
+            "value": 5,
+            "tolerance": 0.05
+          },
+          "explain": "$\\tfrac{111.3 - 106.0}{106.0} \\times 100 = 5.0\\%$. A rise of 5.3 index points is not a 5.3% rise, and 11.3% is the rise since 2020.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(Rational(1113,10) - 106) / 106 * 100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "Limitations of the CPI:"
+        },
+        {
+          "type": "text",
+          "text": "1. No one buys the typical basket. Pensioners or low-income households spend differently, so face different inflation rates."
+        },
+        {
+          "type": "text",
+          "text": "2. Weights lag behind spending. People switch to cheaper substitutes when a price rises, so a fixed basket overstates the rise in the cost of living."
+        },
+        {
+          "type": "text",
+          "text": "3. Quality and new products. A dearer phone that does far more is not worse value, and new goods join the basket late."
+        },
+        {
+          "type": "text",
+          "text": "4. Sampling and comparisons. Prices come from some shops and regions only, and countries use different baskets and methods."
+        },
+        {
+          "type": "check",
+          "id": "check-limitation-case",
+          "prompt": "Norvale's CPI rose by 4% this year. Heating prices rose by 30%; transport prices fell. A retired couple's cost of living rose far more than 4%. Using the table, which limitation explains this?\n\n$\\begin{array}{l|c|c} \\text{Share of spending (\\%)} & \\text{CPI basket} & \\text{Retired couple} \\\\ \\hline \\text{Heating} & 6 & 18 \\\\ \\text{Transport} & 14 & 5 \\\\ \\text{Everything else} & 80 & 77 \\end{array}$",
+          "hint": "Compare the weights of the item whose price rose most.",
+          "options": [
+            {
+              "text": "their spending differs from the typical basket: heating weighs three times as much for them",
+              "correct": true
+            },
+            {
+              "text": "the CPI cannot measure improvements in the quality of heating",
+              "correct": false
+            },
+            {
+              "text": "the CPI is a simple average of price changes, so heating counts too little",
+              "correct": false
+            }
+          ],
+          "explain": "Heating is 18% of the couple's spending but 6% of the basket, so its 30% rise weighs three times as heavily for them. The CPI is weighted, not a simple average.",
+          "verify": {
+            "kind": "choice",
+            "truth": "their spending differs from the typical basket: heating weighs three times as much for them"
+          }
+        }
+      ]
+    },
+    {
+      "id": "weighted-index",
+      "heading": "A weighted price index (HL)",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At HL you may be given each spending category's weight and price index, and asked for the weighted price index."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{weighted price index} = \\frac{\\sum (w \\times I)}{\\sum w} \\quad (w\\text{: a category's weight, its share of spending; } I\\text{: its price index, same base year} = 100)"
+        },
+        {
+          "type": "text",
+          "text": "If the weights add up to 100, divide by 100. Torvia's statistics office publishes this data for 2025."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} \\text{Category} & \\text{Weight (\\% of spending)} & \\text{Price index (2022} = 100) \\\\ \\hline \\text{Food} & 30 & 112 \\\\ \\text{Housing} & 25 & 105 \\\\ \\text{Transport} & 20 & 120 \\\\ \\text{Clothing} & 10 & 96 \\\\ \\text{Other} & 15 & 103 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-hl-weighted-index",
+          "question": "Using the table, calculate Torvia's weighted price index for 2025. [2]",
+          "steps": [
+            "Weight times index: $30 \\times 112 = 3360$, $25 \\times 105 = 2625$, $20 \\times 120 = 2400$, $10 \\times 96 = 960$, $15 \\times 103 = 1545$.",
+            "Add them: $10\\,890$. Divide by the total weight, 100. Prices rose 8.9% on average since 2022.",
+            "Check: the simple average of the indices is 107.2. The weighted index is higher because food and transport, with big weights, rose most."
+          ],
+          "answer": "$\\text{Weighted price index} = 108.9$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(30*112 + 25*105 + 20*120 + 10*96 + 15*103) / Rational(100)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-inflation-from-index",
+          "prompt": "Torvia's weighted price index was 104.5 in 2024 and 108.9 in 2025. Calculate the inflation rate in 2025, in %, to 1 decimal place.",
+          "hint": "Last year's index goes on the bottom.",
+          "answer": {
+            "value": 4.2,
+            "tolerance": 0.05
+          },
+          "explain": "$\\tfrac{108.9 - 104.5}{104.5} \\times 100 \\approx 4.2\\%$. The 8.9% is the rise since 2022.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(Rational(1089,10) - Rational(1045,10)) / Rational(1045,10) * 100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-largest-contribution",
+          "prompt": "Using Torvia's table, which category added most to the rise in the weighted index since 2022?",
+          "hint": "A category adds its weight times how far its index is above 100.",
+          "options": [
+            {
+              "text": "transport",
+              "correct": true
+            },
+            {
+              "text": "food",
+              "correct": false
+            },
+            {
+              "text": "housing",
+              "correct": false
+            },
+            {
+              "text": "clothing",
+              "correct": false
+            }
+          ],
+          "explain": "Transport adds $20 \\times 20 = 400$; food $30 \\times 12 = 360$. Food has the biggest weight, but transport's price rose most. Clothing pulls the index down.",
+          "verify": {
+            "kind": "choice",
+            "truth": "transport"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-spending-weights",
+          "prompt": "A household spends 600 crowns a month on rent, 300 on food and 100 on leisure. Their price indices are 104, 115 and 90 (base year = 100). Calculate its weighted price index, to 1 decimal place.",
+          "hint": "The spending amounts are the weights. Divide by their total.",
+          "answer": {
+            "value": 105.9,
+            "tolerance": 0.05
+          },
+          "explain": "$\\tfrac{600 \\times 104 + 300 \\times 115 + 100 \\times 90}{1000} = 105.9$. The unweighted average, 103.0, ignores that rent is most of the spending.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(600*104 + 300*115 + 100*90) / Rational(1000)",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "causes",
+      "heading": "Causes of inflation: demand-pull and cost-push",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Factories are working flat out when every household gets a cash payment. Shoppers spend it, and firms raise prices."
+        },
+        {
+          "type": "definition",
+          "term": "demand-pull inflation",
+          "statement": "Inflation caused by an increase in [[aggregate-demand|aggregate demand (AD)]] when the economy is close to or at full employment, so output cannot rise as fast as spending and the average price level rises.",
+          "plain": "Too much spending chasing too few goods."
+        },
+        {
+          "type": "text",
+          "text": "Any rise in C, I, G or (X − M) can start it: lower interest rates, rising confidence, tax cuts, more government spending or an export boom ({{lesson:3.3}}). The nearer to full employment, the more of the rise goes into prices."
+        },
+        {
+          "type": "figure",
+          "id": "3-8-demand-pull",
+          "alt": "Demand-pull inflation on an AD/AS diagram with a Keynesian AS curve. Vertical axis: average price level. Horizontal axis: real GDP. The AS curve is horizontal at low real GDP, then slopes upward ever more steeply, and becomes vertical at full-employment output Yfe. AD1 meets AS on its upward-sloping section at price level P1 and real GDP Y1. An arrow shows AD shifting right from AD1 to AD2, which meets AS closer to Yfe at the higher price level P2 and the higher real GDP Y2. Because the economy is near full employment, a large part of the shift raises the price level rather than real GDP.",
+          "caption": "Demand-pull inflation: AD₁ shifts to AD₂ near full employment, so the price level rises from P₁ to P₂."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes Average price level and [[real-gdp|Real GDP]]. Draw the Keynesian AS, vertical at Yfe, and AD₁ crossing its rising section; mark $P_1$ and $Y_1$ with dotted lines."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw AD₂ to the right with an arrow, and mark the new $P_2$ and $Y_2$."
+        },
+        {
+          "type": "text",
+          "text": "The chain: AD rises, so firms compete for scarce workers and materials, so costs and prices rise. The price level rises from $P_1$ to $P_2$; real GDP rises only to $Y_2$. Mark schemes also accept SRAS and LRAS; there, AD₂ beyond potential output is an [[inflationary-gap|inflationary gap]] ({{lesson:3.4}})."
+        },
+        {
+          "type": "definition",
+          "term": "cost-push inflation",
+          "statement": "Inflation caused by an increase in firms' costs of production, such as wages, energy or imported raw materials, which shifts the [[short-run-aggregate-supply|short-run aggregate supply (SRAS)]] curve up (to the left) and raises the average price level.",
+          "plain": "Prices rise because producing things costs more."
+        },
+        {
+          "type": "text",
+          "text": "Causes: wages rising faster than productivity, dearer oil or other commodities, a depreciation that makes imported inputs dearer, higher indirect taxes, and supply shocks such as droughts."
+        },
+        {
+          "type": "figure",
+          "id": "3-8-cost-push",
+          "alt": "Cost-push inflation on an AD/AS diagram. Vertical axis: average price level. Horizontal axis: real GDP. LRAS is vertical at potential output Yp. AD slopes down. SRAS1 slopes up and meets AD on LRAS, at price level P1 and real GDP Yp. A rise in firms' costs shifts the short-run aggregate supply curve up and to the left, shown by an arrow, from SRAS1 to SRAS2, which is parallel to SRAS1. SRAS2 meets AD at the higher price level P2 and the lower real GDP Y2, to the left of LRAS. The price level rises while real GDP falls below potential output: stagflation.",
+          "caption": "Cost-push inflation: SRAS₁ shifts to SRAS₂, so the price level rises from P₁ to P₂ while real GDP falls from Yp to Y₂."
+        },
+        {
+          "type": "text",
+          "text": "1. Draw LRAS at potential output Yp, and AD and SRAS₁ crossing on it; mark $P_1$. 2. Draw SRAS₂ above and parallel, with an arrow, and mark $P_2$ and $Y_2$."
+        },
+        {
+          "type": "text",
+          "text": "The chain: costs rise, so firms need a higher price to supply each output, and SRAS shifts up. The price level rises from $P_1$ to $P_2$ and real GDP falls from Yp to $Y_2$, so unemployment rises. Rising prices with falling output is [[stagflation|stagflation]]."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-demand-pull",
+          "question": "Using an AD/AS diagram, explain how a large cut in income tax could cause demand-pull inflation in an economy close to full employment. [4]",
+          "steps": [
+            "Draw the figure with both AD curves, the arrow, Yfe, $P_1$, $P_2$, $Y_1$ and $Y_2$.",
+            "Then the chain in words. Either alone earns at most 2 of the 4 marks; both earn 3–4."
+          ],
+          "answer": "The tax cut raises households' disposable income, so consumption rises. Consumption is part of AD, so AD shifts right from AD₁ to AD₂. Close to full employment, firms cannot raise output much, so they compete for scarce resources and the average price level rises from $P_1$ to $P_2$. Real GDP rises only from $Y_1$ to $Y_2$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "tax cut raises disposable income and consumption; AD shifts right; near full employment output can't rise much; average price level rises P1 to P2",
+            "requires": [
+              "disposable income",
+              "consumption",
+              "AD shifts right",
+              "full employment",
+              "average price level rises"
+            ],
+            "forbids": [
+              "SRAS shifts",
+              "aggregate supply increases"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-cost-push",
+          "question": "Using an AD/AS diagram, explain how a sharp depreciation of a country's currency could cause cost-push inflation. [4]",
+          "steps": [
+            "Draw the cost-push figure: AD, LRAS, SRAS₁ and SRAS₂ with an arrow, $P_1$, $P_2$, Yp and $Y_2$.",
+            "A depreciation also makes exports cheaper, which can raise AD. The question asks for cost-push, so keep to import costs."
+          ],
+          "answer": "After the depreciation, imported raw materials and energy cost more in the domestic currency. Firms' costs of production rise, so SRAS shifts up (to the left) from SRAS₁ to SRAS₂. The average price level rises from $P_1$ to $P_2$: cost-push inflation. Real GDP falls from Yp to $Y_2$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "depreciation makes imported inputs dearer; costs of production rise; SRAS shifts up; price level rises P1 to P2; real GDP falls",
+            "requires": [
+              "imported raw materials",
+              "costs of production rise",
+              "SRAS shifts up",
+              "average price level rises",
+              "real GDP falls"
+            ],
+            "forbids": [
+              "AD shifts left",
+              "demand decreases"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-cause",
+          "prompt": "Input prices in Velland were unchanged. Using the data, which type of inflation is it?\n\n$\\begin{array}{l|c|c} \\text{Indicator (\\%)} & \\text{Last year} & \\text{This year} \\\\ \\hline \\text{Growth of household spending} & 2.5 & 6.2 \\\\ \\text{Real GDP growth} & 2.1 & 3.8 \\\\ \\text{Unemployment rate} & 4.0 & 3.1 \\\\ \\text{Inflation rate} & 2.4 & 5.6 \\end{array}$",
+          "hint": "In which type do output and jobs rise, and in which do they fall?",
+          "options": [
+            {
+              "text": "demand-pull: spending is rising fast while unemployment falls",
+              "correct": true
+            },
+            {
+              "text": "cost-push: inflation has more than doubled, so costs must be rising",
+              "correct": false
+            },
+            {
+              "text": "stagflation: inflation and real GDP growth are both rising",
+              "correct": false
+            }
+          ],
+          "explain": "Fast-rising spending, faster growth and falling unemployment with steady input prices mean AD is rising near capacity. Cost-push would lower output and raise unemployment.",
+          "verify": {
+            "kind": "choice",
+            "truth": "demand-pull: spending is rising fast while unemployment falls"
+          }
+        }
+      ]
+    },
+    {
+      "id": "costs",
+      "heading": "Costs of a high inflation rate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Your savings earn 2% while prices rise 8%: your balance grows but buys less. Low, stable inflation does little harm; high, unpredictable inflation does."
+        },
+        {
+          "type": "text",
+          "text": "1. Uncertainty. Firms cannot predict costs and prices, so they delay investment."
+        },
+        {
+          "type": "text",
+          "text": "2. Redistribution. Unexpected inflation helps borrowers, who repay money worth less, at lenders' expense. People on fixed incomes, such as pensions, lose purchasing power."
+        },
+        {
+          "type": "text",
+          "text": "3. Saving. If inflation exceeds the interest rate on savings, the [[real-interest-rate|real interest rate]] is negative, so people save less and less is available for investment."
+        },
+        {
+          "type": "text",
+          "text": "4. Export competitiveness. If inflation is higher than in trading partners and the exchange rate is unchanged, exports become dearer abroad and imports relatively cheaper. [[international-competitiveness|International competitiveness]] falls, and net exports fall."
+        },
+        {
+          "type": "text",
+          "text": "5. Economic growth. Less investment and weaker net exports slow growth now and the growth of productive capacity later."
+        },
+        {
+          "type": "text",
+          "text": "6. Inefficient resource allocation. When all prices rise, relative price changes are hard to see, so price signals work less well. Changing price lists also costs firms money."
+        },
+        {
+          "type": "check",
+          "id": "check-who-gains",
+          "prompt": "Everyone in Brennia expected 2% inflation when these contracts were signed, but prices rose 9%. Using the table, who gained?\n\n$\\begin{array}{l|l} \\text{Person} & \\text{Contract} \\\\ \\hline \\text{Household} & \\text{repays a loan at a fixed 4\\%} \\\\ \\text{Pensioner} & \\text{pension fixed in money terms} \\\\ \\text{Saver} & \\text{earns a fixed 3\\% on a deposit} \\\\ \\text{Bank} & \\text{lent at a fixed 4\\%} \\end{array}$",
+          "hint": "Who owes a fixed sum of money that is now worth less?",
+          "options": [
+            {
+              "text": "the household",
+              "correct": true
+            },
+            {
+              "text": "the pensioner",
+              "correct": false
+            },
+            {
+              "text": "the saver",
+              "correct": false
+            },
+            {
+              "text": "the bank",
+              "correct": false
+            }
+          ],
+          "explain": "The household repays money worth far less than expected: its real interest rate is about 4% − 9% = −5%. The other three lose purchasing power.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the household"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-competitiveness",
+          "question": "Using the data, explain how Ardon's inflation rate is likely to affect its exports to Belsk. The two countries trade at a fixed exchange rate. [3]\n\n$\\begin{array}{l|c} \\text{Country} & \\text{Inflation rate (\\%)} \\\\ \\hline \\text{Ardon} & 8 \\\\ \\text{Belsk} & 2 \\end{array}$",
+          "steps": [
+            "Compare the two rates, state the condition, then the effect on prices and on sales."
+          ],
+          "answer": "Ardon's inflation rate is 6 percentage points higher than Belsk's, and the fixed exchange rate does not offset it. So Ardon's goods become dearer relative to Belsk's goods, and Ardon loses international competitiveness. Belsk's buyers switch to cheaper goods, so Ardon's exports to Belsk are likely to fall.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Ardon inflation 6 points higher, exchange rate fixed; Ardon goods relatively dearer; lose competitiveness; exports fall",
+            "requires": [
+              "6 percentage points",
+              "fixed exchange rate",
+              [
+                "dearer relative",
+                "relatively dearer"
+              ],
+              "international competitiveness",
+              "exports to Belsk are likely to fall"
+            ],
+            "forbids": [
+              "exports rise"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "deflation",
+      "heading": "Disinflation and deflation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Inflation falls from 9% to 3%. Are prices falling? No: they are still rising, only more slowly."
+        },
+        {
+          "type": "definition",
+          "term": "disinflation",
+          "statement": "A fall in the rate of inflation: the average price level is still rising, but more slowly than before.",
+          "plain": "Prices rise, but by less each year."
+        },
+        {
+          "type": "definition",
+          "term": "deflation",
+          "statement": "A sustained fall in the average price level of goods and services in an economy over a period of time, so the inflation rate is negative.",
+          "plain": "On average, prices fall year after year."
+        },
+        {
+          "type": "check",
+          "id": "check-disinflation-deflation",
+          "prompt": "Using Palmera's data, in which years was there deflation?\n\n$\\begin{array}{l|c|c|c|c} \\text{Year} & 2022 & 2023 & 2024 & 2025 \\\\ \\hline \\text{Inflation rate (\\%)} & 6.0 & 3.5 & 1.2 & -0.8 \\end{array}$",
+          "hint": "Deflation needs the price level itself to fall.",
+          "options": [
+            {
+              "text": "in 2025 only",
+              "correct": true
+            },
+            {
+              "text": "in 2023, 2024 and 2025, because inflation fell each year",
+              "correct": false
+            },
+            {
+              "text": "in 2024 and 2025, when inflation was below 2%",
+              "correct": false
+            }
+          ],
+          "explain": "Only in 2025 is the rate negative. In 2023 and 2024 prices still rose, more slowly: disinflation.",
+          "verify": {
+            "kind": "choice",
+            "truth": "in 2025 only"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Two causes. A fall in AD ([[recession|recession]], lost confidence, falling exports, tight policy) lowers prices and output. A rise in aggregate supply (lower costs, new technology) lowers prices while output rises."
+        },
+        {
+          "type": "figure",
+          "id": "3-8-deflation-ad",
+          "alt": "Deflation caused by a fall in aggregate demand, on an AD/AS diagram. Vertical axis: average price level. Horizontal axis: real GDP. LRAS is vertical at potential output Yp. SRAS slopes up. AD1 meets SRAS on LRAS, at price level P1 and real GDP Yp. An arrow shows AD shifting left from AD1 to AD2, which meets SRAS at the lower price level P2 and the lower real GDP Y2, to the left of LRAS. The price level and real GDP both fall, opening a deflationary gap between Y2 and Yp.",
+          "caption": "Deflation from a fall in AD: the price level falls from P₁ to P₂ and real GDP from Yp to Y₂."
+        },
+        {
+          "type": "text",
+          "text": "To draw it: LRAS at Yp, SRAS and AD₁ crossing on LRAS at $P_1$; then AD₂ to the left with an arrow, meeting SRAS at the lower $P_2$ and $Y_2$."
+        },
+        {
+          "type": "text",
+          "text": "The chain: spending falls, so firms cut output and prices. The price level falls and real GDP drops below potential: a [[deflationary-gap|deflationary gap]] with cyclical unemployment. This is often called bad (malign) deflation."
+        },
+        {
+          "type": "figure",
+          "id": "3-8-deflation-sras",
+          "alt": "Deflation caused by an increase in short-run aggregate supply, on an AD/AS diagram. Vertical axis: average price level. Horizontal axis: real GDP. AD slopes down. SRAS1 slopes up and meets AD at price level P1 and real GDP Y1. Lower costs of production shift the short-run aggregate supply curve down and to the right, shown by an arrow, from SRAS1 to SRAS2, which is parallel to SRAS1. SRAS2 meets AD at the lower price level P2 and the higher real GDP Y2. The price level falls while real GDP rises.",
+          "caption": "Deflation from an increase in SRAS: the price level falls from P₁ to P₂ while real GDP rises from Y₁ to Y₂."
+        },
+        {
+          "type": "text",
+          "text": "Here lower costs shift SRAS right, so the price level falls while real GDP and jobs rise: good (benign) deflation, far less harmful. A diagram shows one fall; deflation means it continues year after year."
+        },
+        {
+          "type": "text",
+          "text": "Costs of deflation, mainly the AD-led kind:"
+        },
+        {
+          "type": "text",
+          "text": "1. Deferred consumption. Expecting lower prices, households delay buying cars and appliances, so AD falls again: a deflationary spiral."
+        },
+        {
+          "type": "text",
+          "text": "2. Real value of debt. Debts are fixed in money while prices and incomes fall, so the burden grows. Borrowers cut spending; lenders gain."
+        },
+        {
+          "type": "text",
+          "text": "3. Unemployment, bankruptcies and uncertainty. Revenues fall while debts and wage bills do not, so firms cut jobs, close or stop investing."
+        },
+        {
+          "type": "text",
+          "text": "4. Sticky wages. Workers resist money-wage cuts, so as prices fall real wages rise and firms hire fewer people."
+        },
+        {
+          "type": "text",
+          "text": "5. Policy ineffectiveness. Interest rates can't go much below zero, so with prices falling the real interest rate (nominal rate minus inflation) stays positive and monetary policy struggles to lift AD."
+        },
+        {
+          "type": "text",
+          "text": "Japan. In January 2013 the Bank of Japan set a 2% inflation target to overcome deflation, which it said had lasted nearly 15 years."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-deflation",
+          "question": "Using an AD/AS diagram, explain how a sharp fall in business confidence could lead to deflation. [4]",
+          "steps": [
+            "Draw the AD-fall figure: LRAS, SRAS, AD₁ and AD₂ with an arrow, $P_1$, $P_2$, Yp and $Y_2$, then write the chain. Both together earn 3–4 marks."
+          ],
+          "answer": "Firms expect lower sales and profits, so they cut investment, a component of AD. AD shifts left from AD₁ to AD₂. Firms cut output and prices, so the average price level falls from $P_1$ to $P_2$ and real GDP falls from Yp to $Y_2$. If AD keeps falling, the price level keeps falling: deflation.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "lower confidence cuts investment; AD shifts left; average price level falls P1 to P2; real GDP falls; sustained fall is deflation",
+            "requires": [
+              "investment",
+              "AD shifts left",
+              "average price level falls",
+              "real GDP falls",
+              "keeps falling"
+            ],
+            "forbids": [
+              "SRAS shifts left",
+              "disinflation"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-good-bad-deflation",
+          "prompt": "Using the two deflation figures, which change would cause deflation with rising real GDP?",
+          "hint": "In which figure does output rise?",
+          "options": [
+            {
+              "text": "new technology lowers firms' costs, shifting SRAS to the right",
+              "correct": true
+            },
+            {
+              "text": "households lose confidence and cut spending",
+              "correct": false
+            },
+            {
+              "text": "export demand collapses in a world recession",
+              "correct": false
+            }
+          ],
+          "explain": "Only an increase in SRAS (the second figure) lowers prices while real GDP rises. The other two cut AD, so prices and output both fall.",
+          "verify": {
+            "kind": "choice",
+            "truth": "new technology lowers firms' costs, shifting SRAS to the right"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply: unemployment versus inflation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 (b) and Paper 2 (g) can ask which costs more, unemployment or inflation. Essay marking: {{lesson:5.2}} and {{lesson:5.3}}. How the objectives conflict: {{lesson:3.9}}."
+        },
+        {
+          "type": "text",
+          "text": "Who bears it. Unemployment hits a minority hard (income, skills, health), and the lost output never comes back. Inflation's costs are spread wider but fall hardest on savers and fixed incomes."
+        },
+        {
+          "type": "text",
+          "text": "Size and predictability. Low, expected inflation costs little; high or volatile inflation costs a lot. Some frictional unemployment is unavoidable ({{lesson:3.7}})."
+        },
+        {
+          "type": "text",
+          "text": "The cost of the cure. Cutting high inflation usually needs contractionary policy, which raises unemployment for a time. Which cost matters more is partly a value judgement."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you also show the trade-off between inflation and unemployment with short-run and long-run Phillips curves.",
+          "lesson": "3.9"
+        },
+        {
+          "type": "text",
+          "text": "United States, 1979–82. Inflation reached 11% in June 1979. The Federal Reserve under Paul Volcker tightened the money supply hard. By October 1982 inflation was 5%, but unemployment reached nearly 11% late in 1982, a post-war high."
+        },
+        {
+          "type": "text",
+          "text": "United Kingdom, 2022. The CPI rose by 11.1% in the 12 months to October 2022, after sharp rises in gas and electricity prices: largely cost-push. The Bank of England raised its interest rate in steps from 0.1% to 5.25% by August 2023."
+        },
+        {
+          "type": "check",
+          "id": "check-cure-table",
+          "prompt": "Dorvia's central bank raised interest rates sharply in year 1. Using the data, which statement is correct?\n\n$\\begin{array}{l|c|c|c} \\text{Year} & 1 & 2 & 3 \\\\ \\hline \\text{Inflation rate (\\%)} & 12.0 & 7.5 & 3.0 \\\\ \\text{Unemployment rate (\\%)} & 5.0 & 6.8 & 8.9 \\end{array}$",
+          "hint": "Was the price level falling, or rising more slowly? And what happened to jobs?",
+          "options": [
+            {
+              "text": "inflation fell while unemployment rose: disinflation at a cost in jobs",
+              "correct": true
+            },
+            {
+              "text": "there was deflation, because the inflation rate fell every year",
+              "correct": false
+            },
+            {
+              "text": "there was stagflation, because inflation and unemployment both rose",
+              "correct": false
+            }
+          ],
+          "explain": "Inflation stayed positive, so prices still rose: disinflation. Unemployment rose 3.9 percentage points, the cost of the cure.",
+          "verify": {
+            "kind": "choice",
+            "truth": "inflation fell while unemployment rose: disinflation at a cost in jobs"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-15",
+          "question": "Using real-world examples, discuss whether high unemployment does more harm to an economy than high inflation. [15]",
+          "steps": [
+            "Plan, then one evaluation paragraph and the judgement in full. Top band (13–15) needs diagrams, examples that support the argument, balanced evaluation and a supported judgement."
+          ],
+          "answer": "Plan: define unemployment and inflation. Diagrams: a deflationary gap; cost-push inflation. Examples: United States 1979–82; United Kingdom 2022. Evaluation: who bears the cost, size, the cost of the cure.\n\nEvaluation paragraph: unemployment's costs are concentrated and permanent, since output not produced is lost for good. Yet the United Kingdom's 11.1% inflation in the year to October 2022 cut real wages. And the cure creates the other cost: the United States cut inflation from 11% in 1979 to 5% by October 1982, while unemployment reached nearly 11%. (Top band: examples developed to support balanced evaluation.)\n\nJudgement: high unemployment usually does more lasting harm than moderate, predictable inflation. When inflation is high and volatile, it becomes the bigger threat, and governments may accept unemployment for a time to cut it. (Top band: a judgement with its conditions.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "plan with both costs and diagrams; paragraph: unemployment costs permanent, UK 2022 11.1%, US 1979-82 cure raised unemployment; judgement depends on how high and volatile inflation is",
+            "requires": [
+              "Plan",
+              "Diagrams",
+              "lost for good",
+              "United Kingdom",
+              "11.1%",
+              "United States",
+              "the cure",
+              "Judgement",
+              "volatile"
+            ],
+            "forbids": [
+              "inflation is always worse",
+              "unemployment is always worse"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Text E. Kalvor's consumer prices fell by 1.5% in 2025, the second year of falling prices. Car dealers say buyers are \"waiting for next year's prices\". Household debt is 120% of disposable income. The central bank's interest rate is already 0.25%. Unemployment rose from 5.8% to 7.1%."
+        },
+        {
+          "type": "example",
+          "id": "ex-kalvor-g",
+          "question": "Using information from Text E and your knowledge of economics, discuss the consequences of falling prices for Kalvor's economy. [15]",
+          "steps": [
+            "Plan around the text's evidence, then one evaluation paragraph and the judgement in full.",
+            "Mark schemes have capped Paper 2 (g) answers that ignore the text at a low band, so quote its figures."
+          ],
+          "answer": "Plan: define deflation; diagram of AD shifting left; evidence from Text E; evaluation: cause, size, policy room.\n\nEvaluation paragraph: Text E points to harmful, AD-led deflation, because unemployment rose from 5.8% to 7.1% as prices fell. Buyers \"waiting for next year's prices\" show deferred consumption, which cuts AD again. With debt at 120% of disposable income, falling prices raise the real value of debt, so households cut spending further. With the interest rate at 0.25%, monetary policy has little room to help. On the other hand, a 1.5% fall is mild, and households with savings and secure jobs gain. (Top band: the text used as evidence, with balance.)\n\nJudgement: the consequences are likely to be serious, because a spiral through deferred spending and debt is starting while monetary policy is weak; expansionary fiscal policy may be needed. (Top band: a judgement that follows from the text.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "AD-led deflation: unemployment 5.8 to 7.1; deferred consumption; debt 120% real value rises; 0.25% so monetary policy weak; mild 1.5% and savers gain; judgement serious, fiscal policy",
+            "requires": [
+              "Plan",
+              "Text E",
+              "7.1%",
+              "deferred consumption",
+              "real value of debt",
+              "0.25%",
+              "monetary policy",
+              "On the other hand",
+              "Judgement"
+            ],
+            "forbids": [
+              "deflation is always good"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{inflation rate (\\%)} = \\dfrac{\\text{CPI}_{\\text{this year}} - \\text{CPI}_{\\text{last year}}}{\\text{CPI}_{\\text{last year}}} \\times 100 \\\\ \\text{CPI: consumer price index (base year} = 100\\text{); a negative rate means deflation}\\end{gathered}"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{CPI} = \\dfrac{\\text{cost of the basket in the given year}}{\\text{cost of the same basket in the base year}} \\times 100 \\\\ \\text{basket cost} = \\textstyle\\sum (\\text{price} \\times \\text{quantity bought}) \\text{, same quantities (weights) in both years}\\end{gathered}"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL",
+          "tex": "\\begin{gathered}\\text{weighted price index} = \\dfrac{\\sum (w \\times I)}{\\sum w} \\\\ w\\text{: each category's weight (share of spending); } I\\text{: its price index, same base year} = 100\\end{gathered}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: AD/AS (average price level against real GDP). Demand-pull inflation: AD shifts right near full employment, so the price level rises with little extra output. Cost-push inflation: SRAS shifts up (left), so the price level rises while real GDP falls (stagflation)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Disinflation is a fall in the inflation rate while prices still rise; deflation is a sustained fall in the average price level (a negative inflation rate)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: deflation on AD/AS. AD shifts left: the price level and real GDP both fall, with cyclical unemployment. SRAS shifts right (lower costs, higher productivity): the price level falls while real GDP rises."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling a fall in the inflation rate deflation. If inflation falls from 6% to 2%, prices still rise: that is disinflation.",
+    "Taking the change in index points as the inflation rate. A CPI rising from 120 to 126 is a 5% rise: divide by last year's CPI.",
+    "Drawing cost-push inflation with an AD shift. Rising costs shift SRAS up (to the left).",
+    "Calling every fall in prices harmful. Deflation from higher productivity (SRAS shifting right) comes with rising real GDP.",
+    "HL: averaging category price indices without their weights. Multiply each by its weight, add, and divide by the total weight."
+  ],
+  "examTips": [
+    "\"Calculate\" (Paper 2 (b), Paper 3 (a)): write the working with the question's numbers, then the rate with %. Valid working earns a mark even if the answer slips.",
+    "Paper 2 (c)–(f), \"Using an AD/AS diagram, explain\" (4 marks): label the axes, every curve, the shift arrow, P₁, P₂, Y₁ and Y₂, then write the chain. A diagram or an explanation alone earns at most 2.",
+    "\"Define\" inflation or deflation (Paper 2 (a), 2 marks): say \"sustained\" and \"average (general) price level\"; \"prices go up\" earns at most 1."
+  ],
+  "readingMinutes": 33
+}

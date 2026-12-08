@@ -1,0 +1,862 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "2.2",
+  "slug": "supply",
+  "title": "Supply",
+  "level": "SL",
+  "topic": 2,
+  "summary": "[[supply|Supply]] is how much producers are willing and able to sell at each price. A change in the good's own price moves along the supply curve; a change in anything else, such as costs or technology, shifts the whole curve. You'll draw both and explain each shift step by step.",
+  "goals": [
+    {
+      "text": "Define [[supply|supply]], state the [[law-of-supply|law of supply]], and draw individual and market supply curves.",
+      "bullets": [
+        "2.2.1",
+        "2.2.3",
+        "2.2.D1"
+      ]
+    },
+    {
+      "text": "Tell a [[movement-along-the-supply-curve|movement along the supply curve]] from a [[shift-of-the-supply-curve|shift]], and draw both.",
+      "bullets": [
+        "2.2.5",
+        "2.2.D1"
+      ]
+    },
+    {
+      "text": "Explain how each [[non-price-determinants-of-supply|non-price determinant of supply]] shifts the curve, including joint and competitive supply.",
+      "bullets": [
+        "2.2.4"
+      ]
+    },
+    {
+      "text": "Evaluate how a change in supply affects stakeholders, using real-world examples and data.",
+      "bullets": [
+        "2.2.4",
+        "2.2.5"
+      ]
+    },
+    {
+      "text": "Explain how the [[law-of-diminishing-marginal-returns|law of diminishing marginal returns]] makes marginal cost rise, so the supply curve slopes upward.",
+      "bullets": [
+        "2.2.2"
+      ],
+      "level": "AHL"
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.3",
+    "1.4",
+    "2.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "law of supply",
+    "supply curve shift",
+    "movement along the supply curve",
+    "determinants of supply",
+    "joint and competitive supply",
+    "market supply"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-capital",
+      "prompt": "Which of these is capital, as a factor of production?",
+      "hint": "Capital is made by people and used to make other things.",
+      "options": [
+        {
+          "text": "an oven used by a bakery to bake bread",
+          "correct": true
+        },
+        {
+          "text": "the flour the bakery turns into bread",
+          "correct": false
+        },
+        {
+          "text": "the bakers who knead the dough",
+          "correct": false
+        },
+        {
+          "text": "the land the bakery stands on",
+          "correct": false
+        }
+      ],
+      "explain": "An oven is a man-made good used to make other goods; flour is used up as an input. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "an oven used by a bakery to bake bread"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-ceteris-paribus",
+      "prompt": "An economist says: \"A rise in price raises the quantity supplied, [[ceteris-paribus|ceteris paribus]].\" What does ceteris paribus add?",
+      "hint": "It is a condition economists put on their models.",
+      "options": [
+        {
+          "text": "every other influence on supply is held constant",
+          "correct": true
+        },
+        {
+          "text": "the rise in price must be large",
+          "correct": false
+        },
+        {
+          "text": "producers always behave the same way",
+          "correct": false
+        },
+        {
+          "text": "the rule holds only in the long run",
+          "correct": false
+        }
+      ],
+      "explain": "Only the price changes, so we see its effect alone. Revise it in {{lesson:1.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "every other influence on supply is held constant"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-demand-movement",
+      "prompt": "The price of bus tickets falls and passengers buy more tickets. How is this shown on a demand diagram?",
+      "hint": "Which changed: the good's own price, or something else?",
+      "options": [
+        {
+          "text": "a movement down along the demand curve",
+          "correct": true
+        },
+        {
+          "text": "a shift of the demand curve to the right",
+          "correct": false
+        },
+        {
+          "text": "a shift of the demand curve to the left",
+          "correct": false
+        },
+        {
+          "text": "a movement up along the demand curve",
+          "correct": false
+        }
+      ],
+      "explain": "An own-price change is a movement along the curve. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a movement down along the demand curve"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "law-of-supply",
+      "heading": "The law of supply and the supply curve",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The wholesale price of tomatoes doubles. Growers pick more and plant tomatoes where peppers grew."
+        },
+        {
+          "type": "definition",
+          "term": "supply",
+          "statement": "The quantity of a good or service that producers are willing and able to offer for sale at each possible price, over a given period of time, ceteris paribus.",
+          "plain": "How much sellers offer at each price."
+        },
+        {
+          "type": "text",
+          "text": "The amount offered at one particular price is the quantity supplied."
+        },
+        {
+          "type": "definition",
+          "term": "law of supply",
+          "statement": "As the price of a good rises, the quantity supplied rises, and as the price falls, the quantity supplied falls, ceteris paribus: price and quantity supplied have a positive (direct) relationship.",
+          "plain": "Higher price, more offered for sale."
+        },
+        {
+          "type": "text",
+          "text": "Why? A higher price raises the revenue from each unit. With costs unchanged, producing more becomes more [[profit|profitable]], so firms move resources out of other goods and into this one."
+        },
+        {
+          "type": "text",
+          "text": "A supply schedule lists the quantity supplied at each price. Two growers, the market's only sellers:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c|c} \\text{Price (dollars per kg)} & 2 & 4 & 6 & 8 \\\\ \\hline \\text{Firm A (kg per day)} & 4 & 12 & 20 & 28 \\\\ \\text{Firm B (kg per day)} & 6 & 18 & 30 & 42 \\\\ \\text{Market (kg per day)} & 10 & 30 & 50 & 70 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Market supply is the total of every producer's individual supply: at each price, add the quantities. On a diagram, it is the horizontal sum of the firms' curves."
+        },
+        {
+          "type": "figure",
+          "id": "2-2-market-supply",
+          "alt": "Individual and market supply of tomatoes. Price in dollars per kg on the vertical axis, marked at 6; quantity in kg per day on the horizontal axis, marked at 20, 30 and 50. Three upward-sloping straight lines start from 1 dollar on the price axis. The steepest, S (firm A), reaches 20 kg at 6 dollars. The middle one, S (firm B), reaches 30 kg at 6 dollars. The flattest, S (market), reaches 50 kg at 6 dollars. A dotted line at 6 dollars runs across to all three, with dotted drops to 20, 30 and 50: the market quantity is the sum of the two firms' quantities at that price.",
+          "caption": "At 6 dollars per kg: 20 + 30 = 50 kg per day."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes Price (vertical) and Quantity (horizontal), with units for data."
+        },
+        {
+          "type": "text",
+          "text": "2. Plot each firm's schedule and join the points: an upward-sloping curve S for each firm."
+        },
+        {
+          "type": "text",
+          "text": "3. For the market, add the firms' quantities across at each price, plot the totals and label the curve S (market)."
+        },
+        {
+          "type": "example",
+          "id": "ex-define-supply",
+          "question": "Define supply. [2]",
+          "steps": [
+            "A 2-mark definition needs the whole idea: willing and able, each price, a time period, other things equal."
+          ],
+          "answer": "Supply is the quantity of a good or service that producers are willing and able to offer for sale at each possible price. It is measured over a given period of time, ceteris paribus.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "quantity producers are willing and able to sell at each price, over a time period, ceteris paribus",
+            "requires": [
+              "willing and able",
+              [
+                "each possible price",
+                "each price"
+              ],
+              [
+                "period of time",
+                "time period"
+              ],
+              "ceteris paribus"
+            ],
+            "forbids": [
+              "quantity supplied at a price"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-why-supply-more",
+          "prompt": "In the table, firm B supplies 18 kg per day at 4 dollars and 42 kg per day at 8 dollars. Which explains this, ceteris paribus?",
+          "hint": "What does the higher price change for the seller?",
+          "options": [
+            {
+              "text": "each kilogram earns more revenue, so producing more is more profitable",
+              "correct": true
+            },
+            {
+              "text": "consumers want more tomatoes when the price is higher",
+              "correct": false
+            },
+            {
+              "text": "firm B's costs fall when the price rises",
+              "correct": false
+            },
+            {
+              "text": "the supply curve of firm B shifts to the right",
+              "correct": false
+            }
+          ],
+          "explain": "Revenue per unit rises with costs unchanged, so producing more pays. A price change moves along the curve.",
+          "verify": {
+            "kind": "choice",
+            "truth": "each kilogram earns more revenue, so producing more is more profitable"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-market-third-farm",
+          "prompt": "Use the figure. A third grower, firm C, enters and supplies 15 kg per day at 6 dollars per kg. What is the market quantity supplied at 6 dollars per kg, in kg per day?",
+          "hint": "Market supply adds every seller's quantity at the same price.",
+          "answer": {
+            "value": 65,
+            "tolerance": 0
+          },
+          "explain": "20 + 30 + 15 = 65 kg per day. With one more seller, market supply lies further right at every price.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "20 + 30 + 15",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "movement-or-shift",
+      "heading": "Movement or shift?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Olive oil gets dearer, so mills sell more. Drought ruins the harvest, so they sell less at every price. Two different changes."
+        },
+        {
+          "type": "definition",
+          "term": "movement along the supply curve",
+          "statement": "A change in the quantity supplied caused only by a change in the good's own price, shown as a move from one point to another on the same supply curve.",
+          "plain": "The price changes, so sellers slide up or down their curve."
+        },
+        {
+          "type": "figure",
+          "id": "2-2-movement",
+          "alt": "Movement along a supply curve. Price on the vertical axis, quantity on the horizontal axis. One upward-sloping supply curve S. Point a is at price P1 and quantity Q1. Point b, higher up the same curve, is at the higher price P2 and the larger quantity Q2. Dotted lines run from both points to both axes, and an arrow along the curve points from a to b: a rise in the good's own price raises the quantity supplied, and the curve does not move.",
+          "caption": "A rise in the good's own price: a to b along S."
+        },
+        {
+          "type": "text",
+          "text": "1. Draw the axes Price and Quantity and one upward-sloping curve S. Mark point a at $P_1$, $Q_1$ and point b higher up at $P_2$, $Q_2$, with dotted lines to both axes."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw an arrow along the curve from a to b. There is only one curve: nothing shifts."
+        },
+        {
+          "type": "definition",
+          "term": "shift of the supply curve",
+          "statement": "A change in supply at every price, caused by a change in a non-price determinant of supply; a shift to the right is an increase in supply and a shift to the left is a decrease in supply.",
+          "plain": "Something other than price changes, so the whole curve moves."
+        },
+        {
+          "type": "figure",
+          "id": "2-2-shifts",
+          "alt": "Shifts of a supply curve. Price on the vertical axis, quantity on the horizontal axis. Three parallel upward-sloping supply curves. S1 is in the middle. S2 lies to the right of S1, with an arrow pointing right from S1 to S2: an increase in supply. S3 lies to the left of S1, with an arrow pointing left from S1 to S3: a decrease in supply. A dotted line at price P1 crosses S3 at quantity Q3, S1 at Q1 and S2 at Q2, with dotted drops to each: at the same price, Q3 is smaller than Q1 and Q2 is larger.",
+          "caption": "Increase: S₁ to S₂. Decrease: S₁ to S₃."
+        },
+        {
+          "type": "text",
+          "text": "1. Draw the axes and the original curve $S_1$. Draw $S_2$ to its right for an increase, or $S_3$ to its left for a decrease, with an arrow."
+        },
+        {
+          "type": "text",
+          "text": "2. At one price, $P_1$, drop dotted lines to each curve: more is supplied on $S_2$ ($Q_2$) and less on $S_3$ ($Q_3$)."
+        },
+        {
+          "type": "text",
+          "text": "Right is an increase and left a decrease. A cost rise moves the curve up, as firms need a higher price for each quantity: the same leftward shift."
+        },
+        {
+          "type": "text",
+          "text": "A price change causes a change in quantity supplied; anything else, a change in supply."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-movement-vs-shift",
+          "question": "Using a diagram, distinguish between an increase in quantity supplied and an increase in supply. [4]",
+          "steps": [
+            "Draw both figures above, fully labelled.",
+            "Then the words: the cause of each change and what it looks like. A correct diagram or an accurate explanation alone earns at most 2 of the 4 marks; both earn 3–4."
+          ],
+          "answer": "An increase in quantity supplied is caused only by a rise in the good's own price. It is a movement up along the same supply curve, from a at P₁ and Q₁ to b at P₂ and Q₂. An increase in supply is caused by a change in a non-price determinant, such as lower costs of production. The whole curve shifts to the right, from S₁ to S₂, so more is supplied at every price.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "quantity supplied: own price change, movement along the same curve; supply: non-price determinant, whole curve shifts right, more at every price",
+            "requires": [
+              "own price",
+              [
+                "movement up along",
+                "movement along"
+              ],
+              "same supply curve",
+              "non-price determinant",
+              "whole curve",
+              "to the right",
+              "at every price"
+            ],
+            "forbids": [
+              "supply increases when the price rises"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-schedule-shift",
+          "prompt": "A new safety rule changes a market's supply schedule. Which describes the change?\n\n$\\begin{array}{l|c|c|c} \\text{Price (dollars)} & 10 & 12 & 14 \\\\ \\hline \\text{Quantity supplied before} & 40 & 55 & 70 \\\\ \\text{Quantity supplied after} & 25 & 40 & 55 \\end{array}$",
+          "hint": "Compare the two rows at the same price, column by column.",
+          "options": [
+            {
+              "text": "a decrease in supply: the curve shifts left",
+              "correct": true
+            },
+            {
+              "text": "a contraction along the supply curve as the price falls",
+              "correct": false
+            },
+            {
+              "text": "an increase in supply: the curve shifts right",
+              "correct": false
+            },
+            {
+              "text": "a fall in quantity supplied caused by a lower price",
+              "correct": false
+            }
+          ],
+          "explain": "At every price, 15 fewer units are supplied, so the whole curve shifts left. A movement would need the price to change with the schedule unchanged.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a decrease in supply: the curve shifts left"
+          }
+        }
+      ]
+    },
+    {
+      "id": "non-price-determinants",
+      "heading": "What shifts supply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bakery's flour bill jumps by a third, so it bakes fewer loaves at the same price: supply fell, though bread's price didn't change."
+        },
+        {
+          "type": "definition",
+          "term": "non-price determinants of supply",
+          "statement": "Factors other than the good's own price that change the quantity producers supply at every price, so they shift the supply curve: input costs, the prices of goods in joint or competitive supply, [[indirect-tax|indirect taxes]] and subsidies, expected future prices, technology and the number of firms.",
+          "plain": "Anything but the good's own price that moves the curve."
+        },
+        {
+          "type": "text",
+          "text": "1. Costs of [[factors-of-production|factors of production]]. Higher wages, rent or interest, or dearer inputs such as energy, raise the cost of each unit, so supply shifts left."
+        },
+        {
+          "type": "text",
+          "text": "2. Competitive supply: goods competing for the same resources, like wheat and barley on one farm. A higher barley price pulls land into barley, so wheat supply shifts left."
+        },
+        {
+          "type": "text",
+          "text": "3. Joint supply: goods produced together, like beef and leather. A higher beef price means more cattle, so more hides: leather supply shifts right."
+        },
+        {
+          "type": "text",
+          "text": "4. Indirect taxes and subsidies. A tax per unit shifts supply vertically up (left) by the tax; a [[subsidy|subsidy]] lowers costs, shifting it down (right). Diagrams: {{lesson:2.11}}."
+        },
+        {
+          "type": "definition",
+          "term": "indirect tax",
+          "statement": "A tax on spending on goods and services, paid to the government by the seller, so it raises firms' costs of supplying each unit; unlike a direct tax, it is not a tax on income or wealth.",
+          "plain": "A tax on what is sold, handed over by sellers."
+        },
+        {
+          "type": "definition",
+          "term": "subsidy",
+          "statement": "A payment from the government to producers, usually a fixed amount for each unit produced or sold, which lowers their costs of production.",
+          "plain": "Government money to firms for each unit they make."
+        },
+        {
+          "type": "text",
+          "text": "5. Future price expectations. If sellers of a storable good expect its price to rise, they may hold stock back to sell later, so supply now shifts left."
+        },
+        {
+          "type": "text",
+          "text": "6. Technology. Better machines and methods raise output per worker and cut the cost per unit, so supply shifts right."
+        },
+        {
+          "type": "text",
+          "text": "7. Number of firms. Firms entering shift market supply right; firms leaving shift it left."
+        },
+        {
+          "type": "text",
+          "text": "Paper 2 extracts also use floods, droughts and animal disease: they destroy output or raise costs, so supply shifts left."
+        },
+        {
+          "type": "figure",
+          "id": "2-2-wage-rise",
+          "alt": "A rise in fruit pickers' wages and the supply of strawberries. Price on the vertical axis, quantity of strawberries on the horizontal axis. Two parallel upward-sloping supply curves: the original S1 and S3 to its left, with an arrow pointing left from S1 to S3 labelled wages rise. A dotted line at price P1 crosses S3 at quantity Q3 and S1 at quantity Q1, with dotted drops to each: at the same price P1, growers offer Q3, less than Q1, a decrease in supply.",
+          "caption": "Wages rise: S₁ to S₃, so Q₁ falls to Q₃ at P₁."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-wage-rise",
+          "question": "Using a diagram, explain how a rise in the wages of fruit pickers is likely to affect the supply of strawberries. [4]",
+          "steps": [
+            "Draw the figure: axes, $S_1$, $S_3$ with a left arrow, and $Q_1$ falling to $Q_3$ at $P_1$.",
+            "Then write every link. A diagram or an explanation alone earns at most 2 marks; both earn 3–4."
+          ],
+          "answer": "Weak answer (at most 2 marks): \"Wages rise so supply shifts left.\" No labelled diagram and no links: it gives the end point, not the reason.\n\nStrong answer (3–4 marks): the labelled figure above, plus every link. Pickers' wages are the cost of a factor of production, so a rise in wages raises the cost of producing each punnet. At any given price, each punnet is now less profitable, so growers are willing to supply fewer. The supply curve shifts left, from S₁ to S₃. At the price P₁, growers now offer only Q₃ instead of Q₁: a decrease in supply.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "wage is a factor cost, so cost per unit rises, so each unit less profitable at any price, so supply shifts left S1 to S3; less supplied at each price",
+            "requires": [
+              "Weak answer",
+              "at most 2 marks",
+              "Strong answer",
+              "3–4 marks",
+              "labelled figure",
+              "factor of production",
+              "raises the cost",
+              "less profitable",
+              "shifts left",
+              [
+                "S₁ to S₃",
+                "S1 to S3"
+              ],
+              "decrease in supply"
+            ],
+            "forbids": [
+              "demand",
+              "quantity supplied rises"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-competitive-table",
+          "prompt": "A farmer can grow either potatoes or carrots on the same fields. Using the table, which change shifts the supply of potatoes to the left?\n\n$\\begin{array}{l|c} \\text{Change this season} & \\text{Size} \\\\ \\hline \\text{Price of carrots} & +25\\% \\\\ \\text{Price of potatoes} & +8\\% \\\\ \\text{Price of seed potatoes} & -4\\% \\end{array}$",
+          "hint": "Which good competes with potatoes for the same land, and which way did its price move?",
+          "options": [
+            {
+              "text": "the rise in the price of carrots",
+              "correct": true
+            },
+            {
+              "text": "the rise in the price of potatoes",
+              "correct": false
+            },
+            {
+              "text": "the fall in the price of seed potatoes",
+              "correct": false
+            },
+            {
+              "text": "none of them, because only demand can change",
+              "correct": false
+            }
+          ],
+          "explain": "Carrots compete with potatoes for land, so dearer carrots pull land away. The potato price rise is a movement; cheaper seed shifts supply right.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the rise in the price of carrots"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-joint-wool",
+          "prompt": "The price of mutton rises sharply, and sheep farmers raise more sheep. What happens to the supply of wool?",
+          "hint": "Do mutton and wool compete for resources, or come from the same animal?",
+          "options": [
+            {
+              "text": "it shifts right, because wool is in joint supply with mutton",
+              "correct": true
+            },
+            {
+              "text": "it shifts left, because farmers switch from wool to mutton",
+              "correct": false
+            },
+            {
+              "text": "there is a movement up along the supply curve of wool",
+              "correct": false
+            },
+            {
+              "text": "it does not change, because only the price of mutton changed",
+              "correct": false
+            }
+          ],
+          "explain": "Each extra sheep also grows wool, so more wool is offered at every wool price: a shift, as wool's own price hasn't changed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it shifts right, because wool is in joint supply with mutton"
+          }
+        }
+      ]
+    },
+    {
+      "id": "diminishing-returns",
+      "heading": "Why supply slopes upward: diminishing marginal returns (HL)",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bakery has two ovens and a small kitchen. By the fifth baker, staff queue for an oven and each new baker adds only a few loaves."
+        },
+        {
+          "type": "text",
+          "text": "In the [[short-run|short run]], at least one factor of production is fixed (the ovens), so output rises only by adding a variable factor, such as labour."
+        },
+        {
+          "type": "definition",
+          "term": "law of diminishing marginal returns",
+          "statement": "In the short run, as more units of a variable factor are added to a fixed factor, the extra output from each additional unit of the variable factor (the marginal product) will eventually fall.",
+          "plain": "Add workers to the same equipment, and each eventually adds less."
+        },
+        {
+          "type": "text",
+          "text": "Each baker costs 90 dollars per day; the ovens cost the same whatever it bakes:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c} \\text{Bakers} & \\text{Loaves per day} \\\\ \\hline 0 & 0 \\\\ 1 & 30 \\\\ 2 & 75 \\\\ 3 & 105 \\\\ 4 & 120 \\\\ 5 & 129 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "The marginal product, the extra loaves from one more baker, is 30, 45, 30, 15 and 9. It falls from the third baker: diminishing marginal returns."
+        },
+        {
+          "type": "text",
+          "text": "[[marginal-cost|Marginal cost (MC)]] is the extra cost of producing one more unit. Here the cost of each extra loaf is the wage divided by the extra loaves."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{MC} = \\frac{\\Delta \\text{TC}}{\\Delta Q} \\quad \\text{(MC: marginal cost; } \\Delta\\text{TC: change in total cost; } \\Delta Q\\text{: change in output)}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Once marginal product falls, each extra loaf costs more: increasing marginal costs. A firm makes an extra unit only if the price covers its marginal cost, so it supplies more only at a higher price."
+        },
+        {
+          "type": "example",
+          "id": "ex-hl-marginal-cost",
+          "question": "Using the table, calculate the marginal cost of each loaf produced by the fourth baker. [2]",
+          "steps": [
+            "Extra output: $120 - 105 = 15$ loaves, for an extra cost of one day's wage, 90 dollars.",
+            "$\\text{MC} = \\frac{\\Delta \\text{TC}}{\\Delta Q} = \\frac{90}{15}$. Show the working and the unit."
+          ],
+          "answer": "$\\text{MC} = \\$6.00 \\text{ per loaf}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "90 / (120 - 105)",
+            "dp": 2
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-hl-explain-upward",
+          "question": "Explain why the law of diminishing marginal returns means that a firm's supply curve slopes upward. [4]",
+          "steps": [
+            "Link: fixed factor, marginal product, marginal cost, price."
+          ],
+          "answer": "In the short run, at least one factor, such as capital, is fixed. As the firm adds labour, the marginal product eventually falls. Each extra unit then needs more labour, so its marginal cost rises. A firm makes an extra unit only if the price covers its marginal cost, so it supplies more only at a higher price: the supply curve slopes upward.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "fixed factor in short run; marginal product falls; marginal cost rises; firm needs a higher price to cover the higher MC, so supplies more only at a higher price",
+            "requires": [
+              "short run",
+              "fixed",
+              "marginal product",
+              "marginal cost rises",
+              "higher price"
+            ],
+            "forbids": [
+              "workers get lazy",
+              "less skilled"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-where-diminishing",
+          "prompt": "Using the bakery table, when do diminishing marginal returns begin?",
+          "hint": "Find where each baker's extra output first falls.",
+          "options": [
+            {
+              "text": "when the third baker is added",
+              "correct": true
+            },
+            {
+              "text": "when the second baker is added",
+              "correct": false
+            },
+            {
+              "text": "when the fourth baker is added",
+              "correct": false
+            },
+            {
+              "text": "when total output starts to fall",
+              "correct": false
+            }
+          ],
+          "explain": "Marginal product goes 30, 45, then 30: it first falls with the third baker. Total output still rises.",
+          "verify": {
+            "kind": "choice",
+            "truth": "when the third baker is added"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-supply-at-price",
+          "prompt": "The bakery adds a baker only if each extra loaf costs no more than the price of a loaf. Using the table, how many loaves per day does it supply at a price of 7 dollars per loaf?",
+          "hint": "For each baker, divide the 90-dollar wage by that baker's extra loaves.",
+          "answer": {
+            "value": 120,
+            "tolerance": 0
+          },
+          "explain": "Marginal costs per loaf are 3, 2, 3, 6 and 10 dollars, so at 7 dollars four bakers make 120 loaves. At 5 dollars it stops at 105: a higher price, a larger quantity supplied.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "30 + 45 + 30 + 15",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 (b) and Paper 2 (g) can ask you to judge the effects of a change in supply, usually through the price ({{lesson:2.3}}). How they are marked: {{lesson:5.2}} and {{lesson:5.3}}."
+        },
+        {
+          "type": "text",
+          "text": "Short run versus long run. Crops take a season and factories take years, so supply responds more over time."
+        },
+        {
+          "type": "text",
+          "text": "Stakeholders. A fall in supply raises the price: consumers pay more, producers hit by the shock lose output, and unaffected producers may gain."
+        },
+        {
+          "type": "text",
+          "text": "Bird flu and eggs, United States, 2022. From February to December 2022, avian influenza killed, or led to the culling of, more than 43 million egg-laying hens. Supply shifted left and wholesale egg prices hit records, then fell sharply by May 2023 as flocks were rebuilt."
+        },
+        {
+          "type": "text",
+          "text": "Shale oil, United States, 2010s. Horizontal drilling and hydraulic fracturing opened up oil in tight rock, and crude output rose to a record average of about 12.2 million barrels per day in 2019: technology shifted supply right."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-food-shock",
+          "question": "Discuss, with reference to real-world examples, how a sudden fall in the supply of a basic food affects different stakeholders. [15]",
+          "steps": [
+            "Plan: define supply; diagram of supply shifting left, $S_1$ to $S_2$, raising the price ({{lesson:2.3}}); effects on consumers, affected and unaffected producers; US eggs 2022–23; evaluate with time, PED and equity.",
+            "Descriptors (13–15 band): the example developed, not just named; balanced evaluation; a judgement that follows."
+          ],
+          "answer": "Evaluation paragraph: In the short run, supply can't recover quickly: the 2022 US bird flu outbreak killed, or led to the culling of, more than 43 million laying hens, and wholesale egg prices hit record highs. Demand for basic foods is usually price inelastic, so the price rises a lot and the quantity bought falls little. That hurts low-income households most, as food is a bigger share of their spending, while producers whose flocks escaped got a higher price. In the long run, flocks were rebuilt and prices fell sharply by May 2023. (Top band: a real-world example developed to support balanced evaluation.)\n\nJudgement: The shock mainly harms low-income consumers and the producers it hits, most of all in the short run; the effects fade once output is rebuilt. (Top band: a judgement that follows from the evaluation.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "short run vs long run; inelastic demand so big price rise; low-income households hurt most; unaffected producers gain; US eggs 2022 example; justified judgement",
+            "requires": [
+              "Evaluation paragraph",
+              "In the short run",
+              "43 million",
+              "price inelastic",
+              "low-income",
+              "In the long run",
+              "Judgement"
+            ],
+            "forbids": [
+              "demand falls",
+              "demand decreases"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Text A. Maize in Ostravia. In 2025 Ostravia's government began paying maize farmers a subsidy for every tonne they sell. The same year, imported fertiliser became about a fifth dearer. Large farms now spray crops by drone, but most small farms still work by hand. Many farmers can grow maize or sunflowers, and the price of sunflowers fell last year."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-text-maize",
+          "question": "Using information from Text A and your knowledge of economics, discuss whether the supply of maize in Ostravia is likely to increase. [15]",
+          "steps": [
+            "Plan: define supply and subsidy; a supply diagram; from the text, the subsidy (right), dearer fertiliser (left), drones (right), lower sunflower prices (right).",
+            "Descriptors (13–15 band): each point quotes the text as evidence; a justified judgement."
+          ],
+          "answer": "Evaluation paragraph: Text A points both ways. The subsidy for every tonne lowers farmers' costs, so supply shifts right. Sunflowers are in competitive supply with maize, so cheaper sunflowers should move land into maize, shifting supply right again. However, fertiliser became about a fifth dearer, which raises costs and shifts supply left. Small farms gain nothing from drones and are hit hardest by dearer fertiliser. (Top band: evidence from the text used to weigh effects in both directions.)\n\nJudgement: Supply is likely to increase, because three of the four changes in Text A shift it right. The rise may be small and mostly on large farms, and would reverse if fertiliser kept rising faster than the subsidy. (Top band: a judgement that follows from the evidence.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "subsidy and sunflower competitive supply and drones shift right; fertiliser cost shifts left; small farms gain least; judgement: likely increase, small at first",
+            "requires": [
+              "Evaluation paragraph",
+              "Text A",
+              "subsidy",
+              "competitive supply",
+              "fertiliser",
+              "supply left",
+              "Judgement"
+            ],
+            "forbids": [
+              "demand for maize"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-eval-short-lived",
+          "prompt": "A disease kills many of Brelia's laying hens. Which point from the data best supports the view that the fall in supply will be short-lived?\n\n$\\begin{array}{l|c} \\text{Brelia, egg market} & \\text{Value} \\\\ \\hline \\text{Laying hens lost} & 22\\% \\\\ \\text{Time for a new hen to start laying} & \\text{about 5 months} \\\\ \\text{Share of eggs imported} & 2\\% \\end{array}$",
+          "hint": "Which row is about how fast output can be rebuilt?",
+          "options": [
+            {
+              "text": "new hens start laying within about five months, so flocks can be rebuilt",
+              "correct": true
+            },
+            {
+              "text": "almost a quarter of the hens have been lost",
+              "correct": false
+            },
+            {
+              "text": "only a small share of eggs is imported",
+              "correct": false
+            },
+            {
+              "text": "demand for eggs is price inelastic",
+              "correct": false
+            }
+          ],
+          "explain": "Restocking time decides how long the shock lasts. The share lost is its size, a low import share means imports can't fill the gap, and PED isn't in the data.",
+          "verify": {
+            "kind": "choice",
+            "truth": "new hens start laying within about five months, so flocks can be rebuilt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: supply. Axes Price and Quantity; S slopes upward. A change in the good's own price moves along S (a change in quantity supplied). A change in a non-price determinant shifts S: right (S₁ → S₂) is an increase in supply, left (S₁ → S₃) a decrease."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Law of supply: as a good's price rises, its quantity supplied rises, and as the price falls, quantity supplied falls, ceteris paribus."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "What shifts supply: input costs, prices of goods in joint or competitive supply, indirect taxes or subsidies, expected future prices, technology and the number of firms."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Related goods: when one good's price rises, supply of a good in joint supply with it shifts right, and supply of a good in competitive supply with it shifts left."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL",
+          "text": "HL: in the short run, with at least one fixed factor, diminishing marginal returns make marginal cost rise as output rises, so a firm supplies more only at a higher price."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing \"supply rises\" after a rise in the good's own price. Write \"quantity supplied rises\": a movement.",
+    "Calling an upward shift an increase in supply. Up is left: a decrease.",
+    "Shifting demand when costs, taxes or technology change. These shift supply.",
+    "Adding prices for market supply. Add quantities at the same price.",
+    "HL: Blaming diminishing returns on less skilled workers. Each extra worker has less of the fixed factor to use."
+  ],
+  "examTips": [
+    "Paper 2 (a) \"Define\" supply (2 marks): willing and able, at each price, over a time period, ceteris paribus.",
+    "Paper 2 (c)–(f), \"Using a diagram, explain\" (4 marks): a labelled diagram (axes, S₁, S₂, P₁, Q₁, Q₂, shift arrow) plus every link of the chain. Either alone earns at most 2 marks.",
+    "Paper 1 (b) (15 marks): real-world examples with country and year, then a justified judgement."
+  ],
+  "readingMinutes": 30
+}

@@ -35,7 +35,7 @@
       ]
     },
     {
-      "text": "Calculate tax revenue, subsidy spending, each side's share, changes in spending and revenue, and [[welfare-loss|welfare loss]].",
+      "text": "Calculate tax revenue, subsidy spending, each side's share or surplus gain, changes in spending and revenue, and [[welfare-loss|welfare loss]].",
       "bullets": [
         "2.7.C2"
       ],
@@ -595,6 +595,11 @@
           "tag": "learn"
         },
         {
+          "type": "formula",
+          "tex": "\\text{Subsidy: consumers' gain } x = \\tfrac{1}{2}(Q_1 + Q_2)(P_1 - P_c), \\quad \\text{producers' gain } y = \\tfrac{1}{2}(Q_1 + Q_2)(P_p - P_1) \\quad \\text{(straight-line D and S)}",
+          "tag": "learn"
+        },
+        {
           "type": "text",
           "text": "Consumer spending is $P_c \\times Q_2$ and producer revenue $P_p \\times Q_2$."
         },
@@ -681,19 +686,19 @@
         },
         {
           "type": "example",
-          "id": "ex-hl-subsidy-spending",
-          "question": "Using the table, calculate the government's spending on the e-bike subsidy per month. [2]",
+          "id": "ex-hl-subsidy-split",
+          "question": "Using the table, calculate in dollars per month the government's spending on the subsidy (G), the gain in consumer surplus (area x in the subsidy figure) and the gain in producer surplus (area y). Assume straight-line demand and supply curves. [6]",
           "steps": [
-            "Subsidy per e-bike $= P_p - P_c = 1300 - 1000 = 300$ dollars, which matches the stated subsidy.",
-            "Quantity after the subsidy: $Q_2 = 1000$ e-bikes per month.",
-            "Spending $= s \\times Q_2 = 300 \\times 1000$."
+            "Subsidy per e-bike $= P_p - P_c = 1300 - 1000 = 300$ dollars, as stated. $G = s \\times Q_2 = 300 \\times 1000$.",
+            "Area x is a trapezium between $P_c$ and $P_1$, left of D. Its parallel sides are $Q_1 = 800$ and $Q_2 = 1000$; its height is $P_1 - P_c = 200$. So $x = \\tfrac{1}{2}(800 + 1000) \\times 200$.",
+            "Area y is the trapezium between $P_1$ and $P_p$, left of S, with height $P_p - P_1 = 100$. So $y = \\tfrac{1}{2}(800 + 1000) \\times 100$.",
+            "x + y is less than G: the rest is triangle z, the welfare loss. Don't use $(P_1 - P_c) \\times Q_2$ for x: that rectangle is the part of G passed on to consumers, and it includes part of z."
           ],
-          "answer": "$\\text{Government spending} = \\$300{,}000 \\text{ per month}$",
+          "answer": "$G = 300\\,000, \\; x = 180\\,000, \\; y = 90\\,000$",
           "video": null,
           "verify": {
-            "kind": "money",
-            "truth": "(1300 - 1000) * 1000",
-            "dp": 0
+            "kind": "assignments",
+            "truth": "{\"G\": (1300 - 1000) * 1000, \"x\": Rational(1, 2) * (800 + 1000) * (1200 - 1000), \"y\": Rational(1, 2) * (800 + 1000) * (1300 - 1200)}"
           }
         },
         {
@@ -888,5 +893,5 @@
     "Paper 1 (b) (15 marks) needs real-world examples: country, policy and year, then a justified judgement.",
     "HL: in \"Calculate\", show the working (tax per unit × quantity) and the units."
   ],
-  "readingMinutes": 30
+  "readingMinutes": 31
 }

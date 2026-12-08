@@ -1,0 +1,834 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "3.2",
+  "slug": "business-cycle-and-measuring-well-being",
+  "title": "The business cycle and measuring well-being",
+  "level": "SL",
+  "topic": 3,
+  "summary": "[[real-gdp|Real GDP]] doesn't grow smoothly: it rises and falls around its long-term trend, [[potential-output|potential output]], in the [[business-cycle|business cycle]]. GDP and GNI per capita are the usual guides to well-being, but they miss a lot.",
+  "goals": [
+    {
+      "text": "Draw and explain a [[business-cycle|business cycle]] diagram, with its phases and the long-term growth trend.",
+      "bullets": [
+        "3.1.3",
+        "3.1.D2"
+      ]
+    },
+    {
+      "text": "Use data to tell a [[recession|recession]] from slower growth, and a positive [[output-gap|output gap]] from a negative one.",
+      "bullets": [
+        "3.1.3"
+      ]
+    },
+    {
+      "text": "Explain how far GDP and GNI per capita measure well-being, over time and between countries.",
+      "bullets": [
+        "3.1.4"
+      ]
+    },
+    {
+      "text": "Explain three alternative measures of well-being and what each adds to GDP.",
+      "bullets": [
+        "3.1.5"
+      ]
+    },
+    {
+      "text": "Evaluate GDP, GNI and the alternative measures as indicators of well-being, with real-world examples and data.",
+      "bullets": [
+        "3.1.4",
+        "3.1.5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "business cycle diagram",
+    "trade cycle",
+    "phases of the business cycle",
+    "limitations of GDP",
+    "GDP and well-being",
+    "Happy Planet Index"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-real-gdp",
+      "prompt": "In one year a country's nominal GDP rises by 6% and its average price level by 4%. Roughly what happens to real GDP?",
+      "hint": "Real GDP takes out the effect of rising prices.",
+      "options": [
+        {
+          "text": "it rises by about 10%",
+          "correct": false
+        },
+        {
+          "text": "it rises by about 2%",
+          "correct": true
+        },
+        {
+          "text": "it rises by 6%, because GDP is measured in money",
+          "correct": false
+        },
+        {
+          "text": "it falls by about 2%",
+          "correct": false
+        }
+      ],
+      "explain": "Real GDP is adjusted for inflation: about 6% − 4% = 2%. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it rises by about 2%"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-gni",
+      "prompt": "Corlan's residents earn large profits and interest from investments abroad, and few foreign-owned firms operate there. How do its GDP and GNI compare?",
+      "hint": "GNI counts residents' income wherever it is earned.",
+      "options": [
+        {
+          "text": "they are equal, because both measure the same output",
+          "correct": false
+        },
+        {
+          "text": "GNI is larger than GDP",
+          "correct": true
+        },
+        {
+          "text": "GDP is larger than GNI",
+          "correct": false
+        }
+      ],
+      "explain": "GNI = GDP + net income from abroad, which is positive here. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "GNI is larger than GDP"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-per-capita",
+      "prompt": "A country's real GDP grows by 2% and its population by 3%. What happens to real [[gdp-per-capita|GDP per capita]]?",
+      "hint": "Per capita means divided by the population. Which grew faster?",
+      "options": [
+        {
+          "text": "it falls by about 1%",
+          "correct": true
+        },
+        {
+          "text": "it rises by about 2%",
+          "correct": false
+        },
+        {
+          "text": "it rises by about 5%",
+          "correct": false
+        }
+      ],
+      "explain": "Output grew more slowly than the number of people sharing it, so output per person falls by about 1%. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it falls by about 1%"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "business-cycle",
+      "heading": "The business cycle and potential output",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A car factory adds a night shift one year and lays workers off two years later. Whole economies speed up and slow down like this, yet still grow over decades."
+        },
+        {
+          "type": "definition",
+          "term": "business cycle",
+          "statement": "The short-term fluctuations (rises and falls) in real GDP around its long-term growth trend, as the economy moves through expansion, peak, contraction and trough.",
+          "plain": "Output grows in waves, not in a straight line."
+        },
+        {
+          "type": "definition",
+          "term": "potential output",
+          "statement": "The real GDP an economy produces when it is at full employment, with all its resources employed apart from natural unemployment; it rises over time, forming the long-term growth trend.",
+          "plain": "The output the economy can keep up without overheating."
+        },
+        {
+          "type": "text",
+          "text": "The trend slopes upward because the labour force, capital, technology and skills grow over time. Actual real GDP swings above and below it."
+        },
+        {
+          "type": "text",
+          "text": "Expansion: real GDP rises, firms hire, and unemployment falls; a strong expansion is a boom. Peak: real GDP is at its highest, usually above potential output, so shortages push up costs and inflation."
+        },
+        {
+          "type": "text",
+          "text": "Contraction: real GDP falls, firms cut jobs, and cyclical unemployment rises while inflation slows. Trough: real GDP is at its lowest, usually below potential output, with spare capacity. Then recovery begins."
+        },
+        {
+          "type": "definition",
+          "term": "recession",
+          "statement": "A period of falling real GDP (negative economic growth), usually defined as at least two consecutive quarters in which real GDP falls.",
+          "plain": "Output is shrinking, not just growing more slowly."
+        },
+        {
+          "type": "definition",
+          "term": "output gap",
+          "statement": "The difference between actual real GDP and potential output: positive when actual real GDP is above potential output, negative when it is below.",
+          "plain": "How far the economy is above or below what it can sustain."
+        },
+        {
+          "type": "text",
+          "text": "A positive output gap is an [[inflationary-gap|inflationary gap]]: resources are overused, so inflation tends to rise. A negative one is a [[deflationary-gap|deflationary (recessionary) gap]]: resources lie idle, so [[cyclical-unemployment|cyclical unemployment]] is high. You'll show both on AD/AS diagrams in {{lesson:3.5}}."
+        },
+        {
+          "type": "figure",
+          "id": "3-2-business-cycle",
+          "alt": "Business cycle diagram. Real GDP on the vertical axis, time on the horizontal axis. A straight dashed line sloping upward is the long-term growth trend, labelled potential output (trend). A wavy curve, labelled actual real GDP, rises and falls around it while drifting upward. It falls from a first peak to a trough, labelled contraction (recession), then rises to a second peak, labelled expansion. At the trough a downward arrow from the trend to the curve shows a negative output gap; at the second peak an upward arrow from the trend to the curve shows a positive output gap.",
+          "caption": "The business cycle: actual real GDP fluctuates around the long-term growth trend (potential output)."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes Real GDP and Time (with years, if the question gives them). Draw a straight upward-sloping line and label it potential output (trend)."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw a wavy curve around it, drifting upward, and label it actual real GDP. Label a peak, a trough, contraction (recession) on the way down and expansion on the way up."
+        },
+        {
+          "type": "text",
+          "text": "3. Mark the output gaps with vertical arrows: positive where the curve is above the trend, negative where it is below."
+        },
+        {
+          "type": "text",
+          "text": "If the vertical axis shows the real GDP growth rate (%) instead, a recession is wherever the curve is below zero, not merely below the average."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-growth-gap",
+          "question": "Using a business cycle diagram, explain how an economy can be growing while it still has a negative output gap. [4]",
+          "steps": [
+            "Draw the figure and point to the expansion just after the trough, still below the trend.",
+            "Then the chain. A correct diagram or an accurate explanation alone earns at most 2 of the 4 marks; both earn 3–4."
+          ],
+          "answer": "Economic growth means real GDP is rising. Just after the trough the economy is in the expansion phase, so actual real GDP rises. But it starts below the long-term growth trend, so it is still below potential output: there is a negative output gap. Workers and machines are unemployed, so cyclical unemployment stays high. The gap closes only when actual real GDP grows faster than potential output and reaches the trend.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "growth = real GDP rising; in the expansion after the trough real GDP rises but stays below potential output, so a negative output gap and unemployed resources remain until actual output grows faster than potential",
+            "requires": [
+              [
+                "real GDP is rising",
+                "real GDP rises"
+              ],
+              "expansion",
+              "below potential output",
+              "negative output gap",
+              [
+                "unemployed",
+                "spare capacity"
+              ],
+              "grows faster than potential output"
+            ],
+            "forbids": [
+              "recession means slower growth",
+              "positive output gap"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-figure-peak",
+          "prompt": "At the second peak in the business cycle figure, which statement is true?",
+          "hint": "Compare the curve with the dashed trend line there.",
+          "options": [
+            {
+              "text": "actual real GDP is above potential output, a positive output gap with inflationary pressure",
+              "correct": true
+            },
+            {
+              "text": "there is a negative output gap because growth is slowing",
+              "correct": false
+            },
+            {
+              "text": "real GDP is falling",
+              "correct": false
+            },
+            {
+              "text": "potential output has fallen",
+              "correct": false
+            }
+          ],
+          "explain": "The curve is above the trend, so resources are overused and inflation tends to rise. Growth slows near a peak, but real GDP is at its highest, and the trend keeps rising.",
+          "verify": {
+            "kind": "choice",
+            "truth": "actual real GDP is above potential output, a positive output gap with inflationary pressure"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-recession-table",
+          "prompt": "Tervania's quarterly real GDP growth, compared with the previous quarter, is shown below. Using the usual definition, in which quarter did a recession begin?\n\n$\\begin{array}{l|c|c|c|c|c|c|c|c} \\text{Quarter} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\\\ \\hline \\text{Growth (\\%)} & 0.8 & 0.5 & 0.1 & -0.3 & 0.2 & -0.4 & -0.6 & 0.3 \\end{array}$",
+          "hint": "A recession needs real GDP to fall in more than one quarter in a row.",
+          "options": [
+            {
+              "text": "in quarter 6",
+              "correct": true
+            },
+            {
+              "text": "in quarter 4",
+              "correct": false
+            },
+            {
+              "text": "in quarter 2, when growth first slowed",
+              "correct": false
+            },
+            {
+              "text": "in quarter 3, when growth was close to zero",
+              "correct": false
+            }
+          ],
+          "explain": "Quarters 6 and 7 are two consecutive falls. Quarter 4 is a single fall, and in quarters 2 and 3 real GDP was still rising, only more slowly.",
+          "verify": {
+            "kind": "choice",
+            "truth": "in quarter 6"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gap-table",
+          "prompt": "Ardoria's actual real GDP and potential output are shown below, in billions of dollars at constant prices. In which year was real GDP rising but the output gap still negative?\n\n$\\begin{array}{l|c|c|c|c} \\text{Year} & 1 & 2 & 3 & 4 \\\\ \\hline \\text{Actual real GDP} & 980 & 1015 & 1060 & 1050 \\\\ \\text{Potential output} & 1000 & 1020 & 1040 & 1060 \\end{array}$",
+          "hint": "Two tests: did actual real GDP rise from the year before, and is it below potential output?",
+          "options": [
+            {
+              "text": "year 2",
+              "correct": true
+            },
+            {
+              "text": "year 3",
+              "correct": false
+            },
+            {
+              "text": "year 4",
+              "correct": false
+            },
+            {
+              "text": "year 1",
+              "correct": false
+            }
+          ],
+          "explain": "In year 2 real GDP rose from 980 to 1015 billion, still below potential of 1020 billion. Year 3's gap is positive, real GDP fell in year 4, and year 1 has no earlier year to compare with.",
+          "verify": {
+            "kind": "choice",
+            "truth": "year 2"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-close-gap",
+          "prompt": "Using Ardoria's table above, suppose its potential output rises to 1080 billion dollars in year 5. Calculate the growth rate of real GDP needed in year 5 to close the output gap exactly, as a percentage to 1 decimal place.",
+          "hint": "Measure growth from year 4's actual real GDP.",
+          "answer": {
+            "value": 2.9,
+            "tolerance": 0.05
+          },
+          "explain": "(1080 − 1050) ÷ 1050 × 100 ≈ 2.9%. Starting from year 4's potential output instead gives 1.9%, which leaves a gap.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(1080-1050)/1050*100",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "gdp-wellbeing",
+      "heading": "How well do GDP and GNI measure well-being?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Country A's GDP per capita is twice Country B's. Are people in A twice as well off? Only if GDP captures what matters in their lives."
+        },
+        {
+          "type": "definition",
+          "term": "economic well-being",
+          "statement": "A multidimensional idea of how well people live: their incomes and material living standards, and also their health, education, security, leisure and environment.",
+          "plain": "How good people's lives are, not just how much they earn."
+        },
+        {
+          "type": "text",
+          "text": "The usual guide is real [[gdp-per-capita|GDP per capita]] or real GNI per capita: adjusted for inflation and divided by the population. Higher real income per person buys more goods and services, and brings more jobs and more tax revenue for health care, schools and [[transfer-payment|transfer payments]]. The data are frequent and comparable."
+        },
+        {
+          "type": "text",
+          "text": "1. Distribution. An average hides who gets the income. If the richest take most of a rise, GDP per capita rises while most people are no better off ({{lesson:3.11}})."
+        },
+        {
+          "type": "definition",
+          "term": "informal economy",
+          "statement": "Economic activity that is not officially recorded, not regulated by the government and not taxed, such as unregistered street trading or cash-in-hand work.",
+          "plain": "Work the official statistics don't see."
+        },
+        {
+          "type": "text",
+          "text": "2. The [[informal-economy|informal economy]]. Unrecorded activity is missing from GDP, so output is understated, by much more in some countries than others."
+        },
+        {
+          "type": "text",
+          "text": "3. Non-marketed output. Unpaid housework, caring for relatives and volunteering add to well-being but are not sold, so GDP leaves them out."
+        },
+        {
+          "type": "text",
+          "text": "4. Externalities and resource depletion. GDP counts timber from a cleared forest but subtracts nothing for the lost forest or the pollution. Paying to clean up a disaster even adds to GDP."
+        },
+        {
+          "type": "definition",
+          "term": "green GDP",
+          "statement": "GDP minus the money value of the environmental damage and the depletion of natural resources caused by producing that output.",
+          "plain": "GDP with nature's losses subtracted; hard to estimate, because lost forests and clean air have no market price."
+        },
+        {
+          "type": "text",
+          "text": "5. Composition of output. Spending on weapons or prisons counts the same as spending on schools and hospitals."
+        },
+        {
+          "type": "text",
+          "text": "6. Quality of life. GDP ignores leisure, stress, crime and freedom. Longer working hours can raise GDP and lower well-being."
+        },
+        {
+          "type": "text",
+          "text": "Over time, use real and per capita figures. Between countries, convert at [[purchasing-power-parity|purchasing power parity (PPP)]], because the same income buys more where prices are lower. Where foreign-owned firms send large profits home, [[gross-national-income|GNI]] per capita shows residents' incomes better than GDP."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} & \\text{Country A} & \\text{Country B} \\\\ \\hline \\text{Real GDP per capita (US dollars, PPP)} & 42\\,000 & 31\\,000 \\\\ \\text{Gini coefficient} & 0.48 & 0.29 \\\\ \\text{Life expectancy (years)} & 74 & 81 \\\\ \\text{Informal economy (\\% of GDP, estimate)} & 8 & 22 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-table-two-countries",
+          "question": "Using the table, explain two reasons why Country A's higher real GDP per capita may not mean higher economic well-being than in Country B. [4]",
+          "steps": [
+            "Pick two rows that GDP per capita misses, quote the numbers, and give each its chain."
+          ],
+          "answer": "First, income in Country A is distributed far less equally: its Gini coefficient is 0.48 against 0.29. So the average of 42,000 dollars hides many households with much lower incomes. Second, Country B's informal economy is estimated at 22% of GDP against 8% in A. Unrecorded output is missing from GDP, so B's real GDP per capita understates its true output, and the real gap is smaller than it looks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "A's Gini 0.48 vs 0.29 means the average hides lower incomes; B's larger informal economy (22% vs 8%) means its GDP is understated",
+            "requires": [
+              "Gini coefficient",
+              "0.48",
+              "distributed",
+              [
+                "informal economy",
+                "unrecorded"
+              ],
+              "22%",
+              [
+                "understates",
+                "understated"
+              ]
+            ],
+            "forbids": [
+              "Country B is richer",
+              "GDP includes the informal economy"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-oil-spill",
+          "prompt": "An oil tanker spills its cargo along a coast, and firms are paid to clean it up. Which statement about GDP is correct?",
+          "hint": "Does GDP subtract anything for damage?",
+          "options": [
+            {
+              "text": "the clean-up spending is counted in GDP, although it only repairs damage",
+              "correct": true
+            },
+            {
+              "text": "GDP falls by the value of the damaged coastline",
+              "correct": false
+            },
+            {
+              "text": "the clean-up is left out of GDP, because it creates no new good",
+              "correct": false
+            },
+            {
+              "text": "green GDP rises by the value of the clean-up",
+              "correct": false
+            }
+          ],
+          "explain": "Clean-up services are bought and sold, so they add to GDP. GDP never subtracts environmental damage; green GDP does, so the spill lowers it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the clean-up spending is counted in GDP, although it only repairs damage"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-real-per-capita",
+          "prompt": "Using Velmara's five-year changes below, calculate the percentage change in real GDP per capita, to 1 decimal place, with a minus sign for a fall.\n\n$\\begin{array}{l|c} \\text{Change over five years} & \\% \\\\ \\hline \\text{Nominal GDP} & +20 \\\\ \\text{Average price level} & +15 \\\\ \\text{Population} & +5 \\end{array}$",
+          "hint": "Divide out the rise in prices, then the rise in population.",
+          "answer": {
+            "value": -0.6,
+            "tolerance": 0.05
+          },
+          "explain": "1.20 ÷ (1.15 × 1.05) ≈ 0.9938, so real GDP per capita fell by about 0.6%, although nominal GDP rose by a fifth.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(Rational(120,100)/(Rational(115,100)*Rational(105,100))-1)*100",
+            "dp": 1,
+            "signed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "alternatives",
+      "heading": "Alternative measures of well-being",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A survey asks people in two countries how satisfied they are with their lives. The richer country doesn't always come out on top."
+        },
+        {
+          "type": "text",
+          "text": "Economists also use [[composite-indicator|composite indicators]], which combine several measures in one index, and surveys of how people rate their lives. You need to know three."
+        },
+        {
+          "type": "definition",
+          "term": "OECD Better Life Index",
+          "statement": "A composite measure of well-being that compares countries on 11 dimensions, including income, housing, jobs, health, education, environment, safety and work-life balance, with users choosing the weight of each dimension.",
+          "plain": "A well-being score built from many parts, weighted by what you care about."
+        },
+        {
+          "type": "text",
+          "text": "1. Launched in 2011, the [[oecd-better-life-index|OECD Better Life Index]] is broad and shows where a country does well or badly. But it covers mainly OECD members, most of them high-income, and the ranking changes with whoever sets the weights."
+        },
+        {
+          "type": "definition",
+          "term": "Happiness Index",
+          "statement": "A survey-based measure of subjective well-being, published in the World Happiness Report, that ranks countries by how people rate their own lives on a scale from 0 (worst possible) to 10 (best possible).",
+          "plain": "How good people say their lives are."
+        },
+        {
+          "type": "text",
+          "text": "2. The [[happiness-index|Happiness Index]] has appeared in the World Happiness Report since 2012, using answers to the Gallup World Poll. The report links differences between countries to income per head, healthy life expectancy, having someone to rely on, freedom, generosity and trust in government and business."
+        },
+        {
+          "type": "text",
+          "text": "It records well-being as people experience it, which GDP can't. But answers are subjective: culture, expectations and recent events shift them."
+        },
+        {
+          "type": "definition",
+          "term": "Happy Planet Index",
+          "statement": "A measure of sustainable well-being that compares how long and how satisfied people's lives are with the country's ecological footprint, the natural resources it uses per person.",
+          "plain": "How much good life a country gets for each unit of the planet it uses."
+        },
+        {
+          "type": "text",
+          "text": "3. The [[happy-planet-index|Happy Planet Index]] divides well-being by the footprint (the 2024 edition uses the carbon footprint per person), so a country with long, satisfied lives and low consumption can beat a rich, high-consuming one. It builds in [[sustainability|sustainability]] but says little about income or poverty."
+        },
+        {
+          "type": "text",
+          "text": "Mark schemes also accept the [[human-development-index|Human Development Index (HDI)]] of income, health and education ({{lesson:4.14}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-happiness-falls",
+          "question": "Real GDP per capita in Ostavia has grown by 3% a year for a decade, but its Happiness Index score has fallen. Explain two reasons why this could happen. [4]",
+          "steps": [
+            "Start from what each measure records, then give two reasons, each with a chain."
+          ],
+          "answer": "Real GDP per capita measures average output per person, while the Happiness Index records how people rate their own lives, so the two can move apart. First, if most of the extra income went to the richest households, inequality rose; many people gained little and may rate their lives lower. Second, the Happiness Index is linked to things GDP leaves out, such as social support and trust. If longer working hours weakened family ties, or corruption grew, people could rate their lives lower despite higher average incomes.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "GDP per capita is average output; the Happiness Index records how people rate their own lives; 1: gains went to the richest so inequality rose; 2: social support or trust worsened (hours, corruption)",
+            "requires": [
+              "average output per person",
+              "rate their own lives",
+              [
+                "richest",
+                "inequality"
+              ],
+              "social support",
+              "corruption"
+            ],
+            "forbids": [
+              "real GDP per capita fell"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hpi-table",
+          "prompt": "Using the table, which country is likely to rank higher on the Happy Planet Index?\n\n$\\begin{array}{l|c|c} & \\text{Country X} & \\text{Country Y} \\\\ \\hline \\text{Life satisfaction (0 to 10)} & 6.4 & 7.2 \\\\ \\text{Life expectancy (years)} & 77 & 82 \\\\ \\text{Carbon footprint (tonnes per person)} & 2.4 & 11.5 \\\\ \\text{Real GDP per capita (US dollars, PPP)} & 14\\,000 & 58\\,000 \\end{array}$",
+          "hint": "The index divides well-being by the footprint.",
+          "options": [
+            {
+              "text": "Country X, because its footprint is far smaller for only slightly lower well-being",
+              "correct": true
+            },
+            {
+              "text": "Country Y, because its people are more satisfied and live longer",
+              "correct": false
+            },
+            {
+              "text": "Country Y, because its real GDP per capita is higher",
+              "correct": false
+            },
+            {
+              "text": "neither, because the index uses only life expectancy",
+              "correct": false
+            }
+          ],
+          "explain": "Y's well-being is a little higher, but its footprint is almost five times X's, so X ranks ahead. GDP is not in the index.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Country X, because its footprint is far smaller for only slightly lower well-being"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-measure",
+          "prompt": "People in Kestria rate their lives highly, yet many homes are overcrowded and crime is rising. Which measure would show these two problems most directly?",
+          "hint": "Which measure has separate dimensions for where people live and how safe they are?",
+          "options": [
+            {
+              "text": "the OECD Better Life Index",
+              "correct": true
+            },
+            {
+              "text": "the Happiness Index",
+              "correct": false
+            },
+            {
+              "text": "the Happy Planet Index",
+              "correct": false
+            },
+            {
+              "text": "real GDP per capita",
+              "correct": false
+            }
+          ],
+          "explain": "Housing and safety are two of the Better Life Index's 11 dimensions. The Happiness Index would show high ratings; the others record neither problem.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the OECD Better Life Index"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 (b) and Paper 2 (g) can ask how useful GDP, GNI or the alternative measures are (marking: {{lesson:5.2}}, {{lesson:5.3}})."
+        },
+        {
+          "type": "text",
+          "text": "Purpose: real GDP per capita tracks one country over time better than it compares very different countries. Value judgements: GDP is objective; happiness surveys are subjective, and composite indices depend on what they include and how they weight it."
+        },
+        {
+          "type": "text",
+          "text": "Short run versus long run: growth that depletes resources can raise GDP now and lower well-being later. Stakeholders: an average hides who gains. Yet richer countries do tend to score higher on health and education, so GDP is a useful starting point."
+        },
+        {
+          "type": "text",
+          "text": "Ireland. In July 2016 Ireland's Central Statistics Office (CSO) reported real GDP growth of 26.3% for 2015, mostly because multinational firms moved assets such as intellectual property into Ireland, not because household incomes rose. From 2017 the CSO has also published modified GNI (GNI*), which strips out these effects."
+        },
+        {
+          "type": "text",
+          "text": "Costa Rica topped every edition of the Happy Planet Index from 2009 to 2021 with a real GDP per capita far below the USA's. New Zealand's first Wellbeing Budget (May 2019) chose spending priorities, such as mental health and child poverty, using the Treasury's Living Standards Framework of well-being indicators alongside GDP."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-p1b",
+          "question": "Using real-world examples, evaluate whether alternative measures such as the Happiness Index should replace GNI per capita as the main measure of a country's well-being. [15]",
+          "steps": [
+            "Plan. Define economic well-being, GNI per capita and the Happiness Index. Analysis: what GNI per capita captures and misses; what the three alternative measures add. Examples: Ireland, Costa Rica, New Zealand. No diagram is required.",
+            "Write the evaluation paragraph and the judgement in full (below)."
+          ],
+          "answer": "Evaluation paragraph: GNI per capita is objective, frequent and closely linked to the goods, services and public spending that support living standards. But it leaves out distribution and the environment, and even the income data can mislead: Ireland's 26.3% real GDP growth for 2015 came mostly from multinationals moving assets, so its statistics office added modified GNI (GNI*) in 2017. Alternative measures fill gaps: Costa Rica has topped the Happy Planet Index despite a far lower GDP per capita than the USA. However, the Happiness Index rests on subjective answers, and composite indices depend on value judgements about weights. (Top band: balanced evaluation with developed real-world examples.)\n\nJudgement: alternative measures should sit beside GNI per capita, not replace it. GNI per capita remains the best single measure of material living standards over time, but no one number captures well-being; New Zealand's 2019 Wellbeing Budget shows how a government can track both. (Top band: a judgement that follows from the evaluation.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "paragraph: GNI per capita objective; Ireland 26.3% and GNI*; Costa Rica tops HPI; Happiness Index subjective, value judgements on weights; judgement: complement not replace, NZ 2019 Wellbeing Budget",
+            "requires": [
+              "Evaluation paragraph",
+              "objective",
+              "Ireland",
+              "GNI*",
+              "Costa Rica",
+              "subjective",
+              "value judgements",
+              "Judgement",
+              "Wellbeing Budget",
+              "Top band"
+            ],
+            "forbids": [
+              "GNI per capita measures well-being perfectly",
+              "the Happiness Index is objective"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Extract. Daravia's real GDP per capita has grown by about 5% a year since 2018, led by copper mining and new factories near the capital. Rural incomes have barely changed, and roughly 40% of workers are in the informal economy. Air quality in industrial towns has worsened."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} \\text{Daravia} & 2018 & 2025 \\\\ \\hline \\text{Real GDP per capita (US dollars, PPP)} & 6\\,200 & 8\\,700 \\\\ \\text{Gini coefficient} & 0.38 & 0.46 \\\\ \\text{Life expectancy (years)} & 66.1 & 68.4 \\\\ \\text{Forest cover (\\% of land area)} & 35 & 28 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-extract-p2g",
+          "question": "Using the extract, the table and your knowledge of economics, discuss whether Daravia's rising real GDP per capita shows that its economic well-being has improved. [15]",
+          "steps": [
+            "Plan. Define economic well-being and real GDP per capita. For: income and life expectancy up. Against: Gini up, flat rural incomes, a large informal economy, worse air, lost forest. Diagram: a Lorenz curve moving away from the diagonal fits the higher Gini.",
+            "Write the evaluation paragraph and the judgement in full (below). Quote the extract and table in every point."
+          ],
+          "answer": "Evaluation paragraph: Average living standards have risen: real GDP per capita grew from 6,200 to 8,700 dollars and life expectancy from 66.1 to 68.4 years. However, the Gini coefficient rose from 0.38 to 0.46 and rural incomes have barely changed, so the gains were unevenly shared. With about 40% of workers in the informal economy, much output is unrecorded. Growth had costs GDP does not subtract: worse air, and forest cover down from 35% to 28%, so green GDP grew more slowly. (Top band: evaluation that uses the extract and the table throughout.)\n\nJudgement: well-being has probably improved for the average person, but by much less than 5% a year; many rural households may be no better off, and the gains may not be sustainable. (Top band: a judgement supported by the data.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "paragraph uses data: GDP per capita 6,200 to 8,700 and life expectancy 66.1 to 68.4 up; Gini 0.38 to 0.46, rural incomes flat; 40% informal; worse air, forest 35% to 28%, green GDP; judgement: improved on average but by much less than GDP suggests, not sustainable",
+            "requires": [
+              "Evaluation paragraph",
+              "8,700",
+              "68.4",
+              "0.46",
+              "rural incomes",
+              "informal economy",
+              "35% to 28%",
+              "green GDP",
+              "Judgement",
+              "sustainable"
+            ],
+            "forbids": [
+              "well-being rose by 5% a year",
+              "GDP subtracts environmental damage"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-eval-evidence",
+          "prompt": "In the Daravia table, which evidence shows an improvement in well-being that real GDP per capita does not measure directly?",
+          "hint": "Which row is about how people live, not about income or output?",
+          "options": [
+            {
+              "text": "life expectancy rising from 66.1 to 68.4 years",
+              "correct": true
+            },
+            {
+              "text": "real GDP per capita rising from 6,200 to 8,700 dollars",
+              "correct": false
+            },
+            {
+              "text": "the Gini coefficient rising from 0.38 to 0.46",
+              "correct": false
+            },
+            {
+              "text": "forest cover falling from 35% to 28% of land",
+              "correct": false
+            }
+          ],
+          "explain": "Longer lives are a gain GDP doesn't record. Rising GDP per capita is what GDP already measures, and the other two rows point to losses.",
+          "verify": {
+            "kind": "choice",
+            "truth": "life expectancy rising from 66.1 to 68.4 years"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-eval-judgement",
+          "prompt": "Which conclusion about Daravia is best supported by the extract and the table?",
+          "hint": "A strong judgement weighs the evidence on both sides and says how far.",
+          "options": [
+            {
+              "text": "average living standards rose, but inequality and environmental losses mean well-being rose by less than real GDP per capita suggests",
+              "correct": true
+            },
+            {
+              "text": "well-being rose by about 5% a year, as real GDP per capita did",
+              "correct": false
+            },
+            {
+              "text": "well-being fell, because the Gini coefficient rose",
+              "correct": false
+            },
+            {
+              "text": "no conclusion is possible without the Happiness Index",
+              "correct": false
+            }
+          ],
+          "explain": "Incomes and life expectancy point to gains; the Gini coefficient, rural incomes and lost forest make them smaller and less sustainable. The other options use one row or refuse to judge.",
+          "verify": {
+            "kind": "choice",
+            "truth": "average living standards rose, but inequality and environmental losses mean well-being rose by less than real GDP per capita suggests"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: business cycle. Axes Real GDP and Time. A straight upward-sloping long-term growth trend (potential output) and a wavy actual real GDP curve around it, labelled peak, contraction (recession), trough and expansion. Above the trend is a positive output gap; below it, a negative one."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Recession: real GDP falls (negative growth), usually for at least two consecutive quarters. A slower but still positive growth rate is not a recession."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Real GDP or GNI per capita measures average material living standards. As a well-being measure it misses income distribution, the informal economy, unpaid work, externalities and depletion, the composition of output and quality of life."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Comparing well-being with GDP or GNI: over time, use real and per capita figures; between countries, also convert at purchasing power parity (PPP)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Alternative measures: OECD Better Life Index (11 dimensions, weights chosen by the user), Happiness Index (people's 0 to 10 ratings of their own lives), Happy Planet Index (life satisfaction and life expectancy relative to the footprint per person)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling any slowdown a recession. A recession needs real GDP to fall; slower positive growth is still expansion.",
+    "Drawing a recession above zero on a growth-rate diagram. There, a recession is wherever the curve is below zero.",
+    "Drawing the trend line flat. Potential output grows over time, so the trend slopes upward.",
+    "Comparing countries at market exchange rates. Use real GDP or GNI per capita at PPP, because prices differ between countries.",
+    "Ignoring the data in Paper 2 (g). An answer with no use of the text/data stays in the 1–3 band; the top band needs the data to build the argument."
+  ],
+  "examTips": [
+    "Paper 2 (c)–(f), \"Using a business cycle diagram, explain\" (4 marks): label the axes Real GDP and Time, the upward-sloping trend (potential output) and the phases, with any dates given, then write the chain. A diagram or an explanation alone earns at most 2 marks.",
+    "\"Define\" recession or informal economy (2 marks): a recession needs falling real GDP and the time it lasts; the informal economy needs two of its features (not recorded, not regulated, not taxed).",
+    "Paper 1 (b) on how useful GDP, GNI or another measure is (15 marks): what it captures, what it misses, what alternatives add, developed examples of named countries, then a justified judgement. See {{lesson:5.2}}.",
+    "HL: on Paper 3 (a), an \"Outline\" of why a country ranks high on real GDP per capita but lower on an alternative measure needs the named measure and a factor it includes that GDP misses (housing, corruption, footprint)."
+  ],
+  "readingMinutes": 30
+}

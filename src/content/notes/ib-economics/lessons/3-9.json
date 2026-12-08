@@ -1,0 +1,934 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "3.9",
+  "slug": "conflicts-between-macroeconomic-objectives",
+  "title": "Conflicts between macroeconomic objectives",
+  "level": "SL",
+  "topic": 3,
+  "summary": "A policy that helps one macroeconomic aim can hurt another. More spending cuts [[unemployment|unemployment]] but can raise [[inflation|inflation]]; fast growth can bring inflation, pollution and inequality. Learn why each conflict happens, when it fades, and how to judge it.",
+  "goals": [
+    {
+      "text": "Explain, with an AD/AS diagram, why cutting unemployment can raise inflation, and the reverse.",
+      "bullets": [
+        "3.3.10"
+      ]
+    },
+    {
+      "text": "Explain why growth driven by AD can be inflationary, but growth from a rightward LRAS shift need not be.",
+      "bullets": [
+        "3.3.10"
+      ]
+    },
+    {
+      "text": "Explain how high growth can conflict with environmental [[sustainability|sustainability]] and with [[equity|equity]] in the distribution of income.",
+      "bullets": [
+        "3.3.10"
+      ]
+    },
+    {
+      "text": "Evaluate how far these conflicts hold, using real-world examples and data.",
+      "bullets": [
+        "3.3.10"
+      ]
+    },
+    {
+      "text": "Draw the SRPC and LRPC, link them to AD/AS, and explain why the unemployment–inflation trade-off may hold only in the short run.",
+      "bullets": [
+        "3.3.11",
+        "3.3.D4"
+      ],
+      "level": "AHL"
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.4",
+    "3.4",
+    "3.5",
+    "3.6",
+    "3.7",
+    "3.8"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "trade-off between unemployment and inflation",
+    "Phillips curve",
+    "conflicting macroeconomic objectives",
+    "growth versus the environment",
+    "growth and inequality",
+    "NAIRU"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-demand-pull",
+      "prompt": "An economy is close to full employment when consumers and firms start spending much more. Which kind of inflation is most likely?",
+      "hint": "Ask whether the cause is on the spending side or the cost side.",
+      "options": [
+        {
+          "text": "demand-pull inflation",
+          "correct": true
+        },
+        {
+          "text": "cost-push inflation",
+          "correct": false
+        },
+        {
+          "text": "deflation",
+          "correct": false
+        }
+      ],
+      "explain": "Rising AD near full capacity pulls prices up. Revise it in {{lesson:3.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "demand-pull inflation"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-cyclical",
+      "prompt": "AD rises and firms increase output. Which kind of unemployment falls most directly?",
+      "hint": "Which kind is caused by too little demand?",
+      "options": [
+        {
+          "text": "cyclical unemployment",
+          "correct": true
+        },
+        {
+          "text": "structural unemployment",
+          "correct": false
+        },
+        {
+          "text": "frictional unemployment",
+          "correct": false
+        }
+      ],
+      "explain": "Cyclical (demand-deficient) unemployment falls when output rises; more demand does not fix a skills mismatch. Revise it in {{lesson:3.7}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "cyclical unemployment"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-lras",
+      "prompt": "Which change shifts the [[long-run-aggregate-supply|long-run aggregate supply (LRAS)]] curve to the right?",
+      "hint": "LRAS shows the economy's productive capacity.",
+      "options": [
+        {
+          "text": "a rise in labour productivity from better training",
+          "correct": true
+        },
+        {
+          "text": "a cut in interest rates that raises consumption",
+          "correct": false
+        },
+        {
+          "text": "a rise in the average price level",
+          "correct": false
+        }
+      ],
+      "explain": "Higher productivity raises potential output. Interest rates shift AD, and a price-level change is a movement. Revise it in {{lesson:3.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a rise in labour productivity from better training"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "unemployment-inflation",
+      "heading": "Low unemployment versus low inflation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A central bank cuts interest rates to end a recession. Firms hire again, and a year later shops are raising prices. One objective got better; another got worse."
+        },
+        {
+          "type": "definition",
+          "term": "conflict between macroeconomic objectives",
+          "statement": "A situation in which a policy or economic change that moves the economy closer to one macroeconomic objective, such as low unemployment, moves it further from another, such as low and stable inflation.",
+          "plain": "Fixing one problem makes another one worse."
+        },
+        {
+          "type": "text",
+          "text": "You need four conflicts: low [[unemployment|unemployment]] with low [[inflation|inflation]], and high [[economic-growth|economic growth]] with low inflation, with the environment and with equity."
+        },
+        {
+          "type": "text",
+          "text": "The first works through [[aggregate-demand|aggregate demand (AD)]]. When AD rises, firms sell more, so they produce more [[real-gdp|real GDP]]. More output needs more workers, so [[cyclical-unemployment|cyclical unemployment]] falls."
+        },
+        {
+          "type": "text",
+          "text": "Near [[full-employment|full employment]], spare workers and machines become scarce. Wages and other costs rise, and strong demand lets firms raise prices. The [[average-price-level|average price level]] rises: [[demand-pull-inflation|demand-pull inflation]]."
+        },
+        {
+          "type": "figure",
+          "id": "3-9-ad-conflict",
+          "alt": "Conflict between low unemployment and low inflation on an AD/AS diagram. Vertical axis: average price level. Horizontal axis: real GDP. The Keynesian AS curve is horizontal at low real GDP, then slopes upward ever more steeply, and becomes vertical at full-employment output Yfe. AD1 meets AS on its upward-sloping section at point A, at price level P1 and real GDP Y1. An arrow shows AD shifting right from AD1 to AD2, which meets AS at point B, closer to Yfe, at the higher price level P2 and the higher real GDP Y2. Dotted lines run from A and B to both axes.",
+          "caption": "AD₁ shifts to AD₂: real GDP rises from Y₁ to Y₂, so unemployment falls, but the price level rises from P₁ to P₂."
+        },
+        {
+          "type": "text",
+          "text": "1. Axes: average price level (vertical), real GDP (horizontal)."
+        },
+        {
+          "type": "text",
+          "text": "2. The [[keynesian-as-curve|Keynesian AS curve]] ({{lesson:3.4}}): flat, then upward-sloping, then vertical at Yfe. An upward-sloping SRAS also works."
+        },
+        {
+          "type": "text",
+          "text": "3. AD₁ crossing the upward-sloping section, and AD₂ to its right with an arrow. Dotted lines to P₁, Y₁, P₂ and Y₂."
+        },
+        {
+          "type": "text",
+          "text": "4. State the result: real GDP rises (unemployment falls) and the price level rises."
+        },
+        {
+          "type": "text",
+          "text": "The conflict runs the other way too. To cut inflation, the central bank can use [[contractionary-monetary-policy|contractionary monetary policy]]. AD shifts left, so inflation falls, but real GDP falls and cyclical unemployment rises."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-unemployment-inflation",
+          "question": "Using an AD/AS diagram, explain why a policy that reduces unemployment may increase inflation. [4]",
+          "steps": [
+            "Draw the figure, fully labelled. A diagram or an explanation alone earns at most 2 marks; both together are needed for 3–4. Write one link per sentence."
+          ],
+          "answer": "An expansionary policy, such as a cut in interest rates, raises consumption and investment, so AD shifts right from AD₁ to AD₂. Firms raise real GDP from Y₁ to Y₂ and hire more workers, so cyclical unemployment falls. Near full employment, labour and other resources become scarce, so costs rise and firms raise prices. The average price level rises from P₁ to P₂: lower unemployment comes with demand-pull inflation.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "expansionary policy shifts AD right; real GDP rises so firms hire and cyclical unemployment falls; near full employment resources are scarce, costs and prices rise; price level rises P1 to P2: demand-pull inflation",
+            "requires": [
+              [
+                "AD₂",
+                "AD shifts right"
+              ],
+              [
+                "real GDP"
+              ],
+              [
+                "unemployment falls"
+              ],
+              [
+                "scarce"
+              ],
+              [
+                "P₂",
+                "price level rises"
+              ],
+              [
+                "demand-pull"
+              ]
+            ],
+            "forbids": [
+              "LRAS shifts",
+              "unemployment rises"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ad-figure",
+          "prompt": "In the AD/AS figure, AD shifts from AD₁ to AD₂. Which statement is correct?",
+          "hint": "Read both axes.",
+          "options": [
+            {
+              "text": "real GDP rises, so unemployment falls, and the price level rises",
+              "correct": true
+            },
+            {
+              "text": "real GDP rises and the price level stays at P₁",
+              "correct": false
+            },
+            {
+              "text": "the price level rises because AS shifts left",
+              "correct": false
+            },
+            {
+              "text": "unemployment rises because the price level rises",
+              "correct": false
+            }
+          ],
+          "explain": "From A to B, real GDP rises from Y₁ to Y₂ and the price level from P₁ to P₂. AS does not move. A constant price level happens only on the flat section.",
+          "verify": {
+            "kind": "choice",
+            "truth": "real GDP rises, so unemployment falls, and the price level rises"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-missing-link",
+          "prompt": "A student writes: \"The government raises spending, so unemployment falls. So inflation rises.\" Which link is missing?",
+          "hint": "Why would lower unemployment push up prices?",
+          "options": [
+            {
+              "text": "AD and output rise, and near full employment scarce resources push up costs and prices",
+              "correct": true
+            },
+            {
+              "text": "the price level falls, so real wages rise",
+              "correct": false
+            },
+            {
+              "text": "SRAS shifts left because firms hire more workers",
+              "correct": false
+            }
+          ],
+          "explain": "Marks go to each link: spending raises AD and output, and scarce resources near Yfe raise costs and prices. Hiring more is a movement along AS, not a shift.",
+          "verify": {
+            "kind": "choice",
+            "truth": "AD and output rise, and near full employment scarce resources push up costs and prices"
+          }
+        }
+      ]
+    },
+    {
+      "id": "growth-inflation",
+      "heading": "High growth versus low inflation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An economy grows 8% a year on borrowed spending. Factories run overtime, and prices climb faster."
+        },
+        {
+          "type": "text",
+          "text": "[[economic-growth|Economic growth]] is a rise in real GDP. Growth from rising AD first uses spare capacity. Once real GDP passes [[potential-output|potential output]], there is an [[inflationary-gap|inflationary gap]]: resources are scarce, costs rise, and growth brings demand-pull inflation."
+        },
+        {
+          "type": "text",
+          "text": "Supply-side growth is different. Education, new technology and investment raise [[productivity|productivity]], so [[long-run-aggregate-supply|long-run aggregate supply (LRAS)]] shifts right. Potential output rises, so AD can grow at the same pace without raising the price level."
+        },
+        {
+          "type": "figure",
+          "id": "3-9-growth-no-inflation",
+          "alt": "Economic growth without inflation on an AD/AS diagram. Vertical axis: average price level. Horizontal axis: real GDP. LRAS1 is vertical at potential output Yp1. AD1 slopes downward and meets LRAS1 at point A, at price level P1. An arrow shows LRAS shifting right from LRAS1 to LRAS2, vertical at the higher potential output Yp2. A second arrow shows AD shifting right from AD1 to AD2, which meets LRAS2 at point B, at the same price level P1. Dotted lines run from A to both axes and from B down to Yp2. Real GDP rises from Yp1 to Yp2 with no rise in the average price level.",
+          "caption": "LRAS₁ shifts to LRAS₂ and AD₁ to AD₂ by the same distance. Real GDP rises from Yp₁ to Yp₂ and the price level stays at P₁."
+        },
+        {
+          "type": "text",
+          "text": "1. Axes as before. LRAS₁ vertical at Yp₁; AD₁ crossing it at A; dotted line to P₁."
+        },
+        {
+          "type": "text",
+          "text": "2. LRAS₂ vertical at Yp₂ and AD₂ crossing it at B, level with P₁, each with an arrow."
+        },
+        {
+          "type": "text",
+          "text": "3. State the result: real GDP rises from Yp₁ to Yp₂ at a constant price level."
+        },
+        {
+          "type": "text",
+          "text": "Without the LRAS shift, AD₂ would cross LRAS₁ at a higher price level. In the monetarist/new classical long run only the price level would rise: the growth–inflation conflict."
+        },
+        {
+          "type": "example",
+          "id": "ex-growth-inflation",
+          "question": "Explain why rapid economic growth may lead to higher inflation. [4]",
+          "steps": [
+            "Say what drives the growth, then compare it with capacity."
+          ],
+          "answer": "Rapid growth driven by rising AD means spending grows faster than the economy's productive capacity. As real GDP rises above potential output, an inflationary gap opens. Labour and other resources become scarce, so wages and other costs rise. Firms pass these on, and strong demand lets them raise prices, so the average price level rises: demand-pull inflation.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "AD-driven growth faster than capacity; real GDP above potential output, inflationary gap; scarce resources raise costs; price level rises, demand-pull inflation",
+            "requires": [
+              [
+                "AD"
+              ],
+              [
+                "productive capacity",
+                "potential output"
+              ],
+              [
+                "inflationary gap"
+              ],
+              [
+                "scarce"
+              ],
+              [
+                "demand-pull"
+              ]
+            ],
+            "forbids": [
+              "LRAS shifts left",
+              "price level falls"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-growth-figure",
+          "prompt": "In the growth figure, AD shifts to AD₂ but LRAS stays at LRAS₁. In the monetarist/new classical view, what happens in the long run?",
+          "hint": "In the long run, real GDP sits where LRAS is.",
+          "options": [
+            {
+              "text": "the price level rises and real GDP stays at Yp₁",
+              "correct": true
+            },
+            {
+              "text": "real GDP rises to Yp₂ at price level P₁",
+              "correct": false
+            },
+            {
+              "text": "the price level falls because more is produced",
+              "correct": false
+            }
+          ],
+          "explain": "AD₂ crosses LRAS₁ above A, so only the price level rises. Real GDP reaches Yp₂ only if LRAS shifts too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the price level rises and real GDP stays at Yp₁"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Marovia's economy: $\\begin{array}{l|c|c|c|c} & 2021 & 2022 & 2023 & 2024 \\\\ \\hline \\text{Real GDP (billion euros)} & 400 & 412 & 436 & 471 \\\\ \\text{Inflation rate (\\%)} & 2.0 & 2.2 & 3.5 & 6.8 \\\\ \\text{Unemployment rate (\\%)} & 6.5 & 6.0 & 5.0 & 4.1 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-growth-rate",
+          "prompt": "Using the table, calculate Marovia's rate of economic growth in 2024, to 1 decimal place.",
+          "hint": "Divide the change in real GDP by the earlier year's value.",
+          "answer": {
+            "value": 8,
+            "tolerance": 0.05
+          },
+          "explain": "(471 − 436) ÷ 436 × 100 = 8.03…, so 8.0%. Dividing by 471 gives 7.4%: the wrong base.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(471-436)/436*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-table-conflict",
+          "prompt": "Using the table, in which year does the conflict between high growth and low inflation show most clearly?",
+          "hint": "Find the fastest growth, then look at inflation that year.",
+          "options": [
+            {
+              "text": "the year 2024",
+              "correct": true
+            },
+            {
+              "text": "the year 2022",
+              "correct": false
+            },
+            {
+              "text": "the year 2023",
+              "correct": false
+            }
+          ],
+          "explain": "Growth is fastest in 2024 (8.0%, against 3.0% in 2022 and 5.8% in 2023), and inflation nearly doubles to 6.8%.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the year 2024"
+          }
+        }
+      ]
+    },
+    {
+      "id": "growth-sustainability-equity",
+      "heading": "High growth versus sustainability and equity",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A country's factories double their output in ten years. Average incomes rise, but the rivers are dirtier, and most of the new wealth goes to factory owners."
+        },
+        {
+          "type": "text",
+          "text": "Real GDP shows how much is produced, not how, or who gets the income."
+        },
+        {
+          "type": "text",
+          "text": "1. Growth and the environment. More output needs more energy, raw materials and land. Fossil-fuel energy adds carbon emissions and air pollution: [[negative-externality-of-production|negative externalities of production]] that market prices ignore. Non-renewable resources run down faster, so future generations inherit less, which threatens [[sustainability|sustainability]]."
+        },
+        {
+          "type": "text",
+          "text": "It is not fixed: growth based on renewable energy, efficient technology and services does less damage ({{lesson:4.13}})."
+        },
+        {
+          "type": "text",
+          "text": "2. Growth and equity. Owners of capital, high-skilled workers and booming regions often gain most. Workers in declining industries may face [[structural-unemployment|structural unemployment]]. So [[economic-inequality|economic inequality]] can widen even while average incomes rise and poverty falls."
+        },
+        {
+          "type": "text",
+          "text": "It runs the other way too: higher [[progressive-tax|progressive taxes]] that equalize incomes may weaken incentives to work and invest, slowing growth. Whether more [[equity|equity]] is worth slower growth is a value judgement ([[normative-economics|normative economics]])."
+        },
+        {
+          "type": "text",
+          "text": "But spending on education and health for low-income households can raise both equity and growth, because it builds [[human-capital|human capital]] ({{lesson:3.13}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-growth-environment",
+          "question": "Explain why high economic growth may conflict with environmental sustainability. [4]",
+          "steps": [
+            "Link more output to more resource use, then to an unpriced cost, then to future generations."
+          ],
+          "answer": "High growth means real GDP rises quickly, so firms use more energy, raw materials and land. Where the energy comes from fossil fuels, carbon emissions and air pollution rise. These are negative externalities: costs on third parties, including future generations, that market prices ignore. Non-renewable resources are also used up faster, so future generations may be less able to meet their needs, and growth conflicts with sustainability.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "growth raises energy and resource use; fossil fuels raise emissions and pollution, negative externalities; non-renewables depleted; future generations less able to meet needs",
+            "requires": [
+              [
+                "real GDP"
+              ],
+              [
+                "fossil fuels"
+              ],
+              [
+                "negative externalities"
+              ],
+              [
+                "non-renewable"
+              ],
+              [
+                "future generations"
+              ]
+            ],
+            "forbids": [
+              "positive externalities"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-growth-equity",
+          "question": "Explain why high economic growth may make the distribution of income more unequal. [4]",
+          "steps": [
+            "Ask who receives the extra income and who loses out."
+          ],
+          "answer": "When growth comes from capital-intensive industries and new technology, much of the extra income goes to owners of capital and to high-skilled workers in short supply. Low-skilled workers' wages rise more slowly. Workers in declining industries may become structurally unemployed and lose income. So top incomes rise faster than bottom ones, and the distribution of income becomes more unequal, even if average incomes rise.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "gains go to owners of capital and high-skilled workers; low-skilled wages rise slowly; declining industries bring structural unemployment; top incomes rise faster, so distribution more unequal",
+            "requires": [
+              [
+                "owners of capital"
+              ],
+              [
+                "high-skilled"
+              ],
+              [
+                "structurally unemployed",
+                "structural unemployment"
+              ],
+              [
+                "more unequal"
+              ]
+            ],
+            "forbids": [
+              "everyone gains equally"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-three-countries",
+          "prompt": "Which country's fast growth conflicted with both sustainability and equity? (A higher Gini coefficient means less equal incomes.) $\\begin{array}{l|c|c|c} \\text{Country} & \\text{Average growth (\\%)} & \\text{Change in carbon emissions (\\%)} & \\text{Gini coefficient, start to end} \\\\ \\hline \\text{Selvia} & 7 & +35 & 0.38 \\text{ to } 0.45 \\\\ \\text{Durnia} & 6 & -4 & 0.34 \\text{ to } 0.33 \\\\ \\text{Paxora} & 1 & +2 & 0.40 \\text{ to } 0.41 \\end{array}$",
+          "hint": "Look for fast growth with rising emissions and a rising Gini.",
+          "options": [
+            {
+              "text": "Selvia",
+              "correct": true
+            },
+            {
+              "text": "Durnia",
+              "correct": false
+            },
+            {
+              "text": "Paxora",
+              "correct": false
+            }
+          ],
+          "explain": "Selvia grew fast as emissions rose by a third and its Gini rose to 0.45. Durnia grew almost as fast with falling emissions and a steady Gini, so the conflict isn't certain. Paxora grew slowly.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Selvia"
+          }
+        }
+      ]
+    },
+    {
+      "id": "phillips",
+      "heading": "The Phillips curve (HL)",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "short-run Phillips curve (SRPC)",
+          "statement": "A curve showing an inverse relationship between the inflation rate and the unemployment rate in the short run: a lower unemployment rate comes with a higher inflation rate, and the reverse.",
+          "plain": "In the short run, cutting unemployment costs extra inflation."
+        },
+        {
+          "type": "text",
+          "text": "The [[short-run-phillips-curve|SRPC]] is the AD/AS conflict on new axes: a rise in AD cuts unemployment and raises inflation, moving the economy up and left along the SRPC."
+        },
+        {
+          "type": "figure",
+          "id": "3-9-srpc",
+          "alt": "Short-run Phillips curve. Vertical axis: inflation rate in per cent. Horizontal axis: unemployment rate in per cent. The SRPC slopes downward and is convex to the origin: steep at low unemployment and flatter at high unemployment. Point A on the SRPC is at an unemployment rate of 6% and an inflation rate of 2%. Point B, up and to the left on the same curve, is at an unemployment rate of 3% and an inflation rate of 5%. An arrow beside the curve points from A towards B. Dotted lines run from A and B to both axes.",
+          "caption": "A rise in AD moves the economy along the SRPC from A (6% unemployment, 2% inflation) to B (3% unemployment, 5% inflation)."
+        },
+        {
+          "type": "text",
+          "text": "Drawing: inflation rate (%) against unemployment rate (%); a downward-sloping SRPC; A and B with dotted lines and an arrow."
+        },
+        {
+          "type": "text",
+          "text": "A cost-push shock, such as dearer oil, shifts SRAS left, so unemployment and inflation rise together: [[stagflation|stagflation]]. That is a shift of the SRPC to the right, not a movement along it."
+        },
+        {
+          "type": "definition",
+          "term": "long-run Phillips curve (LRPC)",
+          "statement": "In the monetarist/new classical view, a vertical line at the [[natural-rate-of-unemployment|natural rate of unemployment (NRU)]], showing that in the long run there is no trade-off between unemployment and inflation: unemployment returns to the natural rate whatever the inflation rate.",
+          "plain": "In the long run, higher inflation does not buy lower unemployment."
+        },
+        {
+          "type": "text",
+          "text": "The [[long-run-phillips-curve|LRPC]] rests on expected inflation and matches the vertical LRAS ({{lesson:3.5}}). The NRU is also called the NAIRU."
+        },
+        {
+          "type": "figure",
+          "id": "3-9-lrpc",
+          "alt": "Short-run and long-run Phillips curves. Vertical axis: inflation rate in per cent. Horizontal axis: unemployment rate in per cent. The LRPC is vertical at the natural rate of unemployment, NRU, 5%. SRPC1 slopes downward and crosses the LRPC at point A, at an inflation rate of 2%. Point B is up and to the left on SRPC1, at an unemployment rate of 3% and an inflation rate of 4%. An arrow shows the SRPC shifting up from SRPC1 to SRPC2, the same shape but 2 percentage points higher. SRPC2 crosses the LRPC at point C, at an inflation rate of 4%. A horizontal arrow runs from B to C, at the same inflation rate of 4%. Dotted lines run from A and B to both axes.",
+          "caption": "A rise in AD moves the economy from A to B along SRPC₁. Expected inflation rises, SRPC₁ shifts up to SRPC₂, and unemployment returns to the NRU at C, with inflation at 4%."
+        },
+        {
+          "type": "text",
+          "text": "Drawing: LRPC vertical at the NRU; SRPC₁ through A; B up and left on SRPC₁; SRPC₂ higher, through C level with B; arrows."
+        },
+        {
+          "type": "text",
+          "text": "1. At A, unemployment is at the NRU (5%) and inflation is 2%, the rate people expect."
+        },
+        {
+          "type": "text",
+          "text": "2. The government raises AD, so the economy moves along SRPC₁ to B: 3% unemployment, 4% inflation."
+        },
+        {
+          "type": "text",
+          "text": "3. Prices rise faster than workers expected, so real wages fall. They demand higher money wages, and expected inflation rises to 4%."
+        },
+        {
+          "type": "text",
+          "text": "4. SRPC₁ shifts up to SRPC₂. Wage costs rise, firms hire less, and unemployment returns to the NRU at C, with inflation still 4%."
+        },
+        {
+          "type": "text",
+          "text": "The reverse. From C, contractionary policy cuts AD, so the economy moves down and right along SRPC₂: unemployment rises above the NRU and inflation falls. Expected inflation falls, the SRPC shifts down (to SRPC₁ if people expect 2% again), and unemployment returns to the NRU at lower inflation. The extra unemployment on the way is the short-run cost of [[disinflation|disinflation]]."
+        },
+        {
+          "type": "text",
+          "text": "So demand-side policy lowers unemployment only for a while; holding it below the NRU makes inflation accelerate. A lasting fall needs [[supply-side-policies|supply-side policies]] that lower the NRU, shifting the LRPC left. Keynesians accept the short-run trade-off and stress that in a deep recession AD can rise with little inflation."
+        },
+        {
+          "type": "example",
+          "id": "ex-hl-lrpc-diagram",
+          "question": "Using a Phillips curve diagram, explain why an increase in aggregate demand may reduce unemployment only in the short run. [4]",
+          "steps": [
+            "Draw the LRPC figure with both axes, the LRPC at the NRU, SRPC₁, SRPC₂ and A, B, C labelled. Explain A to B, then the shift, then C."
+          ],
+          "answer": "The economy starts at A, on the LRPC at the natural rate of unemployment, where inflation equals expected inflation. A rise in AD moves it along SRPC₁ to B: unemployment falls below the NRU and inflation rises. Workers then expect higher inflation and bargain for higher money wages, so SRPC₁ shifts up to SRPC₂. Firms' costs rise and unemployment returns to the NRU at C, on the vertical LRPC, with higher inflation. So the fall in unemployment is only temporary.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "rise in AD moves economy along SRPC1 from A to B, unemployment below NRU, inflation up; expected inflation rises, SRPC shifts up to SRPC2; unemployment returns to NRU at C on vertical LRPC, higher inflation",
+            "requires": [
+              [
+                "SRPC₁"
+              ],
+              [
+                "natural rate of unemployment",
+                "NRU"
+              ],
+              [
+                "expect"
+              ],
+              [
+                "SRPC₂",
+                "shifts up"
+              ],
+              [
+                "LRPC"
+              ],
+              [
+                "temporary",
+                "only in the short run"
+              ]
+            ],
+            "forbids": [
+              "LRPC shifts right",
+              "unemployment stays below"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-table-shift",
+          "prompt": "Kestria's data are below. Which change is best explained by a shift of the SRPC to the right? $\\begin{array}{l|c|c|c|c} & \\text{Year 1} & \\text{Year 2} & \\text{Year 3} & \\text{Year 4} \\\\ \\hline \\text{Unemployment rate (\\%)} & 5.0 & 4.2 & 3.6 & 5.4 \\\\ \\text{Inflation rate (\\%)} & 2.1 & 3.0 & 4.1 & 7.5 \\end{array}$",
+          "hint": "Along an SRPC the two rates move in opposite directions.",
+          "options": [
+            {
+              "text": "from Year 3 to Year 4",
+              "correct": true
+            },
+            {
+              "text": "from Year 1 to Year 2",
+              "correct": false
+            },
+            {
+              "text": "from Year 2 to Year 3",
+              "correct": false
+            }
+          ],
+          "explain": "From Year 3 to Year 4 both rates rise: stagflation, a shift of the SRPC to the right. Earlier, unemployment falls as inflation rises: a movement along an SRPC.",
+          "verify": {
+            "kind": "choice",
+            "truth": "from Year 3 to Year 4"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-lrpc-place",
+          "prompt": "A country's natural rate of unemployment is 4.5% and its inflation rate has been steady at 3%. Where do you draw its LRPC?",
+          "hint": "The LRPC does not depend on the inflation rate.",
+          "options": [
+            {
+              "text": "a vertical line at an unemployment rate of 4.5%",
+              "correct": true
+            },
+            {
+              "text": "a horizontal line at an inflation rate of 3%",
+              "correct": false
+            },
+            {
+              "text": "a vertical line at zero unemployment",
+              "correct": false
+            }
+          ],
+          "explain": "The LRPC is vertical at the NRU. Zero unemployment is never the long-run position: frictional and structural unemployment remain.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a vertical line at an unemployment rate of 4.5%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 (b) and Paper 2 (g) ask how far these aims conflict. Weigh these points, then judge. Technique: {{lesson:5.2}} and {{lesson:5.3}}."
+        },
+        {
+          "type": "text",
+          "text": "1. Type of unemployment. More AD cuts cyclical unemployment, not structural. [[supply-side-policies|Supply-side policies]] such as retraining cut structural unemployment with little inflation ({{lesson:3.18}})."
+        },
+        {
+          "type": "text",
+          "text": "2. Spare capacity. On the flat section of the Keynesian AS, in a deep [[deflationary-gap|deflationary gap]], AD can rise with almost no inflation; the conflict is sharpest near full employment."
+        },
+        {
+          "type": "text",
+          "text": "3. Source of growth. Growth from higher productivity shifts LRAS; growth from AD alone runs into capacity."
+        },
+        {
+          "type": "text",
+          "text": "4. Supply shocks. A cost-push shock worsens unemployment and inflation together, so they need not trade off."
+        },
+        {
+          "type": "text",
+          "text": "5. Priorities. Trading some inflation or pollution for jobs now is a value judgement; cleaner technology may shrink the conflict later."
+        },
+        {
+          "type": "text",
+          "text": "United States (US Bureau of Labor Statistics). In September 2019 unemployment was 3.5%, the lowest since 1969, and consumer prices were up only 1.7% on a year earlier. In June 2022 unemployment was 3.6%, but prices were up 9.1%, the most since 1981, with energy up 41.6%. Costs, not just low unemployment, drove that inflation."
+        },
+        {
+          "type": "text",
+          "text": "China, 2014. After decades of fast, coal-powered growth, smog covered many Chinese cities. In March 2014 Premier Li Keqiang told the National People's Congress that China would declare war on pollution, including closing small coal-fired furnaces."
+        },
+        {
+          "type": "check",
+          "id": "check-eval-two-economies",
+          "prompt": "Both governments raise spending by the same amount. In which economy is the conflict between low unemployment and low inflation likely to be sharper? $\\begin{array}{l|c|c} \\text{Economy} & \\text{Real GDP compared with potential} & \\text{Main type of unemployment} \\\\ \\hline \\text{Lorvia} & 6\\% \\text{ below} & \\text{cyclical} \\\\ \\text{Tessin} & 1\\% \\text{ above} & \\text{structural} \\end{array}$",
+          "hint": "Where is there spare capacity, and which unemployment does more spending reduce?",
+          "options": [
+            {
+              "text": "Tessin",
+              "correct": true
+            },
+            {
+              "text": "Lorvia",
+              "correct": false
+            },
+            {
+              "text": "the same in both",
+              "correct": false
+            }
+          ],
+          "explain": "Tessin has no spare capacity, so extra spending mainly raises prices, and structural unemployment won't respond to AD. Lorvia's gap and cyclical unemployment let output and jobs rise with little inflation.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Tessin"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-unemployment-inflation",
+          "question": "Using real-world examples, discuss the extent to which a government can reduce unemployment without raising inflation. [15]",
+          "steps": [
+            "Plan. Define unemployment and inflation. Diagram: AD₁ to AD₂ on the Keynesian AS. Analysis: more AD, more output, less cyclical unemployment, demand-pull inflation near Yfe.",
+            "Plan, evaluation: type of unemployment; spare capacity; supply shocks; short run versus long run. Examples: the US in 2019 and 2022.",
+            "Top band (13–15): defined terms, an explained diagram, examples used as evidence, and a judgement that follows from them."
+          ],
+          "answer": "Evaluation paragraph: Lower unemployment does not always mean higher inflation. In September 2019 US unemployment was 3.5% while consumer prices rose only 1.7% over the year. In June 2022 unemployment was almost the same, at 3.6%, but inflation reached 9.1%, with the energy index up 41.6%, so rising costs mattered as much as a tight labour market. The type of unemployment matters too: supply-side policies such as retraining cut structural unemployment without adding to AD. (Top band: examples used as evidence; balanced evaluation.)\n\nJudgement: a government can cut unemployment without inflation when there is spare capacity or when it targets structural unemployment with supply-side policies. Near full employment, more demand-side stimulus will raise inflation, so the answer depends on where the economy starts. (Top band: a judgement supported by the analysis.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "low unemployment not always with high inflation: US 2019 vs 2022 shows costs matter; type of unemployment and supply-side policies; judgement depends on spare capacity",
+            "requires": [
+              [
+                "2019"
+              ],
+              [
+                "2022"
+              ],
+              [
+                "energy"
+              ],
+              [
+                "supply-side"
+              ],
+              [
+                "structural unemployment"
+              ],
+              [
+                "spare capacity"
+              ],
+              [
+                "Judgement"
+              ]
+            ],
+            "forbids": [
+              "always causes inflation",
+              "never causes inflation"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Paper 2 (g) asks you to use the text and data. An invented extract: \"Varnland's real GDP grew by an average of 7% a year from 2015 to 2024, led by new steel and cement plants. Coal's share of electricity rose from 60% to 72%, and air pollution in the capital hit record levels. The Gini coefficient rose from 0.36 to 0.43, but the share of people below the national poverty line halved. In 2024 the government began building solar farms.\""
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-extract",
+          "question": "Using the extract and your knowledge of economics, discuss whether high economic growth in Varnland has conflicted with its other objectives. [15]",
+          "steps": [
+            "Plan. Define economic growth and sustainability. Diagram: AD and LRAS shifting right. Analysis: coal and pollution data (sustainability); the Gini (equity).",
+            "Plan, evaluation: poverty halved; solar farms; short run versus long run. Top band (13–15): data quoted as evidence, both sides weighed, a judgement tied to Varnland."
+          ],
+          "answer": "Evaluation paragraph: Varnland's growth clearly clashed with sustainability: coal's share of electricity rose from 60% to 72% and pollution hit record levels, a negative externality that future generations will bear. The equity picture is mixed. The Gini coefficient rose from 0.36 to 0.43, so incomes became less equal, but poverty halved, so many poor households gained. Whether that trade is fair is a value judgement. (Top band: data used as evidence on both sides.)\n\nJudgement: growth has conflicted with sustainability and with equality, but not with cutting poverty. If the solar farms replace coal, the environmental conflict may shrink in the long run, while rising inequality would still need policies such as progressive taxes. (Top band: a judgement tied to the extract.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "extract shows conflict with sustainability (coal 60 to 72%, record pollution) and with equality (Gini 0.36 to 0.43) but poverty halved; solar farms may reduce conflict in the long run",
+            "requires": [
+              [
+                "60%",
+                "72%"
+              ],
+              [
+                "0.36",
+                "0.43"
+              ],
+              [
+                "poverty"
+              ],
+              [
+                "value judgement"
+              ],
+              [
+                "solar"
+              ],
+              [
+                "long run"
+              ],
+              [
+                "Judgement"
+              ]
+            ],
+            "forbids": [
+              "Gini fell",
+              "no conflict at all"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Low unemployment versus low inflation: a rise in AD raises real GDP and cuts cyclical unemployment, but near full employment it raises the price level. The conflict is small in a large deflationary gap; a cost-push shock raises both together."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: AD/AS, average price level against real GDP, Keynesian AS. AD₁ shifts to AD₂ on the upward-sloping section: real GDP rises from Y₁ to Y₂ (unemployment falls) and the price level from P₁ to P₂."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Growth driven by AD beyond potential output opens an inflationary gap; growth from a rightward LRAS shift (higher productivity) can raise real GDP at a steady price level."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "High growth can harm sustainability (fossil fuels, pollution, depleted resources) and equity (gains go mainly to capital owners and high-skilled workers); how much depends on the kind of growth and on policy."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL",
+          "text": "Diagram (HL): inflation rate (%) against unemployment rate (%). Higher AD moves the economy up and left along the downward-sloping SRPC; a cost-push shock shifts it right. The LRPC is vertical at the NRU: a change in expected inflation shifts the SRPC (up when it rises, down when it falls), so (monetarist/new classical view) there is no long-run trade-off."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing \"unemployment falls, so inflation rises\" with no link. Say that AD and output rise, and near full employment scarce resources raise costs and prices.",
+    "Assuming every rise in AD or burst of growth is inflationary. In a large deflationary gap, or with growth from a rightward LRAS shift, real GDP can rise at a steady price level.",
+    "Calling any rise in inequality inequitable. Inequality is measured; equity is a value judgement.",
+    "HL: Drawing the LRPC at zero unemployment. It is vertical at the natural rate of unemployment.",
+    "HL: Showing stagflation as a movement along the SRPC. A cost-push shock shifts the SRPC to the right."
+  ],
+  "examTips": [
+    "Paper 2 (c)–(f), \"Using an AD/AS diagram, explain\" (4 marks): label the axes, AS, AD₁, AD₂, P₁, P₂, Y₁ and Y₂, then write the chain from AD to output, jobs and prices.",
+    "\"Discuss\" a conflict (Paper 1 (b), Paper 2 (g), 15 marks): show it, then the conditions that weaken it, with a real-world example or the extract's data, then judge.",
+    "HL: to draw the LRPC on a data figure, draw a labelled vertical line at the natural rate the data give, long enough to cross the SRPC."
+  ],
+  "readingMinutes": 31
+}

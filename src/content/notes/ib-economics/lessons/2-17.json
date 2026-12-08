@@ -1,0 +1,840 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "2.17",
+  "slug": "asymmetric-information",
+  "title": "Asymmetric information",
+  "level": "AHL",
+  "topic": 2,
+  "summary": "When one side of a deal knows more than the other, the market can fail. Hidden information before a deal causes [[adverse-selection|adverse selection]]; hidden actions after it cause [[moral-hazard|moral hazard]]. This lesson draws both, then shows the government and private responses and how to judge them.",
+  "goals": [
+    {
+      "text": "Explain why [[asymmetric-information|asymmetric information]] is a [[market-failure|market failure]], and tell [[adverse-selection|adverse selection]] from [[moral-hazard|moral hazard]].",
+      "bullets": [
+        "2.10.1"
+      ]
+    },
+    {
+      "text": "Use a demand and supply diagram to explain how adverse selection shrinks a market and causes a welfare loss.",
+      "bullets": [
+        "2.10.1"
+      ]
+    },
+    {
+      "text": "Explain the government responses: legislation and regulation, and provision of information.",
+      "bullets": [
+        "2.10.2"
+      ]
+    },
+    {
+      "text": "Explain the private responses, [[signalling|signalling]] and [[screening|screening]], and apply each to a market.",
+      "bullets": [
+        "2.10.2"
+      ]
+    },
+    {
+      "text": "Evaluate the responses to asymmetric information in a given market, using real-world examples or a text.",
+      "bullets": [
+        "2.10.1",
+        "2.10.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.4",
+    "2.5",
+    "2.9",
+    "2.10"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "adverse selection",
+    "moral hazard",
+    "market for lemons",
+    "signalling and screening",
+    "information failure",
+    "responses to asymmetric information"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-perfect-information",
+      "prompt": "In which market is the assumption of [[perfect-information|perfect information]] most clearly broken?",
+      "hint": "Look for the market where one side can't find out something that matters to the deal.",
+      "options": [
+        {
+          "text": "a used laptop whose battery wear the buyer can't see",
+          "correct": true
+        },
+        {
+          "text": "two shops selling the same bread, both prices on the shelf",
+          "correct": false
+        },
+        {
+          "text": "wheat sold at a price shown on a public exchange",
+          "correct": false
+        }
+      ],
+      "explain": "Only the laptop's seller knows the battery's wear; the other prices are in plain view. Revise it in {{lesson:2.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a used laptop whose battery wear the buyer can't see"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-market-failure",
+      "prompt": "A free market produces 300 units of a good a week, but the allocatively efficient quantity is 450. What has happened?",
+      "hint": "Compare the market's output with the quantity society wants.",
+      "options": [
+        {
+          "text": "market failure, with too few resources allocated to the good",
+          "correct": true
+        },
+        {
+          "text": "market failure, with too many resources allocated to the good",
+          "correct": false
+        },
+        {
+          "text": "no market failure, because the market has cleared",
+          "correct": false
+        }
+      ],
+      "explain": "Output is below the allocatively efficient quantity, so resources are underallocated, even though the market clears. Revise it in {{lesson:2.9}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "market failure, with too few resources allocated to the good"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-welfare-loss",
+      "prompt": "Demand shows buyers' benefit and supply sellers' costs, with no externalities. A market trades less than where the curves meet. Where is the welfare loss?",
+      "hint": "Which units are worth more to buyers than they cost, yet aren't traded?",
+      "options": [
+        {
+          "text": "the area between demand and supply, from the traded quantity up to where they meet",
+          "correct": true
+        },
+        {
+          "text": "the whole area under demand up to the traded quantity",
+          "correct": false
+        },
+        {
+          "text": "the area between the price and supply up to the traded quantity",
+          "correct": false
+        }
+      ],
+      "explain": "Each untraded unit up to the crossing point is worth more than it costs, so the lost surplus is the triangle between the curves. Revise it in {{lesson:2.10}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the area between demand and supply, from the traded quantity up to where they meet"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "adverse-selection",
+      "heading": "Asymmetric information and adverse selection",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You buy a second-hand bike online. The seller knows the gears slip in wet weather; you find out only after you've paid."
+        },
+        {
+          "type": "definition",
+          "term": "asymmetric information",
+          "statement": "A situation in which one party to an economic transaction has more relevant information than the other, such as a seller who knows more about a product's quality than the buyer.",
+          "plain": "One side of the deal knows something important that the other side doesn't."
+        },
+        {
+          "type": "text",
+          "text": "Real markets often break the assumption of [[perfect-information|perfect information]] ({{lesson:2.5}}): sellers know more about used cars, borrowers about their ability to repay."
+        },
+        {
+          "type": "text",
+          "text": "Choices then differ from those under full information, so the quantity traded differs from the [[allocative-efficiency|allocatively efficient]] quantity: a [[market-failure|market failure]]."
+        },
+        {
+          "type": "text",
+          "text": "It causes adverse selection (hidden information before a deal) and moral hazard (hidden actions after it)."
+        },
+        {
+          "type": "definition",
+          "term": "adverse selection",
+          "statement": "A result of asymmetric information before a transaction: the less-informed side can't tell quality or risk apart, so low-quality products or high-risk customers make up a growing share of the market.",
+          "plain": "Because one side can't see quality or risk, the market fills up with the worst deals."
+        },
+        {
+          "type": "text",
+          "text": "Used cars show how. Buyers can't tell a reliable car from a \"lemon\" with hidden faults, so they offer only what an average car seems worth."
+        },
+        {
+          "type": "text",
+          "text": "That price is too low for owners of good cars, so many keep them. The average quality on sale falls, and buyers offer even less."
+        },
+        {
+          "type": "figure",
+          "id": "2-17-used-cars",
+          "alt": "Demand and supply diagram for good-quality used cars in Velaro. Vertical axis: price in thousand dollars, marked at 8, 12 and 16. Horizontal axis: quantity of good-quality used cars sold per month, marked at 300 and 500. Supply S slopes upwards from 2 thousand dollars. Demand D1 shows what buyers would pay if they could check each car's quality; it meets S at P1 = 12 thousand dollars and Q1 = 500 cars. An arrow shows demand shifting left to D2, what buyers will pay when they cannot tell good cars from poor ones; D2 meets S at P2 = 8 thousand dollars and Q2 = 300 cars. From the point on D1 above Q2, at 16 thousand dollars, a dotted line runs left to the price axis. Shaded triangle a has its corners at the new equilibrium (300 cars, 8 thousand dollars), on D1 above it (300 cars, 16 thousand dollars) and at the full-information equilibrium (500 cars, 12 thousand dollars): the welfare loss from the trades that no longer happen.",
+          "caption": "Adverse selection in Velaro's used-car market: buyers can't check quality, so demand for good cars falls from D₁ to D₂."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes \"Price\" and \"Quantity\", here of good-quality used cars per month."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw S and D₁, what buyers would pay if they could check quality. Mark P₁ and Q₁ with dotted lines to both axes."
+        },
+        {
+          "type": "text",
+          "text": "3. Draw D₂ left of D₁, with an arrow (buyers can't check, so they pay less). Mark P₂ and Q₂."
+        },
+        {
+          "type": "text",
+          "text": "4. Shade the triangle between D₁ and S from Q₂ to Q₁ and label it: the welfare loss."
+        },
+        {
+          "type": "text",
+          "text": "Chain: buyers can't see quality, so demand for good cars shifts left from D₁ to D₂. The price falls, so owners of good cars offer fewer, a movement down S. Sales of good cars fall from Q₁ to Q₂."
+        },
+        {
+          "type": "text",
+          "text": "Cars between Q₂ and Q₁ are worth more to buyers (D₁) than to owners (S), yet aren't sold. If D₁ shows buyers' true benefit and there are no externalities, triangle a is the [[welfare-loss|welfare loss]]."
+        },
+        {
+          "type": "example",
+          "id": "ex-lemons-diagram",
+          "question": "Using a demand and supply diagram, explain how asymmetric information can reduce the number of good-quality used cars sold in a market. [4]",
+          "steps": [
+            "Draw the figure: axes, S, and D₁ shifting left to D₂, both equilibria marked.",
+            "Explain the chain. A correct diagram or an accurate explanation alone earns 1–2 marks; both earn 3–4."
+          ],
+          "answer": "Diagram: S and D₁ for good-quality used cars, with demand shifting left to D₂; the price falls from P₁ to P₂ and the quantity from Q₁ to Q₂. Sellers know their cars' faults but buyers cannot tell, so there is asymmetric information. Buyers will pay only what an average car is worth, so demand for good cars shifts left. The price falls, so fewer owners of good cars are willing to sell: quantity supplied falls along S. This is adverse selection: fewer good cars are traded, and faulty cars make up a larger share of those on sale.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "hidden quality means buyers pay only for average quality, demand for good cars shifts left, price falls, fewer good cars offered (movement along S): adverse selection",
+            "requires": [
+              "asymmetric information",
+              [
+                "shifts left"
+              ],
+              [
+                "price falls"
+              ],
+              [
+                "quantity supplied falls",
+                "fewer owners of good cars"
+              ],
+              "adverse selection"
+            ],
+            "forbids": [
+              "supply shifts right",
+              "demand increases"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-welfare-loss-cars",
+          "prompt": "Using the figure, calculate the welfare loss per month, in thousand dollars. Assume D₁ shows each good car's true benefit to buyers, S the lowest price owners accept, no externalities and straight-line curves.",
+          "hint": "Triangle a: its width runs from Q₂ to Q₁, and its height is the gap between D₁ and S at Q₂.",
+          "answer": {
+            "value": 800,
+            "tolerance": 0
+          },
+          "explain": "½ × (500 − 300) × (16 − 8) = 800 thousand dollars a month of gains from trade that never happen.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(1, 2) * (500 - 300) * (16 - 8)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "In insurance the sides swap: buyers know their own health and habits better than the insurer does."
+        },
+        {
+          "type": "figure",
+          "id": "2-17-insurance-spiral",
+          "alt": "Flow diagram of adverse selection in health insurance, five boxes joined by arrows that point from cause to effect. Insurer can't tell high-risk from low-risk buyers, top left, leads to One premium set for average risk, top right. That leads to Low-risk buyers find cover poor value and leave, on the right. That leads to Buyers who stay are mostly high risk, at the bottom. That leads to Average claims rise, so the premium rises, on the left. From there an arrow goes back to Low-risk buyers find cover poor value and leave, so the last four steps repeat as a loop.",
+          "caption": "Adverse selection in insurance: read each arrow as \"so\". The last four boxes repeat."
+        },
+        {
+          "type": "text",
+          "text": "One premium is poor value for low-risk people, so they drop out. Average claims rise, so the premium rises, so more drop out."
+        },
+        {
+          "type": "text",
+          "text": "Too few people end up insured; in the extreme the market collapses."
+        },
+        {
+          "type": "check",
+          "id": "check-insurance-premium",
+          "prompt": "An insurer in Kestria can't tell its customers' risk, so it charges everyone one premium that just covers expected claims. $\\begin{array}{l|c|c} \\text{Group} & \\text{Customers} & \\text{Expected claims per customer (dollars)} \\\\ \\hline \\text{Low risk} & 600 & 300 \\\\ \\text{High risk} & 400 & 1200 \\end{array}$ Half of the low-risk customers leave. Calculate the new premium, in dollars to 2 decimal places.",
+          "hint": "Add up the expected claims of the customers who stay, then share them out over everyone who stays.",
+          "answer": {
+            "value": 814.29,
+            "tolerance": 0.005
+          },
+          "explain": "Before: (600 × 300 + 400 × 1,200) ÷ 1,000 = 660 dollars. After: 570,000 ÷ 700 ≈ 814.29 dollars. The riskier pool pushes the premium up, so more low-risk customers leave.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(300 * 300 + 400 * 1200) / (300 + 400)",
+            "dp": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "moral-hazard",
+      "heading": "Moral hazard",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A student insures a new phone with nothing to pay on a claim, then leaves it on café tables without a case."
+        },
+        {
+          "type": "definition",
+          "term": "moral hazard",
+          "statement": "A result of asymmetric information after a transaction: one party takes more risk because another party bears the cost of that risk and can't fully observe or control its behaviour.",
+          "plain": "If someone else pays when things go wrong, you take less care."
+        },
+        {
+          "type": "text",
+          "text": "Here what is hidden is behaviour, not quality: after signing, the insurer can't see how carefully you act."
+        },
+        {
+          "type": "text",
+          "text": "Chain: the insured person bears little of the cost of a loss, so their incentive to take care falls, so claims rise, so premiums rise for everyone."
+        },
+        {
+          "type": "text",
+          "text": "Banking too: banks that expect a rescue in a crisis may lend more riskily, keeping the profits while others bear the losses."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} & \\text{Adverse selection} & \\text{Moral hazard} \\\\ \\hline \\text{When?} & \\text{before the deal} & \\text{after the deal} \\\\ \\text{What is hidden?} & \\text{quality or risk} & \\text{behaviour} \\\\ \\text{Car insurance} & \\text{risky drivers are keenest to buy} & \\text{insured drivers take less care} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "After the 2008 financial crisis, governments in the United States and Europe rescued large banks. Critics warned of moral hazard, and the Basel III rules, agreed in 2010, made banks hold more capital."
+        },
+        {
+          "type": "example",
+          "id": "ex-moral-hazard-car",
+          "question": "Explain how moral hazard can arise in the market for car insurance. [4]",
+          "steps": [
+            "Define, then give the chain: hidden action after the contract, so less care, so more claims, so higher premiums."
+          ],
+          "answer": "Moral hazard is when one party takes more risk after a transaction because another party bears the cost. Once a driver is fully insured, the insurer pays for most of any damage, so the driver bears little of the cost of an accident. The insurer can't watch how the driver behaves, so there is asymmetric information after the deal. The driver's incentive to take care falls, so accidents and claims rise. Insurers then raise premiums for all drivers, including careful ones.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "after buying full insurance the driver bears little of the cost, the insurer can't observe behaviour, so less care, more claims, higher premiums for all",
+            "requires": [
+              "more risk",
+              [
+                "bears little of the cost",
+                "bears the cost"
+              ],
+              "asymmetric information",
+              "incentive to take care",
+              "claims rise",
+              "raise premiums"
+            ],
+            "forbids": [
+              "before the deal",
+              "adverse selection"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-phone-claims",
+          "prompt": "A phone insurer in Ardesia tracked the same customers for two years. In year 2 it dropped the fee paid towards each claim. $\\begin{array}{l|c|c} & \\text{Year 1 (fee: 50 dollars)} & \\text{Year 2 (no fee)} \\\\ \\hline \\text{Customers} & 2000 & 2000 \\\\ \\text{Accidental-damage claims} & 140 & 231 \\end{array}$ Which problem does the data most clearly show?",
+          "hint": "Are these new customers, or the same ones behaving differently?",
+          "options": [
+            {
+              "text": "moral hazard: the same customers take less care once a claim costs them nothing",
+              "correct": true
+            },
+            {
+              "text": "adverse selection: riskier customers joined the insurer",
+              "correct": false
+            },
+            {
+              "text": "a negative externality of production in the phone market",
+              "correct": false
+            }
+          ],
+          "explain": "The customers are the same 2,000 people, so riskier people can't have joined: not adverse selection. Claims rise by 65% once a claim is free, so customers take less care: moral hazard.",
+          "verify": {
+            "kind": "choice",
+            "truth": "moral hazard: the same customers take less care once a claim costs them nothing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "government",
+      "heading": "Government responses",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A café's door sticker shows its hygiene rating, 0 to 5: you can't inspect the kitchen, but an inspector has."
+        },
+        {
+          "type": "text",
+          "text": "Governments use legislation and regulation (rules enforced by fines or loss of a licence) or provide information themselves."
+        },
+        {
+          "type": "text",
+          "text": "1. Disclosure rules. Sellers must state known faults, ingredients or a loan's full interest cost, so buyers can pay a price that matches quality."
+        },
+        {
+          "type": "text",
+          "text": "2. Bans on false claims. Misleading adverts and labels are punished, so hiding poor quality pays less."
+        },
+        {
+          "type": "text",
+          "text": "3. Licensing. Doctors, electricians and financial advisers need a licence, which guarantees a minimum skill buyers can't judge."
+        },
+        {
+          "type": "text",
+          "text": "4. Compulsory insurance. Low-risk people can't drop out, so the adverse-selection loop can't start."
+        },
+        {
+          "type": "text",
+          "text": "5. Rules on risk-taking. Higher capital requirements make bank owners bear more of any loss, cutting moral hazard."
+        },
+        {
+          "type": "text",
+          "text": "Provision of information. The government publishes information itself: hygiene ratings, school inspection reports, product safety tests and health campaigns."
+        },
+        {
+          "type": "text",
+          "text": "Any response that reveals quality shifts demand for good cars right, back towards D₁."
+        },
+        {
+          "type": "example",
+          "id": "ex-inspection-diagram",
+          "question": "Using a demand and supply diagram, explain how a law requiring an independent inspection report for every used car sold could increase the number of good-quality used cars traded. [4]",
+          "steps": [
+            "Draw S with demand shifting right from D₂ towards D₁, both equilibria marked; then the chain. Diagram plus explanation earns 3–4 marks."
+          ],
+          "answer": "Diagram: supply S of good-quality used cars, with demand shifting right from D₂ to D₁; the price rises from P₂ to P₁ and the quantity from Q₂ to Q₁. The report reveals each car's faults, so the information gap between seller and buyer narrows. Buyers can now tell good cars from faulty ones, so they are willing to pay more and demand for good cars shifts right. At the higher price, owners of good cars are willing to sell more, a movement up S, so more good cars are traded and the welfare loss from adverse selection falls.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "the report narrows the information gap, demand for good cars shifts right, price rises, more good cars offered along S, welfare loss falls",
+            "requires": [
+              "shifts right",
+              [
+                "information gap",
+                "asymmetric information"
+              ],
+              "willing to pay more",
+              [
+                "movement up S",
+                "willing to sell more"
+              ],
+              "welfare loss"
+            ],
+            "forbids": [
+              "supply shifts right"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-response-figure",
+          "prompt": "In the used-car figure, a law makes every seller give buyers a trusted, independent inspection report. If the information gap disappears completely, what happens to good-quality used cars?",
+          "hint": "Which curve moved when buyers couldn't check quality?",
+          "options": [
+            {
+              "text": "demand returns to D₁, and 500 cars a month sell at 12 thousand dollars",
+              "correct": true
+            },
+            {
+              "text": "supply shifts right, and 500 cars a month sell at 8 thousand dollars",
+              "correct": false
+            },
+            {
+              "text": "demand returns to D₁, but sales stay at 300 cars a month",
+              "correct": false
+            }
+          ],
+          "explain": "The gap moved demand, not supply. With quality visible, demand returns to D₁, which meets S at 12 thousand dollars and 500 cars, so area a disappears.",
+          "verify": {
+            "kind": "choice",
+            "truth": "demand returns to D₁, and 500 cars a month sell at 12 thousand dollars"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-match-response",
+          "prompt": "Patients in Lorvia can't judge whether a private clinic's doctors are properly trained. Which government response targets this information gap most directly?",
+          "hint": "The hidden information is the doctors' skill. Which rule guarantees it?",
+          "options": [
+            {
+              "text": "licensing, so only doctors who pass set exams may practise",
+              "correct": true
+            },
+            {
+              "text": "making every adult buy health insurance",
+              "correct": false
+            },
+            {
+              "text": "making banks hold more capital",
+              "correct": false
+            }
+          ],
+          "explain": "A licence guarantees the skill patients can't see. Compulsory insurance targets adverse selection; bank capital rules target moral hazard.",
+          "verify": {
+            "kind": "choice",
+            "truth": "licensing, so only doctors who pass set exams may practise"
+          }
+        }
+      ]
+    },
+    {
+      "id": "private",
+      "heading": "Private responses: signalling and screening",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A dealer offers a free 12-month warranty; a bank checks your credit history before lending. Neither needs a law."
+        },
+        {
+          "type": "definition",
+          "term": "signalling",
+          "statement": "A private response to asymmetric information in which the better-informed party reveals information about its quality to the less-informed party, through an action that is hard to fake, such as a warranty or a qualification.",
+          "plain": "The side that knows more proves it with something a low-quality seller couldn't easily copy."
+        },
+        {
+          "type": "definition",
+          "term": "screening",
+          "statement": "A private response to asymmetric information in which the less-informed party gathers information about, or sets conditions that reveal, the other party's quality or risk, such as an insurer's medical check or a lender's credit check.",
+          "plain": "The side that knows less does the checking."
+        },
+        {
+          "type": "text",
+          "text": "Signals, sent by the side that knows more: warranties and guarantees, qualifications and certificates, and long-established brand names."
+        },
+        {
+          "type": "text",
+          "text": "A signal works only if it is costly or hard for a low-quality seller to copy. Anyone can write \"excellent condition\" in an advert; few sellers of faulty cars can afford a long warranty."
+        },
+        {
+          "type": "text",
+          "text": "Screening, done by the side that knows less: medical questionnaires, credit checks, a buyer's own mechanic, job tests and interviews."
+        },
+        {
+          "type": "text",
+          "text": "Contract choices screen too. An insurer can offer a cheap policy with a large excess (the part of each claim the customer pays) and a dearer one with none."
+        },
+        {
+          "type": "example",
+          "id": "ex-warranty-explain",
+          "question": "Explain how a warranty offered by sellers can reduce adverse selection in the used car market. [4]",
+          "steps": [
+            "Name the signal, say why buyers believe it, then link it to adverse selection."
+          ],
+          "answer": "A warranty is a signal: the seller, who knows more about the car's quality, promises to pay for repairs for a set period. A seller of a faulty car would face large repair bills, so offering a warranty is costly for them, and buyers can trust that a car with a warranty is likely to be good. Buyers are then willing to pay more for good cars, so owners of good cars are more willing to sell them. Fewer good cars are driven out of the market, so adverse selection is reduced.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "a warranty is a costly, credible signal from the better-informed seller, so buyers pay more for good cars, more good cars are sold, adverse selection falls",
+            "requires": [
+              "signal",
+              "seller",
+              "costly",
+              "willing to pay more",
+              "adverse selection"
+            ],
+            "forbids": [
+              "screening"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-excess-both-problems",
+          "question": "Explain how an excess on car insurance policies can reduce both adverse selection and moral hazard. [4]",
+          "steps": [
+            "Take each problem in turn: its timing, then the chain from the excess to the incentive it changes. Both are needed for full marks."
+          ],
+          "answer": "Adverse selection: before the deal, the insurer can't tell careful drivers from risky ones. If it offers a cheap policy with a large excess and a dearer one with none, careful drivers, who expect few claims, tend to choose the excess, while risky drivers pay more to avoid it. This screening reveals each driver's risk, so premiums can match risk and low-risk drivers stay insured. Moral hazard: after the deal, the insurer can't see how carefully the driver behaves. With an excess, the driver bears part of the cost of every accident, so the incentive to take care rises and claims fall.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "the choice of excess screens drivers by risk before the deal, so premiums match risk and low-risk drivers stay (less adverse selection); after the deal the driver bears part of each loss, so takes more care (less moral hazard)",
+            "requires": [
+              "adverse selection",
+              "before the deal",
+              [
+                "screening",
+                "reveals each driver's risk"
+              ],
+              [
+                "low-risk drivers",
+                "careful drivers"
+              ],
+              "moral hazard",
+              "after the deal",
+              "bears part of the cost",
+              "incentive to take care"
+            ],
+            "forbids": [
+              "signalling",
+              "bears none of the cost",
+              "supply shifts"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-signal-or-screen",
+          "prompt": "The table lists three actions when Mira applies to a bank for a loan. Which action is screening? $\\begin{array}{l|l} \\text{Action} & \\text{Who acts} \\\\ \\hline \\text{checks her credit history} & \\text{the bank} \\\\ \\text{shows payslips from a steady job} & \\text{Mira} \\\\ \\text{offers her flat as security for the loan} & \\text{Mira} \\end{array}$",
+          "hint": "Which side knows less about whether the loan will be repaid?",
+          "options": [
+            {
+              "text": "the bank checking her credit history",
+              "correct": true
+            },
+            {
+              "text": "Mira showing her payslips",
+              "correct": false
+            },
+            {
+              "text": "Mira offering her flat as security",
+              "correct": false
+            }
+          ],
+          "explain": "The bank knows less about Mira's ability to repay, so its credit check is screening. The payslips and the offer of her flat are signals from the better-informed borrower.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the bank checking her credit history"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-credible-signal",
+          "prompt": "A seller of used electric scooters wants buyers to believe her scooters are reliable. Which signal would a buyer find most believable?",
+          "hint": "Which one would cost her a lot if the scooters were faulty?",
+          "options": [
+            {
+              "text": "a free two-year repair warranty on every scooter",
+              "correct": true
+            },
+            {
+              "text": "an advert describing every scooter as in perfect condition",
+              "correct": false
+            },
+            {
+              "text": "a fresh coat of paint on every scooter",
+              "correct": false
+            }
+          ],
+          "explain": "Only the warranty costs her a lot if the scooters are faulty, so only it separates good sellers from bad.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a free two-year repair warranty on every scooter"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Judge any response with these handles."
+        },
+        {
+          "type": "text",
+          "text": "1. Size of the problem. Where signals and screening work, intervention adds cost for little gain; it matters more where stakes are high and buyers can't learn from experience (health care, pensions)."
+        },
+        {
+          "type": "text",
+          "text": "2. Costs. Rules must be enforced, compliance costs raise prices, and licensing can become a barrier to entry."
+        },
+        {
+          "type": "text",
+          "text": "3. Stakeholders. Consumers and honest sellers gain; sellers of poor products lose. Screening can price people with long-term illnesses out of insurance, a question of [[equity|equity]]."
+        },
+        {
+          "type": "text",
+          "text": "4. Short run versus long run. A law works at once; a trusted reputation takes years but then costs the government nothing."
+        },
+        {
+          "type": "text",
+          "text": "5. Policy can create moral hazard, so bank rescues need limits on risk-taking alongside them."
+        },
+        {
+          "type": "text",
+          "text": "UK food hygiene ratings. The Food Standards Agency rates food businesses from 0 to 5 after inspection. Display is compulsory in Wales (since 2013) and Northern Ireland (since 2016), voluntary in England."
+        },
+        {
+          "type": "text",
+          "text": "Its 2024 audit found ratings displayed at 94% of businesses checked in Wales and 90% in Northern Ireland, but 72% in England."
+        },
+        {
+          "type": "text",
+          "text": "US health insurance. The Affordable Care Act of 2010 bars insurers from refusing cover, or charging more, for pre-existing conditions, and required most people to have insurance or pay a penalty."
+        },
+        {
+          "type": "text",
+          "text": "The Tax Cuts and Jobs Act of 2017 cut that penalty to zero from 2019. A November 2017 Congressional Budget Office report estimated average premiums in the individual market would be about 10% higher in most years, as healthier people dropped cover."
+        },
+        {
+          "type": "check",
+          "id": "check-voluntary-ratings",
+          "prompt": "Marvalia runs a voluntary hygiene rating scheme for restaurants, rated 0 to 5. $\\begin{array}{l|c} \\text{Rating} & \\text{Restaurants displaying it (\\%)} \\\\ \\hline 5 & 86 \\\\ 3 & 54 \\\\ 0\\text{ or }1 & 17 \\end{array}$ What does the data suggest about the scheme?",
+          "hint": "Which diners learn least from the stickers, and which restaurants would they most want to know about?",
+          "options": [
+            {
+              "text": "restaurants with low ratings tend to hide them, so diners learn least where they most need to",
+              "correct": true
+            },
+            {
+              "text": "the scheme has removed asymmetric information about hygiene",
+              "correct": false
+            },
+            {
+              "text": "diners prefer restaurants with low ratings, so those ratings are shown less",
+              "correct": false
+            }
+          ],
+          "explain": "Most top-rated restaurants show their rating, but only 17% of the worst do. A missing sticker could hide a low rating, so the gap remains where it matters most.",
+          "verify": {
+            "kind": "choice",
+            "truth": "restaurants with low ratings tend to hide them, so diners learn least where they most need to"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-intervention",
+          "question": "Using real-world examples, discuss whether governments should intervene in markets where one side knows more than the other. [15]",
+          "steps": [
+            "Plan: define the terms; explain the used-car diagram (welfare loss a) and the insurance loop.",
+            "For: high stakes, buyers who can't learn from experience, a loop hard to stop privately (the US mandate). Against: signals and screening often work; rules cost money; screening and rescues raise equity and moral hazard problems.",
+            "Descriptors (13–15 band): defined terms and the explained diagram meet the theory points; the paragraph uses the examples as evidence; the conclusion rests on stated conditions."
+          ],
+          "answer": "Evaluation paragraph (13–15: balanced evaluation, real-world examples as evidence): Government action helps most where the private market can't close the gap. In US health insurance, banning refusals for pre-existing conditions lets healthy people wait until ill to buy, so adverse selection would push premiums up; the Affordable Care Act therefore required most people to have cover, and the Congressional Budget Office estimated that cutting the penalty to zero would make premiums about 10% higher. UK food hygiene ratings show that provision of information works best backed by law: 94% of businesses checked in Wales, where display is compulsory, showed their rating, against 72% in England.\n\nConclusion (13–15: a reasoned judgement): Where warranties and inspections are cheap, as with used cars, signalling and screening may be enough. Governments should intervene where stakes are high and buyers can't judge quality, as in health insurance, designing rules that don't create moral hazard or price high-risk people out.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "intervene where the private market can't close the gap (US insurance mandate, CBO estimate; compulsory hygiene-rating display); rely on signalling and screening where they are cheap; design rules to avoid moral hazard and inequity",
+            "requires": [
+              "Affordable Care Act",
+              [
+                "food hygiene",
+                "Food Standards Agency"
+              ],
+              "adverse selection",
+              [
+                "signalling",
+                "signals"
+              ],
+              "screening",
+              "moral hazard",
+              "Conclusion"
+            ],
+            "forbids": [
+              "governments should always intervene",
+              "never intervene"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Paper 2 (g) sets the problem in a text, such as this invented extract."
+        },
+        {
+          "type": "text",
+          "text": "Text E: Selvia's used-car market. 1. A consumer group says one in four used cars sold last year had a fault the seller hid. 2. Owners of reliable cars say buyers offer too little, so many keep their cars. 3. A planned law would make every seller provide an independent inspection report, at about 120 dollars a car. 4. Large dealers already give six-month warranties, but most cars are sold privately."
+        },
+        {
+          "type": "example",
+          "id": "ex-selvia-inspection-law",
+          "question": "Using Text E and your own knowledge of economics, evaluate the planned inspection law as a response to asymmetric information in Selvia's used-car market. [15]",
+          "steps": [
+            "Plan: define asymmetric information and adverse selection, with paragraphs 1 and 2 as evidence; the used-car diagram in reverse.",
+            "Evaluate from the text: private sales lack any signal (paragraph 4); the 120-dollar cost (paragraph 3) and who bears it; enforcement; a cheaper alternative. Descriptors (13–15 band): the text's data is used to build the argument, not just quoted."
+          ],
+          "answer": "Evaluation paragraph (13–15: text used to build a reasoned argument): The text shows adverse selection: one in four used cars had a hidden fault, and owners of reliable cars keep them because buyers offer too little. An inspection report would reveal quality, so demand for good cars would shift right towards D₁. The law matters most for private sales, most of the market, which carry no warranty; large dealers already signal quality with six-month warranties. Its cost of about 120 dollars a car is a drawback: sellers may pass it on, and for a cheap car it is a large share of the price.\n\nConclusion (13–15: a judgement supported by the text): The law is likely to reduce adverse selection in Selvia, because most sales are private and carry no signal, but it is worth its cost only if inspections are reliable and enforced.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "the text shows adverse selection; the law shifts demand for good cars right and helps most in private sales without warranties; the 120-dollar cost and enforcement limit it; worth it if reliable, cheaper options for low-value cars",
+            "requires": [
+              "one in four",
+              "adverse selection",
+              "private sales",
+              "120 dollars",
+              [
+                "warranties",
+                "warranty"
+              ],
+              "Conclusion"
+            ],
+            "forbids": [
+              "supply shifts right"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Adverse selection: asymmetric information before a deal (hidden quality or risk), so low-quality products or high-risk buyers crowd out the rest. Moral hazard: asymmetric information after a deal (hidden actions), so one party takes more risk because another bears the cost."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Signalling is done by the better-informed side (warranties, qualifications, brands); screening by the less-informed side (medical and credit checks, inspections). A signal is believable only if it is costly or hard for a low-quality seller to copy."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: adverse selection in a used-car market. Axes Price and Quantity of good-quality cars; hidden quality shifts demand left from D₁ to D₂, so price and quantity fall along S. If D₁ shows buyers' true benefit and there are no externalities, the welfare loss is the triangle between D₁ and S from Q₂ to Q₁."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Government responses: legislation and regulation (disclosure, bans on false claims, licensing, compulsory insurance, limits on banks' risk-taking) and provision of information (ratings, inspection reports)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Mixing up the two problems. Adverse selection is about who enters the deal (hidden quality or risk before it); moral hazard is about behaviour after it.",
+    "Swapping signalling and screening. The better-informed side signals; the less-informed side screens, so an insurer's medical check is screening.",
+    "Shifting supply right on the used-car diagram. Hidden quality lowers what buyers will pay, so demand shifts left; fewer good cars offered is a movement down S.",
+    "Listing responses without judging them. Rules must be enforced, cheap signals can be faked, and screening can price high-risk people out."
+  ],
+  "examTips": [
+    "\"Define\" on Paper 2 (a): asymmetric information needs a transaction and one side knowing more; adverse selection and moral hazard each need their timing, before or after the deal.",
+    "\"Using a diagram, explain\" on Paper 2 (c)–(f) (4 marks): the guide lists no diagram here, so draw the used-car diagram with demand shifting left and give the chain from hidden quality to fewer good cars. Either one alone earns at most 2 marks.",
+    "\"Evaluate\" or \"Discuss\" on Paper 1 (b): weigh government against private responses, develop a real-world example and judge when intervention is worth its cost. See {{lesson:5.2}}.",
+    "Paper 2 (g): use the text's evidence of hidden quality or risk and judge the response in that market. See {{lesson:5.3}}."
+  ],
+  "readingMinutes": 33
+}

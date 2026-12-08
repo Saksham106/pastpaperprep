@@ -1,0 +1,844 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "3.18",
+  "slug": "supply-side-policies",
+  "title": "Supply-side policies",
+  "level": "SL",
+  "topic": 3,
+  "summary": "[[supply-side-policies|Supply-side policies]] try to raise how much an economy can produce, shifting LRAS to the right, so real GDP can grow with low inflation. This lesson covers market-based and interventionist policies, the AD/AS and [[minimum-wage|minimum wage]] diagrams, their AD effects and how to judge them.",
+  "goals": [
+    {
+      "text": "Explain the goals of supply-side policies and show their effect on an AD/AS diagram with LRAS shifting right.",
+      "bullets": [
+        "3.7.1",
+        "3.7.D1"
+      ]
+    },
+    {
+      "text": "Explain how [[market-based-supply-side-policies|market-based policies]] work, including the minimum wage diagram.",
+      "bullets": [
+        "3.7.2",
+        "3.7.D1"
+      ]
+    },
+    {
+      "text": "Explain how [[interventionist-supply-side-policies|interventionist policies]] raise productive capacity.",
+      "bullets": [
+        "3.7.3"
+      ]
+    },
+    {
+      "text": "Explain the demand-side effects of supply-side policies and the supply-side effects of [[fiscal-policy|fiscal policy]].",
+      "bullets": [
+        "3.7.4"
+      ]
+    },
+    {
+      "text": "Evaluate market-based and interventionist policies for growth, unemployment and inflation, with real-world examples.",
+      "bullets": [
+        "3.7.5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2",
+    "1.4",
+    "2.10",
+    "3.4",
+    "3.5",
+    "3.7",
+    "3.8",
+    "3.12",
+    "3.13",
+    "3.14",
+    "3.16"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "supply side policy",
+    "market-based vs interventionist policies",
+    "LRAS shift right diagram",
+    "deregulation and privatization",
+    "labour market reforms",
+    "industrial policy"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-lras-meaning",
+      "prompt": "What does a shift of the LRAS curve to the right show?",
+      "hint": "LRAS is vertical at one level of real GDP. What does that level stand for?",
+      "options": [
+        {
+          "text": "a rise in potential output",
+          "correct": true
+        },
+        {
+          "text": "a rise in aggregate demand",
+          "correct": false
+        },
+        {
+          "text": "a fall in the average price level with no change in output",
+          "correct": false
+        }
+      ],
+      "explain": "LRAS is vertical at potential output, so a shift right means more capacity. Revise it in {{lesson:3.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a rise in potential output"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-min-wage-surplus",
+      "prompt": "A minimum wage is set above the equilibrium wage. What does it create?",
+      "hint": "At the higher wage, compare workers wanting jobs with jobs offered.",
+      "options": [
+        {
+          "text": "a surplus of labour: unemployment",
+          "correct": true
+        },
+        {
+          "text": "a shortage of labour",
+          "correct": false
+        },
+        {
+          "text": "no change in employment",
+          "correct": false
+        }
+      ],
+      "explain": "Above equilibrium, quantity of labour supplied exceeds quantity demanded. Revise it in {{lesson:2.10}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a surplus of labour: unemployment"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-structural",
+      "prompt": "Shipyard welders lose their jobs when the yards close. Local firms are hiring software testers. Which type of unemployment is this?",
+      "hint": "Too little spending overall, or a mismatch of skills?",
+      "options": [
+        {
+          "text": "structural unemployment",
+          "correct": true
+        },
+        {
+          "text": "cyclical unemployment",
+          "correct": false
+        },
+        {
+          "text": "seasonal unemployment",
+          "correct": false
+        }
+      ],
+      "explain": "Jobs exist, but the welders lack the skills they need. Revise it in {{lesson:3.7}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "structural unemployment"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "goals",
+      "heading": "What supply-side policies aim to do",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A country's factories are working flat out and prices are rising. Extra spending would only push prices higher. To grow, the economy must be able to produce more."
+        },
+        {
+          "type": "definition",
+          "term": "supply-side policies",
+          "statement": "Government policies that aim to increase the economy's productive capacity, shifting the LRAS curve to the right, by raising the quantity or quality of the [[factors-of-production|factors of production]] or the efficiency with which markets use them. They are either market-based or interventionist.",
+          "plain": "Policies that help the economy make more, rather than making people spend more."
+        },
+        {
+          "type": "text",
+          "text": "[[demand-side-policies|Demand-side policies]] shift AD. [[supply-side-policies|Supply-side policies]] aim to raise [[long-run-aggregate-supply|long-run aggregate supply (LRAS)]]: the real GDP produced when all resources are fully employed. They have five goals."
+        },
+        {
+          "type": "text",
+          "text": "1. Long-term growth. More or better factors of production raise potential output, so LRAS shifts right."
+        },
+        {
+          "type": "text",
+          "text": "2. Competition and efficiency. Rival firms push each other to cut costs, so resources are better allocated and [[productivity|productivity]] rises."
+        },
+        {
+          "type": "text",
+          "text": "3. Lower labour costs and unemployment. When wages and hiring adjust freely, labour costs fall and firms hire more. This mainly cuts [[structural-unemployment|structural]] and [[frictional-unemployment|frictional unemployment]]."
+        },
+        {
+          "type": "text",
+          "text": "4. Lower inflation and better competitiveness. If LRAS shifts right as AD grows, the price level rises less than it otherwise would, so exports become relatively cheaper: [[international-competitiveness|international competitiveness]] improves."
+        },
+        {
+          "type": "text",
+          "text": "5. Incentives to innovate. Lower taxes, research funding and competition reward new products and methods."
+        },
+        {
+          "type": "figure",
+          "id": "3-18-lras-shift",
+          "alt": "Supply-side policy on an AD/AS diagram. Vertical axis: average price level. Horizontal axis: real GDP. AD slopes downward. LRAS1 is vertical at potential output Yp1, and SRAS1 slopes upward; AD, SRAS1 and LRAS1 meet at point e1, at price level P1 and real GDP Yp1, with dotted lines to both axes. An arrow shows LRAS shifting right to LRAS2, vertical at the higher potential output Yp2, and SRAS shifts right to SRAS2. AD is unchanged. AD, SRAS2 and LRAS2 meet at point e2, at the lower price level P2 and the higher real GDP Yp2, with dotted lines to both axes.",
+          "caption": "LRAS and SRAS shift right: real GDP rises from Yp₁ to Yp₂ and the price level falls from P₁ to P₂."
+        },
+        {
+          "type": "text",
+          "text": "1. Axes: \"Average price level\" and \"Real GDP\". Draw AD, $\\text{SRAS}_1$ and a vertical $\\text{LRAS}_1$ meeting at $e_1$; dot to $P_1$ and $\\text{Yp}_1$."
+        },
+        {
+          "type": "text",
+          "text": "2. Shift LRAS right to $\\text{LRAS}_2$ with an arrow, and SRAS to $\\text{SRAS}_2$, since the policy also cuts firms' costs. Mark $e_2$ on the unchanged AD, with $P_2$ and $\\text{Yp}_2$."
+        },
+        {
+          "type": "text",
+          "text": "The chain: more or better factors of production, so capacity rises, so LRAS shifts right. With AD unchanged, real GDP rises and the price level falls; as AD usually grows too, success shows as growth with low inflation. In the Keynesian model, move the vertical section of AS right ({{lesson:3.4}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-ssp-diagram",
+          "question": "Using an AD/AS diagram, explain how supply-side policies could allow Belmora to grow without a rise in inflation. [4]",
+          "steps": [
+            "Draw the figure, then explain each link in its own sentence.",
+            "A correct diagram or an accurate explanation alone earns 1–2 marks; both earn 3–4."
+          ],
+          "answer": "Diagram: AD/AS with LRAS shifting right from LRAS₁ to LRAS₂ (and SRAS₁ to SRAS₂), AD unchanged, real GDP rising from Yp₁ to Yp₂ and the average price level falling from P₁ to P₂. Policies such as training raise the quantity or quality of Belmora's factors of production. Productive capacity rises, so LRAS shifts to the right. Real GDP can then rise without excess demand pushing up the average price level.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "SSPs raise quantity/quality of factors of production, so productive capacity rises and LRAS shifts right; real GDP rises without the price level rising",
+            "requires": [
+              [
+                "LRAS shifting right",
+                "LRAS shifts to the right"
+              ],
+              "productive capacity",
+              "factors of production",
+              "real GDP",
+              "average price level"
+            ],
+            "forbids": [
+              "LRAS shifts left",
+              "AD shifts left",
+              "demand increases"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-read-lras",
+          "prompt": "In the figure, LRAS shifts from LRAS₁ to LRAS₂ and AD does not change. What happens?",
+          "hint": "Follow AD from e₁ to e₂ and read both axes.",
+          "options": [
+            {
+              "text": "real GDP rises to Yp₂ and the average price level falls to P₂",
+              "correct": true
+            },
+            {
+              "text": "real GDP rises to Yp₂ and the average price level rises",
+              "correct": false
+            },
+            {
+              "text": "AD shifts right, so real GDP and the price level both rise",
+              "correct": false
+            }
+          ],
+          "explain": "The economy moves down the unchanged AD from e₁ to e₂. A higher price level with higher output would need AD to shift right.",
+          "verify": {
+            "kind": "choice",
+            "truth": "real GDP rises to Yp₂ and the average price level falls to P₂"
+          }
+        }
+      ]
+    },
+    {
+      "id": "market-competition",
+      "heading": "Market-based policies: more competition",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A state airline loses money every year, yet has no rival on its main routes. Fares stay high, because nobody can take its customers."
+        },
+        {
+          "type": "definition",
+          "term": "market-based supply-side policies",
+          "statement": "Supply-side policies that reduce government intervention and rely on competition, the price mechanism and incentives to raise efficiency and productive capacity, for example by opening markets to new firms and imports, making labour markets more flexible and cutting income and business taxes.",
+          "plain": "Let markets work more freely, so firms compete harder and people have stronger reasons to work and invest."
+        },
+        {
+          "type": "text",
+          "text": "[[market-based-supply-side-policies|Market-based policies]] rest on the view that free markets allocate resources well ([[laissez-faire|laissez faire]]). The first four raise competition."
+        },
+        {
+          "type": "text",
+          "text": "1. [[deregulation|Deregulation]] eases rules on who may enter a market and how firms operate. New firms enter, so prices fall and firms cut costs."
+        },
+        {
+          "type": "text",
+          "text": "2. [[privatization|Privatization]] sells [[state-owned-enterprise|state-owned enterprises]] to the [[private-sector|private sector]]. Owners seeking profit cut costs and improve service. This works only with competition or regulation: a private monopoly may just raise prices."
+        },
+        {
+          "type": "text",
+          "text": "3. [[trade-liberalization|Trade liberalization]] cuts tariffs and quotas. Domestic firms face foreign rivals, so they must become more efficient, and they can buy cheaper imported inputs."
+        },
+        {
+          "type": "text",
+          "text": "4. [[anti-monopoly-regulation|Anti-monopoly regulation]] blocks mergers that would create a dominant firm, breaks up cartels and fines abuse of market power. It adds rules, but aims at competition."
+        },
+        {
+          "type": "text",
+          "text": "One chain covers all four: more competition, so firms cut costs and innovate, so productivity rises, so LRAS shifts right."
+        },
+        {
+          "type": "example",
+          "id": "ex-privatize-rail",
+          "question": "Explain how the privatization of Varnia's state-owned railway could increase efficiency. [4]",
+          "steps": [
+            "Define privatization, give the profit-incentive link, then state the condition."
+          ],
+          "answer": "Privatization is the transfer of ownership of a state-owned enterprise, here the railway, to the private sector. Private owners aim to maximize profit, so they have an incentive to cut waste and costs. To keep customers they also have an incentive to improve service. This raises efficiency only if the railway faces competition, such as rival coach firms, or a regulator that caps fares; otherwise a private monopoly could raise prices instead.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "transfer to private sector; profit motive gives incentive to cut costs and improve service; condition: competition or regulation",
+            "requires": [
+              "private sector",
+              "profit",
+              "incentive",
+              [
+                "competition",
+                "regulator"
+              ],
+              "monopoly"
+            ],
+            "forbids": [
+              "prices always fall",
+              "the government keeps ownership"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-telecom-data",
+          "prompt": "Ostrava Bay deregulated its mobile phone market in 2021. Using the table, calculate the percentage fall in the average monthly price, to 1 decimal place. $\\begin{array}{l|c|c} & 2020 & 2024 \\\\ \\hline \\text{Mobile network firms} & 1 & 4 \\\\ \\text{Average monthly price (krona)} & 40 & 26 \\\\ \\text{Subscriptions per 100 people} & 52 & 88 \\end{array}$",
+          "hint": "Divide the fall in price by the 2020 price.",
+          "answer": {
+            "value": 35,
+            "tolerance": 0.05
+          },
+          "explain": "(40 − 26) ÷ 40 × 100 = 35.0%. Firms entered, the price fell and subscriptions rose: the competition chain in data.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(40-26)/40*100",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "market-labour",
+      "heading": "Market-based policies: labour markets and tax cuts",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A café would hire two school leavers, but the minimum wage is more than their work is worth to it while they learn. It hires one."
+        },
+        {
+          "type": "definition",
+          "term": "labour market flexibility",
+          "statement": "The ease with which firms can change the number of workers they employ, their wages and their hours, and with which workers can move between jobs, in response to changes in demand and costs.",
+          "plain": "How easily hiring, pay and hours can adjust when the economy changes."
+        },
+        {
+          "type": "text",
+          "text": "Three policies raise [[labour-market-flexibility|labour market flexibility]], lowering labour costs and unemployment."
+        },
+        {
+          "type": "text",
+          "text": "5. Weaker labour unions. Limits on union power, such as stricter strike rules, make it harder to push wages above the market level. Labour costs fall, so firms hire more."
+        },
+        {
+          "type": "text",
+          "text": "6. Lower unemployment benefits. A smaller or shorter benefit raises the reward from taking a job. People search harder and accept offers sooner, so frictional unemployment falls."
+        },
+        {
+          "type": "text",
+          "text": "7. Abolishing minimum wages. A [[minimum-wage|minimum wage]] above equilibrium creates a surplus of labour; removing it lets the wage fall, so firms hire more."
+        },
+        {
+          "type": "figure",
+          "id": "3-18-minimum-wage-removal",
+          "alt": "Abolishing a minimum wage in a labour market. Vertical axis: wage. Horizontal axis: quantity of labour. The demand for labour DL slopes downward and the supply of labour SL slopes upward; they meet at the equilibrium wage We and quantity of labour Qe, with dotted lines to both axes. A horizontal line labelled Wmin is drawn above We. At Wmin, firms demand Qd workers, to the left of Qe, and Qs workers want to work, to the right of Qe; the gap from Qd to Qs is labelled unemployment. A downward arrow from Wmin to We shows the wage falling when the minimum wage is abolished. Employment rises from Qd to Qe and the surplus of labour disappears.",
+          "caption": "At Wmin, Qs − Qd workers are unemployed. Without it the wage falls to We and employment rises from Qd to Qe."
+        },
+        {
+          "type": "text",
+          "text": "1. Axes: \"Wage\" and \"Quantity of labour\". Draw DL down and SL up, meeting at We and Qe. 2. Draw Wmin above We, mark Qd on DL and Qs on SL, label the gap \"unemployment\" and add an arrow from Wmin down to We."
+        },
+        {
+          "type": "text",
+          "text": "The chain: the wage falls to We, so firms hire more, a movement along DL from Qd to Qe. Some people stop looking for work at the lower wage, a movement along SL from Qs to Qe. Employment rises only by Qe − Qd."
+        },
+        {
+          "type": "text",
+          "text": "The cost is equity: the lowest paid now earn We instead of Wmin, so inequality may rise. Weaker unions and lower benefits carry the same risk."
+        },
+        {
+          "type": "text",
+          "text": "8. Income tax cuts. A lower [[marginal-tax-rate|marginal tax rate]] lets people keep more of each extra hour's pay, so some work longer or join the labour force. Labour supply rises, so LRAS shifts right, though the effect on hours is often small."
+        },
+        {
+          "type": "text",
+          "text": "9. Business tax cuts. A lower tax on profits raises the after-tax return on [[investment|investment]], so firms buy more [[capital|capital]] and foreign firms build more plants."
+        },
+        {
+          "type": "example",
+          "id": "ex-min-wage-diagram",
+          "question": "Using a labour market diagram, explain how abolishing a national minimum wage could reduce unemployment. [4]",
+          "steps": [
+            "Draw the figure, explain the surplus at Wmin, then what happens at We. Diagram plus explanation earns 3–4 marks."
+          ],
+          "answer": "Diagram: labour market with DL, SL, equilibrium wage We and a minimum wage Wmin above it; at Wmin the quantity of labour supplied Qs exceeds the quantity demanded Qd, and the gap is unemployment. At Wmin there is a surplus of Qs − Qd workers. Abolishing it lets the wage fall to We, so firms increase the quantity of labour demanded from Qd to Qe, a movement along DL. Some workers leave the market at the lower wage, so the surplus disappears and unemployment falls.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "at Wmin Qs exceeds Qd, surplus is unemployment; removing it lowers the wage to We, quantity of labour demanded rises Qd to Qe, surplus disappears",
+            "requires": [
+              "Wmin",
+              "surplus",
+              "We",
+              "from Qd to Qe",
+              "unemployment falls"
+            ],
+            "forbids": [
+              "demand for labour increases",
+              "DL shifts right",
+              "employment rises to Qs"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-min-wage-read",
+          "prompt": "In the figure, the minimum wage is abolished. How does employment change?",
+          "hint": "Employment is the number firms hire. How many do they hire at Wmin, and at We?",
+          "options": [
+            {
+              "text": "it rises from Qd to Qe",
+              "correct": true
+            },
+            {
+              "text": "it rises from Qd to Qs",
+              "correct": false
+            },
+            {
+              "text": "it falls from Qs to Qe",
+              "correct": false
+            }
+          ],
+          "explain": "Firms hire Qd at Wmin and Qe at We. Qs was the number who wanted work at Wmin, never the number employed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it rises from Qd to Qe"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tax-chain",
+          "prompt": "A student writes: \"An income tax cut raises disposable income, so households spend more, so LRAS shifts right.\" What is wrong?",
+          "hint": "Which curve does more household spending shift?",
+          "options": [
+            {
+              "text": "more spending shifts AD; the LRAS link is a stronger incentive to work",
+              "correct": true
+            },
+            {
+              "text": "nothing, because any tax cut shifts LRAS through spending",
+              "correct": false
+            },
+            {
+              "text": "an income tax cut lowers disposable income",
+              "correct": false
+            }
+          ],
+          "explain": "Higher consumption is a demand-side effect. The supply-side link is that extra work pays more, so labour supply rises.",
+          "verify": {
+            "kind": "choice",
+            "truth": "more spending shifts AD; the LRAS link is a stronger incentive to work"
+          }
+        }
+      ]
+    },
+    {
+      "id": "interventionist",
+      "heading": "Interventionist policies",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A country wants a battery industry, but no private firm will build the first plant, train the engineers or fund the research alone. The government steps in."
+        },
+        {
+          "type": "definition",
+          "term": "interventionist supply-side policies",
+          "statement": "Supply-side policies in which the government acts directly, usually through its own spending, to raise the quantity and quality of the factors of production, for example by funding schools, hospitals, research, transport networks and selected industries.",
+          "plain": "The government spends to build up the economy's skills, health, knowledge and equipment."
+        },
+        {
+          "type": "text",
+          "text": "[[interventionist-supply-side-policies|Interventionist policies]] rest on the view that markets alone provide too little of what growth needs."
+        },
+        {
+          "type": "text",
+          "text": "1. Education and training raise [[human-capital|human capital]], so productivity rises. Retraining moves workers into growing industries, cutting structural unemployment."
+        },
+        {
+          "type": "text",
+          "text": "2. Health care means fewer days lost to illness and longer working lives, so the labour force is larger and more productive."
+        },
+        {
+          "type": "text",
+          "text": "3. Research and development (R&D): public laboratories, grants and tax credits for firms. New technology raises productivity. Firms do too little R&D alone, because rivals copy the results: a [[positive-externality-of-production|positive externality of production]]."
+        },
+        {
+          "type": "text",
+          "text": "4. [[infrastructure|Infrastructure]]: the large-scale physical capital the whole economy uses, such as roads, ports, power grids and telecommunications. Better infrastructure cuts firms' transport and energy costs."
+        },
+        {
+          "type": "text",
+          "text": "5. [[industrial-policy|Industrial policies]] back industries judged important for growth, with grants, subsidies, tax breaks, cheap loans or protection, so they invest faster than markets alone allow."
+        },
+        {
+          "type": "example",
+          "id": "ex-retraining",
+          "question": "Explain how a government-funded retraining programme could reduce structural unemployment in Kestrel, where coal mines are closing. [4]",
+          "steps": [
+            "Define structural unemployment, then give the chain from training to filled vacancies."
+          ],
+          "answer": "Structural unemployment is unemployment caused by a mismatch between workers' skills or location and the jobs available, after a change in the structure of the economy. Kestrel's former miners lack the skills growing industries want, so they stay unemployed even when vacancies exist. Retraining gives them those skills, raising their human capital. They can then fill the vacancies, so structural unemployment falls and productive capacity rises.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "mismatch of skills; retraining raises human capital so workers fill vacancies; structural unemployment falls; capacity rises",
+            "requires": [
+              "mismatch",
+              "skills",
+              "human capital",
+              "vacancies",
+              "structural unemployment falls"
+            ],
+            "forbids": [
+              "cyclical unemployment falls",
+              "AD shifts left"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-obstacle-survey",
+          "prompt": "Firms in Elvaria named their biggest obstacle to expanding. Using the table, which policy would remove the largest obstacle? $\\begin{array}{l|c} \\text{Main obstacle} & \\text{Share of firms (\\%)} \\\\ \\hline \\text{Unreliable electricity} & 46 \\\\ \\text{Shortage of skilled workers} & 21 \\\\ \\text{High business taxes} & 9 \\\\ \\text{Other} & 24 \\end{array}$",
+          "hint": "Find the largest share, then the kind of spending that fixes it.",
+          "options": [
+            {
+              "text": "investment in infrastructure, such as the power grid",
+              "correct": true
+            },
+            {
+              "text": "spending on vocational training",
+              "correct": false
+            },
+            {
+              "text": "a cut in business taxes",
+              "correct": false
+            }
+          ],
+          "explain": "Nearly half of firms name electricity, which is infrastructure. Training would help 21% of firms, a tax cut 9%.",
+          "verify": {
+            "kind": "choice",
+            "truth": "investment in infrastructure, such as the power grid"
+          }
+        }
+      ]
+    },
+    {
+      "id": "demand-side-effects",
+      "heading": "Effects on both sides: AD and LRAS",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A government starts a high-speed railway. Years before the first train runs, thousands of construction workers are already spending their wages."
+        },
+        {
+          "type": "text",
+          "text": "Many supply-side policies also shift AD, and some fiscal policies also shift LRAS."
+        },
+        {
+          "type": "text",
+          "text": "1. Government spending on education, health, R&D and infrastructure is part of G, so AD shifts right as soon as it is spent."
+        },
+        {
+          "type": "text",
+          "text": "2. An income tax cut raises disposable income, so consumption rises. A business tax cut raises investment. Both shift AD right."
+        },
+        {
+          "type": "text",
+          "text": "3. Some lower AD: smaller unemployment benefits and a lower minimum wage cut the incomes of households that spend most of what they get."
+        },
+        {
+          "type": "text",
+          "text": "The other way round, [[fiscal-policy|fiscal policy]] has supply-side effects: spending on infrastructure, education and health builds capital, so LRAS shifts right. Cutting that [[capital-expenditure|capital expenditure]] to reduce a deficit can slow LRAS growth."
+        },
+        {
+          "type": "figure",
+          "id": "3-18-infrastructure-both-sides",
+          "alt": "Demand-side and supply-side effects of infrastructure spending, Keynesian model. Vertical axis: average price level. Horizontal axis: real GDP. AS1 is a Keynesian AS curve: horizontal at low real GDP, then sloping upward ever more steeply, then vertical at full-employment output Yfe1. AD1 meets AS1 on its upward-sloping section at point a, at price level P1 and real GDP Y1. An arrow shows construction spending shifting AD right to AD2, which meets AS1 at point b, close to Yfe1, at the much higher price level P2. A second arrow shows the finished infrastructure later shifting AS right to AS2, with the same horizontal section and a vertical section at the higher full-employment output Yfe2. AD2 meets AS2 at point c, at real GDP Y3, above the real GDP at b, and price level P3, below P2 but above P1. Dotted lines run from a and c to both axes, and from b to the price axis.",
+          "caption": "Building the railway shifts AD first (a to b). Once it opens, AS shifts right (b to c)."
+        },
+        {
+          "type": "text",
+          "text": "1. Draw the Keynesian $\\text{AS}_1$, vertical at $\\text{Yfe}_1$, and $\\text{AD}_1$ meeting it at a. 2. Demand side: shift AD right to $\\text{AD}_2$, meeting $\\text{AS}_1$ at b, at $P_2$. 3. Supply side: shift AS right to $\\text{AS}_2$, vertical at $\\text{Yfe}_2$, and mark c, with $P_3$ and $Y_3$."
+        },
+        {
+          "type": "text",
+          "text": "Construction raises AD, so real GDP rises, but near capacity much of the rise is in prices. Once the railway cuts transport costs, capacity rises, so the same AD gives more real GDP at a lower price level than at b."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL, the Keynesian multiplier means AD shifts by more than the spending itself.",
+          "lesson": "3.17"
+        },
+        {
+          "type": "example",
+          "id": "ex-business-tax-10",
+          "question": "Explain how a cut in the rate of tax on company profits could affect both aggregate demand and long-run aggregate supply. [10]",
+          "steps": [
+            "Plan: define business tax, AD and LRAS. Demand side: higher after-tax returns raise investment, a component of AD, so AD shifts right within months. Supply side: more capital raises productivity, so LRAS shifts right later. Draw both shifts; one side alone is capped at 6. Below: the supply-side paragraph, then the conclusion."
+          ],
+          "answer": "Supply-side paragraph: A lower tax on company profits raises the after-tax return on new projects, so firms invest more and foreign firms are more likely to build plants. Over several years this adds to the capital stock. More and newer machinery per worker raises labour productivity, so productive capacity rises and LRAS shifts to the right, from Yp₁ to Yp₂. (9–10 band: relevant theory fully explained, with the diagram explained.)\n\nConclusion: the tax cut raises AD quickly, because investment is a component of AD, and raises LRAS slowly, as that investment becomes capacity. Only the LRAS effect lets real GDP keep rising without adding to inflation. (9–10 band: the specific demands of the question, both AD and LRAS, understood and addressed.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "lower profit tax raises after-tax return so investment rises; capital stock and productivity rise so LRAS shifts right; investment is a component of AD so AD rises first",
+            "requires": [
+              "after-tax return",
+              "invest",
+              "productivity",
+              "LRAS shifts to the right",
+              "component of AD",
+              "Conclusion"
+            ],
+            "forbids": [
+              "AD shifts left",
+              "LRAS shifts left"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-b-to-c",
+          "prompt": "In the figure, compare point c with point b. What has the supply-side effect of the railway done?",
+          "hint": "AD₂ is the same at b and c. Which curve moved?",
+          "options": [
+            {
+              "text": "raised real GDP and lowered the average price level",
+              "correct": true
+            },
+            {
+              "text": "raised both real GDP and the average price level",
+              "correct": false
+            },
+            {
+              "text": "lowered the average price level and left real GDP unchanged",
+              "correct": false
+            }
+          ],
+          "explain": "From b to c, AS shifts right along an unchanged AD₂: real GDP rises to Y₃ and the price level falls from P₂ to P₃. From a to b, both rose.",
+          "verify": {
+            "kind": "choice",
+            "truth": "raised real GDP and lowered the average price level"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Weigh strengths against constraints, then judge for the goal and country."
+        },
+        {
+          "type": "text",
+          "text": "Market-based. Strengths: competition and incentives improve the allocation of resources, at little cost to the budget (privatization even raises revenue, though tax cuts lose it). Constraints: equity, as the lowest paid lose income; long time lags; resistance from vested interests such as unions; and looser environmental rules."
+        },
+        {
+          "type": "text",
+          "text": "Interventionist. Strengths: direct support for sectors and skills important for growth; education and health also improve well-being and reduce inequality. Constraints: high cost and larger deficits; long time lags; and government failure, such as backing the wrong industries or corruption."
+        },
+        {
+          "type": "text",
+          "text": "Against each goal. Growth: they are the main way to raise potential output. Unemployment: their LRAS effect cuts structural and frictional unemployment; cyclical unemployment needs higher AD. Weighing efficiency against equity is a value judgement."
+        },
+        {
+          "type": "text",
+          "text": "Inflation plan, explain. LRAS shifts right, so the price level rises less. This works best against cost-push inflation, as lower unit costs shift SRAS right, and for long-run price stability, not demand-pull inflation now."
+        },
+        {
+          "type": "text",
+          "text": "Inflation plan, evaluate. Interventionist spending and tax cuts also shift AD right, adding to inflation in the short run, and time lags of years make [[monetary-policy|monetary policy]] the main short-run tool. Judge: they keep inflation low in the long run, not today."
+        },
+        {
+          "type": "text",
+          "text": "Germany, market-based. The Hartz IV reform of January 2005 merged long-term unemployment assistance with social assistance into one lower, flat-rate payment and tightened job-search rules. Unemployment fell from about 12% in 2005 to about 5% in 2019. An IMF study (Krebs and Scheffel, 2013) estimated Hartz IV cut non-cyclical unemployment by about 1.4 percentage points, but its share of the fall is disputed, and a 2015 IMF paper found claimants took lower-paid jobs."
+        },
+        {
+          "type": "text",
+          "text": "United States, interventionist. The CHIPS and Science Act of August 2022 provided US\\$52.7 billion for semiconductor manufacturing, research and workforce training. Time lags show: Intel's first Ohio chip plant, planned to start production in 2025, was pushed back in February 2025 to 2030–31."
+        },
+        {
+          "type": "check",
+          "id": "check-unemployment-mix",
+          "prompt": "Using the estimates for Pellara, which policy is most likely to cut its unemployment rate over the next five years? $\\begin{array}{l|c} \\text{Unemployment by type} & \\text{\\% of labour force} \\\\ \\hline \\text{Structural} & 5.4 \\\\ \\text{Frictional} & 1.3 \\\\ \\text{Cyclical} & 0.4 \\end{array}$",
+          "hint": "Which type is largest, and which kind of policy targets it?",
+          "options": [
+            {
+              "text": "retraining and other supply-side policies, because most unemployment is structural",
+              "correct": true
+            },
+            {
+              "text": "a cut in interest rates, because most unemployment is cyclical",
+              "correct": false
+            },
+            {
+              "text": "any rise in government spending, because all unemployment falls when AD rises",
+              "correct": false
+            }
+          ],
+          "explain": "Structural unemployment is 5.4 of the 7.1 percentage points, and higher AD does little for a skills mismatch. Cyclical unemployment is only 0.4.",
+          "verify": {
+            "kind": "choice",
+            "truth": "retraining and other supply-side policies, because most unemployment is structural"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-p1b-growth-jobs",
+          "question": "Discuss whether supply-side policies can deliver both long-term economic growth and lower unemployment, using real-world examples. [15]",
+          "steps": [
+            "Plan: define the terms; the LRAS figure for growth and the minimum wage figure or retraining for unemployment; evaluate by type of unemployment, time lags, equity and budget cost, with demand-side policy as the alternative; examples Hartz IV (2005) and the CHIPS and Science Act (2022).",
+            "Top band (13–15): terms used appropriately, diagrams fully explained, examples fully developed, effective and balanced evaluation, a justified judgement. Below: the evaluation paragraph, then the conclusion."
+          ],
+          "answer": "Evaluation paragraph: Market-based policies can cut unemployment, at a cost. Germany's Hartz IV reform of 2005 cut long-term benefits and tightened job-search rules, and an IMF study estimated it cut non-cyclical unemployment by about 1.4 percentage points. However, its share of Germany's fall in unemployment is disputed, and claimants took lower-paid jobs, an equity cost. Interventionist policies face a time lag: the US CHIPS and Science Act of 2022 gave 52.7 billion dollars for chip plants, research and training, yet Intel's first Ohio plant slipped from 2025 to 2030–31. (13–15 band: real-world examples fully developed to support the argument; effective and balanced evaluation.)\n\nConclusion: supply-side policies are the main route to long-term growth and cut structural and frictional unemployment, but they work slowly, may widen inequality or cost the budget, and do little for cyclical unemployment. Both goals are best met alongside demand-side policy. (13–15 band: the specific demands of the question addressed, with a judgement supported by the analysis.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Hartz IV cut non-cyclical unemployment about 1.4 points but cause disputed and equity cost; CHIPS Act time lag (Intel Ohio delay); conclusion: main route to growth and structural unemployment, slow, not for cyclical, best with demand-side policy",
+            "requires": [
+              "Hartz IV",
+              "1.4 percentage points",
+              "However",
+              "equity",
+              "CHIPS and Science Act",
+              "time lag",
+              "Conclusion",
+              "cyclical unemployment"
+            ],
+            "forbids": [
+              "always effective",
+              "cure all unemployment"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Text H: Duvania. Factories have closed as cheaper imports arrived. Unemployment is 9%, and the finance ministry estimates two-thirds of it is structural: former factory workers lack the digital skills growing firms want. The government plans to cut the business tax rate from 30% to 22% and to spend 1.5% of GDP a year for five years on technical colleges. The budget deficit is already 6% of GDP; inflation is 2%."
+        },
+        {
+          "type": "example",
+          "id": "ex-p2g-duvania",
+          "question": "Using Text H and your knowledge of economics, evaluate Duvania's plan to use supply-side policies to cut unemployment. [15]",
+          "steps": [
+            "Plan: define supply-side policies and structural unemployment; retraining and the tax cut shifting LRAS right, both also raising AD; evidence: two-thirds structural, a 6% deficit, 2% inflation.",
+            "Top band (13–15): text and data used as evidence for each point, balanced evaluation, a justified judgement."
+          ],
+          "answer": "Evaluation paragraph: Two-thirds of Duvania's 9% unemployment is structural, about 6 percentage points of the labour force, so supply-side policy targets the right problem: more spending alone would not give former factory workers digital skills. The colleges raise their human capital, so they can fill vacancies and structural unemployment falls. However, courses take years, a time lag, and 1.5% of GDP a year adds to a deficit already at 6% of GDP. The tax cut may raise investment, but it also cuts revenue, widening the deficit. With inflation at 2% and some spare capacity, the extra AD is unlikely to raise inflation much. (13–15 band: text and data used as evidence for balanced evaluation.)\n\nConclusion: the colleges fit Duvania's mainly structural unemployment and should cut it in the long run, though slowly. Given the 6% deficit, phasing in the tax cut more slowly would fund them with less borrowing. (13–15 band: a judgement that follows from the evidence.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "two-thirds of 9% structural so SSP targets the problem; colleges raise human capital; however time lag and deficit at 6%; tax cut widens deficit; inflation 2% so AD effect safe; conclusion: right policy, slow and costly",
+            "requires": [
+              "two-thirds",
+              "structural",
+              "human capital",
+              "However",
+              "time lag",
+              "6%",
+              "2%",
+              "Conclusion"
+            ],
+            "forbids": [
+              "cyclical unemployment falls",
+              "demand increases"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: supply-side policy on AD/AS. Axes Average price level and Real GDP; LRAS (and SRAS) shift right from Yp₁ to Yp₂; with AD unchanged, real GDP rises and the average price level falls from P₁ to P₂."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Supply-side policies aim to raise productive capacity (LRAS). Market-based ones use competition and incentives; interventionist ones use government spending on education, health, R&D, infrastructure and industrial policies."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: minimum wage. Axes Wage and Quantity of labour, curves DL and SL; Wmin above We leaves Qs − Qd unemployed; abolishing it lowers the wage to We and raises employment from Qd to Qe, not to Qs."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Government spending and tax cuts shift AD within months, while any LRAS effect usually comes years later; infrastructure, education and health spending is fiscal policy with a supply-side effect."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Through LRAS, supply-side policies cut structural and frictional unemployment; cyclical unemployment needs higher AD. They ease cost-push inflation slowly, not demand-pull inflation now."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Drawing AD shifting right for a supply-side policy. The supply-side effect is LRAS shifting right; draw AD only for a demand-side effect, and say which is which.",
+    "Giving a tax cut only the spending chain. More consumption is a demand-side effect; the supply-side link is a stronger incentive to work or invest.",
+    "Claiming supply-side policies cut all unemployment. They target structural and frictional unemployment; cyclical unemployment needs higher AD.",
+    "Saying abolishing a minimum wage employs all the unemployed. Employment rises only from Qd to Qe; the rest of the surplus clears as people leave the market."
+  ],
+  "examTips": [
+    "\"Explain\" on Paper 1 (a): define supply-side policies, draw AD/AS with LRAS shifting right and explain every link. If the question names two effects or goals, cover both: mark schemes have capped one alone at 6 of 10.",
+    "\"Evaluate\" or \"Discuss\" on Paper 1 (b): weigh market-based against interventionist policies by type of unemployment and time lag, develop a real-world example and end with a justified judgement. See {{lesson:5.2}}.",
+    "\"Define\" on Paper 2 (a): supply-side policies needs the aim, raising productive capacity (shifting LRAS right), and the means, market-based or interventionist.",
+    "Paper 2 (g): use the text's figures as evidence for each point; answers that never refer to the text stay in the low bands. See {{lesson:5.3}}."
+  ],
+  "readingMinutes": 34
+}

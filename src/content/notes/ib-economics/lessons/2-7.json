@@ -1,0 +1,825 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "2.7",
+  "slug": "income-elasticity-of-demand",
+  "title": "Income elasticity of demand (YED)",
+  "level": "SL",
+  "topic": 2,
+  "summary": "[[income-elasticity-of-demand|Income elasticity of demand (YED)]] measures how strongly demand for a good responds when consumers' incomes change. Its sign tells you whether a good is normal or inferior, and its size whether it is a [[necessity|necessity]] or a luxury. You'll calculate it, draw it on an [[engel-curve|Engel curve]], and use it to predict which goods gain as incomes grow.",
+  "goals": [
+    {
+      "text": "Define YED, calculate it, and use it to find a change in income or in quantity demanded.",
+      "bullets": [
+        "2.5.7",
+        "2.5.C2"
+      ]
+    },
+    {
+      "text": "Classify goods by the sign and size of YED: normal or inferior, [[necessity|necessity]] or [[luxury-good|luxury]].",
+      "bullets": [
+        "2.5.8",
+        "2.5.9"
+      ]
+    },
+    {
+      "text": "Explain why services and luxuries are income elastic and necessities income inelastic, and show an [[inferior-good|inferior good]]'s demand shift.",
+      "bullets": [
+        "2.5.8",
+        "2.5.9"
+      ]
+    },
+    {
+      "text": "Draw and read an [[engel-curve|Engel curve]] with income elastic, income inelastic and inferior sections.",
+      "bullets": [
+        "2.5.D3",
+        "2.5.C2"
+      ]
+    },
+    {
+      "text": "Explain why YED matters to firms and how it changes the [[sectoral-structure-of-the-economy|sectoral structure of the economy]] as incomes rise.",
+      "bullets": [
+        "2.5.10"
+      ],
+      "level": "AHL"
+    }
+  ],
+  "prerequisites": [
+    "1.4",
+    "2.1",
+    "2.6"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "YED",
+    "income elasticity",
+    "normal vs inferior goods",
+    "luxury vs necessity",
+    "Engel curve",
+    "YED calculation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-normal-shift",
+      "prompt": "Incomes in a town rise, and people buy more restaurant meals at every price. How is this shown on a demand and supply diagram?",
+      "hint": "Income is not the good's own price.",
+      "options": [
+        {
+          "text": "the demand curve shifts to the right",
+          "correct": true
+        },
+        {
+          "text": "a movement down along the demand curve",
+          "correct": false
+        },
+        {
+          "text": "the supply curve shifts to the right",
+          "correct": false
+        }
+      ],
+      "explain": "Income is a non-price determinant, so it shifts the whole curve: restaurant meals are a [[normal-good|normal good]] here. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the demand curve shifts to the right"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-percent",
+      "prompt": "A household's income rises from 32,000 euros to 34,400 euros a year. Calculate the percentage change in its income.",
+      "hint": "Divide the change by the original value.",
+      "answer": {
+        "value": 7.5,
+        "tolerance": 0
+      },
+      "explain": "$\\dfrac{34\\,400 - 32\\,000}{32\\,000} \\times 100 = 7.5\\%$. Dividing by the new income gives about 7.0%. Revise it in {{lesson:2.6}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "(34400 - 32000)/32000*100",
+        "dp": 1
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-ceteris",
+      "prompt": "Over a year, average incomes rose and sales of a brand of instant coffee fell, while its price rose by 30%. Why can't you conclude from this alone that the coffee is an inferior good?",
+      "hint": "What does YED hold constant?",
+      "options": [
+        {
+          "text": "the price also changed, so the fall mixes two causes",
+          "correct": true
+        },
+        {
+          "text": "instant coffee is a necessity, so it can't be inferior",
+          "correct": false
+        },
+        {
+          "text": "sales always fall when incomes rise",
+          "correct": false
+        }
+      ],
+      "explain": "YED assumes [[ceteris-paribus|ceteris paribus]]: only income changes. Here the price rise also cut quantity demanded. Revise it in {{lesson:1.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the price also changed, so the fall mixes two causes"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "measuring-yed",
+      "heading": "Measuring YED",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A family's income rises by 10%. It buys the same amount of salt, a little more bread, many more meals out, and fewer bus tickets because it now runs a car. YED measures each response."
+        },
+        {
+          "type": "definition",
+          "term": "income elasticity of demand (YED)",
+          "statement": "A measure of how responsive the demand for a good is to a change in consumers' income, ceteris paribus: the percentage change in quantity demanded divided by the percentage change in income.",
+          "plain": "How much more (or less) of a good people buy when their income changes."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{YED} = \\dfrac{\\%\\Delta Q_d}{\\%\\Delta Y} \\quad (Q_d \\text{ quantity demanded, } Y \\text{ income; the good's price and other factors held constant})",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Both changes are percentages of the original value, as with PED in {{lesson:2.6}}. Unlike PED, never drop YED's minus sign: the sign carries the meaning."
+        },
+        {
+          "type": "text",
+          "text": "Using it backwards. $\\%\\Delta Q_d = \\text{YED} \\times \\%\\Delta Y$ predicts the change in quantity demanded; $\\%\\Delta Y = \\%\\Delta Q_d \\div \\text{YED}$ finds the income change behind it."
+        },
+        {
+          "type": "example",
+          "id": "ex-yed-gym",
+          "question": "In Corvala, average household income rises from 24,000 euros to 25,800 euros a year. Over the same period, with prices unchanged, monthly gym memberships sold rise from 3,200 to 3,680. Calculate the YED for gym memberships. [3]",
+          "steps": [
+            "$\\%\\Delta Q_d = \\dfrac{3680 - 3200}{3200} \\times 100 = 15\\%$ and $\\%\\Delta Y = \\dfrac{25\\,800 - 24\\,000}{24\\,000} \\times 100 = 7.5\\%$.",
+            "$\\text{YED} = \\dfrac{15\\%}{7.5\\%} = 2$. Show the formula and both percentages: each earns a mark.",
+            "Positive and above 1: gym memberships are a normal good with income elastic demand."
+          ],
+          "answer": "$\\text{YED} = 2$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "((3680 - 3200)/3200)/((25800 - 24000)/24000)"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-yed-rice",
+          "question": "The YED for rice in Tamsor is −0.25. Households buy 52,000 tonnes of rice a month, and incomes are forecast to rise by 8%. Calculate the expected quantity of rice demanded per month, ceteris paribus. [2]",
+          "steps": [
+            "Change in quantity demanded: $\\%\\Delta Q_d = \\text{YED} \\times \\%\\Delta Y = -0.25 \\times 8 = -2\\%$.",
+            "New quantity: $52\\,000 \\times (1 - 0.02) = 50\\,960$ tonnes per month. Rice is an inferior good here, so demand falls as incomes rise."
+          ],
+          "answer": "$Q_2 = 50\\,960 \\text{ tonnes per month}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "52000*(1 + (-0.25)*8/100)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-yed-noodles",
+          "prompt": "Calculate the YED for instant noodles in Brava, to 2 decimal places. Give the sign. The noodles' price did not change.\n\n$\\begin{array}{l|c|c} & \\text{Before} & \\text{After} \\\\ \\hline \\text{Average income (euros per year)} & 30\\,000 & 31\\,500 \\\\ \\text{Packs bought per household per year} & 900 & 864 \\end{array}$",
+          "hint": "Work out both percentage changes from the Before column first.",
+          "answer": {
+            "value": -0.8,
+            "tolerance": 0.005
+          },
+          "explain": "Quantity demanded changes by $\\dfrac{864 - 900}{900} \\times 100 = -4\\%$ and income by $\\dfrac{31\\,500 - 30\\,000}{30\\,000} \\times 100 = 5\\%$, so YED $= -4 \\div 5 = -0.80$. The minus sign shows an inferior good.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "((864 - 900)/900)/((31500 - 30000)/30000)",
+            "dp": 2,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-yed-broken",
+          "prompt": "Incomes rise by 10% and the quantity of taxi rides demanded rises by 15%, ceteris paribus. A student writes: YED = 10 ÷ 15 = 0.67, a necessity. What is wrong?",
+          "hint": "Which change goes on top of the YED formula?",
+          "options": [
+            {
+              "text": "the formula is upside down: YED is 1.5, income elastic",
+              "correct": true
+            },
+            {
+              "text": "nothing: below 1 shows a necessity",
+              "correct": false
+            },
+            {
+              "text": "YED should be negative",
+              "correct": false
+            },
+            {
+              "text": "it should use the price change",
+              "correct": false
+            }
+          ],
+          "explain": "Quantity demanded goes on top: $15 \\div 10 = 1.5$, above 1, so income elastic.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the formula is upside down: YED is 1.5, income elastic"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-income-needed",
+          "prompt": "The YED for cinema tickets in Arlo is 1.25. By what percentage must incomes rise for the quantity of tickets demanded to rise by 5%, ceteris paribus?",
+          "hint": "Make the change in income the subject of the formula.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "$\\%\\Delta Y = \\%\\Delta Q_d \\div \\text{YED} = 5 \\div 1.25 = 4\\%$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "5/Rational(5, 4)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sign-and-size",
+      "heading": "Sign and size: what YED tells you",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a recession, sales of foreign holidays drop sharply, bread sales barely move, and second-hand shops get busier. The sign and size of YED explain all three."
+        },
+        {
+          "type": "text",
+          "text": "Sign. A positive YED means demand rises with income: a [[normal-good|normal good]]. A negative YED means demand falls as income rises, because buyers switch to something they prefer: an [[inferior-good|inferior good]], such as bus journeys or second-hand clothes for many households."
+        },
+        {
+          "type": "definition",
+          "term": "necessity",
+          "statement": "A normal good with income inelastic demand: YED is between 0 and 1, so quantity demanded rises by a smaller percentage than income.",
+          "plain": "You buy a bit more as you get richer, but not much more."
+        },
+        {
+          "type": "definition",
+          "term": "luxury good",
+          "statement": "A normal good with income elastic demand: YED is greater than 1, so quantity demanded rises by a larger percentage than income.",
+          "plain": "Spending on it grows faster than your income."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{YED} & \\text{Demand is} & \\text{Examples} \\\\ \\hline \\text{greater than 1} & \\text{income elastic: normal, a luxury} & \\text{foreign holidays, restaurant meals, many services} \\\\ \\text{between 0 and 1} & \\text{income inelastic: normal, a necessity} & \\text{bread, electricity, toothpaste} \\\\ \\text{0} & \\text{not affected by income} & \\text{salt, roughly} \\\\ \\text{less than 0} & \\text{falling as income rises: inferior} & \\text{bus journeys, second-hand clothes} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Why the sizes differ. Once a household has enough bread or electricity, extra income goes elsewhere, so demand for necessities rises more slowly than income. Holidays, meals out and other services are wants that grow once basic needs are met."
+        },
+        {
+          "type": "figure",
+          "id": "2-7-inferior-demand",
+          "alt": "Market for an inferior good when incomes rise. Price on the vertical axis, quantity on the horizontal axis. Supply S slopes up. The original demand curve D1 meets S at price P1 and quantity Q1. An arrow shows demand shifting left to D2, which meets S at the lower price P2 and the smaller quantity Q2. Dotted lines join both equilibria to the axes.",
+          "caption": "Rising incomes cut demand for an inferior good: D₁ shifts left to D₂."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes Price and Quantity. Draw D₁ and S, and mark $P_1$ and $Q_1$ with dotted lines."
+        },
+        {
+          "type": "text",
+          "text": "2. Incomes rise and the good is inferior, so demand falls at every price: draw D₂ to the left of D₁, with an arrow."
+        },
+        {
+          "type": "text",
+          "text": "3. Mark the new equilibrium, $P_2$ and $Q_2$, both lower. For a normal good, draw the shift to the right instead."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-inferior",
+          "question": "Using a diagram, explain how a rise in consumers' incomes is likely to affect the market for second-hand phones. [4]",
+          "steps": [
+            "Diagram: axes Price and Quantity; S, D₁, and D₂ left of D₁ with an arrow; mark $P_1$, $Q_1$, $P_2$, $Q_2$.",
+            "Then the chain. A diagram or an explanation alone earns at most 2 of 4 marks; both earn 3–4."
+          ],
+          "answer": "Second-hand phones are likely to be an inferior good, with a negative YED. As incomes rise, buyers switch to new phones. So demand for second-hand phones decreases: the demand curve shifts left from D₁ to D₂. At the old price there is excess supply, so the price falls from $P_1$ to $P_2$ and the quantity traded from $Q_1$ to $Q_2$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "inferior good, negative YED; buyers switch to new phones; demand decreases, D shifts left; price falls P1 to P2, quantity falls Q1 to Q2",
+            "requires": [
+              "inferior good",
+              "negative YED",
+              "switch",
+              "shifts left",
+              [
+                "excess supply",
+                "surplus"
+              ],
+              "P₂",
+              "Q₂"
+            ],
+            "forbids": [
+              "supply shifts",
+              "movement along the demand curve",
+              "poor quality"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-recession-table",
+          "prompt": "Incomes in Norvia fall by 5% in a recession. Which good's quantity demanded is most likely to rise, ceteris paribus?\n\n$\\begin{array}{l|c} \\text{Good} & \\text{YED} \\\\ \\hline \\text{A: theatre tickets} & 2.1 \\\\ \\text{B: electricity} & 0.4 \\\\ \\text{C: discount-store groceries} & -0.7 \\end{array}$",
+          "hint": "A fall in income multiplied by a negative YED gives what sign?",
+          "options": [
+            {
+              "text": "good C",
+              "correct": true
+            },
+            {
+              "text": "good A",
+              "correct": false
+            },
+            {
+              "text": "good B",
+              "correct": false
+            },
+            {
+              "text": "none of them",
+              "correct": false
+            }
+          ],
+          "explain": "$-0.7 \\times (-5) = +3.5\\%$, so demand for the inferior good C rises. Goods A and B, both normal, fall.",
+          "verify": {
+            "kind": "choice",
+            "truth": "good C"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-necessity-sign",
+          "prompt": "Toothpaste has a YED of 0.2. Incomes rise by 10%, ceteris paribus. Which statement is correct?",
+          "hint": "Is the YED above or below zero? Above or below 1?",
+          "options": [
+            {
+              "text": "rises by about 2 percent: a normal good, a necessity",
+              "correct": true
+            },
+            {
+              "text": "falls by about 2 percent: an inferior good",
+              "correct": false
+            },
+            {
+              "text": "rises by about 2 percent: a luxury",
+              "correct": false
+            },
+            {
+              "text": "rises by about 50 percent: income elastic",
+              "correct": false
+            }
+          ],
+          "explain": "$0.2 \\times 10 = 2\\%$. A positive YED below 1 is income inelastic: a necessity, not an inferior good.",
+          "verify": {
+            "kind": "choice",
+            "truth": "rises by about 2 percent: a normal good, a necessity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "engel-curve",
+      "heading": "The Engel curve",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "As its income grows, a household first walks, then takes the bus a lot, then buys a car and rides the bus less. One good can be a luxury, a necessity and an inferior good."
+        },
+        {
+          "type": "definition",
+          "term": "Engel curve",
+          "statement": "A curve showing how the quantity demanded of a good changes as consumers' income changes, with the good's price and other factors held constant.",
+          "plain": "A graph of how much people buy at each income level."
+        },
+        {
+          "type": "figure",
+          "id": "2-7-engel-curve",
+          "alt": "Engel curve for one good as income rises, price held constant. Income on the vertical axis, quantity demanded on the horizontal axis. The curve starts on the income axis above the origin, because nothing is bought at the lowest incomes. Up to income Y1 it rises gently, so quantity demanded rises by a larger percentage than income: this section is labelled luxury, YED greater than 1. Between Y1 and Y2 the curve becomes steeper, so quantity demanded rises by a smaller percentage than income: this section is labelled necessity, YED between 0 and 1. At Y2 the curve is vertical, where YED is 0, and above Y2 it bends backwards, so quantity demanded falls as income rises: this section is labelled inferior, YED less than 0. Dotted lines join the curve to Y1 and Y2 on the income axis.",
+          "caption": "An Engel curve: luxury below Y₁, necessity between Y₁ and Y₂, inferior above Y₂."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the vertical axis Income and the horizontal axis Quantity demanded."
+        },
+        {
+          "type": "text",
+          "text": "2. From the income axis, draw a fairly flat section (quantity demanded rises faster than income): luxury, YED > 1."
+        },
+        {
+          "type": "text",
+          "text": "3. Above $Y_1$, make it steeper (quantity demanded rises more slowly than income): necessity, 0 < YED < 1."
+        },
+        {
+          "type": "text",
+          "text": "4. At $Y_2$ make it vertical, then bend it back to the left: inferior, YED < 0. Mark $Y_1$ and $Y_2$ with dotted lines."
+        },
+        {
+          "type": "text",
+          "text": "Flat and steep are a drawing guide: YED compares percentage changes, not slopes (a straight line through the origin has YED = 1 all along it). With data, use the percentages."
+        },
+        {
+          "type": "mistake",
+          "text": "Some textbooks put income on the horizontal axis, which swaps the shapes: a luxury section is then steep and a necessity flat. Read the axis labels first."
+        },
+        {
+          "type": "figure",
+          "id": "2-7-engel-data",
+          "alt": "Engel curve for meals eaten out in Velmora, price held constant. Income in thousand euros per household per year on the vertical axis, marked at 40 and 50; meals out per household per year on the horizontal axis, marked at 12 and 18. The curve starts on the income axis at 20 thousand euros and rises to the right. Point A is at an income of 40 thousand euros and 12 meals out. Point B is at an income of 50 thousand euros and 18 meals out. Dotted lines join A and B to both axes.",
+          "caption": "Velmora: meals out per household as income rises."
+        },
+        {
+          "type": "example",
+          "id": "ex-engel-data",
+          "question": "Using the figure, calculate the YED for meals out in Velmora between points A and B. [3]",
+          "steps": [
+            "Read the points: A is 12 meals at 40 thousand euros; B is 18 meals at 50 thousand euros.",
+            "$\\%\\Delta Q_d = \\dfrac{18 - 12}{12} \\times 100 = 50\\%$ and $\\%\\Delta Y = \\dfrac{50 - 40}{40} \\times 100 = 25\\%$.",
+            "$\\text{YED} = \\dfrac{50\\%}{25\\%} = 2$, so between A and B meals out are a luxury."
+          ],
+          "answer": "$\\text{YED} = 2$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "((18 - 12)/12)/((50 - 40)/40)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-engel-forecast",
+          "prompt": "Using the Velmora figure, household income rises by a further 10% from point B. Assuming the YED stays at its value between A and B, calculate the new number of meals out per household per year.",
+          "hint": "Find the percentage change in quantity demanded, then apply it to B.",
+          "answer": {
+            "value": 21.6,
+            "tolerance": 0.05
+          },
+          "explain": "$\\%\\Delta Q_d = 2 \\times 10 = 20\\%$, so $18 \\times 1.2 = 21.6$ meals out per household per year.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "18*(1 + 2*Rational(10, 100))",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-engel-ranges",
+          "prompt": "A survey in Pelso traces one household's weekly bus journeys as its income rises, with fares unchanged. Over which income range are bus journeys a necessity?\n\n$\\begin{array}{l|c} \\text{Income (thousand euros per year)} & \\text{Bus journeys per week} \\\\ \\hline 20 & 10 \\\\ 25 & 14 \\\\ 30 & 15 \\\\ 36 & 13 \\end{array}$",
+          "hint": "Work out the YED for each step.",
+          "options": [
+            {
+              "text": "from 25 to 30 thousand euros",
+              "correct": true
+            },
+            {
+              "text": "from 20 to 25 thousand euros",
+              "correct": false
+            },
+            {
+              "text": "from 30 to 36 thousand euros",
+              "correct": false
+            }
+          ],
+          "explain": "YED is $40\\% \\div 25\\% = 1.6$ (luxury), then about $7.1\\% \\div 20\\% \\approx 0.36$ (necessity), then about $-13.3\\% \\div 20\\% \\approx -0.67$ (inferior).",
+          "verify": {
+            "kind": "choice",
+            "truth": "from 25 to 30 thousand euros"
+          }
+        }
+      ]
+    },
+    {
+      "id": "firms-and-sectors",
+      "heading": "Why YED matters: firms and the sectors (HL)",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a recession, a designer furniture shop and a second-hand furniture shop see sales move in opposite directions."
+        },
+        {
+          "type": "text",
+          "text": "YED for firms. With an income forecast, $\\%\\Delta Q_d = \\text{YED} \\times \\%\\Delta Y$ predicts sales, so a firm can plan output and staff."
+        },
+        {
+          "type": "text",
+          "text": "Sellers of luxuries gain most in a boom and lose most in a recession; sellers of necessities have steadier sales; sellers of inferior goods may gain in a recession. A premium plus a budget range spreads the risk."
+        },
+        {
+          "type": "check",
+          "id": "check-hl-car-dealer",
+          "prompt": "A car dealer sells 400 new cars a month. The YED for its cars is 1.8, and a recession is forecast to cut real incomes by 2.5%. Calculate the dealer's expected monthly sales, ceteris paribus.",
+          "hint": "Find the percentage change in quantity demanded first. Watch the sign.",
+          "answer": {
+            "value": 382,
+            "tolerance": 0
+          },
+          "explain": "$1.8 \\times (-2.5) = -4.5\\%$, so $400 \\times 0.955 = 382$ cars a month: sales fall by a larger percentage than incomes.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "400*(1 + Rational(18, 10)*Rational(-25, 10)/100)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "definition",
+          "term": "sectoral structure of the economy",
+          "statement": "How an economy's output and employment are divided between the primary sector (natural resources and farming), the secondary sector (manufacturing) and the tertiary sector (services).",
+          "plain": "How much of a country's work is farming and mining, making things, or services."
+        },
+        {
+          "type": "text",
+          "text": "YED and the sectors. Food and other products of the [[primary-sector|primary sector]] are mostly necessities, so demand for them grows more slowly than income. Many manufactured goods have a higher YED than food. Many services have a YED above 1."
+        },
+        {
+          "type": "text",
+          "text": "So as real incomes rise, spending grows fastest on services, and food's share of spending falls even though spending on food still rises. Workers and capital follow demand into services, so the tertiary sector's share of output and jobs grows."
+        },
+        {
+          "type": "text",
+          "text": "China. Revised National Bureau of Statistics figures (reported 2019) show the tertiary sector passing the secondary sector as the largest share of China's GDP in 2012 (45.5%), reaching 52.2% by 2018. Rising incomes are one cause among several."
+        },
+        {
+          "type": "text",
+          "text": "Effects. Workers in shrinking sectors may need to retrain, and primary exporters face slow growth in world demand ({{lesson:4.15}})."
+        },
+        {
+          "type": "check",
+          "id": "check-hl-shares",
+          "prompt": "Real incomes in Ostrava rise by 5%, with prices unchanged. Which sectors' shares of total spending fall?\n\n$\\begin{array}{l|c} \\text{Sector's output} & \\text{YED} \\\\ \\hline \\text{Food} & 0.3 \\\\ \\text{Manufactured goods} & 0.9 \\\\ \\text{Services} & 1.6 \\end{array}$",
+          "hint": "Multiply each YED by 5. A share falls when spending on it rises by less than 5%.",
+          "options": [
+            {
+              "text": "food and manufactured goods",
+              "correct": true
+            },
+            {
+              "text": "food only",
+              "correct": false
+            },
+            {
+              "text": "none, because demand for all three rises",
+              "correct": false
+            }
+          ],
+          "explain": "Food rises by 1.5% and manufactured goods by 4.5%, less than 5%, so their shares fall. Services rise by 8%.",
+          "verify": {
+            "kind": "choice",
+            "truth": "food and manufactured goods"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-hl-sectors",
+          "question": "Explain why the share of the tertiary sector in a country's output tends to grow as its real income rises. [10]",
+          "steps": [
+            "Plan: define YED and the sectors; demand shifts of different sizes; YED low for food, higher for manufactures, highest for services; effects on output and jobs.",
+            "Descriptors (9–10 band): theory fully explained, terms used appropriately, diagram included and explained."
+          ],
+          "answer": "Analysis paragraph: Food is a necessity, with YED between 0 and 1, so when real income rises by 10%, the quantity of food demanded rises by less than 10%. Many services, such as travel, have YED above 1, so their demand curve shifts right by more than food's. Firms follow demand, so workers and capital move into services and the tertiary sector's share of output and jobs grows. (9–10 band: theory fully explained, terms used appropriately.)\n\nConclusion: rising real income shifts spending, then production, towards income elastic services. (9–10 band: diagram linked to the argument.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "food a necessity, YED between 0 and 1, demand rises by less than income; services YED above 1, rise by more; resources move to services, tertiary share of output and jobs grows; conclusion",
+            "requires": [
+              "necessity",
+              "between 0 and 1",
+              "above 1",
+              "shifts right",
+              "workers and capital",
+              "tertiary sector's share",
+              "Conclusion"
+            ],
+            "forbids": [
+              "demand for food falls"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 (b) needs real-world examples ({{lesson:5.2}}); Paper 2 (g) gives you data to use as evidence ({{lesson:5.3}})."
+        },
+        {
+          "type": "text",
+          "text": "Limits of YED. Estimates come from past data, and studies of one good often disagree. Prices, tastes and technology rarely stay still while income changes (ceteris paribus), so a measured YED may mix causes. YED also varies along the Engel curve and between groups: use real income, adjusted for inflation."
+        },
+        {
+          "type": "text",
+          "text": "Engel's law in real data. In 2023 the lowest-income fifth of US households spent 32.6% of after-tax income on food, the highest-income fifth 8.1% (US Department of Agriculture, Economic Research Service)."
+        },
+        {
+          "type": "example",
+          "id": "ex-eval-p1-producers",
+          "question": "Using real-world examples, discuss whether all producers gain equally when incomes rise. [15]",
+          "steps": [
+            "Plan: define YED; demand shifts of different sizes; luxuries (YED > 1) gain most, necessities (0 < YED < 1) less, inferior goods (YED < 0) lose; US food shares by income (2023); limits: ceteris paribus, estimates; a judgement.",
+            "Descriptors (13–15 band): real-world examples developed, balanced evaluation, a justified judgement."
+          ],
+          "answer": "Evaluation paragraph: In 2023 the lowest-income fifth of US households spent 32.6% of after-tax income on food, the highest-income fifth 8.1% (USDA). Richer households buy more food but a smaller share, which fits food being a necessity: its producers gain less than sellers of luxuries such as meals out, and sellers of inferior goods lose. However, rich and poor households also differ in size and tastes, so ceteris paribus does not hold, and YED values are estimates. (13–15 band: a developed real-world example, balanced evaluation.)\n\nJudgement: producers do not gain equally. Luxury producers gain most and inferior-good producers lose, though the gaps are uncertain. (13–15 band: a justified judgement.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "US food share 32.6% lowest fifth vs 8.1% highest (2023): food a necessity, its producers gain less than income; luxury sellers gain more, inferior-good sellers lose; however ceteris paribus fails, YED estimates; judgement: not equal, luxuries gain most",
+            "requires": [
+              "32.6%",
+              "8.1%",
+              "necessity",
+              [
+                "luxuries",
+                "luxury"
+              ],
+              "inferior goods",
+              "However",
+              "ceteris paribus",
+              "estimates",
+              "Judgement"
+            ],
+            "forbids": [
+              "demand for food falls",
+              "food is an inferior good"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Text K (invented). Lindoria earns most of its export revenue from tea. Incomes in its export markets are forecast to grow by about 4% a year. A 2025 study put the YED abroad at 0.3 for its tea and 1.7 for holidays in Lindoria. The government plans to shift support from tea farms to training hotel staff. In the last global recession, tourism earnings fell by a third; tea sales barely changed."
+        },
+        {
+          "type": "check",
+          "id": "check-eval-tourism",
+          "prompt": "Using Text K, calculate the yearly percentage rise in foreign demand for Lindoria's holidays, ceteris paribus, to 1 decimal place.\n\n$\\begin{array}{l|c} \\text{Export} & \\text{YED abroad} \\\\ \\hline \\text{Tea} & 0.3 \\\\ \\text{Holidays} & 1.7 \\end{array}$",
+          "hint": "Multiply the YED by the change in income.",
+          "answer": {
+            "value": 6.8,
+            "tolerance": 0.05
+          },
+          "explain": "$\\%\\Delta Q_d = 1.7 \\times 4 = 6.8\\%$ a year, against $0.3 \\times 4 = 1.2\\%$ for tea.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(17, 10)*4",
+            "dp": 1
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-eval-p2g",
+          "question": "Using the text and your knowledge of economics, evaluate the government's plan to move support from tea farming to tourism. [15]",
+          "steps": [
+            "Plan: define YED; demand shifts for a luxury and a necessity; the text's YEDs and forecast; stakeholders (tea farmers, hotel workers, government); the recession evidence; a judgement.",
+            "Descriptors (13–15 band): the text's data used as evidence, balanced evaluation, a judgement that follows."
+          ],
+          "answer": "Evaluation paragraph: With a YED of 1.7, 4% growth in foreign incomes should raise demand for Lindoria's holidays by about 6.8% a year, against about 1.2% for tea (YED 0.3). However, income elastic demand cuts both ways: in the last recession tourism earnings fell by a third while tea, a necessity, held steady. The YEDs are estimates, and tea farmers lose support unless they retrain. (13–15 band: the text's data used as evidence, balanced evaluation.)\n\nJudgement: the plan suits long-run growth, but keeping some support for tea gives a stable base in a recession. (13–15 band: a judgement that follows.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "tourism YED 1.7: about 6.8% a year vs tea 0.3: about 1.2%; however luxuries fall more in a recession (fell by a third), tea steady; estimates; tea farmers; judgement: shift gradually, keep a stable base",
+            "requires": [
+              "1.7",
+              "6.8%",
+              "0.3",
+              "1.2%",
+              "However",
+              "recession",
+              "necessity",
+              "estimates",
+              "Judgement"
+            ],
+            "forbids": [
+              "inferior good"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-eval-p1-firms",
+          "question": "Using real-world examples, discuss the extent to which knowledge of YED helps firms make decisions. [15]",
+          "steps": [
+            "Plan: define YED; for: forecasts over the business cycle, product range; example: UK discounters (2022); against: estimates, ceteris paribus, rivals and costs; a judgement.",
+            "Descriptors (13–15 band): real-world examples developed, balanced evaluation, a justified judgement."
+          ],
+          "answer": "Evaluation paragraph: YED helps a firm judge how its sales will move over the business cycle. In 2022, as UK grocery prices rose at a record rate, Kantar reported that the discounter Aldi had overtaken Morrisons as the fourth-largest supermarket, which fits discount groceries having a negative YED. However, prices rose too, so ceteris paribus did not hold. (13–15 band: a developed real-world example, balanced evaluation.)\n\nJudgement: YED helps plan output and product ranges, but it is an estimate, so firms should use it with price [[elasticity|elasticity]], rivals' plans and costs. (13–15 band: a justified judgement.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "YED helps forecast over the business cycle; Aldi overtook Morrisons in 2022, fits negative YED for discount groceries; however prices rose too, ceteris paribus fails; judgement: useful estimate, used with PED, rivals and costs",
+            "requires": [
+              "business cycle",
+              "Aldi",
+              "negative YED",
+              "However",
+              "ceteris paribus",
+              "estimate",
+              "Judgement"
+            ],
+            "forbids": [
+              "demand for food falls"
+            ]
+          },
+          "level": "AHL"
+        },
+        {
+          "type": "check",
+          "id": "check-eval-chain",
+          "prompt": "Cinema tickets have a YED of 1.5. Incomes fall in a recession. Which chain is correct?",
+          "hint": "Check each link: income, YED, demand, sales.",
+          "options": [
+            {
+              "text": "demand falls by a larger percentage than income, so sales fall",
+              "correct": true
+            },
+            {
+              "text": "ticket prices fall, so quantity demanded rises",
+              "correct": false
+            },
+            {
+              "text": "demand falls by a smaller percentage, as YED is positive",
+              "correct": false
+            },
+            {
+              "text": "supply shifts left, so sales fall",
+              "correct": false
+            }
+          ],
+          "explain": "YED above 1: demand changes by a larger percentage than income. The others treat income as a price, get the size wrong, or shift the wrong curve.",
+          "verify": {
+            "kind": "choice",
+            "truth": "demand falls by a larger percentage than income, so sales fall"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{YED} = \\dfrac{\\%\\Delta Q_d}{\\%\\Delta Y} \\quad (Q_d \\text{ quantity demanded, } Y \\text{ income; price and other factors held constant; keep the sign})",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Reading YED: negative means an inferior good; positive means a normal good, a necessity (income inelastic) if between 0 and 1, a luxury (income elastic) if greater than 1."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: Engel curve. Axes Income (vertical) and Quantity demanded (horizontal), price held constant; as a drawing guide only, a luxury section is drawn flatter (YED > 1), a necessity section steeper (0 < YED < 1), and an inferior section bends backwards (YED < 0)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "When income rises, the demand curve shifts right for a normal good and left for an inferior good; it is not a movement along the curve."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL",
+          "text": "Sectoral change: as real incomes rise, demand for services (often YED > 1) grows faster than income and for food (YED between 0 and 1) more slowly, so the tertiary sector's share of output and jobs tends to grow."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Turning the formula upside down. YED is the percentage change in quantity demanded divided by the percentage change in income.",
+    "Calling a necessity an inferior good. A necessity's YED is between 0 and 1, so demand still rises with income; only inferior goods have negative YED.",
+    "Thinking \"inferior\" means poor quality. It means demand falls as income rises, because buyers switch to something they prefer.",
+    "Showing a change in income as a movement along the demand curve. Income shifts the whole curve.",
+    "HL: Saying demand for food falls as incomes rise. With YED between 0 and 1 it still rises; only food's share of spending falls."
+  ],
+  "examTips": [
+    "\"Define\" YED (Paper 2 (a), 2 marks): the responsiveness of demand to a change in income, plus how it is measured (percentage change in quantity demanded over percentage change in income).",
+    "Paper 2 (b), \"Calculate\" YED: write the formula, both percentage changes and the answer with its sign. Mark schemes have given 2 of 3 marks for a correct answer with no working.",
+    "Paper 1 (a) (10 marks): draw an Engel curve or a demand shift and explain both sign and size. When a question asks you to compare PED and YED, mark schemes have capped answers covering only one at 6 marks.",
+    "HL: on the sectors, link each sector's YED to how fast demand for its output grows, and so to its share of output and jobs."
+  ],
+  "readingMinutes": 30
+}

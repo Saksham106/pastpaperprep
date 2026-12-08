@@ -1,0 +1,876 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "4.10",
+  "slug": "balance-of-payments",
+  "title": "The balance of payments",
+  "level": "SL",
+  "topic": 4,
+  "summary": "The [[balance-of-payments|balance of payments]] records every transaction between a country and the rest of the world over a period. Credits bring money in; debits send it out. Its three accounts (current, capital and financial), with net errors and omissions, always sum to zero, so a deficit on one is matched by a surplus on the others.",
+  "goals": [
+    {
+      "text": "Classify a transaction as a credit or a debit, and say whether an account is in surplus or deficit.",
+      "bullets": [
+        "4.6.1"
+      ]
+    },
+    {
+      "text": "Place any transaction in the current, capital or [[financial-account|financial account]], and name the parts of each.",
+      "bullets": [
+        "4.6.2"
+      ]
+    },
+    {
+      "text": "Calculate the [[balance-of-trade|balance of trade]], the [[current-account|current account]] balance, the financial account balance or a missing item from data.",
+      "bullets": [
+        "4.6.C1",
+        "4.6.1"
+      ]
+    },
+    {
+      "text": "Explain why the balance of payments sums to zero and how a deficit on one account is matched by surpluses on the others.",
+      "bullets": [
+        "4.6.3"
+      ]
+    },
+    {
+      "text": "Use an exchange rate diagram to show how a credit or a debit item affects a currency, and use balance of payments data as evidence.",
+      "bullets": [
+        "4.6.1",
+        "4.6.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "3.1",
+    "3.3",
+    "4.8",
+    "4.9"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "BoP",
+    "current account balance calculation",
+    "capital and financial account",
+    "credit and debit items",
+    "why the balance of payments balances",
+    "balance of trade in goods and services"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-net-exports",
+      "prompt": "Ostria [[exports|exports]] goods and services worth 84 billion euros and [[imports|imports]] 97 billion euros' worth. What are its [[net-exports|net exports]], in billion euros? Include the sign.",
+      "hint": "Net exports are exports minus imports.",
+      "answer": {
+        "value": -13,
+        "tolerance": 0
+      },
+      "explain": "$84 - 97 = -13$ billion euros. Revise it in {{lesson:3.3}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "84 - 97",
+        "dp": 0,
+        "signed": true
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-gni-gdp",
+      "prompt": "Which situation makes a country's GNI larger than its GDP?",
+      "hint": "Which income flows does GNI add and subtract?",
+      "options": [
+        {
+          "text": "residents earn more income abroad than foreigners earn in the country",
+          "correct": true
+        },
+        {
+          "text": "the country's exports are greater than its imports",
+          "correct": false
+        },
+        {
+          "text": "foreign firms earn large profits in the country",
+          "correct": false
+        }
+      ],
+      "explain": "GNI = GDP + [[net-income-from-abroad|net income from abroad]], so it is larger when that is positive. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "residents earn more income abroad than foreigners earn in the country"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-remittance-currency",
+      "prompt": "Nurses from Kelvia work abroad and send pay home, where it is changed into kels. What happens in the market for kels?",
+      "hint": "Who is buying kels?",
+      "options": [
+        {
+          "text": "demand for kels increases",
+          "correct": true
+        },
+        {
+          "text": "supply of kels increases",
+          "correct": false
+        },
+        {
+          "text": "demand for kels decreases",
+          "correct": false
+        }
+      ],
+      "explain": "Changing foreign currency into kels means buying kels, so demand shifts right. Revise it in {{lesson:4.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "demand for kels increases"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "credits-debits",
+      "heading": "Credits, debits and the balance on an account",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A tourist from Japan pays for a hotel in Rosvaria; a Rosvarian shop pays a Korean firm for phones. The first brings money in; the second sends it out."
+        },
+        {
+          "type": "definition",
+          "term": "balance of payments",
+          "statement": "A record of all the transactions between the residents of one country and the rest of the world over a period, usually a year or a quarter. Each is recorded as a credit (money flowing into the country) or a debit (money flowing out).",
+          "plain": "The country's account book with the rest of the world."
+        },
+        {
+          "type": "text",
+          "text": "A credit (+) brings money in: [[exports|exports]], income earned abroad, money sent home by workers abroad, foreigners investing in the country. A debit (−) sends money out: [[imports|imports]], income paid to foreigners, residents investing abroad."
+        },
+        {
+          "type": "text",
+          "text": "To sort an item, ask who pays whom. Someone abroad pays a resident: credit. A resident pays someone abroad: debit. So buying shares abroad is a debit, even though the country gains an asset."
+        },
+        {
+          "type": "text",
+          "text": "An account's balance is its credits minus its debits: positive is a surplus, negative a deficit."
+        },
+        {
+          "type": "text",
+          "text": "Credits and debits also drive the currency market ({{lesson:4.8}}). Foreigners paying for a credit item buy the country's currency, so credits create demand for it; residents paying for a debit item sell it, so debits create supply."
+        },
+        {
+          "type": "figure",
+          "id": "4-10-remittances-demand",
+          "alt": "Exchange rate diagram for the Rosvarian ros (RSV). The vertical axis shows the exchange rate in US dollars per RSV; the horizontal axis shows the quantity of RSV. The supply of RSV, S, slopes up. Demand for RSV shifts right from D1 to D2, shown by an arrow, because more remittances from workers abroad are changed into RSV. The equilibrium moves from exchange rate ER1 and quantity Q1 to a higher exchange rate ER2 and a larger quantity Q2, each marked with dotted lines to both axes: the RSV appreciates.",
+          "caption": "More [[remittances|remittances]], a credit item, raise demand for the ros: it appreciates from ER₁ to ER₂."
+        },
+        {
+          "type": "text",
+          "text": "1. Axes \"Exchange rate (US dollars per RSV)\" and \"Quantity of RSV\"; D₁ down, S up; dotted lines to ER₁ and Q₁."
+        },
+        {
+          "type": "text",
+          "text": "2. A credit moves demand, a debit moves supply. Here demand shifts right to D₂; add an arrow."
+        },
+        {
+          "type": "text",
+          "text": "3. Dotted lines to ER₂ and Q₂; state the appreciation."
+        },
+        {
+          "type": "example",
+          "id": "ex-remittances-diagram",
+          "question": "More Rosvarians take jobs abroad and send part of their pay home. Explain, with the help of an exchange rate diagram, how this is likely to change the value of the ros (RSV). [4]",
+          "steps": [
+            "Decide: remittances received are a credit, so they move demand for RSV.",
+            "Draw D₁, S and D₂ with ER₁, Q₁, ER₂ and Q₂; explain the chain. A correct diagram or an accurate explanation alone earns 1–2; both earn 3–4."
+          ],
+          "answer": "Remittances received are a credit in Rosvaria's balance of payments. Workers abroad change foreign currency into ros to send it home, so demand for RSV increases and shifts right from D₁ to D₂. At ER₁ there is now excess demand for RSV. So the exchange rate rises to ER₂ and the quantity traded to Q₂: the ros appreciates.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "remittances are a credit; demand for RSV shifts right D1 to D2; excess demand at ER1; exchange rate rises to ER2: appreciation",
+            "requires": [
+              "credit",
+              "demand for RSV",
+              [
+                "shifts right",
+                "increases"
+              ],
+              "excess demand",
+              "ER₂",
+              "appreciates"
+            ],
+            "forbids": [
+              "supply of RSV increases",
+              "depreciates",
+              "supply shifts right"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "4-10-portfolio-supply",
+          "alt": "Exchange rate diagram for the Rosvarian ros (RSV). The vertical axis shows the exchange rate in US dollars per RSV; the horizontal axis shows the quantity of RSV. Demand for RSV, D, slopes down. The supply of RSV shifts right from S1 to S2, shown by an arrow, because Rosvarians sell RSV to buy more foreign shares and bonds. The equilibrium moves from exchange rate ER1 and quantity Q1 to a lower exchange rate ER2 and a larger quantity Q2, each marked with dotted lines to both axes: the RSV depreciates.",
+          "caption": "Buying more foreign shares and bonds, a debit item, raises the supply of ros: it depreciates from ER₁ to ER₂."
+        },
+        {
+          "type": "example",
+          "id": "ex-portfolio-diagram",
+          "question": "Rosvarian pension funds buy more foreign shares and bonds. Explain, with the help of an exchange rate diagram, how this is likely to change the value of the ros (RSV). [4]",
+          "steps": [
+            "Decide: buying foreign shares and bonds is outward [[portfolio-investment|portfolio investment]], a financial account debit: it moves supply of RSV.",
+            "Draw D, S₁, S₂ and the arrow, with ER₁, Q₁, ER₂ and Q₂; explain the chain. Diagram and explanation together earn 3–4.",
+            "Fewer foreign purchases of Rosvarian shares and bonds would instead shift demand left: the same depreciation, and mark schemes accept either."
+          ],
+          "answer": "Rosvarians buying foreign shares and bonds is a debit on Rosvaria's financial account. To pay, the funds sell ros for foreign currency, so the supply of RSV increases and shifts right from S₁ to S₂. At ER₁ there is now excess supply of RSV. So the exchange rate falls to ER₂ and the quantity traded rises to Q₂: the ros depreciates.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "buying foreign shares and bonds is a financial account debit; residents sell RSV, so supply of RSV shifts right S1 to S2; excess supply at ER1; exchange rate falls to ER2: depreciation",
+            "requires": [
+              "debit",
+              "financial account",
+              "sell ros",
+              "supply of RSV",
+              [
+                "shifts right",
+                "increases"
+              ],
+              "excess supply",
+              "ER₂",
+              "depreciates"
+            ],
+            "forbids": [
+              "demand for RSV increases",
+              "appreciates",
+              "demand shifts right",
+              "supply shifts left",
+              "excess demand"
+            ]
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you explain how the current account and financial account balances relate to the exchange rate.",
+          "lesson": "4.11"
+        },
+        {
+          "type": "check",
+          "id": "check-credit-debit",
+          "prompt": "Which of these is a debit item in Tarnia's balance of payments?",
+          "hint": "Ask who pays whom.",
+          "options": [
+            {
+              "text": "a Tarnian firm buys a factory in Chile",
+              "correct": true
+            },
+            {
+              "text": "a Chilean firm buys a factory in Tarnia",
+              "correct": false
+            },
+            {
+              "text": "a Japanese tourist pays for a hotel in Tarnia",
+              "correct": false
+            },
+            {
+              "text": "Tarnian workers abroad send money home",
+              "correct": false
+            }
+          ],
+          "explain": "Buying an asset abroad sends money out. The other three bring money in.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a Tarnian firm buys a factory in Chile"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-figure-shift",
+          "prompt": "Use the remittances figure. Which event would shift the demand for RSV to the left?",
+          "hint": "Demand for RSV comes from credit items and supply from debit items.",
+          "options": [
+            {
+              "text": "fewer foreign tourists visit Rosvaria",
+              "correct": true
+            },
+            {
+              "text": "Rosvarians buy more imported cars",
+              "correct": false
+            },
+            {
+              "text": "foreign firms build more factories in Rosvaria",
+              "correct": false
+            },
+            {
+              "text": "Rosvarians earn more dividends on shares abroad",
+              "correct": false
+            }
+          ],
+          "explain": "Tourists' spending is a credit, so fewer tourists cut demand for RSV. Imported cars are a debit (supply shifts right); inward investment and dividends shift demand right.",
+          "verify": {
+            "kind": "choice",
+            "truth": "fewer foreign tourists visit Rosvaria"
+          }
+        }
+      ]
+    },
+    {
+      "id": "current-account",
+      "heading": "The current account",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ardena sells coffee abroad, buys foreign software, earns interest on foreign bonds and receives gifts from relatives abroad."
+        },
+        {
+          "type": "definition",
+          "term": "current account",
+          "statement": "The account of the balance of payments that records a country's trade in goods, trade in services, income flows (wages, interest, profits and dividends) and [[current-transfers|current transfers]] with the rest of the world.",
+          "plain": "What a country earns and spends abroad on goods, services, income and one-way payments."
+        },
+        {
+          "type": "text",
+          "text": "1. Trade in goods: physical products such as coffee, cars and oil."
+        },
+        {
+          "type": "text",
+          "text": "2. Trade in services: a foreign tourist's hotel bill or a foreign student's fees are service exports."
+        },
+        {
+          "type": "text",
+          "text": "3. Income: wages, interest, profits and dividends. Profits from a domestic firm's plant abroad are a credit; interest paid to foreign bondholders is a debit. The balance is [[net-income-from-abroad|net income from abroad]], the gap between GNI and GDP."
+        },
+        {
+          "type": "text",
+          "text": "4. Current transfers: one-way payments such as remittances, gifts and foreign aid grants for current spending."
+        },
+        {
+          "type": "definition",
+          "term": "balance of trade",
+          "statement": "The value of a country's exports minus the value of its imports over a period, reported for goods (the balance of trade in goods), for services (the balance of trade in services) or for both together.",
+          "plain": "What a country sells abroad minus what it buys from abroad."
+        },
+        {
+          "type": "text",
+          "text": "The balance of trade in goods and services equals [[net-exports|net exports]] (X − M) in aggregate demand."
+        },
+        {
+          "type": "definition",
+          "term": "current transfers",
+          "statement": "Payments between residents and the rest of the world for which nothing is given in return, such as remittances, gifts and foreign aid grants for current spending; part of the current account.",
+          "plain": "Money sent across borders as a gift, not as payment."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Current account balance} = \\text{balance of trade in goods} + \\text{balance of trade in services} + \\text{net income} + \\text{net current transfers}",
+          "tag": "learn"
+        },
+        {
+          "type": "definition",
+          "term": "current account deficit",
+          "statement": "When a country's current account balance, found by adding its balance of trade in goods and services, its net income and its net current transfers, is below zero: its current account debits exceed its credits.",
+          "plain": "More is paid out on the current account than comes in."
+        },
+        {
+          "type": "definition",
+          "term": "current account surplus",
+          "statement": "When a country's current account balance, found by adding the same four balances, is above zero: its current account credits exceed its debits.",
+          "plain": "The country receives more on the current account than it pays out."
+        },
+        {
+          "type": "text",
+          "text": "Ardena's current account last year, in billion ardos:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{lcc} & \\text{Credits} & \\text{Debits} \\\\ \\hline \\text{Goods} & 38.6 & 45.2 \\\\ \\text{Services} & 12.9 & 8.4 \\\\ \\text{Income} & 3.1 & 6.7 \\\\ \\text{Current transfers} & 4.8 & 1.3 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-ca-balance",
+          "question": "Use the Ardena table. Calculate Ardena's current account balance. [2]",
+          "steps": [
+            "Each part's balance is credits − debits. Goods: $38.6 - 45.2 = -6.6$. Services: $12.9 - 8.4 = 4.5$. So trade in goods and services is $-2.1$.",
+            "Income: $3.1 - 6.7 = -3.6$. Current transfers: $4.8 - 1.3 = 3.5$.",
+            "Add the four: $-6.6 + 4.5 - 3.6 + 3.5 = -2.2$, a deficit. Write the sign and units."
+          ],
+          "answer": "$\\text{Current account balance} = -2.2\\text{ billion ardos}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(38.6 - 45.2) + (12.9 - 8.4) + (3.1 - 6.7) + (4.8 - 1.3)",
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-missing-services",
+          "prompt": "Belvane's current account surplus was 1.9 billion euros. Its goods balance was −4.7, net income −2.6 and net current transfers +5.3 (billion euros). Calculate its balance of trade in services in billion euros, to 1 decimal place, with its sign.",
+          "hint": "Write the four-part sum with services as the unknown.",
+          "answer": {
+            "value": 3.9,
+            "tolerance": 0.05
+          },
+          "explain": "$-4.7 + x - 2.6 + 5.3 = 1.9$, so $x = 3.9$ billion euros, a services surplus.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1.9 - (-4.7) - (-2.6) - 5.3",
+            "dp": 1,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ca-table",
+          "prompt": "Vantia's current account, in billion euros: $\\begin{array}{lc} \\text{Exports of goods} & 27.4 \\\\ \\text{Imports of goods} & 31.9 \\\\ \\text{Exports of services} & 6.2 \\\\ \\text{Imports of services} & 5.5 \\\\ \\text{Net income} & -1.8 \\\\ \\text{Net current transfers} & 2.6 \\end{array}$ Calculate the current account balance in billion euros, to 1 decimal place, with its sign.",
+          "hint": "Find the goods and services balances first.",
+          "answer": {
+            "value": -3,
+            "tolerance": 0.05
+          },
+          "explain": "Goods $-4.5$, services $0.7$, so $-4.5 + 0.7 - 1.8 + 2.6 = -3.0$ billion euros, a deficit.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(27.4 - 31.9) + (6.2 - 5.5) + (-1.8) + 2.6",
+            "dp": 1,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-trade-claim",
+          "prompt": "Halvor's current account, in billion dollars: $\\begin{array}{lc} \\text{Balance of trade in goods} & -8.4 \\\\ \\text{Balance of trade in services} & 2.1 \\\\ \\text{Net income} & -0.9 \\\\ \\text{Net current transfers} & 9.6 \\end{array}$ A student writes: \"Halvor imports more goods than it exports, so it has a current account deficit.\" Is the student right?",
+          "hint": "Add all four parts before you decide.",
+          "options": [
+            {
+              "text": "no: transfers more than cover the goods deficit, so it is a surplus",
+              "correct": true
+            },
+            {
+              "text": "yes: a goods deficit always means a current account deficit",
+              "correct": false
+            },
+            {
+              "text": "yes: net income is negative too, so it must be a deficit",
+              "correct": false
+            }
+          ],
+          "explain": "$-8.4 + 2.1 - 0.9 + 9.6 = 2.4$ billion dollars, a surplus. The goods deficit is only one of four parts.",
+          "verify": {
+            "kind": "choice",
+            "truth": "no: transfers more than cover the goods deficit, so it is a surplus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "capital-financial",
+      "heading": "The capital and financial accounts",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A Korean car maker builds a plant in Tarnia; a Tarnian pension fund buys American shares. Neither buys a good or service."
+        },
+        {
+          "type": "definition",
+          "term": "capital account",
+          "statement": "The account of the balance of payments that records capital transfers, such as debt forgiveness, and the buying and selling of non-produced, non-financial assets, such as land for a foreign embassy or brand names. It is usually small.",
+          "plain": "A small account for one-off transfers of wealth and sales of rights or land."
+        },
+        {
+          "type": "definition",
+          "term": "financial account",
+          "statement": "The account of the balance of payments that records flows of investment and borrowing between a country and the rest of the world: foreign direct and [[portfolio-investment|portfolio investment]], changes in the central bank's reserves, and official borrowing.",
+          "plain": "Who is investing in, lending to or borrowing from whom."
+        },
+        {
+          "type": "text",
+          "text": "1. [[foreign-direct-investment|Foreign direct investment (FDI)]]: building or buying a firm abroad with a lasting, controlling interest. Inward FDI is a credit; outward FDI is a debit."
+        },
+        {
+          "type": "text",
+          "text": "2. [[portfolio-investment|Portfolio investment]]: shares or bonds bought without control. Foreigners buying domestic ones is a credit; residents buying foreign ones is a debit."
+        },
+        {
+          "type": "text",
+          "text": "3. [[reserve-assets|Reserve assets]]: the central bank's foreign currency and gold ({{lesson:4.9}}). Adding to reserves means buying foreign assets: a debit. Running them down is a credit."
+        },
+        {
+          "type": "text",
+          "text": "4. Official borrowing: government loans from abroad, such as from the IMF. A new loan is a credit; repaying it is a debit. The interest is an income debit on the current account."
+        },
+        {
+          "type": "text",
+          "text": "Tarnia's financial account last year, in billion US dollars:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{lc} \\text{Inward FDI} & 7.4 \\\\ \\text{Outward FDI} & 2.9 \\\\ \\text{Foreign purchases of Tarnian shares and bonds} & 3.6 \\\\ \\text{Tarnian purchases of foreign shares and bonds} & 5.1 \\\\ \\text{Increase in reserve assets} & 1.2 \\\\ \\text{New government borrowing from abroad} & 2.3 \\\\ \\text{Repayment of earlier government loans} & 0.8 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-fa-balance",
+          "question": "Use the Tarnia table. Calculate Tarnia's financial account balance. [2]",
+          "steps": [
+            "Credits: inward FDI, foreign purchases of Tarnian assets and new borrowing: $7.4 + 3.6 + 2.3 = 13.3$.",
+            "Debits: outward FDI, Tarnian purchases abroad, repayments and the rise in reserves: $2.9 + 5.1 + 0.8 + 1.2 = 10.0$.",
+            "Balance: $13.3 - 10.0 = 3.3$, a surplus."
+          ],
+          "answer": "$\\text{Financial account balance} = +3.3\\text{ billion US dollars}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "7.4 - 2.9 + 3.6 - 5.1 - 1.2 + 2.3 - 0.8",
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fdi-later",
+          "prompt": "A Korean car maker built a factory in Tarnia two years ago. This year it sends 400 million dollars of profit back to Korea. How does Tarnia record this?",
+          "hint": "Profit is a reward for owning capital. Which way does it go?",
+          "options": [
+            {
+              "text": "a debit in the income part of the current account",
+              "correct": true
+            },
+            {
+              "text": "a debit on the financial account, as outward FDI",
+              "correct": false
+            },
+            {
+              "text": "a debit in current transfers",
+              "correct": false
+            },
+            {
+              "text": "a credit on the financial account",
+              "correct": false
+            }
+          ],
+          "explain": "Profits paid to a foreign owner are income paid abroad: a current account income debit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a debit in the income part of the current account"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reserve-table",
+          "prompt": "Use the Tarnia table. Suppose the central bank had run its reserve assets down by 1.2 billion US dollars instead of adding 1.2, with every other row unchanged. What would the financial account balance be, in billion US dollars, to 1 decimal place?",
+          "hint": "Is running down reserves a credit or a debit?",
+          "answer": {
+            "value": 5.7,
+            "tolerance": 0.05
+          },
+          "explain": "The 1.2 becomes a credit: $7.4 - 2.9 + 3.6 - 5.1 + 1.2 + 2.3 - 0.8 = 5.7$ billion US dollars.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "7.4 - 2.9 + 3.6 - 5.1 + 1.2 + 2.3 - 0.8",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-account",
+          "prompt": "Creditor governments cancel part of the debt that Marovia owes them. Where is this recorded in Marovia's balance of payments?",
+          "hint": "Is it payment for something, or a one-way transfer of wealth?",
+          "options": [
+            {
+              "text": "capital account, as a credit",
+              "correct": true
+            },
+            {
+              "text": "current account, as a current transfer",
+              "correct": false
+            },
+            {
+              "text": "financial account, as official borrowing",
+              "correct": false
+            }
+          ],
+          "explain": "Debt forgiveness is a capital transfer, a credit on the capital account.",
+          "verify": {
+            "kind": "choice",
+            "truth": "capital account, as a credit"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zero-balance",
+      "heading": "Why the balance of payments balances",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Spend more than you earn and you must borrow or sell something. A country is the same."
+        },
+        {
+          "type": "result",
+          "statement": "The current, capital and financial accounts plus net errors and omissions sum to zero. Every credit is matched by a debit, so a deficit on one account is matched by a surplus on the others.",
+          "why": "Every transaction is paid for. The extra foreign currency a current account deficit needs comes from borrowing abroad, selling assets to foreigners or using reserves: all financial account credits."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{current account} + \\text{capital account} + \\text{financial account} + \\text{net errors and omissions} = 0",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Net errors and omissions is a balancing item for transactions statisticians miss or misvalue."
+        },
+        {
+          "type": "text",
+          "text": "Credits matched by debits. Ardena imports a machine paid for with a foreign bank loan: a current account debit and an equal financial account credit."
+        },
+        {
+          "type": "text",
+          "text": "Deficits matched by surpluses. A current account deficit is matched by a capital and financial account surplus: the country borrows, sells assets or runs down reserves. A surplus is matched by a deficit on them: it lends, buys foreign assets or builds reserves."
+        },
+        {
+          "type": "text",
+          "text": "So the balance of payments as a whole is never in deficit. A reported \"balance of payments surplus\" usually means the balance before reserve assets, matched by a rise in reserves."
+        },
+        {
+          "type": "example",
+          "id": "ex-fa-from-ca",
+          "question": "Calvera's current account balance was −5.8 billion US dollars, its capital account +0.4 billion US dollars and net errors and omissions −0.3 billion US dollars. Calculate its financial account balance. [2]",
+          "steps": [
+            "Use $\\text{CA} + \\text{KA} + \\text{FA} + \\text{errors} = 0$: $-5.8 + 0.4 + \\text{FA} - 0.3 = 0$.",
+            "So $\\text{FA} = 5.8 - 0.4 + 0.3 = 5.7$: a surplus matching the deficit."
+          ],
+          "answer": "$\\text{Financial account balance} = +5.7\\text{ billion US dollars}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "-(-5.8 + 0.4 - 0.3)",
+            "signed": true
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-zero-10",
+          "question": "Explain why a deficit on a country's current account must be matched by a surplus elsewhere in its balance of payments. [10]",
+          "steps": [
+            "Plan: define balance of payments, credit, debit and current account deficit. Theory: every transaction is paid for, so the accounts sum to zero; financing by FDI, portfolio inflows, borrowing or reserves. Example: the United States.",
+            "Descriptors (9–10 band): terms defined, theory explained as a chain, an example used."
+          ],
+          "answer": "Analysis paragraph: A current account deficit means residents need more foreign currency than they earn. It comes from inward FDI, from foreigners buying domestic shares and bonds, from borrowing abroad, or from the central bank running down its reserve assets. Each is a financial account credit, so that account moves into surplus by the size of the gap, less any capital account surplus. The United States ran current account deficits from 1992 to 2024, matched by foreigners buying US bonds, shares and firms. (Top band: theory explained as a chain, terms used throughout, an example used.)\n\nConclusion: every transaction is paid for, so the accounts plus net errors and omissions sum to zero and a current account deficit is always matched by a capital and financial account surplus. (Top band: the question fully addressed.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "CA deficit means debits exceed credits; financed by FDI, portfolio inflows, borrowing or reserves, all financial account credits; accounts sum to zero",
+            "requires": [
+              "foreign currency",
+              "financial account",
+              "borrowing abroad",
+              "reserve assets",
+              "credit",
+              "sum to zero",
+              "United States"
+            ],
+            "forbids": [
+              "balance of payments deficit",
+              "balance of payments is in deficit"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-errors-omissions",
+          "prompt": "Kessra's balance of payments, in billion euros: $\\begin{array}{lc} \\text{Current account} & 4.6 \\\\ \\text{Capital account} & -0.2 \\\\ \\text{Financial account} & -4.9 \\end{array}$ Calculate net errors and omissions in billion euros, to 1 decimal place, with its sign.",
+          "hint": "All four items must add to zero.",
+          "answer": {
+            "value": 0.5,
+            "tolerance": 0.05
+          },
+          "explain": "$4.6 - 0.2 - 4.9 = -0.5$, so net errors and omissions is $+0.5$ billion euros.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "-(4.6 - 0.2 - 4.9)",
+            "dp": 1,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bop-deficit-claim",
+          "prompt": "A news report says: \"Varos has a balance of payments deficit because its current account is in deficit.\" What is wrong?",
+          "hint": "What do the accounts sum to?",
+          "options": [
+            {
+              "text": "the accounts sum to zero, so the capital and financial accounts together are in surplus",
+              "correct": true
+            },
+            {
+              "text": "nothing: a current account deficit is a balance of payments deficit",
+              "correct": false
+            },
+            {
+              "text": "a current account deficit is matched by a capital account deficit",
+              "correct": false
+            }
+          ],
+          "explain": "The balance of payments always sums to zero, so only the current account is in deficit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the accounts sum to zero, so the capital and financial accounts together are in surplus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate-apply",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Balance of payments data are common evidence in Paper 2 (g) and in essays on trade, exchange rates and development. Technique: {{lesson:5.2}} (Paper 1), {{lesson:5.3}} (Paper 2)."
+        },
+        {
+          "type": "text",
+          "text": "1. Composition. A goods deficit can be offset by service exports or remittances: read all four parts."
+        },
+        {
+          "type": "text",
+          "text": "2. What matches a deficit. FDI is long-term and adds capacity; portfolio inflows can leave quickly; loans must be repaid with interest; reserves run out."
+        },
+        {
+          "type": "text",
+          "text": "3. Short run versus long run. Financial account credits today bring income debits later: profits and interest paid abroad."
+        },
+        {
+          "type": "text",
+          "text": "4. Size and data quality. Compare balances with GDP; large errors and omissions make figures uncertain."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you evaluate the implications of a persistent current account deficit for exchange rates, interest rates, debt, credit ratings and growth.",
+          "lesson": "4.11"
+        },
+        {
+          "type": "text",
+          "text": "Real-world example 1, the United States. After a last surplus in 1991, the US current account was in deficit every year from 1992 to 2024 (Bureau of Economic Analysis, March 2025), matched by foreigners buying US bonds, shares and firms."
+        },
+        {
+          "type": "text",
+          "text": "Real-world example 2, Nepal. In the year to mid-July 2024, Nepal's goods trade deficit was about 1,441 billion rupees and remittances about 1,445 billion rupees (Nepal Rastra Bank). With remittances, the current account was in surplus, and reserves rose by about a third."
+        },
+        {
+          "type": "text",
+          "text": "Text D (invented). Since 2021 Dovania has given tax breaks to foreign car and electronics makers. Inward FDI rose from 2.1 to 6.8 billion dollars a year by 2025, creating 34,000 factory jobs. Profits sent home by foreign owners are a large, growing current account debit."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{lcc} \\text{Dovania (billion US dollars)} & 2021 & 2025 \\\\ \\hline \\text{Inward FDI} & 2.1 & 6.8 \\\\ \\text{Balance of trade in goods} & -3.4 & -5.9 \\\\ \\text{Net income} & -1.2 & -3.5 \\\\ \\text{Current account balance} & -2.6 & -6.1 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-dovania-evaluate",
+          "question": "Using Text D, the table and your knowledge of economics, evaluate Dovania's policy of attracting foreign direct investment to achieve economic growth. [15]",
+          "steps": [
+            "Plan: define FDI and economic growth; AD/AS diagram with AD and LRAS shifting right. For: jobs, FDI tripled, new capacity. Against: net income and current account worsening. Evaluate: short versus long run, stakeholders, what if FDI slows.",
+            "Descriptors (13–15 band): text and data used as evidence, balanced evaluation, justified judgement. Technique: {{lesson:5.3}}."
+          ],
+          "answer": "Evaluation paragraph: FDI more than tripled and created 34,000 jobs, so AD and productive capacity grew. But net income worsened from −1.2 to −3.5 billion dollars as foreign owners sent profits home, so GNI grows less than GDP. The current account deficit widened to 6.1 billion dollars, matched mainly by FDI on the financial account. That is safe in the short run, as FDI is long-term finance. In the long run, if FDI slows while profits keep flowing out, borrowing or reserves must match the deficit. (Top band: text and data used as evidence, balanced evaluation.)\n\nJudgement: the policy is likely to raise growth, but less for Dovanians than GDP suggests. It works best if foreign firms buy local inputs and train local workers. (Top band: a judgement supported by the evidence.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "FDI tripled and created jobs, raising capacity; but net income worsened as profits repatriated, CA deficit widened, matched by FDI; short run safe, long run needs borrowing or reserves if FDI slows; judgement: raises growth but less for residents",
+            "requires": [
+              "34,000",
+              "net income",
+              "profits",
+              "financial account",
+              "short run",
+              "long run",
+              "GNI",
+              "Judgement"
+            ],
+            "forbids": [
+              "balance of payments deficit",
+              "always beneficial"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-eval-financing",
+          "prompt": "Three countries each have a current account deficit of 4% of GDP. Which deficit is least likely to last for many years? $\\begin{array}{l|l} \\text{Country} & \\text{Main item matching the deficit} \\\\ \\hline \\text{Arvel} & \\text{inward FDI in new factories} \\\\ \\text{Brisca} & \\text{foreign purchases of short-term bonds} \\\\ \\text{Corma} & \\text{the central bank running down reserves} \\end{array}$",
+          "hint": "For each source, ask what could stop it flowing.",
+          "options": [
+            {
+              "text": "Corma",
+              "correct": true
+            },
+            {
+              "text": "Arvel",
+              "correct": false
+            },
+            {
+              "text": "Brisca",
+              "correct": false
+            }
+          ],
+          "explain": "Reserves are a fixed stock that runs out. Brisca's inflows can reverse but need not; Arvel's FDI is long-term.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Corma"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\text{Current account balance} = \\text{balance of trade in goods} + \\text{balance of trade in services} + \\text{net income} + \\text{net current transfers}"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\text{current account} + \\text{capital account} + \\text{financial account} + \\text{net errors and omissions} = 0"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Balance of payments: a credit brings money into the country (+), a debit sends it out (−). An account's balance is credits minus debits: positive is a surplus, negative a deficit."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: exchange rate (foreign currency per unit) against quantity of the currency. A credit item shifts demand for the currency; a debit item shifts its supply."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A current account deficit is matched, apart from net errors and omissions, by a capital and financial account surplus, so the balance of payments as a whole is never in deficit."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Defining a current account deficit as \"imports greater than exports\". That is the trade balance; add net income and net current transfers.",
+    "Putting remittances under income. They are current transfers; income is wages, interest, profits and dividends.",
+    "Putting a loan repayment in the current account. It is a financial account debit; only the interest is an income debit.",
+    "Getting reserve signs backwards. Adding to reserves is a financial account debit; running them down is a credit.",
+    "Shifting demand for a debit. Residents buying foreign assets or imports sell the currency, so supply shifts right.",
+    "Writing that the \"balance of payments is in deficit\". It sums to zero; name the account in deficit."
+  ],
+  "examTips": [
+    "Paper 2 (b), \"Calculate\" a balance: show the working with each item's sign, then the answer with sign and units (\"−2.2 billion euros\"). Some mark schemes give full marks only with units.",
+    "Paper 2 (a), \"Define\" current account deficit [2]: name goods and services, income and current transfers adding to a negative number. \"Imports exceed exports\" alone is worth 1.",
+    "Paper 2 (c)–(f), \"Using an exchange rate diagram, explain\" [4]: decide whether the item is a credit (shifts demand for the currency) or a debit (shifts supply). Diagram and explanation together earn 3–4."
+  ],
+  "readingMinutes": 30
+}
