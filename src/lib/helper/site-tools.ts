@@ -6,6 +6,7 @@ import { hasFreeTier, isPreviewQuestion } from "@/lib/access";
 import type { BankSlug } from "@/lib/banks";
 import { routeConfigFor } from "@/lib/course-route";
 import { serializeExplorerState } from "@/lib/explorer-state";
+import { checkArtifact, HELPER_ARTIFACT_LIMITS, HELPER_MAX_ARTIFACTS, type HelperArtifact } from "@/lib/helper/artifacts";
 import { helperBoard } from "@/lib/helper/config";
 import { HELPER_SITE_BOARDS, HELPER_SITE_MAX_NAVIGATIONS } from "@/lib/helper/site-config";
 import { loadBuilderQuestions, planPracticeSet } from "@/lib/helper/site-builder";
@@ -231,17 +232,35 @@ export const SITE_TOOLS: Anthropic.Beta.BetaToolUnion[] = [
       additionalProperties: false,
     },
   },
+  {
+    name: "show_artifact",
+    description: `Show a visual under your reply: a graph, a labelled diagram, a flowchart or cycle, or a small interactive demo. kind "svg": one <svg> element with a viewBox (graphs, geometry, labelled diagrams, field lines). kind "mermaid": Mermaid syntax (flowcharts, cycles, processes, timelines, classifications). kind "html": body HTML with inline <style> and <script> (sliders, step-throughs, a graph whose parameters the student changes). It runs sandboxed with no network: no external files, images, fonts or links. Limits: svg ${HELPER_ARTIFACT_LIMITS.svg}, mermaid ${HELPER_ARTIFACT_LIMITS.mermaid}, html ${HELPER_ARTIFACT_LIMITS.html} characters; at most ${HELPER_MAX_ARTIFACTS} per reply.`,
+    strict: true,
+    input_schema: {
+      type: "object",
+      properties: {
+        kind: { type: "string", enum: ["svg", "mermaid", "html"], description: "svg for a static drawing, mermaid for a chart of boxes and arrows, html for anything interactive." },
+        title: string("A short title shown above the visual, e.g. \"y = x² − 4x + 3\"."),
+        content: string("The SVG element, the Mermaid source, or the HTML body."),
+      },
+      required: ["kind", "title", "content"],
+      additionalProperties: false,
+    },
+  },
 ];
 
 // ---------- execution ----------
 
 /** offers: pages shown as cards only; replies: quick answers shown as buttons. */
-export type ToolOutcome = { content: string; isError?: boolean; navigation?: SiteNavigation; offers?: SiteNavigation[]; replies?: string[] };
+/** artifact: a visual shown under the reply. */
+export type ToolOutcome = { content: string; isError?: boolean; navigation?: SiteNavigation; offers?: SiteNavigation[]; replies?: string[]; artifact?: HelperArtifact };
 export type ToolContext = {
   data: SiteData;
   navigations: number;
   /** Whether suggest_options already ran for this message. */
   suggested?: boolean;
+  /** Visuals shown so far this message. */
+  artifacts?: number;
   /** Exact links tools found this message beyond the fixed destinations (syllabus-code filters): open_page accepts them. */
   found?: Set<string>;
   /** Test hook: a bank's questions. */
@@ -476,6 +495,18 @@ export async function syllabusCodeTool(context: ToolContext, input: Record<strin
   });
 }
 
+/** A visual under the reply: checked here, drawn in a sandbox in the browser. */
+function showArtifactTool(context: ToolContext, input: Record<string, unknown>): ToolOutcome {
+  if ((context.artifacts ?? 0) >= HELPER_MAX_ARTIFACTS) return error(`You've already shown ${HELPER_MAX_ARTIFACTS} visuals for this message. Write your reply now.`);
+  const checked = checkArtifact(input);
+  if ("error" in checked) return error(checked.error);
+  context.artifacts = (context.artifacts ?? 0) + 1;
+  return {
+    content: JSON.stringify({ shown: checked.artifact.title, note: "Shown under your reply (the student sees it below your words). Refer to it (\"the graph below\") rather than describing it line by line, and don't repeat its source." }),
+    artifact: checked.artifact,
+  };
+}
+
 const quote = (value: unknown) => `“${text(value, 40)}”`;
 
 /** What Pepper shows while a tool runs: a few plain words, never raw JSON. */
@@ -491,6 +522,7 @@ export function siteToolStep(name: string, input: unknown, data: SiteData): stri
     case "open_page": return `Opening ${text(fields.label, 40) || "the page"}`;
     case "suggest_options": return "Picking options";
     case "syllabus_code": return `Looking up ${text(fields.code, 20) || "the code"}`;
+    case "show_artifact": return `Drawing ${text(fields.title, 40) || "a visual"}`;
     default: return "Working";
   }
 }
@@ -545,6 +577,7 @@ export function runSiteTool(name: string, input: unknown, context: ToolContext):
     case "open_bank": return openBankTool(context, input);
     case "open_page": return openPageTool(context, input);
     case "suggest_options": return suggestOptionsTool(context, input);
+    case "show_artifact": return showArtifactTool(context, input);
     default: return error(`Unknown tool ${name}.`);
   }
 }

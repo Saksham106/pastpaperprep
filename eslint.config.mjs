@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Vendored, minified copy of pdfjs-dist's worker.
     "public/pdfjs/**",
+    // Vendored, minified Mermaid for Pepper's diagrams.
+    "public/helper-libs/**",
     // Generated JSON type declarations (scripts/generate-json-types.mjs).
     "**/*.d.json.ts",
   ]),

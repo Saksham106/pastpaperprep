@@ -80,7 +80,7 @@ describe("safeHelperPath", () => {
 
 describe("site tools", () => {
   it("keeps tool definitions strict and in a stable order (they are part of the cached prefix)", () => {
-    expect(SITE_TOOLS.map((tool) => ("name" in tool ? tool.name : ""))).toEqual(["search_site", "bank_details", "find_past_papers", "open_bank", "build_practice_set", "open_page", "syllabus_code", "suggest_options"]);
+    expect(SITE_TOOLS.map((tool) => ("name" in tool ? tool.name : ""))).toEqual(["search_site", "bank_details", "find_past_papers", "open_bank", "build_practice_set", "open_page", "syllabus_code", "suggest_options", "show_artifact"]);
     for (const tool of SITE_TOOLS) expect(tool).toMatchObject({ strict: true, input_schema: { additionalProperties: false } });
     expect(PEPPER_SYSTEM_PROMPT).not.toMatch(/\d{4}-\d{2}-\d{2}/);
   });
@@ -251,7 +251,7 @@ describe("runSiteAgent", () => {
     ]);
     const events: unknown[] = [];
     const result = await runSiteAgent({ api, model: "claude-opus-5-5", data: DATA, messages: buildSiteMessages({ page: "/", messages: [{ role: "user", text: "2024 number questions" }] }), send: (event) => events.push(event) });
-    expect(result).toEqual({ sentText: true, navigated: true, refused: false, rounds: expect.any(Number), stopped: null, toolCalls: expect.any(Number), toolErrors: 0, repeats: 0 });
+    expect(result).toEqual({ sentText: true, navigated: true, refused: false, rounds: expect.any(Number), stopped: null, toolCalls: expect.any(Number), toolErrors: 0, repeats: 0, visuals: 0 });
     expect(events).toEqual([
       { type: "step", label: "Checking IGCSE Maths 0580" },
       { type: "step", label: "Opening IGCSE Maths 0580" },

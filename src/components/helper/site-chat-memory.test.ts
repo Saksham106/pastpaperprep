@@ -37,6 +37,17 @@ describe("Pepper chat history", () => {
     expect(memory.recallSiteChat("u1", "q:igcse:q1")).toEqual([{ role: "user", text: "Mark my working.", photo: memory.PHOTO_SENT }]);
   });
 
+  it("keeps only a visual's title across a reload", async () => {
+    let memory = await reload();
+    const artifact = { kind: "html" as const, title: "Slider", content: "<input type=range><script>secret()</script>" };
+    memory.rememberSiteChat("u1", [{ role: "assistant", text: "Try the slider.", artifacts: [artifact] }]);
+    expect(memory.recallSiteChat("u1")[0].artifacts).toEqual([artifact]);
+    vi.runAllTimers();
+    expect(sessionStorage.getItem("ppp:pepper:v1:u1")).not.toContain("secret()");
+    memory = await reload();
+    expect(memory.recallSiteChat("u1")[0].artifacts).toEqual([{ kind: "html", title: "Slider", content: "" }]);
+  });
+
   it("never shows one account's chats to another, and deletes them when the account changes", async () => {
     let memory = await reload();
     memory.rememberSiteChat("u1", [{ role: "user", text: "from A" }]);

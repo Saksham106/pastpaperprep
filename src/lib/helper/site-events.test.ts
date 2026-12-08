@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { HelperStreamCutOff, streamPepper, type SiteHelperEvent } from "@/lib/helper/site-events";
+import { HelperStreamCutOff, parseSiteEvent, streamPepper, type SiteHelperEvent } from "@/lib/helper/site-events";
 
 /** A fetch that answers with these NDJSON lines and then closes the stream. */
 function serve(lines: string[]) {
@@ -29,5 +29,15 @@ describe("streamPepper", () => {
     await expect(streamPepper(input, () => {})).resolves.toBeUndefined();
     serve([JSON.stringify({ type: "error", message: "Busy", status: 503 })]);
     await expect(streamPepper(input, () => {})).resolves.toBeUndefined();
+  });
+});
+
+describe("visual events", () => {
+  it("passes a checked visual through and drops a malformed one", () => {
+    const artifact = { kind: "svg", title: "Circle", content: "<svg viewBox=\"0 0 1 1\"></svg>" };
+    expect(parseSiteEvent(JSON.stringify({ type: "artifact", artifact }))).toEqual({ type: "artifact", artifact });
+    expect(parseSiteEvent(JSON.stringify({ type: "artifact", artifact: { ...artifact, kind: "script" } }))).toBeNull();
+    expect(parseSiteEvent(JSON.stringify({ type: "artifact", artifact: { ...artifact, content: "<p>not svg</p>" } }))).toBeNull();
+    expect(parseSiteEvent(JSON.stringify({ type: "artifact" }))).toBeNull();
   });
 });

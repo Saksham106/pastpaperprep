@@ -110,6 +110,12 @@ const nextConfig: NextConfig = {
         { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
         { key: "X-Content-Type-Options", value: "nosniff" },
       ],
+    }, {
+      // Pepper's diagram library; the file name carries its version, so it never changes in place.
+      source: "/helper-libs/:file",
+      headers: [
+        { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+      ],
     }];
   },
   turbopack: {

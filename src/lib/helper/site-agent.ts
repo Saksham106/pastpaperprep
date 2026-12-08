@@ -116,7 +116,7 @@ export async function runSiteAgent(options: {
   tools?: Pick<ToolContext, "canBuild" | "builderQuestions" | "bankQuestions" | "seed">;
   /** Test hooks: the backstop, the wind-down point, the hard deadlines and the clock. */
   limits?: { maxRounds?: number; windDownRound?: number; windDownMs?: number; deadlineMs?: number; finalAnswerMs?: number; now?: () => number };
-}): Promise<{ sentText: boolean; navigated: boolean; refused: boolean; rounds: number; stopped: HelperStopReason | null; toolCalls: number; toolErrors: number; repeats: number }> {
+}): Promise<{ sentText: boolean; navigated: boolean; refused: boolean; rounds: number; stopped: HelperStopReason | null; toolCalls: number; toolErrors: number; repeats: number; visuals: number }> {
   const { api, model, data, send, signal } = options;
   const maxRounds = options.limits?.maxRounds ?? HELPER_SITE_MAX_ROUNDS;
   const windDownRound = options.limits?.windDownRound ?? HELPER_SITE_WIND_DOWN_ROUND;
@@ -134,7 +134,7 @@ export async function runSiteAgent(options: {
   let toolErrors = 0;
   let repeats = 0;
   let finalNext = false;
-  const summary = (refused: boolean, rounds: number) => ({ sentText, navigated: context.navigations > 0, refused, rounds, stopped, toolCalls, toolErrors, repeats });
+  const summary = (refused: boolean, rounds: number) => ({ sentText, navigated: context.navigations > 0, refused, rounds, stopped, toolCalls, toolErrors, repeats, visuals: context.artifacts ?? 0 });
   for (let round = 0; round < maxRounds; round += 1) {
     const lastRound = round === maxRounds - 1 || finalNext;
     const startedAt = Date.now();
@@ -261,6 +261,7 @@ export async function runSiteAgent(options: {
       // Options are cards and buttons only: nothing opens by itself.
       if ("offers" in outcome) for (const offer of outcome.offers ?? []) send({ type: "navigate", ...offer, offer: true });
       if ("replies" in outcome && outcome.replies?.length) send({ type: "replies", options: outcome.replies });
+      if ("artifact" in outcome && outcome.artifact) send({ type: "artifact", artifact: outcome.artifact });
       results.push({ type: "tool_result", tool_use_id: use.id, content: outcome.content, ...(outcome.isError ? { is_error: true } : {}) });
     }
     // Decide whether the next call is the last: the backstop, loop detection, or a long-running message. Pepper is told

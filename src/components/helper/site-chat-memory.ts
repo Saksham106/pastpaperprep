@@ -6,6 +6,7 @@
 //
 // Each chat also carries a random id, sent with every message so PostHog groups the chat into one session. It lives on
 // the thread itself, so it is restored, evicted and cleared with the chat, and says nothing about the person.
+import type { HelperArtifact } from "@/lib/helper/artifacts";
 import type { PepperQuestion } from "@/lib/helper/site-config";
 import type { PepperChoice, SiteNavigationEvent } from "@/lib/helper/site-events";
 
@@ -16,8 +17,9 @@ export type SiteOpened = Pick<SiteNavigationEvent, "path" | "label"> & { kind?: 
  * more: the reply was wound down before the job was done, so the chat offers Continue (ticket: sent with it, so it's free). choices: questions to pick from
  * (cards); replies: short answers to tap. All three only show under the latest reply.
  */
-export type SiteTurn = { role: "user" | "assistant"; text: string; opened?: SiteOpened[]; photo?: string; attached?: PepperQuestion; files?: SiteFile[]; more?: boolean; ticket?: string; choices?: PepperChoice[]; replies?: string[] };
+export type SiteTurn = { role: "user" | "assistant"; text: string; opened?: SiteOpened[]; photo?: string; attached?: PepperQuestion; files?: SiteFile[]; artifacts?: HelperArtifact[]; more?: boolean; ticket?: string; choices?: PepperChoice[]; replies?: string[] };
 
+/** artifacts: visuals under a reply. Only their kind and title are stored (content ""), so a reload shows a placeholder. */
 /** A photo that was sent but isn't kept: shown as a label, and resent as the photo note. */
 export const PHOTO_SENT = "sent";
 
@@ -85,6 +87,8 @@ function write(userId: string, threads: Threads): void {
       ...turn,
       ...(turn.photo ? { photo: PHOTO_SENT } : {}),
       ...(turn.files ? { files: turn.files.map(({ kind, name }) => ({ kind, name })) } : {}),
+      // A visual can be tens of kilobytes: only its title is kept.
+      ...(turn.artifacts ? { artifacts: turn.artifacts.map(({ kind, title }) => ({ kind, title, content: "" })) } : {}),
     })),
     ...(chat ? [chat] : []),
   ]);

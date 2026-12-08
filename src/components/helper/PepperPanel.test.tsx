@@ -15,6 +15,8 @@ vi.mock("@/lib/helper/credits-client", () => ({ loadHelperCredits: creditsClient
 vi.mock("@/lib/paper-pdf-library", () => ({
   loadPaperPdfLibrary: async () => ({ GlobalWorkerOptions: {}, getDocument: () => ({ promise: Promise.resolve({ numPages: 2 }), destroy: async () => {} }) }),
 }));
+// Mermaid draws on the page in a real browser; here it returns a fixed drawing.
+vi.mock("@/components/helper/mermaid", () => ({ renderMermaid: async () => "<svg viewBox=\"0 0 1 1\"><text>drawn</text></svg>" }));
 vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: track, browserGuestAnalyticsId: guestAnalyticsId }));
 // A plain anchor, like the AA snapshot test: navigation is observed through the click it receives.
 vi.mock("next/link", () => ({
@@ -459,5 +461,61 @@ describe("PepperPanel files", () => {
     await userEvent.click(await screen.findByRole("button", { name: "Attach photos or PDFs" }));
     expect(await screen.findByText("Photos and PDFs come with a free account.")).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("PepperPanel visuals", () => {
+  const fetchMock = vi.fn();
+  beforeEach(() => {
+    vi.clearAllMocks();
+    auth.user = { id: "u1" };
+    auth.listeners = [];
+    forgetSiteChat();
+    forgetGuestChat();
+    window.history.replaceState(null, "", "/");
+    vi.stubGlobal("fetch", fetchMock);
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  const svg = { kind: "svg", title: "y = x²", content: "<svg viewBox=\"0 0 10 10\"><path d=\"M0 10 Q5 -10 10 10\"/></svg>" };
+  const flow = { kind: "mermaid", title: "Photosynthesis", content: "flowchart TD\n A --> B" };
+
+  it("shows each visual in a sandboxed frame under the reply, and names it in later history", async () => {
+    fetchMock.mockResolvedValue(ndjson([{ type: "artifact", artifact: svg }, { type: "artifact", artifact: flow }, { type: "text", text: "See the graph below." }, { type: "done" }]));
+    render(panel());
+    await userEvent.type(await screen.findByRole("textbox", { name: "Message Pepper" }), "Graph y = x²");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(await screen.findByText("See the graph below.")).toBeInTheDocument();
+    const graph = await screen.findByTitle("y = x²");
+    expect(graph.tagName).toBe("IFRAME");
+    // Scripts only: never allow-same-origin, so a visual can't reach the page, cookies or storage.
+    expect(graph.getAttribute("sandbox")).toBe("allow-scripts");
+    expect(graph.getAttribute("srcdoc")).toContain("M0 10 Q5 -10 10 10");
+    expect(graph.getAttribute("srcdoc")).toContain("default-src 'none'");
+    const diagram = await screen.findByTitle("Photosynthesis");
+    await waitFor(() => expect(diagram.getAttribute("srcdoc")).toContain("<text>drawn</text>"));
+    expect(track).toHaveBeenCalledWith("helper_result", expect.objectContaining({ visuals: 2, visualKinds: "svg,mermaid" }));
+
+    await userEvent.type(screen.getByRole("textbox", { name: "Message Pepper" }), "Make it steeper");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    const second = JSON.parse(fetchMock.mock.calls[1][1].body as string) as { messages: Array<{ role: string; text: string }> };
+    expect(second.messages[1]).toEqual({ role: "assistant", text: "See the graph below.\n[Showed a svg visual \"y = x²\", a mermaid visual \"Photosynthesis\"]" });
+    expect(JSON.stringify(second)).not.toContain("Q5 -10");
+  });
+
+  it("sizes the frame from its own height message only", async () => {
+    fetchMock.mockResolvedValueOnce(ndjson([{ type: "artifact", artifact: svg }, { type: "text", text: "Here." }, { type: "done" }]));
+    render(panel());
+    await userEvent.type(await screen.findByRole("textbox", { name: "Message Pepper" }), "Graph it");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    const frame = await screen.findByTitle("y = x²") as HTMLIFrameElement;
+    const token = frame.getAttribute("srcdoc")!.match(/t="([0-9a-f]+)"/)![1];
+    act(() => { window.dispatchEvent(new MessageEvent("message", { data: { pepperArtifact: token, height: 333 }, source: frame.contentWindow })); });
+    expect(frame.style.height).toBe("333px");
+    // Another window, or the wrong token, changes nothing.
+    act(() => { window.dispatchEvent(new MessageEvent("message", { data: { pepperArtifact: token, height: 900 }, source: window })); });
+    act(() => { window.dispatchEvent(new MessageEvent("message", { data: { pepperArtifact: "nope", height: 900 }, source: frame.contentWindow })); });
+    expect(frame.style.height).toBe("333px");
   });
 });

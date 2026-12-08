@@ -52,7 +52,7 @@ import { POST } from "@/app/api/helper/route";
 import { HelperAccessError } from "@/lib/helper/context";
 import { issueContinueTicket, readContinueTicket } from "@/lib/helper/continue-ticket";
 import { HELPER_INCOMPLETE_MARKING, HELPER_MODE_INSTRUCTIONS } from "@/lib/helper/prompt";
-import { HELPER_CONTINUE_TEXT } from "@/lib/helper/site-config";
+import { HELPER_CONTINUE_TEXT, VISUAL_ONLY_TEXT } from "@/lib/helper/site-config";
 import { blankPdf, pdfDataUrl } from "../../../../test/pdf-fixture";
 
 const CHARGE = "11111111-1111-4111-8111-111111111111";
@@ -347,6 +347,23 @@ describe("POST /api/helper Continue", () => {
     mocks.stream.mockImplementation(() => fakeStream(["Picking up: step 3."]));
   });
   afterEach(() => vi.unstubAllEnvs());
+
+  it("never charges a reply that was only a visual, and says what it's for", async () => {
+    let call = 0;
+    mocks.stream.mockImplementation(() => {
+      call += 1;
+      if (call > 1) return { async *[Symbol.asyncIterator]() { /* no words */ }, finalMessage: async () => ({ model: "claude-sonnet-5-5", stop_reason: "end_turn", content: [], usage: { input_tokens: 1, output_tokens: 1 } }) };
+      return {
+        async *[Symbol.asyncIterator]() { /* no words */ },
+        finalMessage: async () => ({ model: "claude-sonnet-5-5", stop_reason: "tool_use", content: [{ type: "tool_use", id: "t1", name: "show_artifact", input: { kind: "mermaid", title: "Cycle", content: "flowchart TD\n  A -->" } }], usage: { input_tokens: 1, output_tokens: 1 } }),
+      };
+    });
+    const sent = await events(await POST(request(siteBody("draw the water cycle"))));
+    expect(sent.map((event) => event.type)).toEqual(expect.arrayContaining(["artifact", "text", "done"]));
+    expect(sent.find((event) => event.type === "text")).toMatchObject({ text: VISUAL_ONLY_TEXT });
+    expect(sent.some((event) => event.type === "error")).toBe(false);
+    expect(mocks.adminRpc).toHaveBeenCalledWith("release_helper_credits", { p_user_id: "user-1", p_charge_id: CHARGE });
+  });
 
   it("gives a wound-down reply a ticket that only the server can read", async () => {
     looping();
