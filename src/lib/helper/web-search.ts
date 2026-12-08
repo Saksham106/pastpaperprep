@@ -12,9 +12,6 @@ export const PEPPER_BLOCKED_DOMAINS: readonly string[] = [
   "chegg.com", "brainly.com", "brainly.in", "quizlet.com", "coursehero.com", "studocu.com", "doubtnut.com", "toppr.com", "byjus.com", "vedantu.com",
 ];
 
-/** Searches one model call may make (the API's own cap), and searches one message may make in all. */
-export const HELPER_SEARCHES_PER_CALL = 3;
-export const HELPER_SEARCHES_PER_MESSAGE = 5;
 /** Most source links under one reply. */
 export const HELPER_MAX_SOURCES = 5;
 

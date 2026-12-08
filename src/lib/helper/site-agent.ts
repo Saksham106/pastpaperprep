@@ -5,7 +5,7 @@ import { HELPER_SITE_DEADLINE_MS, HELPER_SITE_FINAL_ANSWER_MS, HELPER_SITE_MAX_R
 import type { SiteHelperEvent } from "@/lib/helper/site-events";
 import { PEPPER_SYSTEM_PROMPT } from "@/lib/helper/pepper-prompt";
 import { PEPPER_SITE_KNOWLEDGE } from "@/lib/helper/site-knowledge";
-import { collectSources, HELPER_SEARCHES_PER_CALL, HELPER_SEARCHES_PER_MESSAGE, PEPPER_BLOCKED_DOMAINS } from "@/lib/helper/web-search";
+import { collectSources, PEPPER_BLOCKED_DOMAINS } from "@/lib/helper/web-search";
 import { buildPracticeSetTool, runSiteTool, siteToolStep, SITE_TOOLS, syllabusCodeTool, type SiteData, type ToolContext } from "@/lib/helper/site-tools";
 
 /** Per model call: room for a full worked explanation or a marking breakdown. Only what is written is billed. */
@@ -97,20 +97,32 @@ export function withoutPlaceholderLine(text: string): string {
 
 /**
  * Anthropic's web search, run on its servers inside a model call. Other revision sites never come back; the pages Pepper
- * cites are sent to the browser as source links. Last in the tool list, after Pepper's own tools.
+ * cites are sent to the browser as source links. Last in the tool list, after Pepper's own tools. No search limit of our
+ * own (owner decision 2026-12-07: watch usage first); a message's model calls are bounded by the round backstop.
  */
 export const PEPPER_WEB_SEARCH: Anthropic.Beta.BetaToolUnion = {
   type: "web_search_20260209",
   name: "web_search",
-  max_uses: HELPER_SEARCHES_PER_CALL,
   blocked_domains: [...PEPPER_BLOCKED_DOMAINS],
 };
-const PEPPER_TOOLS: Anthropic.Beta.BetaToolUnion[] = [...SITE_TOOLS, PEPPER_WEB_SEARCH];
 /** Haiku models only take the basic search tool (no dynamic filtering). */
-const PEPPER_TOOLS_HAIKU: Anthropic.Beta.BetaToolUnion[] = [...SITE_TOOLS, { type: "web_search_20250305", name: "web_search", max_uses: HELPER_SEARCHES_PER_CALL, blocked_domains: [...PEPPER_BLOCKED_DOMAINS] }];
+const HAIKU_WEB_SEARCH: Anthropic.Beta.BetaToolUnion = { type: "web_search_20250305", name: "web_search", blocked_domains: [...PEPPER_BLOCKED_DOMAINS] };
 
-/** Told to Pepper once the message has used its searches: the tool stays in the list (it's in the cached prefix). */
-export const SEARCHES_USED_NOTE = "[Operator note: you've used all the web searches for this message. Don't search again; answer with what you found.]";
+/** Pepper's tools for a model: its own, plus web search unless this message has none (files, a photo, a question). */
+function pepperTools(model: string, webSearch: boolean): Anthropic.Beta.BetaToolUnion[] {
+  if (!webSearch) return SITE_TOOLS;
+  return [...SITE_TOOLS, model.includes("haiku") ? HAIKU_WEB_SEARCH : PEPPER_WEB_SEARCH];
+}
+
+/**
+ * Whether a reply ends with a server tool call still to run: a paused turn, or a web search asked for alongside one of
+ * Pepper's own tools (the API runs it in the next call). The next call must then keep the tools on.
+ */
+export function pendingServerTool(message: Pick<Anthropic.Beta.BetaMessage, "stop_reason" | "content">): boolean {
+  if (message.stop_reason === "pause_turn") return true;
+  const done = new Set(message.content.flatMap((block) => "tool_use_id" in block && typeof block.tool_use_id === "string" ? [block.tool_use_id] : []));
+  return message.content.some((block) => block.type === "server_tool_use" && !done.has(block.id));
+}
 
 /** The shared cached prefix: Pepper's rules, then the help notes (server-only, so the browser never loads them). */
 const PEPPER_SYSTEM = `${PEPPER_SYSTEM_PROMPT}\n\n${PEPPER_SITE_KNOWLEDGE}`;
@@ -130,6 +142,8 @@ export async function runSiteAgent(options: {
   usage?: Record<string, string | boolean>;
   /** Called once per model call (also when it throws) with counts and timing only, never text. */
   onRound?: (stats: HelperRoundStats) => void;
+  /** Offer web search (default on). Off for messages with files, a photo or an attached question. */
+  webSearch?: boolean;
   /** Which banks the student's plan covers, for building practice sets; plus test hooks. */
   tools?: Pick<ToolContext, "canBuild" | "builderQuestions" | "bankQuestions" | "seed">;
   /** Test hooks: the backstop, the wind-down point, the hard deadlines and the clock. */
@@ -152,7 +166,10 @@ export async function runSiteAgent(options: {
   let toolErrors = 0;
   let repeats = 0;
   let finalNext = false;
+  // The last reply left a server tool call to run (a paused search): the next call carries on from it, tools on.
+  let pending = false;
   let searches = 0;
+  const tools = pepperTools(model, options.webSearch !== false);
   // Every page cited this message, in order; sent once as source links when the reply ends.
   const cited: unknown[] = [];
   let sourcesSent = 0;
@@ -196,9 +213,10 @@ export async function runSiteAgent(options: {
       system: [{ type: "text", text: PEPPER_SYSTEM, cache_control: { type: "ephemeral" } }],
       // Also cache the conversation so far: each tool round re-sends it, and the next round reads it from cache.
       cache_control: { type: "ephemeral" },
-      tools: model.includes("haiku") ? PEPPER_TOOLS_HAIKU : PEPPER_TOOLS,
-      // The last round must answer in words, so a looping model still ends with a reply.
-      ...(lastRound ? { tool_choice: { type: "none" as const } } : {}),
+      tools,
+      // The last round must answer in words, so a looping model still ends with a reply; unless a search is still
+      // to run, which needs the tools on.
+      ...(lastRound && !pending ? { tool_choice: { type: "none" as const } } : {}),
       messages,
       // Sonnet 5.5 at medium effort (owner decision, 2026-11-25).
       output_config: { effort: "medium" },
@@ -231,9 +249,12 @@ export async function runSiteAgent(options: {
         ...(!cancelled && typeof status === "number" ? { httpStatus: status } : {}),
       });
       if (timedOut && !lastRound) {
-        // Out of time for tools: one last call answers with what it has (Continue picks up the rest).
+        // Out of time for tools: one last call answers with what it has (Continue picks up the rest). A paused search
+        // can't be resumed with tools off, so it is dropped and the call answers from the student's last turn.
         stopped = "time";
         finalNext = true;
+        if (messages[messages.length - 1].role === "assistant") messages.pop();
+        pending = false;
         messages[messages.length - 1] = withNote(messages[messages.length - 1], LAST_ROUND_NOTE);
         continue;
       }
@@ -242,6 +263,8 @@ export async function runSiteAgent(options: {
         stopped = "time";
         return summary(false, round + 1);
       }
+      // Cut off: the pages already cited still go out with the words already written.
+      if (!cancelled) sendSources();
       throw error;
     } finally {
       clearTimeout(timeout);
@@ -266,11 +289,11 @@ export async function runSiteAgent(options: {
       if (sentText) send({ type: "text", text: HELPER_SITE_CUT_OFF });
       return summary(!sentText, round + 1);
     }
-    // A long server-side search turn pauses: send it back as it is and the model carries on from there.
+    pending = pendingServerTool(final);
+    // A long server-side search turn pauses: send it back exactly as it is (nothing added after it) and the model carries
+    // on from there.
     if (final.stop_reason === "pause_turn" && !lastRound) {
       messages.push({ role: "assistant", content: final.content });
-      // Out of searches: the next call answers, with tools off.
-      if (searches >= HELPER_SEARCHES_PER_MESSAGE) { finalNext = true; messages.push({ role: "user", content: [{ type: "text", text: LAST_ROUND_NOTE }] }); }
       continue;
     }
     if (final.stop_reason !== "tool_use" || !toolUses.length || lastRound) return summary(false, round + 1);
@@ -311,10 +334,8 @@ export async function runSiteAgent(options: {
     const reason: HelperStopReason | null = round + 1 === maxRounds - 1 ? "rounds" : guard.stuck ?? (stopped === "time" || now() - began >= windDownMs ? "time" : null);
     if (reason) { stopped = reason; finalNext = true; }
     const note = finalNext ? LAST_ROUND_NOTE : round + 1 >= windDownRound - 1 ? WIND_DOWN_NOTE : null;
-    const searchNote = !finalNext && searches >= HELPER_SEARCHES_PER_MESSAGE ? SEARCHES_USED_NOTE : null;
-    const notes = [note, searchNote].filter((text): text is string => Boolean(text)).map((text) => ({ type: "text" as const, text }));
     // All results in one message, so parallel calls stay parallel.
-    messages.push({ role: "user", content: [...results, ...notes] });
+    messages.push({ role: "user", content: [...results, ...(note ? [{ type: "text" as const, text: note }] : [])] });
   }
   return summary(false, maxRounds);
 }

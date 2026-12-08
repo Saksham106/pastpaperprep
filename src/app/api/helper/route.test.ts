@@ -128,12 +128,15 @@ describe("POST /api/helper (one Pepper for every surface)", () => {
   });
 
 
-  it("uses one shared cached prefix:the same system prompt and tools with or without a question", async () => {
+  it("uses one shared cached prefix: the same system prompt and tools with or without a question, bar web search", async () => {
     await (await POST(request(siteBody()))).text();
     await (await POST(request(questionBody()))).text();
     const [site, question] = mocks.stream.mock.calls.map(([params]) => params as Record<string, unknown>);
     expect(site.system).toEqual(question.system);
-    expect(site.tools).toEqual(question.tools);
+    // Web search is for public facts only: not with an attached question (or the student's own files).
+    const names = (tools: unknown) => (tools as Array<{ name: string }>).map((tool) => tool.name);
+    expect(names(site.tools).at(-1)).toBe("web_search");
+    expect(names(question.tools)).toEqual(names(site.tools).slice(0, -1));
     expect(site).toMatchObject({ model: "claude-sonnet-5-5", output_config: { effort: "medium" }, cache_control: { type: "ephemeral" } });
     // The question's materials come after the shared prefix, as their own cached block.
     const first = (question.messages as Array<{ role: string; content: unknown }>)[0];
@@ -236,6 +239,7 @@ describe("POST /api/helper (one Pepper for every surface)", () => {
     await events(await POST(request({ page: "/", messages: [{ role: "user", text: "IGCSE Maths" }], files })));
     expect(consumeCalls()[0][1]).toMatchObject({ p_cost: 20 });
     const sent = JSON.stringify(mocks.stream.mock.calls[0][0].messages);
+    expect((mocks.stream.mock.calls[0][0].tools as Array<{ name: string }>).some((tool) => tool.name === "web_search")).toBe(false);
     expect(sent).toContain('"type":"document"');
     expect(sent).toContain("Ravi Paper 2.pdf");
     await mocks.after.mock.calls[0][0];

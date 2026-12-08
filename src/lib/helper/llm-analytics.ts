@@ -131,7 +131,7 @@ export function buildGenerationProperties(
   if (typeof meta.refused === "boolean") properties.refused = meta.refused;
   if (typeof meta.navigated === "boolean") properties.navigated = meta.navigated;
   if (round.cancelled === true) properties.cancelled = true;
-  if (typeof round.webSearches === "number" && Number.isInteger(round.webSearches) && round.webSearches > 0 && round.webSearches <= 50) properties.web_searches = round.webSearches;
+  if (typeof round.webSearches === "number" && Number.isInteger(round.webSearches) && round.webSearches > 0 && round.webSearches <= 1000) properties.web_searches = round.webSearches;
   if (typeof meta.creditsReserved === "number" && Number.isFinite(meta.creditsReserved) && meta.creditsReserved >= 0) properties.credits_reserved = meta.creditsReserved;
   if (typeof meta.creditsSpent === "number" && Number.isFinite(meta.creditsSpent) && meta.creditsSpent >= 0) properties.credits_spent = meta.creditsSpent;
   if (typeof meta.tier === "string" && SAFE_WORD.test(meta.tier)) properties.tier = meta.tier;

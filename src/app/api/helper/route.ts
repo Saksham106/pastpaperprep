@@ -308,6 +308,8 @@ async function handlePOST(request: Request) {
           usage: { surface, mode: parsed.mode, photo: Boolean(parsed.image), ...(parsed.files ? { files: true } : {}), ...(question ? { bank: question.bank } : {}), guest: !userId },
           // Practice sets follow the paper builder's rule: only banks the student's plan covers (none for a guest).
           tools: { canBuild: (bank) => Boolean(userId) && hasBankAccess(bank as BankSlug, entitlements) },
+          // Web search is for public facts: never offered with the student's own files or photo, or an attached question.
+          webSearch: !attachments && !context,
         });
         outcome.refused = result.refused;
         outcome.navigated = outcome.navigated || result.navigated;
