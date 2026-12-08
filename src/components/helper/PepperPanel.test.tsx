@@ -88,7 +88,7 @@ describe("PepperPanel from the floating button (no question)", () => {
       { type: "done", guest: { left: 4, limit: 15 } },
     ]));
     render(panel());
-    await userEvent.click(await screen.findByRole("button", { name: "What's free?" }));
+    await userEvent.click(await screen.findByRole("button", { name: /^What's free\?/ }));
     expect(await screen.findByText("Every past paper is free.")).toBeInTheDocument();
     expect(JSON.parse(fetchMock.mock.calls[0][1].body as string).messages).toEqual([{ role: "user", text: "What can I use for free?" }]);
     expect(screen.queryByText(/free messages/)).not.toBeInTheDocument();
@@ -147,15 +147,42 @@ describe("PepperPanel from the floating button (no question)", () => {
     second.unmount();
     auth.user = { id: "u1" };
     render(panel());
-    expect(await screen.findByRole("button", { name: "Make a practice set" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: /^Make a practice set/ })).toBeInTheDocument();
     expect(screen.queryByText("Hello guest.")).not.toBeInTheDocument();
+  });
+
+  it("opens a restored chat at its newest message, and a new chat at the top", async () => {
+    auth.user = null;
+    fetchMock.mockResolvedValueOnce(ndjson([{ type: "text", text: "Hello guest." }, { type: "done", guest: { left: 4, limit: 15 } }]));
+    const first = render(panel());
+    await userEvent.type(await screen.findByRole("textbox"), "hi{Enter}");
+    await screen.findByText("Hello guest.");
+    first.unmount();
+    const height = vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockReturnValue(900);
+    const { container } = render(panel());
+    await screen.findByText("Hello guest.");
+    const list = container.querySelector("[aria-live]") as HTMLElement;
+    await waitFor(() => expect(list.scrollTop).toBe(900));
+    await userEvent.click(screen.getByRole("button", { name: "New chat" }));
+    expect(list.scrollTop).toBe(0);
+    height.mockRestore();
   });
 
   it("fills the box from a starter without sending", async () => {
     render(panel());
-    await userEvent.click(await screen.findByRole("button", { name: "Find a past paper" }));
-    expect(screen.getByRole("textbox")).toHaveValue("Open the past paper for ");
+    await userEvent.click(await screen.findByRole("button", { name: /^Find questions or a paper/ }));
+    expect(screen.getByRole("textbox")).toHaveValue("Find me ");
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("opens the file picker from Check my working", async () => {
+    const click = vi.spyOn(HTMLInputElement.prototype, "click").mockImplementation(() => {});
+    render(panel());
+    await userEvent.click(await screen.findByRole("button", { name: /^Check my working/ }));
+    expect(screen.getByRole("textbox")).toHaveValue("");
+    expect(click.mock.contexts[0]).toMatchObject({ accept: "image/*,application/pdf", multiple: true });
+    expect(fetchMock).not.toHaveBeenCalled();
+    click.mockRestore();
   });
 
   it("streams the reply and opens the page by clicking its card, so link guards apply", async () => {
@@ -268,9 +295,9 @@ describe("PepperPanel from the floating button (no question)", () => {
     const sent = JSON.parse(fetchMock.mock.calls[1][1].body as string);
     expect(sent.messages[1]).toEqual({ role: "assistant", text: "Here you go.\n[Opened Calculus: /banks/ib-hl/topics/calculus]" });
 
-    await userEvent.click(screen.getByRole("button", { name: "Clear chat" }));
+    await userEvent.click(screen.getByRole("button", { name: "New chat" }));
     expect(screen.queryByText("AA HL calculus")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Find questions" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Find questions or a paper/ })).toBeInTheDocument();
     watch.stop();
   });
 

@@ -19,7 +19,7 @@ vi.mock("@/lib/supabase/browser", () => ({
 
 import { forgetSiteChat } from "@/components/helper/site-chat-memory";
 import { PepperPanel } from "@/components/helper/PepperPanel";
-import { HELPER_NAME, HELPER_PHOTO_NOTE } from "@/lib/helper/config";
+import { HELPER_GUIDE_PROMPT, HELPER_NAME, HELPER_PHOTO_NOTE } from "@/lib/helper/config";
 
 // Pepper opened from a question: that question is attached (the same panel as the floating button's).
 const question = { bank: "igcse", questionId: "q1", label: "2021 June · Paper 4 · Question 3", freePreview: true };
@@ -104,6 +104,15 @@ describe("PepperPanel with a question attached", () => {
     expect(track).toHaveBeenCalledWith("helper_chip", expect.objectContaining({ chip: "hint" }));
   });
 
+  it("starts a guided walk-through as a chat message", async () => {
+    fetchMock.mockResolvedValueOnce(streamResponse(["Start with part (a)."]));
+    render(<HelperPanel {...props} />);
+    await userEvent.click(await screen.findByRole("button", { name: /^Guide me through it/ }));
+    await screen.findByText("Start with part (a).");
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body as string)).toMatchObject({ mode: "chat", messages: [{ role: "user", text: HELPER_GUIDE_PROMPT }] });
+    expect(track).toHaveBeenCalledWith("helper_chip", expect.objectContaining({ chip: "guide" }));
+  });
+
   it("sends the conversation so far with a typed follow-up", async () => {
     fetchMock.mockResolvedValueOnce(streamResponse(["Expand the bracket."])).mockResolvedValueOnce(streamResponse(["Because the sign flips."]));
     render(<HelperPanel {...props} />);
@@ -133,7 +142,7 @@ describe("PepperPanel with a question attached", () => {
     fetchMock.mockResolvedValueOnce(streamResponse(["Mark: 2 / 3\n\nNearly."]));
     render(<HelperPanel {...props} />);
     await userEvent.type(await screen.findByRole("textbox", { name: `Message ${HELPER_NAME}` }), "x = 4");
-    await userEvent.click(await screen.findByRole("button", { name: /^Mark my photo/ }));
+    await userEvent.click(await screen.findByRole("button", { name: /^Mark my working/ }));
     await screen.findByText("Nearly.");
     expect(JSON.parse(fetchMock.mock.calls[0][1].body as string)).toMatchObject({ mode: "mark", messages: [{ role: "user", text: "x = 4" }] });
     expect(track).toHaveBeenCalledWith("helper_result", expect.objectContaining({ mode: "mark", score: 2, total: 3 }));
@@ -145,9 +154,9 @@ describe("PepperPanel with a question attached", () => {
     vi.spyOn(HTMLCanvasElement.prototype, "toDataURL").mockReturnValue("data:image/jpeg;base64,AAAA");
     fetchMock.mockResolvedValueOnce(streamResponse(["Mark: 0 / 1"])).mockResolvedValueOnce(streamResponse(["Sure."]));
     const { container } = render(<HelperPanel {...props} />);
-    await screen.findByRole("button", { name: /^Mark my photo/ });
+    await screen.findByRole("button", { name: /^Mark my working/ });
     await userEvent.upload(container.querySelector('input[type="file"]') as HTMLInputElement, new File(["x"], "w.jpg", { type: "image/jpeg" }));
-    await userEvent.click(await screen.findByRole("button", { name: /^Mark my photo/ }));
+    await userEvent.click(await screen.findByRole("button", { name: /^Mark my working/ }));
     await screen.findByRole("img", { name: "Marked 0 out of 1" });
     expect(JSON.parse(fetchMock.mock.calls[0][1].body as string).image).toBe("data:image/jpeg;base64,AAAA");
     await userEvent.type(screen.getByRole("textbox", { name: `Message ${HELPER_NAME}` }), "Why?{Enter}");

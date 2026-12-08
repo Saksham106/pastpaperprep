@@ -22,12 +22,19 @@ export function helperBoard(bank: string): HelperBoard {
 export const HELPER_MODES = ["hint", "explain", "mark", "chat"] as const;
 export type HelperMode = (typeof HELPER_MODES)[number];
 
-/** The tiles shown before the first message, in this order and with equal weight: each sends a ready-made request. */
+/**
+ * The rows shown before the first message on a question, least help first: each sends a ready-made request.
+ * "Guide me" is a chat message (the chat rules coach one step at a time); it's what students type most.
+ */
 export const HELPER_CHIPS = [
-  { mode: "explain", label: "Explain the whole answer" },
-  { mode: "mark", label: "Mark my photo" },
-  { mode: "hint", label: "Give me a hint" },
-] as const satisfies ReadonlyArray<{ mode: HelperMode; label: string }>;
+  { id: "guide", mode: "chat", label: "Guide me through it", hint: "One step at a time" },
+  { id: "hint", mode: "hint", label: "Give me a hint", hint: "A nudge, not the answer" },
+  { id: "explain", mode: "explain", label: "Explain the whole answer", hint: "Every mark, step by step" },
+  { id: "mark", mode: "mark", label: "Mark my working", hint: "Send a photo, marked point by point" },
+] as const satisfies ReadonlyArray<{ id: string; mode: HelperMode; label: string; hint: string }>;
+export type HelperChip = (typeof HELPER_CHIPS)[number];
+
+export const HELPER_GUIDE_PROMPT = "Guide me through it, one step at a time.";
 
 /** The text shown as the student's own message when a chip is used. */
 export const HELPER_CHIP_PROMPTS: Readonly<Record<Exclude<HelperMode, "chat">, string>> = {
