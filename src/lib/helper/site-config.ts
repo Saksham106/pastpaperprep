@@ -63,3 +63,6 @@ export type PepperOpenDetail = { question: PepperQuestion | null; opener?: HTMLE
  */
 export const BANK_OPEN_EVENT = "pastpaperprep:bank-open";
 export type BankOpenDetail = { bank: string; search: string; handled?: boolean };
+
+/** Sent after a reply that was only a visual, with no words: those replies are free, since a visual can fail to draw. */
+export const VISUAL_ONLY_TEXT = "Here's the visual. Ask me anything about it, or if it didn't draw, ask me to explain it in words.";

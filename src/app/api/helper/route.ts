@@ -21,7 +21,7 @@ import { pdfPagesProblem } from "@/lib/helper/pdf-pages";
 import { parsePepperRequest } from "@/lib/helper/pepper-request";
 import { HELPER_MAX_REPLIES, type PepperChoice } from "@/lib/helper/site-events";
 import { HELPER_SITE_CUT_OFF, runSiteAgent, type HelperStopReason, type Send } from "@/lib/helper/site-agent";
-import { HELPER_CONTINUE_TEXT } from "@/lib/helper/site-config";
+import { HELPER_CONTINUE_TEXT, VISUAL_ONLY_TEXT } from "@/lib/helper/site-config";
 import { siteShortcut } from "@/lib/helper/site-shortcut";
 import type { SiteNavigation } from "@/lib/helper/site-tools";
 import { helperTier } from "@/lib/helper/tier";
@@ -321,6 +321,21 @@ async function handlePOST(request: Request) {
           outcome.creditsSpent = 0;
           send({ type: "error", message: REFUSED, status: 422 });
         } else {
+          if (!result.sentText && !result.navigated) {
+            // Only a visual, with no words. A visual can still fail to draw in the browser (a slip in a diagram's
+            // syntax), so a picture alone is never charged, and a line of text says what it's for.
+            send({ type: "text", text: VISUAL_ONLY_TEXT });
+            conversation.output += `\n${VISUAL_ONLY_TEXT}`;
+            if ((await giveBack()) !== false) {
+              outcome.creditsSpent = 0;
+              if (charge.kind === "account") {
+                const balance = await readHelperCredits(supabase as never, charge.userId, tier as Exclude<typeof tier, "guest">).catch(() => null);
+                if (balance) credits = { tier: balance.tier, weekly: balance.weekly, planLeft: balance.planLeft, packLeft: balance.packLeft, resetsAt: balance.resetsAt };
+              } else {
+                guestLeft += 1;
+              }
+            }
+          }
           if (userId && question && context && parsed.mode === "mark") {
             const result = await savePepperMark(userId, question, context, replyText);
             if (result) send({ type: "score", bank: question.bank, questionId: question.questionId, result });
