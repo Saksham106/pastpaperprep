@@ -3,7 +3,7 @@ import {
 } from "@/lib/helper/config";
 import type { HelperImage, HelperTurn } from "@/lib/helper/request";
 import { GUEST_ANALYTICS_ID } from "@/lib/analytics-consent";
-import { cleanFileName, HELPER_MAX_FILES, HELPER_MAX_FILES_CHARS, HELPER_MAX_PDF_PAGES, roughPdfPages, type HelperFile } from "@/lib/helper/files";
+import { cleanFileName, HELPER_MAX_FILES, HELPER_MAX_FILES_CHARS, type HelperFile } from "@/lib/helper/files";
 
 /** One message to Pepper, from any surface. A question is attached when Pepper was opened from that question. */
 export type PepperRequest = {
@@ -121,11 +121,13 @@ function onScreen(ids: unknown[]): { visible?: string[] } {
   return valid.length ? { visible: valid } : {};
 }
 
-/** The + button's files: 1 to HELPER_MAX_FILES photos or PDFs as data URLs, within the size and page limits. */
+/**
+ * The + button's files: 1 to HELPER_MAX_FILES photos or PDFs as data URLs, within the size limit. PDF pages are counted
+ * by the route (countPdfPages), which can say which limit a file broke.
+ */
 function parseFiles(value: unknown): HelperFile[] | null {
   if (!Array.isArray(value) || value.length < 1 || value.length > HELPER_MAX_FILES) return null;
   let chars = 0;
-  let pages = 0;
   const parsed: HelperFile[] = [];
   for (const file of value) {
     if (!isRecord(file) || typeof file.dataUrl !== "string") return null;
@@ -134,10 +136,7 @@ function parseFiles(value: unknown): HelperFile[] | null {
     const match = FILE_URL.exec(file.dataUrl);
     if (!match) return null;
     if (match[1] === "application/pdf") {
-      const bytes = Buffer.from(match[2], "base64");
-      if (bytes.subarray(0, 5).toString("latin1") !== "%PDF-") return null;
-      pages += roughPdfPages(bytes);
-      if (pages > HELPER_MAX_PDF_PAGES) return null;
+      if (Buffer.from(match[2].slice(0, 8), "base64").subarray(0, 5).toString("latin1") !== "%PDF-") return null;
       parsed.push({ kind: "pdf", name: cleanFileName(file.name, "pdf"), mediaType: "application/pdf", data: match[2] });
     } else {
       parsed.push({ kind: "image", name: cleanFileName(file.name, "image"), mediaType: match[1] as HelperImage["mediaType"], data: match[2] });

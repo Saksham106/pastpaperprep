@@ -17,6 +17,7 @@ import { captureHelperGenerations, type HelperConversation, type HelperRoundStat
 import { HELPER_OPENED_NOTE } from "@/lib/helper/pepper-prompt";
 import { savePepperMark } from "@/lib/helper/pepper-mark";
 import { buildPepperMessages } from "@/lib/helper/pepper-prompt";
+import { pdfPagesProblem } from "@/lib/helper/pdf-pages";
 import { parsePepperRequest } from "@/lib/helper/pepper-request";
 import { HELPER_MAX_REPLIES, type PepperChoice } from "@/lib/helper/site-events";
 import { HELPER_SITE_CUT_OFF, runSiteAgent, type HelperStopReason, type Send } from "@/lib/helper/site-agent";
@@ -100,6 +101,10 @@ async function handlePOST(request: Request) {
   // (Ask Pepper on a free question, or one they name): loadHelperContext refuses the rest. Photos stay behind an account.
   // Photos and files come with a free account.
   if (!userId && (parsed.image || parsed.files)) return jsonError("Sign in required", 401);
+  if (parsed.files) {
+    const problem = await pdfPagesProblem(parsed.files);
+    if (problem) return jsonError(problem, 400);
+  }
   const attachments = Boolean(parsed.image || parsed.files);
   const fileCounts = parsed.files ? { files: parsed.files.length, pdfs: parsed.files.filter((file) => file.kind === "pdf").length } : {};
 
