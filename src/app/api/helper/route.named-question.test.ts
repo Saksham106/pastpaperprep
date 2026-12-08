@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
   adminRpc: vi.fn(),
   fetchAccessEntitlements: vi.fn(),
   loadHelperContext: vi.fn(),
+  fetchHelperContext: vi.fn(async (access: unknown) => access),
   stream: vi.fn(),
   after: vi.fn(),
   capture: vi.fn<(input: unknown) => Promise<void>>(async () => {}),
@@ -26,7 +27,8 @@ vi.mock("@/lib/custom-bundle-access", () => ({ fetchAccessEntitlements: mocks.fe
 vi.mock("@/lib/helper/named-question", () => ({ resolveNamedQuestion: mocks.resolveNamedQuestion, fullPaperLink: mocks.fullPaperLink }));
 vi.mock("@/lib/helper/context", () => {
   class HelperAccessError extends Error {}
-  return { HelperAccessError, loadHelperContext: mocks.loadHelperContext };
+  // The access check stands in for the whole load: what it resolves is what the download returns.
+  return { HelperAccessError, authorizeHelperContext: (...args: unknown[]) => mocks.loadHelperContext(...args), fetchHelperContext: mocks.fetchHelperContext };
 });
 vi.mock("@/lib/helper/site-tools", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/helper/site-tools")>();
@@ -124,7 +126,7 @@ describe("POST /api/helper: a question the student names in the site chat", () =
   it("doesn't reopen a question that's already on the student's screen", async () => {
     mocks.resolveNamedQuestion.mockResolvedValue({ ...NAMED, onScreen: true });
     const lines = await events(await POST(request(bankBody("can I say x = 4?"))));
-    expect(lines.map((line) => line.type)).toEqual(["attach", "text", "text", "done"]);
+    expect(lines.map((line) => line.type)).toEqual(["attach", "text", "done"]);
   });
 
   it("asks for a missing piece by the rules, free and without the model", async () => {
@@ -201,11 +203,24 @@ describe("POST /api/helper: a question the student names in the site chat", () =
       expect(lines[0]).toMatchObject({ type: "attach", question: { questionId: "q7", freePreview: true } });
       expect(lines.at(-1)).toEqual({ type: "done", guest: { left: 4, limit: 15 } });
 
-      // The follow-up carries the attached question; Ask Pepper's own question still needs an account.
+      // The follow-up carries the attached question.
       const followUp = await POST(guestRequest(bankBody("why?", { question: { bank: "igcse", questionId: "q7" }, named: true })));
       expect(followUp.status).toBe(200);
       await followUp.text();
-      expect((await POST(guestRequest(bankBody("why?", { question: { bank: "igcse", questionId: "q7" } })))).status).toBe(401);
+    });
+
+    it("can use Ask Pepper on a question they can open, on their guest messages; a photo still needs an account", async () => {
+      const lines = await events(await POST(guestRequest(bankBody("why?", { question: { bank: "igcse", questionId: "q7" } }))));
+      expect(mocks.loadHelperContext).toHaveBeenCalledWith("igcse", "q7", []);
+      expect(mocks.resolveNamedQuestion).not.toHaveBeenCalled();
+      expect(lines.at(-1)).toEqual({ type: "done", guest: { left: 4, limit: 15 } });
+      const photo = `data:image/jpeg;base64,${"A".repeat(40)}`;
+      expect((await POST(guestRequest(bankBody("mark this", { question: { bank: "igcse", questionId: "q7" }, mode: "mark", image: photo })))).status).toBe(401);
+    });
+
+    it("are refused a question they can't open from Ask Pepper", async () => {
+      mocks.loadHelperContext.mockRejectedValueOnce(new HelperAccessError("no"));
+      expect((await POST(guestRequest(bankBody("why?", { question: { bank: "igcse", questionId: "q9" } })))).status).toBe(403);
     });
 
     it("are offered the full past paper or plans for a question outside the free years", async () => {

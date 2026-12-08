@@ -3,6 +3,7 @@ import {
   type EntitlementLike, type PlanEditable, type ReminderInterval, type ReminderSubscription,
 } from "@/lib/access-end-reminder";
 import type { EmailMessage, EmailPayload, EmailResult } from "@/lib/transactional-email";
+import { safeFailureCode } from "@/lib/safe-failure-code";
 
 /**
  * The daily "your access ends soon" run. All I/O is injected so the rules can be tested without
@@ -46,6 +47,8 @@ export type ReminderRow = {
   endsAt: string;
   daysLeft: number;
   renewal: string | null;
+  /** Safe code for a lookup_failed row (e.g. 42501), never the error message. */
+  failure?: string;
 };
 
 export type ReminderRunResult = {
@@ -137,8 +140,9 @@ export async function runAccessEndReminders(deps: ReminderJobDeps, options: { no
         await deps.finish(subscription.id, endsAt, "failed");
         row.outcome = "send_failed";
       }
-    } catch {
+    } catch (error) {
       row.outcome = "lookup_failed";
+      row.failure = safeFailureCode(error);
     }
   }
 

@@ -6,7 +6,7 @@ vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => { throw new Er
 
 import { isPreviewQuestion } from "@/lib/access";
 import { loadIndexQuestions } from "@/lib/practice-progress-server";
-import { loadBankResults, loadPracticeResults, progressResults, questionTopic, recordPracticeResult, type ResultsReader } from "@/lib/practice-results-server";
+import { clearPracticeResult, currentPracticeResult, loadBankResults, loadPracticeResults, progressResults, questionTopic, recordPracticeResult, type ResultsReader, type ResultsWriter } from "@/lib/practice-results-server";
 import type { PracticeResultRow } from "@/lib/practice-results";
 
 function reader(rows: unknown[] | null, error: unknown = null) {
@@ -38,7 +38,7 @@ describe("practice results server", () => {
       { bank_slug: "ib-sl", question_id: "q1", topic: "A", source: "self", grade: "missed", marks_earned: null, marks_available: null, created_at: "2026-12-01T10:00:00Z" },
       { bank_slug: "ib-sl", question_id: "q2", topic: "A", source: "pepper", grade: "partly", marks_earned: 2, marks_available: 5, created_at: "2026-12-01T11:00:00Z" },
     ]);
-    expect(await loadBankResults(client, "u1", "ib-sl")).toEqual({ q1: { grade: "missed", source: "self" }, q2: { grade: "partly", source: "pepper", earned: 2, available: 5 } });
+    expect(await loadBankResults(client, "u1", "ib-sl")).toEqual({ q1: { grade: "missed", source: "self", stamp: "2026-12-01T10:00:00Z" }, q2: { grade: "partly", source: "pepper", earned: 2, available: 5 } });
     expect(calls).toEqual([["user_id", "u1"], ["bank_slug", "ib-sl"]]);
     expect(await loadBankResults(reader(null, { message: "no view" }).client, "u1", "ib-sl")).toBeNull();
     expect(await loadPracticeResults(reader(null, { message: "no table" }).client, "u1")).toBeNull();
@@ -70,5 +70,84 @@ describe("practice results server", () => {
     // Newest first; an id the index doesn't know is skipped.
     expect(inPlan.recent.map((item) => item.questionId)).toEqual([b.id, a.id, c.id]);
     expect(inPlan.recent[0]).toMatchObject({ topic, day: "2026-12-01", result: { grade: "partly", source: "self" } });
+  });
+});
+
+describe("clearPracticeResult", () => {
+  const OLD = "2026-12-05T10:00:00.111111+00:00";
+  const NEW = "2026-12-06T10:00:00.222222+00:00";
+  const row = (id: number, source: "self" | "pepper", grade: string, created_at = NEW, extra: Record<string, unknown> = {}) => ({ id, bank_slug: "ib-sl", question_id: "q1", topic: "A", source, grade, marks_earned: null, marks_available: null, created_at, ...extra });
+  /** A stub that applies the delete's filters to its rows, like the database would. */
+  function writer(rows: Array<Record<string, unknown>>, deleteError: unknown = null) {
+    const deleted: Array<Array<[string, unknown]>> = [];
+    const client: ResultsWriter = {
+      from: () => ({
+        select: () => {
+          const query = { eq: () => query, order: () => query, limit: async () => ({ data: rows.slice(0, 1), error: null }) };
+          return query as never;
+        },
+        delete: () => {
+          const filters: Array<[string, unknown]> = [];
+          deleted.push(filters);
+          const query = {
+            eq: (column: string, value: unknown) => { filters.push([column, value]); return query; },
+            then: (resolve: (value: { error: unknown }) => void) => {
+              if (!deleteError) rows = rows.filter((entry) => !filters.every(([column, value]) => column === "user_id" || entry[column] === value)); // rows are all u1's
+              resolve({ error: deleteError });
+            },
+          };
+          return query as never;
+        },
+      }),
+    };
+    return { client, deleted, rows: () => rows };
+  }
+  const target = { userId: "u1", bank: "ib-sl" as const, questionId: "q1" };
+
+  it("removes the pick the card showed and returns the result before it", async () => {
+    const { client, deleted } = writer([row(9, "self", "partly"), row(7, "pepper", "got", OLD, { marks_earned: 1, marks_available: 1 })]);
+    expect(await clearPracticeResult({ ...target, grade: "partly", stamp: NEW }, client)).toEqual({ ok: true, result: { grade: "got", source: "pepper", earned: 1, available: 1 } });
+    expect(deleted).toEqual([[["id", 9], ["user_id", "u1"], ["source", "self"], ["grade", "partly"], ["created_at", NEW]]]);
+  });
+
+  it("changes nothing for a stale tab: a newer pick, or the same row changed to another grade, stays", async () => {
+    // Another tab added a newer Yes; this tab still shows the older No.
+    const newer = writer([row(9, "self", "got", NEW), row(8, "self", "missed", OLD)]);
+    expect(await clearPracticeResult({ ...target, grade: "missed", stamp: OLD }, newer.client)).toEqual({ ok: true, result: { grade: "got", source: "self", stamp: NEW } });
+    expect(newer.deleted).toEqual([]);
+    // Another tab changed the same row from No to Yes within the edit window.
+    const edited = writer([row(9, "self", "got", NEW)]);
+    expect(await clearPracticeResult({ ...target, grade: "missed", stamp: NEW }, edited.client)).toEqual({ ok: true, result: { grade: "got", source: "self", stamp: NEW } });
+    expect(edited.deleted).toEqual([]);
+    // A card that never got the stamp only gets the saved result back.
+    const unstamped = writer([row(9, "self", "got", NEW)]);
+    expect(await clearPracticeResult({ ...target, grade: "got" }, unstamped.client)).toEqual({ ok: true, result: { grade: "got", source: "self", stamp: NEW } });
+    expect(unstamped.deleted).toEqual([]);
+  });
+
+  it("is a no-op when repeated: the older pick under it stays, even with the same grade", async () => {
+    const stub = writer([row(9, "self", "missed", NEW), row(8, "self", "missed", OLD)]);
+    const request = { ...target, grade: "missed" as const, stamp: NEW };
+    expect(await clearPracticeResult(request, stub.client)).toEqual({ ok: true, result: { grade: "missed", source: "self", stamp: OLD } });
+    expect(await clearPracticeResult(request, stub.client)).toEqual({ ok: true, result: { grade: "missed", source: "self", stamp: OLD } });
+    expect(stub.deleted).toHaveLength(1);
+    expect(stub.rows().map((entry) => entry.id)).toEqual([8]);
+  });
+
+  it("leaves a Pepper mark in place, and reports nothing to clear", async () => {
+    const pepper = writer([row(7, "pepper", "got", NEW, { marks_earned: 1, marks_available: 1 })]);
+    expect(await clearPracticeResult({ ...target, grade: "got", stamp: NEW }, pepper.client)).toEqual({ ok: true, result: { grade: "got", source: "pepper", earned: 1, available: 1 } });
+    expect(pepper.deleted).toEqual([]);
+    expect(await clearPracticeResult({ ...target, grade: "got", stamp: NEW }, writer([]).client)).toEqual({ ok: true, result: null });
+    expect(await clearPracticeResult({ ...target, grade: "got", stamp: NEW }, writer([row(9, "self", "got")]).client)).toEqual({ ok: true, result: null });
+  });
+
+  it("fails closed when the delete fails", async () => {
+    expect(await clearPracticeResult({ ...target, grade: "got", stamp: NEW }, writer([row(9, "self", "got")], { message: "boom" }).client)).toEqual({ ok: false, result: null });
+  });
+
+  it("reads the saved result back with its stamp", async () => {
+    expect(await currentPracticeResult(target, writer([row(9, "self", "partly")]).client)).toEqual({ grade: "partly", source: "self", stamp: NEW });
+    expect(await currentPracticeResult(target, writer([]).client)).toBeNull();
   });
 });

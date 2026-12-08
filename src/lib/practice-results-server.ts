@@ -69,6 +69,57 @@ export async function recordPracticeResult(result: NewResult, rpc: (name: string
   }
 }
 
+type WriterRow = Record<string, unknown>;
+type NewestQuery = { eq(column: string, value: string): NewestQuery; order(column: string, options: { ascending: boolean }): NewestQuery; limit(count: number): PromiseLike<{ data: WriterRow[] | null; error: unknown }> };
+type DeleteQuery = PromiseLike<{ error: unknown }> & { eq(column: string, value: string | number): DeleteQuery };
+/** The narrow slice of the service-role client used to clear a pick, so tests can stub it. */
+export type ResultsWriter = { from(table: "practice_results"): { select(columns: string): NewestQuery; delete(): DeleteQuery } };
+
+async function newestResult(client: ResultsWriter, { userId, bank, questionId }: { userId: string; bank: BankSlug; questionId: string }) {
+  const { data, error } = await client.from("practice_results").select(`id, ${COLUMNS}`)
+    .eq("user_id", userId).eq("bank_slug", bank).eq("question_id", questionId)
+    .order("created_at", { ascending: false }).order("id", { ascending: false }).limit(1);
+  if (error || !data) throw new Error("read");
+  const raw = data[0];
+  const row = raw ? parseResultRow(raw) : null;
+  return raw && row ? { id: Number(raw.id), row } : null;
+}
+
+/** The question's saved result now (with the stamp a clear needs), null when there is none; throws when it can't be read. */
+export async function currentPracticeResult(
+  target: { userId: string; bank: BankSlug; questionId: string },
+  client: ResultsWriter = createAdminClient() as unknown as ResultsWriter,
+): Promise<QuestionResult | null> {
+  const current = await newestResult(client, target);
+  return current ? toQuestionResult(current.row) : null;
+}
+
+/**
+ * Takes back the student's own pick (tapping the selected Yes / Partly / No again). It goes only while it is still the
+ * question's newest result with the grade and stamp the student's card showed, so a stale tab or a repeated request
+ * changes nothing; a Pepper mark stays. Returns the result now shown (an older one, the newer one that was kept, or
+ * null), or `ok: false` when it couldn't be read or changed.
+ */
+export async function clearPracticeResult(
+  { userId, bank, questionId, grade, stamp }: { userId: string; bank: BankSlug; questionId: string; grade: Grade; stamp?: string },
+  client: ResultsWriter = createAdminClient() as unknown as ResultsWriter,
+): Promise<{ ok: boolean; result: QuestionResult | null }> {
+  const target = { userId, bank, questionId };
+  try {
+    const current = await newestResult(client, target);
+    if (!current) return { ok: true, result: null };
+    if (!stamp || current.row.source !== "self" || current.row.grade !== grade || current.row.stamp !== stamp) return { ok: true, result: toQuestionResult(current.row) };
+    // One statement, matched on the row's grade and time too: if a pick changed it in the meantime, nothing is deleted.
+    const { error } = await client.from("practice_results").delete()
+      .eq("id", current.id).eq("user_id", userId).eq("source", "self").eq("grade", grade).eq("created_at", stamp);
+    if (error) return { ok: false, result: null };
+    const after = await newestResult(client, target);
+    return { ok: true, result: after ? toQuestionResult(after.row) : null };
+  } catch {
+    return { ok: false, result: null };
+  }
+}
+
 async function readPages(query: () => Filter<Record<string, unknown>>): Promise<PracticeResultRow[] | null> {
   const rows: PracticeResultRow[] = [];
   for (let page = 0; page < MAX_PAGES; page += 1) {

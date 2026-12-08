@@ -7,8 +7,8 @@ and must declare its required precision in NUMERIC.
 Every statistic (means, Pearson's r, the least-squares a and b, predictions) is computed here from each question's own
 data with exact SymPy rationals: r = Sxy / sqrt(Sxx Syy), a = Sxy / Sxx, b = ybar - a xbar.
 
-Correlation words come from r by the lesson's own rough guide: |r| >= 0.75 strong, 0.25 <= |r| < 0.75 weak, below 0.25
-no correlation; the sign gives the direction. Every r used is asserted to sit at least 0.05 away from a cut-off, so the
+Correlation words come from r by the lesson's own rough guide: |r| >= 0.75 strong, 0.5 <= |r| < 0.75 moderate,
+0.25 <= |r| < 0.5 weak, below 0.25 no correlation; the sign gives the direction. Every r used is asserted to sit at least 0.05 away from a cut-off, so the
 word is never a borderline call. Significance compares |r| with the critical value the question gives, and each given
 critical value is itself checked against the true two-tailed 5% value, r_crit = t / sqrt(n - 2 + t^2) with t the 0.975
 quantile of Student's t on n - 2 degrees of freedom.
@@ -68,16 +68,16 @@ def summary(xs, ys):
 def describe(r):
     """The lesson's rough guide, refusing any r within 0.05 of a cut-off."""
     size = abs(float(N(r, 15)))
-    assert all(abs(size - cut) >= 0.05 for cut in (0.25, 0.75)), f"r = {N(r)} is too close to a cut-off"
+    assert all(abs(size - cut) >= 0.05 for cut in (0.25, 0.5, 0.75)), f"r = {N(r)} is too close to a cut-off"
     if size < 0.25:
         return "no correlation"
-    strength = "strong" if size >= 0.75 else "weak"
+    strength = "strong" if size >= 0.75 else "moderate" if size >= 0.5 else "weak"
     return f"{strength} {'positive' if r > 0 else 'negative'} correlation"
 
 
 def check_description(tex, r):
     published = plain(tex)
-    if not re.fullmatch(r"(strong|weak) (positive|negative) correlation|no correlation", published):
+    if not re.fullmatch(r"(strong|moderate|weak) (positive|negative) correlation|no correlation", published):
         raise ValueError(f"cannot read a correlation description from {tex!r}")
     if published != describe(r):
         raise AssertionError(f"{tex!r}, but r = {N(r, 6)} gives {describe(r)}")
@@ -264,20 +264,21 @@ def check_interpret_b(text):
         raise AssertionError(f"{text!r}: x = 0 inside data is {truth}")
 
 
-# check-which-line: given y, estimate x. Each regression line predicts the variable it is "of"; never rearrange.
-WHICH = {"given": "y", "wanted": "x"}
+# check-which-line: only the y on x line is given, and x is wanted. A regression line reliably predicts only the
+# variable it is "of"; rearranging or swapping doesn't change that.
+WHICH = {"line": "y on x", "wanted": "x"}
 WHICH_OPTIONS = {
-    "rearrange the y on x line for x": ("rearrange", "y on x"),
-    "use the line of x on y": ("use", "x on y"),
-    "substitute y into the y on x line in place of x": ("swap", "y on x"),
+    "rearranging the line for x gives a reliable estimate of x": True,
+    "the line can't reliably predict x from y": False,
+    "substituting y into the line in place of x gives x": True,
 }
 
 
 def check_which_line(text):
-    action, line = option_claim(text, WHICH_OPTIONS)
-    truth = f"{WHICH['wanted']} on {WHICH['given']}"
-    if action != "use" or line != truth:
-        raise AssertionError(f"{text!r}; predicting {WHICH['wanted']} from {WHICH['given']} needs the line of {truth}")
+    claims_reliable = option_claim(text, WHICH_OPTIONS)
+    truth = WHICH["line"].split(" on ")[0] == WHICH["wanted"]
+    if claims_reliable != truth:
+        raise AssertionError(f"{text!r}; the line of {WHICH['line']} cannot reliably predict {WHICH['wanted']}")
 
 
 # check-extrapolation: data runs from x = 10 to 60; the reliable prediction is the one inside the range.

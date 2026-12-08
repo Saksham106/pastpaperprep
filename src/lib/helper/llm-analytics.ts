@@ -1,6 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { stableAnalyticsDistinctId } from "@/lib/analytics-consent";
+import { GUEST_ANALYTICS_ID, stableAnalyticsDistinctId } from "@/lib/analytics-consent";
 import { CHAT_ID } from "@/lib/helper/pepper-request";
 import { hasCurrentConsent } from "@/lib/server-conversion-analytics";
 
@@ -29,6 +29,8 @@ export type HelperRoundStats = {
   /** The student stopped the reply (stream aborted); not counted as an error. */
   cancelled?: boolean;
   httpStatus?: number;
+  /** Web searches the model ran during this call (billed per search). */
+  webSearches?: number;
 };
 
 /** Bounded per-message context. */
@@ -36,6 +38,9 @@ export type HelperTraceMeta = {
   surface: "question" | "site";
   mode?: string;
   photo?: boolean;
+  /** Files attached with the + button, and how many were PDFs (counts only, never names). */
+  files?: number;
+  pdfs?: number;
   bank?: string;
   refused?: boolean;
   navigated?: boolean;
@@ -52,6 +57,14 @@ export type HelperTraceMeta = {
   named?: boolean;
   /** The browser's random chat id: PostHog's `$ai_session_id`, so one chat's messages group into a session. */
   chat?: string;
+  /** Why the reply was wound down early (step backstop, loop, repeated errors, time), for tuning the limits. */
+  stopped?: "rounds" | "loop" | "errors" | "time";
+  /** Tool calls in the message, how many failed, and how many were blocked as exact repeats. */
+  toolCalls?: number;
+  toolErrors?: number;
+  toolRepeats?: number;
+  /** The student pressed Continue after a wound-down reply. */
+  continued?: boolean;
 };
 
 /** The text of one message exchange: the history sent (photos already reduced to a marker) and the reply. */
@@ -110,16 +123,26 @@ export function buildGenerationProperties(
   if (typeof round.httpStatus === "number" && Number.isInteger(round.httpStatus) && round.httpStatus >= 100 && round.httpStatus < 600) properties.$ai_http_status = round.httpStatus;
   if (typeof meta.mode === "string" && SAFE_WORD.test(meta.mode)) properties.mode = meta.mode;
   if (typeof meta.photo === "boolean") properties.photo = meta.photo;
+  for (const key of ["files", "pdfs"] as const) {
+    const value = meta[key];
+    if (typeof value === "number" && Number.isInteger(value) && value > 0 && value <= 10) properties[key] = value;
+  }
   if (typeof meta.bank === "string" && SAFE_WORD.test(meta.bank)) properties.bank = meta.bank;
   if (typeof meta.refused === "boolean") properties.refused = meta.refused;
   if (typeof meta.navigated === "boolean") properties.navigated = meta.navigated;
   if (round.cancelled === true) properties.cancelled = true;
+  if (typeof round.webSearches === "number" && Number.isInteger(round.webSearches) && round.webSearches > 0 && round.webSearches <= 1000) properties.web_searches = round.webSearches;
   if (typeof meta.creditsReserved === "number" && Number.isFinite(meta.creditsReserved) && meta.creditsReserved >= 0) properties.credits_reserved = meta.creditsReserved;
   if (typeof meta.creditsSpent === "number" && Number.isFinite(meta.creditsSpent) && meta.creditsSpent >= 0) properties.credits_spent = meta.creditsSpent;
   if (typeof meta.tier === "string" && SAFE_WORD.test(meta.tier)) properties.tier = meta.tier;
   if (meta.guest === true) properties.guest = true;
   if (meta.rules === true) properties.rules = true;
   if (meta.named === true) properties.named = true;
+  if (meta.stopped === "rounds" || meta.stopped === "loop" || meta.stopped === "errors" || meta.stopped === "time") properties.stopped = meta.stopped;
+  for (const [key, value] of [["tool_calls", meta.toolCalls], ["tool_errors", meta.toolErrors], ["tool_repeats", meta.toolRepeats]] as const) {
+    if (typeof value === "number" && Number.isInteger(value) && value >= 0) properties[key] = value;
+  }
+  if (meta.continued === true) properties.continued = true;
   if (typeof meta.chat === "string" && CHAT_ID.test(meta.chat)) properties.$ai_session_id = meta.chat;
   return properties;
 }
@@ -130,7 +153,7 @@ export function buildGenerationProperties(
  * consent cookie accepts AND the account's stored acceptance is current; otherwise a random per-trace anonymous id.
  * Either way each event carries the account id as `user_id`.
  */
-export async function captureHelperGenerations(input: { userId: string | null; browserConsent: boolean; rounds: HelperRoundStats[]; meta: HelperTraceMeta; conversation?: HelperConversation }): Promise<void> {
+export async function captureHelperGenerations(input: { userId: string | null; browserConsent: boolean; guestAnalyticsId?: string; rounds: HelperRoundStats[]; meta: HelperTraceMeta; conversation?: HelperConversation }): Promise<void> {
   try {
     const token = process.env.POSTHOG_PROJECT_TOKEN ?? process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
     if (!token || !input.rounds.length) return;
@@ -139,7 +162,9 @@ export async function captureHelperGenerations(input: { userId: string | null; b
     // Linked to the account only like browser analytics: this browser opted in AND the account's acceptance is current.
     const consented = input.browserConsent === true && input.userId ? await hasCurrentConsent(input.userId) : false;
     const traceId = randomUUID();
-    const distinctId = (consented ? stableAnalyticsDistinctId(input.userId) : null) ?? `anon:${randomUUID()}`;
+    // A guest whose browser analytics are on keeps its own anonymous browser id, so the chat sits with its page views.
+    const guestId = !input.userId && input.browserConsent === true && input.guestAnalyticsId && GUEST_ANALYTICS_ID.test(input.guestAnalyticsId) ? input.guestAnalyticsId : null;
+    const distinctId = (consented ? stableAnalyticsDistinctId(input.userId) : null) ?? guestId ?? `anon:${randomUUID()}`;
     const timestamp = new Date().toISOString();
     const last = input.rounds.length - 1;
     const batch = input.rounds.map((round, index) => ({

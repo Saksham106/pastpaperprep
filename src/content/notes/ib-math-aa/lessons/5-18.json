@@ -229,7 +229,7 @@
         },
         {
           "type": "formula",
-          "tex": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = f(x)\\,g(y) \\;\\Rightarrow\\; \\int \\frac{1}{g(y)}\\,\\mathrm{d}y = \\int f(x)\\,\\mathrm{d}x",
+          "tex": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = f(x)\\,g(y) \\;\\Rightarrow\\; \\int \\frac{1}{g(y)}\\,\\mathrm{d}y = \\int f(x)\\,\\mathrm{d}x \\quad (g(y) \\neq 0)",
           "tag": "learn",
           "cheatSheet": true
         },
@@ -543,7 +543,7 @@
           "tex": "\\mathrm{e}^{\\int P(x)\\,\\mathrm{d}x}",
           "tag": "booklet",
           "bookletId": "bk-5-18-integrating-factor",
-          "cheatSheet": true
+          "cheatSheet": false
         },
         {
           "type": "text",
@@ -569,7 +569,7 @@
           "type": "formula",
           "tex": "I(x)\\,y = \\int I(x)\\,Q(x)\\,\\mathrm{d}x",
           "tag": "learn",
-          "cheatSheet": true
+          "cheatSheet": false
         },
         {
           "type": "example",
@@ -647,7 +647,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Many differential equations can't be solved exactly, such as $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\sqrt{x + y}$. But the equation gives the gradient at every point. So from a known point, take a small step $h$ along the tangent: $y$ changes by gradient $\\times$ step. Then repeat from the new point."
+          "text": "Many differential equations can't be solved with the methods above, such as $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\sqrt{x + y}$. But the equation gives the gradient at every point. So from a known point, take a small step $h$ along the tangent: $y$ changes by gradient $\\times$ step. Then repeat from the new point."
         },
         {
           "type": "formula",
@@ -769,7 +769,7 @@
       "blocks": [
         {
           "type": "fact",
-          "text": "The general solution has one arbitrary constant. A given point fixes it and gives the particular solution.",
+          "text": "The general solution has one arbitrary constant. On one interval where the solution is defined, a given point fixes it and gives the particular solution.",
           "tag": "learn",
           "cheatSheet": true
         },
@@ -781,7 +781,7 @@
         },
         {
           "type": "fact",
-          "text": "Logistic $\\frac{\\mathrm{d}n}{\\mathrm{d}t} = kn(a - n)$: separate, use partial fractions, and get $n = \\frac{a}{1 + B\\mathrm{e}^{-akt}}$, which tends to $a$.",
+          "text": "Logistic $\\frac{\\mathrm{d}n}{\\mathrm{d}t} = kn(a - n)$: separate, use partial fractions, and get $n = \\frac{a}{1 + B\\mathrm{e}^{-akt}}$, which tends to $a$ (for $a, k > 0$ and a starting value $n > 0$).",
           "tag": "learn",
           "cheatSheet": true
         },

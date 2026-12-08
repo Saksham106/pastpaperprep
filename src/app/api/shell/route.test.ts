@@ -23,7 +23,7 @@ describe("GET /api/shell", () => {
     const response = await GET();
     expect(response.status).toBe(200);
     expect(response.headers.get("Cache-Control")).toContain("no-store");
-    expect(await response.json()).toEqual({ subjects: [], plan: "free", name: "maya" });
+    expect(await response.json()).toEqual({ subjects: [], plan: "free", offer: "upgrade", name: "maya" });
     expect(mocks.recent).toHaveBeenCalledWith(expect.anything(), "user-1");
   });
 

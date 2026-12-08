@@ -103,6 +103,20 @@ describe("runParentUpdates", () => {
     expect(changed.send).not.toHaveBeenCalled();
   });
 
+  it("a failed practice read is lookup_failed with only its safe code, never the error text", async () => {
+    const denied = Object.assign(new Error("permission denied for table attempts (p@example.com)"), { code: "42501" });
+    const d = deps({ practiceRows: vi.fn(async () => { throw denied; }) });
+    const result = await run(d);
+    expect(result.counts).toEqual({ lookup_failed: 1 });
+    expect(result.failures).toEqual(["42501"]);
+    expect(JSON.stringify(result)).not.toContain("permission denied");
+    expect(d.send).not.toHaveBeenCalled();
+  });
+
+  it("a clean run has no failure codes", async () => {
+    expect((await run(deps())).failures).toEqual([]);
+  });
+
   it("refuses a run above the safety cap", async () => {
     const d = deps({ listActive: vi.fn(async () => Array.from({ length: 501 }, (_, index) => update({ user_id: `u${index}` }))) });
     await expect(run(d)).rejects.toThrow("safety cap");

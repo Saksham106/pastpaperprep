@@ -363,7 +363,7 @@
         },
         {
           "type": "text",
-          "text": "With few points, a fairly large $\\lvert r\\rvert$ can happen by chance. A [[critical-value|critical value]], given in the question, says how large $\\lvert r\\rvert$ must be for that number of pairs."
+          "text": "With few points, a fairly large $\\lvert r\\rvert$ can happen by chance. A [[critical-value|critical value]], given in the question, says how large $\\lvert r\\rvert$ must be for that number of pairs and significance level. A smaller level needs a larger critical value."
         },
         {
           "type": "result",
@@ -373,12 +373,12 @@
         {
           "type": "example",
           "id": "ex-lakes-critical",
-          "question": "For $13$ lakes, water temperature and dissolved oxygen have $r = -0.61$. The critical value for $13$ pairs is $0.553$. Determine whether there is significant linear correlation, and interpret the result.",
+          "question": "For $13$ lakes, water temperature and dissolved oxygen have $r = -0.61$. The critical value for $13$ pairs at the $5\\%$ significance level is $0.553$. Determine whether there is significant linear correlation, and interpret the result.",
           "steps": [
-            "Compare the size of $r$ with the critical value: $\\lvert r\\rvert = 0.61 > 0.553$, so it is significant.",
+            "Compare the size of $r$ with the critical value: $\\lvert r\\rvert = 0.61 > 0.553$, so it is significant at the $5\\%$ level.",
             "It is negative: warmer lakes tend to hold less oxygen."
           ],
-          "answer": "Significant negative linear correlation, since $0.61 > 0.553$: warmer lakes tend to hold less oxygen.",
+          "answer": "Significant negative linear correlation at the $5\\%$ level, since $0.61 > 0.553$: warmer lakes tend to hold less oxygen.",
           "video": null,
           "verify": {
             "kind": "explanation",
@@ -396,7 +396,7 @@
         {
           "type": "check",
           "id": "check-critical-not",
-          "prompt": "For $16$ pairs, $r = 0.43$ and the critical value is $0.497$. What can you conclude?",
+          "prompt": "For $16$ pairs, $r = 0.43$ and the critical value at the $5\\%$ level is $0.497$. What can you conclude?",
           "hint": "Compare $\\lvert r\\rvert$ with the critical value.",
           "options": [
             {
@@ -412,7 +412,7 @@
               "correct": false
             }
           ],
-          "explain": "$0.43 < 0.497$: not significant, so it could be chance. That doesn't prove the variables are unrelated.",
+          "explain": "$0.43 < 0.497$: not significant at the $5\\%$ level, so it could be chance. That doesn't prove the variables are unrelated.",
           "verify": {
             "kind": "choice",
             "truth": "There is no significant linear correlation"
@@ -470,9 +470,9 @@
         {
           "type": "example",
           "id": "ex-ski-drinks",
-          "question": "Over $16$ weeks at a ski resort, the number of hot drinks sold and the number of ski injuries have $r = 0.79$. The critical value for $16$ pairs is $0.497$. (a) Describe the correlation. (b) The manager says selling fewer hot drinks would reduce injuries. Comment.",
+          "question": "Over $16$ weeks at a ski resort, the number of hot drinks sold and the number of ski injuries have $r = 0.79$. The critical value for $16$ pairs at the $5\\%$ significance level is $0.497$. (a) Describe the correlation. (b) The manager says selling fewer hot drinks would reduce injuries. Comment.",
           "steps": [
-            "(a) $r$ is close to $1$ and $0.79 > 0.497$: strong, significant positive correlation.",
+            "(a) $r$ is close to $1$ and $0.79 > 0.497$: strong positive correlation, significant at the $5\\%$ level.",
             "(b) Busy weeks bring more visitors, who buy more drinks and have more accidents. Visitors drive both, so fewer drinks wouldn't reduce injuries."
           ],
           "answer": "Strong positive correlation, but correlation does not imply causation: the number of visitors drives both.",
@@ -497,9 +497,9 @@
         {
           "type": "example",
           "id": "ex-gyms-life",
-          "question": "For $11$ towns, the number of gyms per $10\\,000$ people and the mean life expectancy have $r = 0.74$. The critical value for $11$ pairs is $0.602$. A headline says building more gyms will make people live longer. Comment on the headline.",
+          "question": "For $11$ towns, the number of gyms per $10\\,000$ people and the mean life expectancy have $r = 0.74$. The critical value for $11$ pairs at the $5\\%$ significance level is $0.602$. A headline says building more gyms will make people live longer. Comment on the headline.",
           "steps": [
-            "$0.74 > 0.602$: significant positive linear correlation.",
+            "$0.74 > 0.602$: significant positive linear correlation at the $5\\%$ level.",
             "But wealthier towns have more gyms and also better healthcare. Wealth could drive both, so the data can't support the headline."
           ],
           "answer": "Significant positive correlation, but correlation does not imply causation: wealth could drive both.",
@@ -553,7 +553,7 @@
         {
           "type": "check",
           "id": "check-sunglasses-pool",
-          "prompt": "Over $18$ months, sales of sunglasses and of pool tickets have $r = 0.91$; the critical value is $0.468$. Which comment is best?",
+          "prompt": "Over $18$ months, sales of sunglasses and of pool tickets have $r = 0.91$; the critical value at the $5\\%$ level is $0.468$. Which comment is best?",
           "hint": "Compare $\\lvert r\\rvert$ with $0.468$, then look for a third variable.",
           "options": [
             {
@@ -569,7 +569,7 @@
               "correct": false
             }
           ],
-          "explain": "$0.91 > 0.468$: significant. But sunny months raise both, so weather is a likely third variable.",
+          "explain": "$0.91 > 0.468$: significant at the $5\\%$ level. But sunny months raise both, so weather is a likely third variable.",
           "verify": {
             "kind": "choice",
             "truth": "The correlation is significant, but sunny weather could drive both"
@@ -901,7 +901,7 @@
         },
         {
           "type": "fact",
-          "text": "A line of best fit by eye and the regression line of $y$ on $x$ both pass through the mean point $(\\bar{x}, \\bar{y})$.",
+          "text": "The regression line of $y$ on $x$ passes through the mean point $(\\bar{x}, \\bar{y})$; draw a line of best fit by eye through it too.",
           "tag": "learn",
           "cheatSheet": true
         },

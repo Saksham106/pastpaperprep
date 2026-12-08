@@ -16,12 +16,39 @@ const agentServer = process.env.PASTPAPERPREP_AGENT_SERVER === "1";
 /** `/page/` → `/page` (308, query kept), like Next's default, except the PostHog relay under /pp-relay. */
 const TRAILING_SLASH_REDIRECT = { source: "/:path((?!pp-relay(?:/|$)).+)/", destination: "/:path", permanent: true };
 
+/**
+ * Signed-in students who open the site (typed address, bookmark, a search result or an email link) land on their
+ * dashboard instead of the landing page. Only the browser's own top-level navigations from outside the site
+ * (Sec-Fetch-Site none or cross-site): links to "/" inside the site, prefetches and crawlers (no session cookie)
+ * still get the landing page. Runs in Vercel's routing layer, before the CDN cache, so "/" stays static.
+ * The cookie name is Supabase's default, `sb-<project ref>-auth-token`, chunked as `.0`, `.1` when the session is large.
+ */
+function signedInHomeRedirects() {
+  let ref: string | undefined;
+  try { ref = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").hostname.split(".")[0]; } catch { return []; }
+  if (!ref) return [];
+  const cookie = `sb-${ref}-auth-token`;
+  return [cookie, `${cookie}.0`].map((key) => ({
+    source: "/",
+    has: [
+      { type: "cookie" as const, key },
+      { type: "header" as const, key: "sec-fetch-site", value: "(?:none|cross-site)" },
+      { type: "header" as const, key: "sec-fetch-dest", value: "document" },
+    ],
+    destination: "/dashboard",
+    permanent: false,
+  }));
+}
+
 const nextConfig: NextConfig = {
   // PostHog's endpoints end in a slash (/pp-relay/e/). Next's built-in slash redirect runs before
   // vercel.json routes, so every analytics request would take an extra 308 round trip. Turn the
   // built-in redirect off and redirect trailing slashes ourselves for everything except the
   // analytics relay (first entry in redirects() below), so page URLs behave exactly as before.
   skipTrailingSlashRedirect: true,
+  // Pepper counts uploaded PDF pages on the server with pdf.js (src/lib/helper/pdf-pages.ts): loaded from node_modules
+  // as Node runs it rather than bundled, so its Node-only branches and worker import stay intact.
+  serverExternalPackages: ["pdfjs-dist"],
   experimental: {
     // Vercel exposes two build cores. Using both keeps static-generation workers
     // below the per-worker heap ceiling as the question corpus grows.
@@ -58,6 +85,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       TRAILING_SLASH_REDIRECT,
+      ...signedInHomeRedirects(),
       // There is no bank index page; the home page lists every bank.
       { source: "/banks", destination: "/#question-banks", permanent: false },
       // Aliases and CBSE paper pages redirect only to banks whose page is built, by the bank route's own predicate:
@@ -81,6 +109,12 @@ const nextConfig: NextConfig = {
       headers: [
         { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
         { key: "X-Content-Type-Options", value: "nosniff" },
+      ],
+    }, {
+      // Pepper's diagram library; the file name carries its version, so it never changes in place.
+      source: "/helper-libs/:file",
+      headers: [
+        { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
       ],
     }];
   },

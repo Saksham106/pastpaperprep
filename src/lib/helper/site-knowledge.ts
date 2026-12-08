@@ -1,5 +1,6 @@
 import "server-only";
 import { FAQS } from "@/components/FaqContent";
+import { ALL_TESTIMONIALS } from "@/lib/testimonials";
 import { HELPER_CREDIT_COST, HELPER_FREE_WEEKLY_MESSAGES, HELPER_GUEST_WEEKLY_MESSAGES, HELPER_PACKS, HELPER_TIER_LABELS, HELPER_WEEKLY_CREDITS, HELPER_TIERS } from "@/lib/helper/credits";
 import { HELPER_NAME } from "@/lib/helper/config";
 import { examPassPriceSummary } from "@/lib/exam-pass";
@@ -32,11 +33,30 @@ const FACTS = [
   "Anything else, or anything you can't settle from these notes or the student's account note: hello@pastpaperprep.com. A person replies.",
 ];
 
+/** How the site's pages and filters work, so Pepper can explain them and use them like a student would. */
+const SITE_GUIDE = [
+  "Question banks (/banks/<id>): one per subject and level (IB SL and HL are separate banks). Every question is a real past-paper question shown with its official mark scheme, sorted by syllabus topic; many have a checked worked explanation. Reveal the answer to see the mark scheme and to count the question as practised.",
+  "Bank filters: Topics and Subtopics are syllabus areas (a question can count under more than one; greyed-out ones have no questions with the other filters picked). Earlier syllabus holds topics from an older syllabus that older papers still test. Years and Papers (paper number). Under More filters: Sessions (Cambridge May/June, Oct/Nov, Feb/March; IB May and November), Components (Cambridge paper and variant: 22 is Paper 2, variant 2), Time zones (IB TZ1/TZ2), Calculator (banks with non-calculator papers), Paper 3 option (IB Maths). Toggles: Free questions only, Saved questions only, Not practised yet, To retry (questions marked Partly or No). Tabs at the top switch Core/Extended (IGCSE) or papers (A Level). A link can also filter to one official syllabus code (use syllabus_code).",
+  "Topic pages (/banks/<id>/topics/<topic>) list one topic's questions with a short overview; paper pages (/banks/<id>/papers/<paper>) collect one paper number's questions; syllabus pages (/syllabus/<id>) show the syllabus topics, papers and marks. Links to these come from search_site.",
+  "Full past papers (/past-papers, then a subject, then a paper): whole question papers with their mark schemes, free without an account. find_past_papers finds one exactly.",
+  "Revision notes (/revision-notes): lessons by topic for several courses, with cheat sheets for some, each linking to practice questions on that topic.",
+  "Other free tools: grade calculator for IB points and IGCSE grades (/grade-calculator), grade thresholds (/grade-thresholds), and articles with study guides (/articles).",
+];
+
 const faq = FAQS.filter((item) => !SKIPPED_FAQ.has(item.question)).map((item) => `Q: ${item.question}\nA: ${item.answer}`);
 
 /** Appended to the system prompt on the server only (the browser never loads it). */
+/** Real customer quotes (with permission). Pepper may quote them word for word, never reworded or invented. */
+const quotes = ALL_TESTIMONIALS.map((item) => `- "${item.quote}" (${item.name}, ${item.detail})`);
+
 export const PEPPER_SITE_KNOWLEDGE = `Help notes (how PastPaperPrep works; use these for questions about the site, plans, billing, credits and accounts):
 ${FACTS.map((fact) => `- ${fact}`).join("\n")}
+
+How the site works (pages and filters; explain them when asked, and use them when you open things):
+${SITE_GUIDE.map((line) => `- ${line}`).join("\n")}
+
+What students and tutors have said (quote word for word with the name and detail, at most one or two at a time; these are IGCSE and IB students, parents and tutors, so never present them as A Level or CBSE students):
+${quotes.join("\n")}
 
 FAQ:
 ${faq.join("\n\n")}`;

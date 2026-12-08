@@ -26,7 +26,7 @@ beforeEach(() => {
 
 describe("HomeContent", () => {
   it("lists the student's subjects with their places and seeds the sidebar", () => {
-    const shell = { subjects: [], plan: "paid" as const, name: "Maya" };
+    const shell = { subjects: [], plan: "paid" as const, offer: "add_subject" as const, name: "Maya" };
     render(<HomeContent subjects={subjects} shell={shell} accessibleBanks={["igcse" as BankSlug]} availableBanks={BANKS} newBanks={[]} announcements={announcements} tones={{}} />);
     expect(screen.getByRole("heading", { level: 1, name: "Dashboard" })).toBeInTheDocument();
     const list = screen.getByRole("region", { name: "Your subjects" });
@@ -37,16 +37,32 @@ describe("HomeContent", () => {
     expect(within(rows[1]).queryByRole("link", { name: /^Notes for / })).toBeNull();
     expect(within(rows[1]).getByText("Free: 2019–2020")).toBeInTheDocument();
     expect(within(list).getByRole("link", { name: /All subjects/ })).toHaveAttribute("href", "/practice");
-    // Never a second subject list, and no plan line on a paid account.
+    // Never a second subject list; a plan without every subject gets the quiet add-a-subject line instead of Upgrade.
     expect(screen.queryByRole("region", { name: "Pick a subject" })).toBeNull();
-    expect(screen.queryByRole("link", { name: /See plans/ })).toBeNull();
+    expect(screen.queryByRole("link", { name: /^Upgrade/ })).toBeNull();
+    expect(screen.getByRole("link", { name: /Add a subject/ })).toHaveAttribute("href", "/pricing?from=dashboard");
     expect(seed).toHaveBeenCalledWith(shell);
   });
 
+  it("sends a pass or grant without every subject to support, and All Access to Pepper credits", () => {
+    const { unmount } = render(<HomeContent subjects={subjects} shell={{ subjects: [], plan: "paid", offer: "ask_subject", name: null }} accessibleBanks={[]} availableBanks={BANKS} newBanks={[]} announcements={announcements} tones={{}} />);
+    expect(screen.getByText(/Email hello@pastpaperprep.com to add it/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Email us/ })).toHaveAttribute("href", "mailto:hello@pastpaperprep.com?subject=Add%20a%20subject");
+    unmount();
+    render(<HomeContent subjects={subjects} shell={{ subjects: [], plan: "paid", offer: "pepper_credits", name: null }} accessibleBanks={[]} availableBanks={BANKS} newBanks={[]} announcements={announcements} tones={{}} />);
+    expect(screen.queryByRole("link", { name: /Add a subject|^Upgrade/ })).toBeNull();
+    expect(screen.getByRole("link", { name: /Get credits/ })).toHaveAttribute("href", "/account#pepper-credits");
+  });
+
+  it("shows no plan line when there's nothing to offer", () => {
+    render(<HomeContent subjects={subjects} shell={{ subjects: [], plan: "paid", offer: null, name: null }} accessibleBanks={[]} availableBanks={BANKS} newBanks={[]} announcements={announcements} tones={{}} />);
+    expect(screen.queryByRole("link", { name: /Add a subject|^Upgrade|Email us|Get credits/ })).toBeNull();
+  });
+
   it("turns into the subject picker for a new account, with the plan line on free", () => {
-    render(<HomeContent subjects={[]} shell={{ subjects: [], plan: "free", name: null }} accessibleBanks={[]} availableBanks={BANKS} newBanks={[]} announcements={announcements} tones={{}} />);
+    render(<HomeContent subjects={[]} shell={{ subjects: [], plan: "free", offer: "upgrade", name: null }} accessibleBanks={[]} availableBanks={BANKS} newBanks={[]} announcements={announcements} tones={{}} />);
     expect(screen.queryByRole("region", { name: "Your subjects" })).toBeNull();
     expect(screen.getByRole("region", { name: "Pick a subject" })).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: /See plans/ })).toHaveLength(1);
+    expect(screen.getAllByRole("link", { name: /^Upgrade/ })).toHaveLength(1);
   });
 });

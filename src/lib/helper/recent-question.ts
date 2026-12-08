@@ -33,3 +33,24 @@ export function recentQuestionFor(pathname: string, now = Date.now()): RecentQue
     return null;
   }
 }
+
+/** Most question cards read from the screen. */
+const MAX_VISIBLE = 8;
+
+/**
+ * The bank questions on the student's screen, top first: cards whose box overlaps the window by at least a fifth of
+ * the window's height (or that fit in it whole). The server only uses them for "this question" with nothing open.
+ */
+export function visibleQuestionIds(root: ParentNode = document, viewport = typeof window === "undefined" ? 0 : window.innerHeight): string[] {
+  if (!viewport) return [];
+  const ids: string[] = [];
+  for (const card of root.querySelectorAll<HTMLElement>("article[data-question-id]")) {
+    const id = card.dataset.questionId ?? "";
+    if (!ID.test(id) || ids.includes(id)) continue;
+    const box = card.getBoundingClientRect();
+    const overlap = Math.min(box.bottom, viewport) - Math.max(box.top, 0);
+    if (overlap > 0 && (overlap >= viewport / 5 || overlap >= box.height - 1)) ids.push(id);
+    if (ids.length >= MAX_VISIBLE) break;
+  }
+  return ids;
+}

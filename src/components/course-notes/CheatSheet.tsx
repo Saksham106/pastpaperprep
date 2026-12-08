@@ -15,7 +15,15 @@ export function CheatSheet({ course, topic }: { course: Course; topic?: Course["
     const lesson = course.lessons.find((entry) => entry.item === item);
     return lesson ? lessonPath(course, lesson) : base;
   };
-  const math = (row: SheetRow) => (row.kind === "formula" ? <MathHtml tex={row.value} /> : <MathHtml text={row.value} links={lessonLinks(row.value, lessonHref)} />);
+  const math = (row: SheetRow) =>
+    row.kind === "formula" ? (
+      <span>
+        {row.label ? <span className={styles.lbl}>{row.label}</span> : null}
+        <MathHtml tex={row.value} />
+      </span>
+    ) : (
+      <MathHtml text={row.value} links={lessonLinks(row.value, lessonHref)} />
+    );
   const topics = sheetTopics(course, topic);
   // The sheet title is an h2. The course sheet adds an h3 per topic, so its blocks are h4; a topic sheet goes straight to h3.
   const BlockHeading = topic ? "h3" : "h4";

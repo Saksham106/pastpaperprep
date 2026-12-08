@@ -37,6 +37,17 @@ describe("Pepper chat history", () => {
     expect(memory.recallSiteChat("u1", "q:igcse:q1")).toEqual([{ role: "user", text: "Mark my working.", photo: memory.PHOTO_SENT }]);
   });
 
+  it("keeps only a visual's title across a reload", async () => {
+    let memory = await reload();
+    const artifact = { kind: "html" as const, title: "Slider", content: "<input type=range><script>secret()</script>" };
+    memory.rememberSiteChat("u1", [{ role: "assistant", text: "Try the slider.", artifacts: [artifact] }]);
+    expect(memory.recallSiteChat("u1")[0].artifacts).toEqual([artifact]);
+    vi.runAllTimers();
+    expect(sessionStorage.getItem("ppp:pepper:v1:u1")).not.toContain("secret()");
+    memory = await reload();
+    expect(memory.recallSiteChat("u1")[0].artifacts).toEqual([{ kind: "html", title: "Slider", content: "" }]);
+  });
+
   it("never shows one account's chats to another, and deletes them when the account changes", async () => {
     let memory = await reload();
     memory.rememberSiteChat("u1", [{ role: "user", text: "from A" }]);
@@ -108,5 +119,19 @@ describe("Pepper chat history", () => {
     expect(stored()).toEqual([]);
     memory = await reload();
     expect(memory.chatSessionId("u1")).not.toBe(account);
+  });
+
+  it("keeps a guest's site chat and each question's chat apart, in memory only", async () => {
+    const memory = await reload();
+    const thread = memory.questionThread("igcse", "q1");
+    memory.rememberGuestChat([{ role: "user", text: "site" }]);
+    memory.rememberGuestChat([{ role: "user", text: "question" }], thread);
+    expect(memory.recallGuestChat()).toEqual([{ role: "user", text: "site" }]);
+    expect(memory.recallGuestChat(thread)).toEqual([{ role: "user", text: "question" }]);
+    expect(memory.chatSessionId(null, thread)).not.toBe(memory.chatSessionId(null));
+    vi.runAllTimers();
+    expect(stored()).toEqual([]);
+    memory.forgetGuestChat();
+    expect(memory.recallGuestChat(thread)).toEqual([]);
   });
 });

@@ -86,18 +86,33 @@ async function loadExplanation(bank: BankSlug, questionId: string, free: boolean
   }
 }
 
+/** A question the student may see the answer to, checked but not downloaded yet. */
+export type HelperContextAccess = {
+  bank: BankSlug;
+  questionId: string;
+  authorized: Awaited<ReturnType<typeof authorizeAssetRequests>>;
+};
+
 /**
- * Loads the question, its mark scheme and our worked solution for a student who may see the answer.
- * Throws HelperAccessError when they may not, so the route can answer 403.
+ * Checks, without downloading anything, that the student may see this question's answer. Throws HelperAccessError
+ * when they may not, so the route can answer 403 before it charges or fetches a single crop.
  */
-export async function loadHelperContext(bank: BankSlug, questionId: string, entitlements: readonly AccessEntitlement[]): Promise<HelperContext> {
-  const requests: AssetRequest[] = [{ questionId, kind: "question" }, { questionId, kind: "answer" }];
-  let authorized;
+export async function authorizeHelperContext(bank: BankSlug, questionId: string, entitlements: readonly AccessEntitlement[]): Promise<HelperContextAccess> {
+  const requests: AssetRequest[] = [{ questionId, kind: "question" }, { questionId, kind: "answer" }, { questionId, kind: "explanation" }];
   try {
-    authorized = await authorizeAssetRequests(bank, [...requests, { questionId, kind: "explanation" }], entitlements);
+    return { bank, questionId, authorized: await authorizeAssetRequests(bank, requests, entitlements) };
   } catch (error) {
     throw new HelperAccessError(error instanceof Error ? error.message : "Not authorized");
   }
+}
+
+/** Loads the question, its mark scheme and our worked solution for a student who may see the answer. */
+export async function loadHelperContext(bank: BankSlug, questionId: string, entitlements: readonly AccessEntitlement[]): Promise<HelperContext> {
+  return fetchHelperContext(await authorizeHelperContext(bank, questionId, entitlements));
+}
+
+/** Downloads what authorizeHelperContext allowed: the crops and the worked solution. */
+export async function fetchHelperContext({ bank, questionId, authorized }: HelperContextAccess): Promise<HelperContext> {
   const [question, answer, explanationRequest] = authorized;
   const free = isPreviewQuestion(bank, questionId);
   // The question comes first: without it nothing else makes sense. Mark-scheme crops fill what is left.

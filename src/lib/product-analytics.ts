@@ -1,7 +1,7 @@
 "use client";
 
 import { analyticsEventContext, browserErrorContext, reactMismatchKind } from "@/lib/browser-error-context";
-import { ANALYTICS_CONSENT_REQUIRED, readBrowserAnalyticsConsent, stableAnalyticsDistinctId } from "@/lib/analytics-consent";
+import { ANALYTICS_CONSENT_REQUIRED, GUEST_ANALYTICS_ID, readBrowserAnalyticsConsent, stableAnalyticsDistinctId } from "@/lib/analytics-consent";
 import { boundExceptionFrames, safeErrorMessage, scrubStack } from "@/lib/error-privacy";
 import { accountIdFromCookieHeader } from "@/lib/supabase/auth-cookie";
 import { isExpectedRequestError as isExpectedControlFlow } from "@/lib/expected-request-error";
@@ -27,6 +27,19 @@ let consentEnabled = false;
 function canCapture() { return true; }
 function hasAnalyticsPermission() { return !ANALYTICS_CONSENT_REQUIRED || readBrowserAnalyticsConsent() === true; }
 function canCaptureConsented() { return consentEnabled && hasAnalyticsPermission(); }
+
+/**
+ * A signed-out visitor's anonymous PostHog id in the consented channel (a random UUID the SDK made), so their Pepper
+ * chats can sit on the same timeline as their page views. Undefined when that channel is off, or when the id is an
+ * account's.
+ */
+export function browserGuestAnalyticsId(): string | undefined {
+  if (!canCaptureConsented() || !consentClient) return undefined;
+  try {
+    const id = consentClient.get_distinct_id();
+    return typeof id === "string" && GUEST_ANALYTICS_ID.test(id) ? id : undefined;
+  } catch { return undefined; }
+}
 
 /**
  * Browser events go to our own domain; vercel.json forwards /pp-relay/* to PostHog at the edge

@@ -14,7 +14,7 @@ export const HELPER_MODE_INSTRUCTIONS: Readonly<Record<HelperMode, string>> = {
 3. Your reply must start with exactly one line in this form: Mark: X / Y (Y is the question's total marks; if they only attempted some parts, still mark out of the full total).
 4. Then list every mark point, one per line, starting with ✓ (earned) or ✗ (lost), then the mark code, then a short reason, e.g. "✗ A1 (b) the bracket was expanded with the wrong sign". Label parts like (a), (b) when the question has them.
 5. Finish with one line starting "Fix:" giving the single most useful thing to change. Do not rewrite their whole answer unless they ask.`,
-  chat: "Answer the student's message about this question. If they share working, respond to it. If they ask for the answer outright, you may give it, with the reasoning.",
+  chat: "Answer the student's message about this question. If they share working, respond to it. If they ask for the answer outright, you may give it, with the reasoning. If they ask you to guide them or walk them through it, coach instead of solving: take the first part only, give the idea and the first step in under about 150 words, then stop and ask them to try it. Go on to the next step or part when they reply. Lay out the whole worked answer only if they ask for it.",
 };
 
 /** Used instead of the marking rules when the official mark scheme couldn't be sent in full. */

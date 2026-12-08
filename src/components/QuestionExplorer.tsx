@@ -1677,12 +1677,20 @@ access: ExplorerAccess;
     if (!resolvedAccess.authenticated) { openSigninPrompt({ reason: "grade", questionId, grade }); return; }
     if (gradingIds.has(questionId)) return;
     const previous = results?.[questionId];
+    if (previous?.grade === grade) {
+      // Tapping your own pick again takes it back; a Pepper mark stays (it's shown as Pepper's).
+      if (previous.source === "self") void clearGrade(questionId, previous);
+      return;
+    }
     setResult(questionId, { grade, source: "self" });
     setGradingIds((current) => new Set(current).add(questionId));
     try {
       const response = await fetch("/api/study-state", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ bank, questionId, action: "grade", grade }) });
       if (!response.ok) throw new Error("Grade not saved");
+      const saved = await response.json().catch(() => null) as { result?: QuestionResult | null } | null;
       if (!scopeIsCurrent()) return;
+      // The saved row carries the stamp a later clear needs.
+      if (saved?.result && isGrade(saved.result.grade)) setResult(questionId, saved.result);
       revealedRef.current.add(questionId);
       setAttemptedIds((current) => new Set(current).add(questionId));
       trackProductEvent("practice_grade", { bank, grade, freePreview: isPreviewQuestion(bank, questionId) });
@@ -1693,6 +1701,33 @@ access: ExplorerAccess;
         setResults((current) => { if (!current) return current; const next = { ...current }; delete next[questionId]; return next; });
       }
       setStudyError("Your answer is still open, but that result couldn't be saved. Try again.");
+    } finally {
+      if (scopeIsCurrent()) setGradingIds((current) => { const next = new Set(current); next.delete(questionId); return next; });
+    }
+  };
+
+  const dropResult = (questionId: string) => {
+    gradedRef.current.delete(questionId);
+    setResults((current) => { if (!current) return current; const next = { ...current }; delete next[questionId]; return next; });
+  };
+
+  const clearGrade = async (questionId: string, previous: QuestionResult) => {
+    if (!bank) return;
+    dropResult(questionId);
+    setGradingIds((current) => new Set(current).add(questionId));
+    try {
+      const response = await fetch("/api/study-state", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ bank, questionId, action: "ungrade", grade: previous.grade, stamp: previous.stamp }) });
+      if (!response.ok) throw new Error("Grade not cleared");
+      const body = await response.json() as { result?: QuestionResult | null };
+      if (!scopeIsCurrent()) return;
+      // The server's answer is what's saved now: the result before the cleared pick, or a newer one from another tab.
+      if (body.result && isGrade(body.result.grade)) setResult(questionId, body.result); else dropResult(questionId);
+      const kept = body.result?.source === "self" && body.result.grade === previous.grade && body.result.stamp === previous.stamp;
+      if (!kept) trackProductEvent("practice_grade", { bank, grade: "cleared", freePreview: isPreviewQuestion(bank, questionId) });
+    } catch {
+      if (!scopeIsCurrent()) return;
+      setResult(questionId, previous);
+      setStudyError("That result couldn't be changed. Try again.");
     } finally {
       if (scopeIsCurrent()) setGradingIds((current) => { const next = new Set(current); next.delete(questionId); return next; });
     }

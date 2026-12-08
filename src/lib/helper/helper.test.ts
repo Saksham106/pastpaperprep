@@ -48,12 +48,12 @@ describe("helper config", () => {
     expect(helperBoard("a-level-maths-9709")).toBe("a-level");
     expect(helperBoard("ib-hl")).toBe("ib");
     expect(helperBoard("cbse-12-physics")).toBe("cbse");
-    // CBSE is held: the owner switches the helper on with its launch.
-    expect(HELPER_BOARDS).toEqual({ igcse: true, "a-level": true, ib: true, cbse: false });
+    // CBSE switched on by the owner on 2026-12-07.
+    expect(HELPER_BOARDS).toEqual({ igcse: true, "a-level": true, ib: true, cbse: true });
   });
 
-  it("offers the owner's three chips", () => {
-    expect(HELPER_CHIPS.map((chip) => chip.label)).toEqual(["Explain the whole answer", "Mark my photo", "Give me a hint"]);
+  it("offers the question rows, least help first", () => {
+    expect(HELPER_CHIPS.map((chip) => chip.label)).toEqual(["Guide me through it", "Give me a hint", "Explain the whole answer", "Mark my working"]);
   });
 });
 
@@ -100,6 +100,25 @@ describe("prompt building", () => {
     expect(Array.isArray(newest.content) && newest.content.some((block: { type: string }) => block.type === "image")).toBe(true);
     expect(messages[4].content).toContain(HELPER_MODE_INSTRUCTIONS.mark);
     expect(messages[4].content).toContain("The student is on this page: /banks/igcse");
+  });
+
+  it("sends attached photos and PDFs with the newest message only, PDFs as documents named by the student", () => {
+    const messages = buildPepperMessages({
+      page: "/", mode: "chat",
+      messages: [{ role: "user", text: "What's this?\n[I attached a photo (\"old.jpg\") with this message.]" }, { role: "assistant", text: "A graph." }, { role: "user", text: "" }],
+      files: [{ kind: "image", name: "graph.jpg", mediaType: "image/jpeg", data: "abc" }, { kind: "pdf", name: "Paper 2.pdf", mediaType: "application/pdf", data: "JVBERi0=" }],
+    }, null);
+    const newest = messages.at(-2)!;
+    expect(newest.content).toEqual([
+      { type: "text", text: "Files the student attached (2):" },
+      { type: "text", text: "Photo \"graph.jpg\":" },
+      { type: "image", source: { type: "base64", media_type: "image/jpeg", data: "abc" } },
+      { type: "document", source: { type: "base64", media_type: "application/pdf", data: "JVBERi0=" }, title: "Paper 2.pdf" },
+      { type: "text", text: "(files only)" },
+    ]);
+    // Earlier turns are text only.
+    expect(typeof messages[0].content).toBe("string");
+    expect(PEPPER_SYSTEM_PROMPT).toContain("+ button");
   });
 
   it("keeps the system prompt grounded and injection-resistant", () => {

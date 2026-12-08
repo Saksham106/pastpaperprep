@@ -435,17 +435,17 @@
             "Use the numbers: $x$ was about $1.08 \\times 10^{-4}$ against $0.0140$.",
             "For hydrogen iodide, $x$ was about $0.154$ against $0.200$."
           ],
-          "answer": "K is very small, so the position of equilibrium lies far to the left. Only a tiny amount of oxygen reacts, less than 1% of the initial concentration. Subtracting it changes the concentration by a negligible amount, so the equilibrium concentration is approximately equal to the initial concentration. For hydrogen iodide, K is greater than 1, so most of the reactants react and the change is far too large to ignore.",
+          "answer": "K is very small, so the position of equilibrium lies far to the left. Only a tiny amount of oxygen reacts, less than 1% of the initial concentration. Subtracting it changes the concentration by a negligible amount, so the equilibrium concentration is approximately equal to the initial concentration. For hydrogen iodide, K is not small: x was 0.154 of 0.200 (about 77%), far too large to ignore.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "K very small: equilibrium far left, tiny x, so [O2] barely changes. HI has K > 1, so x is large.",
+            "truth": "K very small: equilibrium far left, tiny x, so [O2] barely changes. HI: K is not small, x = 0.154 of 0.200 (about 77%), too large to ignore.",
             "requires": [
               "very small",
               "far to the left",
               "tiny amount",
               "negligible",
-              "greater than 1",
+              "0.154",
               [
                 "too large to ignore",
                 "cannot be ignored"
@@ -481,7 +481,7 @@
               "correct": false
             }
           ],
-          "explain": "Only a very small $K$ means hardly any reactant reacts. With $K$ near or above 1, a large share of the reactants is used up.",
+          "explain": "Only a very small $K$ means hardly any reactant reacts. With $K$ near or above 1, a significant share of the reactants is used up.",
           "verify": {
             "kind": "exact",
             "truth": "3*10**(-9)"
@@ -653,7 +653,7 @@
       "blocks": [
         {
           "type": "fact",
-          "text": "$Q$ is the equilibrium expression with the concentrations at that moment. $Q < K$: net forward. $Q > K$: net backward. $Q = K$: at equilibrium.",
+          "text": "$Q$ is the equilibrium expression with the concentrations at that moment. Compare it with $K$ at the same temperature. $Q < K$: net forward. $Q > K$: net backward. $Q = K$: at equilibrium.",
           "tag": "learn",
           "cheatSheet": true
         },
@@ -678,7 +678,7 @@
         },
         {
           "type": "fact",
-          "text": "$\\Delta G^\\ominus < 0$: $K > 1$. $\\Delta G^\\ominus > 0$: $K < 1$. For any mixture, $\\Delta G = RT\\ln\\frac{Q}{K}$, so $\\Delta G < 0$ exactly when $Q < K$.",
+          "text": "$\\Delta G^\\ominus < 0$: $K > 1$. $\\Delta G^\\ominus > 0$: $K < 1$. At temperature $T$, with $K$ at that temperature, $\\Delta G = RT\\ln\\frac{Q}{K}$ for the forward reaction as written, so $\\Delta G < 0$ (net forward reaction) exactly when $Q < K$.",
           "tag": "learn",
           "cheatSheet": true
         }

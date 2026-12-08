@@ -1,4 +1,5 @@
 // Client-safe: assembles the cheat-sheet data from lessons and sheet-only lines. No katex here.
+import { bookletLabels } from "./booklet-label";
 import { isExtension, lessonPath, lessonsForTopic, topicPath, type Course } from "./course";
 import type { FormulaTag, Level } from "./types";
 
@@ -7,6 +8,8 @@ export type SheetRow = {
   /** TeX for formula, inline text otherwise. */
   value: string;
   tag: FormulaTag;
+  /** The formula booklet's name for a booklet formula ("Mutually exclusive events"), when it adds something. */
+  label?: string;
   /** Set only for an extension-level row inside a base block (0580: an Extended formula in a Core lesson): hidden in the base view. */
   extension?: true;
 };
@@ -17,13 +20,17 @@ export const METHOD_TITLE = "Which method when";
 
 /** One topic's blocks in syllabus order: lesson blocks first, then the sheet-only method blocks (base, then extension level). */
 export function topicBlocks(course: Course, topic: Course["topics"][number]): SheetBlock[] {
+  const labels = bookletLabels(course.items);
   const lessonBlocks = lessonsForTopic(course, topic.n).flatMap((lesson): SheetBlock[] => {
     // A row's level is its block's, else its section's, else the lesson's.
     const ext = (level: Level | undefined) => !isExtension(course, lesson.level) && level !== undefined && isExtension(course, level);
     const rows = lesson.sections.flatMap((section) =>
       section.blocks.flatMap((block): SheetRow[] => {
         const extension = ext("level" in block ? (block.level ?? section.level) : section.level) ? { extension: true as const } : {};
-        if (block.type === "formula" && block.cheatSheet) return [{ kind: "formula", value: block.tex, tag: block.tag, ...extension }];
+        if (block.type === "formula" && block.cheatSheet) {
+          const label = block.tag === "booklet" && block.bookletId ? labels.get(block.bookletId) : undefined;
+          return [{ kind: "formula", value: block.tex, tag: block.tag, ...(label ? { label } : {}), ...extension }];
+        }
         if (block.type === "fact" && block.cheatSheet) return [{ kind: "fact", value: block.text, tag: block.tag, ...extension }];
         return [];
       }),
@@ -40,7 +47,7 @@ export function topicBlocks(course: Course, topic: Course["topics"][number]): Sh
     // A base lesson whose sheet rows are all extension-level shows as an extension block (hidden in the base view).
     const allExtension = unique.every((row) => row.extension);
     const level = allExtension ? course.levels.extension : lesson.level;
-    const blockRows = allExtension ? unique.map(({ kind, value, tag }) => ({ kind, value, tag })) : unique;
+    const blockRows = allExtension ? unique.map(({ kind, value, tag, label }) => ({ kind, value, tag, ...(label ? { label } : {}) })) : unique;
     return [{ key: lesson.item, item: lesson.item, title: lesson.title, href: lessonPath(course, lesson), level, rows: blockRows }];
   });
   const lines = course.cheatSheets[topic.slug]?.lines ?? [];

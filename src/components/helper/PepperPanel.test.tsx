@@ -4,13 +4,20 @@ import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const track = vi.hoisted(() => vi.fn());
+const guestAnalyticsId = vi.hoisted(() => vi.fn((): string | undefined => undefined));
 const auth = vi.hoisted(() => ({
   user: { id: "u1" } as { id: string } | null,
   listeners: [] as Array<(event: string, session: { user: { id: string } } | null) => void>,
 }));
 const creditsClient = vi.hoisted(() => ({ load: vi.fn(async (): Promise<unknown> => null) }));
 vi.mock("@/lib/helper/credits-client", () => ({ loadHelperCredits: creditsClient.load }));
-vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: track }));
+// The PDF viewer the browser uses to count pages before upload.
+vi.mock("@/lib/paper-pdf-library", () => ({
+  loadPaperPdfLibrary: async () => ({ GlobalWorkerOptions: {}, getDocument: () => ({ promise: Promise.resolve({ numPages: 2 }), destroy: async () => {} }) }),
+}));
+// Mermaid draws on the page in a real browser; here it returns a fixed drawing.
+vi.mock("@/components/helper/mermaid", () => ({ renderMermaid: async () => "<svg viewBox=\"0 0 1 1\"><text>drawn</text></svg>" }));
+vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: track, browserGuestAnalyticsId: guestAnalyticsId }));
 // A plain anchor, like the AA snapshot test: navigation is observed through the click it receives.
 vi.mock("next/link", () => ({
   default: ({ href, children, ...rest }: { href: string; children: ReactNode }) => <a href={href} {...rest}>{children}</a>,
@@ -81,7 +88,7 @@ describe("PepperPanel from the floating button (no question)", () => {
       { type: "done", guest: { left: 4, limit: 15 } },
     ]));
     render(panel());
-    await userEvent.click(await screen.findByRole("button", { name: "What's free?" }));
+    await userEvent.click(await screen.findByRole("button", { name: /^What's free\?/ }));
     expect(await screen.findByText("Every past paper is free.")).toBeInTheDocument();
     expect(JSON.parse(fetchMock.mock.calls[0][1].body as string).messages).toEqual([{ role: "user", text: "What can I use for free?" }]);
     expect(screen.queryByText(/free messages/)).not.toBeInTheDocument();
@@ -140,15 +147,42 @@ describe("PepperPanel from the floating button (no question)", () => {
     second.unmount();
     auth.user = { id: "u1" };
     render(panel());
-    expect(await screen.findByRole("button", { name: "Make a practice set" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: /^Make a practice set/ })).toBeInTheDocument();
     expect(screen.queryByText("Hello guest.")).not.toBeInTheDocument();
+  });
+
+  it("opens a restored chat at its newest message, and a new chat at the top", async () => {
+    auth.user = null;
+    fetchMock.mockResolvedValueOnce(ndjson([{ type: "text", text: "Hello guest." }, { type: "done", guest: { left: 4, limit: 15 } }]));
+    const first = render(panel());
+    await userEvent.type(await screen.findByRole("textbox"), "hi{Enter}");
+    await screen.findByText("Hello guest.");
+    first.unmount();
+    const height = vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockReturnValue(900);
+    const { container } = render(panel());
+    await screen.findByText("Hello guest.");
+    const list = container.querySelector("[aria-live]") as HTMLElement;
+    await waitFor(() => expect(list.scrollTop).toBe(900));
+    await userEvent.click(screen.getByRole("button", { name: "New chat" }));
+    expect(list.scrollTop).toBe(0);
+    height.mockRestore();
   });
 
   it("fills the box from a starter without sending", async () => {
     render(panel());
-    await userEvent.click(await screen.findByRole("button", { name: "Find a past paper" }));
-    expect(screen.getByRole("textbox")).toHaveValue("Open the past paper for ");
+    await userEvent.click(await screen.findByRole("button", { name: /^Find questions or a paper/ }));
+    expect(screen.getByRole("textbox")).toHaveValue("Find me ");
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("opens the file picker from Check my working", async () => {
+    const click = vi.spyOn(HTMLInputElement.prototype, "click").mockImplementation(() => {});
+    render(panel());
+    await userEvent.click(await screen.findByRole("button", { name: /^Check my working/ }));
+    expect(screen.getByRole("textbox")).toHaveValue("");
+    expect(click.mock.contexts[0]).toMatchObject({ accept: "image/*,application/pdf", multiple: true });
+    expect(fetchMock).not.toHaveBeenCalled();
+    click.mockRestore();
   });
 
   it("streams the reply and opens the page by clicking its card, so link guards apply", async () => {
@@ -261,9 +295,9 @@ describe("PepperPanel from the floating button (no question)", () => {
     const sent = JSON.parse(fetchMock.mock.calls[1][1].body as string);
     expect(sent.messages[1]).toEqual({ role: "assistant", text: "Here you go.\n[Opened Calculus: /banks/ib-hl/topics/calculus]" });
 
-    await userEvent.click(screen.getByRole("button", { name: "Clear chat" }));
+    await userEvent.click(screen.getByRole("button", { name: "New chat" }));
     expect(screen.queryByText("AA HL calculus")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Find questions" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Find questions or a paper/ })).toBeInTheDocument();
     watch.stop();
   });
 
@@ -390,5 +424,162 @@ describe("PepperPanel from the floating button (no question)", () => {
     expect(await screen.findByText("Sure.")).toBeInTheDocument();
     expect(screen.queryByText(/credits/)).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Get more credits" })).not.toBeInTheDocument();
+  });
+});
+
+describe("PepperPanel files", () => {
+  const fetchMock = vi.fn();
+  beforeEach(() => {
+    vi.clearAllMocks();
+    auth.user = { id: "u1" };
+    auth.listeners = [];
+    forgetSiteChat();
+    forgetGuestChat();
+    window.history.replaceState(null, "", "/");
+    vi.stubGlobal("fetch", fetchMock);
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  const pdf = () => new File(["%PDF-1.7 << /Type /Page >>"], "notes.pdf", { type: "application/pdf" });
+  const fileInput = (container: HTMLElement) => container.querySelector<HTMLInputElement>('input[type="file"][multiple]')!;
+
+  it("attaches a PDF with the + button, sends it with the message, and shows it in the chat", async () => {
+    fetchMock.mockResolvedValueOnce(ndjson([{ type: "text", text: "Your notes cover vectors." }, { type: "done" }]));
+    const { container } = render(panel());
+    await waitFor(() => expect(screen.getByRole("button", { name: "Attach photos or PDFs" })).toBeEnabled());
+    await userEvent.upload(fileInput(container), pdf());
+    expect(await screen.findByText("2 pages")).toBeInTheDocument();
+    await userEvent.type(screen.getByRole("textbox", { name: "Message Pepper" }), "What's in this?");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(await screen.findByText("Your notes cover vectors.")).toBeInTheDocument();
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body as string) as { files: Array<{ name: string; dataUrl: string }>; messages: Array<{ text: string }> };
+    expect(body.files).toEqual([{ name: "notes.pdf", dataUrl: expect.stringMatching(/^data:application\/pdf;base64,/) }]);
+    expect(body.messages.at(-1)!.text).toBe("What's in this?");
+    expect(screen.getByText("notes.pdf")).toBeInTheDocument();
+    expect(screen.queryByText("2 pages")).not.toBeInTheDocument();
+    expect(track).toHaveBeenCalledWith("helper_send", expect.objectContaining({ files: 1, pdfs: 1 }));
+  });
+
+  it("takes dropped files, refuses a fourth, and tells earlier turns' files to Pepper by name only", async () => {
+    fetchMock.mockResolvedValue(ndjson([{ type: "text", text: "Got them." }, { type: "done" }]));
+    const { container } = render(panel());
+    await waitFor(() => expect(screen.getByRole("button", { name: "Attach photos or PDFs" })).toBeEnabled());
+    const section = container.querySelector("section")!;
+    const drop = (files: File[]) => act(async () => {
+      const dataTransfer = { types: ["Files"], files, dropEffect: "none" };
+      section.dispatchEvent(Object.assign(new Event("drop", { bubbles: true, cancelable: true }), { dataTransfer }));
+    });
+    await drop([pdf(), pdf(), pdf()]);
+    expect(await screen.findAllByText("2 pages")).toHaveLength(3);
+    expect(screen.getByRole("button", { name: "Attach photos or PDFs" })).toBeDisabled();
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await screen.findByText("Got them.");
+    await userEvent.type(screen.getByRole("textbox", { name: "Message Pepper" }), "And the second one?");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    const second = JSON.parse(fetchMock.mock.calls[1][1].body as string) as { files?: unknown; messages: Array<{ text: string }> };
+    expect(second.files).toBeUndefined();
+    expect(second.messages[0].text).toBe('[I attached the PDF "notes.pdf", the PDF "notes.pdf", the PDF "notes.pdf" with this message.]');
+  });
+
+  it("asks signed-out visitors to make a free account before attaching", async () => {
+    auth.user = null;
+    render(panel());
+    await userEvent.click(await screen.findByRole("button", { name: "Attach photos or PDFs" }));
+    expect(await screen.findByText("Photos and PDFs come with a free account.")).toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("PepperPanel visuals", () => {
+  const fetchMock = vi.fn();
+  beforeEach(() => {
+    vi.clearAllMocks();
+    auth.user = { id: "u1" };
+    auth.listeners = [];
+    forgetSiteChat();
+    forgetGuestChat();
+    window.history.replaceState(null, "", "/");
+    vi.stubGlobal("fetch", fetchMock);
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  const svg = { kind: "svg", title: "y = x²", content: "<svg viewBox=\"0 0 10 10\"><path d=\"M0 10 Q5 -10 10 10\"/></svg>" };
+  const flow = { kind: "mermaid", title: "Photosynthesis", content: "flowchart TD\n A --> B" };
+
+  it("shows each visual in a sandboxed frame under the reply, and names it in later history", async () => {
+    fetchMock.mockResolvedValue(ndjson([{ type: "artifact", artifact: svg }, { type: "artifact", artifact: flow }, { type: "text", text: "See the graph below." }, { type: "done" }]));
+    render(panel());
+    await userEvent.type(await screen.findByRole("textbox", { name: "Message Pepper" }), "Graph y = x²");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(await screen.findByText("See the graph below.")).toBeInTheDocument();
+    const graph = await screen.findByTitle("y = x²");
+    expect(graph.tagName).toBe("IFRAME");
+    // Scripts only: never allow-same-origin, so a visual can't reach the page, cookies or storage.
+    expect(graph.getAttribute("sandbox")).toBe("allow-scripts");
+    expect(graph.getAttribute("srcdoc")).toContain("M0 10 Q5 -10 10 10");
+    expect(graph.getAttribute("srcdoc")).toContain("default-src 'none'");
+    const diagram = await screen.findByTitle("Photosynthesis");
+    await waitFor(() => expect(diagram.getAttribute("srcdoc")).toContain("<text>drawn</text>"));
+    expect(track).toHaveBeenCalledWith("helper_result", expect.objectContaining({ visuals: 2, visualKinds: "svg,mermaid" }));
+
+    await userEvent.type(screen.getByRole("textbox", { name: "Message Pepper" }), "Make it steeper");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    const second = JSON.parse(fetchMock.mock.calls[1][1].body as string) as { messages: Array<{ role: string; text: string }> };
+    expect(second.messages[1]).toEqual({ role: "assistant", text: "See the graph below.\n[Showed a svg visual \"y = x²\", a mermaid visual \"Photosynthesis\"]" });
+    expect(JSON.stringify(second)).not.toContain("Q5 -10");
+  });
+
+  it("sizes the frame from its own height message only", async () => {
+    fetchMock.mockResolvedValueOnce(ndjson([{ type: "artifact", artifact: svg }, { type: "text", text: "Here." }, { type: "done" }]));
+    render(panel());
+    await userEvent.type(await screen.findByRole("textbox", { name: "Message Pepper" }), "Graph it");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    const frame = await screen.findByTitle("y = x²") as HTMLIFrameElement;
+    const token = frame.getAttribute("srcdoc")!.match(/t="([0-9a-f]+)"/)![1];
+    act(() => { window.dispatchEvent(new MessageEvent("message", { data: { pepperArtifact: token, height: 333 }, source: frame.contentWindow })); });
+    expect(frame.style.height).toBe("333px");
+    // Another window, or the wrong token, changes nothing.
+    act(() => { window.dispatchEvent(new MessageEvent("message", { data: { pepperArtifact: token, height: 900 }, source: window })); });
+    act(() => { window.dispatchEvent(new MessageEvent("message", { data: { pepperArtifact: "nope", height: 900 }, source: frame.contentWindow })); });
+    expect(frame.style.height).toBe("333px");
+  });
+});
+
+describe("PepperPanel web sources", () => {
+  const fetchMock = vi.fn();
+  beforeEach(() => {
+    vi.clearAllMocks();
+    auth.user = { id: "u1" };
+    auth.listeners = [];
+    forgetSiteChat();
+    forgetGuestChat();
+    window.history.replaceState(null, "", "/");
+    vi.stubGlobal("fetch", fetchMock);
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("lists cited pages as links that open in a new tab, and names the sites in later history", async () => {
+    fetchMock.mockResolvedValue(ndjson([
+      { type: "text", text: "Cambridge's timetable puts Paper 2 on 4 May." },
+      { type: "sources", sources: [{ url: "https://www.cambridgeinternational.org/timetable", title: "Exam timetables" }, { url: "https://www.savemyexams.com/x", title: "Rival" }] },
+      { type: "done" },
+    ]));
+    render(panel());
+    await userEvent.type(await screen.findByRole("textbox", { name: "Message Pepper" }), "When is paper 2?");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    const link = await screen.findByRole("link", { name: /Exam timetables/ });
+    expect(link).toHaveAttribute("href", "https://www.cambridgeinternational.org/timetable");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer nofollow");
+    expect(screen.queryByText("Rival")).not.toBeInTheDocument();
+    expect(track).toHaveBeenCalledWith("helper_result", expect.objectContaining({ sources: 1 }));
+
+    await userEvent.type(screen.getByRole("textbox", { name: "Message Pepper" }), "And paper 4?");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    const second = JSON.parse(fetchMock.mock.calls[1][1].body as string) as { messages: Array<{ text: string }> };
+    expect(second.messages[1].text).toBe("Cambridge's timetable puts Paper 2 on 4 May.\n[Sources I cited: cambridgeinternational.org]");
   });
 });

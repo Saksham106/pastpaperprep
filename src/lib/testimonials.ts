@@ -76,3 +76,9 @@ export function parentTestimonials(bankSlugs: readonly string[] | "all"): readon
   if (bankSlugs === "all") return PARENT_TESTIMONIALS;
   return bankSlugs.some((slug) => testimonialForBank(slug, ELENA)) ? PARENT_TESTIMONIALS : [];
 }
+
+/** Every quote once, for Pepper to cite word for word (with name and detail) when a student asks why the site is good. */
+export const ALL_TESTIMONIALS: readonly Testimonial[] = [...new Map([
+  ...HOME_TESTIMONIALS, ...PRICING_TESTIMONIALS, ...BANK_TESTIMONIALS, ...Object.values(BANK_SPECIFIC_TESTIMONIALS),
+  PDF_TESTIMONIAL, TOPIC_TESTIMONIAL, SIGNUP_GATE_TESTIMONIAL, ABOUT_TESTIMONIAL, ...PARENT_TESTIMONIALS,
+].map((testimonial) => [testimonial.name, testimonial])).values()];

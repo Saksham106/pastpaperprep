@@ -1,9 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const run = vi.fn();
+const serverLog = vi.fn();
+let billingEnabled = true;
+vi.mock("@/lib/server-logs", () => ({ serverLog: (...args: unknown[]) => serverLog(...args) }));
 vi.mock("@/lib/access-end-reminder-job", () => ({ runAccessEndReminders: (...args: unknown[]) => run(...args) }));
 vi.mock("@/lib/stripe", () => ({ createStripeClient: vi.fn(() => ({})) }));
-vi.mock("@/lib/stripe-config", () => ({ isStripeBillingEnabled: () => true, getStripeConfig: () => ({ secretKey: "sk_test_x", siteUrl: "https://pastpaperprep.com" }) }));
+vi.mock("@/lib/stripe-config", () => ({ isStripeBillingEnabled: () => billingEnabled, getStripeConfig: () => ({ secretKey: "sk_test_x", siteUrl: "https://pastpaperprep.com" }) }));
 vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: vi.fn(() => ({})) }));
 import { GET } from "@/app/api/cron/access-end-reminders/route";
 
@@ -13,6 +16,8 @@ const request = (query = "", auth: string | null = `Bearer ${SECRET}`) =>
 
 beforeEach(() => {
   run.mockReset();
+  serverLog.mockReset();
+  billingEnabled = true;
   run.mockResolvedValue({ dryRun: true, scanned: 0, notDue: 0, rows: [], counts: {} });
   vi.stubEnv("CRON_SECRET", SECRET);
   vi.stubEnv("ACCESS_END_REMINDER_MODE", "send");
@@ -72,5 +77,49 @@ describe("GET /api/cron/access-end-reminders", () => {
     expect(response.status).toBe(503);
     expect(await response.text()).not.toContain("cus_secret");
     expect(response.headers.get("cache-control")).toContain("no-store");
+  });
+
+  describe("writes exactly one cron_run line per authorised call", () => {
+    const lines = () => serverLog.mock.calls.filter(([, event]) => event === "cron_run");
+
+    it("none for an unauthorised call", async () => {
+      await GET(request("", "Bearer wrong"));
+      expect(lines()).toEqual([]);
+    });
+
+    it("off", async () => {
+      vi.stubEnv("ACCESS_END_REMINDER_MODE", "");
+      await GET(request());
+      expect(lines()).toEqual([["info", "cron_run", { job: "access_end_reminders", status: "off" }]]);
+    });
+
+    it.each([
+      ["billing_unavailable", () => { billingEnabled = false; }],
+      ["undo_unavailable", () => vi.stubEnv("STRIPE_PLAN_EDITOR_ENABLED", "false")],
+      ["email_not_configured", () => vi.stubEnv("RESEND_API_KEY", "")],
+    ])("preflight_failed: %s", async (reason, breakSetup) => {
+      breakSetup();
+      await GET(request());
+      expect(lines()).toEqual([["error", "cron_run", { job: "access_end_reminders", status: "preflight_failed", reason }]]);
+      expect(run).not.toHaveBeenCalled();
+    });
+
+    it("dry_run and ran, with the safe failure codes of rows that failed", async () => {
+      vi.stubEnv("ACCESS_END_REMINDER_MODE", "dry_run");
+      await GET(request());
+      expect(lines()).toEqual([["info", "cron_run", expect.objectContaining({ job: "access_end_reminders", status: "dry_run" })]]);
+
+      serverLog.mockReset();
+      vi.stubEnv("ACCESS_END_REMINDER_MODE", "send");
+      run.mockResolvedValue({ dryRun: false, scanned: 2, notDue: 0, rows: [{ outcome: "lookup_failed", failure: "42501" }, { outcome: "sent" }], counts: { lookup_failed: 1, sent: 1 } });
+      await GET(request());
+      expect(lines()).toEqual([["error", "cron_run", expect.objectContaining({ status: "ran", n_sent: 1, n_lookup_failed: 1, failed: 1, failure_codes: "42501" })]]);
+    });
+
+    it("crashed", async () => {
+      run.mockRejectedValue(Object.assign(new Error("secret text"), { code: "57014" }));
+      await GET(request());
+      expect(lines()).toEqual([["error", "cron_run", { job: "access_end_reminders", status: "crashed", crashed: true, failure_codes: "57014" }]]);
+    });
   });
 });

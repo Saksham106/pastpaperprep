@@ -15,6 +15,23 @@ bucket (and Supabase) behind `/api/assets/sign`; the public bucket never holds t
 - DNS for `pastpaperprep.com` is on Cloudflare (registration stays at Porkbun). `free` is the
   R2 custom-domain record and must stay **proxied**. The bucket's CORS rules match the private
   bucket's.
+- Cloudflare settings for `free.pastpaperprep.com` (zone `pastpaperprep.com`, set 2026-12-06):
+  - **Smart Tiered Cache** on (Caching → Tiered Cache), so only one upper-tier data center reads R2.
+  - **Cache rule** "free host: cache .json (explanations) at the edge": host is `free.pastpaperprep.com`
+    and path ends with `.json` → eligible for cache, edge TTL 1 day, status ≥ 400 no-store.
+    Cloudflare doesn't cache `.json` by default. Without this rule every prebuild
+    (`generate:free-explanations`, ~15k files per build on CI, Vercel and local gates) was a paid
+    R2 Class B read: about 0.5M a day, which used up the 10M/month free tier on 2026-12-04.
+  - **Response header rule** "free host: fixed CORS header (public files)": sets
+    `Access-Control-Allow-Origin: *` on every response. Cloudflare's cache ignores `Vary: Origin`,
+    so a copy cached from a request without `Origin` (a build) would otherwise reach browsers
+    without the header and their `mode: "cors"` explanation fetch would fail.
+  - **Security custom rule** "free host: log outside referrers (no blocking)": requests to the free
+    host whose `Referer` is set and isn't pastpaperprep.com → Skip (only "all remaining custom
+    rules", of which there are none) with **Log matching requests** on. It blocks nothing; it exists
+    because the Free plan hides the referrer everywhere except security events. See the sites in
+    Security → Events, or query GraphQL `firewallEventsAdaptive` (action `skip`,
+    `clientRefererHost`; the `…Groups` dataset isn't available on Free).
 
 ## After adding free questions or changing the free years
 
@@ -79,9 +96,26 @@ A live bank needs no held-bank env; generate its manifest as in the first block 
 
 A new `workers.dev` Worker can answer 404 for a short while after deploy. Both `deploy` and `copy` poll with an unauthenticated request until the Worker answers 403, with backoff and a time limit, then run the self-test. A 200 on that request means authentication is broken, so the run stops; so does a Worker that never reaches 403. `delete` reuses that probe: it reports the Worker deleted only after the same request gets 404 three times in a row (a live Worker answers it 403, and answers `GET /` 404 even while live, so `GET /` proves nothing), and keeps the saved config until then.
 
-Files are cached at Cloudflare's edge for up to a week. **If you replace an existing object** (same
-path, new bytes or headers), purge those URLs in Cloudflare (Caching → Configuration → Custom Purge)
-before `verify`, or it will read the old copy.
+Copies are kept in two places:
+- **Cloudflare's edge** holds images and PDFs for up to a week and `.json` (explanations) for a day.
+  A purge clears these.
+- **Visitors' browsers** may keep any file for up to seven days, because the uploader sets
+  `Cache-Control: public, max-age=604800`. A Cloudflare purge cannot clear these.
+
+**If you replace an existing object** (same path, new bytes or headers), for example re-publishing
+fixed explanations, purge it in Cloudflare (Caching → Configuration → Custom Purge) before `verify`,
+or it will read the old copy. After many replacements, purge by **Hostname**
+`free.pastpaperprep.com` (allowed on the Free plan) instead of listing URLs.
+
+- **Explanations:** fixes reach students right after a purge, or within a day without one. This
+  holds because the site's explanation loader (`src/lib/explanation-client.ts`) and Pepper
+  (`src/lib/helper/context.ts`) fetch with `cache: "no-store"`, which skips the browser's copy,
+  and builds don't use a browser cache. If either drops `no-store`, the browser's seven days
+  apply again.
+- **Images, PDFs, and files opened directly in a tab:** a browser that already has the old copy can
+  keep showing it for up to seven days, purge or not. For an urgent fix, publish the corrected file
+  under a new path rather than replacing it. Release crops and `papers/v1/<sha256>.pdf` already
+  change path whenever their contents change.
 
 **If a year stops being free**, delete its files from `pastpaperprep-free` in the same change
 (owner approval needed). The build stops listing them, but the bucket would otherwise keep

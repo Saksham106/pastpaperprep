@@ -80,7 +80,7 @@ describe("safeHelperPath", () => {
 
 describe("site tools", () => {
   it("keeps tool definitions strict and in a stable order (they are part of the cached prefix)", () => {
-    expect(SITE_TOOLS.map((tool) => ("name" in tool ? tool.name : ""))).toEqual(["search_site", "bank_details", "find_past_papers", "open_bank", "build_practice_set", "open_page"]);
+    expect(SITE_TOOLS.map((tool) => ("name" in tool ? tool.name : ""))).toEqual(["search_site", "bank_details", "find_past_papers", "open_bank", "build_practice_set", "open_page", "syllabus_code", "suggest_options", "show_artifact"]);
     for (const tool of SITE_TOOLS) expect(tool).toMatchObject({ strict: true, input_schema: { additionalProperties: false } });
     expect(PEPPER_SYSTEM_PROMPT).not.toMatch(/\d{4}-\d{2}-\d{2}/);
   });
@@ -212,6 +212,15 @@ describe("site request and events", () => {
     expect(parseSiteEvent('{"type":"navigate","kind":"page","path":"/admin","label":"x"}')).toBeNull();
     expect(parseSiteEvent("not json")).toBeNull();
   });
+
+  it("parses question cards, quick replies and the Continue flag, dropping anything malformed", () => {
+    expect(parseSiteEvent(JSON.stringify({ type: "choices", options: [{ bank: "igcse", questionId: "q1", label: "2023 · Question 1" }, { bank: "../x", questionId: "q2" }, "junk"] })))
+      .toEqual({ type: "choices", options: [{ bank: "igcse", questionId: "q1", label: "2023 · Question 1" }] });
+    expect(parseSiteEvent(JSON.stringify({ type: "choices", options: [] }))).toBeNull();
+    expect(parseSiteEvent(JSON.stringify({ type: "replies", options: ["SL", "SL", " HL ", "", 4, "x".repeat(61)] }))).toEqual({ type: "replies", options: ["SL", "HL"] });
+    expect(parseSiteEvent(JSON.stringify({ type: "done", more: true }))).toEqual({ type: "done", more: true });
+    expect(parseSiteEvent(JSON.stringify({ type: "done", more: "yes" }))).toEqual({ type: "done" });
+  });
 });
 
 type FakeEvent = { type: string; delta?: { type: string; text?: string } };
@@ -242,7 +251,7 @@ describe("runSiteAgent", () => {
     ]);
     const events: unknown[] = [];
     const result = await runSiteAgent({ api, model: "claude-opus-5-5", data: DATA, messages: buildSiteMessages({ page: "/", messages: [{ role: "user", text: "2024 number questions" }] }), send: (event) => events.push(event) });
-    expect(result).toEqual({ sentText: true, navigated: true, refused: false });
+    expect(result).toEqual({ sentText: true, navigated: true, refused: false, rounds: expect.any(Number), stopped: null, toolCalls: expect.any(Number), toolErrors: 0, repeats: 0, visuals: 0, searches: 0 });
     expect(events).toEqual([
       { type: "step", label: "Checking IGCSE Maths 0580" },
       { type: "step", label: "Opening IGCSE Maths 0580" },
@@ -266,13 +275,14 @@ describe("runSiteAgent", () => {
     expect(calls[0]).toMatchObject({ cache_control: { type: "ephemeral" } });
   });
 
-  it("forces a text answer on the last round", async () => {
+  it("forces a text answer once the model repeats the same call three times", async () => {
     const loop = { tools: [{ name: "search_site", input: { query: "vectors", bank: "" } }], stop: "tool_use" };
-    const { api, calls } = fakeApi([loop, loop, loop, loop, { text: "Here you go.", stop: "end_turn" }]);
-    await runSiteAgent({ api, model: "claude-opus-5-5", data: DATA, messages: [{ role: "user", content: "x" }], send: () => {} });
-    expect(calls).toHaveLength(5);
-    expect(calls[3].tool_choice).toBeUndefined();
-    expect(calls[4].tool_choice).toEqual({ type: "none" });
+    const { api, calls } = fakeApi([loop, loop, loop, { text: "Here you go.", stop: "end_turn" }]);
+    const result = await runSiteAgent({ api, model: "claude-opus-5-5", data: DATA, messages: [{ role: "user", content: "x" }], send: () => {} });
+    expect(calls).toHaveLength(4);
+    expect(calls[2].tool_choice).toBeUndefined();
+    expect(calls[3].tool_choice).toEqual({ type: "none" });
+    expect(result.stopped).toBe("loop");
   });
 
   it("never runs a tool call cut off at max_tokens, and reports a refusal", async () => {

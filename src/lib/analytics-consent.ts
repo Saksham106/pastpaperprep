@@ -36,6 +36,9 @@ export function readBrowserAnalyticsConsent(): AnalyticsConsent {
   return parseAnalyticsConsent(document.cookie.split(";").map(part => part.trim()).find(part => part.startsWith(prefix))?.slice(prefix.length));
 }
 
+/** A signed-out visitor's anonymous PostHog id: the SDK's own random UUID. Account ids ("account:…") never match. */
+export const GUEST_ANALYTICS_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export function stableAnalyticsDistinctId(userId: string | null | undefined): string | null {
   return userId ? `account:${userId}` : null;
 }

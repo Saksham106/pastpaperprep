@@ -2,14 +2,19 @@ import "server-only";
 import type Anthropic from "@anthropic-ai/sdk";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { hasFreeTier } from "@/lib/access";
+import { hasFreeTier, isPreviewQuestion } from "@/lib/access";
 import type { BankSlug } from "@/lib/banks";
 import { routeConfigFor } from "@/lib/course-route";
 import { serializeExplorerState } from "@/lib/explorer-state";
+import { checkArtifact, HELPER_ARTIFACT_LIMITS, HELPER_MAX_ARTIFACTS, type HelperArtifact } from "@/lib/helper/artifacts";
 import { helperBoard } from "@/lib/helper/config";
 import { HELPER_SITE_BOARDS, HELPER_SITE_MAX_NAVIGATIONS } from "@/lib/helper/site-config";
 import { loadBuilderQuestions, planPracticeSet } from "@/lib/helper/site-builder";
 import { safeHelperPath } from "@/lib/helper/site-paths";
+import { findSyllabusCode } from "@/lib/helper/syllabus-codes";
+import { loadBankQuestions } from "@/lib/question-loader";
+import { upgradeHref } from "@/lib/upgrade-copy";
+import type { UnifiedQuestion } from "@/lib/questions";
 import type { BuilderQuestion } from "@/lib/builder-topics";
 import { matchTopics, searchSite, validSearchIndex, validSearchPapers, type SearchIndex, type SearchPapers, type SearchSubject, type SearchTopic } from "@/lib/site-search";
 import { SEARCH_INDEX_VERSION } from "@/lib/site-search";
@@ -156,7 +161,7 @@ export const SITE_TOOLS: Anthropic.Beta.BetaToolUnion[] = [
   },
   {
     name: "build_practice_set",
-    description: "Build a practice set (a worksheet of real past-paper questions) for the student and open it in the paper builder, ready for them to check and save to My worksheets. Use it when they ask for practice, a set, a worksheet, a mock, or a number of questions on something. Topics and subtopics must be exact labels from bank_details. Questions are picked at random from those that match. Up to 50 questions or 200 marks. For a mock of one paper, set paper and use size_kind \"marks\" with that paper's usual total. There are no difficulty ratings: offer topics, years or marks instead of \"hard\". Building needs a plan that covers the subject.",
+    description: "Build a practice set (a worksheet of real past-paper questions) for the student and open it in the paper builder, ready for them to check and save to My worksheets. Use it when they ask for practice, a set, a worksheet, a mock, or a number of questions on something. Topics and subtopics must be exact labels from bank_details. Questions are picked at random from those that match. Up to 50 questions or 200 marks. For \"N from each\" (e.g. 10 questions on each of five subtopics), list them all and set per_unit_amount: one call builds the whole set. For a mock of one paper, set paper and use size_kind \"marks\" with that paper's usual total. There are no difficulty ratings: offer topics, years or marks instead of \"hard\". Building needs a plan that covers the subject.",
     strict: true,
     input_schema: {
       type: "object",
@@ -169,9 +174,10 @@ export const SITE_TOOLS: Anthropic.Beta.BetaToolUnion[] = [
         route: string("\"core\", \"extended\" or an empty string (Cambridge Core/Extended banks only)."),
         paper: string("A paper number for a one-paper mock, e.g. \"2\", or an empty string."),
         size_kind: { type: "string", enum: ["questions", "marks"], description: "Count questions or marks." },
-        size_amount: { type: "integer", description: "How many questions (1-50) or marks (1-200)." },
+        size_amount: { type: "integer", description: "How many questions (1-50) or marks (1-200) in total." },
+        per_unit_amount: { type: "integer", description: "0, or how many questions (or marks) to take from EACH listed topic and subtopic, for \"N from each\" requests. When above 0, size_amount is ignored." },
       },
-      required: ["bank", "topics", "subtopics", "year_from", "year_to", "route", "paper", "size_kind", "size_amount"],
+      required: ["bank", "topics", "subtopics", "year_from", "year_to", "route", "paper", "size_kind", "size_amount", "per_unit_amount"],
       additionalProperties: false,
     },
   },
@@ -189,14 +195,76 @@ export const SITE_TOOLS: Anthropic.Beta.BetaToolUnion[] = [
       additionalProperties: false,
     },
   },
+  {
+    name: "syllabus_code",
+    description: "Look up an official syllabus code the student mentions (e.g. \"D2.1\", \"A1.1\", \"E2.7\", \"14.6\", \"5.2.3\") in one bank. Returns how many questions are tagged with exactly that code, where it sits in the bank's topics, and a link to the bank filtered to just that code, which you can open with open_page. Use it whenever a student names a code instead of guessing the nearest subtopic.",
+    strict: true,
+    input_schema: {
+      type: "object",
+      properties: {
+        bank: string("The bank id, from search_site or the page the student is on."),
+        code: string("The code as the student wrote it, e.g. \"d2.1\"."),
+      },
+      required: ["bank", "code"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "suggest_options",
+    description: "Show buttons under your reply instead of acting. pages: up to 3 pages the student might want, shown as cards they can tap (nothing opens by itself); use them when you're not sure which page they want, or to suggest a next step (the free full paper, a topic page, notes, plans). Paths follow the same rules as open_page. replies: up to 4 short answers to a question you're asking (e.g. \"SL\", \"HL\"), each a few words; tapping one sends it. Call it at most once per reply, after your lookups.",
+    strict: true,
+    input_schema: {
+      type: "object",
+      properties: {
+        pages: {
+          type: "array",
+          description: "Pages to offer, or empty.",
+          items: {
+            type: "object",
+            properties: { path: string("A site path exactly as a tool returned it, or one listed for open_page."), label: string("A short name for the page.") },
+            required: ["path", "label"],
+            additionalProperties: false,
+          },
+        },
+        replies: strings("Short answers the student can tap, or empty."),
+      },
+      required: ["pages", "replies"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "show_artifact",
+    description: `Show a visual under your reply: a graph, a labelled diagram, a flowchart or cycle, or a small interactive demo. kind "svg": one <svg> element with a viewBox (graphs, geometry, labelled diagrams, field lines). kind "mermaid": Mermaid syntax (flowcharts, cycles, processes, timelines, classifications). kind "html": body HTML with inline <style> and <script> (sliders, step-throughs, a graph whose parameters the student changes). It runs sandboxed with no network: no external files, images, fonts or links. Limits: svg ${HELPER_ARTIFACT_LIMITS.svg}, mermaid ${HELPER_ARTIFACT_LIMITS.mermaid}, html ${HELPER_ARTIFACT_LIMITS.html} characters; at most ${HELPER_MAX_ARTIFACTS} per reply.`,
+    strict: true,
+    input_schema: {
+      type: "object",
+      properties: {
+        kind: { type: "string", enum: ["svg", "mermaid", "html"], description: "svg for a static drawing, mermaid for a chart of boxes and arrows, html for anything interactive." },
+        title: string("A short title shown above the visual, e.g. \"y = x² − 4x + 3\"."),
+        content: string("The SVG element, the Mermaid source, or the HTML body."),
+      },
+      required: ["kind", "title", "content"],
+      additionalProperties: false,
+    },
+  },
 ];
 
 // ---------- execution ----------
 
-export type ToolOutcome = { content: string; isError?: boolean; navigation?: SiteNavigation };
+/** offers: pages shown as cards only; replies: quick answers shown as buttons. */
+/** artifact: a visual shown under the reply. */
+export type ToolOutcome = { content: string; isError?: boolean; navigation?: SiteNavigation; offers?: SiteNavigation[]; replies?: string[]; artifact?: HelperArtifact };
 export type ToolContext = {
   data: SiteData;
   navigations: number;
+  /** Whether suggest_options already ran for this message. */
+  suggested?: boolean;
+  /** Visuals shown so far this message. */
+  artifacts?: number;
+  /** Exact links tools found this message beyond the fixed destinations (syllabus-code filters): open_page accepts them. */
+  found?: Set<string>;
+  /** Test hook: a bank's questions. */
+  bankQuestions?: (bank: BankSlug) => Promise<readonly UnifiedQuestion[]>;
   /** Whether the student's plan covers a bank (the paper builder's own rule). Missing means no. */
   canBuild?: (bank: string) => boolean;
   /** Test hooks: the builder's questions for a bank, and the seed. */
@@ -347,17 +415,96 @@ function openBankTool(context: ToolContext, input: Record<string, unknown>): Too
   return navigate(context, { kind: "bank", path, label: built.label, bank: built.bank });
 }
 
+/** A path open_page and suggest_options may use: a fixed destination, or a link a tool found for this message. */
+const knownPath = (context: ToolContext, path: string) => (context.data.destinations.has(path) || context.found?.has(path) === true) && Boolean(safeHelperPath(path));
+
 function openPageTool(context: ToolContext, input: Record<string, unknown>): ToolOutcome {
   const path = text(input.path, 600);
   // Only exact, known destinations: an invented path under an allowed section is refused, never guessed at.
-  if (!context.data.destinations.has(path) || !safeHelperPath(path)) {
+  if (!knownPath(context, path)) {
     if (path.startsWith("/past-papers") && !context.data.papers.papers.length) return error("The full-paper library isn't available here. Offer the question bank instead.");
-    if (path.startsWith("/banks/")) return error("Use open_bank for question banks, or a topic link exactly as a tool returned it.");
+    if (path.startsWith("/banks/")) return error("Use open_bank for question banks, a topic link exactly as a tool returned it, or syllabus_code first for a syllabus-code link.");
     return error("That page doesn't exist. Use a link exactly as a tool returned it, or one of the pages listed for open_page.");
   }
   const pathname = path.split("?")[0];
   const bank = pathname.startsWith("/banks/") ? pathname.split("/")[2] : undefined;
   return navigate(context, { kind: "page", path, label: text(input.label, 80) || "Page", ...(bank ? { bank } : {}) });
+}
+
+/** Most page cards and quick replies Pepper may offer under one reply. */
+export const HELPER_MAX_OFFERS = 3;
+export const HELPER_MAX_TOOL_REPLIES = 4;
+
+function suggestOptionsTool(context: ToolContext, input: Record<string, unknown>): ToolOutcome {
+  if (context.suggested) return error("You've already offered options for this message. Write your reply now.");
+  const pages = Array.isArray(input.pages) ? input.pages.filter(isRecord).slice(0, HELPER_MAX_OFFERS + 2) : [];
+  const offers: SiteNavigation[] = [];
+  const refused: string[] = [];
+  for (const page of pages) {
+    const path = text(page.path, 600);
+    if (!knownPath(context, path)) { refused.push(path || "(empty)"); continue; }
+    if (offers.some((offer) => offer.path === path) || offers.length >= HELPER_MAX_OFFERS) continue;
+    const pathname = path.split("?")[0];
+    const bank = pathname.startsWith("/banks/") ? pathname.split("/")[2] : undefined;
+    offers.push({ kind: "page", path, label: text(page.label, 80) || "Page", ...(bank ? { bank } : {}) });
+  }
+  const replies = [...new Set(list(input.replies).filter((reply) => reply.length <= 40))].slice(0, HELPER_MAX_TOOL_REPLIES);
+  if (!offers.length && !replies.length) {
+    return error(refused.length ? `Those pages don't exist (${refused.slice(0, 3).join(", ")}). Use links exactly as a tool returned them.` : "Give at least one page or reply.");
+  }
+  context.suggested = true;
+  return {
+    content: JSON.stringify({ shown: { pages: offers.map((offer) => offer.label), replies }, ...(refused.length ? { skipped: refused.slice(0, 3) } : {}), note: "Shown as buttons under your reply. Mention them briefly; don't repeat the links." }),
+    ...(offers.length ? { offers } : {}),
+    ...(replies.length ? { replies } : {}),
+  };
+}
+
+/** Official syllabus code to the bank's own exact filter. */
+export async function syllabusCodeTool(context: ToolContext, input: Record<string, unknown>): Promise<ToolOutcome> {
+  const bank = text(input.bank, 80);
+  const subject = subjectFor(context.data, bank);
+  if (!subject) return error(`No bank "${bank}". Use search_site to find the bank id.`);
+  const questions = await (context.bankQuestions ?? loadBankQuestions)(bank as BankSlug);
+  // What this student can open: everything with a plan for the bank, otherwise the free questions.
+  const covered = context.canBuild?.(bank) === true;
+  const result = findSyllabusCode(questions, bank, text(input.code, 40), (question) => covered || isPreviewQuestion(bank as BankSlug, question.id));
+  if (!result) return error("That isn't a syllabus code. Pass the code as written, e.g. \"D2.1\" or \"14.6\".");
+  if (!result.tagged) return json({ code: result.code, matches: [], note: `${subject.name} isn't tagged by syllabus code. Use bank_details and pick the subtopic that covers it; say it's the closest match.` });
+  if (!result.matches.length) return json({ code: result.code, matches: [], note: `No ${subject.name} questions are tagged ${result.code}. Check the code and the bank (SL/HL, Core/Extended, the syllabus year), or use bank_details for the nearest subtopic.` });
+  context.found ??= new Set();
+  const matches = result.matches.map((match) => ({ tag: match.ref, questions: match.questions, open: match.open, topic: match.topic, subtopics: match.subtopics, link: match.link }));
+  if (!result.matches.some((match) => match.open)) {
+    // A filter with nothing they can open is a page of locked cards: offer the free full papers and the plans instead.
+    const papers = subject.papersHref && safeHelperPath(subject.papersHref) ? subject.papersHref : null;
+    const plans = upgradeHref(bank, "pepper_locked");
+    for (const path of [papers, plans]) if (path) context.found.add(path);
+    return json({
+      code: result.code,
+      matches: matches.map((match) => ({ tag: match.tag, questions: match.questions, open: match.open, topic: match.topic, subtopics: match.subtopics })),
+      ...(papers ? { fullPapers: papers } : {}),
+      plans,
+      note: `None of the ${result.code} questions are open to this student (they're outside the free years and their plan doesn't cover ${subject.name}), so don't open the filter. Say so plainly, then offer ${papers ? "the free full past papers (every paper with its mark scheme) and " : ""}the plans with suggest_options.`,
+    });
+  }
+  for (const match of result.matches) context.found.add(match.link);
+  return json({
+    code: result.code,
+    matches,
+    note: `Each link opens the bank filtered to exactly this code (open it with open_page). "open" is how many of the questions this student can open${covered ? "" : "; the rest are locked, so mention a plan covers them all"}. Several matches are usually Core and Extended versions: pick the student's, or ask.`,
+  });
+}
+
+/** A visual under the reply: checked here, drawn in a sandbox in the browser. */
+function showArtifactTool(context: ToolContext, input: Record<string, unknown>): ToolOutcome {
+  if ((context.artifacts ?? 0) >= HELPER_MAX_ARTIFACTS) return error(`You've already shown ${HELPER_MAX_ARTIFACTS} visuals for this message. Write your reply now.`);
+  const checked = checkArtifact(input);
+  if ("error" in checked) return error(checked.error);
+  context.artifacts = (context.artifacts ?? 0) + 1;
+  return {
+    content: JSON.stringify({ shown: checked.artifact.title, note: "Shown under your reply (the student sees it below your words). Refer to it (\"the graph below\") rather than describing it line by line, and don't repeat its source." }),
+    artifact: checked.artifact,
+  };
 }
 
 const quote = (value: unknown) => `“${text(value, 40)}”`;
@@ -373,6 +520,9 @@ export function siteToolStep(name: string, input: unknown, data: SiteData): stri
     case "build_practice_set": return `Building a set from ${subject(fields.bank) ?? "the bank"}`;
     case "open_bank": return `Opening ${subject(fields.bank) ?? "the bank"}`;
     case "open_page": return `Opening ${text(fields.label, 40) || "the page"}`;
+    case "suggest_options": return "Picking options";
+    case "syllabus_code": return `Looking up ${text(fields.code, 20) || "the code"}`;
+    case "show_artifact": return `Drawing ${text(fields.title, 40) || "a visual"}`;
     default: return "Working";
   }
 }
@@ -404,6 +554,7 @@ export async function buildPracticeSetTool(context: ToolContext, input: Record<s
     route: (routeValue || "all") as "all" | "core" | "extended",
     ...(paperValue ? { paper: Number(paperValue) } : {}),
     size: { kind, amount },
+    ...(typeof input.per_unit_amount === "number" && input.per_unit_amount > 0 ? { perUnit: input.per_unit_amount } : {}),
     seed: (context.seed ?? randomSeed)(),
   }, subject.name);
   if (!planned.ok) return error(planned.error);
@@ -425,6 +576,8 @@ export function runSiteTool(name: string, input: unknown, context: ToolContext):
     case "find_past_papers": return findPapersTool(context.data, input);
     case "open_bank": return openBankTool(context, input);
     case "open_page": return openPageTool(context, input);
+    case "suggest_options": return suggestOptionsTool(context, input);
+    case "show_artifact": return showArtifactTool(context, input);
     default: return error(`Unknown tool ${name}.`);
   }
 }

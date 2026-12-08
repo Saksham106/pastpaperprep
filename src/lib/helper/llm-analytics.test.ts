@@ -32,6 +32,18 @@ describe("helper LLM analytics", () => {
     });
   });
 
+  it("records why a reply was wound down, its tool counts and a Continue press, and drops bad values", () => {
+    const p = buildGenerationProperties("t", round, 1, { ...meta, stopped: "loop", toolCalls: 4, toolErrors: 1, toolRepeats: 2, continued: true }, false);
+    expect(p).toMatchObject({ stopped: "loop", tool_calls: 4, tool_errors: 1, tool_repeats: 2, continued: true });
+    const bad = buildGenerationProperties("t", round, 1, { ...meta, stopped: "whatever", toolCalls: -1, toolErrors: 1.5, continued: false } as never, false);
+    for (const key of ["stopped", "tool_calls", "tool_errors", "continued"]) expect(bad).not.toHaveProperty(key);
+  });
+
+  it("counts a round's web searches, and drops bad counts", () => {
+    expect(buildGenerationProperties("t", { ...round, webSearches: 2 }, 1, meta, false)).toMatchObject({ web_searches: 2 });
+    for (const webSearches of [0, -1, 1.5, 1001]) expect(buildGenerationProperties("t", { ...round, webSearches }, 1, meta, false)).not.toHaveProperty("web_searches");
+  });
+
   it("never carries content fields, even when passed", () => {
     const dirty = { ...round, $ai_input: "secret", prompt: "secret", text: "secret" } as unknown as HelperRoundStats;
     const dirtyMeta = { ...meta, reply: "secret", question: "secret", bank: "secret question text!" } as never;
@@ -61,6 +73,21 @@ describe("helper LLM analytics", () => {
     expect(event.distinct_id).toMatch(/^anon:[0-9a-f-]{36}$/);
     expect(event.properties.$process_person_profile).toBe(false);
     expect(event.properties.user_id).toBe("u1");
+  });
+
+  it("links a guest's events to their browser's analytics id only when the browser allows analytics", async () => {
+    const id = "0192f6a4-1c2b-7d3e-8f40-123456789abc";
+    await captureHelperGenerations({ userId: null, browserConsent: true, guestAnalyticsId: id, rounds: [round], meta });
+    expect(sent().batch[0]).toMatchObject({ distinct_id: id, properties: { $process_person_profile: false } });
+    for (const input of [
+      { userId: null, browserConsent: false, guestAnalyticsId: id },
+      { userId: null, browserConsent: true, guestAnalyticsId: "account:u1" },
+      { userId: "u1", browserConsent: true, guestAnalyticsId: id },
+    ]) {
+      fetchMock.mockClear();
+      await captureHelperGenerations({ ...input, rounds: [round], meta });
+      expect(sent().batch[0].distinct_id, JSON.stringify(input)).toMatch(/^anon:[0-9a-f-]{36}$/);
+    }
   });
 
   it("counts a reply the student stopped as cancelled, not as a model error", () => {

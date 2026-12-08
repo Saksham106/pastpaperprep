@@ -6,16 +6,27 @@
 //
 // Each chat also carries a random id, sent with every message so PostHog groups the chat into one session. It lives on
 // the thread itself, so it is restored, evicted and cleared with the chat, and says nothing about the person.
+import type { HelperArtifact } from "@/lib/helper/artifacts";
 import type { PepperQuestion } from "@/lib/helper/site-config";
-import type { SiteNavigationEvent } from "@/lib/helper/site-events";
+import type { HelperSource } from "@/lib/helper/web-search";
+import type { PepperChoice, SiteNavigationEvent } from "@/lib/helper/site-events";
 
 export type SiteOpened = Pick<SiteNavigationEvent, "path" | "label"> & { kind?: SiteNavigationEvent["kind"]; offer?: boolean };
 /** `photo` is the student's photo (a data URL) in this tab, or PHOTO_SENT once reloaded from storage. */
 /** attached: on a site-chat reply, the question the rules attached (named, or on screen); it stays for follow-ups. */
-export type SiteTurn = { role: "user" | "assistant"; text: string; opened?: SiteOpened[]; photo?: string; attached?: PepperQuestion };
+/**
+ * more: the reply was wound down before the job was done, so the chat offers Continue (ticket: sent with it, so it's free). choices: questions to pick from
+ * (cards); replies: short answers to tap. All three only show under the latest reply.
+ */
+export type SiteTurn = { role: "user" | "assistant"; text: string; opened?: SiteOpened[]; photo?: string; attached?: PepperQuestion; files?: SiteFile[]; artifacts?: HelperArtifact[]; sources?: HelperSource[]; more?: boolean; ticket?: string; choices?: PepperChoice[]; replies?: string[] };
 
+/** sources: web pages a reply cited (kept: they're small). */
+/** artifacts: visuals under a reply. Only their kind and title are stored (content ""), so a reload shows a placeholder. */
 /** A photo that was sent but isn't kept: shown as a label, and resent as the photo note. */
 export const PHOTO_SENT = "sent";
+
+/** A file the student sent with a message: its kind and name, plus a photo's preview in this tab only. */
+export type SiteFile = { kind: "image" | "pdf"; name: string; preview?: string };
 
 /** The site-wide chat, or one question's chat. */
 export const siteThread = "site";
@@ -74,7 +85,13 @@ function write(userId: string, threads: Threads): void {
   // Text only: photos stay in this tab.
   const plain = [...threads].map(([thread, { turns, chat }]) => [
     thread,
-    turns.slice(-MAX_TURNS).map((turn) => (turn.photo ? { ...turn, photo: PHOTO_SENT } : turn)),
+    turns.slice(-MAX_TURNS).map((turn) => ({
+      ...turn,
+      ...(turn.photo ? { photo: PHOTO_SENT } : {}),
+      ...(turn.files ? { files: turn.files.map(({ kind, name }) => ({ kind, name })) } : {}),
+      // A visual can be tens of kilobytes: only its title is kept.
+      ...(turn.artifacts ? { artifacts: turn.artifacts.map(({ kind, title }) => ({ kind, title, content: "" })) } : {}),
+    })),
     ...(chat ? [chat] : []),
   ]);
   try {
@@ -130,16 +147,25 @@ export function forgetSiteChat(): void {
   removeOthers(null);
 }
 
-// A signed-out visitor's site chat: this page load only (never stored), so it survives closing and reopening the panel
-// but not a reload. Cleared when someone signs in.
-let guestTurns: SiteTurn[] = [];
-let guestChat: string | null = null;
-export const recallGuestChat = (): SiteTurn[] => guestTurns;
-export function rememberGuestChat(turns: SiteTurn[]): void {
-  guestTurns = turns.slice(-MAX_TURNS);
-  if (!turns.length) guestChat = null;
+// A signed-out visitor's chats (the site chat and one per question): this page load only (never stored), so they
+// survive closing and reopening the panel but not a reload. Cleared when someone signs in.
+const guestThreads = new Map<string, { turns: SiteTurn[]; chat: string | null }>();
+function guestThread(thread: string) {
+  let entry = guestThreads.get(thread);
+  if (!entry) {
+    entry = { turns: [], chat: null };
+    guestThreads.set(thread, entry);
+    while (guestThreads.size > MAX_THREADS) guestThreads.delete(guestThreads.keys().next().value!);
+  }
+  return entry;
 }
-export function forgetGuestChat(): void { guestTurns = []; guestChat = null; }
+export const recallGuestChat = (thread: string = siteThread): SiteTurn[] => guestThreads.get(thread)?.turns ?? [];
+export function rememberGuestChat(turns: SiteTurn[], thread: string = siteThread): void {
+  const entry = guestThread(thread);
+  entry.turns = turns.slice(-MAX_TURNS);
+  if (!turns.length) entry.chat = null;
+}
+export function forgetGuestChat(): void { guestThreads.clear(); }
 
 const CHAT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -154,7 +180,10 @@ function newChatId(): string {
 
 /** The id of this chat, made on its first message and kept on the thread with its turns. */
 export function chatSessionId(userId: string | null, thread: string = siteThread): string {
-  if (!userId) return (guestChat ??= newChatId());
+  if (!userId) {
+    const entry = guestThread(thread);
+    return (entry.chat ??= newChatId());
+  }
   const threads = threadsFor(userId);
   const existing = threads.get(thread);
   if (existing?.chat) return existing.chat;

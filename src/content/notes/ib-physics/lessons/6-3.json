@@ -601,14 +601,14 @@
           "question": "A student drops a ball through light gates and finds $g = 9.4 \\pm \\pu{0.3 m s-2}$. The accepted value where the student lives is $\\pu{9.81 m s-2}$. Comment on whether the result agrees with it, and what this suggests.",
           "steps": [
             "Marking point 1: the range is $9.1$ to $\\pu{9.7 m s-2}$, and $9.81$ lies outside it.",
-            "Marking point 2: percentage error $\\frac{0.41}{9.81} \\times 100\\% \\approx 4.2\\%$; percentage uncertainty $\\frac{0.3}{9.4} \\times 100\\% \\approx 3.2\\%$.",
+            "Marking point 2: the gap, $|9.81 - 9.4| = \\pu{0.41 m s-2}$, is larger than the absolute uncertainty, $\\pu{0.3 m s-2}$.",
             "Marking point 3: so a systematic error is likely; air resistance would make every value too small."
           ],
-          "answer": "The range is 9.1 to 9.7 m s⁻² and the accepted value lies outside it, so the result does not agree. Random errors alone cannot explain the gap, so a systematic error, such as air resistance, is likely. (The percentage error, 4.2%, is also clearly larger than the percentage uncertainty, 3.2%.)",
+          "answer": "The range is 9.1 to 9.7 m s⁻² and the accepted value lies outside it, so the result does not agree. Random errors alone cannot explain the gap, so a systematic error, such as air resistance, is likely. (The gap, 0.41 m s⁻², is larger than the absolute uncertainty, 0.3 m s⁻².)",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "accepted value outside 9.1-9.7 range; % error 4.2 > % uncertainty 3.2; systematic error likely (e.g. air resistance)",
+            "truth": "accepted value outside 9.1-9.7 range; gap 0.41 > uncertainty 0.3; systematic error likely (e.g. air resistance)",
             "requires": [
               "outside",
               [
@@ -958,7 +958,7 @@
         },
         {
           "type": "fact",
-          "text": "Analogue: half the smallest division. Digital: one unit in the last digit. Repeats: half the range. Uncertainty to 1 s.f., value to the same decimal place.",
+          "text": "Analogue: half the smallest division. Digital: one unit in the last digit. Repeats: half the range, or the instrument uncertainty if that is larger. Uncertainty to 1 s.f., value to the same decimal place.",
           "tag": "learn",
           "cheatSheet": true
         },
@@ -988,7 +988,7 @@
         },
         {
           "type": "fact",
-          "text": "Accepted value outside the range (value ± absolute uncertainty): a systematic error is likely. Comparing percentage error with percentage uncertainty only agrees with this when the gap is clear.",
+          "text": "Accepted value outside the range (value ± absolute uncertainty): a systematic error is likely. Do not compare a percentage error with a percentage uncertainty: their denominators differ.",
           "tag": "learn",
           "cheatSheet": true
         }
@@ -1008,5 +1008,5 @@
     "To 'state' a result to the appropriate precision, give the uncertainty to one significant figure, match the value's decimal places, and add the unit.",
     "To 'comment on' agreement with an accepted value, give the range, say whether the accepted value is inside it, and if not name a likely systematic error. Paper 1B data-based questions test this."
   ],
-  "readingMinutes": 31
+  "readingMinutes": 32
 }
