@@ -15,7 +15,7 @@ import re
 import sys
 from pathlib import Path
 
-from sympy import Matrix, N, Rational, Symbol, atan, atan2, cos, pi, simplify, sin, solve, sqrt, tan
+from sympy import Matrix, N, Rational, atan, atan2, cos, pi, simplify, sin, sqrt, tan
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from mathparse import check_numeric, check_rounded, parse_answer, parse_approx, parse_with_unit  # noqa: E402
@@ -164,10 +164,12 @@ def tower_car(tex):
 def two_elevations():
     """Walk 60 m towards a lighthouse: elevation 18 degrees, then 31 degrees. Coordinates, not the sine rule: the
     foot is at the origin, B is x from it and A is x + 60. tan 31 = h / x and tan 18 = h / (x + 60) fix x and h."""
-    xx, hh = Symbol("xx", positive=True), Symbol("hh", positive=True)
-    sol = solve([hh - xx * tan(deg(31)), hh - (xx + 60) * tan(deg(18))], [xx, hh], dict=True)
-    assert len(sol) == 1, sol
-    return sol[0][hh]
+    # The same two equations as a linear system in (x, h), solved numerically (a symbolic solve took ~20 s):
+    # tan31 x - h = 0 and tan18 x - h = -60 tan18.
+    t31, t18 = N(tan(deg(31)), 30), N(tan(deg(18)), 30)
+    xx, hh = Matrix([[t31, -1], [t18, -1]]).LUsolve(Matrix([0, -60 * t18]))
+    assert xx > 0 and hh > 0
+    return hh
 
 
 # ---------------------------------------------------------------------------------------------------------- bearings

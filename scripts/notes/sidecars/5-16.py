@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 from sympy import (
-    Integral, N, Rational, atan, cos, diff, exp, integrate, log, nsolve, pi, sec, simplify, sin, sqrt, symbols, tan,
+    Integral, N, Rational, atan, cos, diff, exp, integrate, log, nsolve, pi, sec, simplify, sin, sqrt, symbols, tan, trigsimp,
 )
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -65,7 +65,8 @@ def trig_sub(integrand, a, b, x_of_theta, theta_a, theta_b):
     value is also compared with a 30-digit numerical integral of the original integrand."""
     if simplify(x_of_theta.subs(theta, theta_a) - a) != 0 or simplify(x_of_theta.subs(theta, theta_b) - b) != 0:
         raise ValueError("the angle limits do not match the x limits")
-    exact = integrate(integrand.subs(x, x_of_theta) * diff(x_of_theta, theta), (theta, theta_a, theta_b))
+    # Simplifying the angle integrand first keeps this fast (unsimplified, SymPy took over 30 s).
+    exact = integrate(trigsimp(simplify(integrand.subs(x, x_of_theta) * diff(x_of_theta, theta))), (theta, theta_a, theta_b))
     assert abs(N(Integral(integrand, (x, a, b)), 30) - N(exact, 30)) < 1e-20
     return simplify(exact)
 
