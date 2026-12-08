@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowSquareOut, ArrowsInSimple, ArrowsOutSimple, ArrowUp, Camera, Check, DeviceMobile, FilePdf, Image as ImageIcon, Lightbulb, PencilSimpleLine, Plus, Question, X, type Icon as PhosphorIcon } from "@phosphor-icons/react";
+import { ArrowRight, ArrowSquareOut, ArrowsInSimple, ArrowsOutSimple, ArrowUp, Camera, Check, DeviceMobile, FilePdf, Image as ImageIcon, Lightbulb, NotePencil, PencilSimpleLine, Plus, Question, X, type Icon as PhosphorIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type SetStateAction } from "react";
@@ -228,10 +228,45 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose, closing, variant]);
+  // The chat follows the newest words while the student is at the bottom: new turns, and anything that grows after
+  // them (buttons that appear when a reply ends, a visual that sizes itself, maths that typesets). Scrolling up to
+  // read stops the following until they come back down; sending always brings them back.
+  const stickRef = useRef(true);
+  const followList = useCallback((node: HTMLDivElement | null) => {
+    listRef.current = node;
+    if (!node) return;
+    const toBottom = () => { if (stickRef.current) node.scrollTop = node.scrollHeight; };
+    // Only the student's own scrolling (wheel, touch, keys, the scrollbar) stops the following: a scroll event from
+    // our own jump can arrive a frame late, after more content has grown, and would look like scrolling up.
+    let touchedAt = 0;
+    const SCROLL_KEYS = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "]);
+    const touched = (event: Event) => {
+      // A tap on a button in the chat isn't scrolling; a press on the scrollbar (the list itself) is.
+      if (event.type === "pointerdown" && event.target !== node) return;
+      if (event.type === "keydown" && !SCROLL_KEYS.has((event as KeyboardEvent).key)) return;
+      touchedAt = Date.now();
+    };
+    const onScroll = () => {
+      const near = node.scrollHeight - node.scrollTop - node.clientHeight < 48;
+      if (near) stickRef.current = true;
+      else if (Date.now() - touchedAt < 800) stickRef.current = false;
+    };
+    const inputs = ["wheel", "touchmove", "keydown", "pointerdown"] as const;
+    for (const type of inputs) node.addEventListener(type, touched, { passive: true });
+    node.addEventListener("scroll", onScroll, { passive: true });
+    const sizes = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(toBottom);
+    const watch = () => { if (sizes) { sizes.disconnect(); sizes.observe(node); for (const child of node.children) sizes.observe(child); } toBottom(); };
+    const added = new MutationObserver(watch);
+    added.observe(node, { childList: true });
+    watch();
+    return () => { for (const type of inputs) node.removeEventListener(type, touched); node.removeEventListener("scroll", onScroll); sizes?.disconnect(); added.disconnect(); listRef.current = null; };
+  }, []);
   useEffect(() => {
     const list = listRef.current;
-    if (list) list.scrollTop = list.scrollHeight;
-  }, [turns]);
+    if (!list) return;
+    if (turns.at(-1)?.role === "user" || !turns.length) stickRef.current = true;
+    if (stickRef.current) list.scrollTop = list.scrollHeight;
+  }, [turns, busy, error]);
   // Signed out: Pepper answers questions about the site, finds pages and helps with the questions a guest can open
   // (hints, explanations, typed working). Marking a photo needs an account.
   const guest = identity.status === "signed-out";
@@ -561,8 +596,8 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
           <h2 id={titleId}>{HELPER_NAME}</h2>
           <p>{question ? question.label : attached ? attached.label : "Questions · papers · topics"}</p>
         </div>
-        {canChat && !empty && <button type="button" className={styles.clear} onClick={clearChat}>Clear chat</button>}
-        {variant === "sheet" && onExpandedChange && layout !== "overlay" && (
+        {canChat && !empty && <button type="button" className={styles.close} aria-label="New chat" title="New chat" onClick={clearChat}><NotePencil weight="bold" /></button>}
+        {variant === "sheet" && onExpandedChange && (
           <button type="button" className={styles.close} aria-label={expanded ? (layout === "phone" ? "Half height" : "Back to side panel") : (layout === "phone" ? "Full height" : "Full screen")} title={expanded ? "Shrink" : "Expand"} onClick={() => onExpandedChange(!expanded)}>
             {expanded ? <ArrowsInSimple weight="bold" /> : <ArrowsOutSimple weight="bold" />}
           </button>
@@ -580,7 +615,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
         </div>
       ) : (
         <>
-          <div className={styles.list} ref={listRef} aria-live="polite">
+          <div className={styles.list} ref={followList} aria-live="polite">
             {canChat && empty && (question ? (
               <div className={styles.start}>
                 <p className={styles.greet}>I&apos;ve read this question <em>and its mark scheme.</em></p>
@@ -635,9 +670,9 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
                 {turn.sources?.length && !(busy && index === turns.length - 1) ? <HelperSources sources={turn.sources} analytics={analytics} /> : null}
                 {savedScores.has(index) && <p className={styles.savedScore}>Saved to your progress</p>}
                 {turn.opened?.map((page) => (
-                  <Link key={page.path} className={styles.opened} href={page.path} data-helper-open={page.offer ? undefined : page.path}
+                  <Link key={page.path} className={`${styles.opened}${page.offer ? ` ${styles.offer}` : ""}`} href={page.path} data-helper-open={page.offer ? undefined : page.path}
                     onClick={page.offer ? () => trackProductEvent("helper_offer_click", { ...analytics, target: page.path.startsWith("/pricing") ? "plans" : page.path.startsWith("/past-papers") ? "full_paper" : "page" }) : undefined}>
-                    <ArrowSquareOut weight="bold" aria-hidden="true" />
+                    {page.offer ? <ArrowRight weight="bold" aria-hidden="true" /> : <ArrowSquareOut weight="bold" aria-hidden="true" />}
                     <span><small>{page.offer ? "Open" : page.kind === "build" ? "Built · check and save" : "Opened"}</small><b>{page.label}</b></span>
                   </Link>
                 ))}
@@ -649,7 +684,7 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
                         void send("chat", choice.label, null, { ...choice, freePreview: false });
                       }}>
                         <Question weight="bold" aria-hidden="true" />
-                        <span><small>This one?</small><b>{choice.label}</b></span>
+                        <b>{choice.label}</b>
                       </button>
                     ))}
                   </div>

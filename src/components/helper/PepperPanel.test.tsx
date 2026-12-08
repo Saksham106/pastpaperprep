@@ -268,7 +268,7 @@ describe("PepperPanel from the floating button (no question)", () => {
     const sent = JSON.parse(fetchMock.mock.calls[1][1].body as string);
     expect(sent.messages[1]).toEqual({ role: "assistant", text: "Here you go.\n[Opened Calculus: /banks/ib-hl/topics/calculus]" });
 
-    await userEvent.click(screen.getByRole("button", { name: "Clear chat" }));
+    await userEvent.click(screen.getByRole("button", { name: "New chat" }));
     expect(screen.queryByText("AA HL calculus")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Find questions" })).toBeInTheDocument();
     watch.stop();

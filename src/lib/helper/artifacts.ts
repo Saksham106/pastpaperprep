@@ -22,7 +22,7 @@ export const HELPER_MAX_ARTIFACTS = 2;
 export const HELPER_ARTIFACT_LIMITS: Readonly<Record<HelperArtifactKind, number>> = { svg: 20_000, mermaid: 6_000, html: 24_000 };
 export const HELPER_ARTIFACT_TITLE = 80;
 /** Frame height bounds, in CSS pixels. */
-export const ARTIFACT_MIN_HEIGHT = 120;
+export const ARTIFACT_MIN_HEIGHT = 64;
 export const ARTIFACT_MAX_HEIGHT = 1200;
 export const ARTIFACT_DEFAULT_HEIGHT = 280;
 

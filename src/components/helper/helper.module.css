@@ -42,15 +42,15 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 16px 16px 14px 18px;
+  gap: 10px;
+  padding: 14px 12px 12px 16px;
   background: var(--course-pastel, var(--cobalt-faint));
 }
 
 .faceWrap {
   flex: none;
-  width: 46px;
-  height: 46px;
+  width: 42px;
+  height: 42px;
   display: grid;
   place-items: center;
   background: var(--surface-raised);
@@ -63,9 +63,7 @@
 .heading p {
   margin: 5px 0 0;
   color: var(--course-accent, var(--cobalt-strong));
-  font: 600 .7rem/1.3 var(--font-mono);
-  letter-spacing: .05em;
-  text-transform: uppercase;
+  font: 600 .78rem/1.3 var(--font-body);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -74,8 +72,8 @@
 .close {
   flex: none;
   align-self: flex-start;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   display: grid;
   place-items: center;
   color: var(--ink-soft);
@@ -84,20 +82,10 @@
   border-radius: 10px;
   cursor: pointer;
 }
-.clear {
-  flex: none;
-  align-self: flex-start;
-  min-height: 34px;
-  padding: 0 10px;
-  color: var(--ink-soft);
-  background: transparent;
-  border: 0;
-  border-radius: 10px;
-  font: 600 .78rem/1 var(--font-body);
-  cursor: pointer;
-}
-.clear:hover { background: color-mix(in srgb, var(--surface-raised) 70%, transparent); color: var(--ink); }
-.close:hover { background: color-mix(in srgb, var(--surface-raised) 70%, transparent); }
+.close:hover { color: var(--ink); background: color-mix(in srgb, var(--surface-raised) 70%, transparent); }
+.close:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 1px; }
+/* The header's buttons sit close together, so the page title gets the room. */
+.close + .close { margin-left: -6px; }
 
 /* ---------- face ---------- */
 
@@ -232,7 +220,7 @@
   background: #fff;
 }
 
-.assistant { max-width: 100%; font-size: .95rem; line-height: 1.58; }
+.assistant { min-width: 0; max-width: 100%; font-size: .95rem; line-height: 1.58; }
 
 .thinking {
   margin: 0;
@@ -256,7 +244,13 @@
 .reply { display: grid; gap: 10px; overflow-wrap: anywhere; }
 .savedScore { margin: 6px 0 0; font-size: .75rem; color: var(--muted); }
 .reply p, .reply ul, .reply ol { margin: 0; }
-.reply ul, .reply ol { padding-left: 1.2rem; display: grid; gap: 5px; }
+.reply ul, .reply ol { padding-left: 1.3rem; display: grid; gap: 5px; }
+/* The site's reset strips list markers; replies need them back to read as steps and points. */
+.reply ul { list-style: disc; }
+.reply ol { list-style: decimal; }
+.reply li { padding-left: 2px; }
+.reply li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+.reply ol > li::marker { font-weight: 600; }
 .reply li > ul, .reply li > ol { margin-top: 5px; }
 .replyHeading { margin: 4px 0 0; font: 400 1.08rem/1.3 var(--font-serif); color: var(--ink); }
 .replySubheading { margin: 2px 0 0; font: 600 .92rem/1.35 var(--font-body); color: var(--ink); }
@@ -406,6 +400,8 @@
 .fileChip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fileChip small { flex: none; color: var(--muted); }
 .sentFiles { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+/* Several photos sit side by side as smaller thumbnails; one keeps the full preview size. */
+.sentFiles .thumb:not(:only-child) { max-width: 132px; max-height: 132px; }
 .sentFiles .photoSent { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Shown while files are dragged over the chat. */
 .dropZone {
@@ -546,7 +542,6 @@
 .choice:hover { border-color: var(--cobalt); }
 .choice:active { transform: scale(.99); }
 .choice > svg { flex: none; color: var(--cobalt); }
-.choice small { display: block; color: var(--muted); font-size: .74rem; }
 .choice b { display: block; font-size: .88rem; }
 
 .opened {
@@ -563,6 +558,9 @@
   text-decoration: none;
 }
 .opened:hover { border-color: var(--cobalt); }
+/* A page Pepper suggests but didn't open: an outline, so it reads as a choice rather than something done. */
+.offer { background: var(--surface-raised); border-color: var(--line); }
+.offer svg { color: var(--cobalt); }
 .opened svg { flex: none; color: var(--cobalt-strong); }
 .opened b { display: block; font-weight: 650; }
 .opened small { display: block; color: var(--muted); font: 600 .66rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
@@ -576,7 +574,7 @@
   border-radius: 12px;
   overflow: hidden;
 }
-.artifact figcaption { padding: 7px 12px; border-bottom: 1px solid var(--line); color: var(--muted); font: 600 .66rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.artifact figcaption { padding: 8px 12px; border-bottom: 1px solid var(--line); color: var(--ink-soft); font: 600 .8rem/1.35 var(--font-body); }
 .artifact iframe { display: block; width: 100%; border: 0; background: transparent; }
 .artifactLoading { background: linear-gradient(90deg, transparent, var(--cobalt-faint), transparent) 0 0 / 200% 100%; animation: artifactShimmer 1.4s linear infinite; }
 .artifactGone p { margin: 0; padding: 10px 12px; color: var(--muted); font-size: .85rem; }
@@ -585,12 +583,14 @@
 /* Web pages a reply cited: small numbered links under it. */
 .sources { margin-top: 10px; }
 .sources > small { display: block; margin-bottom: 4px; color: var(--muted); font: 600 .66rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
-.sources ol { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; counter-reset: source; }
+.sources ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin: 0; padding: 0; list-style: none; counter-reset: source; }
 .sources li { counter-increment: source; }
 .sources a { display: flex; align-items: baseline; gap: 6px; color: var(--ink); font-size: .84rem; text-decoration: none; }
 .sources a::before { content: counter(source); flex: none; color: var(--muted); font: 600 .7rem/1 var(--font-mono); }
-.sources a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sources a em { flex: none; color: var(--muted); font-size: .76rem; font-style: normal; }
+/* When space runs short the site name gives way first, then the title. */
+.sources a span, .sources a em { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sources a span { flex: 0 1 auto; }
+.sources a em { flex: 0 1000 auto; color: var(--muted); font-size: .76rem; font-style: normal; }
 .sources a svg { flex: none; align-self: center; color: var(--muted); }
 .sources a:hover span { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { .artifactLoading { animation: none; } }
@@ -731,7 +731,8 @@
 }
 :global(html[data-pepper]) body { transition: padding-right 260ms cubic-bezier(.2, .8, .2, 1); }
 :global(html[data-pepper="docked"]) body { padding-right: var(--pepper-dock, 420px); }
-:global(html) { --pepper-dock: min(420px, 34vw); }
+/* Never narrower than a readable chat (an iPad in landscape), never wider than one. */
+:global(html) { --pepper-dock: clamp(360px, 34vw, 420px); }
 
 /* Full screen: the chat, with the question it was opened from beside it. */
 .expanded { inset: 0; width: 100vw; border-radius: 0; border-left: 0; flex-direction: row; box-shadow: none; }
