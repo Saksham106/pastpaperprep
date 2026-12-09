@@ -40,7 +40,8 @@ describe("CheckoutResumeNotice", () => {
     render(<CheckoutResumeNotice placement="bank" navigate={navigate} />);
     expect(await screen.findByText("Finish setting up your plan?")).toBeTruthy();
     expect(screen.getByText((_, element) => element?.tagName === "P" && element.textContent === "2 banks · $7/mo, billed yearly")).toBeTruthy();
-    expect(trackProductEvent).toHaveBeenCalledWith("checkout_resume_view", { placement: "bank", interval: "annual", productId: "bundle_custom", day: 1 });
+    // The view event fires in a passive effect, which can run just after the text appears (CI flake, 2026-12-09).
+    await waitFor(() => expect(trackProductEvent).toHaveBeenCalledWith("checkout_resume_view", { placement: "bank", interval: "annual", productId: "bundle_custom", day: 1 }));
     fireEvent.click(screen.getByRole("button", { name: "Continue to checkout" }));
     await waitFor(() => expect(navigate).toHaveBeenCalledWith("https://checkout.stripe.com/c/pay/cs_live_new"));
     const [, init] = fetchMock.mock.calls.find(([url]) => url === "/api/billing/checkout")!;
