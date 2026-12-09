@@ -226,7 +226,7 @@ const PLANS_LABEL = "View plans";
 const plansHrefFor = (authenticated: boolean) => (authenticated ? "/pricing" : "/login?next=/pricing");
 const subscribeToNothing = () => () => {};
 // R2 signing never checks an object exists, so a missing image is only visible here.
-function trackAssetLoadFailure(bank: string, questionId: string, kind: "question" | "answer", outcome: "expired_resign" | "public_fallback" | "failed", url: string | undefined) {
+function trackAssetLoadFailure(bank: string, questionId: string, kind: "question" | "answer", outcome: "expired_resign" | "error_resign" | "public_fallback" | "failed", url: string | undefined) {
   trackProductEvent("asset_load_failed", { bank, question_id: questionId.slice(0, 120), kind, outcome, host: assetHost(url), user_id: browserAccountId() });
 }
 const hydratedSnapshot = () => true;
@@ -434,6 +434,10 @@ access: ExplorerAccess;
   // it once per expired URL instead of re-signing every visible question on a timer, which
   // would spend the daily signed-asset allowance on images that already loaded.
   const resignedExpiryRef = useRef(new Map<string, number>());
+  // Questions whose still-valid link failed and already got their one automatic re-sign.
+  const resignedAfterErrorRef = useRef(new Set<string>());
+  // Signed links whose load failure was already handled (each page image reports its own).
+  const handledFailedAssetsRef = useRef(new WeakSet<SignedAsset>());
   const [savedIds, setSavedIds] = useState(new Set(studyState.savedIds));
   const [studyStateLoaded, setStudyStateLoaded] = useState(false);
   const [attemptedIds, setAttemptedIds] = useState(new Set(studyState.attemptedIds));
@@ -1649,13 +1653,15 @@ access: ExplorerAccess;
     if (bank) resetFreeAssetRecovery(bank, catalogQuestions
       .filter((question) => question.bankSlug === bank && isPreviewQuestion(bank, question.id) && failedAssetKeys.has(signedAssetKey(question.id, "question")))
       .map((question) => ({ questionId: question.id, kind: "question" as const })));
+    resignedAfterErrorRef.current.clear();
     setAssetError("");
     setFailedAssetKeys(new Set());
     setAssetEpoch(Date.now());
   };
 
   const markAnswerAssetFailed = (questionId: string, asset: SignedAsset | undefined) => {
-    if (!scopeIsCurrent() || !asset) return;
+    if (!scopeIsCurrent() || !asset || handledFailedAssetsRef.current.has(asset)) return;
+    handledFailedAssetsRef.current.add(asset);
     const publicLinkFailed = isFreePublicAssetUrl(asset.urls[0]);
     // Attribute the failed host before removing the link. Public links retain automatic fallback.
     trackAssetLoadFailure(bank ?? "unknown", questionId, "answer", publicLinkFailed ? "public_fallback" : "failed", asset.urls[0]);
@@ -1670,31 +1676,45 @@ access: ExplorerAccess;
     });
   };
 
-  const markQuestionAssetFailed = (questionId: string) => {
-    if (!scopeIsCurrent()) return;
+  const markQuestionAssetFailed = (questionId: string, asset: SignedAsset | undefined) => {
+    // Every page of a question shares one link and fails with it: only the first error counts.
+    // Before this, page 2 of an expired link marked the question failed while page 1 re-signed it.
+    if (!scopeIsCurrent() || !asset || handledFailedAssetsRef.current.has(asset)) return;
+    handledFailedAssetsRef.current.add(asset);
     const key = signedAssetKey(questionId, "question");
-    const expiredAt = lapsedSignedAssetExpiry(signedAssets.get(key));
-    const retrying = expiredAt !== undefined && resignedExpiryRef.current.get(key) !== expiredAt;
+    const url = asset.urls[0];
+    const expiredAt = lapsedSignedAssetExpiry(asset);
+    const expiredRetry = expiredAt !== undefined && resignedExpiryRef.current.get(key) !== expiredAt;
     // A failed public free link re-queues only this question for transient signed rescue;
     // other questions keep their public links unless a second one fails (host unreachable).
-    const publicLinkFailed = Boolean(bank && isFreePublicAssetUrl(signedAssets.get(key)?.urls[0]));
-    trackAssetLoadFailure(bank ?? "unknown", questionId, "question", retrying ? "expired_resign" : publicLinkFailed ? "public_fallback" : "failed", signedAssets.get(key)?.urls[0]);
+    const publicLinkFailed = Boolean(bank && isFreePublicAssetUrl(url));
+    // A valid link can still fail once (dropped connection, tab waking from sleep): sign it again before giving up.
+    const errorRetry = !expiredRetry && !publicLinkFailed && !resignedAfterErrorRef.current.has(key);
+    trackAssetLoadFailure(bank ?? "unknown", questionId, "question", expiredRetry ? "expired_resign" : publicLinkFailed ? "public_fallback" : errorRetry ? "error_resign" : "failed", url);
     if (bank && publicLinkFailed) preferSignedFreeAssets(bank, { questionId, kind: "question" });
-    if (bank) forgetAsset(bank, key, signedAssets.get(key)?.urls[0] ?? "");
+    if (bank) forgetAsset(bank, key, url ?? "");
     setSignedAssets((current) => {
+      if (current.get(key) !== asset) return current;
       const next = new Map(current);
       next.delete(key);
       return next;
     });
+    // Dropping the entry puts the question back in the signing queue.
     if (publicLinkFailed) return;
-    if (retrying) {
-      // Dropping the stale entry puts the question back in the signing queue.
+    if (expiredRetry) {
       resignedExpiryRef.current.set(key, expiredAt);
+      return;
+    }
+    if (errorRetry) {
+      resignedAfterErrorRef.current.add(key);
       return;
     }
     setFailedAssetKeys((current) => new Set(current).add(key));
     setAssetError("Some question images could not load.");
   };
+
+  // Retry stays while any shown question is still failed; another question's successful signing can't clear it.
+  const showsAssetRetry = Boolean(assetError) || shownQuestions.some((question) => failedAssetKeys.has(signedAssetKey(question.id, "question")));
 
   const updateStudyState = async (questionId: string, action: "save" | "unsave" | "attempt") => {
     if (!scopeIsCurrent() || !bank || !resolvedAccess.authenticated) return;
@@ -2004,7 +2024,7 @@ access: ExplorerAccess;
 
 
       {indexError && <div className="access-notice" role="alert"><span>{indexError}</span><button className="text-button" type="button" onClick={() => { setIndexError(""); setIndexLoaded(false); setIndexAttempt((attempt) => attempt + 1); }}>Retry question index</button></div>}
-      {assetError && <div className="access-notice" role="alert"><span>{assetError}</span><button className="text-button" type="button" onClick={retryQuestionAssets}>Retry images</button></div>}
+      {showsAssetRetry && <div className="access-notice" role="alert"><span>{assetError || "Some question images could not load."}</span><button className="text-button" type="button" onClick={retryQuestionAssets}>Retry images</button></div>}
       {studyError && <div className="access-notice" role="alert">{studyError}</div>}
       {unseenOnly && !studyKnown && (studyFailed
         ? <div className="access-notice" role="alert"><span>We couldn&apos;t load what you&apos;ve practised, so &ldquo;Not practised yet&rdquo; can&apos;t filter yet.</span><button className="text-button" type="button" onClick={() => { setStudyFailed(false); setStudyError(""); setStudyAttempt((attempt) => attempt + 1); }}>Retry</button></div>
@@ -2084,7 +2104,7 @@ access: ExplorerAccess;
               const unlocked = resolvedAccess.bankAccess || isPreviewQuestion(question.bankSlug, question.id);
               const questionAsset = signedAssets.get(signedAssetKey(question.id, "question"));
               const answerAsset = signedAssets.get(signedAssetKey(question.id, "answer"));
-              return <Fragment key={question.id}><QuestionCard question={question} notesLink={notesLinkFor(notesLinks, question)} notesLesson={notesCardLesson(notesCard, notesLinkFor(notesLinks, question)?.href)} notesTone={notesTone} sentViews={sentUpgradeViews} fullPaperHref={fullPaperQuestionHref(fullPaperHrefs, question.id, question.number)} unlocked={unlocked} authenticated={resolvedAccess.authenticated} localPreview={localPreview} scopeIsCurrent={scopeIsCurrent} freeAnswer={!localPreview && isPreviewQuestion(question.bankSlug, question.id)} priority={index === 0} questionAsset={isSignedAssetFresh(questionAsset, assetEpoch) ? questionAsset : undefined} answerAsset={isSignedAssetFresh(answerAsset, assetEpoch) ? answerAsset : undefined} onQuestionAssetError={() => markQuestionAssetFailed(question.id)} onAnswerAssetError={() => markAnswerAssetFailed(question.id, answerAsset)} onAnswerAsset={(asset) => {
+              return <Fragment key={question.id}><QuestionCard question={question} notesLink={notesLinkFor(notesLinks, question)} notesLesson={notesCardLesson(notesCard, notesLinkFor(notesLinks, question)?.href)} notesTone={notesTone} sentViews={sentUpgradeViews} fullPaperHref={fullPaperQuestionHref(fullPaperHrefs, question.id, question.number)} unlocked={unlocked} authenticated={resolvedAccess.authenticated} localPreview={localPreview} scopeIsCurrent={scopeIsCurrent} freeAnswer={!localPreview && isPreviewQuestion(question.bankSlug, question.id)} priority={index === 0} questionAsset={isSignedAssetFresh(questionAsset, assetEpoch) ? questionAsset : undefined} answerAsset={isSignedAssetFresh(answerAsset, assetEpoch) ? answerAsset : undefined} onQuestionAssetError={() => markQuestionAssetFailed(question.id, questionAsset)} onAnswerAssetError={() => markAnswerAssetFailed(question.id, answerAsset)} onAnswerAsset={(asset) => {
                 if (!scopeIsCurrent()) return;
                 setSignedAssets((current) => new Map(current).set(signedAssetKey(question.id, "answer"), asset));
                 if (asset.details) setCatalogQuestions((current) => current.map((item) => item.id === question.id ? mergeQuestionRichDetails(item, asset.details!) : item));
