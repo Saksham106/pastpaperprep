@@ -311,6 +311,24 @@
           }
         },
         {
+          "type": "check",
+          "id": "check-scale-image-distance",
+          "prompt": "A converging lens has a focal length of $6.0\\ \\text{cm}$. An object $2.0\\ \\text{cm}$ tall stands on the principal axis, $10.0\\ \\text{cm}$ from the lens. Draw a full-size ray diagram and read from it the distance of the image from the lens, in cm.",
+          "hint": "From the tip of the object, rule one ray parallel to the axis and one through the middle of the lens. Measure along the axis from the lens to the point level with where they cross.",
+          "answer": {
+            "value": 15,
+            "tolerance": 1
+          },
+          "explain": "The two rays cross $15\\ \\text{cm}$ beyond the lens, $3.0\\ \\text{cm}$ below the axis: a real, inverted, enlarged image, as expected for an object between F and 2F. Any answer from $14$ to $16\\ \\text{cm}$ is accepted, because the rays cross at a shallow angle and a small drawing error moves the crossing point. Measuring from the object instead of the lens gives $25\\ \\text{cm}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1/(1/6.0 - 1/10.0)",
+            "dp": 0,
+            "reading": true,
+            "maxTolerance": 1
+          }
+        },
+        {
           "type": "text",
           "text": "Describe an image with one word from each pair, comparing it with the object: enlarged, same size or diminished; upright or inverted; real or virtual."
         },
@@ -693,5 +711,5 @@
     "Describe an image with all three words (size, which way up, real or virtual); leaving one out can lose a mark.",
     "Practical (Paper 5 or 6): estimate $f$ by focusing a distant object onto a screen and measuring from the centre of the lens to the screen."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 26
 }

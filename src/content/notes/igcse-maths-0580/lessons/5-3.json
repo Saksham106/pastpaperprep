@@ -520,6 +520,35 @@
         },
         {
           "type": "check",
+          "id": "check-semicircle-perimeter",
+          "prompt": "A semicircle has diameter $12$ cm. Work out its perimeter, in cm. Give your answer in terms of $\\pi$.",
+          "hint": "Trace round the whole edge of the shape and list each part.",
+          "options": [
+            {
+              "text": "$6\\pi + 12$",
+              "correct": true
+            },
+            {
+              "text": "$6\\pi$",
+              "correct": false
+            },
+            {
+              "text": "$12\\pi + 12$",
+              "correct": false
+            },
+            {
+              "text": "$18\\pi$",
+              "correct": false
+            }
+          ],
+          "explain": "The edge is the curved arc plus the straight diameter. The arc is half the circumference: $\\frac{1}{2} \\times \\pi \\times 12 = 6\\pi$. So the perimeter is $6\\pi + 12$ cm. $6\\pi$ leaves out the diameter, $12\\pi + 12$ uses the whole circumference, and $18\\pi$ is the area.",
+          "verify": {
+            "kind": "expression",
+            "truth": "Rational(1, 2)*pi*12 + 12"
+          }
+        },
+        {
+          "type": "check",
           "id": "check-arc-length",
           "prompt": "A sector has radius $5$ cm and sector angle $36^{\\circ}$. Work out the arc length in cm, correct to 3 significant figures.",
           "hint": "$\\frac{36}{360} = \\frac{1}{10}$. Find the whole circumference first.",
@@ -661,7 +690,7 @@
         },
         {
           "type": "fact",
-          "text": "Perimeter of a sector $=$ arc length $+ 2r$. A semicircle is half a circle.",
+          "text": "Perimeter of a sector $=$ arc length $+ 2r$. A semicircle of radius $r$ has perimeter $\\pi r + 2r$: half the circumference plus the diameter.",
           "tag": "learn",
           "cheatSheet": true
         },

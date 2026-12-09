@@ -202,26 +202,30 @@
         {
           "type": "check",
           "id": "check-emission-direction",
-          "prompt": "A detector is held $10\\ \\text{cm}$ to the left of a small radioactive source, and then $10\\ \\text{cm}$ to the right. Nothing else changes. How do the average count rates compare?",
-          "hint": "Is radiation more likely to go one way than another?",
+          "prompt": "Four identical detectors are placed $10\\ \\text{cm}$ from a small radioactive source: above it, below it, to its left and to its right. Each one counts for $10$ minutes. Background radiation can be ignored. The counts are: $\\begin{array}{c|c|c|c} \\text{above} & \\text{below} & \\text{left} & \\text{right} \\\\ \\hline 812 & 790 & 805 & 798 \\end{array}$ Which conclusion is correct?",
+          "hint": "Think about what random means for one count, and what it means on average.",
           "options": [
             {
-              "text": "they are about the same",
+              "text": "emission is random in direction, so the small differences are just chance",
               "correct": true
             },
             {
-              "text": "the count rate is zero on one side",
+              "text": "the source gives out most of its radiation upwards, as 812 is the largest",
               "correct": false
             },
             {
-              "text": "the count rate is always higher on the right",
+              "text": "emission cannot be random in direction, as the four counts are so close",
+              "correct": false
+            },
+            {
+              "text": "the detector below the source must be faulty, as its count is the lowest",
               "correct": false
             }
           ],
-          "explain": "Emission is random in direction, so on average the same amount of radiation goes each way. Individual readings still vary a little.",
+          "explain": "Emission is equally likely in every direction, so on average each detector gets the same. Each count still varies a little by chance, so differences of about $20$ in $800$ show nothing. Reading $812$ as a favoured direction ignores that random variation.",
           "verify": {
             "kind": "choice",
-            "truth": "they are about the same"
+            "truth": "emission is random in direction, so the small differences are just chance"
           }
         }
       ]

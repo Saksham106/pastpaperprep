@@ -10,6 +10,10 @@ helpers cover it:
 - `region_from_lines` builds that true list from the question's own data: each boundary line with its style (solid or
   broken), oriented so the centroid of the region's corners satisfies it. The corners are the lines' intersections.
 - `in_region` reads a published point `(a, b)` and checks it satisfies every inequality of a region.
+- `shade_plan` reads an answer such as `Boundary $x + 2y = 8$, solid line, shade the side containing $(0, 0)$` and
+  checks all three parts against one inequality: the boundary equation (up to a non-zero factor), the line style
+  (solid for an inclusive sign, broken for a strict one) and the side to shade (the unwanted side: the origin's side
+  when the origin fails the inequality, the other side when it satisfies it).
 
 Everything else in the lesson uses its declarative `verify` block.
 """
@@ -21,7 +25,7 @@ from pathlib import Path
 from sympy import Eq, Gt, Lt, Ge, Le, Rational, Symbol, simplify, solve
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from mathparse import _parse, _split, _strip_decorations, _top_level_cuts, parse_point  # noqa: E402
+from mathparse import _parse, _split, _strip_decorations, _top_level_cuts, parse_equation, parse_point  # noqa: E402
 
 x, y = Symbol("x"), Symbol("y")
 RELATION = re.compile(r"(\\le |\\ge |\\le(?![a-zA-Z])|\\ge(?![a-zA-Z])|<|>)")
@@ -103,6 +107,35 @@ def in_region(tex, region):
             raise AssertionError(f"{tex!r} does not satisfy {relation}")
 
 
+def shade_plan(tex, relation):
+    """Boundary equation, line style and shaded side for one inequality in x and y (shade the unwanted side)."""
+    maths = re.findall(r"\$([^$]+)\$", tex)
+    if not maths:
+        raise ValueError(f"no boundary equation in {tex!r}")
+    boundary = parse_equation(maths[0])
+    boundary = boundary.subs({s: Symbol(s.name) for s in boundary.free_symbols})
+    ratio = simplify(boundary / (relation.lhs - relation.rhs))
+    if ratio.free_symbols or ratio == 0:
+        raise AssertionError(f"boundary {maths[0]!r} in {tex!r} is not {relation.lhs} = {relation.rhs}")
+    words = re.sub(r"\$[^$]*\$", " ", tex).lower()
+    solid = isinstance(relation, (Ge, Le))
+    styles = {"broken" if w == "dashed" else w for w in ("solid", "broken", "dashed") if w in words}
+    if styles != {"solid" if solid else "broken"}:
+        raise AssertionError(f"{tex!r} gives line style {sorted(styles)}, expected {'solid' if solid else 'broken'}")
+    if (relation.lhs - relation.rhs).subs({x: 0, y: 0}) == 0:
+        raise ValueError("the boundary passes through the origin; test another point")
+    origin_wanted = bool(relation.subs({x: 0, y: 0}))
+    origin_named = "origin" in words or any(m.replace(" ", "") == "(0,0)" for m in maths[1:])
+    away = re.search(r"\b(?:not containing|away from|without|opposite)\b", words) is not None
+    if not origin_named or "shade" not in words:
+        raise AssertionError(f"{tex!r} does not say which side of the line to shade")
+    shades_origin_side = not away
+    if shades_origin_side == origin_wanted:
+        raise AssertionError(f"{tex!r} shades the wanted side; shade the side {'away from' if origin_wanted else 'containing'} the origin")
+
+
+# ex-shade-one: x + 2y >= 8.
+SHADE_ONE = Ge(x + 2 * y, 8)
 # ex-list-region: lines y = 1 (solid), x + y = 6 (broken), y = 2x (solid) enclose R.
 LIST_REGION = region_from_lines([(Eq(y, 1), True), (Eq(x + y, 6), False), (Eq(y, 2 * x), True)])
 # check-boundary-type: the region above the broken line y = 3x - 2 (above = larger y than the line).
@@ -111,6 +144,7 @@ ABOVE_BROKEN = [Gt(y, 3 * x - 2)]
 POINT_REGION = [Gt(x, 1), Ge(y, 2), Le(x + y, 7)]
 
 CHECKS = {
+    "ex-shade-one": lambda tex: shade_plan(tex, SHADE_ONE),
     "ex-list-region": lambda tex: same_inequalities(tex, LIST_REGION),
     "check-boundary-type": lambda tex: same_inequalities(tex, ABOVE_BROKEN),
     "check-point-in-region": lambda tex: in_region(tex, POINT_REGION),

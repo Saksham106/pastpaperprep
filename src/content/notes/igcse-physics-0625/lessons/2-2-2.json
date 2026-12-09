@@ -504,6 +504,25 @@
           "text": "Stir the liquid before each temperature reading, so the whole liquid is at the same temperature."
         },
         {
+          "type": "example",
+          "id": "ex-liquid-heater-c",
+          "question": "A student puts $0.25\\ \\text{kg}$ of a liquid in a polystyrene cup with a lid and switches on a $50\\ \\text{W}$ immersion heater in it. After $260\\ \\text{s}$, the temperature of the stirred liquid has risen from $18.0\\ \\text{°C}$ to $39.0\\ \\text{°C}$. Calculate the specific heat capacity of the liquid.",
+          "steps": [
+            "Find the energy supplied: $\\Delta E = Pt = 50 \\times 260 = 13\\,000\\ \\text{J}$.",
+            "Find the temperature rise: $\\Delta\\theta = 39.0 - 18.0 = 21.0\\ \\text{°C}$.",
+            "Substitute: $c = \\frac{\\Delta E}{m\\Delta\\theta} = \\frac{13\\,000}{0.25 \\times 21.0} = 2476$.",
+            "The power and the mass have 2 significant figures, so give 2."
+          ],
+          "answer": "$c \\approx 2.5 \\times 10^3\\ \\text{J/(kg °C)}$",
+          "video": null,
+          "verify": {
+            "kind": "standard-form",
+            "truth": "50*260/(0.25*(39.0 - 18.0))",
+            "sf": 2,
+            "unit": "J/(kg °C)"
+          }
+        },
+        {
           "type": "text",
           "text": "Some energy always escapes to the surroundings, and some warms the heater and container. So the temperature rise is smaller than it should be, and the value of $c$ you calculate is too high. Insulation and a lid reduce this."
         },
@@ -589,6 +608,22 @@
             "kind": "choice",
             "truth": "so that all the water is at the same temperature"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-kettle-time",
+          "prompt": "An electric kettle has a power of $2.4\\ \\text{kW}$. It heats $0.60\\ \\text{kg}$ of water from $20\\ \\text{°C}$ to its boiling point, $100\\ \\text{°C}$. Water has a specific heat capacity of $4200\\ \\text{J/(kg °C)}$. Assume all the energy goes into the water. Calculate the time this takes, in seconds.",
+          "hint": "The energy the water takes in, $mc\\Delta\\theta$, equals the energy the kettle supplies, $Pt$.",
+          "answer": {
+            "value": 84,
+            "tolerance": 0.5
+          },
+          "explain": "$\\Delta E = mc\\Delta\\theta = 0.60 \\times 4200 \\times 80 = 201\\,600\\ \\text{J}$, so $t = \\frac{\\Delta E}{P} = \\frac{201\\,600}{2400} = 84\\ \\text{s}$. Using $100\\ \\text{°C}$ as the rise gives $105\\ \\text{s}$, and leaving the power in kW gives a time 1000 times too big.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "0.60*4200*(100 - 20)/(2.4*10**3)",
+            "dp": 0
+          }
         }
       ]
     },
@@ -651,5 +686,5 @@
     "\"Calculate\" $c$ (Extended): write $c = \\frac{\\Delta E}{m\\Delta\\theta}$ or its rearrangement, substitute in J, kg and °C, then give the answer with its unit.",
     "\"Describe\" an experiment to measure $c$ (Extended): say what you measure, the instrument for each, and how you work out $c$ from the readings."
   ],
-  "readingMinutes": 20
+  "readingMinutes": 22
 }

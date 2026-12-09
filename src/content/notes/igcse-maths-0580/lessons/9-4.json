@@ -325,6 +325,15 @@
           "verify": { "kind": "numeric", "truth": "Rational(25, 120)*360", "dp": 0 }
         },
         {
+          "type": "check",
+          "id": "check-pie-round",
+          "prompt": "$70$ students each chose one club: drama $23$, music $31$ and art $16$. Calculate the angle of the drama sector in a pie chart, correct to the nearest degree.",
+          "hint": "Find drama's fraction of the total, multiply by $360^\\circ$, and round only at the end.",
+          "answer": { "value": 118, "tolerance": 0 },
+          "explain": "$\\frac{23}{70} \\times 360^\\circ = 118.28\\ldots^\\circ \\approx 118^\\circ$. Rounding $360 \\div 70$ to $5^\\circ$ first gives $115^\\circ$, which is too small. Music and art round to $159^\\circ$ and $82^\\circ$, so the rounded angles add to $359^\\circ$, not $360^\\circ$. That is fine: each angle is as close as the rounding allows.",
+          "verify": { "kind": "numeric", "truth": "Rational(23, 70)*360", "dp": 0 }
+        },
+        {
           "type": "text",
           "text": "To read a pie chart, compare a sector's angle with one whose frequency you know, or with the whole $360^\\circ$."
         },

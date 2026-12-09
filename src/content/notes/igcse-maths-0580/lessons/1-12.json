@@ -474,7 +474,7 @@
         },
         {
           "type": "text",
-          "text": "To change m/s into km/h, multiply by $3600$ (seconds in an hour), then divide by $1000$ (metres in a km). This is $\\times 3.6$."
+          "text": "To change m/s into km/h, multiply by $3600$ (seconds in an hour), then divide by $1000$ (metres in a km). This is $\\times 3.6$. To change km/h into m/s, do the reverse: divide by $3.6$."
         },
         {
           "type": "check",
@@ -520,6 +520,36 @@
             "kind": "time",
             "truth": "27/18*60",
             "form": "duration"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-speed-units",
+          "prompt": "A lorry travels at $63$ km/h. Write this speed in m/s.",
+          "hint": "Ask whether the number of metres each second should be bigger or smaller than $63$.",
+          "options": [
+            {
+              "text": "$226.8\\text{ m/s}$",
+              "correct": false
+            },
+            {
+              "text": "$17.5\\text{ m/s}$",
+              "correct": true
+            },
+            {
+              "text": "$1.05\\text{ m/s}$",
+              "correct": false
+            },
+            {
+              "text": "$0.0175\\text{ m/s}$",
+              "correct": false
+            }
+          ],
+          "explain": "$63$ km is $63\\,000$ m, and an hour is $3600$ s: $63\\,000 \\div 3600 = 63 \\div 3.6 = 17.5$ m/s. $226.8$ multiplies by $3.6$, the wrong way. $1.05$ divides by $60$, and $0.0175$ divides by $3600$ but leaves the distance in km.",
+          "verify": {
+            "kind": "exact",
+            "truth": "63*1000/3600",
+            "unit": "m/s"
           }
         }
       ]

@@ -397,6 +397,36 @@
           "text": "If a triangle has an obtuse angle, its perpendicular height can fall outside it. Extend the base with a dashed line and measure the height at right angles to that line. $A = \\frac{1}{2}bh$ still works."
         },
         {
+          "type": "check",
+          "id": "check-obtuse-triangle-area",
+          "prompt": "In triangle $PQR$, $QR = 8$ cm and angle $PRQ$ is obtuse. The side $QR$ is extended past $R$ to a point $S$, so that $PS$ is perpendicular to $QS$. $RS = 4$ cm, $PS = 3$ cm and $PR = 5$ cm. Work out the area of triangle $PQR$.",
+          "hint": "Choose a side of the triangle as the base, then find the height at right angles to that base's line.",
+          "options": [
+            {
+              "text": "$12\\text{ cm}^{2}$",
+              "correct": true
+            },
+            {
+              "text": "$20\\text{ cm}^{2}$",
+              "correct": false
+            },
+            {
+              "text": "$18\\text{ cm}^{2}$",
+              "correct": false
+            },
+            {
+              "text": "$24\\text{ cm}^{2}$",
+              "correct": false
+            }
+          ],
+          "explain": "The base is the side $QR = 8$ cm. The height is $PS = 3$ cm, outside the triangle, at right angles to the extended base. $\\frac{1}{2} \\times 8 \\times 3 = 12\\text{ cm}^{2}$. $20$ uses the sloping side $PR$ as the height, $18$ uses $QS = 12$ as the base, and $24$ forgets the half.",
+          "verify": {
+            "kind": "exact",
+            "truth": "Rational(1, 2)*8*3",
+            "unit": "cm^2"
+          }
+        },
+        {
           "type": "text",
           "text": "In a [[right-angled-triangle|right-angled triangle]], the two shorter sides meet at the right angle. So they are a base and its perpendicular height. The longest side slants."
         },

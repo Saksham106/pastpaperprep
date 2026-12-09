@@ -72,7 +72,7 @@
       "type": "check",
       "id": "before-gas-at-room-temperature",
       "prompt": "Which of these substances is a gas at room temperature?",
-      "hint": "Which one do you breathe in?",
+      "hint": "A gas spreads out to fill any container. Which of these would do that at about 20 °C?",
       "options": [
         {
           "text": "oxygen",
@@ -259,6 +259,35 @@
           "verify": {
             "kind": "choice",
             "truth": "gases are easily compressed"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gas-row-table",
+          "prompt": "Which row describes a gas? $\\begin{array}{c|c|c|c} & \\text{shape} & \\text{volume} & \\text{compressing it} \\\\ \\hline \\text{A} & \\text{not fixed} & \\text{fixed} & \\text{easy} \\\\ \\text{B} & \\text{not fixed} & \\text{not fixed} & \\text{easy} \\\\ \\text{C} & \\text{not fixed} & \\text{not fixed} & \\text{very hard} \\\\ \\text{D} & \\text{fixed} & \\text{not fixed} & \\text{easy} \\end{array}$",
+          "hint": "Check every entry in a row against the properties of a gas.",
+          "options": [
+            {
+              "text": "A",
+              "correct": false
+            },
+            {
+              "text": "B",
+              "correct": true
+            },
+            {
+              "text": "C",
+              "correct": false
+            },
+            {
+              "text": "D",
+              "correct": false
+            }
+          ],
+          "explain": "A gas has no fixed shape and no fixed volume, and it is easy to compress: row B. Row A gives a fixed volume, which belongs to a liquid. Row C says very hard to compress, and row D a fixed shape. One wrong entry rules a row out.",
+          "verify": {
+            "kind": "choice",
+            "truth": "B"
           }
         }
       ]
@@ -487,5 +516,5 @@
     "\"Compare\" two states: mention both in each point, such as \"a gas is easily compressed but a liquid is not\".",
     "\"State\" the name of a change of state: one word, spelt clearly, is enough. Use melting, freezing (or solidification), boiling, evaporation or condensation."
   ],
-  "readingMinutes": 16
+  "readingMinutes": 17
 }

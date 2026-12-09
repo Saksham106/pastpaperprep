@@ -467,6 +467,28 @@
           "video": null
         },
         {
+          "type": "text",
+          "text": "For the top $p\\%$, such as the heaviest $10\\%$, the cut-off has the other $(100 - p)\\%$ below it. So go across from $(100 - p)\\%$ of $n$, not $p\\%$."
+        },
+        {
+          "type": "check",
+          "id": "check-heaviest-premium",
+          "prompt": "The heaviest $15\\%$ of the $160$ apples are sold as premium apples. Use the apple diagram to estimate the mass of the lightest premium apple.",
+          "hint": "Decide which running total sits at the cut-off, then use the curve.",
+          "answer": {
+            "value": 180,
+            "tolerance": 2
+          },
+          "explain": "$85\\%$ of the apples are not premium: $0.85 \\times 160 = 136$. Across from $136$ and down gives about $180$ g, and any reading within half a small square ($2$ g) is accepted. Going across from $15\\%$ of $160$, which is $24$, finds the cut-off for the lightest apples instead.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "{136: 180}[Rational(85, 100)*160]",
+            "dp": 0,
+            "reading": true,
+            "maxTolerance": 2
+          }
+        },
+        {
           "type": "check",
           "id": "check-percentile-position",
           "prompt": "A curve shows $350$ scores. Which cumulative frequency gives the $60$th percentile?",
@@ -558,5 +580,5 @@
     "For **use your graph to find an estimate**, draw your reading lines on the graph. A reading close to the true one earns the mark, so read carefully against the small squares.",
     "For **how many are more than** a value, show the reading and the subtraction from the total."
   ],
-  "readingMinutes": 18
+  "readingMinutes": 19
 }

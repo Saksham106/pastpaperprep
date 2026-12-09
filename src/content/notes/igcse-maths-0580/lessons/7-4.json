@@ -390,6 +390,55 @@
             "form": "simplified"
           },
           "explain": "$2\\mathbf{a} - \\mathbf{b} - \\mathbf{a} - 3\\mathbf{b} = \\mathbf{a} - 4\\mathbf{b}$. $3\\mathbf{a} + 2\\mathbf{b}$ forgets to reverse $\\overrightarrow{RQ}$, and $\\mathbf{a} + 2\\mathbf{b}$ changes only one sign."
+        },
+        {
+          "type": "example",
+          "id": "ex-hexagon-diagonal",
+          "question": "$ABCDEF$ is a regular hexagon, with its corners labelled in order. $\\overrightarrow{AB} = \\mathbf{a}$ and $\\overrightarrow{BC} = \\mathbf{b}$. Find $\\overrightarrow{AE}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$.",
+          "steps": [
+            "Join each corner to the centre $O$. This makes six equilateral triangles, so $ABCO$ is a rhombus and $\\overrightarrow{AO} = \\overrightarrow{BC} = \\mathbf{b}$.",
+            "The diagonal $AD$ goes through $O$, and $OD = AO$. So $\\overrightarrow{AD} = 2\\mathbf{b}$: twice the side parallel to it.",
+            "The same idea gives the other sides: $\\overrightarrow{CD} = \\overrightarrow{CB} + \\overrightarrow{BA} + \\overrightarrow{AD} = -\\mathbf{b} - \\mathbf{a} + 2\\mathbf{b} = \\mathbf{b} - \\mathbf{a}$.",
+            "$DE$ is opposite $AB$: parallel, the same length, pointing the other way. So $\\overrightarrow{DE} = -\\mathbf{a}$.",
+            "Route $A$ to $D$ to $E$: $\\overrightarrow{AE} = 2\\mathbf{b} - \\mathbf{a}$."
+          ],
+          "answer": "$\\overrightarrow{AE} = 2\\mathbf{b} - \\mathbf{a}$",
+          "verify": {
+            "kind": "expression",
+            "truth": "2*b + (-a)",
+            "form": "simplified"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-hexagon-route",
+          "prompt": "$PQRSTU$ is a regular hexagon, with its corners labelled in order. $\\overrightarrow{PQ} = \\mathbf{u}$ and $\\overrightarrow{QR} = \\mathbf{v}$. Which is $\\overrightarrow{QU}$?",
+          "hint": "Route $Q$ to $P$ to $U$. Which side of the hexagon is $PU$ parallel to?",
+          "options": [
+            {
+              "text": "$2\\mathbf{u} - \\mathbf{v}$",
+              "correct": false
+            },
+            {
+              "text": "$-\\mathbf{u} - \\mathbf{v}$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathbf{v} - 2\\mathbf{u}$",
+              "correct": true
+            },
+            {
+              "text": "$\\mathbf{v} - \\mathbf{u}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "expression",
+            "truth": "(-u) + (v - u)",
+            "form": "simplified"
+          },
+          "explain": "$\\overrightarrow{QP} = -\\mathbf{u}$. $PU$ is opposite $RS$, so $\\overrightarrow{PU} = \\overrightarrow{RS} = \\mathbf{v} - \\mathbf{u}$, just as $\\overrightarrow{CD} = \\mathbf{b} - \\mathbf{a}$ above. So $\\overrightarrow{QU} = -\\mathbf{u} + \\mathbf{v} - \\mathbf{u} = \\mathbf{v} - 2\\mathbf{u}$. $-\\mathbf{u} - \\mathbf{v}$ treats $PU$ as parallel to $QR$, $\\mathbf{v} - \\mathbf{u}$ is only $\\overrightarrow{PU}$, and $2\\mathbf{u} - \\mathbf{v}$ is $\\overrightarrow{UQ}$."
         }
       ]
     },
@@ -730,28 +779,19 @@
         },
         {
           "type": "check",
-          "id": "check-collinear-ratio",
-          "prompt": "$\\overrightarrow{PQ} = 2\\mathbf{a} - 5\\mathbf{b}$ and $\\overrightarrow{QR} = 6\\mathbf{a} - 15\\mathbf{b}$. $P$, $Q$ and $R$ lie on one line. Find $PQ : QR$.",
-          "hint": "Write $\\overrightarrow{QR}$ as a number times $\\overrightarrow{PQ}$.",
-          "options": [
-            {
-              "text": "$1 : 3$",
-              "correct": true
-            },
-            {
-              "text": "$3 : 1$",
-              "correct": false
-            },
-            {
-              "text": "$1 : 4$",
-              "correct": false
-            }
-          ],
-          "verify": {
-            "kind": "ratio",
-            "truth": "(1, simplify((6*a - 15*b) / (2*a - 5*b)))"
+          "id": "check-collinear-find-k",
+          "prompt": "$\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $X$ is on $OA$ with $OX : XA = 2 : 1$, and $M$ is the midpoint of $AB$. $Y$ is the point with $\\overrightarrow{OY} = k\\mathbf{b}$. $X$, $M$ and $Y$ are collinear. Find $k$.",
+          "hint": "Write $\\overrightarrow{XM}$ and $\\overrightarrow{XY}$ in terms of $\\mathbf{a}$, $\\mathbf{b}$ and $k$. Collinear means one is a number times the other.",
+          "answer": {
+            "value": 2,
+            "tolerance": 0
           },
-          "explain": "$6\\mathbf{a} - 15\\mathbf{b} = 3(2\\mathbf{a} - 5\\mathbf{b})$, so $QR$ is $3$ times $PQ$. $1 : 4$ is $PQ : PR$."
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(1, 2) * (-Rational(2, 2 + 1)) / (Rational(1, 2) - Rational(2, 2 + 1))",
+            "dp": 0
+          },
+          "explain": "$\\overrightarrow{OX} = \\frac{2}{3}\\mathbf{a}$ and $\\overrightarrow{OM} = \\frac{1}{2}\\mathbf{a} + \\frac{1}{2}\\mathbf{b}$, so $\\overrightarrow{XM} = -\\frac{1}{6}\\mathbf{a} + \\frac{1}{2}\\mathbf{b}$. Also $\\overrightarrow{XY} = -\\frac{2}{3}\\mathbf{a} + k\\mathbf{b}$. The $\\mathbf{a}$ terms give $-\\frac{2}{3} \\div \\left(-\\frac{1}{6}\\right) = 4$, so $\\overrightarrow{XY} = 4\\overrightarrow{XM}$ and $k = 4 \\times \\frac{1}{2} = 2$. Using $\\overrightarrow{OX} = \\frac{1}{3}\\mathbf{a}$ measures the ratio from $A$ and gives $k = -1$."
         },
         {
           "type": "text",
@@ -786,6 +826,22 @@
             "form": "simplified"
           },
           "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-meeting-point-t",
+          "prompt": "$\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is the midpoint of $OA$, and $N$ is on $OB$ with $ON : NB = 3 : 1$. Lines $AN$ and $BM$ meet at $X$, with $\\overrightarrow{BX} = t\\overrightarrow{BM}$. Find $t$. Give your answer as a decimal.",
+          "hint": "Write $\\overrightarrow{OX}$ twice: once along $AN$ with its own unknown, once along $BM$ with $t$. Then match the amounts of $\\mathbf{a}$ and of $\\mathbf{b}$.",
+          "answer": {
+            "value": 0.4,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "(1 - Rational(3, 3 + 1)) / (1 - Rational(3, 3 + 1) * Rational(1, 2))",
+            "dp": 1
+          },
+          "explain": "Along $AN$: $\\overrightarrow{OX} = \\mathbf{a} + s\\left(\\frac{3}{4}\\mathbf{b} - \\mathbf{a}\\right) = (1 - s)\\mathbf{a} + \\frac{3}{4}s\\mathbf{b}$. Along $BM$: $\\overrightarrow{OX} = \\mathbf{b} + t\\left(\\frac{1}{2}\\mathbf{a} - \\mathbf{b}\\right) = \\frac{1}{2}t\\mathbf{a} + (1 - t)\\mathbf{b}$. Match: $1 - s = \\frac{1}{2}t$ and $\\frac{3}{4}s = 1 - t$. Put $s = 1 - \\frac{1}{2}t$ into the second: $\\frac{3}{4} - \\frac{3}{8}t = 1 - t$, so $\\frac{5}{8}t = \\frac{1}{4}$ and $t = 0.4$. Using $\\overrightarrow{ON} = \\frac{1}{4}\\mathbf{b}$ measures the ratio from $B$ and gives $t = \\frac{6}{7}$."
         }
       ]
     },
@@ -843,5 +899,5 @@
     "Write the route first, such as $\\overrightarrow{OX} = \\overrightarrow{OA} + \\overrightarrow{AX}$. A correct route can earn a method mark even if you slip later.",
     "Later parts often use earlier answers. A wrong earlier answer used correctly can still earn follow-through marks."
   ],
-  "readingMinutes": 24
+  "readingMinutes": 27
 }

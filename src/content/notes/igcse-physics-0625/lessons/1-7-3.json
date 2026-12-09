@@ -229,7 +229,7 @@
           "type": "check",
           "id": "check-geothermal-source",
           "prompt": "Where does a geothermal power station get the energy that makes its steam?",
-          "hint": "Geo means Earth.",
+          "hint": "Where does the heat come from in each kind of power station?",
           "options": [
             {
               "text": "hot rocks deep underground",
@@ -344,31 +344,31 @@
         },
         {
           "type": "check",
-          "id": "check-reservoir-store",
-          "prompt": "Water is held in a reservoir high in the hills, behind a hydroelectric dam. Which energy store does it have because of its height?",
-          "hint": "It has not started moving yet.",
+          "id": "check-hydro-energy-chain",
+          "prompt": "Which order shows the useful energy transfers in a hydroelectric power station, from the water in the reservoir to the electricity it supplies?",
+          "hint": "Follow the water from the reservoir down to the turbines, then follow what the turbines turn.",
           "options": [
             {
-              "text": "gravitational potential",
+              "text": "gravitational potential of the water → kinetic of the water → kinetic of the turbine → electrical",
               "correct": true
             },
             {
-              "text": "kinetic",
+              "text": "kinetic of the water → gravitational potential of the water → kinetic of the turbine → electrical",
               "correct": false
             },
             {
-              "text": "chemical",
+              "text": "gravitational potential of the water → thermal of the steam → kinetic of the turbine → electrical",
               "correct": false
             },
             {
-              "text": "internal (thermal)",
+              "text": "gravitational potential of the water → kinetic of the water → electrical → kinetic of the turbine",
               "correct": false
             }
           ],
-          "explain": "Raised water has gravitational potential energy. It gains kinetic energy only as it flows down.",
+          "explain": "Water held high up has gravitational potential energy. It gains kinetic energy as it flows down, spins the turbines, and the turbines turn the generators, which supply electrical energy. There is no boiler or steam in a hydroelectric station, and the generator comes after the turbine, not before.",
           "verify": {
             "kind": "choice",
-            "truth": "gravitational potential"
+            "truth": "gravitational potential of the water → kinetic of the water → kinetic of the turbine → electrical"
           }
         }
       ]
@@ -387,11 +387,11 @@
         },
         {
           "type": "text",
-          "text": "Fossil fuels: non-renewable, reliable and large-scale. Burning them releases carbon dioxide, which adds to global warming. Coal also gives off gases that cause acid rain."
+          "text": "Fossil fuels: non-renewable, reliable and large-scale. Burning them releases carbon dioxide, which adds to global warming. Coal also gives off gases that cause acid rain. The fuel can be transported, so a station can be built almost anywhere."
         },
         {
           "type": "text",
-          "text": "Biofuels: renewable, as the plants regrow, and reliable. Burning releases carbon dioxide, though the growing plants take some in. The crops use land that could grow food."
+          "text": "Biofuels: renewable, as the plants regrow, and reliable. Burning releases carbon dioxide, though the growing plants take some in. The crops use land that could grow food, and a large output needs a large area of crops."
         },
         {
           "type": "text",
@@ -407,7 +407,7 @@
         },
         {
           "type": "text",
-          "text": "Tides: renewable, and the tides come at times you can predict. Few river mouths are suitable, and the barrage changes habitats for birds and fish."
+          "text": "Tides: renewable, and the tides come at times you can predict. Few river mouths are suitable, but a barrage across one can be large-scale. The barrage changes habitats for birds and fish."
         },
         {
           "type": "text",
@@ -479,7 +479,7 @@
           "type": "check",
           "id": "check-non-renewable",
           "prompt": "Which of these energy resources is non-renewable?",
-          "hint": "Which one is dug out of the ground and cannot be replaced?",
+          "hint": "Ask whether each resource is replaced naturally as fast as we use it.",
           "options": [
             {
               "text": "nuclear fuel",
@@ -508,7 +508,7 @@
           "type": "check",
           "id": "check-tidal-disadvantage",
           "prompt": "Which is a disadvantage of a tidal barrage?",
-          "hint": "Tides are regular and nothing is burned.",
+          "hint": "Judge a barrage on the five things in this section.",
           "options": [
             {
               "text": "it changes habitats for birds and fish in the river mouth",
@@ -531,6 +531,35 @@
           "verify": {
             "kind": "choice",
             "truth": "it changes habitats for birds and fish in the river mouth"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-island-resource",
+          "prompt": "A small island has no rivers or lakes and no hot rocks near the surface, but strong winds blow on most days. All its fuel must come by ship, which is expensive and often delayed by storms. Which resource is most suitable for most of its electricity?",
+          "hint": "Check whether each resource is available on this island, and whether its supply can be relied on.",
+          "options": [
+            {
+              "text": "wind turbines",
+              "correct": true
+            },
+            {
+              "text": "a hydroelectric power station",
+              "correct": false
+            },
+            {
+              "text": "a geothermal power station",
+              "correct": false
+            },
+            {
+              "text": "a coal-fired power station",
+              "correct": false
+            }
+          ],
+          "explain": "The island has steady winds, so wind turbines can supply most of its electricity, with no fuel to bring in. Hydroelectric power needs rivers or a reservoir, and geothermal power needs hot rocks: neither is available. A coal-fired station is reliable in itself, but its fuel supply is not: the coal must come by ship, at a high cost and with delays.",
+          "verify": {
+            "kind": "choice",
+            "truth": "wind turbines"
           }
         },
         {
@@ -852,5 +881,5 @@
     "\"Describe\" how a power station works: one stage per sentence, in order. Energy source, then boiler and steam (only where used), turbine, generator. Each stage is usually a mark.",
     "\"State\" an advantage or disadvantage precisely: \"releases carbon dioxide, which adds to global warming\", not \"bad for the environment\". If cost is ruled out, a cost answer scores nothing."
   ],
-  "readingMinutes": 26
+  "readingMinutes": 28
 }

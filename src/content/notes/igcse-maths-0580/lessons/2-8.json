@@ -189,6 +189,25 @@
           "video": null
         },
         {
+          "type": "example",
+          "id": "ex-direct-find-input",
+          "question": "The distance $d$ metres that a stone falls from rest is directly proportional to the square of the time $t$ seconds. It falls $20$ m in $2$ s. Find the time it takes to fall $45$ m.",
+          "steps": [
+            "Write the equation: $d = kt^2$.",
+            "Put in $t = 2$ and $d = 20$: $20 = 4k$, so $k = 5$. So $d = 5t^2$.",
+            "This time you know $d$. Put in $d = 45$: $45 = 5t^2$.",
+            "Divide by $5$: $t^2 = 9$, so $t = 3$ or $t = -3$.",
+            "A time can't be negative here, so reject $-3$."
+          ],
+          "answer": "$t = 3\\text{ s}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "sqrt(45/(20/2**2))",
+            "unit": "s"
+          },
+          "video": null
+        },
+        {
           "type": "text",
           "text": "On Paper 4 the numbers may not be neat. Keep $k$ as the full calculator value, or your final answer can come out wrong."
         },
@@ -400,6 +419,35 @@
             "truth": "6*sqrt(64)/sqrt(9)"
           },
           "explain": "$6 = \\frac{k}{8}$, so $k = 48$. Then $q = \\frac{48}{\\sqrt{9}} = \\frac{48}{3} = 16$. $48$ stops at $k$, $2.25$ uses direct proportion, and $\\frac{128}{3}$ forgets the square root."
+        },
+        {
+          "type": "check",
+          "id": "check-inverse-find-input",
+          "prompt": "The brightness $B$ of a lamp is inversely proportional to the square of the distance $d$ metres from it. $B = 50$ when $d = 2$. Find $d$ when $B = 8$.",
+          "hint": "Find $k$ first. Then put in $B = 8$ and solve for $d$. Think about which answers make sense for a distance.",
+          "options": [
+            {
+              "text": "$d = 25$",
+              "correct": false
+            },
+            {
+              "text": "$d = 12.5$",
+              "correct": false
+            },
+            {
+              "text": "$d = \\pm 5$",
+              "correct": false
+            },
+            {
+              "text": "$d = 5$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "list",
+            "truth": "[sqrt(50*2**2/8)]"
+          },
+          "explain": "$B = \\frac{k}{d^2}$, so $50 = \\frac{k}{4}$ and $k = 200$. Then $8 = \\frac{200}{d^2}$, so $d^2 = 25$ and $d = 5$. A distance is positive, so $-5$ is rejected. $25$ stops at $d^2$, and $12.5$ forgets the square: $\\frac{100}{8}$."
         }
       ]
     },
@@ -567,5 +615,5 @@
     "On Paper 4, keep $k$ as the full calculator value and **give your answer to 3 significant figures** only at the end.",
     "When asked to **explain** what happens to $y$, name the operation and the number, such as \"$y$ is divided by $8$\"."
   ],
-  "readingMinutes": 18
+  "readingMinutes": 21
 }

@@ -243,32 +243,32 @@
         },
         {
           "type": "check",
-          "id": "check-sin-60",
-          "prompt": "Write down the exact value of $\\sin 60^\\circ$.",
-          "hint": "In half an equilateral triangle, which side is opposite the $60^\\circ$ angle? Divide it by the hypotenuse.",
+          "id": "check-sin60-over-tan30",
+          "prompt": "Without a calculator, find the exact value of $\\dfrac{\\sin 60^\\circ}{\\tan 30^\\circ}$.",
+          "hint": "Write each exact value from half an equilateral triangle. To divide by a fraction, multiply by its reciprocal.",
           "options": [
             {
               "text": "$\\frac{1}{2}$",
               "correct": false
             },
             {
-              "text": "$\\frac{\\sqrt{3}}{2}$",
-              "correct": true
-            },
-            {
-              "text": "$\\sqrt{3}$",
+              "text": "$\\frac{2}{3}$",
               "correct": false
             },
             {
-              "text": "$\\frac{\\sqrt{3}}{3}$",
+              "text": "$\\frac{3}{2}$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{\\sqrt{3}}{2}$",
               "correct": false
             }
           ],
           "verify": {
             "kind": "exact",
-            "truth": "sin(60*pi/180)"
+            "truth": "sin(60*pi/180)/tan(30*pi/180)"
           },
-          "explain": "The height $\\sqrt{3}$ is opposite $60^\\circ$ and the hypotenuse is $2$. $\\frac{1}{2}$ is $\\cos 60^\\circ$, $\\sqrt{3}$ is $\\tan 60^\\circ$ and $\\frac{\\sqrt{3}}{3}$ is $\\tan 30^\\circ$."
+          "explain": "$\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$ and $\\tan 30^\\circ = \\frac{1}{\\sqrt{3}}$, so $\\frac{\\sqrt{3}}{2} \\times \\frac{\\sqrt{3}}{1} = \\frac{3}{2}$. $\\frac{1}{2}$ multiplies instead of dividing (or uses $\\tan 60^\\circ = \\sqrt{3}$), $\\frac{2}{3}$ flips the wrong fraction, and $\\frac{\\sqrt{3}}{2}$ takes $\\sin 60^\\circ$ as $\\frac{1}{2}$."
         },
         {
           "type": "check",
@@ -371,28 +371,32 @@
         },
         {
           "type": "check",
-          "id": "check-sin0-plus-cos0",
-          "prompt": "Work out $\\sin 0^\\circ + \\cos 0^\\circ$.",
-          "hint": "At $0^\\circ$ the opposite side has shrunk to nothing, and the adjacent side is as long as the hypotenuse.",
+          "id": "check-zero-ninety-fraction",
+          "prompt": "Without a calculator, find the exact value of $\\dfrac{\\cos 0^\\circ - \\sin 30^\\circ}{\\tan 45^\\circ + \\cos 90^\\circ}$.",
+          "hint": "Write down each exact value, using the flattened triangle for $0^\\circ$ and $90^\\circ$. Then work out the top and the bottom separately.",
           "options": [
             {
-              "text": "$0$",
+              "text": "$-\\frac{1}{2}$",
               "correct": false
             },
             {
-              "text": "$1$",
+              "text": "$\\frac{1}{4}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{1}{2}$",
               "correct": true
             },
             {
-              "text": "$2$",
+              "text": "$-\\frac{1}{4}$",
               "correct": false
             }
           ],
           "verify": {
             "kind": "exact",
-            "truth": "sin(0) + cos(0)"
+            "truth": "(cos(0) - sin(30*pi/180))/(tan(45*pi/180) + cos(90*pi/180))"
           },
-          "explain": "$\\sin 0^\\circ = 0$ and $\\cos 0^\\circ = 1$, so the total is $1$. $2$ takes both as $1$."
+          "explain": "$\\cos 0^\\circ = 1$, $\\sin 30^\\circ = \\frac{1}{2}$, $\\tan 45^\\circ = 1$ and $\\cos 90^\\circ = 0$, so the value is $\\frac{1 - \\frac{1}{2}}{1 + 0} = \\frac{1}{2}$. $\\frac{1}{4}$ takes $\\cos 90^\\circ$ as $1$, $-\\frac{1}{2}$ takes $\\cos 0^\\circ$ as $0$, and $-\\frac{1}{4}$ swaps both."
         },
         {
           "type": "check",
@@ -590,5 +594,5 @@
     "Most of these questions are on Paper 2, with no calculator. Sketch the two special triangles in the margin first: it takes seconds and stops mix-ups.",
     "In a **show that** on Paper 4 with $30^\\circ$, $45^\\circ$ or $60^\\circ$, use the exact value in your working, not a rounded decimal. The final line must match the given result exactly."
   ],
-  "readingMinutes": 17
+  "readingMinutes": 18
 }

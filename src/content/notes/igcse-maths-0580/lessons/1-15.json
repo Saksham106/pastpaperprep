@@ -107,7 +107,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Time does not count in tens. There are $60$ minutes in an hour, so $2$ hours $30$ minutes is not $2.30$ hours."
+          "text": "Time does not count in tens. There are $60$ minutes in an hour, so $2$ hours $30$ minutes is not $2.30$ hours. It is $2.5$ hours, because $30 \\div 60 = 0.5$."
         },
         {
           "type": "formula",
@@ -161,19 +161,54 @@
           "video": null
         },
         {
+          "type": "text",
+          "text": "To go the other way, divide the minutes by $60$ and add them to the whole hours."
+        },
+        {
+          "type": "example",
+          "id": "ex-minutes-to-decimal-hours",
+          "question": "A walk takes $3$ hours $45$ minutes. Write this time in hours, as a decimal.",
+          "steps": [
+            "Change the minutes to part of an hour: $45 \\div 60 = 0.75$.",
+            "Add the whole hours: $3 + 0.75 = 3.75$."
+          ],
+          "answer": "$3\\text{ h }45\\text{ min} = 3.75\\text{ h}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "3 + Rational(45, 60)"
+          },
+          "video": null
+        },
+        {
           "type": "check",
-          "id": "check-minutes-in-days",
-          "prompt": "How many minutes are there in $2$ days?",
-          "hint": "Days to hours, then hours to minutes.",
+          "id": "check-seconds-in-hours",
+          "prompt": "A battery lasts $2.5$ hours. How many seconds is that?",
+          "hint": "Hours to minutes, then minutes to seconds.",
           "answer": {
-            "value": 2880,
+            "value": 9000,
             "tolerance": 0
           },
-          "explain": "$2 \\times 24 = 48$ hours, and $48 \\times 60 = 2880$ minutes.",
+          "explain": "$2.5 \\times 60 = 150$ minutes, and $150 \\times 60 = 9000$ seconds. Reading $2.5$ hours as $2$ h $50$ min gives $170 \\times 60 = 10\\,200$, which is wrong.",
           "verify": {
             "kind": "numeric",
-            "truth": "2*24*60",
+            "truth": "Rational(25, 10)*60*60",
             "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-decimal-hours-back",
+          "prompt": "A bus journey takes $1$ hour $48$ minutes. Write this time in hours, as a decimal.",
+          "hint": "What fraction of an hour is the minutes part?",
+          "answer": {
+            "value": 1.8,
+            "tolerance": 0
+          },
+          "explain": "$48 \\div 60 = 0.8$, so the time is $1 + 0.8 = 1.8$ hours. $1.48$ writes the minutes after the point, as if an hour had $100$ minutes.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1 + Rational(48, 60)",
+            "dp": 1
           }
         },
         {
@@ -422,15 +457,19 @@
               "correct": true
             },
             {
-              "text": "$8\\text{ h }25\\text{ min}$",
+              "text": "$8\\text{ h }15\\text{ min}$",
               "correct": false
             },
             {
               "text": "$16\\text{ h }25\\text{ min}$",
               "correct": false
+            },
+            {
+              "text": "$6\\text{ h }35\\text{ min}$",
+              "correct": false
             }
           ],
-          "explain": "$1$ h $20$ min to midnight, then $6$ h $15$ min: $7$ h $35$ min. $16$ h $25$ min counts backwards.",
+          "explain": "$1$ h $20$ min to midnight, then $6$ h $15$ min: $7$ h $35$ min. $8$ h $15$ min subtracts like decimals: $30.15 - 22.40 = 7.75$, read as $7$ h $75$ min. $16$ h $25$ min counts backwards, and $6$ h $35$ min counts on only to $23\\,00$, not to midnight.",
           "verify": {
             "kind": "time",
             "truth": "(24*60 - (22*60 + 40)) + (6*60 + 15)",
@@ -624,5 +663,5 @@
     "\"Work out … in hours and minutes\": answer in that form, with under $60$ minutes.",
     "If the question asks for the day and time, give both: the day can earn its own mark."
   ],
-  "readingMinutes": 18
+  "readingMinutes": 20
 }

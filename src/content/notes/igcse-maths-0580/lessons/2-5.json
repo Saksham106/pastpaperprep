@@ -265,6 +265,23 @@
           "video": null
         },
         {
+          "type": "example",
+          "id": "ex-divided-whole",
+          "question": "Solve $\\frac{2x - 1}{5} = 3$.",
+          "steps": [
+            "The whole of $2x - 1$ is divided by $5$. Undo that first: multiply both sides by $5$: $2x - 1 = 15$.",
+            "Add $1$ to both sides: $2x = 16$.",
+            "Divide both sides by $2$: $x = 8$.",
+            "Check: $\\frac{2 \\times 8 - 1}{5} = \\frac{15}{5} = 3$."
+          ],
+          "answer": "$x = 8$",
+          "verify": {
+            "kind": "list",
+            "truth": "solve(Eq((2*x - 1)/5, 3), x)"
+          },
+          "video": null
+        },
+        {
           "type": "text",
           "text": "[[expand|Expand]] any brackets first. With $x$ on both sides, take the smaller $x$ term from both sides."
         },
@@ -313,6 +330,35 @@
           "verify": {
             "kind": "list",
             "truth": "solve(Eq(9 - 2*x, 3*(x - 2)), x)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-divided-term",
+          "prompt": "Solve $\\frac{x}{4} + 7 = 10$.",
+          "hint": "Here only $x$ is divided by $4$. Which step was done to $x$ last? Undo that one first.",
+          "options": [
+            {
+              "text": "$x = 12$",
+              "correct": true
+            },
+            {
+              "text": "$x = 68$",
+              "correct": false
+            },
+            {
+              "text": "$x = 33$",
+              "correct": false
+            },
+            {
+              "text": "$x = \\frac{3}{4}$",
+              "correct": false
+            }
+          ],
+          "explain": "Subtract $7$: $\\frac{x}{4} = 3$. Multiply by $4$: $x = 12$. Adding $7$ instead gives $\\frac{x}{4} = 17$ and $68$. Multiplying only $\\frac{x}{4}$ and $10$ by $4$ gives $x + 7 = 40$ and $33$. $\\frac{3}{4}$ divides by $4$ instead of multiplying.",
+          "verify": {
+            "kind": "list",
+            "truth": "solve(Eq(x/4 + 7, 10), x)"
           }
         },
         {
@@ -384,6 +430,24 @@
           "verify": {
             "kind": "assignments",
             "truth": "solve([Eq(3*t + 2*m, 9.5), Eq(t + 4*m, 11.5)], [t, m])"
+          },
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-elim-both",
+          "question": "Solve the simultaneous equations $5x + 3y = 17$ and $3x - 2y = 14$.",
+          "steps": [
+            "No coefficient is a multiple of another, so multiply both equations. $6$ is a multiple of both $3$ and $2$, so make both $y$ terms $6y$.",
+            "Multiply the first by $2$: $10x + 6y = 34$. Multiply the second by $3$: $9x - 6y = 42$.",
+            "$+6y$ and $-6y$ have different signs, so add: $19x = 76$, so $x = 4$.",
+            "Substitute into $5x + 3y = 17$: $20 + 3y = 17$, so $3y = -3$ and $y = -1$.",
+            "Check: $3(4) - 2(-1) = 12 + 2 = 14$."
+          ],
+          "answer": "$x = 4, \\; y = -1$",
+          "verify": {
+            "kind": "assignments",
+            "truth": "solve([Eq(5*x + 3*y, 17), Eq(3*x - 2*y, 14)], [x, y])"
           },
           "video": null
         },
@@ -880,5 +944,5 @@
     "With the quadratic formula, write it with your numbers in first: that line earns method marks.",
     "“Show that”: work forwards one line at a time and end with exactly the given equation."
   ],
-  "readingMinutes": 26
+  "readingMinutes": 29
 }
