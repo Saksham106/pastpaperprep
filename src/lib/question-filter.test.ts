@@ -23,9 +23,10 @@ describe("main-topic-only matching", () => {
   });
 
   it("keeps older-syllabus questions under their own topic", () => {
-    const older = physics.filter((item) => item.primaryTopic === "Earlier syllabus topics" && item.secondaryTopics[0] === "Motion, forces and energy");
+    // Logic-gate questions: dropped from the 2023 syllabus, so they stay older-syllabus rows (docs/audits/2026-12-09-notes-practice-tagging).
+    const older = physics.filter((item) => item.primaryTopic === "Earlier syllabus topics" && item.secondaryTopics[0] === "Electricity and magnetism");
     expect(older.length).toBeGreaterThan(20);
-    const matched = ids(filterQuestions(physics, { topics: ["Motion, forces and energy"], mainTopicOnly: true }));
+    const matched = ids(filterQuestions(physics, { topics: ["Electricity and magnetism"], mainTopicOnly: true }));
     expect(older.every((item) => matched.has(item.id))).toBe(true);
   });
 

@@ -1,5 +1,6 @@
 import official from "../data/igcse-physics-0625-official-2026.json" with { type: "json" };
 import sourceReviewed2026 from "../data/igcse-physics-0625-current-review-overlay.json" with { type: "json" };
+import { legacy0625Tags } from "./current-syllabus-tags.mjs";
 
 export const PHYSICS_0625_TOPICS = Object.freeze(official.topics.map((topic) => topic.title));
 export const PHYSICS_0625_SECTIONS = Object.freeze(official.sections.map((section) => ({
@@ -33,7 +34,14 @@ export function project0625Sections(raw) {
   const era = raw.courseEra;
   if (!["2020_2022", "2023_2025", "2026_2028"].includes(era)) throw new Error(`0625 unsupported era ${raw.id ?? "unknown"}`);
   const practical = raw.primaryTopicId === "practical-skills";
-  if (practical) return { primaryTopic: PHYSICS_0625_PRACTICAL_TOPIC, secondaryTopics: [...new Set([raw.primaryTopic ?? "", ...(raw.secondaryTopics ?? [])].filter(Boolean))], subtopics: [...new Set(raw.subtopics ?? [])], visibleTitles: [], codeRefs: [], aliases: [...new Set([...(raw.subtopics ?? []), ...(raw.skills ?? [])])], historical: false, unmappedCurrent: false, practical: true };
+  // Reviewed current-syllabus tags for an older row whose own label names no current section (current-syllabus-tags.mjs).
+  const reviewedLegacy = legacy0625Tags(raw.id);
+  if (practical) {
+    if (reviewedLegacy?.codes?.length) throw new Error(`0625 practical row has reviewed section codes ${raw.id}`);
+    const subtopics = [...new Set([...(raw.subtopics ?? []), ...(reviewedLegacy?.labels ?? [])])];
+    return { primaryTopic: PHYSICS_0625_PRACTICAL_TOPIC, secondaryTopics: [...new Set([raw.primaryTopic ?? "", ...(raw.secondaryTopics ?? [])].filter(Boolean))], subtopics, visibleTitles: [], codeRefs: [], aliases: [...new Set([...subtopics, ...(raw.skills ?? [])])], historical: false, unmappedCurrent: false, practical: true };
+  }
+  if (reviewedLegacy && (era !== "2020_2022" || reviewedLegacy.labels?.length || !reviewedLegacy.codes?.length)) throw new Error(`0625 reviewed legacy tags only give codes to 2020–2022 rows ${raw.id}`);
   const code = raw.classificationProvenance?.officialCode;
   const sourceReviewed = sourceReviewedById.get(raw.id);
   const currentEra = era !== "2020_2022";
@@ -66,6 +74,15 @@ export function project0625Sections(raw) {
     if (raw.primaryTopic && current[0]?.topic !== raw.primaryTopic) throw new Error(`0625 source-reviewed parent mismatch ${raw.id}`);
   } else if (currentEra) {
     unmappedCurrent = true;
+  } else if (reviewedLegacy) {
+    for (const reviewedCode of reviewedLegacy.codes) {
+      const section = byCode.get(reviewedCode);
+      if (!section) throw new Error(`0625 reviewed legacy unknown section ${reviewedCode} (${raw.id})`);
+      const parent = reviewedCode.split(".").length === 3 ? byCode.get(reviewedCode.slice(0, reviewedCode.lastIndexOf("."))) : null;
+      if (parent) current.push(parent);
+      current.push(section);
+      reviewVerifiedCodes.push(reviewedCode);
+    }
   } else {
     for (const label of raw.subtopics ?? []) {
       const section = byTitle.get(label);
