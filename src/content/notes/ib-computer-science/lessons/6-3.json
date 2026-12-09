@@ -472,7 +472,7 @@
           "type": "code",
           "id": "code-read-quantity",
           "python": "def read_quantity(text):\n    try:\n        quantity = int(text)\n        print(\"Quantity:\", quantity)\n    except ValueError:\n        print(\"Not a whole number:\", text)\n    print(\"Next order\")",
-          "java": "public static void readQuantity(String text) {\n    try {\n        int quantity = Integer.parseInt(text);\n        System.out.println(\"Quantity: \" + quantity);\n    } catch (NumberFormatException e) {\n        System.out.println(\"Not a whole number: \" + text);\n    }\n    System.out.println(\"Next order\");\n}",
+          "java": "public static void readQuantity(String text) {\n    try {\n        int quantity = Integer.parseInt(text.trim());\n        System.out.println(\"Quantity: \" + quantity);\n    } catch (NumberFormatException e) {\n        System.out.println(\"Not a whole number: \" + text);\n    }\n    System.out.println(\"Next order\");\n}",
           "caption": "Converting typed text to a whole number, safely."
         },
         {
@@ -505,7 +505,7 @@
           "type": "code",
           "id": "code-split-bill",
           "python": "def split_bill(total_text, people):\n    try:\n        total = int(total_text)\n        share = total // people\n        print(\"Each pays\", share)\n    except ValueError:\n        print(\"Total must be a whole number\")\n    except ZeroDivisionError:\n        print(\"No people to split between\")\n    print(\"Bill closed\")",
-          "java": "public static void splitBill(String totalText, int people) {\n    try {\n        int total = Integer.parseInt(totalText);\n        int share = total / people;\n        System.out.println(\"Each pays \" + share);\n    } catch (NumberFormatException e) {\n        System.out.println(\"Total must be a whole number\");\n    } catch (ArithmeticException e) {\n        System.out.println(\"No people to split between\");\n    }\n    System.out.println(\"Bill closed\");\n}",
+          "java": "public static void splitBill(String totalText, int people) {\n    try {\n        int total = Integer.parseInt(totalText.trim());\n        int share = total / people;\n        System.out.println(\"Each pays \" + share);\n    } catch (NumberFormatException e) {\n        System.out.println(\"Total must be a whole number\");\n    } catch (ArithmeticException e) {\n        System.out.println(\"No people to split between\");\n    }\n    System.out.println(\"Bill closed\");\n}",
           "caption": "Two handlers: one for bad text, one for dividing by zero."
         },
         {
@@ -564,7 +564,7 @@
           "type": "code",
           "id": "code-price-bug",
           "python": "def price_each(total_text, items):\n    total = int(total_text)\n    try:\n        print(\"Each costs\", total // items)\n    except ValueError:\n        print(\"Invalid total\")",
-          "java": "public static void priceEach(String totalText, int items) {\n    int total = Integer.parseInt(totalText);\n    try {\n        System.out.println(\"Each costs \" + total / items);\n    } catch (NumberFormatException e) {\n        System.out.println(\"Invalid total\");\n    }\n}",
+          "java": "public static void priceEach(String totalText, int items) {\n    int total = Integer.parseInt(totalText.trim());\n    try {\n        System.out.println(\"Each costs \" + total / items);\n    } catch (NumberFormatException e) {\n        System.out.println(\"Invalid total\");\n    }\n}",
           "caption": "A handler that never gets the chance to run."
         },
         {
@@ -698,7 +698,7 @@
           "type": "code",
           "id": "code-weekly-average",
           "python": "def weekly_average(visits_text, weeks):\n    try:\n        visits = int(visits_text)\n        print(\"Average:\", visits // weeks)\n    except ValueError:\n        print(\"Invalid visits\")\n    except ZeroDivisionError:\n        print(\"No weeks recorded\")\n    finally:\n        print(\"Check complete\")",
-          "java": "public static void weeklyAverage(String visitsText, int weeks) {\n    try {\n        int visits = Integer.parseInt(visitsText);\n        System.out.println(\"Average: \" + visits / weeks);\n    } catch (NumberFormatException e) {\n        System.out.println(\"Invalid visits\");\n    } catch (ArithmeticException e) {\n        System.out.println(\"No weeks recorded\");\n    } finally {\n        System.out.println(\"Check complete\");\n    }\n}",
+          "java": "public static void weeklyAverage(String visitsText, int weeks) {\n    try {\n        int visits = Integer.parseInt(visitsText.trim());\n        System.out.println(\"Average: \" + visits / weeks);\n    } catch (NumberFormatException e) {\n        System.out.println(\"Invalid visits\");\n    } catch (ArithmeticException e) {\n        System.out.println(\"No weeks recorded\");\n    } finally {\n        System.out.println(\"Check complete\");\n    }\n}",
           "caption": "Answer to the example above."
         },
         {
@@ -740,7 +740,7 @@
           "type": "code",
           "id": "code-share-tickets",
           "python": "def share_tickets(text):\n    try:\n        groups = int(text)\n        print(\"Each group gets\", 100 // groups)\n    except ZeroDivisionError:\n        print(\"No groups\")\n    finally:\n        print(\"Done\")\n    print(\"Next booking\")",
-          "java": "public static void shareTickets(String text) {\n    try {\n        int groups = Integer.parseInt(text);\n        System.out.println(\"Each group gets \" + 100 / groups);\n    } catch (ArithmeticException e) {\n        System.out.println(\"No groups\");\n    } finally {\n        System.out.println(\"Done\");\n    }\n    System.out.println(\"Next booking\");\n}",
+          "java": "public static void shareTickets(String text) {\n    try {\n        int groups = Integer.parseInt(text.trim());\n        System.out.println(\"Each group gets \" + 100 / groups);\n    } catch (ArithmeticException e) {\n        System.out.println(\"No groups\");\n    } finally {\n        System.out.println(\"Done\");\n    }\n    System.out.println(\"Next booking\");\n}",
           "caption": "One handler, for dividing by zero, and a finally block."
         },
         {
@@ -822,7 +822,7 @@
           "type": "code",
           "id": "code-first-valid",
           "python": "def first_valid(entries):\n    i = 0\n    valid = False\n    number = -1\n    while not valid and i < len(entries):\n        try:\n            number = int(entries[i])\n            valid = True\n        except ValueError:\n            print(\"Rejected:\", entries[i])\n        i = i + 1\n    return number",
-          "java": "public static int firstValid(String[] entries) {\n    int i = 0;\n    boolean valid = false;\n    int number = -1;\n    while (!valid && i < entries.length) {\n        try {\n            number = Integer.parseInt(entries[i]);\n            valid = true;\n        } catch (NumberFormatException e) {\n            System.out.println(\"Rejected: \" + entries[i]);\n        }\n        i = i + 1;\n    }\n    return number;\n}",
+          "java": "public static int firstValid(String[] entries) {\n    int i = 0;\n    boolean valid = false;\n    int number = -1;\n    while (!valid && i < entries.length) {\n        try {\n            number = Integer.parseInt(entries[i].trim());\n            valid = true;\n        } catch (NumberFormatException e) {\n            System.out.println(\"Rejected: \" + entries[i]);\n        }\n        i = i + 1;\n    }\n    return number;\n}",
           "caption": "Returns the first entry that is a whole number, or -1 if none is."
         },
         {

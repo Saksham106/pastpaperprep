@@ -1191,22 +1191,43 @@ _SUBSCRIPT = {"₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅":
 _DIGITS = {2: "01", 8: "0-7", 10: "0-9", 16: "0-9A-Fa-f"}
 
 
+_SIGN_WORDS = ("is", "was", "equals", "gives", "makes", "get", "gets", "value", "answer", "result")
+
+
+def _minus_before(text, start):
+    """True when a minus sign (- or −) belongs to the numeral starting at `start`. Touching the digits (−211) it is a
+    sign unless it follows a letter, digit, dot or bracket (x-3, 0-255). Spaced off (− 211, from TeX $-\\,211$) it is a
+    sign only after =, an opening bracket, a colon or comma, or a word such as "is"; 256 − 45 is a subtraction."""
+    before = text[:start]
+    stripped = before.rstrip()
+    if not stripped or stripped[-1] not in "-−":
+        return False
+    prior = stripped[:-1]
+    if len(stripped) == len(before):
+        return re.search(r"[\w.)\]}]$", prior) is None
+    prior = prior.rstrip()
+    if not prior or prior[-1] in "=([{:,<":
+        return True
+    word = re.search(r"([A-Za-z]+)$", prior)
+    return word is not None and word.group(1).lower() in _SIGN_WORDS
+
+
 def _numerals(text, base):
     """[(digits, marked, negative)] for each numeral in `text` readable in `base`; marked = it carries the base as a
-    subscript (_2, _{16}, ₁₆) or a prefix (0b, 0o, 0x); negative = a minus sign (- or −) comes right before it.
+    subscript (_2, _{16}, ₁₆) or a prefix (0b, 0o, 0x); negative = a minus sign comes before it (_minus_before).
     Digit groups split by single spaces (1011 0110, 1001 111, B6 3F, 65 535) join up."""
-    text = str(text).replace("$", " ").replace("\\,", " ").replace("\\;", " ").replace("\\ ", " ").replace("~", " ")
+    text = str(text).replace("$", " ").replace("~", " ").replace("{-}", "-")
+    text = re.sub(r"\\(?:[,;:! ]|quad|qquad|enspace)", " ", text)
     text = re.sub(r"\\(?:text|mathrm|texttt)\s*\{([^{}]*)\}", r"\1", text)
     text = re.sub("[₀-₉]+", lambda m: "_{" + "".join(_SUBSCRIPT[ch] for ch in m.group(0)) + "}", text)
     digits = _DIGITS[base]
     prefix = {2: "0b", 8: "0o", 16: "0x"}.get(base, "")
     group = {2: "{1,4}", 8: "{1,3}", 10: "{3}", 16: "{1,4}"}[base]
-    sign = r"((?<![\w.)\]])[-−])?"  # a minus sign (hyphen or U+2212), not the dash of a range like 0-255
     pattern = re.compile(
-        rf"{sign}(?<![\w.])({prefix})?([{digits}]+(?: [{digits}]{group})*)(_\{{?{base}\}}?)?(?![\w.])" if prefix
-        else rf"{sign}(?<![\w.])()([{digits}]+(?: [{digits}]{group})*)(_\{{?{base}\}}?)?(?![\w.])"
+        rf"(?<![\w.])({prefix})?([{digits}]+(?: [{digits}]{group})*)(_\{{?{base}\}}?)?(?![\w.])" if prefix
+        else rf"(?<![\w.])()([{digits}]+(?: [{digits}]{group})*)(_\{{?{base}\}}?)?(?![\w.])"
     )
-    return [(m.group(3).replace(" ", ""), bool(m.group(2) or m.group(4)), bool(m.group(1))) for m in pattern.finditer(text)]
+    return [(m.group(2).replace(" ", ""), bool(m.group(1) or m.group(3)), _minus_before(text, m.start())) for m in pattern.finditer(text)]
 
 
 def k_base(text, truth, opts):
