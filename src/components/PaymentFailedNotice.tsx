@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { X } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import type { AccessEndingNotice } from "@/lib/access-end-reminder";
@@ -289,17 +289,22 @@ function track(name: "payment_failed_notice_view" | "payment_failed_notice_click
   });
 }
 
-/** Re-runs `onReturn` when the student comes back to this tab (after paying in another). */
+/**
+ * Re-runs `onReturn` when the student comes back to this tab (after paying in another). The listener stays put and
+ * calls the latest `onReturn`, updated at commit: a return just after the notice appears still sees it.
+ */
 function useOnReturn(onReturn: () => void) {
+  const latest = useRef(onReturn);
+  useLayoutEffect(() => { latest.current = onReturn; }, [onReturn]);
   useEffect(() => {
-    function handle() { if (document.visibilityState !== "hidden") onReturn(); }
+    function handle() { if (document.visibilityState !== "hidden") latest.current(); }
     window.addEventListener("focus", handle);
     document.addEventListener("visibilitychange", handle);
     return () => {
       window.removeEventListener("focus", handle);
       document.removeEventListener("visibilitychange", handle);
     };
-  }, [onReturn]);
+  }, []);
 }
 
 /** Calls `onChange` when the signed-in account changes in this tab (sign-out, or sign-in as someone else). */

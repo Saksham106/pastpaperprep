@@ -81,9 +81,11 @@ PRECISION = ("sf", "dp")
 #:          "on": which blocks may use it ("example", "choice" = multiple-choice check, "numeric" = numeric check)}
 #: `unit` (exact, rounded, standard-form) takes chemistry and physics units alike: "kJ mol-1", "m s-2", "kΩ", "MeV",
 #: "J kg-1 K-1", "rad s-1" (see the module docstring). Physics angles: `angle` for degrees, `rounded` + unit "rad".
+#: `direction` (exact, rounded, standard-form): a vector answer's direction, written after the maths, e.g. "due west" in
+#: "$s = \\pu{54 m}$ due west". The answer must end with it; the value and unit before it are checked as usual.
 KINDS = {
-    "exact": {"optional": ["unit", "signed"], "on": ["example", "choice"]},
-    "rounded": {"oneOf": list(PRECISION), "optional": ["unit", "signed"], "on": ["example", "choice"]},
+    "exact": {"optional": ["unit", "signed", "direction"], "on": ["example", "choice"]},
+    "rounded": {"oneOf": list(PRECISION), "optional": ["unit", "signed", "direction"], "on": ["example", "choice"]},
     "numeric": {"oneOf": list(PRECISION), "optional": ["reading", "maxTolerance", "signed"], "on": ["numeric"]},
     "list": {"optional": list(PRECISION), "on": ["example", "choice"]},
     "assignments": {"on": ["example", "choice"]},
@@ -94,7 +96,7 @@ KINDS = {
     "inequality": {"optional": ["var"], "on": ["example", "choice"]},
     "set": {"optional": ["var"], "on": ["example", "choice"]},
     "ratio": {"on": ["example", "choice"]},
-    "standard-form": {"optional": ["sf", "unit", "signed"], "on": ["example", "choice"]},
+    "standard-form": {"optional": ["sf", "unit", "signed", "direction"], "on": ["example", "choice"]},
     "money": {"optional": ["dp"], "on": ["example", "choice"]},
     "time": {"required": ["form"], "on": ["example", "choice"]},
     "bearing": {"optional": ["dp"], "on": ["example", "choice"]},
@@ -157,7 +159,7 @@ def check_spec(verify: dict):
             raise ValueError(f"{name} must be one of {', '.join(ENUMS[name])}")
         if name in BOOLEANS and not isinstance(value, bool):
             raise ValueError(f"{name} must be true or false")
-        if key in ("unit", "var", "per", "vars", "python", "java", "setup") and not (isinstance(value, str) and value.strip()):
+        if key in ("unit", "var", "per", "vars", "python", "java", "setup", "direction") and not (isinstance(value, str) and value.strip()):
             raise ValueError(f"{name} must be a non-empty string")
         if name in ARRAYS:
             _check_phrases(name, value)
@@ -1365,6 +1367,20 @@ def check(verify: dict, published, tolerance=None, chemistry=False, physics=Fals
     return _check_kind(verify, kind, opts, truth, published, tolerance)
 
 
+def _without_direction(published, opts):
+    """`direction`: the answer ends with the stated direction ("$s = \\pu{54 m}$ due west"); returns the answer before it."""
+    if "direction" not in opts:
+        return published
+    words = opts["direction"].split()
+    found = re.search(r"\s+" + r"\s+".join(re.escape(word) for word in words) + r"\s*\.?\s*$", published, flags=re.IGNORECASE)
+    if not found:
+        raise AssertionError(f"{published!r} does not end with the direction {' '.join(words)!r}")
+    rest = published[: found.start()].rstrip().rstrip(",")
+    if not rest.strip():
+        raise AssertionError(f"{published!r} states a direction but no value")
+    return rest
+
+
 def _check_kind(verify, kind, opts, truth, published, tolerance):
     if kind == "numeric":
         if isinstance(published, str):
@@ -1372,7 +1388,7 @@ def _check_kind(verify, kind, opts, truth, published, tolerance):
         return k_numeric(published, truth, opts, tolerance)
     if not isinstance(published, str):
         raise ValueError(f"{kind} checks published text, got {published!r}")
-    return CHECKERS[kind](published, truth, opts)
+    return CHECKERS[kind](_without_direction(published, opts), truth, opts)
 
 
 if __name__ == "__main__":

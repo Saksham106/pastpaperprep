@@ -144,6 +144,11 @@
 /* Figure and interactive placeholder */
 .figure { margin: 22px 0; }
 .figure > div > svg { width: 100%; height: auto; }
+/* Phones: a figure keeps 0.85 of its own width (--fig-w, from its viewBox) and scrolls sideways, so labels stay readable. */
+@media (max-width: 720px) {
+  .figure > div { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+  .figure > div > svg { min-width: calc(var(--fig-w, 0) * 0.85px); }
+}
 .figure figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
 .interactive { margin: 22px 0; padding: 14px 16px; border: 1px dashed var(--line-strong); border-radius: 14px; background: var(--surface); }
 
