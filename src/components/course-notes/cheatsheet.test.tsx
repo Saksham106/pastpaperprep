@@ -124,6 +124,7 @@ describe("CheatSheet", () => {
     expect(sheet.getAttribute("data-mode")).toBe("short");
     // 5.2's learn fact is kept; 5.3's booklet formula is not, and the pointer names its lesson.
     expect(document.querySelector('[data-block="5.2"] [data-row]')!.hasAttribute("data-keep")).toBe(true);
+    expect(document.querySelector('[data-block="5.2"] [data-row]')!.hasAttribute("data-keep-base")).toBe(true);
     expect(document.querySelector('[data-block="5.3"] [data-row]')!.hasAttribute("data-keep")).toBe(false);
     expect(document.querySelector('[data-block="5.3"]')!.getAttribute("data-only")).toBe("full");
     const pointers = [...document.querySelectorAll('[data-block="booklet"]')];
@@ -136,7 +137,8 @@ describe("CheatSheet", () => {
     await userEvent.click(screen.getByRole("button", { name: "Full sheet" }));
     expect(sheet.getAttribute("data-mode")).toBe("full");
     const css = readFileSync(join(process.cwd(), "src/components/course-notes/cheatsheet.module.css"), "utf8");
-    expect(css).toMatch(/\.sheet\[data-mode="short"\] \[data-row\]:not\(\[data-keep\]\)/);
+    expect(css).toMatch(/\.sheet\[data-mode="short"\]:not\(\[data-base-view\]\) \[data-row\]:not\(\[data-keep\]\)/);
+    expect(css).toMatch(/\.sheet\[data-mode="short"\]\[data-base-view\] \[data-row\]:not\(\[data-keep-base\]\)/);
     expect(css).toMatch(/\.sheet\[data-mode="short"\] \[data-only="full"\]/);
     expect(css).toMatch(/\.sheet\[data-mode="full"\] \[data-only="short"\]/);
   });

@@ -44,13 +44,15 @@
 .foot { margin-top: 8px; padding-top: 5px; border-top: 1px solid var(--line); font: 8.5px var(--font-mono); color: var(--muted); }
 .sheet :global(.katex) { font-size: 1.04em; }
 .sheet[data-base-view] [data-ahl], .sheet[data-base-view] [data-all-ahl] { display: none; }
-/* Short sheet (default): kept rows only, plus the booklet pointer; Full adds every row and Which method when. */
-.sheet[data-mode="short"] [data-row]:not([data-keep]),
+/* Short sheet (default): the rows kept for the current level, plus the booklet pointer; Full adds every row and Which method when. */
+.sheet[data-mode="short"]:not([data-base-view]) [data-row]:not([data-keep]),
+.sheet[data-mode="short"][data-base-view] [data-row]:not([data-keep-base]),
 .sheet[data-mode="short"] [data-only="full"],
 .sheet[data-mode="full"] [data-only="short"],
 .sheet[data-mode="short"][data-base-view] [data-short-ahl] { display: none; }
 /* The first kept row loses its divider, as the first row does on the full sheet. */
-.sheet[data-mode="short"] .row[data-keep]:not(.row[data-keep] ~ .row[data-keep]) { border-top: 0; }
+.sheet[data-mode="short"]:not([data-base-view]) .row[data-keep]:not(.row[data-keep] ~ .row[data-keep]),
+.sheet[data-mode="short"][data-base-view] .row[data-keep-base]:not(.row[data-keep-base] ~ .row[data-keep-base]) { border-top: 0; }
 .modeSwitch { display: inline-flex; padding: 4px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
 .modeSwitch button { border: 0; background: transparent; padding: 8px 14px; border-radius: 9px; font-weight: 600; font-size: 15px; cursor: pointer; color: var(--muted); }
 .modeSwitch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
