@@ -21,7 +21,7 @@ import { qualificationIdOf } from "@/lib/qualifications";
 type Navigate = (url: string) => void;
 type Tier = "banks" | "all";
 /** Why this account can't buy a pass right now (display only; the checkout route decides). */
-export type ExamPassBlock = { kind: "pass"; until: string | null } | { kind: "plan" } | { kind: "grant" } | null;
+export type ExamPassBlock = { kind: "pass"; until: string | null; /** "Add to your pass" is on the page. */ canAdd?: boolean } | { kind: "plan" } | { kind: "grant" } | null;
 
 /** The banks picked on each card, carried between the pricing page's tabs. */
 export type PlanPicks = { single: BankSlug[]; builder: BankSlug[] };
@@ -118,7 +118,10 @@ function PickPrompt({ label, hint, disabled, onClick }: { label: string; hint: s
 
 function blockNote(blocked: ExamPassBlock): string | null {
   if (!blocked) return null;
-  if (blocked.kind === "pass") return blocked.until ? `Your exam pass runs until ${formatExamPassDate(blocked.until)}. You can get another once it ends.` : "Your exam pass is active. You can get another once it ends.";
+  if (blocked.kind === "pass") {
+    const runs = blocked.until ? `Your exam pass runs until ${formatExamPassDate(blocked.until)}.` : "Your exam pass is active.";
+    return blocked.canAdd ? runs : `${runs} You can get another once it ends.`;
+  }
   if (blocked.kind === "grant") return "This account already has access through a grant, so it doesn't need a pass.";
   return "You have a plan that renews. Turn off renewal in your account first, then get a pass once it ends.";
 }
@@ -226,7 +229,7 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
       </button>)}
     </div>
     <p className="exam-pass-access"><span>Access until <strong>{until}</strong></span><span className="exam-pass-access-sep" aria-hidden="true"> · </span><span>pay once, never renews</span></p>
-    {note ? <p className="exam-pass-blocked" role="status">{note}{blocked?.kind === "plan" ? <> <Link href="/account/billing">Manage billing</Link></> : null}</p> : null}
+    {note ? <p className="exam-pass-blocked" role="status">{note}{blocked?.kind === "plan" ? <> <Link href="/account/billing">Manage billing</Link></> : blocked?.kind === "pass" && blocked.canAdd ? <> <a href="#add-to-pass">Add subjects to it</a></> : null}</p> : null}
 
     <div className="pricing-decision-grid exam-pass-grid" aria-label="Exam pass options">
       <article className="pricing-option" data-plan-mode="single" data-plan-tone="starter">

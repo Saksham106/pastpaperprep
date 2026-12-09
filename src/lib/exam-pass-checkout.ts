@@ -1,7 +1,8 @@
 import type Stripe from "stripe";
 import { getEntitlementBanks } from "@/lib/banks";
 import { hasBankAccess, type AccessEntitlement } from "@/lib/access";
-import { examPassMetadata, formatExamPassDate, type ResolvedExamPass } from "@/lib/exam-pass";
+import { examPassMetadata, formatExamPassDate, formatPassCents, type ResolvedExamPass } from "@/lib/exam-pass";
+import { examPassUpgradeMetadata, examPassUpgradeProductMetadata, type ResolvedExamPassUpgrade } from "@/lib/exam-pass-upgrade";
 import { formatPrice } from "@/lib/pricing-model";
 
 /** Stripe fills in `{CHECKOUT_SESSION_ID}`, so the account page can confirm what was bought. */
@@ -88,4 +89,53 @@ export function currentExamPassUntil(entitlements: readonly AccessEntitlement[],
 
 function hasCurrentAccessRow(row: AccessEntitlement, now: Date): boolean {
   return getEntitlementBanks().some(({ slug }) => hasBankAccess(slug, [row], now));
+}
+
+export function examPassUpgradeCancelUrl(siteUrl: string): string {
+  return `${siteUrl}/pricing?checkout=cancelled#add-to-pass`;
+}
+
+function upgradeName(upgrade: ResolvedExamPassUpgrade): string {
+  if (upgrade.to.tier === "all") return "Exam pass upgrade · All Access";
+  const added = upgrade.to.bankIds.length - upgrade.from.bankIds.length;
+  return `Exam pass upgrade · ${added} more ${added === 1 ? "bank" : "banks"}`;
+}
+
+/** The one-time Checkout Session for adding to a pass: the difference for the months left, same end date. */
+export function buildExamPassUpgradeSessionParams(input: {
+  userId: string; customerId: string; upgrade: ResolvedExamPassUpgrade; intentId: string; successUrl: string; cancelUrl: string;
+}): Stripe.Checkout.SessionCreateParams {
+  const { upgrade } = input;
+  const metadata = examPassUpgradeMetadata(upgrade, input.userId, input.intentId);
+  return {
+    mode: "payment",
+    customer: input.customerId,
+    client_reference_id: input.userId,
+    line_items: [{
+      quantity: 1,
+      price_data: {
+        currency: upgrade.currency,
+        unit_amount: upgrade.amountCents,
+        product_data: {
+          name: upgradeName(upgrade),
+          description: `Adds to your exam pass until ${formatExamPassDate(upgrade.session.accessUntil)} (${upgrade.months} ${upgrade.months === 1 ? "month" : "months"} left): ${formatPassCents(upgrade.toCents)} for the bigger pass, less ${formatPassCents(upgrade.fromCents)} for yours. One payment, no renewals.`,
+          metadata: examPassUpgradeProductMetadata(upgrade),
+        },
+      },
+    }],
+    success_url: input.successUrl,
+    cancel_url: input.cancelUrl,
+    metadata,
+    payment_intent_data: { metadata },
+  };
+}
+
+/** True when an open Checkout Session is exactly this upgrade for this buyer, so it can be resumed instead of replaced. */
+export function openSessionMatchesUpgrade(session: Stripe.Checkout.Session, input: { userId: string; customerId: string; upgrade: ResolvedExamPassUpgrade; cancelUrl: string }): boolean {
+  const expected = examPassUpgradeMetadata(input.upgrade, input.userId, "");
+  const metadata = session.metadata ?? {};
+  return session.mode === "payment" && session.customer === input.customerId && session.client_reference_id === input.userId &&
+    session.cancel_url === input.cancelUrl && session.amount_total === input.upgrade.amountCents && session.currency === input.upgrade.currency &&
+    Object.entries(expected).every(([key, value]) => key === "billing_intent_id" || metadata[key] === value) &&
+    (input.upgrade.to.tier === "banks" || metadata.selected_bank_ids === undefined);
 }

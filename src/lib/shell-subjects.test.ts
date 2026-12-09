@@ -35,13 +35,14 @@ describe("shellStateFor", () => {
   });
 
   it("offers only what the plan can buy", () => {
-    const offer = (productId: string, opts: { planEditable?: boolean; pepper?: boolean } = {}) =>
+    const offer = (productId: string, opts: { planEditable?: boolean | "pass"; pepper?: boolean } = {}) =>
       shellStateFor({ ...base, ...opts, entitlements: [active(productId)] }).offer;
     // A subscription without every bank: the pricing editor adds one.
     expect(offer("bank_igcse", { planEditable: true })).toBe("add_subject");
-    // An exam pass or grant without every bank: pricing can't change it, so support does.
+    // An exam pass that takes more subjects: add to it on /pricing. A grant (or a pass that can't change now): support.
     const pass = { ...active("exam_pass_banks"), selectedBankIds: ["igcse"], expiresAt: "2099-01-01T00:00:00Z" } as AccessEntitlement;
     expect(shellStateFor({ ...base, entitlements: [pass] }).offer).toBe("ask_subject");
+    expect(shellStateFor({ ...base, planEditable: "pass", entitlements: [pass] }).offer).toBe("add_to_pass");
     expect(offer("bank_igcse")).toBe("ask_subject");
     // Every bank already: Pepper credit packs, when Pepper is on.
     expect(offer("bundle_all", { planEditable: true })).toBe("pepper_credits");
